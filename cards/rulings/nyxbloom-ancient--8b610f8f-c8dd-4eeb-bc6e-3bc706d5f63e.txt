@@ -1,0 +1,8 @@
+name: Nyxbloom Ancient
+oracle_id: 8b610f8f-c8dd-4eeb-bc6e-3bc706d5f63e
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): If an ability triggers “whenever you tap” something for mana and produces mana, that triggered mana ability won’t be affected by Nyxbloom Ancient.
+- 2020-01-24 (wotc): Nyxbloom Ancient doesn’t produce any mana itself. Rather, it causes permanents you tap for mana to produce more mana. If the mana ability of that permanent puts any restrictions or riders on the mana it produces, that will apply to all the mana it produces this way.
+- 2020-01-24 (wotc): The effects of multiple Nyxbloom Ancients are cumulative. For example, if you have two Nyxbloom Ancients on the battlefield, you’ll get nine times the original amount and type of mana.
+- 2020-01-24 (wotc): You’re “tapping a permanent for mana” only if you’re activating a mana ability of that permanent that includes the {T} symbol in its cost. A mana ability produces mana as part of its effect.

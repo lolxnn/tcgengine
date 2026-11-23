@@ -1,0 +1,9 @@
+name: Nocturnal Hunger
+oracle_id: ed7f64d1-69ba-40f5-9863-3edba10e23c7
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Gift a Food (You may promise an opponent a gift as you cast this spell. If you do, they create a Food token before its other effects. It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Destroy target creature. If the gift wasn't promised, you lose 2 life.
+keywords: Gift, Food

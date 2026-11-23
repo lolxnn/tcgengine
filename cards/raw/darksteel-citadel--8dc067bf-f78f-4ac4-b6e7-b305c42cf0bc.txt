@@ -1,0 +1,9 @@
+name: Darksteel Citadel
+oracle_id: 8dc067bf-f78f-4ac4-b6e7-b305c42cf0bc
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  Indestructible
+  {T}: Add {C}.
+keywords: Indestructible

@@ -1,0 +1,13 @@
+(card "Avacyn, Angel of Hope"
+  (oracle-id "216cb26e-8da9-478b-bfbc-8030f7adee72")
+  (cost {5}{W}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes angel)
+  (pt 8 8)
+  ; Flying, vigilance, indestructible
+  (keyword flying)
+  (keyword vigilance)
+  (keyword indestructible)
+  ; Other permanents you control have indestructible.
+  (static (affect (permanents (and other (controlled-by you))) (add-ability (keyword indestructible)))))

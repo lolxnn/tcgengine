@@ -1,0 +1,26 @@
+(card "Emrakul, the World Anew"
+  (oracle-id "33300e69-29f6-41e4-92ab-82d8b018b217")
+  (cost {12})
+  (supertypes legendary)
+  (types creature)
+  (subtypes eldrazi)
+  (pt 12 12)
+  ; When you cast this spell, gain control of all creatures target player controls.
+  ; (Indefinitely, also after Emrakul leaves the battlefield: ruling.)
+  (triggered (casts s (is this)) :zone stack
+    (target p (players))
+    (effect :forever (affect (permanents (and creature (controlled-by p))) (control you))))
+  ; Flying, protection from spells and from permanents that were cast this turn
+  ; (A permanent that was cast this turn entered this turn as a resolved spell.)
+  (keyword flying)
+  (static (affect this
+    (protection
+      (or spell
+          (and (arrived-this-turn)
+               (or (cast-from hand) (cast-from graveyard) (cast-from exile) (cast-from library)
+                   (cast-from command)))))))
+  ; When Emrakul leaves the battlefield, sacrifice all creatures you control.
+  (triggered (moves x (is this) :from battlefield)
+    (sacrifice (permanents (and creature (controlled-by you)))))
+  ; Madness—Pay six {C}.
+  (keyword madness {C}{C}{C}{C}{C}{C}))

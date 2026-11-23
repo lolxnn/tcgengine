@@ -1,0 +1,8 @@
+name: Cathedral Sanctifier
+oracle_id: 1050f029-60d4-4769-b39f-9100c949a822
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, you gain 3 life.

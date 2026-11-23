@@ -1,0 +1,5 @@
+name: Molten Rain
+oracle_id: e9774695-b2f1-4014-8504-04b2339be568
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If the target land is an illegal target by the time Molten Rain tries to resolve, the spell doesn't resolve. No player is dealt 2 damage. If the target is legal but not destroyed (most likely because it has indestructible), its controller is dealt 2 damage.

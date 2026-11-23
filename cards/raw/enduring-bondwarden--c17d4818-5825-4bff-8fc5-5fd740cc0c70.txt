@@ -1,0 +1,10 @@
+name: Enduring Bondwarden
+oracle_id: c17d4818-5825-4bff-8fc5-5fd740cc0c70
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Scout
+power/toughness: 0/1
+oracle_text:
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  When this creature dies, put its counters on target creature you control.
+keywords: Backup

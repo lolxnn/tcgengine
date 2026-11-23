@@ -1,0 +1,11 @@
+name: Spell Queller
+oracle_id: 135135f2-1643-40db-91f2-bb7b956d212c
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): For spells with {X} in their mana costs, use the value chosen for X to determine if the spell’s mana value is 4 or less.
+- 2025-01-24 (wotc): If Spell Queller leaves the battlefield before its “enters” ability resolves, its leaves-the-battlefield triggered ability triggers, resolves, and does nothing. Then its first triggered ability resolves and exiles the spell forever.
+- 2025-01-24 (wotc): If a player casts a card “without paying its mana cost,” they can’t choose to cast it for any alternative costs, such as emerge costs. The player can, however, pay additional costs, such as escalate costs. If the card has any mandatory additional costs, those must be paid to cast the card.
+- 2025-01-24 (wotc): If the card has {X} in its mana cost, the player must choose 0 as the value of X when casting it without paying its mana cost.
+- 2025-01-24 (wotc): If the exiled card’s owner casts it, the spell has no relation to the spell that player originally cast. Any choices made for the original spell or effects affecting the original spell aren’t carried over to the new one.
+- 2025-01-24 (wotc): If the player casts the exiled card, they do so as part of the resolution of Spell Queller’s last ability. The player can’t wait to cast it later in the turn. Timing permissions based on the card’s type are ignored, but other restrictions (such as “Cast [this card] only during combat”) are not.
+- 2025-01-24 (wotc): Spells that can’t be countered can be exiled by Spell Queller’s ability. They won’t resolve.

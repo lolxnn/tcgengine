@@ -1,0 +1,7 @@
+name: Circuitous Route
+oracle_id: 30afacd9-4680-4aac-8c22-584f9418822d
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to two basic land cards and/or Gate cards, put them onto the battlefield tapped, then shuffle.

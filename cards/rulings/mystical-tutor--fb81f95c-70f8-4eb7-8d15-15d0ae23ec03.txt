@@ -1,0 +1,5 @@
+name: Mystical Tutor
+oracle_id: fb81f95c-70f8-4eb7-8d15-15d0ae23ec03
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): The "shuffle and put the card on top" is a single action. If an effect causes the top card of the library to be face up, the second card down is not revealed.

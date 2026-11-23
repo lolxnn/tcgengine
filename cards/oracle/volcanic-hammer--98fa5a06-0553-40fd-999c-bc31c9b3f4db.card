@@ -1,0 +1,8 @@
+(card "Volcanic Hammer"
+  (oracle-id "98fa5a06-0553-40fd-999c-bc31c9b3f4db")
+  (cost {1}{R})
+  (types sorcery)
+  ; Volcanic Hammer deals 3 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 3 t)))

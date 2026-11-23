@@ -1,0 +1,10 @@
+(card "Traverse Eternity"
+  (oracle-id "ac5c2975-6a56-42c7-97c5-6a0e75c000bb")
+  (cost {2}{U}{U})
+  (types sorcery)
+  ; Draw cards equal to the greatest mana value among historic permanents you control.
+  ; (700.6: historic is artifact, legendary or Saga.)
+  (spell
+    (draw you
+      (max-over c (permanents (and (or artifact (supertype legendary) (subtype saga)) (controlled-by you)))
+        (mana-value c)))))

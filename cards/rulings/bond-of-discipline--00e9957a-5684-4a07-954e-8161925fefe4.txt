@@ -1,0 +1,5 @@
+name: Bond of Discipline
+oracle_id: 00e9957a-5684-4a07-954e-8161925fefe4
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): You can cast Bond of Discipline even if your opponents control no creatures or you control no creatures. The creatures that are on the battlefield will be affected as appropriate.

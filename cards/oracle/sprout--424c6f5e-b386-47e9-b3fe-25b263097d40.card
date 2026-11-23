@@ -1,0 +1,6 @@
+(card "Sprout"
+  (oracle-id "424c6f5e-b386-47e9-b3fe-25b263097d40")
+  (cost {G})
+  (types instant)
+  ; Create a 1/1 green Saproling creature token.
+  (spell (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

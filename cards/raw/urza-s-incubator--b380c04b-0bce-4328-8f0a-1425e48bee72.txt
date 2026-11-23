@@ -1,0 +1,8 @@
+name: Urza's Incubator
+oracle_id: b380c04b-0bce-4328-8f0a-1425e48bee72
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  As this artifact enters, choose a creature type.
+  Creature spells of the chosen type cost {2} less to cast.

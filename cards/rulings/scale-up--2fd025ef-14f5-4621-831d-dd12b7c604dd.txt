@@ -1,0 +1,11 @@
+name: Scale Up
+oracle_id: 2fd025ef-14f5-4621-831d-dd12b7c604dd
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): Effects that modify the affected creatures' power or toughness (such as the effects of Force of Virtue or Giant Growth) will apply no matter when they started to take effect. The same is true for counters that change the creatures' power or toughness (such as +1/+1 counters).
+- 2019-06-14 (wotc): Scale Up overwrites all previous effects that set the affected creatures' color, creature types, power, and/or toughness to specific values. Other effects that set these characteristics to specific values that start to apply after Scale Up resolves will overwrite that part of the effect.
+- 2019-06-14 (wotc): The affected creatures don't lose any abilities when they become Wurms.
+- 2024-01-12 (wotc): Because a spell with overload doesn't target when its overload cost is paid, it may affect permanents with hexproof or with protection from the appropriate color.
+- 2024-01-12 (wotc): If you are instructed to cast a spell with overload "without paying its mana cost," you can't choose to pay its overload cost instead.
+- 2024-01-12 (wotc): If you don't pay the overload cost of a spell with overload, that spell will have a single target. If you pay the overload cost, the spell won't have any targets.
+- 2024-01-12 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying (such as an overload cost), add any cost increases, then apply any cost reductions. The mana value of the spell remains unchanged, no matter what the total cost to cast it was.

@@ -1241,7 +1241,7 @@ Atom: yes. Yields yes/no.
 
 `(union OBJECTS…)`
 
-The objects of every set, in the order given. Yields objects.
+The objects of every set, in the order given, each once (an object in several sets is in it once). Yields objects.
 
 ### `unlocked-doors`
 

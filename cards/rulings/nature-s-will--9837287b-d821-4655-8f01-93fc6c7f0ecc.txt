@@ -1,0 +1,5 @@
+name: Nature's Will
+oracle_id: 9837287b-d821-4655-8f01-93fc6c7f0ecc
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): The lands are tapped and untapped once each time combat damage is dealt (usually once each turn, but first strike, double strike, and multiple combat phases can change that), not once for each creature that deals combat damage.

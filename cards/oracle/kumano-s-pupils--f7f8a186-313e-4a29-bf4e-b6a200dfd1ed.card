@@ -1,0 +1,10 @@
+(card "Kumano's Pupils"
+  (oracle-id "f7f8a186-313e-4a29-bf4e-b6a200dfd1ed")
+  (cost {4}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 3 3)
+  ; If a creature dealt damage by this creature this turn would die, exile it instead.
+  (static
+    (replace (moves h (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
+      (instead (exile h)))))

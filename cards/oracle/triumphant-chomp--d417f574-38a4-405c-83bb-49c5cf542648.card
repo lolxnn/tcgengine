@@ -1,0 +1,9 @@
+(card "Triumphant Chomp"
+  (oracle-id "d417f574-38a4-405c-83bb-49c5cf542648")
+  (cost {R})
+  (types sorcery)
+  ; Triumphant Chomp deals damage to target creature equal to 2 or the greatest power among Dinosaurs you control, whichever is greater.
+  (spell
+    (target t creature-permanent)
+    (let m (max-over d (permanents (and (subtype dinosaur) (controlled-by you))) (power d)))
+    (if (>= m 2) (damage this m t) :else (damage this 2 t))))

@@ -1,0 +1,6 @@
+name: Blastfire Bolt
+oracle_id: dcddeac9-8de7-4347-a956-522f4f2fc63b
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Blastfire Bolt can target any creature, not just one with Equipment attached to it. The damage will be dealt to the creature even if it doesn’t have any Equipment attached to it.
+- 2014-07-18 (wotc): If the target creature is an illegal target when Blastfire Bolt tries to resolve, it won’t resolve and none of its effects will happen. No Equipment will be destroyed.

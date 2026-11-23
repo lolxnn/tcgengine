@@ -1,0 +1,12 @@
+(card "Pillar of Flame"
+  (oracle-id "468cfc88-a493-44dc-9d0a-63d9cc89c114")
+  (cost {R})
+  (types sorcery)
+  ; Pillar of Flame deals 2 damage to any target. If a creature dealt damage this way would die
+  ; this turn, exile it instead.
+  (spell
+    (target t any-target)
+    (damage this 2 t)
+    (effect :end-of-turn
+      (replace (moves h (and (is t) creature) :from battlefield :to graveyard)
+        (instead (exile h))))))

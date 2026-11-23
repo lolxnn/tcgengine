@@ -1,0 +1,9 @@
+name: Crown-Hunter Hireling
+oracle_id: fece36a3-deb6-4fef-a456-b6514056bfd2
+source: Scryfall rulings API
+
+- 2016-08-23 (wotc): Abilities that trigger whenever you "become the monarch" trigger only if you aren't already the monarch. For example, if you are already the monarch as Custodi Lich enters the battlefield, its last ability won't trigger.
+- 2016-08-23 (wotc): Being the monarch carries two inherent triggered abilities. "At the beginning of the monarch's end step, that player draws a card" and "Whenever a creature deals combat damage to the monarch, its controller becomes the monarch."
+- 2016-08-23 (wotc): Crown-Hunter Hireling can attack only the monarch or a planeswalker controlled by the monarch. This check is done only as attackers are declared. After that point, Crown-Hunter Hireling won't be removed from combat if that player ceases to be the monarch.
+- 2016-08-23 (wotc): If the triggered ability that causes the monarch to draw a card goes on the stack, and a different player becomes the monarch before that ability resolves, the first player will still draw the card.
+- 2016-08-23 (wotc): The game starts with no monarch. Once an effect makes one player the monarch, the game will have exactly one monarch from that point forward.

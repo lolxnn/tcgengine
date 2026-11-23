@@ -1,0 +1,12 @@
+(card "Iridescent Vinelasher"
+  (oracle-id "4f8c4927-46c2-4c18-b5af-c6288dbaff6d")
+  (cost {B})
+  (types creature)
+  (subtypes lizard assassin)
+  (pt 1 2)
+  ; Offspring {2}
+  (keyword offspring {2})
+  ; Landfall — Whenever a land you control enters, this creature deals 1 damage to target opponent.
+  (triggered (enters x (and land (controlled-by you)))
+    (target p (opponents))
+    (damage this 1 p)))

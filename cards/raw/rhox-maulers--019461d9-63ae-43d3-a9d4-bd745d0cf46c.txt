@@ -1,0 +1,10 @@
+name: Rhox Maulers
+oracle_id: 019461d9-63ae-43d3-a9d4-bd745d0cf46c
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Rhino Soldier
+power/toughness: 4/4
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  Renown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 counters on it and it becomes renowned.)
+keywords: Renown, Trample

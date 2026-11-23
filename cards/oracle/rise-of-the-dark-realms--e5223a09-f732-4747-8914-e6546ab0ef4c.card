@@ -1,0 +1,6 @@
+(card "Rise of the Dark Realms"
+  (oracle-id "e5223a09-f732-4747-8914-e6546ab0ef4c")
+  (cost {7}{B}{B})
+  (types sorcery)
+  ; Put all creature cards from all graveyards onto the battlefield under your control.
+  (spell (move (objects graveyard creature) :to battlefield :under you)))

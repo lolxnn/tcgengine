@@ -1,0 +1,11 @@
+name: Icewrought Sentry
+oracle_id: 0828d891-f7c3-4e51-b42e-6ce88d48ac8b
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Elemental Soldier
+power/toughness: 2/3
+oracle_text:
+  Vigilance
+  Whenever this creature attacks, you may pay {1}{U}. When you do, tap target creature an opponent controls.
+  Whenever you tap an untapped creature an opponent controls, this creature gets +2/+1 until end of turn.
+keywords: Vigilance

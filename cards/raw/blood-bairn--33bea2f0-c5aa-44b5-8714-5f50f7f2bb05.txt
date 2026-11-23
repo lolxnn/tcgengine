@@ -1,0 +1,8 @@
+name: Blood Bairn
+oracle_id: 33bea2f0-c5aa-44b5-8714-5f50f7f2bb05
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Vampire
+power/toughness: 2/2
+oracle_text:
+  Sacrifice another creature: This creature gets +2/+2 until end of turn.

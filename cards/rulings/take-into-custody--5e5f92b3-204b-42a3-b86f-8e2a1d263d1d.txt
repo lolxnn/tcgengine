@@ -1,0 +1,5 @@
+name: Take into Custody
+oracle_id: 5e5f92b3-204b-42a3-b86f-8e2a1d263d1d
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): Take into Custody can target a creature that’s already tapped. That creature won’t untap during its controller’s next untap step.

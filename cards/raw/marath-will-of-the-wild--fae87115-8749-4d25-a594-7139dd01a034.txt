@@ -1,0 +1,12 @@
+name: Marath, Will of the Wild
+oracle_id: fae87115-8749-4d25-a594-7139dd01a034
+layout: normal
+mana_cost: {R}{G}{W}
+type_line: Legendary Creature — Elemental Beast
+power/toughness: 0/0
+oracle_text:
+  Marath enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it.
+  {X}, Remove X +1/+1 counters from Marath: Choose one —
+  • Put X +1/+1 counters on target creature. X can't be 0.
+  • Marath deals X damage to any target. X can't be 0.
+  • Create an X/X green Elemental creature token. X can't be 0.

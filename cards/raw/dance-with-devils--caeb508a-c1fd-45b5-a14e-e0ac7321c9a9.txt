@@ -1,0 +1,7 @@
+name: Dance with Devils
+oracle_id: caeb508a-c1fd-45b5-a14e-e0ac7321c9a9
+layout: normal
+mana_cost: {3}{R}
+type_line: Instant
+oracle_text:
+  Create two 1/1 red Devil creature tokens. They have "When this token dies, it deals 1 damage to any target."

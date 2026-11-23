@@ -1,0 +1,5 @@
+name: Duneblast
+oracle_id: 14104a52-c4e8-4755-8196-7fa5c5a35f36
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): You decide which creature to spare as Duneblast resolves. This choice doesn't target the creature. If you don't choose a creature, then all creatures will be destroyed.

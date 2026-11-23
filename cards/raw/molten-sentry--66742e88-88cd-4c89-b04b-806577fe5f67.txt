@@ -1,0 +1,8 @@
+name: Molten Sentry
+oracle_id: 66742e88-88cd-4c89-b04b-806577fe5f67
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Elemental
+power/toughness: */*
+oracle_text:
+  As this creature enters, flip a coin. If the coin comes up heads, this creature enters as a 5/2 creature with haste. If it comes up tails, this creature enters as a 2/5 creature with defender.

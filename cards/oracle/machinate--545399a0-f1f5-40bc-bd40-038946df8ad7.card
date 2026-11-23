@@ -1,0 +1,13 @@
+(card "Machinate"
+  (oracle-id "545399a0-f1f5-40bc-bd40-038946df8ad7")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Look at the top X cards of your library, where X is the number of artifacts you control. Put one of those cards into your hand and the rest on the bottom of your library in any order.
+  (spell
+    (let top (top-of-library you (count (permanents (and artifact (controlled-by you))))))
+    (look-at you top)
+    (choose c top :by you :hidden)
+    (move c :to hand)
+    (let rest (objects library (and (is top) (not (is c)))))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom)))

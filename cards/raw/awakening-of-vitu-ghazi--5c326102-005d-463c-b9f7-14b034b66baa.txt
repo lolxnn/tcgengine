@@ -1,0 +1,7 @@
+name: Awakening of Vitu-Ghazi
+oracle_id: 5c326102-005d-463c-b9f7-14b034b66baa
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Instant
+oracle_text:
+  Put nine +1/+1 counters on target land you control. It becomes a legendary 0/0 Elemental creature with haste named Vitu-Ghazi. It's still a land.

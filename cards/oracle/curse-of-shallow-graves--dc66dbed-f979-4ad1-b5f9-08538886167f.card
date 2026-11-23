@@ -1,0 +1,14 @@
+(card "Curse of Shallow Graves"
+  (oracle-id "dc66dbed-f979-4ad1-b5f9-08538886167f")
+  (cost {2}{B})
+  (types enchantment)
+  (subtypes aura curse)
+  ; Enchant player
+  (enchant player)
+  ; Whenever a player attacks enchanted player with one or more creatures, that attacking player may create a tapped 2/2 black Zombie creature token.
+  ; (The attacking player is the active player (506.2); not an attack on a planeswalker: rulings.)
+  (triggered (one-or-more (attacks x creature :defender (p (enchanted-player))))
+    (let a (active-player))
+    (may :by a
+      (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
+        :tapped :under a))))

@@ -1,0 +1,6 @@
+name: You Cannot Pass!
+oracle_id: 8e94ccdb-5978-440b-b7cd-11c7ca6b2c98
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): You Cannot Pass! can target a creature that's currently blocking or being blocked by a legendary creature, or one that blocked or was blocked by a legendary creature earlier in the turn.
+- 2023-06-16 (wotc): You Cannot Pass! only cares that the second creature was a legendary creature at the moment it blocked or became blocked by the target creature. If that legendary creature has become a nonlegendary creature (perhaps because it's no longer your Ring-bearer) or left the battlefield, You Cannot Pass! can still target the first creature.

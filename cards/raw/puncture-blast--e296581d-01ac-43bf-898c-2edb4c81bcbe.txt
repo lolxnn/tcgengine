@@ -1,0 +1,9 @@
+name: Puncture Blast
+oracle_id: e296581d-01ac-43bf-898c-2edb4c81bcbe
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  Puncture Blast deals 3 damage to any target.
+keywords: Wither

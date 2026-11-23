@@ -1,0 +1,10 @@
+name: Fiery Confluence
+oracle_id: 3c22e031-4804-4c31-bd3c-c3f29d456b34
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Choose three. You may choose the same mode more than once.
+  • Fiery Confluence deals 1 damage to each creature.
+  • Fiery Confluence deals 2 damage to each opponent.
+  • Destroy target artifact.

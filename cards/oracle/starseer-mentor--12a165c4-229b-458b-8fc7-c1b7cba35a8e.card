@@ -1,0 +1,20 @@
+(card "Starseer Mentor"
+  (oracle-id "12a165c4-229b-458b-8fc7-c1b7cba35a8e")
+  (cost {3}{W}{B})
+  (types creature)
+  (subtypes bat warlock)
+  (pt 3 5)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; At the beginning of your end step, if you gained or lost life this turn, target opponent
+  ; loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.
+  ; (Ruling: gaining and losing life both count, whatever the net change. The opponent may
+  ; sacrifice, discard, or do neither and lose 3 life; 118.12.)
+  (triggered (step-begins end :of you)
+    :if (or (> (life-gained-this-turn you) 0) (> (life-lost-this-turn you) 0))
+    (target p (opponents))
+    (as sacrificed (pay (cost (sacrifice s (permanents (and (not land) (controlled-by p))))) :by p :optional))
+    (if (not sacrificed)
+      (as discarded (pay (cost (discard d (cards-in p hand))) :by p :optional))
+      (if (not discarded) (lose-life p 3)))))

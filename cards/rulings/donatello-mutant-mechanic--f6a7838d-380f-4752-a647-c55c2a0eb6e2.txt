@@ -1,0 +1,10 @@
+name: Donatello, Mutant Mechanic
+oracle_id: f6a7838d-380f-4752-a647-c55c2a0eb6e2
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): Donatello's first ability doesn't remove any abilities the target artifact has.
+- 2026-01-27 (wotc): If the target artifact has station, its base power and toughness will be set to 0/0. Adding charge counters to that artifact won't restore the power and toughness printed in any of its striations.
+- 2026-01-27 (wotc): If the target artifact is a Vehicle, its base power and toughness will be set to 0/0. Crewing that Vehicle will not restore its power and toughness.
+- 2026-01-27 (wotc): If the target artifact is an attached Equipment, it becomes unattached. If an Equipment without reconfigure becomes an artifact creature, it can't be attached to another creature.
+- 2026-01-27 (wotc): The artifact retains any types, subtypes, or supertypes it has.
+- 2026-01-27 (wotc): The resulting artifact creature will be able to attack on your turn if it's been under your control continuously since the turn began. That is, it doesn't matter how long it's been a creature, just how long it's been on the battlefield.

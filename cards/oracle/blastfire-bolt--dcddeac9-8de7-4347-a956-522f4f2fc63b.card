@@ -1,0 +1,9 @@
+(card "Blastfire Bolt"
+  (oracle-id "dcddeac9-8de7-4347-a956-522f4f2fc63b")
+  (cost {5}{R})
+  (types instant)
+  ; Blastfire Bolt deals 5 damage to target creature. Destroy all Equipment attached to that creature.
+  (spell
+    (target t creature-permanent)
+    (damage this 5 t)
+    (destroy (permanents (and (subtype equipment) (attached-to t))))))

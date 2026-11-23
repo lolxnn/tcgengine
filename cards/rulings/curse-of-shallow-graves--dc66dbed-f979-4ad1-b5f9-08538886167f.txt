@@ -1,0 +1,9 @@
+name: Curse of Shallow Graves
+oracle_id: dc66dbed-f979-4ad1-b5f9-08538886167f
+source: Scryfall rulings API
+
+- 2013-10-17 (wotc): A Curse spell targets the player it will enchant like any other Aura spell, and a Curse stays on the battlefield like any other Aura. If the enchanted player gains protection from the Curse’s color (or any other characteristic the Curse has), the Curse will be put into its owner’s graveyard.
+- 2013-10-17 (wotc): Curse is an enchantment type, not a creature type (or any other kind of subtype).
+- 2013-10-17 (wotc): Each of the Curses can be attached to any player, including the player who cast the Curse.
+- 2013-10-17 (wotc): The Curse subtype has no inherent rules meaning, but two cards in the Innistrad set (Bitterheart Witch and Witchbane Orb) refer to Curses.
+- 2013-10-17 (wotc): The ability won’t trigger when a creature attacks a planeswalker controlled by the enchanted player.

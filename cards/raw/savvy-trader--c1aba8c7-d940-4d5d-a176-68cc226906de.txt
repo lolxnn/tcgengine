@@ -1,0 +1,9 @@
+name: Savvy Trader
+oracle_id: c1aba8c7-d940-4d5d-a176-68cc226906de
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Citizen
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, exile target permanent card from your graveyard. You may play that card for as long as it remains exiled.
+  Spells you cast from anywhere other than your hand cost {1} less to cast.

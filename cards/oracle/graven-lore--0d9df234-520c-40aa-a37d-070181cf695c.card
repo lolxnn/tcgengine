@@ -1,0 +1,9 @@
+(card "Graven Lore"
+  (oracle-id "0d9df234-520c-40aa-a37d-070181cf695c")
+  (cost {3}{U}{U})
+  (supertypes snow)
+  (types instant)
+  ; Scry X, where X is the amount of {S} spent to cast this spell, then draw three cards.
+  (spell
+    (scry you (mana-spent this :from (supertype snow)))
+    (draw you 3)))

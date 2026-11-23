@@ -1,0 +1,7 @@
+name: Counsel of the Soratami
+oracle_id: 62ddc5ae-ced9-4319-854c-1a114c6afc3f
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Draw two cards.

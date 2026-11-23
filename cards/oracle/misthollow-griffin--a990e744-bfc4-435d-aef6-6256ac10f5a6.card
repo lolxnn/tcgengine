@@ -1,0 +1,10 @@
+(card "Misthollow Griffin"
+  (oracle-id "a990e744-bfc4-435d-aef6-6256ac10f5a6")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes griffin)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; You may cast this card from exile.
+  (static :zone exile (affect this (may-cast :from exile))))

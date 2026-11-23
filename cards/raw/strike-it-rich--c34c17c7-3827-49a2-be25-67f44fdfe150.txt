@@ -1,0 +1,9 @@
+name: Strike It Rich
+oracle_id: c34c17c7-3827-49a2-be25-67f44fdfe150
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Flashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Treasure, Flashback

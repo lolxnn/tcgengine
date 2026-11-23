@@ -1,0 +1,12 @@
+(card "Common Bond"
+  (oracle-id "d52e9255-62e7-479f-8def-e92b96efdb89")
+  (cost {1}{G}{W})
+  (types instant)
+  ; Put a +1/+1 counter on target creature.
+  ; Put a +1/+1 counter on target creature.
+  ; (The same creature may be chosen for both targets, ruling; 601.2c.)
+  (spell
+    (target t (permanents creature))
+    (target u (permanents creature))
+    (put-counters t +1/+1 1)
+    (put-counters u +1/+1 1)))

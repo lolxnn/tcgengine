@@ -1,0 +1,8 @@
+(card "Echoing Truth"
+  (oracle-id "ef100544-3e6d-4661-a1d1-8b02e58c059c")
+  (cost {1}{U})
+  (types instant)
+  ; Return target nonland permanent and all other permanents with the same name as that permanent to their owners' hands.
+  (spell
+    (target t (permanents (not land)))
+    (move (union (permanents (is t)) (permanents (same-name-as t))) :to hand)))

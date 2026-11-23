@@ -1,0 +1,8 @@
+(card "Flame Slash"
+  (oracle-id "8d98d674-6811-4d45-b22a-63792e272a2b")
+  (cost {R})
+  (types sorcery)
+  ; Flame Slash deals 4 damage to target creature.
+  (spell
+    (target t creature-permanent)
+    (damage this 4 t)))

@@ -1,0 +1,10 @@
+name: Varchild, Betrayer of Kjeldor
+oracle_id: 26ae37ab-91f8-4113-beb0-1154f9b62d28
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human Knight
+power/toughness: 3/3
+oracle_text:
+  Whenever Varchild deals combat damage to a player, that player creates that many 1/1 red Survivor creature tokens.
+  Survivors your opponents control can't block, and they can't attack you or planeswalkers you control.
+  When Varchild leaves the battlefield, gain control of all Survivors.

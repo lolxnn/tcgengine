@@ -1,0 +1,9 @@
+name: Daybreak Coronet
+oracle_id: 0f5ac364-447b-4c43-9aed-6098dc0bab82
+layout: normal
+mana_cost: {W}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature with another Aura attached to it
+  Enchanted creature gets +3/+3 and has first strike, vigilance, and lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)
+keywords: Enchant

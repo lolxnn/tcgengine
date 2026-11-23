@@ -1,0 +1,7 @@
+name: You Cannot Pass!
+oracle_id: 8e94ccdb-5978-440b-b7cd-11c7ca6b2c98
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Destroy target creature that blocked or was blocked by a legendary creature this turn.

@@ -1,0 +1,5 @@
+name: Legerdemain
+oracle_id: 107d5f67-1395-444f-b612-c5cc770df956
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): You can’t cast Legerdemain unless both targets share a type at that time. It will also check to make sure they share a type as it resolves. If they no longer do so, the exchange will not occur.

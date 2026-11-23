@@ -1,0 +1,9 @@
+name: Valley Rally
+oracle_id: 5b919920-b1b6-499b-a7fe-c630778a7831
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Gift a Food (You may promise an opponent a gift as you cast this spell. If you do, they create a Food token before its other effects. It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Creatures you control get +2/+0 until end of turn. If the gift was promised, target creature you control gains first strike until end of turn.
+keywords: Gift, Food

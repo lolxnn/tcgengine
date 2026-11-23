@@ -1,0 +1,13 @@
+(card "Show and Tell"
+  (oracle-id "b83a3ba0-249e-4c39-bbf0-cb005413f7d2")
+  (cost {2}{U})
+  (types sorcery)
+  ; Each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield.
+  ; (Each player chooses in turn order, starting with the active player; the chosen cards are put
+  ; onto the battlefield simultaneously, ruling.)
+  (spell
+    (as chosen
+      (for-each q (players)
+        (choose c (cards-in q hand (or artifact creature enchantment land)) :by q :up-to 1)
+        (yield c)))
+    (move chosen :to battlefield)))

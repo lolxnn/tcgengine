@@ -1,0 +1,5 @@
+name: Icewrought Sentry
+oracle_id: 0828d891-f7c3-4e51-b42e-6ce88d48ac8b
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): Icewrought Sentry's last ability will trigger only when an effect instructs you to tap an opponent's creature. It won't trigger if a spell or ability you control instructs an opponent to tap a creature they control. For example, if you control Tangle Wire and an opponent taps an untapped creature they control as part of the resolution of Tangle Wire's triggered ability, Icewrought Sentry's ability won't trigger.

@@ -1,0 +1,9 @@
+name: Ashaya, Soul of the Wild
+oracle_id: 162572f2-1757-42e9-bd97-e6bd9a762c0e
+source: Scryfall rulings API
+
+- 2020-09-25 (wotc): A land that's a Forest has the intrinsic mana ability "{T}: Add {G}."
+- 2020-09-25 (wotc): As long as Ashaya is on the battlefield, it's affected by its second ability and thus its first ability counts itself.
+- 2020-09-25 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to Ashaya may become lethal if lands you control leave the battlefield during that turn.
+- 2020-09-25 (wotc): The ability that defines Ashaya's power and toughness applies in all zones, not just the battlefield.
+- 2020-09-25 (wotc): You can't play creature cards as lands; you'll still have to cast them as spells, and they'll enter the battlefield as lands (in addition to their other types).

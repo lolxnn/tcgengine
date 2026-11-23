@@ -1,0 +1,7 @@
+name: Lambholt Pacifist // Lambholt Butcher
+oracle_id: e7d6ef32-616f-4c21-bcdd-467ce8296c31
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): If Lambholt Pacifist's power becomes 4 or greater, it fulfills its own restriction and can attack.
+- 2016-04-08 (wotc): The abilities that transform a Werewolf back and forth look at the entire previous turn, even if the Werewolf with that ability wasn't on the battlefield for some or all of that turn.
+- 2016-04-08 (wotc): To trigger the Werewolf's back face's transform ability, a single player must have cast two or more spells during the previous turn. If multiple players each cast just one spell during the previous turn, the ability won't trigger.

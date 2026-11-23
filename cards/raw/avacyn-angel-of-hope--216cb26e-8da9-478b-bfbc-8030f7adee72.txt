@@ -1,0 +1,10 @@
+name: Avacyn, Angel of Hope
+oracle_id: 216cb26e-8da9-478b-bfbc-8030f7adee72
+layout: normal
+mana_cost: {5}{W}{W}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 8/8
+oracle_text:
+  Flying, vigilance, indestructible
+  Other permanents you control have indestructible.
+keywords: Flying, Indestructible, Vigilance

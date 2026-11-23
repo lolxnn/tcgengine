@@ -1,0 +1,5 @@
+name: Canopy Cover
+oracle_id: 5b84101e-7e23-437d-835c-409bc061ecbb
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): This is not the same as hexproof. If, for example, you target one of your opponent’s creatures, your opponents won’t be able to target their own creature with spells or abilities.

@@ -1,0 +1,17 @@
+(card "Rimrock Knight"
+  (oracle-id "24db950b-e4fe-42d0-977b-4957eb8229d9")
+  (cost {1}{R})
+  (types creature)
+  (subtypes dwarf knight)
+  (pt 3 1)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Boulder Rush {R} — Instant — Adventure
+  (adventure "Boulder Rush"
+    (cost {R})
+    (types instant)
+    (subtypes adventure)
+    ; Target creature gets +2/+0 until end of turn.
+    (spell
+      (target t creature-permanent)
+      (effect :end-of-turn (affect t (modify-pt 2 0))))))

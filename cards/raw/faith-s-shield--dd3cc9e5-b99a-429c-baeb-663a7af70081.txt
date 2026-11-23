@@ -1,0 +1,9 @@
+name: Faith's Shield
+oracle_id: dd3cc9e5-b99a-429c-baeb-663a7af70081
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Target permanent you control gains protection from the color of your choice until end of turn.
+  Fateful hour — If you have 5 or less life, instead you and each permanent you control gain protection from the color of your choice until end of turn.
+keywords: Fateful hour

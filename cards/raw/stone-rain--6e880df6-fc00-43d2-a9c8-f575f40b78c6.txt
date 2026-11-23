@@ -1,0 +1,7 @@
+name: Stone Rain
+oracle_id: 6e880df6-fc00-43d2-a9c8-f575f40b78c6
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target land.

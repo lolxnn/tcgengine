@@ -1,0 +1,7 @@
+name: Flicker
+oracle_id: 19ea326f-45ff-4bc0-a957-7d3f22dd8c6f
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Exile target nontoken permanent, then return it to the battlefield under its owner's control.

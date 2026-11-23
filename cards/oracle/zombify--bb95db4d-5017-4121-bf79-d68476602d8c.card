@@ -1,0 +1,8 @@
+(card "Zombify"
+  (oracle-id "bb95db4d-5017-4121-bf79-d68476602d8c")
+  (cost {3}{B})
+  (types sorcery)
+  ; Return target creature card from your graveyard to the battlefield.
+  (spell
+    (target t (cards-in you graveyard creature))
+    (move t :to battlefield)))

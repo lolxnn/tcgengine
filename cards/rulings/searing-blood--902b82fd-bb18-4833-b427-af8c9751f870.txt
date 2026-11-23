@@ -1,0 +1,5 @@
+name: Searing Blood
+oracle_id: 902b82fd-bb18-4833-b427-af8c9751f870
+source: Scryfall rulings API
+
+- 2014-02-01 (wotc): If the target creature dies that turn, Searing Blood will deal 3 damage to whoever controls the creature when it dies, who isn't necessarily the player who controlled it when Searing Blood resolved. It doesn't matter what causes the creature to die.

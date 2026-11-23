@@ -1,0 +1,10 @@
+name: Darksteel Gargoyle
+oracle_id: 73010421-374f-458e-aa88-248ef8ae4f8b
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Gargoyle
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Indestructible (Damage and effects that say "destroy" don't destroy this creature.)
+keywords: Flying, Indestructible

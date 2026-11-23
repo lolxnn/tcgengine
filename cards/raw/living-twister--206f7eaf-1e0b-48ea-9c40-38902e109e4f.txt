@@ -1,0 +1,9 @@
+name: Living Twister
+oracle_id: 206f7eaf-1e0b-48ea-9c40-38902e109e4f
+layout: normal
+mana_cost: {R}{R}{G}
+type_line: Creature — Elemental
+power/toughness: 2/5
+oracle_text:
+  {1}{R}, Discard a land card: This creature deals 2 damage to any target.
+  {G}: Return a tapped land you control to its owner's hand.

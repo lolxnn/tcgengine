@@ -1,0 +1,5 @@
+name: Puncture Blast
+oracle_id: e296581d-01ac-43bf-898c-2edb4c81bcbe
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): This is the only instant or sorcery spell that has wither. It works like anything else with wither: If it deals damage to a creature, the damage results in -1/-1 counters; if it deals damage to a player or planeswalker, the damage behaves normally.

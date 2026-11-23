@@ -1,0 +1,7 @@
+name: Veil of Summer
+oracle_id: 002965be-a36f-4a09-9ce0-c6535bca1703
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. (You and they can't be the targets of blue or black spells or abilities your opponents control.)

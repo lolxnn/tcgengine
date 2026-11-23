@@ -1,0 +1,9 @@
+(card "Take into Custody"
+  (oracle-id "5e5f92b3-204b-42a3-b86f-8e2a1d263d1d")
+  (cost {U})
+  (types instant)
+  ; Tap target creature. It doesn't untap during its controller's next untap step.
+  (spell
+    (target t (permanents creature))
+    (tap t)
+    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step)))))

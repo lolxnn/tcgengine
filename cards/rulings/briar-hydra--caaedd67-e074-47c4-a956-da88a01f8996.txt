@@ -1,0 +1,7 @@
+name: Briar Hydra
+oracle_id: caaedd67-e074-47c4-a956-da88a01f8996
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Domain abilities count the number of basic land types among lands you control, not how many lands you control or how many of any type.
+- 2022-09-09 (wotc): The basic land types are Plains, Island, Swamp, Mountain, and Forest. Land types other than basic land types (such as Desert) don’t contribute to domain abilities.
+- 2022-09-09 (wotc): The value of X is determined as Briar Hydra’s last ability resolves.

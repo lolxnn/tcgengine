@@ -1,0 +1,10 @@
+(card "White Knight"
+  (oracle-id "ddb021df-ae4a-4ac1-8353-d0b375761714")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; Protection from black
+  (static (affect this (protection (color black)))))

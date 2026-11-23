@@ -1,0 +1,12 @@
+(card "Corpse Traders"
+  (oracle-id "e94297af-1236-4c9a-860f-2ee6a0d12e5e")
+  (cost {3}{B})
+  (types creature)
+  (subtypes human rogue)
+  (pt 3 3)
+  ; {2}{B}, Sacrifice a creature: Target opponent reveals their hand. You choose a card from it. That player discards that card. Activate only as a sorcery.
+  (activated (cost {2}{B} (sacrifice s (permanents (and creature (controlled-by you))))) :sorcery
+    (target p (opponents))
+    (reveal (cards-in p hand))
+    (choose c (cards-in p hand) :by you)
+    (discard c)))

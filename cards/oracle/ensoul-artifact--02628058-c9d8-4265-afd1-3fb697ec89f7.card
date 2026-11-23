@@ -1,0 +1,9 @@
+(card "Ensoul Artifact"
+  (oracle-id "02628058-c9d8-4265-afd1-3fb697ec89f7")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant artifact
+  (enchant artifact)
+  ; Enchanted artifact is a creature with base power and toughness 5/5 in addition to its other types.
+  (static (affect (enchanted) (add-types creature) (set-base-pt 5 5))))

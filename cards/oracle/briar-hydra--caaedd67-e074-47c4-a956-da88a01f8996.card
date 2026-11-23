@@ -1,0 +1,18 @@
+(card "Briar Hydra"
+  (oracle-id "caaedd67-e074-47c4-a956-da88a01f8996")
+  (cost {5}{G})
+  (types creature)
+  (subtypes plant hydra)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; Domain — Whenever this creature deals combat damage to a player, put X +1/+1 counters on target creature you control, where X is the number of basic land types among lands you control.
+  ; (Each basic land type counts 1 if a land you control has it: max-over is 0 for none.)
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1
+      (+ (+ (max-over l (permanents (and land (subtype plains) (controlled-by you))) 1)
+            (max-over l (permanents (and land (subtype island) (controlled-by you))) 1))
+         (+ (+ (max-over l (permanents (and land (subtype swamp) (controlled-by you))) 1)
+               (max-over l (permanents (and land (subtype mountain) (controlled-by you))) 1))
+            (max-over l (permanents (and land (subtype forest) (controlled-by you))) 1))))))

@@ -1,0 +1,10 @@
+name: Season of Loss
+oracle_id: 31b5d0ad-3a4d-4f43-b0a9-c9f7a362680f
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Choose up to five {P} worth of modes. You may choose the same mode more than once.
+  {P} — Each player sacrifices a creature of their choice.
+  {P}{P} — Draw a card for each creature that died under your control this turn.
+  {P}{P}{P} — Each opponent loses X life, where X is the number of creature cards in your graveyard.

@@ -1,0 +1,14 @@
+(card "Voracious Brood"
+  (oracle-id "aeee8308-76aa-4ed5-b7b2-04fb9e29c676")
+  (cost {2}{G})
+  (types creature)
+  (subtypes alien insect)
+  (pt 1 1)
+  ; This creature enters with a +1/+1 counter on it for each creature card in your graveyard.
+  (static (replace (enters h (is this))
+    (modify (with-counters +1/+1 (count (cards-in you graveyard creature))))))
+  ; Whenever one or more creature cards are put into your graveyard from anywhere, put that many
+  ; +1/+1 counters on this creature.
+  ; (A token isn't a card.)
+  (triggered (one-or-more (moves x (and creature (not token) (owned-by you)) :to graveyard) :count n)
+    (put-counters this +1/+1 n)))

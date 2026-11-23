@@ -1,0 +1,9 @@
+name: Kitesail
+oracle_id: b079f9db-974d-4525-a894-57b754ba9dcc
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+0 and has flying.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

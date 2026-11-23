@@ -1,0 +1,9 @@
+(card "Serpentine Ambush"
+  (oracle-id "822b6d56-939a-42b9-b50c-9a8ba50ec3ad")
+  (cost {1}{U})
+  (types instant)
+  ; Until end of turn, target creature becomes a blue Serpent with base power and toughness 5/5.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn
+      (affect t (set-colors blue) (set-subtypes serpent) (set-base-pt 5 5)))))

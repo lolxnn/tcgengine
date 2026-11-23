@@ -1,0 +1,13 @@
+(card "Sepulchral Primordial"
+  (oracle-id "480454a0-fb10-432b-a963-8b0c0ffc6680")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes avatar)
+  (pt 5 4)
+  ; Intimidate
+  (keyword intimidate)
+  ; When this creature enters, for each opponent, you may put up to one target creature card from that player's graveyard onto the battlefield under your control.
+  ; (The cards enter simultaneously: rulings.)
+  (triggered (enters x (is this))
+    (target ts (cards-in (opponents) graveyard creature) :up-to (count (opponents)) :one-each owner)
+    (may :by you (move ts :to battlefield :under you))))

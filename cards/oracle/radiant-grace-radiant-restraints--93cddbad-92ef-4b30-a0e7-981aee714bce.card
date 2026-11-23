@@ -1,0 +1,22 @@
+(card "Radiant Grace"
+  (oracle-id "93cddbad-92ef-4b30-a0e7-981aee714bce")
+  (cost {W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+0 and has vigilance.
+  (static (affect (enchanted) (modify-pt 1 0) (add-ability (keyword vigilance))))
+  ; When enchanted creature dies, return this card to the battlefield transformed under your
+  ; control attached to target opponent.
+  (triggered (dies d (is (enchanted)))
+    (target o (opponents))
+    (move (new-object this) :to battlefield :transformed :under you :attached-to o))
+  (back-face "Radiant Restraints"
+    (types enchantment)
+    (subtypes aura curse)
+    (colors white)
+    ; Enchant player
+    (enchant player)
+    ; Creatures enchanted player controls enter tapped.
+    (static (replace (enters h (and creature (controlled-by (enchanted-player)))) (modify tapped)))))

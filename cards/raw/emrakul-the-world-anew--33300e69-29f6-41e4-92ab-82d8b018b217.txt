@@ -1,0 +1,12 @@
+name: Emrakul, the World Anew
+oracle_id: 33300e69-29f6-41e4-92ab-82d8b018b217
+layout: normal
+mana_cost: {12}
+type_line: Legendary Creature — Eldrazi
+power/toughness: 12/12
+oracle_text:
+  When you cast this spell, gain control of all creatures target player controls.
+  Flying, protection from spells and from permanents that were cast this turn
+  When Emrakul leaves the battlefield, sacrifice all creatures you control.
+  Madness—Pay six {C}.
+keywords: Flying, Madness, Protection

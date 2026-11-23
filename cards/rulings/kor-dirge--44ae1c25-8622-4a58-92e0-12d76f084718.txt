@@ -1,0 +1,7 @@
+name: Kor Dirge
+oracle_id: 44ae1c25-8622-4a58-92e0-12d76f084718
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If the second target creature is no longer on the battlefield as the damage is dealt, the damage isn't redirected away from its original recipient. The same is true if the second target creature isn't a creature (or a planeswalker) at that time.
+- 2021-03-19 (wotc): The damage dealt to the second target creature is dealt by the original source of damage, not by Kor Dirge.
+- 2021-03-19 (wotc): You choose the two target creatures as you cast Kor Dirge, but you choose the source as it resolves.

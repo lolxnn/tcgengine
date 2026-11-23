@@ -1,0 +1,15 @@
+(card "Scourge of Valkas"
+  (oracle-id "0a147009-a57c-4ac1-ab81-d8bd8b737631")
+  (cost {2}{R}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.
+  ; (The Dragon that entered deals the damage even if it has left; X is counted on resolution: rulings.)
+  (triggered (enters x (and (controlled-by you) (or (is this) (subtype dragon))))
+    (target t any-target)
+    (damage x (count (permanents (and (subtype dragon) (controlled-by you)))) t))
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

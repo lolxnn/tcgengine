@@ -1,0 +1,7 @@
+name: Golgari Signet
+oracle_id: 1cf51f50-24e4-48d0-95b3-1dad3ffa4bf5
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Add {B}{G}.

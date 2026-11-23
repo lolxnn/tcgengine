@@ -1,0 +1,10 @@
+name: Avian Changeling
+oracle_id: 767c1f97-03de-474d-9112-e7521ba3b3f3
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Shapeshifter
+power/toughness: 2/2
+oracle_text:
+  Changeling (This card is every creature type.)
+  Flying
+keywords: Changeling, Flying

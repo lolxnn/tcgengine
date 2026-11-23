@@ -1,0 +1,7 @@
+name: Nowhere to Run
+oracle_id: da82ca96-a613-4d00-9e6b-1fece4fc23d0
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): If a spell or ability targeting a creature an opponent controls with a ward ability is on the stack, causing Nowhere to Run to leave the battlefield won't cause that ward ability to trigger.
+- 2024-09-20 (wotc): If a spell or ability you control targets a creature an opponent controls with hexproof and Nowhere to Run leaves the battlefield while that spell or ability is on the stack, that creature becomes an illegal target for that spell or ability. This includes Nowhere to Run's own triggered ability.
+- 2024-09-20 (wotc): Ward abilities of creatures your opponents control won't trigger as long as Nowhere to Run is on the battlefield. It doesn't matter whether or not they have hexproof.

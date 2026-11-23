@@ -1,0 +1,10 @@
+name: Necrotic Plague
+oracle_id: 9d637892-26d7-46f1-bd7d-89bda523f649
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has "At the beginning of your upkeep, sacrifice this creature."
+  When enchanted creature dies, its controller chooses target creature one of their opponents controls. Return this card from its owner's graveyard to the battlefield attached to that creature.
+keywords: Enchant

@@ -1,0 +1,6 @@
+name: Devourer of Memory
+oracle_id: f747b39a-28a0-46a8-a161-182939556d39
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): Devourer of Memory’s triggered ability grants it just +1/+1 each time cards are put into your graveyard from your library, no matter how many cards are put there at once.
+- 2020-01-24 (wotc): Once Devourer of Memory has been blocked, resolving its triggered ability (perhaps by activating its activated ability) won’t change or undo that block.

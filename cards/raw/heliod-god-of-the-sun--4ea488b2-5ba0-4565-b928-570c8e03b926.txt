@@ -1,0 +1,12 @@
+name: Heliod, God of the Sun
+oracle_id: 4ea488b2-5ba0-4565-b928-570c8e03b926
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Enchantment Creature — God
+power/toughness: 5/6
+oracle_text:
+  Indestructible
+  As long as your devotion to white is less than five, Heliod isn't a creature. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)
+  Other creatures you control have vigilance.
+  {2}{W}{W}: Create a 2/1 white Cleric enchantment creature token.
+keywords: Indestructible

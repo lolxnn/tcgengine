@@ -1,0 +1,8 @@
+name: Radiant Flames
+oracle_id: cfc8372f-13b6-4628-84c7-066881b287f5
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Converge — Radiant Flames deals X damage to each creature, where X is the number of colors of mana spent to cast this spell.
+keywords: Converge

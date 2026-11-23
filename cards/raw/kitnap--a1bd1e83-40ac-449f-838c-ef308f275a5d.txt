@@ -1,0 +1,11 @@
+name: Kitnap
+oracle_id: a1bd1e83-40ac-449f-838c-ef308f275a5d
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Gift a card (You may promise an opponent a gift as you cast this spell. If you do, when it enters, they draw a card.)
+  Enchant creature
+  When this Aura enters, tap enchanted creature. If the gift wasn't promised, put three stun counters on it.
+  You control enchanted creature.
+keywords: Gift, Enchant

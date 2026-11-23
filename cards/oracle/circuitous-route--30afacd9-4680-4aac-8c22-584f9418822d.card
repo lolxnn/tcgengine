@@ -1,0 +1,9 @@
+(card "Circuitous Route"
+  (oracle-id "30afacd9-4680-4aac-8c22-584f9418822d")
+  (cost {3}{G})
+  (types sorcery)
+  ; Search your library for up to two basic land cards and/or Gate cards, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (search c you library (or (and land (supertype basic)) (subtype gate)) 2)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

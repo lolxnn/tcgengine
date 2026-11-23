@@ -1,0 +1,7 @@
+name: Stifle
+oracle_id: b3b00911-ece7-4484-bc36-f211ce72b6cc
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Counter target activated or triggered ability. (Mana abilities can't be targeted.)

@@ -1,0 +1,7 @@
+name: Last Breath
+oracle_id: e6fb4f0d-ce49-4913-a2ef-88365e4916cf
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Exile target creature with power 2 or less. Its controller gains 4 life.

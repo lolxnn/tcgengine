@@ -1,0 +1,9 @@
+(card "Bond of Discipline"
+  (oracle-id "00e9957a-5684-4a07-954e-8161925fefe4")
+  (cost {4}{W})
+  (types sorcery)
+  ; Tap all creatures your opponents control. Creatures you control gain lifelink until end of turn.
+  (spell
+    (tap (permanents (and creature (controlled-by (opponents)))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword lifelink))))))

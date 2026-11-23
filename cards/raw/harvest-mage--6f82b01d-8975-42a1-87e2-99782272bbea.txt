@@ -1,0 +1,8 @@
+name: Harvest Mage
+oracle_id: 6f82b01d-8975-42a1-87e2-99782272bbea
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Spellshaper
+power/toughness: 1/1
+oracle_text:
+  {G}, {T}, Discard a card: Until end of turn, if you tap a land for mana, it produces one mana of a color of your choice instead of any other type and amount.

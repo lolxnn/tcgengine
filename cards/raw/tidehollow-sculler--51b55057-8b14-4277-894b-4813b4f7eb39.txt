@@ -1,0 +1,9 @@
+name: Tidehollow Sculler
+oracle_id: 51b55057-8b14-4277-894b-4813b4f7eb39
+layout: normal
+mana_cost: {W}{B}
+type_line: Artifact Creature — Zombie
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, target opponent reveals their hand and you choose a nonland card from it. Exile that card.
+  When this creature leaves the battlefield, return the exiled card to its owner's hand.

@@ -1,0 +1,7 @@
+name: Ajani's Welcome
+oracle_id: 4a782bf9-4051-4613-8852-33b0d85a0edd
+layout: normal
+mana_cost: {W}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control enters, you gain 1 life.

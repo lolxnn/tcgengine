@@ -1,0 +1,8 @@
+(card "Agent of Atlas"
+  (oracle-id "cd403866-bef1-413a-85e2-c86e295b3589")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human spy hero)
+  (pt 2 2)
+  ; Prowess
+  (keyword prowess))

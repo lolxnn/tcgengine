@@ -1,0 +1,6 @@
+(card "Golgari Signet"
+  (oracle-id "1cf51f50-24e4-48d0-95b3-1dad3ffa4bf5")
+  (cost {2})
+  (types artifact)
+  ; {1}, {T}: Add {B}{G}.
+  (activated (cost {1} (tap)) (add-mana you {B}{G})))

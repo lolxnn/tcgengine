@@ -1,0 +1,7 @@
+name: Take into Custody
+oracle_id: 5e5f92b3-204b-42a3-b86f-8e2a1d263d1d
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Tap target creature. It doesn't untap during its controller's next untap step.

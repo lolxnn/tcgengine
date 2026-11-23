@@ -1,0 +1,10 @@
+(card "Juggernaut"
+  (oracle-id "4ac9116f-36bc-4d71-b696-d6ee064e1d58")
+  (cost {4})
+  (types artifact creature)
+  (subtypes juggernaut)
+  (pt 5 3)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack)))
+  ; This creature can't be blocked by Walls.
+  (static (affect this (block-restriction (not (subtype wall))))))

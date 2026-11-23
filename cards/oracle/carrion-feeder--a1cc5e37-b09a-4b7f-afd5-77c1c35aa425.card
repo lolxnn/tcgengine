@@ -1,0 +1,11 @@
+(card "Carrion Feeder"
+  (oracle-id "a1cc5e37-b09a-4b7f-afd5-77c1c35aa425")
+  (cost {B})
+  (types creature)
+  (subtypes zombie)
+  (pt 1 1)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Sacrifice a creature: Put a +1/+1 counter on this creature.
+  (activated (cost (sacrifice s (permanents (and creature (controlled-by you)))))
+    (put-counters this +1/+1 1)))

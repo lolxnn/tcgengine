@@ -1,0 +1,5 @@
+name: Absolute Law
+oracle_id: f4aa8391-34d5-4ad2-a981-9aa08f8229db
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This affects all creatures, not just your own.

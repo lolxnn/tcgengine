@@ -1,0 +1,6 @@
+name: Squelch
+oracle_id: b8fe20ee-d52d-4494-acf4-202808a2a22d
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Squelch can’t target a mana ability because mana abilities don’t use the stack.
+- 2016-06-08 (wotc): Activated abilities contain a colon. They’re generally written “[Cost]: [Effect].” Some keywords are activated abilities and will have colons in their reminder text.

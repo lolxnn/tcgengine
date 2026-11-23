@@ -1,0 +1,8 @@
+(card "Coffin Purge"
+  (oracle-id "9db5aa54-3deb-45ee-82a2-e88a4367c6d9")
+  (cost {B})
+  (types instant)
+  ; Exile target card from a graveyard.
+  (spell (target t (objects graveyard any)) (exile t))
+  ; Flashback {B}
+  (flashback (cost {B})))

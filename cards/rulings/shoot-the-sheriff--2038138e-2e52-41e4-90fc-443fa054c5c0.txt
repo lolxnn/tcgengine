@@ -1,0 +1,8 @@
+name: Shoot the Sheriff
+oracle_id: 2038138e-2e52-41e4-90fc-443fa054c5c0
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): A card, spell, or permanent is an outlaw if it has the Assassin, Mercenary, Pirate, Rogue, or Warlock creature type. It doesn’t matter if it has more than one of those creature types; as long as it has at least one, it’s an outlaw.
+- 2024-04-12 (wotc): If an ability refers to an outlaw or whether a player controls an outlaw, it’s referring only to permanents with one or more of the creature types specified above. Notably, it’s not referring to any spell or card not on the battlefield. However, other abilities may refer to an “outlaw spell” or “outlaw card” in a zone other than the battlefield. Those abilities refer to spells and cards with one or more of the specified creature types.
+- 2024-04-12 (wotc): Outlaw is not a creature type. If an effect asks you to choose a creature type, you can’t choose outlaw.
+- 2024-04-12 (wotc): The only deputy in the Outlaws of Thunder Junction release is a Mercenary, so no, you cannot shoot the deputy.

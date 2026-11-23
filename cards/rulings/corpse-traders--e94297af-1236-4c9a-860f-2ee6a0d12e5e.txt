@@ -1,0 +1,6 @@
+name: Corpse Traders
+oracle_id: e94297af-1236-4c9a-860f-2ee6a0d12e5e
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): You can sacrifice Corpse Traders to pay the cost of its ability.
+- 2013-04-15 (wotc): If you cast this as normal during your main phase, it will enter the battlefield and you’ll receive priority. If no abilities trigger because of this, you can activate its ability immediately, before any other player has a chance to remove it from the battlefield.

@@ -1,0 +1,7 @@
+name: On Serra's Wings
+oracle_id: f43584de-4f60-46e6-9e6b-e704bc3ecd59
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): If you control two On Serra's Wings attached to two creatures you control with the same name, the "legend rule" applies to the enchanted creatures and to On Serra's Wings at once. You can choose to keep the On Serra's Wings that enchants the creature you wish to keep.
+- 2018-04-27 (wotc): If you control two permanents with the same name but only one is legendary, the "legend rule" doesn't apply.
+- 2018-04-27 (wotc): Multiple instances of flying, vigilance, and/or lifelink on the same creature are redundant.

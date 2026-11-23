@@ -1,0 +1,9 @@
+name: Spirit Link
+oracle_id: c77ff526-c0a8-45c7-9730-2e306a0d01b8
+layout: normal
+mana_cost: {W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)
+  Whenever enchanted creature deals damage, you gain that much life.
+keywords: Enchant

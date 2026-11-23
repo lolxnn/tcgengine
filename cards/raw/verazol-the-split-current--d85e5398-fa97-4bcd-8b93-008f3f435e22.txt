@@ -1,0 +1,9 @@
+name: Verazol, the Split Current
+oracle_id: d85e5398-fa97-4bcd-8b93-008f3f435e22
+layout: normal
+mana_cost: {X}{G}{U}
+type_line: Legendary Creature — Serpent
+power/toughness: 0/0
+oracle_text:
+  Verazol enters with a +1/+1 counter on it for each mana spent to cast it.
+  Whenever you cast a kicked spell, you may remove two +1/+1 counters from Verazol. If you do, copy that spell. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)

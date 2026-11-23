@@ -1,0 +1,6 @@
+name: Raptor Hatchling
+oracle_id: 91638137-06ba-4b21-b088-28d2b4d1d8da
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): If lethal damage is dealt to a creature with an enrage ability, that ability triggers. The creature with that enrage ability leaves the battlefield before that ability resolves, so it won’t be affected by the resolving ability.
+- 2018-01-19 (wotc): If multiple sources deal damage to a creature with an enrage ability at the same time, most likely because multiple creatures blocked that creature, the enrage ability triggers only once.

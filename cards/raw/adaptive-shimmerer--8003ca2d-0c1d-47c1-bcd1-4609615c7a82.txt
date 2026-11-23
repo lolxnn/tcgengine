@@ -1,0 +1,10 @@
+name: Adaptive Shimmerer
+oracle_id: 8003ca2d-0c1d-47c1-bcd1-4609615c7a82
+layout: normal
+mana_cost: {5}
+type_line: Creature — Insect
+power/toughness: 0/0
+oracle_text:
+  Flash
+  This creature enters with three +1/+1 counters on it.
+keywords: Flash

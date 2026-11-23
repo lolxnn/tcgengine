@@ -1,0 +1,10 @@
+name: Flickerwisp
+oracle_id: b23a3d30-6b8e-4aad-890f-db0c3af43ace
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Elemental
+power/toughness: 3/1
+oracle_text:
+  Flying
+  When this creature enters, exile another target permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step.
+keywords: Flying

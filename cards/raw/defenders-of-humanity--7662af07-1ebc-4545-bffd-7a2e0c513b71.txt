@@ -1,0 +1,8 @@
+name: Defenders of Humanity
+oracle_id: 7662af07-1ebc-4545-bffd-7a2e0c513b71
+layout: normal
+mana_cost: {X}{2}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, create X 2/2 white Astartes Warrior creature tokens with vigilance.
+  {X}{2}{W}, Exile this enchantment: Create X 2/2 white Astartes Warrior creature tokens with vigilance. Activate only if you control no creatures and only during your turn.

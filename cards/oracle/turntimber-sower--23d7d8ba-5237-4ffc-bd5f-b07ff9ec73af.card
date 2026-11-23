@@ -1,0 +1,14 @@
+(card "Turntimber Sower"
+  (oracle-id "23d7d8ba-5237-4ffc-bd5f-b07ff9ec73af")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 3 3)
+  ; Whenever one or more land cards are put into your graveyard from anywhere, create a 0/1 green Plant creature token.
+  ; (Ruling: several land cards put there at once trigger it once.)
+  (triggered (one-or-more (moves x (and land (not token) (owned-by you)) :to graveyard))
+    (create-tokens 1 (token "Plant" (types creature) (subtypes plant) (colors green) (pt 0 1))))
+  ; {G}, Sacrifice three creatures: Return target land card from your graveyard to your hand.
+  (activated (cost {G} (sacrifice s (permanents (and creature (controlled-by you))) :count 3))
+    (target t (cards-in you graveyard land))
+    (move t :to hand)))

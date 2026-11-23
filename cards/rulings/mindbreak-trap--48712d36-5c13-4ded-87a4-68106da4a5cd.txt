@@ -1,0 +1,7 @@
+name: Mindbreak Trap
+oracle_id: 48712d36-5c13-4ded-87a4-68106da4a5cd
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): For Mindbreak Trap's alternative cost to apply, a single opponent must cast three or more spells. Three opponents each casting a single spell won't work, for example.
+- 2025-09-19 (wotc): If a spell is exiled, it's removed from the stack and thus will not resolve. The spell isn't countered; it just no longer exists. This works on spells that can't be countered.
+- 2025-09-19 (wotc): Mindbreak Trap's alternative cost condition checks whether an opponent cast three or more spells this turn, not whether those spells have resolved.

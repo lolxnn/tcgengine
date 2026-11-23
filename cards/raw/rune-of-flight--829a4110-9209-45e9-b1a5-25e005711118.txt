@@ -1,0 +1,11 @@
+name: Rune of Flight
+oracle_id: 829a4110-9209-45e9-b1a5-25e005711118
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura Rune
+oracle_text:
+  Enchant permanent
+  When this Aura enters, draw a card.
+  As long as enchanted permanent is a creature, it has flying.
+  As long as enchanted permanent is an Equipment, it has "Equipped creature has flying."
+keywords: Enchant

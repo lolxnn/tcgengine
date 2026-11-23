@@ -1,0 +1,12 @@
+(card "Darksteel Mutation"
+  (oracle-id "05a4f8ff-49da-42af-add5-6248c4b0644b")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature is an Insect artifact creature with base power and toughness 0/1 and has indestructible, and it loses all other abilities, card types, and creature types.
+  (static
+    (affect (enchanted)
+      (set-types artifact creature) (set-subtypes insect) (set-base-pt 0 1)
+      (lose-all-abilities) (add-ability (keyword indestructible)))))

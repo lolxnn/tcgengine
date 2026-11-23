@@ -1,0 +1,10 @@
+name: Raffine's Silencer
+oracle_id: 2901948c-2a5a-4135-9135-27406e9d8652
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Assassin
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+  When this creature dies, target creature an opponent controls gets -X/-X until end of turn, where X is this creature's power.
+keywords: Connive

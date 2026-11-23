@@ -1,0 +1,7 @@
+name: Mind Shatter
+oracle_id: 26809033-a823-4251-887e-0410a545f993
+layout: normal
+mana_cost: {X}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Target player discards X cards at random.

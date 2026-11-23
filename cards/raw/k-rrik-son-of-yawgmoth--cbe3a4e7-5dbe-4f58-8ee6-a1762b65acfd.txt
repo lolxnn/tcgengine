@@ -1,0 +1,12 @@
+name: K'rrik, Son of Yawgmoth
+oracle_id: cbe3a4e7-5dbe-4f58-8ee6-a1762b65acfd
+layout: normal
+mana_cost: {4}{B/P}{B/P}{B/P}
+type_line: Legendary Creature — Phyrexian Horror Minion
+power/toughness: 2/2
+oracle_text:
+  ({B/P} can be paid with either {B} or 2 life.)
+  Lifelink
+  For each {B} in a cost, you may pay 2 life rather than pay that mana.
+  Whenever you cast a black spell, put a +1/+1 counter on K'rrik.
+keywords: Lifelink

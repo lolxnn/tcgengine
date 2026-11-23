@@ -1,0 +1,8 @@
+(card "Unsubstantiate"
+  (oracle-id "c387f46f-ad91-4964-8dc6-acefe537fe3c")
+  (cost {1}{U})
+  (types instant)
+  ; Return target spell or creature to its owner's hand.
+  (spell
+    (target t (union (spells) (permanents creature)))
+    (move t :to hand)))

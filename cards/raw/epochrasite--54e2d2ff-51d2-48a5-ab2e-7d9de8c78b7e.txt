@@ -1,0 +1,9 @@
+name: Epochrasite
+oracle_id: 54e2d2ff-51d2-48a5-ab2e-7d9de8c78b7e
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Construct
+power/toughness: 1/1
+oracle_text:
+  This creature enters with three +1/+1 counters on it if you didn't cast it from your hand.
+  When this creature dies, exile it with three time counters on it and it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may cast this card without paying its mana cost. It has haste.)

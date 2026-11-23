@@ -1,0 +1,9 @@
+name: Crown-Hunter Hireling
+oracle_id: fece36a3-deb6-4fef-a456-b6514056bfd2
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Ogre Mercenary
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, you become the monarch.
+  This creature can't attack unless defending player is the monarch.

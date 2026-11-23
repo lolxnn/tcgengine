@@ -1,0 +1,9 @@
+name: Take the Bait
+oracle_id: 5d39cce9-afa1-422a-8e6c-8f50c710a681
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Instant
+oracle_text:
+  Cast this spell only during combat on an opponent's turn.
+  Prevent all combat damage that would be dealt to you and planeswalkers you control this turn. Untap all attacking creatures and goad them. After this phase, there is an additional combat phase.
+keywords: Goad

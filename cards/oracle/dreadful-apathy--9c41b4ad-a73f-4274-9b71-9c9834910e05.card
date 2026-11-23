@@ -1,0 +1,11 @@
+(card "Dreadful Apathy"
+  (oracle-id "9c41b4ad-a73f-4274-9b71-9c9834910e05")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature can't attack or block.
+  (static (affect (enchanted) (cant-attack) (cant-block)))
+  ; {2}{W}: Exile enchanted creature.
+  (activated (cost {2}{W}) (exile (enchanted))))

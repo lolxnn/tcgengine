@@ -1,0 +1,8 @@
+(card "Ugin's Insight"
+  (oracle-id "ad7b9db0-e061-4360-9b81-0408d18d971d")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Scry X, where X is the greatest mana value among permanents you control, then draw three cards.
+  (spell
+    (scry you (max-over c (permanents (controlled-by you)) (mana-value c)))
+    (draw you 3)))

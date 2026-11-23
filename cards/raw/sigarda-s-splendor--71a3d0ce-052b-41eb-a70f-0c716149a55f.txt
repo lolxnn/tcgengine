@@ -1,0 +1,9 @@
+name: Sigarda's Splendor
+oracle_id: 71a3d0ce-052b-41eb-a70f-0c716149a55f
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, note your life total.
+  At the beginning of your upkeep, draw a card if your life total is greater than or equal to the last noted life total for this enchantment. Then note your life total.
+  Whenever you cast a white spell, you gain 1 life.

@@ -1,0 +1,5 @@
+name: Flametongue Kavu
+oracle_id: b215196a-3716-451f-bdbd-d16c05ace5b4
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Flametongue Kavu’s ability can target itself. If it’s the only creature on the battlefield as its ability triggers, its ability must target itself.

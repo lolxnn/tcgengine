@@ -1,0 +1,10 @@
+name: Gatekeeper of Malakir
+oracle_id: 6781f8ae-2a86-4e3d-bc43-48809c9d6c26
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Vampire Warrior
+power/toughness: 2/2
+oracle_text:
+  Kicker {B} (You may pay an additional {B} as you cast this spell.)
+  When this creature enters, if it was kicked, target player sacrifices a creature of their choice.
+keywords: Kicker

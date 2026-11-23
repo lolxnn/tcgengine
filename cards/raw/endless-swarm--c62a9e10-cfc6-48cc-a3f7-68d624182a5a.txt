@@ -1,0 +1,9 @@
+name: Endless Swarm
+oracle_id: c62a9e10-cfc6-48cc-a3f7-68d624182a5a
+layout: normal
+mana_cost: {5}{G}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Create a 1/1 green Snake creature token for each card in your hand.
+  Epic (For the rest of the game, you can't cast spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability.)
+keywords: Epic

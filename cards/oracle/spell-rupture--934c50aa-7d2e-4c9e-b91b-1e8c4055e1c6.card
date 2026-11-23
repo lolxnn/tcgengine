@@ -1,0 +1,10 @@
+(card "Spell Rupture"
+  (oracle-id "934c50aa-7d2e-4c9e-b91b-1e8c4055e1c6")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {X}, where X is the greatest power among creatures you control.
+  (spell
+    (target s (spells))
+    (unless-pays (controller-of s)
+      (cost (mana-x (max-over c (permanents (and creature (controlled-by you))) (power c))))
+      (counter s))))

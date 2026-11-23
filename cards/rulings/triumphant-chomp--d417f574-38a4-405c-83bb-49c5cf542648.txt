@@ -1,0 +1,5 @@
+name: Triumphant Chomp
+oracle_id: d417f574-38a4-405c-83bb-49c5cf542648
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): The amount of damage Triumphant Chomp deals is determined as it resolves. If you don't control any Dinosaurs at that time, or if the Dinosaurs you control are unusually small, Triumphant Chomp will deal 2 damage.

@@ -1,0 +1,7 @@
+name: Frenzied Raptor
+oracle_id: 655c59d5-8666-476c-b494-411fa2e243a7
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dinosaur
+power/toughness: 4/2
+oracle_text: (none)

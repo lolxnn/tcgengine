@@ -1,0 +1,10 @@
+name: Vizier of the Menagerie
+oracle_id: 4f890d42-e4f1-4eed-aa6c-718865de8927
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): If the top card of your library changes while you're casting a spell, playing a land, or activating an ability, you can't look at the new top card until you finish doing so. This means that if you cast the top card of your library, you can't look at the next one until you're done paying for that spell.
+- 2017-04-18 (wotc): Normally, Vizier of the Menagerie allows you to cast the top card of your library if it's a creature card, it's your main phase, and the stack is empty. If that creature card has flash, you'll be able to cast it any time you could cast an instant, even on an opponent's turn.
+- 2017-04-18 (wotc): The top card of your library isn't in your hand, so you can't cycle it, discard it, or activate any of its activated abilities.
+- 2017-04-18 (wotc): Vizier of the Menagerie lets you look at the top card of your library whenever you want (with one restriction—see below), even if you don't have priority. This action doesn't use the stack. Knowing what that card is becomes part of the information you have access to, just like you can look at the cards in your hand.
+- 2017-04-18 (wotc): You may spend mana as though it were mana of any type to cast any creature spell, not just creature spells that you cast from the top of your library.
+- 2017-04-18 (wotc): You'll still pay all costs for that spell, including additional costs. You may also pay alternative costs such as emerge or that of As Foretold.

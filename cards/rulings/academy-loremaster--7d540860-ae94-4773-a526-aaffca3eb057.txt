@@ -1,0 +1,6 @@
+name: Academy Loremaster
+oracle_id: 7d540860-ae94-4773-a526-aaffca3eb057
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Abilities that reduce the cost to cast a spell apply after abilities that raise them. For example, if an opponent chose to draw an additional card as Academy Loremaster's triggered ability resolved, Argivian Phalanx (a card with mana cost {5}{W} and the ability "This spell costs {1} less to cast for each creature you control.") will cost them {W} to cast that turn if they have seven or more creatures.
+- 2022-09-09 (wotc): The cost increase applies to spells that player casts even if they're casting them for an alternative cost. If they cast a spell without paying its mana cost, they'll still have to pay {2}.

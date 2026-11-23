@@ -1,0 +1,35 @@
+(card "Cosima, God of the Voyage"
+  (oracle-id "648100cd-d44a-48f8-87e4-a1d5467f348c")
+  (layout modal-dfc)
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god)
+  (pt 2 4)
+  ; At the beginning of your upkeep, you may exile Cosima. If you do, it gains "Whenever a land you control enters, if Cosima is exiled, you may put a voyage counter on it. If you don't, return Cosima to the battlefield with X +1/+1 counters on it and draw X cards, where X is the number of voyage counters on it."
+  ; (The exiled card gains the ability for as long as it stays in exile, 400.7.)
+  (triggered (step-begins upkeep :of you)
+    (may :by you
+      (as e (exile this))
+      (effect :forever
+        (affect e
+          (add-ability
+            (triggered (enters l (and land (controlled-by you))) :zone exile
+              :if (holds this (in-zone exile))
+              (as did (may :by you (put-counters this voyage 1)))
+              (if (not did)
+                (let n (counters this voyage))
+                (move this :to battlefield :with-counters +1/+1 n)
+                (draw you n))))))))
+  (back-face "The Omenkeel"
+    (cost {1}{U})
+    (supertypes legendary)
+    (types artifact)
+    (subtypes vehicle)
+    (pt 3 3)
+    ; Whenever a Vehicle you control deals combat damage to a player, that player exiles that many cards from the top of their library. You may play lands from among those cards for as long as they remain exiled.
+    (triggered (dealt-damage :source (s (and (subtype vehicle) (controlled-by you))) :to-player (p (players)) :combat :amount n)
+      (as e (exile (top-of-library p n)))
+      (effect :forever (affect (objects exile (and (is e) land)) (may-play))))
+    ; Crew 1
+    (keyword crew 1)))

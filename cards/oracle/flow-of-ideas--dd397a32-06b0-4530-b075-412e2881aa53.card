@@ -1,0 +1,6 @@
+(card "Flow of Ideas"
+  (oracle-id "dd397a32-06b0-4530-b075-412e2881aa53")
+  (cost {5}{U})
+  (types sorcery)
+  ; Draw a card for each Island you control.
+  (spell (draw you (count (permanents (and (subtype island) (controlled-by you)))))))

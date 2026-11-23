@@ -1,0 +1,7 @@
+name: Veil of Summer
+oracle_id: 002965be-a36f-4a09-9ce0-c6535bca1703
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): A spell or ability that counters spells can still target your spells after Veil of Summer resolves. When that spell or ability resolves, your spell won't be countered, but any additional effects of the countering spell or ability will still happen.
+- 2019-07-12 (wotc): If your opponents have cast more than one blue or black spell, you still draw only one card as Veil of Summer resolves.
+- 2019-07-12 (wotc): Veil of Summer has no effect until it resolves. It can be countered.

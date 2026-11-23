@@ -1,0 +1,10 @@
+name: Mu Yanling, Wind Rider
+oracle_id: aaafcd69-6295-4d79-8e67-98df0c9bae88
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Creature — Human Wizard Pilot
+power/toughness: 2/4
+oracle_text:
+  When Mu Yanling enters, create a 3/2 colorless Vehicle artifact token with crew 1.
+  Vehicles you control have flying.
+  Whenever one or more creatures you control with flying deal combat damage to a player, draw a card.

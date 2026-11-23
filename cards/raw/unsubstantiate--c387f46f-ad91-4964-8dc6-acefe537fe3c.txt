@@ -1,0 +1,7 @@
+name: Unsubstantiate
+oracle_id: c387f46f-ad91-4964-8dc6-acefe537fe3c
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Return target spell or creature to its owner's hand.

@@ -1,0 +1,7 @@
+name: Goblin Bombardment
+oracle_id: edad60c6-80de-4033-af1b-a703ac332983
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment
+oracle_text:
+  Sacrifice a creature: This enchantment deals 1 damage to any target.

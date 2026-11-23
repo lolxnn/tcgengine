@@ -1,0 +1,10 @@
+name: Sting, Bilbo's Sword
+oracle_id: 9779f32c-b1a2-42a3-8e78-14c28c3ad254
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Flash
+  When Sting enters, put a hone counter on Sting for each creature target opponent controls. Attach Sting to up to one target creature you control. (Each hone counter on an Equipment grants +1/+0 to equipped creature.)
+  Equip {3}
+keywords: Equip, Flash

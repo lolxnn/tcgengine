@@ -1,0 +1,9 @@
+(card "Synod Centurion"
+  (oracle-id "fe6337dc-df02-4baa-9fe0-b14e8d34186a")
+  (cost {4})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 4 4)
+  ; When you control no other artifacts, sacrifice this creature.
+  (triggered (state (not (exists (permanents (and artifact other (controlled-by you))))))
+    (sacrifice this)))

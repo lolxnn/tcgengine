@@ -1,0 +1,7 @@
+name: Condemn
+oracle_id: 377d31b5-0a48-4d5b-91bd-b5a62d4f7899
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Put target attacking creature on the bottom of its owner's library. Its controller gains life equal to its toughness.

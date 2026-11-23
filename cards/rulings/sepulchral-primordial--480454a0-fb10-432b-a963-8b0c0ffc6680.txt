@@ -1,0 +1,6 @@
+name: Sepulchral Primordial
+oracle_id: 480454a0-fb10-432b-a963-8b0c0ffc6680
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): The creature cards enter simultaneously.
+- 2013-01-24 (wotc): You can choose a number of targets up to the number of opponents you have, one target per opponent.

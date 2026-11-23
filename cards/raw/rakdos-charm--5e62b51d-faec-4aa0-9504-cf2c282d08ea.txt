@@ -1,0 +1,10 @@
+name: Rakdos Charm
+oracle_id: 5e62b51d-faec-4aa0-9504-cf2c282d08ea
+layout: normal
+mana_cost: {B}{R}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Exile target player's graveyard.
+  • Destroy target artifact.
+  • Each creature deals 1 damage to its controller.

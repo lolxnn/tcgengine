@@ -1,0 +1,5 @@
+name: Defenders of Humanity
+oracle_id: 7662af07-1ebc-4545-bffd-7a2e0c513b71
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): X in the first ability is always calculated separately from X in the second ability, even if you activate second ability in response to the first ability.

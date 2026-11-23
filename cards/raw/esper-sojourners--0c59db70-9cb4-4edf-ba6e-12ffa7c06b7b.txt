@@ -1,0 +1,10 @@
+name: Esper Sojourners
+oracle_id: 0c59db70-9cb4-4edf-ba6e-12ffa7c06b7b
+layout: normal
+mana_cost: {W}{U}{B}
+type_line: Artifact Creature — Vedalken Wizard
+power/toughness: 2/3
+oracle_text:
+  When you cycle this card and when this creature dies, you may tap or untap target permanent.
+  Cycling {2}{U} ({2}{U}, Discard this card: Draw a card.)
+keywords: Cycling

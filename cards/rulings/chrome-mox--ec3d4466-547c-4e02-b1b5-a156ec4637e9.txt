@@ -1,0 +1,7 @@
+name: Chrome Mox
+oracle_id: ec3d4466-547c-4e02-b1b5-a156ec4637e9
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): If no card is exiled with this artifact, it can’t add mana. The same is true if the exiled card is colorless.
+- 2025-02-07 (wotc): If the exiled card is multicolored, you choose one of that card’s colors each time you tap this artifact for mana.
+- 2025-02-07 (wotc): This artifact's activated ability can never add {C}, even if the exiled card is colorless or has a colorless mana symbol in its mana cost.

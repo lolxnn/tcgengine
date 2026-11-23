@@ -1,0 +1,9 @@
+name: Unpredictable Cyclone
+oracle_id: 5b67a944-ab0b-4155-8bc0-becb1b38b3bb
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Enchantment
+oracle_text:
+  If a cycling ability of another nonland card would cause you to draw a card, instead exile cards from the top of your library until you exile a card that shares a card type with the cycled card. You may cast that card without paying its mana cost. Then put the exiled cards that weren't cast this way on the bottom of your library in a random order.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

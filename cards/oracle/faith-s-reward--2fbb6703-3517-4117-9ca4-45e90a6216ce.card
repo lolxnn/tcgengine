@@ -1,0 +1,10 @@
+(card "Faith's Reward"
+  (oracle-id "2fbb6703-3517-4117-9ca4-45e90a6216ce")
+  (cost {3}{W})
+  (types instant)
+  ; Return to the battlefield all permanent cards in your graveyard that were put there from the battlefield this turn.
+  (spell
+    (move (cards-in you graveyard
+            (and (or creature artifact enchantment land planeswalker battle)
+                 (arrived-this-turn :from battlefield)))
+      :to battlefield)))

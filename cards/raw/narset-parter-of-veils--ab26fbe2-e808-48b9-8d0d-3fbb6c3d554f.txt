@@ -1,0 +1,9 @@
+name: Narset, Parter of Veils
+oracle_id: ab26fbe2-e808-48b9-8d0d-3fbb6c3d554f
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Planeswalker — Narset
+loyalty: 5
+oracle_text:
+  Each opponent can't draw more than one card each turn.
+  −2: Look at the top four cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.

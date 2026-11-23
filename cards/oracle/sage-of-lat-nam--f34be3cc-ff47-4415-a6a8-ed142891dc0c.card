@@ -1,0 +1,9 @@
+(card "Sage of Lat-Nam"
+  (oracle-id "f34be3cc-ff47-4415-a6a8-ed142891dc0c")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human artificer)
+  (pt 1 2)
+  ; {T}, Sacrifice an artifact: Draw a card.
+  (activated (cost (tap) (sacrifice s (permanents (and artifact (controlled-by you)))))
+    (draw you 1)))

@@ -1,0 +1,9 @@
+name: Anrakyr the Traveller
+oracle_id: 32476743-c9d4-49ca-bec2-0669c215841b
+layout: normal
+mana_cost: {4}{B}
+type_line: Legendary Artifact Creature — Necron
+power/toughness: 4/4
+oracle_text:
+  Lord of the Pyrrhian Legions — Whenever Anrakyr the Traveller attacks, you may cast an artifact spell from your hand or graveyard by paying life equal to its mana value rather than paying its mana cost.
+keywords: Lord of the Pyrrhian Legions

@@ -1,0 +1,6 @@
+name: Dreadful Apathy
+oracle_id: 9c41b4ad-a73f-4274-9b71-9c9834910e05
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): If Dreadful Apathy leaves the battlefield while its last ability is on the stack, the permanent that's exiled is the one Dreadful Apathy enchanted before leaving the battlefield, even if that permanent is no longer a creature.
+- 2020-01-24 (wotc): The creature that's exiled is the creature Dreadful Apathy enchants as its last ability resolves.

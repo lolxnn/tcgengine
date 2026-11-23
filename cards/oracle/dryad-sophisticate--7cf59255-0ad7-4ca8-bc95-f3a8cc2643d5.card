@@ -1,0 +1,10 @@
+(card "Dryad Sophisticate"
+  (oracle-id "7cf59255-0ad7-4ca8-bc95-f3a8cc2643d5")
+  (cost {1}{G})
+  (types creature)
+  (subtypes dryad)
+  (pt 2 1)
+  ; Nonbasic landwalk
+  ; (702.14c: can't be blocked as long as the defending player controls a nonbasic land.)
+  (static :if (exists (permanents (and land (not (supertype basic)) (controlled-by (defending-player)))))
+    (affect this (unblockable))))

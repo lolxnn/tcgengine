@@ -1,0 +1,10 @@
+name: Iridescent Vinelasher
+oracle_id: 4f8c4927-46c2-4c18-b5af-c6288dbaff6d
+layout: normal
+mana_cost: {B}
+type_line: Creature — Lizard Assassin
+power/toughness: 1/2
+oracle_text:
+  Offspring {2} (You may pay an additional {2} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  Landfall — Whenever a land you control enters, this creature deals 1 damage to target opponent.
+keywords: Offspring, Landfall

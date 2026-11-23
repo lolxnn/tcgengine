@@ -1,0 +1,7 @@
+name: Char
+oracle_id: e57d90ad-2f54-46ca-8237-aa383353a0de
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Char deals 4 damage to any target and 2 damage to you.

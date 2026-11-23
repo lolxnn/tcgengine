@@ -1,0 +1,7 @@
+name: Cruel Ultimatum
+oracle_id: 01294ac9-1a06-4ee8-b3b1-db1f07c9d94e
+layout: normal
+mana_cost: {U}{U}{B}{B}{B}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Target opponent sacrifices a creature of their choice, discards three cards, then loses 5 life. You return a creature card from your graveyard to your hand, draw three cards, then gain 5 life.

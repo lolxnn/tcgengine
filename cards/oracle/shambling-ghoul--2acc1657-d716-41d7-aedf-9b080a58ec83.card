@@ -1,0 +1,8 @@
+(card "Shambling Ghoul"
+  (oracle-id "2acc1657-d716-41d7-aedf-9b080a58ec83")
+  (cost {1}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 3)
+  ; This creature enters tapped.
+  (static (replace (enters h (is this)) (modify tapped))))

@@ -1,0 +1,6 @@
+name: Progenitus
+oracle_id: 2d7e00b6-12f0-4b03-82a6-50e3d1b5395e
+source: Scryfall rulings API
+
+- 2009-02-01 (wotc): "Protection from everything" means the following: Progenitus can't be blocked, Progenitus can't be enchanted or equipped, Progenitus can't be the target of spells or abilities, and all damage that would be dealt to Progenitus is prevented.
+- 2009-02-01 (wotc): Progenitus can still be affected by effects that don't target it or deal damage to it (such as Day of Judgment).

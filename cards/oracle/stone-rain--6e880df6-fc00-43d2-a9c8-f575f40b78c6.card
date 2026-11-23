@@ -1,0 +1,8 @@
+(card "Stone Rain"
+  (oracle-id "6e880df6-fc00-43d2-a9c8-f575f40b78c6")
+  (cost {2}{R})
+  (types sorcery)
+  ; Destroy target land.
+  (spell
+    (target t (permanents land))
+    (destroy t)))

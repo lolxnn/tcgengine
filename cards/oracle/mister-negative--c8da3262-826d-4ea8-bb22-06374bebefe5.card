@@ -1,0 +1,17 @@
+(card "Mister Negative"
+  (oracle-id "c8da3262-826d-4ea8-bb22-06374bebefe5")
+  (cost {5}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human villain)
+  (pt 5 5)
+  ; Vigilance, lifelink
+  (keyword vigilance)
+  (keyword lifelink)
+  ; Darkforce Inversion — When Mister Negative enters, you may exchange life totals with target opponent. If you lost life this way, draw that many cards.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (let before (life you))
+    (may :by you (exchange-life you p))
+    (if (> before (life you))
+      (draw you (- before (life you))))))

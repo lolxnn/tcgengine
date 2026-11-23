@@ -1,0 +1,10 @@
+(card "Spirit Link"
+  (oracle-id "c77ff526-c0a8-45c7-9730-2e306a0d01b8")
+  (cost {W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Whenever enchanted creature deals damage, you gain that much life.
+  (triggered (dealt-damage :source (s (is (enchanted))) :amount n)
+    (gain-life you n)))

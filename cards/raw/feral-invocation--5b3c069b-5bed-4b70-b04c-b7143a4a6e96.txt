@@ -1,0 +1,10 @@
+name: Feral Invocation
+oracle_id: 5b3c069b-5bed-4b70-b04c-b7143a4a6e96
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Enchant creature
+  Enchanted creature gets +2/+2.
+keywords: Enchant, Flash

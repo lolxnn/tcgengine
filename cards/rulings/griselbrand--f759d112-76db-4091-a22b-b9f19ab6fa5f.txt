@@ -1,0 +1,5 @@
+name: Griselbrand
+oracle_id: f759d112-76db-4091-a22b-b9f19ab6fa5f
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): You can’t activate Griselbrand’s ability if you have 6 or less life.

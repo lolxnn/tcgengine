@@ -1,0 +1,19 @@
+(card "Varchild, Betrayer of Kjeldor"
+  (oracle-id "26ae37ab-91f8-4113-beb0-1154f9b62d28")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 3 3)
+  ; Whenever Varchild deals combat damage to a player, that player creates that many 1/1 red Survivor creature tokens.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+    (create-tokens n (token "Survivor" (types creature) (subtypes survivor) (colors red) (pt 1 1))
+      :under p))
+  ; Survivors your opponents control can't block, and they can't attack you or planeswalkers you control.
+  (static (affect (permanents (and creature (subtype survivor) (controlled-by (opponents))))
+    (cant-block)
+    (cant-attack :unless d (exists (except d you)))))
+  ; When Varchild leaves the battlefield, gain control of all Survivors.
+  ; (The Survivors are fixed as the ability resolves, 611.2c.)
+  (triggered (moves x (is this) :from battlefield)
+    (effect :forever (affect (permanents (subtype survivor)) (control you)))))

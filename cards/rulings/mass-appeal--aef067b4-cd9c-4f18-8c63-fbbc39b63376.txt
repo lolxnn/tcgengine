@@ -1,0 +1,5 @@
+name: Mass Appeal
+oracle_id: aef067b4-cd9c-4f18-8c63-fbbc39b63376
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): The number of Humans you control is counted only when Mass Appeal resolves.

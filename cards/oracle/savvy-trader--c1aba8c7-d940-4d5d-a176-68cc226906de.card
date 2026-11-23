@@ -1,0 +1,14 @@
+(card "Savvy Trader"
+  (oracle-id "c1aba8c7-d940-4d5d-a176-68cc226906de")
+  (cost {3}{G})
+  (types creature)
+  (subtypes human citizen)
+  (pt 3 3)
+  ; When this creature enters, exile target permanent card from your graveyard. You may play that card for as long as it remains exiled.
+  ; (The permission is the effect's: it lasts if this creature leaves or changes control: rulings.)
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard (or artifact creature enchantment land planeswalker battle)))
+    (as e (exile t))
+    (effect :forever (affect e (may-play))))
+  ; Spells you cast from anywhere other than your hand cost {1} less to cast.
+  (static (cost-reduction (and (controlled-by you) (not (cast-from hand))) 1)))

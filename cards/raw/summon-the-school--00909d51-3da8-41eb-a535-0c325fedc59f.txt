@@ -1,0 +1,8 @@
+name: Summon the School
+oracle_id: 00909d51-3da8-41eb-a535-0c325fedc59f
+layout: normal
+mana_cost: {3}{W}
+type_line: Kindred Sorcery — Merfolk
+oracle_text:
+  Create two 1/1 blue Merfolk Wizard creature tokens.
+  Tap four untapped Merfolk you control: Return this card from your graveyard to your hand.

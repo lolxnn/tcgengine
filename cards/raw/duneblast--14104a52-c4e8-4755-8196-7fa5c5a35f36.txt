@@ -1,0 +1,7 @@
+name: Duneblast
+oracle_id: 14104a52-c4e8-4755-8196-7fa5c5a35f36
+layout: normal
+mana_cost: {4}{W}{B}{G}
+type_line: Sorcery
+oracle_text:
+  Choose up to one creature. Destroy the rest.

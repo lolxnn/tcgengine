@@ -445,7 +445,18 @@ impl Game {
             Expr::And(xs) => Value::Bool(xs.iter().all(|x| ev(x).truthy())),
             Expr::Or(xs) => Value::Bool(xs.iter().any(|x| ev(x).truthy())),
             Expr::Not(x) => Value::Bool(!ev(x).truthy()),
-            Expr::Union(xs) => Value::Objects(xs.iter().flat_map(|x| ev(x).objects()).collect()),
+            // A union is a set: an object in more than one part is in it once ("target permanent
+            // and all other permanents with that name", where the second part includes the first:
+            // moved twice, it panicked; found by random games with Echoing Truth).
+            Expr::Union(xs) => {
+                let mut out: Vec<ObjectId> = Vec::new();
+                for o in xs.iter().flat_map(|x| ev(x).objects()) {
+                    if !out.contains(&o) {
+                        out.push(o);
+                    }
+                }
+                Value::Objects(out)
+            }
             Expr::ColorsAmong(set) => {
                 let bits = ev(set).objects().into_iter().filter_map(cv).fold(0u8, |m, c| m | (c.colors & 0x1f));
                 Value::Int(i64::from(bits.count_ones()))

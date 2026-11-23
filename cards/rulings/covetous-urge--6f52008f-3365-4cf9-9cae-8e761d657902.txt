@@ -1,0 +1,8 @@
+name: Covetous Urge
+oracle_id: 6f52008f-3365-4cf9-9cae-8e761d657902
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Casting an exiled card causes it to leave exile. You can't cast it multiple times.
+- 2019-10-04 (wotc): Covetous Urge's effect doesn't change when you can cast the exiled card. For example, if you exile a sorcery card, you can cast it only during your main phase when the stack is empty.
+- 2019-10-04 (wotc): If you cast an Adventure with Covetous Urge, it's you, not the card's owner, who may cast the creature later.
+- 2019-10-04 (wotc): In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. If you leave the game, the spell or permanent you control from Covetous Urge's effect is exiled.

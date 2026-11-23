@@ -1,0 +1,7 @@
+name: Arbor Armament
+oracle_id: 504f21e8-82ac-4433-b5e9-640989480f58
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Put a +1/+1 counter on target creature. That creature gains reach until end of turn. (It can block creatures with flying.)

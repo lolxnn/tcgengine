@@ -1,0 +1,6 @@
+name: Acorn Catapult
+oracle_id: 56d13879-2dc5-4d84-918b-4bd1a5fc2a33
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If the ability resolves, but the damage is prevented or redirected, the targeted player or the controller of the targeted creature puts the Squirrel token onto the battlefield, regardless of how much damage was dealt or what the damage was ultimately dealt to.
+- 2011-09-22 (wotc): If the permanent or player is an illegal target when the ability tries to resolve, it won't resolve and none of its effects will happen. No Squirrel will be created.

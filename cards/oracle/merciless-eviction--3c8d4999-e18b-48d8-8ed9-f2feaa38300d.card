@@ -1,0 +1,15 @@
+(card "Merciless Eviction"
+  (oracle-id "3c8d4999-e18b-48d8-8ed9-f2feaa38300d")
+  (cost {4}{W}{B})
+  (types sorcery)
+  ; Choose one —
+  ; • Exile all artifacts.
+  ; • Exile all creatures.
+  ; • Exile all enchantments.
+  ; • Exile all planeswalkers.
+  (spell
+    (choose-one
+      (mode (exile (permanents artifact)))
+      (mode (exile (permanents creature)))
+      (mode (exile (permanents enchantment)))
+      (mode (exile (permanents planeswalker))))))

@@ -1,0 +1,7 @@
+name: Show and Tell
+oracle_id: b83a3ba0-249e-4c39-bbf0-cb005413f7d2
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield.

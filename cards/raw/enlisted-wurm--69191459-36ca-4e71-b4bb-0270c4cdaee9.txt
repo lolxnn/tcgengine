@@ -1,0 +1,9 @@
+name: Enlisted Wurm
+oracle_id: 69191459-36ca-4e71-b4bb-0270c4cdaee9
+layout: normal
+mana_cost: {4}{G}{W}
+type_line: Creature — Wurm
+power/toughness: 5/5
+oracle_text:
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+keywords: Cascade

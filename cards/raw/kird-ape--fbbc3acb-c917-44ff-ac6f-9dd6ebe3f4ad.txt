@@ -1,0 +1,8 @@
+name: Kird Ape
+oracle_id: fbbc3acb-c917-44ff-ac6f-9dd6ebe3f4ad
+layout: normal
+mana_cost: {R}
+type_line: Creature — Ape
+power/toughness: 1/1
+oracle_text:
+  This creature gets +1/+2 as long as you control a Forest.

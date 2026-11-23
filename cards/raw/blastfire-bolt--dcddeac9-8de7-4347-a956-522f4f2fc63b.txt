@@ -1,0 +1,7 @@
+name: Blastfire Bolt
+oracle_id: dcddeac9-8de7-4347-a956-522f4f2fc63b
+layout: normal
+mana_cost: {5}{R}
+type_line: Instant
+oracle_text:
+  Blastfire Bolt deals 5 damage to target creature. Destroy all Equipment attached to that creature.

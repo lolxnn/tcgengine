@@ -1,0 +1,8 @@
+name: Flickerwisp
+oracle_id: b23a3d30-6b8e-4aad-890f-db0c3af43ace
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Auras attached to the exiled permanent will be put into their owners' graveyards. Equipment attached to the exiled permanent will become unattached and remain on the battlefield. Any counters on the exiled permanent will cease to exist. Once the exiled permanent returns, it's considered a new object with no relation to the object that it was.
+- 2021-03-19 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2021-03-19 (wotc): If the permanent that returns to the battlefield has any abilities that trigger at the beginning of the end step, those abilities won't trigger that turn.
+- 2021-03-19 (wotc): The exiled card will return to the battlefield at the beginning of the end step even if Flickerwisp is no longer on the battlefield.

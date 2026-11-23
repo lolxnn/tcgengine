@@ -1,0 +1,5 @@
+name: Demonic Gifts
+oracle_id: 162bcc9d-6edf-4b3b-83e6-2c933e2a5967
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): The reanimating effect of Demonic Gifts works only once. Once the creature dies and returns to the battlefield, it’s a new object with no relation to the creature it was. If that new creature dies, it won’t come back.

@@ -1,0 +1,7 @@
+name: Lifecraft Awakening
+oracle_id: 8919c8dd-d3b3-406f-a387-44cc1b6d92f3
+layout: normal
+mana_cost: {X}{G}
+type_line: Instant
+oracle_text:
+  Put X +1/+1 counters on target artifact you control. If it isn't a creature or Vehicle, it becomes a 0/0 Construct artifact creature.

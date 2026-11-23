@@ -1,0 +1,8 @@
+name: Graven Lore
+oracle_id: 0d9df234-520c-40aa-a37d-070181cf695c
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Snow Instant
+oracle_text:
+  Scry X, where X is the amount of {S} spent to cast this spell, then draw three cards. ({S} is mana from a snow source.)
+keywords: Scry

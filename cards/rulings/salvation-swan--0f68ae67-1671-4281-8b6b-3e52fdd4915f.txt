@@ -1,0 +1,6 @@
+name: Salvation Swan
+oracle_id: 0f68ae67-1671-4281-8b6b-3e52fdd4915f
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2024-07-26 (wotc): Once the exiled permanent returns, it's considered a new object with no relation to the object that it was. Auras attached to the exiled permanent will be put into their owners' graveyards. Equipment attached to the exiled permanent will become unattached and remain on the battlefield. Any counters on the exiled permanent will cease to exist.

@@ -1,0 +1,6 @@
+(card "Absolute Law"
+  (oracle-id "f4aa8391-34d5-4ad2-a981-9aa08f8229db")
+  (cost {1}{W})
+  (types enchantment)
+  ; All creatures have protection from red.
+  (static (affect (permanents creature) (protection (color red)))))

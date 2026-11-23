@@ -1,0 +1,7 @@
+name: Mystical Tutor
+oracle_id: fb81f95c-70f8-4eb7-8d15-15d0ae23ec03
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Search your library for an instant or sorcery card, reveal it, then shuffle and put that card on top.

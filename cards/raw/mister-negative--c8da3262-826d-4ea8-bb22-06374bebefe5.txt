@@ -1,0 +1,10 @@
+name: Mister Negative
+oracle_id: c8da3262-826d-4ea8-bb22-06374bebefe5
+layout: normal
+mana_cost: {5}{W}{B}
+type_line: Legendary Creature — Human Villain
+power/toughness: 5/5
+oracle_text:
+  Vigilance, lifelink
+  Darkforce Inversion — When Mister Negative enters, you may exchange life totals with target opponent. If you lost life this way, draw that many cards.
+keywords: Lifelink, Vigilance, Darkforce Inversion

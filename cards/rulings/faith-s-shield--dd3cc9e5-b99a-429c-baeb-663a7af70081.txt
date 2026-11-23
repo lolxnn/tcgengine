@@ -1,0 +1,7 @@
+name: Faith's Shield
+oracle_id: dd3cc9e5-b99a-429c-baeb-663a7af70081
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): A player with protection from a color can’t be damaged, enchanted (including by Curses), or targeted by anything of that color.
+- 2011-01-22 (wotc): Faith’s Shield targets a permanent regardless of how much life you have. If that permanent is an illegal target when Faith’s Shield tries to resolve, Faith’s Shield won’t resolve and none of its effects will happen. Neither you nor any of your permanents will gain protection from a color.
+- 2011-01-22 (wotc): You choose only one color (not one color per player and permanent). You choose the color as Faith’s Shield resolves.

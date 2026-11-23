@@ -1,0 +1,10 @@
+name: Adriana, Captain of the Guard
+oracle_id: de23275e-e9c1-4151-aed8-f79ead03d5d4
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Legendary Creature — Human Knight
+power/toughness: 4/4
+oracle_text:
+  Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)
+  Other creatures you control have melee. (If a creature has multiple instances of melee, each triggers separately.)
+keywords: Melee

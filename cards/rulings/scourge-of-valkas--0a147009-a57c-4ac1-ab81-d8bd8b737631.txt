@@ -1,0 +1,6 @@
+name: Scourge of Valkas
+oracle_id: 0a147009-a57c-4ac1-ab81-d8bd8b737631
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If a Dragon entering the battlefield causes Scourge of Valkas's ability to trigger but leaves the battlefield before that ability resolves, that Dragon still deals damage.
+- 2017-11-17 (wotc): The amount of damage dealt by the Dragon that entered the battlefield is based on the number of Dragons you control when the ability resolves.

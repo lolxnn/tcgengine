@@ -1,0 +1,15 @@
+name: Rimrock Knight // Boulder Rush
+oracle_id: 24db950b-e4fe-42d0-977b-4957eb8229d9
+layout: adventure
+faces: 2
+face 1: Rimrock Knight
+  mana_cost: {1}{R}
+  type_line: Creature — Dwarf Knight
+  power/toughness: 3/1
+  oracle_text:
+    This creature can't block.
+face 2: Boulder Rush
+  mana_cost: {R}
+  type_line: Instant — Adventure
+  oracle_text:
+    Target creature gets +2/+0 until end of turn. (Then exile this card. You may cast the creature later from exile.)

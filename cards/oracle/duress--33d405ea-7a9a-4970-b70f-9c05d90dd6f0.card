@@ -1,0 +1,10 @@
+(card "Duress"
+  (oracle-id "33d405ea-7a9a-4970-b70f-9c05d90dd6f0")
+  (cost {B})
+  (types sorcery)
+  ; Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.
+  (spell
+    (target p (opponents))
+    (reveal (cards-in p hand))
+    (choose c (cards-in p hand (and (not creature) (not land))) :by you)
+    (discard c)))

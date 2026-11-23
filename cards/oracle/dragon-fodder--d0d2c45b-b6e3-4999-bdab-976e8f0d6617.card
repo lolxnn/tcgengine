@@ -1,0 +1,6 @@
+(card "Dragon Fodder"
+  (oracle-id "d0d2c45b-b6e3-4999-bdab-976e8f0d6617")
+  (cost {1}{R})
+  (types sorcery)
+  ; Create two 1/1 red Goblin creature tokens.
+  (spell (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

@@ -1,0 +1,11 @@
+(card "Ripples of Undeath"
+  (oracle-id "2acf8e34-9215-4a72-a24f-09d3bdd0083a")
+  (cost {1}{B})
+  (types enchantment)
+  ; At the beginning of your first main phase, mill three cards. Then you may pay {1} and 3 life. If you do, put a card from among those cards into your hand.
+  (triggered (step-begins precombat-main :of you)
+    (as milled (mill you 3))
+    (as paid (pay (cost {1} (pay-life 3)) :by you :optional))
+    (if paid
+      (choose c (objects graveyard (is milled)) :by you)
+      (move c :to hand))))

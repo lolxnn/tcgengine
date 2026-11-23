@@ -1,0 +1,8 @@
+name: Swat Away
+oracle_id: 79090b00-d920-4134-a838-fb434cf3ee4d
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if a creature is attacking you.
+  The owner of target spell or creature puts it on their choice of the top or bottom of their library.

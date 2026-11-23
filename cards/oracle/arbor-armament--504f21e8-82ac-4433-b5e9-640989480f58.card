@@ -1,0 +1,9 @@
+(card "Arbor Armament"
+  (oracle-id "504f21e8-82ac-4433-b5e9-640989480f58")
+  (cost {G})
+  (types instant)
+  ; Put a +1/+1 counter on target creature. That creature gains reach until end of turn.
+  (spell
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (effect :end-of-turn (affect t (add-ability (keyword reach))))))

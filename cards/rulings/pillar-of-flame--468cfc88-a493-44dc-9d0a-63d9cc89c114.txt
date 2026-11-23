@@ -1,0 +1,6 @@
+name: Pillar of Flame
+oracle_id: 468cfc88-a493-44dc-9d0a-63d9cc89c114
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): A creature dealt damage by Pillar of Flame that dies this turn will be exiled even if it wasn’t the target of Pillar of Flame (because the damage was redirected somehow). If the target creature isn’t dealt damage (most likely because the damage was prevented), it won’t be exiled if it dies that turn.
+- 2017-11-17 (wotc): A creature dealt damage by Pillar of Flame will be exiled no matter why the creature would die that turn. It could have its toughness reduced to 0 or less or be destroyed by another spell or ability.

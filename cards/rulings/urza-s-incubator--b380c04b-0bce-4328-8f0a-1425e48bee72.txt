@@ -1,0 +1,6 @@
+name: Urza's Incubator
+oracle_id: b380c04b-0bce-4328-8f0a-1425e48bee72
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Multiple Incubators are cumulative.
+- 2004-10-04 (wotc): You choose a creature type right as it enters, before any continuous effects are applied or trigged abilities trigger.

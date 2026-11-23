@@ -1,0 +1,9 @@
+(card "Sift"
+  (oracle-id "6e060984-2015-4dc4-b53d-ab6bf2abdacc")
+  (cost {3}{U})
+  (types sorcery)
+  ; Draw three cards, then discard a card.
+  (spell
+    (draw you 3)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

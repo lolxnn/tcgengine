@@ -1,0 +1,10 @@
+name: Nyxbloom Ancient
+oracle_id: 8b610f8f-c8dd-4eeb-bc6e-3bc706d5f63e
+layout: normal
+mana_cost: {4}{G}{G}{G}
+type_line: Enchantment Creature — Elemental
+power/toughness: 5/5
+oracle_text:
+  Trample
+  If you tap a permanent for mana, it produces three times as much of that mana instead.
+keywords: Trample

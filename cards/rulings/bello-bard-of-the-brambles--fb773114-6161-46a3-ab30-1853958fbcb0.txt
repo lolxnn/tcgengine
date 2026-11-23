@@ -1,0 +1,7 @@
+name: Bello, Bard of the Brambles
+oracle_id: fb773114-6161-46a3-ab30-1853958fbcb0
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Any counters that are put on an artifact or enchantment while it's a creature because of Bello's ability remain on that artifact or enchantment while it's not a creature, even if they have no effect on a noncreature permanent.
+- 2024-07-26 (wotc): If an Equipment becomes attached to an artifact or enchantment that's currently a creature because of Bello's ability, it'll become unattached during the next upkeep that isn't yours. Similarly, any Auras that become attached to those artifacts or enchantments that can't enchant the appropriate permanent type will be put into their owners' graveyards.
+- 2024-07-26 (wotc): If an effect causes Bello to lose all abilities during your turn, its effect will still apply to non-Equipment artifacts and non-Aura enchantments you control.

@@ -1,0 +1,9 @@
+name: Replication Technique
+oracle_id: 163baf58-b35d-4f2b-aa53-8384b8b5800a
+layout: normal
+mana_cost: {4}{U}
+type_line: Sorcery
+oracle_text:
+  Demonstrate (When you cast this spell, you may copy it. If you do, choose an opponent to also copy it. Players may choose new targets for their copies.)
+  Create a token that's a copy of target permanent you control.
+keywords: Demonstrate

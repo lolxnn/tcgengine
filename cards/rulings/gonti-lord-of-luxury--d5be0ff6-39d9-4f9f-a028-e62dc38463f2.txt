@@ -1,0 +1,11 @@
+name: Gonti, Lord of Luxury
+oracle_id: d5be0ff6-39d9-4f9f-a028-e62dc38463f2
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): An effect that instructs you to "cast" a card doesn't allow you to play lands.
+- 2016-09-20 (wotc): Casting the card causes it to leave exile. You can't cast it multiple times.
+- 2016-09-20 (wotc): Gonti doesn't change when you can cast the exiled card. For example, if you exile a creature card without flash, you can cast it only during your main phase when the stack is empty.
+- 2016-09-20 (wotc): If you leave the game, the card remains exiled face down indefinitely. No player may look at it.
+- 2016-09-20 (wotc): You may look at and cast that card (and spend mana as though it were mana of any type to do so) even if Gonti leaves the battlefield. If another player gains control of Gonti, that player can't look at or cast the card, and you still can.
+- 2016-09-20 (wotc): You pay the costs for the exiled card if you cast it. You may pay alternative costs such as emerge rather than the card's mana cost.
+- 2023-07-28 (wotc): The six types of mana are white, blue, black, red, green, and colorless. Snow mana is not a type of mana. Gonti, Lord of Luxury won't let you pay a snow cost using mana produced by a nonsnow source.

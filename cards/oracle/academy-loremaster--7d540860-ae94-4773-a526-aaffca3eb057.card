@@ -1,0 +1,13 @@
+(card "Academy Loremaster"
+  (oracle-id "7d540860-ae94-4773-a526-aaffca3eb057")
+  (cost {U}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 3)
+  ; At the beginning of each player's draw step, that player may draw an additional card. If they do, spells they cast this turn cost {2} more to cast.
+  (triggered (step-begins draw)
+    (let p (active-player))
+    (may :by p
+      (as d (draw p 1))
+      (if (exists d)
+        (effect :end-of-turn (cost-increase (and spell (controlled-by p)) 2))))))

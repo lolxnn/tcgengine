@@ -1,0 +1,27 @@
+(card "Balance"
+  (oracle-id "17fa98cd-ed8f-483f-9525-7e989a82ebb2")
+  (cost {1}{W})
+  (types sorcery)
+  ; Each player chooses a number of lands they control equal to the number of lands controlled by the player who controls the fewest, then sacrifices the rest. Players discard cards and sacrifice creatures the same way.
+  ; The fewest is the least count over the players, written -(max of -count). All players
+  ; choose, then the rest are sacrificed (discarded) at once; each step counts the fewest after
+  ; the step before (lands, then cards in hand, then creatures, in the order of the text).
+  (spell
+    (let n (- 0 (max-over q (players) (- 0 (count (permanents (and land (controlled-by q))))))))
+    (as kept
+      (for-each q (players)
+        (choose k (permanents (and land (controlled-by q))) :by q :count n)
+        (yield k)))
+    (sacrifice (permanents (and land (not (is kept)))))
+    (let m (- 0 (max-over q (players) (- 0 (count (cards-in q hand))))))
+    (as held
+      (for-each q (players)
+        (choose h (cards-in q hand) :by q :count m)
+        (yield h)))
+    (discard (objects hand (not (is held))))
+    (let c (- 0 (max-over q (players) (- 0 (count (permanents (and creature (controlled-by q))))))))
+    (as spared
+      (for-each q (players)
+        (choose s (permanents (and creature (controlled-by q))) :by q :count c)
+        (yield s)))
+    (sacrifice (permanents (and creature (not (is spared)))))))

@@ -1,0 +1,7 @@
+name: Volcanic Hammer
+oracle_id: 98fa5a06-0553-40fd-999c-bc31c9b3f4db
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Volcanic Hammer deals 3 damage to any target.

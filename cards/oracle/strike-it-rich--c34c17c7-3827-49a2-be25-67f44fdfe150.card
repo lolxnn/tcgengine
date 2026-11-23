@@ -1,0 +1,8 @@
+(card "Strike It Rich"
+  (oracle-id "c34c17c7-3827-49a2-be25-67f44fdfe150")
+  (cost {R})
+  (types sorcery)
+  ; Create a Treasure token.
+  (spell (create-treasures 1))
+  ; Flashback {2}{R}
+  (keyword flashback {2}{R}))

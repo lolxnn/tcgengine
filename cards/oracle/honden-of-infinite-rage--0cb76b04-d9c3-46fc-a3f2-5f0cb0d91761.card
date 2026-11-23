@@ -1,0 +1,10 @@
+(card "Honden of Infinite Rage"
+  (oracle-id "0cb76b04-d9c3-46fc-a3f2-5f0cb0d91761")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes shrine)
+  ; At the beginning of your upkeep, Honden of Infinite Rage deals damage to any target equal to the number of Shrines you control.
+  (triggered (step-begins upkeep :of you)
+    (target t any-target)
+    (damage this (count (permanents (and (subtype shrine) (controlled-by you)))) t)))

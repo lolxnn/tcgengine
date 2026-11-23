@@ -1,0 +1,8 @@
+name: Soulmender
+oracle_id: 41b1d850-2fda-490b-a4f6-0d9bfb37103c
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  {T}: You gain 1 life.

@@ -1,0 +1,6 @@
+name: Heartfire
+oracle_id: 2f6f5054-4a48-458e-969e-3a0f0e507354
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Players can respond to Heartfire only after it’s been cast and all its costs have been paid. No one can try to destroy the permanent you sacrificed to stop you from casting this spell.
+- 2019-05-03 (wotc): You must sacrifice exactly one creature or planeswalker to cast this spell; you can’t cast it without sacrificing one, and you can’t sacrifice additional permanents.

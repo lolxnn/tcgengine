@@ -1,0 +1,12 @@
+(card "Demonic Gifts"
+  (oracle-id "162bcc9d-6edf-4b3b-83e6-2c933e2a5967")
+  (cost {1}{B})
+  (types instant)
+  ; Until end of turn, target creature gets +2/+0 and gains "When this creature dies, return it to the battlefield under its owner's control."
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn
+      (affect t (modify-pt 2 0)
+        (add-ability
+          (triggered (dies x (is this))
+            (move (new-object x) :to battlefield :under (owner-of x))))))))

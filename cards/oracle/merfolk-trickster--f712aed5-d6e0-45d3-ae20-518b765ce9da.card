@@ -1,0 +1,13 @@
+(card "Merfolk Trickster"
+  (oracle-id "f712aed5-d6e0-45d3-ae20-518b765ce9da")
+  (cost {U}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, tap target creature an opponent controls. It loses all abilities until end of turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)
+    (effect :end-of-turn (affect t (lose-all-abilities)))))

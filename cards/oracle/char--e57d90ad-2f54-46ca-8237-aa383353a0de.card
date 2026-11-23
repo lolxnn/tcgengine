@@ -1,0 +1,8 @@
+(card "Char"
+  (oracle-id "e57d90ad-2f54-46ca-8237-aa383353a0de")
+  (cost {2}{R})
+  (types instant)
+  ; Char deals 4 damage to any target and 2 damage to you.
+  (spell
+    (target t any-target)
+    (together (damage this 4 t) (damage this 2 you))))

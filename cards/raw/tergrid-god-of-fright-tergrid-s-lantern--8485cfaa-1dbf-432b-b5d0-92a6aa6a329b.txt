@@ -1,0 +1,18 @@
+name: Tergrid, God of Fright // Tergrid's Lantern
+oracle_id: 8485cfaa-1dbf-432b-b5d0-92a6aa6a329b
+layout: modal_dfc
+faces: 2
+face 1: Tergrid, God of Fright
+  mana_cost: {3}{B}{B}
+  type_line: Legendary Creature — God
+  power/toughness: 4/5
+  oracle_text:
+    Menace
+    Whenever an opponent sacrifices a nontoken permanent or discards a permanent card, you may put that card from a graveyard onto the battlefield under your control.
+face 2: Tergrid's Lantern
+  mana_cost: {3}{B}
+  type_line: Legendary Artifact
+  oracle_text:
+    {T}: Target player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.
+    {3}{B}: Untap Tergrid's Lantern.
+keywords: Menace

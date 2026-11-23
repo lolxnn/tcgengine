@@ -1,0 +1,11 @@
+name: Teferi, Mage of Zhalfir
+oracle_id: 2b6cbd55-5adc-4a34-ac45-8531705a7ee1
+layout: normal
+mana_cost: {2}{U}{U}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 3/4
+oracle_text:
+  Flash
+  Creature cards you own that aren't on the battlefield have flash.
+  Each opponent can cast spells only any time they could cast a sorcery.
+keywords: Flash

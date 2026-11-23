@@ -1,0 +1,8 @@
+name: Common Bond
+oracle_id: d52e9255-62e7-479f-8def-e92b96efdb89
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Instant
+oracle_text:
+  Put a +1/+1 counter on target creature.
+  Put a +1/+1 counter on target creature.

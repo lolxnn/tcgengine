@@ -1,0 +1,10 @@
+name: Silumgar Butcher
+oracle_id: 77216efa-4f34-4534-9df3-918f0b888ce1
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Zombie Djinn
+power/toughness: 3/3
+oracle_text:
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  When this creature exploits a creature, target creature gets -3/-3 until end of turn.
+keywords: Exploit

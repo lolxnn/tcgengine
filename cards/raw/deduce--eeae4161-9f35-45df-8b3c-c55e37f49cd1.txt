@@ -1,0 +1,8 @@
+name: Deduce
+oracle_id: eeae4161-9f35-45df-8b3c-c55e37f49cd1
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Draw a card. Investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+keywords: Investigate

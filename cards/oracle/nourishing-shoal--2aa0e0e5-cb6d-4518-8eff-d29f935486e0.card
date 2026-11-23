@@ -1,0 +1,13 @@
+(card "Nourishing Shoal"
+  (oracle-id "2aa0e0e5-cb6d-4518-8eff-d29f935486e0")
+  (cost {X}{G}{G})
+  (types instant)
+  (subtypes arcane)
+  ; You may exile a green card with mana value X from your hand rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (exile-from c (cards-in you hand (and (color green) (mana-value = x) (not (is this)))))))))
+  ; You gain X life.
+  (spell (gain-life you x)))

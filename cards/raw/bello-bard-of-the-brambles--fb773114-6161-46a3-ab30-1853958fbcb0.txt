@@ -1,0 +1,8 @@
+name: Bello, Bard of the Brambles
+oracle_id: fb773114-6161-46a3-ab30-1853958fbcb0
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Legendary Creature — Raccoon Bard
+power/toughness: 3/3
+oracle_text:
+  During your turn, each non-Equipment artifact and non-Aura enchantment you control with mana value 4 or greater is a 4/4 Elemental creature in addition to its other types and has indestructible, haste, and "Whenever this creature deals combat damage to a player, draw a card."

@@ -1,0 +1,7 @@
+name: Finishing Blow
+oracle_id: 3c8a6c58-f4af-4809-af86-a931313fa71e
+layout: normal
+mana_cost: {4}{B}
+type_line: Instant
+oracle_text:
+  Destroy target creature or planeswalker.

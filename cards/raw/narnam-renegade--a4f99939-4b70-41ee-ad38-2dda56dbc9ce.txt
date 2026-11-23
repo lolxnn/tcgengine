@@ -1,0 +1,10 @@
+name: Narnam Renegade
+oracle_id: a4f99939-4b70-41ee-ad38-2dda56dbc9ce
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Warrior
+power/toughness: 1/2
+oracle_text:
+  Deathtouch
+  Revolt — This creature enters with a +1/+1 counter on it if a permanent left the battlefield under your control this turn.
+keywords: Revolt, Deathtouch

@@ -1,0 +1,5 @@
+name: Widespread Panic
+oracle_id: 853a3c2b-3d37-453a-8a77-4d90bd3a1cb7
+source: Scryfall rulings API
+
+- 2013-10-17 (wotc): Widespread Panic’s ability is put onto the stack after the library is shuffled.

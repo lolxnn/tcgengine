@@ -1,0 +1,10 @@
+name: Rancor
+oracle_id: 9d2d6479-531c-4ce1-b52b-00e36fa63b64
+layout: normal
+mana_cost: {G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+0 and has trample.
+  When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.
+keywords: Enchant

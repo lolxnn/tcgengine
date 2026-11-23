@@ -1,0 +1,11 @@
+name: Laelia, the Blade Reforged
+oracle_id: a0be9bb2-3234-4c6c-b8ce-0879b1f43003
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Spirit Warrior
+power/toughness: 2/2
+oracle_text:
+  Haste
+  Whenever Laelia attacks, exile the top card of your library. You may play that card this turn.
+  Whenever one or more cards are put into exile from your library and/or your graveyard, put a +1/+1 counter on Laelia.
+keywords: Haste

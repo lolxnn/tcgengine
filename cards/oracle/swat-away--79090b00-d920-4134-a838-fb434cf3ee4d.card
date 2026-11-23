@@ -1,0 +1,21 @@
+(card "Swat Away"
+  (oracle-id "79090b00-d920-4134-a838-fb434cf3ee4d")
+  (cost {2}{U}{U})
+  (types instant)
+  ; This spell costs {2} less to cast if a creature is attacking you.
+  ; (An attacker attacks you when its defending player is you and its attack target isn't a
+  ; permanent, as Heroic Return counts it.)
+  (static :zone stack
+    :if (> (sum-over a (permanents (and creature attacking))
+             (* (- 1 (count (except you (defending-player a))))
+                (- 1 (count (permanents (is (attack-target a)))))))
+           0)
+    (cost-reduction (is this) 2))
+  ; The owner of target spell or creature puts it on their choice of the top or bottom of their library.
+  ; (The owner's choice: 0 top, 1 bottom.)
+  (spell
+    (target t (union (spells) (permanents creature)))
+    (choose-number k :by (owner-of t) :max 1)
+    (if (= k 0)
+      (move t :to library)
+      :else (move t :to library :position bottom))))

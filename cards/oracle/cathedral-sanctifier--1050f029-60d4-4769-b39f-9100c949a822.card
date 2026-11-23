@@ -1,0 +1,8 @@
+(card "Cathedral Sanctifier"
+  (oracle-id "1050f029-60d4-4769-b39f-9100c949a822")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

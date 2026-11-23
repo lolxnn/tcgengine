@@ -1,0 +1,7 @@
+name: Flow of Ideas
+oracle_id: dd397a32-06b0-4530-b075-412e2881aa53
+layout: normal
+mana_cost: {5}{U}
+type_line: Sorcery
+oracle_text:
+  Draw a card for each Island you control.

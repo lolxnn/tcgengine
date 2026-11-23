@@ -1,0 +1,10 @@
+name: Gonti, Lord of Luxury
+oracle_id: d5be0ff6-39d9-4f9f-a028-e62dc38463f2
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Creature — Aetherborn Rogue
+power/toughness: 2/3
+oracle_text:
+  Deathtouch
+  When Gonti enters, look at the top four cards of target opponent's library, exile one of them face down, then put the rest on the bottom of that library in a random order. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.
+keywords: Deathtouch

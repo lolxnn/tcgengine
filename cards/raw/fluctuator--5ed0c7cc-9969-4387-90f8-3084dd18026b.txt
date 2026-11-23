@@ -1,0 +1,7 @@
+name: Fluctuator
+oracle_id: 5ed0c7cc-9969-4387-90f8-3084dd18026b
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Cycling abilities you activate cost {2} less to activate.

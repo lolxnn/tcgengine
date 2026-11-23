@@ -1,0 +1,11 @@
+name: Unshakable Tail
+oracle_id: 3d28e89d-d5e2-46b1-8dd2-d808b78f08fe
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Detective
+power/toughness: 3/2
+oracle_text:
+  When this creature enters and at the beginning of your upkeep, surveil 1.
+  Whenever one or more creature cards are put into your graveyard from your library, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  {2}, Sacrifice a Clue: Return this card from your graveyard to your hand.
+keywords: Surveil, Investigate

@@ -1,0 +1,12 @@
+(card "Griselbrand"
+  (oracle-id "f759d112-76db-4091-a22b-b9f19ab6fa5f")
+  (cost {4}{B}{B}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes demon)
+  (pt 7 7)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Pay 7 life: Draw seven cards.
+  (activated (cost (pay-life 7)) (draw you 7)))

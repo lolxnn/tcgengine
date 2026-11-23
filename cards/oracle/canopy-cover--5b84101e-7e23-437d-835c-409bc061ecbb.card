@@ -1,0 +1,13 @@
+(card "Canopy Cover"
+  (oracle-id "5b84101e-7e23-437d-835c-409bc061ecbb")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature can't be blocked except by creatures with flying or reach.
+  ; Enchanted creature can't be the target of spells or abilities your opponents control.
+  ; ("Your opponents": the Aura's controller's, not hexproof: ruling.)
+  (static (affect (enchanted)
+    (block-restriction (or (has flying) (has reach)))
+    (cant-be-targeted-by (controlled-by (opponents))))))

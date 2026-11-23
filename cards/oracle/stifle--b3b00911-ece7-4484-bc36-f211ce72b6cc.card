@@ -1,0 +1,6 @@
+(card "Stifle"
+  (oracle-id "b3b00911-ece7-4484-bc36-f211ce72b6cc")
+  (cost {U})
+  (types instant)
+  ; Counter target activated or triggered ability.
+  (spell (target a (abilities)) (counter a)))

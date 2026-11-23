@@ -1,0 +1,7 @@
+name: Echoing Truth
+oracle_id: ef100544-3e6d-4661-a1d1-8b02e58c059c
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Return target nonland permanent and all other permanents with the same name as that permanent to their owners' hands.

@@ -1,0 +1,6 @@
+name: Demon of Fate's Design
+oracle_id: 53716e0b-4d4e-40b0-8370-38e11f73d195
+source: Scryfall rulings API
+
+- 2023-07-28 (wotc): If you cast a spell for another cost "rather than paying its mana cost," you can't choose to cast it for any alternative costs. You can, however, pay additional costs. If the card has any mandatory additional costs, those must be paid to cast the card.
+- 2023-07-28 (wotc): If you cast a spell with {X} in its mana cost this way, the only legal choice for X is 0.

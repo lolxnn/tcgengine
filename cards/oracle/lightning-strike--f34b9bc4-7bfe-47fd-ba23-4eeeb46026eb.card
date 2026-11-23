@@ -1,0 +1,8 @@
+(card "Lightning Strike"
+  (oracle-id "f34b9bc4-7bfe-47fd-ba23-4eeeb46026eb")
+  (cost {1}{R})
+  (types instant)
+  ; Lightning Strike deals 3 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 3 t)))

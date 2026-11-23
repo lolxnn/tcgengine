@@ -1,0 +1,7 @@
+name: Flicker
+oracle_id: 19ea326f-45ff-4bc0-a957-7d3f22dd8c6f
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It will trigger "enters" abilities and "leaves the battlefield" abilities. Note that the card does not go to the graveyard, so it will not trigger "goes to the graveyard" abilities.
+- 2004-10-04 (wotc): This could be used to make the target of another spell or ability illegal if this wasn't a sorcery (which makes it really hard to do that). This is because the Flickered permanent leaves the battlefield and then returns as a completely different permanent, and the targeted spell will not recognize it.
+- 2005-08-01 (wotc): This spell effectively "resets" the permanent to being just like it was freshly cast. All counters, Auras, effects, and so on are removed when it is exiled. Then it comes back onto the battlefield like new.

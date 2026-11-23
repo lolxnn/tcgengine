@@ -1,0 +1,5 @@
+name: Unsubstantiate
+oracle_id: c387f46f-ad91-4964-8dc6-acefe537fe3c
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If a spell is returned to its owner's hand, it's removed from the stack and thus will not resolve. The spell isn't countered; it just no longer exists. This works against a spell that can't be countered.

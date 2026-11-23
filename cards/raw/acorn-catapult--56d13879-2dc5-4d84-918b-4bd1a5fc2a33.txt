@@ -1,0 +1,7 @@
+name: Acorn Catapult
+oracle_id: 56d13879-2dc5-4d84-918b-4bd1a5fc2a33
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: This artifact deals 1 damage to any target. That permanent's controller or that player creates a 1/1 green Squirrel creature token.

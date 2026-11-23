@@ -1,0 +1,6 @@
+name: Elenda, the Dusk Rose
+oracle_id: ce35f262-b93f-4409-8b33-26a7ed7abac8
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): If Elenda dies at the same time as another creature, both of its triggered abilities trigger. However, the first one won't do anything since you can't put a +1/+1 counter on Elenda.
+- 2018-01-19 (wotc): To determine how many Vampire tokens are created, use Elenda's power as it last existed on the battlefield.

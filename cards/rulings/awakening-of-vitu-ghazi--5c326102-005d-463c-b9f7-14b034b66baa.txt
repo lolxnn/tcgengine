@@ -1,0 +1,7 @@
+name: Awakening of Vitu-Ghazi
+oracle_id: 5c326102-005d-463c-b9f7-14b034b66baa
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Awakening of Vitu-Ghazi doesn’t untap the land that becomes a creature.
+- 2019-05-03 (wotc): Awakening of Vitu-Ghazi’s effect lasts indefinitely. It doesn’t wear off during the cleanup step.
+- 2019-05-03 (wotc): The target land loses the name it had, and its name is just Vitu-Ghazi. It keeps any types and abilities it had.

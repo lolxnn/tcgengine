@@ -1,0 +1,10 @@
+(card "Mystical Tutor"
+  (oracle-id "fb81f95c-70f8-4eb7-8d15-15d0ae23ec03")
+  (cost {U})
+  (types instant)
+  ; Search your library for an instant or sorcery card, reveal it, then shuffle and put that card on top.
+  (spell
+    (search c you library (or instant sorcery) 1)
+    (reveal c)
+    (shuffle you)
+    (move c :to library)))

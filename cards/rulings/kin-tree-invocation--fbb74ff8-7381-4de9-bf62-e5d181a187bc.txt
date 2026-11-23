@@ -1,0 +1,6 @@
+name: Kin-Tree Invocation
+oracle_id: fbb74ff8-7381-4de9-bf62-e5d181a187bc
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): If you control no creatures as Kin-Tree Invocation resolves, you’ll put a 0/0 token onto the battlefield. Unless something else is raising its toughness above 0, it will immediately be put into its owner’s graveyard and then cease to exist. Any abilities that trigger when a creature enters the battlefield or dies will trigger.
+- 2014-09-20 (wotc): The value of X is determined only once, as Kin-Tree Invocation resolves. The power and toughness of the Spirit Warrior token doesn’t later change if the greatest toughness among creatures you control changes.

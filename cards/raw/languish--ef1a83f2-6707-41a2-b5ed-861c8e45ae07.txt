@@ -1,0 +1,7 @@
+name: Languish
+oracle_id: ef1a83f2-6707-41a2-b5ed-861c8e45ae07
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Sorcery
+oracle_text:
+  All creatures get -4/-4 until end of turn.

@@ -1,0 +1,5 @@
+name: Demonic Vigor
+oracle_id: 00cb93a8-5d33-4c6a-9e2a-4b3560f76f3f
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): Demonic Vigor can enchant a token, but its last ability won’t return the token to your hand.

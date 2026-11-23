@@ -1,0 +1,9 @@
+name: Curse of Echoes
+oracle_id: c99bac4b-7eec-4fdf-b344-0cf9639ff073
+layout: normal
+mana_cost: {4}{U}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  Whenever enchanted player casts an instant or sorcery spell, each other player may copy that spell and may choose new targets for the copy they control.
+keywords: Enchant

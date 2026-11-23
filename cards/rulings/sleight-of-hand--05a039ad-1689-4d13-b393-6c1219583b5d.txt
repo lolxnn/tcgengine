@@ -1,0 +1,5 @@
+name: Sleight of Hand
+oracle_id: 05a039ad-1689-4d13-b393-6c1219583b5d
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If there is only one card in your library, you put it into your hand.

@@ -1,0 +1,9 @@
+(card "Infernal Grasp"
+  (oracle-id "94f0a572-e91c-4b56-a5d1-6cbbeabd210d")
+  (cost {1}{B})
+  (types instant)
+  ; Destroy target creature. You lose 2 life.
+  (spell
+    (target t creature-permanent)
+    (destroy t)
+    (lose-life you 2)))

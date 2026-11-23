@@ -1,0 +1,5 @@
+name: Spell Rupture
+oracle_id: 934c50aa-7d2e-4c9e-b91b-1e8c4055e1c6
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): The value of X is the greatest power among creatures you control when Spell Rupture resolves. If you control no creatures at that time, X will be 0. The target spell’s controller can choose to pay {0} (simply by indicating they wish to do so). That player can also choose to not pay {0} and the spell will be countered.

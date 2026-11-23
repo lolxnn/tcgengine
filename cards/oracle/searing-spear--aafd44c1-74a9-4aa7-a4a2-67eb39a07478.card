@@ -1,0 +1,6 @@
+(card "Searing Spear"
+  (oracle-id "aafd44c1-74a9-4aa7-a4a2-67eb39a07478")
+  (cost {1}{R})
+  (types instant)
+  ; Searing Spear deals 3 damage to any target.
+  (spell (target t any-target) (damage this 3 t)))

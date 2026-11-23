@@ -1,0 +1,7 @@
+name: Griptide
+oracle_id: 5a6bbc45-6cb8-40ff-9f7c-7b2c5713dd78
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Put target creature on top of its owner's library.

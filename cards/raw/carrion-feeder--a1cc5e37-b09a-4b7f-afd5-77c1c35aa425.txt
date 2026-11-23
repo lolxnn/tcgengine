@@ -1,0 +1,9 @@
+name: Carrion Feeder
+oracle_id: a1cc5e37-b09a-4b7f-afd5-77c1c35aa425
+layout: normal
+mana_cost: {B}
+type_line: Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  This creature can't block.
+  Sacrifice a creature: Put a +1/+1 counter on this creature.

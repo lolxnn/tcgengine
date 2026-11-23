@@ -1,0 +1,6 @@
+name: Rakshasa Vizier
+oracle_id: 9bdef081-1408-4125-82c3-04296dee05d5
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): Exiling cards from your graveyard to pay the cost of a spell with delve is a single action. It will cause Rakshasa Vizier’s ability to trigger once, putting a number of +1/+1 counters on it equal to the number of cards you exiled.
+- 2014-09-20 (wotc): If a card is exiled “instead” of being put into a graveyard, Rakshasa Vizier’s ability won’t trigger.

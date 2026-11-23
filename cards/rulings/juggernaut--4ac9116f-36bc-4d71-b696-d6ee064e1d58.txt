@@ -1,0 +1,5 @@
+name: Juggernaut
+oracle_id: 4ac9116f-36bc-4d71-b696-d6ee064e1d58
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): If Juggernaut can't attack for any reason (such as being tapped or having come under your control that turn), then it doesn't attack. If there's a cost associated with having it attack, you're not forced to pay that cost, so it doesn't have to attack in that case either.

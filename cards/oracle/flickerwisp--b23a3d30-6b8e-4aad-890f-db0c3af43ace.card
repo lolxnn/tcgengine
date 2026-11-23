@@ -1,0 +1,14 @@
+(card "Flickerwisp"
+  (oracle-id "b23a3d30-6b8e-4aad-890f-db0c3af43ace")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, exile another target permanent. Return that card to the
+  ; battlefield under its owner's control at the beginning of the next end step.
+  (triggered (enters x (is this))
+    (target t (permanents other))
+    (as e (exile t))
+    (delayed (step-begins end) :once (move e :to battlefield))))

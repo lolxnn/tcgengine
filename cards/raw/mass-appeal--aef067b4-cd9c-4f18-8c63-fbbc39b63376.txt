@@ -1,0 +1,7 @@
+name: Mass Appeal
+oracle_id: aef067b4-cd9c-4f18-8c63-fbbc39b63376
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Draw a card for each Human you control.

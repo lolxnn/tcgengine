@@ -1,0 +1,9 @@
+(card "Mind Shatter"
+  (oracle-id "26809033-a823-4251-887e-0410a545f993")
+  (cost {X}{B}{B})
+  (types sorcery)
+  ; Target player discards X cards at random.
+  (spell
+    (target p (players))
+    (choose-random c (cards-in p hand) :count x)
+    (discard c)))

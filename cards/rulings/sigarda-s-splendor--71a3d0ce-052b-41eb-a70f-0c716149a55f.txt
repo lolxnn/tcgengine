@@ -1,0 +1,5 @@
+name: Sigarda's Splendor
+oracle_id: 71a3d0ce-052b-41eb-a70f-0c716149a55f
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): You will note your life total as the second ability resolves, even if you don't draw a card.

@@ -1,0 +1,7 @@
+name: Nazahn, Revered Bladesmith
+oracle_id: a3a6c024-43de-4f5c-a1d6-c48a0c96a43b
+source: Scryfall rulings API
+
+- 2017-08-25 (wotc): If a creature is attacking a planeswalker, its controller is that creature's defending player.
+- 2017-08-25 (wotc): If more than one equipped creature you control attacks, Nazahn's last ability triggers once for each of those creatures. It doesn't trigger additional times for additional Equipment attached to an attacking creature.
+- 2017-08-25 (wotc): Nazahn's last ability can target a creature controlled only by the defending player who is being attacked by the attacking creature that caused the ability to trigger. For example, if an unequipped Nazahn is attacking player A and an equipped creature is attacking player B, Nazahn's ability can target only a creature player B controls.

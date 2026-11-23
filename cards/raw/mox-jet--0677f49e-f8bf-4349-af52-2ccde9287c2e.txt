@@ -1,0 +1,7 @@
+name: Mox Jet
+oracle_id: 0677f49e-f8bf-4349-af52-2ccde9287c2e
+layout: normal
+mana_cost: {0}
+type_line: Artifact
+oracle_text:
+  {T}: Add {B}.

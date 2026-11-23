@@ -1,0 +1,10 @@
+(card "Canopy Vista"
+  (oracle-id "dcb7e046-f01b-497c-88e5-57794eb30ce5")
+  (types land)
+  (subtypes forest plains)
+  ; ({T}: Add {G} or {W}.)
+  ; This land enters tapped unless you control two or more basic lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (supertype basic) (controlled-by you)))) 2)
+      (modify tapped))))

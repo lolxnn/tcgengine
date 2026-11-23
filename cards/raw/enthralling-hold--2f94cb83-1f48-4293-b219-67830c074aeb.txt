@@ -1,0 +1,10 @@
+name: Enthralling Hold
+oracle_id: 2f94cb83-1f48-4293-b219-67830c074aeb
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  You can't choose an untapped creature as this spell's target as you cast it.
+  You control enchanted creature.
+keywords: Enchant

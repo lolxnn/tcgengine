@@ -521,7 +521,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             (Expr::StackAbilities(k, Box::new(pred_opt(l.get(rest), cx)?)), Ty::Objects)
         }
         //: (union OBJECTS…)
-        //: The objects of every set, in the order given. Yields objects.
+        //: The objects of every set, in the order given, each once (an object in several sets is in it once).
+        //: Yields objects.
         "union" => {
             let mut parts = Vec::new();
             for a in &l[1..] {

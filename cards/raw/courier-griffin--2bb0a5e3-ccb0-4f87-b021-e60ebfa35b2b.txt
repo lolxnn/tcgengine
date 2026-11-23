@@ -1,0 +1,10 @@
+name: Courier Griffin
+oracle_id: 2bb0a5e3-ccb0-4f87-b021-e60ebfa35b2b
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Griffin
+power/toughness: 2/3
+oracle_text:
+  Flying
+  When this creature enters, you gain 2 life.
+keywords: Flying

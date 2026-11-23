@@ -1,0 +1,10 @@
+name: Merfolk Trickster
+oracle_id: f712aed5-d6e0-45d3-ae20-518b765ce9da
+layout: normal
+mana_cost: {U}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 2/2
+oracle_text:
+  Flash
+  When this creature enters, tap target creature an opponent controls. It loses all abilities until end of turn.
+keywords: Flash

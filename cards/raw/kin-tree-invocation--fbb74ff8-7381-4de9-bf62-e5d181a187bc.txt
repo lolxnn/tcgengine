@@ -1,0 +1,7 @@
+name: Kin-Tree Invocation
+oracle_id: fbb74ff8-7381-4de9-bf62-e5d181a187bc
+layout: normal
+mana_cost: {B}{G}
+type_line: Sorcery
+oracle_text:
+  Create an X/X black and green Spirit Warrior creature token, where X is the greatest toughness among creatures you control.

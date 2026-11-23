@@ -1,0 +1,13 @@
+(card "Legerdemain"
+  (oracle-id "107d5f67-1395-444f-b612-c5cc770df956")
+  (cost {2}{U}{U})
+  (types sorcery)
+  ; Exchange control of target artifact or creature and another target permanent that shares one of those types with it.
+  ; (The second target's legality is checked again on resolution: if they no longer share a
+  ; type, it is illegal and the exchange doesn't happen, rulings 2008-04-01.)
+  (spell
+    (target t (permanents (or artifact creature)))
+    (target u (permanents (or (and artifact (shares-type-with (permanents (and (is t) artifact))))
+                              (and creature (shares-type-with (permanents (and (is t) creature))))))
+      :other-than t)
+    (exchange-control t u)))

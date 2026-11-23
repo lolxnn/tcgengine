@@ -1,0 +1,11 @@
+name: Auntie's Snitch
+oracle_id: d2964a68-36d9-4b05-8f34-540969b410bf
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Goblin Rogue
+power/toughness: 3/1
+oracle_text:
+  This creature can't block.
+  Prowl {1}{B} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Goblin or Rogue.)
+  Whenever a Goblin or Rogue you control deals combat damage to a player, if this card is in your graveyard, you may return this card to your hand.
+keywords: Prowl

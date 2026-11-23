@@ -1,0 +1,11 @@
+(card "Demonic Vigor"
+  (oracle-id "00cb93a8-5d33-4c6a-9e2a-4b3560f76f3f")
+  (cost {B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; When enchanted creature dies, return that card to its owner's hand.
+  (triggered (dies d (is (enchanted))) (move (new-object d) :to hand)))

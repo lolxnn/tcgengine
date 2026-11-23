@@ -1,0 +1,10 @@
+name: Misthollow Griffin
+oracle_id: a990e744-bfc4-435d-aef6-6256ac10f5a6
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Griffin
+power/toughness: 3/3
+oracle_text:
+  Flying
+  You may cast this card from exile.
+keywords: Flying

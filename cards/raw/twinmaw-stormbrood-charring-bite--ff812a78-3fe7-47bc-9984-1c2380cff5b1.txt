@@ -1,0 +1,17 @@
+name: Twinmaw Stormbrood // Charring Bite
+oracle_id: ff812a78-3fe7-47bc-9984-1c2380cff5b1
+layout: adventure
+faces: 2
+face 1: Twinmaw Stormbrood
+  mana_cost: {5}{W}
+  type_line: Creature — Dragon
+  power/toughness: 5/4
+  oracle_text:
+    Flying
+    When this creature enters, you gain 5 life.
+face 2: Charring Bite
+  mana_cost: {1}{R}
+  type_line: Sorcery — Omen
+  oracle_text:
+    Charring Bite deals 5 damage to target creature without flying. (Then shuffle this card into its owner's library.)
+keywords: Flying

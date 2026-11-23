@@ -1,0 +1,6 @@
+name: Path of Peace
+oracle_id: b7593cf8-4dcb-473b-a2ef-180fffe66738
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): If the target creature is an illegal target by the time Path of Peace tries to resolve, the spell doesn't resolve. No player gains life.
+- 2018-03-16 (wotc): You are a creature's owner if the card representing it began the game in your deck, or if it's a token that entered the battlefield under your control. If Path of Peace targets a creature that you own but an opponent controls, you'll gain 4 life.

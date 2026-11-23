@@ -1,0 +1,12 @@
+name: Misdirection
+oracle_id: c39e5fb0-6de3-4105-ad3c-0ecb8951a1d5
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If there is no other legal target for the spell, this does not change the target.
+- 2004-10-04 (wotc): Once the spell resolves, the new target is considered to be targeted by the deflected spell. This will trigger any effects which trigger on being targeted.
+- 2004-10-04 (wotc): The target of a spell that targets another spell on the stack can be changed to any other spell on the stack, even if the new target will resolve before the spell does.
+- 2004-10-04 (wotc): This does not check if the current target is legal. It just checks if the spell has a single target.
+- 2004-10-04 (wotc): This only targets the spell being changed, not the original or new target of the spell it is affecting.
+- 2004-10-04 (wotc): You can choose to make a spell on the stack target this spell (if such a target choice would be legal had the spell been cast while this spell was on the stack). The new target for the deflected spell is not chosen until this spell resolves. This spell is still on the stack when new targets are selected for the spell.
+- 2004-10-04 (wotc): You can’t make a spell which is on the stack target itself.
+- 2004-10-04 (wotc): You choose the spell to target on announcement, but you pick the new target for that spell on resolution.

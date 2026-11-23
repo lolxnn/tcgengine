@@ -1,0 +1,12 @@
+(card "Infernal Scarring"
+  (oracle-id "3fc640dd-6292-4d36-82fb-bd366bc00bd3")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+0 and has "When this creature dies, draw a card."
+  (static
+    (affect (enchanted)
+      (modify-pt 2 0)
+      (add-ability (triggered (dies x (is this)) (draw you 1))))))

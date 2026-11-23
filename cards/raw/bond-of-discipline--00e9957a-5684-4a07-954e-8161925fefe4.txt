@@ -1,0 +1,7 @@
+name: Bond of Discipline
+oracle_id: 00e9957a-5684-4a07-954e-8161925fefe4
+layout: normal
+mana_cost: {4}{W}
+type_line: Sorcery
+oracle_text:
+  Tap all creatures your opponents control. Creatures you control gain lifelink until end of turn.

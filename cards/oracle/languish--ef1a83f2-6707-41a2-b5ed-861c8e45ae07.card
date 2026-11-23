@@ -1,0 +1,7 @@
+(card "Languish"
+  (oracle-id "ef1a83f2-6707-41a2-b5ed-861c8e45ae07")
+  (cost {2}{B}{B})
+  (types sorcery)
+  ; All creatures get -4/-4 until end of turn.
+  (spell
+    (effect :end-of-turn (affect (permanents creature) (modify-pt -4 -4)))))

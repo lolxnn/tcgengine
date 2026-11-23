@@ -1,0 +1,9 @@
+name: Paradox Haze
+oracle_id: daff0e7b-08f2-435f-97b9-9b000e94ffa8
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant player
+  At the beginning of enchanted player's first upkeep each turn, that player gets an additional upkeep step after this step.
+keywords: Enchant

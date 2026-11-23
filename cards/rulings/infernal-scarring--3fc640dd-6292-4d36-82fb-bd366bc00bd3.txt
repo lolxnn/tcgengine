@@ -1,0 +1,6 @@
+name: Infernal Scarring
+oracle_id: 3fc640dd-6292-4d36-82fb-bd366bc00bd3
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If Infernal Scarring and the enchanted creature are destroyed at the same time, the player will draw a card.
+- 2020-06-23 (wotc): The player who controlled the creature when it died is the one who will draw a card.

@@ -1,0 +1,11 @@
+name: Lathril, Blade of the Elves
+oracle_id: 9b568c34-ba0a-44a7-a0ee-bee3a37b3396
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Legendary Creature — Elf Noble
+power/toughness: 2/3
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Whenever Lathril deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.
+  {T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life.
+keywords: Menace

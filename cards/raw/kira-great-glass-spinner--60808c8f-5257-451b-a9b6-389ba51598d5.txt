@@ -1,0 +1,10 @@
+name: Kira, Great Glass-Spinner
+oracle_id: 60808c8f-5257-451b-a9b6-389ba51598d5
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Creature — Spirit
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Creatures you control have "Whenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or ability."
+keywords: Flying

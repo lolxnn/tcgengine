@@ -1,0 +1,10 @@
+name: Chandra, Fire Artisan
+oracle_id: 2867d539-6a63-4fae-aae2-a7fdd4dd9f28
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Planeswalker — Chandra
+loyalty: 4
+oracle_text:
+  Whenever one or more loyalty counters are removed from Chandra, she deals that much damage to target opponent or planeswalker.
+  +1: Exile the top card of your library. You may play it this turn.
+  −7: Exile the top seven cards of your library. You may play them this turn.

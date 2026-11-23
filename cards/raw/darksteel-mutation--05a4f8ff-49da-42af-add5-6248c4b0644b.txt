@@ -1,0 +1,9 @@
+name: Darksteel Mutation
+oracle_id: 05a4f8ff-49da-42af-add5-6248c4b0644b
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature is an Insect artifact creature with base power and toughness 0/1 and has indestructible, and it loses all other abilities, card types, and creature types.
+keywords: Enchant

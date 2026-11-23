@@ -1,0 +1,9 @@
+name: Curse of Bloodletting
+oracle_id: 3383a72f-fb83-4b9a-aca6-b736ed929c2e
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  If a source would deal damage to enchanted player, it deals double that damage to that player instead.
+keywords: Enchant, Double

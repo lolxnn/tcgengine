@@ -1,0 +1,5 @@
+name: Loxodon Smiter
+oracle_id: 18ac2282-83af-4acc-b20b-6a95771da688
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): If you discard Loxodon Smiter and put it onto the battlefield, you've still discarded a card. Abilities that trigger when you discard a card (such as the one from Liliana's Caress) will still trigger.

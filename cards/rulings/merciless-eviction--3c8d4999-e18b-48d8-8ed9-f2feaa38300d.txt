@@ -1,0 +1,5 @@
+name: Merciless Eviction
+oracle_id: 3c8d4999-e18b-48d8-8ed9-f2feaa38300d
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): You choose the mode as you cast the spell.

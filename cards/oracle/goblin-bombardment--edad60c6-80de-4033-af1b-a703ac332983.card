@@ -1,0 +1,8 @@
+(card "Goblin Bombardment"
+  (oracle-id "edad60c6-80de-4033-af1b-a703ac332983")
+  (cost {1}{R})
+  (types enchantment)
+  ; Sacrifice a creature: This enchantment deals 1 damage to any target.
+  (activated (cost (sacrifice s (permanents (and creature (controlled-by you)))))
+    (target t any-target)
+    (damage this 1 t)))

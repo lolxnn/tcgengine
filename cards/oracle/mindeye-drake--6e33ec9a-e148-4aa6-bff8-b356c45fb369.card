@@ -1,0 +1,10 @@
+(card "Mindeye Drake"
+  (oracle-id "6e33ec9a-e148-4aa6-bff8-b356c45fb369")
+  (cost {4}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 5)
+  ; Flying
+  (keyword flying)
+  ; When this creature dies, target player mills five cards.
+  (triggered (dies x (is this)) (target p (players)) (mill p 5)))

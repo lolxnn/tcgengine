@@ -1,0 +1,8 @@
+name: Cathartic Reunion
+oracle_id: 0f3c3e5f-6af3-4af2-8703-4ccc8ed8f675
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, discard two cards.
+  Draw three cards.

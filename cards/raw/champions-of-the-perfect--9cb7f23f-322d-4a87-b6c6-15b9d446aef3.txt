@@ -1,0 +1,11 @@
+name: Champions of the Perfect
+oracle_id: 9cb7f23f-322d-4a87-b6c6-15b9d446aef3
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 6/6
+oracle_text:
+  As an additional cost to cast this spell, behold an Elf and exile it. (Exile an Elf you control or an Elf card from your hand.)
+  Whenever you cast a creature spell, draw a card.
+  When this creature leaves the battlefield, return the exiled card to its owner's hand.
+keywords: Behold

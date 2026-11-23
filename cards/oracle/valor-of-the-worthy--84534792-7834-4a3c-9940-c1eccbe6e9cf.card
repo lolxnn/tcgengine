@@ -1,0 +1,14 @@
+(card "Valor of the Worthy"
+  (oracle-id "84534792-7834-4a3c-9940-c1eccbe6e9cf")
+  (cost {W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; When enchanted creature leaves the battlefield, create a 1/1 white Spirit creature token with flying.
+  (triggered (moves x (is (enchanted)) :from battlefield)
+    (create-tokens 1
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1)
+        (keyword flying)))))

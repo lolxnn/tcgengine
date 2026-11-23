@@ -1,0 +1,14 @@
+(card "Rune of Flight"
+  (oracle-id "829a4110-9209-45e9-b1a5-25e005711118")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura rune)
+  ; Enchant permanent
+  (enchant any)
+  ; When this Aura enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; As long as enchanted permanent is a creature, it has flying.
+  (static (affect (permanents (and (is (enchanted)) creature)) (add-ability (keyword flying))))
+  ; As long as enchanted permanent is an Equipment, it has "Equipped creature has flying."
+  (static (affect (permanents (and (is (enchanted)) (subtype equipment)))
+    (add-ability (static (affect (enchanted) (add-ability (keyword flying))))))))

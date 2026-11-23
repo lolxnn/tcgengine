@@ -1,0 +1,6 @@
+name: Auntie's Snitch
+oracle_id: d2964a68-36d9-4b05-8f34-540969b410bf
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): If a Goblin or Rogue you control deals combat damage to a player while Auntie's Snitch is in your graveyard, you can return Auntie's Snitch to your hand, then you can cast it for its prowl cost that turn.
+- 2008-04-01 (wotc): The last ability will trigger only if Auntie's Snitch is in your graveyard at the moment a Goblin or Rogue deals combat damage to a player. The ability will check again when it tries to resolve. If Auntie's Snitch hasn't left the graveyard by this time, you may return it to your hand.

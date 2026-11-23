@@ -1,0 +1,9 @@
+name: Scale Up
+oracle_id: 2fd025ef-14f5-4621-831d-dd12b7c604dd
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Until end of turn, target creature you control becomes a green Wurm with base power and toughness 6/4.
+  Overload {4}{G}{G} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

@@ -1,0 +1,10 @@
+(card "Last Breath"
+  (oracle-id "e6fb4f0d-ce49-4913-a2ef-88365e4916cf")
+  (cost {1}{W})
+  (types instant)
+  ; Exile target creature with power 2 or less. Its controller gains 4 life.
+  (spell
+    (target t (permanents (and creature (power <= 2))))
+    (let p (controller-of t))
+    (exile t)
+    (gain-life p 4)))

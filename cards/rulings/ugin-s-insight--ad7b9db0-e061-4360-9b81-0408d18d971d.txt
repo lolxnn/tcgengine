@@ -1,0 +1,6 @@
+name: Ugin's Insight
+oracle_id: ad7b9db0-e061-4360-9b81-0408d18d971d
+source: Scryfall rulings API
+
+- 2015-08-25 (wotc): If X is 0, you won't scry at all. Any abilities that trigger whenever you scry won't trigger.
+- 2015-08-25 (wotc): Use the highest mana value among permanents you control as Ugin's Insight resolves to determine how many cards you scry.

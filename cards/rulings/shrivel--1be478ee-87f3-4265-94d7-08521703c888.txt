@@ -1,0 +1,5 @@
+name: Shrivel
+oracle_id: 1be478ee-87f3-4265-94d7-08521703c888
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): Only creatures on the battlefield as Shrivel resolves are affected.

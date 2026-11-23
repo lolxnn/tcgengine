@@ -1,0 +1,10 @@
+name: Hixus, Prison Warden
+oracle_id: 02bff648-fbad-4d61-ab09-93993a5fda58
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 4/4
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Whenever a creature deals combat damage to you, if Hixus entered this turn, exile that creature until Hixus leaves the battlefield. (That creature returns under its owner's control.)
+keywords: Flash

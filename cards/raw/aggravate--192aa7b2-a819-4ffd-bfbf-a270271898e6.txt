@@ -1,0 +1,7 @@
+name: Aggravate
+oracle_id: 192aa7b2-a819-4ffd-bfbf-a270271898e6
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Instant
+oracle_text:
+  Aggravate deals 1 damage to each creature target player controls. Each creature dealt damage this way attacks this turn if able.

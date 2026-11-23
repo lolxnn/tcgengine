@@ -1,0 +1,11 @@
+(card "Attended Knight"
+  (oracle-id "b3eb8f65-5eba-42a9-a1b4-4f37b14d03d9")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; When this creature enters, create a 1/1 white Soldier creature token.
+  (triggered (enters x (is this))
+    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))

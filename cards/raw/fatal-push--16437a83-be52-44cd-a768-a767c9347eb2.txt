@@ -1,0 +1,9 @@
+name: Fatal Push
+oracle_id: 16437a83-be52-44cd-a768-a767c9347eb2
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Destroy target creature if it has mana value 2 or less.
+  Revolt — Destroy that creature if it has mana value 4 or less instead if a permanent left the battlefield under your control this turn.
+keywords: Revolt

@@ -1,0 +1,11 @@
+name: Spelltwine
+oracle_id: 307e68e0-5095-474c-af02-bfcb2e463763
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): If one of Spelltwine’s targets is illegal when Spelltwine tries to resolve, you’ll still exile and copy the remaining legal target.
+- 2012-07-01 (wotc): If the card has X in its mana cost, you must choose 0 as its value.
+- 2012-07-01 (wotc): If you cast a card “without paying its mana cost,” you can’t pay any alternative costs. You can pay additional costs such as kicker costs. If the card has mandatory additional costs, you must pay those.
+- 2012-07-01 (wotc): Spelltwine has two targets: the instant or sorcery card in your graveyard and the one in an opponent’s graveyard. You can’t cast Spelltwine unless you can choose both legal targets.
+- 2012-07-01 (wotc): The copies are created in exile and cast from exile. The cards remain exiled.
+- 2012-07-01 (wotc): The copy you cast first will already be on the stack when you cast the other copy. If that spell targets a spell, you may choose the first copy as a legal target.
+- 2012-07-01 (wotc): You can cast the copies in either order.

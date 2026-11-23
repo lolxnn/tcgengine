@@ -1,0 +1,9 @@
+name: Acrobatic Cheerleader
+oracle_id: d8ce3f18-26fe-47e8-be8b-0d89d7de7038
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Survivor
+power/toughness: 2/2
+oracle_text:
+  Survival — At the beginning of your second main phase, if this creature is tapped, put a flying counter on it. This ability triggers only once.
+keywords: Survival

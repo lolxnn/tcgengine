@@ -1,0 +1,10 @@
+name: Arcbound Lancer
+oracle_id: fd6ffa00-170b-46d2-810a-f255de62b9d7
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Beast
+power/toughness: 0/0
+oracle_text:
+  First strike
+  Modular 4 (This creature enters with four +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+keywords: First strike, Modular

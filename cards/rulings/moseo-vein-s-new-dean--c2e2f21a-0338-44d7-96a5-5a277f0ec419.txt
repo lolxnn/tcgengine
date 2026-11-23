@@ -1,0 +1,6 @@
+name: Moseo, Vein's New Dean
+oracle_id: c2e2f21a-0338-44d7-96a5-5a277f0ec419
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If a card in a graveyard has {X} in its mana cost, X is 0 for the purpose of determining its mana value.
+- 2026-03-20 (wotc): Moseo's last ability will check as your end step starts to see if you gained life this turn. If you didn't, the ability won't trigger at all. It's not possible to gain life during your end step in time to have the ability trigger.

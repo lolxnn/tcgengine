@@ -1,0 +1,9 @@
+name: Dubious Challenge
+oracle_id: f73bf7c5-e43d-4684-8588-2fb400f2ca31
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): In a multiplayer game, you must choose the target opponent before you look at your top ten cards and decide what to exile.
+- 2016-09-20 (wotc): The cards that you look at but don't exile never leave your library. They're shuffled along with the rest of your library.
+- 2016-09-20 (wotc): The creature cards you exile are face up. Your opponent can see them while deciding whether to take one and which to take.
+- 2016-09-20 (wotc): You may choose to exile no creature cards, even if there are one or more among the top ten cards of your library.
+- 2016-09-20 (wotc): You may choose to exile only one creature card. If you do, the target opponent chooses who gets the card.

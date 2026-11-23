@@ -1,0 +1,10 @@
+name: Unpredictable Cyclone
+oracle_id: 5b67a944-ab0b-4155-8bc0-becb1b38b3bb
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Artifact, creature, enchantment, instant, planeswalker, and sorcery are card types. Supertypes (such as legendary) and subtypes (such as Giant) are not.
+- 2020-04-17 (wotc): If a spell has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2020-04-17 (wotc): If the cycled card has multiple card types, you stop when you exile a card that shares any of those types. You don’t exile card to find one that shares all of its types, and you can’t choose to keep going to find a different one of those types.
+- 2020-04-17 (wotc): If you cast a spell “without paying its mana cost,” you can’t choose to cast it for any alternative costs. You can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, such as that of Swallow Whole, those must be paid to cast the card.
+- 2020-04-17 (wotc): If you exile your entire library without exiling a card that shares a card type, you put the library back in a random order and continue. You won’t draw a card.
+- 2020-04-17 (wotc): If you wish to cast the last exiled card, you do so as part of the resolution of the cycling ability. You can’t wait to cast it later. Timing permissions based on a card’s type are ignored.

@@ -1,0 +1,8 @@
+name: Rite of the Raging Storm
+oracle_id: 984f92dd-cb9b-4421-a8e6-75bfe566be10
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Enchantment
+oracle_text:
+  Creatures named Lightning Rager can't attack you or planeswalkers you control.
+  At the beginning of each player's upkeep, that player creates a 5/1 red Elemental creature token named Lightning Rager. It has trample, haste, and "At the beginning of the end step, sacrifice this token."

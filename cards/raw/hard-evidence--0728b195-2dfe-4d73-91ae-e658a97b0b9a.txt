@@ -1,0 +1,9 @@
+name: Hard Evidence
+oracle_id: 0728b195-2dfe-4d73-91ae-e658a97b0b9a
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Create a 0/3 blue Crab creature token.
+  Investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+keywords: Investigate

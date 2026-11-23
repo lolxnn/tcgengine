@@ -1,0 +1,11 @@
+(card "Engulfing Flames"
+  (oracle-id "88f935ee-7dbb-4c27-8485-f56b4193fa11")
+  (cost {R})
+  (types instant)
+  ; Engulfing Flames deals 1 damage to target creature. It can't be regenerated this turn.
+  (spell
+    (target t creature-permanent)
+    (damage this 1 t)
+    (effect :end-of-turn (affect t (cant-be-regenerated))))
+  ; Flashback {3}{R}
+  (flashback (cost {3}{R})))

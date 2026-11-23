@@ -1,0 +1,8 @@
+(card "Ajani's Pridemate"
+  (oracle-id "95e94dea-5ac0-4d6f-adec-ca147aee861f")
+  (cost {1}{W})
+  (types creature)
+  (subtypes cat soldier)
+  (pt 2 2)
+  ; Whenever you gain life, put a +1/+1 counter on this creature.
+  (triggered (gains-life p you) (put-counters this +1/+1 1)))

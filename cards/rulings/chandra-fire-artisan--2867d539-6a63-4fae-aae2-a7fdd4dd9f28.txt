@@ -1,0 +1,9 @@
+name: Chandra, Fire Artisan
+oracle_id: 2867d539-6a63-4fae-aae2-a7fdd4dd9f28
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Casting an exiled card causes it to leave exile. You can't cast it multiple times.
+- 2019-05-03 (wotc): Chandra's first ability triggers if she loses loyalty from being dealt damage, from her last loyalty ability being activated, or because an effect removes loyalty counters from her. If an effect simply causes Chandra to leave the battlefield, no counters were removed and so her ability doesn't trigger.
+- 2019-05-03 (wotc): Chandra's loyalty abilities don't change when you can play the exiled cards. For example, if you exile a sorcery card, you can cast it only during your main phase when the stack is empty. If you exile a land card, you can play it only during your main phase and only if you have an available land play remaining.
+- 2019-05-03 (wotc): If all of Chandra's loyalty counters are removed, her first ability has her deal damage even though she's left the battlefield.
+- 2019-05-03 (wotc): If multiple creatures deal combat damage to Chandra at the same time, those counters are all removed at once, and her first ability triggers only once.

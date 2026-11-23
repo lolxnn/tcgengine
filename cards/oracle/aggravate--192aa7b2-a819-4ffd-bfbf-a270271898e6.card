@@ -1,0 +1,11 @@
+(card "Aggravate"
+  (oracle-id "192aa7b2-a819-4ffd-bfbf-a270271898e6")
+  (cost {3}{R}{R})
+  (types instant)
+  ; Aggravate deals 1 damage to each creature target player controls. Each creature dealt damage this way attacks this turn if able.
+  (spell
+    (target p (players))
+    (for-each c (permanents (and creature (controlled-by p)))
+      (as d (damage this 1 c))
+      (if (> d 0)
+        (effect :end-of-turn (affect c (must-attack)))))))

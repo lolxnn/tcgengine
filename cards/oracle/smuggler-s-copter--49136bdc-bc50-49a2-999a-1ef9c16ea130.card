@@ -1,0 +1,21 @@
+(card "Smuggler's Copter"
+  (oracle-id "49136bdc-bc50-49a2-999a-1ef9c16ea130")
+  (cost {2})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever this Vehicle attacks or blocks, you may draw a card. If you do, discard a card.
+  (triggered (attacks x (is this))
+    (as drew (may :by you (draw you 1)))
+    (if drew
+      (choose d (cards-in you hand) :by you)
+      (discard d)))
+  (triggered (blocks x (is this))
+    (as drew (may :by you (draw you 1)))
+    (if drew
+      (choose d (cards-in you hand) :by you)
+      (discard d)))
+  ; Crew 1
+  (keyword crew 1))

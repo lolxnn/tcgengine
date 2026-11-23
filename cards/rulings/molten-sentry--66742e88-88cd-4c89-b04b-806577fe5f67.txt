@@ -1,0 +1,6 @@
+name: Molten Sentry
+oracle_id: 66742e88-88cd-4c89-b04b-806577fe5f67
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): If a creature enters copying Molten Sentry, that creature's controller flips a coin to see what the copy will be.
+- 2005-10-01 (wotc): If a creature that's already on the battlefield copies Molten Sentry, it becomes a copy of whatever Molten Sentry already is (either a 5/2 creature with haste or a 2/5 creature with defender).

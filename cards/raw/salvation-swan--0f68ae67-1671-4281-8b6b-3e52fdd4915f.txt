@@ -1,0 +1,11 @@
+name: Salvation Swan
+oracle_id: 0f68ae67-1671-4281-8b6b-3e52fdd4915f
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Bird Cleric
+power/toughness: 3/3
+oracle_text:
+  Flash
+  Flying
+  Whenever this creature or another Bird you control enters, exile up to one target creature you control without flying. Return it to the battlefield under its owner's control with a flying counter on it at the beginning of the next end step.
+keywords: Flying, Flash

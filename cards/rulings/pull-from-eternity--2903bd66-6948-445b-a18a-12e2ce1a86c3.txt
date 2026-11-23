@@ -1,0 +1,7 @@
+name: Pull from Eternity
+oracle_id: 2903bd66-6948-445b-a18a-12e2ce1a86c3
+source: Scryfall rulings API
+
+- 2006-09-25 (wotc): If Pull from Eternity affects a card that’s haunting a creature, the haunt effect ends.
+- 2006-09-25 (wotc): If Pull from Eternity affects a suspended card, the card loses its time counters and is no longer suspended. (This doesn’t trigger the last ability of suspend.)
+- 2006-09-25 (wotc): Pull from Eternity targets a card in the exile zone. A card is only face down in the exile zone if the effect that put it there specifically says so.

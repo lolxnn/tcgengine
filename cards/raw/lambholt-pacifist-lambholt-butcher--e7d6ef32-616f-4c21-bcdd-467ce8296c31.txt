@@ -1,0 +1,19 @@
+name: Lambholt Pacifist // Lambholt Butcher
+oracle_id: e7d6ef32-616f-4c21-bcdd-467ce8296c31
+layout: transform
+faces: 2
+face 1: Lambholt Pacifist
+  mana_cost: {1}{G}
+  type_line: Creature — Human Shaman Werewolf
+  power/toughness: 3/3
+  oracle_text:
+    This creature can't attack unless you control a creature with power 4 or greater.
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Lambholt Butcher
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 4/4
+  color_indicator: G
+  oracle_text:
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform

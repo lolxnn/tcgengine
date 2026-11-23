@@ -1,0 +1,7 @@
+name: Flame Slash
+oracle_id: 8d98d674-6811-4d45-b22a-63792e272a2b
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Flame Slash deals 4 damage to target creature.

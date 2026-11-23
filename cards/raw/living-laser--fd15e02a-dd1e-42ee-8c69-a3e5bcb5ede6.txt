@@ -1,0 +1,10 @@
+name: Living Laser
+oracle_id: fd15e02a-dd1e-42ee-8c69-a3e5bcb5ede6
+layout: normal
+mana_cost: {4}{R}
+type_line: Legendary Creature — Elemental Villain
+power/toughness: 4/4
+oracle_text:
+  Haste
+  Whenever Living Laser attacks, for each card you've discarded this turn, create a token that's a copy of Living Laser, except the token isn't legendary. The tokens enter tapped and attacking. Exile the tokens at the beginning of the next end step.
+keywords: Haste

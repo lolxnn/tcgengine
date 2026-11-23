@@ -1,0 +1,9 @@
+(card "Ghostly Flicker"
+  (oracle-id "ad0070db-6454-41cb-861f-8f5b8fc2a3b8")
+  (cost {2}{U})
+  (types instant)
+  ; Exile two target artifacts, creatures, and/or lands you control, then return those cards to the battlefield under your control.
+  (spell
+    (target t (permanents (and (or artifact creature land) (controlled-by you))) :count 2)
+    (as e (exile t))
+    (move e :to battlefield :under you)))

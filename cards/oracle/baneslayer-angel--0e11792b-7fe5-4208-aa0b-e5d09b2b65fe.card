@@ -1,0 +1,11 @@
+(card "Baneslayer Angel"
+  (oracle-id "0e11792b-7fe5-4208-aa0b-e5d09b2b65fe")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 5 5)
+  ; Flying, first strike, lifelink, protection from Demons and from Dragons
+  (keyword flying)
+  (keyword first-strike)
+  (keyword lifelink)
+  (static (affect this (protection (subtype demon)) (protection (subtype dragon)))))

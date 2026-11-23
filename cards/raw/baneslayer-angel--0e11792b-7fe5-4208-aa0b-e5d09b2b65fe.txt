@@ -1,0 +1,9 @@
+name: Baneslayer Angel
+oracle_id: 0e11792b-7fe5-4208-aa0b-e5d09b2b65fe
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel
+power/toughness: 5/5
+oracle_text:
+  Flying, first strike, lifelink, protection from Demons and from Dragons
+keywords: Flying, Lifelink, First strike, Protection

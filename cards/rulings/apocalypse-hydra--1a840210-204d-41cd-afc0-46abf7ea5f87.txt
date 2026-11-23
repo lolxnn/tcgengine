@@ -1,0 +1,6 @@
+name: Apocalypse Hydra
+oracle_id: 1a840210-204d-41cd-afc0-46abf7ea5f87
+source: Scryfall rulings API
+
+- 2009-02-01 (wotc): For example, if X is 4, Apocalypse Hydra enters with four +1/+1 counters on it, but if X is 5, it enters with ten +1/+1 counters on it.
+- 2009-02-01 (wotc): The first ability checks the number you chose for X, not the amount of mana you actually spent.

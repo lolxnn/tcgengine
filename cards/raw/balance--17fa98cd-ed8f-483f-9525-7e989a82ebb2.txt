@@ -1,0 +1,7 @@
+name: Balance
+oracle_id: 17fa98cd-ed8f-483f-9525-7e989a82ebb2
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Each player chooses a number of lands they control equal to the number of lands controlled by the player who controls the fewest, then sacrifices the rest. Players discard cards and sacrifice creatures the same way.

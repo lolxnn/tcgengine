@@ -1,0 +1,9 @@
+name: Loxodon Smiter
+oracle_id: 18ac2282-83af-4acc-b20b-6a95771da688
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Creature — Elephant Soldier
+power/toughness: 4/4
+oracle_text:
+  This spell can't be countered.
+  If a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard.

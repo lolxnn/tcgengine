@@ -1,0 +1,7 @@
+name: Absolute Law
+oracle_id: f4aa8391-34d5-4ad2-a981-9aa08f8229db
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  All creatures have protection from red.

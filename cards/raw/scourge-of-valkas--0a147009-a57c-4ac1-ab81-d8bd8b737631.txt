@@ -1,0 +1,11 @@
+name: Scourge of Valkas
+oracle_id: 0a147009-a57c-4ac1-ab81-d8bd8b737631
+layout: normal
+mana_cost: {2}{R}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Flying

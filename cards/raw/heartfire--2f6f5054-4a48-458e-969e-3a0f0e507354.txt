@@ -1,0 +1,8 @@
+name: Heartfire
+oracle_id: 2f6f5054-4a48-458e-969e-3a0f0e507354
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature or planeswalker.
+  Heartfire deals 4 damage to any target.

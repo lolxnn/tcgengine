@@ -1,0 +1,11 @@
+(card "Faithless Looting"
+  (oracle-id "3d6fa57a-aa53-4b5c-b8af-a7612c823117")
+  (cost {R})
+  (types sorcery)
+  ; Draw two cards, then discard two cards.
+  (spell
+    (draw you 2)
+    (choose ds (cards-in you hand) :by you :count 2 :hidden)
+    (discard ds))
+  ; Flashback {2}{R}
+  (flashback (cost {2}{R})))

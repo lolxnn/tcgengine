@@ -1,0 +1,19 @@
+name: Halvar, God of Battle // Sword of the Realms
+oracle_id: acfc3e07-757f-4ccf-a65e-bee07ce87f40
+layout: modal_dfc
+faces: 2
+face 1: Halvar, God of Battle
+  mana_cost: {2}{W}{W}
+  type_line: Legendary Creature — God
+  power/toughness: 4/4
+  oracle_text:
+    Creatures you control that are enchanted or equipped have double strike.
+    At the beginning of each combat, you may attach target Aura or Equipment attached to a creature you control to target creature you control.
+face 2: Sword of the Realms
+  mana_cost: {1}{W}
+  type_line: Legendary Artifact — Equipment
+  oracle_text:
+    Equipped creature gets +2/+0 and has vigilance.
+    Whenever equipped creature dies, return it to its owner's hand.
+    Equip {1}{W}
+keywords: Equip

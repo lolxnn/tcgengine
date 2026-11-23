@@ -1,0 +1,9 @@
+name: Stitcher's Supplier
+oracle_id: 7fd61a18-6e4f-40c5-aa00-3d101ec1ec82
+layout: normal
+mana_cost: {B}
+type_line: Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  When this creature enters or dies, mill three cards. (Put the top three cards of your library into your graveyard.)
+keywords: Mill

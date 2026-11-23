@@ -1,0 +1,7 @@
+name: Path of Peace
+oracle_id: b7593cf8-4dcb-473b-a2ef-180fffe66738
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy target creature. Its owner gains 4 life.

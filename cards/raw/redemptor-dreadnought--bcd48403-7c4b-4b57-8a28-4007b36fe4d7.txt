@@ -1,0 +1,11 @@
+name: Redemptor Dreadnought
+oracle_id: bcd48403-7c4b-4b57-8a28-4007b36fe4d7
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Astartes Dreadnought
+power/toughness: 4/4
+oracle_text:
+  Fallen Warrior — As an additional cost to cast this spell, you may exile a creature card from your graveyard.
+  Trample
+  Plasma Incinerator — Whenever this creature attacks, if a card is exiled with it, it gets +X/+X until end of turn, where X is the power of the exiled card.
+keywords: Trample, Plasma Incinerator, Fallen Warrior

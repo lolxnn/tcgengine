@@ -1,0 +1,8 @@
+name: Altar of the Lost
+oracle_id: 171a3ac4-0c9c-46ac-b273-089d566cca05
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  {T}: Add two mana in any combination of colors. Spend this mana only to cast spells with flashback from a graveyard.

@@ -1,0 +1,8 @@
+name: Squee, the Immortal
+oracle_id: 481fb71a-11b9-462e-a4da-ca35ffd1bd22
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Legendary Creature — Goblin
+power/toughness: 2/1
+oracle_text:
+  You may cast this card from your graveyard or from exile.

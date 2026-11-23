@@ -1,0 +1,8 @@
+(card "Soulmender"
+  (oracle-id "41b1d850-2fda-490b-a4f6-0d9bfb37103c")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; {T}: You gain 1 life.
+  (activated (cost (tap)) (gain-life you 1)))

@@ -1,0 +1,10 @@
+name: Zilortha, Strength Incarnate
+oracle_id: 2dba8d8d-891e-482e-8014-879f701d0619
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Legendary Creature — Dinosaur
+power/toughness: 7/3
+oracle_text:
+  Trample
+  Lethal damage dealt to creatures you control is determined by their power rather than their toughness.
+keywords: Trample

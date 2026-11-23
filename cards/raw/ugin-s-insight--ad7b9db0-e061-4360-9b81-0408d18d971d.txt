@@ -1,0 +1,8 @@
+name: Ugin's Insight
+oracle_id: ad7b9db0-e061-4360-9b81-0408d18d971d
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Scry X, where X is the greatest mana value among permanents you control, then draw three cards.
+keywords: Scry

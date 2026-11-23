@@ -1,0 +1,9 @@
+name: Ensoul Artifact
+oracle_id: 02628058-c9d8-4265-afd1-3fb697ec89f7
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant artifact
+  Enchanted artifact is a creature with base power and toughness 5/5 in addition to its other types.
+keywords: Enchant

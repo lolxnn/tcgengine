@@ -1,0 +1,5 @@
+name: Lightstall Inquisitor
+oracle_id: 57012049-06d7-4354-8125-9ea9e742f14d
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): Playing the exiled card follows all normal timing restrictions.

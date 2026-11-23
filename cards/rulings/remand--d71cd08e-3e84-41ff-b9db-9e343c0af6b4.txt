@@ -1,0 +1,6 @@
+name: Remand
+oracle_id: d71cd08e-3e84-41ff-b9db-9e343c0af6b4
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If you target a card that was cast with flashback with Remand, the card will still be exiled.
+- 2021-03-19 (wotc): Remand can target a spell that can't be countered. That spell won't be countered or returned to its owner's hand, but you'll draw a card.

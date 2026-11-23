@@ -1,0 +1,10 @@
+name: Phyrexian Dreadnought
+oracle_id: a7950edb-5670-46fd-a30e-0fe888a5a32b
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Phyrexian Dreadnought
+power/toughness: 12/12
+oracle_text:
+  Trample
+  When this creature enters, sacrifice it unless you sacrifice any number of creatures with total power 12 or greater.
+keywords: Trample

@@ -1,0 +1,7 @@
+name: Psychic Intrusion
+oracle_id: fdb10291-b5e0-4da8-a103-8e7ac7f8177b
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Sorcery
+oracle_text:
+  Target opponent reveals their hand. You choose a nonland card from that player's graveyard or hand and exile it. You may cast that card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell.

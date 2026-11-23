@@ -1,0 +1,11 @@
+(card "Perimeter Captain"
+  (oracle-id "05608055-d97a-4c8f-833d-47b3dd1ea255")
+  (cost {W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; Whenever a creature you control with defender blocks, you may gain 2 life.
+  (triggered (blocks x (and creature (has defender) (controlled-by you)))
+    (may :by you (gain-life you 2))))

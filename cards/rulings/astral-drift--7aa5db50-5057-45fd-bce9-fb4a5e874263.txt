@@ -1,0 +1,8 @@
+name: Astral Drift
+oracle_id: 7aa5db50-5057-45fd-bce9-fb4a5e874263
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): Astral Drift's triggered ability resolves before the cycling ability does. You won't draw until after you choose the target and choose whether to exile the creature.
+- 2019-06-14 (wotc): Auras attached to the exiled creature will be put into their owners' graveyards. Equipment attached to the exiled creature will become unattached and remain on the battlefield. Any counters on the exiled creature will cease to exist. Once the exiled creature returns, it's considered a new object with no relation to the object that it was.
+- 2019-06-14 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2019-06-14 (wotc): If you cycle a card during a player's end step, the exiled creature will remain exiled until the next turn's end step.

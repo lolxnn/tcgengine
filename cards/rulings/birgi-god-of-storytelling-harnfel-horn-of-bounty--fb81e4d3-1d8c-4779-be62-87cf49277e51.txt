@@ -1,0 +1,21 @@
+name: Birgi, God of Storytelling // Harnfel, Horn of Bounty
+oracle_id: fb81e4d3-1d8c-4779-be62-87cf49277e51
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): A modal double-faced card can’t be transformed or be put onto the battlefield transformed. Ignore any instruction to transform a modal double-faced card or to put one onto the battlefield transformed.
+- 2021-02-05 (wotc): Any cards exiled with Harnfel that you don’t play remain exiled.
+- 2021-02-05 (wotc): Birgi’s first ability uses the stack and can be responded to. It isn’t a mana ability.
+- 2021-02-05 (wotc): If an effect allows you to play a land or cast a spell from among a group of cards, you may play or cast a modal double-faced card with any face that fits the criteria of that effect.
+- 2021-02-05 (wotc): If an effect allows you to play a specific modal double-faced card, you may cast it as a spell or play it as a land, as determined by which face you choose to play. If an effect allows you to cast (rather than “play”) a specific modal double-faced card, you can’t play it as a land.
+- 2021-02-05 (wotc): If an effect instructs a player to choose a card name, the name of either face may be chosen. If that effect or a linked ability refers to a spell with the chosen name being cast and/or a land with the chosen name being played, it considers only the chosen name, not the other face’s name.
+- 2021-02-05 (wotc): If an effect puts a double-faced card onto the battlefield, it enters with its front face up. If that front face can’t be put onto the battlefield, it doesn’t enter the battlefield.
+- 2021-02-05 (wotc): In the Commander variant, a double-faced card’s color identity is determined by the mana costs and mana symbols in the rules text of both faces combined. If either face has a color indicator or basic land type, those are also considered.
+- 2021-02-05 (wotc): Playing the cards exiled with Harnfel follows the normal rules for playing those cards. You must pay their costs, if any, and you must follow all applicable timing rules. For example, if one of the cards is a creature card, you can cast that card by paying its mana cost only during your main phase while the stack is empty.
+- 2021-02-05 (wotc): The card you discard to activate the ability isn’t part of “those cards” and can’t be played, even if it somehow ends up in exile.
+- 2021-02-05 (wotc): The cards exiled by Harnfel’s activated ability are exiled face up.
+- 2021-02-05 (wotc): The mana value of a modal double-faced card is based on the characteristics of the face that’s being considered. On the stack and battlefield, consider whichever face is up. In all other zones, consider only the front face. This is different than how the mana value of a transforming double-faced card is determined.
+- 2021-02-05 (wotc): There is a single triangle icon in the top left corner of the front face. There is a double triangle icon in the top left corner of the back face.
+- 2021-02-05 (wotc): To determine whether it is legal to play a modal double-faced card, consider only the characteristics of the face you’re playing and ignore the other face’s characteristics.
+- 2021-02-05 (wotc): Unless an effect allows you to play additional lands that turn, you can play land cards exiled with Harnfel only if you haven’t played a land yet that turn. In most cases, if you exile two land cards with Harnfel, you won’t be able to play both.
+- 2021-02-05 (wotc): You may play those cards that turn even if Harnfel leaves the battlefield or another player gains control of it.
+- 2021-02-05 (wotc): You must still attack with a creature you control to activate its boast ability.

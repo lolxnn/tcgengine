@@ -1,0 +1,10 @@
+(card "Squelch"
+  (oracle-id "b8fe20ee-d52d-4494-acf4-202808a2a22d")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target activated ability. (Mana abilities can't be targeted.)
+  ; Draw a card.
+  (spell
+    (target a (abilities activated))
+    (counter a)
+    (draw you 1)))

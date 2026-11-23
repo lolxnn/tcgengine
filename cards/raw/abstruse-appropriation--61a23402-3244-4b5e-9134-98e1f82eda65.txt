@@ -1,0 +1,9 @@
+name: Abstruse Appropriation
+oracle_id: 61a23402-3244-4b5e-9134-98e1f82eda65
+layout: normal
+mana_cost: {2}{W}{B}
+type_line: Instant
+oracle_text:
+  Devoid (This card has no color.)
+  Exile target nonland permanent. You may cast that card for as long as it remains exiled, and you may spend colorless mana as though it were mana of any color to cast that spell.
+keywords: Devoid

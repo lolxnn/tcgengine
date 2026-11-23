@@ -1,0 +1,9 @@
+name: Azure Drake
+oracle_id: 15cc068c-f424-433e-b165-8457c62a4b35
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Drake
+power/toughness: 2/4
+oracle_text:
+  Flying
+keywords: Flying

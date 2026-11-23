@@ -1,0 +1,10 @@
+(card "Saddled Rimestag"
+  (oracle-id "731898d3-465b-4ecb-a346-b91881714ebc")
+  (cost {1}{G})
+  (supertypes snow)
+  (types creature)
+  (subtypes elk)
+  (pt 2 2)
+  ; This creature gets +2/+2 as long as you had another creature enter the battlefield under your control this turn.
+  (static :if (> (this-turn (enters x (and creature other (controlled-by you)))) 0)
+    (affect this (modify-pt 2 2))))

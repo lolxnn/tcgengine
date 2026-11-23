@@ -1,0 +1,5 @@
+name: Chromatic Lantern
+oracle_id: 539f5396-d99a-417d-a84c-dff7930b5900
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): Lands you control won't lose any other abilities they had. They also won't gain or lose any land types.

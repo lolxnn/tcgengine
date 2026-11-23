@@ -1,0 +1,9 @@
+name: Groundswell
+oracle_id: ddbacb74-1f98-4607-a92e-d14973b9d0ef
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Target creature gets +2/+2 until end of turn.
+  Landfall — If you had a land enter the battlefield under your control this turn, that creature gets +4/+4 until end of turn instead.
+keywords: Landfall

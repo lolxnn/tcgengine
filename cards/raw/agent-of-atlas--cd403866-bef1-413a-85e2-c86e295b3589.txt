@@ -1,0 +1,9 @@
+name: Agent of Atlas
+oracle_id: cd403866-bef1-413a-85e2-c86e295b3589
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Spy Hero
+power/toughness: 2/2
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+keywords: Prowess

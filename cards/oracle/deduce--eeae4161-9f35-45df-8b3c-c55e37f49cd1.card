@@ -1,0 +1,6 @@
+(card "Deduce"
+  (oracle-id "eeae4161-9f35-45df-8b3c-c55e37f49cd1")
+  (cost {1}{U})
+  (types instant)
+  ; Draw a card. Investigate.
+  (spell (draw you 1) (investigate)))

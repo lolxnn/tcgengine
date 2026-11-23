@@ -1,0 +1,7 @@
+name: Price of Betrayal
+oracle_id: 43a2bfe4-9705-4d0f-901a-21f9803b50f1
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Remove up to five counters from target artifact, creature, planeswalker, or opponent.

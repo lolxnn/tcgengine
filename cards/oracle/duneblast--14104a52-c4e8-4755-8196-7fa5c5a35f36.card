@@ -1,0 +1,8 @@
+(card "Duneblast"
+  (oracle-id "14104a52-c4e8-4755-8196-7fa5c5a35f36")
+  (cost {4}{W}{B}{G})
+  (types sorcery)
+  ; Choose up to one creature. Destroy the rest.
+  (spell
+    (choose kept (permanents creature) :by you :up-to 1)
+    (destroy (permanents (and creature (not (is kept)))))))

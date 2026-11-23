@@ -1,0 +1,9 @@
+name: Chrome Mox
+oracle_id: ec3d4466-547c-4e02-b1b5-a156ec4637e9
+layout: normal
+mana_cost: {0}
+type_line: Artifact
+oracle_text:
+  Imprint — When this artifact enters, you may exile a nonartifact, nonland card from your hand.
+  {T}: Add one mana of any of the exiled card's colors.
+keywords: Imprint

@@ -1,0 +1,5 @@
+name: Omo, Queen of Vesuva
+oracle_id: 021b91ea-18d8-4b50-97da-dd003380cd68
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Omo's second ability grants every land type to lands with everything counters on them, not just basic land types. The full list of land types can be found in the Comprehensive Rules of Magic.

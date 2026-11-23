@@ -1,0 +1,8 @@
+name: Saddled Rimestag
+oracle_id: 731898d3-465b-4ecb-a346-b91881714ebc
+layout: normal
+mana_cost: {1}{G}
+type_line: Snow Creature — Elk
+power/toughness: 2/2
+oracle_text:
+  This creature gets +2/+2 as long as you had another creature enter the battlefield under your control this turn.

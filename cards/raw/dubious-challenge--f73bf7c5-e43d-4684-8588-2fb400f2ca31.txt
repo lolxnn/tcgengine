@@ -1,0 +1,7 @@
+name: Dubious Challenge
+oracle_id: f73bf7c5-e43d-4684-8588-2fb400f2ca31
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Look at the top ten cards of your library, exile up to two creature cards from among them, then shuffle. Target opponent may choose one of the exiled cards and put it onto the battlefield under their control. Put the rest onto the battlefield under your control.

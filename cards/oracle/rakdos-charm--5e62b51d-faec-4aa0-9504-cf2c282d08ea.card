@@ -1,0 +1,13 @@
+(card "Rakdos Charm"
+  (oracle-id "5e62b51d-faec-4aa0-9504-cf2c282d08ea")
+  (cost {B}{R})
+  (types instant)
+  ; Choose one —
+  ; • Exile target player's graveyard.
+  ; • Destroy target artifact.
+  ; • Each creature deals 1 damage to its controller.
+  (spell
+    (choose-one
+      (mode (target p (players)) (exile (cards-in p graveyard)))
+      (mode (target a (permanents artifact)) (destroy a))
+      (mode (for-each c (permanents creature) (damage c 1 (controller-of c)))))))

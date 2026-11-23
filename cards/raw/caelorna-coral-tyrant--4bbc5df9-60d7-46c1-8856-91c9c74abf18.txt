@@ -1,0 +1,7 @@
+name: Caelorna, Coral Tyrant
+oracle_id: 4bbc5df9-60d7-46c1-8856-91c9c74abf18
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Octopus
+power/toughness: 0/8
+oracle_text: (none)

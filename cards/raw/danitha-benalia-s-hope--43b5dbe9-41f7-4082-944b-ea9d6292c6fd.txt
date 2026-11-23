@@ -1,0 +1,10 @@
+name: Danitha, Benalia's Hope
+oracle_id: 43b5dbe9-41f7-4082-944b-ea9d6292c6fd
+layout: normal
+mana_cost: {4}{W}
+type_line: Legendary Creature — Human Knight
+power/toughness: 4/4
+oracle_text:
+  First strike, vigilance, lifelink
+  When Danitha enters, you may put an Aura or Equipment card from your hand or graveyard onto the battlefield attached to Danitha.
+keywords: Lifelink, Vigilance, First strike

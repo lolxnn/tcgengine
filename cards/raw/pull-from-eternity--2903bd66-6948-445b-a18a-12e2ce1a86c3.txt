@@ -1,0 +1,7 @@
+name: Pull from Eternity
+oracle_id: 2903bd66-6948-445b-a18a-12e2ce1a86c3
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Put target face-up exiled card into its owner's graveyard.

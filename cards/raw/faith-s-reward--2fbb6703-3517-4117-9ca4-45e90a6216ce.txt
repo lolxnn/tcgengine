@@ -1,0 +1,7 @@
+name: Faith's Reward
+oracle_id: 2fbb6703-3517-4117-9ca4-45e90a6216ce
+layout: normal
+mana_cost: {3}{W}
+type_line: Instant
+oracle_text:
+  Return to the battlefield all permanent cards in your graveyard that were put there from the battlefield this turn.

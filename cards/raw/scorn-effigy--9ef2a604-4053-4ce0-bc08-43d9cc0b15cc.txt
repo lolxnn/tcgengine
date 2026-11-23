@@ -1,0 +1,9 @@
+name: Scorn Effigy
+oracle_id: 9ef2a604-4053-4ce0-bc08-43d9cc0b15cc
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Scarecrow
+power/toughness: 2/3
+oracle_text:
+  Foretell {0} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

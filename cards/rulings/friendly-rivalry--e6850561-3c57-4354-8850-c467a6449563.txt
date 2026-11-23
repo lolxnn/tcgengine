@@ -1,0 +1,6 @@
+name: Friendly Rivalry
+oracle_id: e6850561-3c57-4354-8850-c467a6449563
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If one of the two target creatures you control is an illegal target as Friendly Rivalry resolves, the other will still deal damage equal to its power.
+- 2023-06-16 (wotc): If the last target is an illegal target as Friendly Rivalry resolves, or if both of the first targets are illegal targets, no creature deals or is dealt damage.

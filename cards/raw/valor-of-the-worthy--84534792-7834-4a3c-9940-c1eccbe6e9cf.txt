@@ -1,0 +1,10 @@
+name: Valor of the Worthy
+oracle_id: 84534792-7834-4a3c-9940-c1eccbe6e9cf
+layout: normal
+mana_cost: {W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1.
+  When enchanted creature leaves the battlefield, create a 1/1 white Spirit creature token with flying.
+keywords: Enchant

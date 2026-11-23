@@ -1,0 +1,10 @@
+name: Briar Hydra
+oracle_id: caaedd67-e074-47c4-a956-da88a01f8996
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Plant Hydra
+power/toughness: 6/6
+oracle_text:
+  Trample
+  Domain — Whenever this creature deals combat damage to a player, put X +1/+1 counters on target creature you control, where X is the number of basic land types among lands you control.
+keywords: Trample, Domain

@@ -1,0 +1,7 @@
+name: Varchild, Betrayer of Kjeldor
+oracle_id: 26ae37ab-91f8-4113-beb0-1154f9b62d28
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Survivor is a creature type. Varchild's second ability affects any creatures your opponents control that happen to be Survivors, not just the Survivor tokens it creates. Similarly, its third ability affects all creatures that happen to be Survivors. A creature that's all creature types is a Survivor.
+- 2018-07-13 (wotc): The player who creates the Survivor tokens owns them, not Varchild's controller.
+- 2018-07-13 (wotc): Varchild's second ability isn't locked in as Survivor tokens are created. For example, if a player gains control of Varchild, that player's Survivor tokens may attack Varchild's former controller.

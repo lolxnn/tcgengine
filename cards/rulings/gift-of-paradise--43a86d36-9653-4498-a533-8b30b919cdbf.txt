@@ -1,0 +1,5 @@
+name: Gift of Paradise
+oracle_id: 43a86d36-9653-4498-a533-8b30b919cdbf
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If the target land is an illegal target by the time Gift of Paradise tries to resolve, it doesn't resolve. It won't enter the battlefield, so its enters-the-battlefield ability won't trigger.

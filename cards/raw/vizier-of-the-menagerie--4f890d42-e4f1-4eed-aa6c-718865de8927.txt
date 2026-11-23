@@ -1,0 +1,10 @@
+name: Vizier of the Menagerie
+oracle_id: 4f890d42-e4f1-4eed-aa6c-718865de8927
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Snake Cleric
+power/toughness: 3/4
+oracle_text:
+  You may look at the top card of your library any time.
+  You may cast creature spells from the top of your library.
+  You can spend mana of any type to cast creature spells.

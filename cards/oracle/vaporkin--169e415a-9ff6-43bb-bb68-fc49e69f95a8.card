@@ -1,0 +1,10 @@
+(card "Vaporkin"
+  (oracle-id "169e415a-9ff6-43bb-bb68-fc49e69f95a8")
+  (cost {1}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying)))))

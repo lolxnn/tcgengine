@@ -1,0 +1,8 @@
+name: Sage of Lat-Nam
+oracle_id: f34be3cc-ff47-4415-a6a8-ed142891dc0c
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Artificer
+power/toughness: 1/2
+oracle_text:
+  {T}, Sacrifice an artifact: Draw a card.

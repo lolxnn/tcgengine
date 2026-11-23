@@ -1,0 +1,17 @@
+name: Flamescroll Celebrant // Revel in Silence
+oracle_id: 5f1d3d22-18f7-42b7-8039-ef7aa5d29856
+layout: modal_dfc
+faces: 2
+face 1: Flamescroll Celebrant
+  mana_cost: {1}{R}
+  type_line: Creature — Human Shaman
+  power/toughness: 2/1
+  oracle_text:
+    Whenever an opponent activates an ability that isn't a mana ability, this creature deals 1 damage to that player.
+    {1}{R}: This creature gets +2/+0 until end of turn.
+face 2: Revel in Silence
+  mana_cost: {W}{W}
+  type_line: Instant
+  oracle_text:
+    Your opponents can't cast spells or activate planeswalkers' loyalty abilities this turn.
+    Exile Revel in Silence.

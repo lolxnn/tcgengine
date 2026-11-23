@@ -1,0 +1,11 @@
+name: Merciless Eviction
+oracle_id: 3c8d4999-e18b-48d8-8ed9-f2feaa38300d
+layout: normal
+mana_cost: {4}{W}{B}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Exile all artifacts.
+  • Exile all creatures.
+  • Exile all enchantments.
+  • Exile all planeswalkers.

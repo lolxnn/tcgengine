@@ -1,0 +1,16 @@
+(card "Mercurial Transformation"
+  (oracle-id "c7efe6c6-3da1-47a6-a8ad-30c36502a7ab")
+  (cost {1}{U})
+  (types sorcery)
+  (subtypes lesson)
+  ; Until end of turn, target nonland permanent loses all abilities and becomes your choice of a blue Frog creature with base power and toughness 1/1 or a blue Octopus creature with base power and toughness 4/4.
+  ; (The choice is made as it resolves: 0 Frog, 1 Octopus.)
+  (spell
+    (target t (permanents (not land)))
+    (choose-number k :by you :max 1)
+    (if (= k 0)
+      (effect :end-of-turn
+        (affect t (lose-all-abilities) (set-types creature) (set-colors blue) (set-subtypes frog) (set-base-pt 1 1))))
+    (if (= k 1)
+      (effect :end-of-turn
+        (affect t (lose-all-abilities) (set-types creature) (set-colors blue) (set-subtypes octopus) (set-base-pt 4 4))))))

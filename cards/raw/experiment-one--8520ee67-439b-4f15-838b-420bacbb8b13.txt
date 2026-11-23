@@ -1,0 +1,10 @@
+name: Experiment One
+oracle_id: 8520ee67-439b-4f15-838b-420bacbb8b13
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Ooze
+power/toughness: 1/1
+oracle_text:
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  Remove two +1/+1 counters from this creature: Regenerate it. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)
+keywords: Evolve, Heal, Regenerate

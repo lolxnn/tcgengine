@@ -1,0 +1,7 @@
+name: Inspiration
+oracle_id: 8f32ceb2-92c2-4dde-bf73-40bb79c3fcef
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Target player draws two cards.

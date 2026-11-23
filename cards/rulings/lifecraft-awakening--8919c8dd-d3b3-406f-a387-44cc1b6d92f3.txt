@@ -1,0 +1,8 @@
+name: Lifecraft Awakening
+oracle_id: 8919c8dd-d3b3-406f-a387-44cc1b6d92f3
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): If an Equipment becomes a creature, it becomes unattached and it can’t be attached to a creature.
+- 2017-02-09 (wotc): If the artifact isn’t a creature or Vehicle as Lifecraft Awakening resolves, the artifact becomes a creature indefinitely.
+- 2017-02-09 (wotc): You can cast Lifecraft Awakening declaring X as 0. If the artifact isn’t a creature or Vehicle, it’ll become a 0/0 creature and, unless another effect modifies its toughness, be put into your graveyard soon after.
+- 2017-02-09 (wotc): You can put +1/+1 counters on a noncreature Vehicle this way. They’ll be put there, apply if the Vehicle becomes a creature, and remain there when it stops being a creature.

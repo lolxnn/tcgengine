@@ -1,0 +1,9 @@
+name: On Serra's Wings
+oracle_id: f43584de-4f60-46e6-9e6b-e704bc3ecd59
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature is legendary, gets +1/+1, and has flying, vigilance, and lifelink.
+keywords: Enchant

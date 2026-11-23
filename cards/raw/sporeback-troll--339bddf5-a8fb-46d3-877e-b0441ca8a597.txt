@@ -1,0 +1,10 @@
+name: Sporeback Troll
+oracle_id: 339bddf5-a8fb-46d3-877e-b0441ca8a597
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Troll Mutant
+power/toughness: 0/0
+oracle_text:
+  Graft 2 (This creature enters with two +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  {1}{G}: Regenerate target creature with a +1/+1 counter on it.
+keywords: Graft, Regenerate

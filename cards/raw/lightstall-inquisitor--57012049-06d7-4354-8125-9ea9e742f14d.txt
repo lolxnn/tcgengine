@@ -1,0 +1,10 @@
+name: Lightstall Inquisitor
+oracle_id: 57012049-06d7-4354-8125-9ea9e742f14d
+layout: normal
+mana_cost: {W}
+type_line: Creature — Angel Wizard
+power/toughness: 2/1
+oracle_text:
+  Vigilance
+  When this creature enters, each opponent exiles a card from their hand and may play that card for as long as it remains exiled. Each spell cast this way costs {1} more to cast. Each land played this way enters tapped.
+keywords: Vigilance

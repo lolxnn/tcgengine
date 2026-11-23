@@ -1,0 +1,9 @@
+(card "Flicker"
+  (oracle-id "19ea326f-45ff-4bc0-a957-7d3f22dd8c6f")
+  (cost {1}{W})
+  (types sorcery)
+  ; Exile target nontoken permanent, then return it to the battlefield under its owner's control.
+  (spell
+    (target t (permanents (not token)))
+    (as e (exile t))
+    (move e :to battlefield)))

@@ -1,0 +1,15 @@
+name: Gandalf, Goblins' Bane // Flameshape
+oracle_id: f48f2a9b-4ba5-4984-8180-3950889bba65
+layout: adventure
+faces: 2
+face 1: Gandalf, Goblins' Bane
+  mana_cost: {2}{R}
+  type_line: Legendary Creature — Avatar Wizard
+  power/toughness: 2/3
+  oracle_text:
+    Whenever you cast a noncreature spell, Gandalf gets +1/+1 until end of turn and deals 1 damage to each opponent.
+face 2: Flameshape
+  mana_cost: {1}{R}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Look at the top two cards of your library and exile them face down. For as long as they remain exiled, you may play them if you control a Wizard.

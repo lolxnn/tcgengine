@@ -1,0 +1,9 @@
+(card "Control Magic"
+  (oracle-id "cd0d7141-46d2-4aa3-bc77-6b3b4513803e")
+  (cost {2}{U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; You control enchanted creature.
+  (static (affect (enchanted) (control you))))

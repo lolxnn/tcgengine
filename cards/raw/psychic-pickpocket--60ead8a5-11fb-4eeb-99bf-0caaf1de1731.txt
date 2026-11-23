@@ -1,0 +1,9 @@
+name: Psychic Pickpocket
+oracle_id: 60ead8a5-11fb-4eeb-99bf-0caaf1de1731
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Octopus Rogue
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, it connives. When it connives this way, return up to one target nonland permanent to its owner's hand. (To have a creature connive, draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+keywords: Connive

@@ -1,0 +1,7 @@
+name: Machinate
+oracle_id: 545399a0-f1f5-40bc-bd40-038946df8ad7
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Look at the top X cards of your library, where X is the number of artifacts you control. Put one of those cards into your hand and the rest on the bottom of your library in any order.

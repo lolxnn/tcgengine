@@ -1,0 +1,10 @@
+name: Starseer Mentor
+oracle_id: 12a165c4-229b-458b-8fc7-c1b7cba35a8e
+layout: normal
+mana_cost: {3}{W}{B}
+type_line: Creature — Bat Warlock
+power/toughness: 3/5
+oracle_text:
+  Flying, vigilance
+  At the beginning of your end step, if you gained or lost life this turn, target opponent loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.
+keywords: Flying, Vigilance

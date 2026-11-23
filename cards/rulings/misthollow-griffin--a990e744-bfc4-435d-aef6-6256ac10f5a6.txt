@@ -1,0 +1,8 @@
+name: Misthollow Griffin
+oracle_id: a990e744-bfc4-435d-aef6-6256ac10f5a6
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): Misthollow Griffin can also be cast from a player's hand.
+- 2012-05-01 (wotc): Misthollow Griffin doesn't have an ability that exiles itself. Some other effect will be needed to get the card into exile.
+- 2012-05-01 (wotc): Misthollow Griffin's ability doesn't change when you can cast creature spells: when you have priority during your main phase when the stack is empty.
+- 2012-05-01 (wotc): You must still pay Misthollow Griffin's mana cost when you cast it from exile.

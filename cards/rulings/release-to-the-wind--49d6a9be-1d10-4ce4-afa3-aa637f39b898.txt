@@ -1,0 +1,8 @@
+name: Release to the Wind
+oracle_id: 49d6a9be-1d10-4ce4-afa3-aa637f39b898
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): Casting the exiled card follows the normal timing rules for casting that card. For example, if the card is a creature card, you can cast that card only during your main phase while the stack is empty.
+- 2018-01-19 (wotc): If a token is exiled this way, it can’t be cast.
+- 2018-01-19 (wotc): If an exiled card has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2018-01-19 (wotc): If you cast a card “without paying its mana cost,” you can’t pay any alternative costs. You can, however, pay additional costs. If the card has any mandatory additional costs, such as that of Silvergill Adept, those must be paid to cast the card.

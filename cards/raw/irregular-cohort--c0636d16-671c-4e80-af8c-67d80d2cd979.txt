@@ -1,0 +1,10 @@
+name: Irregular Cohort
+oracle_id: c0636d16-671c-4e80-af8c-67d80d2cd979
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Shapeshifter
+power/toughness: 2/2
+oracle_text:
+  Changeling (This card is every creature type.)
+  When this creature enters, create a 2/2 colorless Shapeshifter creature token with changeling.
+keywords: Changeling

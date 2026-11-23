@@ -1,0 +1,5 @@
+name: Ghostly Flicker
+oracle_id: ad0070db-6454-41cb-861f-8f5b8fc2a3b8
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): The two targets can have different card types. For example, you can target one artifact and one creature with Ghostly Flicker.

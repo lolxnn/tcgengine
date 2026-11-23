@@ -1,0 +1,10 @@
+name: Dreadful Apathy
+oracle_id: 9c41b4ad-a73f-4274-9b71-9c9834910e05
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature can't attack or block.
+  {2}{W}: Exile enchanted creature.
+keywords: Enchant

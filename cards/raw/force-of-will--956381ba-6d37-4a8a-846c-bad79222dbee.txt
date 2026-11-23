@@ -1,0 +1,8 @@
+name: Force of Will
+oracle_id: 956381ba-6d37-4a8a-846c-bad79222dbee
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost.
+  Counter target spell.

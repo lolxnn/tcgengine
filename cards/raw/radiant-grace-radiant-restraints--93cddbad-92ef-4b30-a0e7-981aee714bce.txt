@@ -1,0 +1,19 @@
+name: Radiant Grace // Radiant Restraints
+oracle_id: 93cddbad-92ef-4b30-a0e7-981aee714bce
+layout: transform
+faces: 2
+face 1: Radiant Grace
+  mana_cost: {W}
+  type_line: Enchantment — Aura
+  oracle_text:
+    Enchant creature
+    Enchanted creature gets +1/+0 and has vigilance.
+    When enchanted creature dies, return this card to the battlefield transformed under your control attached to target opponent.
+face 2: Radiant Restraints
+  mana_cost: 
+  type_line: Enchantment — Aura Curse
+  color_indicator: W
+  oracle_text:
+    Enchant player
+    Creatures enchanted player controls enter tapped.
+keywords: Transform, Enchant

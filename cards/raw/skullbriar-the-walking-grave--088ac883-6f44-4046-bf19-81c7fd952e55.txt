@@ -1,0 +1,11 @@
+name: Skullbriar, the Walking Grave
+oracle_id: 088ac883-6f44-4046-bf19-81c7fd952e55
+layout: normal
+mana_cost: {B}{G}
+type_line: Legendary Creature — Zombie Elemental
+power/toughness: 1/1
+oracle_text:
+  Haste
+  Whenever Skullbriar deals combat damage to a player, put a +1/+1 counter on it.
+  Counters remain on Skullbriar as it moves to any zone other than a player's hand or library.
+keywords: Haste

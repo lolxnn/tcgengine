@@ -1,0 +1,8 @@
+(card "Inspiration"
+  (oracle-id "8f32ceb2-92c2-4dde-bf73-40bb79c3fcef")
+  (cost {3}{U})
+  (types instant)
+  ; Target player draws two cards.
+  (spell
+    (target p (players))
+    (draw p 2)))

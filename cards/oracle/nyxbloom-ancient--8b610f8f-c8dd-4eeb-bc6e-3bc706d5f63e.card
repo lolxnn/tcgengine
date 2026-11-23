@@ -1,0 +1,10 @@
+(card "Nyxbloom Ancient"
+  (oracle-id "8b610f8f-c8dd-4eeb-bc6e-3bc706d5f63e")
+  (cost {4}{G}{G}{G})
+  (types enchantment creature)
+  (subtypes elemental)
+  (pt 5 5)
+  ; Trample
+  (keyword trample)
+  ; If you tap a permanent for mana, it produces three times as much of that mana instead.
+  (static (replace (adds-mana you :amount n :tapped-for-mana) (modify (amount (* 3 n))))))

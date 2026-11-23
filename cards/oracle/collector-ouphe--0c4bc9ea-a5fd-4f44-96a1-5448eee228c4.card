@@ -1,0 +1,8 @@
+(card "Collector Ouphe"
+  (oracle-id "0c4bc9ea-a5fd-4f44-96a1-5448eee228c4")
+  (cost {1}{G})
+  (types creature)
+  (subtypes ouphe)
+  (pt 2 2)
+  ; Activated abilities of artifacts can't be activated.
+  (static (affect (permanents artifact) (cant-activate))))

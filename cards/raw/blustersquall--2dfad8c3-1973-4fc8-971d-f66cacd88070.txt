@@ -1,0 +1,9 @@
+name: Blustersquall
+oracle_id: 2dfad8c3-1973-4fc8-971d-f66cacd88070
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Tap target creature you don't control.
+  Overload {3}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

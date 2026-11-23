@@ -1,0 +1,13 @@
+(card "Lifecraft Awakening"
+  (oracle-id "8919c8dd-d3b3-406f-a387-44cc1b6d92f3")
+  (cost {X}{G})
+  (types instant)
+  ; Put X +1/+1 counters on target artifact you control. If it isn't a creature or Vehicle, it
+  ; becomes a 0/0 Construct artifact creature.
+  ; (205.1b: a "[creature type] artifact creature" keeps its other types and subtypes, and its
+  ; creature types are replaced. Indefinitely: ruling.)
+  (spell
+    (target t (permanents (and artifact (controlled-by you))))
+    (put-counters t +1/+1 x)
+    (if (not (holds t (or creature (subtype vehicle))))
+      (effect :forever (affect t (add-types creature) (set-subtypes construct) (set-base-pt 0 0))))))

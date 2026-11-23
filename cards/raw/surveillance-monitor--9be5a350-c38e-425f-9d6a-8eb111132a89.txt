@@ -1,0 +1,10 @@
+name: Surveillance Monitor
+oracle_id: 9be5a350-c38e-425f-9d6a-8eb111132a89
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Vedalken Detective
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, you may collect evidence 4. (Exile cards with total mana value 4 or greater from your graveyard.)
+  Whenever you collect evidence, create a 1/1 colorless Thopter artifact creature token with flying.
+keywords: Collect evidence

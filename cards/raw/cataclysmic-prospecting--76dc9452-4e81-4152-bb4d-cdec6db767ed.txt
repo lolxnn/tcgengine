@@ -1,0 +1,8 @@
+name: Cataclysmic Prospecting
+oracle_id: 76dc9452-4e81-4152-bb4d-cdec6db767ed
+layout: normal
+mana_cost: {X}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Cataclysmic Prospecting deals X damage to each creature. For each mana from a Desert spent to cast this spell, create a tapped Treasure token.
+keywords: Treasure

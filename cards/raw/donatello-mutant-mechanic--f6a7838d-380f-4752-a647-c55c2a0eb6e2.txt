@@ -1,0 +1,9 @@
+name: Donatello, Mutant Mechanic
+oracle_id: f6a7838d-380f-4752-a647-c55c2a0eb6e2
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Mutant Ninja Turtle
+power/toughness: 3/5
+oracle_text:
+  {T}: Put three +1/+1 counters on target artifact you control. If it isn't a creature, it becomes a 0/0 Robot creature in addition to its other types. Activate only as a sorcery.
+  Whenever an artifact you control is put into a graveyard from the battlefield, if it had counters on it, put those counters on up to one target artifact or creature you control.

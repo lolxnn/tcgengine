@@ -1,0 +1,6 @@
+name: Volrath's Curse
+oracle_id: f4ff3efb-c9ed-4451-a7f2-5ff52ffb6cab
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If the creature this card is on is sacrificed to this card, this card is put into the graveyard before the ability to unsummon it can be used.
+- 2016-06-08 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keywords are activated abilities and will have colons in their reminder text.

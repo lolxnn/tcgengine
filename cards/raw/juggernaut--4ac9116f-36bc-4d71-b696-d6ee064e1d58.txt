@@ -1,0 +1,9 @@
+name: Juggernaut
+oracle_id: 4ac9116f-36bc-4d71-b696-d6ee064e1d58
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Juggernaut
+power/toughness: 5/3
+oracle_text:
+  This creature attacks each combat if able.
+  This creature can't be blocked by Walls.

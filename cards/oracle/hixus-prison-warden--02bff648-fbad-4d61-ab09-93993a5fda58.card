@@ -1,0 +1,14 @@
+(card "Hixus, Prison Warden"
+  (oracle-id "02bff648-fbad-4d61-ab09-93993a5fda58")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 4 4)
+  ; Flash
+  (keyword flash)
+  ; Whenever a creature deals combat damage to you, if Hixus entered this turn, exile that creature until Hixus leaves the battlefield.
+  ; (If Hixus has left when it resolves, the intervening "if" fails and nothing is exiled, ruling.)
+  (triggered (dealt-damage :source (s creature) :to-player (p you) :combat)
+    :if (holds this (arrived-this-turn))
+    (exile-until s)))

@@ -1,0 +1,9 @@
+name: Raptor Hatchling
+oracle_id: 91638137-06ba-4b21-b088-28d2b4d1d8da
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Dinosaur
+power/toughness: 1/1
+oracle_text:
+  Enrage — Whenever this creature is dealt damage, create a 3/3 green Dinosaur creature token with trample.
+keywords: Enrage

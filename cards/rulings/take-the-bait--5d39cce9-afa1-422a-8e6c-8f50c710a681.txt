@@ -1,0 +1,6 @@
+name: Take the Bait
+oracle_id: 5d39cce9-afa1-422a-8e6c-8f50c710a681
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Take the Bait doesn't give the opponent whose turn it is an additional main phase. They will move directly from the end of combat step of one combat phase to the beginning of combat step of the next one.
+- 2024-02-02 (wotc): Untapping and goading the attacking creatures won't remove them from combat, even if they're attacking you.

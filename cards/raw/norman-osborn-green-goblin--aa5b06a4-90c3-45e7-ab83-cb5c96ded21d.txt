@@ -1,0 +1,21 @@
+name: Norman Osborn // Green Goblin
+oracle_id: aa5b06a4-90c3-45e7-ab83-cb5c96ded21d
+layout: modal_dfc
+faces: 2
+face 1: Norman Osborn
+  mana_cost: {1}{U}
+  type_line: Legendary Creature — Human Scientist Villain
+  power/toughness: 1/1
+  oracle_text:
+    Norman Osborn can't be blocked.
+    Whenever Norman Osborn deals combat damage to a player, he connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+    {1}{U}{B}{R}: Transform Norman Osborn. Activate only as a sorcery.
+face 2: Green Goblin
+  mana_cost: {1}{U}{B}{R}
+  type_line: Legendary Creature — Goblin Human Villain
+  power/toughness: 3/3
+  oracle_text:
+    Flying, menace
+    Spells you cast from your graveyard cost {2} less to cast.
+    Goblin Formula — Each nonland card in your graveyard has mayhem. The mayhem cost is equal to its mana cost. (You may cast a card from your graveyard for its mayhem cost if you discarded it this turn. Timing rules still apply.)
+keywords: Flying, Goblin Formula, Transform, Menace, Connive

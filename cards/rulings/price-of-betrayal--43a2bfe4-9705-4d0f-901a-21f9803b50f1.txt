@@ -1,0 +1,6 @@
+name: Price of Betrayal
+oracle_id: 43a2bfe4-9705-4d0f-901a-21f9803b50f1
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Players don’t normally have counters, but some cards in other sets say that a player “gets” a counter of a certain kind. Notably, emblems aren’t counters.
+- 2019-05-03 (wotc): Price of Betrayal has only one target. You may remove different kinds of counters from that one target, and you may also remove multiples of the same kind of counter from that one target.

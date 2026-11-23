@@ -1,0 +1,9 @@
+name: Dwarven Grunt
+oracle_id: 6da00e2d-4287-48eb-8abe-d153318381fd
+layout: normal
+mana_cost: {R}
+type_line: Creature — Dwarf
+power/toughness: 1/1
+oracle_text:
+  Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+keywords: Landwalk, Mountainwalk

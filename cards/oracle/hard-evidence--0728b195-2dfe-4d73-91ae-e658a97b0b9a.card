@@ -1,0 +1,9 @@
+(card "Hard Evidence"
+  (oracle-id "0728b195-2dfe-4d73-91ae-e658a97b0b9a")
+  (cost {U})
+  (types sorcery)
+  ; Create a 0/3 blue Crab creature token.
+  ; Investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (spell
+    (create-tokens 1 (token "Crab" (types creature) (subtypes crab) (colors blue) (pt 0 3)))
+    (investigate)))

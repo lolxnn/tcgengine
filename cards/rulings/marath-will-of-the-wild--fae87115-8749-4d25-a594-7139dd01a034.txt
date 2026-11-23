@@ -1,0 +1,11 @@
+name: Marath, Will of the Wild
+oracle_id: fae87115-8749-4d25-a594-7139dd01a034
+source: Scryfall rulings API
+
+- 2014-02-01 (wotc): If Marath enters the battlefield without being cast, then no mana was spent to cast it. It will therefore enter the battlefield without any +1/+1 counters. If no other effects are increasing its toughness at that time, it will subsequently be put into its owner's graveyard as a state-based action.
+- 2014-02-01 (wotc): The amount of mana you spent to cast this creature is usually equal to its mana value. However, you also include any additional costs you pay, including the cost imposed for casting your commander from the command zone.
+- 2014-02-01 (wotc): You can't choose to pay extra mana to cast a creature spell unless something instructs you to.
+- 2020-11-10 (wotc): If Marath enters the battlefield without being cast, then no mana was spent to cast it. It will therefore enter the battlefield without any +1/+1 counters. If no other effects are increasing its toughness at that time, it will subsequently be put into its owner's graveyard as a state-based action.
+- 2020-11-10 (wotc): The amount of mana you spent to cast this creature is usually equal to its mana value. However, you also include any additional costs you pay, including the cost imposed for casting your commander from the command zone.
+- 2020-11-10 (wotc): You announce the value of X as you activate the ability, and all instances of X in the activation cost are equal to the announced value. For example, if you choose 2 as the value of X, then you pay 2 and remove two +1/+1 counters to pay the cost.
+- 2020-11-10 (wotc): You can't choose to pay extra mana to cast a creature spell unless something instructs you to.

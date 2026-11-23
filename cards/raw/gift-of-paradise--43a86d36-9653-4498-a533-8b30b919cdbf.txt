@@ -1,0 +1,10 @@
+name: Gift of Paradise
+oracle_id: 43a86d36-9653-4498-a533-8b30b919cdbf
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  When this Aura enters, you gain 3 life.
+  Enchanted land has "{T}: Add two mana of any one color."
+keywords: Enchant

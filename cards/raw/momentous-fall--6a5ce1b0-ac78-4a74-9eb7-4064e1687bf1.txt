@@ -1,0 +1,8 @@
+name: Momentous Fall
+oracle_id: 6a5ce1b0-ac78-4a74-9eb7-4064e1687bf1
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  You draw cards equal to the sacrificed creature's power, then you gain life equal to its toughness.

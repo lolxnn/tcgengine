@@ -1,0 +1,10 @@
+name: Mindeye Drake
+oracle_id: 6e33ec9a-e148-4aa6-bff8-b356c45fb369
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Drake
+power/toughness: 2/5
+oracle_text:
+  Flying
+  When this creature dies, target player mills five cards.
+keywords: Flying, Mill

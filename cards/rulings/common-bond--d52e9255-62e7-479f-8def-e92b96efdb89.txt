@@ -1,0 +1,5 @@
+name: Common Bond
+oracle_id: d52e9255-62e7-479f-8def-e92b96efdb89
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): You may choose the same creature for both targets. You may also choose two different creatures. This is because the word “target” is used twice.

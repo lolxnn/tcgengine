@@ -1,0 +1,8 @@
+(card "Beast Attack"
+  (oracle-id "3f5acd90-199c-4ed3-9c8a-eeac4670d876")
+  (cost {2}{G}{G}{G})
+  (types instant)
+  ; Create a 4/4 green Beast creature token.
+  (spell (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 4 4))))
+  ; Flashback {2}{G}{G}{G}
+  (flashback (cost {2}{G}{G}{G})))

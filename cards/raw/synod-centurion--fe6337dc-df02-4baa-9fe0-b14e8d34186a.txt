@@ -1,0 +1,8 @@
+name: Synod Centurion
+oracle_id: fe6337dc-df02-4baa-9fe0-b14e8d34186a
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Construct
+power/toughness: 4/4
+oracle_text:
+  When you control no other artifacts, sacrifice this creature.

@@ -1,0 +1,5 @@
+name: Darksteel Citadel
+oracle_id: 8dc067bf-f78f-4ac4-b6e7-b305c42cf0bc
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Although Darksteel Citadel is an artifact, it can't be cast as a spell. Playing it follows the normal rules for playing a land.

@@ -1,0 +1,9 @@
+name: Control Magic
+oracle_id: cd0d7141-46d2-4aa3-bc77-6b3b4513803e
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  You control enchanted creature.
+keywords: Enchant

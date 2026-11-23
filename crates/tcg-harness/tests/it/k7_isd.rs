@@ -305,6 +305,25 @@ fn exchange_life_totals_all_or_nothing() {
     assert_eq!(run("Skullcrack"), (20, 17));
 }
 
+/// "Return target permanent and all other permanents with the same name": the union of the
+/// target and the permanents with its name holds the target once, so it moves once; both bears
+/// return.
+/// CR: 400.7, 701.1
+#[test]
+fn a_union_holds_each_object_once() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Island", "Island"], hand: vec!["Echoing Truth"], ..Spec::default() },
+        Spec { battlefield: vec!["Runeclaw Bear", "Runeclaw Bear"], ..Spec::default() },
+    );
+    let bear = d.find(P1, "Runeclaw Bear", true);
+    let hand = d.game.view(Audience::Omniscient).players[1].hand.len();
+    d.cast(P0, "Echoing Truth", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.battlefield.iter().filter(|o| o.controller == P1).count(), 0);
+    assert_eq!(v.players[1].hand.len(), hand + 2);
+}
+
 /// "Costs {1} less for each creature on the battlefield": a cost reduction by an expression.
 /// CR: 601.2f
 #[test]

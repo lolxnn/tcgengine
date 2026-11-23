@@ -1,0 +1,7 @@
+name: Widespread Panic
+oracle_id: 853a3c2b-3d37-453a-8a77-4d90bd3a1cb7
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a spell or ability causes its controller to shuffle their library, that player puts a card from their hand on top of their library.

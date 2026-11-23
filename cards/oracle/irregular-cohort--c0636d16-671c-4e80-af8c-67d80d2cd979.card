@@ -1,0 +1,13 @@
+(card "Irregular Cohort"
+  (oracle-id "c0636d16-671c-4e80-af8c-67d80d2cd979")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 2 2)
+  ; Changeling
+  (keyword changeling)
+  ; When this creature enters, create a 2/2 colorless Shapeshifter creature token with changeling.
+  (triggered (enters x (is this))
+    (create-tokens 1
+      (token "Shapeshifter" (types creature) (subtypes shapeshifter) (pt 2 2)
+        (keyword changeling)))))

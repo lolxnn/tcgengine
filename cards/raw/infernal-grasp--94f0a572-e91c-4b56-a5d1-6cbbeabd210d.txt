@@ -1,0 +1,7 @@
+name: Infernal Grasp
+oracle_id: 94f0a572-e91c-4b56-a5d1-6cbbeabd210d
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Destroy target creature. You lose 2 life.

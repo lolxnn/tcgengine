@@ -1,0 +1,8 @@
+(card "Two-Headed Sliver"
+  (oracle-id "be857d6e-5bf2-491b-ab46-963b4d45adee")
+  (cost {1}{R})
+  (types creature)
+  (subtypes sliver)
+  (pt 1 1)
+  ; All Sliver creatures have menace.
+  (static (affect (permanents (and creature (subtype sliver))) (add-ability (keyword menace)))))

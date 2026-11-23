@@ -1,0 +1,9 @@
+(card "Rivals' Duel"
+  (oracle-id "4ade4e30-4008-4931-b88e-605776a96b58")
+  (cost {3}{R})
+  (types sorcery)
+  ; Choose two target creatures that share no creature types. Those creatures fight each other.
+  (spell
+    (target a creature-permanent)
+    (target b (permanents (and creature (not (shares-creature-type-with a)))) :other-than a)
+    (fight a b)))

@@ -1,0 +1,10 @@
+(card "Courier Griffin"
+  (oracle-id "2bb0a5e3-ccb0-4f87-b021-e60ebfa35b2b")
+  (cost {3}{W})
+  (types creature)
+  (subtypes griffin)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2)))

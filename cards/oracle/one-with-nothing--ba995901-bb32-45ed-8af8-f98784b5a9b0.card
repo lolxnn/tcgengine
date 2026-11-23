@@ -1,0 +1,6 @@
+(card "One with Nothing"
+  (oracle-id "ba995901-bb32-45ed-8af8-f98784b5a9b0")
+  (cost {B})
+  (types instant)
+  ; Discard your hand.
+  (spell (discard (cards-in you hand))))

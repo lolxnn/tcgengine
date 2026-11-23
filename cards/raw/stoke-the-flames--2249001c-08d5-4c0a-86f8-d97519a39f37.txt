@@ -1,0 +1,9 @@
+name: Stoke the Flames
+oracle_id: 2249001c-08d5-4c0a-86f8-d97519a39f37
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Instant
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Stoke the Flames deals 4 damage to any target.
+keywords: Convoke

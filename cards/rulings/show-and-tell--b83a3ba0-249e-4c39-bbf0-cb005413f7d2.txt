@@ -1,0 +1,7 @@
+name: Show and Tell
+oracle_id: b83a3ba0-249e-4c39-bbf0-cb005413f7d2
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If the cards being put onto the battlefield also require choices, those choices are made after all players choose their card. The active player makes choices for their card (if any), then the other players (if any) in turn order.
+- 2004-10-04 (wotc): Players choose cards during resolution, not announcement.
+- 2008-04-01 (wotc): The current player chooses first, then each other player chooses in turn order. A player does not have to reveal the chosen card, so long as it is clear *which* card was chosen. After all choices are made, the cards are put onto the battlefield simultaneously.

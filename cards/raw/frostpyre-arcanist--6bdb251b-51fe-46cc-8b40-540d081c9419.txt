@@ -1,0 +1,9 @@
+name: Frostpyre Arcanist
+oracle_id: 6bdb251b-51fe-46cc-8b40-540d081c9419
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Giant Wizard
+power/toughness: 2/5
+oracle_text:
+  This spell costs {1} less to cast if you control a Giant or a Wizard.
+  When this creature enters, search your library for an instant or sorcery card with the same name as a card in your graveyard, reveal it, put it into your hand, then shuffle.

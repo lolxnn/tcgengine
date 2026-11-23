@@ -1,0 +1,10 @@
+(card "Avian Changeling"
+  (oracle-id "767c1f97-03de-474d-9112-e7521ba3b3f3")
+  (cost {2}{W})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 2 2)
+  ; Changeling
+  (keyword changeling)
+  ; Flying
+  (keyword flying))

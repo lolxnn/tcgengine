@@ -1,0 +1,8 @@
+(card "Regenerate"
+  (oracle-id "4ce6c946-7a93-4a8d-a2c9-086cbd036e3c")
+  (cost {1}{G})
+  (types instant)
+  ; Regenerate target creature.
+  (spell
+    (target t creature-permanent)
+    (regenerate t)))

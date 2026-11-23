@@ -1,0 +1,19 @@
+name: Ludevic, Necrogenius // Olag, Ludevic's Hubris
+oracle_id: f6f684f6-0c8a-4676-ba4e-d3e064293128
+layout: transform
+faces: 2
+face 1: Ludevic, Necrogenius
+  mana_cost: {U}{B}
+  type_line: Legendary Creature — Human Wizard
+  power/toughness: 2/3
+  oracle_text:
+    Whenever Ludevic enters or attacks, mill a card.
+    {X}{U}{U}{B}{B}, Exile X creature cards from your graveyard: Transform Ludevic. X can't be 0. Activate only as a sorcery.
+face 2: Olag, Ludevic's Hubris
+  mana_cost: 
+  type_line: Legendary Creature — Zombie
+  power/toughness: 4/4
+  color_indicator: BU
+  oracle_text:
+    As this creature transforms into Olag, Ludevic's Hubris, it becomes a copy of a creature card exiled with it, except its name is Olag, Ludevic's Hubris, it's 4/4, and it's a legendary blue and black Zombie in addition to its other colors and types. Put a number of +1/+1 counters on Olag equal to the number of creature cards exiled with it.
+keywords: Transform, Mill

@@ -1,0 +1,9 @@
+name: Capricopian
+oracle_id: 3a5a6732-bdfa-4b64-b897-6817983dbb0e
+layout: normal
+mana_cost: {X}{G}
+type_line: Creature — Goat Hydra
+power/toughness: 0/0
+oracle_text:
+  This creature enters with X +1/+1 counters on it.
+  {2}: Put a +1/+1 counter on this creature, then you may reselect which player this creature is attacking. Only the player this creature is attacking may activate this ability and only during the declare attackers step. (It can't attack its controller.)

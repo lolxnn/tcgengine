@@ -1,0 +1,19 @@
+(card "Danitha, Benalia's Hope"
+  (oracle-id "43b5dbe9-41f7-4082-944b-ea9d6292c6fd")
+  (cost {4}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 4 4)
+  ; First strike, vigilance, lifelink
+  (keyword first-strike)
+  (keyword vigilance)
+  (keyword lifelink)
+  ; When Danitha enters, you may put an Aura or Equipment card from your hand or graveyard onto the battlefield attached to Danitha.
+  ; (An Aura that can't be attached stays where it is (303.4g); an Equipment that can't enters
+  ; unattached: rulings.)
+  (triggered (enters x (is this))
+    (choose c (union (cards-in you hand (or (subtype aura) (subtype equipment)))
+                     (cards-in you graveyard (or (subtype aura) (subtype equipment))))
+      :by you :up-to 1)
+    (move c :to battlefield :attached-to this)))

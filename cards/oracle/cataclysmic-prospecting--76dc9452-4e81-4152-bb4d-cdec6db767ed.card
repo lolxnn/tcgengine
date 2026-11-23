@@ -1,0 +1,11 @@
+(card "Cataclysmic Prospecting"
+  (oracle-id "76dc9452-4e81-4152-bb4d-cdec6db767ed")
+  (cost {X}{R}{R})
+  (types sorcery)
+  ; Cataclysmic Prospecting deals X damage to each creature. For each mana from a Desert spent to cast this spell, create a tapped Treasure token.
+  (spell
+    (together (for-each c (permanents creature) (damage this x c)))
+    (create-tokens (mana-spent this :from (subtype desert))
+      (token "Treasure" (types artifact) (subtypes treasure)
+        (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+      :tapped)))

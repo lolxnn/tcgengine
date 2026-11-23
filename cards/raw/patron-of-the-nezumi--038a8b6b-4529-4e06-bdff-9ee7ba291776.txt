@@ -1,0 +1,10 @@
+name: Patron of the Nezumi
+oracle_id: 038a8b6b-4529-4e06-bdff-9ee7ba291776
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Legendary Creature — Spirit
+power/toughness: 6/6
+oracle_text:
+  Rat offering (You may cast this spell any time you could cast an instant by sacrificing a Rat and paying the difference in mana costs between this and the sacrificed Rat. Mana cost includes color.)
+  Whenever a permanent is put into an opponent's graveyard, that player loses 1 life.
+keywords: Offering

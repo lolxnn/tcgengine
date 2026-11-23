@@ -1,0 +1,12 @@
+(card "Narnam Renegade"
+  (oracle-id "a4f99939-4b70-41ee-ad38-2dda56dbc9ce")
+  (cost {G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 1 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Revolt — This creature enters with a +1/+1 counter on it if a permanent left the battlefield under your control this turn.
+  (static (replace (enters h (is this))
+    :if (> (this-turn (moves x (controlled-by you) :from battlefield)) 0)
+    (modify (with-counters +1/+1 1)))))

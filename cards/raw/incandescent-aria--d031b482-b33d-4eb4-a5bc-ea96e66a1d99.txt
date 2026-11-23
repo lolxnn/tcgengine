@@ -1,0 +1,7 @@
+name: Incandescent Aria
+oracle_id: d031b482-b33d-4eb4-a5bc-ea96e66a1d99
+layout: normal
+mana_cost: {R}{G}{W}
+type_line: Sorcery
+oracle_text:
+  Incandescent Aria deals 3 damage to each nontoken creature.

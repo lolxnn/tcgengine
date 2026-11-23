@@ -1,0 +1,13 @@
+(card "Brain Maggot"
+  (oracle-id "419b5b4f-cac7-44bf-b1e2-655b5a5d37b1")
+  (cost {1}{B})
+  (types enchantment creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; When this creature enters, target opponent reveals their hand and you choose a nonland card
+  ; from it. Exile that card until this creature leaves the battlefield.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (reveal (cards-in p hand))
+    (choose c (cards-in p hand (not land)) :by you)
+    (exile-until c)))

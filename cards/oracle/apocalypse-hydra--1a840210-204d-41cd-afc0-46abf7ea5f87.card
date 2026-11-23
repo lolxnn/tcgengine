@@ -1,0 +1,14 @@
+(card "Apocalypse Hydra"
+  (oracle-id "1a840210-204d-41cd-afc0-46abf7ea5f87")
+  (cost {X}{R}{G})
+  (types creature)
+  (subtypes hydra)
+  (pt 0 0)
+  ; This creature enters with X +1/+1 counters on it. If X is 5 or more, it enters with an additional X +1/+1 counters on it.
+  ; (X is the number chosen for X, not the mana spent: ruling.)
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  (static (replace (enters h (is this)) :if (>= x 5) (modify (with-counters +1/+1 x))))
+  ; {1}{R}, Remove a +1/+1 counter from this creature: It deals 1 damage to any target.
+  (activated (cost {1}{R} (remove-counters +1/+1 1))
+    (target t any-target)
+    (damage this 1 t)))

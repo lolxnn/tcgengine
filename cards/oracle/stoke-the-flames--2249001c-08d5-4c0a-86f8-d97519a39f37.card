@@ -1,0 +1,8 @@
+(card "Stoke the Flames"
+  (oracle-id "2249001c-08d5-4c0a-86f8-d97519a39f37")
+  (cost {2}{R}{R})
+  (types instant)
+  ; Convoke
+  (keyword convoke)
+  ; Stoke the Flames deals 4 damage to any target.
+  (spell (target t any-target) (damage this 4 t)))

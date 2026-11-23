@@ -1,0 +1,6 @@
+name: Frostpyre Arcanist
+oracle_id: 6bdb251b-51fe-46cc-8b40-540d081c9419
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): If you control more than one Giant and/or Wizard, Frostpyre Arcanist still costs only {1} less to cast.
+- 2021-02-05 (wotc): Once you announce that you’re casting Frostpyre Arcanist, no player may take other actions until the spell’s been paid for. Notably, opponents can’t try to change the cost by removing your Giants and Wizards.

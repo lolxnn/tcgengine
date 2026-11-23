@@ -1,0 +1,7 @@
+name: Zombify
+oracle_id: bb95db4d-5017-4121-bf79-d68476602d8c
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Return target creature card from your graveyard to the battlefield.

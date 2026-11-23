@@ -1,0 +1,7 @@
+name: Sacred Ground
+oracle_id: b18e773c-611b-4c18-8b2d-8d3a7e5ddc93
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever a spell or ability an opponent controls causes a land to be put into your graveyard from the battlefield, return that card to the battlefield.

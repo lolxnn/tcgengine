@@ -1,0 +1,9 @@
+name: Infernal Scarring
+oracle_id: 3fc640dd-6292-4d36-82fb-bd366bc00bd3
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+0 and has "When this creature dies, draw a card."
+keywords: Enchant

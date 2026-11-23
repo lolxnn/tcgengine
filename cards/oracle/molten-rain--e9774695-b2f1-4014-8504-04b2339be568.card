@@ -1,0 +1,12 @@
+(card "Molten Rain"
+  (oracle-id "e9774695-b2f1-4014-8504-04b2339be568")
+  (cost {1}{R}{R})
+  (types sorcery)
+  ; Destroy target land. If that land was nonbasic, Molten Rain deals 2 damage to the land's controller.
+  ; (A legal target that isn't destroyed still counts, ruling 2021-03-19.)
+  (spell
+    (target t (permanents land))
+    (let q (controller-of t))
+    (let nonbasic (holds t (not (supertype basic))))
+    (destroy t)
+    (if nonbasic (damage this 2 q))))

@@ -1,0 +1,7 @@
+name: Duress
+oracle_id: 33d405ea-7a9a-4970-b70f-9c05d90dd6f0
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.

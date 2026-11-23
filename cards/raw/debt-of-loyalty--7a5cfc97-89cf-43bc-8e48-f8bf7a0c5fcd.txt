@@ -1,0 +1,8 @@
+name: Debt of Loyalty
+oracle_id: 7a5cfc97-89cf-43bc-8e48-f8bf7a0c5fcd
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Instant
+oracle_text:
+  Regenerate target creature. You gain control of that creature if it regenerates this way.
+keywords: Regenerate

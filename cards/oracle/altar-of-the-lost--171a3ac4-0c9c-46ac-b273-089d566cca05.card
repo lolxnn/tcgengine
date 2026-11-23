@@ -1,0 +1,9 @@
+(card "Altar of the Lost"
+  (oracle-id "171a3ac4-0c9c-46ac-b273-089d566cca05")
+  (cost {3})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; {T}: Add two mana in any combination of colors. Spend this mana only to cast spells with flashback from a graveyard.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :times 2 :only (and spell (has flashback) (cast-from graveyard)))))

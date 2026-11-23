@@ -1,0 +1,5 @@
+name: Tidehollow Sculler
+oracle_id: 51b55057-8b14-4277-894b-4813b4f7eb39
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If Tidehollow Sculler leaves the battlefield before its first ability has resolved, its second ability triggers. This ability does nothing when it resolves. Then its first ability resolves and exiles the chosen card indefinitely.

@@ -1,0 +1,7 @@
+name: Friendly Rivalry
+oracle_id: e6850561-3c57-4354-8850-c467a6449563
+layout: normal
+mana_cost: {R}{G}
+type_line: Instant
+oracle_text:
+  Target creature you control and up to one other target legendary creature you control each deal damage equal to their power to target creature you don't control.

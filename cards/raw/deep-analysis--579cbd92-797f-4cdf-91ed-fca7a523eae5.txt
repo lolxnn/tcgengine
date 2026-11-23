@@ -1,0 +1,9 @@
+name: Deep Analysis
+oracle_id: 579cbd92-797f-4cdf-91ed-fca7a523eae5
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Target player draws two cards.
+  Flashback—{1}{U}, Pay 3 life. (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

@@ -1,0 +1,7 @@
+name: Honden of Infinite Rage
+oracle_id: 0cb76b04-d9c3-46fc-a3f2-5f0cb0d91761
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Enchantment — Shrine
+oracle_text:
+  At the beginning of your upkeep, Honden of Infinite Rage deals damage to any target equal to the number of Shrines you control.

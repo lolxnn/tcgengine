@@ -1,0 +1,12 @@
+(card "Alpha Brawl"
+  (oracle-id "cfc023e0-9e9d-48ac-bfb5-74bfd5977dee")
+  (cost {6}{R}{R})
+  (types sorcery)
+  ; Target creature an opponent controls deals damage equal to its power to each other creature that player controls, then each of those creatures deals damage equal to its power to that creature.
+  ; (Two simultaneous batches, no state-based actions between them; power is read as each
+  ; batch is dealt, after wither or infect from the first: rulings.)
+  (spell
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (let os (permanents (and creature (controlled-by (controller-of t)) (not (is t)))))
+    (together (for-each c os (damage t (power t) c)))
+    (together (for-each c os (damage c (power c) t)))))

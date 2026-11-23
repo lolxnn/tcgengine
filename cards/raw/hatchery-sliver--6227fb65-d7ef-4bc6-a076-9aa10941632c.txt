@@ -1,0 +1,10 @@
+name: Hatchery Sliver
+oracle_id: 6227fb65-d7ef-4bc6-a076-9aa10941632c
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Sliver
+power/toughness: 2/2
+oracle_text:
+  Replicate {1}{G} (When you cast this spell, copy it for each time you paid its replicate cost.)
+  Each Sliver spell you cast has replicate. The replicate cost is equal to its mana cost. (A copy of a permanent spell becomes a token.)
+keywords: Replicate

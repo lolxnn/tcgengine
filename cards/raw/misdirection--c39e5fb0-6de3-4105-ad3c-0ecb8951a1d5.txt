@@ -1,0 +1,8 @@
+name: Misdirection
+oracle_id: c39e5fb0-6de3-4105-ad3c-0ecb8951a1d5
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  You may exile a blue card from your hand rather than pay this spell's mana cost.
+  Change the target of target spell with a single target.

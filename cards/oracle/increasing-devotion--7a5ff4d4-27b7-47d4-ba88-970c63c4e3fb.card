@@ -1,0 +1,13 @@
+(card "Increasing Devotion"
+  (oracle-id "7a5ff4d4-27b7-47d4-ba88-970c63c4e3fb")
+  (cost {3}{W}{W})
+  (types sorcery)
+  ; Create five 1/1 white Human creature tokens. If this spell was cast from a graveyard, create
+  ; ten of those tokens instead.
+  (spell
+    (if (holds this (cast-from graveyard))
+      (create-tokens 10 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1)))
+      :else
+      (create-tokens 5 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1)))))
+  ; Flashback {7}{W}{W}
+  (flashback (cost {7}{W}{W})))

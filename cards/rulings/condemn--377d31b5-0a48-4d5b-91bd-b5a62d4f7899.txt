@@ -1,0 +1,5 @@
+name: Condemn
+oracle_id: 377d31b5-0a48-4d5b-91bd-b5a62d4f7899
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): Use the creature's toughness as it last existed on the battlefield to determine how much life its controller gains.

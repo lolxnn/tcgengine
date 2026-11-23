@@ -1,0 +1,6 @@
+(card "Enchanted Evening"
+  (oracle-id "c56ea5ce-c8de-46c2-a8dd-bdd41467a28c")
+  (cost {3}{W/U}{W/U})
+  (types enchantment)
+  ; All permanents are enchantments in addition to their other types.
+  (static (affect (permanents) (add-types enchantment))))

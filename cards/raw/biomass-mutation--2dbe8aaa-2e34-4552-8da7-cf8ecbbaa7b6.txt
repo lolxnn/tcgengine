@@ -1,0 +1,7 @@
+name: Biomass Mutation
+oracle_id: 2dbe8aaa-2e34-4552-8da7-cf8ecbbaa7b6
+layout: normal
+mana_cost: {X}{G/U}{G/U}
+type_line: Instant
+oracle_text:
+  Creatures you control have base power and toughness X/X until end of turn.

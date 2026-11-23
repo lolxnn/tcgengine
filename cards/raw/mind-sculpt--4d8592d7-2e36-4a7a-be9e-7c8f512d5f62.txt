@@ -1,0 +1,8 @@
+name: Mind Sculpt
+oracle_id: 4d8592d7-2e36-4a7a-be9e-7c8f512d5f62
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Target opponent mills seven cards.
+keywords: Mill

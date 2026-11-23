@@ -1,0 +1,9 @@
+name: Beast Attack
+oracle_id: 3f5acd90-199c-4ed3-9c8a-eeac4670d876
+layout: normal
+mana_cost: {2}{G}{G}{G}
+type_line: Instant
+oracle_text:
+  Create a 4/4 green Beast creature token.
+  Flashback {2}{G}{G}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

@@ -1,0 +1,9 @@
+name: Taskmaster, Mercenary Mimic
+oracle_id: dcd97730-b793-4c0c-b158-625ac3656b4a
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Creature — Human Mercenary Villain
+power/toughness: 3/5
+oracle_text:
+  Photographic Reflexes — At the beginning of your first main phase, until your next turn, Taskmaster becomes a copy of up to one target creature on the battlefield or creature card in a graveyard, except his name is Taskmaster, Mercenary Mimic and he's a legendary Human Mercenary Villain creature.
+keywords: Photographic Reflexes

@@ -1,0 +1,8 @@
+name: Savvy Trader
+oracle_id: c1aba8c7-d940-4d5d-a176-68cc226906de
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Savvy Trader’s last ability can’t reduce the amount of colored mana you pay for a spell. It reduces only the generic mana component of that spell’s cost.
+- 2024-04-12 (wotc): Savvy Trader’s last ability doesn’t change the mana cost or mana value of any spell. It changes only the total cost you pay to cast spells from anywhere other than your hand.
+- 2024-04-12 (wotc): You may play the card exiled with Savvy Trader’s first ability even if Savvy Trader leaves the battlefield. If another player gains control of Savvy Trader, that player can’t play the card, and you still can.
+- 2024-04-12 (wotc): You pay all costs and follow all normal timing rules for the card played from exile with Savvy Trader’s first ability. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty.

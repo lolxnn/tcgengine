@@ -1,0 +1,9 @@
+name: Ashaya, Soul of the Wild
+oracle_id: 162572f2-1757-42e9-bd97-e6bd9a762c0e
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Legendary Creature — Elemental
+power/toughness: */*
+oracle_text:
+  Ashaya's power and toughness are each equal to the number of lands you control.
+  Nontoken creatures you control are Forest lands in addition to their other types. (They're still affected by summoning sickness.)

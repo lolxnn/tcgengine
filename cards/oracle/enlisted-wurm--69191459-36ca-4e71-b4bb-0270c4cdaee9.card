@@ -1,0 +1,8 @@
+(card "Enlisted Wurm"
+  (oracle-id "69191459-36ca-4e71-b4bb-0270c4cdaee9")
+  (cost {4}{G}{W})
+  (types creature)
+  (subtypes wurm)
+  (pt 5 5)
+  ; Cascade
+  (keyword cascade))

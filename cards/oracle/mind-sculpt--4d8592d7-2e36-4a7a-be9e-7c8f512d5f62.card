@@ -1,0 +1,8 @@
+(card "Mind Sculpt"
+  (oracle-id "4d8592d7-2e36-4a7a-be9e-7c8f512d5f62")
+  (cost {1}{U})
+  (types sorcery)
+  ; Target opponent mills seven cards.
+  (spell
+    (target p (opponents))
+    (mill p 7)))

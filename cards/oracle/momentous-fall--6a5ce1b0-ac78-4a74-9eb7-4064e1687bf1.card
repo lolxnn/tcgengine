@@ -1,0 +1,11 @@
+(card "Momentous Fall"
+  (oracle-id "6a5ce1b0-ac78-4a74-9eb7-4064e1687bf1")
+  (cost {2}{G}{G})
+  (types instant)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; You draw cards equal to the sacrificed creature's power, then you gain life equal to its toughness.
+  ; (Its power and toughness as it last existed on the battlefield.)
+  (spell
+    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (draw you (power c))
+    (gain-life you (toughness c))))

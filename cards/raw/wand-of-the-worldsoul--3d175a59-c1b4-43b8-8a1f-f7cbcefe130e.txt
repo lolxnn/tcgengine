@@ -1,0 +1,9 @@
+name: Wand of the Worldsoul
+oracle_id: 3d175a59-c1b4-43b8-8a1f-f7cbcefe130e
+layout: normal
+mana_cost: {2}{W}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  {T}: Add {W}.
+  {T}: The next spell you cast this turn has convoke.

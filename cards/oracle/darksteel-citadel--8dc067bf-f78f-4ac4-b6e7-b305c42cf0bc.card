@@ -1,0 +1,7 @@
+(card "Darksteel Citadel"
+  (oracle-id "8dc067bf-f78f-4ac4-b6e7-b305c42cf0bc")
+  (types artifact land)
+  ; Indestructible
+  (keyword indestructible)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C})))

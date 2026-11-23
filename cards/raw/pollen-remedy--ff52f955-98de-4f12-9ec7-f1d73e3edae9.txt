@@ -1,0 +1,9 @@
+name: Pollen Remedy
+oracle_id: ff52f955-98de-4f12-9ec7-f1d73e3edae9
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Kicker—Sacrifice a land. (You may sacrifice a land in addition to any other costs as you cast this spell.)
+  Prevent the next 3 damage that would be dealt this turn to any number of targets, divided as you choose. If this spell was kicked, prevent the next 6 damage this way instead.
+keywords: Kicker

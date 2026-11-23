@@ -1,0 +1,8 @@
+(card "Fang of Shigeki"
+  (oracle-id "9e187d43-ae75-4589-81fc-476ae95ba5b9")
+  (cost {G})
+  (types enchantment creature)
+  (subtypes snake ninja)
+  (pt 1 1)
+  ; Deathtouch
+  (keyword deathtouch))

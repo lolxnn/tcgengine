@@ -1,0 +1,7 @@
+name: Rivals' Duel
+oracle_id: 4ade4e30-4008-4931-b88e-605776a96b58
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): If either one of the creatures leaves the battlefield before Rivals’ Duel resolves, no damage is dealt to or by the remaining creature. If both creatures leave the battlefield before Rivals’ Duel resolves, the spell doesn’t resolve for having no legal targets.
+- 2008-04-01 (wotc): If, by the time Rivals’ Duel resolves, an effect has caused the two target creatures to share a creature type, Rivals’ Duel doesn’t resolve for having no legal targets.
+- 2008-04-01 (wotc): The two creatures may be controlled by the same player.

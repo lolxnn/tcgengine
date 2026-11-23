@@ -1,0 +1,9 @@
+name: Animate Artifact
+oracle_id: 2dd7a4dc-902a-4e85-8a3b-c96a898fba86
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant artifact
+  As long as enchanted artifact isn't a creature, it's an artifact creature with power and toughness each equal to its mana value.
+keywords: Enchant

@@ -1,0 +1,8 @@
+name: Bond Beetle
+oracle_id: 9353f6dd-9a08-4e55-9b07-3e68d7d97ef4
+layout: normal
+mana_cost: {G}
+type_line: Creature — Insect
+power/toughness: 0/1
+oracle_text:
+  When this creature enters, put a +1/+1 counter on target creature.

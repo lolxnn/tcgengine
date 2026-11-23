@@ -1,0 +1,8 @@
+(card "Bottle Gnomes"
+  (oracle-id "54b5e429-7a44-480d-bea4-4f8eeb7449b5")
+  (cost {3})
+  (types artifact creature)
+  (subtypes gnome)
+  (pt 1 3)
+  ; Sacrifice this creature: You gain 3 life.
+  (activated (cost (sacrifice s (permanents (is this)))) (gain-life you 3)))

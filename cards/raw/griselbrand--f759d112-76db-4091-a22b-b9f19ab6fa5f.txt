@@ -1,0 +1,10 @@
+name: Griselbrand
+oracle_id: f759d112-76db-4091-a22b-b9f19ab6fa5f
+layout: normal
+mana_cost: {4}{B}{B}{B}{B}
+type_line: Legendary Creature — Demon
+power/toughness: 7/7
+oracle_text:
+  Flying, lifelink
+  Pay 7 life: Draw seven cards.
+keywords: Flying, Lifelink

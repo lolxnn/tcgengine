@@ -1,0 +1,13 @@
+(card "Kira, Great Glass-Spinner"
+  (oracle-id "60808c8f-5257-451b-a9b6-389ba51598d5")
+  (cost {1}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Creatures you control have "Whenever this creature becomes the target of a spell or ability
+  ; for the first time each turn, counter that spell or ability."
+  (static (affect (permanents (and creature (controlled-by you)))
+    (add-ability (triggered (becomes-target t (is this) :by (s any)) :nth 1 (counter s))))))

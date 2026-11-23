@@ -1,0 +1,11 @@
+name: Demon of Fate's Design
+oracle_id: 53716e0b-4d4e-40b0-8370-38e11f73d195
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Enchantment Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Flying, trample
+  Once during each of your turns, you may cast an enchantment spell by paying life equal to its mana value rather than paying its mana cost.
+  {2}{B}, Sacrifice another enchantment: This creature gets +X/+0 until end of turn, where X is the sacrificed enchantment's mana value.
+keywords: Flying, Trample

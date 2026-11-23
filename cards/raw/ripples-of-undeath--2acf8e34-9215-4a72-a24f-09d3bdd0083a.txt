@@ -1,0 +1,8 @@
+name: Ripples of Undeath
+oracle_id: 2acf8e34-9215-4a72-a24f-09d3bdd0083a
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your first main phase, mill three cards. Then you may pay {1} and 3 life. If you do, put a card from among those cards into your hand.
+keywords: Mill

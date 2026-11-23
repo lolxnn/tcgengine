@@ -1,0 +1,12 @@
+name: Spell Queller
+oracle_id: 135135f2-1643-40db-91f2-bb7b956d212c
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Creature — Spirit
+power/toughness: 2/3
+oracle_text:
+  Flash
+  Flying
+  When this creature enters, exile target spell with mana value 4 or less.
+  When this creature leaves the battlefield, the exiled card's owner may cast that card without paying its mana cost.
+keywords: Flying, Flash

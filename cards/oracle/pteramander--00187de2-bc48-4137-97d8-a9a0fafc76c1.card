@@ -1,0 +1,13 @@
+(card "Pteramander"
+  (oracle-id "00187de2-bc48-4137-97d8-a9a0fafc76c1")
+  (cost {U})
+  (types creature)
+  (subtypes salamander drake)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {7}{U}: Adapt 4. This ability costs {1} less to activate for each instant and sorcery card in your graveyard.
+  ; (Adapt 4, 701.46a: if this creature has no +1/+1 counters on it, put four +1/+1 counters on it.)
+  (activated (cost {U} (mana-x (- 7 (count (cards-in you graveyard (or instant sorcery))))))
+    (if (= (counters this +1/+1) 0)
+      (put-counters this +1/+1 4))))

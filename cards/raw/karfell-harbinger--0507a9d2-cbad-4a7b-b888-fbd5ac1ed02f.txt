@@ -1,0 +1,8 @@
+name: Karfell Harbinger
+oracle_id: 0507a9d2-cbad-4a7b-b888-fbd5ac1ed02f
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Zombie Wizard
+power/toughness: 1/3
+oracle_text:
+  {T}: Add {U}. Spend this mana only to foretell a card from your hand or cast an instant or sorcery spell.

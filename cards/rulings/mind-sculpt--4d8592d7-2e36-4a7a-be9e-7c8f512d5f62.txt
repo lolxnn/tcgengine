@@ -1,0 +1,5 @@
+name: Mind Sculpt
+oracle_id: 4d8592d7-2e36-4a7a-be9e-7c8f512d5f62
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): You can cast Mind Sculpt no matter how many cards are in the opponent’s library. If there are fewer than seven, the opponent will put all of them into their graveyard.

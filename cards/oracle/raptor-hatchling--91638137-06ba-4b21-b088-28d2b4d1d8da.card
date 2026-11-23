@@ -1,0 +1,9 @@
+(card "Raptor Hatchling"
+  (oracle-id "91638137-06ba-4b21-b088-28d2b4d1d8da")
+  (cost {1}{R})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 1 1)
+  ; Enrage — Whenever this creature is dealt damage, create a 3/3 green Dinosaur creature token with trample.
+  (triggered (one-or-more (dealt-damage :to-object (o (is this))))
+    (create-tokens 1 (token "Dinosaur" (types creature) (subtypes dinosaur) (colors green) (pt 3 3) (keyword trample)))))

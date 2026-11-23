@@ -1,0 +1,6 @@
+(card "Secure the Wastes"
+  (oracle-id "b2347910-d6c6-4681-8316-7ef27056485c")
+  (cost {X}{W})
+  (types instant)
+  ; Create X 1/1 white Warrior creature tokens.
+  (spell (create-tokens x (token "Warrior" (types creature) (subtypes warrior) (colors white) (pt 1 1)))))

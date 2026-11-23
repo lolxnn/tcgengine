@@ -1,0 +1,12 @@
+(card "Crown-Hunter Hireling"
+  (oracle-id "fece36a3-deb6-4fef-a456-b6514056bfd2")
+  (cost {4}{R})
+  (types creature)
+  (subtypes ogre mercenary)
+  (pt 4 4)
+  ; When this creature enters, you become the monarch.
+  (triggered (enters x (is this))
+    (become-monarch you))
+  ; This creature can't attack unless defending player is the monarch.
+  ; (Checked only as attackers are declared, rulings 2016-08-23.)
+  (static (affect this (cant-attack :unless d (is-monarch d)))))

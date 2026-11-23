@@ -1,0 +1,7 @@
+name: Indominus Rex, Alpha
+oracle_id: 723a66c3-2c2c-411c-bba5-922e8601981b
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If Indominus Rex isn't on the battlefield as its last ability resolves, use the number of counters that were on it when it was last on the battlefield to determine how many cards to draw.
+- 2023-11-10 (wotc): If you put counters on Indominus Rex before its last ability resolves, those counters will count.
+- 2023-11-10 (wotc): Indominus Rex's first ability will give it only one of each kind of counter, even if you discard more than one creature card with the relevant ability.

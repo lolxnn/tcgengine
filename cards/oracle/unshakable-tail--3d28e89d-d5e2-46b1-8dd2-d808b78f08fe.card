@@ -1,0 +1,15 @@
+(card "Unshakable Tail"
+  (oracle-id "3d28e89d-d5e2-46b1-8dd2-d808b78f08fe")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie detective)
+  (pt 3 2)
+  ; When this creature enters and at the beginning of your upkeep, surveil 1.
+  (triggered (enters x (is this)) (surveil you 1))
+  (triggered (step-begins upkeep :of you) (surveil you 1))
+  ; Whenever one or more creature cards are put into your graveyard from your library, investigate.
+  (triggered (one-or-more (moves c (and creature (owned-by you)) :from library :to graveyard))
+    (investigate))
+  ; {2}, Sacrifice a Clue: Return this card from your graveyard to your hand.
+  (activated (cost {2} (sacrifice s (permanents (and (subtype clue) (controlled-by you))))) :zone graveyard
+    (move this :to hand)))

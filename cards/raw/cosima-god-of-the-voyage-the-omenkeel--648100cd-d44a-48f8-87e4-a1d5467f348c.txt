@@ -1,0 +1,18 @@
+name: Cosima, God of the Voyage // The Omenkeel
+oracle_id: 648100cd-d44a-48f8-87e4-a1d5467f348c
+layout: modal_dfc
+faces: 2
+face 1: Cosima, God of the Voyage
+  mana_cost: {2}{U}
+  type_line: Legendary Creature — God
+  power/toughness: 2/4
+  oracle_text:
+    At the beginning of your upkeep, you may exile Cosima. If you do, it gains "Whenever a land you control enters, if Cosima is exiled, you may put a voyage counter on it. If you don't, return Cosima to the battlefield with X +1/+1 counters on it and draw X cards, where X is the number of voyage counters on it."
+face 2: The Omenkeel
+  mana_cost: {1}{U}
+  type_line: Legendary Artifact — Vehicle
+  power/toughness: 3/3
+  oracle_text:
+    Whenever a Vehicle you control deals combat damage to a player, that player exiles that many cards from the top of their library. You may play lands from among those cards for as long as they remain exiled.
+    Crew 1
+keywords: Crew

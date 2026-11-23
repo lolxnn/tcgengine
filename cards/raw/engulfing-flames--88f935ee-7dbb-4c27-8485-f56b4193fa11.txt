@@ -1,0 +1,9 @@
+name: Engulfing Flames
+oracle_id: 88f935ee-7dbb-4c27-8485-f56b4193fa11
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Engulfing Flames deals 1 damage to target creature. It can't be regenerated this turn.
+  Flashback {3}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

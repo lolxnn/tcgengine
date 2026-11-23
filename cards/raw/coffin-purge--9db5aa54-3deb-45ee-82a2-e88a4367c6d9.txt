@@ -1,0 +1,9 @@
+name: Coffin Purge
+oracle_id: 9db5aa54-3deb-45ee-82a2-e88a4367c6d9
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Exile target card from a graveyard.
+  Flashback {B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

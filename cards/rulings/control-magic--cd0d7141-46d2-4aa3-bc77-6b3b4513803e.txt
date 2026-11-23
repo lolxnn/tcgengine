@@ -1,0 +1,5 @@
+name: Control Magic
+oracle_id: cd0d7141-46d2-4aa3-bc77-6b3b4513803e
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): Gaining control of a creature doesn't cause you to gain control of any Auras or Equipment attached to it.

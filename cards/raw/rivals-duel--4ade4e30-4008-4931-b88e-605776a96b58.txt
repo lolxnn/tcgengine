@@ -1,0 +1,8 @@
+name: Rivals' Duel
+oracle_id: 4ade4e30-4008-4931-b88e-605776a96b58
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Choose two target creatures that share no creature types. Those creatures fight each other. (Each deals damage equal to its power to the other.)
+keywords: Fight

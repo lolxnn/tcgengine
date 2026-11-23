@@ -1,0 +1,7 @@
+name: Surveillance Monitor
+oracle_id: 9be5a350-c38e-425f-9d6a-8eb111132a89
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If you can't exile enough cards to meet or exceed the required mana value, you can't choose to collect evidence at all.
+- 2024-02-02 (wotc): Once you've announced that you're casting a spell, players can't take actions until you've finished doing so. Notably, opponents can't try to remove cards from your graveyard to stop you from collecting evidence.
+- 2024-02-02 (wotc): Surveillance Monitor's last ability triggers whenever you collect evidence for any reason, not just when you collect evidence with its first ability.

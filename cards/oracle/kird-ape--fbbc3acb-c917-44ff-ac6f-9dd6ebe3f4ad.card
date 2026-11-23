@@ -1,0 +1,9 @@
+(card "Kird Ape"
+  (oracle-id "fbbc3acb-c917-44ff-ac6f-9dd6ebe3f4ad")
+  (cost {R})
+  (types creature)
+  (subtypes ape)
+  (pt 1 1)
+  ; This creature gets +1/+2 as long as you control a Forest.
+  (static :if (exists (permanents (and (subtype forest) (controlled-by you))))
+    (affect this (modify-pt 1 2))))

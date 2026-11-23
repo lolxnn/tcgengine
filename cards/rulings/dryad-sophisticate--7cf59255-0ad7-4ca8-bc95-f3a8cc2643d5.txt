@@ -1,0 +1,5 @@
+name: Dryad Sophisticate
+oracle_id: 7cf59255-0ad7-4ca8-bc95-f3a8cc2643d5
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): "Nonbasic landwalk" means "This creature can't be blocked as long as defending player controls a nonbasic land." A nonbasic land is any land that lacks the basic supertype, whether or not it has a basic land type (such as Island).

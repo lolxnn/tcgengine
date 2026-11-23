@@ -1,0 +1,9 @@
+name: Arcbound Bruiser
+oracle_id: 51577a8b-28d6-4f9e-8d3f-6a1380270fab
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Golem
+power/toughness: 0/0
+oracle_text:
+  Modular 3 (This creature enters with three +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+keywords: Modular

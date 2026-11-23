@@ -1,0 +1,10 @@
+name: Demonic Vigor
+oracle_id: 00cb93a8-5d33-4c6a-9e2a-4b3560f76f3f
+layout: normal
+mana_cost: {B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1.
+  When enchanted creature dies, return that card to its owner's hand.
+keywords: Enchant

@@ -1,0 +1,11 @@
+(card "Rancor"
+  (oracle-id "9d2d6479-531c-4ce1-b52b-00e36fa63b64")
+  (cost {G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+0 and has trample.
+  (static (affect (enchanted) (modify-pt 2 0) (add-ability (keyword trample))))
+  ; When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.
+  (triggered (moves x (is this) :from battlefield :to graveyard) (move (new-object x) :to hand)))

@@ -1,0 +1,8 @@
+name: Remand
+oracle_id: d71cd08e-3e84-41ff-b9db-9e343c0af6b4
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. If that spell is countered this way, put it into its owner's hand instead of into that player's graveyard.
+  Draw a card.

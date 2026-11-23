@@ -1,0 +1,9 @@
+name: Fang of Shigeki
+oracle_id: 9e187d43-ae75-4589-81fc-476ae95ba5b9
+layout: normal
+mana_cost: {G}
+type_line: Enchantment Creature — Snake Ninja
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+keywords: Deathtouch

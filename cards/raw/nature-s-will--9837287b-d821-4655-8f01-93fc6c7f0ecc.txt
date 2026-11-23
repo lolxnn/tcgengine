@@ -1,0 +1,7 @@
+name: Nature's Will
+oracle_id: 9837287b-d821-4655-8f01-93fc6c7f0ecc
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever one or more creatures you control deal combat damage to a player, tap all lands that player controls and untap all lands you control.

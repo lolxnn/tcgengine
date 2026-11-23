@@ -1,0 +1,9 @@
+(card "Cathartic Reunion"
+  (oracle-id "0f3c3e5f-6af3-4af2-8703-4ccc8ed8f675")
+  (cost {1}{R})
+  (types sorcery)
+  ; As an additional cost to cast this spell, discard two cards.
+  ; Draw three cards.
+  (spell
+    (additional-cost (cost (discard d (cards-in you hand) :count 2)))
+    (draw you 3)))

@@ -1,0 +1,15 @@
+(card "Ashaya, Soul of the Wild"
+  (oracle-id "162572f2-1757-42e9-bd97-e6bd9a762c0e")
+  (cost {3}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental)
+  ; Ashaya's power and toughness are each equal to the number of lands you control.
+  (static
+    (affect this
+      (cda-pt (count (permanents (and land (controlled-by you))))
+        (count (permanents (and land (controlled-by you)))))))
+  ; Nontoken creatures you control are Forest lands in addition to their other types. (They're still affected by summoning sickness.)
+  (static
+    (affect (permanents (and creature (not token) (controlled-by you)))
+      (add-types land) (add-subtypes forest))))

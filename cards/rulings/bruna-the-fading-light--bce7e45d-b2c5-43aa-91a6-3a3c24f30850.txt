@@ -1,0 +1,5 @@
+name: Bruna, the Fading Light
+oracle_id: bce7e45d-b2c5-43aa-91a6-3a3c24f30850
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): For more information on meld cards, see the Eldritch Moon mechanics article (https://magic.wizards.com/en/articles/archive/feature/eldritch-moon-mechanics-2016-06-27).

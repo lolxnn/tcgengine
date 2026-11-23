@@ -1,0 +1,7 @@
+name: Predatory Advantage
+oracle_id: 24547885-2e2c-4118-9d5e-4058471f289b
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each opponent's end step, if that player didn't cast a creature spell this turn, create a 2/2 green Lizard creature token.

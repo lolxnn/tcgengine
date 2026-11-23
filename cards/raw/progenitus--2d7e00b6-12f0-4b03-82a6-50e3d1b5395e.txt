@@ -1,0 +1,10 @@
+name: Progenitus
+oracle_id: 2d7e00b6-12f0-4b03-82a6-50e3d1b5395e
+layout: normal
+mana_cost: {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}
+type_line: Legendary Creature — Hydra Avatar
+power/toughness: 10/10
+oracle_text:
+  Protection from everything
+  If Progenitus would be put into a graveyard from anywhere, reveal Progenitus and shuffle it into its owner's library instead.
+keywords: Protection

@@ -1,0 +1,10 @@
+(card "Adaptive Shimmerer"
+  (oracle-id "8003ca2d-0c1d-47c1-bcd1-4609615c7a82")
+  (cost {5})
+  (types creature)
+  (subtypes insect)
+  (pt 0 0)
+  ; Flash
+  (keyword flash)
+  ; This creature enters with three +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 3)))))

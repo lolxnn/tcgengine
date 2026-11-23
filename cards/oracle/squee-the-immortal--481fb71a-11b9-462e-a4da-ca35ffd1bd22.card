@@ -1,0 +1,10 @@
+(card "Squee, the Immortal"
+  (oracle-id "481fb71a-11b9-462e-a4da-ca35ffd1bd22")
+  (cost {1}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin)
+  (pt 2 1)
+  ; You may cast this card from your graveyard or from exile.
+  (static :zone graveyard (affect this (may-cast :from graveyard)))
+  (static :zone exile (affect this (may-cast :from exile))))

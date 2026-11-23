@@ -1,0 +1,6 @@
+name: Superior Spider-Man
+oracle_id: 636cc915-9d1b-4ffe-9e74-795b78663911
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): If the copied card has {X} in its mana cost, X is 0.
+- 2025-09-19 (wotc): Treat Superior Spider-Man as though he were the chosen card entering (with the noted exceptions). Any "As this creature enters," "This creature enters with," and "When this creature enters" abilities of the chosen card will work.

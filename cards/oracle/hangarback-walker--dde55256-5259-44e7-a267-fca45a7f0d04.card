@@ -1,0 +1,15 @@
+(card "Hangarback Walker"
+  (oracle-id "dde55256-5259-44e7-a267-fca45a7f0d04")
+  (cost {X}{X})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 0 0)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  ; When this creature dies, create a 1/1 colorless Thopter artifact creature token with flying
+  ; for each +1/+1 counter on this creature.
+  (triggered (dies x (is this))
+    (create-tokens (counters x +1/+1)
+      (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying))))
+  ; {1}, {T}: Put a +1/+1 counter on this creature.
+  (activated (cost {1} (tap)) (put-counters this +1/+1 1)))

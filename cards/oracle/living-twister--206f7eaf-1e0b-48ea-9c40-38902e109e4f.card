@@ -1,0 +1,14 @@
+(card "Living Twister"
+  (oracle-id "206f7eaf-1e0b-48ea-9c40-38902e109e4f")
+  (cost {R}{R}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 5)
+  ; {1}{R}, Discard a land card: This creature deals 2 damage to any target.
+  (activated (cost {1}{R} (discard d (cards-in you hand land)))
+    (target t any-target)
+    (damage this 2 t))
+  ; {G}: Return a tapped land you control to its owner's hand.
+  (activated (cost {G})
+    (choose c (permanents (and land tapped (controlled-by you))) :by you :count 1)
+    (move c :to hand)))

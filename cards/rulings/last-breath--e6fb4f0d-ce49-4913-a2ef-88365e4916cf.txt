@@ -1,0 +1,5 @@
+name: Last Breath
+oracle_id: e6fb4f0d-ce49-4913-a2ef-88365e4916cf
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): If the creature is an illegal target when Last Breath tries to resolve, it won't resolve and none of its effects will happen. Its controller won't gain 4 life.

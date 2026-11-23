@@ -1,0 +1,10 @@
+(card "Curse of Bloodletting"
+  (oracle-id "3383a72f-fb83-4b9a-aca6-b736ed929c2e")
+  (cost {3}{R}{R})
+  (types enchantment)
+  (subtypes aura curse)
+  ; Enchant player
+  (enchant player)
+  ; If a source would deal damage to enchanted player, it deals double that damage to that player instead.
+  (static (replace (dealt-damage :to-player (p (enchanted-player)) :amount n)
+    (modify (amount (* 2 n))))))
