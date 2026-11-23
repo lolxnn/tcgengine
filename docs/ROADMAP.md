@@ -60,7 +60,7 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 
 ## Open now
 
-**XMage failures of ours** (2026-11-23: 865 of 887 runnable pass, 3 disputed; `scripts/xmage-known.txt` has
+**XMage failures of ours** (2026-11-23: 1,070 of 1,101 runnable pass, 3 disputed; `scripts/xmage-known.txt` has
 each failing test and its reason):
 - Engine:
   - a copy entering doesn't make the copied card's as-enters choice (614.12);
@@ -83,6 +83,17 @@ each failing test and its reason):
   `docs/corpus/problematic-cards.md`?
 
 **Defects and doubts found in conversion, not yet handled:**
+- Engine, found by tier 4 (2026-11-23): state triggers are checked only before priority, not at
+  a state that holds for a moment during a resolution (603.8; Synod Centurion with Cloudshift).
+- Simultaneous damage written with `for-each` (Rakdos Charm, Friendly Rivalry, Graceful
+  Takedown) is dealt one source at a time: a "one or more" damage trigger can fire more than
+  once. A verb dealing damage from each of a set of sources at once is the exact form.
+- Tier 4's doubts, unconfirmed by a test: Darksteel Mutation relies on mods in one `affect`
+  applying in the order written; The Omenkeel's "play lands" doesn't offer a modal double-faced
+  card's land back face (712.9?); Canopy Cover's `cant-be-targeted-by` judges an ability by its
+  source's controller; Sigarda's Splendor's `remember`; Kira's `:nth` on a granted trigger.
+- Prelude proposals from tier 4: `adapt` (701.46a, 23 cards), a domain count, `:tapped` on
+  `create-treasures`.
 - Tier 3's doubts (2026-11-23), unconfirmed by a test: Umezawa's Jitte's +2/+2 mode after the
   Jitte left (does `(enchanted)` read the last attachment?); Psychic Theft's move of a card
   already cast; Cryptek's `dies` binding; Felix Five-Boots' `trigger-mod` on batch triggers;
