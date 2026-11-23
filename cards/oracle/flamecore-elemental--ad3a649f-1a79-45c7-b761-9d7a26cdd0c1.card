@@ -1,0 +1,8 @@
+(card "Flamecore Elemental"
+  (oracle-id "ad3a649f-1a79-45c7-b761-9d7a26cdd0c1")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 5 4)
+  ; Echo {2}{R}{R}
+  (keyword echo (cost {2}{R}{R})))

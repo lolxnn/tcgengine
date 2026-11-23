@@ -1,0 +1,10 @@
+(card "Conversion Apparatus"
+  (oracle-id "931d3dcb-4bbb-4f1a-95e2-7e315faf4158")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {3}, {T}: You get {E}{E}{E} (three energy counters).
+  (activated (cost {3} (tap)) (put-counters you energy 3))
+  ; {T}, Pay {E}{E}{E}: Add three mana in any combination of colors.
+  (activated (cost (tap) (pay-energy 3)) (for-each i 3 (add-mana you (one-of W U B R G)))))

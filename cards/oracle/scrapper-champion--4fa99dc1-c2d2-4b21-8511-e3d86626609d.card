@@ -1,0 +1,14 @@
+(card "Scrapper Champion"
+  (oracle-id "4fa99dc1-c2d2-4b21-8511-e3d86626609d")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 2)
+  ; Double strike (This creature deals both first-strike and regular combat damage.)
+  (keyword double-strike)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Whenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it.
+  (triggered (attacks x (is this))
+    (as paid (pay (cost (pay-energy 2)) :by you :optional))
+    (if paid (put-counters this +1/+1 1))))

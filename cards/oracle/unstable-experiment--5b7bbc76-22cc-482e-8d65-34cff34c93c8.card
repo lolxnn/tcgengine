@@ -1,0 +1,10 @@
+(card "Unstable Experiment"
+  (oracle-id "5b7bbc76-22cc-482e-8d65-34cff34c93c8")
+  (cost {1}{U})
+  (types instant)
+  ; Target player draws a card, then up to one target creature you control connives.
+  (spell
+    (target p (players))
+    (target t (permanents (and creature (controlled-by you))) :up-to 1)
+    (draw p 1)
+    (for-each c t (connive c 1))))

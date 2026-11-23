@@ -1,0 +1,10 @@
+name: Extruder
+oracle_id: 93cc6425-a13b-4b32-bb8f-fdc9bfa0ef9b
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Juggernaut
+power/toughness: 4/3
+oracle_text:
+  Echo {4} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  Sacrifice an artifact: Put a +1/+1 counter on target creature.
+keywords: Echo

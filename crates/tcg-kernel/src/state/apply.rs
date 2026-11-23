@@ -759,6 +759,16 @@ impl State {
                     }
                 }
             }
+            // 122.1, 107.14: counters removed from a player; none left of a kind drops the kind.
+            Event::RemovePlayerCounters { player, kind, amount } => {
+                let p = &mut self.core.players[player.0 as usize];
+                if let Some(i) = p.counters.iter().position(|(k, _)| k == kind) {
+                    p.counters[i].1 = p.counters[i].1.saturating_sub(*amount);
+                    if p.counters[i].1 == 0 {
+                        p.counters.remove(i);
+                    }
+                }
+            }
             // 122.6: counters put on an object entering in the same batch go on what it became.
             Event::PutCounters { object, kind, amount } => {
                 let id =

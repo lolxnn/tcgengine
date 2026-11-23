@@ -1,0 +1,10 @@
+name: Goblin Marshal
+oracle_id: 4bc91d7d-37aa-475c-8fe9-763975d51add
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 3/3
+oracle_text:
+  Echo {4}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters or dies, create two 1/1 red Goblin creature tokens.
+keywords: Echo

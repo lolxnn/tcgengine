@@ -1,0 +1,7 @@
+name: Harnessed Lightning
+oracle_id: d8dd7e7f-0053-44bb-bac0-1a08843d4c49
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Choose target creature. You get {E}{E}{E} (three energy counters), then you may pay any amount of {E}. Harnessed Lightning deals that much damage to that creature.

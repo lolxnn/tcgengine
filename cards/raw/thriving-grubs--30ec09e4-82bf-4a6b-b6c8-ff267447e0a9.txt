@@ -1,0 +1,9 @@
+name: Thriving Grubs
+oracle_id: 30ec09e4-82bf-4a6b-b6c8-ff267447e0a9
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Gremlin
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it.

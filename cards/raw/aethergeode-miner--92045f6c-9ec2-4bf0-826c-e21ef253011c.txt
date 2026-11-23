@@ -1,0 +1,9 @@
+name: Aethergeode Miner
+oracle_id: 92045f6c-9ec2-4bf0-826c-e21ef253011c
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Dwarf Scout
+power/toughness: 3/1
+oracle_text:
+  Whenever this creature attacks, you get {E}{E} (two energy counters).
+  Pay {E}{E}: Exile this creature, then return it to the battlefield under its owner's control.

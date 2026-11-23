@@ -1,0 +1,10 @@
+(card "A.I.M. Scientists"
+  (oracle-id "fa732888-5b7d-4087-a6e5-1db1c98fbd4c")
+  (cost {3}{U})
+  (types creature)
+  (subtypes human scientist villain)
+  (pt 3 3)
+  ; When this creature enters, it connives.
+  (triggered (enters x (is this)) (connive this 1))
+  ; Basic landcycling {2}
+  (keyword typecycling (and land (supertype basic)) {2}))

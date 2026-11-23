@@ -1,0 +1,6 @@
+name: Rex, Cyber-Hound
+oracle_id: 7ad52f9c-48d8-486f-90b7-73ce5cb3b9db
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): If an activated ability of a card in exile with a brain counter on it references the card it's printed on by name, treat Rex's version of that ability as though it referenced Rex, Cyber-Hound instead. For example, say Arcade Gannon (which has the ability "{T}: Draw a card, then discard a card. Put a quest counter on Arcade Gannon.") is in exile with a brain counter on it. You would treat Rex's version of the ability as though it said "{T}: Draw a card, then discard a card. Put a quest counter on Rex, Cyber-Hound."
+- 2024-03-08 (wotc): Rex gains only activated abilities. It doesn't gain triggered abilities or static abilities. Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keywords are activated abilities and may have colons in their reminder text.

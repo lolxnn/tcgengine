@@ -1,0 +1,13 @@
+(card "Aether Spike"
+  (oracle-id "e4a85647-0b8c-40b2-a5d5-43c78877ce36")
+  (cost {1}{U})
+  (types instant)
+  ; Choose target spell. You get {E}{E} (two energy counters), then you may pay any amount of {E}. Counter that spell unless its controller pays {1} for each {E} paid this way.
+  ; (Any amount: a number from 0 to the energy you have, chosen as it resolves; paying 0 is
+  ; allowed, rulings.)
+  (spell
+    (target t (spells))
+    (put-counters you energy 2)
+    (choose-number n :by you :max (counters you energy))
+    (pay (cost (pay-energy n)) :by you)
+    (unless-pays (controller-of t) (cost (mana-x n)) (counter t))))

@@ -1,0 +1,11 @@
+name: Aetherstream Leopard
+oracle_id: 8517e5f4-89c5-4879-9b4f-b35e268798df
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Cat
+power/toughness: 2/3
+oracle_text:
+  Trample
+  When this creature enters, you get {E} (an energy counter).
+  Whenever this creature attacks, you may pay {E}. If you do, it gets +2/+0 until end of turn.
+keywords: Trample

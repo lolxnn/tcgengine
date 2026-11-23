@@ -1,0 +1,14 @@
+(card "Kamiz, Obscura Oculus"
+  (oracle-id "49da6a78-f3b2-4691-975c-efbb644311f3")
+  (cost {1}{W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes octopus rogue)
+  (pt 2 4)
+  ; Whenever you attack, target attacking creature can't be blocked this turn. It connives. Then choose another attacking creature with lesser power. That creature gains double strike until end of turn.
+  (triggered (one-or-more (attacks x (controlled-by you)))
+    (target t (permanents (and creature attacking)))
+    (effect :end-of-turn (affect t (unblockable)))
+    (connive t 1)
+    (choose c (permanents (and creature attacking (not (is t)) (power < (power t)))) :by you)
+    (effect :end-of-turn (affect c (add-ability (keyword double-strike))))))

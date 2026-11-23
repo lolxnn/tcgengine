@@ -1,0 +1,10 @@
+name: Villainous Hideout
+oracle_id: cd2888aa-71f3-47ee-ba33-7bb95d5bc836
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast a Villain spell or to activate an ability of a Villain source.
+  {3}, {T}: Target Villain you control connives. Activate only as a sorcery. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+keywords: Connive

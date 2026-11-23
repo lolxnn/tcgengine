@@ -1,0 +1,10 @@
+name: Hexgold Slith
+oracle_id: 0a467e75-f68d-4ad0-85ff-b8516de8d5bc
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Slith
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever this creature attacks, you may pay {E}{E}. If you do, it gains first strike until end of turn.
+  Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.

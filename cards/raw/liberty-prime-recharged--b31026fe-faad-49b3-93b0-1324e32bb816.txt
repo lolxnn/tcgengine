@@ -1,0 +1,11 @@
+name: Liberty Prime, Recharged
+oracle_id: b31026fe-faad-49b3-93b0-1324e32bb816
+layout: normal
+mana_cost: {2}{U}{R}{W}
+type_line: Legendary Artifact Creature — Robot
+power/toughness: 8/8
+oracle_text:
+  Vigilance, trample, haste
+  Whenever Liberty Prime attacks or blocks, sacrifice it unless you pay {E}{E} (two energy counters).
+  {2}, {T}, Sacrifice an artifact: You get {E}{E} and draw a card.
+keywords: Vigilance, Haste, Trample

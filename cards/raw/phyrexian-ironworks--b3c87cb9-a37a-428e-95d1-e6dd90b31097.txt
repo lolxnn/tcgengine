@@ -1,0 +1,8 @@
+name: Phyrexian Ironworks
+oracle_id: b3c87cb9-a37a-428e-95d1-e6dd90b31097
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact
+oracle_text:
+  Whenever you attack, you get {E} (an energy counter).
+  {T}, Pay {E}{E}{E}: Create a 3/3 colorless Phyrexian Golem artifact creature token. Activate only as a sorcery.

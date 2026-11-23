@@ -1,0 +1,10 @@
+name: Citanul Centaurs
+oracle_id: 831487cf-a377-4c9b-920d-c5bc68f17f24
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Centaur
+power/toughness: 6/3
+oracle_text:
+  Shroud (This creature can't be the target of spells or abilities.)
+  Echo {3}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: Shroud, Echo

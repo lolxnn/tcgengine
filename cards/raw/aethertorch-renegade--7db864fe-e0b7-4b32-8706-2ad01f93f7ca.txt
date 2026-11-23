@@ -1,0 +1,10 @@
+name: Aethertorch Renegade
+oracle_id: 7db864fe-e0b7-4b32-8706-2ad01f93f7ca
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Rogue
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, you get {E}{E}{E}{E} (four energy counters).
+  {T}, Pay {E}{E}: This creature deals 1 damage to target creature.
+  {T}, Pay eight {E}: This creature deals 6 damage to target player or planeswalker.

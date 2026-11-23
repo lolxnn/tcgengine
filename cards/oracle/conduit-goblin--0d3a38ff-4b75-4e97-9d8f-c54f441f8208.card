@@ -1,0 +1,13 @@
+(card "Conduit Goblin"
+  (oracle-id "0d3a38ff-4b75-4e97-9d8f-c54f441f8208")
+  (cost {R}{W})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; At the beginning of combat on your turn, you may pay {E}. If you do, another target creature you control gets +1/+0 and gains haste until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature other (controlled-by you))))
+    (as paid (pay (cost (pay-energy 1)) :by you :optional))
+    (if paid (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword haste)))))))

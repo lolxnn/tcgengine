@@ -1,0 +1,7 @@
+name: Shah of Naar Isle
+oracle_id: 31c978b4-06d7-4e9d-82da-bfa4ef16f470
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): If you have multiple opponents, each one in turn order chooses whether or not to draw cards, and if so, how many to draw (from zero to three).
+- 2007-05-01 (wotc): If you use Thick-Skinned Goblin’s ability to pay {0} instead of Shah of Naar Isle’s echo cost, the Shah’s last ability will trigger.
+- 2007-05-01 (wotc): When the echo ability resolves, you may pay {0} or choose not pay. The first option means Shah of Naar Isle stays on the battlefield and its last ability triggers. The second option means Shah of Naar Isle is sacrificed.

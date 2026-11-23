@@ -1,0 +1,13 @@
+(card "Aethersquall Ancient"
+  (oracle-id "47c685b1-6e1e-4e08-8a52-9da6902df113")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes leviathan)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, you get {E}{E}{E} (three energy counters).
+  (triggered (step-begins upkeep :of you) (put-counters you energy 3))
+  ; Pay eight {E}: Return all other creatures to their owners' hands. Activate only as a sorcery.
+  (activated (cost (pay-energy 8)) :sorcery
+    (move (permanents (and creature other)) :to hand)))

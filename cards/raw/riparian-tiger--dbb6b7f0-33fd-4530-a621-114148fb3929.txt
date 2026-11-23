@@ -1,0 +1,11 @@
+name: Riparian Tiger
+oracle_id: dbb6b7f0-33fd-4530-a621-114148fb3929
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Cat
+power/toughness: 4/4
+oracle_text:
+  Trample
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever this creature attacks, you may pay {E}{E}. If you do, it gets +2/+2 until end of turn.
+keywords: Trample

@@ -1,0 +1,17 @@
+(card "Inventor's Axe"
+  (oracle-id "364fc1a7-b91d-470b-80fe-275828f36cfc")
+  (cost {R})
+  (types artifact)
+  (subtypes equipment)
+  ; Flash
+  (keyword flash)
+  ; When this Equipment enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; When this Equipment enters, attach it to target creature you control.
+  (triggered (enters x (is this)) (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  ; Equipped creature gets +2/+0.
+  (static (affect (enchanted) (modify-pt 2 0)))
+  ; Equip—Pay {E}{E}.
+  (activated (cost (pay-energy 2)) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

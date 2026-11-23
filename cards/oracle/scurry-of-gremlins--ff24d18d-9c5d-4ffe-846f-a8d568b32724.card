@@ -1,0 +1,13 @@
+(card "Scurry of Gremlins"
+  (oracle-id "ff24d18d-9c5d-4ffe-846f-a8d568b32724")
+  (cost {2}{R}{W})
+  (types enchantment)
+  ; When this enchantment enters, create two 1/1 red Gremlin creature tokens. Then you get an amount of {E} (energy counters) equal to the number of creatures you control.
+  (triggered (enters x (is this))
+    (create-tokens 2 (token "Gremlin" (types creature) (subtypes gremlin) (colors red) (pt 1 1)))
+    (put-counters you energy (count (permanents (and creature (controlled-by you))))))
+  ; Pay {E}{E}{E}{E}: Creatures you control get +1/+0 and gain haste until end of turn.
+  (activated (cost (pay-energy 4))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 1 0) (add-ability (keyword haste))))))

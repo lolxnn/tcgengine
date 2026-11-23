@@ -1,0 +1,10 @@
+(card "Reservoir Walker"
+  (oracle-id "7177361a-f86f-4a50-b517-229cb1eaac07")
+  (cost {5})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 3 3)
+  ; When this creature enters, you gain 3 life and get {E}{E}{E} (three energy counters).
+  (triggered (enters x (is this))
+    (gain-life you 3)
+    (put-counters you energy 3)))

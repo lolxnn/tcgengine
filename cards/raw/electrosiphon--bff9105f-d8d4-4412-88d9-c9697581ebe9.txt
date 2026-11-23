@@ -1,0 +1,7 @@
+name: Electrosiphon
+oracle_id: bff9105f-d8d4-4412-88d9-c9697581ebe9
+layout: normal
+mana_cost: {U}{U}{R}
+type_line: Instant
+oracle_text:
+  Counter target spell. You get an amount of {E} (energy counters) equal to its mana value.

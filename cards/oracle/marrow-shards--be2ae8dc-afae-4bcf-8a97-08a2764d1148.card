@@ -4,4 +4,4 @@
   (types instant)
   ; ({W/P} can be paid with either {W} or 2 life.)
   ; Marrow Shards deals 1 damage to each attacking creature.
-  (spell (for-each c (permanents (and creature attacking)) (damage this 1 c))))
+  (spell (together (for-each c (permanents (and creature attacking)) (damage this 1 c)))))

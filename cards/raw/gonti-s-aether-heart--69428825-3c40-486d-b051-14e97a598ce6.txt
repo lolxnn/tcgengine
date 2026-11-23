@@ -1,0 +1,8 @@
+name: Gonti's Aether Heart
+oracle_id: 69428825-3c40-486d-b051-14e97a598ce6
+layout: normal
+mana_cost: {6}
+type_line: Legendary Artifact
+oracle_text:
+  Whenever Gonti's Aether Heart or another artifact you control enters, you get {E}{E} (two energy counters).
+  Pay eight {E}, Exile Gonti's Aether Heart: Take an extra turn after this one.

@@ -1,0 +1,11 @@
+name: Behemoth of Vault 0
+oracle_id: 7d05ffe2-e52b-42af-87ca-6aae488b9f41
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Robot
+power/toughness: 6/6
+oracle_text:
+  Trample
+  When this creature enters, you get {E}{E}{E}{E} (four energy counters).
+  When this creature dies, you may pay an amount of {E} equal to target nonland permanent's mana value. When you do, destroy that permanent.
+keywords: Trample

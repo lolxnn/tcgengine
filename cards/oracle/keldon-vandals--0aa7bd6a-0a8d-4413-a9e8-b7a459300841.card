@@ -1,0 +1,12 @@
+(card "Keldon Vandals"
+  (oracle-id "0aa7bd6a-0a8d-4413-a9e8-b7a459300841")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 4 1)
+  ; Echo {2}{R}
+  (keyword echo (cost {2}{R}))
+  ; When this creature enters, destroy target artifact.
+  (triggered (enters x (is this))
+    (target t (permanents artifact))
+    (destroy t)))

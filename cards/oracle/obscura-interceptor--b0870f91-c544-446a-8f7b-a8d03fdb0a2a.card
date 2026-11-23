@@ -1,0 +1,16 @@
+(card "Obscura Interceptor"
+  (oracle-id "b0870f91-c544-446a-8f7b-a8d03fdb0a2a")
+  (cost {1}{W}{U}{B})
+  (types creature)
+  (subtypes octopus wizard)
+  (pt 3 1)
+  ; Flash
+  (keyword flash)
+  ; Lifelink
+  (keyword lifelink)
+  ; When this creature enters, it connives. When it connives this way, return up to one target spell to its owner's hand.
+  ; (It connives even if it has left, 701.50f and ruling; the reflexive ability, 603.12, targets
+  ; after conniving.)
+  (triggered (enters x (is this))
+    (connive this 1)
+    (reflexive (target t (spells) :up-to 1) (move t :to hand))))

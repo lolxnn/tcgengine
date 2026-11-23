@@ -1,0 +1,10 @@
+name: Skizzik Surger
+oracle_id: ded349de-0599-4744-ad3e-aec95caf9f99
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 6/4
+oracle_text:
+  Haste
+  Echo—Sacrifice two lands. (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: Haste, Echo

@@ -1,0 +1,16 @@
+(card "Aethertorch Renegade"
+  (oracle-id "7db864fe-e0b7-4b32-8706-2ad01f93f7ca")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 1 2)
+  ; When this creature enters, you get {E}{E}{E}{E} (four energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 4))
+  ; {T}, Pay {E}{E}: This creature deals 1 damage to target creature.
+  (activated (cost (tap) (pay-energy 2))
+    (target t creature-permanent)
+    (damage this 1 t))
+  ; {T}, Pay eight {E}: This creature deals 6 damage to target player or planeswalker.
+  (activated (cost (tap) (pay-energy 8))
+    (target p (players-or (permanents planeswalker)))
+    (damage this 6 p)))

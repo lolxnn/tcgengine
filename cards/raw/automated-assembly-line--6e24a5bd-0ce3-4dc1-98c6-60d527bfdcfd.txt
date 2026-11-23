@@ -1,0 +1,8 @@
+name: Automated Assembly Line
+oracle_id: 6e24a5bd-0ce3-4dc1-98c6-60d527bfdcfd
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact
+oracle_text:
+  Whenever one or more artifact creatures you control deal combat damage to a player, you get {E} (an energy counter).
+  Pay {E}{E}{E}: Create a tapped 3/3 colorless Robot artifact creature token.

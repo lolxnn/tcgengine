@@ -1,0 +1,7 @@
+name: Highspire Infusion
+oracle_id: c86ed70b-ab09-402e-8aaf-6332b4749453
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Target creature gets +3/+3 until end of turn. You get {E}{E} (two energy counters).

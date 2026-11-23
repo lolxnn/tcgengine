@@ -1,0 +1,12 @@
+(card "Shielded Aether Thief"
+  (oracle-id "514df71a-138f-460f-a03c-bd1af8e146e2")
+  (cost {1}{U})
+  (types creature)
+  (subtypes vedalken rogue)
+  (pt 0 4)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Whenever this creature blocks, you get {E} (an energy counter).
+  (triggered (blocks x (is this)) (put-counters you energy 1))
+  ; {T}, Pay {E}{E}{E}: Draw a card.
+  (activated (cost (tap) (pay-energy 3)) (draw you 1)))

@@ -1,0 +1,12 @@
+(card "Bristling Hydra"
+  (oracle-id "b3b23c58-0b7a-4fe4-a8e8-5320a7605724")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes hydra)
+  (pt 4 3)
+  ; When this creature enters, you get {E}{E}{E} (three energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 3))
+  ; Pay {E}{E}{E}: Put a +1/+1 counter on this creature. It gains hexproof until end of turn.
+  (activated (cost (pay-energy 3))
+    (put-counters this +1/+1 1)
+    (effect :end-of-turn (affect this (add-ability (keyword hexproof))))))

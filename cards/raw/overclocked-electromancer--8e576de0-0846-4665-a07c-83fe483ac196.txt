@@ -1,0 +1,11 @@
+name: Overclocked Electromancer
+oracle_id: 8e576de0-0846-4665-a07c-83fe483ac196
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Lizard Wizard
+power/toughness: 2/2
+oracle_text:
+  At the beginning of combat on your turn, you may pay {E}{E}{E}. If you do, put a +1/+1 counter on this creature.
+  Whenever this creature attacks, double its power until end of turn.
+  Whenever this creature deals combat damage to a creature, if that creature was dealt excess damage this turn, you get X {E}, where X is that excess damage.
+keywords: Double

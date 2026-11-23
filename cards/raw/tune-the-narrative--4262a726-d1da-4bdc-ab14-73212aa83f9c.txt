@@ -1,0 +1,7 @@
+name: Tune the Narrative
+oracle_id: 4262a726-d1da-4bdc-ab14-73212aa83f9c
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Draw a card. You get {E}{E} (two energy counters).

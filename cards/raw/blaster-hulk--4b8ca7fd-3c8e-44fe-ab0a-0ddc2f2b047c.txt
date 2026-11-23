@@ -1,0 +1,11 @@
+name: Blaster Hulk
+oracle_id: 4b8ca7fd-3c8e-44fe-ab0a-0ddc2f2b047c
+layout: normal
+mana_cost: {6}{R}{R}
+type_line: Artifact Creature — Pirate
+power/toughness: 8/8
+oracle_text:
+  This spell costs {1} less to cast for each {E} (energy counter) you've paid or lost this turn.
+  Haste
+  Whenever this creature attacks, you get {E}{E}, then you may pay eight {E}. When you do, this creature deals 8 damage divided as you choose among up to eight targets.
+keywords: Haste

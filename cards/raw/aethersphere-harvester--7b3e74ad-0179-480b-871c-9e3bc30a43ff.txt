@@ -1,0 +1,12 @@
+name: Aethersphere Harvester
+oracle_id: 7b3e74ad-0179-480b-871c-9e3bc30a43ff
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Vehicle
+power/toughness: 3/5
+oracle_text:
+  Flying
+  When this Vehicle enters, you get {E}{E} (two energy counters).
+  Pay {E}: This Vehicle gains lifelink until end of turn.
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Flying, Crew

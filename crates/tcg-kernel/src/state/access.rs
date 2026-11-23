@@ -236,6 +236,44 @@ impl State {
     pub(crate) fn summoning_sick(&self, o: ObjectId, controller: PlayerId) -> bool {
         self.object(o).is_some_and(|x| x.control_turn != 0 && x.control_turn >= self.player(controller).turn_began)
     }
+    /// 702.30a: whether the permanent `o` came under `p`'s control since the beginning of `p`'s
+    /// last upkeep: it was put onto the battlefield (a move or a token's creation) or its control
+    /// changed to `p` after that upkeep began. During `p`'s own upkeep, "last" is the previous
+    /// one. With no earlier upkeep of `p`'s, it did (it came under control after the game began).
+    /// The log is read, not a turn number: an effect ending as a turn begins (before its upkeep)
+    /// returns control in the same turn as that upkeep, but before it.
+    pub(crate) fn came_under_control_since_last_upkeep(&self, o: ObjectId, p: PlayerId) -> bool {
+        let log = &self.log;
+        let current = (self.core.step == Some(Step::Upkeep) && self.core.active == p)
+            .then(|| log.iter().rposition(|e| matches!(e.env.event, Event::StepBegan { step: Step::Upkeep })))
+            .flatten();
+        // The beginning of p's last upkeep: the latest upkeep begun in a turn of p's, other than
+        // the current step.
+        let mut upkeep = None;
+        let mut last = None;
+        for (i, e) in log.iter().enumerate().rev() {
+            match &e.env.event {
+                Event::StepBegan { step: Step::Upkeep } if Some(i) != current => upkeep = Some(i),
+                Event::TurnBegan { player, .. } => {
+                    if *player == p && upkeep.is_some() {
+                        last = upkeep;
+                        break;
+                    }
+                    upkeep = None;
+                }
+                _ => {}
+            }
+        }
+        let Some(since) = last else { return true };
+        // `o` has existed since it came under control, so an event after `since` that names it
+        // as entering names this object (an id isn't reused while its object exists).
+        log[since..].iter().any(|e| match &e.env.event {
+            Event::Move { new: Some(n), to: Zone::Battlefield, .. } => *n == o,
+            Event::CreateTokens { created, .. } => created.contains(&o),
+            Event::ControlChanged { object, to, .. } => *object == o && *to == p,
+            _ => false,
+        })
+    }
     /// 712.11a: `o`'s move onto the battlefield (being proposed) puts it there transformed.
     pub(crate) fn enters_transformed(&self, o: ObjectId) -> bool {
         self.core.enter_transformed.contains(&o)

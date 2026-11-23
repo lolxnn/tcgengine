@@ -1,0 +1,11 @@
+name: Firemaw Kavu
+oracle_id: 7ac09735-f05c-4e28-83d6-262cddc9eeb3
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Kavu
+power/toughness: 4/2
+oracle_text:
+  Echo {5}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters, it deals 2 damage to target creature.
+  When this creature leaves the battlefield, it deals 4 damage to target creature.
+keywords: Echo

@@ -1,0 +1,8 @@
+name: Rogue Refiner
+oracle_id: b2f09e41-0a91-4fb6-8804-874b3a5166b0
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Human Rogue
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, draw a card and you get {E}{E} (two energy counters).

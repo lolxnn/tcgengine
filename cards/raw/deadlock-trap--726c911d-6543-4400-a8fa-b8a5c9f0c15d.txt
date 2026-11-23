@@ -1,0 +1,9 @@
+name: Deadlock Trap
+oracle_id: 726c911d-6543-4400-a8fa-b8a5c9f0c15d
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  When this artifact enters, you get {E}{E} (two energy counters).
+  {T}, Pay {E}: Tap target creature or planeswalker. Its activated abilities can't be activated this turn.

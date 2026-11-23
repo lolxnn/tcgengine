@@ -1,0 +1,10 @@
+(card "Echo Inspector"
+  (oracle-id "d7ae0009-3747-4f3a-a613-3e640b0219a0")
+  (cost {3}{U})
+  (types creature)
+  (subtypes bird rogue)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, it connives.
+  (triggered (enters x (is this)) (connive this 1)))

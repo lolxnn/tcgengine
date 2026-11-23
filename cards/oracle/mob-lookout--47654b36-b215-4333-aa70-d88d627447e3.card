@@ -1,0 +1,10 @@
+(card "Mob Lookout"
+  (oracle-id "47654b36-b215-4333-aa70-d88d627447e3")
+  (cost {1}{U/B})
+  (types creature)
+  (subtypes human rogue villain)
+  (pt 0 3)
+  ; When this creature enters, target creature you control connives.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (connive t 1)))

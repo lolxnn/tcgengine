@@ -1,0 +1,15 @@
+name: Rush of Inspiration // Crackling Falls
+oracle_id: bbd569cc-bc21-46df-b8eb-5b5bcd8fe762
+layout: modal_dfc
+faces: 2
+face 1: Rush of Inspiration
+  mana_cost: {1}{U/R}{U/R}
+  type_line: Instant
+  oracle_text:
+    Draw two cards. Then discard a card at random unless you pay {E}{E} (two energy counters).
+face 2: Crackling Falls
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {U} or {R}.

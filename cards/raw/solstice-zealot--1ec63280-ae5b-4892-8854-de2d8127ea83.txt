@@ -1,0 +1,9 @@
+name: Solstice Zealot
+oracle_id: 1ec63280-ae5b-4892-8854-de2d8127ea83
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Rhino Cleric
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  {T}, Pay {E}: Tap target creature.

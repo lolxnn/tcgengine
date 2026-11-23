@@ -1,0 +1,10 @@
+name: Thran War Machine
+oracle_id: b3b8fe34-4f69-4555-bcac-04563d02c99f
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Construct
+power/toughness: 4/5
+oracle_text:
+  Echo {4} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  This creature attacks each combat if able.
+keywords: Echo

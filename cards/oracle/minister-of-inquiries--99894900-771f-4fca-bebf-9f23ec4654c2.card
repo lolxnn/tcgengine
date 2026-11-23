@@ -1,0 +1,12 @@
+(card "Minister of Inquiries"
+  (oracle-id "99894900-771f-4fca-bebf-9f23ec4654c2")
+  (cost {U})
+  (types creature)
+  (subtypes vedalken advisor)
+  (pt 1 2)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; {T}, Pay {E}: Target player mills three cards.
+  (activated (cost (tap) (pay-energy 1))
+    (target p (players))
+    (mill p 3)))

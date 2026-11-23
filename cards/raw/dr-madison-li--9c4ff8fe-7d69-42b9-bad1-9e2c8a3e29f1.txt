@@ -1,0 +1,11 @@
+name: Dr. Madison Li
+oracle_id: 9c4ff8fe-7d69-42b9-bad1-9e2c8a3e29f1
+layout: normal
+mana_cost: {U}{R}{W}
+type_line: Legendary Creature — Human Scientist
+power/toughness: 2/3
+oracle_text:
+  Whenever you cast an artifact spell, you get {E} (an energy counter).
+  {T}, Pay {E}: Target creature gets +1/+0 and gains trample and haste until end of turn.
+  {T}, Pay {E}{E}{E}: Draw a card.
+  {T}, Pay {E}{E}{E}{E}{E}: Return target artifact card from your graveyard to the battlefield tapped.

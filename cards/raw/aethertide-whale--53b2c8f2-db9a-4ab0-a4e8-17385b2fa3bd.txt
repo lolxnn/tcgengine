@@ -1,0 +1,11 @@
+name: Aethertide Whale
+oracle_id: 53b2c8f2-db9a-4ab0-a4e8-17385b2fa3bd
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Whale
+power/toughness: 6/4
+oracle_text:
+  Flying
+  When this creature enters, you get six {E} (energy counters).
+  Pay {E}{E}{E}{E}: Return this creature to its owner's hand.
+keywords: Flying

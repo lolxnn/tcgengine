@@ -1,0 +1,11 @@
+name: Maximus, Knight Apparent
+oracle_id: 23f0d43c-f84d-48cf-8ee7-bfda6e0f7e29
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Human Knight
+power/toughness: 4/4
+oracle_text:
+  Trample
+  When Maximus enters, you may search your library for an Equipment card with mana value 2, reveal it, put it into your hand, then shuffle.
+  {1}, Sacrifice an artifact: You get {E}{E} (two energy counters).
+keywords: Trample

@@ -1,0 +1,13 @@
+name: Aether Theorist
+oracle_id: b07ef53e-46db-457e-a5a2-846bb9805b70
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Energy counters are a kind of counter that a player may have. They're not associated with any specific permanents.
+- 2024-06-07 (wotc): Energy counters aren't mana. They don't go away as steps, phases, and turns end, and effects that add mana "of any type" can't give you energy counters.
+- 2024-06-07 (wotc): If a spell or ability with one or more targets states that you "may pay" some amount of {E}, and each permanent that it targets has become an illegal target, the spell or ability won't resolve. You can't pay any {E} even if you want to.
+- 2024-06-07 (wotc): If an effect says you get one or more {E}, you get that many energy counters. To pay one or more {E}, you lose that many energy counters. You can't pay more energy counters than you have. Any effects that interact with counters a player gets, has, or loses can interact with energy counters.
+- 2024-06-07 (wotc): Keep track of how many energy counters each player has. Potential ways to track this include writing theme down on paper or using dice, but any method that is clear and mutually agreeable is fine. (At higher levels of tournament play, dice may not be allowed for tracking counters that players have.)
+- 2024-06-07 (wotc): Some spells and abilities that give you {E} may require targets. If each target chosen is an illegal target as that spell or ability tries to resolve, it won't resolve. You won't get any {E}.
+- 2024-06-07 (wotc): Some triggered abilities state that you "may pay" a certain amount of {E}. You can't pay that amount multiple times to multiply the effect. You simply choose whether or not to pay that amount of {E} as the ability resolves.
+- 2024-06-07 (wotc): Some triggered abilities that state that you "may pay" a certain amount of {E} describe an effect that happens "If you do." In that case, no player may take actions to try to stop the ability's effect after you make your choice. If the payment is followed by the phrase "When you do," then you'll choose any targets for that reflexive triggered ability and put it on the stack before players can take actions.
+- 2024-06-07 (wotc): {E} is the energy symbol. It represents one energy counter.

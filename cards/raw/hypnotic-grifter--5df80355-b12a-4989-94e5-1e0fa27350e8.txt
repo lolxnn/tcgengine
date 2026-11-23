@@ -1,0 +1,9 @@
+name: Hypnotic Grifter
+oracle_id: 5df80355-b12a-4989-94e5-1e0fa27350e8
+layout: normal
+mana_cost: {U}
+type_line: Creature — Human Rogue
+power/toughness: 1/2
+oracle_text:
+  {3}: This creature connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+keywords: Connive

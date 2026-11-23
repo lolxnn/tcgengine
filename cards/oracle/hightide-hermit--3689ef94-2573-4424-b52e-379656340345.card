@@ -1,0 +1,12 @@
+(card "Hightide Hermit"
+  (oracle-id "3689ef94-2573-4424-b52e-379656340345")
+  (cost {4}{U})
+  (types creature)
+  (subtypes crab)
+  (pt 4 4)
+  ; Defender
+  (keyword defender)
+  ; When this creature enters, you get {E}{E}{E}{E} (four energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 4))
+  ; Pay {E}{E}: This creature can attack this turn as though it didn't have defender.
+  (activated (cost (pay-energy 2)) (effect :end-of-turn (affect this (attacks-despite-defender)))))

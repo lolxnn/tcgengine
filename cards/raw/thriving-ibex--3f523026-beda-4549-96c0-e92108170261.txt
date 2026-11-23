@@ -1,0 +1,9 @@
+name: Thriving Ibex
+oracle_id: 3f523026-beda-4549-96c0-e92108170261
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Goat
+power/toughness: 2/4
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it.

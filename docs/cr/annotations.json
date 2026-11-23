@@ -319,6 +319,19 @@
       "text_hash": "bf5d5e5d41f4767e"
     },
     {
+      "rule": "107.14",
+      "status": "implemented",
+      "reasoning": "Cost part (pay-energy N) removes energy counters from the payer (RemovePlayerCounters), payable only with that many (118.3); getting energy is (put-counters you energy N), the amount (counters you energy). Test: k9_pieces::energy.",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-kernel/src/cast/mana.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "28a94cb1a8740ece"
+    },
+    {
       "rule": "110.4",
       "reasoning": "(choose-permanent-type V :by P) and (type-value V): an index into the six permanent types (tcg_ir::PERMANENT_TYPES).",
       "code": [
@@ -3226,6 +3239,51 @@
       "text_hash": "401ca79eb2575f99"
     },
     {
+      "rule": "701.50a",
+      "status": "implemented",
+      "reasoning": "Prelude verb (connive O N): the controller (as last existed) draws N, discards N, a +1/+1 counter per nonland card discarded. Test: k9_pieces::connive.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "d0b10793766122e0"
+    },
+    {
+      "rule": "701.50b",
+      "status": "implemented",
+      "reasoning": "Prelude verb (connive O N): the controller (as last existed) draws N, discards N, a +1/+1 counter per nonland card discarded. Test: k9_pieces::connive.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "ac35e9a98e766ffa"
+    },
+    {
+      "rule": "701.50d",
+      "status": "implemented",
+      "reasoning": "Prelude verb (connive O N): the controller (as last existed) draws N, discards N, a +1/+1 counter per nonland card discarded. Test: k9_pieces::connive.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "5b1caba41700bd42"
+    },
+    {
+      "rule": "701.50f",
+      "status": "needed",
+      "reasoning": "No connive event yet: 'whenever ... connives' (Glorious Purpose, Iron Monger) is blocked.",
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "4c71d412580d5f22"
+    },
+    {
       "rule": "701.58a",
       "status": "implemented",
       "reasoning": "(cloak OBJS): as manifest, FaceDown::Cloaked: a 2/2 with ward {2}.",
@@ -3582,6 +3640,30 @@
         "keywords"
       ],
       "text_hash": "d7f076c2d42ab636"
+    },
+    {
+      "rule": "702.30",
+      "status": "implemented",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "5a8ee66c2774b544"
+    },
+    {
+      "rule": "702.30a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword echo (any cost): an upkeep trigger with an intervening if, (came-under-control-since-last-upkeep you), read from the event log (a move onto the battlefield, a token's creation or a control change to the player after their previous upkeep began), then unless-pays. Tests: k9_pieces::echo_*.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/state/access.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "6eb36002f1c72ca0"
     },
     {
       "rule": "702.33a",

@@ -1,0 +1,12 @@
+name: Inventor's Axe
+oracle_id: 364fc1a7-b91d-470b-80fe-275828f36cfc
+layout: normal
+mana_cost: {R}
+type_line: Artifact — Equipment
+oracle_text:
+  Flash
+  When this Equipment enters, you get {E}{E} (two energy counters).
+  When this Equipment enters, attach it to target creature you control.
+  Equipped creature gets +2/+0.
+  Equip—Pay {E}{E}.
+keywords: Equip, Flash

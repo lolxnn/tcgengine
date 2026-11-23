@@ -1,0 +1,7 @@
+name: Aether Spike
+oracle_id: e4a85647-0b8c-40b2-a5d5-43c78877ce36
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Choose target spell. You get {E}{E} (two energy counters), then you may pay any amount of {E}. Counter that spell unless its controller pays {1} for each {E} paid this way.

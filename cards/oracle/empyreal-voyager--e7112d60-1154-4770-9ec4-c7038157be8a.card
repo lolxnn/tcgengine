@@ -1,0 +1,12 @@
+(card "Empyreal Voyager"
+  (oracle-id "e7112d60-1154-4770-9ec4-c7038157be8a")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes vedalken scout)
+  (pt 2 3)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Whenever this creature deals combat damage to a player, you get that many {E} (energy counters).
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+    (put-counters you energy n)))

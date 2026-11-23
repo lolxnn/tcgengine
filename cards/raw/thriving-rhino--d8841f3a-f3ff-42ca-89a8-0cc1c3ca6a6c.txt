@@ -1,0 +1,9 @@
+name: Thriving Rhino
+oracle_id: d8841f3a-f3ff-42ca-89a8-0cc1c3ca6a6c
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Rhino
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it.

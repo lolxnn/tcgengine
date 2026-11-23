@@ -1,0 +1,17 @@
+(card "Assaultron Dominator"
+  (oracle-id "2c7818f4-a818-4603-9af1-05aee2d56ec8")
+  (cost {1}{R})
+  (types artifact creature)
+  (subtypes robot)
+  (pt 2 2)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Whenever an artifact creature you control attacks, you may pay {E}. If you do, put your choice of a +1/+1, first strike, or trample counter on that creature.
+  ; (Your choice as it resolves: 0 +1/+1, 1 first strike, 2 trample.)
+  (triggered (attacks x (and artifact creature (controlled-by you)))
+    (as paid (pay (cost (pay-energy 1)) :by you :optional))
+    (if paid
+      (choose-number k :by you :max 2)
+      (if (= k 0) (put-counters x +1/+1 1))
+      (if (= k 1) (put-counters x first-strike 1))
+      (if (= k 2) (put-counters x trample 1)))))

@@ -12,7 +12,6 @@ single/mh3/GristVoraciousLarvaTest.java::test_CastGravecrawler_Trigger	to invest
 single/msc/ExtractPowerTest.java::test_CastOwnAndOpponentsCardsWithoutPaying	runner: face-down exiled cards can't be named in the script
 single/msc/ExtractPowerTest.java::test_PlayLand_AndCastOnLaterTurn	runner: face-down exiled cards can't be named in the script
 single/snc/BallroomBrawlersTest.java::testBothLifelink	runner: a keyword chosen by name ("lifelink") isn't applied
-single/uds/PhyrexianNegatorTest.java::test_Trigger_Combat	owner decision: simultaneous damage from two blockers triggers once per source here; rulings disagree (docs/ROADMAP.md)
 single/who/TheWarGamesTest.java::test_SimplePlay_Exile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones
 single/who/TheWarGamesTest.java::test_SimplePlay_NoExile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones
 cost/adventure/AdventureCardsTest.java::test_SramsExpertise_LonesomeUnicorn	card: Sram's Expertise's mana-value filter reads the card's normal characteristics, not the Adventure cast (716.3a, 601.3e; gap prose/cast-permission-spell-filter)

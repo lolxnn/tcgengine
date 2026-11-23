@@ -1,0 +1,9 @@
+name: Conversion Apparatus
+oracle_id: 931d3dcb-4bbb-4f1a-95e2-7e315faf4158
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {3}, {T}: You get {E}{E}{E} (three energy counters).
+  {T}, Pay {E}{E}{E}: Add three mana in any combination of colors.

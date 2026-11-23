@@ -1,0 +1,339 @@
+//! K9 missing pieces built in order of the cards they unblock (docs/ROADMAP.md, "How work is
+//! ordered"): each test is the piece's conformance check.
+
+use tcg_harness::{Driver, P0, P1, Spec};
+use tcg_kernel::*;
+
+fn cards(src: &str) -> Vec<tcg_ir::CardDef> {
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
+    tcg_lang::compile_source(src, &prelude).unwrap()
+}
+
+fn legal(d: &Driver) -> Vec<Response> {
+    let mut out = Vec::new();
+    d.game.legal(&mut out);
+    out
+}
+
+fn named(d: &Driver, name: &str) -> Option<ObjectId> {
+    d.game.battlefield().iter().copied().find(|&o| d.game.chars(o).is_some_and(|c| c.name == name))
+}
+
+/// Play on until turn `until` begins. A yes/no decision of `who` is answered `yes` and recorded
+/// with its turn; payments are made when possible; anything else takes the first legal answer.
+fn play_until(d: &mut Driver, until: u32, who: PlayerId, yes: bool) -> Vec<u32> {
+    let mut asked = Vec::new();
+    for _ in 0..20_000 {
+        if d.game.turn_number() >= until {
+            break;
+        }
+        let Some(p) = d.game.pending() else { break };
+        let l = legal(d);
+        let r = match &p.kind {
+            DecisionKind::YesNo { .. } if p.decider == who => {
+                asked.push(d.game.turn_number());
+                Response::Bool(yes)
+            }
+            DecisionKind::Priority => Response::Pass,
+            _ => l
+                .iter()
+                .find(|r| matches!(r, Response::PayPart(_) | Response::Spend(_)))
+                .cloned()
+                .unwrap_or_else(|| l[0].clone()),
+        };
+        d.answer(r);
+    }
+    asked
+}
+
+const ECHOER: &str = r#"(card "Echoer" (cost {0}) (types creature) (pt 2 2) (keyword echo (cost {G})))"#;
+
+/// Echo: the first upkeep of its controller after it entered asks for the echo cost; paid, it
+/// stays and isn't asked again.
+/// CR: 702.30a
+#[test]
+fn echo_paid_once() {
+    let mut d = tcg_harness::scenario_with(
+        cards(ECHOER),
+        Spec { battlefield: vec!["Forest", "Forest"], hand: vec!["Echoer"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Echoer", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let asked = play_until(&mut d, 8, P0, true);
+    assert_eq!(asked, vec![3], "asked at P0's next upkeep (turn 3) only");
+    assert!(named(&d, "Echoer").is_some(), "paid: it stays");
+}
+
+/// Echo unpaid: sacrificed at the next upkeep.
+/// CR: 702.30a
+#[test]
+fn echo_unpaid_sacrificed() {
+    let mut d = tcg_harness::scenario_with(
+        cards(ECHOER),
+        Spec { battlefield: vec!["Forest", "Forest"], hand: vec!["Echoer"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Echoer", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let asked = play_until(&mut d, 4, P0, false);
+    assert_eq!(asked, vec![3]);
+    assert!(named(&d, "Echoer").is_none(), "not paid: sacrificed");
+}
+
+/// Echo after a change of control: the echo creature, stolen for good by the other player on
+/// their turn, came under their control since the beginning of their last upkeep (that turn's,
+/// before the steal), so their next upkeep asks them; its first controller isn't asked.
+/// CR: 702.30a
+#[test]
+fn echo_after_control_change() {
+    let src = format!(
+        "{ECHOER}\n{}",
+        r#"(card "Steal" (cost {0}) (types sorcery)
+  (spell (target t (permanents (and creature (not (controlled-by you)))))
+    (effect :forever (affect t (control you)))))"#
+    );
+    let mut d = tcg_harness::scenario_with(
+        cards(&src),
+        Spec { hand: vec!["Echoer"], ..Spec::default() },
+        Spec { battlefield: vec!["Forest"], hand: vec!["Steal"], ..Spec::default() },
+    );
+    d.cast(P0, "Echoer", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    // Turn 2 is P1's: steal it in their main phase.
+    d.pass_until(|g| {
+        g.active_player() == P1
+            && g.step() == Some(Step::PrecombatMain)
+            && g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority))
+    });
+    let echoer = named(&d, "Echoer").unwrap();
+    d.cast(P1, "Steal", &[TargetChoice::Object(echoer)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.chars(echoer).unwrap().controller, P1);
+    let mut asked = Vec::new();
+    for _ in 0..20_000 {
+        if d.game.turn_number() >= 5 {
+            break;
+        }
+        let Some(p) = d.game.pending() else { break };
+        let l = legal(&d);
+        let r = match &p.kind {
+            DecisionKind::YesNo { .. } => {
+                asked.push((p.decider, d.game.turn_number()));
+                Response::Bool(true)
+            }
+            DecisionKind::Priority => Response::Pass,
+            _ => l
+                .iter()
+                .find(|r| matches!(r, Response::PayPart(_) | Response::Spend(_)))
+                .cloned()
+                .unwrap_or_else(|| l[0].clone()),
+        };
+        d.answer(r);
+    }
+    assert_eq!(asked, vec![(P1, 4)], "P1 at their next upkeep; P0 not on turn 3");
+    assert!(named(&d, "Echoer").is_some(), "P1 paid");
+}
+
+/// Connive: draw, then discard; a +1/+1 counter only for a nonland card discarded. Connive 2
+/// with one land and one nonland discarded: one counter.
+/// CR: 701.50a, 701.50d
+#[test]
+fn connive() {
+    let src = r#"(card "Schemer" (cost {0}) (types creature) (pt 1 1)
+  (activated (cost) (connive this 1)))
+(card "Big Schemer" (cost {0}) (types creature) (pt 1 1)
+  (activated (cost) (connive this 2)))"#;
+    for (name, hand, library, counters) in [
+        ("Schemer", vec!["Grizzly Bears"], vec!["Plains"; 10], 1),
+        ("Schemer", vec!["Plains"], vec!["Plains"; 10], 0),
+        ("Big Schemer", vec!["Plains", "Grizzly Bears"], vec!["Plains"; 10], 1),
+    ] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec![name], hand: hand.clone(), library: Some(library), ..Spec::default() },
+            Spec::default(),
+        );
+        let s = named(&d, name).unwrap();
+        let before = d.game.view(Audience::Omniscient).players[0].hand.len();
+        let act = legal(&d).into_iter().find(|r| matches!(r, Response::Activate { .. })).expect("activate");
+        d.answer(act);
+        // Discard the hand's starting cards, not the drawn ones (Plains).
+        let keep: Vec<ObjectId> = d.game.view(Audience::Omniscient).players[0].hand.iter().map(|o| o.id).collect();
+        for _ in 0..200 {
+            let Some(p) = d.game.pending() else { break };
+            if matches!(p.kind, DecisionKind::Priority) && d.game.stack_len() == 0 {
+                break;
+            }
+            let l = legal(&d);
+            let r = match &p.kind {
+                DecisionKind::ChooseObject { .. } => l
+                    .iter()
+                    .find(|r| {
+                        matches!(r, Response::Object(o) if keep.contains(o) && {
+                            let n = &d.game.chars(*o).unwrap().name;
+                            hand.contains(&n.as_str())
+                        })
+                    })
+                    .cloned()
+                    .unwrap_or_else(|| l[0].clone()),
+                DecisionKind::Priority => Response::Pass,
+                _ => l[0].clone(),
+            };
+            d.answer(r);
+        }
+        let v = d.game.view(Audience::Omniscient);
+        let c = v.battlefield.iter().find(|o| o.id == s).unwrap().counters.iter().map(|c| c.1).sum::<u32>();
+        assert_eq!(c, counters, "{name} discarding {hand:?}");
+        assert_eq!(v.players[0].hand.len(), before, "{name}: drew and discarded as many");
+    }
+}
+
+/// Energy: "you get {E}{E}" puts energy counters on the player; "Pay {E}" removes one and is
+/// payable only while they have one; an optional {E}{E} payment ("you may pay … If you do")
+/// can't be made with fewer.
+/// CR: 107.14, 122.1
+#[test]
+fn energy() {
+    let src = r#"(card "Charger" (cost {0}) (types creature) (pt 1 1)
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  (activated (cost (pay-energy 1)) (effect :end-of-turn (affect this (modify-pt 1 1)))))
+(card "Spender" (cost {0}) (types sorcery)
+  (spell (as paid (pay (cost (pay-energy 2)) :by you :optional)) (if paid (gain-life you 5))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Charger", "Spender"], ..Spec::default() },
+        Spec::default(),
+    );
+    let energy = |d: &Driver| {
+        d.game.view(Audience::Omniscient).players[0].counters.iter().find(|c| c.0 == "energy").map_or(0, |c| c.1)
+    };
+    d.cast(P0, "Charger", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0 && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority)));
+    assert_eq!(energy(&d), 2, "you get {{E}}{{E}}");
+    let charger = named(&d, "Charger").unwrap();
+    let activate = |d: &Driver| legal(d).into_iter().find(|r| matches!(r, Response::Activate { .. }));
+    for _ in 0..2 {
+        d.answer(activate(&d).expect("payable"));
+        while d.game.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Pay { .. })) {
+            let part = legal(&d).into_iter().find(|r| matches!(r, Response::PayPart(_))).expect("pay {E}");
+            d.answer(part);
+        }
+        d.pass_until(|g| g.stack_len() == 0 && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority)));
+    }
+    assert_eq!(energy(&d), 0);
+    assert_eq!(d.game.chars(charger).unwrap().power, Some(3));
+    assert!(activate(&d).is_none(), "no energy: not payable");
+    // With no energy, the optional {E}{E} can't be paid: no life.
+    d.cast(P0, "Spender", &[], vec![]);
+    for _ in 0..50 {
+        let Some(p) = d.game.pending() else { break };
+        if d.game.stack_len() == 0 && matches!(p.kind, DecisionKind::Priority) {
+            break;
+        }
+        let l = legal(&d);
+        let r =
+            l.iter().find(|r| matches!(r, Response::Bool(true))).cloned().unwrap_or_else(|| {
+                if matches!(p.kind, DecisionKind::Priority) { Response::Pass } else { l[0].clone() }
+            });
+        d.answer(r);
+    }
+    assert_eq!(d.game.life(P0), 20, "unpayable {{E}}{{E}}");
+}
+
+/// "Whenever this is dealt damage" by two blockers at once triggers once, for the total
+/// (owner decision 2026-11-23; Screaming Nemesis, Dromad Purebred rulings); a pattern that binds
+/// the source ("whenever a source deals damage to this") triggers once per source.
+/// CR: 603.2c, 510.2
+#[test]
+fn dealt_damage_by_several_sources_at_once() {
+    let src = r#"(card "Sponge" (cost {0}) (types creature) (pt 1 9)
+  (triggered (dealt-damage :to-object (o (is this)) :amount n) (gain-life you n))
+  (triggered (dealt-damage :source (s any) :to-object (o (is this))) (draw you 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Sponge"], ..Spec::default() },
+        Spec { battlefield: vec!["Runeclaw Bear", "Elite Vanguard"], ..Spec::default() },
+    );
+    let sponge = named(&d, "Sponge").unwrap();
+    let blockers: Vec<ObjectId> =
+        d.game.battlefield().iter().copied().filter(|&o| d.game.chars(o).is_some_and(|c| c.controller == P1)).collect();
+    let hand = |d: &Driver| d.game.view(Audience::Omniscient).players[0].hand.len();
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    let before = hand(&d);
+    d.answer(Response::Attack { attacker: sponge, defender: P1 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Blockers))));
+    for &b in &blockers {
+        d.answer(Response::Block { blocker: b, attacker: sponge });
+    }
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| {
+        g.step() == Some(Step::EndOfCombat)
+            || g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseNumber { .. }))
+    });
+    while let Some(DecisionKind::ChooseNumber { max, .. }) = d.game.pending().map(|p| p.kind.clone()) {
+        d.answer(Response::Number(max));
+    }
+    d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
+    assert_eq!(d.game.life(P0), 24, "2 + 2 damage at once: one trigger gaining 4");
+    assert_eq!(hand(&d), before + 2, "per source: two draws");
+}
+
+/// "Each creature deals 1 damage to its controller" (Rakdos Charm) is one simultaneous event
+/// (608.2e, `together`): a player damaged by two of their creatures is dealt damage once.
+/// CR: 608.2e, 603.2c
+#[test]
+fn each_creature_deals_damage_at_once() {
+    let src = r#"(card "Backlash" (cost {0}) (types sorcery)
+  (spell (together (for-each c (permanents creature) (damage c 1 (controller-of c))))))
+(card "Witness" (cost {0}) (types enchantment)
+  (triggered (dealt-damage :to-player (p you) :amount n) (draw you n) (gain-life you 10)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Witness", "Runeclaw Bear", "Elite Vanguard"],
+            hand: vec!["Backlash"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let before = d.game.view(Audience::Omniscient).players[0].hand.len();
+    d.cast(P0, "Backlash", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0 && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority)));
+    assert_eq!(d.game.life(P0), 28, "2 damage, one trigger: +10 once");
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].hand.len(), before - 1 + 2, "drew the total, 2");
+}
+
+/// "Pay X {E}" in an activation cost: X is announced (at most the energy the player has), then
+/// that much energy is paid. (X once stayed 0: no mana {X} to announce it.)
+/// CR: 602.2b, 107.14, 107.3a
+#[test]
+fn pay_x_energy_announces_x() {
+    let src = r#"(card "Battery" (cost {0}) (types artifact)
+  (triggered (enters x (is this)) (put-counters you energy 5))
+  (activated (cost (pay-energy x)) (gain-life you x)))"#;
+    let mut d =
+        tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Battery"], ..Spec::default() }, Spec::default());
+    d.cast(P0, "Battery", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0 && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority)));
+    let act = legal(&d).into_iter().find(|r| matches!(r, Response::Activate { .. })).expect("activate");
+    d.answer(act);
+    let Some(DecisionKind::ChooseNumber { max, .. }) = d.game.pending().map(|p| p.kind.clone()) else {
+        panic!("X is announced: {:?}", d.game.pending())
+    };
+    assert_eq!(max, 5, "at most the energy you have");
+    d.answer(Response::Number(3));
+    while d.game.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Pay { .. })) {
+        let part = legal(&d).into_iter().find(|r| matches!(r, Response::PayPart(_))).expect("pay");
+        d.answer(part);
+    }
+    d.pass_until(|g| g.stack_len() == 0 && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority)));
+    assert_eq!(d.game.life(P0), 23);
+    let e = d.game.view(Audience::Omniscient).players[0].counters.iter().find(|c| c.0 == "energy").map_or(0, |c| c.1);
+    assert_eq!(e, 2);
+}

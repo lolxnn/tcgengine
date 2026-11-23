@@ -1,0 +1,13 @@
+name: Voltstorm Angel
+oracle_id: 836609f7-48b8-47b0-9af6-94150b048251
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Flying
+  When this creature enters, you get {E}{E}{E} (three energy counters).
+  At the beginning of combat on your turn, you may pay {E}{E}. When you do, choose one —
+  • This creature gains vigilance and lifelink until end of turn.
+  • Other creatures you control get +1/+1 until end of turn.
+keywords: Flying

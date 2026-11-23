@@ -1,0 +1,10 @@
+(card "Citanul Centaurs"
+  (oracle-id "831487cf-a377-4c9b-920d-c5bc68f17f24")
+  (cost {3}{G})
+  (types creature)
+  (subtypes centaur)
+  (pt 6 3)
+  ; Shroud
+  (keyword shroud)
+  ; Echo {3}{G}
+  (keyword echo (cost {3}{G})))

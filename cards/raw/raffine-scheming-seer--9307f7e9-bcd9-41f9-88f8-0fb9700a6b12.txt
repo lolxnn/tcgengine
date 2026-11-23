@@ -1,0 +1,10 @@
+name: Raffine, Scheming Seer
+oracle_id: 9307f7e9-bcd9-41f9-88f8-0fb9700a6b12
+layout: normal
+mana_cost: {W}{U}{B}
+type_line: Legendary Creature — Sphinx Demon
+power/toughness: 1/4
+oracle_text:
+  Flying, ward {1}
+  Whenever you attack, target attacking creature connives X, where X is the number of attacking creatures. (Draw X cards, then discard X cards. Put a +1/+1 counter on that creature for each nonland card discarded this way.)
+keywords: Flying, Ward, Connive

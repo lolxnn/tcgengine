@@ -1,0 +1,10 @@
+name: Solar Transformer
+oracle_id: cb377c27-39a6-42b4-8c89-80a9a2350e81
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  When this artifact enters, you get {E}{E}{E} (three energy counters).
+  {T}: Add {C}.
+  {T}, Pay {E}: Add one mana of any color.

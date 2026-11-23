@@ -1,0 +1,9 @@
+name: Goblin Patrol
+oracle_id: edf25cbe-fa28-44ca-b4be-1d2312e4f6ac
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin
+power/toughness: 2/1
+oracle_text:
+  Echo {R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: Echo

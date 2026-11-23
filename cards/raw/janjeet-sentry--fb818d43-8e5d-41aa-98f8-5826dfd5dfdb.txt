@@ -1,0 +1,9 @@
+name: Janjeet Sentry
+oracle_id: fb818d43-8e5d-41aa-98f8-5826dfd5dfdb
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Vedalken Soldier
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  {T}, Pay {E}{E}: You may tap or untap target artifact or creature.

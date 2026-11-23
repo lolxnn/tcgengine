@@ -46,6 +46,10 @@ abilities/keywords/BuybackTest.java::testNormal_User
 abilities/keywords/CelebrationTest.java::testBasic1
 abilities/keywords/CelebrationTest.java::testBasic2
 abilities/keywords/CelebrationTest.java::testContinuousModifier1
+abilities/keywords/ConniveTest.java::test_LKI_PsychicPickpocket
+abilities/keywords/ConniveTest.java::test_LKI_Source_Normal
+abilities/keywords/ConniveTest.java::test_OnCreatureDiscard
+abilities/keywords/ConniveTest.java::test_OnLandDiscard
 abilities/keywords/ConstellationTest.java::test_DaxosGotBoostWithLoseFly
 abilities/keywords/CrewTest.java::crewBasicTest
 abilities/keywords/CumulativeUpkeepTest.java::basicTest
@@ -958,6 +962,7 @@ single/tsp/PhantomWurmTest.java::test_Blocked_ThenBolt
 single/tsp/PhantomWurmTest.java::test_Bolt_ThenBolt
 single/tsp/WeatherseedTotemTest.java::testCreature
 single/tsp/WeatherseedTotemTest.java::testNonCreature
+single/uds/PhyrexianNegatorTest.java::test_Trigger_Combat
 single/uds/PhyrexianNegatorTest.java::test_Trigger_NonCombat
 single/uds/UrzasIncubatorTest.java::testEldraziCostReductionWastesRequirement
 single/usg/PlanarVoidTest.java::doesntTriggerForItself

@@ -1,0 +1,11 @@
+(card "Uktabi Drake"
+  (oracle-id "c12b4b1a-fab0-4e9f-8e04-d8a409a965bc")
+  (cost {G})
+  (types creature)
+  (subtypes drake)
+  (pt 2 1)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Echo {1}{G}{G}
+  (keyword echo (cost {1}{G}{G})))

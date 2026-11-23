@@ -1,0 +1,14 @@
+(card "Aetherstream Leopard"
+  (oracle-id "8517e5f4-89c5-4879-9b4f-b35e268798df")
+  (cost {2}{G})
+  (types creature)
+  (subtypes cat)
+  (pt 2 3)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, you get {E} (an energy counter).
+  (triggered (enters x (is this)) (put-counters you energy 1))
+  ; Whenever this creature attacks, you may pay {E}. If you do, it gets +2/+0 until end of turn.
+  (triggered (attacks x (is this))
+    (as paid (pay (cost (pay-energy 1)) :by you :optional))
+    (if paid (effect :end-of-turn (affect this (modify-pt 2 0))))))

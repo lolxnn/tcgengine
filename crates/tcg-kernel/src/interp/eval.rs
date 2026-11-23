@@ -761,6 +761,10 @@ impl Game {
             Pred::Prepared => self.state.prepared(id),
             Pred::Paired => self.paired_with_by(id, &cv).is_some(),
             Pred::Saddled => self.state.saddled(id),
+            Pred::ControlSinceLastUpkeep(pl) => match ev(pl).players().first() {
+                Some(&p) => c.controller == p && self.state.came_under_control_since_last_upkeep(id, p),
+                None => false,
+            },
             Pred::Plotted => self.state.plotted(id).is_some(),
             Pred::CastVia(l) => {
                 self.state.cast_via(id) == Some(l.as_str())

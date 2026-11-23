@@ -1,0 +1,7 @@
+name: Live Fast
+oracle_id: 04d02394-e17f-43cd-932f-f58e8cc56629
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  You draw two cards, lose 2 life, and get {E}{E} (two energy counters).

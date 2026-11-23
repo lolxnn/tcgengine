@@ -1,0 +1,10 @@
+name: Vug Lizard
+oracle_id: ac9ec838-fbad-4f01-846b-3084e1d37a44
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Lizard
+power/toughness: 3/4
+oracle_text:
+  Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+  Echo {1}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: Landwalk, Mountainwalk, Echo

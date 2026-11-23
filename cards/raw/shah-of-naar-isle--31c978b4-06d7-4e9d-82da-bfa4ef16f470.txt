@@ -1,0 +1,11 @@
+name: Shah of Naar Isle
+oracle_id: 31c978b4-06d7-4e9d-82da-bfa4ef16f470
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Efreet
+power/toughness: 6/6
+oracle_text:
+  Trample
+  Echo {0} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature's echo cost is paid, each opponent may draw up to three cards.
+keywords: Trample, Echo

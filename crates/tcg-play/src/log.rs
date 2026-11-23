@@ -56,6 +56,9 @@ impl Session {
             Event::PutPlayerCounters { player, kind, amount } => {
                 format!("Player {} gets {amount} {kind} counter{}", player.0 + 1, if *amount == 1 { "" } else { "s" })
             }
+            Event::RemovePlayerCounters { player, kind, amount } => {
+                format!("Player {} loses {amount} {kind} counter{}", player.0 + 1, if *amount == 1 { "" } else { "s" })
+            }
             Event::Reveal { objects, .. } => {
                 format!("Revealed: {}", objects.iter().map(|o| self.name(*o)).collect::<Vec<_>>().join(", "))
             }
@@ -325,6 +328,12 @@ impl Session {
                     "detail",
                     format!("{} gets {amount} {kind} counter{}", player(p), plural(*amount)),
                     "122.1",
+                    vec![format!("p{}", p.0)],
+                )),
+                Event::RemovePlayerCounters { player: p, kind, amount } => Some((
+                    "detail",
+                    format!("{} pays {amount} {kind} counter{}", player(p), plural(*amount)),
+                    "107.14",
                     vec![format!("p{}", p.0)],
                 )),
                 Event::CreateTokens { card, controller, count, created, .. } => Some((

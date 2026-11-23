@@ -1,0 +1,10 @@
+name: Keldon Vandals
+oracle_id: 0aa7bd6a-0a8d-4413-a9e8-b7a459300841
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Rogue
+power/toughness: 4/1
+oracle_text:
+  Echo {2}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters, destroy target artifact.
+keywords: Echo

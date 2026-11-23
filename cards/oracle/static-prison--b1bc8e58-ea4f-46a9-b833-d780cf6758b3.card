@@ -1,0 +1,12 @@
+(card "Static Prison"
+  (oracle-id "b1bc8e58-ea4f-46a9-b833-d780cf6758b3")
+  (cost {W})
+  (types enchantment)
+  ; When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield. You get {E}{E} (two energy counters).
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (exile-until t)
+    (put-counters you energy 2))
+  ; At the beginning of your first main phase, sacrifice this enchantment unless you pay {E}.
+  (triggered (step-begins precombat-main :of you)
+    (unless-pays you (cost (pay-energy 1)) (sacrifice this))))

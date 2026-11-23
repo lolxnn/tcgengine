@@ -1,0 +1,9 @@
+name: Voltaic Brawler
+oracle_id: ab7609dd-f4c0-4636-8177-7a926c01e470
+layout: normal
+mana_cost: {R}{G}
+type_line: Creature — Human Warrior
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever this creature attacks, you may pay {E}. If you do, it gets +1/+1 and gains trample until end of turn.

@@ -1,0 +1,10 @@
+(card "Era of Innovation"
+  (oracle-id "355603d1-f62d-407a-8fa9-74e7dca8ecf9")
+  (cost {1}{U})
+  (types enchantment)
+  ; Whenever an artifact or Artificer you control enters, you may pay {1}. If you do, you get {E}{E} (two energy counters).
+  (triggered (enters x (and (or artifact (subtype artificer)) (controlled-by you)))
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid (put-counters you energy 2)))
+  ; Pay six {E}, Sacrifice this enchantment: Draw three cards.
+  (activated (cost (pay-energy 6) (sacrifice s (permanents (is this)))) (draw you 3)))

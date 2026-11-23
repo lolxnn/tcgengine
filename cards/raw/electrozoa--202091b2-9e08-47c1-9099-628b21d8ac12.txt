@@ -1,0 +1,12 @@
+name: Electrozoa
+oracle_id: 202091b2-9e08-47c1-9099-628b21d8ac12
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Jellyfish
+power/toughness: 3/1
+oracle_text:
+  Flash
+  Flying
+  When this creature enters, you get {E}{E} (two energy counters).
+  At the beginning of your first main phase, tap this creature unless you pay {E}.
+keywords: Flying, Flash

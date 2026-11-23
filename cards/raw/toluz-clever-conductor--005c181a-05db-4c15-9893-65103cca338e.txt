@@ -1,0 +1,11 @@
+name: Toluz, Clever Conductor
+oracle_id: 005c181a-05db-4c15-9893-65103cca338e
+layout: normal
+mana_cost: {W/U}{U}{U/B}
+type_line: Legendary Creature — Human Rogue
+power/toughness: 3/1
+oracle_text:
+  When Toluz enters, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+  Whenever you discard one or more cards, exile them from your graveyard.
+  When Toluz dies, put the cards exiled with it into their owner's hand.
+keywords: Connive

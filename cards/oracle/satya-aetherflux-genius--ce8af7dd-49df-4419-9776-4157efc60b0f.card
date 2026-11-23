@@ -1,0 +1,18 @@
+(card "Satya, Aetherflux Genius"
+  (oracle-id "ce8af7dd-49df-4419-9776-4157efc60b0f")
+  (cost {1}{U}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer)
+  (pt 3 5)
+  ; Menace, haste
+  (keyword menace)
+  (keyword haste)
+  ; Whenever Satya attacks, create a tapped and attacking token that's a copy of up to one other target nontoken creature you control. You get {E}{E} (two energy counters). At the beginning of the next end step, sacrifice that token unless you pay an amount of {E} equal to its mana value.
+  (triggered (attacks x (is this))
+    (target ts (permanents (and creature other (not token) (controlled-by you))) :up-to 1)
+    (as cs (for-each t ts (create-token-copy t :tapped :attacking)))
+    (put-counters you energy 2)
+    (for-each c cs
+      (delayed (step-begins end) :once
+        (unless-pays you (cost (pay-energy (mana-value c))) (sacrifice c))))))

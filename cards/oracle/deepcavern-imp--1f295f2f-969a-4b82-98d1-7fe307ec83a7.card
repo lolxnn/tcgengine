@@ -1,0 +1,11 @@
+(card "Deepcavern Imp"
+  (oracle-id "1f295f2f-969a-4b82-98d1-7fe307ec83a7")
+  (cost {2}{B})
+  (types creature)
+  (subtypes imp rebel)
+  (pt 2 2)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Echo—Discard a card.
+  (keyword echo (cost (discard d (cards-in you hand)))))

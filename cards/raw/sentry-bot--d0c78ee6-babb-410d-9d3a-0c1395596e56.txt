@@ -1,0 +1,12 @@
+name: Sentry Bot
+oracle_id: d0c78ee6-babb-410d-9d3a-0c1395596e56
+layout: normal
+mana_cost: {4}{W}
+type_line: Artifact Creature — Robot
+power/toughness: 2/5
+oracle_text:
+  Flash
+  This spell costs {1} less to cast for each creature attacking you.
+  When this creature enters, you get {E} for each creature attacking you.
+  At the beginning of combat on your turn, you may pay {E}{E}{E}. If you do, put a +1/+1 counter on each creature you control.
+keywords: Flash

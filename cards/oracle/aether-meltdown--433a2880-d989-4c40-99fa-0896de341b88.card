@@ -1,0 +1,13 @@
+(card "Aether Meltdown"
+  (oracle-id "433a2880-d989-4c40-99fa-0896de341b88")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature or Vehicle
+  (enchant (or creature (subtype vehicle)))
+  ; When this Aura enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Enchanted creature gets -4/-0.
+  (static (affect (enchanted) (modify-pt -4 0))))

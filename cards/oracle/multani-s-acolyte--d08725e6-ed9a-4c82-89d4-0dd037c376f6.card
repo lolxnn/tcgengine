@@ -1,0 +1,10 @@
+(card "Multani's Acolyte"
+  (oracle-id "d08725e6-ed9a-4c82-89d4-0dd037c376f6")
+  (cost {G}{G})
+  (types creature)
+  (subtypes elf)
+  (pt 2 1)
+  ; Echo {G}{G}
+  (keyword echo (cost {G}{G}))
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

@@ -1,0 +1,14 @@
+(card "Greenbelt Rampager"
+  (oracle-id "c63a17b8-d183-48c7-bb04-edbfffba1e03")
+  (cost {G})
+  (types creature)
+  (subtypes elephant)
+  (pt 3 4)
+  ; When this creature enters, pay {E}{E} (two energy counters). If you can't, return this creature to its owner's hand and you get {E}.
+  ; (With two or more you must pay; with fewer you can't, rulings.)
+  (triggered (enters x (is this))
+    (if (>= (counters you energy) 2)
+      (pay (cost (pay-energy 2)) :by you)
+      :else
+      (move this :to hand)
+      (put-counters you energy 1))))

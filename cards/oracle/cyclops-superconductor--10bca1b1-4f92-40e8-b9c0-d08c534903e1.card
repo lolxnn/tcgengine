@@ -1,0 +1,17 @@
+(card "Cyclops Superconductor"
+  (oracle-id "10bca1b1-4f92-40e8-b9c0-d08c534903e1")
+  (cost {1}{U}{R})
+  (types creature)
+  (subtypes cyclops wizard)
+  (pt 2 2)
+  ; Prowess
+  (keyword prowess)
+  ; When this creature enters, you get {E}{E}{E} (three energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 3))
+  ; When this creature dies, you may pay {E}{E}{E}. When you do, this creature deals damage equal to its power to any target.
+  ; (Its power as it last existed on the battlefield, 608.2h.)
+  (triggered (dies x (is this))
+    (as paid (pay (cost (pay-energy 3)) :by you :optional))
+    (if paid
+      (reflexive (target t any-target)
+        (damage this (power this) t)))))

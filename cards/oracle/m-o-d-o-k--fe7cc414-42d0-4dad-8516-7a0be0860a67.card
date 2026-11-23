@@ -1,0 +1,14 @@
+(card "M.O.D.O.K."
+  (oracle-id "fe7cc414-42d0-4dad-8516-7a0be0860a67")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes villain)
+  (pt 2 2)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Mental Organism — Pay 3 life: M.O.D.O.K. connives. Activate only during your turn.
+  (activated (cost (pay-life 3)) :your-turn (connive this 1))
+  ; Designed Only for Killing — Creatures your opponents control get -1/-1.
+  (static (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -1 -1))))

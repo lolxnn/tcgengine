@@ -1,0 +1,10 @@
+name: Albino Troll
+oracle_id: 02079e18-ac14-4255-95c4-741eb76c4799
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Troll
+power/toughness: 3/3
+oracle_text:
+  Echo {1}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  {1}{G}: Regenerate this creature.
+keywords: Regenerate, Echo

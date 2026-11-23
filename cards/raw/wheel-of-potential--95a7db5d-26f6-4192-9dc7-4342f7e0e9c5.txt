@@ -1,0 +1,8 @@
+name: Wheel of Potential
+oracle_id: 95a7db5d-26f6-4192-9dc7-4342f7e0e9c5
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  You get {E}{E}{E} (three energy counters), then you may pay any amount of {E}.
+  Each player may exile their hand and draw a number of cards equal to the amount of {E} paid this way. If seven or more {E} was paid this way, you may play cards you own exiled this way until the end of your next turn.

@@ -1,0 +1,11 @@
+name: Synth Eradicator
+oracle_id: c68f09d8-a1eb-449b-8bf5-4251d7a14337
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact Creature — Synth Soldier
+power/toughness: 3/3
+oracle_text:
+  Haste
+  Whenever this creature attacks, exile the top card of your library. You may get {E}{E} (two energy counters). If you don't, you may play that card this turn.
+  {T}, Pay {E}{E}{E}: This creature deals 3 damage to any target.
+keywords: Haste

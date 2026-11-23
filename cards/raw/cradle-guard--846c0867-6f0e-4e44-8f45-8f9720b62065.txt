@@ -1,0 +1,10 @@
+name: Cradle Guard
+oracle_id: 846c0867-6f0e-4e44-8f45-8f9720b62065
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Treefolk
+power/toughness: 4/4
+oracle_text:
+  Trample
+  Echo {1}{G}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: Trample, Echo

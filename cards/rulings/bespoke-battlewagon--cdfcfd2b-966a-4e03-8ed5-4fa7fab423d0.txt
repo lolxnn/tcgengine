@@ -1,0 +1,5 @@
+name: Bespoke Battlewagon
+oracle_id: cdfcfd2b-966a-4e03-8ed5-4fa7fab423d0
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): As long as Bespoke Battlewagon isn't a creature, its {T} abilities can be activated even if you haven't controlled it continuously since the beginning of your most recent turn. If it is a creature, however, it's still subject to "summoning sickness" during that time period.

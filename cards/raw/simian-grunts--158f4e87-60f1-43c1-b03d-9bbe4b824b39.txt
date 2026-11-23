@@ -1,0 +1,10 @@
+name: Simian Grunts
+oracle_id: 158f4e87-60f1-43c1-b03d-9bbe4b824b39
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Ape
+power/toughness: 3/4
+oracle_text:
+  Flash
+  Echo {2}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: Flash, Echo

@@ -1,0 +1,10 @@
+(card "Cradle Guard"
+  (oracle-id "846c0867-6f0e-4e44-8f45-8f9720b62065")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes treefolk)
+  (pt 4 4)
+  ; Trample
+  (keyword trample)
+  ; Echo {1}{G}{G}
+  (keyword echo (cost {1}{G}{G})))

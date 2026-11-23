@@ -7,5 +7,5 @@
   ; • Slagstorm deals 3 damage to each player.
   (spell
     (choose-one
-      (mode (for-each c (permanents creature) (damage this 3 c)))
+      (mode (together (for-each c (permanents creature) (damage this 3 c))))
       (mode (each-player p (damage this 3 p))))))

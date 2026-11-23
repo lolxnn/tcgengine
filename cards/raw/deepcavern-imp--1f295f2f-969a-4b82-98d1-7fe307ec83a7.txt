@@ -1,0 +1,10 @@
+name: Deepcavern Imp
+oracle_id: 1f295f2f-969a-4b82-98d1-7fe307ec83a7
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Imp Rebel
+power/toughness: 2/2
+oracle_text:
+  Flying, haste
+  Echo—Discard a card. (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: Echo, Flying, Haste

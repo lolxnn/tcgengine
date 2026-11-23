@@ -1,0 +1,7 @@
+name: Unstable Experiment
+oracle_id: 5b7bbc76-22cc-482e-8d65-34cff34c93c8
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): If a resolving spell or ability instructs a specific creature to connive but that creature has left the battlefield, the creature still connives. If you discard a nonland card this way, you won't put a +1/+1 counter on anything. Abilities that trigger "when [that creature] connives" will trigger.
+- 2025-09-19 (wotc): If no card is discarded, most likely because that player's hand is empty and an effect says they can't draw cards, the conniving creature does not receive a +1/+1 counter.
+- 2025-09-19 (wotc): Once an ability that causes a creature to connive begins to resolve, no player may take any other actions until it's done. Notably, opponents can't try to remove the conniving creature after you discard a nonland card but before it receives a counter.

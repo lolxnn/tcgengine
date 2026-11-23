@@ -1,0 +1,18 @@
+(card "Rex, Cyber-Hound"
+  (oracle-id "7ad52f9c-48d8-486f-90b7-73ce5cb3b9db")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes robot dog)
+  (pt 2 2)
+  ; Whenever Rex deals combat damage to a player, they mill two cards and you get {E}{E} (two energy counters).
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (mill p 2)
+    (put-counters you energy 2))
+  ; Pay {E}{E}: Choose target creature card in a graveyard. Exile it with a brain counter on it. Activate only as a sorcery.
+  (activated (cost (pay-energy 2)) :sorcery
+    (target t (cards-in (players) graveyard creature))
+    (as exiled (move t :to exile :cause exile))
+    (put-counters exiled brain 1))
+  ; Rex has all activated abilities of all cards in exile with brain counters on them.
+  (static (affect this (activated-abilities-of (objects exile (counters brain >= 1))))))

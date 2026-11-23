@@ -1,0 +1,11 @@
+name: Hightide Hermit
+oracle_id: 3689ef94-2573-4424-b52e-379656340345
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Crab
+power/toughness: 4/4
+oracle_text:
+  Defender
+  When this creature enters, you get {E}{E}{E}{E} (four energy counters).
+  Pay {E}{E}: This creature can attack this turn as though it didn't have defender.
+keywords: Defender

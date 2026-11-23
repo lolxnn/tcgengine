@@ -1,0 +1,10 @@
+(card "Goblin War Buggy"
+  (oracle-id "59fb1640-d8ed-476a-a78d-91d60b6faac5")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Echo {1}{R}
+  (keyword echo (cost {1}{R})))

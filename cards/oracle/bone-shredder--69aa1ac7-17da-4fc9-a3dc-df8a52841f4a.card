@@ -1,0 +1,14 @@
+(card "Bone Shredder"
+  (oracle-id "69aa1ac7-17da-4fc9-a3dc-df8a52841f4a")
+  (cost {2}{B})
+  (types creature)
+  (subtypes phyrexian minion)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Echo {2}{B}
+  (keyword echo (cost {2}{B}))
+  ; When this creature enters, destroy target nonartifact, nonblack creature.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (not artifact) (not (color black)))))
+    (destroy t)))

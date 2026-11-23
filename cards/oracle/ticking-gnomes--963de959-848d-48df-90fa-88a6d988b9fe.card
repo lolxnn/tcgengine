@@ -1,0 +1,12 @@
+(card "Ticking Gnomes"
+  (oracle-id "963de959-848d-48df-90fa-88a6d988b9fe")
+  (cost {3})
+  (types artifact creature)
+  (subtypes gnome)
+  (pt 3 3)
+  ; Echo {3}
+  (keyword echo (cost {3}))
+  ; Sacrifice this creature: It deals 1 damage to any target.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (target t any-target)
+    (damage this 1 t)))

@@ -1,0 +1,10 @@
+(card "Doc Ock's Henchmen"
+  (oracle-id "ae91c16c-5267-4957-b36c-5aa787fa6b5e")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human villain)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; Whenever this creature attacks, it connives.
+  (triggered (attacks x (is this)) (connive this 1)))

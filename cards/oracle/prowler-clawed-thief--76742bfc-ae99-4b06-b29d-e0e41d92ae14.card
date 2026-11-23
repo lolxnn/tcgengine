@@ -1,0 +1,11 @@
+(card "Prowler, Clawed Thief"
+  (oracle-id "76742bfc-ae99-4b06-b29d-e0e41d92ae14")
+  (cost {1}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rogue villain)
+  (pt 2 3)
+  ; Menace
+  (keyword menace)
+  ; Whenever another Villain you control enters, Prowler connives.
+  (triggered (enters x (and (subtype villain) other (controlled-by you))) (connive this 1)))

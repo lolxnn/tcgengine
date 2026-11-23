@@ -1,0 +1,9 @@
+name: Spontaneous Artist
+oracle_id: c0602911-7d44-4a7a-a04c-837036ed3b82
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Rogue
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, you get {E} (an energy counter).
+  Pay {E}: Target creature gains haste until end of turn.

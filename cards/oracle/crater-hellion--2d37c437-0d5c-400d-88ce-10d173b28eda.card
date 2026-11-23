@@ -1,0 +1,11 @@
+(card "Crater Hellion"
+  (oracle-id "2d37c437-0d5c-400d-88ce-10d173b28eda")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes hellion beast)
+  (pt 6 6)
+  ; Echo {4}{R}{R}
+  (keyword echo (cost {4}{R}{R}))
+  ; When this creature enters, it deals 4 damage to each other creature.
+  (triggered (enters x (is this))
+    (together (for-each c (permanents (and creature other)) (damage this 4 c)))))

@@ -1,0 +1,10 @@
+(card "Simian Grunts"
+  (oracle-id "158f4e87-60f1-43c1-b03d-9bbe4b824b39")
+  (cost {2}{G})
+  (types creature)
+  (subtypes ape)
+  (pt 3 4)
+  ; Flash
+  (keyword flash)
+  ; Echo {2}{G}
+  (keyword echo (cost {2}{G})))

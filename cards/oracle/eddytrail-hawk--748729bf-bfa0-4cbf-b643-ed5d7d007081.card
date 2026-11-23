@@ -1,0 +1,15 @@
+(card "Eddytrail Hawk"
+  (oracle-id "748729bf-bfa0-4cbf-b643-ed5d7d007081")
+  (cost {1}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Whenever this creature attacks, you may pay {E}. If you do, another target attacking creature gains flying until end of turn.
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature attacking other)))
+    (as paid (pay (cost (pay-energy 1)) :by you :optional))
+    (if paid (effect :end-of-turn (affect t (add-ability (keyword flying)))))))

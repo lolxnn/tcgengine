@@ -1,0 +1,9 @@
+(card "Aether Hub"
+  (oracle-id "61c89b11-65c9-4fda-bbcd-d84de25df801")
+  (types land)
+  ; When this land enters, you get {E} (an energy counter).
+  (triggered (enters x (is this)) (put-counters you energy 1))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Pay {E}: Add one mana of any color.
+  (activated (cost (tap) (pay-energy 1)) (add-mana you (one-of W U B R G))))

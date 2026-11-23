@@ -1,0 +1,13 @@
+(card "Tempest Harvester"
+  (oracle-id "5c0ffe37-16ce-4788-a434-58b6fc34bd9c")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 2 1)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; {T}, Pay {E}: Draw a card, then discard a card.
+  (activated (cost (tap) (pay-energy 1))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

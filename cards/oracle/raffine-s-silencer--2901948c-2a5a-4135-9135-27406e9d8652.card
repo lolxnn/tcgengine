@@ -1,0 +1,14 @@
+(card "Raffine's Silencer"
+  (oracle-id "2901948c-2a5a-4135-9135-27406e9d8652")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human assassin)
+  (pt 1 1)
+  ; When this creature enters, it connives.
+  (triggered (enters x (is this)) (connive this 1))
+  ; When this creature dies, target creature an opponent controls gets -X/-X until end of turn, where X is this creature's power.
+  ; (Its power as it last existed, ruling; fixed as the ability resolves, 608.2h.)
+  (triggered (dies x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (let n (power x))
+    (effect :end-of-turn (affect t (modify-pt (- 0 n) (- 0 n))))))

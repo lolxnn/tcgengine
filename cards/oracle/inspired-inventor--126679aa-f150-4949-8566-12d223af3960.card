@@ -1,0 +1,15 @@
+(card "Inspired Inventor"
+  (oracle-id "126679aa-f150-4949-8566-12d223af3960")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 2)
+  ; When this creature enters, choose one —
+  ; • You get {E}{E}{E} (three energy counters).
+  ; • Put a +1/+1 counter on target creature.
+  ; • Create a 1/1 colorless Servo artifact creature token.
+  (triggered (enters x (is this))
+    (choose-one
+      (mode (put-counters you energy 3))
+      (mode (target t creature-permanent) (put-counters t +1/+1 1))
+      (mode (create-tokens 1 (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1)))))))

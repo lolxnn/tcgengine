@@ -1,0 +1,10 @@
+(card "Illuminator Virtuoso"
+  (oracle-id "ed2af15e-955b-43a1-80af-2484be373db3")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human rogue)
+  (pt 1 1)
+  ; Double strike
+  (keyword double-strike)
+  ; Whenever this creature becomes the target of a spell you control, it connives.
+  (triggered (becomes-target x (is this) :by (s (and spell (controlled-by you)))) (connive this 1)))

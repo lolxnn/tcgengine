@@ -1,0 +1,12 @@
+(card "Lightning Dragon"
+  (oracle-id "be0fc708-b205-4307-85f3-f8fd1efd4cf6")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Echo {2}{R}{R}
+  (keyword echo (cost {2}{R}{R}))
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

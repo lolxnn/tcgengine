@@ -1,0 +1,11 @@
+name: Rex, Cyber-Hound
+oracle_id: 7ad52f9c-48d8-486f-90b7-73ce5cb3b9db
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Legendary Artifact Creature — Robot Dog
+power/toughness: 2/2
+oracle_text:
+  Whenever Rex deals combat damage to a player, they mill two cards and you get {E}{E} (two energy counters).
+  Pay {E}{E}: Choose target creature card in a graveyard. Exile it with a brain counter on it. Activate only as a sorcery.
+  Rex has all activated abilities of all cards in exile with brain counters on them.
+keywords: Mill

@@ -1,0 +1,9 @@
+name: Thriving Rats
+oracle_id: 0bb8500a-bc29-43f1-ab22-2b8adeb9c99d
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Rat
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it.

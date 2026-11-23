@@ -1,0 +1,19 @@
+(card "Raven Familiar"
+  (oracle-id "47aabd9d-0f68-490a-a2ae-5cd9ef689be6")
+  (cost {2}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; Echo {2}{U}
+  (keyword echo (cost {2}{U}))
+  ; When this creature enters, look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.
+  (triggered (enters x (is this))
+    (let top (top-of-library you 3))
+    (look-at you top)
+    (choose c top :by you :hidden)
+    (move c :to hand)
+    (let rest (top-of-library you 2))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom)))

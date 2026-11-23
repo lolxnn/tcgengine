@@ -1,0 +1,12 @@
+(card "Psychic Pickpocket"
+  (oracle-id "60ead8a5-11fb-4eeb-99bf-0caaf1de1731")
+  (cost {4}{U})
+  (types creature)
+  (subtypes octopus rogue)
+  (pt 3 2)
+  ; When this creature enters, it connives. When it connives this way, return up to one target nonland permanent to its owner's hand.
+  ; (It connives even if it has left, 701.50f and ruling; the target is chosen after it connives,
+  ; ruling: a reflexive ability, 603.12.)
+  (triggered (enters x (is this))
+    (connive this 1)
+    (reflexive (target t (permanents (not land)) :up-to 1) (move t :to hand))))

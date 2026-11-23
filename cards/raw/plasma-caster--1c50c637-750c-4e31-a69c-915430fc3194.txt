@@ -1,0 +1,11 @@
+name: Plasma Caster
+oracle_id: 1c50c637-750c-4e31-a69c-915430fc3194
+layout: normal
+mana_cost: {1}{R}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1.
+  Whenever equipped creature attacks, you get {E}{E} (two energy counters).
+  Pay {E}{E}: Choose target creature that's blocking equipped creature. Flip a coin. If you win the flip, exile the chosen creature. Otherwise, this Equipment deals 1 damage to it.
+  Equip {2}
+keywords: Equip

@@ -1,0 +1,11 @@
+(card "HELIOS One"
+  (oracle-id "cfb1a656-0bf1-484d-b099-33087914250b")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: You get {E} (an energy counter).
+  (activated (cost {1} (tap)) (put-counters you energy 1))
+  ; {3}, {T}, Pay X {E}, Sacrifice this land: Destroy target nonland permanent with mana value X. Activate only as a sorcery.
+  (activated (cost {3} (tap) (pay-energy x) (sacrifice s (permanents (is this)))) :sorcery
+    (target t (permanents (and (not land) (mana-value = x))))
+    (destroy t)))

@@ -7,6 +7,6 @@
   (spell
     (target ts any-target :up-to 3 :min 1 :divide 7)
     (if (>= (mana-spent this red) 7)
-      (for-each t ts (damage this 7 t))
+      (together (for-each t ts (damage this 7 t)))
       :else
       (for-each t ts (damage this (share ts t) t)))))

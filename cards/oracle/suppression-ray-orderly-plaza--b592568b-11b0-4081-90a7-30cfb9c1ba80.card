@@ -1,0 +1,22 @@
+(card "Suppression Ray"
+  (oracle-id "b592568b-11b0-4081-90a7-30cfb9c1ba80")
+  (layout modal-dfc)
+  (cost {3}{W/U}{W/U})
+  (types sorcery)
+  ; Tap all creatures target player controls. You may pay any amount of {E}. If you do, choose up to that many creatures tapped this way. Put a stun counter on each of them. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  ; "Any amount": the player chooses how many, up to the {E} they have (107.14); paying none
+  ; chooses no creature.
+  (spell
+    (target p (players))
+    (as tapped (tap (permanents (and creature (controlled-by p)))))
+    (choose-number n :by you :max (counters you energy))
+    (if (>= n 1)
+      (pay (cost (pay-energy n)) :by you)
+      (choose cs tapped :by you :up-to n)
+      (put-counters cs stun 1)))
+  (back-face "Orderly Plaza"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {W} or {U}.
+    (activated (cost (tap)) (add-mana you (one-of W U)))))

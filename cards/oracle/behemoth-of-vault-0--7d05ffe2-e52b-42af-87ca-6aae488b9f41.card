@@ -1,0 +1,15 @@
+(card "Behemoth of Vault 0"
+  (oracle-id "7d05ffe2-e52b-42af-87ca-6aae488b9f41")
+  (cost {6})
+  (types artifact creature)
+  (subtypes robot)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, you get {E}{E}{E}{E} (four energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 4))
+  ; When this creature dies, you may pay an amount of {E} equal to target nonland permanent's mana value. When you do, destroy that permanent.
+  (triggered (dies x (is this))
+    (target t (permanents (not land)))
+    (as paid (pay (cost (pay-energy (mana-value t))) :by you :optional))
+    (if paid (reflexive (destroy t)))))

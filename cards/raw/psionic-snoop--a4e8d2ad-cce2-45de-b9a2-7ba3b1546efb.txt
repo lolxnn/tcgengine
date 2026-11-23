@@ -1,0 +1,10 @@
+name: Psionic Snoop
+oracle_id: a4e8d2ad-cce2-45de-b9a2-7ba3b1546efb
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Rogue
+power/toughness: 0/3
+oracle_text:
+  Flash
+  When this creature enters, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+keywords: Flash, Connive

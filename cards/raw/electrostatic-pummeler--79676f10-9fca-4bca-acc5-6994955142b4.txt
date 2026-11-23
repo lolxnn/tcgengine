@@ -1,0 +1,9 @@
+name: Electrostatic Pummeler
+oracle_id: 79676f10-9fca-4bca-acc5-6994955142b4
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Construct
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, you get {E}{E}{E} (three energy counters).
+  Pay {E}{E}{E}: This creature gets +X/+X until end of turn, where X is its power.

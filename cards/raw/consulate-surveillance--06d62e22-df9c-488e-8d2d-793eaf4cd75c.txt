@@ -1,0 +1,8 @@
+name: Consulate Surveillance
+oracle_id: 06d62e22-df9c-488e-8d2d-793eaf4cd75c
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, you get {E}{E}{E}{E} (four energy counters).
+  Pay {E}{E}: Prevent all damage that would be dealt to you this turn by a source of your choice.

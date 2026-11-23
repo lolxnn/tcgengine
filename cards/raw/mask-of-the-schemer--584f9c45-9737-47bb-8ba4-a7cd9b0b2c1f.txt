@@ -1,0 +1,9 @@
+name: Mask of the Schemer
+oracle_id: 584f9c45-9737-47bb-8ba4-a7cd9b0b2c1f
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact — Equipment
+oracle_text:
+  Whenever equipped creature deals combat damage to a player, it connives X, where X is the amount of damage it dealt to that player. (Draw X cards, then discard X cards. Put a +1/+1 counter on that creature for each nonland card discarded this way.)
+  Equip {2}
+keywords: Equip, Connive

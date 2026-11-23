@@ -1,0 +1,8 @@
+name: Consulate Turret
+oracle_id: 14d71432-c2e6-4c81-92ef-cf98e1fcf5f8
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: You get {E} (an energy counter).
+  {T}, Pay {E}{E}{E}: This artifact deals 2 damage to target player or planeswalker.

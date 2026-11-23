@@ -1,0 +1,12 @@
+(card "Voltaic Brawler"
+  (oracle-id "ab7609dd-f4c0-4636-8177-7a926c01e470")
+  (cost {R}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 2)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Whenever this creature attacks, you may pay {E}. If you do, it gets +1/+1 and gains trample until end of turn.
+  (triggered (attacks x (is this))
+    (as paid (pay (cost (pay-energy 1)) :by you :optional))
+    (if paid (effect :end-of-turn (affect this (modify-pt 1 1) (add-ability (keyword trample)))))))

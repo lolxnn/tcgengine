@@ -1,0 +1,11 @@
+name: Salvation Colossus
+oracle_id: 8b5c6754-36bd-44ac-b0c0-5a3cd2d9f2c3
+layout: normal
+mana_cost: {6}{W}{W}
+type_line: Artifact Creature — Construct
+power/toughness: 9/9
+oracle_text:
+  Flying, vigilance, trample
+  Whenever you attack, other creatures you control get +2/+2 and gain indestructible until end of turn.
+  Unearth—Pay eight {E}. (Pay eight energy counters: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+keywords: Flying, Vigilance, Unearth, Trample

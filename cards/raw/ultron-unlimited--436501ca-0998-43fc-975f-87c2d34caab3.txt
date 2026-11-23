@@ -1,0 +1,11 @@
+name: Ultron, Unlimited
+oracle_id: 436501ca-0998-43fc-975f-87c2d34caab3
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Legendary Artifact Creature — Robot Villain
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Whenever Ultron attacks, he connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+  Whenever a creature you control connives, you may pay {1}. If you do, create a 2/2 colorless Robot Villain artifact creature token.
+keywords: Flying, Connive

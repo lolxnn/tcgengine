@@ -1,0 +1,10 @@
+name: Nissa, Worldsoul Speaker
+oracle_id: 00037840-6089-42ec-8c5c-281f9f474504
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Elf Druid
+power/toughness: 3/3
+oracle_text:
+  Landfall — Whenever a land you control enters, you get {E}{E} (two energy counters).
+  You may pay eight {E} rather than pay the mana cost for permanent spells you cast.
+keywords: Landfall

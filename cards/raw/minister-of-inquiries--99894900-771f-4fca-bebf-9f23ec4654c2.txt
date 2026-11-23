@@ -1,0 +1,10 @@
+name: Minister of Inquiries
+oracle_id: 99894900-771f-4fca-bebf-9f23ec4654c2
+layout: normal
+mana_cost: {U}
+type_line: Creature — Vedalken Advisor
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  {T}, Pay {E}: Target player mills three cards.
+keywords: Mill

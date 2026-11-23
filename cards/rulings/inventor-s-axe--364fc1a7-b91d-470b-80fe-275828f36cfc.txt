@@ -1,0 +1,6 @@
+name: Inventor's Axe
+oracle_id: 364fc1a7-b91d-470b-80fe-275828f36cfc
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): If the target creature becomes an illegal target, Inventor's Axe remains on the battlefield unattached.
+- 2024-06-07 (wotc): Inventor's Axe doesn't enter the battlefield attached to a creature. Instead, Inventor's Axe enters the battlefield and then its triggered ability attaches it to a creature. You may cast Inventor's Axe even if you don't control any creatures.

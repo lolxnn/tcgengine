@@ -1,0 +1,8 @@
+(card "Sage of Shaila's Claim"
+  (oracle-id "a0b413cc-b16f-4112-8061-2ccded7f481d")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 2 1)
+  ; When this creature enters, you get {E}{E}{E} (three energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 3)))

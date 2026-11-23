@@ -1,0 +1,5 @@
+name: Reiterating Bolt
+oracle_id: 371da0d8-3845-458e-9b0a-6477017b890e
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): A copy of a spell can be countered like any other spell, but it must be countered individually. Countering a spell with replicate won't affect the copies.

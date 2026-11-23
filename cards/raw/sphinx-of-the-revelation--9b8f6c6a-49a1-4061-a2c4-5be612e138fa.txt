@@ -1,0 +1,11 @@
+name: Sphinx of the Revelation
+oracle_id: 9b8f6c6a-49a1-4061-a2c4-5be612e138fa
+layout: normal
+mana_cost: {3}{W}{U}
+type_line: Artifact Creature — Sphinx
+power/toughness: 4/5
+oracle_text:
+  Flying, lifelink
+  Whenever you gain life, you get that many {E} (energy counters).
+  {W}{U}{U}, {T}, Pay X {E}: Draw X cards.
+keywords: Flying, Lifelink

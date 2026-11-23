@@ -1,0 +1,14 @@
+(card "Aether Poisoner"
+  (oracle-id "73757d44-7889-416b-94d2-e730e601ace3")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human artificer)
+  (pt 1 1)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Whenever this creature attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo artifact creature token.
+  (triggered (attacks x (is this))
+    (as paid (pay (cost (pay-energy 2)) :by you :optional))
+    (if paid (create-tokens 1 (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1))))))

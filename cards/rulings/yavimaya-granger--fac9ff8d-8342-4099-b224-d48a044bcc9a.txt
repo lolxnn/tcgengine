@@ -1,0 +1,5 @@
+name: Yavimaya Granger
+oracle_id: fac9ff8d-8342-4099-b224-d48a044bcc9a
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the “search” requires you to find a card with certain characteristics, you don’t have to find the card if you don’t want to.

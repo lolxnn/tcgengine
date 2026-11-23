@@ -4,4 +4,4 @@
   (types sorcery)
   ; ({G/P} can be paid with either {G} or 2 life.)
   ; Corrosive Gale deals X damage to each creature with flying.
-  (spell (for-each c (permanents (and creature (has flying))) (damage this x c))))
+  (spell (together (for-each c (permanents (and creature (has flying))) (damage this x c)))))

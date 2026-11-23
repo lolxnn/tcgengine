@@ -1,0 +1,26 @@
+(card "Sentry Bot"
+  (oracle-id "d0c78ee6-babb-410d-9d3a-0c1395596e56")
+  (cost {4}{W})
+  (types artifact creature)
+  (subtypes robot)
+  (pt 2 5)
+  ; Flash
+  (keyword flash)
+  ; This spell costs {1} less to cast for each creature attacking you.
+  ; (An attacker attacks you when its defending player is you and its attack target isn't a
+  ; permanent, as Swat Away counts it.)
+  (static :zone stack
+    (cost-reduction (is this)
+      (sum-over a (permanents (and creature attacking))
+        (* (- 1 (count (except you (defending-player a))))
+           (- 1 (count (permanents (is (attack-target a)))))))))
+  ; When this creature enters, you get {E} for each creature attacking you.
+  (triggered (enters x (is this))
+    (put-counters you energy
+      (sum-over a (permanents (and creature attacking))
+        (* (- 1 (count (except you (defending-player a))))
+           (- 1 (count (permanents (is (attack-target a)))))))))
+  ; At the beginning of combat on your turn, you may pay {E}{E}{E}. If you do, put a +1/+1 counter on each creature you control.
+  (triggered (step-begins beginning-of-combat :of you)
+    (as paid (pay (cost (pay-energy 3)) :by you :optional))
+    (if paid (put-counters (permanents (and creature (controlled-by you))) +1/+1 1))))

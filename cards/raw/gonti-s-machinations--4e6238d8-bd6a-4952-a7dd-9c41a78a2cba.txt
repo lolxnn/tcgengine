@@ -1,0 +1,8 @@
+name: Gonti's Machinations
+oracle_id: 4e6238d8-bd6a-4952-a7dd-9c41a78a2cba
+layout: normal
+mana_cost: {B}
+type_line: Enchantment
+oracle_text:
+  Whenever you lose life for the first time each turn, you get {E}. (You get an energy counter. Damage causes loss of life.)
+  Pay {E}{E}, Sacrifice this enchantment: Each opponent loses 3 life. You gain life equal to the life lost this way.

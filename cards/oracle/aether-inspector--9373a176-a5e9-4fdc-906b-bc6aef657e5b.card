@@ -1,0 +1,14 @@
+(card "Aether Inspector"
+  (oracle-id "9373a176-a5e9-4fdc-906b-bc6aef657e5b")
+  (cost {3}{W})
+  (types creature)
+  (subtypes dwarf artificer)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Whenever this creature attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo artifact creature token.
+  (triggered (attacks x (is this))
+    (as paid (pay (cost (pay-energy 2)) :by you :optional))
+    (if paid (create-tokens 1 (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1))))))

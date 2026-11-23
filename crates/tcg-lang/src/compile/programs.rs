@@ -239,6 +239,16 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                     }
                 }
             }
+            //: (pay-energy N)
+            //: Pay N {E}, a number or an expression read as the cost is paid: remove that many energy counters
+            //: from the paying player (107.14); payable only if they have that many (118.3). "You get {E}{E}" is
+            //: `(put-counters you energy 2)`; "the amount of {E} you have" is `(counters you energy)`.
+            "pay-energy" => {
+                let a = pos.first().ok_or_else(|| Error { message: "(pay-energy N)".into(), span: part.span() })?;
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Int], "an amount of energy")?;
+                c.parts.push(CostPart::PayEnergy(e));
+            }
             //: (mill N)
             //: Mill N cards, a literal number (701.17a); payable only with N cards in the library (701.17b).
             "mill" => c.parts.push(CostPart::Mill(

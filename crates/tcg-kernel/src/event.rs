@@ -435,6 +435,12 @@ pub enum Event {
         kind: alloc::string::String,
         amount: u32,
     },
+    /// 122.1, 107.14: counters removed from a player (energy paid).
+    RemovePlayerCounters {
+        player: PlayerId,
+        kind: alloc::string::String,
+        amount: u32,
+    },
     /// 122.1: counters removed from an object.
     RemoveCounters {
         object: ObjectId,

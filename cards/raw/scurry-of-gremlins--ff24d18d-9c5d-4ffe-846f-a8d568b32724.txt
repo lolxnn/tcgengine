@@ -1,0 +1,8 @@
+name: Scurry of Gremlins
+oracle_id: ff24d18d-9c5d-4ffe-846f-a8d568b32724
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, create two 1/1 red Gremlin creature tokens. Then you get an amount of {E} (energy counters) equal to the number of creatures you control.
+  Pay {E}{E}{E}{E}: Creatures you control get +1/+0 and gain haste until end of turn.

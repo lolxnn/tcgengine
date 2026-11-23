@@ -1,0 +1,11 @@
+name: Deranged Hermit
+oracle_id: b9cd714b-2ad8-4fdb-a8aa-82b17730e071
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Elf
+power/toughness: 1/1
+oracle_text:
+  Echo {3}{G}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters, create four 1/1 green Squirrel creature tokens.
+  Squirrel creatures get +1/+1.
+keywords: Echo

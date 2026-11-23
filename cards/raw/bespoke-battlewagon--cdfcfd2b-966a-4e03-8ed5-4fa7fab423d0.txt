@@ -1,0 +1,13 @@
+name: Bespoke Battlewagon
+oracle_id: cdfcfd2b-966a-4e03-8ed5-4fa7fab423d0
+layout: normal
+mana_cost: {3}{U}
+type_line: Artifact — Vehicle
+power/toughness: 5/6
+oracle_text:
+  {T}: You get {E}{E} (two energy counters).
+  {T}, Pay {E}{E}: Tap target creature.
+  {T}, Pay {E}{E}{E}: Draw a card.
+  Pay {E}{E}{E}{E}: This Vehicle becomes an artifact creature until end of turn.
+  Crew 4
+keywords: Crew

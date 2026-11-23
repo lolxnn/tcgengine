@@ -1,0 +1,8 @@
+name: Decoction Module
+oracle_id: 1daba4f6-2a7d-426a-97d1-0298a7100c45
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever a creature you control enters, you get {E} (an energy counter).
+  {4}, {T}: Return target creature you control to its owner's hand.

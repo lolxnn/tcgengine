@@ -1,0 +1,9 @@
+name: Raffine's Informant
+oracle_id: 838c4831-7d5c-4025-92b3-46eee59d6b34
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Wizard
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+keywords: Connive

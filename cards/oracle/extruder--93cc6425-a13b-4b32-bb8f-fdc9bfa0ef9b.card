@@ -1,0 +1,12 @@
+(card "Extruder"
+  (oracle-id "93cc6425-a13b-4b32-bb8f-fdc9bfa0ef9b")
+  (cost {4})
+  (types artifact creature)
+  (subtypes juggernaut)
+  (pt 4 3)
+  ; Echo {4}
+  (keyword echo (cost {4}))
+  ; Sacrifice an artifact: Put a +1/+1 counter on target creature.
+  (activated (cost (sacrifice a (permanents (and artifact (controlled-by you)))))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)))

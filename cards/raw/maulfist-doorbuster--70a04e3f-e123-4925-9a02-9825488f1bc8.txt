@@ -1,0 +1,9 @@
+name: Maulfist Doorbuster
+oracle_id: 70a04e3f-e123-4925-9a02-9825488f1bc8
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Warrior
+power/toughness: 4/2
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever this creature attacks, you may pay {E}. If you do, target creature can't block this turn.

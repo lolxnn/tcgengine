@@ -11,4 +11,4 @@
     (target b (permanents (and creature (supertype legendary) (controlled-by you))) :up-to 1 :other-than a)
     (target c (permanents (and creature (not (controlled-by you)))))
     (if (exists c)
-      (for-each x (union (permanents (is a)) b) (damage x (power x) c)))))
+      (together (for-each x (union (permanents (is a)) b) (damage x (power x) c))))))

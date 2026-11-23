@@ -1,0 +1,10 @@
+(card "Confiscation Coup"
+  (oracle-id "c246cdb4-2fd8-487e-944e-3e52fbd1bbaa")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Choose target artifact or creature. You get {E}{E}{E}{E} (four energy counters), then you may pay an amount of {E} equal to that permanent's mana value. If you do, gain control of it.
+  (spell
+    (target t (permanents (or artifact creature)))
+    (put-counters you energy 4)
+    (as paid (pay (cost (pay-energy (mana-value t))) :by you :optional))
+    (if paid (effect :forever (affect t (control you))))))

@@ -1,0 +1,11 @@
+name: Lathnu Hellion
+oracle_id: 6dd71453-63ec-4f4c-87d2-34d207398b9a
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Hellion
+power/toughness: 4/4
+oracle_text:
+  Haste
+  When this creature enters, you get {E}{E} (two energy counters).
+  At the beginning of your end step, sacrifice this creature unless you pay {E}{E}.
+keywords: Haste

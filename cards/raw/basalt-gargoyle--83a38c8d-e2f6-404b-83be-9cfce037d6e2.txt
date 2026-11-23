@@ -1,0 +1,11 @@
+name: Basalt Gargoyle
+oracle_id: 83a38c8d-e2f6-404b-83be-9cfce037d6e2
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Gargoyle
+power/toughness: 3/2
+oracle_text:
+  Flying
+  Echo {2}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  {R}: This creature gets +0/+1 until end of turn.
+keywords: Echo, Flying

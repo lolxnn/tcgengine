@@ -1,0 +1,15 @@
+(card "Electrozoa"
+  (oracle-id "202091b2-9e08-47c1-9099-628b21d8ac12")
+  (cost {2}{U})
+  (types creature)
+  (subtypes jellyfish)
+  (pt 3 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; At the beginning of your first main phase, tap this creature unless you pay {E}.
+  (triggered (step-begins precombat-main :of you)
+    (unless-pays you (cost (pay-energy 1)) (tap this))))

@@ -1,0 +1,13 @@
+(card "Aetherflux Conduit"
+  (oracle-id "775617cd-7264-4365-94c4-ffae4eb9ec8b")
+  (cost {6})
+  (types artifact)
+  ; Whenever you cast a spell, you get an amount of {E} (energy counters) equal to the amount of mana spent to cast that spell.
+  (triggered (casts s any :by you) (put-counters you energy (mana-spent s)))
+  ; {T}, Pay fifty {E}: Draw seven cards. You may cast any number of spells from your hand without paying their mana costs.
+  ; (The spells are cast one at a time during the resolution; one chance per card in hand.)
+  (activated (cost (tap) (pay-energy 50))
+    (draw you 7)
+    (for-each i (cards-in you hand (not land))
+      (choose c (cards-in you hand (not land)) :by you :up-to 1)
+      (for-each k c (play-free k)))))

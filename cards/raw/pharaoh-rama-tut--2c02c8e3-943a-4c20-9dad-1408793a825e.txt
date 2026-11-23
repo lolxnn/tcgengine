@@ -1,0 +1,10 @@
+name: Pharaoh Rama-Tut
+oracle_id: 2c02c8e3-943a-4c20-9dad-1408793a825e
+layout: normal
+mana_cost: {4}{U}
+type_line: Legendary Creature — Human Noble Villain
+power/toughness: 4/4
+oracle_text:
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  Whenever you cast a noncreature spell, Pharaoh Rama-Tut connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+keywords: Ward, Connive

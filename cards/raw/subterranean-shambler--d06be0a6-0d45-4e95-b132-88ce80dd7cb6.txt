@@ -1,0 +1,10 @@
+name: Subterranean Shambler
+oracle_id: d06be0a6-0d45-4e95-b132-88ce80dd7cb6
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Elemental
+power/toughness: 2/3
+oracle_text:
+  Echo {3}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters or leaves the battlefield, it deals 1 damage to each creature without flying.
+keywords: Echo

@@ -1,0 +1,20 @@
+(card "Liberty Prime, Recharged"
+  (oracle-id "b31026fe-faad-49b3-93b0-1324e32bb816")
+  (cost {2}{U}{R}{W})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes robot)
+  (pt 8 8)
+  ; Vigilance, trample, haste
+  (keyword vigilance)
+  (keyword trample)
+  (keyword haste)
+  ; Whenever Liberty Prime attacks or blocks, sacrifice it unless you pay {E}{E} (two energy counters).
+  (triggered (attacks x (is this))
+    (unless-pays you (cost (pay-energy 2)) (sacrifice this)))
+  (triggered (blocks x (is this))
+    (unless-pays you (cost (pay-energy 2)) (sacrifice this)))
+  ; {2}, {T}, Sacrifice an artifact: You get {E}{E} and draw a card.
+  (activated (cost {2} (tap) (sacrifice s (permanents (and artifact (controlled-by you)))))
+    (put-counters you energy 2)
+    (draw you 1)))

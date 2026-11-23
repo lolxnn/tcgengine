@@ -1,0 +1,11 @@
+(card "Whirler Virtuoso"
+  (oracle-id "f82da236-e567-4221-a0bc-439a0c7e2b03")
+  (cost {1}{U}{R})
+  (types creature)
+  (subtypes vedalken artificer)
+  (pt 2 3)
+  ; When this creature enters, you get {E}{E}{E} (three energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 3))
+  ; Pay {E}{E}{E}: Create a 1/1 colorless Thopter artifact creature token with flying.
+  (activated (cost (pay-energy 3))
+    (create-tokens 1 (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying)))))

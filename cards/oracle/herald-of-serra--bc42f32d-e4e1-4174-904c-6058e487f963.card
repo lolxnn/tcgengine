@@ -1,0 +1,11 @@
+(card "Herald of Serra"
+  (oracle-id "bc42f32d-e4e1-4174-904c-6058e487f963")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 4)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Echo {2}{W}{W}
+  (keyword echo (cost {2}{W}{W})))

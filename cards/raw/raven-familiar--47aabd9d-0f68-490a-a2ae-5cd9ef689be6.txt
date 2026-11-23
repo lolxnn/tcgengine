@@ -1,0 +1,11 @@
+name: Raven Familiar
+oracle_id: 47aabd9d-0f68-490a-a2ae-5cd9ef689be6
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Bird
+power/toughness: 1/2
+oracle_text:
+  Flying
+  Echo {2}{U} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters, look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.
+keywords: Echo, Flying

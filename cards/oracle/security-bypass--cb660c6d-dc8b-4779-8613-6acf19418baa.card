@@ -1,0 +1,15 @@
+(card "Security Bypass"
+  (oracle-id "cb660c6d-dc8b-4779-8613-6acf19418baa")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; As long as enchanted creature is attacking alone, it can't be blocked.
+  ; (506.5: attacking alone is attacking while no other creature is.)
+  (static :if (and (holds (enchanted) attacking) (= (count (permanents (and creature attacking))) 1))
+    (affect (enchanted) (unblockable)))
+  ; Enchanted creature has "Whenever this creature deals combat damage to a player, it connives."
+  (static (affect (enchanted) (grant-own bypass-connive)))
+  (hidden bypass-connive
+    (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat) (connive this 1))))

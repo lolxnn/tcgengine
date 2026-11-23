@@ -378,6 +378,17 @@
 ; 701.16a Investigate: create a Clue token.
 (defverb investigate () (create-clues 1))
 
+; 701.50a, 701.50d Connive N ("connives" is N = 1): the permanent's controller draws N cards,
+; discards N cards, then puts a +1/+1 counter on it for each nonland card discarded this way.
+; 701.50b: a permanent that has left is judged as it last existed (`controller-of` reads that;
+; the counters then go nowhere). "Whenever … connives" (701.50f) isn't an event yet.
+(defverb connive (o n)
+  (let cvp (controller-of o))
+  (draw cvp n)
+  (choose cvc (cards-in cvp hand) :by cvp :count n)
+  (as cvd (discard cvc))
+  (put-counters o +1/+1 (count (objects any (and (is cvd) (not land))))))
+
 ; 701.44a Explore: the permanent's controller reveals the top card of their library; a land card
 ; goes to their hand, otherwise the permanent gets a +1/+1 counter and they may put the card into
 ; their graveyard. With an empty library nothing is revealed, which isn't a land: the counter.
@@ -436,6 +447,14 @@
     (put-counters this age 1)
     (as paid (pay (cost (mana (mana-times c (counters this age)))) :by you :optional))
     (if (not paid) (sacrifice this))))
+
+; 702.30a Echo [cost]: "At the beginning of your upkeep, if this permanent came under your control
+; since the beginning of your last upkeep, sacrifice it unless you pay [cost]." Any cost:
+; (keyword echo (cost {2}{R})), (keyword echo (cost (discard d (cards-in you hand)))).
+(defkeyword echo ((c cost))
+  (triggered (step-begins upkeep :of you) :if (holds this (came-under-control-since-last-upkeep you))
+    (unless-pays you (cost (given c))
+      (sacrifice this))))
 
 ; 702.35a Madness [cost]: "If a player would discard this card, that player discards it, but
 ; exiles it instead of putting it into their graveyard" and "When this card is exiled this way,

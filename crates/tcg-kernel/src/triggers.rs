@@ -356,6 +356,7 @@ impl Game {
             self.event_rules().into_iter().filter(|r| matches!(r.rule, Rule::TriggerMod { .. })).collect();
         let mut out: Vec<Event> = Vec::new();
         let mut batch_done: Vec<(Listener, Option<Value>)> = Vec::new();
+        let mut damage_done: Vec<(Listener, crate::event::DamageTarget)> = Vec::new();
         let mut ended: Vec<u32> = Vec::new();
         let once: Vec<(ObjectId, u32)> = Vec::new();
         let mut fired = once;
@@ -393,6 +394,38 @@ impl Game {
                 env[..l.args.len()].clone_from_slice(&l.args);
                 if !self.trigger_matches(pattern, ctx, &mut env, *cause, e, &before.chars) {
                     continue;
+                }
+                // 603.2c, 510.2: "whenever X is dealt damage", dealt by several sources at once
+                // (two blockers, a sweeper and a creature), is one event for X: it triggers once,
+                // its amount the total (owner decision 2026-11-23, after the Dromad Purebred and
+                // Screaming Nemesis rulings; Nested Ghoul's 2011 ruling is superseded). A
+                // pattern that binds the source (`:source (s …)`) is per source.
+                if pattern.kind == EventKind::Damage
+                    && pattern.source.is_none()
+                    && !opts.per_batch
+                    && let Event::Damage { to, .. } = e
+                {
+                    if damage_done.iter().any(|(x, t)| x == l && t == to) {
+                        continue;
+                    }
+                    if let Some(b) = pattern.amount {
+                        let total: u32 = applied
+                            .iter()
+                            .filter_map(|(c2, e2)| match e2 {
+                                Event::Damage { to: t2, amount, .. } if t2 == to => {
+                                    let mut env2 = alloc::vec![Value::None; env.len()];
+                                    env2[..l.args.len()].clone_from_slice(&l.args);
+                                    self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, &before.chars)
+                                        .then_some(*amount)
+                                }
+                                _ => None,
+                            })
+                            .sum();
+                        if let Some(slot) = env.get_mut(b.0 as usize) {
+                            *slot = Value::Int(i64::from(total));
+                        }
+                    }
+                    damage_done.push((l.clone(), *to));
                 }
                 // 709.5h: "when you unlock this door": only the ability's own half.
                 if pattern.kind == tcg_ir::EventKind::DoorUnlocked

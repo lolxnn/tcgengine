@@ -1,0 +1,12 @@
+(card "Madame Masque"
+  (oracle-id "b5b0e85f-6651-4667-829c-2253ff8b130d")
+  (cost {4}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human villain)
+  (pt 3 2)
+  ; When Madame Masque enters, she connives.
+  (triggered (enters x (is this)) (connive this 1))
+  ; Whenever you draw your second card each turn, create a 2/1 black Villain creature token with menace.
+  (triggered (draws you) :nth 2
+    (create-tokens 1 (token "Villain" (types creature) (subtypes villain) (colors black) (pt 2 1) (keyword menace)))))

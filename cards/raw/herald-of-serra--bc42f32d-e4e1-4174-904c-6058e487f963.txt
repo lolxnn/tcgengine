@@ -1,0 +1,10 @@
+name: Herald of Serra
+oracle_id: bc42f32d-e4e1-4174-904c-6058e487f963
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Angel
+power/toughness: 3/4
+oracle_text:
+  Flying, vigilance
+  Echo {2}{W}{W} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: Echo, Flying, Vigilance

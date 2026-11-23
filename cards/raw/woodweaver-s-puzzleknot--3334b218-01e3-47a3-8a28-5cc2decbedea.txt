@@ -1,0 +1,8 @@
+name: Woodweaver's Puzzleknot
+oracle_id: 3334b218-01e3-47a3-8a28-5cc2decbedea
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, you gain 3 life and get {E}{E}{E} (three energy counters).
+  {2}{G}, Sacrifice this artifact: You gain 3 life and get {E}{E}{E}.

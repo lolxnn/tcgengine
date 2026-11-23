@@ -1,0 +1,10 @@
+name: Tectonic Fiend
+oracle_id: ead1bcc4-6bf7-4ace-b705-e3095e6a716c
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 7/7
+oracle_text:
+  Echo {4}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  This creature attacks each combat if able.
+keywords: Echo

@@ -1,0 +1,10 @@
+name: Ghitu Slinger
+oracle_id: 8e2b5f90-e405-4b24-a71a-0988c37cf67a
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Nomad
+power/toughness: 2/2
+oracle_text:
+  Echo {2}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters, it deals 2 damage to any target.
+keywords: Echo

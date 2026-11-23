@@ -10,5 +10,5 @@
         :then
         (if (holds s creature)
           (reflexive
-            (for-each c (permanents (and creature commander (controlled-by you)))
-              (damage c (power c) s))))))))
+            (together (for-each c (permanents (and creature commander (controlled-by you)))
+              (damage c (power c) s)))))))))

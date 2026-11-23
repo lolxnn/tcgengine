@@ -1,0 +1,10 @@
+name: Kang, Temporal Tyrant
+oracle_id: b43350a8-fc4d-41ed-becd-f0277512bb5f
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Creature — Human Villain
+power/toughness: 3/4
+oracle_text:
+  Whenever Kang attacks, he connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+  Whenever you draw your second card each turn, each opponent loses 1 life and you gain 1 life.
+keywords: Connive

@@ -269,6 +269,7 @@ fn cost_text(c: &tcg_ir::Cost) -> String {
             Discard { .. } => "Discard".into(),
             ExileFrom { .. } | ExileX { .. } => "Exile".into(),
             PayLife(k) => format!("Pay {k} life"),
+            PayEnergy(_) => "Pay".into(),
             Loyalty(k) if *k > 0 => format!("+{k}"),
             Loyalty(k) => format!("{k}"),
             RemoveCounters { .. } => "Remove".into(),

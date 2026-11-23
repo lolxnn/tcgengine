@@ -1,0 +1,12 @@
+(card "Basalt Gargoyle"
+  (oracle-id "83a38c8d-e2f6-404b-83be-9cfce037d6e2")
+  (cost {2}{R})
+  (types creature)
+  (subtypes gargoyle)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; Echo {2}{R}
+  (keyword echo (cost {2}{R}))
+  ; {R}: This creature gets +0/+1 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 0 1)))))

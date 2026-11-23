@@ -1,0 +1,8 @@
+name: Era of Innovation
+oracle_id: 355603d1-f62d-407a-8fa9-74e7dca8ecf9
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever an artifact or Artificer you control enters, you may pay {1}. If you do, you get {E}{E} (two energy counters).
+  Pay six {E}, Sacrifice this enchantment: Draw three cards.

@@ -1,0 +1,9 @@
+name: Consul's Shieldguard
+oracle_id: c1a3eeef-7ea5-4d58-9e6f-91bbf1c2cc8c
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Dwarf Soldier
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever this creature attacks, you may pay {E}. If you do, another target attacking creature gains indestructible until end of turn.

@@ -1,0 +1,10 @@
+name: Iron Monger, Sadistic Tycoon
+oracle_id: 7324d8c0-3a30-452b-b05d-ec7b6a98666c
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Artifact Creature — Human Villain
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Whenever a creature you control connives, put a +1/+1 counter on each Villain you control.
+keywords: Flying, Connive

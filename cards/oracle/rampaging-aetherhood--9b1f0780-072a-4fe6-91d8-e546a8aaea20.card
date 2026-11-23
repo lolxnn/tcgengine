@@ -1,0 +1,17 @@
+(card "Rampaging Aetherhood"
+  (oracle-id "9b1f0780-072a-4fe6-91d8-e546a8aaea20")
+  (cost {4}{G})
+  (types creature)
+  (subtypes snake hydra)
+  (pt 4 4)
+  ; Trample, ward {2}
+  (keyword trample)
+  (keyword ward {2})
+  ; At the beginning of your upkeep, you get an amount of {E} (energy counters) equal to this creature's power. Then you may pay one or more {E}. If you do, put that many +1/+1 counters on this creature.
+  ; "One or more": the amount is chosen, from 1 up to the {E} you have (107.14); 0 is not paying.
+  (triggered (step-begins upkeep :of you)
+    (put-counters you energy (power this))
+    (choose-number n :by you :max (counters you energy))
+    (if (>= n 1)
+      (pay (cost (pay-energy n)) :by you)
+      (put-counters this +1/+1 n))))

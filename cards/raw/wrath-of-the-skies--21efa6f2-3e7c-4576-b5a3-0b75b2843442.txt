@@ -1,0 +1,7 @@
+name: Wrath of the Skies
+oracle_id: 21efa6f2-3e7c-4576-b5a3-0b75b2843442
+layout: normal
+mana_cost: {X}{W}{W}
+type_line: Sorcery
+oracle_text:
+  You get X {E} (energy counters), then you may pay any amount of {E}. Destroy each artifact, creature, and enchantment with mana value less than or equal to the amount of {E} paid this way.

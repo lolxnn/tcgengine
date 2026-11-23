@@ -1,0 +1,11 @@
+name: Peema Trailblazer
+oracle_id: 88600bd4-4dcc-4788-bba4-78b6cf5ad8f8
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elephant Warrior
+power/toughness: 3/3
+oracle_text:
+  Trample
+  Whenever this creature deals combat damage to a player, you get that many {E} (energy counters).
+  Exhaust — Pay six {E}: Put two +1/+1 counters on this creature. Then draw cards equal to the greatest power among creatures you control. (Activate each exhaust ability only once.)
+keywords: Trample, Exhaust

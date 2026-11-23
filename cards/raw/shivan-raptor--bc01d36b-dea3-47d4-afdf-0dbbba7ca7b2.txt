@@ -1,0 +1,10 @@
+name: Shivan Raptor
+oracle_id: bc01d36b-dea3-47d4-afdf-0dbbba7ca7b2
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dinosaur
+power/toughness: 3/1
+oracle_text:
+  First strike, haste
+  Echo {2}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: First strike, Haste, Echo

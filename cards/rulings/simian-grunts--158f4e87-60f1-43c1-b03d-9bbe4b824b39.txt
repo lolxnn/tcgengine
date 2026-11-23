@@ -1,0 +1,5 @@
+name: Simian Grunts
+oracle_id: 158f4e87-60f1-43c1-b03d-9bbe4b824b39
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This card is always a creature spell and is never an instant spell, no matter when you cast it.

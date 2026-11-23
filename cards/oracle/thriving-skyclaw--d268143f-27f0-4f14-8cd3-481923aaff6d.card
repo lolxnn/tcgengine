@@ -1,0 +1,14 @@
+(card "Thriving Skyclaw"
+  (oracle-id "d268143f-27f0-4f14-8cd3-481923aaff6d")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes cat dragon)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you get {E}{E}{E} (three energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 3))
+  ; Whenever this creature attacks, you may pay {E}{E}{E}. If you do, put a +1/+1 counter on it.
+  (triggered (attacks x (is this))
+    (as paid (pay (cost (pay-energy 3)) :by you :optional))
+    (if paid (put-counters this +1/+1 1))))

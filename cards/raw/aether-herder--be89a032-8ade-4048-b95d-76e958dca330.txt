@@ -1,0 +1,9 @@
+name: Aether Herder
+oracle_id: be89a032-8ade-4048-b95d-76e958dca330
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Artificer Druid
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever this creature attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo artifact creature token.

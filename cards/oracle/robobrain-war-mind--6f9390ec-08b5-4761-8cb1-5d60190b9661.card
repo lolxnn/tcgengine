@@ -1,0 +1,15 @@
+(card "Robobrain War Mind"
+  (oracle-id "6f9390ec-08b5-4761-8cb1-5d60190b9661")
+  (cost {3}{U})
+  (types artifact creature)
+  (subtypes robot)
+  (pt 0 5)
+  ; Robobrain War Mind's power is equal to the number of cards in your hand.
+  (static (affect this (cda-pt (count (cards-in you hand)) 5)))
+  ; When this creature enters, you get an amount of {E} (energy counters) equal to the number of artifact creatures you control.
+  (triggered (enters x (is this))
+    (put-counters you energy (count (permanents (and artifact creature (controlled-by you))))))
+  ; Whenever this creature attacks, you may pay {E}{E}{E}. If you do, draw a card.
+  (triggered (attacks x (is this))
+    (as paid (pay (cost (pay-energy 3)) :by you :optional))
+    (if paid (draw you 1))))

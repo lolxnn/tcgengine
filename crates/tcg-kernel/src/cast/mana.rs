@@ -330,6 +330,13 @@ impl Game {
                         return Afford::Unpayable;
                     }
                 }
+                // 107.14, 118.3: the energy counters to remove must be there.
+                CostPart::PayEnergy(e) => {
+                    let n = self.eval(ctx, env, e).int().max(0);
+                    if n > 0 && i64::from(self.player_counters(p, "energy")) < n {
+                        return Afford::Unpayable;
+                    }
+                }
                 // 107.4f: 2 life, or else one mana of its color.
                 CostPart::Phyrexian(c) => {
                     if self.state.player(p).life < 2 || self.cant_pay_life(p) {

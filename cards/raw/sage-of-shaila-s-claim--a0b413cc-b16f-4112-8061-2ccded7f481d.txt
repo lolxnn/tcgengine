@@ -1,0 +1,8 @@
+name: Sage of Shaila's Claim
+oracle_id: a0b413cc-b16f-4112-8061-2ccded7f481d
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Druid
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, you get {E}{E}{E} (three energy counters).

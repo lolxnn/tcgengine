@@ -83,6 +83,8 @@ pub enum Pred {
     Type(CardType),
     Supertype(Supertype),
     Subtype(alloc::string::String),
+    /// 702.30a: came under the player's control since the beginning of their last upkeep (echo).
+    ControlSinceLastUpkeep(Box<Expr>),
     ControlledBy(Box<Expr>),
     /// 301.5a, 303.4: attached to the object (an Aura, Equipment or Fortification).
     AttachedTo(Box<Expr>),
@@ -781,6 +783,9 @@ pub enum CostPart {
         from: Expr,
     },
     PayLife(u32),
+    /// 107.14: pay N {E}: remove that many energy counters from the paying player; payable only
+    /// if they have that many (118.3).
+    PayEnergy(Expr),
     /// 119.4: pay an amount of life given by an expression ("pay X life", "life equal to its
     /// mana value"), read as the cost is paid. A literal amount is `PayLife`.
     PayLifeExpr(Expr),

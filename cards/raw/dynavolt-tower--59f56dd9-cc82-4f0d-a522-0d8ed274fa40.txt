@@ -1,0 +1,8 @@
+name: Dynavolt Tower
+oracle_id: 59f56dd9-cc82-4f0d-a522-0d8ed274fa40
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Whenever you cast an instant or sorcery spell, you get {E}{E} (two energy counters).
+  {T}, Pay {E}{E}{E}{E}{E}: This artifact deals 3 damage to any target.

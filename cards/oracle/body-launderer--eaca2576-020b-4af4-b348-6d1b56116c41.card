@@ -1,0 +1,15 @@
+(card "Body Launderer"
+  (oracle-id "eaca2576-020b-4af4-b348-6d1b56116c41")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes ogre rogue)
+  (pt 3 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever another nontoken creature you control dies, this creature connives.
+  (triggered (dies x (and creature (not token) other (controlled-by you))) (connive this 1))
+  ; When this creature dies, return another target non-Rogue creature card with equal or lesser power from your graveyard to the battlefield.
+  ; (Its power as it last existed on the battlefield, ruling 2022-04-29.)
+  (triggered (dies x (is this))
+    (target t (cards-in you graveyard (and creature (not (subtype rogue)) other (not (is (new-object x))) (power <= (power x)))))
+    (move t :to battlefield)))

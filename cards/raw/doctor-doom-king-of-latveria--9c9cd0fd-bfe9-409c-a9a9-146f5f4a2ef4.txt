@@ -1,0 +1,10 @@
+name: Doctor Doom, King of Latveria
+oracle_id: 9c9cd0fd-bfe9-409c-a9a9-146f5f4a2ef4
+layout: normal
+mana_cost: {1}{U}{B}{R}
+type_line: Legendary Creature — Human Noble Villain
+power/toughness: 3/3
+oracle_text:
+  Whenever you discard one or more land cards, each opponent loses 2 life.
+  At the beginning of combat on your turn, target Villain you control gains menace until end of turn. It connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+keywords: Connive

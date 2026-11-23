@@ -1,0 +1,14 @@
+(card "Yavimaya Granger"
+  (oracle-id "fac9ff8d-8342-4099-b224-d48a044bcc9a")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf)
+  (pt 2 2)
+  ; Echo {2}{G}
+  (keyword echo (cost {2}{G}))
+  ; When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

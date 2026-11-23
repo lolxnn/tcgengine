@@ -1,0 +1,9 @@
+name: Conduit Goblin
+oracle_id: 0d3a38ff-4b75-4e97-9d8f-c54f441f8208
+layout: normal
+mana_cost: {R}{W}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  At the beginning of combat on your turn, you may pay {E}. If you do, another target creature you control gets +1/+0 and gains haste until end of turn.

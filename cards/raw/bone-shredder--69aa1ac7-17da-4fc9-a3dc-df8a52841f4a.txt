@@ -1,0 +1,11 @@
+name: Bone Shredder
+oracle_id: 69aa1ac7-17da-4fc9-a3dc-df8a52841f4a
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Phyrexian Minion
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Echo {2}{B} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters, destroy target nonartifact, nonblack creature.
+keywords: Echo, Flying

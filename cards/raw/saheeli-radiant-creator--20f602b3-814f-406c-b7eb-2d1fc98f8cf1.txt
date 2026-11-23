@@ -1,0 +1,9 @@
+name: Saheeli, Radiant Creator
+oracle_id: 20f602b3-814f-406c-b7eb-2d1fc98f8cf1
+layout: normal
+mana_cost: {1}{G}{U}{R}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 4/4
+oracle_text:
+  Whenever you cast an Artificer or artifact spell, you get {E} (an energy counter).
+  At the beginning of combat on your turn, you may pay {E}{E}{E}. When you do, create a token that's a copy of target permanent you control, except it's a 5/5 artifact creature in addition to its other types and has haste. Sacrifice it at the beginning of the next end step.

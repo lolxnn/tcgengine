@@ -1,0 +1,13 @@
+(card "Jolted Awake"
+  (oracle-id "4306a9e5-6845-4fd4-96ad-8888147612aa")
+  (cost {W})
+  (types sorcery)
+  ; Choose up to one target artifact or creature card in your graveyard. You get {E}{E} (two energy counters). Then you may pay an amount of {E} equal to that card's mana value. If you do, return it from your graveyard to the battlefield.
+  (spell
+    (target ts (cards-in you graveyard (or artifact creature)) :up-to 1)
+    (put-counters you energy 2)
+    (for-each t ts
+      (as paid (pay (cost (pay-energy (mana-value t))) :by you :optional))
+      (if paid (move t :to battlefield))))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

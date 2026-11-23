@@ -467,6 +467,7 @@ pub(super) fn part_text(p: &tcg_ir::CostPart) -> String {
         ExileFrom { count, .. } => format!("Exile {}", n(*count, "card")),
         ExileX { .. } => "Exile X cards".into(),
         PayLife(k) => format!("Pay {k} life"),
+        PayEnergy(_) => "Pay energy".into(),
         Loyalty(k) if *k >= 0 => format!("Put {k} loyalty counter{} on it", plural(*k as u32)),
         Loyalty(k) => format!("Remove {} loyalty counter{} from it", -k, plural(k.unsigned_abs())),
         RemoveCounters { kind, n: k } => format!("Remove {k} {kind} counter{}", plural(*k)),

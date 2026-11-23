@@ -1,0 +1,10 @@
+name: Crater Hellion
+oracle_id: 2d37c437-0d5c-400d-88ce-10d173b28eda
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Hellion Beast
+power/toughness: 6/6
+oracle_text:
+  Echo {4}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters, it deals 4 damage to each other creature.
+keywords: Echo

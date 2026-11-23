@@ -1,0 +1,10 @@
+(card "Electrosiphon"
+  (oracle-id "bff9105f-d8d4-4412-88d9-c9697581ebe9")
+  (cost {U}{U}{R})
+  (types instant)
+  ; Counter target spell. You get an amount of {E} (energy counters) equal to its mana value.
+  (spell
+    (target t (spells))
+    (let n (mana-value t))
+    (counter t)
+    (put-counters you energy n)))

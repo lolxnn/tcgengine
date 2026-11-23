@@ -1,0 +1,7 @@
+name: Galvanic Discharge
+oracle_id: ef0f06f1-3991-4897-bf62-d4cab7ec79a0
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Choose target creature or planeswalker. You get {E}{E}{E} (three energy counters), then you may pay any amount of {E}. Galvanic Discharge deals that much damage to that permanent.

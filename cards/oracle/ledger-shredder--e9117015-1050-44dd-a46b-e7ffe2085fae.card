@@ -1,0 +1,10 @@
+(card "Ledger Shredder"
+  (oracle-id "e9117015-1050-44dd-a46b-e7ffe2085fae")
+  (cost {1}{U})
+  (types creature)
+  (subtypes bird advisor)
+  (pt 1 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever a player casts their second spell each turn, this creature connives.
+  (triggered (casts s any :by (players)) :nth 2 (connive this 1)))

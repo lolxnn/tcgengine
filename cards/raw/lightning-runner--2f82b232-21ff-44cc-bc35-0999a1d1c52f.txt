@@ -1,0 +1,10 @@
+name: Lightning Runner
+oracle_id: 2f82b232-21ff-44cc-bc35-0999a1d1c52f
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  Double strike, haste
+  Whenever this creature attacks, you get {E}{E} (two energy counters), then you may pay eight {E}. If you pay, untap all creatures you control, and after this phase, there is an additional combat phase.
+keywords: Haste, Double strike

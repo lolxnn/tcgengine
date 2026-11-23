@@ -464,6 +464,19 @@ impl Game {
                         let events = if amount > 0 { vec![Event::LifeLoss { player, amount }] } else { Vec::new() };
                         Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
                     }
+                    // 107.14: paying {E} removes energy counters from the payer.
+                    CostPart::PayEnergy(e) => {
+                        let amount = self.eval(f.ctx, &f.env, &e).int().clamp(0, i64::from(u32::MAX)) as u32;
+                        f.parts.retain(|(j, _)| *j != i);
+                        let player = f.player;
+                        let kind = alloc::string::String::from("energy");
+                        let events = if amount > 0 {
+                            vec![Event::RemovePlayerCounters { player, kind, amount }]
+                        } else {
+                            Vec::new()
+                        };
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
+                    }
                     // 606.4: loyalty counters as the cost (and 606.3's once per turn).
                     CostPart::Loyalty(n) => {
                         f.parts.retain(|(j, _)| *j != i);

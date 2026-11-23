@@ -1,0 +1,9 @@
+name: Whirler Virtuoso
+oracle_id: f82da236-e567-4221-a0bc-439a0c7e2b03
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Creature — Vedalken Artificer
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, you get {E}{E}{E} (three energy counters).
+  Pay {E}{E}{E}: Create a 1/1 colorless Thopter artifact creature token with flying.

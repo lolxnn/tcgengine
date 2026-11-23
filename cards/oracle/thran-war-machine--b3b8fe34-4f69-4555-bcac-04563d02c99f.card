@@ -1,0 +1,10 @@
+(card "Thran War Machine"
+  (oracle-id "b3b8fe34-4f69-4555-bcac-04563d02c99f")
+  (cost {4})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 4 5)
+  ; Echo {4}
+  (keyword echo (cost {4}))
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

@@ -1,0 +1,8 @@
+name: Izzet Generatorium
+oracle_id: 6a618c4a-e604-4dce-a078-755fd35ac5d9
+layout: normal
+mana_cost: {U}{R}
+type_line: Artifact
+oracle_text:
+  If you would get one or more {E} (energy counters), you get that many plus one {E} instead.
+  {T}: Draw a card. Activate only if you've paid or lost four or more {E} this turn.

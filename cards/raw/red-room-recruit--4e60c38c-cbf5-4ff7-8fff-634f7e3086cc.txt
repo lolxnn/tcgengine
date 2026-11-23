@@ -1,0 +1,9 @@
+name: Red Room Recruit
+oracle_id: 4e60c38c-cbf5-4ff7-8fff-634f7e3086cc
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Spy Villain
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+keywords: Connive

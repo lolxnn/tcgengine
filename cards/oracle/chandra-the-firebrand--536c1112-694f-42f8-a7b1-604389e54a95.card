@@ -13,4 +13,4 @@
     (delayed (casts s (or instant sorcery) :by you) :once :this-turn
       (as c (copy-spell s))
       (choose-new-targets c)))
-  (loyalty-ability -6 (target ts any-target :up-to 6) (for-each t ts (damage this 6 t))))
+  (loyalty-ability -6 (target ts any-target :up-to 6) (together (for-each t ts (damage this 6 t)))))

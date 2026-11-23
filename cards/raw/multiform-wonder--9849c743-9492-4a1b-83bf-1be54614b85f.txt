@@ -1,0 +1,10 @@
+name: Multiform Wonder
+oracle_id: 9849c743-9492-4a1b-83bf-1be54614b85f
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Construct
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, you get {E}{E}{E} (three energy counters).
+  Pay {E}: This creature gains your choice of flying, vigilance, or lifelink until end of turn.
+  Pay {E}: This creature gets +2/-2 or -2/+2 until end of turn.

@@ -1,0 +1,14 @@
+(card "Keldon Champion"
+  (oracle-id "1600b361-9298-49f0-8925-4c1aad363e1b")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes human barbarian)
+  (pt 3 2)
+  ; Haste
+  (keyword haste)
+  ; Echo {2}{R}{R}
+  (keyword echo (cost {2}{R}{R}))
+  ; When this creature enters, it deals 3 damage to target player or planeswalker.
+  (triggered (enters x (is this))
+    (target p (players-or (permanents planeswalker)))
+    (damage this 3 p)))

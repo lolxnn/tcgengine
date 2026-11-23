@@ -1,0 +1,12 @@
+(card "Stingscourger"
+  (oracle-id "3e8d1051-1739-4a10-9cef-78f7333b4979")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; Echo {3}{R}
+  (keyword echo (cost {3}{R}))
+  ; When this creature enters, return target creature an opponent controls to its owner's hand.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (move t :to hand)))

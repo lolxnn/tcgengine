@@ -1,0 +1,10 @@
+name: Multani's Acolyte
+oracle_id: d08725e6-ed9a-4c82-89d4-0dd037c376f6
+layout: normal
+mana_cost: {G}{G}
+type_line: Creature — Elf
+power/toughness: 2/1
+oracle_text:
+  Echo {G}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters, draw a card.
+keywords: Echo

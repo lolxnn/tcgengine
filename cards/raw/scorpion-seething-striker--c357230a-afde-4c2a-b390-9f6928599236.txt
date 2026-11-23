@@ -1,0 +1,10 @@
+name: Scorpion, Seething Striker
+oracle_id: c357230a-afde-4c2a-b390-9f6928599236
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Creature — Scorpion Human Villain
+power/toughness: 3/3
+oracle_text:
+  Deathtouch
+  At the beginning of your end step, if a creature died this turn, target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+keywords: Connive, Deathtouch

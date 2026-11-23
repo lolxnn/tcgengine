@@ -1,0 +1,9 @@
+name: Shipwreck Moray
+oracle_id: 6c0b07c4-bb7c-4100-81e5-b0ee95d18625
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Fish
+power/toughness: 0/5
+oracle_text:
+  When this creature enters, you get {E}{E}{E}{E} (four energy counters).
+  Pay {E}: This creature gets +2/-2 until end of turn.

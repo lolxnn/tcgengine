@@ -1,0 +1,13 @@
+(card "Mogg War Marshal"
+  (oracle-id "7b8f4879-578e-40e4-863a-41d0c32c6bdd")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 1 1)
+  ; Echo {1}{R}
+  (keyword echo (cost {1}{R}))
+  ; When this creature enters or dies, create a 1/1 red Goblin creature token.
+  (triggered (enters x (is this))
+    (create-tokens 1 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))))
+  (triggered (dies x (is this))
+    (create-tokens 1 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

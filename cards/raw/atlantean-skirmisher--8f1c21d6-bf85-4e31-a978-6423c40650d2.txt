@@ -1,0 +1,9 @@
+name: Atlantean Skirmisher
+oracle_id: 8f1c21d6-bf85-4e31-a978-6423c40650d2
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Rogue
+power/toughness: 1/2
+oracle_text:
+  Whenever this creature attacks, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+keywords: Connive

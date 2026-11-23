@@ -1,0 +1,10 @@
+(card "Ring of Gix"
+  (oracle-id "e01fe9e9-a76c-4909-924c-a0cba403f975")
+  (cost {3})
+  (types artifact)
+  ; Echo {3}
+  (keyword echo (cost {3}))
+  ; {1}, {T}: Tap target artifact, creature, or land.
+  (activated (cost {1} (tap))
+    (target t (permanents (or artifact creature land)))
+    (tap t)))

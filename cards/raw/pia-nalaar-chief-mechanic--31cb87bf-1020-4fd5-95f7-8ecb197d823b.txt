@@ -1,0 +1,9 @@
+name: Pia Nalaar, Chief Mechanic
+oracle_id: 31cb87bf-1020-4fd5-95f7-8ecb197d823b
+layout: normal
+mana_cost: {G}{U}{R}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 2/4
+oracle_text:
+  Whenever one or more artifact creatures you control deal combat damage to a player, you get {E}{E} (two energy counters).
+  At the beginning of your end step, you may pay one or more {E}. If you do, create an X/X colorless Vehicle artifact token named Nalaar Aetherjet with flying and crew 2, where X is the amount of {E} paid this way.

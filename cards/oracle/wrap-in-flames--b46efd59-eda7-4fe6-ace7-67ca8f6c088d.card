@@ -5,5 +5,5 @@
   ; Wrap in Flames deals 1 damage to each of up to three target creatures. Those creatures can't block this turn.
   (spell
     (target ts creature-permanent :up-to 3)
-    (for-each t ts (damage this 1 t))
+    (together (for-each t ts (damage this 1 t)))
     (effect :end-of-turn (affect ts (cant-block)))))

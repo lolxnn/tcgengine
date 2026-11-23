@@ -1,0 +1,12 @@
+(card "Thriving Turtle"
+  (oracle-id "85dda096-48b2-414e-8c4d-4ffa6e5dac11")
+  (cost {U})
+  (types creature)
+  (subtypes turtle)
+  (pt 0 3)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Whenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it.
+  (triggered (attacks x (is this))
+    (as paid (pay (cost (pay-energy 2)) :by you :optional))
+    (if paid (put-counters this +1/+1 1))))

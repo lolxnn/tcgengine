@@ -1,0 +1,10 @@
+name: Leader, Super-Genius
+oracle_id: bec686dd-a9ea-4db5-bc20-8e40420b9a9b
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Creature — Gamma Scientist Villain
+power/toughness: 1/3
+oracle_text:
+  If a creature you control would connive, instead you draw a card, then that creature connives.
+  At the beginning of combat on your turn, target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+keywords: Connive

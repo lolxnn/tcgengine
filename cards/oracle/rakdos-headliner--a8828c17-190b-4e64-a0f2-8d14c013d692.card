@@ -1,0 +1,10 @@
+(card "Rakdos Headliner"
+  (oracle-id "a8828c17-190b-4e64-a0f2-8d14c013d692")
+  (cost {B}{R})
+  (types creature)
+  (subtypes devil)
+  (pt 3 3)
+  ; Haste
+  (keyword haste)
+  ; Echo—Discard a card.
+  (keyword echo (cost (discard d (cards-in you hand)))))

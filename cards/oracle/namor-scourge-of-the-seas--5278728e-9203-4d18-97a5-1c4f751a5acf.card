@@ -1,0 +1,16 @@
+(card "Namor, Scourge of the Seas"
+  (oracle-id "5278728e-9203-4d18-97a5-1c4f751a5acf")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant merfolk villain)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Each other Merfolk you control with a +1/+1 counter on it has flying.
+  (static (affect (permanents (and (subtype merfolk) other (controlled-by you) (counters +1/+1 >= 1)))
+    (add-ability (keyword flying))))
+  ; At the beginning of combat on your turn, target creature you control connives.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature (controlled-by you))))
+    (connive t 1)))

@@ -1,0 +1,24 @@
+(card "Aurora Shifter"
+  (oracle-id "d499e473-aed8-4c8b-8cf0-a43bcc5f40cf")
+  (cost {1}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 1 3)
+  ; Whenever this creature deals combat damage to a player, you get that many {E}.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+    (put-counters you energy n))
+  ; At the beginning of combat on your turn, you may pay {E}{E}. When you do, this creature becomes a copy of another target creature you control, except it has this ability and "Whenever this creature deals combat damage to a player, you get that many {E}."
+  (triggered (step-begins beginning-of-combat :of you)
+    (as paid (pay (cost (pay-energy 2)) :by you :optional))
+    (if paid
+      (reflexive (target c (permanents (and creature other (controlled-by you))))
+        (effect :forever (affect this (copy-of c :except (grant-own become-copy) (grant-own energy-on-damage)))))))
+  (hidden become-copy
+    (triggered (step-begins beginning-of-combat :of you)
+      (as paid (pay (cost (pay-energy 2)) :by you :optional))
+      (if paid
+        (reflexive (target c (permanents (and creature other (controlled-by you))))
+          (effect :forever (affect this (copy-of c :except (grant-own become-copy) (grant-own energy-on-damage))))))))
+  (hidden energy-on-damage
+    (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+      (put-counters you energy n))))

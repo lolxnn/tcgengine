@@ -1,0 +1,13 @@
+(card "Deadlock Trap"
+  (oracle-id "726c911d-6543-4400-a8fa-b8a5c9f0c15d")
+  (cost {3})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; When this artifact enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; {T}, Pay {E}: Tap target creature or planeswalker. Its activated abilities can't be activated this turn.
+  (activated (cost (tap) (pay-energy 1))
+    (target t (permanents (or creature planeswalker)))
+    (tap t)
+    (effect :end-of-turn (affect t (cant-activate)))))

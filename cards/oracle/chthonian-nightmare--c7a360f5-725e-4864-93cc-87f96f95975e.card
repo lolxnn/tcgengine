@@ -1,0 +1,11 @@
+(card "Chthonian Nightmare"
+  (oracle-id "c7a360f5-725e-4864-93cc-87f96f95975e")
+  (cost {1}{B})
+  (types enchantment)
+  ; When this enchantment enters, you get {E}{E}{E} (three energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 3))
+  ; Pay X {E}, Sacrifice a creature, Return this enchantment to its owner's hand: Return target creature card with mana value X from your graveyard to the battlefield. Activate only as a sorcery.
+  (activated (cost (pay-energy x) (sacrifice s (permanents (and creature (controlled-by you))))
+                   (return-to-hand r (permanents (is this)))) :sorcery
+    (target t (cards-in you graveyard (and creature (mana-value = x))))
+    (move t :to battlefield)))

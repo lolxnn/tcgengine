@@ -224,6 +224,31 @@ impl Game {
                     matches!(self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden),
                         Some(Ability::Activated { cost, .. }) if cost.mana.as_ref().is_some_and(|m| m.x > 0))
                 });
+                // 602.2b, 107.14, 119.4: an activation cost paying X {E} or X life ("Pay X {E},
+                // Sacrifice this land: …") announces X too; it is at most what the player has
+                // (found by an energy batch: X stayed 0).
+                let part_x = c.ability.and_then(|i| {
+                    match self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden) {
+                        Some(Ability::Activated { cost, .. }) => cost.parts.iter().find_map(|p| match p {
+                            CostPart::PayEnergy(tcg_ir::Expr::X) => Some(self.player_counters(c.player, "energy")),
+                            CostPart::PayLifeExpr(tcg_ir::Expr::X) => {
+                                Some(self.state.player(c.player).life.max(0) as u32)
+                            }
+                            _ => None,
+                        }),
+                        _ => None,
+                    }
+                });
+                if let Some(max) = part_x
+                    && !ability_x
+                {
+                    let player = c.player;
+                    return Next::Ask(
+                        Frame::Cast(c),
+                        player,
+                        DecisionKind::ChooseNumber { reason: Reason::ChooseX, min: 0, max },
+                    );
+                }
                 // An additional cost that exiles X cards: X is at most the cards there are.
                 let exile_x = c
                     .ability

@@ -1,0 +1,8 @@
+(card "Raffine's Informant"
+  (oracle-id "838c4831-7d5c-4025-92b3-46eee59d6b34")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; When this creature enters, it connives.
+  (triggered (enters x (is this)) (connive this 1)))

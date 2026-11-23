@@ -1,0 +1,8 @@
+(card "Winding Wurm"
+  (oracle-id "8f788188-d901-44f3-9fec-e2e5d0263140")
+  (cost {4}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 6 6)
+  ; Echo {4}{G}
+  (keyword echo (cost {4}{G})))

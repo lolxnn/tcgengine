@@ -1,0 +1,6 @@
+name: Karmic Guide
+oracle_id: 8c31fec9-e4b3-4761-990e-7be38eb05604
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Paying for echo is always optional. When the echo triggered ability resolves, if you can't pay the echo cost or choose not to, you sacrifice that permanent.
+- 2021-06-18 (wotc): Your permanent's echo ability will trigger at the beginning of your upkeep if it entered the battlefield since the beginning of your last upkeep, or if you gained control of it since the beginning of your last upkeep.

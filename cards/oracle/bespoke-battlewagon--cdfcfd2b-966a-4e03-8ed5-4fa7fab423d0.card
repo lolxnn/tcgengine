@@ -1,0 +1,18 @@
+(card "Bespoke Battlewagon"
+  (oracle-id "cdfcfd2b-966a-4e03-8ed5-4fa7fab423d0")
+  (cost {3}{U})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 5 6)
+  ; {T}: You get {E}{E} (two energy counters).
+  (activated (cost (tap)) (put-counters you energy 2))
+  ; {T}, Pay {E}{E}: Tap target creature.
+  (activated (cost (tap) (pay-energy 2))
+    (target t creature-permanent)
+    (tap t))
+  ; {T}, Pay {E}{E}{E}: Draw a card.
+  (activated (cost (tap) (pay-energy 3)) (draw you 1))
+  ; Pay {E}{E}{E}{E}: This Vehicle becomes an artifact creature until end of turn.
+  (activated (cost (pay-energy 4)) (effect :end-of-turn (affect this (add-types creature))))
+  ; Crew 4
+  (keyword crew 4))

@@ -1,0 +1,8 @@
+(card "Pouncing Jaguar"
+  (oracle-id "70a2b5ea-dae4-46e8-87eb-8c8d8dfb242b")
+  (cost {G})
+  (types creature)
+  (subtypes cat)
+  (pt 2 2)
+  ; Echo {G}
+  (keyword echo (cost {G})))

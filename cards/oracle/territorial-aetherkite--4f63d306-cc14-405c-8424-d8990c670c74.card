@@ -1,0 +1,17 @@
+(card "Territorial Aetherkite"
+  (oracle-id "4f63d306-cc14-405c-8424-d8990c670c74")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes cat dragon)
+  (pt 6 5)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; When this creature enters, you get {E}{E} (two energy counters). Then you may pay one or more {E}. When you do, this creature deals that much damage to each other creature.
+  ; "One or more": the amount is chosen, from 1 up to the {E} you have (107.14); 0 is not paying.
+  (triggered (enters x (is this))
+    (put-counters you energy 2)
+    (choose-number n :by you :max (counters you energy))
+    (if (>= n 1)
+      (pay (cost (pay-energy n)) :by you)
+      (reflexive (together (for-each c (permanents (and creature other)) (damage this n c)))))))

@@ -1,0 +1,9 @@
+name: Flamecore Elemental
+oracle_id: ad3a649f-1a79-45c7-b761-9d7a26cdd0c1
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 5/4
+oracle_text:
+  Echo {2}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: Echo

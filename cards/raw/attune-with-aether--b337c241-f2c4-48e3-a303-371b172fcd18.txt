@@ -1,0 +1,7 @@
+name: Attune with Aether
+oracle_id: b337c241-f2c4-48e3-a303-371b172fcd18
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a basic land card, reveal it, put it into your hand, then shuffle. You get {E}{E} (two energy counters).

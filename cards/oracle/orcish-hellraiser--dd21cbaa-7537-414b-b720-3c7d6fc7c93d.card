@@ -1,0 +1,12 @@
+(card "Orcish Hellraiser"
+  (oracle-id "dd21cbaa-7537-414b-b720-3c7d6fc7c93d")
+  (cost {1}{R})
+  (types creature)
+  (subtypes orc warrior)
+  (pt 3 2)
+  ; Echo {R}
+  (keyword echo (cost {R}))
+  ; When this creature dies, it deals 2 damage to target player or planeswalker.
+  (triggered (dies x (is this))
+    (target p (players-or (permanents planeswalker)))
+    (damage this 2 p)))

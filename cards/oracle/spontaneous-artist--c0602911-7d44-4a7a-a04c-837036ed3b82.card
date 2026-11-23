@@ -1,0 +1,12 @@
+(card "Spontaneous Artist"
+  (oracle-id "c0602911-7d44-4a7a-a04c-837036ed3b82")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 3 3)
+  ; When this creature enters, you get {E} (an energy counter).
+  (triggered (enters x (is this)) (put-counters you energy 1))
+  ; Pay {E}: Target creature gains haste until end of turn.
+  (activated (cost (pay-energy 1))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword haste))))))

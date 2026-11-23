@@ -1,0 +1,9 @@
+name: Aether Hub
+oracle_id: 61c89b11-65c9-4fda-bbcd-d84de25df801
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  When this land enters, you get {E} (an energy counter).
+  {T}: Add {C}.
+  {T}, Pay {E}: Add one mana of any color.

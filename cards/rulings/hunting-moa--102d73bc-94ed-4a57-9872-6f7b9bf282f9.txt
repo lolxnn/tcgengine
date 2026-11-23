@@ -1,0 +1,5 @@
+name: Hunting Moa
+oracle_id: 102d73bc-94ed-4a57-9872-6f7b9bf282f9
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You get a +1/+1 counter both when it enters and when it goes to a graveyard from the battlefield.

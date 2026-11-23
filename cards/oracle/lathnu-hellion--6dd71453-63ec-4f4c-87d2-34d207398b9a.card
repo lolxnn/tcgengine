@@ -1,0 +1,13 @@
+(card "Lathnu Hellion"
+  (oracle-id "6dd71453-63ec-4f4c-87d2-34d207398b9a")
+  (cost {2}{R})
+  (types creature)
+  (subtypes hellion)
+  (pt 4 4)
+  ; Haste
+  (keyword haste)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; At the beginning of your end step, sacrifice this creature unless you pay {E}{E}.
+  (triggered (step-begins end :of you)
+    (unless-pays you (cost (pay-energy 2)) (sacrifice this))))

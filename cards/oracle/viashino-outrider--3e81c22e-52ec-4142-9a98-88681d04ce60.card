@@ -1,0 +1,8 @@
+(card "Viashino Outrider"
+  (oracle-id "3e81c22e-52ec-4142-9a98-88681d04ce60")
+  (cost {2}{R})
+  (types creature)
+  (subtypes lizard)
+  (pt 4 3)
+  ; Echo {2}{R}
+  (keyword echo (cost {2}{R})))

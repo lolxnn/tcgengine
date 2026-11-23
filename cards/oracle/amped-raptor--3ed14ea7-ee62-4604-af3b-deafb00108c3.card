@@ -1,0 +1,16 @@
+(card "Amped Raptor"
+  (oracle-id "3ed14ea7-ee62-4604-af3b-deafb00108c3")
+  (cost {1}{R})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 2 1)
+  ; First strike
+  (keyword first-strike)
+  ; When this creature enters, you get {E}{E} (two energy counters). Then if you cast it from your hand, exile cards from the top of your library until you exile a nonland card. You may cast that card by paying an amount of {E} equal to its mana value rather than paying its mana cost.
+  ; (The card is cast during the resolution; exiled cards not cast stay in exile, rulings.)
+  (triggered (enters x (is this))
+    (put-counters you energy 2)
+    (if (was this (cast-from hand))
+      (as ex (exile (library-until you (not land))))
+      (for-each c (objects exile (and (is ex) (not land)))
+        (may :by you (cast-paying c (cost (pay-energy (mana-value c)))))))))

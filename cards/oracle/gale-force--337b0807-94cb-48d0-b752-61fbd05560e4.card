@@ -3,4 +3,4 @@
   (cost {4}{G})
   (types sorcery)
   ; Gale Force deals 5 damage to each creature with flying.
-  (spell (for-each c (permanents (and creature (has flying))) (damage this 5 c))))
+  (spell (together (for-each c (permanents (and creature (has flying))) (damage this 5 c)))))

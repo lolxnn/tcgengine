@@ -1,0 +1,11 @@
+name: Scrapper Champion
+oracle_id: 4fa99dc1-c2d2-4b21-8511-e3d86626609d
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Artificer
+power/toughness: 2/2
+oracle_text:
+  Double strike (This creature deals both first-strike and regular combat damage.)
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it.
+keywords: Double strike

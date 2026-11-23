@@ -1,0 +1,12 @@
+(card "Galvanic Discharge"
+  (oracle-id "ef0f06f1-3991-4897-bf62-d4cab7ec79a0")
+  (cost {R})
+  (types instant)
+  ; Choose target creature or planeswalker. You get {E}{E}{E} (three energy counters), then you may pay any amount of {E}. Galvanic Discharge deals that much damage to that permanent.
+  ; (Any amount: a number from 0 to the energy you have, chosen as it resolves, rulings.)
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (put-counters you energy 3)
+    (choose-number n :by you :max (counters you energy))
+    (pay (cost (pay-energy n)) :by you)
+    (damage this n t)))

@@ -1,0 +1,9 @@
+name: Pouncing Jaguar
+oracle_id: 70a2b5ea-dae4-46e8-87eb-8c8d8dfb242b
+layout: normal
+mana_cost: {G}
+type_line: Creature — Cat
+power/toughness: 2/2
+oracle_text:
+  Echo {G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: Echo

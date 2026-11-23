@@ -1,0 +1,9 @@
+(card "Gonti's Aether Heart"
+  (oracle-id "69428825-3c40-486d-b051-14e97a598ce6")
+  (cost {6})
+  (supertypes legendary)
+  (types artifact)
+  ; Whenever Gonti's Aether Heart or another artifact you control enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (and artifact (controlled-by you))) (put-counters you energy 2))
+  ; Pay eight {E}, Exile Gonti's Aether Heart: Take an extra turn after this one.
+  (activated (cost (pay-energy 8) (exile-from e (permanents (is this)))) (extra-turn you)))

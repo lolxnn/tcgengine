@@ -1,0 +1,10 @@
+name: Tiger Shark, Abyssal Hunter
+oracle_id: 286be139-1ddf-4b04-86b2-cf17a06c262a
+layout: normal
+mana_cost: {2}{U/B}{U/B}
+type_line: Legendary Creature — Shark Human Villain
+power/toughness: 2/3
+oracle_text:
+  Whenever Tiger Shark enters or attacks, he connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+  {4}{U/B}: Tiger Shark can't be blocked this turn.
+keywords: Connive

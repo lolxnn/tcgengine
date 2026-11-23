@@ -1,0 +1,9 @@
+name: Viashino Outrider
+oracle_id: 3e81c22e-52ec-4142-9a98-88681d04ce60
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Lizard
+power/toughness: 4/3
+oracle_text:
+  Echo {2}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: Echo

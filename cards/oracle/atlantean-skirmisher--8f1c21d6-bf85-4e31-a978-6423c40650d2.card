@@ -1,0 +1,8 @@
+(card "Atlantean Skirmisher"
+  (oracle-id "8f1c21d6-bf85-4e31-a978-6423c40650d2")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk rogue)
+  (pt 1 2)
+  ; Whenever this creature attacks, it connives.
+  (triggered (attacks x (is this)) (connive this 1)))

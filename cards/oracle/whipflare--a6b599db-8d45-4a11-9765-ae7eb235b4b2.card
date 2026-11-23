@@ -3,4 +3,4 @@
   (cost {1}{R})
   (types sorcery)
   ; Whipflare deals 2 damage to each nonartifact creature.
-  (spell (for-each c (permanents (and creature (not artifact))) (damage this 2 c))))
+  (spell (together (for-each c (permanents (and creature (not artifact))) (damage this 2 c)))))

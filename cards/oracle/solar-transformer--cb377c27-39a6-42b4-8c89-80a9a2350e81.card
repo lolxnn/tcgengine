@@ -1,0 +1,12 @@
+(card "Solar Transformer"
+  (oracle-id "cb377c27-39a6-42b4-8c89-80a9a2350e81")
+  (cost {2})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; When this artifact enters, you get {E}{E}{E} (three energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 3))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Pay {E}: Add one mana of any color.
+  (activated (cost (tap) (pay-energy 1)) (add-mana you (one-of W U B R G))))

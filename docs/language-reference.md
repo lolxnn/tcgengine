@@ -15,9 +15,9 @@ workflow of converting a card, are in the card-conversion skill.
 | Rules of a static ability or an effect | 11 | 0 |
 | Statements: targets, choices, control flow | 23 | 0 |
 | Verbs: statements that change the game | 52 | 0 |
-| Cost parts | 12 | 0 |
+| Cost parts | 13 | 0 |
 | Expressions | 75 | 0 |
-| Predicates | 64 | 0 |
+| Predicates | 65 | 0 |
 | Modifications: what an `affect` or an effect changes | 67 | 0 |
 | Event patterns: what triggers and replacements match | 34 | 0 |
 
@@ -777,6 +777,12 @@ Q generic mana more, Q an expression read when the cost is fixed: "pay {X}" duri
 
 Mill N cards, a literal number (701.17a); payable only with N cards in the library (701.17b).
 
+### `pay-energy`
+
+`(pay-energy N)`
+
+Pay N {E}, a number or an expression read as the cost is paid: remove that many energy counters from the paying player (107.14); payable only if they have that many (118.3). "You get {E}{E}" is `(put-counters you energy 2)`; "the amount of {E} you have" is `(counters you energy)`.
+
 ### `pay-life`
 
 `(pay-life N)`
@@ -1324,6 +1330,12 @@ Atom: an object with the card type battle (205.2a).
 `(blocking)`
 
 Atom: a blocking creature (509.1g).
+
+### `came-under-control-since-last-upkeep`
+
+`(came-under-control-since-last-upkeep PLAYER)`
+
+A permanent that came under the player's control since the beginning of their last upkeep (702.30a, echo): it entered, or its control changed to them, after that upkeep began. Read in the player's upkeep, "last" is the previous one; with no earlier upkeep of theirs, every permanent they control.
 
 ### `cast-from`
 

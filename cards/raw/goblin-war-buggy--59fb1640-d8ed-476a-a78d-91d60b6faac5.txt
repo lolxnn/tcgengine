@@ -1,0 +1,10 @@
+name: Goblin War Buggy
+oracle_id: 59fb1640-d8ed-476a-a78d-91d60b6faac5
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin
+power/toughness: 2/2
+oracle_text:
+  Haste
+  Echo {1}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+keywords: Haste, Echo

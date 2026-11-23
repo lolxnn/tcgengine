@@ -1,0 +1,10 @@
+(card "Albino Troll"
+  (oracle-id "02079e18-ac14-4255-95c4-741eb76c4799")
+  (cost {1}{G})
+  (types creature)
+  (subtypes troll)
+  (pt 3 3)
+  ; Echo {1}{G}
+  (keyword echo (cost {1}{G}))
+  ; {1}{G}: Regenerate this creature.
+  (activated (cost {1}{G}) (regenerate this)))

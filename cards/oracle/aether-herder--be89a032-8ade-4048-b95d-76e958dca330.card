@@ -1,0 +1,12 @@
+(card "Aether Herder"
+  (oracle-id "be89a032-8ade-4048-b95d-76e958dca330")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf artificer druid)
+  (pt 3 3)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Whenever this creature attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo artifact creature token.
+  (triggered (attacks x (is this))
+    (as paid (pay (cost (pay-energy 2)) :by you :optional))
+    (if paid (create-tokens 1 (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1))))))

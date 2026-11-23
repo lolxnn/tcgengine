@@ -1,0 +1,11 @@
+name: Lightning Dragon
+oracle_id: be0fc708-b205-4307-85f3-f8fd1efd4cf6
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Echo {2}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Echo, Flying

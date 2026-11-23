@@ -1,0 +1,11 @@
+name: Thriving Skyclaw
+oracle_id: d268143f-27f0-4f14-8cd3-481923aaff6d
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Cat Dragon
+power/toughness: 3/2
+oracle_text:
+  Flying
+  When this creature enters, you get {E}{E}{E} (three energy counters).
+  Whenever this creature attacks, you may pay {E}{E}{E}. If you do, put a +1/+1 counter on it.
+keywords: Flying

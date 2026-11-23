@@ -1,0 +1,8 @@
+name: Aether Refinery
+oracle_id: 9e9cde32-0568-44bc-a00a-9709f15c1350
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Artifact
+oracle_text:
+  If you would get one or more {E} (energy counters), you get twice that many {E} instead.
+  {T}: You get {E}, then you may pay one or more {E}. If you do, create an X/X black Aetherborn creature token, where X is the amount of {E} paid this way.

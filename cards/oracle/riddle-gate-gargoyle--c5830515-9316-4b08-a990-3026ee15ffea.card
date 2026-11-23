@@ -1,0 +1,16 @@
+(card "Riddle Gate Gargoyle"
+  (oracle-id "c5830515-9316-4b08-a990-3026ee15ffea")
+  (cost {W}{U})
+  (types artifact creature)
+  (subtypes gargoyle)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you get {E}{E}{E} (three energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 3))
+  ; Whenever you attack, you may pay {E}{E}. When you do, target creature you control gains lifelink until end of turn.
+  (triggered (one-or-more (attacks x (controlled-by you)))
+    (as paid (pay (cost (pay-energy 2)) :by you :optional))
+    (if paid
+      (reflexive (target t (permanents (and creature (controlled-by you))))
+        (effect :end-of-turn (affect t (add-ability (keyword lifelink))))))))

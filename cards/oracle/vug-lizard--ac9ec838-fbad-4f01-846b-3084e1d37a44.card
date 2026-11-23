@@ -1,0 +1,10 @@
+(card "Vug Lizard"
+  (oracle-id "ac9ec838-fbad-4f01-846b-3084e1d37a44")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes lizard)
+  (pt 3 4)
+  ; Mountainwalk
+  (keyword mountainwalk)
+  ; Echo {1}{R}{R}
+  (keyword echo (cost {1}{R}{R})))

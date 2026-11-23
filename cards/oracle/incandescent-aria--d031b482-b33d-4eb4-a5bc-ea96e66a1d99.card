@@ -3,4 +3,4 @@
   (cost {R}{G}{W})
   (types sorcery)
   ; Incandescent Aria deals 3 damage to each nontoken creature.
-  (spell (for-each c (permanents (and creature (not token))) (damage this 3 c))))
+  (spell (together (for-each c (permanents (and creature (not token))) (damage this 3 c)))))

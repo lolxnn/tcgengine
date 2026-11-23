@@ -1,0 +1,12 @@
+(card "Hammerheim Deadeye"
+  (oracle-id "a6962ccc-9883-48ca-9a5f-aeb68e66fd97")
+  (cost {3}{R})
+  (types creature)
+  (subtypes giant warrior)
+  (pt 3 3)
+  ; Echo {5}{R}
+  (keyword echo (cost {5}{R}))
+  ; When this creature enters, destroy target creature with flying.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (has flying))))
+    (destroy t)))

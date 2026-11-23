@@ -1,0 +1,10 @@
+(card "Tectonic Fiend"
+  (oracle-id "ead1bcc4-6bf7-4ace-b705-e3095e6a716c")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 7 7)
+  ; Echo {4}{R}{R}
+  (keyword echo (cost {4}{R}{R}))
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

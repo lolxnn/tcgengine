@@ -1,0 +1,5 @@
+name: Deepcavern Imp
+oracle_id: 1f295f2f-969a-4b82-98d1-7fe307ec83a7
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): If you have no cards in hand, you can't pay the echo cost and Deepcavern Imp will be sacrificed.

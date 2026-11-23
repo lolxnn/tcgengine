@@ -1,0 +1,18 @@
+(card "Guide of Souls"
+  (oracle-id "b304ac72-7f40-40de-b8d6-6392909b6029")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 2)
+  ; Whenever another creature you control enters, you gain 1 life and get {E} (an energy counter).
+  (triggered (enters x (and creature other (controlled-by you)))
+    (gain-life you 1)
+    (put-counters you energy 1))
+  ; Whenever you attack, you may pay {E}{E}{E}. When you do, put two +1/+1 counters and a flying counter on target attacking creature. It becomes an Angel in addition to its other types.
+  (triggered (one-or-more (attacks x (controlled-by you)))
+    (as paid (pay (cost (pay-energy 3)) :by you :optional))
+    (if paid
+      (reflexive (target t (permanents (and creature attacking)))
+        (put-counters t +1/+1 2)
+        (put-counters t flying 1)
+        (effect :forever (affect t (add-subtypes angel)))))))

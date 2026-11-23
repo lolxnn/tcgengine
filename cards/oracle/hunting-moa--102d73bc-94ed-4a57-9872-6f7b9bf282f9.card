@@ -1,0 +1,15 @@
+(card "Hunting Moa"
+  (oracle-id "102d73bc-94ed-4a57-9872-6f7b9bf282f9")
+  (cost {2}{G})
+  (types creature)
+  (subtypes bird beast)
+  (pt 3 2)
+  ; Echo {2}{G}
+  (keyword echo (cost {2}{G}))
+  ; When this creature enters or dies, put a +1/+1 counter on target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1))
+  (triggered (dies x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)))

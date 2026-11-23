@@ -1,0 +1,8 @@
+(card "Tune the Narrative"
+  (oracle-id "4262a726-d1da-4bdc-ab14-73212aa83f9c")
+  (cost {U})
+  (types instant)
+  ; Draw a card. You get {E}{E} (two energy counters).
+  (spell
+    (draw you 1)
+    (put-counters you energy 2)))

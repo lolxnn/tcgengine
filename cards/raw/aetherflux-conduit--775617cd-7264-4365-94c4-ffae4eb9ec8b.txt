@@ -1,0 +1,8 @@
+name: Aetherflux Conduit
+oracle_id: 775617cd-7264-4365-94c4-ffae4eb9ec8b
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  Whenever you cast a spell, you get an amount of {E} (energy counters) equal to the amount of mana spent to cast that spell.
+  {T}, Pay fifty {E}: Draw seven cards. You may cast any number of spells from your hand without paying their mana costs.

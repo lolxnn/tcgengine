@@ -1,0 +1,10 @@
+name: Hammerheim Deadeye
+oracle_id: a6962ccc-9883-48ca-9a5f-aeb68e66fd97
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Giant Warrior
+power/toughness: 3/3
+oracle_text:
+  Echo {5}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters, destroy target creature with flying.
+keywords: Echo

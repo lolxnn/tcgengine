@@ -1,0 +1,8 @@
+(card "Red Room Recruit"
+  (oracle-id "4e60c38c-cbf5-4ff7-8fff-634f7e3086cc")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human spy villain)
+  (pt 1 2)
+  ; When this creature enters, it connives.
+  (triggered (enters x (is this)) (connive this 1)))

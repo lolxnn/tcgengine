@@ -1,0 +1,8 @@
+(card "Goblin Patrol"
+  (oracle-id "edf25cbe-fa28-44ca-b4be-1d2312e4f6ac")
+  (cost {R})
+  (types creature)
+  (subtypes goblin)
+  (pt 2 1)
+  ; Echo {R}
+  (keyword echo (cost {R})))

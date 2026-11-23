@@ -1,0 +1,5 @@
+name: Orcish Hellraiser
+oracle_id: dd21cbaa-7537-414b-b720-3c7d6fc7c93d
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): A permanent’s echo ability will trigger during your upkeep if it entered the battlefield since the beginning of your last upkeep, if you gained control of it since the beginning of your last upkeep, or if another player took control of it and it returned to your control since the beginning of your last upkeep.

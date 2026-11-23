@@ -1,0 +1,10 @@
+(card "Mask of the Schemer"
+  (oracle-id "584f9c45-9737-47bb-8ba4-a7cd9b0b2c1f")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature deals combat damage to a player, it connives X, where X is the amount of damage it dealt to that player.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat :amount n)
+    (connive s n))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

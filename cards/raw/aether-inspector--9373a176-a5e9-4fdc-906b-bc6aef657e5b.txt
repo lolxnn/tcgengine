@@ -1,0 +1,11 @@
+name: Aether Inspector
+oracle_id: 9373a176-a5e9-4fdc-906b-bc6aef657e5b
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Dwarf Artificer
+power/toughness: 2/3
+oracle_text:
+  Vigilance
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever this creature attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo artifact creature token.
+keywords: Vigilance

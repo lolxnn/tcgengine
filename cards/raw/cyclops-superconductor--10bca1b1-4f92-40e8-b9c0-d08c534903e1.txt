@@ -1,0 +1,11 @@
+name: Cyclops Superconductor
+oracle_id: 10bca1b1-4f92-40e8-b9c0-d08c534903e1
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Creature — Cyclops Wizard
+power/toughness: 2/2
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  When this creature enters, you get {E}{E}{E} (three energy counters).
+  When this creature dies, you may pay {E}{E}{E}. When you do, this creature deals damage equal to its power to any target.
+keywords: Prowess

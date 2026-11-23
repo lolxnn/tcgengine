@@ -1,0 +1,11 @@
+name: Aetherwind Basker
+oracle_id: d9ec9a4f-0644-47c5-bc09-1201d5251bde
+layout: normal
+mana_cost: {4}{G}{G}{G}
+type_line: Creature — Lizard
+power/toughness: 7/7
+oracle_text:
+  Trample
+  Whenever this creature enters or attacks, you get {E} (an energy counter) for each creature you control.
+  Pay {E}: This creature gets +1/+1 until end of turn.
+keywords: Trample

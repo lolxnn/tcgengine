@@ -1,0 +1,10 @@
+name: Architect of the Untamed
+oracle_id: be6cab52-b3ae-46a2-a581-2468a49bff25
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Artificer Druid
+power/toughness: 2/3
+oracle_text:
+  Landfall — Whenever a land you control enters, you get {E} (an energy counter).
+  Pay eight {E}: Create a 6/6 colorless Beast artifact creature token.
+keywords: Landfall

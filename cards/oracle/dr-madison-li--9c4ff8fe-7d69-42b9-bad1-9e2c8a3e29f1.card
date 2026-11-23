@@ -1,0 +1,19 @@
+(card "Dr. Madison Li"
+  (oracle-id "9c4ff8fe-7d69-42b9-bad1-9e2c8a3e29f1")
+  (cost {U}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human scientist)
+  (pt 2 3)
+  ; Whenever you cast an artifact spell, you get {E} (an energy counter).
+  (triggered (casts s artifact :by you) (put-counters you energy 1))
+  ; {T}, Pay {E}: Target creature gets +1/+0 and gains trample and haste until end of turn.
+  (activated (cost (tap) (pay-energy 1))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword trample)) (add-ability (keyword haste)))))
+  ; {T}, Pay {E}{E}{E}: Draw a card.
+  (activated (cost (tap) (pay-energy 3)) (draw you 1))
+  ; {T}, Pay {E}{E}{E}{E}{E}: Return target artifact card from your graveyard to the battlefield tapped.
+  (activated (cost (tap) (pay-energy 5))
+    (target t (cards-in you graveyard artifact))
+    (move t :to battlefield :tapped)))

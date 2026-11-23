@@ -1,0 +1,11 @@
+(card "Attune with Aether"
+  (oracle-id "b337c241-f2c4-48e3-a303-371b172fcd18")
+  (cost {G})
+  (types sorcery)
+  ; Search your library for a basic land card, reveal it, put it into your hand, then shuffle. You get {E}{E} (two energy counters).
+  (spell
+    (search c you library (and land (supertype basic)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)
+    (put-counters you energy 2)))

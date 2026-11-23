@@ -885,6 +885,7 @@ impl Game {
         match e {
             Event::Draw { player, .. }
             | Event::PutPlayerCounters { player, .. }
+            | Event::RemovePlayerCounters { player, .. }
             | Event::LifeGain { player, .. }
             | Event::LifeLoss { player, .. }
             | Event::LoseGame { player, .. } => *player,

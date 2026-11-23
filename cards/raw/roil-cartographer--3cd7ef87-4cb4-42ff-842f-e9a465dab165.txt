@@ -1,0 +1,10 @@
+name: Roil Cartographer
+oracle_id: 3cd7ef87-4cb4-42ff-842f-e9a465dab165
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Rogue
+power/toughness: 1/3
+oracle_text:
+  Landfall — Whenever a land you control enters, you get {E} (an energy counter).
+  {T}, Pay six {E}: Draw three cards.
+keywords: Landfall

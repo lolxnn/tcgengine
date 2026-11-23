@@ -1,0 +1,10 @@
+(card "Skizzik Surger"
+  (oracle-id "ded349de-0599-4744-ad3e-aec95caf9f99")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 6 4)
+  ; Haste
+  (keyword haste)
+  ; Echo—Sacrifice two lands.
+  (keyword echo (cost (sacrifice s (permanents (and land (controlled-by you))) :count 2))))

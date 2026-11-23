@@ -1,0 +1,14 @@
+(card "Aether Swooper"
+  (oracle-id "f7ed301a-dce7-49d0-a68a-d3a099201f65")
+  (cost {1}{U})
+  (types creature)
+  (subtypes vedalken artificer)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Whenever this creature attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo artifact creature token.
+  (triggered (attacks x (is this))
+    (as paid (pay (cost (pay-energy 2)) :by you :optional))
+    (if paid (create-tokens 1 (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1))))))

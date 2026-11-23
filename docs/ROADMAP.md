@@ -82,21 +82,25 @@ each failing test and its reason):
   P/T (we report none, XMage asserts 0/0); a name queued for a choice the engine made itself.
 - Not yet investigated: one Plow Through Reito test, Grist casting Gravecrawler, Esika's back face,
   Extract Power's exiled cards (none of its three tests can cast them).
-- Decided by the owner (2026-11-23), to build: "is dealt damage" by several sources at once
-  (two blockers) triggers once, for the total, as the Dromad Purebred (2005) and Screaming
-  Nemesis (2024) rulings say (Nested Ghoul's 2011 ruling is superseded); XMage agrees (Phyrexian
-  Negator test). We trigger once per source today. It changes the 33 cards with
-  `(dealt-damage :to-object …)` triggers, and needs a damage event from several sources at once
-  with a summed amount (also the `for-each` damage defect below).
 - Decided and built (2026-11-23): "last turn" on turn 1 is false (`last-turn`); seek and conjure
-  are quarantined (`docs/corpus/problematic-cards.md`).
+  are quarantined (`docs/corpus/problematic-cards.md`); "is dealt damage" by several sources at
+  once triggers once, for the total (a damage pattern that doesn't bind its source;
+  `:source (s …)` stays per source; Dromad Purebred and Screaming Nemesis rulings, Nested Ghoul's
+  superseded).
 
 **Defects and doubts found in conversion, not yet handled:**
 - Engine, found by tier 4 (2026-11-23): state triggers are checked only before priority, not at
   a state that holds for a moment during a resolution (603.8; Synod Centurion with Cloudshift).
-- Simultaneous damage written with `for-each` (Rakdos Charm, Friendly Rivalry, Graceful
-  Takedown) is dealt one source at a time: a "one or more" damage trigger can fire more than
-  once. A verb dealing damage from each of a set of sources at once is the exact form.
+- 611.2c, found by an energy batch (2026-11-23): `effect` fixes the objects it affects as it
+  begins for every rule, but only an effect that changes characteristics or control is fixed;
+  one that changes the rules ("creatures without flying can't block this turn") also applies to
+  creatures that arrive or lose flying later (The Motherlode's ruling). Concussive Bolt, Hero of
+  Oxid Ridge, Ruthless Invasion and Tectonic Rift are silently partial (at least: any `effect`
+  whose `affect` set holds only rule mods); The Motherlode is blocked on
+  `prose/rules-effect-on-later-objects`. Next calibration slot.
+- Aggravate deals damage to each creature in a `for-each` (it binds the damage each one was
+  dealt), so it isn't one simultaneous event (608.2e). The 15 other cards that dealt damage
+  in a `for-each` are now wrapped in `together` (2026-11-23).
 - Tier 4's doubts, unconfirmed by a test: Darksteel Mutation relies on mods in one `affect`
   applying in the order written; The Omenkeel's "play lands" doesn't offer a modal double-faced
   card's land back face (712.9?); Canopy Cover's `cant-be-targeted-by` judges an ability by its
@@ -174,7 +178,8 @@ a form that compiles and then does less than its rule says, or an option that is
 **Constructs to build next.** The XMage-ranked cards still blocked (141 of 246, and 111 of tier
 3's 298: `cards/sets/xmage-tier3.tsv`) need mostly
 these; counts are corpus cards from `cards/gaps.tsv`:
-- suspend (70), station (66), energy (54), foretell (51), connive (50), echo (50), bestow (43),
+- suspend (70), station (66), foretell (51), bestow (43), (echo, connive and energy built
+  2026-11-23),
   daybound and nightbound (35);
 - "look at the top card of your library any time" (52), spending mana as though it were any
   color (50), choosing a damage source (65), copying a spell that left the stack (79), copying

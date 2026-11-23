@@ -1,0 +1,9 @@
+name: Peema Aether-Seer
+oracle_id: 4a00f56e-e558-4239-bc75-fb0af7639042
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Druid
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, you get an amount of {E} (energy counters) equal to the greatest power among creatures you control.
+  Pay {E}{E}{E}: Target creature blocks this turn if able.

@@ -1,0 +1,5 @@
+name: Deranged Hermit
+oracle_id: b9cd714b-2ad8-4fdb-a8aa-82b17730e071
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The Squirrel tokens get the bonus, so they are effectively 2/2 creatures until the Hermit leaves the battlefield. And they get bigger if multiple Hermits are on the battlefield.

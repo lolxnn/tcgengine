@@ -1,0 +1,17 @@
+(card "Aetherstorm Roc"
+  (oracle-id "06f09e5a-5cfb-437f-9dd1-1682d71f4e7f")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature or another creature you control enters, you get {E} (an energy counter).
+  (triggered (enters x (and creature (controlled-by you))) (put-counters you energy 1))
+  ; Whenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it and tap up to one target creature defending player controls.
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature (controlled-by (defending-player)))) :up-to 1)
+    (as paid (pay (cost (pay-energy 2)) :by you :optional))
+    (if paid
+      (put-counters this +1/+1 1)
+      (tap t))))

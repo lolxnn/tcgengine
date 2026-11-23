@@ -1,0 +1,10 @@
+(card "Revel Ruiner"
+  (oracle-id "adfb28ca-2ba6-4104-b731-f8fd9367f7ec")
+  (cost {3}{B})
+  (types creature)
+  (subtypes octopus rogue)
+  (pt 3 1)
+  ; Menace
+  (keyword menace)
+  ; When this creature enters, it connives.
+  (triggered (enters x (is this)) (connive this 1)))

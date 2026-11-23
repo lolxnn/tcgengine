@@ -1,0 +1,9 @@
+name: Assaultron Dominator
+oracle_id: 2c7818f4-a818-4603-9af1-05aee2d56ec8
+layout: normal
+mana_cost: {1}{R}
+type_line: Artifact Creature — Robot
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  Whenever an artifact creature you control attacks, you may pay {E}. If you do, put your choice of a +1/+1, first strike, or trample counter on that creature.

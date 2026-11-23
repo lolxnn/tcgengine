@@ -1,0 +1,8 @@
+name: Localized Destruction
+oracle_id: 810e1371-e028-47e7-b97e-a627a35932e0
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  You get {E} (an energy counter), then you may pay one or more {E}. If you do, each creature you control with power equal to the amount of {E} paid this way gains indestructible until end of turn.
+  Destroy all creatures.

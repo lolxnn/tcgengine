@@ -1,0 +1,11 @@
+name: Aether Meltdown
+oracle_id: 433a2880-d989-4c40-99fa-0896de341b88
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Enchant creature or Vehicle
+  When this Aura enters, you get {E}{E} (two energy counters).
+  Enchanted creature gets -4/-0.
+keywords: Enchant, Flash

@@ -1,0 +1,11 @@
+name: Obscura Interceptor
+oracle_id: b0870f91-c544-446a-8f7b-a8d03fdb0a2a
+layout: normal
+mana_cost: {1}{W}{U}{B}
+type_line: Creature — Octopus Wizard
+power/toughness: 3/1
+oracle_text:
+  Flash
+  Lifelink
+  When this creature enters, it connives. When it connives this way, return up to one target spell to its owner's hand. (To have a creature connive, draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+keywords: Lifelink, Flash, Connive

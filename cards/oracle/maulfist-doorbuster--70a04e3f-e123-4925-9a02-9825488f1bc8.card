@@ -1,0 +1,13 @@
+(card "Maulfist Doorbuster"
+  (oracle-id "70a04e3f-e123-4925-9a02-9825488f1bc8")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 2)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Whenever this creature attacks, you may pay {E}. If you do, target creature can't block this turn.
+  (triggered (attacks x (is this))
+    (target t creature-permanent)
+    (as paid (pay (cost (pay-energy 1)) :by you :optional))
+    (if paid (effect :end-of-turn (affect t (cant-block))))))

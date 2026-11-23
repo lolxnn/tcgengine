@@ -1,0 +1,14 @@
+(card "Raffine, Scheming Seer"
+  (oracle-id "9307f7e9-bcd9-41f9-88f8-0fb9700a6b12")
+  (cost {W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes sphinx demon)
+  (pt 1 4)
+  ; Flying, ward {1}
+  (keyword flying)
+  (keyword ward {1})
+  ; Whenever you attack, target attacking creature connives X, where X is the number of attacking creatures.
+  (triggered (one-or-more (attacks x (controlled-by you)))
+    (target t (permanents (and creature attacking)))
+    (connive t (count (permanents (and creature attacking))))))

@@ -1,0 +1,17 @@
+(card "Synth Eradicator"
+  (oracle-id "c68f09d8-a1eb-449b-8bf5-4251d7a14337")
+  (cost {2}{R})
+  (types artifact creature)
+  (subtypes synth soldier)
+  (pt 3 3)
+  ; Haste
+  (keyword haste)
+  ; Whenever this creature attacks, exile the top card of your library. You may get {E}{E} (two energy counters). If you don't, you may play that card this turn.
+  (triggered (attacks x (is this))
+    (as e (exile (top-of-library you 1)))
+    (as got (may :by you (put-counters you energy 2)))
+    (if (not got) (effect :end-of-turn (affect e (may-play)))))
+  ; {T}, Pay {E}{E}{E}: This creature deals 3 damage to any target.
+  (activated (cost (tap) (pay-energy 3))
+    (target t any-target)
+    (damage this 3 t)))

@@ -1,0 +1,8 @@
+name: Unstable Experiment
+oracle_id: 5b7bbc76-22cc-482e-8d65-34cff34c93c8
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Target player draws a card, then up to one target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+keywords: Connive

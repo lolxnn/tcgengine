@@ -1,0 +1,22 @@
+name: Cyclonus, the Saboteur // Cyclonus, Cybertronian Fighter
+oracle_id: 7ead01b9-def3-4f9d-a860-af64e94cb45e
+layout: transform
+faces: 2
+face 1: Cyclonus, the Saboteur
+  mana_cost: {2}{U}{B}
+  type_line: Legendary Artifact Creature — Robot
+  power/toughness: 2/5
+  oracle_text:
+    More Than Meets the Eye {5}{U}{B} (You may cast this card converted for {5}{U}{B}.)
+    Flying
+    Whenever Cyclonus deals combat damage to a player, it connives. Then if Cyclonus's power is 5 or greater, convert it. (To have a creature connive, draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+face 2: Cyclonus, Cybertronian Fighter
+  mana_cost: 
+  type_line: Legendary Artifact — Vehicle
+  power/toughness: 5/5
+  color_indicator: BU
+  oracle_text:
+    Living metal (During your turn, this Vehicle is also a creature.)
+    Flying
+    Whenever Cyclonus deals combat damage to a player, convert it. If you do, there is an additional beginning phase after this phase. (The beginning phase includes the untap, upkeep, and draw steps.)
+keywords: Flying, Living metal, Convert, More Than Meets the Eye, Connive

@@ -1,0 +1,11 @@
+name: Avalanche Riders
+oracle_id: c9048d35-aff7-45ae-ae97-db89397b3e74
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Nomad
+power/toughness: 2/2
+oracle_text:
+  Haste
+  Echo {3}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters, destroy target land.
+keywords: Haste, Echo

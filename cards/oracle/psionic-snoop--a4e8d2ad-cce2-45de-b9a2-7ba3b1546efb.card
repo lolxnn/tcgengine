@@ -1,0 +1,10 @@
+(card "Psionic Snoop"
+  (oracle-id "a4e8d2ad-cce2-45de-b9a2-7ba3b1546efb")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human rogue)
+  (pt 0 3)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, it connives.
+  (triggered (enters x (is this)) (connive this 1)))

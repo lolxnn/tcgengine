@@ -1,0 +1,10 @@
+name: Empyreal Voyager
+oracle_id: e7112d60-1154-4770-9ec4-c7038157be8a
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Vedalken Scout
+power/toughness: 2/3
+oracle_text:
+  Flying, trample
+  Whenever this creature deals combat damage to a player, you get that many {E} (energy counters).
+keywords: Flying, Trample

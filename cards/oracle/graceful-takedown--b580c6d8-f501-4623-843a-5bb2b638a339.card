@@ -10,4 +10,4 @@
     (target b (permanents (and creature (controlled-by you))) :up-to 1 :other-than a)
     (target c (permanents (and creature (not (controlled-by you)))))
     (if (exists c)
-      (for-each x (union a b) (damage x (power x) c)))))
+      (together (for-each x (union a b) (damage x (power x) c))))))

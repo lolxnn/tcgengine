@@ -1,0 +1,23 @@
+(card "T-45 Power Armor"
+  (oracle-id "370aced9-d8bc-4abe-b648-4c62b5aee5ba")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Equipped creature gets +3/+3 and doesn't untap during its controller's untap step.
+  (static (affect (enchanted) (modify-pt 3 3)))
+  (static (forbid (untaps u (is (enchanted)) :untap-step)))
+  ; At the beginning of your upkeep, you may pay {E}. If you do, untap equipped creature, then put your choice of a menace, trample, or lifelink counter on it.
+  ; The choice is made on resolution: 0 menace, 1 trample, 2 lifelink.
+  (triggered (step-begins upkeep :of you)
+    (as paid (pay (cost (pay-energy 1)) :by you :optional))
+    (if paid
+      (let c (enchanted))
+      (untap c)
+      (choose-number k :by you :max 2)
+      (if (= k 0) (put-counters c menace 1))
+      (if (= k 1) (put-counters c trample 1))
+      (if (= k 2) (put-counters c lifelink 1))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

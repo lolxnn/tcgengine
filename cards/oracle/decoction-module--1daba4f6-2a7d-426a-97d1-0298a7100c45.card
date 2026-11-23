@@ -1,0 +1,10 @@
+(card "Decoction Module"
+  (oracle-id "1daba4f6-2a7d-426a-97d1-0298a7100c45")
+  (cost {2})
+  (types artifact)
+  ; Whenever a creature you control enters, you get {E} (an energy counter).
+  (triggered (enters x (and creature (controlled-by you))) (put-counters you energy 1))
+  ; {4}, {T}: Return target creature you control to its owner's hand.
+  (activated (cost {4} (tap))
+    (target t (permanents (and creature (controlled-by you))))
+    (move t :to hand)))

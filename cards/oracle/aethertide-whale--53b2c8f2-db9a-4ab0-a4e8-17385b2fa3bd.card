@@ -1,0 +1,12 @@
+(card "Aethertide Whale"
+  (oracle-id "53b2c8f2-db9a-4ab0-a4e8-17385b2fa3bd")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes whale)
+  (pt 6 4)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you get six {E} (energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 6))
+  ; Pay {E}{E}{E}{E}: Return this creature to its owner's hand.
+  (activated (cost (pay-energy 4)) (move this :to hand)))

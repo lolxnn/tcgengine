@@ -1,0 +1,9 @@
+(card "Phyrexian Ironworks"
+  (oracle-id "b3c87cb9-a37a-428e-95d1-e6dd90b31097")
+  (cost {2}{R})
+  (types artifact)
+  ; Whenever you attack, you get {E} (an energy counter).
+  (triggered (one-or-more (attacks x (controlled-by you))) (put-counters you energy 1))
+  ; {T}, Pay {E}{E}{E}: Create a 3/3 colorless Phyrexian Golem artifact creature token. Activate only as a sorcery.
+  (activated (cost (tap) (pay-energy 3)) :sorcery
+    (create-tokens 1 (token "Phyrexian Golem" (types artifact creature) (subtypes phyrexian golem) (pt 3 3)))))

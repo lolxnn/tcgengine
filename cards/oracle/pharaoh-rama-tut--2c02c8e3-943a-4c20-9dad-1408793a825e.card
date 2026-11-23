@@ -1,0 +1,11 @@
+(card "Pharaoh Rama-Tut"
+  (oracle-id "2c02c8e3-943a-4c20-9dad-1408793a825e")
+  (cost {4}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble villain)
+  (pt 4 4)
+  ; Ward {2}
+  (keyword ward {2})
+  ; Whenever you cast a noncreature spell, Pharaoh Rama-Tut connives.
+  (triggered (casts s (not creature) :by you) (connive this 1)))

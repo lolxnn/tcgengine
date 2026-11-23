@@ -5,4 +5,4 @@
   ; This spell costs {1} less to cast for each creature on the battlefield.
   (static :zone stack (cost-reduction (is this) (count (permanents creature))))
   ; Blasphemous Act deals 13 damage to each creature.
-  (spell (for-each c (permanents creature) (damage this 13 c))))
+  (spell (together (for-each c (permanents creature) (damage this 13 c)))))

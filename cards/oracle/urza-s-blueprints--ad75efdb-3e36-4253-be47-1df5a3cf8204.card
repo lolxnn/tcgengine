@@ -1,0 +1,8 @@
+(card "Urza's Blueprints"
+  (oracle-id "ad75efdb-3e36-4253-be47-1df5a3cf8204")
+  (cost {6})
+  (types artifact)
+  ; Echo {6}
+  (keyword echo (cost {6}))
+  ; {T}: Draw a card.
+  (activated (cost (tap)) (draw you 1)))

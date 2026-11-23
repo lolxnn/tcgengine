@@ -1,0 +1,15 @@
+name: Suppression Ray // Orderly Plaza
+oracle_id: b592568b-11b0-4081-90a7-30cfb9c1ba80
+layout: modal_dfc
+faces: 2
+face 1: Suppression Ray
+  mana_cost: {3}{W/U}{W/U}
+  type_line: Sorcery
+  oracle_text:
+    Tap all creatures target player controls. You may pay any amount of {E}. If you do, choose up to that many creatures tapped this way. Put a stun counter on each of them. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+face 2: Orderly Plaza
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {W} or {U}.

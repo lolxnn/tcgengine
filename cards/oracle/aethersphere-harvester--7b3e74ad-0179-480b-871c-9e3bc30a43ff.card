@@ -1,0 +1,14 @@
+(card "Aethersphere Harvester"
+  (oracle-id "7b3e74ad-0179-480b-871c-9e3bc30a43ff")
+  (cost {3})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 3 5)
+  ; Flying
+  (keyword flying)
+  ; When this Vehicle enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Pay {E}: This Vehicle gains lifelink until end of turn.
+  (activated (cost (pay-energy 1)) (effect :end-of-turn (affect this (add-ability (keyword lifelink)))))
+  ; Crew 1
+  (keyword crew 1))

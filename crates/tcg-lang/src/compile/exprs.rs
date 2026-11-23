@@ -704,6 +704,15 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             expect(arg(1)?, t, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], "objects or players")?;
             Pred::AttachedTo(b(e))
         }
+        //: (came-under-control-since-last-upkeep PLAYER)
+        //: A permanent that came under the player's control since the beginning of their last upkeep (702.30a,
+        //: echo): it entered, or its control changed to them, after that upkeep began. Read in the player's
+        //: upkeep, "last" is the previous one; with no earlier upkeep of theirs, every permanent they control.
+        "came-under-control-since-last-upkeep" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Player], "a player")?;
+            Pred::ControlSinceLastUpkeep(b(e))
+        }
         //: (controlled-by PLAYERS)
         //: An object controlled by the player, or by one of the players (110.2).
         //: (owned-by PLAYERS)

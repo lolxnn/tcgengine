@@ -1,0 +1,9 @@
+name: Tempest Harvester
+oracle_id: 5c0ffe37-16ce-4788-a434-58b6fc34bd9c
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  {T}, Pay {E}: Draw a card, then discard a card.

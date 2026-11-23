@@ -1,0 +1,10 @@
+name: Robobrain War Mind
+oracle_id: 6f9390ec-08b5-4761-8cb1-5d60190b9661
+layout: normal
+mana_cost: {3}{U}
+type_line: Artifact Creature — Robot
+power/toughness: */5
+oracle_text:
+  Robobrain War Mind's power is equal to the number of cards in your hand.
+  When this creature enters, you get an amount of {E} (energy counters) equal to the number of artifact creatures you control.
+  Whenever this creature attacks, you may pay {E}{E}{E}. If you do, draw a card.

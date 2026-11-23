@@ -1,0 +1,12 @@
+(card "Solstice Zealot"
+  (oracle-id "1ec63280-ae5b-4892-8854-de2d8127ea83")
+  (cost {2}{W})
+  (types creature)
+  (subtypes rhino cleric)
+  (pt 2 3)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; {T}, Pay {E}: Tap target creature.
+  (activated (cost (tap) (pay-energy 1))
+    (target t creature-permanent)
+    (tap t)))

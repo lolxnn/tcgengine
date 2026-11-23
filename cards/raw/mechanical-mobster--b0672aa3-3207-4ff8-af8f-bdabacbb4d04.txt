@@ -1,0 +1,9 @@
+name: Mechanical Mobster
+oracle_id: b0672aa3-3207-4ff8-af8f-bdabacbb4d04
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Human Robot Villain
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, exile up to one target card from a graveyard. Target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+keywords: Connive

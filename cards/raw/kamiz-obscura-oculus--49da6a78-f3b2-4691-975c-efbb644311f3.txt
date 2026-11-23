@@ -1,0 +1,9 @@
+name: Kamiz, Obscura Oculus
+oracle_id: 49da6a78-f3b2-4691-975c-efbb644311f3
+layout: normal
+mana_cost: {1}{W}{U}{B}
+type_line: Legendary Creature — Octopus Rogue
+power/toughness: 2/4
+oracle_text:
+  Whenever you attack, target attacking creature can't be blocked this turn. It connives. Then choose another attacking creature with lesser power. That creature gains double strike until end of turn. (To have a creature connive, draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+keywords: Connive

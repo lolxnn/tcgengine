@@ -1,0 +1,12 @@
+(card "Henchfiend of Ukor"
+  (oracle-id "91b5688d-4dd6-477b-998f-bdc7612de37a")
+  (cost {3}{R})
+  (types creature)
+  (subtypes ogre)
+  (pt 3 2)
+  ; Haste
+  (keyword haste)
+  ; Echo {1}{B}
+  (keyword echo (cost {1}{B}))
+  ; {B/R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {B/R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

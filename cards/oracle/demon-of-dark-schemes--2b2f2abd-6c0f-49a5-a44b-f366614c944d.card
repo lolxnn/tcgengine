@@ -1,0 +1,17 @@
+(card "Demon of Dark Schemes"
+  (oracle-id "2b2f2abd-6c0f-49a5-a44b-f366614c944d")
+  (cost {3}{B}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, all other creatures get -2/-2 until end of turn.
+  (triggered (enters x (is this))
+    (effect :end-of-turn (affect (permanents (and creature other)) (modify-pt -2 -2))))
+  ; Whenever another creature dies, you get {E} (an energy counter).
+  (triggered (dies x (and creature other)) (put-counters you energy 1))
+  ; {2}{B}, Pay {E}{E}{E}{E}: Put target creature card from a graveyard onto the battlefield tapped under your control.
+  (activated (cost {2}{B} (pay-energy 4))
+    (target t (objects graveyard creature))
+    (move t :to battlefield :tapped :under you)))

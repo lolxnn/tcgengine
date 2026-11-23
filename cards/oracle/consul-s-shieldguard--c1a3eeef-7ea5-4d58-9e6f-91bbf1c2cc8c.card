@@ -1,0 +1,13 @@
+(card "Consul's Shieldguard"
+  (oracle-id "c1a3eeef-7ea5-4d58-9e6f-91bbf1c2cc8c")
+  (cost {3}{W})
+  (types creature)
+  (subtypes dwarf soldier)
+  (pt 3 4)
+  ; When this creature enters, you get {E}{E} (two energy counters).
+  (triggered (enters x (is this)) (put-counters you energy 2))
+  ; Whenever this creature attacks, you may pay {E}. If you do, another target attacking creature gains indestructible until end of turn.
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature attacking other)))
+    (as paid (pay (cost (pay-energy 1)) :by you :optional))
+    (if paid (effect :end-of-turn (affect t (add-ability (keyword indestructible)))))))

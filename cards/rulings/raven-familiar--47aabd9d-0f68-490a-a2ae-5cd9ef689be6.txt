@@ -1,0 +1,5 @@
+name: Raven Familiar
+oracle_id: 47aabd9d-0f68-490a-a2ae-5cd9ef689be6
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This is not a draw.

@@ -1,0 +1,14 @@
+(card "Sphinx of the Revelation"
+  (oracle-id "9b8f6c6a-49a1-4061-a2c4-5be612e138fa")
+  (cost {3}{W}{U})
+  (types artifact creature)
+  (subtypes sphinx)
+  (pt 4 5)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Whenever you gain life, you get that many {E} (energy counters).
+  (triggered (gains-life p you :amount n) (put-counters you energy n))
+  ; {W}{U}{U}, {T}, Pay X {E}: Draw X cards.
+  (activated (cost {W}{U}{U} (tap) (pay-energy x))
+    (draw you x)))

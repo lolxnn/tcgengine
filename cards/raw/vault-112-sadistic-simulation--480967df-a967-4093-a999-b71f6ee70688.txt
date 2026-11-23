@@ -1,0 +1,9 @@
+name: Vault 112: Sadistic Simulation
+oracle_id: 480967df-a967-4093-a999-b71f6ee70688
+layout: saga
+mana_cost: {2}{U}{R}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I, II — Tap up to one target creature and put a stun counter on it. You get {E}{E} (two energy counters).
+  III — Pay any amount of {E}. If you paid one or more {E} this way, shuffle your library, then exile that many cards from the top. You may play one of those cards without paying its mana cost.
