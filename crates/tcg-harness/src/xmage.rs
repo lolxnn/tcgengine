@@ -23,8 +23,9 @@ pub enum Outcome {
     Pass,
     /// An assertion or a scripted action failed (the reasons).
     Fail(Vec<String>),
-    /// The test uses a card the pool doesn't have (or gates).
-    MissingCard(String),
+    /// The test uses cards the pool doesn't have (or gates): every one its players start with,
+    /// in order, without repeats (so a test missing one card is its sole blocker).
+    MissingCard(Vec<String>),
     /// The translator couldn't express part of it.
     Unsupported(String),
     /// The run didn't reach its stop point (a decision limit).
@@ -410,7 +411,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
         });
         match found {
             Some(c) if db.support(c).is_some_and(|s| s.is_ok()) => Ok(c),
-            _ => Err(Outcome::MissingCard(n.to_string())),
+            _ => Err(Outcome::MissingCard(vec![n.to_string()])),
         }
     };
     let tgt = |x: &Sx| -> Option<Tgt> {
@@ -422,6 +423,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             _ => text(x).map(Tgt::Card),
         }
     };
+    let mut missing: Vec<String> = Vec::new();
     for f in &parts[2..] {
         let l = items(f);
         let head = l.first().and_then(text).unwrap_or_default();
@@ -439,6 +441,14 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     for n in &zl[1..] {
                         match id(&text(n).unwrap_or_default()) {
                             Ok(c) => cards.push(c),
+                            // Every missing card is listed, not only the first.
+                            Err(Outcome::MissingCard(v)) => {
+                                for c in v {
+                                    if !missing.contains(&c) {
+                                        missing.push(c);
+                                    }
+                                }
+                            }
                             Err(o) => return o,
                         }
                     }
@@ -555,6 +565,9 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             }
             _ => return Outcome::Unsupported(format!("form {head}")),
         }
+    }
+    if !missing.is_empty() {
+        return Outcome::MissingCard(missing);
     }
     let setup = Setup {
         players: sides,

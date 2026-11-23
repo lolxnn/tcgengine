@@ -376,10 +376,14 @@ fn main() -> ExitCode {
                         }
                         ("fail", why.join("; "))
                     }
-                    tcg_harness::xmage::Outcome::MissingCard(c) => {
+                    // The detail lists every missing card ("; "-separated; names contain ", ").
+                    // The most-wanted list counts the tests a card alone blocks.
+                    tcg_harness::xmage::Outcome::MissingCard(cs) => {
                         missing += 1;
-                        *missing_cards.entry(c.clone()).or_default() += 1;
-                        ("missing", c.clone())
+                        if let [c] = cs.as_slice() {
+                            *missing_cards.entry(c.clone()).or_default() += 1;
+                        }
+                        ("missing", cs.join("; "))
                     }
                     tcg_harness::xmage::Outcome::Unsupported(w) => {
                         unsupported += 1;
@@ -412,7 +416,7 @@ fn main() -> ExitCode {
             );
             let mut top: Vec<_> = missing_cards.into_iter().collect();
             top.sort_by_key(|x| std::cmp::Reverse(x.1));
-            println!("most-wanted missing cards: {:?}", &top[..top.len().min(12)]);
+            println!("most-wanted missing cards (tests each alone blocks): {:?}", &top[..top.len().min(12)]);
             println!("wrote target/xmage/report.tsv");
         }
         Some("stuck") => {
