@@ -375,3 +375,79 @@ fn rule_effect_applies_to_later_objects() {
         "the token arrived after the effect began and still can't block"
     );
 }
+
+/// "Whenever you get one or more {E}" triggers on energy counters put on you, with the amount;
+/// "if you would get one or more {E}, you get twice that many instead" replaces the event.
+/// CR: 122.1, 107.14, 614.1a
+#[test]
+fn player_counters_put() {
+    let src = r#"(card "Charge Up" (cost {0}) (types sorcery) (spell (put-counters you energy 2)))
+(card "Doubler" (cost {0}) (types enchantment)
+  (static (replace (player-counters-put you :kind energy :amount n) (modify (amount (* n 2))))))
+(card "Witness" (cost {0}) (types enchantment)
+  (triggered (player-counters-put you :kind energy :amount n) (gain-life you n)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Doubler", "Witness"], hand: vec!["Charge Up"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Charge Up", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0 && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority)));
+    let e = d.game.view(Audience::Omniscient).players[0].counters.iter().find(|c| c.0 == "energy").map_or(0, |c| c.1);
+    assert_eq!(e, 4, "doubled");
+    assert_eq!(d.game.life(P0), 24, "the trigger saw the 4 put");
+}
+
+/// "Whenever a creature you control connives" (701.50f): one trigger per connive, naming the
+/// creature; an opponent's creature conniving doesn't trigger it.
+/// CR: 701.50f
+#[test]
+fn connives_trigger() {
+    let src = r#"(card "Schemer" (cost {0}) (types creature) (pt 1 1)
+  (activated (cost) (connive this 1)))
+(card "Glory Test" (cost {0}) (types enchantment)
+  (triggered (performs x (and creature (controlled-by you)) :action connive) (put-counters x +1/+1 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Schemer", "Glory Test"], hand: vec!["Plains"], ..Spec::default() },
+        Spec { battlefield: vec!["Glory Test"], ..Spec::default() },
+    );
+    let s = named(&d, "Schemer").unwrap();
+    let act = legal(&d).into_iter().find(|r| matches!(r, Response::Activate { .. })).expect("activate");
+    d.answer(act);
+    for _ in 0..200 {
+        let Some(p) = d.game.pending() else { break };
+        if matches!(p.kind, DecisionKind::Priority) && d.game.stack_len() == 0 {
+            break;
+        }
+        let l = legal(&d);
+        d.answer(if matches!(p.kind, DecisionKind::Priority) { Response::Pass } else { l[0].clone() });
+    }
+    // Discarded a land (the hand is Plains): no connive counter; one from P0's Glory Test only.
+    let v = d.game.view(Audience::Omniscient);
+    let c = v.battlefield.iter().find(|o| o.id == s).unwrap().counters.iter().map(|c| c.1).sum::<u32>();
+    assert_eq!(c, 1, "P0's enchantment triggered once; P1's didn't");
+}
+
+/// A mana ability with a mana cost is offered only if the mana on hand could pay it: mana that
+/// can be spent only on Myr (Myr Reservoir) doesn't pay Mossfire Valley's {1}.
+/// CR: 106.6, 605.3a
+#[test]
+fn restricted_mana_doesnt_pay_a_mana_ability() {
+    let mut d = tcg_harness::scenario(
+        Spec { battlefield: vec!["Myr Reservoir", "Mossfire Valley"], ..Spec::default() },
+        Spec::default(),
+    );
+    let reservoir = d.find(P0, "Myr Reservoir", true);
+    let valley = d.find(P0, "Mossfire Valley", true);
+    let offers = |d: &Driver, o: ObjectId| {
+        legal(d).iter().any(|r| matches!(r, Response::ActivateMana { source, .. } if *source == o))
+    };
+    assert!(!offers(&d, valley), "no mana to pay {{1}}");
+    let tap = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == reservoir))
+        .expect("Reservoir");
+    d.answer(tap);
+    assert!(!offers(&d, valley), "{{C}}{{C}} only for Myr can't pay Mossfire Valley's {{1}}");
+}

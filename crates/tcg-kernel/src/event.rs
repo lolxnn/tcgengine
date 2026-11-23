@@ -515,6 +515,9 @@ pub enum Event {
     KeywordAction {
         player: PlayerId,
         action: alloc::string::String,
+        /// The permanent that performed it, for an action an object performs (connive,
+        /// 701.50f), as it last existed.
+        object: Option<ObjectId>,
     },
     /// 702.170a: the exiled card becomes plotted.
     Plot {

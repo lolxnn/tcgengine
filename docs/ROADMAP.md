@@ -171,8 +171,8 @@ a form that compiles and then does less than its rule says, or an option that is
 **Constructs to build next.** The XMage-ranked cards still blocked (141 of 246, and 111 of tier
 3's 298: `cards/sets/xmage-tier3.tsv`) need mostly
 these; counts are corpus cards from `cards/gaps.tsv`:
-- suspend (70), station (66), foretell (51), bestow (43), (echo, connive and energy built
-  2026-11-23),
+- suspend (70), station (66), foretell (51), bestow (43), (echo, connive with its event,
+  energy with "whenever you get {E}" built 2026-11-23),
   daybound and nightbound (35);
 - "look at the top card of your library any time" (52), spending mana as though it were any
   color (50), choosing a damage source (65), copying a spell that left the stack (79), copying

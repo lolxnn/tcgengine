@@ -142,6 +142,7 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
         | EventKind::AddMana
         | EventKind::ControlChanged
         | EventKind::PutCounters
+        | EventKind::PutPlayerCounters
         | EventKind::CreateTokens
         | EventKind::TurnedFaceUp
         | EventKind::DoorUnlocked
@@ -685,9 +686,17 @@ impl Game {
         let pre = |o: ObjectId| before.get(&o).cloned().or_else(|| self.chars(o));
         let now = |o: ObjectId| self.chars(o);
         match (p.kind, e) {
-            (EventKind::KeywordAction, Event::KeywordAction { player, action }) => {
+            (EventKind::KeywordAction, Event::KeywordAction { player, action, object }) => {
                 if p.action.as_ref().is_some_and(|a| a != action) {
                     return false;
+                }
+                // 701.50b, 701.50f: an object's action ("a creature you control connives") is
+                // judged by the object as it last existed, also if it has left the battlefield.
+                if p.object.is_some() {
+                    let Some(o) = *object else { return false };
+                    set(env, p.object, Value::Object(o));
+                    let lki = |x: ObjectId| self.chars_or_lki(x);
+                    return p.object_pred.as_ref().is_none_or(|q| self.matches_in(&lki, ctx, env, o, q));
                 }
                 set(env, p.player, Value::Player(*player));
                 player_ok(env, *player)
@@ -880,6 +889,14 @@ impl Game {
                 set(env, p.amount, Value::Int(i64::from(*count)));
                 player_ok(env, *controller)
             }
+            (EventKind::PutPlayerCounters, Event::PutPlayerCounters { player, kind, amount }) => {
+                if p.counter.as_ref().is_some_and(|k| k != kind) {
+                    return false;
+                }
+                set(env, p.player, Value::Player(*player));
+                set(env, p.amount, Value::Int(i64::from(*amount)));
+                player_ok(env, *player)
+            }
             // 122.6: counters given to an object as it enters are "put" on it: the event names the
             // object it was, the trigger sees the permanent it became.
             (EventKind::PutCounters, Event::PutCounters { object, kind, amount }) => {
@@ -1068,6 +1085,7 @@ mod tests {
             EventKind::AddMana,
             EventKind::ControlChanged,
             EventKind::PutCounters,
+            EventKind::PutPlayerCounters,
             EventKind::CreateTokens,
             EventKind::BecomesTarget,
         ];
@@ -1111,7 +1129,7 @@ mod tests {
                 EventKind::Untap => Event::Untap { object: o },
                 EventKind::DoorUnlocked => Event::Unlock { object: o, half: 0, door: crate::db::CardId(0) },
                 EventKind::Plotted => Event::Plot { object: o },
-                EventKind::KeywordAction => Event::KeywordAction { player: p, action: "scry".into() },
+                EventKind::KeywordAction => Event::KeywordAction { player: p, action: "scry".into(), object: None },
                 EventKind::TurnedFaceUp => Event::TurnFace {
                     object: o,
                     down: false,
@@ -1121,6 +1139,9 @@ mod tests {
                 EventKind::Tap => Event::Tap { object: o },
                 EventKind::AddMana => Event::AddMana { player: p, color: 0, amount: 1, source: None, only: None },
                 EventKind::PutCounters => Event::PutCounters { object: o, kind: "+1/+1".into(), amount: 1 },
+                EventKind::PutPlayerCounters => {
+                    Event::PutPlayerCounters { player: p, kind: "energy".into(), amount: 1 }
+                }
                 EventKind::CreateTokens => Event::CreateTokens {
                     card: crate::db::CardId(0),
                     controller: p,

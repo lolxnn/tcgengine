@@ -604,6 +604,7 @@ impl Game {
                             | Event::LifeLoss { amount: a, .. }
                             | Event::AddMana { amount: a, .. }
                             | Event::PutCounters { amount: a, .. }
+                            | Event::PutPlayerCounters { amount: a, .. }
                             | Event::CreateTokens { count: a, .. },
                             Change::Amount(_),
                         ) => *a = amount,
@@ -617,6 +618,7 @@ impl Game {
                         | Event::LifeGain { amount: 0, .. }
                         | Event::LifeLoss { amount: 0, .. }
                         | Event::PutCounters { amount: 0, .. }
+                        | Event::PutPlayerCounters { amount: 0, .. }
                         | Event::CreateTokens { count: 0, .. }
                 ) {
                     f.queue.remove(0);
@@ -835,6 +837,14 @@ impl Game {
                 set(&mut env, p.player, Value::Player(*controller));
                 set(&mut env, p.amount, Value::Int(i64::from(*count)));
                 player_ok(&env, *controller).then_some(env)
+            }
+            (EventKind::PutPlayerCounters, Event::PutPlayerCounters { player, kind, amount }) => {
+                if p.counter.as_ref().is_some_and(|k| k != kind) {
+                    return None;
+                }
+                set(&mut env, p.player, Value::Player(*player));
+                set(&mut env, p.amount, Value::Int(i64::from(*amount)));
+                player_ok(&env, *player).then_some(env)
             }
             // 502.3 ("you may choose not to untap"): the untap step's untaps; "doesn't untap during
             // its controller's (your) untap step": the untap step of the permanent's controller.

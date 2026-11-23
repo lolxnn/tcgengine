@@ -19,7 +19,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Expressions | 75 | 0 |
 | Predicates | 65 | 0 |
 | Modifications: what an `affect` or an effect changes | 67 | 0 |
-| Event patterns: what triggers and replacements match | 34 | 0 |
+| Event patterns: what triggers and replacements match | 36 | 0 |
 
 ## Card fields
 
@@ -577,9 +577,9 @@ The player gains N life (119.3).
 
 ### `keyword-action`
 
-`(keyword-action P NAME)`
+`(keyword-action P NAME [OBJECT])`
 
-Records that the player performed that keyword action, for "whenever you scry" triggers (701.22d).
+Records that the player performed that keyword action, for "whenever you scry" triggers (701.22d); with OBJECT, that the object performed it ("whenever a creature you control connives", 701.50f).
 
 ### `look-at`
 
@@ -2238,6 +2238,18 @@ An object matching PRED changes zones (603.6), from and to the zones named (eith
 `(not-blocked NAME [PRED])`
 
 "Attacks and isn't blocked": as blockers are declared, no creature is declared as a blocker for the attacking creature NAME, matching PRED, so it becomes an unblocked creature (509.1h). Triggers only.
+
+### `performs`
+
+`(performs NAME [PRED] :action ACTION)`
+
+An object matching PRED performs the keyword action ACTION (`connive`: the name a `keyword-action` statement raises with that object), judged as it last existed (701.50b, 701.50f); NAME is the object. Triggers only.
+
+### `player-counters-put`
+
+`(player-counters-put [[NAME] PLAYERS] [:kind KIND] [:amount N])`
+
+Counters are put on a player among PLAYERS (122.1; "you get {E}", 107.14): NAME is that player, N the number put in that one event. `:kind`: only counters of that kind. Under `replace`, "if you would get one or more {E}" (614.1a).
 
 ### `sacrificed`
 

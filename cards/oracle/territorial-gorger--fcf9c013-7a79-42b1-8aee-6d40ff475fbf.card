@@ -1,0 +1,11 @@
+(card "Territorial Gorger"
+  (oracle-id "fcf9c013-7a79-42b1-8aee-6d40ff475fbf")
+  (cost {3}{R})
+  (types creature)
+  (subtypes gremlin)
+  (pt 2 2)
+  ; Trample
+  (keyword trample)
+  ; Whenever you get one or more {E} (energy counters), this creature gets +2/+2 until end of turn.
+  (triggered (player-counters-put you :kind energy)
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

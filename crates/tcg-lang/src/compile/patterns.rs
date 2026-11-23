@@ -83,6 +83,20 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: an event of its own (121.2). A trigger sees only a draw that took a card; a replacement sees each
         //: draw that would happen (121.6).
         "draws" => players_kind(EventKind::Draw, cx, false)?,
+        //: (performs NAME [PRED] :action ACTION)
+        //: An object matching PRED performs the keyword action ACTION (`connive`: the name a `keyword-action`
+        //: statement raises with that object), judged as it last existed (701.50b, 701.50f); NAME is the
+        //: object. Triggers only.
+        "performs" => {
+            let mut p = object_kind(EventPattern::new(EventKind::KeywordAction), cx)?;
+            let a = named
+                .get("action")
+                .copied()
+                .flatten()
+                .ok_or_else(|| Error { message: "(performs NAME PRED :action ACTION)".into(), span: x.span() })?;
+            p.action = Some(atom(a, "an action")?.to_string());
+            p
+        }
         //: (acts [[NAME] PLAYERS] :action ACTION)
         //: A player among PLAYERS finishes the keyword action ACTION (`scry`, `surveil`: the name a
         //: `keyword-action` statement raises); NAME is that player (701.22d, 701.25d). Triggers only.
@@ -260,6 +274,15 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             if let Some(a) = named.get("amount").copied().flatten() {
                 p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
             }
+            p
+        }
+        //: (player-counters-put [[NAME] PLAYERS] [:kind KIND] [:amount N])
+        //: Counters are put on a player among PLAYERS (122.1; "you get {E}", 107.14): NAME is that player, N the
+        //: number put in that one event. `:kind`: only counters of that kind. Under `replace`, "if you would get
+        //: one or more {E}" (614.1a).
+        "player-counters-put" => {
+            let mut p = players_kind(EventKind::PutPlayerCounters, cx, true)?;
+            p.counter = named.get("kind").copied().flatten().and_then(Sx::atom).map(str::to_string);
             p
         }
         //: (tokens-created [[NAME] PLAYERS] [:amount N])

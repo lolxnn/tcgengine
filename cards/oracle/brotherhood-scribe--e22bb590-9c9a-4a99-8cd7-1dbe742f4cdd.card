@@ -1,0 +1,12 @@
+(card "Brotherhood Scribe"
+  (oracle-id "e22bb590-9c9a-4a99-8cd7-1dbe742f4cdd")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human artificer)
+  (pt 1 3)
+  ; Metalcraft — {T}: You get {E} (an energy counter). Activate only if you control three or more artifacts.
+  (activated (cost (tap)) :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (put-counters you energy 1))
+  ; Whenever you get one or more {E} during your turn, creatures you control get +1/+1 until end of turn.
+  (triggered (player-counters-put you :kind energy) :if (your-turn)
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

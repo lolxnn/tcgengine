@@ -81,7 +81,19 @@ impl Game {
     /// A bound on the mana `p` can produce without paying mana: the pool, and one for each other
     /// untapped permanent with a basic land type or a free {T} mana ability (not `except`).
     fn mana_on_hand(&self, p: PlayerId, except: ObjectId) -> u32 {
-        let pool: u32 = self.state.player(p).mana.len() as u32;
+        // 106.6: mana with a spending restriction counts only if it could pay for an ability of
+        // `except` (Myr Reservoir's {C}{C} doesn't pay Mossfire Valley's {1}: found by the session
+        // test, an unpayable mana ability offered and cancelled forever).
+        let pool = self
+            .state
+            .player(p)
+            .mana
+            .iter()
+            .filter(|u| match &u.only {
+                None => true,
+                Some(r) => self.matches(Ctx { this: r.this, you: r.you, it: None }, &[], except, &r.only),
+            })
+            .count() as u32;
         let sources = self
             .state
             .battlefield()
@@ -94,16 +106,30 @@ impl Game {
                 if c.controller != p {
                     return false;
                 }
+                // 302.6: a summoning-sick creature can't pay {T}.
+                if c.is(CardType::Creature) && self.state.summoning_sick(q, p) && !c.has("haste") {
+                    return false;
+                }
                 let basic = c.is(CardType::Land)
                     && c.subtypes
                         .iter()
                         .any(|s| ["plains", "island", "swamp", "mountain", "forest"].contains(&s.as_str()));
+                // 106.6: a source whose mana can be spent only on something else doesn't count.
+                let spendable = |program: &tcg_ir::Program| {
+                    program.body.iter().any(|st| match st {
+                        tcg_ir::Stmt::Verb(tcg_ir::Verb::AddMana { only, .. }) => only
+                            .as_ref()
+                            .is_none_or(|r| self.matches(Ctx { this: q, you: p, it: None }, &[], except, r)),
+                        _ => true,
+                    })
+                };
                 basic
                     || self.card_abilities(q).into_iter().any(|(card, i)| {
                         matches!(&self.db.def(card).abilities[i as usize],
                             Ability::Activated { cost, program, .. } if is_mana_ability(program)
                                 && cost.mana.is_none()
-                                && cost.parts.iter().all(|x| matches!(x, CostPart::Tap)))
+                                && cost.parts.iter().all(|x| matches!(x, CostPart::Tap))
+                                && spendable(program))
                     })
             })
             .count() as u32;

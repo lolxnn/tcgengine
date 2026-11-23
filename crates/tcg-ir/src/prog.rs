@@ -628,7 +628,8 @@ pub enum Verb {
     UnlockDoor(Expr, u8),
     /// 701.22d, 701.25d: the player performed this keyword action (raised by the prelude's
     /// definitions of the action, for "whenever you scry"-style triggers).
-    KeywordAction(Expr, alloc::string::String),
+    /// The player, the action, and the object that performed it (connive), if any.
+    KeywordAction(Expr, alloc::string::String, Option<Expr>),
 }
 
 /// How many objects a choice takes.
@@ -1295,6 +1296,8 @@ pub enum EventKind {
     /// 613.1b, v0.5 §5.3.5: a projected control change (triggers only).
     ControlChanged,
     PutCounters,
+    /// 122.1: counters put on a player (energy, poison; `counter` names the kind).
+    PutPlayerCounters,
     CreateTokens,
     /// 115: an object becomes the target of a spell or ability (`source`: the spell or ability).
     BecomesTarget,

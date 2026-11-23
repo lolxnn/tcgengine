@@ -810,6 +810,7 @@ single/msc/SauronDinoDevoteeTest.java::test_CantTargetItself
 single/msc/SauronDinoDevoteeTest.java::test_EntersGainLife
 single/msc/ThorAsgardsAvengerTest.java::test_OpponentPermanentGetsOneMore_OwnDoesNot
 single/msc/ThorAsgardsAvengerTest.java::test_OtherSourceDealsOneMore_ThorItselfDoesNot
+single/msc/UltronUnlimitedTest.java::test_Attack_ConnivesAndPayForRobot
 single/msc/VoraciousBroodTest.java::test_CreatureCardsMilled_ThatManyCounters
 single/msc/VoraciousBroodTest.java::test_OpponentCreatureCardsMilled_NoTrigger
 single/nem/ParallaxWaveTest.java::testFirstAndSecondExileHandlingOfItself

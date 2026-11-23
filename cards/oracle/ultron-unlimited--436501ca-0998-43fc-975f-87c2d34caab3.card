@@ -1,0 +1,16 @@
+(card "Ultron, Unlimited"
+  (oracle-id "436501ca-0998-43fc-975f-87c2d34caab3")
+  (cost {1}{U}{B})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes robot villain)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever Ultron attacks, he connives.
+  (triggered (attacks x (is this)) (connive this 1))
+  ; Whenever a creature you control connives, you may pay {1}. If you do, create a 2/2 colorless Robot Villain artifact creature token.
+  (triggered (performs x (and creature (controlled-by you)) :action connive)
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (create-tokens 1 (token "Robot Villain" (types artifact creature) (subtypes robot villain) (pt 2 2))))))

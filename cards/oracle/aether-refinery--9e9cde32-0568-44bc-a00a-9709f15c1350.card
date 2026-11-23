@@ -1,0 +1,14 @@
+(card "Aether Refinery"
+  (oracle-id "9e9cde32-0568-44bc-a00a-9709f15c1350")
+  (cost {4}{R}{R})
+  (types artifact)
+  ; If you would get one or more {E} (energy counters), you get twice that many {E} instead.
+  (static (replace (player-counters-put you :kind energy :amount n) (modify (amount (* n 2)))))
+  ; {T}: You get {E}, then you may pay one or more {E}. If you do, create an X/X black Aetherborn creature token, where X is the amount of {E} paid this way.
+  ; ("One or more": choosing 0 is not paying.)
+  (activated (cost (tap))
+    (put-counters you energy 1)
+    (choose-number n :by you :max (counters you energy))
+    (if (>= n 1)
+      (pay (cost (pay-energy n)) :by you)
+      (create-tokens 1 (token "Aetherborn" (types creature) (subtypes aetherborn) (colors black)) :pt (n n)))))

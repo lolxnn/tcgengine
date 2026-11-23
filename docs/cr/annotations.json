@@ -3276,8 +3276,12 @@
     },
     {
       "rule": "701.50f",
-      "status": "needed",
-      "reasoning": "No connive event yet: 'whenever ... connives' (Glorious Purpose, Iron Monger) is blocked.",
+      "status": "implemented",
+      "reasoning": "The prelude's connive raises (keyword-action P connive O) once done (701.50e: not for 0); (performs x PRED :action connive) matches it, judging the object by last known information (701.50b). Test: k9_pieces::connives_trigger.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
       "tags": [
         "k9"
       ],

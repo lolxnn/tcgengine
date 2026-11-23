@@ -503,13 +503,16 @@ impl Game {
                     .collect(),
                 Capture::Moved,
             ),
-            Verb::KeywordAction(p, action) => (
-                Cause::Effect,
-                player(self, p)
-                    .map(|player| alloc::vec![Event::KeywordAction { player, action: action.clone() }])
-                    .unwrap_or_default(),
-                Capture::Moved,
-            ),
+            Verb::KeywordAction(p, action, o) => {
+                let object = o.as_ref().and_then(|o| ev(self, o).objects().first().copied());
+                (
+                    Cause::Effect,
+                    player(self, p)
+                        .map(|player| alloc::vec![Event::KeywordAction { player, action: action.clone(), object }])
+                        .unwrap_or_default(),
+                    Capture::Moved,
+                )
+            }
             // 702.171a
             // 702.170a
             Verb::Plot(x) => (

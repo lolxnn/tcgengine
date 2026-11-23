@@ -381,13 +381,16 @@
 ; 701.50a, 701.50d Connive N ("connives" is N = 1): the permanent's controller draws N cards,
 ; discards N cards, then puts a +1/+1 counter on it for each nonland card discarded this way.
 ; 701.50b: a permanent that has left is judged as it last existed (`controller-of` reads that;
-; the counters then go nowhere). "Whenever … connives" (701.50f) isn't an event yet.
+; the counters then go nowhere). 701.50f: it has connived once this is done, even if some of it
+; was impossible: "whenever … connives" is (performs x PRED :action connive). 701.50e: connive 0
+; is no event.
 (defverb connive (o n)
   (let cvp (controller-of o))
   (draw cvp n)
   (choose cvc (cards-in cvp hand) :by cvp :count n)
   (as cvd (discard cvc))
-  (put-counters o +1/+1 (count (objects any (and (is cvd) (not land))))))
+  (put-counters o +1/+1 (count (objects any (and (is cvd) (not land)))))
+  (if (> n 0) (keyword-action cvp connive o)))
 
 ; 701.44a Explore: the permanent's controller reveals the top card of their library; a land card
 ; goes to their hand, otherwise the permanent gets a +1/+1 counter and they may put the card into
