@@ -337,3 +337,41 @@ fn pay_x_energy_announces_x() {
     let e = d.game.view(Audience::Omniscient).players[0].counters.iter().find(|c| c.0 == "energy").map_or(0, |c| c.1);
     assert_eq!(e, 2);
 }
+
+/// 611.2c: an effect from a resolved spell that changes the rules ("creatures without flying
+/// can't block this turn") also applies to creatures that arrive later (The Motherlode's ruling).
+/// CR: 611.2c
+#[test]
+fn rule_effect_applies_to_later_objects() {
+    let src = r#"(card "Falter Test" (cost {0}) (types sorcery)
+  (spell (effect :end-of-turn (affect (permanents (and creature (not (has flying)))) (cant-block)))))
+(card "Gift Bear" (cost {0}) (types sorcery)
+  (spell (create-tokens 1 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2)) :under (defending-player))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Grizzly Bears"], hand: vec!["Falter Test", "Gift Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    for s in ["Falter Test", "Gift Bear"] {
+        d.cast(P0, s, &[], vec![]);
+        d.pass_until(|g| g.stack_len() == 0 && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority)));
+    }
+    let token = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Bear" && c.controller == P1))
+        .expect("P1's token");
+    let bears = named(&d, "Grizzly Bears").unwrap();
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: bears, defender: P1 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Blockers))));
+    assert!(
+        !legal(&d).iter().any(|r| matches!(r, Response::Block { blocker, .. } if *blocker == token)),
+        "the token arrived after the effect began and still can't block"
+    );
+}

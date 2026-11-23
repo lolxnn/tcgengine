@@ -494,7 +494,6 @@ prose/return-with-noted-counters	open	122.6, 607.2		1	0	05f20087-416f-4928-a0ab-
 prose/reveal-card-cost	open	601.2b		1	1	ba7be3e9-d240-4fed-943d-a405409b13b5,843af5d3-447e-40e4-a562-f5a7ed09ca3e,fbed6f1a-e224-413c-b13e-3555caaef02a,5c0c01c1-c207-4348-aaec-fbefa77cfcd4		
 prose/role-token-uniqueness	open	303.7a		1	0	17916cf9-1e6c-41bd-96ce-2b050d828838,64b41b54-ca22-41df-8bd3-dc4f7832fbb7		When this creature enters, create a Cursed Role token attached to it.
 prose/roll-again	open	706.3c		1	1	8d57dadb-c689-4691-b331-aba15daf46ff	you may roll (it )?again	an optional repeat of the die roll with the same results chart, unbounded (each further roll applies the table again)
-prose/rules-effect-on-later-objects	open	611.2c		1	1	5ae50388-7e36-4a83-a618-0148944c5099		Creatures that player controls without flying can't block this turn.
 prose/secret-choice	open	702.106b		1	0	79d577a8-53c0-4220-bc0e-70764d72d5fd		Then secretly choose Human, Merfolk, or Goblin.
 prose/set-name	open	201.1		1	1	5c326102-005d-463c-b9f7-14b034b66baa		It becomes a legendary 0/0 Elemental creature with haste named Vitu-Ghazi. It's still a land.
 prose/single-target-spell-predicate	open	115.1		1	0	0aae277e-e58e-4115-b5fd-0459451e17ec,c39e5fb0-6de3-4105-ad3c-0ecb8951a1d5		When this creature is turned face up, change the target of target spell or ability with a single target.

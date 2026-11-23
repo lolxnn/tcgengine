@@ -48,10 +48,11 @@ changes:
   X stayed 0. The kernel now announces X.
 - **Consulate Surveillance** used the "source of your choice = permanents or spells"
   approximation. It is blocked on `prose/choose-damage-source`.
-- **The Motherlode** relied on `effect` fixing its set of objects. Its ruling and 611.2c say a
-  rules-changing effect also applies to objects that arrive later. The card is blocked, and the
-  defect is in the roadmap: Concussive Bolt, Hero of Oxid Ridge, Ruthless Invasion and Tectonic
-  Rift are silently partial.
+- **The Motherlode** was blocked on a supposed 611.2c defect (an `effect` fixing the set of a
+  rules-changing effect). Correction (next session): there is no such defect. The kernel
+  re-evaluates the set of an effect whose mods are all rules (`chars.rs`, 611.2c), and the
+  harness test `rule_effect_applies_to_later_objects` confirms it. The card is converted, and
+  the gap row was removed.
 
 ## Calibration
 

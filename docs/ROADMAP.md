@@ -91,13 +91,6 @@ each failing test and its reason):
 **Defects and doubts found in conversion, not yet handled:**
 - Engine, found by tier 4 (2026-11-23): state triggers are checked only before priority, not at
   a state that holds for a moment during a resolution (603.8; Synod Centurion with Cloudshift).
-- 611.2c, found by an energy batch (2026-11-23): `effect` fixes the objects it affects as it
-  begins for every rule, but only an effect that changes characteristics or control is fixed;
-  one that changes the rules ("creatures without flying can't block this turn") also applies to
-  creatures that arrive or lose flying later (The Motherlode's ruling). Concussive Bolt, Hero of
-  Oxid Ridge, Ruthless Invasion and Tectonic Rift are silently partial (at least: any `effect`
-  whose `affect` set holds only rule mods); The Motherlode is blocked on
-  `prose/rules-effect-on-later-objects`. Next calibration slot.
 - Aggravate deals damage to each creature in a `for-each` (it binds the damage each one was
   dealt), so it isn't one simultaneous event (608.2e). The 15 other cards that dealt damage
   in a `for-each` are now wrapped in `together` (2026-11-23).
