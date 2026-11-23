@@ -40,6 +40,23 @@ fn werewolf_transforms_and_back() {
     assert_eq!((c.name.as_str(), c.power), ("Gatstaf Shepherd", Some(2)), "two spells last turn: back");
 }
 
+/// "If no spells were cast last turn" is false on the first turn: there was no last turn (owner
+/// decision 2026-11-23; the CR doesn't say). The werewolf transforms at the second turn's upkeep.
+/// CR: 701.27a
+#[test]
+fn no_last_turn_on_turn_one() {
+    let mut d = tcg_harness::scenario_start(
+        Spec { battlefield: vec!["Sage of Ancient Lore"], ..Spec::default() },
+        Spec::default(),
+    );
+    let sage = d.find(P0, "Sage of Ancient Lore", true);
+    main_of(&mut d, P0);
+    assert_eq!(d.game.turn_number(), 1);
+    assert_eq!(d.game.chars(sage).unwrap().name, "Sage of Ancient Lore", "no last turn on turn 1");
+    main_of(&mut d, P1);
+    assert_eq!(d.game.chars(sage).unwrap().name, "Werewolf of Ancient Hunger", "no spells in turn 1");
+}
+
 /// Delver of Secrets: reveal an instant on top of the library, transform.
 /// CR: 701.27, 712.6d
 #[test]

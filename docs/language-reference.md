@@ -1019,7 +1019,7 @@ Whether this spell was kicked, or this permanent was a kicked spell (702.33d). Y
 
 `(last-turn PATTERN)`
 
-The number of the previous turn's events matching the event pattern (0 on the first turn); the names it binds are local to it. Yields a number.
+The number of the previous turn's events matching the event pattern; the names it binds are local to it. Yields a number. On the first turn there is no previous turn: a comparison with it is false.
 
 ### `library-until`
 

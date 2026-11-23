@@ -13,10 +13,20 @@ copied here.
 
 ## How work is ordered
 
-1. **Cards are converted in the order of the XMage tests they unlock.** XMage's unit tests are
-   small scripted games with exact expected results, written independently of us. A card that is
-   the only thing a test is missing is worth more than a card nobody tests. The tests are
-   translated by `scripts/xmage-import.py` into `target/xmage/tests.sx` and run by `tcg xmage`.
+1. **Missing pieces are built in order of the cards they unblock, then those cards are
+   converted** (adopted 2026-11-23, `docs/archive/opinions/2026-11-23-work-ordering.md`).
+   - Rank by cards a piece alone blocks (`sole` in `cards/gaps.tsv`), then by all it blocks,
+     weighed against what the piece costs to build: cheap prelude compositions first.
+   - A session builds 2 to 4 pieces, each general and named after its rule, with harness tests;
+     batch agents then convert the cards each one unblocks.
+   - The unattempted cards are classified, cheaply first: a card whose Oracle text matches a gap
+     row's pattern is blocked by it without a conversion attempt; agents classify what remains.
+     This also fills the `sole` counts the ranking needs.
+   - Every session turns one kernel-level silent error (or the oldest doubt) into a fix, a test
+     or a refusal.
+   - XMage tiers are no longer the order of work. XMage's tests are the guardrail: the ratchet
+     on every commit, and runner fixes where cheap. They are translated by
+     `scripts/xmage-import.py` into `target/xmage/tests.sx` and run by `tcg xmage`.
 2. **XMage is a strong outside check, not the specification.** The goal is a correct simulator,
    not an XMage clone. A failing XMage test is judged against the Comprehensive Rules and the
    card's rulings. Then one of three things happens:
@@ -72,15 +82,14 @@ each failing test and its reason):
   P/T (we report none, XMage asserts 0/0); a name queued for a choice the engine made itself.
 - Not yet investigated: one Plow Through Reito test, Grist casting Gravecrawler, Esika's back face,
   Extract Power's exiled cards (none of its three tests can cast them).
-- Owner decisions: "is dealt damage" by several sources at once (two blockers): we trigger once
-  per source. The rulings disagree: Nested Ghoul (2011) says once per source; Dromad Purebred
-  (2005) and Screaming Nemesis (2024) say once, for the total ("that much"); XMage agrees with
-  the latter (Phyrexian Negator test). Choosing "once, the total" changes the 33 cards with
-  `(dealt-damage :to-object …)` triggers; Dromad is written `one-or-more` today, and
-  `one-or-more` has no summed amount. Also "last turn" on turn 1 (we transform Sage of Ancient Lore in the first upkeep;
-  XMage doesn't; the CR doesn't say); digital-only mechanics (seek, conjure: Jukai Liberator,
-  Wingsteed Trainer) are gap rows with no rule: quarantine them in
-  `docs/corpus/problematic-cards.md`?
+- Decided by the owner (2026-11-23), to build: "is dealt damage" by several sources at once
+  (two blockers) triggers once, for the total, as the Dromad Purebred (2005) and Screaming
+  Nemesis (2024) rulings say (Nested Ghoul's 2011 ruling is superseded); XMage agrees (Phyrexian
+  Negator test). We trigger once per source today. It changes the 33 cards with
+  `(dealt-damage :to-object …)` triggers, and needs a damage event from several sources at once
+  with a summed amount (also the `for-each` damage defect below).
+- Decided and built (2026-11-23): "last turn" on turn 1 is false (`last-turn`); seek and conjure
+  are quarantined (`docs/corpus/problematic-cards.md`).
 
 **Defects and doubts found in conversion, not yet handled:**
 - Engine, found by tier 4 (2026-11-23): state triggers are checked only before priority, not at

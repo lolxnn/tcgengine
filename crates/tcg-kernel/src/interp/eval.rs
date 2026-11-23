@@ -82,9 +82,12 @@ impl Game {
                 let (start, end) = match e {
                     Expr::ThisTurn(_) => (began(log.len()).map_or(0, |i| i + 1), log.len()),
                     // The previous turn: between the last two turn beginnings (none on turn 1).
-                    _ => match began(log.len()) {
-                        Some(this) => (began(this).map_or(this, |i| i + 1), this),
-                        None => (0, 0),
+                    // On the first turn there is no previous turn: the value is none, and a
+                    // comparison with it is false ("if no spells were cast last turn" doesn't hold
+                    // on turn 1; owner decision 2026-11-23, the CR doesn't say).
+                    _ => match began(log.len()).and_then(|this| began(this).map(|i| (i + 1, this))) {
+                        Some(range) => range,
+                        None => return Value::None,
                     },
                 };
                 let n = self.count_turn_matches(p, ctx, env, start, end);
@@ -437,7 +440,13 @@ impl Game {
                     _ => Value::Int(0),
                 }
             }
-            Expr::Compare(op, a, b) => Value::Bool(cmp(*op, ev(a).int(), ev(b).int())),
+            Expr::Compare(op, a, b) => {
+                let (x, y) = (ev(a), ev(b));
+                // A count of the previous turn's events on the first turn (none): the comparison
+                // is false whatever the operator.
+                let no_last_turn = |e: &Expr, v: &Value| matches!(e, Expr::LastTurn(_)) && matches!(v, Value::None);
+                Value::Bool(!no_last_turn(a, &x) && !no_last_turn(b, &y) && cmp(*op, x.int(), y.int()))
+            }
             Expr::Exists(s) => {
                 let v = ev(s);
                 Value::Bool(!v.objects().is_empty() || !v.players().is_empty())

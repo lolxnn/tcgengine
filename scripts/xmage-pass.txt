@@ -893,6 +893,7 @@ single/soi/NightSideCMCTest.java::insectileAbberationRepealXis1Test
 single/soi/PrizedAmalgamTest.java::testOpponentReturnsCreatureFromGrave
 single/soi/PrizedAmalgamTest.java::testReanimation
 single/soi/SageOfAncientLoreTest.java::testBackFacePowerToughness
+single/soi/SageOfAncientLoreTest.java::testFrontFacePowerToughness
 single/soi/TheGitrogMonsterTest.java::hasLandsSacrificeLand
 single/som/NimDeathmantleTest.java::test_Basic
 single/sos/ExhibitionTidecallerTest.java::testSmall

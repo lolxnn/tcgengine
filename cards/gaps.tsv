@@ -530,10 +530,10 @@ prose/block-cost	open	509.1d		1		098bbee7-df65-4167-9c65-ffa14fc0c6cc		can't att
 prose/resolution-cost-paid-objects	open	118.12, 608.2h		1		453e72bf-a682-4ec8-9cdd-799f2acb3862		you may pay {1}{R} and discard a card. If you do, this creature deals damage … equal to the discarded card's mana value.
 prose/play-with-hand-revealed	open	400.2		2		c6eaa147-3566-43a9-999a-d58b877496f5,5653b40f-c566-4a14-b188-a9268ea36218		Players play with their hands revealed.
 prose/duration-until-a-players-next-turn	open	611.2a		1		5653b40f-c566-4a14-b188-a9268ea36218		Until that player's next turn
-prose/seek	open	none		1		59168b9e-0e33-48ce-bb97-f89242e19b67		Seek a permanent card of the chosen kind.
+prose/seek	quarantine	none		1		59168b9e-0e33-48ce-bb97-f89242e19b67		digital-only mechanic, outside the paper scope: quarantined by the owner 2026-11-23 (docs/corpus/problematic-cards.md); Seek a permanent card of the chosen kind.
 prose/return-with-noted-counters	open	122.6, 607.2		1		05f20087-416f-4928-a0ab-6d0d2ca2ad05		return that exiled card … with the noted number and kind of counters on it.
 prose/delayed-trigger-either-event	open	603.7		1		05f20087-416f-4928-a0ab-6d0d2ca2ad05		When this artifact leaves the battlefield or becomes untapped
-prose/conjure	open	none		1		adc18cdb-fe35-4ca3-82c1-a723b17f8c6f		conjure a card named Stormfront Pegasus into your hand.
+prose/conjure	quarantine	none		1		adc18cdb-fe35-4ca3-82c1-a723b17f8c6f		digital-only mechanic, outside the paper scope: quarantined by the owner 2026-11-23 (docs/corpus/problematic-cards.md); conjure a card named Stormfront Pegasus into your hand.
 prose/linked-noted-information	open	607.2e, 400.7d		2		3093796d-c429-4c79-a33a-31226e00b12c,693ddb18-00d2-4784-90a0-701a64195034		two +1/+1 counters on it for each creature sacrificed this way.
 prose/target-of-spell-predicate	open	115.9c, 603.2		1		d70d4686-2c35-4149-aed1-7e3b9e022702		Whenever an instant or sorcery spell you control that targets only a single creature deals damage to that creature
 prose/object-aura-entered-attached-to	open	303.4, 608.2h		1		5bbcfb73-cccc-47b0-81ae-17eb7c33ff5e		When this Aura enters attached to a creature
