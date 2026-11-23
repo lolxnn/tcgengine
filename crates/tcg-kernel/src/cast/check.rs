@@ -131,7 +131,10 @@ impl Game {
         };
         let adventure = !matches!(way, CastFace::Front | CastFace::Prototype);
         let d = self.db.def(face);
-        let c = if adventure { None } else { self.chars(o) };
+        // 601.3e: a face-down card outside the battlefield (foretold, Praetor's Grasp) has no
+        // characteristics there; it is judged as the spell it would become: its card's.
+        let hidden = st.object(o).is_some_and(|x| x.face_down && x.zone != Zone::Battlefield);
+        let c = if adventure || hidden { None } else { self.chars(o) };
         let is = |t: CardType| c.as_ref().map_or(d.has_type(t), |c| c.is(t));
         let has_flash = c.as_ref().map_or_else(
             || d.abilities.iter().any(|a| matches!(a, Ability::Keyword(k, _) if k == "flash")),
@@ -281,7 +284,37 @@ impl Game {
                 label: Some("plot".into()),
             });
         }
+        // 702.143a: a foretold card's owner may cast it after the turn it was foretold, for its
+        // printed foretell cost rather than its mana cost (601.2b, 601.2f-h), at its normal
+        // timing. A card foretold without a foretell cost of its own isn't (702.143d gives one
+        // only by an effect that says so).
+        if zone == crate::state::Zone::Exile
+            && self.state.foretold(o).is_some_and(|t| t < self.state.turn_number())
+            && self.state.object(o).is_some_and(|x| x.owner == p)
+            && let Some(cost) = self.foretell_cost(self.state.object(o).expect("card").card)
+        {
+            out.push(CastMode {
+                alt: Some(cost),
+                exile: false,
+                coupled: true,
+                face_down: false,
+                down_as: crate::state::FaceDown::Plain,
+                face: CastFace::Front,
+                label: Some("foretell".into()),
+            });
+        }
         out
+    }
+
+    /// 702.143a: the printed foretell cost of `card`.
+    pub(crate) fn foretell_cost(&self, card: crate::db::CardId) -> Option<Cost> {
+        self.db.def(card).abilities.iter().find_map(|a| match a {
+            Ability::Keyword(k, args) if k == "foretell" => match args.first().map(crate::interp::constant) {
+                Some(Value::Cost(c)) => Some((*c).clone()),
+                _ => None,
+            },
+            _ => None,
+        })
     }
 
     /// 702.170d: `o` may be cast only as a plotted card (during its owner's main phase while

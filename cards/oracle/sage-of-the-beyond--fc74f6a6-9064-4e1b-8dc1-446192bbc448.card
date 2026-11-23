@@ -1,0 +1,12 @@
+(card "Sage of the Beyond"
+  (oracle-id "fc74f6a6-9064-4e1b-8dc1-446192bbc448")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes spirit giant)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Spells you cast from anywhere other than your hand cost {2} less to cast.
+  (static (cost-reduction (and (controlled-by you) (not (cast-from hand))) 2))
+  ; Foretell {4}{U}
+  (keyword foretell (cost {4}{U})))

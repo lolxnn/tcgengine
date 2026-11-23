@@ -36,6 +36,7 @@ impl Game {
                 transformed,
                 attached_to,
                 with_counters,
+                face_down,
             } => {
                 let to = zone_of(*to);
                 let under = under.as_ref().and_then(|u| player(self, u));
@@ -106,7 +107,19 @@ impl Game {
                         }
                         None => Vec::new(),
                     };
+                // 406.3: face down in the same batch, known to those who knew it.
+                let downs: Vec<Event> = if *face_down {
+                    objs.iter()
+                        .map(|&o| {
+                            let known = self.state.object(o).map_or(crate::ids::PlayerSet::EMPTY, |x| x.known_to);
+                            Event::TurnFace { object: o, down: true, known, how: crate::state::FaceDown::Plain }
+                        })
+                        .collect()
+                } else {
+                    Vec::new()
+                };
                 e.extend(objs.into_iter().map(|o| mv(o, to, *place, *tapped, under)));
+                e.extend(downs);
                 e.extend(joins);
                 e.extend(attaches);
                 e.extend(counters);
@@ -523,6 +536,15 @@ impl Game {
                     .into_iter()
                     .filter(|&o| on(self, o, Zone::Exile))
                     .map(|object| Event::Plot { object })
+                    .collect(),
+                Capture::Moved,
+            ),
+            Verb::Foretell(x) => (
+                Cause::Effect,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Exile))
+                    .map(|object| Event::Foretell { object })
                     .collect(),
                 Capture::Moved,
             ),

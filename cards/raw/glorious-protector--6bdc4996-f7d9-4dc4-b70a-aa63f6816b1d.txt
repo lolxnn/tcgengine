@@ -1,0 +1,12 @@
+name: Glorious Protector
+oracle_id: 6bdc4996-f7d9-4dc4-b70a-aa63f6816b1d
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Angel Cleric
+power/toughness: 3/4
+oracle_text:
+  Flash
+  Flying
+  When this creature enters, you may exile any number of non-Angel creatures you control until this creature leaves the battlefield.
+  Foretell {2}{W}
+keywords: Flying, Flash, Foretell

@@ -1,0 +1,8 @@
+(card "Behold the Multiverse"
+  (oracle-id "d7d2f701-77df-4169-bf98-0d51d6886e9b")
+  (cost {3}{U})
+  (types instant)
+  ; Scry 2, then draw two cards.
+  (spell (scry you 2) (draw you 2))
+  ; Foretell {1}{U}
+  (keyword foretell (cost {1}{U})))

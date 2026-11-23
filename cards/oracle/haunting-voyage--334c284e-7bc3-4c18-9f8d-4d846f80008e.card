@@ -1,0 +1,15 @@
+(card "Haunting Voyage"
+  (oracle-id "334c284e-7bc3-4c18-9f8d-4d846f80008e")
+  (cost {4}{B}{B})
+  (types sorcery)
+  ; Choose a creature type. Return up to two creature cards of that type from your graveyard to the battlefield. If this spell was foretold, return all creature cards of that type from your graveyard to the battlefield instead.
+  (spell
+    (choose-creature-type ct :by you)
+    (let found (cards-in you graveyard (and creature (subtype-value ct))))
+    (if (holds this foretold)
+      (move found :to battlefield)
+      :else
+      (choose c found :by you :up-to 2)
+      (move c :to battlefield)))
+  ; Foretell {5}{B}{B}
+  (keyword foretell (cost {5}{B}{B})))

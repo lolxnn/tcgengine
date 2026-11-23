@@ -1,0 +1,9 @@
+name: Alrund's Epiphany
+oracle_id: bc842838-1993-4480-b8fe-f9d9f2dee7a4
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Create two 1/1 blue Bird creature tokens with flying. Take an extra turn after this one. Exile Alrund's Epiphany.
+  Foretell {4}{U}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

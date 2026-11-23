@@ -1,0 +1,11 @@
+(card "Alrund's Epiphany"
+  (oracle-id "bc842838-1993-4480-b8fe-f9d9f2dee7a4")
+  (cost {5}{U}{U})
+  (types sorcery)
+  ; Create two 1/1 blue Bird creature tokens with flying. Take an extra turn after this one. Exile Alrund's Epiphany.
+  (spell
+    (create-tokens 2 (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 1 1) (keyword flying)))
+    (extra-turn you)
+    (move this :to exile))
+  ; Foretell {4}{U}{U}
+  (keyword foretell (cost {4}{U}{U})))

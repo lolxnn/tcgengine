@@ -773,6 +773,7 @@ impl Game {
                 None => false,
             },
             Pred::Plotted => self.state.plotted(id).is_some(),
+            Pred::Foretold => self.state.foretold(id).is_some(),
             Pred::CastVia(l) => {
                 self.state.cast_via(id) == Some(l.as_str())
                     || self.state.paid_optional(id, l)

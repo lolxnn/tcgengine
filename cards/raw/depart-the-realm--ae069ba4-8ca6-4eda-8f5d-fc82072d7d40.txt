@@ -1,0 +1,9 @@
+name: Depart the Realm
+oracle_id: ae069ba4-8ca6-4eda-8f5d-fc82072d7d40
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Return target nonland permanent to its owner's hand.
+  Foretell {U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

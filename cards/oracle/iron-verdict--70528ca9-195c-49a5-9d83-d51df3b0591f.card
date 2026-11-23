@@ -1,0 +1,10 @@
+(card "Iron Verdict"
+  (oracle-id "70528ca9-195c-49a5-9d83-d51df3b0591f")
+  (cost {2}{W})
+  (types instant)
+  ; Iron Verdict deals 5 damage to target tapped creature.
+  (spell
+    (target t (permanents (and creature tapped)))
+    (damage this 5 t))
+  ; Foretell {W}
+  (keyword foretell (cost {W})))

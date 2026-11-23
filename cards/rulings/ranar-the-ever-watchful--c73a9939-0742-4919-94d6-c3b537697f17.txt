@@ -1,0 +1,8 @@
+name: Ranar the Ever-Watchful
+oracle_id: c73a9939-0742-4919-94d6-c3b537697f17
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): "The first card you foretell" refers to the first one you exile from your hand as part of the foretell special action. It doesn't refer to a foretold spell you cast from exile.
+- 2021-06-18 (wotc): Ranar has recieved an update to its Oracle text. Specifically, its triggered ability doesn't care which player is exiling cards and permanents. Cards put into exile from your hand for any reason, such as the foretell ability, cause the ability to trigger, and permanents exiled from the battlefield cause it to trigger if you controlled the spell or ability that exiled them.
+- 2021-06-18 (wotc): Ranar's triggered ability triggers only once for each time you exile cards from your hand or permanents from the battlefield, no matter how many objects were exiled at the same time.
+- 2021-06-18 (wotc): Ranar's triggered ability will trigger when a spell or ability you control exiles any permanent, including token permanents and permanents you don't control.

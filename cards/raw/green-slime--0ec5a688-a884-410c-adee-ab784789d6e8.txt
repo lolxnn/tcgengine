@@ -1,0 +1,11 @@
+name: Green Slime
+oracle_id: 0ec5a688-a884-410c-adee-ab784789d6e8
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Ooze
+power/toughness: 2/2
+oracle_text:
+  Flash
+  When this creature enters, counter target activated or triggered ability from an artifact or enchantment source. If a permanent's ability is countered this way, destroy that permanent.
+  Foretell {G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Flash, Foretell

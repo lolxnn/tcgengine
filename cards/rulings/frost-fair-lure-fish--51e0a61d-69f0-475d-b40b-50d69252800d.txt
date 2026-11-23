@@ -1,0 +1,6 @@
+name: Frost Fair Lure Fish
+oracle_id: 51e0a61d-69f0-475d-b40b-50d69252800d
+source: Scryfall rulings API
+
+- 2023-10-13 (wotc): Because exiling a card with foretell from your hand is a special action, you can do so any time you have priority during your turn, including in response to spells and abilities. Once you announce you're taking the action, no other player can respond by trying to remove the card from your hand.
+- 2023-10-13 (wotc): Casting a foretold card from exile follows the timing rules for that card. If you foretell an instant card, you can cast it as soon as the next player's turn. In most cases, if you foretell a card that isn't an instant (like Frost Fair Lure Fish), you'll have to wait until your next turn to cast it.

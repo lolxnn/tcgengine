@@ -1,0 +1,17 @@
+(card "Glorious Protector"
+  (oracle-id "6bdc4996-f7d9-4dc4-b70a-aa63f6816b1d")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes angel cleric)
+  (pt 3 4)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you may exile any number of non-Angel creatures you control until this creature leaves the battlefield.
+  (triggered (enters x (is this))
+    (let cands (permanents (and creature (not (subtype angel)) (controlled-by you))))
+    (choose c cands :by you :up-to (count cands))
+    (exile-until c))
+  ; Foretell {2}{W}
+  (keyword foretell (cost {2}{W})))

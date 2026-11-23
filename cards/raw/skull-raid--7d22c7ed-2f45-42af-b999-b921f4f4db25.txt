@@ -1,0 +1,9 @@
+name: Skull Raid
+oracle_id: 7d22c7ed-2f45-42af-b999-b921f4f4db25
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Target opponent discards two cards. If fewer than two cards were discarded this way, you draw cards equal to the difference.
+  Foretell {1}{B} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

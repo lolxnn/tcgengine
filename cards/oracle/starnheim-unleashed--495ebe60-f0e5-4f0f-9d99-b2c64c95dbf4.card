@@ -1,0 +1,15 @@
+(card "Starnheim Unleashed"
+  (oracle-id "495ebe60-f0e5-4f0f-9d99-b2c64c95dbf4")
+  (cost {2}{W}{W})
+  (types sorcery)
+  ; Create a 4/4 white Angel Warrior creature token with flying and vigilance. If this spell was foretold, create X of those tokens instead.
+  ; (X is chosen as it is cast for its foretell cost, ruling 2021-02-05.)
+  (spell
+    (if (holds this foretold)
+      (create-tokens x (token "Angel Warrior" (types creature) (subtypes angel warrior) (colors white) (pt 4 4)
+        (keyword flying) (keyword vigilance)))
+      :else
+      (create-tokens 1 (token "Angel Warrior" (types creature) (subtypes angel warrior) (colors white) (pt 4 4)
+        (keyword flying) (keyword vigilance)))))
+  ; Foretell {X}{X}{W}
+  (keyword foretell (cost {X}{X}{W})))

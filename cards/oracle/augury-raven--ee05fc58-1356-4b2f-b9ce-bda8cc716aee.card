@@ -1,0 +1,10 @@
+(card "Augury Raven"
+  (oracle-id "ee05fc58-1356-4b2f-b9ce-bda8cc716aee")
+  (cost {3}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Foretell {1}{U}
+  (keyword foretell (cost {1}{U})))

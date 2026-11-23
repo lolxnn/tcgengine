@@ -715,8 +715,18 @@ impl Game {
             }
             (
                 EventKind::BecomesTarget,
-                Event::BecameTarget { object: by, target: crate::protocol::TargetChoice::Object(o), .. },
+                Event::BecameTarget { object: by, slot, target: crate::protocol::TargetChoice::Object(o) },
             ) => {
+                // A spell that targets an object more than once (115.3: once per "target") makes
+                // it become its target once (Heroic, Unsettled Mariner and Battle Mammoth rulings).
+                if self.state.stack_data(*by).is_some_and(|d| {
+                    d.targets
+                        .iter()
+                        .enumerate()
+                        .any(|(i, t)| i != usize::from(*slot) && *t == Some(crate::protocol::TargetChoice::Object(*o)))
+                }) {
+                    return false;
+                }
                 set(env, p.object, Value::Object(*o));
                 set(env, p.source, Value::Object(*by));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *o, q))

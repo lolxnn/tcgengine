@@ -1,0 +1,10 @@
+name: Niko Defies Destiny
+oracle_id: e79bf038-071e-448e-ad95-234c207a9575
+layout: saga
+mana_cost: {1}{W}{U}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — You gain 2 life for each foretold card you own in exile.
+  II — Add {W}{U}. Spend this mana only to foretell cards or cast spells that have foretell.
+  III — Return target card with foretell from your graveyard to your hand.

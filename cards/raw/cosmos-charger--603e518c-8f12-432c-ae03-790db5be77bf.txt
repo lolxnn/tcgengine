@@ -1,0 +1,12 @@
+name: Cosmos Charger
+oracle_id: 603e518c-8f12-432c-ae03-790db5be77bf
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Horse Spirit
+power/toughness: 3/3
+oracle_text:
+  Flash
+  Flying
+  Foretelling cards from your hand costs {1} less and can be done on any player's turn.
+  Foretell {2}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Flying, Flash, Foretell

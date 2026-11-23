@@ -1,0 +1,16 @@
+(card "Delayed Blast Fireball"
+  (oracle-id "99915b5a-5092-4900-8824-6de2aab1b2c1")
+  (cost {1}{R}{R})
+  (types instant)
+  ; Delayed Blast Fireball deals 2 damage to each opponent and each creature they control. If this spell was cast from exile, it deals 5 damage to each opponent and each creature they control instead.
+  (spell
+    (if (holds this (cast-from exile))
+      (together
+        (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this 5 c))
+        (for-each p (opponents) (damage this 5 p)))
+      :else
+      (together
+        (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this 2 c))
+        (for-each p (opponents) (damage this 2 p)))))
+  ; Foretell {4}{R}{R}
+  (keyword foretell (cost {4}{R}{R})))

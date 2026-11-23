@@ -611,6 +611,10 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             //: (saddled)
             //: Atom: a saddled permanent; it stays saddled until end of turn (702.171b).
             "saddled" => Pred::Saddled,
+            //: (foretold)
+            //: Atom: a foretold card in exile, or a spell that was a foretold card, however it was cast
+            //: (702.143c).
+            "foretold" => Pred::Foretold,
             //: (plotted)
             //: Atom: a plotted card in exile (702.170a).
             "plotted" => Pred::Plotted,

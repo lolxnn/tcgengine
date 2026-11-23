@@ -1,0 +1,11 @@
+(card "Spectral Deluge"
+  (oracle-id "bb9bb65e-504f-4edd-8d47-d0efa03e7d17")
+  (cost {4}{U}{U})
+  (types sorcery)
+  ; Return each creature your opponents control with toughness X or less to its owner's hand, where X is the number of Islands you control.
+  ; (X is counted as it resolves, ruling 2021-02-05.)
+  (spell
+    (let n (count (permanents (and (subtype island) (controlled-by you)))))
+    (move (permanents (and creature (controlled-by (opponents)) (toughness <= n))) :to hand))
+  ; Foretell {1}{U}{U}
+  (keyword foretell (cost {1}{U}{U})))

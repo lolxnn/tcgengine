@@ -4134,6 +4134,45 @@
       "text_hash": "b819e793917881e8"
     },
     {
+      "rule": "702.143a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword (foretell (cost ...)): a special action during your turn paying {2}, (move this :to exile :face-down) known to its owner, (foretell e). The kernel's permission (check.rs permissions): from a later turn its owner may cast it for its printed foretell cost (foretell_cost), at its normal timing (a face-down card is judged by its card, 601.3e). foretold carries to the spell (702.143c); predicate foretold. Test: k9_pieces::foretell.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "76292d4ffed9ba3a"
+    },
+    {
+      "rule": "702.143b",
+      "status": "implemented",
+      "reasoning": "Prelude keyword (foretell (cost ...)): a special action during your turn paying {2}, (move this :to exile :face-down) known to its owner, (foretell e). The kernel's permission (check.rs permissions): from a later turn its owner may cast it for its printed foretell cost (foretell_cost), at its normal timing (a face-down card is judged by its card, 601.3e). foretold carries to the spell (702.143c); predicate foretold. Test: k9_pieces::foretell.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "2ab738163b0ae280"
+    },
+    {
+      "rule": "702.143c",
+      "status": "implemented",
+      "reasoning": "Prelude keyword (foretell (cost ...)): a special action during your turn paying {2}, (move this :to exile :face-down) known to its owner, (foretell e). The kernel's permission (check.rs permissions): from a later turn its owner may cast it for its printed foretell cost (foretell_cost), at its normal timing (a face-down card is judged by its card, 601.3e). foretold carries to the spell (702.143c); predicate foretold. Test: k9_pieces::foretell.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "1bde833aff92bbb8"
+    },
+    {
       "rule": "702.160a",
       "reasoning": "(prototype MANA POWER TOUGHNESS) in the card language; the compiler derives the prototype definition (719.5: everything else the card's own). Blitz Automaton.",
       "code": [

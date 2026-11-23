@@ -1,0 +1,10 @@
+(card "Demon Bolt"
+  (oracle-id "6e786f0b-e2cb-40ee-96bc-81945a0b35a3")
+  (cost {2}{R})
+  (types instant)
+  ; Demon Bolt deals 4 damage to target creature or planeswalker.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (damage this 4 t))
+  ; Foretell {R}
+  (keyword foretell (cost {R})))

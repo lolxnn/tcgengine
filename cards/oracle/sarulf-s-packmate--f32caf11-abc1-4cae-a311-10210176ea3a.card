@@ -1,0 +1,10 @@
+(card "Sarulf's Packmate"
+  (oracle-id "f32caf11-abc1-4cae-a311-10210176ea3a")
+  (cost {3}{G})
+  (types creature)
+  (subtypes wolf)
+  (pt 3 3)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Foretell {1}{G}
+  (keyword foretell (cost {1}{G})))

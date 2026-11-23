@@ -64,6 +64,8 @@ abilities/keywords/FlashbackTest.java::testFlashbackAncestralVision
 abilities/keywords/FlashbackTest.java::testFlashbackReturnToHandAndCastAgain
 abilities/keywords/FlashbackTest.java::testSnapcasterMageWithBlaze
 abilities/keywords/FlashbackTest.java::testSnapcasterMageWithRepeal
+abilities/keywords/ForetellTest.java::testForetellKeyword
+abilities/keywords/ForetellTest.java::testForetoldCastSameTurnAsForetold
 abilities/keywords/InvestigateTest.java::testBriarbridgePatrol
 abilities/keywords/KickerTest.java::test_DontUse_Manual
 abilities/keywords/KickerTest.java::test_Use_Manual
@@ -780,6 +782,7 @@ single/msc/DaredevilFearlessFighterTest.java::test_AttackExilesDealsDamageAndPla
 single/msc/DaredevilFearlessFighterTest.java::test_CantPlayNextTurn
 single/msc/DaredevilFearlessFighterTest.java::test_ManaValueZeroDealsNoDamage
 single/msc/DaredevilFearlessFighterTest.java::test_OtherSourceYouControl
+single/msc/ExtractPowerTest.java::test_PlayLand_AndCastOnLaterTurn
 single/msc/FlyingDroneTest.java::test_FullCost
 single/msc/FlyingDroneTest.java::test_NonFlyingCreatureDoesNotReduce
 single/msc/FlyingDroneTest.java::test_ReducedAfterAnotherFlyingCreatureEntered
@@ -998,6 +1001,8 @@ targets/TargetActivatedOrTriggeredAbilityTest.java::test_CounterAbility_NimbleOb
 targets/attacking/CondemnTest.java::testIllegalTarget
 triggers/BatwingBrumeTest.java::testOnlyBlackManaWasPaidCard
 triggers/BatwingBrumeTest.java::testWhiteAndBlackManaWasPaidCard
+triggers/BecomesTargetTriggerTest.java::testBattleMammothSameTarget
+triggers/BecomesTargetTriggerTest.java::testBattleMammothSeparateTargets
 triggers/BecomesTheTargetTest.java::testWillbreakerAbility
 triggers/BlocksAllTriggeredAbilityTest.java::test_Filter_PerimeterCaptain
 triggers/BonecladNecromancerTest.java::testBonecladNecromancerCanExileCreaturesFromOtherGraveyard

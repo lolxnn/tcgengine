@@ -1,0 +1,10 @@
+(card "Kaya's Onslaught"
+  (oracle-id "230811bf-52e7-451e-96ec-9d57c864ac5d")
+  (cost {2}{W})
+  (types instant)
+  ; Target creature gets +1/+1 and gains double strike until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword double-strike)))))
+  ; Foretell {W}
+  (keyword foretell (cost {W})))

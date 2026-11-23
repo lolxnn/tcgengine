@@ -564,3 +564,145 @@ fn search_an_opponents_library() {
     }
     panic!("no search choice");
 }
+
+const SEER: &str = r#"(card "Seer" (cost {3}{U}) (types instant) (spell (draw you 2)) (keyword foretell (cost {U})))"#;
+
+/// Foretell: during your turn, pay {2} and exile the card face down (a special action; the
+/// opponent doesn't learn it). Not castable that turn; from a later turn, castable for its
+/// foretell cost, at its normal timing (an instant: on the opponent's turn too).
+/// CR: 702.143a, 702.143b, 702.143c
+#[test]
+fn foretell() {
+    let mut d = tcg_harness::scenario_with(
+        cards(SEER),
+        Spec { battlefield: vec!["Island", "Island", "Island"], hand: vec!["Seer"], ..Spec::default() },
+        Spec::default(),
+    );
+    let card = d.find(P0, "Seer", false);
+    let act = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, .. } if *source == card))
+        .expect("foretell offered");
+    d.answer(act);
+    d.pay(vec![]);
+    assert_eq!(d.game.stack_len(), 0, "no stack");
+    let seen_by = |d: &Driver, a: Audience| {
+        d.game.view(a).exile.iter().any(|x| x.card.and_then(|c| d.game.db().get(c)).is_some_and(|c| c.name == "Seer"))
+    };
+    assert!(seen_by(&d, Audience::Player(P0)), "its owner may look at it");
+    assert!(!seen_by(&d, Audience::Player(P1)), "face down to the opponent");
+    let exiled = d
+        .game
+        .view(Audience::Omniscient)
+        .exile
+        .iter()
+        .find(|x| x.card.and_then(|c| d.game.db().get(c)).is_some_and(|c| c.name == "Seer"))
+        .map(|x| x.id)
+        .unwrap();
+    assert!(!legal(&d).contains(&Response::Cast(exiled)), "not the turn it was foretold");
+    // P1's turn 2: an instant, castable for {U}.
+    d.pass_until(|g| {
+        g.active_player() == P1 && g.step() == Some(Step::PrecombatMain) && g.pending().is_some_and(|p| p.decider == P0)
+    });
+    assert!(legal(&d).contains(&Response::Cast(exiled)), "castable on a later turn, at instant timing");
+    let hand = d.game.view(Audience::Omniscient).players[0].hand.len();
+    d.answer(Response::Cast(exiled));
+    for _ in 0..50 {
+        let Some(p) = d.game.pending() else { break };
+        if d.game.stack_len() == 0 && matches!(p.kind, DecisionKind::Priority) {
+            break;
+        }
+        let l = legal(&d);
+        let r = match p.kind {
+            DecisionKind::Priority => Response::Pass,
+            _ => l
+                .iter()
+                .find(|r| matches!(r, Response::ActivateMana { .. } | Response::Spend(_) | Response::PayPart(_)))
+                .cloned()
+                .unwrap_or_else(|| l[0].clone()),
+        };
+        d.answer(r);
+    }
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].hand.len(), hand + 2, "drew two");
+}
+
+/// A spell that targets the same creature twice (one per "target", 115.3) makes it become the
+/// target once: a "becomes the target" trigger fires once (Heroic, Unsettled Mariner rulings).
+/// CR: 115.3, 603.2c
+#[test]
+fn targeted_twice_by_one_spell_triggers_once() {
+    let src = r#"(card "Twin Boost" (cost {0}) (types sorcery)
+  (spell (target a (permanents creature)) (target b (permanents creature))
+    (put-counters a +1/+1 1) (put-counters b +1/+1 1)))
+(card "Watcher" (cost {0}) (types enchantment)
+  (triggered (becomes-target t (controlled-by you)) (gain-life you 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Watcher", "Runeclaw Bear"], hand: vec!["Twin Boost"], ..Spec::default() },
+        Spec::default(),
+    );
+    let bear = named(&d, "Runeclaw Bear").unwrap();
+    d.cast(P0, "Twin Boost", &[TargetChoice::Object(bear), TargetChoice::Object(bear)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0 && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority)));
+    assert_eq!(d.game.life(P0), 21, "one trigger");
+    assert_eq!(d.game.chars(bear).unwrap().power, Some(4), "two counters");
+}
+
+/// An alternative cost with X (a foretell cost {X}{W} on a card whose mana cost has none)
+/// announces X as the spell is cast (601.2b, 107.3; Starnheim Unleashed's ruling).
+/// CR: 601.2b, 107.3, 702.143a
+#[test]
+fn x_in_an_alternative_cost_is_announced() {
+    let src =
+        r#"(card "Foreseer" (cost {2}{W}) (types sorcery) (spell (gain-life you x)) (keyword foretell (cost {X}{W})))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Plains", "Plains", "Plains", "Plains", "Plains"],
+            hand: vec!["Foreseer"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let card = d.find(P0, "Foreseer", false);
+    let act =
+        legal(&d).into_iter().find(|r| matches!(r, Response::Activate { source, .. } if *source == card)).unwrap();
+    d.answer(act);
+    d.pay(vec![]);
+    let exiled = d
+        .game
+        .view(Audience::Omniscient)
+        .exile
+        .iter()
+        .find(|x| x.card.and_then(|c| d.game.db().get(c)).is_some_and(|c| c.name == "Foreseer"))
+        .map(|x| x.id)
+        .unwrap();
+    d.pass_until(|g| {
+        g.turn_number() == 3
+            && g.step() == Some(Step::PrecombatMain)
+            && g.stack_len() == 0
+            && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority))
+    });
+    d.answer(Response::Cast(exiled));
+    let mut asked = None;
+    for _ in 0..60 {
+        let Some(p) = d.game.pending() else { break };
+        if d.game.stack_len() == 0 && matches!(p.kind, DecisionKind::Priority) {
+            break;
+        }
+        match p.kind {
+            DecisionKind::ChooseNumber { reason: Reason::ChooseX, .. } => {
+                asked = Some(());
+                d.answer(Response::Number(3));
+            }
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            DecisionKind::Priority => d.answer(Response::Pass),
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert!(asked.is_some(), "X announced");
+    assert_eq!(d.game.life(P0), 23, "X = 3");
+}

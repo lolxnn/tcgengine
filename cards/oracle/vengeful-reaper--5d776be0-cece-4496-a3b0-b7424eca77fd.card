@@ -1,0 +1,12 @@
+(card "Vengeful Reaper"
+  (oracle-id "5d776be0-cece-4496-a3b0-b7424eca77fd")
+  (cost {3}{B})
+  (types creature)
+  (subtypes angel cleric)
+  (pt 2 3)
+  ; Flying, deathtouch, haste
+  (keyword flying)
+  (keyword deathtouch)
+  (keyword haste)
+  ; Foretell {1}{B}
+  (keyword foretell (cost {1}{B})))

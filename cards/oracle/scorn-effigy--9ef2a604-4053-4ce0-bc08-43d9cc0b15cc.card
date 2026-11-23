@@ -1,0 +1,8 @@
+(card "Scorn Effigy"
+  (oracle-id "9ef2a604-4053-4ce0-bc08-43d9cc0b15cc")
+  (cost {3})
+  (types artifact creature)
+  (subtypes scarecrow)
+  (pt 2 3)
+  ; Foretell {0}
+  (keyword foretell (cost {0})))

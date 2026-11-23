@@ -1,0 +1,13 @@
+(card "Return Upon the Tide"
+  (oracle-id "b0bd6135-4257-4f71-bdfe-71fb3f7a36a5")
+  (cost {4}{B})
+  (types sorcery)
+  ; Return target creature card from your graveyard to the battlefield. If it's an Elf, create two 1/1 green Elf Warrior creature tokens.
+  ; (It is an Elf as it is on the battlefield, ruling 2021-02-05.)
+  (spell
+    (target t (cards-in you graveyard creature))
+    (as e (move t :to battlefield))
+    (if (> (count (permanents (and (is e) (subtype elf)))) 0)
+      (create-tokens 2 (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))))
+  ; Foretell {3}{B}
+  (keyword foretell (cost {3}{B})))

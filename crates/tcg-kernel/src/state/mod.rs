@@ -446,6 +446,9 @@ pub(crate) struct Core {
     saddlers: Vec<(ObjectId, ObjectId)>,
     /// 702.170a: plotted cards, with the turn each became plotted.
     plotted: Vec<(ObjectId, u32)>,
+    /// 702.143a, 702.143c: foretold cards in exile, and spells cast from them, with the turn
+    /// each became foretold.
+    foretold: Vec<(ObjectId, u32)>,
     /// 118.9: permanents that were spells cast with a named alternative cost.
     cast_via: Vec<(ObjectId, alloc::string::String)>,
     /// 709.5c: Rooms' unlocked designations (bit 0 left half, bit 1 right half).

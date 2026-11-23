@@ -1,0 +1,12 @@
+(card "Ultimate Magic: Holy"
+  (oracle-id "1eae48aa-f01d-4398-a68e-3b5af0542ab1")
+  (cost {2}{W})
+  (types instant)
+  ; Permanents you control gain indestructible until end of turn. If this spell was cast from exile, prevent all damage that would be dealt to you this turn.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (controlled-by you)) (add-ability (keyword indestructible))))
+    (if (holds this (cast-from exile))
+      (effect :end-of-turn (prevent (dealt-damage :to-player (p you))))))
+  ; Foretell {2}{W}
+  (keyword foretell (cost {2}{W})))

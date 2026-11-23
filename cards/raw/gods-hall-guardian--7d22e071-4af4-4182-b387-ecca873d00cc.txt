@@ -1,0 +1,10 @@
+name: Gods' Hall Guardian
+oracle_id: 7d22e071-4af4-4182-b387-ecca873d00cc
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Cat
+power/toughness: 3/6
+oracle_text:
+  Vigilance
+  Foretell {3}{W} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Vigilance, Foretell

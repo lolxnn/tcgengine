@@ -1,0 +1,10 @@
+name: Vengeful Reaper
+oracle_id: 5d776be0-cece-4496-a3b0-b7424eca77fd
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Angel Cleric
+power/toughness: 2/3
+oracle_text:
+  Flying, deathtouch, haste
+  Foretell {1}{B} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell, Deathtouch, Flying, Haste

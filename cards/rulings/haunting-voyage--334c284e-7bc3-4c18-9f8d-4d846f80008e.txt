@@ -1,0 +1,6 @@
+name: Haunting Voyage
+oracle_id: 334c284e-7bc3-4c18-9f8d-4d846f80008e
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): Haunting Voyage doesn't target any creature cards. You choose the creature type as Haunting Voyage resolves, then you choose up to two creature cards of that type to return (or all of them if Haunting Voyage was foretold).
+- 2021-02-05 (wotc): You must choose an existing creature type, such as Ox or Coward. You can't choose card types (e.g., artifact), supertypes (e.g., snow), or noncreature subtypes (e.g., Aura).

@@ -1,0 +1,9 @@
+name: Dwarven Reinforcements
+oracle_id: b38c567e-fd79-4a74-ab5f-df4a6a8f7e00
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Create two 2/1 red Dwarf Berserker creature tokens.
+  Foretell {1}{R} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

@@ -1,0 +1,11 @@
+name: Sage of the Beyond
+oracle_id: fc74f6a6-9064-4e1b-8dc1-446192bbc448
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Spirit Giant
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Spells you cast from anywhere other than your hand cost {2} less to cast.
+  Foretell {4}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Flying, Foretell

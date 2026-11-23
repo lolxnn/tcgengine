@@ -621,6 +621,16 @@
         (if (holds sp creature)
           (effect :until-control-lost (affect sp (add-ability (keyword haste)))))))))
 
+; 702.143a Foretell [cost]: "Any time a player has priority during their turn, that player may pay
+; {2} and exile a card with foretell from their hand face down. That player may look at that card
+; as long as it remains in exile" (a special action, 702.143b; face down, known to its owner). The
+; cast is the kernel's: after the turn it was foretold, its owner may cast it for its foretell
+; cost (the card's own: the argument here) rather than its mana cost. (keyword foretell (cost {1}{U})).
+(defkeyword foretell ((c cost))
+  (activated (cost {2}) :zone hand :your-turn :special
+    (as e (move this :to exile :face-down))
+    (foretell e)))
+
 ; 702.171a Saddle N: "Tap any number of other untapped creatures you control with total power N
 ; or greater: This permanent becomes saddled until end of turn. Activate only as a sorcery."
 ; (702.171b: saddled is a designation, not an ability: the predicate `saddled`; 702.171c: the

@@ -1,0 +1,8 @@
+(card "Doomskar"
+  (oracle-id "38ece0fa-2c94-4eae-b6ab-74b783862f3e")
+  (cost {3}{W}{W})
+  (types sorcery)
+  ; Destroy all creatures.
+  (spell (destroy (permanents creature)))
+  ; Foretell {1}{W}{W}
+  (keyword foretell (cost {1}{W}{W})))

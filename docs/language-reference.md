@@ -14,10 +14,10 @@ workflow of converting a card, are in the card-conversion skill.
 | Abilities | 6 | 0 |
 | Rules of a static ability or an effect | 11 | 0 |
 | Statements: targets, choices, control flow | 23 | 0 |
-| Verbs: statements that change the game | 52 | 0 |
+| Verbs: statements that change the game | 53 | 0 |
 | Cost parts | 13 | 0 |
 | Expressions | 76 | 0 |
-| Predicates | 65 | 0 |
+| Predicates | 66 | 0 |
 | Modifications: what an `affect` or an effect changes | 67 | 0 |
 | Event patterns: what triggers and replacements match | 37 | 0 |
 
@@ -569,6 +569,12 @@ The player takes an extra turn after this one (500.7).
 
 The player flips a coin (705.1); `as` binds whether they won the flip.
 
+### `foretell`
+
+`(foretell CARDS)`
+
+The exiled cards become foretold (702.143a, 702.143d): from a later turn, their owner may cast each for its printed foretell cost, as an alternative cost (601.2b, 601.2f-h), at its normal timing.
+
 ### `gain-life`
 
 `(gain-life P N)`
@@ -601,9 +607,9 @@ Put each onto the battlefield face down as a 2/2 creature (701.40a).
 
 ### `move`
 
-`(move OBJECTS :to ZONE [:position top|bottom] [:under P] [:tapped] [:attacking] [:attacks TARGET] [:transformed] [:attached-to X] [:with-counters KIND N] [:cause exile|mill])`
+`(move OBJECTS :to ZONE [:position top|bottom] [:under P] [:tapped] [:attacking] [:attacks TARGET] [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile|mill])`
 
-Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a). `as` binds the objects they became.
+Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). `as` binds the objects they became.
 
 ### `pair`
 
@@ -1432,6 +1438,12 @@ Atom: an enchanted permanent: an Aura is attached to it (303.4b). An Equipment d
 `(enchantment)`
 
 Atom: an object with the card type enchantment (205.2a).
+
+### `foretold`
+
+`(foretold)`
+
+Atom: a foretold card in exile, or a spell that was a foretold card, however it was cast (702.143c).
 
 ### `has`
 

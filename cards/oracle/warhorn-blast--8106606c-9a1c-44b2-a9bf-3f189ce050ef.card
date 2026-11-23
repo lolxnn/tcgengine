@@ -1,0 +1,9 @@
+(card "Warhorn Blast"
+  (oracle-id "8106606c-9a1c-44b2-a9bf-3f189ce050ef")
+  (cost {4}{W})
+  (types instant)
+  ; Creatures you control get +2/+1 until end of turn.
+  (spell
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 1))))
+  ; Foretell {2}{W}
+  (keyword foretell (cost {2}{W})))

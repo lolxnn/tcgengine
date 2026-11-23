@@ -1,0 +1,10 @@
+name: Bohn, Beguiling Balladeer
+oracle_id: ab31b652-ddf2-480f-a955-e8b5c87728f9
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Legendary Creature — Human Bard
+power/toughness: 3/3
+oracle_text:
+  Each nonland card in your hand without foretell has foretell. Its foretell cost is equal to its mana cost reduced by {2}. (During your turn, you may pay {2} and exile it from your hand face down. Cast it on a later turn for its foretell cost.)
+  Whenever you cast your second spell each turn, goad target creature an opponent controls.
+keywords: Goad

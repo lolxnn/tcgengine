@@ -1,0 +1,9 @@
+name: Delayed Blast Fireball
+oracle_id: 99915b5a-5092-4900-8824-6de2aab1b2c1
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Instant
+oracle_text:
+  Delayed Blast Fireball deals 2 damage to each opponent and each creature they control. If this spell was cast from exile, it deals 5 damage to each opponent and each creature they control instead.
+  Foretell {4}{R}{R} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

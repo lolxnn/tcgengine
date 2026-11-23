@@ -1,0 +1,8 @@
+name: The Foretold Soldier
+oracle_id: 02a45719-ee4a-49c4-96ec-a140cd6e1547
+source: Scryfall rulings API
+
+- 2023-10-13 (wotc): Because exiling a card with foretell from your hand is a special action, you can do so any time you have priority during your turn, including in response to spells and abilities. Once you announce you're taking the action, no other player can respond by trying to remove the card from your hand.
+- 2023-10-13 (wotc): Casting a foretold card from exile follows the timing rules for that card. If you foretell an instant card, you can cast it as soon as the next player's turn. In most cases, if you foretell a card that isn't an instant (like The Foretold Soldier), you'll have to wait until your next turn to cast it.
+- 2023-10-13 (wotc): If a card is a copy of The Foretold Soldier on the battlefield, it can be exiled by the triggered ability and will become foretold. However, it may only be cast this way if it has a foretell cost in exile.
+- 2023-10-13 (wotc): Regardless of who controlled The Foretold Soldier and exiled it with its triggered ability, only its owner may cast it from exile this way.

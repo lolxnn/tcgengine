@@ -31,10 +31,11 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
     };
     Ok(match head {
         //: (move OBJECTS :to ZONE [:position top|bottom] [:under P] [:tapped] [:attacking] [:attacks TARGET]
-        //:   [:transformed] [:attached-to X] [:with-counters KIND N] [:cause exile|mill])
+        //:   [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile|mill])
         //: Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4), back face up
         //: (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too
-        //: (702.62a). `as` binds the objects they became.
+        //: (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). `as` binds the
+        //: objects they became.
         "move" => {
             let to = zone(
                 named
@@ -116,6 +117,12 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 transformed: named.contains_key("transformed"),
                 attached_to,
                 with_counters,
+                face_down: {
+                    if named.contains_key("face-down") && to != ZoneName::Exile {
+                        return err(x, ":face-down is for a move into exile (406.3)");
+                    }
+                    named.contains_key("face-down")
+                },
             }
         }
         //: (destroy OBJECTS [:no-regenerate])
@@ -412,6 +419,10 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (plot CARDS)
         //: The exiled cards become plotted (702.170a).
         "plot" => Verb::Plot(objs(0, cx)?),
+        //: (foretell CARDS)
+        //: The exiled cards become foretold (702.143a, 702.143d): from a later turn, their owner may cast each
+        //: for its printed foretell cost, as an alternative cost (601.2b, 601.2f-h), at its normal timing.
+        "foretell" => Verb::Foretell(objs(0, cx)?),
         //: (become-saddled OBJECTS [:by CREATURES])
         //: They become saddled until end of turn (702.171a); `:by` records the creatures that saddled them.
         "become-saddled" => Verb::BecomeSaddled(

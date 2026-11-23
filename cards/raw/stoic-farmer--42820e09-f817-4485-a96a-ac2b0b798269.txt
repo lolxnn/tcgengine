@@ -1,0 +1,10 @@
+name: Stoic Farmer
+oracle_id: 42820e09-f817-4485-a96a-ac2b0b798269
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Dwarf Peasant
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, search your library for a basic Plains card and reveal it. If an opponent controls more lands than you, put it onto the battlefield tapped. Otherwise, put it into your hand. Then shuffle.
+  Foretell {1}{W} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

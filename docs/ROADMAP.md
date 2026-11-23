@@ -171,8 +171,10 @@ a form that compiles and then does less than its rule says, or an option that is
 **Constructs to build next.** The XMage-ranked cards still blocked (141 of 246, and 111 of tier
 3's 298: `cards/sets/xmage-tier3.tsv`) need mostly
 these; counts are corpus cards from `cards/gaps.tsv`:
-- station (66), foretell (51), bestow (43) (echo, connive with its event, energy with
-  "whenever you get {E}", suspend built 2026-11-23/24; suspend X waits on `cost/x-minimum`, and
+- station (66), bestow (43) (echo, connive with its event, energy with "whenever you get {E}",
+  suspend, foretell built 2026-11-23/24; foretell's granted costs, triggers and action
+  modifiers are `prose/granted-foretell-cost`, `prose/foretell-trigger`,
+  `prose/foretell-action-modifier`; suspend X waits on `cost/x-minimum`, and
   "whenever a time counter is removed" on `prose/trigger-per-counter-removed`),
   daybound and nightbound (35);
 - "look at the top card of your library any time" (52), spending mana as though it were any

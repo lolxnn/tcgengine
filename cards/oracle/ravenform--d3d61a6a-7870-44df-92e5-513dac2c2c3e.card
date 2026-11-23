@@ -1,0 +1,12 @@
+(card "Ravenform"
+  (oracle-id "d3d61a6a-7870-44df-92e5-513dac2c2c3e")
+  (cost {2}{U})
+  (types sorcery)
+  ; Exile target artifact or creature. Its controller creates a 1/1 blue Bird creature token with flying.
+  (spell
+    (target t (permanents (or artifact creature)))
+    (let p (controller-of t))
+    (exile t)
+    (create-tokens 1 (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 1 1) (keyword flying)) :under p))
+  ; Foretell {U}
+  (keyword foretell (cost {U})))

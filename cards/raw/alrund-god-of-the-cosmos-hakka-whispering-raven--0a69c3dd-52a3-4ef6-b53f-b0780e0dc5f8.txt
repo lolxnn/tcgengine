@@ -1,0 +1,19 @@
+name: Alrund, God of the Cosmos // Hakka, Whispering Raven
+oracle_id: 0a69c3dd-52a3-4ef6-b53f-b0780e0dc5f8
+layout: modal_dfc
+faces: 2
+face 1: Alrund, God of the Cosmos
+  mana_cost: {3}{U}{U}
+  type_line: Legendary Creature — God
+  power/toughness: 1/1
+  oracle_text:
+    Alrund gets +1/+1 for each card in your hand and each foretold card you own in exile.
+    At the beginning of your end step, choose a card type, then reveal the top two cards of your library. Put all cards of the chosen type revealed this way into your hand and the rest on the bottom of your library in any order.
+face 2: Hakka, Whispering Raven
+  mana_cost: {1}{U}
+  type_line: Legendary Creature — Bird
+  power/toughness: 2/3
+  oracle_text:
+    Flying
+    Whenever Hakka deals combat damage to a player, return it to its owner's hand, then scry 2.
+keywords: Scry, Flying

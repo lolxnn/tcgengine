@@ -1,0 +1,9 @@
+name: Starnheim Unleashed
+oracle_id: 495ebe60-f0e5-4f0f-9d99-b2c64c95dbf4
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Create a 4/4 white Angel Warrior creature token with flying and vigilance. If this spell was foretold, create X of those tokens instead.
+  Foretell {X}{X}{W} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

@@ -173,7 +173,15 @@ fn name_opt(x: &Sx) -> Option<String> {
 /// Whether an object goes by this XMage name: its name, one half of a split name, or for a token
 /// its name followed by " Token" (XMage names tokens "Angel Token").
 fn names_match(g: &Game, o: ObjectId, n: &str) -> bool {
-    let token = g.view(Audience::Omniscient).battlefield.iter().any(|x| x.id == o && x.token);
+    // A face-down card in exile has no name (708.2); XMage's assertions are omniscient, so it is
+    // named by its card (foretold cards, Praetor's Grasp).
+    let v = g.view(Audience::Omniscient);
+    if let Some(x) = v.exile.iter().find(|x| x.id == o && g.chars(o).is_none_or(|c| c.name.is_empty()))
+        && let Some(d) = x.card.and_then(|c| g.db().get(c))
+    {
+        return d.name == n || d.name.split(" // ").any(|f| f == n);
+    }
+    let token = v.battlefield.iter().any(|x| x.id == o && x.token);
     g.chars(o).is_some_and(|c| {
         // 111.4: a token with no stated name is named for its subtypes ("Goblin Army"); ours may
         // carry a shorter name ("Army"), so the subtypes are accepted too.
@@ -301,8 +309,9 @@ fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &s
     let Some(d) = db.get(card) else { return false };
     let t = text.trim();
     if let Some(k) = d.name.strip_prefix("keyword ") {
-        let k = k.replace('-', " ");
-        return norm(t).starts_with(&norm(&k));
+        // XMage names an ability by its text or a start of it ("Fore" for "Foretell {1}{U}").
+        let (k, t) = (norm(&k.replace('-', " ")), norm(t));
+        return !t.is_empty() && (t.starts_with(&k) || k.starts_with(&t));
     }
     let Some(tcg_ir::Ability::Activated { cost, program, .. }) =
         d.abilities.get(ability as usize).map(|a| a.unhidden())

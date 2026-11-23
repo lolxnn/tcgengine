@@ -1,0 +1,9 @@
+name: Spectral Deluge
+oracle_id: bb9bb65e-504f-4edd-8d47-d0efa03e7d17
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Return each creature your opponents control with toughness X or less to its owner's hand, where X is the number of Islands you control.
+  Foretell {1}{U}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

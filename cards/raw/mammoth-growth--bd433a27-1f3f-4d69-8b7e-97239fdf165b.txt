@@ -1,0 +1,9 @@
+name: Mammoth Growth
+oracle_id: bd433a27-1f3f-4d69-8b7e-97239fdf165b
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Target creature gets +4/+4 until end of turn.
+  Foretell {G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

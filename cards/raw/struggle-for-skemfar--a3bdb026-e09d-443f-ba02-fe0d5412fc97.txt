@@ -1,0 +1,9 @@
+name: Struggle for Skemfar
+oracle_id: a3bdb026-e09d-443f-ba02-fe0d5412fc97
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Put a +1/+1 counter on target creature you control. Then that creature fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)
+  Foretell {G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Fight, Foretell

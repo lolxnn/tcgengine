@@ -1,0 +1,9 @@
+name: Impending Flux
+oracle_id: 7089512e-f9b6-4d8e-bccc-29e6785cc041
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Paradox — Impending Flux deals X damage to each opponent and each creature they control, where X is 1 plus the number of spells you've cast from anywhere other than your hand this turn.
+  Foretell {1}{R}{R} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Paradox, Foretell

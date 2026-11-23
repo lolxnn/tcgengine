@@ -1,0 +1,9 @@
+name: Ultimate Magic: Meteor
+oracle_id: 31cc5d9d-9384-4a9b-ba7f-6a4edbcb7a35
+layout: normal
+mana_cost: {5}{R}
+type_line: Sorcery
+oracle_text:
+  Ultimate Magic: Meteor deals 7 damage to each creature. If this spell was cast from exile, for each opponent, choose an artifact or land that player controls. Destroy the chosen permanents.
+  Foretell {5}{R} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

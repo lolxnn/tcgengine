@@ -1,0 +1,10 @@
+(card "Mammoth Growth"
+  (oracle-id "bd433a27-1f3f-4d69-8b7e-97239fdf165b")
+  (cost {2}{G})
+  (types instant)
+  ; Target creature gets +4/+4 until end of turn.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 4 4))))
+  ; Foretell {G}
+  (keyword foretell (cost {G})))

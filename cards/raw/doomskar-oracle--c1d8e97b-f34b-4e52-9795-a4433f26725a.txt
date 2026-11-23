@@ -1,0 +1,10 @@
+name: Doomskar Oracle
+oracle_id: c1d8e97b-f34b-4e52-9795-a4433f26725a
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Cleric
+power/toughness: 3/2
+oracle_text:
+  Whenever you cast your second spell each turn, you gain 2 life.
+  Foretell {W} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

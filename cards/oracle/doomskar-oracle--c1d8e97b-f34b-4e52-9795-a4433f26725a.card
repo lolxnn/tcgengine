@@ -1,0 +1,10 @@
+(card "Doomskar Oracle"
+  (oracle-id "c1d8e97b-f34b-4e52-9795-a4433f26725a")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 3 2)
+  ; Whenever you cast your second spell each turn, you gain 2 life.
+  (triggered (casts s any :by you) :nth 2 (gain-life you 2))
+  ; Foretell {W}
+  (keyword foretell (cost {W})))

@@ -1,0 +1,10 @@
+(card "Gods' Hall Guardian"
+  (oracle-id "7d22e071-4af4-4182-b387-ecca873d00cc")
+  (cost {5}{W})
+  (types creature)
+  (subtypes cat)
+  (pt 3 6)
+  ; Vigilance
+  (keyword vigilance)
+  ; Foretell {3}{W}
+  (keyword foretell (cost {3}{W})))

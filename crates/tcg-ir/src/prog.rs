@@ -103,6 +103,8 @@ pub enum Pred {
     Saddled,
     /// 702.170a: a plotted card (in exile).
     Plotted,
+    /// 702.143c: a foretold card in exile, or a spell that was a foretold card.
+    Foretold,
     /// 118.9: a spell (or the permanent it became) cast with the alternative cost of this name.
     CastVia(alloc::string::String),
     Tapped,
@@ -436,6 +438,9 @@ pub enum Verb {
         attached_to: Option<Expr>,
         /// 122.6: onto the battlefield with counters (`:with-counters KIND N`: persist, undying).
         with_counters: Option<(alloc::string::String, Expr)>,
+        /// 406.3: into exile face down, in the same event (known to those who knew the card:
+        /// foretell, 702.143a).
+        face_down: bool,
     },
     /// 701.8; `regenerate: false` is "can't be regenerated" (701.19c).
     Destroy {
@@ -623,6 +628,8 @@ pub enum Verb {
     BecomeSaddled(Expr, Option<Expr>),
     /// 702.170a, 702.170c: the exiled cards become plotted (this turn).
     Plot(Expr),
+    /// 702.143a, 702.143d: the exiled cards become foretold (this turn).
+    Foretell(Expr),
     /// 702.95a, 702.95c: pair two creatures (soulbond), if both are still unpaired creatures on
     /// the battlefield under the ability's controller's control.
     Pair(Expr, Expr),

@@ -1,0 +1,12 @@
+(card "Struggle for Skemfar"
+  (oracle-id "a3bdb026-e09d-443f-ba02-fe0d5412fc97")
+  (cost {3}{G})
+  (types sorcery)
+  ; Put a +1/+1 counter on target creature you control. Then that creature fights up to one target creature you don't control.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (put-counters a +1/+1 1)
+    (for-each u b (fight a u)))
+  ; Foretell {G}
+  (keyword foretell (cost {G})))

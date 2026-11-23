@@ -1,0 +1,8 @@
+(card "Dwarven Reinforcements"
+  (oracle-id "b38c567e-fd79-4a74-ab5f-df4a6a8f7e00")
+  (cost {3}{R})
+  (types sorcery)
+  ; Create two 2/1 red Dwarf Berserker creature tokens.
+  (spell (create-tokens 2 (token "Dwarf Berserker" (types creature) (subtypes dwarf berserker) (colors red) (pt 2 1))))
+  ; Foretell {1}{R}
+  (keyword foretell (cost {1}{R})))

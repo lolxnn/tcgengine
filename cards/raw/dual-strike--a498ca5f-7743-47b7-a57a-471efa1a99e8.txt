@@ -1,0 +1,9 @@
+name: Dual Strike
+oracle_id: a498ca5f-7743-47b7-a57a-471efa1a99e8
+layout: normal
+mana_cost: {R}{R}
+type_line: Instant
+oracle_text:
+  When you next cast an instant or sorcery spell with mana value 4 or less this turn, copy that spell. You may choose new targets for the copy.
+  Foretell {R} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

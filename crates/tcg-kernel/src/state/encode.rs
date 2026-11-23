@@ -347,6 +347,15 @@ impl State {
                 s.u32(*t);
             }
         }
+        // 702.143a: written only when there are some.
+        if !c.foretold.is_empty() {
+            s.u8(0x5e);
+            s.len(c.foretold.len());
+            for (o, t) in &c.foretold {
+                o.canon(s);
+                s.u32(*t);
+            }
+        }
         // 702.171c: written only when there are some.
         if !c.saddlers.is_empty() {
             s.u8(0x59);

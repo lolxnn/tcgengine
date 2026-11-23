@@ -1,0 +1,10 @@
+(card "Surge of Brilliance"
+  (oracle-id "4d720849-56cd-4b78-b9a7-7b9484702f0f")
+  (cost {1}{U})
+  (types instant)
+  ; Paradox — Draw a card for each spell you've cast this turn from anywhere other than your hand.
+  ; (It counts itself if cast from elsewhere; copies that weren't cast don't count: rulings 2023-10-13.)
+  (spell
+    (draw you (this-turn (casts s (not (cast-from hand)) :by you))))
+  ; Foretell {1}{U}
+  (keyword foretell (cost {1}{U})))

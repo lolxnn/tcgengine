@@ -1,0 +1,19 @@
+(card "Frost Fair Lure Fish"
+  (oracle-id "51e0a61d-69f0-475d-b40b-50d69252800d")
+  (cost {5}{U}{R})
+  (types creature)
+  (subtypes fish)
+  (pt 7 7)
+  ; When this creature enters, create two 1/1 blue Fish creature tokens and create two tapped Treasure tokens.
+  (triggered (enters x (is this))
+    (create-tokens 2 (token "Fish" (types creature) (subtypes fish) (colors blue) (pt 1 1)))
+    (create-tokens 2
+      (token "Treasure" (types artifact) (subtypes treasure)
+        (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+      :tapped))
+  ; Fish you control have haste and can't be blocked by Humans.
+  (static (affect (permanents (and (subtype fish) (controlled-by you)))
+    (add-ability (keyword haste))
+    (block-restriction (not (subtype human)))))
+  ; Foretell {3}{U}{R}
+  (keyword foretell (cost {3}{U}{R})))

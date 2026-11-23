@@ -1,0 +1,9 @@
+name: Tergrid's Shadow
+oracle_id: 692260bb-e01c-4550-832a-9611856a6ff0
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Instant
+oracle_text:
+  Each player sacrifices two creatures.
+  Foretell {2}{B}{B} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

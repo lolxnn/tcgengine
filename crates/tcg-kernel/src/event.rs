@@ -523,6 +523,10 @@ pub enum Event {
     Plot {
         object: ObjectId,
     },
+    /// 702.143a, 702.143d: the exiled card becomes foretold.
+    Foretell {
+        object: ObjectId,
+    },
     /// 702.171a: the permanent becomes saddled (until end of turn).
     Saddle {
         object: ObjectId,

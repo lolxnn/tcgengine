@@ -1,0 +1,10 @@
+(card "Depart the Realm"
+  (oracle-id "ae069ba4-8ca6-4eda-8f5d-fc82072d7d40")
+  (cost {1}{U})
+  (types instant)
+  ; Return target nonland permanent to its owner's hand.
+  (spell
+    (target t (permanents (not land)))
+    (move t :to hand))
+  ; Foretell {U}
+  (keyword foretell (cost {U})))

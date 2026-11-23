@@ -1,0 +1,10 @@
+(card "Rise of the Dread Marn"
+  (oracle-id "0998768a-1632-4da1-8310-352582501c4b")
+  (cost {2}{B})
+  (types instant)
+  ; Create X 2/2 black Zombie Berserker creature tokens, where X is the number of nontoken creatures that died this turn.
+  (spell
+    (create-tokens (this-turn (dies x (and creature (not token))))
+      (token "Zombie Berserker" (types creature) (subtypes zombie berserker) (colors black) (pt 2 2))))
+  ; Foretell {B}
+  (keyword foretell (cost {B})))

@@ -1,0 +1,9 @@
+name: Saw It Coming
+oracle_id: 90edaf33-d0ab-47e0-8f6a-6fba38286e6e
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell.
+  Foretell {1}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

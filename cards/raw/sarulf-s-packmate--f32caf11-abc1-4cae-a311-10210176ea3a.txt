@@ -1,0 +1,10 @@
+name: Sarulf's Packmate
+oracle_id: f32caf11-abc1-4cae-a311-10210176ea3a
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Wolf
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, draw a card.
+  Foretell {1}{G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

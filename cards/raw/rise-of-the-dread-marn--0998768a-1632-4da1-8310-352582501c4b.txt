@@ -1,0 +1,9 @@
+name: Rise of the Dread Marn
+oracle_id: 0998768a-1632-4da1-8310-352582501c4b
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Create X 2/2 black Zombie Berserker creature tokens, where X is the number of nontoken creatures that died this turn.
+  Foretell {B} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

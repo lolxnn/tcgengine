@@ -1,0 +1,15 @@
+(card "Shepherd of the Cosmos"
+  (oracle-id "2c5aa155-646c-47f6-ba5c-6e1b41fd4bb2")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes angel warrior)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, return target permanent card with mana value 2 or less from your graveyard to the battlefield.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard
+      (and (or artifact creature enchantment land planeswalker battle) (mana-value <= 2))))
+    (move t :to battlefield))
+  ; Foretell {3}{W}
+  (keyword foretell (cost {3}{W})))

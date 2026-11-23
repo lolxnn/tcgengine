@@ -1,0 +1,9 @@
+name: Surge of Brilliance
+oracle_id: 4d720849-56cd-4b78-b9a7-7b9484702f0f
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Paradox — Draw a card for each spell you've cast this turn from anywhere other than your hand.
+  Foretell {1}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Paradox, Foretell

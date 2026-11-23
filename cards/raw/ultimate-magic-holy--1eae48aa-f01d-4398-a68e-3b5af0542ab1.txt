@@ -1,0 +1,9 @@
+name: Ultimate Magic: Holy
+oracle_id: 1eae48aa-f01d-4398-a68e-3b5af0542ab1
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Permanents you control gain indestructible until end of turn. If this spell was cast from exile, prevent all damage that would be dealt to you this turn.
+  Foretell {2}{W} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

@@ -686,6 +686,14 @@ impl State {
                     self.core.plotted.push((*object, turn));
                 }
             }
+            Event::Foretell { object } => {
+                let turn = self.turn_number();
+                if self.object(*object).is_some_and(|o| o.zone == Zone::Exile)
+                    && !self.core.foretold.iter().any(|(x, _)| x == object)
+                {
+                    self.core.foretold.push((*object, turn));
+                }
+            }
             Event::Saddle { object, by } => {
                 if !self.core.saddled.contains(object) {
                     self.core.saddled.push(*object);
@@ -1114,6 +1122,18 @@ impl State {
                     }
                 }
             }
+        }
+        // 702.143c: a spell cast from a foretold card is a foretold spell; the card's entry goes.
+        if old.zone == Zone::Exile
+            && let Some(i) = self.core.foretold.iter().position(|(x, _)| *x == id)
+        {
+            let (_, t) = self.core.foretold.remove(i);
+            if to == Zone::Stack {
+                self.core.foretold.push((new_id, t));
+            }
+        }
+        if old.zone == Zone::Stack {
+            self.core.foretold.retain(|(x, _)| *x != id);
         }
         // 118.9: the named alternative cost it was cast with stays known on the permanent.
         if spell_to_permanent && let Some(l) = via {

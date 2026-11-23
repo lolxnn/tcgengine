@@ -1,0 +1,14 @@
+(card "Jarl of the Forsaken"
+  (oracle-id "294c1fed-9473-4fbe-b10e-71a7a432b98d")
+  (cost {3}{B})
+  (types creature)
+  (subtypes zombie cleric)
+  (pt 3 2)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, destroy target creature or planeswalker an opponent controls that was dealt damage this turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and (or creature planeswalker) (controlled-by (opponents)) damaged-this-turn)))
+    (destroy t))
+  ; Foretell {1}{B}
+  (keyword foretell (cost {1}{B})))

@@ -1,0 +1,9 @@
+name: Tales of the Ancestors
+oracle_id: 49e3c192-862f-483e-abd1-e22863ea88dd
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Each player with fewer cards in hand than the player with the most cards in hand draws cards equal to the difference.
+  Foretell {1}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

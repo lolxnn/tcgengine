@@ -1,0 +1,11 @@
+name: Frost Fair Lure Fish
+oracle_id: 51e0a61d-69f0-475d-b40b-50d69252800d
+layout: normal
+mana_cost: {5}{U}{R}
+type_line: Creature — Fish
+power/toughness: 7/7
+oracle_text:
+  When this creature enters, create two 1/1 blue Fish creature tokens and create two tapped Treasure tokens.
+  Fish you control have haste and can't be blocked by Humans.
+  Foretell {3}{U}{R}
+keywords: Treasure, Foretell

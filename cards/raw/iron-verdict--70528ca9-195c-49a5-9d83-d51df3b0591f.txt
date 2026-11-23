@@ -1,0 +1,9 @@
+name: Iron Verdict
+oracle_id: 70528ca9-195c-49a5-9d83-d51df3b0591f
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Iron Verdict deals 5 damage to target tapped creature.
+  Foretell {W} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

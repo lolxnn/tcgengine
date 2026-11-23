@@ -1,0 +1,9 @@
+name: Crush the Weak
+oracle_id: 4aa119f7-d411-4188-956e-547f7d14e789
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Crush the Weak deals 2 damage to each creature. If a creature dealt damage this way would die this turn, exile it instead.
+  Foretell {R} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell
