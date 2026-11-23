@@ -1789,7 +1789,7 @@
     {
       "rule": "601.2c",
       "status": "implemented",
-      "reasoning": "(target … :one-each controller|owner): 'for each player, up to one target … that player controls (owns)': a candidate whose controller (owner) already has a target in the slot isn't offered; with :up-to (count PLAYERS) for the number.",
+      "reasoning": "Castability judges a card's targets as the spell it would become (casting probe): protection from spells applies (Emrakul, the World Anew), and cast-from reads the zone it is in. Fixed 2026-11-23 (XMage).",
       "code": [
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/casting.rs",

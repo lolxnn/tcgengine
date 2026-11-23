@@ -2648,3 +2648,28 @@ fn turn_history_judges_a_permanent_as_it_entered() {
     let c = d.game.chars(mice).unwrap();
     assert_eq!((c.power, c.toughness), (Some(3), Some(1)), "both entered as lands");
 }
+
+/// Castability judges a card as the spell it would become (601.2a, 601.2c): Murder isn't
+/// offered when the only creature has protection from spells (Emrakul, the World Anew), and
+/// Savvy Trader's "spells you cast from anywhere other than your hand cost {1} less" doesn't
+/// make a card in hand affordable.
+/// CR: 601.2a, 601.2c, 601.2f, 702.16b
+#[test]
+fn castability_judges_the_card_as_a_spell() {
+    let d = tcg_harness::scenario(
+        Spec { battlefield: vec!["Swamp"; 3], hand: vec!["Murder"], ..Spec::default() },
+        Spec { battlefield: vec!["Emrakul, the World Anew"], ..Spec::default() },
+    );
+    let murder = d.find(P0, "Murder", false);
+    assert!(!legal(&d).contains(&Response::Cast(murder)), "no legal target: protection from spells");
+    let d = tcg_harness::scenario(
+        Spec {
+            battlefield: vec!["Mountain", "Mountain", "Mountain", "Savvy Trader"],
+            hand: vec!["Hill Giant"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let giant = d.find(P0, "Hill Giant", false);
+    assert!(!legal(&d).contains(&Response::Cast(giant)), "{{3}}{{R}} from hand: no reduction");
+}

@@ -940,6 +940,22 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     }
                     from_choice
                 });
+                // A skip for a slot we don't ask (an "any number" slot with no candidates, which
+                // XMage asks anyway: Graceful Takedown with no enchanted creature): when the next
+                // scripted target is legal here, the skip was that slot's.
+                let legal_now = |t: &Tgt| {
+                    legal.iter().any(|r| match (r, t) {
+                        (Response::Target(TargetChoice::Player(q)), Tgt::Player(w)) => q == w,
+                        (Response::Target(TargetChoice::Object(o)), Tgt::Card(c)) => named(&g, *o, c),
+                        _ => false,
+                    })
+                };
+                let want = match want {
+                    Some(Tgt::Skip) if targets[pl.0 as usize].front().is_some_and(legal_now) => {
+                        targets[pl.0 as usize].pop_front()
+                    }
+                    w => w,
+                };
                 let skip = matches!(want, Some(Tgt::Skip));
                 let hit = want.and_then(|t| {
                     legal
@@ -1069,8 +1085,12 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             }
             // An optional choice answered "no" (Glint Hawk's "sacrifice it unless you return an
             // artifact": XMage asks whether to return one).
+            // (Not when a scripted card is queued for it: XMage scripts a search's pick as a target,
+            // and the "no" is a later question's; The Creation of Avacyn.)
             DecisionKind::ChooseObject { .. }
-                if legal.contains(&Response::Done) && matches!(choices[pl.0 as usize].front(), Some(Choice::No)) =>
+                if legal.contains(&Response::Done)
+                    && matches!(choices[pl.0 as usize].front(), Some(Choice::No))
+                    && !matches!(targets[pl.0 as usize].front(), Some(Tgt::Card(_))) =>
             {
                 choices[pl.0 as usize].pop_front();
                 Response::Done

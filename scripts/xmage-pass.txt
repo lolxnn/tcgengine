@@ -709,6 +709,7 @@ single/mh3/DrownerOfTruthTest.java::test_Cast_NoColorless
 single/mh3/EmrakulTheWorldAnewTest.java::test_CanBeBlockedByTokens
 single/mh3/EmrakulTheWorldAnewTest.java::test_Madness_And_Triggers
 single/mh3/EmrakulTheWorldAnewTest.java::test_NoProtection_IfNotCast
+single/mh3/EmrakulTheWorldAnewTest.java::test_Protection_Spells
 single/mh3/GristVoraciousLarvaTest.java::test_Bloodghast_Trigger
 single/mh3/GristVoraciousLarvaTest.java::test_CastBloodghast_NoTrigger
 single/mh3/GristVoraciousLarvaTest.java::test_PlusOne_MillBlack
@@ -728,6 +729,7 @@ single/mh3/RipplesOfUndeathTest.java::test_CantPay
 single/mh3/RipplesOfUndeathTest.java::test_Pay
 single/mh3/StrixSerenadeTest.java::test_Simple
 single/mh3/StrixSerenadeTest.java::test_Simple_OwnSpellTargetted
+single/mh3/TheCreationOfAvacynTest.java::test_Creature_DontPutIntoPlay
 single/mh3/TheCreationOfAvacynTest.java::test_Creature_PutIntoPlay
 single/mh3/ThiefOfExistenceTest.java::test_NoTarget_NoAddedTrigger
 single/mh3/ThiefOfExistenceTest.java::test_Target_AddedTrigger
@@ -967,6 +969,7 @@ single/woe/AshPartyCrasherTest.java::celebrationRaiseTheAlarm
 single/woe/AshPartyCrasherTest.java::noCelebration
 single/woe/AshPartyCrasherTest.java::noCelebrationOnLand
 single/woe/AshPartyCrasherTest.java::noCelebrationOpponentRaiseTheAlarm
+single/woe/GracefulTakedownTest.java::oneCreatureDealingDamage
 single/woe/GracefulTakedownTest.java::twoCreaturesDealingDamage
 single/woe/HeartflameDuelistTest.java::lifelinkOnPermanent
 single/woe/HeartflameDuelistTest.java::lifelinkOnPlayer

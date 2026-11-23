@@ -758,7 +758,15 @@ impl Game {
                     || self.state.paid_optional(id, l)
                     || self.optional_probe.borrow().as_ref().is_some_and(|(o, ls)| *o == id && ls.contains(l))
             }
-            Pred::CastFrom(z) => self.cast_zone(id) == Some(crate::interp::zone_of(*z)),
+            // A card judged as the spell it would become (the casting probe) would be cast from
+            // the zone it is in (Savvy Trader's "spells you cast from anywhere other than your
+            // hand" isn't a reduction for a card in hand).
+            Pred::CastFrom(z) => {
+                let zone = self.cast_zone(id).or_else(|| {
+                    (self.casting_probe.get() == Some(id)).then(|| self.state.object(id).map(|o| o.zone)).flatten()
+                });
+                zone == Some(crate::interp::zone_of(*z))
+            }
             Pred::Untapped => match self.state.object(id) {
                 Some(o) => !o.tapped,
                 None => self.state.lki(id).is_some_and(|l| !l.tapped),

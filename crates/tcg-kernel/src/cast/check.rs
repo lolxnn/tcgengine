@@ -137,6 +137,9 @@ impl Game {
         } else {
             self.spell_program(o).map(|(_, p)| p)
         };
+        // 601.2a, 601.2c: targets are chosen once the card is a spell on the stack, so "spells"
+        // see it (protection from spells: Emrakul, the World Anew; found by XMage).
+        self.casting_probe.set(Some(o));
         let (header_ok, extra) = match spell {
             Some(prog) => (
                 self.targets_possible(ctx, &[], &prog.header.targets) && self.some_mode_possible(ctx, &prog.header),
@@ -164,7 +167,9 @@ impl Game {
                 ok
             })
         };
-        if !header_ok && !(x_cost && some_x()) {
+        let header_ok = header_ok || (x_cost && some_x());
+        self.casting_probe.set(None);
+        if !header_ok {
             return Err(Unplayable::NoTargets);
         }
         if !self.payable_modes(p, o, extra.as_ref()).iter().any(|m| m.face == way) {
