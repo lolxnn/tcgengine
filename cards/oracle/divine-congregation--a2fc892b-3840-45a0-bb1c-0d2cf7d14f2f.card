@@ -1,0 +1,10 @@
+(card "Divine Congregation"
+  (oracle-id "a2fc892b-3840-45a0-bb1c-0d2cf7d14f2f")
+  (cost {3}{W})
+  (types sorcery)
+  ; You gain 2 life for each creature target player controls.
+  (spell
+    (target p (players))
+    (gain-life you (* 2 (count (permanents (and creature (controlled-by p)))))))
+  ; Suspend 5—{1}{W}
+  (keyword suspend 5 (cost {1}{W})))

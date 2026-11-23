@@ -1,0 +1,10 @@
+(card "Rift Sower"
+  (oracle-id "f9deeea1-bf80-4832-aac3-373fc1f4b41d")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 3)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; Suspend 2—{G}
+  (keyword suspend 2 (cost {G})))

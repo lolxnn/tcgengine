@@ -1,0 +1,12 @@
+name: Pardic Dragon
+oracle_id: a4fa2afe-52fc-4ad0-a694-693cb9c88096
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  {R}: This creature gets +1/+0 until end of turn.
+  Suspend 2—{R}{R}
+  Whenever an opponent casts a spell, if this card is suspended, that player may put a time counter on this card.
+keywords: Flying, Suspend

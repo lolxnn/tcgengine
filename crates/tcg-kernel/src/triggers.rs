@@ -143,6 +143,7 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
         | EventKind::ControlChanged
         | EventKind::PutCounters
         | EventKind::PutPlayerCounters
+        | EventKind::RemoveCounters
         | EventKind::CreateTokens
         | EventKind::TurnedFaceUp
         | EventKind::DoorUnlocked
@@ -889,6 +890,19 @@ impl Game {
                 set(env, p.amount, Value::Int(i64::from(*count)));
                 player_ok(env, *controller)
             }
+            // 122.1: counters removed from an object, in any zone (time counters in exile);
+            // `:last`: none of that kind is left (matched once the batch is applied).
+            (EventKind::RemoveCounters, Event::RemoveCounters { object, kind, amount }) => {
+                if p.counter.as_ref().is_some_and(|k| k != kind) {
+                    return false;
+                }
+                if p.cause == Some(PatCause::LastCounter) && self.counters_on(*object, kind) > 0 {
+                    return false;
+                }
+                set(env, p.object, Value::Object(*object));
+                set(env, p.amount, Value::Int(i64::from(*amount)));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
+            }
             (EventKind::PutPlayerCounters, Event::PutPlayerCounters { player, kind, amount }) => {
                 if p.counter.as_ref().is_some_and(|k| k != kind) {
                     return false;
@@ -1086,6 +1100,7 @@ mod tests {
             EventKind::ControlChanged,
             EventKind::PutCounters,
             EventKind::PutPlayerCounters,
+            EventKind::RemoveCounters,
             EventKind::CreateTokens,
             EventKind::BecomesTarget,
         ];
@@ -1142,6 +1157,7 @@ mod tests {
                 EventKind::PutPlayerCounters => {
                     Event::PutPlayerCounters { player: p, kind: "energy".into(), amount: 1 }
                 }
+                EventKind::RemoveCounters => Event::RemoveCounters { object: o, kind: "time".into(), amount: 1 },
                 EventKind::CreateTokens => Event::CreateTokens {
                     card: crate::db::CardId(0),
                     controller: p,

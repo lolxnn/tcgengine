@@ -1,0 +1,11 @@
+(card "Reality Strobe"
+  (oracle-id "2097ac9e-0f9b-4cd0-8537-2518195e4549")
+  (cost {4}{U}{U})
+  (types sorcery)
+  ; Return target permanent to its owner's hand. Exile Reality Strobe with three time counters on it.
+  (spell
+    (target t (permanents))
+    (move t :to hand)
+    (move this :to exile :with-counters time 3))
+  ; Suspend 3—{2}{U}
+  (keyword suspend 3 (cost {2}{U})))

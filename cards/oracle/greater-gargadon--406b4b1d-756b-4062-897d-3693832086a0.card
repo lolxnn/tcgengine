@@ -1,0 +1,13 @@
+(card "Greater Gargadon"
+  (oracle-id "406b4b1d-756b-4062-897d-3693832086a0")
+  (cost {9}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 9 7)
+  ; Suspend 10—{R}
+  (keyword suspend 10 (cost {R}))
+  ; Sacrifice an artifact, creature, or land: Remove a time counter from this card. Activate only if this card is suspended.
+  ; (Suspended: a card with suspend in exile with a time counter on it, 702.62b.)
+  (activated (cost (sacrifice s (permanents (and (or artifact creature land) (controlled-by you)))))
+    :zone exile :if (> (counters this time) 0)
+    (remove-counters this time 1)))

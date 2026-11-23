@@ -1,0 +1,10 @@
+name: Wheel of Fate
+oracle_id: 15e4938d-1cd3-4670-9de5-2dc10abe4c19
+layout: normal
+mana_cost: 
+type_line: Sorcery
+color_indicator: R
+oracle_text:
+  Suspend 4—{1}{R} (Rather than cast this card from your hand, pay {1}{R} and exile it with four time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+  Each player discards their hand, then draws seven cards.
+keywords: Suspend

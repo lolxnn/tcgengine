@@ -1,0 +1,10 @@
+name: Errant Ephemeron
+oracle_id: c77b89ec-4514-4e62-a508-2012f38a3e15
+layout: normal
+mana_cost: {6}{U}
+type_line: Creature — Illusion
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Suspend 4—{1}{U} (Rather than cast this card from your hand, you may pay {1}{U} and exile it with four time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)
+keywords: Flying, Suspend

@@ -1,0 +1,10 @@
+(card "Crashing Footfalls"
+  (oracle-id "2b166d97-c2c1-4642-b151-9bb1ad32e362")
+  (types sorcery)
+  (colors green)
+  ; Suspend 4—{G}
+  (keyword suspend 4 (cost {G}))
+  ; Create two 4/4 green Rhino creature tokens with trample.
+  (spell
+    (create-tokens 2
+      (token "Rhino" (types creature) (subtypes rhino) (colors green) (pt 4 4) (keyword trample)))))

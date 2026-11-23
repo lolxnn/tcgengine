@@ -563,6 +563,13 @@ impl Game {
                 }
                 Value::Int(total)
             }
+            Expr::When(c, set) => {
+                if ev(c).truthy() {
+                    ev(set)
+                } else {
+                    Value::None
+                }
+            }
             Expr::PlayersExcept(a, without) => {
                 let without = ev(without).players();
                 Value::Players(ev(a).players().into_iter().filter(|p| !without.contains(p)).collect())

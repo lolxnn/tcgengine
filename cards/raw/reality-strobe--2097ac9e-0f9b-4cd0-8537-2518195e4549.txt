@@ -1,0 +1,9 @@
+name: Reality Strobe
+oracle_id: 2097ac9e-0f9b-4cd0-8537-2518195e4549
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Return target permanent to its owner's hand. Exile Reality Strobe with three time counters on it.
+  Suspend 3—{2}{U} (Rather than cast this card from your hand, you may pay {2}{U} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+keywords: Suspend

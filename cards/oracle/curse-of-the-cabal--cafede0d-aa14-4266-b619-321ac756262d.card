@@ -1,0 +1,18 @@
+(card "Curse of the Cabal"
+  (oracle-id "cafede0d-aa14-4266-b619-321ac756262d")
+  (cost {9}{B})
+  (types sorcery)
+  ; Target player sacrifices half the permanents they control of their choice, rounded down.
+  (spell
+    (target p (players))
+    (let n (/ (count (permanents (controlled-by p))) 2))
+    (choose c (permanents (controlled-by p)) :by p :count n)
+    (sacrifice c))
+  ; Suspend 2—{2}{B}{B}
+  (keyword suspend 2 (cost {2}{B}{B}))
+  ; At the beginning of each player's upkeep, if this card is suspended, that player may sacrifice a permanent of their choice. If the player does, put two time counters on this card.
+  ; (Suspended: a card with suspend in exile with a time counter on it, 702.62b.)
+  (triggered (step-begins upkeep) :zone exile :if (> (counters this time) 0)
+    (let p (active-player))
+    (as paid (pay (cost (sacrifice s (permanents (controlled-by p)))) :by p :optional))
+    (if paid (put-counters this time 2))))

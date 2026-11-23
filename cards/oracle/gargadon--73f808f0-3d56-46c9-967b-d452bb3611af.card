@@ -1,0 +1,10 @@
+(card "Gargadon"
+  (oracle-id "73f808f0-3d56-46c9-967b-d452bb3611af")
+  (cost {5}{R}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 7 5)
+  ; Trample
+  (keyword trample)
+  ; Suspend 4—{1}{R}
+  (keyword suspend 4 (cost {1}{R})))

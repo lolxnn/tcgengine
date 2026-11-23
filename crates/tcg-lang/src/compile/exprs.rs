@@ -95,6 +95,18 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             }
             (Expr::Devotion(b(pe), cs.iter().fold(0u8, |m, &c| m | (1 << c))), Ty::Int)
         }
+        //: (when COND SET)
+        //: SET (objects or players) if COND holds, else nothing: a set that exists only under a condition
+        //: ("search target opponent's library", only if you can search: 701.23a). Yields SET's kind.
+        "when" => {
+            let c = l.get(1).ok_or_else(|| Error { message: "(when COND SET)".into(), span: x.span() })?;
+            let s = l.get(2).ok_or_else(|| Error { message: "(when COND SET)".into(), span: x.span() })?;
+            let (ce, ct) = expr(c, cx)?;
+            expect(c, ct, &[Ty::Bool], "a condition")?;
+            let (se, st) = expr(s, cx)?;
+            expect(s, st, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], "objects or players")?;
+            (Expr::When(b(ce), b(se)), st)
+        }
         //: (except PLAYERS PLAYERS)
         //: The first players without the second, "each other opponent". Yields players.
         "except" => {

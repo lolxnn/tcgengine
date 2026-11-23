@@ -16,7 +16,17 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
     // Flags take no value: one missing here would swallow the next item as its value.
     let (pos, named) = args(
         &l[1..],
-        &["untap-step", "for-mana", "tapped-for-mana", "combat", "noncombat", "resolves", "or-planeswalkers", "alone"],
+        &[
+            "untap-step",
+            "for-mana",
+            "tapped-for-mana",
+            "combat",
+            "noncombat",
+            "resolves",
+            "or-planeswalkers",
+            "alone",
+            "last",
+        ],
     );
     let players_kind = |k: EventKind, cx: &mut Cx, amount: bool| -> Result<EventPattern, Error> {
         let mut p = EventPattern::new(k);
@@ -273,6 +283,24 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p.counter = named.get("kind").copied().flatten().and_then(Sx::atom).map(str::to_string);
             if let Some(a) = named.get("amount").copied().flatten() {
                 p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
+            }
+            p
+        }
+        //: (counters-removed NAME [PRED] [:kind KIND] [:amount N] [:last])
+        //: Counters are removed from an object matching PRED, in any zone (122.1): NAME is the object, N the
+        //: number removed in that one event. `:kind`: only counters of that kind; `:last`: only a removal that
+        //: left none of that kind on it ("when the last time counter is removed", 702.62a). Triggers only.
+        "counters-removed" => {
+            let mut p = object_kind(EventPattern::new(EventKind::RemoveCounters), cx)?;
+            p.counter = named.get("kind").copied().flatten().and_then(Sx::atom).map(str::to_string);
+            if let Some(a) = named.get("amount").copied().flatten() {
+                p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
+            }
+            if named.contains_key("last") {
+                if p.counter.is_none() {
+                    return err(x, "(counters-removed NAME PRED :kind KIND :last): `:last` needs a kind");
+                }
+                p.cause = Some(PatCause::LastCounter);
             }
             p
         }

@@ -1,0 +1,14 @@
+(card "Atraxi Warden"
+  (oracle-id "5f31a2d6-649a-40f4-89ce-95c635340e9e")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes alien eye)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, exile up to one target tapped creature.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature tapped)) :up-to 1)
+    (exile t))
+  ; Suspend 5—{1}{W}
+  (keyword suspend 5 (cost {1}{W})))

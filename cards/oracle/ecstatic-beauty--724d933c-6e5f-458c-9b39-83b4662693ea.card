@@ -1,0 +1,12 @@
+(card "Ecstatic Beauty"
+  (oracle-id "724d933c-6e5f-458c-9b39-83b4662693ea")
+  (cost {2}{R})
+  (types sorcery)
+  ; Exile the top three cards of your library. You may play those cards until end of turn. Put four time counters on each of those cards that has suspend.
+  (spell
+    (as e (exile (top-of-library you 3)))
+    (effect :end-of-turn (affect e (may-play)))
+    (for-each c e
+      (if (holds c (has suspend)) (put-counters c time 4))))
+  ; Suspend 4—{R}
+  (keyword suspend 4 (cost {R})))

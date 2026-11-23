@@ -1,0 +1,7 @@
+(card "Sol Talisman"
+  (oracle-id "867f0cdf-cf75-40f0-bf1e-ccb92e55e9a3")
+  (types artifact)
+  ; Suspend 3—{1}
+  (keyword suspend 3 (cost {1}))
+  ; {T}: Add {C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C})))

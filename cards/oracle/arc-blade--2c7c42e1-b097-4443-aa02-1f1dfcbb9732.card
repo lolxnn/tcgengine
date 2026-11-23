@@ -1,0 +1,11 @@
+(card "Arc Blade"
+  (oracle-id "2c7c42e1-b097-4443-aa02-1f1dfcbb9732")
+  (cost {3}{R}{R})
+  (types sorcery)
+  ; Arc Blade deals 2 damage to any target. Exile Arc Blade with three time counters on it.
+  (spell
+    (target t any-target)
+    (damage this 2 t)
+    (move this :to exile :with-counters time 3))
+  ; Suspend 3—{2}{R}
+  (keyword suspend 3 (cost {2}{R})))

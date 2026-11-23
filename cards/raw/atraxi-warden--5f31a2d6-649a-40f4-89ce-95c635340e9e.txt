@@ -1,0 +1,11 @@
+name: Atraxi Warden
+oracle_id: 5f31a2d6-649a-40f4-89ce-95c635340e9e
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Alien Eye
+power/toughness: 6/6
+oracle_text:
+  Flying
+  When this creature enters, exile up to one target tapped creature.
+  Suspend 5—{1}{W} (Rather than cast this card from your hand, you may pay {1}{W} and exile it with five time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)
+keywords: Flying, Suspend

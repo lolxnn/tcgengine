@@ -1,0 +1,12 @@
+name: Shivan Sand-Mage
+oracle_id: 3afe854a-7daa-4745-a5d9-04879e5d940a
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Lizard Shaman
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, choose one —
+  • Remove two time counters from target permanent or suspended card.
+  • Put two time counters on target permanent with a time counter on it or suspended card.
+  Suspend 4—{R}
+keywords: Suspend

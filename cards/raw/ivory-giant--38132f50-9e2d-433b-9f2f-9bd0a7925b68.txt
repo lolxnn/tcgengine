@@ -1,0 +1,10 @@
+name: Ivory Giant
+oracle_id: 38132f50-9e2d-433b-9f2f-9bd0a7925b68
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Creature — Giant
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, tap all nonwhite creatures.
+  Suspend 5—{W} (Rather than cast this card from your hand, you may pay {W} and exile it with five time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)
+keywords: Suspend

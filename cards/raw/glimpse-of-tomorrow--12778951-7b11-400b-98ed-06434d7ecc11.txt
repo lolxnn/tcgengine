@@ -1,0 +1,10 @@
+name: Glimpse of Tomorrow
+oracle_id: 12778951-7b11-400b-98ed-06434d7ecc11
+layout: normal
+mana_cost: 
+type_line: Sorcery
+color_indicator: R
+oracle_text:
+  Suspend 3—{R}{R}
+  Shuffle all permanents you own into your library, then reveal that many cards from the top of your library. Put all non-Aura permanent cards revealed this way onto the battlefield, then do the same for Aura cards, then put the rest on the bottom of your library in a random order.
+keywords: Suspend

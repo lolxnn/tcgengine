@@ -38,12 +38,14 @@ pub(super) fn ability_params(
     }
     Ok(Some(match f.head().unwrap_or("") {
         //: (activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special]
-        //:   HEADER… STMT…)
+        //:   [:castable] HEADER… STMT…)
         //: An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack;
         //: HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d);
         //: `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND
         //: holds. `:zone` is the zone it functions from, the battlefield unless given (113.6). `:special` makes
         //: it a special action: its effect happens at once, without the stack (116.1; plot, 702.170b).
+        //: `:castable`: only when you could begin to cast this card: its timing allows it and no rule forbids
+        //: casting it; targets and costs aren't considered (suspend, 702.62a, 702.62c).
         "activated" => {
             let cost_form =
                 rest.first().ok_or_else(|| Error { message: "(activated (cost …) …)".into(), span: f.span() })?;
@@ -54,6 +56,7 @@ pub(super) fn ability_params(
                 match a {
                     ":sorcery" => opts.sorcery = true,
                     ":special" => opts.special = true,
+                    ":castable" => opts.castable = true,
                     ":your-turn" => opts.your_turn = true,
                     ":once-each-turn" => opts.once_each_turn = true,
                     ":zone" => {

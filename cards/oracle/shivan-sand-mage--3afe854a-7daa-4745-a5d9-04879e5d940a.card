@@ -1,0 +1,21 @@
+(card "Shivan Sand-Mage"
+  (oracle-id "3afe854a-7daa-4745-a5d9-04879e5d940a")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes lizard shaman)
+  (pt 3 2)
+  ; When this creature enters, choose one —
+  ; • Remove two time counters from target permanent or suspended card.
+  ; • Put two time counters on target permanent with a time counter on it or suspended card.
+  ; (Suspended, 702.62b: in exile, with suspend and a time counter on it.)
+  (triggered (enters x (is this))
+    (choose-one
+      (mode
+        (target t (union (permanents) (objects exile (and (has suspend) (counters time >= 1)))))
+        (remove-counters t time 2))
+      (mode
+        (target t (union (permanents (counters time >= 1))
+                         (objects exile (and (has suspend) (counters time >= 1)))))
+        (put-counters t time 2))))
+  ; Suspend 4—{R}
+  (keyword suspend 4 (cost {R})))

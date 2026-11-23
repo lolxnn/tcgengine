@@ -1,0 +1,8 @@
+(card "Mindstab"
+  (oracle-id "338c06ec-47b5-47e7-9fe1-39ff381b36a5")
+  (cost {5}{B})
+  (types sorcery)
+  ; Target player discards three cards.
+  (spell (target p (players)) (choose c (cards-in p hand) :by p :count 3) (discard c))
+  ; Suspend 4—{B}
+  (keyword suspend 4 (cost {B})))

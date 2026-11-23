@@ -1,0 +1,9 @@
+name: Suspended Sentence
+oracle_id: 98641070-93bd-4088-90cb-956c2b21979e
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  Destroy target creature an opponent controls. That player loses 3 life. Exile Suspended Sentence with three time counters on it.
+  Suspend 3—{1}{B} (Rather than cast this card from your hand, you may pay {1}{B} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+keywords: Suspend

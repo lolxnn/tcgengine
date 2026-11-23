@@ -310,6 +310,8 @@ pub enum Expr {
     /// The first players without the second ("each other opponent", "each opponent other than
     /// that player"), in the first set's order.
     PlayersExcept(Box<Expr>, Box<Expr>),
+    /// The set (objects or players) if the condition holds, else none.
+    When(Box<Expr>, Box<Expr>),
     /// 700.8: the number of creatures in these players' party (each player's counted on its
     /// own, summed): up to one each of Cleric, Rogue, Warrior and Wizard, a creature of several
     /// of those types filling one place, the largest such party.
@@ -988,6 +990,9 @@ pub struct ActivationOpts {
     /// 116: a special action (plot, 702.170b): taken like an activation (its cost paid), its
     /// effect happens immediately, without the stack.
     pub special: bool,
+    /// 702.62a, 702.62c: "if you could begin to cast this card by putting it onto the stack":
+    /// only when its timing allows casting it and no rule forbids casting it (suspend).
+    pub castable: bool,
 }
 
 /// ir-v2 §5: K2 kinds.
@@ -1298,6 +1303,8 @@ pub enum EventKind {
     PutCounters,
     /// 122.1: counters put on a player (energy, poison; `counter` names the kind).
     PutPlayerCounters,
+    /// 122.1: counters removed from an object (`counter` names the kind; triggers only).
+    RemoveCounters,
     CreateTokens,
     /// 115: an object becomes the target of a spell or ability (`source`: the spell or ability).
     BecomesTarget,
@@ -1407,6 +1414,9 @@ pub enum PatCause {
     /// 608.2n: a spell put into a zone as the last step of its resolution ("as it resolves"),
     /// not countered or moved by an effect; on `moves` patterns (`:resolves`).
     Resolve,
+    /// "When the last [kind] counter is removed": the removal left none of that kind on the
+    /// object (702.62a); on `counters-removed` patterns (`:last`).
+    LastCounter,
 }
 
 /// An event pattern (ir-v2 §9): a kind, the participants it binds and what they must match.
@@ -1556,4 +1566,8 @@ pub enum Duration {
     /// 611.2b "for as long as": one-way; watched from when the ability is put on the stack (S4);
     /// never resumes once it fails.
     While(Expr),
+    /// "Until you lose control of it" (702.62a: "of the spell or the permanent it becomes"): ends
+    /// the first time no object it affects exists under its controller's control. Its sets follow
+    /// a spell onto the battlefield (400.7a).
+    UntilControlLost,
 }

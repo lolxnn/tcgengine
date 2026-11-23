@@ -1,0 +1,10 @@
+(card "Errant Ephemeron"
+  (oracle-id "c77b89ec-4514-4e62-a508-2012f38a3e15")
+  (cost {6}{U})
+  (types creature)
+  (subtypes illusion)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Suspend 4—{1}{U}
+  (keyword suspend 4 (cost {1}{U})))

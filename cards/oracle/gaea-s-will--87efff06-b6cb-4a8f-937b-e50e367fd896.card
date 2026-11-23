@@ -1,0 +1,15 @@
+(card "Gaea's Will"
+  (oracle-id "87efff06-b6cb-4a8f-937b-e50e367fd896")
+  (types sorcery)
+  (colors green)
+  ; Suspend 4—{G}
+  (keyword suspend 4 (cost {G}))
+  ; Until end of turn, you may play lands and cast spells from your graveyard.
+  ; If a card would be put into your graveyard from anywhere this turn, exile that card instead.
+  ; (611.2c: a permission changes the rules, so it reaches cards put there later this turn. A
+  ; token isn't a card.)
+  (spell
+    (effect :end-of-turn (affect (cards-in you graveyard) (may-play)))
+    (effect :end-of-turn
+      (replace (moves h (and (not token) (owned-by you)) :to graveyard)
+        (instead (move h :to exile))))))

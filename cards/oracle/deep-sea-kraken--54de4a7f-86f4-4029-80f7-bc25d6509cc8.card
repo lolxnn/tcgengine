@@ -1,0 +1,14 @@
+(card "Deep-Sea Kraken"
+  (oracle-id "54de4a7f-86f4-4029-80f7-bc25d6509cc8")
+  (cost {7}{U}{U}{U})
+  (types creature)
+  (subtypes kraken)
+  (pt 6 6)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable)))
+  ; Suspend 9—{2}{U}
+  (keyword suspend 9 (cost {2}{U}))
+  ; Whenever an opponent casts a spell, if this card is suspended, remove a time counter from it.
+  ; (Suspended: a card with suspend in exile with a time counter on it, 702.62b.)
+  (triggered (casts s any :by (opponents)) :zone exile :if (> (counters this time) 0)
+    (remove-counters this time 1)))

@@ -1,0 +1,10 @@
+(card "Corpulent Corpse"
+  (oracle-id "b3a84b75-a6a2-4521-a9f1-92596796c703")
+  (cost {5}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 3)
+  ; Fear
+  (keyword fear)
+  ; Suspend 5—{B}
+  (keyword suspend 5 (cost {B})))

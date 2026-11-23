@@ -1,0 +1,8 @@
+(card "Resurgent Belief"
+  (oracle-id "0fcfef04-a954-4423-82b0-c70dc64a8fbc")
+  (types sorcery)
+  (colors white)
+  ; Suspend 2—{1}{W}
+  (keyword suspend 2 (cost {1}{W}))
+  ; Return all enchantment cards from your graveyard to the battlefield.
+  (spell (move (cards-in you graveyard enchantment) :to battlefield)))

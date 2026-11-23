@@ -1,0 +1,7 @@
+(card "Mox Tantalite"
+  (oracle-id "cc319819-68f9-4c1e-8d60-25a5e3e50669")
+  (types artifact)
+  ; Suspend 3—{0}
+  (keyword suspend 3 (cost {0}))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

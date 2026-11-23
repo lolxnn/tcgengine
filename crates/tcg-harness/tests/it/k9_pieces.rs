@@ -451,3 +451,116 @@ fn restricted_mana_doesnt_pay_a_mana_ability() {
     d.answer(tap);
     assert!(!offers(&d, valley), "{{C}}{{C}} only for Myr can't pay Mossfire Valley's {{1}}");
 }
+
+const SLEEPER: &str = r#"(card "Sleeper" (cost {5}{G}) (types creature) (pt 4 4) (keyword suspend 2 (cost {G})))"#;
+
+fn time_counters(d: &Driver, o: ObjectId) -> Option<u32> {
+    let v = d.game.view(Audience::Omniscient);
+    v.exile.iter().find(|x| x.id == o).map(|x| x.counters.iter().filter(|c| c.0 == "time").map(|c| c.1).sum())
+}
+
+/// Suspend: a special action from hand when the card could be cast (a creature: main phase,
+/// empty stack), paying the suspend cost: exiled with N time counters. A counter comes off at each
+/// of the owner's upkeeps; when the last is removed the owner may cast it free, and the creature
+/// has haste.
+/// CR: 702.62a, 702.62b, 116.2f
+#[test]
+fn suspend() {
+    let mut d = tcg_harness::scenario_with(
+        cards(SLEEPER),
+        Spec { battlefield: vec!["Forest"], hand: vec!["Sleeper"], ..Spec::default() },
+        Spec::default(),
+    );
+    let card = d.find(P0, "Sleeper", false);
+    let act = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, .. } if *source == card))
+        .expect("suspend offered");
+    d.answer(act);
+    while d.game.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Pay { .. } | DecisionKind::ManaAbilities)) {
+        let l = legal(&d);
+        let r = l
+            .iter()
+            .find(|r| matches!(r, Response::ActivateMana { .. } | Response::Spend(_) | Response::PayPart(_)))
+            .cloned()
+            .unwrap_or(Response::Done);
+        d.answer(r);
+    }
+    let exiled = d
+        .game
+        .view(Audience::Omniscient)
+        .exile
+        .iter()
+        .find(|x| x.card.and_then(|c| d.game.db().get(c)).is_some_and(|c| c.name == "Sleeper"))
+        .map(|x| x.id)
+        .expect("exiled");
+    assert_eq!(time_counters(&d, exiled), Some(2), "two time counters, without the stack");
+    assert_eq!(d.game.stack_len(), 0);
+    // Turn 3 (P0's upkeep): one comes off.
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(Step::Draw));
+    assert_eq!(time_counters(&d, exiled), Some(1));
+    // Turn 5: the last comes off: cast it, free; it has haste.
+    let mut asked = false;
+    for _ in 0..2000 {
+        if d.game.turn_number() == 5 && d.game.step() == Some(Step::PrecombatMain) && d.game.stack_len() == 0 {
+            break;
+        }
+        let Some(p) = d.game.pending() else { break };
+        let l = legal(&d);
+        let r = match &p.kind {
+            DecisionKind::YesNo { .. } if d.game.turn_number() == 5 => {
+                asked = true;
+                Response::Bool(true)
+            }
+            DecisionKind::Priority => Response::Pass,
+            _ => l[0].clone(),
+        };
+        d.answer(r);
+    }
+    assert!(asked, "may cast it");
+    let sleeper = named(&d, "Sleeper").expect("on the battlefield");
+    assert!(d.game.chars(sleeper).unwrap().has("haste"), "haste");
+}
+
+/// Suspend follows the card's timing: a creature card can't be suspended on another player's
+/// turn (702.62a: "if you could begin to cast this card").
+/// CR: 702.62a, 702.62c
+#[test]
+fn suspend_timing() {
+    let mut d = tcg_harness::scenario_with(
+        cards(SLEEPER),
+        Spec { battlefield: vec!["Forest"], hand: vec!["Sleeper"], ..Spec::default() },
+        Spec::default(),
+    );
+    let card = d.find(P0, "Sleeper", false);
+    d.pass_until(|g| {
+        g.active_player() == P1
+            && g.pending().is_some_and(|p| p.decider == P0 && matches!(p.kind, DecisionKind::Priority))
+    });
+    assert!(
+        !legal(&d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == card)),
+        "not on P1's turn"
+    );
+}
+
+/// "Search target opponent's library": you search and choose, not the opponent (701.23;
+/// Praetor's Grasp once had the library's owner choose).
+/// CR: 701.23, 701.23a
+#[test]
+fn search_an_opponents_library() {
+    let mut d = tcg_harness::scenario(
+        Spec { battlefield: vec!["Swamp", "Swamp", "Swamp"], hand: vec!["Praetor's Grasp"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Praetor's Grasp", &[TargetChoice::Player(P1)], vec![]);
+    for _ in 0..50 {
+        let Some(p) = d.game.pending() else { break };
+        if let DecisionKind::ChooseObject { .. } = p.kind {
+            assert_eq!(p.decider, P0, "the caster searches");
+            return;
+        }
+        let l = legal(&d);
+        d.answer(if matches!(p.kind, DecisionKind::Priority) { Response::Pass } else { l[0].clone() });
+    }
+    panic!("no search choice");
+}

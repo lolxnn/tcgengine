@@ -1,0 +1,14 @@
+(card "Inevitable Betrayal"
+  (oracle-id "aa5e9269-b1db-4bf0-a548-24f999f60e44")
+  (types sorcery)
+  (colors blue)
+  ; Suspend 3—{1}{U}{U}
+  (keyword suspend 3 (cost {1}{U}{U}))
+  ; Search target opponent's library for a creature card and put that card onto the battlefield under your control. Then that player shuffles.
+  ; (701.23: a search of a hidden zone may find nothing; you are the one searching.)
+  (spell
+    (target p (opponents))
+    (if (some-player q (can-search you) true)
+      (choose c (cards-in p library creature) :by you :up-to 1 :hidden)
+      (move c :to battlefield :under you))
+    (shuffle p)))

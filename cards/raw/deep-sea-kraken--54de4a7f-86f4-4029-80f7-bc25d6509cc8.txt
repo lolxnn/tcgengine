@@ -1,0 +1,11 @@
+name: Deep-Sea Kraken
+oracle_id: 54de4a7f-86f4-4029-80f7-bc25d6509cc8
+layout: normal
+mana_cost: {7}{U}{U}{U}
+type_line: Creature — Kraken
+power/toughness: 6/6
+oracle_text:
+  This creature can't be blocked.
+  Suspend 9—{2}{U} (Rather than cast this card from your hand, you may pay {2}{U} and exile it with nine time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)
+  Whenever an opponent casts a spell, if this card is suspended, remove a time counter from it.
+keywords: Suspend

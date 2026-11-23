@@ -1,0 +1,10 @@
+name: Knight of Old Benalia
+oracle_id: 673ddb72-d800-49c3-9ea9-ff74a0e20a97
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Human Knight
+power/toughness: 3/3
+oracle_text:
+  Suspend 5—{W} (Rather than cast this card from your hand, you may pay {W} and exile it with five time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)
+  When this creature enters, other creatures you control get +1/+1 until end of turn.
+keywords: Suspend

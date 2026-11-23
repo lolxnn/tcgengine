@@ -1,0 +1,9 @@
+name: Festering March
+oracle_id: 5a1d5b0d-335f-4ae4-94d8-60494fedb570
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Creatures your opponents control get -1/-1 until end of turn. Exile Festering March with three time counters on it.
+  Suspend 3—{2}{B} (Rather than cast this card from your hand, you may pay {2}{B} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+keywords: Suspend

@@ -1,0 +1,10 @@
+name: Restore Balance
+oracle_id: ca79d130-6387-47b0-bde8-f45dd93f9221
+layout: normal
+mana_cost: 
+type_line: Sorcery
+color_indicator: W
+oracle_text:
+  Suspend 6—{W}
+  Each player chooses a number of lands they control equal to the number of lands controlled by the player who controls the fewest, then sacrifices the rest. Players sacrifice creatures and discard cards the same way.
+keywords: Suspend

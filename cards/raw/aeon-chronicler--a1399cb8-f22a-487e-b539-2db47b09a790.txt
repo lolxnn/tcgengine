@@ -1,0 +1,11 @@
+name: Aeon Chronicler
+oracle_id: a1399cb8-f22a-487e-b539-2db47b09a790
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Avatar
+power/toughness: */*
+oracle_text:
+  Aeon Chronicler's power and toughness are each equal to the number of cards in your hand.
+  Suspend X—{X}{3}{U}. X can't be 0.
+  Whenever a time counter is removed from this card while it's exiled, draw a card.
+keywords: Suspend

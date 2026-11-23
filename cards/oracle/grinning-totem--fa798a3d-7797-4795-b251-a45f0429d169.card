@@ -7,7 +7,7 @@
   ; 502.4. A played card has left exile and is a new object, 400.7.)
   (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
     (target o (opponents))
-    (search c o library any 1)
+    (search-of c you o library any 1)
     (as e (exile c))
     (shuffle o)
     (effect :until-your-next-turn (affect e (may-play)))

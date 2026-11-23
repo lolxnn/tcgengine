@@ -1,0 +1,10 @@
+name: Crashing Footfalls
+oracle_id: 2b166d97-c2c1-4642-b151-9bb1ad32e362
+layout: normal
+mana_cost: 
+type_line: Sorcery
+color_indicator: G
+oracle_text:
+  Suspend 4—{G} (Rather than cast this card from your hand, pay {G} and exile it with four time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+  Create two 4/4 green Rhino creature tokens with trample.
+keywords: Suspend

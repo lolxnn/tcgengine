@@ -1,0 +1,16 @@
+(card "Nihilith"
+  (oracle-id "c235fda2-1a8d-4ac7-9a23-784529a520f0")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 4 4)
+  ; Fear
+  (keyword fear)
+  ; Suspend 7—{1}{B}
+  (keyword suspend 7 (cost {1}{B}))
+  ; Whenever a card is put into an opponent's graveyard from anywhere, if this card is suspended, you may remove a time counter from this card.
+  ; (Suspended, 702.62b: in exile, with suspend and a time counter on it. A token or a copy of a
+  ; spell isn't a card, rulings.)
+  (triggered (moves c (and (not token) (owned-by (opponents))) :to graveyard) :zone exile
+    :if (holds this (and (has suspend) (counters time >= 1)))
+    (may :by you (remove-counters this time 1))))

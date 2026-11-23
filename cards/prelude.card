@@ -26,6 +26,11 @@
   ; 701.23: a player who can't search finds nothing (a shuffle that follows still happens).
   (choose name (cards-in (can-search p) z pred) :by p :up-to n :hidden))
 
+; 701.23: player P searches OWNER's zone ("search target opponent's library"): P chooses, and a
+; P who can't search finds nothing (701.23a). `search` is the case P = OWNER.
+(defverb search-of (name p owner z pred n)
+  (choose name (cards-in (when (some-player sq (can-search p) true) owner) z pred) :by p :up-to n :hidden))
+
 ; ---------------------------------------------------------------------------------------------
 ; Keywords (702). (defkeyword NAME () ABILITY…): the card keeps the keyword's identity; these
 ; abilities are instantiated from it when the projection reads the object's abilities (v0.5 §5.9).
@@ -595,6 +600,26 @@
   (activated (cost (given c)) :zone hand :sorcery :special
     (as e (move this :to exile))
     (plot e)))
+
+; 702.62a Suspend N—[cost]: "If you could begin to cast this card by putting it onto the stack
+; from your hand, you may pay [cost] and exile it with N time counters on it. This action doesn't
+; use the stack" (a special action, 116.2f; 702.62c: effects forbidding the cast count), "At the
+; beginning of your upkeep, if this card is suspended, remove a time counter from it" (702.62b:
+; exiled with a time counter on it), and "When the last time counter is removed from this card,
+; if it's exiled, you may play it without paying its mana cost if able. If you don't, it remains
+; exiled. If you cast a creature spell this way, it gains haste until you lose control of the
+; spell or the permanent it becomes." (keyword suspend 4 (cost {U})).
+(defkeyword suspend ((n int) (c cost))
+  (activated (cost (given c)) :zone hand :castable :special
+    (move this :to exile :with-counters time n))
+  (triggered (step-begins upkeep :of you) :zone exile :if (> (counters this time) 0)
+    (remove-counters this time 1))
+  (triggered (counters-removed x (is this) :kind time :last) :zone exile :if (holds this (in-zone exile))
+    (may :by you
+      (as sus (play-free this))
+      (for-each sp sus
+        (if (holds sp creature)
+          (effect :until-control-lost (affect sp (add-ability (keyword haste)))))))))
 
 ; 702.171a Saddle N: "Tap any number of other untapped creatures you control with total power N
 ; or greater: This permanent becomes saddled until end of turn. Activate only as a sorcery."

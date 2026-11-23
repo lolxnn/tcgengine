@@ -1,0 +1,11 @@
+name: Benalish Commander
+oracle_id: 3a1e85fe-7064-4df7-bc3b-24131cd15d06
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Soldier
+power/toughness: */*
+oracle_text:
+  Benalish Commander's power and toughness are each equal to the number of Soldiers you control.
+  Suspend X—{X}{W}{W}. X can't be 0.
+  Whenever a time counter is removed from this card while it's exiled, create a 1/1 white Soldier creature token.
+keywords: Suspend

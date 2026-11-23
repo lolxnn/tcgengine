@@ -1,0 +1,11 @@
+name: Watcher of Hours
+oracle_id: b2354092-7a4c-4e69-9c0a-0a2e146dc00c
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Sphinx
+power/toughness: 6/6
+oracle_text:
+  Flying, ward {3}
+  Whenever you remove a time counter from this card while it's exiled, surveil 1.
+  Suspend 6—{1}{U} (Rather than cast this card from your hand, you may pay {1}{U} and exile it with six time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)
+keywords: Flying, Surveil, Suspend, Ward

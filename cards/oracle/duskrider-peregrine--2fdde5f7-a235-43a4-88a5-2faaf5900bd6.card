@@ -1,0 +1,11 @@
+(card "Duskrider Peregrine"
+  (oracle-id "2fdde5f7-a235-43a4-88a5-2faaf5900bd6")
+  (cost {5}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 3 3)
+  ; Flying, protection from black
+  (keyword flying)
+  (static (affect this (protection (color black))))
+  ; Suspend 3—{1}{W}
+  (keyword suspend 3 (cost {1}{W})))

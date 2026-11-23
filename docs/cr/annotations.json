@@ -3861,6 +3861,45 @@
       "text_hash": "534454e348dea5a2"
     },
     {
+      "rule": "702.62a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword (suspend N (cost ...)): a special action from hand gated by :castable (begin_check: timing and can't-cast rules, not targets or costs), exile with N time counters, an upkeep trigger in exile, and (counters-removed x (is this) :kind time :last) casting it free; a creature gains haste for :until-control-lost (its set follows the spell, 400.7a). Tests: k9_pieces::suspend*.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "34dce5694bf6701e"
+    },
+    {
+      "rule": "702.62b",
+      "status": "implemented",
+      "reasoning": "Prelude keyword (suspend N (cost ...)): a special action from hand gated by :castable (begin_check: timing and can't-cast rules, not targets or costs), exile with N time counters, an upkeep trigger in exile, and (counters-removed x (is this) :kind time :last) casting it free; a creature gains haste for :until-control-lost (its set follows the spell, 400.7a). Tests: k9_pieces::suspend*.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "4738301906f95eee"
+    },
+    {
+      "rule": "702.62c",
+      "status": "implemented",
+      "reasoning": "Prelude keyword (suspend N (cost ...)): a special action from hand gated by :castable (begin_check: timing and can't-cast rules, not targets or costs), exile with N time counters, an upkeep trigger in exile, and (counters-removed x (is this) :kind time :last) casting it free; a creature gains haste for :until-control-lost (its set follows the spell, 400.7a). Tests: k9_pieces::suspend*.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "d6be1cd8d5f2be0a"
+    },
+    {
       "rule": "702.66a",
       "status": "implemented",
       "reasoning": "Prelude keyword read by the payment (PayFrame.delve): Response::Delve(card) exiles a graveyard card instead of one generic mana (not toward hybrid symbols); castability counts the graveyard against the generic part. Test audit_paths::delve.",

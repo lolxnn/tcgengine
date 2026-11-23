@@ -1,0 +1,10 @@
+name: Duskrider Peregrine
+oracle_id: 2fdde5f7-a235-43a4-88a5-2faaf5900bd6
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Bird
+power/toughness: 3/3
+oracle_text:
+  Flying, protection from black
+  Suspend 3—{1}{W} (Rather than cast this card from your hand, you may pay {1}{W} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)
+keywords: Flying, Suspend, Protection

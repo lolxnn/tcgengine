@@ -16,10 +16,10 @@ workflow of converting a card, are in the card-conversion skill.
 | Statements: targets, choices, control flow | 23 | 0 |
 | Verbs: statements that change the game | 52 | 0 |
 | Cost parts | 13 | 0 |
-| Expressions | 75 | 0 |
+| Expressions | 76 | 0 |
 | Predicates | 65 | 0 |
 | Modifications: what an `affect` or an effect changes | 67 | 0 |
-| Event patterns: what triggers and replacements match | 36 | 0 |
+| Event patterns: what triggers and replacements match | 37 | 0 |
 
 ## Card fields
 
@@ -181,9 +181,9 @@ Compiled in `crates/tcg-lang/src/compile/abilities.rs` (`fn ability_params`).
 
 ### `activated`
 
-`(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] HEADER… STMT…)`
+`(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] HEADER… STMT…)`
 
-An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack; HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d); `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND holds. `:zone` is the zone it functions from, the battlefield unless given (113.6). `:special` makes it a special action: its effect happens at once, without the stack (116.1; plot, 702.170b).
+An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack; HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d); `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND holds. `:zone` is the zone it functions from, the battlefield unless given (113.6). `:special` makes it a special action: its effect happens at once, without the stack (116.1; plot, 702.170b). `:castable`: only when you could begin to cast this card: its timing allows it and no rule forbids casting it; targets and costs aren't considered (suspend, 702.62a, 702.62c).
 
 ### `enchant`
 
@@ -369,9 +369,9 @@ Create a delayed triggered ability, which keeps this program's bindings (603.7).
 
 ### `effect`
 
-`(effect :end-of-turn | :forever | :until-your-next-turn | :until-end-of-your-next-turn | (:during-next-turn-of P) | (:through-next-untap-of P) | (:next-time [:this-turn]) | (:while COND) RULE…)`
+`(effect :end-of-turn | :forever | :until-your-next-turn | :until-end-of-your-next-turn | :until-control-lost | (:during-next-turn-of P) | (:through-next-untap-of P) | (:next-time [:this-turn]) | (:while COND) RULE…)`
 
-Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2); `(:next-time)` is used up the first time it applies (615.8, 701.19a); `(:while COND)` is "for as long as", and doesn't resume once COND fails (611.2b).
+Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2); `(:next-time)` is used up the first time it applies (615.8, 701.19a); `(:while COND)` is "for as long as", and doesn't resume once COND fails (611.2b). `:until-control-lost` ends the first time no object it affects is under your control, following a spell onto the battlefield (400.7a; suspend's haste, 702.62a).
 
 ### `for-each`
 
@@ -603,7 +603,7 @@ Put each onto the battlefield face down as a 2/2 creature (701.40a).
 
 `(move OBJECTS :to ZONE [:position top|bottom] [:under P] [:tapped] [:attacking] [:attacks TARGET] [:transformed] [:attached-to X] [:with-counters KIND N] [:cause exile|mill])`
 
-Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6). `as` binds the objects they became.
+Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a). `as` binds the objects they became.
 
 ### `pair`
 
@@ -1260,6 +1260,12 @@ The number of unlocked halves (doors, 709.5j) among the Rooms (709.5c). Yields a
 `(was OBJECT PRED)`
 
 Whether the object matches the predicate as it is now or, if it has left, as it last existed (608.2h): "if the sacrificed creature was legendary". Yields yes/no.
+
+### `when`
+
+`(when COND SET)`
+
+SET (objects or players) if COND holds, else nothing: a set that exists only under a condition ("search target opponent's library", only if you can search: 701.23a). Yields SET's kind.
 
 ### `x`
 
@@ -2148,6 +2154,12 @@ A spell matching PRED becomes cast, bound as NAME (601.2i). `:by`: only when the
 `(counters-put NAME [PRED] [:kind KIND] [:amount N])`
 
 Counters are put on an object matching PRED, the counters a permanent enters with included (122.6): NAME is the object, N the number put on it in that one event. `:kind`: only counters of that kind.
+
+### `counters-removed`
+
+`(counters-removed NAME [PRED] [:kind KIND] [:amount N] [:last])`
+
+Counters are removed from an object matching PRED, in any zone (122.1): NAME is the object, N the number removed in that one event. `:kind`: only counters of that kind; `:last`: only a removal that left none of that kind on it ("when the last time counter is removed", 702.62a). Triggers only.
 
 ### `cycles`
 

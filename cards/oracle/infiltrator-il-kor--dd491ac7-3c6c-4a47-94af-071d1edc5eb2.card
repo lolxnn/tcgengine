@@ -1,0 +1,10 @@
+(card "Infiltrator il-Kor"
+  (oracle-id "dd491ac7-3c6c-4a47-94af-071d1edc5eb2")
+  (cost {4}{U})
+  (types creature)
+  (subtypes kor rogue)
+  (pt 3 1)
+  ; Shadow
+  (keyword shadow)
+  ; Suspend 2—{1}{U}
+  (keyword suspend 2 (cost {1}{U})))

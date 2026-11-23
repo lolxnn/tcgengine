@@ -1,0 +1,10 @@
+(card "Inspiring Refrain"
+  (oracle-id "1773c4e8-dc08-482a-9f26-30ef96c5b200")
+  (cost {4}{U}{U})
+  (types sorcery)
+  ; Draw two cards. Exile Inspiring Refrain with three time counters on it.
+  (spell
+    (draw you 2)
+    (move this :to exile :with-counters time 3))
+  ; Suspend 3—{2}{U}
+  (keyword suspend 3 (cost {2}{U})))

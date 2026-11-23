@@ -1,0 +1,11 @@
+name: Riftmarked Knight
+oracle_id: a20093c6-b8b4-4051-808f-febd030f7fe4
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Human Rebel Knight
+power/toughness: 2/2
+oracle_text:
+  Protection from black; flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  Suspend 3—{1}{W}{W}
+  When the last time counter is removed from this card while it's exiled, create a 2/2 black Knight creature token with flanking, protection from white, and haste.
+keywords: Flanking, Suspend, Protection

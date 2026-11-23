@@ -1,0 +1,15 @@
+(card "Star Whale"
+  (oracle-id "3e84d719-bb76-43a4-b61a-fee30c3aac68")
+  (cost {6}{U}{U})
+  (types creature)
+  (subtypes alien whale)
+  (pt 8 8)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Other creatures you control have ward {2}.
+  (static
+    (affect (permanents (and creature other (controlled-by you)))
+      (add-ability (keyword ward {2}))))
+  ; Suspend 6—{1}{U}
+  (keyword suspend 6 (cost {1}{U})))

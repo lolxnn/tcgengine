@@ -1,0 +1,12 @@
+name: Dinosaurs on a Spaceship
+oracle_id: e3b4314b-e7a2-449a-af5a-817c8260adf1
+layout: normal
+mana_cost: {4}{R}{W}
+type_line: Creature — Dinosaur
+power/toughness: 7/7
+oracle_text:
+  Vigilance, trample
+  Other Dinosaurs you control get +1/+1 and have vigilance and trample.
+  Suspend 4—{3}{R}{W}
+  Whenever a time counter is removed from this card while it's exiled, create a 2/2 red and white Dinosaur creature token with flying and haste.
+keywords: Vigilance, Suspend, Trample

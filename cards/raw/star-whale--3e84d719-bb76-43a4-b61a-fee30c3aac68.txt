@@ -1,0 +1,11 @@
+name: Star Whale
+oracle_id: 3e84d719-bb76-43a4-b61a-fee30c3aac68
+layout: normal
+mana_cost: {6}{U}{U}
+type_line: Creature — Alien Whale
+power/toughness: 8/8
+oracle_text:
+  Flying, vigilance
+  Other creatures you control have ward {2}.
+  Suspend 6—{1}{U} (Rather than cast this card from your hand, you may pay {1}{U} and exile it with six time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)
+keywords: Flying, Vigilance, Suspend

@@ -1,0 +1,11 @@
+(card "Ivory Giant"
+  (oracle-id "38132f50-9e2d-433b-9f2f-9bd0a7925b68")
+  (cost {5}{W}{W})
+  (types creature)
+  (subtypes giant)
+  (pt 3 4)
+  ; When this creature enters, tap all nonwhite creatures.
+  (triggered (enters x (is this))
+    (tap (permanents (and creature (not (color white))))))
+  ; Suspend 5—{W}
+  (keyword suspend 5 (cost {W})))

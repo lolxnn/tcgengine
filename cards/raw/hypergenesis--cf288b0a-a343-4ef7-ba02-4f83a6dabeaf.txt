@@ -1,0 +1,10 @@
+name: Hypergenesis
+oracle_id: cf288b0a-a343-4ef7-ba02-4f83a6dabeaf
+layout: normal
+mana_cost: 
+type_line: Sorcery
+color_indicator: G
+oracle_text:
+  Suspend 3—{1}{G}{G}
+  Starting with you, each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield. Repeat this process until no one puts a card onto the battlefield.
+keywords: Suspend

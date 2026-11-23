@@ -1,0 +1,8 @@
+(card "Shivan Meteor"
+  (oracle-id "6cf5edd6-1ca2-46a5-83b4-7ddff590ef96")
+  (cost {3}{R}{R})
+  (types sorcery)
+  ; Shivan Meteor deals 13 damage to target creature.
+  (spell (target t creature-permanent) (damage this 13 t))
+  ; Suspend 2—{1}{R}{R}
+  (keyword suspend 2 (cost {1}{R}{R})))

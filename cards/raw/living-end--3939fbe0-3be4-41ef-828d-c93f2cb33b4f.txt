@@ -1,0 +1,10 @@
+name: Living End
+oracle_id: 3939fbe0-3be4-41ef-828d-c93f2cb33b4f
+layout: normal
+mana_cost: 
+type_line: Sorcery
+color_indicator: B
+oracle_text:
+  Suspend 3—{2}{B}{B}
+  Each player exiles all creature cards from their graveyard, then sacrifices all creatures they control, then puts all cards they exiled this way onto the battlefield.
+keywords: Suspend

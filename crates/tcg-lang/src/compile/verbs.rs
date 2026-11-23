@@ -33,7 +33,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (move OBJECTS :to ZONE [:position top|bottom] [:under P] [:tapped] [:attacking] [:attacks TARGET]
         //:   [:transformed] [:attached-to X] [:with-counters KIND N] [:cause exile|mill])
         //: Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4), back face up
-        //: (712.11a), an Aura attached to X (303.4f), with counters (122.6). `as` binds the objects they became.
+        //: (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too
+        //: (702.62a). `as` binds the objects they became.
         "move" => {
             let to = zone(
                 named
@@ -83,11 +84,14 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 }
                 None => None,
             };
-            // 122.6: (move X :to battlefield :with-counters KIND N).
+            // 122.6: (move X :to battlefield :with-counters KIND N); 702.62a: exiled with counters.
             let with_counters = match named.get("with-counters").copied().flatten() {
                 Some(k) => {
-                    if to != ZoneName::Battlefield {
-                        return err(k, ":with-counters is for a move onto the battlefield (122.6)");
+                    if !matches!(to, ZoneName::Battlefield | ZoneName::Exile) {
+                        return err(
+                            k,
+                            ":with-counters is for a move onto the battlefield (122.6) or into exile (702.62a)",
+                        );
                     }
                     super::counter_kind_supported(k)?;
                     let n = pos.get(1).ok_or_else(|| Error {

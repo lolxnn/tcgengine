@@ -1,0 +1,11 @@
+(card "Cyclical Evolution"
+  (oracle-id "bc8213f9-bef7-4077-a919-4347ec373de7")
+  (cost {3}{G}{G})
+  (types sorcery)
+  ; Target creature gets +3/+3 until end of turn. Exile Cyclical Evolution with three time counters on it.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 3)))
+    (move this :to exile :with-counters time 3))
+  ; Suspend 3—{2}{G}
+  (keyword suspend 3 (cost {2}{G})))

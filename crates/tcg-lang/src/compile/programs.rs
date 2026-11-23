@@ -781,12 +781,14 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             Stmt::Remember(e)
         }
         //: (effect :end-of-turn | :forever | :until-your-next-turn | :until-end-of-your-next-turn
-        //:   | (:during-next-turn-of P) | (:through-next-untap-of P) | (:next-time [:this-turn]) | (:while COND)
-        //:   RULE…)
+        //:   | :until-control-lost | (:during-next-turn-of P) | (:through-next-untap-of P)
+        //:   | (:next-time [:this-turn]) | (:while COND) RULE…)
         //: Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it
         //: affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2);
         //: `(:next-time)` is used up the first time it applies (615.8, 701.19a); `(:while COND)` is "for as long
-        //: as", and doesn't resume once COND fails (611.2b).
+        //: as", and doesn't resume once COND fails (611.2b). `:until-control-lost` ends the first time no object it
+        //: affects is under your control, following a spell onto the battlefield (400.7a; suspend's haste,
+        //: 702.62a).
         "effect" => {
             let d = l.get(1).ok_or_else(|| Error { message: "(effect DURATION RULE…)".into(), span: x.span() })?;
             let duration = match (d.atom(), d.head()) {
@@ -794,6 +796,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 (Some(":forever"), _) => Duration::Forever,
                 (Some(":until-your-next-turn"), _) => Duration::UntilYourNextTurn,
                 (Some(":until-end-of-your-next-turn"), _) => Duration::ThroughYourNextTurn,
+                (Some(":until-control-lost"), _) => Duration::UntilControlLost,
                 (_, Some(":during-next-turn-of")) => {
                     let p = list(d, "(:during-next-turn-of P)")?
                         .get(1)

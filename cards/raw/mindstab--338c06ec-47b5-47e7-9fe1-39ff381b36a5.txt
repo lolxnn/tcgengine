@@ -1,0 +1,9 @@
+name: Mindstab
+oracle_id: 338c06ec-47b5-47e7-9fe1-39ff381b36a5
+layout: normal
+mana_cost: {5}{B}
+type_line: Sorcery
+oracle_text:
+  Target player discards three cards.
+  Suspend 4—{B} (Rather than cast this card from your hand, you may pay {B} and exile it with four time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+keywords: Suspend

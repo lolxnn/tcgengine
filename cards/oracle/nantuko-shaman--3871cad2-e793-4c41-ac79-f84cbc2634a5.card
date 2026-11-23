@@ -1,0 +1,12 @@
+(card "Nantuko Shaman"
+  (oracle-id "3871cad2-e793-4c41-ac79-f84cbc2634a5")
+  (cost {2}{G})
+  (types creature)
+  (subtypes insect shaman)
+  (pt 3 2)
+  ; When this creature enters, if you control no tapped lands, draw a card.
+  (triggered (enters x (is this))
+    :if (= (count (permanents (and land tapped (controlled-by you)))) 0)
+    (draw you 1))
+  ; Suspend 1—{2}{G}{G}
+  (keyword suspend 1 (cost {2}{G}{G})))

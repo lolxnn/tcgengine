@@ -1,0 +1,10 @@
+(card "Festering March"
+  (oracle-id "5a1d5b0d-335f-4ae4-94d8-60494fedb570")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Creatures your opponents control get -1/-1 until end of turn. Exile Festering March with three time counters on it.
+  (spell
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -1 -1)))
+    (move this :to exile :with-counters time 3))
+  ; Suspend 3—{2}{B}
+  (keyword suspend 3 (cost {2}{B})))

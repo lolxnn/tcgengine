@@ -1,0 +1,10 @@
+name: Greater Gargadon
+oracle_id: 406b4b1d-756b-4062-897d-3693832086a0
+layout: normal
+mana_cost: {9}{R}
+type_line: Creature — Beast
+power/toughness: 9/7
+oracle_text:
+  Suspend 10—{R}
+  Sacrifice an artifact, creature, or land: Remove a time counter from this card. Activate only if this card is suspended.
+keywords: Suspend

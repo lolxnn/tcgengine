@@ -1,0 +1,18 @@
+(card "Ith, High Arcanist"
+  (oracle-id "eb933723-b879-44c8-bbc8-d8c84ce5ab12")
+  (cost {5}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 5)
+  ; Vigilance
+  (keyword vigilance)
+  ; {T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.
+  (activated (cost (tap))
+    (target t (permanents (and creature attacking)))
+    (untap t)
+    (effect :end-of-turn
+      (prevent (dealt-damage :source (s (is t)) :combat))
+      (prevent (dealt-damage :to-object (o (is t)) :combat))))
+  ; Suspend 4—{W}{U}
+  (keyword suspend 4 (cost {W}{U})))

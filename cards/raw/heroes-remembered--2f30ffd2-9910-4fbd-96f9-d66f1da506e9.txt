@@ -1,0 +1,9 @@
+name: Heroes Remembered
+oracle_id: 2f30ffd2-9910-4fbd-96f9-d66f1da506e9
+layout: normal
+mana_cost: {6}{W}{W}{W}
+type_line: Sorcery
+oracle_text:
+  You gain 20 life.
+  Suspend 10—{W} (Rather than cast this card from your hand, you may pay {W} and exile it with ten time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+keywords: Suspend

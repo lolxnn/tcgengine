@@ -1,0 +1,10 @@
+(card "Ancestral Vision"
+  (oracle-id "9728dec9-d482-4c7a-8cdc-44d010dc878d")
+  (types sorcery)
+  (colors blue)
+  ; Suspend 4—{U}
+  (keyword suspend 4 (cost {U}))
+  ; Target player draws three cards.
+  (spell
+    (target p (players))
+    (draw p 3)))

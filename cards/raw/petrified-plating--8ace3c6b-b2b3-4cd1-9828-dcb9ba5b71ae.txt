@@ -1,0 +1,10 @@
+name: Petrified Plating
+oracle_id: 8ace3c6b-b2b3-4cd1-9828-dcb9ba5b71ae
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2.
+  Suspend 2—{G} (Rather than cast this card from your hand, you may pay {G} and exile it with two time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+keywords: Suspend, Enchant

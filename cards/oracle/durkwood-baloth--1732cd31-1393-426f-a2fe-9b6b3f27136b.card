@@ -1,0 +1,8 @@
+(card "Durkwood Baloth"
+  (oracle-id "1732cd31-1393-426f-a2fe-9b6b3f27136b")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 5 5)
+  ; Suspend 5—{G}
+  (keyword suspend 5 (cost {G})))

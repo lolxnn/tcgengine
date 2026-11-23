@@ -1,0 +1,9 @@
+name: Rift Bolt
+oracle_id: 2b8afa9f-4236-4c02-a8d5-3c145caecfd6
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Rift Bolt deals 3 damage to any target.
+  Suspend 1—{R} (Rather than cast this card from your hand, you may pay {R} and exile it with a time counter on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+keywords: Suspend

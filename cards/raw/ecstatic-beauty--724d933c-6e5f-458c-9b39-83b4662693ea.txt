@@ -1,0 +1,9 @@
+name: Ecstatic Beauty
+oracle_id: 724d933c-6e5f-458c-9b39-83b4662693ea
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Exile the top three cards of your library. You may play those cards until end of turn. Put four time counters on each of those cards that has suspend.
+  Suspend 4—{R}
+keywords: Suspend

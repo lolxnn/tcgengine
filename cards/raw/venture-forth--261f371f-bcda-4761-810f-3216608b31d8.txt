@@ -1,0 +1,9 @@
+name: Venture Forth
+oracle_id: 261f371f-bcda-4761-810f-3216608b31d8
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Exile cards from the top of your library until you exile a land card. Put that card onto the battlefield and the rest on the bottom of your library in a random order. Exile Venture Forth with three time counters on it.
+  Suspend 3—{1}{G}
+keywords: Suspend

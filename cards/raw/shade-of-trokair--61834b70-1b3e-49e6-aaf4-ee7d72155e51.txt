@@ -1,0 +1,10 @@
+name: Shade of Trokair
+oracle_id: 61834b70-1b3e-49e6-aaf4-ee7d72155e51
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Shade
+power/toughness: 1/2
+oracle_text:
+  {W}: This creature gets +1/+1 until end of turn.
+  Suspend 3—{W} (Rather than cast this card from your hand, you may pay {W} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)
+keywords: Suspend

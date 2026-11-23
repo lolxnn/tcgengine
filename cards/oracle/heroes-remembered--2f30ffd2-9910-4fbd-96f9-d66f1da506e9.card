@@ -1,0 +1,8 @@
+(card "Heroes Remembered"
+  (oracle-id "2f30ffd2-9910-4fbd-96f9-d66f1da506e9")
+  (cost {6}{W}{W}{W})
+  (types sorcery)
+  ; You gain 20 life.
+  (spell (gain-life you 20))
+  ; Suspend 10—{W}
+  (keyword suspend 10 (cost {W})))

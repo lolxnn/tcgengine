@@ -1,0 +1,11 @@
+(card "Veiling Oddity"
+  (oracle-id "5297c493-59ec-43e9-9980-8ae03e3264d8")
+  (cost {3}{U})
+  (types creature)
+  (subtypes illusion)
+  (pt 2 3)
+  ; Suspend 4—{1}{U}
+  (keyword suspend 4 (cost {1}{U}))
+  ; When the last time counter is removed from this card while it's exiled, creatures can't be blocked this turn.
+  (triggered (counters-removed x (is this) :kind time :last) :zone exile
+    (effect :end-of-turn (affect (permanents creature) (unblockable)))))

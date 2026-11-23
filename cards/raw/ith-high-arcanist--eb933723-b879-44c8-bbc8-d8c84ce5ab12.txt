@@ -1,0 +1,11 @@
+name: Ith, High Arcanist
+oracle_id: eb933723-b879-44c8-bbc8-d8c84ce5ab12
+layout: normal
+mana_cost: {5}{W}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 3/5
+oracle_text:
+  Vigilance
+  {T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.
+  Suspend 4—{W}{U}
+keywords: Vigilance, Suspend

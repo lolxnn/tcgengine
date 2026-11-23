@@ -1,0 +1,9 @@
+name: Phthisis
+oracle_id: 530f088d-bfa1-4410-b1aa-ade8abdb2b7a
+layout: normal
+mana_cost: {3}{B}{B}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target creature. Its controller loses life equal to its power plus its toughness.
+  Suspend 5—{1}{B} (Rather than cast this card from your hand, you may pay {1}{B} and exile it with five time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+keywords: Suspend

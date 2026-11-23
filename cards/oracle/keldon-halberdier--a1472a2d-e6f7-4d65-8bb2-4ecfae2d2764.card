@@ -1,0 +1,10 @@
+(card "Keldon Halberdier"
+  (oracle-id "a1472a2d-e6f7-4d65-8bb2-4ecfae2d2764")
+  (cost {4}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 1)
+  ; First strike
+  (keyword first-strike)
+  ; Suspend 4—{R}
+  (keyword suspend 4 (cost {R})))

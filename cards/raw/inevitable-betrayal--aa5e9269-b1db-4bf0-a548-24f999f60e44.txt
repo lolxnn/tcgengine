@@ -1,0 +1,10 @@
+name: Inevitable Betrayal
+oracle_id: aa5e9269-b1db-4bf0-a548-24f999f60e44
+layout: normal
+mana_cost: 
+type_line: Sorcery
+color_indicator: U
+oracle_text:
+  Suspend 3—{1}{U}{U} (Rather than cast this card from your hand, pay {1}{U}{U} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+  Search target opponent's library for a creature card and put that card onto the battlefield under your control. Then that player shuffles.
+keywords: Suspend

@@ -1,0 +1,10 @@
+name: Resurgent Belief
+oracle_id: 0fcfef04-a954-4423-82b0-c70dc64a8fbc
+layout: normal
+mana_cost: 
+type_line: Sorcery
+color_indicator: W
+oracle_text:
+  Suspend 2—{1}{W} (Rather than cast this card from your hand, pay {1}{W} and exile it with two time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+  Return all enchantment cards from your graveyard to the battlefield. (Auras with nothing to enchant remain in your graveyard.)
+keywords: Suspend

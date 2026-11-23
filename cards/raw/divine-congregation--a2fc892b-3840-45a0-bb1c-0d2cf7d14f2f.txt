@@ -1,0 +1,9 @@
+name: Divine Congregation
+oracle_id: a2fc892b-3840-45a0-bb1c-0d2cf7d14f2f
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  You gain 2 life for each creature target player controls.
+  Suspend 5—{1}{W} (Rather than cast this card from your hand, you may pay {1}{W} and exile it with five time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+keywords: Suspend

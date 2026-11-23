@@ -1,0 +1,9 @@
+name: Arc Blade
+oracle_id: 2c7c42e1-b097-4443-aa02-1f1dfcbb9732
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Arc Blade deals 2 damage to any target. Exile Arc Blade with three time counters on it.
+  Suspend 3—{2}{R} (Rather than cast this card from your hand, you may pay {2}{R} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+keywords: Suspend

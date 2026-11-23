@@ -60,6 +60,7 @@ abilities/keywords/DashTest.java::testRegularCostReduction
 abilities/keywords/ExaltedTest.java::test_OwnAndGainAbilities
 abilities/keywords/FadingTest.java::testFadesAway
 abilities/keywords/FlashbackTest.java::testAltarsReap
+abilities/keywords/FlashbackTest.java::testFlashbackAncestralVision
 abilities/keywords/FlashbackTest.java::testFlashbackReturnToHandAndCastAgain
 abilities/keywords/FlashbackTest.java::testSnapcasterMageWithBlaze
 abilities/keywords/FlashbackTest.java::testSnapcasterMageWithRepeal
@@ -143,6 +144,7 @@ abilities/keywords/StormTest.java::testStormAndFlashback
 abilities/keywords/StormTest.java::testStormSpellCountered
 abilities/keywords/SurvivalTest.java::testRegularAttack
 abilities/keywords/SurvivalTest.java::testRegularNoAttack
+abilities/keywords/SuspendTest.java::test_Single_AncestralVisionCantBeCastDirectly
 abilities/keywords/TransformTest.java::testTransformCopy
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndying
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndyingWrath
@@ -326,6 +328,7 @@ cost/adventure/AdventureCardsTest.java::test_Cascade_FlaxenIntruder
 cost/adventure/AdventureCardsTest.java::test_SramsExpertise_CuriousPair
 cost/adventure/AdventureCardsTest.java::test_SramsExpertise_FlaxenIntruder
 cost/alternate/CastFromHandWithoutPayingManaCostTest.java::testCastingCreature
+cost/alternate/CastFromHandWithoutPayingManaCostTest.java::testCastingUnpayableCost
 cost/alternate/CastFromHandWithoutPayingManaCostTest.java::testColorlessMana
 cost/alternate/CastFromHandWithoutPayingManaCostTest.java::testSpellHasCostIfCastFromGraveyard
 cost/alternate/CastFromHandWithoutPayingManaCostTest.java::testSpellNoCost

@@ -1,0 +1,10 @@
+name: Viscerid Deepwalker
+oracle_id: 9dea848b-d758-46d0-829d-b096061fd460
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Homarid Warrior
+power/toughness: 2/3
+oracle_text:
+  {U}: This creature gets +1/+0 until end of turn.
+  Suspend 4—{U} (Rather than cast this card from your hand, you may pay {U} and exile it with four time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)
+keywords: Suspend

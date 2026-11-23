@@ -262,6 +262,15 @@ impl Game {
                 out.push((Cause::Procedure, Event::EffectStarted { id: e.id }, None));
             }
         }
+        // "Until you lose control of it": none of the objects it affects is under its controller's
+        // control any more (702.62a; a spell's set follows it onto the battlefield, 400.7a).
+        for e in self.state.effects().to_vec() {
+            if e.duration == tcg_ir::Duration::UntilControlLost
+                && !e.sets.iter().flatten().any(|&o| self.chars(o).is_some_and(|c| c.controller == e.ctx.you))
+            {
+                out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
+            }
+        }
         // One-way durations (611.2b, S4): end the first time the condition fails.
         for e in self.state.effects().to_vec() {
             if let tcg_ir::Duration::While(c) = &e.duration

@@ -84,6 +84,37 @@ impl Game {
         r
     }
 
+    /// 601.2a, 702.62c: whether `p` could begin to cast `o` now, by putting it onto the stack:
+    /// its timing (an instant, flash, or a sorcery's main phase with an empty stack) and the
+    /// rules forbidding it to be cast. Targets and costs come later (601.2c, 601.2h).
+    pub(crate) fn begin_check(&self, p: PlayerId, o: ObjectId) -> Result<(), Unplayable> {
+        let st = &self.state;
+        let Some(c) = self.chars(o) else { return Err(Unplayable::Unsupported) };
+        if c.is(CardType::Land) {
+            return Err(Unplayable::Land);
+        }
+        let flash_for = self
+            .legal_mods(Subject::Player(p))
+            .iter()
+            .any(|(m, ctx)| matches!(m, Mod::FlashFor(pred) if self.matches(*ctx, &[], o, pred)));
+        if !(c.is(CardType::Instant) || c.has("flash") || flash_for) {
+            if p != st.active() || !st.step().is_some_and(crate::state::Step::is_main) {
+                return Err(Unplayable::SorceryTiming);
+            }
+            if !st.stack().is_empty() {
+                return Err(Unplayable::StackNotEmpty);
+            }
+        }
+        if self
+            .legal_mods(Subject::Player(p))
+            .iter()
+            .any(|(m, ctx)| matches!(m, Mod::CantCast(pred) if self.matches(*ctx, &[], o, pred)))
+        {
+            return Err(Unplayable::CantCast);
+        }
+        Ok(())
+    }
+
     /// `cast_check` for one way of casting `o`: normally, or (716.3a) as its Adventure.
     pub(crate) fn way_check(&self, p: PlayerId, o: ObjectId, way: CastFace) -> Result<(), Unplayable> {
         let st = &self.state;
@@ -892,6 +923,10 @@ impl Game {
                 if let Some(cond) = &opts.cond
                     && !self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &env, cond).truthy()
                 {
+                    continue;
+                }
+                // 702.62a, 702.62c: "if you could begin to cast this card" (suspend).
+                if opts.castable && self.begin_check(p, o).is_err() {
                     continue;
                 }
                 if opts.sorcery
