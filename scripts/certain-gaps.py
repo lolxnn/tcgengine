@@ -34,12 +34,36 @@ INTRINSIC = {'first strike', 'double strike', 'trample', 'deathtouch', 'lifelink
              'wither', 'vigilance', 'flash'}
 
 
+def registry_status():
+    """`cards/gaps.tsv`'s status of each row id. Statuses of certain rows are set by hand when a
+    construct is built; they overrule what the corpus suggests (2026-11-23)."""
+    out = {}
+    path = os.path.join(corpus.ROOT, 'cards/gaps.tsv')
+    if os.path.exists(path):
+        for line in open(path, encoding='utf-8'):
+            if line.startswith('#') or not line.strip():
+                continue
+            f = line.rstrip('\n').split('\t')
+            out[f[0]] = f[1] if len(f) > 1 else ''
+    return out
+
+
+def modelled_layouts():
+    """The base layouts, and every layout whose registry row is `built` (room, prepare, …)."""
+    return MODELLED_LAYOUTS | {i.split('/', 1)[1] for i, s in registry_status().items()
+                               if i.startswith('layout/') and s == 'built'}
+
+
 def defined_keywords(cards):
-    """CR keyword rules the language has: prelude, intrinsic, or carried by a card we play."""
+    """CR keyword rules the language has: prelude, intrinsic, or carried by a card we play.
+    A keyword its registry row says is `open` is not had, though a card we play carries it: such a
+    card writes the keyword's abilities out (Blastoderm's fading, Conclave Sledge-Captain's backup)."""
     prelude = open(os.path.join(corpus.ROOT, 'cards/prelude.card'), encoding='utf-8').read()
     # Keywords (defkeyword) and keyword actions (defverb: explore, amass, goad, 701).
     have = {k.replace('-', ' ') for k in re.findall(r'\(def(?:keyword|verb) ([a-z-]+)', prelude)} | INTRINSIC
-    have |= {k['rule'] for c in cards if c['ours'] for k in c['keywords']}
+    status = registry_status()
+    have |= {k['rule'] for c in cards if c['ours'] for k in c['keywords']
+             if status.get('keyword/' + k['rule']) != 'open'}
     # A landwalk keyword in the prelude defines landwalk for the corpus's other land types only
     # as far as the prelude goes; keep the variant names it has.
     return have
@@ -60,22 +84,31 @@ def symbol_gap(sym):
     return {'C': 'colorless', 'S': 'snow', 'E': 'energy', 'Q': 'untap'}.get(sym, sym.lower())
 
 
+_LAYOUTS = None
+_BUILT = None
+
+
 def gaps_of(card, have):
+    global _LAYOUTS, _BUILT
+    if _LAYOUTS is None:
+        _LAYOUTS = modelled_layouts()
+        _BUILT = {i for i, s in registry_status().items() if s == 'built'}
     out = []
-    if card['layout'] not in MODELLED_LAYOUTS:
+    if card['layout'] not in _LAYOUTS:
         out.append(('layout', card['layout']))
-    # 709.5: Rooms share the split layout; split permanents with doors aren't modelled.
-    elif card['layout'] == 'split' and re.search(r'\bRoom\b', card.get('type_line', '')):
+    # 709.5: Rooms share the split layout; a gap until the room layout's row is built.
+    elif card['layout'] == 'split' and 'room' not in _LAYOUTS and re.search(r'\bRoom\b', card.get('type_line', '')):
         out.append(('layout', 'room'))
     costs = [card.get('mana_cost') or ''] + [f.get('mana_cost') or '' for f in card.get('faces', [])]
     for f in card.get('faces', []):
         for line in (f.get('oracle_text') or '').split('\n'):
             if ':' in line:
                 costs.append(line.split(':', 1)[0])
+    built = _BUILT
     for c in costs:
         for sym in re.findall(r'\{([^}]+)\}', c):
             g = symbol_gap(sym)
-            if g and ('cost', g) not in out:
+            if g and ('cost', g) not in out and f'cost/{g}' not in built:
                 out.append(('cost', g))
     for t, name in (('Battle', 'battle'),):
         if re.search(rf'\b{t}\b', card.get('type_line', '')) and ('type', name) not in out:

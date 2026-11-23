@@ -464,7 +464,7 @@ A card that can't be written exactly is not written. Name what is missing:
   number of corpus cards waiting for it: `python3 -I scripts/gaps.py list` (open gaps, largest
   first) and `python3 -I scripts/gaps.py show ID` (its row and matching cards). Ids look like
   `keyword/suspend`, `layout/class`, `cost/energy`, `prose/copy-ability`, `quarantine/dungeons`.
-  Don't run `gaps.py sync`, or `gaps.py` with no argument: see `docs/ROADMAP.md`.
+  `gaps.py rank` lists open gaps by the cards each alone blocks.
 - **If no row fits**, describe a new one: `NEW:` and a general construct, named after the rules
   concept, with its CR rule.
 - **List every missing construct of the card**, not only the first found.

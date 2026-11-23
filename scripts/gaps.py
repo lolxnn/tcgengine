@@ -5,6 +5,9 @@
     scripts/gaps.py sync              update cards/gaps.tsv: certain gaps from the corpus store,
                                       corpus counts for every pattern; hand columns are kept
     scripts/gaps.py list [KIND]       the registry, open gaps first, by corpus count
+    scripts/gaps.py rank [N]          open gaps by the cards each alone blocks (sole), then all
+    scripts/gaps.py loose             open prose rows whose pattern matches a card we play: they
+                                      classify nothing until repaired
     scripts/gaps.py show ID           one gap: its row and up to 20 matching cards
     scripts/gaps.py register FILE     record blocked cards from a conversion report: FILE has
                                       lines `CARD NAME<TAB>GAP_ID<TAB>CR RULES<TAB>SENTENCE`
@@ -25,7 +28,8 @@ cards/gaps.tsv, one row per gap:
   cost        prelude | ir-form | kernel | card-model, or empty until classed (plan M3)
   cards       corpus cards with it: certain gaps exactly (scripts/certain-gaps.py), prose gaps by
               their pattern
-  sole        certain gaps: cards for which it's the only certain gap
+  sole        open rows: cards for which it's the only known gap (certain, named by a
+              conversion attempt, or matched by a clean pattern: `card_gaps`)
   blocked     oracle ids of cards known to be blocked by it (a conversion attempt said so)
   pattern     prose gaps: a case-insensitive regex over Oracle text (all faces) naming its template
   description what's missing, in rules terms
@@ -179,6 +183,54 @@ def oracle_text(card):
     return '\n'.join(f['oracle_text'] for f in card['faces'])
 
 
+CERTAIN_KINDS = ('layout', 'keyword', 'cost', 'type')
+
+
+def pattern_classifiers(rows, cards):
+    """The open prose rows whose pattern classifies cards: a card matching it is blocked by it
+    without a conversion attempt. A pattern that matches a card we play is too loose, or the
+    construct is partly built, so it classifies nothing until it is repaired: those rows are
+    returned apart, with the cards we play that match. (Mechanical classification, 2026-11-23.)"""
+    clean, loose = {}, {}
+    ours = [oracle_text(c) for c in cards if c['ours']]
+    names = [c['name'] for c in cards if c['ours']]
+    for r in rows.values():
+        if r['status'] != 'open' or not r['pattern'] or r['id'].split('/')[0] in CERTAIN_KINDS:
+            continue
+        rx = re.compile(r['pattern'], re.I)
+        hits = [n for n, t in zip(names, ours) if rx.search(t)]
+        if hits:
+            loose[r['id']] = hits
+        else:
+            clean[r['id']] = rx
+    return clean, loose
+
+
+def card_gaps(rows, cards, have=None):
+    """Every card we don't play, with its known gaps: certain gaps (card data), the open rows a
+    conversion attempt named it in (`blocked`), and the clean pattern rows its text matches.
+    Quarantined cards are left out. {oracle id: set of row ids}; an empty set: not classified."""
+    if have is None:
+        have = certain_gaps.defined_keywords(cards)
+    clean, _ = pattern_classifiers(rows, cards)
+    named, quarantined = {}, set()
+    for r in rows.values():
+        for i in filter(None, r['blocked'].split(',')):
+            if r['status'] == 'open':
+                named.setdefault(i, set()).add(r['id'])
+            elif r['status'] == 'quarantine':
+                quarantined.add(i)
+    out = {}
+    for c in cards:
+        if c['ours'] or c['id'] in quarantined:
+            continue
+        gs = {f'{k}/{n}' for k, n in certain_gaps.gaps_of(c, have)} | named.get(c['id'], set())
+        text = oracle_text(c)
+        gs |= {i for i, rx in clean.items() if rx.search(text)}
+        out[c['id']] = gs
+    return out
+
+
 def sync():
     rows = read()
     if not rows:
@@ -215,12 +267,20 @@ def sync():
         kind, name = gid.split('/', 1)
         if kind not in ('layout', 'keyword', 'cost', 'type') or gid in count:
             continue
-        # No card has it any more: built if the language has it now, else a stale row (the gap
-        # was reclassified, as a layout's own keyword is) and dropped.
-        if name in have or name in certain_gaps.MODELLED_LAYOUTS:
+        # No card has it any more: built if the language has it now. Otherwise the row is kept as
+        # it is: a curated row of a certain kind (`cost/discard-hand`, `keyword/kicker-two-costs`)
+        # isn't found from card data, and its status and counts are set by hand.
+        if name in have or name in certain_gaps.modelled_layouts():
             rows[gid].update(status='built', cards=0, sole=0)
-        else:
-            del rows[gid]
+    # `sole`, every open row: the cards for which it is the only known gap (card_gaps).
+    sole = {}
+    for gs in card_gaps(rows, cards, have).values():
+        if len(gs) == 1:
+            g = next(iter(gs))
+            sole[g] = sole.get(g, 0) + 1
+    for r in rows.values():
+        if r['status'] == 'open':
+            r['sole'] = sole.get(r['id'], 0)
     texts = [oracle_text(c) for c in cards]
     # Prose gaps are counted by their pattern; a certain gap keeps its exact count (a pattern a
     # merge brought along is kept, but doesn't replace the count).
@@ -316,8 +376,7 @@ def register(path):
 
 def main():
     args = sys.argv[1:]
-    # Bare `gaps.py` used to run sync; sync's idea of what is built has fallen behind the
-    # registry (docs/ROADMAP.md), so it must be asked for by name.
+    # Bare `gaps.py` used to run sync; it rewrites the registry, so it must be asked for by name.
     if not args:
         sys.exit(__doc__)
     if args[0] == 'sync':
@@ -331,6 +390,15 @@ def main():
         for r in sorted(read().values(), key=lambda r: (r['status'] != 'open', -int(r['cards'] or 0))):
             if kind is None or r['id'].startswith(kind + '/'):
                 print(f'{r["status"]:10} {r["cards"]:>5} {r["sole"]:>5}  {r["id"]:40} {r["rule"]:10} {r["description"][:70]}')
+    elif args[0] == 'rank':
+        n = int(args[1]) if len(args) > 1 else 40
+        rows = [r for r in read().values() if r['status'] == 'open']
+        for r in sorted(rows, key=lambda r: (-int(r['sole'] or 0), -int(r['cards'] or 0)))[:n]:
+            print(f'{r["sole"]:>5} {r["cards"]:>5}  {r["id"]:45} {r["rule"]:12} {r["description"][:60]}')
+    elif args[0] == 'loose':
+        _, loose = pattern_classifiers(read(), corpus.load())
+        for i, hits in sorted(loose.items(), key=lambda x: -len(x[1])):
+            print(f'{len(hits):>4}  {i:50} {", ".join(hits[:4])}{" …" if len(hits) > 4 else ""}')
     elif args[0] == 'show':
         r = read().get(args[1])
         if r is None:

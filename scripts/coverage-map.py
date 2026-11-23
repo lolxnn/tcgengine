@@ -9,8 +9,8 @@ README.md, between the `coverage:start` and `coverage:end` markers):
 
   1. Cards: every card in scope (target/corpus/cards.jsonl), by the era of its first printing
      and the kind of product; playable (`tcg pool`), blocked by a known gap (a certain gap from
-     the card's data, scripts/certain-gaps.py, or a gap a conversion attempt named,
-     cards/gaps.tsv), quarantined, or not yet attempted.
+     the card's data, scripts/certain-gaps.py, a gap a conversion attempt named, or a clean
+     pattern row its text matches, cards/gaps.tsv), quarantined, or not yet attempted.
   2. Rules: every numbered rule of the Comprehensive Rules (docs/cr/cr.txt), by chapter and
      section; implemented with a test, implemented without one, partial, known missing, or not
      yet reviewed (docs/cr/annotations.json; tests cite rules with `CR:` lines).
@@ -87,13 +87,17 @@ def card_cells(cards, playable, registry, cg):
         f = line.rstrip('\n').split('\t')
         if not line.startswith('#') and len(f) > 6 and f[6] == 'blocked':
             named.add(f[0])
+    # A clean pattern row of the registry classifies the cards its text matches (gaps.py
+    # card_gaps), with no conversion attempt.
+    gp = load_import('gaps')
+    known = gp.card_gaps(gp.read(), cards, have)
     groups = collections.defaultdict(lambda: collections.defaultdict(list))
     for c in cards:
         if c['id'] in playable:
             s = 'good'
         elif c['id'] in quarantined:
             s = 'critical'
-        elif c['id'] in named or cg.gaps_of(c, have):
+        elif c['id'] in named or known.get(c['id']) or cg.gaps_of(c, have):
             s = 'warning'
         else:
             s = 'none'
