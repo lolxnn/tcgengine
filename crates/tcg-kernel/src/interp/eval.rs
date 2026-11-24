@@ -242,7 +242,12 @@ impl Game {
                 };
                 Value::Int(i64::from(n))
             }
-            Expr::Enchanted => self.state.object(ctx.this).and_then(|o| o.attached).map_or(Value::None, Value::Object),
+            // 608.2h: what it was attached to, if it has left.
+            Expr::Enchanted => match self.state.object(ctx.this) {
+                Some(o) => o.attached,
+                None => self.state.lki(ctx.this).and_then(|l| l.attached_to),
+            }
+            .map_or(Value::None, Value::Object),
             Expr::ManaSpent(x, color, Some(from)) => {
                 let s = ev(x).objects().first().map(|&o| self.state.mana_spent_from(o)).unwrap_or_default();
                 Value::Int(
@@ -627,7 +632,7 @@ impl Game {
         if w.subtypes.iter().any(|s| s == "equipment") && !t.is(tcg_ir::CardType::Creature) {
             return false;
         }
-        if let Some(card) = self.state.object(what).map(|o| o.card)
+        if let Some(card) = self.state.object(what).map(|_| self.face_card(what))
             && let Some(pred) = self.db.def(card).abilities.iter().find_map(|a| match a {
                 tcg_ir::Ability::Enchant(p) => Some(p),
                 _ => None,
@@ -639,9 +644,9 @@ impl Game {
             }
         }
         !self
-            .legal_mods(crate::chars::Subject::Object(to))
+            .legal_mods_env(crate::chars::Subject::Object(to))
             .iter()
-            .any(|(m, ctx)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*ctx, &[], what, p)))
+            .any(|(m, ctx, env)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*ctx, env, what, p)))
     }
 
     /// The counters of `kind` on an object; `any` counts every kind (122.1).

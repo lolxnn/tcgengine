@@ -1,0 +1,12 @@
+(card "Noble Quarry"
+  (oracle-id "d549abd0-fea5-417f-93f9-255cb87ec989")
+  (cost {2}{G})
+  (types enchantment creature)
+  (subtypes unicorn)
+  (pt 1 1)
+  ; Bestow {5}{G}
+  (bestow (cost {5}{G}))
+  ; All creatures able to block this creature or enchanted creature do so.
+  (static (affect (permanents (or (is this) (is (enchanted)))) (lure)))
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1))))

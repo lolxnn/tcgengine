@@ -1,0 +1,12 @@
+(card "Triton Wavebreaker"
+  (oracle-id "d2309fba-4273-4084-b206-642a43975c34")
+  (cost {U})
+  (types enchantment creature)
+  (subtypes merfolk wizard)
+  (pt 1 1)
+  ; Bestow {1}{U}
+  (bestow (cost {1}{U}))
+  ; As long as this permanent is a creature, it has prowess. (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (static :if (holds this creature) (affect this (add-ability (keyword prowess))))
+  ; Enchanted creature gets +1/+1 and has prowess.
+  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword prowess)))))

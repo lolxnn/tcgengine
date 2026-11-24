@@ -210,6 +210,9 @@ abilities a symbol has: in the raw Oracle text, abilities outside the striations
 "Station (…)" line; an unprefixed line after an "N+ | …" line belongs to that striation. See
 Atmospheric Greenhouse.
 
+**Bestow** (702.103): the card field `(bestow (cost …))`, no `(enchant …)` and no keyword; "enchanted
+creature gets …" is a static on `(enchanted)`, "if this is an Aura" `(subtype aura)`. See Boon Satyr.
+
 **Sagas** (714): each chapter ability is `(chapter 1 2 BODY…)` (chapters I and II) or
 `(chapter 3 BODY…)`. See The Sea Devils.
 
@@ -400,6 +403,9 @@ paying: `(play-free X)`.
 
 **Keyword actions in the prelude**: `(explore this)`, `(amass you orc 2)`, `(bolster N)`, and
 scry, surveil, mill, fight, investigate, proliferate, regenerate.
+
+**Monstrosity, the Ring**: `(monstrosity N)`, `(adapt N)`, `(the-ring-tempts-you)`; their triggers and
+"is monstrous", "is your Ring-bearer" are in the prelude's comments.
 
 **Designations**: `(prepare X)`, `(unprepare X)`; an effect that plots a card is `(plot X)` on
 the exiled card.

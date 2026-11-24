@@ -1,0 +1,12 @@
+(card "Leafcrown Dryad"
+  (oracle-id "01914751-af8e-4aea-a254-6fa4f9fd3457")
+  (cost {1}{G})
+  (types enchantment creature)
+  (subtypes nymph dryad)
+  (pt 2 2)
+  ; Bestow {3}{G}
+  (bestow (cost {3}{G}))
+  ; Reach
+  (keyword reach)
+  ; Enchanted creature gets +2/+2 and has reach.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword reach)))))

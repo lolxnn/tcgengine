@@ -67,8 +67,19 @@ impl Game {
         for &id in self.state.battlefield() {
             let Some(to) = self.state.object(id).and_then(|o| o.attached) else { continue };
             let equipment = self.chars(id).is_some_and(|c| c.subtypes.iter().any(|s| s == "equipment"));
-            if equipment && !self.attachment_legal(id, to) {
+            let creature = self.chars(id).is_some_and(|c| c.is(CardType::Creature));
+            if equipment && !creature && !self.attachment_legal(id, to) {
                 out.push((Cause::Sba, Event::Unattach { object: id, from: to }));
+            }
+        }
+        // 704.5p, 303.4d: a creature attached to something becomes unattached (an Aura that is also a
+        // creature then goes to the graveyard, 704.5m; a bestowed one ceases to be bestowed,
+        // 702.103f).
+        for &id in self.state.battlefield() {
+            if let Some(from) = self.state.object(id).and_then(|o| o.attached)
+                && self.chars(id).is_some_and(|c| c.is(CardType::Creature))
+            {
+                out.push((Cause::Sba, Event::Unattach { object: id, from }));
             }
         }
         // 704.5i: a planeswalker with loyalty 0.
@@ -116,7 +127,7 @@ impl Game {
                 }
                 continue;
             }
-            let Some(pred) = self.db.def(o.card).abilities.iter().find_map(|a| match a {
+            let Some(pred) = self.db.def(self.face_card(id)).abilities.iter().find_map(|a| match a {
                 tcg_ir::Ability::Enchant(p) => Some(p.clone()),
                 _ => None,
             }) else {
@@ -124,9 +135,24 @@ impl Game {
             };
             let ctx = crate::interp::Ctx { this: id, you: self.controller(id), it: None };
             let ok = o.attached.is_some_and(|t| {
-                self.state.object(t).is_some_and(|x| x.zone == Zone::Battlefield) && self.matches(ctx, &[], t, &pred)
+                self.state.object(t).is_some_and(|x| x.zone == Zone::Battlefield)
+                    && self.matches(ctx, &[], t, &pred)
+                    // 702.16c: nor to something with protection from it.
+                    && self.attachment_legal(id, t)
             });
-            if !ok {
+            // 702.103f: a bestowed Aura becomes unattached and ceases to be bestowed instead.
+            if o.attached.is_some() && self.chars(id).is_some_and(|c| c.is(CardType::Creature)) {
+                continue; // 303.4d: it becomes unattached first (above).
+            }
+            if !ok && o.bestowed {
+                out.push((
+                    Cause::Sba,
+                    match o.attached {
+                        Some(from) => Event::Unattach { object: id, from },
+                        None => Event::Bestowed { object: id, on: false },
+                    },
+                ));
+            } else if !ok {
                 out.push((Cause::Sba, move_to(id, Zone::Graveyard, Position::Top)));
             }
         }

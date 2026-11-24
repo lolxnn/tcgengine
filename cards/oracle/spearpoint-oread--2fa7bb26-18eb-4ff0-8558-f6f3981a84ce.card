@@ -1,0 +1,12 @@
+(card "Spearpoint Oread"
+  (oracle-id "2fa7bb26-18eb-4ff0-8558-f6f3981a84ce")
+  (cost {2}{R})
+  (types enchantment creature)
+  (subtypes nymph)
+  (pt 2 2)
+  ; Bestow {5}{R}
+  (bestow (cost {5}{R}))
+  ; First strike
+  (keyword first-strike)
+  ; Enchanted creature gets +2/+2 and has first strike.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword first-strike)))))

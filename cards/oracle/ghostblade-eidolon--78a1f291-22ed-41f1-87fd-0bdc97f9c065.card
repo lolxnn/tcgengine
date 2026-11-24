@@ -1,0 +1,12 @@
+(card "Ghostblade Eidolon"
+  (oracle-id "78a1f291-22ed-41f1-87fd-0bdc97f9c065")
+  (cost {2}{W})
+  (types enchantment creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; Bestow {5}{W}
+  (bestow (cost {5}{W}))
+  ; Double strike (This creature deals both first-strike and regular combat damage.)
+  (keyword double-strike)
+  ; Enchanted creature gets +1/+1 and has double strike.
+  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword double-strike)))))

@@ -35,6 +35,7 @@ pub struct CardDb {
     /// 716.2: each adventurer card's Adventure, a definition of its own.
     adventure: Vec<Option<CardId>>,
     prototype: Vec<Option<CardId>>,
+    bestow: Vec<Option<CardId>>,
     prepare: Vec<Option<CardId>>,
     /// 709.1: each split card's two halves, definitions of their own.
     halves: Vec<Option<(CardId, CardId)>>,
@@ -84,6 +85,19 @@ impl CardDb {
         self.prototype.get(c.0 as usize).copied().flatten()
     }
 
+    /// 702.103b: the characteristics of a bestow card while bestowed.
+    pub fn bestow_of(&self, c: CardId) -> Option<CardId> {
+        self.bestow.get(c.0 as usize).copied().flatten()
+    }
+
+    /// The bestow card whose bestowed characteristics `face` is.
+    pub(crate) fn bestow_base(&self, face: CardId) -> Option<CardId> {
+        if !self.def(face).subtypes.iter().any(|s| s == "aura") {
+            return None;
+        }
+        self.bestow.iter().position(|b| *b == Some(face)).map(|i| CardId(i as u32))
+    }
+
     /// 716.2: the Adventure of an adventurer card.
     pub fn adventure_of(&self, c: CardId) -> Option<CardId> {
         self.adventure.get(c.0 as usize).copied().flatten()
@@ -117,6 +131,9 @@ impl CardDb {
             if let Some(p) = &mut c.prototype {
                 p.normalize();
             }
+            if let Some((b, _)) = &mut c.bestow {
+                b.normalize();
+            }
             if let Some(p) = &mut c.prepare {
                 p.normalize();
             }
@@ -139,6 +156,14 @@ impl CardDb {
             if let Some(a) = cards[i].adventure.clone() {
                 adventure[i] = Some(CardId(cards.len() as u32));
                 cards.push(*a);
+            }
+        }
+        // 702.103b: and a bestowed card's characteristics.
+        let mut bestow = alloc::vec![None; printed];
+        for i in 0..printed {
+            if let Some((b, _)) = cards[i].bestow.clone() {
+                bestow[i] = Some(CardId(cards.len() as u32));
+                cards.push(*b);
             }
         }
         // 719.2: and a prototype's alternative characteristics.
@@ -207,6 +232,7 @@ impl CardDb {
                     back: None,
                     adventure: None,
                     prototype: None,
+                    bestow: None,
                     prepare: None,
                     modal: false,
                     halves: Vec::new(),
@@ -260,6 +286,7 @@ impl CardDb {
         back.resize(cards.len(), None);
         adventure.resize(cards.len(), None);
         prototype.resize(cards.len(), None);
+        bestow.resize(cards.len(), None);
         prepare.resize(cards.len(), None);
         halves.resize(cards.len(), None);
         let mut h = SipHasher128::default();
@@ -306,6 +333,7 @@ impl CardDb {
             back,
             adventure,
             prototype,
+            bestow,
             prepare,
             halves,
             identity,

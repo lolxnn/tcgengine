@@ -1,0 +1,10 @@
+(card "Nyxborn Triton"
+  (oracle-id "cdd37bbf-09db-4c1f-9947-312de48a0f4c")
+  (cost {2}{U})
+  (types enchantment creature)
+  (subtypes merfolk)
+  (pt 2 3)
+  ; Bestow {4}{U}
+  (bestow (cost {4}{U}))
+  ; Enchanted creature gets +2/+3.
+  (static (affect (enchanted) (modify-pt 2 3))))

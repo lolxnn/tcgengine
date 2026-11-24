@@ -1,0 +1,13 @@
+(card "Kestia, the Cultivator"
+  (oracle-id "21620bfc-8ef0-4e43-b675-d0bbad86e83d")
+  (cost {1}{G}{W}{U})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes nymph)
+  (pt 4 4)
+  ; Bestow {3}{G}{W}{U}
+  (bestow (cost {3}{G}{W}{U}))
+  ; Enchanted creature gets +4/+4.
+  (static (affect (enchanted) (modify-pt 4 4)))
+  ; Whenever an enchanted creature or enchantment creature you control attacks, draw a card.
+  (triggered (attacks x (and creature (or enchanted enchantment) (controlled-by you))) (draw you 1)))

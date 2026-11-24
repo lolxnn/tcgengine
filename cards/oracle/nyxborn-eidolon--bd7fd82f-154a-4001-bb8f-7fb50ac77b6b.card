@@ -1,0 +1,10 @@
+(card "Nyxborn Eidolon"
+  (oracle-id "bd7fd82f-154a-4001-bb8f-7fb50ac77b6b")
+  (cost {1}{B})
+  (types enchantment creature)
+  (subtypes spirit)
+  (pt 2 1)
+  ; Bestow {4}{B}
+  (bestow (cost {4}{B}))
+  ; Enchanted creature gets +2/+1.
+  (static (affect (enchanted) (modify-pt 2 1))))

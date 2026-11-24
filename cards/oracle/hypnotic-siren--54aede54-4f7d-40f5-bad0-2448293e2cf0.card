@@ -1,0 +1,14 @@
+(card "Hypnotic Siren"
+  (oracle-id "54aede54-4f7d-40f5-bad0-2448293e2cf0")
+  (cost {U})
+  (types enchantment creature)
+  (subtypes siren)
+  (pt 1 1)
+  ; Bestow {5}{U}{U}
+  (bestow (cost {5}{U}{U}))
+  ; Flying
+  (keyword flying)
+  ; You control enchanted creature.
+  (static (affect (enchanted) (control you)))
+  ; Enchanted creature gets +1/+1 and has flying.
+  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword flying)))))

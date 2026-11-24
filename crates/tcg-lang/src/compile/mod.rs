@@ -406,7 +406,17 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     if card.abilities.len() != own as usize {
         return err(form, "internal: ability count mismatch while hoisting");
     }
-    card.abilities.extend(hoisted.into_iter().map(|a| Ability::Hidden(Box::new(a))));
+    // 719.5, 702.103b: the card's other characteristics as a prototyped or bestowed spell keep its
+    // abilities in the same places (their enchant ability last).
+    let hoisted: Vec<Ability> = hoisted.into_iter().map(|a| Ability::Hidden(Box::new(a))).collect();
+    if let Some(p) = &mut card.prototype {
+        p.abilities.extend(hoisted.iter().cloned());
+    }
+    if let Some((b, _)) = &mut card.bestow {
+        let at = own as usize;
+        b.abilities.splice(at..at, hoisted.iter().cloned());
+    }
+    card.abilities.extend(hoisted);
     // 709.4: a split card's own characteristics are its halves' combined: both names, the
     // combined mana cost, each card type and subtype, each non-spell ability (a spell is cast
     // only as one half, 709.3). Recorded bound (709.4a): the name is "A // B", one name.
@@ -463,11 +473,13 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         back: None,
         adventure: None,
         prototype: None,
+        bestow: None,
         prepare: None,
         modal: false,
         halves: Vec::new(),
     };
     // Hidden abilities by name: their index among the card's abilities (for `grant-own`).
+    let mut bestow: Option<&Sx> = None;
     let mut prototype: Option<(tcg_ir::ManaCost, i32, i32)> = None;
     let mut hidden: HashMap<String, u16> = HashMap::new();
     let mut n = 0u16;
@@ -579,6 +591,15 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     _ => return err(f, "(prototype MANA POWER TOUGHNESS)"),
                 }
             }
+            //: (bestow (cost …))
+            //: The bestow cost (702.103a): an alternative cost; cast for it, the spell and the permanent it
+            //: becomes are an Aura with enchant creature and not a creature, until bestowed ends (702.103b,
+            //: 702.103e-f). The field is the whole ability: no `(keyword bestow)` is written. A cost with X
+            //: announces X.
+            "bestow" => {
+                let c = rest.first().ok_or_else(|| Error { message: "(bestow (cost …))".into(), span: f.span() })?;
+                bestow = Some(c);
+            }
             //: (prepare-spell "NAME" FIELD… ABILITY…)
             //: A preparation card's prepare spell, written like a card: the characteristics of the copies that
             //: may be cast (723.2, 723.3); the card itself is never cast with them.
@@ -685,6 +706,18 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 );
             }
         }
+    }
+    // 702.103b: bestowed, it is an Aura enchantment with enchant creature (last, so the other
+    // abilities keep their places) and no creature.
+    if let Some(c) = bestow {
+        let cost = programs::constant_cost(c, prelude)?;
+        let mut aura = card.clone();
+        aura.types.retain(|t| *t != CardType::Creature);
+        aura.subtypes.retain(|s| !tcg_ir::CREATURE_TYPES.contains(&s.as_str()));
+        aura.subtypes.push("aura".into());
+        (aura.power, aura.toughness) = (None, None);
+        aura.abilities.push(tcg_ir::Ability::Enchant(tcg_ir::Pred::Type(CardType::Creature)));
+        card.bestow = Some((Box::new(aura), cost));
     }
     // 719.3b, 719.5: the prototype is the card with the other mana cost, power and toughness; no
     // color indicator, so its color is that mana cost's (105.2).

@@ -43,6 +43,7 @@ impl Game {
                 // 601.3e: the card, or a face it can be cast as (an Adventure, a back face).
                 let faces = [
                     self.db.adventure_of(self.state.object(o).expect("top card").card),
+                    self.db.bestow_of(self.state.object(o).expect("top card").card),
                     self.db.back_of(self.state.object(o).expect("top card").card),
                 ];
                 self.legal_mods(Subject::Player(p)).iter().any(|(m, ctx)| {
@@ -124,6 +125,7 @@ impl Game {
             CastFace::Front | CastFace::Prototype => card,
             CastFace::Adventure => self.db.adventure_of(card).expect("an Adventure"),
             CastFace::Back => self.db.back_of(card).expect("a back face"),
+            CastFace::Bestow => self.db.bestow_of(card).expect("a bestow card"),
             CastFace::Half(h) => {
                 let (l, r) = self.db.halves_of(card).expect("a split card");
                 if h == 0 { l } else { r }
@@ -140,12 +142,22 @@ impl Game {
             || d.abilities.iter().any(|a| matches!(a, Ability::Keyword(k, _) if k == "flash")),
             |c| c.has("flash"),
         );
+        // 702.103d: cast bestowed, only its characteristics as a bestowed spell count for what may
+        // be cast, and when.
+        if way == CastFace::Bestow {
+            self.casting_probe.set(Some(o));
+            self.probe_face.set(Some(way));
+        }
+        let judged =
+            |ok: &dyn Fn(&Mod, Ctx) -> bool| self.legal_mods(Subject::Player(p)).iter().any(|(m, ctx)| ok(m, *ctx));
+        let cant = judged(&|m, ctx| matches!(m, Mod::CantCast(pred) if self.matches(ctx, &[], o, pred)));
         // 702.8a: flash lets a spell be cast any time an instant could be; 601.3b: so does an
         // effect letting the player cast it as though it had flash.
-        let flash_for = self
-            .legal_mods(Subject::Player(p))
-            .iter()
-            .any(|(m, ctx)| matches!(m, Mod::FlashFor(pred) if self.matches(*ctx, &[], o, pred)));
+        let flash_for = judged(&|m, ctx| matches!(m, Mod::FlashFor(pred) if self.matches(ctx, &[], o, pred)));
+        if way == CastFace::Bestow {
+            self.casting_probe.set(None);
+            self.probe_face.set(None);
+        }
         if !(is(CardType::Instant) || has_flash || flash_for) || self.plot_timing(p, o) {
             if p != st.active() || !st.step().is_some_and(crate::state::Step::is_main) {
                 return Err(Unplayable::SorceryTiming);
@@ -155,11 +167,7 @@ impl Game {
             }
         }
         // 101.2: "can't cast" rules on the player (split second).
-        if self
-            .legal_mods(Subject::Player(p))
-            .iter()
-            .any(|(m, ctx)| matches!(m, Mod::CantCast(pred) if self.matches(*ctx, &[], o, pred)))
-        {
+        if cant {
             return Err(Unplayable::CantCast);
         }
         let ctx = Ctx { this: o, you: p, it: None };
@@ -180,7 +188,7 @@ impl Game {
                 prog.header.additional_cost.clone(),
             ),
             // A permanent spell: an Aura targets what it will enchant (303.4a).
-            None => (self.targets_possible(ctx, &[], &self.aura_targets(card)), self.card_additional_cost(card)),
+            None => (self.targets_possible(ctx, &[], &self.aura_targets(face)), self.card_additional_cost(face)),
         };
         // 601.2b: X is announced before targets are chosen, and they may depend on it ("target
         // creature card with mana value X"): with X in the cost their existence is checked when
@@ -188,11 +196,14 @@ impl Game {
         // test: the spell was never offered.
         // Offered only if some X the player could pay has a target (else every attempt would be
         // rolled back).
-        let x_cost = d.mana_cost.is_some_and(|m| m.x > 0);
+        let x_cost = match (way, &self.db.def(card).bestow) {
+            (CastFace::Bestow, Some((_, cost))) => cost.mana.is_some_and(|m| m.x > 0),
+            _ => d.mana_cost.is_some_and(|m| m.x > 0),
+        };
         let some_x = || {
             let targets = match spell {
                 Some(prog) => prog.header.targets.clone(),
-                None => self.aura_targets(card),
+                None => self.aura_targets(face),
             };
             (0..=self.mana_potential(p).min(40)).any(|x| {
                 self.x_probe.set(Some((o, x)));
@@ -568,6 +579,16 @@ impl Game {
             face: CastFace::Prototype,
             label: None,
         });
+        // 702.103a: a bestow card may be cast bestowed, for its bestow cost (an alternative cost).
+        let bestow = self.db.def(obj.card).bestow.as_ref().map(|(_, cost)| CastMode {
+            alt: Some(cost.clone()),
+            exile: false,
+            coupled: false,
+            face_down: false,
+            down_as: crate::state::FaceDown::Plain,
+            face: CastFace::Bestow,
+            label: Some("bestow".into()),
+        });
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
         if obj.zone == Zone::Hand {
@@ -575,6 +596,7 @@ impl Game {
             out.extend(adventure.clone());
             out.extend(back.clone());
             out.extend(proto.clone());
+            out.extend(bestow.clone());
         } else if top {
             // 601.3e: a permission to cast spells matching PRED from the top of the library is
             // judged by the face each way casts: Melek casts Treats to Share (an instant), not
@@ -589,7 +611,9 @@ impl Game {
                 .collect();
             // The front by its own characteristics: a card with other faces is judged per face
             // (`matches` reads an adventurer card as either).
-            let multi = self.db.adventure_of(obj.card).is_some() || self.db.back_of(obj.card).is_some();
+            let multi = self.db.adventure_of(obj.card).is_some()
+                || self.db.bestow_of(obj.card).is_some()
+                || self.db.back_of(obj.card).is_some();
             let card_ok = preds.iter().any(|(pr, ctx)| {
                 self.matches(*ctx, &[], o, pr) && (!multi || crate::interp::def_matches(self.db.def(obj.card), pr))
             });
@@ -603,6 +627,10 @@ impl Game {
             if face_ok(self.db.adventure_of(obj.card)) {
                 out.extend(adventure.clone());
             }
+            // 702.103d: judged by the characteristics it would have bestowed.
+            if face_ok(self.db.bestow_of(obj.card)) {
+                out.extend(bestow.clone());
+            }
             if face_ok(self.db.back_of(obj.card)) {
                 out.extend(back.clone());
             }
@@ -613,6 +641,12 @@ impl Game {
             out.extend(adventure.clone());
             out.extend(back.clone());
             out.extend(proto.clone());
+            out.extend(bestow.clone());
+        }
+        // 702.103a: from any zone an effect lets them play that card from. (A permission for some
+        // kind of spells, "cast creature spells from your graveyard", isn't read here: 702.103d.)
+        if self.may_play(p, o) {
+            out.extend(bestow.clone());
         }
         // 716.3d: sent on an Adventure, it may be cast from exile, but not as an Adventure.
         if obj.zone == Zone::Exile && self.state.on_adventure(o, p) {

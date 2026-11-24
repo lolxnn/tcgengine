@@ -1,0 +1,12 @@
+(card "Observant Alseid"
+  (oracle-id "0eb0c9d2-bc5a-4ba3-bd83-57af1da51c3b")
+  (cost {2}{W})
+  (types enchantment creature)
+  (subtypes nymph)
+  (pt 2 2)
+  ; Bestow {4}{W}
+  (bestow (cost {4}{W}))
+  ; Vigilance
+  (keyword vigilance)
+  ; Enchanted creature gets +2/+2 and has vigilance.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword vigilance)))))

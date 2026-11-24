@@ -1,0 +1,14 @@
+(card "Heliod's Emissary"
+  (oracle-id "182c9af9-d867-4848-ab36-ac7b1914f41a")
+  (cost {3}{W})
+  (types enchantment creature)
+  (subtypes elk)
+  (pt 3 3)
+  ; Bestow {6}{W}
+  (bestow (cost {6}{W}))
+  ; Whenever this creature or enchanted creature attacks, tap target creature an opponent controls.
+  (triggered (attacks x (or (is this) (is (enchanted))))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t))
+  ; Enchanted creature gets +3/+3.
+  (static (affect (enchanted) (modify-pt 3 3))))

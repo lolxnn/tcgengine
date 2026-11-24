@@ -326,13 +326,15 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
     // 702.11b hexproof (opponents' spells and abilities); 702.16b protection from the source.
     let source = g.chars(ctx.this);
     out.retain(|t| match t {
-        TargetChoice::Object(o) => g.legal_mods(crate::chars::Subject::Object(*o)).iter().all(|(m, mctx)| match m {
-            tcg_ir::Mod::Hexproof => g.chars(*o).is_none_or(|c| c.controller == ctx.you),
-            tcg_ir::Mod::Protection(p) | tcg_ir::Mod::CantBeTargetedBy(p) => {
-                source.is_none() || !g.matches(*mctx, &[], ctx.this, p)
-            }
-            _ => true,
-        }),
+        TargetChoice::Object(o) => {
+            g.legal_mods_env(crate::chars::Subject::Object(*o)).iter().all(|(m, mctx, menv)| match m {
+                tcg_ir::Mod::Hexproof => g.chars(*o).is_none_or(|c| c.controller == ctx.you),
+                tcg_ir::Mod::Protection(p) | tcg_ir::Mod::CantBeTargetedBy(p) => {
+                    source.is_none() || !g.matches(*mctx, menv, ctx.this, p)
+                }
+                _ => true,
+            })
+        }
         _ => true,
     });
     // 702.16j: a player with protection from everything can't be targeted; 702.11c: a player

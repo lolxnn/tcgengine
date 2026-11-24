@@ -35,6 +35,9 @@ abilities/keywords/BargainTest.java::testCantBargainOn7ManaGlutton
 abilities/keywords/BargainTest.java::testCantBargainWithRestriction
 abilities/keywords/BargainTest.java::testNoBargainOn7ManaGlutton
 abilities/keywords/BattleCryTest.java::testBoostDurationNotNextTurn
+abilities/keywords/BestowTest.java::bestowEnchantmentBecomesCreature
+abilities/keywords/BestowTest.java::bestowMogissWarhound
+abilities/keywords/BestowTest.java::bestowStaysEnchantment
 abilities/keywords/BloodthirstTest.java::testNormal
 abilities/keywords/BolsterTest.java::Basic1Test
 abilities/keywords/BolsterTest.java::Basic2Test
@@ -739,6 +742,9 @@ single/mh3/PheliaExuberantShepherdTest.java::test_Simple_Owned
 single/mh3/PheliaExuberantShepherdTest.java::test_Stifle
 single/mh3/RipplesOfUndeathTest.java::test_CantPay
 single/mh3/RipplesOfUndeathTest.java::test_Pay
+single/mh3/SpringheartNantukoTest.java::test_Bestow_Dontpay
+single/mh3/SpringheartNantukoTest.java::test_Bestow_Pay
+single/mh3/SpringheartNantukoTest.java::test_NotBestowed
 single/mh3/StrixSerenadeTest.java::test_Simple
 single/mh3/StrixSerenadeTest.java::test_Simple_OwnSpellTargetted
 single/mh3/TheCreationOfAvacynTest.java::test_Creature_DontPutIntoPlay

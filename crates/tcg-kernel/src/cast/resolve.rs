@@ -54,14 +54,16 @@ impl Game {
             return Next::Then(propose(Cause::Resolve, vec![e]));
         }
         let Some(key) = key else {
+            // 702.103b: a bestowed spell is the Aura it was cast as.
+            let face = self.face_card(object);
             // 608.3b: an Aura spell whose target is illegal doesn't resolve.
-            let players = self.enchant_players(card);
-            let pred = self.enchant_pred(card);
+            let players = self.enchant_players(face);
+            let pred = self.enchant_pred(face);
             if pred.is_some() || players.is_some() {
                 let sctx = Ctx { this: object, you: controller, it: None };
                 let legal = data.targets.first().copied().flatten().is_some_and(|t| {
                     // Still a legal target (hexproof, protection …) and still enchantable.
-                    let candidates = self.targets_of(ProgKey { card, ability: u16::MAX });
+                    let candidates = self.targets_of(ProgKey { card: face, ability: u16::MAX });
                     let still = candidates.first().is_some_and(|slot| {
                         crate::interp::target_candidates(self, sctx, &data.env, &slot.from).contains(&t)
                     });
@@ -85,6 +87,14 @@ impl Game {
                     controller: if legal { Some(controller) } else { None },
                     new: None,
                 };
+                // 608.3b, 702.103e: a bestowed Aura spell ceases to be bestowed and resolves as a
+                // creature spell.
+                if !legal && self.state.object(object).is_some_and(|o| o.bestowed) {
+                    return Next::Call(
+                        Frame::Resolve { object, stage: 0 },
+                        propose(Cause::Resolve, vec![Event::Bestowed { object, on: false }]),
+                    );
+                }
                 if !legal {
                     return Next::Then(propose(Cause::Fizzle, vec![e]));
                 }

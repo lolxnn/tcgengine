@@ -156,6 +156,8 @@ pub enum CastFace {
     Half(u8),
     /// 719.3, 702.160a: a prototyped spell.
     Prototype,
+    /// 702.103a: a bestowed Aura spell.
+    Bestow,
 }
 
 impl CastFrame {

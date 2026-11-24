@@ -344,6 +344,7 @@ impl State {
                             transformed: false,
                             transformed_at: 0,
                             prototyped: false,
+                            bestowed: false,
                             base_pt: None,
                             attached_player: None,
                             known_to: all,
@@ -397,6 +398,8 @@ impl State {
                             transformed: o.transformed,
                             transformed_at: 0,
                             prototyped: o.prototyped,
+                            // 702.103c: a copy of a bestowed Aura spell is bestowed.
+                            bestowed: o.bestowed,
                             base_pt: None,
                             attached_player: None,
                             ..o
@@ -603,7 +606,12 @@ impl State {
                 o.attached_player = Some(*to);
                 o.timestamp = ts;
             }
-            Event::Unattach { object, .. } => self.object_mut(*object).attached = None,
+            Event::Unattach { object, .. } => {
+                let o = self.object_mut(*object);
+                o.attached = None;
+                // 702.103f: a bestowed Aura that becomes unattached ceases to be bestowed.
+                o.bestowed = false;
+            }
             Event::ChooseX { object, x } => self.stack_data_mut(*object).x = *x,
             Event::LoyaltyActivated { object } => self.core.loyalty_used.push(*object),
             Event::RemoveCounters { object, kind, amount } => {
@@ -624,6 +632,7 @@ impl State {
                     d.spent_from.push((*color, s.clone()));
                 }
             }
+            Event::Bestowed { object, on } => self.object_mut(*object).bestowed = *on,
             Event::Prototyped { object } => self.object_mut(*object).prototyped = true,
             // 723.3a: not twice; 723.3c: the copy in exile, its controller's (a copy of a card:
             // token-like, it ceases to exist once the permanent leaves or is unprepared).
@@ -666,6 +675,7 @@ impl State {
                             transformed: false,
                             transformed_at: 0,
                             prototyped: false,
+                            bestowed: false,
                             base_pt: None,
                             attached_player: None,
                             known_to: all,
@@ -837,6 +847,7 @@ impl State {
                                 transformed: false,
                                 transformed_at: 0,
                                 prototyped: false,
+                                bestowed: false,
                                 base_pt: *pt,
                                 attached_player: None,
                                 known_to: PlayerSet::all(self.players()),
@@ -905,6 +916,7 @@ impl State {
                                 transformed: false,
                                 transformed_at: 0,
                                 prototyped: false,
+                                bestowed: false,
                                 base_pt: None,
                                 attached_player: None,
                                 known_to: PlayerSet::all(self.players()),
@@ -1106,6 +1118,8 @@ impl State {
             // 719.3b, 719.4: a prototyped spell stays prototyped onto the battlefield; anywhere
             // else it has its normal characteristics.
             prototyped: old.prototyped && matches!(to, Zone::Stack | Zone::Battlefield),
+            // 702.103b: the permanent a bestowed spell becomes is bestowed.
+            bestowed: old.bestowed && (to == Zone::Stack || (old.zone == Zone::Stack && to == Zone::Battlefield)),
             // 111.3: a token entering from staging keeps the P/T the effect that created it gave.
             base_pt: if old.zone == Zone::Staging { old.base_pt } else { None },
             attached_player: None,

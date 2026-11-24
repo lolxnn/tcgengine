@@ -1,0 +1,12 @@
+(card "Glyph Elemental"
+  (oracle-id "288ea954-a880-4731-8fe7-93d2ff6a043f")
+  (cost {1}{W})
+  (types enchantment creature)
+  (subtypes elemental)
+  (pt 2 2)
+  ; Bestow {1}{W}
+  (bestow (cost {1}{W}))
+  ; Landfall — Whenever a land you control enters, put a +1/+1 counter on this permanent.
+  (triggered (enters x (and land (controlled-by you))) (put-counters this +1/+1 1))
+  ; Enchanted creature gets +1/+1 for each +1/+1 counter on this Aura.
+  (static (affect (enchanted) (modify-pt (counters this +1/+1) (counters this +1/+1)))))

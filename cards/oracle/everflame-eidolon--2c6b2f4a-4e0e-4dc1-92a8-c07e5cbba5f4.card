@@ -1,0 +1,15 @@
+(card "Everflame Eidolon"
+  (oracle-id "2c6b2f4a-4e0e-4dc1-92a8-c07e5cbba5f4")
+  (cost {1}{R})
+  (types enchantment creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; Bestow {2}{R}
+  (bestow (cost {2}{R}))
+  ; {R}: This creature gets +1/+0 until end of turn. If it's an Aura, enchanted creature gets +1/+0 until end of turn instead.
+  (activated (cost {R})
+    (if (was this (subtype aura))
+      (effect :end-of-turn (affect (enchanted) (modify-pt 1 0)))
+      :else (effect :end-of-turn (affect this (modify-pt 1 0)))))
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1))))

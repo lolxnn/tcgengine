@@ -1,0 +1,12 @@
+(card "Spiteful Returned"
+  (oracle-id "e7e60afe-5ddf-406b-86e1-e82e2a660432")
+  (cost {1}{B})
+  (types enchantment creature)
+  (subtypes zombie)
+  (pt 1 1)
+  ; Bestow {3}{B}
+  (bestow (cost {3}{B}))
+  ; Whenever this creature or enchanted creature attacks, defending player loses 2 life.
+  (triggered (attacks x (or (is this) (is (enchanted)))) (lose-life (defending-player) 2))
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1))))

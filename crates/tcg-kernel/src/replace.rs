@@ -221,9 +221,9 @@ impl Game {
                         // 702.16c: not something with protection from it.
                         v.retain(|c| match c {
                             TargetChoice::Object(x) => !self
-                                .legal_mods(crate::chars::Subject::Object(*x))
+                                .legal_mods_env(crate::chars::Subject::Object(*x))
                                 .iter()
-                                .any(|(m, mctx)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*mctx, &[], object, p))),
+                                .any(|(m, mctx, menv)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*mctx, menv, object, p))),
                             TargetChoice::Player(_) => true,
                         });
                         v
@@ -361,10 +361,9 @@ impl Game {
             if let Event::Damage { source, to, unpreventable: false, .. } = f.queue[0].event {
                 let prevented = match to {
                     DamageTarget::Player(p) => self.protected(p),
-                    DamageTarget::Object(o) => self
-                        .legal_mods(crate::chars::Subject::Object(o))
-                        .iter()
-                        .any(|(m, ctx)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*ctx, &[], source, p))),
+                    DamageTarget::Object(o) => self.legal_mods_env(crate::chars::Subject::Object(o)).iter().any(
+                        |(m, ctx, env)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*ctx, env, source, p)),
+                    ),
                 };
                 if prevented {
                     f.queue.remove(0);

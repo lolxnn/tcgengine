@@ -380,6 +380,12 @@ pub enum Event {
     Prototyped {
         object: ObjectId,
     },
+    /// 702.103b: the card is being cast bestowed (before it moves to the stack), or (`on` false)
+    /// the spell or permanent ceases to be bestowed (702.103e, 702.103f).
+    Bestowed {
+        object: ObjectId,
+        on: bool,
+    },
     /// 903.9a: its owner left this commander where it is (asked once for this object).
     CommanderStays {
         object: ObjectId,

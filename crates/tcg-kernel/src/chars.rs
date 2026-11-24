@@ -274,6 +274,13 @@ impl Game {
         {
             return p;
         }
+        // 702.103b: a bestowed Aura spell or permanent.
+        if o.bestowed
+            && matches!(o.zone, Zone::Stack | Zone::Battlefield)
+            && let Some(b) = self.db.bestow_of(o.card)
+        {
+            return b;
+        }
         if o.zone == Zone::Stack
             && self.state.stack_data(id).is_some_and(|d| d.adventure)
             && let Some(a) = self.db.adventure_of(o.card)
@@ -507,6 +514,17 @@ impl Game {
             c.mana_value = d.mana_cost.map_or(0, |m| m.mana_value());
             c.colors = colors_of(d.mana_cost);
             (c.power, c.toughness) = (d.power, d.toughness);
+            return Some(c);
+        }
+        // 702.103d: and one judged as the bestowed Aura spell it would become.
+        if self.casting_probe.get() == Some(id)
+            && self.probe_face.get() == Some(crate::cast::CastFace::Bestow)
+            && let Some(b) = self.state.object(id).and_then(|o| self.db.bestow_of(o.card))
+            && let Some(mut c) = c.clone()
+        {
+            let d = self.db.def(b);
+            (c.types, c.subtypes) = (d.types.clone(), d.subtypes.clone());
+            (c.power, c.toughness) = (None, None);
             return Some(c);
         }
         c
@@ -1103,7 +1121,7 @@ impl Game {
                     Mod::CopyOf(_, except) => {
                         if let Some(src) = copy {
                             let controller = c.controller;
-                            *c = Chars { controller, ..src };
+                            *c = Chars { controller, ..self.unbestowed(src) };
                             // 709.5b: both halves of a Room are copiable values; which half's
                             // text the copy has is its own unlocked designations' (709.5d: none,
                             // unless a half was cast).
@@ -1395,6 +1413,24 @@ impl Game {
         self.chars(id).or_else(|| self.state.lki(id).map(|l| l.chars.clone()))
     }
 
+    /// 707.2, 702.103b: what bestowed does isn't copiable: a bestowed Aura's copiable values are its
+    /// card's.
+    fn unbestowed(&self, mut c: Chars) -> Chars {
+        let Some(base) = self.db.bestow_base(c.card) else { return c };
+        let face = core::mem::replace(&mut c.card, base);
+        let d = self.db.def(base);
+        (c.types, c.subtypes) = (d.types.clone(), d.subtypes.clone());
+        (c.power, c.toughness) = (d.power, d.toughness);
+        c.abilities.retain_mut(|a| match &mut a.def {
+            AbilityRef::Card { card, index } if *card == face => {
+                *card = base;
+                usize::from(*index) < d.abilities.len()
+            }
+            _ => true,
+        });
+        c
+    }
+
     /// 707.2b: the copiable values a recorded copy effect fixed as it began.
     fn recorded_copy(&self, inst: &Inst) -> Option<Chars> {
         if inst.key.0 != 1 {
@@ -1410,7 +1446,7 @@ impl Game {
             let on_it = e.sets.iter().any(|s| s.contains(&o));
             if on_it { e.copied.as_deref().cloned() } else { None }
         });
-        from_copy.or_else(|| self.base_chars(o))
+        from_copy.or_else(|| self.base_chars(o)).map(|c| self.unbestowed(c))
     }
 
     pub(crate) fn cant_win(&self, p: PlayerId) -> bool {

@@ -1080,3 +1080,141 @@ fn up_to_targets_all_illegal() {
         assert_eq!(d.game.life(P0), if choose { 20 } else { 25 });
     }
 }
+
+const BESTOWER: &str = r#"(card "Eidolon" (cost {1}) (types enchantment creature) (subtypes spirit) (pt 1 1)
+        (bestow (cost {2}))
+        (keyword lifelink)
+        (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword lifelink)))))
+      (card "Bear" (cost {0}) (types creature) (subtypes bear) (pt 2 2))
+      (card "Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
+      (card "Imitate" (cost {0}) (types instant)
+        (spell (target t (permanents enchantment)) (create-token-copy t)))"#;
+
+/// Cast a card bestowed on `on`, up to the spell on the stack.
+fn bestow(d: &mut Driver, card: &str, on: ObjectId) {
+    let o = d.find(P0, card, false);
+    d.answer(Response::Cast(o));
+    for _ in 0..20 {
+        match d.pending() {
+            DecisionKind::ChooseNumber { reason: Reason::CastingCost, .. } => {
+                let Some(DecisionContext::Cast { faces, .. }) = d.game.decision_context() else { panic!() };
+                let i = faces.iter().position(|f| *f == CastFace::Bestow).expect("bestow");
+                d.answer(Response::Number(i as u32));
+            }
+            DecisionKind::ChooseTarget { .. } => d.answer(Response::Target(TargetChoice::Object(on))),
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            _ => break,
+        }
+    }
+}
+
+/// Bestow: an Aura on the stack and the battlefield, not a creature; unattached (its creature
+/// dies) it stays as a creature; a copy of it isn't bestowed.
+/// CR: 702.103a, 702.103b, 702.103f, 707.2
+#[test]
+fn bestowed_aura() {
+    let mut d = tcg_harness::scenario_with(
+        cards(BESTOWER),
+        Spec {
+            battlefield: vec!["Plains", "Plains", "Plains", "Bear"],
+            hand: vec!["Eidolon", "Zap", "Imitate"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let bear = named(&d, "Bear").unwrap();
+    bestow(&mut d, "Eidolon", bear);
+    let spell = d.game.view(Audience::Omniscient).stack.last().unwrap().id;
+    let c = d.game.chars(spell).unwrap();
+    assert!(!c.is(tcg_ir::CardType::Creature) && c.subtypes == ["aura"], "{c:?}");
+    d.pass_until(settled);
+    let e = named(&d, "Eidolon").unwrap();
+    assert!(!d.game.chars(e).unwrap().is(tcg_ir::CardType::Creature));
+    let b = d.game.chars(bear).unwrap();
+    assert!(b.power == Some(4) && b.has("lifelink"));
+    d.cast(P0, "Imitate", &[TargetChoice::Object(e)], vec![]);
+    d.pass_until(settled);
+    let copies: Vec<_> = d.game.battlefield().iter().copied().filter(|&o| o != e).collect();
+    let copy = copies.into_iter().find(|&o| d.game.chars(o).unwrap().name == "Eidolon").expect("the token");
+    assert!(d.game.chars(copy).unwrap().is(tcg_ir::CardType::Creature), "not bestowed (707.2)");
+    d.cast(P0, "Zap", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(settled);
+    assert!(named(&d, "Bear").is_none());
+    let c = d.game.chars(e).expect("still there");
+    assert!(c.is(tcg_ir::CardType::Creature) && c.subtypes == ["spirit"] && c.power == Some(1));
+}
+
+/// With its target illegal as it resolves, a bestowed spell resolves as a creature spell. With
+/// nothing to enchant it can still be cast as a creature.
+/// CR: 702.103e, 608.3b
+#[test]
+fn bestow_with_an_illegal_target() {
+    let mut d = tcg_harness::scenario_with(
+        cards(BESTOWER),
+        Spec { battlefield: vec!["Plains", "Plains", "Bear"], hand: vec!["Eidolon", "Zap"], ..Spec::default() },
+        Spec::default(),
+    );
+    let bear = named(&d, "Bear").unwrap();
+    bestow(&mut d, "Eidolon", bear);
+    d.cast(P0, "Zap", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(settled);
+    let e = named(&d, "Eidolon").expect("it resolved");
+    let c = d.game.chars(e).unwrap();
+    assert!(c.is(tcg_ir::CardType::Creature) && c.power == Some(1));
+}
+
+/// A rule an effect makes with a choice or a target in it keeps them: protection from the color
+/// chosen (damage, blocking, Auras), "can't be blocked by target creature".
+/// CR: 702.16c, 702.16e, 702.16f, 509.1b, 611.2d
+#[test]
+fn rules_with_bindings() {
+    let src = r#"(card "Ward" (cost {0}) (types instant)
+        (spell (target t (permanents creature)) (choose-color c :by you)
+          (effect :end-of-turn (affect t (protection (color-is c))))))
+      (card "Sneak" (cost {0}) (types instant)
+        (spell (target t (permanents creature)) (target u (permanents creature) :other-than t)
+          (effect :end-of-turn (affect t (block-restriction (not (is u)))))))
+      (card "Blast" (cost {0}) (types instant) (colors white)
+        (spell (for-each c (permanents (subtype bear)) (damage this 1 c))))
+      (card "Cub" (cost {0}) (types creature) (subtypes bear) (pt 2 2))
+      (card "Guard" (cost {0}) (types creature) (colors white) (pt 2 2))"#;
+    // Protection from the chosen color (white is the first): damage.
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Cub"], hand: vec!["Ward", "Blast"], ..Spec::default() },
+        Spec::default(),
+    );
+    let cub = named(&d, "Cub").unwrap();
+    d.cast(P0, "Ward", &[TargetChoice::Object(cub)], vec![]);
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseNumber { .. })));
+    d.answer(Response::Number(0));
+    d.pass_until(settled);
+    d.cast(P0, "Blast", &[], vec![]);
+    d.pass_until(settled);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.battlefield.iter().find(|o| o.id == cub).unwrap().damage, 0, "white damage prevented");
+    // Blocking, by a chosen color and by a target.
+    for spell in ["Ward", "Sneak"] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Cub"], hand: vec![spell], ..Spec::default() },
+            Spec { battlefield: vec!["Guard", "Grizzly Bears"], ..Spec::default() },
+        );
+        let (cub, guard) = (named(&d, "Cub").unwrap(), named(&d, "Guard").unwrap());
+        let targets = [TargetChoice::Object(cub), TargetChoice::Object(guard)];
+        d.cast(P0, spell, if spell == "Ward" { &targets[..1] } else { &targets[..] }, vec![]);
+        if spell == "Ward" {
+            d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseNumber { .. })));
+            d.answer(Response::Number(0));
+        }
+        d.pass_until(settled);
+        d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers))));
+        d.answer(Response::Attack { attacker: cub, defender: P1 });
+        d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Blockers))));
+        let blockers: Vec<_> = legal(&d)
+            .into_iter()
+            .filter_map(|r| if let Response::Block { blocker, .. } = r { Some(blocker) } else { None })
+            .collect();
+        assert_eq!(blockers, [named(&d, "Grizzly Bears").unwrap()], "{spell}");
+    }
+}

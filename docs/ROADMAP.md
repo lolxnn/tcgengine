@@ -127,6 +127,22 @@ each failing test and its reason):
 - Approximations noted on the cards: Step Between Worlds (players decide and act in turn; the
   ruling has all decide first); several offspring instances on one spell (702.175b).
 
+- Auras, found by the bestow batch (2026-11-24), each reproduced with an ordinary Aura; harness tests
+  still to be written:
+  - a copy of an Aura spell doesn't end up enchanting its target (707.10, 702.103c);
+  - an Aura doesn't phase out with what it enchants (702.26g);
+  - "you control enchanted creature" under a stolen Aura ignores the dependency on the Aura's control
+    (613.8a): the thief doesn't control the creature;
+  - enters triggers are judged before the entering Aura is attached (603.6a; Hypnotic Siren ruling).
+- Rules read without their effect's bindings (`legal_mods` with an empty environment): fixed for
+  protection and blocking (2026-11-24, a chosen color's protection did nothing); about ten other
+  `matches(ctx, &[], …)` sites in the kernel haven't been audited. A `cant-cast` or `flash-for` with a
+  choice in it is the likely next one.
+- Bestow (702.103) isn't offered under a permission to cast some kind of spells from a zone, only under
+  "you may play that card".
+- Auto-pay is slow on some boards: a session test took 1.1 s to answer "cast Emrakul" under load (limit
+  1 s); it passes alone. `auto_pass_stops_are_predictable` may fail again under load.
+
 **Documentation of the language.** The reference is generated from `//:` doc lines in the
 compiler (`scripts/lang-ref.py`, `docs/language-reference.md`): 367 forms in ten families, all
 enforced by the gate. Still outside it:
@@ -172,8 +188,9 @@ a form that compiles and then does less than its rule says, or an option that is
 **Constructs to build next.** The XMage-ranked cards still blocked (141 of 246, and 111 of tier
 3's 298: `cards/sets/xmage-tier3.tsv`) need mostly
 these; counts are corpus cards from `cards/gaps.tsv`:
-- bestow (43) (echo, connive with its event, energy with "whenever you get {E}", suspend,
-  foretell, station built 2026-11-23/24; station's toughness variant is `prose/station-modifier`; foretell's granted costs, triggers and action
+- mentor (19) and afterlife (11): prelude bodies proposed and tried inlined by the bestow batch
+  (echo, connive with its event, energy with "whenever you get {E}", suspend, foretell, station,
+  toxic, monstrosity, adapt, the Ring, bestow built 2026-11-23/24; station's toughness variant is `prose/station-modifier`; foretell's granted costs, triggers and action
   modifiers are `prose/granted-foretell-cost`, `prose/foretell-trigger`,
   `prose/foretell-action-modifier`; suspend X waits on `cost/x-minimum`, and
   "whenever a time counter is removed" on `prose/trigger-per-counter-removed`),

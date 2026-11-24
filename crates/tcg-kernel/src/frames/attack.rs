@@ -199,17 +199,17 @@ impl Game {
                         self.chars(l).is_some_and(|c| c.controller == defender && c.subtypes.iter().any(|s| s == t))
                     })
                 };
-                let allowed = self.legal_mods(Subject::Object(attacker)).iter().all(|(m, ctx)| match m {
+                let allowed = self.legal_mods_env(Subject::Object(attacker)).iter().all(|(m, ctx, env)| match m {
                     // `it` is the attacker (The Ring: "creatures with greater power").
                     Mod::BlockRestriction(p) => {
-                        self.matches(crate::interp::Ctx { it: Some(attacker), ..*ctx }, &[], id, p)
+                        self.matches(crate::interp::Ctx { it: Some(attacker), ..*ctx }, env, id, p)
                     }
-                    Mod::Protection(p) => !self.matches(*ctx, &[], id, p),
+                    Mod::Protection(p) => !self.matches(*ctx, env, id, p),
                     Mod::Unblockable => false,
                     Mod::Landwalk(t) => !defender_lands(t),
                     _ => true,
-                }) && own.iter().all(|(m, ctx, _)| match m {
-                    Mod::CanBlockOnly(p) => self.matches(*ctx, &[], attacker, p),
+                }) && own.iter().all(|(m, ctx, env)| match m {
+                    Mod::CanBlockOnly(p) => self.matches(*ctx, env, attacker, p),
                     _ => true,
                 });
                 let again = declared.contains(&(id, attacker));

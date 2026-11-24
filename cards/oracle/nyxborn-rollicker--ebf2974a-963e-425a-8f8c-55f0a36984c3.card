@@ -1,0 +1,10 @@
+(card "Nyxborn Rollicker"
+  (oracle-id "ebf2974a-963e-425a-8f8c-55f0a36984c3")
+  (cost {R})
+  (types enchantment creature)
+  (subtypes satyr)
+  (pt 1 1)
+  ; Bestow {1}{R}
+  (bestow (cost {1}{R}))
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1))))

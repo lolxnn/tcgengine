@@ -1,0 +1,15 @@
+(card "Nyxborn Hydra"
+  (oracle-id "4d1b655f-05b8-4b82-9cb9-67660f570a9b")
+  (cost {X}{G})
+  (types enchantment creature)
+  (subtypes hydra)
+  (pt 0 1)
+  ; Bestow {X}{G}{G}
+  (bestow (cost {X}{G}{G}))
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample)
+  ; This permanent enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  ; Enchanted creature gets +1/+1 for each +1/+1 counter on this Aura and has reach and trample.
+  (static (affect (enchanted) (modify-pt (counters this +1/+1) (counters this +1/+1)) (add-ability (keyword reach)) (add-ability (keyword trample)))))

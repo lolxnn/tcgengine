@@ -4041,6 +4041,17 @@
       "text_hash": "55b8cbd0ecfb8a4c"
     },
     {
+      "rule": "702.103",
+      "status": "partial",
+      "reasoning": "Card field (bestow COST): a second definition with the bestowed characteristics (CardDb.bestow_of), an Object.bestowed flag (cast face Bestow, event Bestowed), 702.103e in resolve.rs, 702.103f on Unattach and in sba.rs; not copiable (chars.rs unbestowed). Not read: permissions to cast some kind of spells from a zone (only 'you may play that card', the top of the library, hand, command zone); 702.103g phasing.",
+      "code": [
+        "crates/tcg-kernel/src/cast/resolve.rs",
+        "crates/tcg-kernel/src/frames/sba.rs",
+        "crates/tcg-lang/src/compile/mod.rs"
+      ],
+      "text_hash": "034f10e171ef9b1d"
+    },
+    {
       "rule": "702.108a",
       "status": "implemented",
       "reasoning": "Prelude defkeyword prowess: (casts s (not creature) :by you), +1/+1 until end of turn; each instance is its own ability, so several trigger separately (702.108b).",

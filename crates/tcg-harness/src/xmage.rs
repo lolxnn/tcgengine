@@ -511,7 +511,9 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 let arg = |i: usize| l.get(i).and_then(text).unwrap_or_default();
                 let act = match kind.as_str() {
                     "cast" => {
-                        if let Err(o) = id(arg(5).trim_end_matches(" using Prototype")) {
+                        if let Err(o) =
+                            id(arg(5).trim_end_matches(" using Prototype").trim_end_matches(" using bestow"))
+                        {
                             return o;
                         }
                         let ts = l.get(6).map(|x| items(x).iter().filter_map(tgt).collect()).unwrap_or_default();
@@ -726,14 +728,15 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         Act::Cast { card, targets: ts, .. } => {
                             a.done = true;
                             // "Blitz Automaton using Prototype": cast prototyped (719.3).
-                            let (card, proto) = match card.strip_suffix(" using Prototype") {
-                                Some(c) => (c, true),
-                                None => (card.as_str(), false),
+                            // "Boon Satyr using bestow": cast bestowed (702.103a).
+                            let (card, way) = match card.split_once(" using ") {
+                                Some((c, "Prototype")) => (c, tcg_kernel::CastFace::Prototype),
+                                Some((c, "bestow")) => (c, tcg_kernel::CastFace::Bestow),
+                                _ => (card.as_str(), tcg_kernel::CastFace::Front),
                             };
                             let mut r =
                                 legal.iter().find(|r| matches!(r, Response::Cast(o) if named(&g, *o, card))).cloned();
-                            face_want =
-                                Some(if proto { tcg_kernel::CastFace::Prototype } else { tcg_kernel::CastFace::Front });
+                            face_want = Some(way);
                             // 709.3: a split card cast by one half's name is cast as that half.
                             if let Some(Response::Cast(o)) = &r
                                 && let Some(h) = g

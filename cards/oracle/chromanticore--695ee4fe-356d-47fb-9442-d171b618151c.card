@@ -1,0 +1,16 @@
+(card "Chromanticore"
+  (oracle-id "695ee4fe-356d-47fb-9442-d171b618151c")
+  (cost {W}{U}{B}{R}{G})
+  (types enchantment creature)
+  (subtypes manticore)
+  (pt 4 4)
+  ; Bestow {2}{W}{U}{B}{R}{G}
+  (bestow (cost {2}{W}{U}{B}{R}{G}))
+  ; Flying, first strike, vigilance, trample, lifelink
+  (keyword flying)
+  (keyword first-strike)
+  (keyword vigilance)
+  (keyword trample)
+  (keyword lifelink)
+  ; Enchanted creature gets +4/+4 and has flying, first strike, vigilance, trample, and lifelink.
+  (static (affect (enchanted) (modify-pt 4 4) (add-ability (keyword flying)) (add-ability (keyword first-strike)) (add-ability (keyword vigilance)) (add-ability (keyword trample)) (add-ability (keyword lifelink)))))

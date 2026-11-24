@@ -1,0 +1,12 @@
+(card "Cavern Lampad"
+  (oracle-id "6ead91e1-4062-4080-bbc7-a4b62f8c6111")
+  (cost {3}{B})
+  (types enchantment creature)
+  (subtypes nymph)
+  (pt 2 2)
+  ; Bestow {5}{B}
+  (bestow (cost {5}{B}))
+  ; Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+  (keyword intimidate)
+  ; Enchanted creature gets +2/+2 and has intimidate.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword intimidate)))))

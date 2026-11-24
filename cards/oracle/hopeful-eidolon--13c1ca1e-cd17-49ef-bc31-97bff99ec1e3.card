@@ -1,0 +1,12 @@
+(card "Hopeful Eidolon"
+  (oracle-id "13c1ca1e-cd17-49ef-bc31-97bff99ec1e3")
+  (cost {W})
+  (types enchantment creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; Bestow {3}{W}
+  (bestow (cost {3}{W}))
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink)
+  ; Enchanted creature gets +1/+1 and has lifelink.
+  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword lifelink)))))

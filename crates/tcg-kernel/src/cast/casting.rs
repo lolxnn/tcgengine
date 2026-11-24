@@ -67,6 +67,7 @@ impl Game {
                 let other = match c.mode.as_ref().map(|m| m.face) {
                     Some(CastFace::Adventure) => self.db.adventure_of(c.key.card),
                     Some(CastFace::Back) => self.db.back_of(c.key.card),
+                    Some(CastFace::Bestow) => self.db.bestow_of(c.key.card),
                     Some(CastFace::Half(h)) => self.db.halves_of(c.key.card).map(|(l, r)| if h == 0 { l } else { r }),
                     _ => None,
                 };
@@ -101,6 +102,10 @@ impl Game {
                 // 712.8a-b: cast as its back face: back face up before it moves to the stack.
                 if back {
                     events.insert(0, Event::Transform { object: c.from });
+                }
+                // 702.103b: cast bestowed: an Aura from the stack on.
+                if c.ability.is_none() && c.mode.as_ref().is_some_and(|m| m.face == CastFace::Bestow) {
+                    events.insert(0, Event::Bestowed { object: c.from, on: true });
                 }
                 // 719.3b: cast prototyped: its prototype characteristics from the stack on.
                 if c.ability.is_none() && c.mode.as_ref().is_some_and(|m| m.face == CastFace::Prototype) {

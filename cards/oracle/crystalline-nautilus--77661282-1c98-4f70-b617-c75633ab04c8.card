@@ -1,0 +1,13 @@
+(card "Crystalline Nautilus"
+  (oracle-id "77661282-1c98-4f70-b617-c75633ab04c8")
+  (cost {2}{U})
+  (types enchantment creature)
+  (subtypes nautilus)
+  (pt 4 4)
+  ; Bestow {3}{U}{U}
+  (bestow (cost {3}{U}{U}))
+  ; When this permanent becomes the target of a spell or ability, sacrifice it.
+  (triggered (becomes-target t (is this)) (sacrifice this))
+  ; Enchanted creature gets +4/+4 and has "When this creature becomes the target of a spell or ability, sacrifice it."
+  (static (affect (enchanted) (modify-pt 4 4) 
+    (add-ability (triggered (becomes-target t (is this)) (sacrifice this))))))

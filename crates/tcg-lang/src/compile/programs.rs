@@ -163,6 +163,27 @@ pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
     Ok(Program { header, body, binds: std::mem::take(&mut cx.kinds) })
 }
 
+/// A cost outside any ability, with no name in scope (a bestow cost, 702.103a).
+pub(super) fn constant_cost(x: &Sx, prelude: &Prelude) -> Result<Cost, Error> {
+    let mut cx = Cx {
+        prelude,
+        names: Vec::new(),
+        kinds: Vec::new(),
+        fresh: 0,
+        depth: 0,
+        nest: 0,
+        modes_any: false,
+        modes_any_if: None,
+        modes_count: None,
+        it: None,
+        hidden: HashMap::new(),
+        shares: Vec::new(),
+        modes: None,
+        mode_targets: Vec::new(),
+    };
+    cost(x, &mut cx)
+}
+
 pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
     if x.head() != Some("cost") {
         return err(x, "(cost …)");

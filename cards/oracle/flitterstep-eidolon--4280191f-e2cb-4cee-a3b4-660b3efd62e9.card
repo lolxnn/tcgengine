@@ -1,0 +1,12 @@
+(card "Flitterstep Eidolon"
+  (oracle-id "4280191f-e2cb-4cee-a3b4-660b3efd62e9")
+  (cost {1}{U})
+  (types enchantment creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; Bestow {5}{U}
+  (bestow (cost {5}{U}))
+  ; This creature can't be blocked.
+  (static (affect this (unblockable)))
+  ; Enchanted creature gets +1/+1 and can't be blocked.
+  (static (affect (enchanted) (modify-pt 1 1) (unblockable))))

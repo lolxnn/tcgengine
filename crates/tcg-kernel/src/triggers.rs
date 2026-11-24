@@ -1061,6 +1061,7 @@ mod tests {
             back: None,
             adventure: None,
             prototype: None,
+            bestow: None,
             prepare: None,
             modal: false,
             halves: Vec::new(),

@@ -38,6 +38,12 @@ impl State {
                 s.u8(0x50);
                 p.canon(s);
             }
+            // 719.3b, 702.103b: written only when set.
+            if o.prototyped || o.bestowed {
+                s.u8(0x61);
+                s.bool(o.prototyped);
+                s.bool(o.bestowed);
+            }
             if let Some((p, t)) = o.base_pt {
                 s.u8(0x58);
                 s.i64(i64::from(p));

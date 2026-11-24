@@ -1,0 +1,12 @@
+(card "Mogis's Warhound"
+  (oracle-id "bb87917f-33fb-4024-9317-0992c2f8f55e")
+  (cost {1}{R})
+  (types enchantment creature)
+  (subtypes dog)
+  (pt 2 2)
+  ; Bestow {2}{R}
+  (bestow (cost {2}{R}))
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack)))
+  ; Enchanted creature gets +2/+2 and attacks each combat if able.
+  (static (affect (enchanted) (modify-pt 2 2) (must-attack))))

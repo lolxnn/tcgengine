@@ -1,0 +1,14 @@
+(card "Herald of Torment"
+  (oracle-id "3c04aeda-ae09-4162-ab51-983e29d21225")
+  (cost {1}{B}{B})
+  (types enchantment creature)
+  (subtypes demon)
+  (pt 3 3)
+  ; Bestow {3}{B}{B}
+  (bestow (cost {3}{B}{B}))
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, you lose 1 life.
+  (triggered (step-begins upkeep :of you) (lose-life you 1))
+  ; Enchanted creature gets +3/+3 and has flying.
+  (static (affect (enchanted) (modify-pt 3 3) (add-ability (keyword flying)))))

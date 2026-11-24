@@ -1,0 +1,12 @@
+(card "Gnarled Scarhide"
+  (oracle-id "1ef73cc0-fe72-4040-a932-bcd4b1a704a3")
+  (cost {B})
+  (types enchantment creature)
+  (subtypes minotaur)
+  (pt 2 1)
+  ; Bestow {3}{B}
+  (bestow (cost {3}{B}))
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Enchanted creature gets +2/+1 and can't block.
+  (static (affect (enchanted) (modify-pt 2 1) (cant-block))))

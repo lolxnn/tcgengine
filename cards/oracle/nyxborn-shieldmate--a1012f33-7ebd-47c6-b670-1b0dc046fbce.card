@@ -1,0 +1,10 @@
+(card "Nyxborn Shieldmate"
+  (oracle-id "a1012f33-7ebd-47c6-b670-1b0dc046fbce")
+  (cost {W})
+  (types enchantment creature)
+  (subtypes human soldier)
+  (pt 1 2)
+  ; Bestow {2}{W}
+  (bestow (cost {2}{W}))
+  ; Enchanted creature gets +1/+2.
+  (static (affect (enchanted) (modify-pt 1 2))))

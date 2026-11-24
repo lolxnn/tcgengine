@@ -10,7 +10,7 @@ workflow of converting a card, are in the card-conversion skill.
 
 | Family | Documented | Without a doc line |
 |---|---|---|
-| Card fields | 25 | 0 |
+| Card fields | 26 | 0 |
 | Abilities | 6 | 0 |
 | Rules of a static ability or an effect | 11 | 0 |
 | Statements: targets, choices, control flow | 23 | 0 |
@@ -48,6 +48,12 @@ An adventurer card's Adventure, written like a card: the characteristics it has 
 `(back-face "NAME" FIELD… ABILITY…)`
 
 The back face of a double-faced card, written like a card (712.1): what the permanent has while transformed (712.2), or, with `(layout modal-dfc)`, a face that can be cast or played itself (712.8b).
+
+### `bestow`
+
+`(bestow (cost …))`
+
+The bestow cost (702.103a): an alternative cost; cast for it, the spell and the permanent it becomes are an Aura with enchant creature and not a creature, until bestowed ends (702.103b, 702.103e-f). The field is the whole ability: no `(keyword bestow)` is written. A cost with X announces X.
 
 ### `colors`
 

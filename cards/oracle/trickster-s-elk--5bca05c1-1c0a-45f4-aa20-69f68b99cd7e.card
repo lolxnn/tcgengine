@@ -1,0 +1,11 @@
+(card "Trickster's Elk"
+  (oracle-id "5bca05c1-1c0a-45f4-aa20-69f68b99cd7e")
+  (cost {2}{G})
+  (types enchantment creature)
+  (subtypes elk)
+  (pt 3 3)
+  ; Bestow {1}{G}
+  (bestow (cost {1}{G}))
+  ; Enchanted creature loses all abilities and is a green Elk creature with base power and toughness 3/3.
+  (static (affect (enchanted)
+    (lose-all-abilities) (set-types creature) (set-colors green) (set-subtypes elk) (set-base-pt 3 3))))

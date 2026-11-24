@@ -124,6 +124,8 @@ pub(crate) struct Object {
     /// 719.3b, 719.4: cast as a prototyped spell: it has the prototype's mana cost, power and
     /// toughness on the stack and on the battlefield (never anywhere else).
     pub prototyped: bool,
+    /// 702.103b: a bestowed Aura spell or permanent.
+    pub bestowed: bool,
     /// 111.3, 707.2: a token's power and toughness set by the effect that created it ("an X/X
     /// token"): part of its copiable values, instead of its definition's.
     pub base_pt: Option<(i32, i32)>,
