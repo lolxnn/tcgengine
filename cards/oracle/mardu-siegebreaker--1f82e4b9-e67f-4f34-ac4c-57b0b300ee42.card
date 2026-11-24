@@ -15,4 +15,4 @@
   (triggered (attacks x (is this))
     (as ts (together (for-each o (opponents)
       (create-token-copy (linked) :tapped :attacks o))))
-    (delayed (step-begins end :of you) :once (sacrifice ts))))
+    (delayed (step-begins end :of you) :once (sacrifice (permanents (and (is ts) (controlled-by you)))))))

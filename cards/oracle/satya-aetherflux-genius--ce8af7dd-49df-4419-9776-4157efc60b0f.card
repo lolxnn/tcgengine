@@ -15,4 +15,4 @@
     (put-counters you energy 2)
     (for-each c cs
       (delayed (step-begins end) :once
-        (unless-pays you (cost (pay-energy (mana-value c))) (sacrifice c))))))
+        (unless-pays you (cost (pay-energy (mana-value c))) (sacrifice (permanents (and (is c) (controlled-by you)))))))))

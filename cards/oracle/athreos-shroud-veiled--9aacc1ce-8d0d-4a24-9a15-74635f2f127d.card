@@ -15,6 +15,6 @@
     (put-counters t coin 1))
   ; Whenever a creature with a coin counter on it dies or is put into exile, return that card to the battlefield under your control.
   (triggered (moves x (and creature (counters coin >= 1)) :from battlefield :to graveyard)
-    (move x :to battlefield :under you))
+    (move (new-object x) :to battlefield :under you))
   (triggered (moves x (and creature (counters coin >= 1)) :from battlefield :to exile)
-    (move x :to battlefield :under you)))
+    (move (new-object x) :to battlefield :under you)))

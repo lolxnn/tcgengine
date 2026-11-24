@@ -9,7 +9,7 @@
   (triggered (attacks x (is this))
     (target t (permanents (and other (subtype villain) (controlled-by you))))
     (as c (create-token-copy t :tapped :attacking :except ((remove-supertypes legendary) (add-subtypes illusion))))
-    (delayed (step-begins end) :once (sacrifice c)))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is c) (controlled-by you))))))
   ; Whenever one or more Villains you control deal combat damage to a player, draw a card.
   (triggered (one-or-more (dealt-damage :source (s (and (subtype villain) (controlled-by you))) :to-player (p (players)) :combat) :each-player)
     (draw you 1)))

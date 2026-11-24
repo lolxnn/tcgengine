@@ -10,7 +10,7 @@
     (affect this
       (add-ability (triggered (step-begins beginning-of-combat :of you)
         (as t (create-tokens 1 (token "Klingon Warrior" (types creature) (subtypes klingon warrior) (colors red) (pt 2 1) (keyword haste))))
-        (delayed (step-begins end) :once (sacrifice t))))))
+        (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you)))))))))
   ; 8+ | Flying [3/3]
   (static :if (>= (counters this charge) 8)
     (affect this (add-types creature) (set-base-pt 3 3) (add-ability (keyword flying)))))

@@ -6,9 +6,11 @@
   (subtypes spacecraft)
   ; {T}: Each opponent exiles a card from their graveyard. You may exile a card from your graveyard.
   (activated (cost (tap))
-    (for-each p (opponents)
-      (choose c (cards-in p graveyard) :by p)
-      (exile-linked c))
+    (as cs
+      (for-each p (opponents)
+        (choose c (cards-in p graveyard) :by p)
+        (yield c)))
+    (exile-linked cs)
     (may :by you
       (choose c (cards-in you graveyard) :by you)
       (exile-linked c)))

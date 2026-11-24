@@ -2115,3 +2115,159 @@ fn blitz_with_other_enters_replacements() {
         assert_eq!(named(&d, "Wave of Rats").is_some(), attacks);
     }
 }
+
+/// Cryptek returns the creature that died (the card it became). Mimic Vat, whose trigger's card was
+/// exiled in response, doesn't return the cards it already holds ("if you do").
+/// CR: 400.7j, 608.2c
+#[test]
+fn cryptek_and_mimic_vat() {
+    let src = r#"(card "Test Robot" (cost {0}) (types artifact creature) (pt 2 2))
+      (card "Test Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
+      (card "Test Erase" (cost {0}) (types instant) (spell (target c (cards-in (players) graveyard creature)) (exile c)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Swamp", "Swamp", "Cryptek", "Test Robot"],
+            hand: vec!["Test Zap"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let [cryptek, robot] = ["Cryptek", "Test Robot"].map(|n| named(&d, n).unwrap());
+    d.activate(cryptek);
+    d.answer(Response::Target(TargetChoice::Object(robot)));
+    d.pay(vec![]);
+    d.pass_until(settled);
+    d.cast(P0, "Test Zap", &[TargetChoice::Object(robot)], vec![]);
+    d.pass_until(settled);
+    assert!(named(&d, "Test Robot").is_some(), "returned");
+    // Mimic Vat.
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Mimic Vat", "Test Robot", "Grizzly Bears"],
+            hand: vec!["Test Zap", "Test Zap", "Test Erase"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let [robot, bears] = ["Test Robot", "Grizzly Bears"].map(|n| named(&d, n).unwrap());
+    let yes = |d: &mut Driver| {
+        for _ in 0..20 {
+            match d.game.pending().map(|p| p.kind.clone()) {
+                Some(DecisionKind::YesNo { .. }) => d.answer(Response::Bool(true)),
+                _ if settled(&d.game) => break,
+                _ => d.answer(Response::Pass),
+            }
+        }
+    };
+    d.cast(P0, "Test Zap", &[TargetChoice::Object(robot)], vec![]);
+    yes(&mut d);
+    assert_eq!(d.game.view(Audience::Omniscient).exile.len(), 1, "imprinted");
+    d.cast(P0, "Test Zap", &[TargetChoice::Object(bears)], vec![]);
+    // The Zap resolves; the Vat's trigger is on the stack: the Bears are exiled in response.
+    d.pass_until(|g| g.stack_len() == 1 && named_in_graveyard(g, "Grizzly Bears").is_some());
+    let card = named_in_graveyard(&d.game, "Grizzly Bears").unwrap();
+    d.cast(P0, "Test Erase", &[TargetChoice::Object(card)], vec![]);
+    yes(&mut d);
+    assert_eq!(d.game.view(Audience::Omniscient).exile.len(), 2, "the Robot stays imprinted");
+}
+
+fn named_in_graveyard(g: &Game, name: &str) -> Option<ObjectId> {
+    g.view(Audience::Omniscient).players[0]
+        .graveyard
+        .iter()
+        .find(|o| o.card.and_then(|c| g.db().get(c)).is_some_and(|c| c.name == name))
+        .map(|o| o.id)
+}
+
+/// Identity Thief copies the exiled creature's copiable values, not what effects and counters made it.
+/// CR: 707.2, 608.2h
+#[test]
+fn identity_thief_copies_copiable_values() {
+    let src = r#"(card "Test Cub" (cost {0}) (types creature) (pt 2 2))
+      (card "Test Grow" (cost {0}) (types instant)
+        (spell (target t (permanents creature)) (put-counters t +1/+1 3)
+          (effect :end-of-turn (affect t (modify-pt 2 2) (add-ability (keyword flying))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Identity Thief"], hand: vec!["Test Grow"], ..Spec::default() },
+        Spec { battlefield: vec!["Test Cub"], ..Spec::default() },
+    );
+    let [thief, cub] = ["Identity Thief", "Test Cub"].map(|n| named(&d, n).unwrap());
+    d.cast(P0, "Test Grow", &[TargetChoice::Object(cub)], vec![]);
+    d.pass_until(settled);
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: thief, defender: P1 });
+    for _ in 0..20 {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::ChooseTarget { .. }) => d.answer(Response::Target(TargetChoice::Object(cub))),
+            Some(DecisionKind::YesNo { .. }) => d.answer(Response::Bool(true)),
+            Some(DecisionKind::Declare(_)) => d.answer(Response::Done),
+            _ if d.game.chars(thief).is_some_and(|c| c.name == "Test Cub") => break,
+            _ => d.answer(Response::Pass),
+        }
+    }
+    let c = d.game.chars(thief).unwrap();
+    assert_eq!((c.name.to_string(), c.power, c.has("flying")), ("Test Cub".to_string(), Some(2), false));
+}
+
+/// A player can't sacrifice a permanent they don't control: "sacrifice this" does nothing once another
+/// player controls it.
+/// CR: 701.21a
+#[test]
+fn sacrifice_this_needs_control() {
+    let src = r#"(card "Test Wagon" (cost {0}) (types artifact)
+        (triggered (step-begins end :of you) (sacrifice this)))
+      (card "Test Give" (cost {0}) (types instant)
+        (spell (target t (permanents artifact)) (target q (players)) (effect :forever (affect t (control q)))))"#;
+    for give in [false, true] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Test Wagon"], hand: vec!["Test Give"], ..Spec::default() },
+            Spec::default(),
+        );
+        let wagon = named(&d, "Test Wagon").unwrap();
+        d.pass_until(|g| g.step() == Some(Step::End) && g.stack_len() == 1);
+        if give {
+            d.cast(P0, "Test Give", &[TargetChoice::Object(wagon), TargetChoice::Player(P1)], vec![]);
+        }
+        d.pass_until(settled);
+        assert_eq!(named(&d, "Test Wagon").is_some(), give);
+    }
+}
+
+/// Kroxa: an opponent who discards a nonland card loses nothing; one who discards a land loses 3.
+/// CR: 101.4, 608.2c
+#[test]
+fn kroxa_discards() {
+    for (card, life) in [("Grizzly Bears", 20), ("Plains", 17)] {
+        let mut d = tcg_harness::scenario_with(
+            vec![],
+            Spec {
+                battlefield: vec!["Swamp", "Mountain"],
+                hand: vec!["Kroxa, Titan of Death's Hunger"],
+                ..Spec::default()
+            },
+            Spec { hand: vec!["Grizzly Bears"], ..Spec::default() },
+        );
+        let chosen = d.find(P1, card, false);
+        d.cast(P0, "Kroxa, Titan of Death's Hunger", &[], vec![]);
+        for _ in 0..40 {
+            if settled(&d.game) && matches!(d.pending(), DecisionKind::Priority) {
+                break;
+            }
+            let l = legal(&d);
+            let r = if l.contains(&Response::Object(chosen)) {
+                Response::Object(chosen)
+            } else if l.contains(&Response::Pass) {
+                Response::Pass
+            } else {
+                l[0].clone()
+            };
+            d.answer(r);
+        }
+        assert_eq!(d.game.life(P1), life, "{card}");
+        assert!(named(&d, "Kroxa, Titan of Death's Hunger").is_none());
+    }
+}

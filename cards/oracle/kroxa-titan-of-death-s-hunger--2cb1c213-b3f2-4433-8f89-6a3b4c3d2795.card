@@ -14,16 +14,22 @@
   ; The life loss is proposed in the same batch as the discards: `together` can't carry a
   ; per-player result out of the loop.)
   (triggered (enters x (is this))
+    (as ds
+      (together
+        (for-each p (opponents)
+          (choose d (cards-in p hand) :by p :hidden)
+          (discard d))))
     (together
       (for-each p (opponents)
-        (choose d (cards-in p hand) :by p :hidden)
-        (discard d)
-        (if (not (exists (objects any (and (is d) (not land))))) (lose-life p 3)))))
+        (if (not (exists (objects any (and (is ds) (owned-by p) (not land))))) (lose-life p 3)))))
   (triggered (attacks x (is this))
+    (as ds
+      (together
+        (for-each p (opponents)
+          (choose d (cards-in p hand) :by p :hidden)
+          (discard d))))
     (together
       (for-each p (opponents)
-        (choose d (cards-in p hand) :by p :hidden)
-        (discard d)
-        (if (not (exists (objects any (and (is d) (not land))))) (lose-life p 3)))))
+        (if (not (exists (objects any (and (is ds) (owned-by p) (not land))))) (lose-life p 3)))))
   ; Escape—{B}{B}{R}{R}, Exile five other cards from your graveyard.
   (keyword escape (cost {B}{B}{R}{R} (exile-from e (cards-in you graveyard (not (is this))) :count 5))))

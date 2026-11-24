@@ -131,12 +131,16 @@ each failing test and its reason):
   stored without its program's bindings (`cast/mana.rs`, `cast/pay.rs`), so one that reads a
   binding would be judged wrong; the compiler doesn't refuse it.
 - Phasing (2026-11-24): not tested, a phased-out permanent whose owner leaves the game (702.26k).
-- Blind second conversion of 100 random cards (2026-11-24, `docs/reports/2026-11-24-blind-conversion.md`):
-  6 silently wrong, 1 recorded approximation. Mistakes both conversions share aren't seen. Each wrong
-  pattern was searched for in the pool. `cost/hybrid` and `prose/conditional-play-permission` are open
-  rows whose listed cards were converted: check whether they are built. 89 imported cards are neither
-  playable nor listed as blocked. "Search your graveyard and/or library" (3 cards) shuffles only when the
-  card came from the library: the player isn't asked which zones they search.
+- Blind second conversions (2026-11-24): 100 random cards, 6 silently wrong; 100 cards of the risky
+  classes, 7, and a sacrifice mistake in 15 files (`docs/reports/2026-11-24-blind-conversion.md`,
+  `2026-11-24-risk-conversion.md`). About 455 cards of those classes weren't checked. Mistakes both
+  conversions share aren't seen. Open: `cost/hybrid` and `prose/conditional-play-permission` are open rows
+  whose listed cards were converted; 89 imported cards are neither playable nor listed as blocked; "search
+  your graveyard and/or library" (3 cards) shuffles only when the card came from the library; Variable
+  Chaser's discard and draw are one event.
+- The bench is 8% below the baseline of 2026-11-21 on the same machine; about 6% was lost by 2026-11-22 (`11f12d8c`
+  to `21cfcc91`), nothing measurable since. A profile shows the time in copying characteristics: about 250
+  `chars()` copies per decision. Sharing them is the next thing to try.
 - A replacement written `(instead (move h :to battlefield …))` drops what other replacements already did to
   the entering ("enters tapped"): dash and blitz don't use it any more; Kira Nerys, Firebrand does.
 - Blitz with several instances on one permanent (702.152b) isn't told apart.
@@ -146,8 +150,8 @@ each failing test and its reason):
   target set that reads X is priced without X.
 - A card cast with target-dependent reductions can be announced with a target that makes it
   unpayable; only Cancel is legal then (734), as with optional costs.
-- Auto-pay is slow on some boards: a session test took 1.1 s to answer "cast Emrakul" under load (limit
-  1 s); it passes alone. `auto_pass_stops_are_predictable` may fail again under load.
+- Auto-pay: what each source makes is found once for each step of its look-ahead (2026-11-24; the slowest answer of the
+  session test went from 262 ms to under 60 ms; under load it had passed its 1 s limit).
 
 **Documentation of the language.** The reference is generated from `//:` doc lines in the
 compiler (`scripts/lang-ref.py`, `docs/language-reference.md`): 367 forms in ten families, all

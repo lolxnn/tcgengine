@@ -10,4 +10,4 @@
     (target c (cards-in you graveyard creature))
     (as t (create-token-copy c :except ((add-types artifact))))
     (effect :forever (affect t (add-ability (keyword haste))))
-    (delayed (step-begins end) :once (sacrifice t))))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you)))))))

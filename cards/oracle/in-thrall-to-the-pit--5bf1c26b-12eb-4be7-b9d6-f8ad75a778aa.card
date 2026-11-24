@@ -10,4 +10,4 @@
     (effect :end-of-turn (affect t (control you) (add-ability (keyword haste))))
     (untap t)
     (if (kicked)
-      (delayed (step-begins end) :once (sacrifice t)))))
+      (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you))))))))

@@ -142,6 +142,9 @@ impl Game {
                 live(self, x)
                     .into_iter()
                     .filter(|&o| on(self, o, Zone::Battlefield))
+                    // "Sacrifice this": by the ability's controller, who can't sacrifice what another
+                    // player controls.
+                    .filter(|&o| !matches!(x, Expr::This) || self.controller(o) == ctx.you)
                     .map(|o| mv(o, Zone::Graveyard, Place::Top, false, None))
                     .collect(),
                 Capture::Moved,

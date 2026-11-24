@@ -10,7 +10,7 @@
   ; Whenever Fortune attacks while saddled, at end of combat, exile it and up to one creature that saddled it this turn, then return those cards to the battlefield under their owner's control.
   (triggered (attacks x (and (is this) saddled))
     (delayed (step-begins end-of-combat) :once
-      (choose s (permanents (is (saddlers this))) :by you :up-to 1)
+      (choose s (permanents (and creature (is (saddlers this)))) :by you :up-to 1)
       (as e (exile (union (permanents (is this)) s)))
       (move e :to battlefield)))
   ; Saddle 1

@@ -19,4 +19,4 @@
           (move c :to battlefield :tapped)
           (shuffle you)))))
     (delayed (step-begins untap :of you) :once
-      (delayed (step-begins end :of you) :once :this-turn (sacrifice tok)))))
+      (delayed (step-begins end :of you) :once :this-turn (sacrifice (permanents (and (is tok) (controlled-by you))))))))

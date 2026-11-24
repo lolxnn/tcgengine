@@ -9,6 +9,11 @@ Exits 1 when there are findings.
 
   delayed-new-object  (new-object X) read in the body of a delayed trigger: an object is followed
                       through its zone change only during that turn. Bind it before: (let c (new-object x))
+                      (not the object the delayed trigger's own pattern binds)
+  dead-binding        an object that a dies or moves pattern bound, moved, exiled or given counters as
+                      itself: it is the object before the move, so nothing happens. (new-object x)
+  delayed-sacrifice   (sacrifice X) of a bound object in a delayed trigger: its controller may have changed
+                      (701.21a). (sacrifice (permanents (and (is X) (controlled-by you))))
   only-spell          "Spend this mana only to cast …" whose `:only` doesn't require a spell: the mana
                       would pay for abilities too
   times-one-color     "any combination of" with `:times` on a color choice: it adds one color N times
@@ -16,7 +21,7 @@ Exits 1 when there are findings.
                       (701.23b); write `search`, or `:up-to`
   bare-defender       (defending-player) without an attacker in an ability of something that isn't the
                       attacker: none with several opponents (802.2a)
-  one-at-a-time       "each opponent|player mills|discards|sacrifices|loses|gains|creates", "damage to each
+  one-at-a-time       "each opponent|player mills|discards|sacrifices|loses|gains|creates|exiles", "damage to each
                       opponent|player" as a for-each outside `together`: it happens at the same time (101.4)
 """
 import glob, os, re, sys
@@ -83,11 +88,21 @@ def needs_spell(p):
     return False
 
 
+def bound(trigger):
+    """The name a dies or moves-from pattern binds, as a list (empty: none)."""
+    pat = trigger[1] if len(trigger) > 1 else None
+    if head(pat) == 'one-or-more':
+        pat = pat[1]
+    if head(pat) == 'dies' or head(pat) == 'moves' and option(pat, ':from') == 'battlefield':
+        return pat[1:2]
+    return []
+
+
 def findings(src):
     text = oracle_text(src)
     only_cast = re.search(r'spend this mana only to cast (?![^.]*\bactivate\b)', text, re.I)
     verbs = {'mills': 'mill', 'discards': 'discard', 'sacrifices': 'sacrifice', 'loses': 'lose-life',
-             'gains': 'gain-life', 'creates': 'create-tokens'}
+             'gains': 'gain-life', 'creates': 'create-tokens', 'exiles': 'exile'}
     each = {verbs[v.lower()] for v in
             re.findall(r'\beach (?:opponent|player|other player) (%s)\b' % '|'.join(verbs), text, re.I)}
     if re.search(r'damage to each (opponent|player)', text, re.I):
@@ -95,8 +110,18 @@ def findings(src):
     for top in parse(src):
         for x, path in walk(top):
             h = head(x)
-            if h == 'delayed' and any(has(y, 'new-object') for y in x[2:]):
+            if h == 'delayed' and any(
+                head(y) == 'new-object' and y[1:] != bound(x)
+                for z in x[2:] for y, _ in walk(z)):
                 yield 'delayed-new-object'
+            if h == 'sacrifice' and len(x) == 2 and isinstance(x[1], str) and x[1] != 'this' \
+                    and any(head(p) == 'delayed' for p in path):
+                yield 'delayed-sacrifice'
+            if h in ('triggered', 'delayed') and len(x) > 2:
+                name = bound(x)
+                if name and any(head(y) in ('move', 'exile', 'exile-linked', 'put-counters', 'play-free', 'cast-paying')
+                                and y[1:2] == name for z in x[2:] for y, _ in walk(z)):
+                    yield 'dead-binding'
             if h == 'add-mana':
                 only = option(x, ':only')
                 if only is not None and only_cast and not needs_spell(only):

@@ -6,7 +6,7 @@
   (triggered (dies d (and creature (not token)))
     (may :by you
       (as e (exile-linked (new-object d)))
-      (move (objects exile (and (is (linked)) (not (is e)))) :to graveyard)))
+      (if (exists e) (move (objects exile (and (is (linked)) (not (is e)))) :to graveyard))))
   ; {3}, {T}: Create a token that's a copy of a card exiled with this artifact. It gains haste. Exile it at the beginning of the next end step.
   (activated (cost {3} (tap))
     (choose c (linked) :by you)

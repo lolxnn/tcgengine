@@ -118,6 +118,14 @@ impl Session {
 /// what to do. With `lookahead`, a mana ability is preferred when finishing the payment
 /// greedily after it (on a copy of the game) succeeds.
 pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
+    pay_pick_with(g, lookahead, &mut Produces::new())
+}
+
+/// What each mana ability was found to make, kept while one step looks ahead: finding it copies the
+/// game, and the steps it looks ahead to ask about the same sources.
+type Produces = Vec<(Response, Vec<usize>)>;
+
+fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usize> {
     trace::PAY_PICK.bump();
     let p = g.pending()?;
     let (generic, colored) = g.paying()?;
@@ -176,7 +184,17 @@ pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
                 .iter()
                 .enumerate()
                 .filter_map(|(i, r)| match r {
-                    Response::ActivateMana { source, .. } => Some((i, produces(r), is_creature(source))),
+                    Response::ActivateMana { source, .. } => {
+                        let made = match known.iter().find(|(k, _)| k == r) {
+                            Some((_, made)) => made.clone(),
+                            None => {
+                                let made = produces(r);
+                                known.push((r.clone(), made.clone()));
+                                made
+                            }
+                        };
+                        Some((i, made, is_creature(source)))
+                    }
                     _ => None,
                 })
                 .filter(|c| !c.1.is_empty())
@@ -201,10 +219,10 @@ pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
             }
             // Lookahead: the greedy choice first, then the other sources; the first after
             // which a greedy finish completes the payment (on a copy) is taken.
-            let finishes = |i: usize| {
+            let mut finishes = |i: usize| {
                 trace::COPY.bump();
                 let mut h = g.clone();
-                h.respond(p.id, legal[i].clone()).is_ok() && greedy_finishes(&mut h)
+                h.respond(p.id, legal[i].clone()).is_ok() && greedy_finishes(&mut h, known)
             };
             let choice = if lookahead && short && choice.is_none_or(|c| !finishes(c)) {
                 cands.iter().map(|c| c.0).find(|&i| finishes(i)).or(choice)
@@ -222,7 +240,7 @@ pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
             let i = if lookahead && owed.len() > 1 {
                 owed.iter().copied().find(|&i| {
                     let mut h = g.clone();
-                    h.respond(p.id, Response::Number(i as u32)).is_ok() && greedy_finishes(&mut h)
+                    h.respond(p.id, Response::Number(i as u32)).is_ok() && greedy_finishes(&mut h, known)
                 })
             } else {
                 None
@@ -258,13 +276,13 @@ pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
 }
 
 /// Whether paying greedily (no lookahead) from here completes the payment.
-fn greedy_finishes(h: &mut Game) -> bool {
+fn greedy_finishes(h: &mut Game, known: &mut Produces) -> bool {
     for _ in 0..100 {
         if h.paying().is_none() {
             return true;
         }
         let Some(q) = h.pending() else { return false };
-        let Some(j) = pay_pick(h, false) else { return false };
+        let Some(j) = pay_pick_with(h, false, known) else { return false };
         let mut l = Vec::new();
         h.legal(&mut l);
         if h.respond(q.id, l[j].clone()).is_err() {

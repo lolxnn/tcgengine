@@ -5,10 +5,8 @@
   ; Each player shuffles the cards from their hand into their library, then draws that many cards.
   ; Metalcraft — If you control three or more artifacts, Molten Psyche deals damage to each opponent equal to the number of cards that player has drawn this turn.
   (spell
-    (each-player p
-      (let n (count (cards-in p hand)))
-      (move (cards-in p hand) :to library)
-      (shuffle p)
-      (draw p n))
+    (as ms (together (for-each p (players) (move (cards-in p hand) :to library))))
+    (together (for-each p (players) (shuffle p)))
+    (for-each p (players) (draw p (count (objects library (and (is ms) (owned-by p))))))
     (if (>= (count (permanents (and artifact (controlled-by you)))) 3)
       (together (for-each o (opponents) (damage this (this-turn (draws o)) o))))))

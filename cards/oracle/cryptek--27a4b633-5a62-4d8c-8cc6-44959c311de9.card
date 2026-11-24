@@ -8,4 +8,4 @@
   (activated (cost {1}{B} (tap))
     (target t (permanents (and artifact creature other (controlled-by you))))
     (delayed (dies d (is t)) :once :this-turn
-      (move d :to battlefield :tapped :under you))))
+      (move (new-object d) :to battlefield :tapped :under you))))

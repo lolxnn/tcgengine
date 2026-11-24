@@ -13,4 +13,4 @@
   ; Whenever this creature attacks, create a tapped and attacking token that's a copy of the exiled card, except it's an Illusion in addition to its other types. Sacrifice that token at end of combat.
   (triggered (attacks x (is this))
     (as c (create-token-copy (linked) :except ((add-subtypes illusion)) :tapped :attacking))
-    (delayed (step-begins end-of-combat) :once (sacrifice c))))
+    (delayed (step-begins end-of-combat) :once (sacrifice (permanents (and (is c) (controlled-by you)))))))

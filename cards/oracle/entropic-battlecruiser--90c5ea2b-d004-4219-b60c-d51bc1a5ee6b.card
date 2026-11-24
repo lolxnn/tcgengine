@@ -17,8 +17,11 @@
     (affect this (add-types creature) (set-base-pt 3 10)
       (add-ability (keyword flying)) (add-ability (keyword deathtouch))
       (add-ability (triggered (attacks x (is this))
+        (as ds
+          (together
+            (for-each p (opponents)
+              (choose d (cards-in p hand) :by p :hidden)
+              (discard d))))
         (together
           (for-each p (opponents)
-            (choose d (cards-in p hand) :by p :hidden)
-            (discard d)
-            (if (not (exists (objects any (is d)))) (lose-life p 3)))))))))
+            (if (not (exists (objects any (and (is ds) (owned-by p))))) (lose-life p 3)))))))))

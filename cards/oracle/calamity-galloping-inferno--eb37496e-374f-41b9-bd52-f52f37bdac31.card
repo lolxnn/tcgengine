@@ -12,6 +12,6 @@
     (for-each i 2
       (choose c (permanents (and creature (not (supertype legendary)) (is (saddlers this)))) :by you)
       (as a (create-token-copy c :tapped :attacking))
-      (delayed (step-begins end) :once (sacrifice a))))
+      (delayed (step-begins end) :once (sacrifice (permanents (and (is a) (controlled-by you)))))))
   ; Saddle 1
   (keyword saddle 1))

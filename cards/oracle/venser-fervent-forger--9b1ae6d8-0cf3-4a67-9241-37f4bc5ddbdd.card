@@ -24,4 +24,4 @@
         (target t (permanents (controlled-by (opponents))))
         (as ts (create-token-copy t :count 2))
         (effect :forever (affect ts (add-ability (keyword haste))))
-        (delayed (step-begins end) :once (sacrifice ts))))))
+        (delayed (step-begins end) :once (sacrifice (permanents (and (is ts) (controlled-by you)))))))))

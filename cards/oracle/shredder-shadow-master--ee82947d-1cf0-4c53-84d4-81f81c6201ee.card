@@ -9,7 +9,7 @@
   (triggered (attacks x (is this) :defender (p (players)))
     (as ts (together (for-each o (except (opponents) p)
       (create-token-copy this :tapped :attacks o :except ((remove-supertypes legendary))))))
-    (delayed (step-begins end-of-combat) :once (sacrifice ts)))
+    (delayed (step-begins end-of-combat) :once (sacrifice (permanents (and (is ts) (controlled-by you))))))
   ; Whenever Shredder deals combat damage to a player, that player loses half their life, rounded up.
   (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
     (lose-life p (/ (+ (life p) 1) 2))))
