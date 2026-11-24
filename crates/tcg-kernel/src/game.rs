@@ -416,6 +416,21 @@ impl Game {
             _ => None,
         })
     }
+    /// 107.4e: the hybrid symbols of the cost being paid, as color masks (W U B R G from bit 0):
+    /// `paying` counts them with the generic mana, but only mana of one of their colors pays them.
+    /// ({2/c} symbols aren't listed: any mana can pay them. Nor is anything while mana may be
+    /// spent as though it were of any color.)
+    pub fn paying_hybrid(&self) -> Vec<u8> {
+        self.frames
+            .iter()
+            .rev()
+            .find_map(|f| match f {
+                Frame::Pay(f) if f.wild > 0 => Some(Vec::new()),
+                Frame::Pay(f) => Some(f.hybrid.iter().copied().filter(|h| h & 0x80 == 0).collect()),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
     /// What the pending decision is about, for hosts describing its options (read-only): the
     /// innermost spell or ability being cast or activated, or the cost being paid.
     pub fn decision_context(&self) -> Option<DecisionContext<'_>> {

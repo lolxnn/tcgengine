@@ -95,6 +95,43 @@ fn auto_pay_pays_colors() {
     }
 }
 
+/// Auto-pay pays a hybrid symbol with one of its colors, not with the colorless mana it tapped
+/// first, and chooses that color of a source that makes several (a watch mode report, 2026-11-24:
+/// Dawnglow Infusion was cancelled every turn).
+/// CR: 107.4e
+#[test]
+fn auto_pay_pays_hybrid_symbols() {
+    let mut s = Session::new(pool());
+    let deck = "14 Nephalia Drownyard\n13 Deathcap Glade\n13 Dawnglow Infusion";
+    let (mut casts, mut beside_colorless) = (0, 0);
+    for seed in 1..4u64 {
+        s.command(&format!("new {seed}\n{deck}\n---\n{deck}"));
+        for _ in 0..200 {
+            let st = s.command("state");
+            if st.contains("\"pending\":null") {
+                break;
+            }
+            let opts: Vec<&str> = st.split("{\"i\":").skip(1).collect();
+            let index = |pred: &dyn Fn(&str) -> bool| {
+                opts.iter().find(|o| pred(o)).map(|o| o.split(',').next().unwrap().to_string())
+            };
+            let pick = index(&|o| o.contains("\"cat\":\"play\""))
+                .or_else(|| index(&|o| o.contains("\"cat\":\"cast\"")))
+                .or_else(|| index(&|o| o.contains("\"cat\":\"pass\"") || o.contains("\"cat\":\"done\"")))
+                .unwrap_or_else(|| "0".into());
+            if opts.iter().any(|o| o.starts_with(&format!("{pick},")) && o.contains("Cast Dawnglow Infusion")) {
+                casts += 1;
+                beside_colorless += u32::from(st.contains("Nephalia Drownyard: {T}: Add {C}"));
+            }
+            s.command(&format!("respond {pick} -"));
+            let r = s.command("auto 1 1");
+            // (X is asked before anything is paid.)
+            assert!(!r.contains("\"paying\":true") || r.contains("Choose X"), "auto-pay stopped (seed {seed}): {r}");
+        }
+    }
+    assert!(casts > 0 && beside_colorless > 0, "{casts} casts, {beside_colorless} with colorless mana available");
+}
+
 /// Auto-pass never skips a turn: every turn stops for the active player in their first main
 /// phase, even when they have nothing to play.
 #[test]

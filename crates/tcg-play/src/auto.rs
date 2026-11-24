@@ -142,7 +142,19 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
     let need: Vec<bool> = (0..5).map(|c| colored[c] > pool[c]).collect();
     let missing_colored: u32 = (0..5).map(|c| colored[c].saturating_sub(pool[c])).sum();
     let spare: u32 = (0..6).map(|c| pool[c].saturating_sub(if c < 5 { colored[c] } else { 0 })).sum();
-    let short = missing_colored > 0 || spare < generic;
+    // 107.4e: the colors that pay a hybrid symbol the pool can't (`generic` counts the symbols, but
+    // not any mana pays them: {C} for {G/W} was rolled back every turn, a watch mode report).
+    let mut left: Vec<u32> = (0..5).map(|c| pool[c].saturating_sub(colored[c])).collect();
+    let mut hybrid = [false; 5];
+    for mask in g.paying_hybrid() {
+        let mut colors = (0..5).filter(|c| mask & (1 << c) != 0);
+        match colors.clone().find(|&c| left[c] > 0) {
+            Some(c) => left[c] -= 1,
+            None => colors.by_ref().for_each(|c| hybrid[c] = true),
+        }
+    }
+    let missing_hybrid = hybrid.contains(&true);
+    let short = missing_colored > 0 || missing_hybrid || spare < generic;
     let mut legal = Vec::new();
     g.legal(&mut legal);
     let is_creature = |o: &ObjectId| g.chars(*o).is_some_and(|c| c.types.contains(&tcg_ir::CardType::Creature));
@@ -202,6 +214,8 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
             cands.sort_by_key(|c| (c.2, c.1.len()));
             let choice = if missing_colored > 0 {
                 cands.iter().find(|c| c.1.iter().any(|&x| x < 5 && need[x])).map(|c| c.0)
+            } else if missing_hybrid {
+                cands.iter().find(|c| c.1.iter().any(|&x| x < 5 && hybrid[x])).map(|c| c.0)
             } else if short {
                 cands.first().map(|c| c.0)
             } else {
@@ -214,7 +228,7 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
             // A color still owed that no source makes: the payment can't finish; stop (the
             // player cancels). Without this the lookahead below took any source whose copy
             // "finished" by abandoning the payment, tapping lands for nothing.
-            if missing_colored > 0 && choice.is_none() {
+            if (missing_colored > 0 || missing_hybrid) && choice.is_none() {
                 return None;
             }
             // Lookahead: the greedy choice first, then the other sources; the first after
@@ -236,8 +250,13 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
             choice.or_else(|| (!short).then(|| legal.iter().position(|r| *r == Response::Done)).flatten())
         }
         DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. } => {
-            let owed: Vec<usize> =
-                (0..colors.len()).filter(|&i| (colors[i] as usize) < 5 && need[colors[i] as usize]).collect();
+            let among = |wanted: &[bool]| -> Vec<usize> {
+                (0..colors.len()).filter(|&i| (colors[i] as usize) < 5 && wanted[colors[i] as usize]).collect()
+            };
+            let mut owed = among(&need);
+            if owed.is_empty() {
+                owed = among(&hybrid);
+            }
             // Several owed colors: the first after which a greedy finish completes the payment
             // (on a copy). The first owed color in the list could starve a later symbol that only
             // this source makes (found with a five-color spell: the auto-pay test ran for minutes).
