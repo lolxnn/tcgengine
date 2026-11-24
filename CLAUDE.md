@@ -51,6 +51,19 @@ renumber or delete a section; add to it or mark it.
 - After a batch of cards or a new construct, regenerate the coverage numbers
   (`python3 -I scripts/coverage-map.py`) and update `docs/ROADMAP.md` if an item there closed.
 
+## Searching and editing
+
+- **Use Bash where it earns its place** (running things, computing, text search, bulk changes), not
+  as the default. The owner follows the work live: prefer the tool that shows it most clearly.
+- **Read with `Read`; edit with `Edit`/`Write`**, not Python, sed or heredocs. Scripts are for bulk
+  mechanical changes (many files): assert the match count, then review `git diff`.
+- **Rust symbols: the `LSP` tool** (definitions, references, types, callers). It may be deferred:
+  load it with `ToolSearch` `select:LSP`. Find references before changing a signature.
+- **Rust code shapes and bulk rewrites: `ast-grep`** (`ast-grep run -l rust -p 'Foo::new($$$A)' crates`).
+- **Text: `rg`** (`.card` files, docs, rule citations, messages, `gaps.tsv`).
+- LSP can miss results while indexing, under `cfg` and in macros; the compiler has the last word.
+  If LSP or `ast-grep` fails, say so, then fall back to `rg`.
+
 ## Writing documents
 
 - A plan, an opinion or a report is dated and becomes a record once acted on: move it to

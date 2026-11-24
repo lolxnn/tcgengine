@@ -2322,6 +2322,139 @@ fn another_players_card_is_judged_as_your_spell() {
 }
 
 // ---------------------------------------------------------------------------------------------
+// "That player" of a trigger
+
+/// P0's `card`; P1 plays a Forest (after putting `others` other lands in), P2 can steal it.
+fn land_for_p1(card: &'static str, others: usize) -> Driver {
+    let mut d = scenario_with_n(
+        cards(
+            r#"(card "Test Land" (cost {0}) (types sorcery) (spell (search c you library land 1) (move c :to battlefield) (shuffle you)))"#,
+        ),
+        vec![
+            Spec { battlefield: vec![card], ..Spec::default() },
+            Spec { hand: [vec!["Forest"], vec!["Test Land"; others]].concat(), ..Spec::default() },
+            Spec { hand: vec!["Test Steal"], ..Spec::default() },
+        ],
+        Options::default(),
+    );
+    to_main(&mut d, P1);
+    for _ in 0..others {
+        cast(&mut d, P1, "Test Land", &yes());
+    }
+    let land = legal(&d).into_iter().find(|r| matches!(r, Response::PlayLand(_))).expect("a land to play");
+    announce(&mut d, land, &yes());
+    d
+}
+
+/// P2 steals `o`, with P0's trigger on the stack, and all resolves.
+fn steal_in_response(d: &mut Driver, o: ObjectId) {
+    assert_eq!(d.game.stack_len(), 1, "the trigger");
+    run(d, &yes(), |g| priority_of(g, P2));
+    cast_over(d, P2, "Test Steal", o);
+    assert_eq!(d.game.chars(o).unwrap().controller, P2);
+    run(d, &yes(), settled);
+}
+
+fn newest_forest(d: &Driver) -> ObjectId {
+    *on_bf(d, "Forest").last().unwrap()
+}
+
+/// "That player" is who the land entered under, not who controls it as the trigger resolves.
+/// CR: 603.10, 603.6a
+#[test]
+fn enters_under_binds_the_player_then() {
+    let mut d = land_for_p1("Polluted Bonds", 0);
+    let f = newest_forest(&d);
+    steal_in_response(&mut d, f);
+    assert_eq!([P0, P1, P2].map(|p| d.game.life(p)), [22, 18, 20]);
+}
+
+/// Tunnel Ignus: "that player had another land enter … this turn", rechecked for that player
+/// after the land changed controllers; one land isn't enough.
+/// CR: 603.4, 603.10
+#[test]
+fn enters_under_in_an_intervening_if() {
+    let mut d = land_for_p1("Tunnel Ignus", 1);
+    let f = newest_forest(&d);
+    steal_in_response(&mut d, f);
+    assert_eq!([P0, P1, P2].map(|p| d.game.life(p)), [20, 17, 20]);
+    let d = land_for_p1("Tunnel Ignus", 0);
+    assert_eq!(d.game.stack_len(), 0);
+}
+
+/// Archaeomancer's Map (ruling 2021-04-16): that opponent must still control more lands.
+/// CR: 603.4
+#[test]
+fn archaeomancers_map_rechecks_that_player() {
+    let mut d = land_for_p1("Archaeomancer's Map", 0);
+    let f = newest_forest(&d);
+    let plains = |d: &Driver| prefer(&in_zone(d, P0, "hand", "Plains").into_iter().map(obj).collect::<Vec<_>>());
+    let a = plains(&d);
+    run(&mut d, &a, |g| priority_of(g, P2));
+    put(&mut d, P2, "Test Steal", &prefer(&[tgt(f)]));
+    run(&mut d, &a, settled);
+    assert_eq!(on_bf(&d, "Plains").len(), 0, "P1 controls no land now");
+    // Not stolen, the land lets P0 put one onto the battlefield.
+    let mut d = land_for_p1("Archaeomancer's Map", 0);
+    let a = plains(&d);
+    run(&mut d, &a, settled);
+    assert_eq!(on_bf(&d, "Plains").len(), 1);
+}
+
+/// Blood Seeker and Manabarbs name no player but the one the event was about.
+/// CR: 603.10, 602.2
+#[test]
+fn that_player_of_a_creature_and_of_a_tapped_land() {
+    let mut d = scenario_with_n(
+        cards(""),
+        vec![
+            Spec { battlefield: vec!["Blood Seeker"], ..Spec::default() },
+            Spec { hand: vec!["Test Bear"], ..Spec::default() },
+            Spec { hand: vec!["Test Steal"], ..Spec::default() },
+        ],
+        Options::default(),
+    );
+    to_main(&mut d, P1);
+    put(&mut d, P1, "Test Bear", &yes());
+    run(&mut d, &yes(), |g| g.stack_len() == 1 && g.battlefield_len() == 2 && at_priority(g));
+    let b = the(&d, "Test Bear");
+    steal_in_response(&mut d, b);
+    assert_eq!([P0, P1, P2].map(|p| d.game.life(p)), [20, 19, 20]);
+
+    let mut d = scenario_with_n(
+        cards(""),
+        vec![
+            Spec { battlefield: vec!["Manabarbs"], ..Spec::default() },
+            Spec { battlefield: vec!["Forest"], ..Spec::default() },
+            Spec { hand: vec!["Test Steal"], ..Spec::default() },
+        ],
+        Options::default(),
+    );
+    to_main(&mut d, P1);
+    let m = legal(&d).into_iter().find(|r| matches!(r, Response::ActivateMana { .. })).expect("a Forest");
+    announce(&mut d, m, &yes());
+    let f = the(&d, "Forest");
+    steal_in_response(&mut d, f);
+    assert_eq!([P0, P1, P2].map(|p| d.game.life(p)), [20, 19, 20]);
+}
+
+/// A replacement doesn't read whose control the permanent would enter under; and a permanent
+/// not tapped for mana isn't tapped by a player the event names.
+/// CR: 614.12, 106.12
+#[test]
+fn under_and_by_are_refused_where_unread() {
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
+    let error = |ability: &str| {
+        let src = format!(r#"(card "Test Bad" (cost {{0}}) (types enchantment) {ability})"#);
+        format!("{:?}", tcg_lang::compile_source(&src, &prelude).expect_err("refused"))
+    };
+    let e = error("(static (replace (enters h land :under (p (opponents))) (modify tapped)))");
+    assert!(e.contains(":under"), "{e}");
+    let e = error("(triggered (becomes-tapped l land :by (p (players))) (draw you 1))");
+    assert!(e.contains(":for-mana"), "{e}");
+}
+
+// ---------------------------------------------------------------------------------------------
 // Players who left
 
 /// What a player who has left the game did this turn is found: spells cast, life lost, damage;

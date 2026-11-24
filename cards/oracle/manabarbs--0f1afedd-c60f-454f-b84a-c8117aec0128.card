@@ -3,4 +3,4 @@
   (cost {3}{R})
   (types enchantment)
   ; Whenever a player taps a land for mana, this enchantment deals 1 damage to that player.
-  (triggered (becomes-tapped l land :for-mana) (damage this 1 (controller-of l))))
+  (triggered (becomes-tapped l land :for-mana :by (p (players))) (damage this 1 p)))

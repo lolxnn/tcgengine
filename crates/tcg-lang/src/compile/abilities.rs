@@ -570,5 +570,9 @@ fn cause_checked(pat: &Sx, p: EventPattern) -> Result<EventPattern, Error> {
             "`sacrificed` can't be a replacement's or prohibition's event yet: the cause isn't checked there",
         );
     }
+    // Nor does it read whose control a permanent would enter under (`:under`).
+    if p.kind == tcg_ir::EventKind::Move && p.players.is_some() {
+        return err(pat, "`:under` can't be read by a replacement or prohibition yet: use `(controlled-by …)`");
+    }
     Ok(p)
 }

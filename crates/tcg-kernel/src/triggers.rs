@@ -1004,6 +1004,14 @@ impl Game {
                     return false;
                 }
                 set(env, p.object, Value::Object(*object));
+                // 602.2: only its controller can have activated its mana ability.
+                if p.player.is_some() || p.players.is_some() {
+                    let Some(c) = now(*object).map(|c| c.controller) else { return false };
+                    set(env, p.player, Value::Player(c));
+                    if !player_ok(env, c) {
+                        return false;
+                    }
+                }
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
             }
             (EventKind::AddMana, Event::AddMana { player, amount, .. }) => {
@@ -1134,6 +1142,14 @@ impl Game {
                     _ => pre(o),
                 };
                 set(env, p.object, Value::Object(id));
+                // 603.10: whose control it entered under, fixed now ("that player").
+                if p.player.is_some() || p.players.is_some() {
+                    let Some(c) = was(id).map(|c| c.controller) else { return false };
+                    set(env, p.player, Value::Player(c));
+                    if !player_ok(env, c) {
+                        return false;
+                    }
+                }
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&was, ctx, env, id, q))
             }
             // 603.6c: a permanent that leaves the game because its owner left triggers

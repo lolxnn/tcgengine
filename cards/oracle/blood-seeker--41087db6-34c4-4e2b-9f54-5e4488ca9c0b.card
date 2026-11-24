@@ -5,5 +5,5 @@
   (subtypes vampire shaman)
   (pt 1 1)
   ; Whenever a creature an opponent controls enters, you may have that player lose 1 life.
-  (triggered (enters x (and creature (controlled-by (opponents))))
-    (may :by you (lose-life (controller-of x) 1))))
+  (triggered (enters x creature :under (p (opponents)))
+    (may :by you (lose-life p 1))))

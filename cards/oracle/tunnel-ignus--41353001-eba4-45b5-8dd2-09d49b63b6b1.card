@@ -5,6 +5,6 @@
   (subtypes elemental)
   (pt 2 1)
   ; Whenever a land enters under an opponent's control, if that player had another land enter the battlefield under their control this turn, this creature deals 3 damage to that player.
-  (triggered (enters l (and land (controlled-by (opponents))))
-    :if (>= (this-turn (enters x (and land (controlled-by (controller-of l))))) 2)
-    (damage this 3 (controller-of l))))
+  (triggered (enters l land :under (p (opponents)))
+    :if (>= (this-turn (enters x (and land (controlled-by p)))) 2)
+    (damage this 3 p)))

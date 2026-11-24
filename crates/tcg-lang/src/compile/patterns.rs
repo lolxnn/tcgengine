@@ -153,13 +153,21 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        //: (enters NAME [PRED] [:from ZONE])
+        //: (enters NAME [PRED] [:from ZONE] [:under (P PLAYERS)])
         //: A permanent matching PRED enters the battlefield (from ZONE, when given); NAME and PRED are the
         //: permanent it became, tokens included (603.6a). Under `replace` it is the object about to enter, with
-        //: the characteristics it would have on the battlefield (614.12).
+        //: the characteristics it would have on the battlefield (614.12). `:under`: only under the control of a
+        //: player among PLAYERS, bound as P: "that player" of "a land an opponent controls enters", whoever
+        //: controls the permanent later (603.10). `:under` isn't usable under `replace` or `forbid`.
         "enters" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             p.to = Some(ZoneName::Battlefield);
+            if let Some((n, f)) = named_pair("under", cx)? {
+                let (e, t) = expr(f, cx)?;
+                expect(f, t, &[Ty::Player, Ty::Players], "players")?;
+                p.players = Some(e);
+                p.player = Some(cx.bind(&n, Ty::Player, BindKind::Result));
+            }
             p
         }
         //: (sacrificed NAME [PRED])
@@ -318,14 +326,24 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: Tokens are created (701.7a) under the control of a player among PLAYERS (any player if left out):
         //: NAME is that player, N the number of tokens of that one event.
         "tokens-created" => players_kind(EventKind::CreateTokens, cx, true)?,
-        //: (becomes-tapped NAME [PRED] [:for-mana])
+        //: (becomes-tapped NAME [PRED] [:for-mana] [:by (P PLAYERS)])
         //: A permanent matching PRED on the battlefield becomes tapped, bound as NAME; entering tapped doesn't
         //: count (603.2e). `:for-mana`: only when tapped to pay the cost of one of its mana abilities (106.12).
-        //: Triggers only.
+        //: `:by` (with `:for-mana` only): only tapped by a player among PLAYERS, bound as P: the one who
+        //: activated the ability, its controller then (602.2). Triggers only.
         "becomes-tapped" => {
             let mut p = object_kind(EventPattern::new(EventKind::Tap), cx)?;
             if named.contains_key("for-mana") {
                 p.cause = Some(PatCause::TapForMana);
+            }
+            if let Some((n, f)) = named_pair("by", cx)? {
+                if p.cause != Some(PatCause::TapForMana) {
+                    return err(x, "becomes-tapped reads :by only with :for-mana");
+                }
+                let (e, t) = expr(f, cx)?;
+                expect(f, t, &[Ty::Player, Ty::Players], "players")?;
+                p.players = Some(e);
+                p.player = Some(cx.bind(&n, Ty::Player, BindKind::Result));
             }
             p
         }

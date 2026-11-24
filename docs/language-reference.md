@@ -2193,9 +2193,9 @@ A card matching PRED becomes plotted, by the plot action or by an effect (702.17
 
 ### `becomes-tapped`
 
-`(becomes-tapped NAME [PRED] [:for-mana])`
+`(becomes-tapped NAME [PRED] [:for-mana] [:by (P PLAYERS)])`
 
-A permanent matching PRED on the battlefield becomes tapped, bound as NAME; entering tapped doesn't count (603.2e). `:for-mana`: only when tapped to pay the cost of one of its mana abilities (106.12). Triggers only.
+A permanent matching PRED on the battlefield becomes tapped, bound as NAME; entering tapped doesn't count (603.2e). `:for-mana`: only when tapped to pay the cost of one of its mana abilities (106.12). `:by` (with `:for-mana` only): only tapped by a player among PLAYERS, bound as P: the one who activated the ability, its controller then (602.2). Triggers only.
 
 ### `becomes-target`
 
@@ -2277,9 +2277,9 @@ A player among PLAYERS (any player if left out) draws a card; NAME is that playe
 
 ### `enters`
 
-`(enters NAME [PRED] [:from ZONE])`
+`(enters NAME [PRED] [:from ZONE] [:under (P PLAYERS)])`
 
-A permanent matching PRED enters the battlefield (from ZONE, when given); NAME and PRED are the permanent it became, tokens included (603.6a). Under `replace` it is the object about to enter, with the characteristics it would have on the battlefield (614.12).
+A permanent matching PRED enters the battlefield (from ZONE, when given); NAME and PRED are the permanent it became, tokens included (603.6a). Under `replace` it is the object about to enter, with the characteristics it would have on the battlefield (614.12). `:under`: only under the control of a player among PLAYERS, bound as P: "that player" of "a land an opponent controls enters", whoever controls the permanent later (603.10). `:under` isn't usable under `replace` or `forbid`.
 
 ### `gains-control`
 

@@ -72,8 +72,6 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 
 **First: approximate cards still in the pool** (2026-11-24; `docs/reports/2026-11-24-recap.md`). Build the form or
 block the card in `cards/gaps.tsv`:
-- `enters` can't bind the player it entered under: Archaeomancer's Map, Blood Seeker, Suture Priest, Invader Parasite,
-  Polluted Bonds, Tunnel Ignus, Manabarbs;
 - a play permission at a cost, for every face: Dauthi Voidwalker, Fallen Shinobi, Mind's Desire, Extract Power;
 - an additional effect of a copy exception, dropped by a later copy effect (707.9e): Spark Double, Altered Ego.
 
