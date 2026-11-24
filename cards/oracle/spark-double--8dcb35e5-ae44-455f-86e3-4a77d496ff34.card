@@ -14,8 +14,9 @@
       (as-enters
         (may :by you
           (choose c (permanents (and (or creature planeswalker) (controlled-by you))) :by you)
-          (effect :forever (affect this (copy-of c :except (remove-supertypes legendary))))
-          (effect :forever (affect this (grant-own extra-p1p1) (grant-own extra-loyalty)))))))
+          (if (exists c)
+            (effect :forever (affect this (copy-of c :except (remove-supertypes legendary))))
+            (effect :forever (affect this (grant-own extra-p1p1) (grant-own extra-loyalty))))))))
   (hidden extra-p1p1
     (static (replace (enters h (and (is this) creature)) (modify (with-counters +1/+1 1)))))
   (hidden extra-loyalty

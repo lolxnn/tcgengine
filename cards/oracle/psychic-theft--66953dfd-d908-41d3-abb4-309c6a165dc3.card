@@ -10,6 +10,6 @@
     (reveal (cards-in p hand))
     (choose c (cards-in p hand (or instant sorcery)) :by you)
     (as e (exile c))
-    (effect :forever (affect e (may-play)))
+    (effect :forever (affect e (may-cast :from exile)))
     (delayed (step-begins end) :once
       (move e :to hand))))

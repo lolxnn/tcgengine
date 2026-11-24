@@ -7,5 +7,5 @@
     :if (> (count (permanents (and artifact (controlled-by you)))) 0)
     (create-tokens 1 (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying))))
   ; Whenever one or more artifact creatures you control deal combat damage to a player, draw a card.
-  (triggered (one-or-more (dealt-damage :source (s (and artifact creature (controlled-by you))) :to-player (p (players)) :combat))
+  (triggered (one-or-more (dealt-damage :source (s (and artifact creature (controlled-by you))) :to-player (p (players)) :combat) :each-player)
     (draw you 1)))

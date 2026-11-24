@@ -10,5 +10,5 @@
         (may :by you
           (search f you library (and creature (same-name-as c)) 1)
           (yield f))))
-    (move found :to battlefield)
+    (move (objects library (is found)) :to battlefield)
     (shuffle you)))

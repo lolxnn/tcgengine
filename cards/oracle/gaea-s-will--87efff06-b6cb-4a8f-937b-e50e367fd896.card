@@ -12,4 +12,4 @@
     (effect :end-of-turn (affect (cards-in you graveyard) (may-play)))
     (effect :end-of-turn
       (replace (moves h (and (not token) (owned-by you)) :to graveyard)
-        (instead (move h :to exile))))))
+        (modify (to exile))))))

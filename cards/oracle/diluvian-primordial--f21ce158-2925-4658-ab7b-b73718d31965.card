@@ -15,4 +15,4 @@
     (for-each o ts
       (may :by you
         (as s (play-free o))
-        (effect :forever (replace (moves h (is s) :to graveyard) (instead (exile h))))))))
+        (effect :forever (replace (moves h (is s) :to graveyard) (modify (to exile))))))))

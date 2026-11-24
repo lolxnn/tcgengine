@@ -10,4 +10,4 @@
     (damage this (count (cards-in you graveyard (or instant sorcery))) t)
     (effect :end-of-turn
       (replace (moves h (is t) :from battlefield :to graveyard)
-        (instead (exile h))))))
+        (modify (to exile))))))

@@ -511,7 +511,7 @@
 ; since the beginning of your last upkeep, sacrifice it unless you pay [cost]." Any cost:
 ; (keyword echo (cost {2}{R})), (keyword echo (cost (discard d (cards-in you hand)))).
 (defkeyword echo ((c cost))
-  (triggered (step-begins upkeep :of you) :if (holds this (came-under-control-since-last-upkeep you))
+  (triggered (step-begins upkeep :of you) :if (was this (came-under-control-since-last-upkeep you))
     (unless-pays you (cost (given c))
       (sacrifice this))))
 
@@ -634,7 +634,7 @@
 ; except it's 1/1." (702.175b, several instances paid separately, isn't modeled: one is asked.)
 (defkeyword offspring ((c mana))
   (static :zone stack (affect this (optional-cost (cost (mana c)) :as offspring)))
-  (triggered (enters x (is this)) :if (holds this (cast-via offspring))
+  (triggered (enters x (is this)) :if (was this (cast-via offspring))
     (create-token-copy this :except ((set-base-pt 1 1)))))
 
 ; 702.36b Fear: "This creature can't be blocked except by artifact creatures and/or black

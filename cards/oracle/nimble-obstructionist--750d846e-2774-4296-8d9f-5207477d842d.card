@@ -13,4 +13,8 @@
   ; When you cycle this card, counter target activated or triggered ability you don't control.
   (triggered (cycles x (is this)) :zone graveyard
     (target a (abilities (not (controlled-by you))))
+    (counter a))
+  ; (Also if a replacement exiled the cycled card, 702.29c.)
+  (triggered (cycles x (is this)) :zone exile
+    (target a (abilities (not (controlled-by you))))
     (counter a)))

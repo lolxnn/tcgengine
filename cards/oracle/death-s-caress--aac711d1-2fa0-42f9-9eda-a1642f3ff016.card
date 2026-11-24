@@ -8,4 +8,4 @@
   (spell
     (target t creature-permanent)
     (destroy t)
-    (if (holds t (subtype human)) (gain-life you (toughness t)))))
+    (if (was t (subtype human)) (gain-life you (toughness t)))))

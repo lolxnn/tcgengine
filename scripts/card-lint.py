@@ -9,7 +9,8 @@ Exits 1 when there are findings.
 
   delayed-new-object  (new-object X) read in the body of a delayed trigger: an object is followed
                       through its zone change only during that turn. Bind it before: (let c (new-object x))
-                      (not the object the delayed trigger's own pattern binds)
+                      (not the object the delayed trigger's own pattern binds). Also in an `effect` that
+                      lasts beyond the turn: its set is read again later
   dead-binding        an object that a dies or moves pattern bound, moved, exiled or given counters as
                       itself: it is the object before the move, so nothing happens. (new-object x)
   delayed-sacrifice   (sacrifice X) of a bound object in a delayed trigger: its controller may have changed
@@ -117,6 +118,8 @@ def findings(src):
             if h == 'sacrifice' and len(x) == 2 and isinstance(x[1], str) and x[1] != 'this' \
                     and any(head(p) == 'delayed' for p in path):
                 yield 'delayed-sacrifice'
+            if h == 'effect' and x[1] != ':end-of-turn' and any(has(y, 'new-object') for y in x[2:]):
+                yield 'delayed-new-object'
             if h in ('triggered', 'delayed') and len(x) > 2:
                 name = bound(x)
                 if name and any(head(y) in ('move', 'exile', 'exile-linked', 'put-counters', 'play-free', 'cast-paying')

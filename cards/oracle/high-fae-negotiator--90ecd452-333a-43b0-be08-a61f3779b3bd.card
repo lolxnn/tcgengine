@@ -9,6 +9,6 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, if it was bargained, each opponent loses 3 life and you gain 3 life.
-  (triggered (enters x (is this)) :if (holds this (cast-via bargain))
+  (triggered (enters x (is this)) :if (was this (cast-via bargain))
     (together (for-each p (opponents) (lose-life p 3)))
     (gain-life you 3)))

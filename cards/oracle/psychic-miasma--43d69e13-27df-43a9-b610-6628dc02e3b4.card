@@ -7,4 +7,4 @@
     (target p (players))
     (choose c (cards-in p hand) :by p)
     (as d (discard c))
-    (if (and (exists d) (holds c land)) (move this :to hand))))
+    (if (exists (objects any (and (is d) land))) (move this :to hand))))

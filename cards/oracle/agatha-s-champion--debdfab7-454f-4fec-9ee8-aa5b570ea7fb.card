@@ -9,6 +9,6 @@
   ; Trample
   (keyword trample)
   ; When this creature enters, if it was bargained, it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)
-  (triggered (enters x (is this)) :if (holds this (cast-via bargain))
+  (triggered (enters x (is this)) :if (was this (cast-via bargain))
     (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
     (for-each u t (fight this u))))

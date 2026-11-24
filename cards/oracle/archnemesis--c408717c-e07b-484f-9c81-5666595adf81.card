@@ -12,4 +12,4 @@
     (gain-life you 2))
   ; Whenever a player attacks you, you may attach this Aura to that player.
   (triggered (one-or-more (attacks x creature :defender (q you)))
-    (may :by you (attach this (controller-of x)))))
+    (may :by you (attach this (active-player)))))

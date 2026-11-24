@@ -38,5 +38,6 @@
       (destroy t))
     ; −6: For each creature card in your graveyard, create a token that's a copy of it, except it's a 1/1 black and green Insect.
     (loyalty-ability -6
-      (for-each c (cards-in you graveyard creature)
-        (create-token-copy c :except ((set-base-pt 1 1) (set-colors black green) (set-subtypes insect)))))))
+      (together
+        (for-each c (cards-in you graveyard creature)
+          (create-token-copy c :except ((set-base-pt 1 1) (set-colors black green) (set-subtypes insect))))))))

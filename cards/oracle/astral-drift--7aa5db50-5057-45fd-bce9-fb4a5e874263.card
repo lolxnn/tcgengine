@@ -8,6 +8,12 @@
     (may :by you
       (as e (exile t))
       (if (exists e) (delayed (step-begins end) :once (move e :to battlefield)))))
+  ; (Also if a replacement exiled the cycled card, 702.29c.)
+  (triggered (cycles x (is this)) :zone exile
+    (target t creature-permanent)
+    (may :by you
+      (as e (exile t))
+      (if (exists e) (delayed (step-begins end) :once (move e :to battlefield)))))
   (triggered (cycles x (and other (owned-by you)))
     (target t creature-permanent)
     (may :by you

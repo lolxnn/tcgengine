@@ -11,7 +11,7 @@
   ; control attached to target opponent.
   (triggered (dies d (is (enchanted)))
     (target o (opponents))
-    (move (new-object this) :to battlefield :transformed :under you :attached-to o))
+    (move (objects graveyard (is (new-object this))) :to battlefield :transformed :under you :attached-to o))
   (back-face "Radiant Restraints"
     (types enchantment)
     (subtypes aura curse)

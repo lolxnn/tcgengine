@@ -8,6 +8,10 @@
   (triggered (cycles x (is this)) :zone graveyard
     (target t (permanents any))
     (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t))))
+  ; (Also if a replacement exiled the cycled card, 702.29c.)
+  (triggered (cycles x (is this)) :zone exile
+    (target t (permanents any))
+    (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t))))
   (triggered (dies x (is this))
     (target t (permanents any))
     (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t))))

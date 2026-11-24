@@ -11,7 +11,7 @@
   (static
     (replace (enters h (and creature (controlled-by you)))
       :if (exists (permanents (and creature attacking (controlled-by you))))
-      (instead (move h :to battlefield :tapped :attacking))))
+      (instead (move h :to battlefield :under you :tapped :attacking))))
   ; Whenever another creature you control enters, it gets +1/+1 until end of turn.
   (triggered (enters x (and creature other (controlled-by you)))
     (effect :end-of-turn (affect x (modify-pt 1 1)))))

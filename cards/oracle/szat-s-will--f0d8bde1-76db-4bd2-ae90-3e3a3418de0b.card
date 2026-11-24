@@ -16,6 +16,8 @@
             (yield c)))
         (sacrifice kept))
       (mode
-        (as e (exile (cards-in (opponents) graveyard)))
-        (create-tokens (max-over c (objects exile (and (is e) creature)) (power c))
+        ; (Their powers in the graveyard, and no token: rulings, 111.8.)
+        (let n (max-over c (cards-in (opponents) graveyard (and creature (not token))) (power c)))
+        (exile (cards-in (opponents) graveyard (not token)))
+        (create-tokens n
           (token "Thrull" (types creature) (subtypes thrull) (colors black) (pt 0 1)))))))

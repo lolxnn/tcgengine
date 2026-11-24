@@ -8,4 +8,4 @@
     (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
     (target t (permanents (or creature planeswalker)))
     (destroy t)
-    (if (holds c modified) (draw you 1))))
+    (if (was c modified) (draw you 1))))

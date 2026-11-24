@@ -7,6 +7,6 @@
   ; Bargain
   (keyword bargain)
   ; When this creature enters, if it was bargained, exile target artifact or enchantment an opponent controls.
-  (triggered (enters x (is this)) :if (holds this (cast-via bargain))
+  (triggered (enters x (is this)) :if (was this (cast-via bargain))
     (target t (permanents (and (or artifact enchantment) (controlled-by (opponents)))))
     (exile t)))

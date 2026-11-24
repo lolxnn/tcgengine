@@ -10,6 +10,6 @@
   (static
     (replace (enters h (is this))
       (as-enters
-        (choose cs (cards-in you graveyard creature) :by you :up-to 99)
+        (choose cs (cards-in you graveyard (and creature other)) :by you :up-to (count (cards-in you graveyard creature)))
         (exile-linked cs))))
   (static (affect this (cda-pt (sum-over c (linked) (power c)) (sum-over c (linked) (toughness c))))))

@@ -11,7 +11,7 @@
   ; from your hand this turn, 601.2a; a card still in your hand is one you'd cast from there.)
   (activated (cost (tap))
     (add-mana you {C}
-      :only (not (and spell (or (in-zone hand) (arrived-this-turn :from hand))))))
+      :only (not (and spell (cast-from hand) (owned-by you)))))
   (prepare-spell "Soul Tether"
     (cost {2}{R/G})
     (types sorcery)

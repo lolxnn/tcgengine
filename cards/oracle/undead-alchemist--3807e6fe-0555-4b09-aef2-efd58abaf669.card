@@ -10,5 +10,5 @@
       (instead (mill p n))))
   ; Whenever a creature card is put into an opponent's graveyard from their library, exile that card and create a 2/2 black Zombie creature token.
   (triggered (moves x (and creature (owned-by (opponents))) :from library :to graveyard)
-    (exile (new-object x))
+    (exile x)
     (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

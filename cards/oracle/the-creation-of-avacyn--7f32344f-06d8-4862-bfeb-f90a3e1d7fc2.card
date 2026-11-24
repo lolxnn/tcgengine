@@ -7,6 +7,7 @@
   ; I — Search your library for a card, exile it face down, then shuffle.
   (chapter 1
     (search c you library any 1)
+    (look-at you c)
     (exile-linked c :face-down)
     (shuffle you))
   ; II — Turn the exiled card face up. If it's a creature card, you lose life equal to its mana value.

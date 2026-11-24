@@ -9,5 +9,5 @@
     (add-ability
       (triggered (attacks x (is this) :defender (p (players)))
         :if (not (some-player q (opponents) (> (life q) (life p))))
-        (for-each o (opponents)
-          (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)) :attacks o)))))))
+        (together (for-each o (opponents)
+          (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)) :attacks o))))))))

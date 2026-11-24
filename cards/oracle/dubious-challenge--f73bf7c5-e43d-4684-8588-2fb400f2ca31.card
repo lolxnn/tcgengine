@@ -12,6 +12,5 @@
     (as e (exile cs))
     (shuffle you)
     (choose g e :by o :up-to 1)
-    (together
-      (move g :to battlefield :under o)
-      (move (objects exile (and (is e) (not (is g)))) :to battlefield :under you))))
+    (move g :to battlefield :under o)
+    (move (objects exile (and (is e) (not (is g)))) :to battlefield :under you)))

@@ -8,7 +8,7 @@
         (choose s (permanents (and (subtype plains) (controlled-by you))) :by you)
         (as sac (sacrifice s))
         (if (> (count sac) 0)
-          (move h :to battlefield)
+          (move h :to battlefield :under you)
           :else
           (move h :to graveyard)))))
   ; {T}: Add {W}.

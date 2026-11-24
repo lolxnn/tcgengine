@@ -5,7 +5,7 @@
   ; Each player with fewer cards in hand than the player with the most cards in hand draws cards equal to the difference.
   (spell
     (let m (max-over q (players) (count (cards-in q hand))))
-    (for-each q (players)
+    (each-player q
       (let h (count (cards-in q hand)))
       (if (< h m) (draw q (- m h)))))
   ; Foretell {1}{U}

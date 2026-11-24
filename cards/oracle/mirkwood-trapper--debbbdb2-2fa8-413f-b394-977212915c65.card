@@ -17,5 +17,5 @@
              (* (- 1 (count (except you (defending-player a))))
                 (- 1 (count (permanents (is (attack-target a)))))))
            0)
-    (choose c (permanents (and creature attacking)) :by (controller-of x))
+    (choose c (permanents (and creature attacking)) :by (active-player))
     (effect :end-of-turn (affect c (modify-pt 2 0)))))

@@ -10,6 +10,6 @@
   (keyword flying)
   (keyword haste)
   (triggered
-    (dealt-damage :source (s (and (controlled-by you) (color red) (or instant sorcery planeswalker))) :to-player (p (opponents)))
+    (dealt-damage :source (s (and (controlled-by you) (color red) (or (and spell (or instant sorcery)) planeswalker))) :to-player (p (opponents)))
     :zone graveyard
     (move this :to hand)))

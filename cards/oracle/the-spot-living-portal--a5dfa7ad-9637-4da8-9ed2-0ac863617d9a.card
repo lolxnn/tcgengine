@@ -9,9 +9,8 @@
   ; permanent card from a graveyard.
   (triggered (enters x (is this))
     (target t (permanents (not land)) :up-to 1)
-    (target u (cards-in (players) graveyard (or creature artifact enchantment planeswalker battle)) :up-to 1)
-    (exile-linked t)
-    (exile-linked u))
+    (target u (cards-in (players) graveyard (and (not land) (or creature artifact enchantment planeswalker battle))) :up-to 1)
+    (exile-linked (union t u)))
   ; When The Spot dies, put him on the bottom of his owner's library. If you do, return the
   ; exiled cards to their owners' hands.
   (triggered (dies x (is this))

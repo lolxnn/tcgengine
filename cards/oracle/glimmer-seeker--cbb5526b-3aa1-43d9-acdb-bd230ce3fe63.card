@@ -8,7 +8,7 @@
   ; 505.1a: every main phase after the first is a postcombat main phase; the second main phase
   ; is the first of them this turn (ruling: not a third or fourth main phase).
   (triggered (step-begins postcombat-main :of you)
-    :if (and (= (this-turn (step-begins postcombat-main)) 1) (holds this tapped))
+    :if (and (= (this-turn (step-begins postcombat-main)) 1) (was this tapped))
     (if (exists (permanents (and creature (subtype glimmer) (controlled-by you))))
       (draw you 1)
       :else

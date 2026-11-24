@@ -16,4 +16,9 @@
   (triggered (moves x (is this) :to graveyard) :zone graveyard
     (let o (owner-of this))
     (move this :to library)
+    (shuffle o))
+  ; (From the battlefield it is matched looking back, as a second ability.)
+  (triggered (moves x (is this) :from battlefield :to graveyard)
+    (let o (owner-of this))
+    (move (new-object x) :to library)
     (shuffle o)))

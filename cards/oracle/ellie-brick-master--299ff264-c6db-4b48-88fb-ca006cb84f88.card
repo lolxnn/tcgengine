@@ -8,6 +8,6 @@
   ; Distract the Horde — Whenever a player attacks one of your opponents, that attacking player creates a tapped 1/1 black Fungus Zombie creature token named Cordyceps Infected that's attacking that opponent.
   (triggered (one-or-more (attacks x creature :defender (p (opponents))))
     (create-tokens 1 (token "Cordyceps Infected" (types creature) (subtypes fungus zombie) (colors black) (pt 1 1))
-      :under (controller-of x) :attacks p))
+      :under (active-player) :attacks p))
   ; Partner—Survivors
   (keyword partner-survivors))

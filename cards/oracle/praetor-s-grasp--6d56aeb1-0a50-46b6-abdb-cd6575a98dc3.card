@@ -6,6 +6,7 @@
   (spell
     (target o (opponents))
     (search-of c you o library any 1)
+    (look-at you c)
     (exile-linked c :face-down)
     (shuffle o)
     (effect :forever (affect (linked) (may-play)))))

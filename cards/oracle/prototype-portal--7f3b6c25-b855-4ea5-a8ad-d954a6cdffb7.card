@@ -8,4 +8,4 @@
     (exile-linked c))
   ; {X}, {T}: Create a token that's a copy of the exiled card. X is the mana value of that card.
   (activated (cost (mana-x (sum-over e (linked) (mana-value e))) (tap))
-    (create-token-copy (linked))))
+    (together (for-each e (linked) (create-token-copy e)))))

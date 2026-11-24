@@ -13,6 +13,6 @@
   ; a card still in your hand is one you'd cast from there.)
   (activated (cost (tap))
     (add-mana you {C} :times (toughness this)
-      :only (not (and spell (or (in-zone hand) (arrived-this-turn :from hand))))))
+      :only (not (and spell (cast-from hand) (owned-by you)))))
   ; Choose a Background (You can have a Background as a second commander.)
   (keyword choose-a-background))

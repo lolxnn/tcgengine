@@ -12,6 +12,8 @@
     (target t (cards-in you graveyard (and creature (subtype assassin))) :up-to 1)
     (as exiled (move t :to exile :cause exile))
     (put-counters exiled memory 1)
-    (for-each k (objects exile (and creature (owned-by you) (counters memory >= 1)))
-      (as a (create-token-copy k :tapped :attacking))
-      (delayed (step-begins end-of-combat) :once (exile a)))))
+    (as a
+      (together
+        (for-each k (objects exile (and creature (owned-by you) (counters memory >= 1)))
+          (create-token-copy k :tapped :attacking))))
+    (delayed (step-begins end-of-combat) :once (exile a))))

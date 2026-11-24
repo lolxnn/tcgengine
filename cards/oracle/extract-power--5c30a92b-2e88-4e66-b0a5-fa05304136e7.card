@@ -7,11 +7,11 @@
   ; land is read before it is exiled face down, since a face-down card has no characteristics
   ; (406.3a). The permission ends when the card leaves exile, 400.7.)
   (spell
-    (for-each p (players)
-      (for-each c (top-of-library p 1)
-        (if (holds c land)
-          (as e (exile-linked c :face-down))
-          (effect :forever (affect e (may-play)))
-          :else
-          (as e (exile-linked c :face-down))
-          (effect :forever (affect e (may-cast :from exile :cost (cost {0})))))))))
+    (as tops (for-each p (players) (yield (top-of-library p 1))))
+    (look-at you tops)
+    (let lands (objects library (and (is tops) land)))
+    (let rest (objects library (and (is tops) (not land))))
+    (move tops :to exile :face-down :cause exile)
+    ; (Bound first: an object is followed through its zone change only during that turn.)
+    (for-each c lands (let n (new-object c)) (effect :forever (affect n (may-play))))
+    (for-each c rest (let n (new-object c)) (effect :forever (affect n (may-cast :from exile :cost (cost {0})))))))

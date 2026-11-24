@@ -11,7 +11,8 @@
   ; Equipped creature gets +1/+1 for each land on the battlefield with the same name as the exiled card.
   (static
     (affect (enchanted)
-      (modify-pt (count (permanents (and land (same-name-as (linked)))))
-                 (count (permanents (and land (same-name-as (linked))))))))
+      ; (Each card exiled with it, 607.3.)
+      (modify-pt (sum-over e (linked) (count (permanents (and land (same-name-as e)))))
+                 (sum-over e (linked) (count (permanents (and land (same-name-as e))))))))
   ; Equip {3}
   (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

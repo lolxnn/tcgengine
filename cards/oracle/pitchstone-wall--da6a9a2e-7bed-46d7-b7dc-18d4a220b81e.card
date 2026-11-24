@@ -9,4 +9,4 @@
   ; Whenever you discard a card, you may sacrifice this creature. If you do, return the discarded card from your graveyard to your hand.
   (triggered (discarded d (owned-by you))
     (as paid (pay (cost (sacrifice c (permanents (is this)))) :by you :optional))
-    (if paid (move (new-object d) :to hand))))
+    (if (and paid (holds d (in-zone graveyard))) (move d :to hand))))

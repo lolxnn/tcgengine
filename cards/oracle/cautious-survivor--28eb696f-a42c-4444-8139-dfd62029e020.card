@@ -8,5 +8,5 @@
   ; 505.1a: every main phase after the first is a postcombat main phase; the second main phase
   ; is the first of them this turn (as Glimmer Seeker).
   (triggered (step-begins postcombat-main :of you)
-    :if (and (= (this-turn (step-begins postcombat-main)) 1) (holds this tapped))
+    :if (and (= (this-turn (step-begins postcombat-main)) 1) (was this tapped))
     (gain-life you 2)))

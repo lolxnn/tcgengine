@@ -10,7 +10,7 @@
   (keyword flying)
   (keyword haste)
   ; When this creature enters, if it was bargained, add four mana in any combination of colors.
-  (triggered (enters x (is this)) :if (holds this (cast-via bargain))
+  (triggered (enters x (is this)) :if (was this (cast-via bargain))
     (for-each i 4 (add-mana you (one-of W U B R G))))
   ; {1}{R}: This creature deals 1 damage to any target.
   (activated (cost {1}{R})

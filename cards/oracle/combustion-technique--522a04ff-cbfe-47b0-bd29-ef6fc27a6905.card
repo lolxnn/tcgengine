@@ -9,5 +9,5 @@
     (target t creature-permanent)
     (damage this (+ 2 (count (cards-in you graveyard (subtype lesson)))) t)
     (effect :end-of-turn
-      (replace (moves h (and (is t) creature) :from battlefield :to graveyard)
-        (instead (exile h))))))
+      (replace (moves h (is t) :from battlefield :to graveyard)
+        (modify (to exile))))))

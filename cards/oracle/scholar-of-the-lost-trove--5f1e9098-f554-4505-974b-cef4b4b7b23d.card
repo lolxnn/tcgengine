@@ -14,6 +14,6 @@
       (if (holds t (or instant sorcery))
         (together
           (as s (play-free t))
-          (effect :forever (replace (moves h (is s) :to graveyard) (instead (exile h)))))
+          (effect :forever (replace (moves h (is s) :to graveyard) (modify (to exile)))))
         :else
         (play-free t)))))

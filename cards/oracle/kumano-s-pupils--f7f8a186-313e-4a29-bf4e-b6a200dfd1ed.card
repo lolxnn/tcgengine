@@ -7,4 +7,4 @@
   ; If a creature dealt damage by this creature this turn would die, exile it instead.
   (static
     (replace (moves h (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
-      (instead (exile h)))))
+      (modify (to exile)))))

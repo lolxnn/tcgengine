@@ -9,7 +9,8 @@
     (affect
       (union
         (permanents (and creature (controlled-by you)))
-        (spells (and creature (controlled-by you)))
+        ; (A spell is a card too, 112.1: one you own, whoever controls it.)
+        (spells (and creature (or (controlled-by you) (owned-by you))))
         (cards-in you hand creature)
         (cards-in you graveyard creature)
         (cards-in you library creature)
