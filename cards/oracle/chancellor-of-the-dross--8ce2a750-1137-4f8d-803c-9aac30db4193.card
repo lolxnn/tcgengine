@@ -9,7 +9,7 @@
   (opening-hand
     (delayed (step-begins upkeep) :once
       (let before (sum-over p (opponents) (life p)))
-      (for-each p (opponents) (lose-life p 3))
+      (together (for-each p (opponents) (lose-life p 3)))
       (gain-life you (- before (sum-over p (opponents) (life p))))))
   (keyword flying)
   (keyword lifelink))

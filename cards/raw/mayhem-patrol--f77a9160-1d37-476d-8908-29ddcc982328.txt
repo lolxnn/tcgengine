@@ -1,0 +1,11 @@
+name: Mayhem Patrol
+oracle_id: f77a9160-1d37-476d-8908-29ddcc982328
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Devil Warrior
+power/toughness: 1/2
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Whenever this creature attacks, target creature gets +1/+0 until end of turn.
+  Blitz {1}{R} (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)
+keywords: Blitz, Menace

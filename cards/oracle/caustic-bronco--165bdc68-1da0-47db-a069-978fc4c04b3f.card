@@ -12,7 +12,7 @@
     (let n (sum-over o c (mana-value o)))
     (move c :to hand)
     (if (was this saddled)
-      (for-each p (opponents) (lose-life p n))
+      (together (for-each p (opponents) (lose-life p n)))
       :else (lose-life you n)))
   ; Saddle 3
   (keyword saddle 3))

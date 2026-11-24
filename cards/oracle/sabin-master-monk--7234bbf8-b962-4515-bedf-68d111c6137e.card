@@ -1,0 +1,13 @@
+(card "Sabin, Master Monk"
+  (oracle-id "7234bbf8-b962-4515-bedf-68d111c6137e")
+  (cost {4}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble monk)
+  (pt 4 3)
+  ; Double strike
+  (keyword double-strike)
+  ; Blitz—{2}{R}{R}, Discard a card.
+  (keyword blitz (cost {2}{R}{R} (discard d (cards-in you hand))))
+  ; You may cast this card from your graveyard using its blitz ability.
+  (static :zone graveyard (affect this (may-cast :from graveyard :cost (cost {2}{R}{R} (discard d (cards-in you hand))) :as blitz))))

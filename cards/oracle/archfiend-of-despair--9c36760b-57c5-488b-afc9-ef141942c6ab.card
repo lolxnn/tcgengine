@@ -11,5 +11,5 @@
   ; At the beginning of each end step, each opponent loses life equal to the life that player lost this turn.
   ; (Ruling: the amount is read as the ability resolves, one opponent at a time.)
   (triggered (step-begins end)
-    (for-each p (opponents)
-      (lose-life p (life-lost-this-turn p)))))
+    (together (for-each p (opponents)
+      (lose-life p (life-lost-this-turn p))))))

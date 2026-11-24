@@ -5,6 +5,6 @@
   (subtypes human warrior)
   (pt 1 1)
   ; Whenever this creature attacks, each opponent loses 1 life.
-  (triggered (attacks x (is this)) (for-each p (opponents) (lose-life p 1)))
+  (triggered (attacks x (is this)) (together (for-each p (opponents) (lose-life p 1))))
   ; Dash {1}{B}
   (keyword dash {1}{B}))

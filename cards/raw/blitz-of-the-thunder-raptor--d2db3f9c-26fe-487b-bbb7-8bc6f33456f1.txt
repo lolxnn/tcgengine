@@ -1,0 +1,7 @@
+name: Blitz of the Thunder-Raptor
+oracle_id: d2db3f9c-26fe-487b-bbb7-8bc6f33456f1
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Blitz of the Thunder-Raptor deals damage to target creature or planeswalker equal to the number of instant and sorcery cards in your graveyard. If that creature or planeswalker would die this turn, exile it instead.

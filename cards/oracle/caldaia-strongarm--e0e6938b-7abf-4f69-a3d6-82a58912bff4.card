@@ -1,0 +1,10 @@
+(card "Caldaia Strongarm"
+  (oracle-id "e0e6938b-7abf-4f69-a3d6-82a58912bff4")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 3)
+  ; When this creature enters, put two +1/+1 counters on target creature.
+  (triggered (enters x (is this)) (target t (permanents creature)) (put-counters t +1/+1 2))
+  ; Blitz {3}{G}
+  (keyword blitz (cost {3}{G})))

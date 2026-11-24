@@ -1,0 +1,11 @@
+(card "Riveteers Requisitioner"
+  (oracle-id "469f25de-c180-47e9-9b1b-e23269139bbd")
+  (cost {1}{R})
+  (types creature)
+  (subtypes lizard rogue)
+  (pt 3 1)
+  ; When this creature dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice
+  ; this token: Add one mana of any color.")
+  (triggered (dies x (is this)) (create-treasures 1))
+  ; Blitz {2}{R}
+  (keyword blitz (cost {2}{R})))

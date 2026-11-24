@@ -1,0 +1,11 @@
+name: Star Athlete
+oracle_id: fb03befb-b4e4-4ae9-908d-a16d5b03b054
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Human Warrior
+power/toughness: 3/2
+oracle_text:
+  Menace
+  Whenever this creature attacks, choose up to one target nonland permanent. Its controller may sacrifice it. If they don't, this creature deals 5 damage to that player.
+  Blitz {3}{R} (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)
+keywords: Blitz, Menace

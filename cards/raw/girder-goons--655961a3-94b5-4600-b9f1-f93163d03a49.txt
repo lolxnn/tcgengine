@@ -1,0 +1,10 @@
+name: Girder Goons
+oracle_id: 655961a3-94b5-4600-b9f1-f93163d03a49
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Ogre Warrior
+power/toughness: 4/4
+oracle_text:
+  When this creature dies, create a tapped 2/2 black Rogue creature token.
+  Blitz {3}{B} (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)
+keywords: Blitz

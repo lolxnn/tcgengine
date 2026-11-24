@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Mistakes that compile: card files whose code can't mean their Oracle text (standard library only).
+
+    scripts/card-lint.py [FILE...]     check these card files (default: all of cards/oracle)
+
+Each rule is a mistake a review found in a converted card (docs/reports/2026-11-24-blind-conversion.md).
+A finding is judged by a person: fix the card, or add `; lint: RULE reason` to it when it is right.
+Exits 1 when there are findings.
+
+  delayed-new-object  (new-object X) read in the body of a delayed trigger: an object is followed
+                      through its zone change only during that turn. Bind it before: (let c (new-object x))
+  only-spell          "Spend this mana only to cast …" whose `:only` doesn't require a spell: the mana
+                      would pay for abilities too
+  times-one-color     "any combination of" with `:times` on a color choice: it adds one color N times
+  forced-find         a choice in a library that must be made: a hidden zone search may fail to find
+                      (701.23b); write `search`, or `:up-to`
+  bare-defender       (defending-player) without an attacker in an ability of something that isn't the
+                      attacker: none with several opponents (802.2a)
+  one-at-a-time       "each opponent|player mills|discards|sacrifices|loses|gains|creates", "damage to each
+                      opponent|player" as a for-each outside `together`: it happens at the same time (101.4)
+"""
+import glob, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def parse(src):
+    """The S-expressions of a source, as nested lists of atoms (comments gone)."""
+    stack = [[]]
+    for t in re.findall(r';[^\n]*|"[^"]*"|[()]|[^\s()";]+', src):
+        if t[0] == ';':
+            continue
+        if t == '(':
+            stack.append([])
+        elif t == ')':
+            x = stack.pop()
+            stack[-1].append(x)
+        else:
+            stack[-1].append(t)
+    return stack[0]
+
+
+def head(x):
+    return x[0] if isinstance(x, list) and x and isinstance(x[0], str) else None
+
+
+def walk(x, path=()):
+    """Every form, with the forms around it (outermost first)."""
+    if isinstance(x, list):
+        yield x, path
+        for y in x:
+            yield from walk(y, path + (x,))
+
+
+def has(x, name):
+    return any(head(y) == name for y, _ in walk(x))
+
+
+def flat(x):
+    return ' '.join(flat(y) for y in x) if isinstance(x, list) else x
+
+
+def atoms(x):
+    return flat(x).split()
+
+
+def option(x, name):
+    return x[x.index(name) + 1] if name in x and x.index(name) + 1 < len(x) else None
+
+
+def oracle_text(src):
+    return re.sub(r'\s+', ' ', ' '.join(re.findall(r'^\s*;\s?(.*)$', src, re.M)))
+
+
+def needs_spell(p):
+    """Whether a predicate holds of spells only."""
+    if p in ('spell', 'instant', 'sorcery'):
+        return True
+    if head(p) == 'and':
+        return any(needs_spell(q) for q in p[1:])
+    if head(p) == 'or':
+        return all(needs_spell(q) for q in p[1:])
+    return False
+
+
+def findings(src):
+    text = oracle_text(src)
+    only_cast = re.search(r'spend this mana only to cast (?![^.]*\bactivate\b)', text, re.I)
+    verbs = {'mills': 'mill', 'discards': 'discard', 'sacrifices': 'sacrifice', 'loses': 'lose-life',
+             'gains': 'gain-life', 'creates': 'create-tokens'}
+    each = {verbs[v.lower()] for v in
+            re.findall(r'\beach (?:opponent|player|other player) (%s)\b' % '|'.join(verbs), text, re.I)}
+    if re.search(r'damage to each (opponent|player)', text, re.I):
+        each.add('damage')
+    for top in parse(src):
+        for x, path in walk(top):
+            h = head(x)
+            if h == 'delayed' and any(has(y, 'new-object') for y in x[2:]):
+                yield 'delayed-new-object'
+            if h == 'add-mana':
+                only = option(x, ':only')
+                if only is not None and only_cast and not needs_spell(only):
+                    yield 'only-spell'
+                if ':times' in x and has(x, 'one-of') and re.search(r'any combination of', text, re.I):
+                    yield 'times-one-color'
+            if h == 'choose' and ':up-to' not in x and ':hidden' in x:
+                if any(head(y) == 'cards-in' and 'library' in y and len(y) > 3 for y, _ in walk(x)):
+                    yield 'forced-find'
+            if h == 'defending-player' and len(x) == 1:
+                trig = next((p for p in reversed(path) if head(p) == 'triggered'), None)
+                pat = next((y for y, _ in walk(trig[1]) if head(y) == 'attacks'), None) if trig else None
+                if pat is not None and (head(pat[2] if len(pat) > 2 else None) == 'or' or 'enchanted' in atoms(pat)):
+                    yield 'bare-defender'
+            if h == 'for-each' and head(x[2] if len(x) > 2 else None) in ('opponents', 'players'):
+                if len(x) == 4 and head(x[3]) in each and not any(head(p) in ('together', 'each-player') for p in path):
+                    yield 'one-at-a-time'
+
+
+def main():
+    files = sys.argv[1:] or sorted(glob.glob(os.path.join(ROOT, 'cards/oracle/*.card')))
+    n = 0
+    for f in files:
+        src = open(f, encoding='utf-8').read()
+        allowed = set(re.findall(r';\s*lint: (\S+) \S', src))
+        for rule in sorted(set(findings(src)) - allowed):
+            n += 1
+            print(f'{rule}: {os.path.relpath(f, ROOT)}')
+    if n:
+        print(f'{n} findings (scripts/card-lint.py explains the rules)')
+    return 1 if n else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -6,7 +6,8 @@
 #                                     matching FILTER (e.g. k7_nph), 30 random games
 #   scripts/check.sh commit           before every commit, in this order: the code map and the
 #                                     language reference are up to date (docs/code-map.md,
-#                                     docs/language-reference.md), fmt (it formats), clippy, all tests
+#                                     docs/language-reference.md), the card lint
+#                                     (scripts/card-lint.py), fmt (it formats), clippy, all tests
 #                                     with 150 random games, `cargo cr check`, the XMage ratchet
 #                                     (skipped without target/xmage/tests.sx), golden native ==
 #                                     wasm, bench
@@ -98,6 +99,7 @@ case "${1:-quick}" in
     # Cheap checks first: they fail in a second instead of after the tests.
     step "code map up to date" 30 python3 -I scripts/code-map.py --check
     step "language reference up to date" 30 python3 -I scripts/lang-ref.py --check
+    step "card lint" 30 python3 -I scripts/card-lint.py
     step fmt 60 cargo fmt --all
     step clippy 400 cargo clippy -q --release --workspace --all-targets -- -D warnings
     # cargo-nextest when installed (.config/nextest.toml: every test in parallel, a stuck one

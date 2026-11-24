@@ -1,0 +1,10 @@
+(card "Tenacious Underdog"
+  (oracle-id "598e3ed2-659f-4400-b41d-3aee8068fba6")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 2)
+  ; Blitz—{2}{B}{B}, Pay 2 life.
+  (keyword blitz (cost {2}{B}{B} (pay-life 2)))
+  ; You may cast this card from your graveyard using its blitz ability.
+  (static :zone graveyard (affect this (may-cast :from graveyard :cost (cost {2}{B}{B} (pay-life 2)) :as blitz))))

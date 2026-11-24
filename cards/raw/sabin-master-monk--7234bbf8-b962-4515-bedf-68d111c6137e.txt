@@ -1,0 +1,11 @@
+name: Sabin, Master Monk
+oracle_id: 7234bbf8-b962-4515-bedf-68d111c6137e
+layout: normal
+mana_cost: {4}{R}
+type_line: Legendary Creature — Human Noble Monk
+power/toughness: 4/3
+oracle_text:
+  Double strike
+  Blitz—{2}{R}{R}, Discard a card. (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)
+  You may cast this card from your graveyard using its blitz ability.
+keywords: Blitz, Double strike

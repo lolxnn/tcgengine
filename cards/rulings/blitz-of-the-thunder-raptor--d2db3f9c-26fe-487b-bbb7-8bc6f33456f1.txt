@@ -1,0 +1,6 @@
+name: Blitz of the Thunder-Raptor
+oracle_id: d2db3f9c-26fe-487b-bbb7-8bc6f33456f1
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Blitz of the Thunder-Raptor is still on the stack while you determine how much damage is dealt. It isn’t in your graveyard to contribute to that amount of damage.
+- 2020-04-17 (wotc): Blitz of the Thunder-Raptor’s replacement effect will exile the target creature or planeswalker if it would die this turn for any reason, not just due to lethal damage. It applies to the target creature or planeswalker even if Blitz of the Thunder-Raptor deals no damage to it (most likely because you have no instant or sorcery cards in your graveyard).

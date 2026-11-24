@@ -1,0 +1,12 @@
+name: Workshop Warchief
+oracle_id: 0695af85-7405-4512-bb97-42517a532ada
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Rhino Warrior
+power/toughness: 5/3
+oracle_text:
+  Trample
+  When this creature enters, you gain 3 life.
+  When this creature dies, create a 4/4 green Rhino Warrior creature token.
+  Blitz {4}{G}{G} (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)
+keywords: Blitz, Trample

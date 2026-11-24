@@ -68,6 +68,7 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
    `cargo build --release -p tcg-cli`). It compiles the file, checks the oracle id and the
    printed fields against the raw file, and reports `playable` or the capability gap
    (`gated: …`).
+   Then run `python3 -I scripts/card-lint.py FILE…`: mistakes that compile (the gate runs it too).
 5. **Check against XMage's tests** when the card appears in them:
    `rg -n '"Card Name"' target/xmage/tests.sx` gives the test names (on the `(test "…"` line
    above), then `./target/release/tcg xmage --only 'TEST NAME' --show`. XMage is a strong
@@ -517,6 +518,10 @@ The coordinator then:
 
 ## 15. After a batch
 
+- **Blind check:** before a batch is accepted, another agent converts 10 to 20% of its cards again from
+  a copy without them (`scripts/census-blind.py`); compare with `tcg ir` and judge each difference by
+  the rules. Search the pool for the pattern of each mistake found, and make it a rule of
+  `scripts/card-lint.py` when it can be seen mechanically.
 - `scripts/check.sh commit` (the test-loop skill): random games over the whole pool exercise
   every playable card, and the XMage ratchet checks that no passing test was lost.
 - For a card of one of the five converted sets, `./target/release/tcg set <set>` rewrites

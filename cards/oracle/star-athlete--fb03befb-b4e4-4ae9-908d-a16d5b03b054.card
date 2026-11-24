@@ -1,0 +1,18 @@
+(card "Star Athlete"
+  (oracle-id "fb03befb-b4e4-4ae9-908d-a16d5b03b054")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 2)
+  ; Menace
+  (keyword menace)
+  ; Whenever this creature attacks, choose up to one target nonland permanent. Its controller
+  ; may sacrifice it. If they don't, this creature deals 5 damage to that player.
+  (triggered (attacks x (is this))
+    (target ts (permanents (not land)) :up-to 1)
+    (for-each t ts
+      (let p (controller-of t))
+      (as paid (pay (cost (sacrifice s (permanents (is t)))) :by p :optional))
+      (if (not paid) (damage this 5 p))))
+  ; Blitz {3}{R}
+  (keyword blitz (cost {3}{R})))

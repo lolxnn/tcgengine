@@ -1,0 +1,15 @@
+(card "Wave of Rats"
+  (oracle-id "ccb0f59b-7947-4563-9e16-5d23246f4232")
+  (cost {3}{B})
+  (types creature)
+  (subtypes rat)
+  (pt 4 2)
+  ; Trample
+  (keyword trample)
+  ; When this creature dies, if it dealt combat damage to a player this turn, return it to the
+  ; battlefield under its owner's control.
+  (triggered (dies x (is this))
+    :if (>= (this-turn (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)) 1)
+    (move (new-object x) :to battlefield))
+  ; Blitz {4}{B}
+  (keyword blitz (cost {4}{B})))

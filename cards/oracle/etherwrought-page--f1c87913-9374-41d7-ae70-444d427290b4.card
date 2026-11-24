@@ -10,4 +10,4 @@
     (choose-one
       (mode (gain-life you 2))
       (mode (surveil you 1))
-      (mode (for-each p (opponents) (lose-life p 1))))))
+      (mode (together (for-each p (opponents) (lose-life p 1)))))))

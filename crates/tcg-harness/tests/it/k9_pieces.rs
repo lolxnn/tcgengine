@@ -1981,3 +1981,137 @@ fn blind_conversion_fixes() {
     let robot = named(&d, "Test Robot").unwrap();
     assert!(!legal(&d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == robot)));
 }
+
+/// Blitz: haste, sacrificed at the next end step, a card drawn as it dies; not if cast normally, and
+/// not sacrificed once another player controls it. From the command zone, and for another player who
+/// may play the card. Dash from the command zone too.
+/// CR: 702.152a, 702.109a, 118.9, 701.21a
+#[test]
+fn blitz() {
+    let src = r#"(card "Test Thug" (cost {1}{R}) (types creature) (pt 3 3) (keyword blitz (cost {R})))
+      (card "Test Boss" (cost {9}) (supertypes legendary) (types creature) (pt 3 3) (keyword blitz (cost {R})))
+      (card "Test Racer" (cost {9}) (supertypes legendary) (types creature) (pt 3 3) (keyword dash {R}))
+      (card "Test Give" (cost {0}) (types instant)
+        (spell (target t (permanents creature)) (target q (players)) (effect :forever (affect t (control q)))))
+      (card "Test Heist" (cost {0}) (types instant)
+        (spell (target q (players)) (as e (move (top-of-library q 1) :to exile))
+          (effect :end-of-turn (affect e (may-play)))))"#;
+    let cast = |d: &mut Driver, o: ObjectId, last: bool| {
+        d.answer(Response::Cast(o));
+        if let DecisionKind::ChooseNumber { reason: Reason::CastingCost, max, .. } = d.pending() {
+            let n = if last { max } else { 0 };
+            d.answer(Response::Number(n));
+        }
+        d.pay(vec![]);
+        d.pass_until(settled);
+    };
+    let hand = |d: &Driver| d.game.view(Audience::Omniscient).players[0].hand.len();
+    for (blitzed, given) in [(true, false), (false, false), (true, true)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Mountain", "Mountain"], hand: vec!["Test Thug", "Test Give"], ..Spec::default() },
+            Spec::default(),
+        );
+        let o = d.find(P0, "Test Thug", false);
+        cast(&mut d, o, blitzed);
+        let thug = named(&d, "Test Thug").unwrap();
+        assert_eq!(d.game.chars(thug).unwrap().has("haste"), blitzed);
+        if given {
+            d.cast(P0, "Test Give", &[TargetChoice::Object(thug), TargetChoice::Player(P1)], vec![]);
+            d.pass_until(settled);
+        }
+        let before = hand(&d);
+        d.pass_until(|g| g.step() == Some(Step::End) && g.pending().is_some_and(|p| p.decider == P0) && settled(g));
+        let gone = blitzed && !given;
+        assert_eq!(named(&d, "Test Thug").is_none(), gone, "{blitzed} {given}");
+        assert_eq!(hand(&d), before + usize::from(gone), "a card drawn as it died");
+    }
+    for commander in ["Test Boss", "Test Racer"] {
+        let mut d = tcg_harness::scenario_with_n(
+            cards(src),
+            vec![
+                Spec { battlefield: vec!["Mountain"], commanders: vec![commander], ..Spec::default() },
+                Spec::default(),
+            ],
+            Options {
+                commander: Some(CommanderOptions { check_decks: false, ..CommanderOptions::default() }),
+                ..Options::default()
+            },
+        );
+        let o = d.game.view(Audience::Omniscient).command[0].id;
+        assert!(legal(&d).contains(&Response::Cast(o)), "{commander}");
+        cast(&mut d, o, true);
+        assert!(named(&d, commander).is_some());
+        play_until(&mut d, 2, P0, false);
+        assert!(named(&d, commander).is_none(), "{commander}");
+    }
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Mountain"], hand: vec!["Test Heist"], ..Spec::default() },
+        Spec { library: Some(vec!["Test Boss"; 30]), ..Spec::default() },
+    );
+    d.cast(P0, "Test Heist", &[TargetChoice::Player(P1)], vec![]);
+    d.pass_until(settled);
+    let o = d.game.view(Audience::Omniscient).exile[0].id;
+    assert!(legal(&d).contains(&Response::Cast(o)), "another player's card");
+}
+
+/// Other replacements of how a blitzed permanent enters apply too: counters and
+/// tapped. Wave of Rats, dead after it dealt combat damage to a player, returns.
+/// CR: 702.152a, 614.12, 616.1, 603.4
+#[test]
+fn blitz_with_other_enters_replacements() {
+    let src = r#"(card "Test Thug" (cost {9}) (types creature) (pt 3 3) (keyword blitz (cost {R})))
+      (card "Test Camp" (cost {0}) (types enchantment)
+        (static (replace (enters h (and creature (controlled-by you))) (modify (with-counters +1/+1 1)))))
+      (card "Test Mud" (cost {0}) (types enchantment)
+        (static (replace (enters h creature) (modify tapped))))
+      (card "Test Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))"#;
+    for other in ["Test Camp", "Test Mud"] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Mountain", other], hand: vec!["Test Thug"], ..Spec::default() },
+            Spec::default(),
+        );
+        let o = d.find(P0, "Test Thug", false);
+        d.answer(Response::Cast(o));
+        d.pay(vec![]);
+        for _ in 0..20 {
+            if settled(&d.game) && matches!(d.pending(), DecisionKind::Priority) {
+                break;
+            }
+            let l = legal(&d);
+            let r = if l.contains(&Response::Pass) { Response::Pass } else { l[0].clone() };
+            d.answer(r);
+        }
+        let thug = named(&d, "Test Thug").unwrap();
+        let v = d.game.view(Audience::Omniscient);
+        let tapped = v.battlefield.iter().find(|o| o.id == thug).unwrap().tapped;
+        assert_eq!(
+            (d.game.chars(thug).unwrap().power, tapped),
+            if other == "Test Camp" { (Some(4), false) } else { (Some(3), true) },
+            "{other}"
+        );
+        assert!(d.game.chars(thug).unwrap().has("haste"));
+        d.pass_until(|g| g.step() == Some(Step::End) && settled(g) && g.pending().is_some_and(|p| p.decider == P0));
+        assert!(named(&d, "Test Thug").is_none(), "{other}: sacrificed");
+    }
+    for attacks in [true, false] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Wave of Rats"], hand: vec!["Test Zap"], ..Spec::default() },
+            Spec::default(),
+        );
+        let rats = named(&d, "Wave of Rats").unwrap();
+        if attacks {
+            d.pass_until(|g| {
+                g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers)))
+            });
+            d.answer(Response::Attack { attacker: rats, defender: P1 });
+        }
+        d.pass_until(|g| g.step() == Some(Step::PostcombatMain));
+        d.cast(P0, "Test Zap", &[TargetChoice::Object(rats)], vec![]);
+        d.pass_until(settled);
+        assert_eq!(named(&d, "Wave of Rats").is_some(), attacks);
+    }
+}

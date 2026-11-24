@@ -1,0 +1,12 @@
+(card "Plasma Jockey"
+  (oracle-id "dedf0d3a-090a-4cc3-b5ee-65b6cb990b72")
+  (cost {3}{R})
+  (types creature)
+  (subtypes lizard warrior)
+  (pt 3 1)
+  ; Whenever this creature attacks, target creature an opponent controls can't block this turn.
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (effect :end-of-turn (affect t (cant-block))))
+  ; Blitz {2}{R}
+  (keyword blitz (cost {2}{R})))

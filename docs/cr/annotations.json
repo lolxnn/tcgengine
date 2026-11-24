@@ -4124,7 +4124,7 @@
     {
       "rule": "702.109a",
       "status": "implemented",
-      "reasoning": "Prelude keyword: a named alternative cost (:as dash); an enters replacement (614.12) that moves it in and creates the end-step return; haste while (cast-via dash). Test audit_paths::dash.",
+      "reasoning": "Dash is offered from any zone the card may be cast from (a commander in the command zone).",
       "code": [
         "cards/prelude.card"
       ],
@@ -4284,6 +4284,15 @@
         "k9"
       ],
       "text_hash": "1bde833aff92bbb8"
+    },
+    {
+      "rule": "702.152a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword blitz (a full cost): alternative cost from any zone, sacrifice by its caster if they control it, haste and the draw.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "47c7ebb2b5df1e1b"
     },
     {
       "rule": "702.160a",

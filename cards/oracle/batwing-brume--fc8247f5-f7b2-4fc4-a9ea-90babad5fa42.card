@@ -7,5 +7,5 @@
     (if (>= (mana-spent this white) 1)
       (effect :end-of-turn (prevent (dealt-damage :combat))))
     (if (>= (mana-spent this black) 1)
-      (for-each p (players)
-        (lose-life p (count (permanents (and creature attacking (controlled-by p)))))))))
+      (together (for-each p (players)
+        (lose-life p (count (permanents (and creature attacking (controlled-by p))))))))))

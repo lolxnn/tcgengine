@@ -10,4 +10,4 @@
     (cost {B})
     (types sorcery)
     ; Each opponent loses 2 life.
-    (spell (for-each p (opponents) (lose-life p 2)))))
+    (spell (together (for-each p (opponents) (lose-life p 2))))))

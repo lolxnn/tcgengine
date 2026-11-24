@@ -1,0 +1,10 @@
+name: Jaxis, the Troublemaker
+oracle_id: 764121bf-535d-40d0-ab9d-65486da31734
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 2/3
+oracle_text:
+  {R}, {T}, Discard a card: Create a token that's a copy of another target creature you control. It gains haste and "When this token dies, draw a card." Sacrifice it at the beginning of the next end step. Activate only as a sorcery.
+  Blitz {1}{R} (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)
+keywords: Blitz

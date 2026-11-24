@@ -8,7 +8,7 @@
     (triggered (step-begins end :of you)
       (draw you 1)
       (if (exists (permanents (and (subtype demon) (controlled-by you))))
-        (for-each p (opponents) (lose-life p 2))
+        (together (for-each p (opponents) (lose-life p 2)))
         (gain-life you 2)
         :else
         (lose-life you 2))))

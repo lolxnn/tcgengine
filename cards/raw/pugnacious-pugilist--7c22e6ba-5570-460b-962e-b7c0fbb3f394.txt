@@ -1,0 +1,10 @@
+name: Pugnacious Pugilist
+oracle_id: 7c22e6ba-5570-460b-962e-b7c0fbb3f394
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Ogre Warrior
+power/toughness: 4/4
+oracle_text:
+  Whenever this creature attacks, create a tapped and attacking 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."
+  Blitz {3}{R} (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)
+keywords: Blitz

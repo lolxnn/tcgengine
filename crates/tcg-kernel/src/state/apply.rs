@@ -116,6 +116,14 @@ impl State {
                 // 614.12a: what was chosen or set up as it entered belongs to the permanent.
                 let old = *object;
                 if *to == Zone::Battlefield {
+                    // … a delayed trigger its own ability set up too ("sacrifice the permanent this
+                    // spell becomes", 702.152a).
+                    for d in self.core.delayed.iter_mut().filter(|d| d.source == old) {
+                        d.source = moved;
+                        for v in d.env.iter_mut().filter(|v| **v == Value::Object(old)) {
+                            *v = Value::Object(moved);
+                        }
+                    }
                     for m in &mut self.core.memory {
                         if m.0 == old {
                             m.0 = moved;

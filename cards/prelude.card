@@ -592,7 +592,7 @@
 ; cost" and "When this permanent enters, if its evoke cost was paid, its controller sacrifices
 ; it." (The alternative cost is named, so the permanent knows it was evoked.)
 (defkeyword evoke ((c mana))
-  (static :zone hand (affect you (alternative-cost (is this) (cost (mana c)) :as evoke)))
+  (static :zone any (affect (players) (alternative-cost (is this) (cost (mana c)) :as evoke)))
   (triggered (enters x (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))
 
 ; 702.109a Dash [cost]: "You may cast this card by paying [cost] rather than its mana cost," "If
@@ -601,13 +601,25 @@
 ; haste." (The delayed trigger is created as the spell resolves, not by a trigger: a replacement
 ; of how it enters, judged as the permanent it will be, 614.12.)
 (defkeyword dash ((c mana))
-  (static :zone hand (affect you (alternative-cost (is this) (cost (mana c)) :as dash)))
+  (static :zone any (affect (players) (alternative-cost (is this) (cost (mana c)) :as dash)))
   (static
     (replace (enters h (is this)) :if (holds this (cast-via dash))
-      (instead
-        (as e (move h :to battlefield :under you))
-        (delayed (step-begins end) :once (move e :to hand)))))
+      (as-enters (delayed (step-begins end) :once (move this :to hand)))))
   (static :if (holds this (cast-via dash)) (affect this (add-ability (keyword haste)))))
+
+; 702.152a Blitz [cost]: "You may cast this card by paying [cost] rather than its mana cost" (from any
+; zone it may be cast from, by whoever may: 118.9, 601.2b), "If this spell's blitz cost was paid,
+; sacrifice the permanent this spell becomes at the beginning of the next end step" (if its caster
+; controls it then, 701.21a), and "As long as this permanent's blitz cost was paid, it has haste and
+; 'When this permanent is put into a graveyard from the battlefield, draw a card.'" (the last as a
+; triggered ability judged by the permanent as it last existed, 603.10a).
+(defkeyword blitz ((c cost))
+  (static :zone any (affect (players) (alternative-cost (is this) (cost (given c)) :as blitz)))
+  (static
+    (replace (enters h (is this)) :if (holds this (cast-via blitz))
+      (as-enters (delayed (step-begins end) :once (sacrifice (permanents (and (is this) (controlled-by you))))))))
+  (static :if (holds this (cast-via blitz)) (affect this (add-ability (keyword haste))))
+  (triggered (moves x (and (is this) (cast-via blitz)) :from battlefield :to graveyard) (draw you 1)))
 
 ; 702.166a Bargain: "As an additional cost to cast this spell, you may sacrifice an artifact,
 ; enchantment, or token." 702.166b: then it was bargained, `(cast-via bargain)`.

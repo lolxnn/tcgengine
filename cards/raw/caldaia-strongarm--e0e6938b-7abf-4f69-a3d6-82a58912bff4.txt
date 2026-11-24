@@ -1,0 +1,10 @@
+name: Caldaia Strongarm
+oracle_id: e0e6938b-7abf-4f69-a3d6-82a58912bff4
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Human Warrior
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, put two +1/+1 counters on target creature.
+  Blitz {3}{G} (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)
+keywords: Blitz

@@ -8,7 +8,7 @@
   ; Whenever you discard one or more land cards, each opponent loses 2 life.
   ; (A discarded card leaves its owner's hand, 400.3: "you discard" is a card you own.)
   (triggered (one-or-more (discarded x (and land (owned-by you))))
-    (for-each o (opponents) (lose-life o 2)))
+    (together (for-each o (opponents) (lose-life o 2))))
   ; At the beginning of combat on your turn, target Villain you control gains menace until end of turn. It connives.
   (triggered (step-begins beginning-of-combat :of you)
     (target t (permanents (and (subtype villain) (controlled-by you))))

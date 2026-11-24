@@ -1,0 +1,11 @@
+(card "Girder Goons"
+  (oracle-id "655961a3-94b5-4600-b9f1-f93163d03a49")
+  (cost {4}{B})
+  (types creature)
+  (subtypes ogre warrior)
+  (pt 4 4)
+  ; When this creature dies, create a tapped 2/2 black Rogue creature token.
+  (triggered (dies x (is this))
+    (create-tokens 1 (token "Rogue" (types creature) (subtypes rogue) (colors black) (pt 2 2)) :tapped))
+  ; Blitz {3}{B}
+  (keyword blitz (cost {3}{B})))

@@ -1,0 +1,10 @@
+(card "Riveteers Decoy"
+  (oracle-id "1c4918e6-3810-458e-a11b-949bbc43e7cc")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 1)
+  ; This creature must be blocked if able.
+  (static (affect this (must-be-blocked)))
+  ; Blitz {3}{G}
+  (keyword blitz (cost {3}{G})))

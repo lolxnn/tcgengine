@@ -137,6 +137,9 @@ each failing test and its reason):
   rows whose listed cards were converted: check whether they are built. 89 imported cards are neither
   playable nor listed as blocked. "Search your graveyard and/or library" (3 cards) shuffles only when the
   card came from the library: the player isn't asked which zones they search.
+- A replacement written `(instead (move h :to battlefield …))` drops what other replacements already did to
+  the entering ("enters tapped"): dash and blitz don't use it any more; Kira Nerys, Firebrand does.
+- Blitz with several instances on one permanent (702.152b) isn't told apart.
 - A permission to cast some kind of spells from a zone ("creature spells from your graveyard") offers the
   front face only (601.3e, 702.103d: no Adventure, back face, prototype or bestow); "that card" offers
   every face (2026-11-24). A reduction by targets is priced by the front face's targets only, and a
@@ -197,8 +200,7 @@ these; counts are corpus cards from `cards/gaps.tsv`:
   modifiers are `prose/granted-foretell-cost`, `prose/foretell-trigger`,
   `prose/foretell-action-modifier`; suspend X waits on `cost/x-minimum`, and
   "whenever a time counter is removed" on `prose/trigger-per-counter-removed`);
-- blitz (18 cards) and freerunning (13): prelude bodies in
-  `docs/reports/2026-11-24-spend-mana-target-reductions.md`, tried in a scratch prelude;
+- freerunning (12): the damage source as it was when it dealt the damage must be recorded first;
 - "look at the top card of your library any time" (52), choosing a damage source (65), copying a spell that left the stack (79), copying
   an ability, additional combat phases (45);
 - a delayed trigger lasting "until your next turn";

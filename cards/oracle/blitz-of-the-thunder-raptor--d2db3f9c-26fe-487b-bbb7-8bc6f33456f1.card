@@ -1,0 +1,13 @@
+(card "Blitz of the Thunder-Raptor"
+  (oracle-id "d2db3f9c-26fe-487b-bbb7-8bc6f33456f1")
+  (cost {1}{R})
+  (types instant)
+  ; Blitz of the Thunder-Raptor deals damage to target creature or planeswalker equal to the
+  ; number of instant and sorcery cards in your graveyard. If that creature or planeswalker
+  ; would die this turn, exile it instead.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (damage this (count (cards-in you graveyard (or instant sorcery))) t)
+    (effect :end-of-turn
+      (replace (moves h (is t) :from battlefield :to graveyard)
+        (instead (exile h))))))
