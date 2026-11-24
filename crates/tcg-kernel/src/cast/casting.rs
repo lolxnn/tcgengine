@@ -757,7 +757,7 @@ impl Game {
         // a copy back to what it copied.
         let mut spell = spell;
         for _ in 0..8 {
-            if log.iter().any(|e| matches!(e.env.event, Event::Kicked { object } if object == spell)) {
+            if log.iter().any(|e| !e.undone && matches!(e.env.event, Event::Kicked { object } if object == spell)) {
                 return true;
             }
             match log.iter().find_map(|e| match e.env.event {

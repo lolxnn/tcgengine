@@ -301,6 +301,8 @@ pub(crate) struct Lki {
     pub attachments: Vec<ObjectId>,
     /// What it was attached to when it left (it became unattached from it).
     pub attached_to: Option<ObjectId>,
+    /// The player it was attached to.
+    pub attached_player: Option<PlayerId>,
     /// 608.2h: its characteristics as it last existed, for turn history ("a creature died this
     /// turn" counts a token that has since ceased to exist; "you controlled" reads its controller
     /// then, not its owner).
@@ -365,6 +367,8 @@ pub(crate) struct Combat {
     pub second_step: bool,
     /// 508.1b: (attacker, planeswalker it attacks).
     pub at_planeswalker: Vec<(ObjectId, ObjectId)>,
+    /// 506.4c: attacked planeswalkers removed from combat.
+    pub lost_targets: Vec<ObjectId>,
     /// 802.2a: (creature removed from combat, the defending player it was attacking).
     pub removed: Vec<(ObjectId, PlayerId)>,
 }
@@ -404,6 +408,11 @@ pub(crate) struct Core {
     /// batch was applied ("two nonland permanents entered this turn" judges them as they
     /// entered: a creature Ashaya made a land is a land). Kept for the current turn.
     entered_as: Vec<(ObjectId, crate::chars::Chars)>,
+    /// 608.2i: the objects of this turn's and the last turn's events as they were then, by event;
+    /// only of the kinds a card in the game looks back at (`CardDb::looks_back`).
+    history: Vec<(u64, Vec<Witness>)>,
+    /// The events that began the last turn and this one.
+    turn_marks: (u64, u64),
     effects: Vec<RecordedEffect>,
     next_effect: u32,
     /// 800.4a: physical cards that left the game with their owner (card conservation counts them).
@@ -489,11 +498,20 @@ pub(crate) struct Core {
     outcome: Option<Outcome>,
 }
 
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct Witness {
+    pub id: ObjectId,
+    pub chars: crate::chars::Chars,
+    pub owner: PlayerId,
+    pub token: bool,
+}
+
 #[derive(Clone, Debug)]
 pub(crate) struct State {
     core: Core,
     log: Vec<LogEntry>,
-    scopes: Vec<Core>,
+    /// Each with the length of the log as it opened.
+    scopes: Vec<(Core, usize)>,
     /// Physical cards that entered a public zone inside the open scopes (734 doesn't un-reveal).
     revealed: Vec<u32>,
     limits: Limits,

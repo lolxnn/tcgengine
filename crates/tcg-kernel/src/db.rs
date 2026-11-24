@@ -22,6 +22,7 @@ pub enum DbError {
 
 #[derive(Debug)]
 pub struct CardDb {
+    looks_back: alloc::collections::BTreeSet<String>,
     cards: Vec<CardDef>,
     supported: Vec<Result<(), String>>,
     /// Prelude keyword definitions (v0.5 §5.9), by name.
@@ -322,7 +323,16 @@ impl CardDb {
             .collect();
         creature_types.sort();
         creature_types.dedup();
+        // 608.2i: the kinds of events some card looks back at.
+        let mut looks_back = alloc::collections::BTreeSet::new();
+        for c in &cards {
+            kinds_looked_back_at(&c.abilities, &mut looks_back);
+        }
+        for (_, abs) in &keywords {
+            kinds_looked_back_at(abs, &mut looks_back);
+        }
         Ok(CardDb {
+            looks_back,
             creature_types,
             exile_triggers,
             hash: h.finish(),
@@ -340,6 +350,11 @@ impl CardDb {
             spend_rules,
             keyword_holders,
         })
+    }
+
+    /// 608.2i: the kinds of events some card looks back at (`kinds_looked_back_at`).
+    pub(crate) fn looks_back(&self) -> &alloc::collections::BTreeSet<String> {
+        &self.looks_back
     }
 
     /// 205.3m: the creature types of the database's creature cards, sorted (the domain of
@@ -786,3 +801,37 @@ pub(crate) fn color_identity(c: &CardDef) -> u8 {
     }
     bits
 }
+
+/// 608.2i: the kinds of events these abilities look back at (`this-turn`, `last-turn`, `:nth`), by
+/// the name their patterns are printed with.
+fn kinds_looked_back_at(abilities: &[tcg_ir::Ability], out: &mut alloc::collections::BTreeSet<String>) {
+    for a in abilities {
+        if let tcg_ir::Ability::Triggered { opts, pattern, .. } = a.unhidden()
+            && opts.nth.is_some()
+        {
+            out.insert(alloc::format!("{:?}", pattern.kind));
+        }
+    }
+    let text = alloc::format!("{abilities:?}");
+    for head in ["ThisTurn(EventPattern { kind: ", "LastTurn(EventPattern { kind: ", "nth: Some("] {
+        for (i, _) in text.match_indices(head) {
+            if head.starts_with("nth") {
+                // An `:nth` trigger inside a granted ability: its pattern isn't at hand, so all kinds.
+                out.extend(ALL_KINDS.iter().map(|k| String::from(*k)));
+                continue;
+            }
+            let rest = &text[i + head.len()..];
+            let kind = rest.split([',', ' ']).next().unwrap_or("");
+            // The two patterns of a declared block, and of a control change, are one event.
+            let kind = match kind {
+                "BlockedBy" => "BlockerDeclared",
+                "ControlLost" => "ControlChanged",
+                k => k,
+            };
+            out.insert(String::from(kind));
+        }
+    }
+}
+
+const ALL_KINDS: [&str; 8] =
+    ["Move", "Damage", "Cast", "AttackerDeclared", "BecomesTarget", "PutCounters", "Tap", "KeywordAction"];

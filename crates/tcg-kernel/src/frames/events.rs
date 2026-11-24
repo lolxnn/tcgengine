@@ -74,6 +74,7 @@ impl Game {
                     toughness: c.toughness,
                     mana_value: c.mana_value,
                     attached_to: o.attached,
+                    attached_player: o.attached_player,
                     counters: o.counters.clone(),
                     designations: self.state.designations_of(id),
                     token: o.token,
@@ -125,6 +126,7 @@ impl Game {
         if let Some(b) = before
             && self.state.outcome().is_none()
         {
+            self.remember_history(log_from, batch, &b);
             self.match_triggers(log_from, batch, b);
         }
         // 800.4a: a player who lost in this batch leaves the game as soon as they do.

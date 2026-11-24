@@ -691,6 +691,8 @@ pub enum Visibility {
 pub struct LogEntry {
     pub env: EventEnv,
     pub visibility: Visibility,
+    /// 734.1: undone with the action it was part of (the log itself is append-only).
+    pub undone: bool,
 }
 
 impl Canon for Position {

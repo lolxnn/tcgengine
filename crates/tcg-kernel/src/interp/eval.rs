@@ -41,6 +41,7 @@ impl Game {
                         let mut t = c;
                         t.generic = c.generic * k;
                         t.x = c.x * k;
+                        t.colorless = c.colorless * k;
                         for i in 0..5 {
                             t.colored[i] = c.colored[i] * k;
                             t.phyrexian[i] = c.phyrexian[i] * k;
@@ -125,6 +126,14 @@ impl Game {
                 let Some(&a) = ev(o).objects().first() else { return Value::None };
                 let combat = self.state.combat();
                 match combat.and_then(|c| c.at_planeswalker.iter().find(|x| x.0 == a).map(|x| x.1)) {
+                    // 506.4c: one removed from combat isn't attacked any more.
+                    Some(pw)
+                        if combat.is_some_and(|c| c.lost_targets.contains(&pw))
+                            || !self.state.battlefield().contains(&pw)
+                            || !cv(pw).is_some_and(|c| c.is(tcg_ir::CardType::Planeswalker)) =>
+                    {
+                        Value::None
+                    }
                     Some(pw) => Value::Object(pw),
                     None => combat
                         .and_then(|c| c.attackers.iter().find(|x| x.0 == a).map(|x| x.1))
@@ -177,6 +186,7 @@ impl Game {
                     log.iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
                 let n: u64 = log[start..]
                     .iter()
+                    .filter(|e| !e.undone)
                     .map(|e| match (&e.env.event, gained) {
                         (Event::LifeGain { player, amount }, true) | (Event::LifeLoss { player, amount }, false)
                             if ps.contains(player) =>
@@ -276,8 +286,9 @@ impl Game {
             Expr::CastBefore(x) => {
                 let log = self.state.log();
                 let spell = ev(x).objects().first().copied();
-                let at = spell
-                    .and_then(|s| log.iter().rposition(|e| matches!(e.env.event, Event::Cast { spell: t } if t == s)));
+                let at = spell.and_then(|s| {
+                    log.iter().rposition(|e| !e.undone && matches!(e.env.event, Event::Cast { spell: t } if t == s))
+                });
                 match at {
                     Some(at) => {
                         let start = log[..at]
@@ -285,7 +296,10 @@ impl Game {
                             .rposition(|e| matches!(e.env.event, Event::TurnBegan { .. }))
                             .map_or(0, |i| i + 1);
                         Value::Int(
-                            log[start..at].iter().filter(|e| matches!(e.env.event, Event::Cast { .. })).count() as i64
+                            log[start..at]
+                                .iter()
+                                .filter(|e| !e.undone && matches!(e.env.event, Event::Cast { .. }))
+                                .count() as i64,
                         )
                     }
                     None => Value::Int(0),
@@ -301,7 +315,12 @@ impl Game {
                 Value::Objects(ev(o).objects().first().and_then(|&x| self.paired_with_by(x, &cv)).into_iter().collect())
             }
             Expr::EnchantedPlayer => {
-                self.state.object(ctx.this).and_then(|o| o.attached_player).map_or(Value::None, Value::Player)
+                // 608.2h
+                match self.state.object(ctx.this) {
+                    Some(o) => o.attached_player,
+                    None => self.state.lki(ctx.this).and_then(|l| l.attached_player),
+                }
+                .map_or(Value::None, Value::Player)
             }
             Expr::NewObject(o) => {
                 ev(o).objects().first().and_then(|&id| self.state.successor(id)).map_or(Value::None, Value::Object)
@@ -472,7 +491,8 @@ impl Game {
                 Value::Objects(out)
             }
             Expr::ColorsAmong(set) => {
-                let bits = ev(set).objects().into_iter().filter_map(cv).fold(0u8, |m, c| m | (c.colors & 0x1f));
+                let last = |x: ObjectId| cv(x).or_else(|| self.state.lki(x).map(|l| l.chars.clone()));
+                let bits = ev(set).objects().into_iter().filter_map(last).fold(0u8, |m, c| m | (c.colors & 0x1f));
                 Value::Int(i64::from(bits.count_ones()))
             }
             Expr::DesignationValue(o, n) => {
@@ -490,16 +510,20 @@ impl Game {
             }
             Expr::CounterKinds(o) => {
                 let id = ev(o).objects().first().copied();
-                let n = id
-                    .and_then(|i| self.state.object(i))
-                    .map_or(0, |x| x.counters.iter().filter(|(_, n)| *n > 0).count());
+                // 608.2h
+                let kinds = |c: &[(alloc::string::String, u32)]| c.iter().filter(|(_, n)| *n > 0).count();
+                let n = id.map_or(0, |i| match self.state.object(i) {
+                    Some(x) => kinds(&x.counters),
+                    None => self.state.lki(i).map_or(0, |l| kinds(&l.counters)),
+                });
                 Value::Int(n as i64)
             }
             Expr::NamesAmong(set) => {
                 // 201.2a, 709.4a: a split card or a fully unlocked Room has two names.
                 let mut seen: Vec<alloc::string::String> = Vec::new();
                 for o in ev(set).objects() {
-                    if let Some(c) = cv(o) {
+                    // 608.2h
+                    if let Some(c) = cv(o).or_else(|| self.state.lki(o).map(|l| l.chars.clone())) {
                         for n in names_of(&c.name) {
                             if !seen.iter().any(|s| s == n) {
                                 seen.push(n.into());
@@ -512,7 +536,8 @@ impl Game {
             Expr::CardTypesAmong(set) => {
                 let mut seen: Vec<tcg_ir::CardType> = Vec::new();
                 for o in ev(set).objects() {
-                    if let Some(c) = cv(o) {
+                    // 608.2h
+                    if let Some(c) = cv(o).or_else(|| self.state.lki(o).map(|l| l.chars.clone())) {
                         for t in &c.types {
                             if !seen.contains(t) {
                                 seen.push(*t);
@@ -708,6 +733,8 @@ impl Game {
     ) -> bool {
         let Some(c) = cv(id) else { return false };
         let ev = |x: &Expr| self.eval_in(cv, ctx, env, x);
+        // 608.2h: an object that left, as it last existed.
+        let last = |x: ObjectId| cv(x).or_else(|| self.state.lki(x).map(|l| l.chars.clone()));
         match p {
             Pred::Any => true,
             // 903.3: the designation is the card's, so a permanent that has left (sacrificed, "if
@@ -729,7 +756,7 @@ impl Game {
                 let log = self.state.log();
                 let start =
                     log.iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
-                log[start..].iter().any(|e| match &e.env.event {
+                log[start..].iter().filter(|e| !e.undone).any(|e| match &e.env.event {
                     Event::Move { new: Some(n), from: z, .. } if *n == id => {
                         from.is_none_or(|f| crate::interp::zone_of(f) == *z)
                             && (!discarded || matches!(e.env.cause, Cause::Discard | Cause::Cycle))
@@ -767,7 +794,7 @@ impl Game {
             Pred::OwnedBy(pl) => {
                 let owner = match self.state.object(id) {
                     Some(o) => Some(o.owner),
-                    None => self.state.lki(id).map(|l| l.owner),
+                    None => self.state.lki(id).map(|l| l.owner).or_else(|| self.state.witnessed(id).map(|w| w.owner)),
                 };
                 owner.is_some_and(|o| ev(pl).players().contains(&o))
             }
@@ -780,7 +807,10 @@ impl Game {
             // 704.5d makes it cease to exist, which is when leave triggers have been matched.
             Pred::Token => match self.state.object(id) {
                 Some(o) => o.token,
-                None => self.state.lki(id).is_some_and(|l| l.token),
+                None => match self.state.lki(id) {
+                    Some(l) => l.token,
+                    None => self.state.witnessed(id).is_some_and(|w| w.token),
+                },
             },
             Pred::Transformed => self.state.object(id).is_some_and(|o| o.transformed),
             Pred::Prepared => self.state.prepared(id),
@@ -828,12 +858,13 @@ impl Game {
             Pred::ColorCount(lo, hi) => (*lo..=*hi).contains(&((c.colors & 0x1f).count_ones() as u8)),
             Pred::DrawnThisTurn => self.state.drawn_this_turn(id),
             Pred::NameIs(n) => names_of(&c.name).any(|x| x == n) || c.name == *n,
+            // (With nothing chosen, nothing matches: 607.2d.)
             Pred::TypeValue(v) => {
-                let i = ev(v).int();
+                let Value::Int(i) = ev(v) else { return false };
                 i >= 0 && tcg_ir::PERMANENT_TYPES.get(i as usize).is_some_and(|t| c.is(*t))
             }
             Pred::SubtypeValue(v) => {
-                let i = ev(v).int();
+                let Value::Int(i) = ev(v) else { return false };
                 i >= 0 && self.db.creature_types().get(i as usize).is_some_and(|t| c.subtypes.contains(t))
             }
             Pred::DamagedThisTurn => self.state.damaged_object_this_turn(id),
@@ -872,22 +903,31 @@ impl Game {
             Pred::SharesTypeWith(o) => ev(o)
                 .objects()
                 .iter()
-                .filter_map(|&x| cv(x))
+                .filter_map(|&x| last(x))
                 .any(|other| other.types.iter().any(|t| c.types.contains(t))),
             Pred::SharesCreatureTypeWith(o) => ev(o)
                 .objects()
                 .iter()
-                .filter_map(|&x| cv(x))
+                .filter_map(|&x| last(x))
                 .any(|other| c.subtypes.iter().any(|t| other.subtypes.contains(t) && self.db.is_creature_type(t))),
             Pred::SharesColorWith(o) => {
-                ev(o).objects().first().and_then(|&x| cv(x)).is_some_and(|other| other.colors & c.colors != 0)
+                // (Colorless isn't a color, 105.2c.)
+                ev(o).objects().first().and_then(|&x| last(x)).is_some_and(|other| other.colors & c.colors & 0x1f != 0)
             }
             // 303.4b: what an Aura is attached to is enchanted; an Equipment doesn't enchant
             // (it used to count: Thran Golem got its bonus from an Equipment).
-            Pred::Enchanted => self.state.battlefield().iter().any(|&a| {
-                self.state.object(a).is_some_and(|x| x.attached == Some(id))
-                    && cv(a).is_some_and(|ac| ac.subtypes.iter().any(|s| s == "aura"))
-            }),
+            Pred::Enchanted => {
+                let aura = |a: ObjectId| last(a).is_some_and(|ac| ac.subtypes.iter().any(|s| s == "aura"));
+                match self.state.object(id) {
+                    // 608.2h
+                    None => self.state.lki(id).is_some_and(|l| l.attachments.iter().any(|&a| aura(a))),
+                    Some(_) => self
+                        .state
+                        .battlefield()
+                        .iter()
+                        .any(|&a| self.state.object(a).is_some_and(|x| x.attached == Some(id)) && aura(a)),
+                }
+            }
             Pred::Modified => {
                 // Characteristics through `cv`, as the layer pass sees them (a control change
                 // on the Aura counts, 613.1b).
@@ -973,7 +1013,38 @@ impl Game {
         };
         log[start..]
             .iter()
+            .filter(|e| !e.undone)
             .filter(|e| {
+                let mut env2 = env.to_vec();
+                // 608.2i: the event's objects as they were when it happened.
+                let seen = self.state.witnesses(e.env.id.0);
+                if !seen.is_empty() {
+                    let then = seen.iter().map(|w| (w.id, w.chars.clone())).collect();
+                    return self.trigger_matches(
+                        p,
+                        ctx,
+                        &mut env2,
+                        e.env.cause,
+                        &e.env.event,
+                        crate::triggers::Seen::History(&then),
+                    );
+                }
+                // The turn the event was in, for "your upkeep".
+                if let Event::StepBegan { step } = e.env.event {
+                    let of = full.iter().rev().skip_while(|x| x.env.id != e.env.id || x.undone).find_map(|x| {
+                        match x.env.event {
+                            Event::TurnBegan { player, .. } => Some(player),
+                            _ => None,
+                        }
+                    });
+                    return p.kind == tcg_ir::EventKind::StepBegan
+                        && p.step.is_none_or(|s| s == crate::triggers::step_name(step))
+                        && match (&p.players, of) {
+                            (Some(x), Some(of)) => self.eval(ctx, &env2, x).players().contains(&of),
+                            (Some(_), None) => false,
+                            (None, _) => true,
+                        };
+                }
                 let mut before = alloc::collections::BTreeMap::new();
                 // 608.2h: a permanent that left is read as it last existed (its LKI, kept
                 // for the turn), else as the card it became.
@@ -1025,8 +1096,14 @@ impl Game {
                         }
                     }
                 }
-                let mut env2 = env.to_vec();
-                self.trigger_matches(p, ctx, &mut env2, e.env.cause, &e.env.event, &before)
+                self.trigger_matches(
+                    p,
+                    ctx,
+                    &mut env2,
+                    e.env.cause,
+                    &e.env.event,
+                    crate::triggers::Seen::History(&before),
+                )
             })
             .count()
     }

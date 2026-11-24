@@ -399,7 +399,9 @@ impl Game {
     /// attacks (nothing if that has left), else the defending player.
     pub(crate) fn attack_target(&self, attacker: ObjectId, defender: PlayerId) -> Option<DamageTarget> {
         match self.state.combat().and_then(|c| c.at_planeswalker.iter().find(|x| x.0 == attacker).map(|x| x.1)) {
-            Some(pw) => self.state.battlefield().contains(&pw).then_some(DamageTarget::Object(pw)),
+            Some(pw) => (self.state.battlefield().contains(&pw)
+                && !self.state.combat().is_some_and(|c| c.lost_targets.contains(&pw)))
+            .then_some(DamageTarget::Object(pw)),
             // 800.4e: combat damage isn't assigned to a player who left the game.
             None => self.state.player(defender).lost.is_none().then_some(DamageTarget::Player(defender)),
         }

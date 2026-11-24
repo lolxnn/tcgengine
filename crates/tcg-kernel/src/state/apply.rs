@@ -19,6 +19,9 @@ impl State {
             }
             c.attackers.retain(|a| a.0 != object);
             c.blocks.retain(|b| b.0 != object && b.1 != object);
+            if c.at_planeswalker.iter().any(|a| a.1 == object) {
+                c.lost_targets.push(object);
+            }
         }
     }
 
@@ -276,6 +279,10 @@ impl State {
                 }
                 self.core.lki.retain(|(id, _)| kept.contains(id));
                 self.core.entered_as.clear();
+                // 608.2i: what is remembered of events reaches back through the last turn.
+                let (_, this) = self.core.turn_marks;
+                self.core.history.retain(|(e, _)| *e >= this);
+                self.core.turn_marks = (this, env.id.0);
                 self.core.drawn_this_turn.clear();
                 self.core.triggered_this_turn.clear();
                 self.core.ignoring.clear();
@@ -430,7 +437,16 @@ impl State {
                 );
                 let data = lki_data.or_else(|| self.stack_data(*original).cloned()).unwrap_or_default();
                 self.core.stack.push(id);
-                self.core.stack_data.push((id, StackData { flashback: false, ..data }));
+                self.core.stack_data.push((
+                    id,
+                    StackData {
+                        flashback: false,
+                        // 707.10: a copy isn't cast: no mana was spent on it.
+                        spent: [0; 6],
+                        spent_from: Vec::new(),
+                        ..data
+                    },
+                ));
                 *object = Some(id);
             }
             Event::BecameTarget { object, slot, target } => {
@@ -796,9 +812,12 @@ impl State {
                     && let Some(id) = self.successor(*object).filter(|n| self.core.battlefield.contains(n))
                     && let Some(c) = Some(self.core.combat.get_or_insert_with(Combat::default))
                 {
-                    c.attackers.push((id, *player));
-                    if let Some(w) = walker {
-                        c.at_planeswalker.push((id, *w));
+                    // (Once, whoever says it enters attacking.)
+                    if !c.attackers.iter().any(|a| a.0 == id) {
+                        c.attackers.push((id, *player));
+                        if let Some(w) = walker {
+                            c.at_planeswalker.push((id, *w));
+                        }
                     }
                 }
             }
@@ -1053,7 +1072,7 @@ impl State {
             }
             visibility = Visibility::Private { to: PlayerSet::only(owner), redacted: alloc::boxed::Box::new(redacted) };
         }
-        self.log.push(LogEntry { env, visibility });
+        self.log.push(LogEntry { env, visibility, undone: false });
         Ok(())
     }
 
@@ -1064,7 +1083,7 @@ impl State {
             self.core.outcome = Some(outcome);
             let batch = self.new_batch();
             let env = self.envelope(batch, Cause::Procedure, Event::GameOver { outcome });
-            self.log.push(LogEntry { env, visibility: Visibility::Public });
+            self.log.push(LogEntry { env, visibility: Visibility::Public, undone: false });
         }
     }
 

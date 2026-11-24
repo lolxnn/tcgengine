@@ -30,6 +30,8 @@ impl State {
                 stack_data: Vec::new(),
                 links: Vec::new(),
                 entered_as: Vec::new(),
+                history: Vec::new(),
+                turn_marks: (0, 0),
                 phased: Vec::new(),
                 phased_with: Vec::new(),
                 ending: false,
@@ -294,7 +296,7 @@ impl State {
         let Some(since) = last else { return true };
         // `o` has existed since it came under control, so an event after `since` that names it
         // as entering names this object (an id isn't reused while its object exists).
-        log[since..].iter().any(|e| match &e.env.event {
+        log[since..].iter().filter(|e| !e.undone).any(|e| match &e.env.event {
             Event::Move { new: Some(n), to: Zone::Battlefield, .. } => *n == o,
             Event::CreateTokens { created, .. } => created.contains(&o),
             Event::ControlChanged { object, to, .. } => *object == o && *to == p,
@@ -363,6 +365,20 @@ impl State {
     /// 608.2h: a permanent that entered this turn, as it was when it entered.
     pub fn remember_entered(&mut self, id: ObjectId, c: crate::chars::Chars) {
         self.core.entered_as.push((id, c));
+    }
+
+    /// 608.2i: what the objects of an event were as it happened.
+    pub(crate) fn witness(&mut self, event: u64, objects: Vec<Witness>) {
+        self.core.history.push((event, objects));
+    }
+
+    pub(crate) fn witnesses(&self, event: u64) -> &[Witness] {
+        self.core.history.iter().rev().find(|(e, _)| *e == event).map_or(&[], |(_, w)| w)
+    }
+
+    /// An object that is gone, as it was in the latest event it is remembered from.
+    pub(crate) fn witnessed(&self, id: ObjectId) -> Option<&Witness> {
+        self.core.history.iter().rev().find_map(|(_, w)| w.iter().find(|w| w.id == id))
     }
 
     pub fn entered_as(&self, id: ObjectId) -> Option<&crate::chars::Chars> {
@@ -634,7 +650,7 @@ impl State {
     }
 
     pub fn open_scope(&mut self) {
-        self.scopes.push(self.core.clone());
+        self.scopes.push((self.core.clone(), self.log.len()));
     }
 
     pub fn commit_scope(&mut self) {
@@ -647,8 +663,11 @@ impl State {
     /// 734: restore the rules state as it was when the scope opened, keeping what players saw.
     /// The log is append-only (v0.5 §6, Q12): a `RolledBack` record is appended.
     pub fn rollback_scope(&mut self) {
-        let Some(saved) = self.scopes.pop() else { return };
+        let Some((saved, from)) = self.scopes.pop() else { return };
         self.core = saved;
+        for e in &mut self.log[from..] {
+            e.undone = true;
+        }
         let all = PlayerSet::all(self.players());
         let revealed = core::mem::take(&mut self.revealed);
         for (id, _) in self
@@ -674,6 +693,6 @@ impl State {
             cause: Cause::Procedure,
             event: Event::RolledBack,
         };
-        self.log.push(LogEntry { env, visibility: Visibility::Public });
+        self.log.push(LogEntry { env, visibility: Visibility::Public, undone: false });
     }
 }

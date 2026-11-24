@@ -155,6 +155,74 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
     }
 }
 
+/// What a trigger pattern reads objects from, besides the game as it is.
+#[derive(Clone, Copy)]
+pub(crate) enum Seen<'a> {
+    /// The characteristics as they were before the batch, when something left the battlefield.
+    Live(&'a BTreeMap<ObjectId, Chars>),
+    /// Turn history: the event's objects as they were then (608.2i).
+    History(&'a BTreeMap<ObjectId, Chars>),
+}
+
+/// The kind of an event, as `CardDb::looks_back` names the patterns that look back at it.
+pub(crate) fn history_kind(e: &Event) -> &'static str {
+    match e {
+        Event::Move { .. } | Event::LeftGame { .. } => "Move",
+        Event::Damage { .. } => "Damage",
+        Event::Cast { .. } => "Cast",
+        Event::AttackerDeclared { .. } => "AttackerDeclared",
+        Event::BlockerDeclared { .. } => "BlockerDeclared",
+        Event::Blocks { .. } => "Blocks",
+        Event::AttackerBlocked { .. } => "AttackerBlocked",
+        Event::AttackerUnblocked { .. } => "AttackerUnblocked",
+        Event::Tap { .. } => "Tap",
+        Event::Untap { .. } => "Untap",
+        Event::BecameTarget { .. } => "BecomesTarget",
+        Event::PutCounters { .. } => "PutCounters",
+        Event::RemoveCounters { .. } => "RemoveCounters",
+        Event::ControlChanged { .. } => "ControlChanged",
+        Event::Plot { .. } => "Plotted",
+        Event::TurnFace { .. } => "TurnedFaceUp",
+        Event::Unlock { .. } => "DoorUnlocked",
+        Event::KeywordAction { .. } => "KeywordAction",
+        Event::Attach { .. } | Event::Unattach { .. } => "Unattached",
+        _ => "",
+    }
+}
+
+/// The objects an event is about, as its patterns name them.
+fn history_objects(e: &Event) -> Vec<ObjectId> {
+    match e {
+        Event::Move { object, from: Zone::Battlefield, new, .. } => core::iter::once(*object).chain(*new).collect(),
+        Event::Move { new, .. } => new.iter().copied().collect(),
+        Event::LeftGame { object, .. }
+        | Event::Tap { object }
+        | Event::Untap { object }
+        | Event::PutCounters { object, .. }
+        | Event::RemoveCounters { object, .. }
+        | Event::ControlChanged { object, .. }
+        | Event::Plot { object }
+        | Event::TurnFace { object, .. }
+        | Event::Unlock { object, .. } => alloc::vec![*object],
+        Event::Damage { source, to: DamageTarget::Object(o), .. } => alloc::vec![*source, *o],
+        Event::Damage { source, .. } => alloc::vec![*source],
+        Event::Cast { spell } => alloc::vec![*spell],
+        Event::AttackerDeclared { attacker, .. }
+        | Event::AttackerBlocked { attacker }
+        | Event::AttackerUnblocked { attacker } => alloc::vec![*attacker],
+        Event::BlockerDeclared { blocker, attacker } => alloc::vec![*blocker, *attacker],
+        Event::Blocks { blocker } => alloc::vec![*blocker],
+        Event::BecameTarget { object, target: crate::protocol::TargetChoice::Object(o), .. } => {
+            alloc::vec![*object, *o]
+        }
+        Event::KeywordAction { object: Some(o), .. } => alloc::vec![*o],
+        Event::Unattach { object, from } | Event::Attach { object, from: Some(from), .. } => {
+            alloc::vec![*object, *from]
+        }
+        _ => Vec::new(),
+    }
+}
+
 impl Game {
     /// 702.95b, 702.95e: the creature `o` is paired with: both still creatures on the battlefield
     /// under the control of the player who paired them.
@@ -177,7 +245,7 @@ impl Game {
     /// 601.2a: the zone a spell was cast from (the move that put it on the stack); `None` for a
     /// copy, which wasn't cast (707.10).
     pub(crate) fn cast_zone(&self, spell: ObjectId) -> Option<Zone> {
-        self.state.log().iter().rev().find_map(|e| match e.env.event {
+        self.state.log().iter().rev().filter(|e| !e.undone).find_map(|e| match e.env.event {
             Event::Move { new: Some(n), from, to: Zone::Stack, .. } if n == spell => Some(from),
             _ => None,
         })
@@ -327,6 +395,38 @@ impl Game {
         Some(Before { listeners: self.listeners(), chars: self.with_projection(|p| p.chars.clone()) })
     }
 
+    /// 608.2i: remember the objects of this batch's events as they are now (those that left the
+    /// battlefield, as they last existed there), for cards that look back at such events.
+    pub(crate) fn remember_history(&mut self, from: usize, batch: crate::ids::BatchId, before: &Before) {
+        if self.db.looks_back().is_empty() {
+            return;
+        }
+        let events: Vec<(u64, Event)> = self.state.log()[from..]
+            .iter()
+            .filter(|e| e.env.batch == batch && self.db.looks_back().contains(history_kind(&e.env.event)))
+            .map(|e| (e.env.id.0, e.env.event.clone()))
+            .collect();
+        for (id, e) in events {
+            let mut out = Vec::new();
+            for o in history_objects(&e) {
+                let l = self.state.lki(o);
+                let chars = before.chars.get(&o).cloned().filter(|_| self.state.object(o).is_none());
+                let chars = chars.or_else(|| self.chars(o)).or_else(|| l.map(|l| l.chars.clone()));
+                let (owner, token) = match (self.state.object(o), l) {
+                    (Some(x), _) => (x.owner, x.token),
+                    (None, Some(l)) => (l.owner, l.token),
+                    _ => continue,
+                };
+                if let Some(chars) = chars {
+                    out.push(crate::state::Witness { id: o, chars, owner, token });
+                }
+            }
+            if !out.is_empty() {
+                self.state.witness(id, out);
+            }
+        }
+    }
+
     /// Step 8 of v0.5 §5.3.2: match the events applied since `from` (in the log) against the
     /// listeners; record each instance as an `AbilityTriggered` event.
     pub(crate) fn match_triggers(&mut self, from: usize, batch: crate::ids::BatchId, before: Before) {
@@ -394,7 +494,7 @@ impl Game {
                 let ctx = Ctx { this: l.source, you: l.controller, it: None };
                 let mut env = alloc::vec![Value::None; program.binds.len().max(l.args.len())];
                 env[..l.args.len()].clone_from_slice(&l.args);
-                if !self.trigger_matches(pattern, ctx, &mut env, *cause, e, &before.chars) {
+                if !self.trigger_matches(pattern, ctx, &mut env, *cause, e, Seen::Live(&before.chars)) {
                     continue;
                 }
                 // 603.2c, 510.2: "whenever X is dealt damage", dealt by several sources at once
@@ -417,7 +517,7 @@ impl Game {
                                 Event::Damage { to: t2, amount, .. } if t2 == to => {
                                     let mut env2 = alloc::vec![Value::None; env.len()];
                                     env2[..l.args.len()].clone_from_slice(&l.args);
-                                    self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, &before.chars)
+                                    self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, Seen::Live(&before.chars))
                                         .then_some(*amount)
                                 }
                                 _ => None,
@@ -451,7 +551,7 @@ impl Game {
                         .filter(|(c2, e2)| {
                             let mut env2 = alloc::vec![Value::None; env.len()];
                             env2[..l.args.len()].clone_from_slice(&l.args);
-                            self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, &before.chars)
+                            self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, Seen::Live(&before.chars))
                                 && key
                                     .as_ref()
                                     .is_none_or(|k| pattern.player.and_then(|p| env2.get(p.0 as usize)) == Some(k))
@@ -488,7 +588,7 @@ impl Game {
                     let Rule::TriggerMod { pattern: mp, sources, action } = &m.rule else { continue };
                     let mut menv = m.env.clone();
                     menv.resize(menv.len().max(16), Value::None);
-                    if !self.trigger_matches(mp, m.ctx, &mut menv, *cause, e, &before.chars) {
+                    if !self.trigger_matches(mp, m.ctx, &mut menv, *cause, e, Seen::Live(&before.chars)) {
                         continue;
                     }
                     if let Some(s) = sources
@@ -553,7 +653,7 @@ impl Game {
                 let ctx = Ctx { this: d.source, you: d.controller, it: None };
                 let mut env = d.env.clone();
                 env.resize(d.program.binds.len().max(env.len()), Value::None);
-                if !self.trigger_matches(&d.pattern, ctx, &mut env, *cause, e, &before.chars) {
+                if !self.trigger_matches(&d.pattern, ctx, &mut env, *cause, e, Seen::Live(&before.chars)) {
                     continue;
                 }
                 let card = self
@@ -670,8 +770,12 @@ impl Game {
         env: &mut Vec<Value>,
         cause: Cause,
         e: &Event,
-        before: &BTreeMap<ObjectId, Chars>,
+        seen: Seen,
     ) -> bool {
+        let (before, history) = match seen {
+            Seen::Live(b) => (b, false),
+            Seen::History(b) => (b, true),
+        };
         let set = |env: &mut Vec<Value>, b: Option<tcg_ir::Bind>, v: Value| {
             if let Some(b) = b {
                 if env.len() <= b.0 as usize {
@@ -685,7 +789,7 @@ impl Game {
             Some(x) => self.eval(ctx, env, x).players().contains(&pl),
         };
         let pre = |o: ObjectId| before.get(&o).cloned().or_else(|| self.chars(o));
-        let now = |o: ObjectId| self.chars(o);
+        let now = |o: ObjectId| if history { pre(o) } else { self.chars(o) };
         match (p.kind, e) {
             (EventKind::KeywordAction, Event::KeywordAction { player, action, object }) => {
                 if p.action.as_ref().is_some_and(|a| a != action) {
@@ -696,7 +800,8 @@ impl Game {
                 if p.object.is_some() {
                     let Some(o) = *object else { return false };
                     set(env, p.object, Value::Object(o));
-                    let lki = |x: ObjectId| self.chars_or_lki(x);
+                    let lki =
+                        |x: ObjectId| before.get(&x).filter(|_| history).cloned().or_else(|| self.chars_or_lki(x));
                     return p.object_pred.as_ref().is_none_or(|q| self.matches_in(&lki, ctx, env, o, q));
                 }
                 set(env, p.player, Value::Player(*player));
@@ -1188,7 +1293,14 @@ mod tests {
             let ctx = Ctx { this: o, you: p, it: None };
             let mut env = Vec::new();
             assert!(
-                g.trigger_matches(&EventPattern::new(k), ctx, &mut env, Cause::Effect, &sample, &BTreeMap::new()),
+                g.trigger_matches(
+                    &EventPattern::new(k),
+                    ctx,
+                    &mut env,
+                    Cause::Effect,
+                    &sample,
+                    Seen::Live(&BTreeMap::new())
+                ),
                 "a {k:?} pattern never matches a {k:?} event"
             );
         }

@@ -203,6 +203,10 @@ impl State {
                 a.canon(s);
             }
             l.attached_to.canon(s);
+            if let Some(p) = l.attached_player {
+                s.u8(0x50);
+                p.canon(s);
+            }
             alloc::format!("{:?}", l.chars).canon(s);
             // Encoded only when there are some, so earlier states keep their hashes.
             if !l.counters.is_empty() {
@@ -466,6 +470,9 @@ impl State {
                 cb.first_strike.canon(s);
                 s.bool(cb.second_step);
                 s.len(cb.at_planeswalker.len());
+                if !cb.lost_targets.is_empty() {
+                    cb.lost_targets.canon(s);
+                }
                 for (a, p) in &cb.at_planeswalker {
                     a.canon(s);
                     p.canon(s);
@@ -485,6 +492,14 @@ impl State {
             for (o, ch) in &c.entered_as {
                 o.canon(s);
                 alloc::format!("{ch:?}").canon(s);
+            }
+        }
+        if !c.history.is_empty() {
+            s.u8(0x46);
+            s.len(c.history.len());
+            for (e, w) in &c.history {
+                s.u64(*e);
+                alloc::format!("{w:?}").canon(s);
             }
         }
         c.rng.canon(s);

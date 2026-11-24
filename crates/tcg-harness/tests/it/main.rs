@@ -3,6 +3,11 @@
 mod audit_paths;
 mod census_c1;
 mod commander;
+mod forms_1;
+mod forms_2;
+mod forms_3;
+mod forms_4;
+mod forms_5;
 mod k2;
 mod k3;
 mod k4;
