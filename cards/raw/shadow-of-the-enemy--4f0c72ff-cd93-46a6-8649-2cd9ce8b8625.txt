@@ -1,0 +1,7 @@
+name: Shadow of the Enemy
+oracle_id: 4f0c72ff-cd93-46a6-8649-2cd9ce8b8625
+layout: normal
+mana_cost: {3}{B}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Exile all creature cards from target player's graveyard. You may cast spells from among those cards for as long as they remain exiled, and mana of any type can be spent to cast them.

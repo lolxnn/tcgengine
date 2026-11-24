@@ -37,6 +37,7 @@ impl Game {
                 let mut pay =
                     PayFrame::new(player, None, Ctx { this: source, you: player, it: None }, &cost, true, true);
                 pay.subject = Some(source);
+                pay.wild = self.wild_mana(player, Some(source));
                 self.last_pay = None;
                 Next::Call(Frame::ManaAbility { player, source, ability, stage: 2 }, Frame::Pay(Box::new(pay)))
             }
@@ -92,7 +93,9 @@ impl Game {
                     })
                     .unwrap_or_default();
                 self.state.open_scope();
-                let pay = PayFrame::new(player, None, Ctx { this: source, you: player, it: None }, &cost, true, true);
+                let mut pay =
+                    PayFrame::new(player, None, Ctx { this: source, you: player, it: None }, &cost, true, true);
+                pay.wild = self.wild_mana(player, None);
                 self.last_pay = None;
                 Next::Call(Frame::Ignore { player, source, ability, stage: 1 }, Frame::Pay(Box::new(pay)))
             }

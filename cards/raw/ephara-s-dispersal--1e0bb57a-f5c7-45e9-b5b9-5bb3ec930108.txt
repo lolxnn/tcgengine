@@ -1,0 +1,9 @@
+name: Ephara's Dispersal
+oracle_id: 1e0bb57a-f5c7-45e9-b5b9-5bb3ec930108
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it targets an attacking creature.
+  Return target creature to its owner's hand. Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Surveil

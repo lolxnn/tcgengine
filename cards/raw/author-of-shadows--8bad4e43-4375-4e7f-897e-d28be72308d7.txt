@@ -1,0 +1,8 @@
+name: Author of Shadows
+oracle_id: 8bad4e43-4375-4e7f-897e-d28be72308d7
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Shade Warlock
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, exile all opponents' graveyards. Choose a nonland card exiled this way. You may cast that card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell.

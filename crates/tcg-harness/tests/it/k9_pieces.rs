@@ -1481,3 +1481,127 @@ fn rules_on_players_with_bindings() {
     assert!(castable(&d, P0, "White Cat"), "as though it had flash");
     assert!(!castable(&d, P0, "Red Cat"));
 }
+
+fn can_cast_now(d: &Driver, p: PlayerId, n: &str) -> bool {
+    legal(d).contains(&Response::Cast(d.find(p, n, false)))
+}
+
+/// Mana spent as though it were of any color pays colored and hybrid symbols, not {C}; of any type
+/// pays {C} too. It is limited to what the rule names, and the mana spent keeps its color.
+/// CR: 609.4b, 107.4c, 107.4e
+#[test]
+fn spend_mana_as_though() {
+    let src = r#"(card "Prism" (cost {0}) (types artifact) (static (affect you (spend-mana-as any-color (and spell creature)))))
+      (card "Lattice" (cost {0}) (types artifact) (static (affect you (spend-mana-as any-type))))
+      (card "Beast" (cost {R}{W/B}{1}) (types creature) (pt 3 3)
+        (triggered (enters x (is this)) (gain-life you (mana-spent x green))))
+      (card "Bolt" (cost {R}) (types instant) (spell (gain-life you 1)))
+      (card "Void" (cost {C}) (types creature) (pt 1 1))
+      (card "Engine" (cost {0}) (types artifact) (activated (cost {U}) (gain-life you 5)))"#;
+    let hand = vec!["Beast", "Bolt", "Void"];
+    for (helper, beast, bolt, void, engine) in [
+        (None, false, false, false, false),
+        (Some("Prism"), true, false, false, false),
+        (Some("Lattice"), true, true, true, true),
+    ] {
+        let mut field = vec!["Forest", "Forest", "Forest", "Engine"];
+        field.extend(helper);
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: field, hand: hand.clone(), ..Spec::default() },
+            Spec::default(),
+        );
+        let engine_now = |d: &Driver| {
+            let e = named(d, "Engine").unwrap();
+            legal(d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == e))
+        };
+        assert_eq!(can_cast_now(&d, P0, "Beast"), beast, "{helper:?}");
+        assert_eq!(can_cast_now(&d, P0, "Bolt"), bolt, "{helper:?}");
+        assert_eq!(can_cast_now(&d, P0, "Void"), void, "{helper:?}");
+        assert_eq!(engine_now(&d), engine, "{helper:?}");
+        if beast {
+            d.cast(P0, "Beast", &[], vec![]);
+            d.pass_until(settled);
+            assert!(named(&d, "Beast").is_some());
+            assert_eq!(d.game.life(P0), 23, "three green mana were spent");
+        }
+    }
+}
+
+/// On a card: its effect's controller may, to cast that card from where it is.
+/// CR: 609.4b, 601.2g
+#[test]
+fn spend_mana_as_though_for_a_card() {
+    let src = r#"(card "Heist" (cost {0}) (types instant)
+        (spell (target q (players)) (as e (move (top-of-library q 1) :to exile))
+          (effect :end-of-turn (affect e (may-play) (spend-mana-as any-color)))))
+      (card "Plain Heist" (cost {0}) (types instant)
+        (spell (target q (players)) (as e (move (top-of-library q 1) :to exile)) (effect :end-of-turn (affect e (may-play)))))
+      (card "Red Cat" (cost {R}{R}) (types creature) (pt 2 2))"#;
+    for (spell, can) in [("Heist", true), ("Plain Heist", false)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Forest", "Forest"], hand: vec![spell], ..Spec::default() },
+            Spec { library: Some(vec!["Red Cat"; 30]), ..Spec::default() },
+        );
+        d.cast(P0, spell, &[TargetChoice::Player(P1)], vec![]);
+        d.pass_until(settled);
+        let cat = d
+            .game
+            .view(Audience::Omniscient)
+            .exile
+            .iter()
+            .map(|o| o.id)
+            .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Red Cat"));
+        let cat = cat.expect("exiled");
+        assert_eq!(legal(&d).contains(&Response::Cast(cat)), can, "{spell}");
+        if can {
+            d.answer(Response::Cast(cat));
+            d.pay(vec![]);
+            d.pass_until(settled);
+            assert!(named(&d, "Red Cat").is_some());
+        }
+    }
+}
+
+/// "Costs {2} less to cast if it targets a tapped creature": castable with the reduced mana when
+/// such a target exists, and priced by the target chosen.
+/// CR: 601.2c, 601.2f
+#[test]
+fn reduction_by_target() {
+    let src = r#"(card "Test Rebuke" (cost {2}{G}) (types instant)
+        (static :zone stack (cost-reduction (and (is this) (targets (and creature tapped))) 2))
+        (spell (target t (permanents creature)) (destroy t)))
+      (card "Tapper" (cost {0}) (types instant) (spell (target t (permanents creature)) (tap t)))
+      (card "Cub" (cost {0}) (types creature) (pt 1 1))
+      (card "Elder" (cost {0}) (types creature) (pt 2 2))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Forest"], hand: vec!["Test Rebuke", "Tapper"], ..Spec::default() },
+        Spec { battlefield: vec!["Cub", "Elder"], ..Spec::default() },
+    );
+    assert!(!can_cast_now(&d, P0, "Test Rebuke"), "no tapped creature");
+    let cub = named(&d, "Cub").unwrap();
+    d.cast(P0, "Tapper", &[TargetChoice::Object(cub)], vec![]);
+    d.pass_until(settled);
+    assert!(can_cast_now(&d, P0, "Test Rebuke"));
+    d.cast(P0, "Test Rebuke", &[TargetChoice::Object(cub)], vec![]);
+    d.pass_until(settled);
+    assert!(named(&d, "Cub").is_none());
+    // With mana for the full cost, an untapped target costs all of it.
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Forest", "Forest", "Forest"],
+            hand: vec!["Test Rebuke", "Tapper"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Cub", "Elder"], ..Spec::default() },
+    );
+    let elder = named(&d, "Elder").unwrap();
+    d.cast(P0, "Test Rebuke", &[TargetChoice::Object(elder)], vec![]);
+    d.pass_until(settled);
+    assert!(named(&d, "Elder").is_none());
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.battlefield.iter().filter(|o| o.controller == P0 && o.tapped).count(), 3);
+}

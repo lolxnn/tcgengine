@@ -1,0 +1,10 @@
+name: Whispersteel Dagger
+oracle_id: ca59fbf4-c774-49d3-8630-108c053e01fb
+layout: normal
+mana_cost: {2}{B}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+0.
+  Whenever equipped creature deals combat damage to a player, you may cast a creature spell from that player's graveyard this turn, and you may spend mana as though it were mana of any color to cast that spell.
+  Equip {3}
+keywords: Equip

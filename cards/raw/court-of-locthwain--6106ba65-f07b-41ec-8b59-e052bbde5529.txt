@@ -1,0 +1,8 @@
+name: Court of Locthwain
+oracle_id: 6106ba65-f07b-41ec-8b59-e052bbde5529
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, you become the monarch.
+  At the beginning of your upkeep, exile the top card of target opponent's library. You may play that card for as long as it remains exiled, and mana of any type can be spent to cast it. If you're the monarch, until end of turn, you may cast a spell from among cards exiled with this enchantment without paying its mana cost.

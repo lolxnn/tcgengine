@@ -102,6 +102,11 @@ pub struct Game {
     pub(crate) optional_probe: RefCell<Option<(ObjectId, Vec<alloc::string::String>)>>,
     /// 601.2b: a hypothetical X for an object being checked for castability (its targets may
     /// depend on X).
+    /// While pricing a card not yet cast (601.2f) for the best targets it could have: its player;
+    /// `target_probe` is set while a reduction is judged so (`targets` then asks whether the card
+    /// could target such an object).
+    pub(crate) target_pricing: core::cell::Cell<Option<PlayerId>>,
+    pub(crate) target_probe: core::cell::Cell<bool>,
     pub(crate) x_probe: core::cell::Cell<Option<(ObjectId, u32)>>,
     /// `legal()` for the pending decision, cached for one epoch (respond() reuses it).
     legal_cache: RefCell<Option<(usize, DecisionId, Vec<Response>)>>,
@@ -205,6 +210,8 @@ impl Game {
             casting_probe: core::cell::Cell::new(None),
             probe_face: core::cell::Cell::new(None),
             optional_probe: RefCell::new(None),
+            target_pricing: core::cell::Cell::new(None),
+            target_probe: core::cell::Cell::new(false),
             x_probe: core::cell::Cell::new(None),
             legal_cache: RefCell::new(None),
             follow_up: Vec::new(),

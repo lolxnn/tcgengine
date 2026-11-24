@@ -1,0 +1,6 @@
+name: The Ruinous Powers
+oracle_id: 283054ed-5fbd-4202-bc02-294079aaff03
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): Use the mana value of the spell as it exists on the stack (or last existed on the stack, if it's been removed) to determine how much life is lost. If there is an {X} in that spell's cost, include the value chosen for X to determine its mana value.
+- 2022-10-07 (wotc): You must follow all normal timing rules when casting a spell or playing a land using the permission granted by Ruinous Powers.

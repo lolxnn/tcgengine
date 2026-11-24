@@ -1,0 +1,9 @@
+name: Gonti, Canny Acquisitor
+oracle_id: 7923ef4a-b1be-4f6a-b17b-4eab101390de
+layout: normal
+mana_cost: {2}{B}{G}{U}
+type_line: Legendary Creature — Aetherborn Rogue
+power/toughness: 5/5
+oracle_text:
+  Spells you cast but don't own cost {1} less to cast.
+  Whenever one or more creatures you control deal combat damage to a player, look at the top card of that player's library, then exile it face down. You may play that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.

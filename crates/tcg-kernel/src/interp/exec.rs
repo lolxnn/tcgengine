@@ -564,6 +564,7 @@ impl Game {
         // The parts computed from this program's bindings (`(pay-life n)`) read them: the payment
         // had none, and paid 0 (Minion of the Wastes; found by XMage).
         pay.env = env;
+        pay.wild = self.wild_mana(by, None);
         Next::Call(Frame::Program(f.clone()), Frame::Pay(Box::new(pay)))
     }
 

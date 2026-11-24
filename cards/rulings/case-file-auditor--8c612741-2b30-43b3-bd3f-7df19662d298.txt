@@ -1,0 +1,5 @@
+name: Case File Auditor
+oracle_id: 8c612741-2b30-43b3-bd3f-7df19662d298
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Case File Auditor's first ability triggers whenever a "to solve" ability you control resolves.

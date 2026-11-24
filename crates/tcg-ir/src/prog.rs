@@ -1156,6 +1156,12 @@ pub enum Mod {
     /// "Spend only mana produced by [permanents matching this] to cast this spell" (106.3; 109.2:
     /// a description like "creatures" means permanents on the battlefield).
     SpendOnlyFrom(Pred),
+    /// 609.4b: mana may be spent as though it were mana of any color (or of any type) to pay for
+    /// what matches: a spell being cast, or an ability of a source.
+    SpendManaAs {
+        any_type: bool,
+        what: Pred,
+    },
     CantBlock,
     /// 509.1a: can block this many additional creatures each combat (instances add up).
     /// 509.1a: can block this many additional creatures (an expression: "for each Equipment

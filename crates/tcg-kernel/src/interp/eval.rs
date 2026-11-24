@@ -858,6 +858,11 @@ impl Game {
                         .contains(&crate::protocol::TargetChoice::Object(id))
                 })
             }),
+            // 601.2c, 601.2f: a card not yet cast, priced for the best targets it could have.
+            Pred::Targets(q) if self.target_probe.get() && self.casting_probe.get() == Some(id) => {
+                let Some(you) = self.target_pricing.get() else { return false };
+                self.could_target_matching(id, you, &|o| self.matches_in(cv, ctx, env, o, q))
+            }
             Pred::Targets(q) => self.state.stack_data(id).is_some_and(|d| {
                 d.targets.iter().flatten().any(|t| match t {
                     crate::protocol::TargetChoice::Object(o) => self.matches_in(cv, ctx, env, *o, q),

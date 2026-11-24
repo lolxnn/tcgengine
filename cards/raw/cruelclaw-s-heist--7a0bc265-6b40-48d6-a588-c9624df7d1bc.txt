@@ -1,0 +1,9 @@
+name: Cruelclaw's Heist
+oracle_id: 7a0bc265-6b40-48d6-a588-c9624df7d1bc
+layout: normal
+mana_cost: {B}{B}
+type_line: Sorcery
+oracle_text:
+  Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)
+  Target opponent reveals their hand. You choose a nonland card from it. Exile that card. If the gift was promised, you may cast that card for as long as it remains exiled, and mana of any type can be spent to cast it.
+keywords: Gift

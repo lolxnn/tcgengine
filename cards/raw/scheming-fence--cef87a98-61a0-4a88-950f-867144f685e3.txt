@@ -1,0 +1,10 @@
+name: Scheming Fence
+oracle_id: cef87a98-61a0-4a88-950f-867144f685e3
+layout: normal
+mana_cost: {W}{U}
+type_line: Creature — Human Citizen
+power/toughness: 2/3
+oracle_text:
+  As this creature enters, you may choose a nonland permanent.
+  Activated abilities of the chosen permanent can't be activated.
+  This creature has all activated abilities of the chosen permanent except for loyalty abilities. You may spend mana as though it were mana of any color to activate those abilities.

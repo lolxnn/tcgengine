@@ -1,0 +1,6 @@
+name: Tinybones, Bauble Burglar
+oracle_id: fd335b2f-e6a2-45ac-949e-a67278b21cb6
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Tinybones's second ability allows you to play all exiled cards you don't own with stash counters on them  , regardless of whether they were put there by the Tinybones you currently control or a Tinybones that was previously on the battlefield.
+- 2024-11-08 (wotc): You pay all costs and follow all normal timing rules for cards played with the permission granted by Tinybones's second ability. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty.

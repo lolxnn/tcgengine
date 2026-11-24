@@ -1,0 +1,11 @@
+name: Emissary's Ploy
+oracle_id: 88e936c3-cab9-430f-baa1-930ff557cbf6
+source: Scryfall rulings API
+
+- 2016-08-23 (wotc): A conspiracy doesn't count as a card in your deck for purposes of meeting minimum deck size requirements. (In most drafts, the minimum deck size is 40 cards.)
+- 2016-08-23 (wotc): A conspiracy's static and triggered abilities function as long as that conspiracy is face-up in the command zone.
+- 2016-08-23 (wotc): Conspiracies are colorless, have no mana cost, and can't be cast as spells.
+- 2016-08-23 (wotc): Conspiracies are never put into your deck. Instead, you put any number of conspiracies from your card pool into the command zone as the game begins. These conspiracies are face up unless they have hidden agenda, in which case they begin the game face down.
+- 2016-08-23 (wotc): Conspiracies aren't legal for any sanctioned Constructed format, but may be included in other Limited formats, such as Cube Draft.
+- 2016-08-23 (wotc): You can look at any player's face-up conspiracies at any time. You'll also know how many face-down conspiracies a player has in the command zone, although you won't know what they are.
+- 2016-08-23 (wotc): You don't have to play with any conspiracy you draft. However, you have only one opportunity to put conspiracies into the command zone, as the game begins. You can't put conspiracies into the command zone after this point.

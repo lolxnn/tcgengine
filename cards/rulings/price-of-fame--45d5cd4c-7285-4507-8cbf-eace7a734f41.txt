@@ -1,0 +1,10 @@
+name: Price of Fame
+oracle_id: 45d5cd4c-7285-4507-8cbf-eace7a734f41
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): Price of Fame can target a creature that's indestructible. It won't be destroyed, but you'll surveil.
+- 2018-10-05 (wotc): Price of Fame's mana value is 4, even if it costs {2} less to cast.
+- 2018-10-05 (wotc): You'll surveil before resolving any abilities that trigger on the target creature dying.
+- 2024-01-12 (wotc): Some spells that instruct you to surveil require targets. You can't cast a spell without choosing legal targets. If all of those targets become illegal, the spell doesn't resolve and you won't surveil.
+- 2024-01-12 (wotc): When you surveil, you may put all the cards you look at back on top of your library, you may put all of those cards into your graveyard, or you may put some of those cards on top and the rest of them into your graveyard.
+- 2024-01-12 (wotc): You perform the actions stated on a card in sequence. For some spells and abilities, you'll surveil last. For others, you'll surveil and then perform other actions.

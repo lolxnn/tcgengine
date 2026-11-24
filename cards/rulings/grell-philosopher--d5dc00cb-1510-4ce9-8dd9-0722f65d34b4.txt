@@ -1,0 +1,7 @@
+name: Grell Philosopher
+oracle_id: d5dc00cb-1510-4ce9-8dd9-0722f65d34b4
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): Activated abilities contain a colon. They're generally written “[Cost]: [Effect].” Some keywords are activated abilities and will have colons in their reminder text.
+- 2022-06-10 (wotc): Grell Philosopher causes Horrors to gain only activated abilities. They don't gain keyword abilities (unless those keyword abilities are activated), triggered abilities, or static abilities.
+- 2022-06-10 (wotc): The granted abilities effectively use “this permanent” rather than “[that card's name],” so you treat the abilities as if they were printed on the creature that gained the ability. For example, say the artifact was Universal Solvent, which has the ability “{7}, {T}, Sacrifice Universal Solvent: Destroy target permanent.” If Grell Philosopher gained that ability, you'd treat it as though it said “{7}, {T}, Sacrifice Grell Philosopher: Destroy target permanent.”

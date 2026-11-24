@@ -1,0 +1,10 @@
+name: Swampsnare Trap
+oracle_id: fc532d1d-6cf5-4b59-afb3-325d0bc0db77
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  This spell costs {1} less to cast if it targets a creature with flying.
+  Enchant creature
+  Enchanted creature gets -5/-3.
+keywords: Enchant

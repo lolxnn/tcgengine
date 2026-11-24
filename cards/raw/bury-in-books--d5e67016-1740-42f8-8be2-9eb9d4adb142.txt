@@ -1,0 +1,8 @@
+name: Bury in Books
+oracle_id: d5e67016-1740-42f8-8be2-9eb9d4adb142
+layout: normal
+mana_cost: {4}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it targets an attacking creature.
+  Put target creature into its owner's library second from the top.

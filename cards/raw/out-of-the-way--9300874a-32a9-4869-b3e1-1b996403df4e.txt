@@ -1,0 +1,9 @@
+name: Out of the Way
+oracle_id: 9300874a-32a9-4869-b3e1-1b996403df4e
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it targets a green permanent.
+  Return target nonland permanent an opponent controls to its owner's hand.
+  Draw a card.

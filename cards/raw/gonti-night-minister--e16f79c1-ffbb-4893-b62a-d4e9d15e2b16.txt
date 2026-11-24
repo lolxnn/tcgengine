@@ -1,0 +1,10 @@
+name: Gonti, Night Minister
+oracle_id: e16f79c1-ffbb-4893-b62a-d4e9d15e2b16
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Creature — Aetherborn Rogue
+power/toughness: 3/4
+oracle_text:
+  Whenever a player casts a spell they don't own, that player creates a Treasure token.
+  Whenever a creature deals combat damage to one of your opponents, its controller looks at the top card of that opponent's library and exiles it face down. They may play that card for as long as it remains exiled. Mana of any type can be spent to cast a spell this way.
+keywords: Treasure

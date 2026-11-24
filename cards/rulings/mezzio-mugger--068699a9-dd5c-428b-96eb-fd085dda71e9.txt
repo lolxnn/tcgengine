@@ -1,0 +1,10 @@
+name: Mezzio Mugger
+oracle_id: 068699a9-dd5c-428b-96eb-fd085dda71e9
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): If a creature enters the battlefield as a copy of or becomes a copy of a creature whose blitz cost was paid, the copy won't have haste, won't be sacrificed, and its controller won't draw a card when it dies.
+- 2022-04-29 (wotc): If you choose to pay the blitz cost rather than the mana cost, you're still casting the spell. It goes on the stack and can be responded to and countered. You can cast a creature spell for its blitz cost only if you could cast that creature spell. Most of the time, this means during your main phase when the stack is empty.
+- 2022-04-29 (wotc): If you pay the blitz cost to cast a creature spell, that permanent will be sacrificed only if it's still on the battlefield when that triggered ability resolves. If it dies or goes to another zone before then, it will stay where it is.
+- 2022-04-29 (wotc): The triggered ability that lets its controller draw a card triggers when it dies for any reason, not just when you sacrifice it during the end step.
+- 2022-04-29 (wotc): You don't have to attack with the creature with blitz unless another ability says you do.
+- 2022-04-29 (wotc): You must follow all normal timing rules for cards played this way. For example, you may play lands this way only during your main phase while no spells or abilities are on the stack and only if you haven't played a land yet this turn.

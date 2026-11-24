@@ -1,0 +1,10 @@
+name: Uvilda, Dean of Perfection // Nassari, Dean of Expression
+oracle_id: 63c4915f-5ad9-468f-95c5-d44f1b71631e
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): After removing the last hone counter, casting the spell is optional. Timing permissions based on the card’s type are ignored. If an effect prohibits you from casting the card or you choose not to cast it, it remains exiled with no hone counters on it, and you won’t be able to cast it later.
+- 2021-04-16 (wotc): Any cards exiled with Nassari’s ability that you don’t cast will remain exiled. You won’t be able to cast those cards on future turns, although Nassari’s ability will give you another group of cards to choose from each time it resolves.
+- 2021-04-16 (wotc): Nassari’s last ability triggers when you cast any spell from exile, not just the cards that were exiled with its first ability.
+- 2021-04-16 (wotc): The cost reduction given by Uvilda, Dean of Perfection won’t reduce any colored mana requirements in the spell’s cost.
+- 2021-04-16 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you’re paying, add any cost increases, then apply any cost reductions (such as that of Uvilda, Dean of Perfection). The mana value of the spell is determined only by its mana cost, no matter what the total cost to cast the spell was.
+- 2021-04-16 (wotc): You exile cards with Nassari, Dean of Expression face up. Casting those spells is subject to the normal timing restrictions for spells.

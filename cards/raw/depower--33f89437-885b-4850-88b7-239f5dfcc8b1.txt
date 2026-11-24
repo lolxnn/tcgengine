@@ -1,0 +1,9 @@
+name: Depower
+oracle_id: 33f89437-885b-4850-88b7-239f5dfcc8b1
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it targets an attacking creature.
+  Target creature gets -4/-0 until end of turn.
+  Draw a card.

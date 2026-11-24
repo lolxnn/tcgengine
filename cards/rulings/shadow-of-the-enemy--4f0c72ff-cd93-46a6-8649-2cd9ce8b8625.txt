@@ -1,0 +1,7 @@
+name: Shadow of the Enemy
+oracle_id: 4f0c72ff-cd93-46a6-8649-2cd9ce8b8625
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Shadow of the Enemy uses a new template indicating that you may spend mana as though it were mana of any type to cast the exiled cards. The six types of mana are white, blue, black, red, green, and colorless.
+- 2023-06-16 (wotc): Snow mana is not a type of mana. Shadow of the Enemy won't let you pay a snow cost using mana produced by a nonsnow source.
+- 2023-06-16 (wotc): You pay all costs and follow all normal timing rules for spells cast this way.

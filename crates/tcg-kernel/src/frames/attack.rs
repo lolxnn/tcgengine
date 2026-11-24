@@ -74,7 +74,8 @@ impl Game {
         let active = self.state.active();
         self.state.open_scope();
         let ctx = crate::interp::Ctx { this: declared[0].0, you: active, it: None };
-        let pay = PayFrame::new(active, None, ctx, &cost, true, true);
+        let mut pay = PayFrame::new(active, None, ctx, &cost, true, true);
+        pay.wild = self.wild_mana(active, None);
         self.last_pay = None;
         Next::Call(Frame::AttackTax { declared, at }, Frame::Pay(Box::new(pay)))
     }

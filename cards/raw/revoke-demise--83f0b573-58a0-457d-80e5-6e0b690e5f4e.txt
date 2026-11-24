@@ -1,0 +1,8 @@
+name: Revoke Demise
+oracle_id: 83f0b573-58a0-457d-80e5-6e0b690e5f4e
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  This spell costs {2} less to cast if it targets a creature card with mana value 3 or less.
+  Return target creature card from your graveyard to the battlefield. You gain 2 life.

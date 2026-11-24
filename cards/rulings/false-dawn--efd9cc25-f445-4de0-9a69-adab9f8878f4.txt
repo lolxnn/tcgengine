@@ -1,0 +1,6 @@
+name: False Dawn
+oracle_id: efd9cc25-f445-4de0-9a69-adab9f8878f4
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This card’s ability does not change any lands into Plains.
+- 2004-10-04 (wotc): This card’s ability does not change the color of any permanents.

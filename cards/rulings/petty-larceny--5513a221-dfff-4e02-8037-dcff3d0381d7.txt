@@ -1,0 +1,7 @@
+name: Petty Larceny
+oracle_id: 5513a221-dfff-4e02-8037-dcff3d0381d7
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): If you leave the game, the cards remain exiled face down indefinitely. No player may look at them.
+- 2024-07-05 (wotc): Once an Assassin creature or commander you control deals combat damage to a player in a turn, you can cast spells for their freerunning costs for the rest of that turn. It doesn’t matter what happens to that Assassin or commander after that.
+- 2024-07-05 (wotc): You pay all costs and follow all normal timing rules for cards played this way. For example, if one of the exiled cards is a land card, you may play it only during your main phase while the stack is empty.

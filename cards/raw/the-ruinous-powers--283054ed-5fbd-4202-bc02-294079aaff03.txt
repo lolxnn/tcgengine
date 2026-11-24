@@ -1,0 +1,7 @@
+name: The Ruinous Powers
+oracle_id: 283054ed-5fbd-4202-bc02-294079aaff03
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, choose an opponent at random. Exile the top card of that player's library. Until end of turn, you may play that card and you may spend mana as though it were mana of any color to cast it. When you cast a spell this way, its owner loses life equal to its mana value.

@@ -1,0 +1,9 @@
+name: Torch Breath
+oracle_id: b6d61d96-a56a-4f4c-a196-05e03fe16ed2
+layout: normal
+mana_cost: {X}{R}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it targets a blue permanent.
+  This spell can't be countered.
+  Torch Breath deals X damage to target creature or planeswalker.

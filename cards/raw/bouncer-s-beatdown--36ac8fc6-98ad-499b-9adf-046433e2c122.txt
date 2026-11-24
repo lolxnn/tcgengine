@@ -1,0 +1,8 @@
+name: Bouncer's Beatdown
+oracle_id: 36ac8fc6-98ad-499b-9adf-046433e2c122
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it targets a black permanent.
+  Bouncer's Beatdown deals X damage to target creature or planeswalker, where X is the greatest power among creatures you control. If that creature or planeswalker would die this turn, exile it instead.

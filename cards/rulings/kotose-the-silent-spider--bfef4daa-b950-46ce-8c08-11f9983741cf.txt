@@ -1,0 +1,7 @@
+name: Kotose, the Silent Spider
+oracle_id: bfef4daa-b950-46ce-8c08-11f9983741cf
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If another player gains control of Kotose, the Silent Spider, you won't be able to play any of the exiled cards, even if you later regain control of it. Similarly, if Kotose leaves the battlefield and later returns, you won't be able to play the cards that were exiled the first time it was on the battlefield.
+- 2022-02-18 (wotc): You may leave any cards with the same name as the target card in the zones they're in if you want.
+- 2022-02-18 (wotc): You may play exactly one of the exiled cards. Once you play one of them, the others will remain in exile.

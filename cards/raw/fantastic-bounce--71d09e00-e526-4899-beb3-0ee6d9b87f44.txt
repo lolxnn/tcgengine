@@ -1,0 +1,9 @@
+name: Fantastic Bounce
+oracle_id: 71d09e00-e526-4899-beb3-0ee6d9b87f44
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  This spell costs {2} less to cast if it targets a tapped creature.
+  Return target nonland permanent to its owner's hand.
+  Draw a card.

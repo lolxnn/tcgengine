@@ -1,0 +1,5 @@
+name: Chromatic Orrery
+oracle_id: 95c3976c-33f3-490b-bfd3-7f1af2fe0416
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Chromatic Orrery's last ability can have you draw at most five cards. "Colorless," "artifact," and "gold" are not colors.

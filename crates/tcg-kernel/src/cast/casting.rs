@@ -550,6 +550,7 @@ impl Game {
                 pay.convoke = c.ability.is_none() && self.chars(object).is_some_and(|ch| ch.has("convoke"));
                 pay.delve = c.ability.is_none() && self.chars(object).is_some_and(|ch| ch.has("delve"));
                 pay.subject = Some(ctx.this);
+                pay.wild = c.wild.max(self.wild_mana(c.player, Some(ctx.this)));
                 pay.env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
                 c.stage = 4;
                 self.last_pay = None;

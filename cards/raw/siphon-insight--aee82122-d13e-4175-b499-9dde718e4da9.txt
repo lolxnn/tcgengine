@@ -1,0 +1,9 @@
+name: Siphon Insight
+oracle_id: aee82122-d13e-4175-b499-9dde718e4da9
+layout: normal
+mana_cost: {U}{B}
+type_line: Instant
+oracle_text:
+  Look at the top two cards of target opponent's library. Exile one of them face down and put the other on the bottom of that library. You may play the exiled card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell.
+  Flashback {1}{U}{B}
+keywords: Flashback

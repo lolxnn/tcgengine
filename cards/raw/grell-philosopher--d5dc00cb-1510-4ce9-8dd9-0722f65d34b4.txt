@@ -1,0 +1,9 @@
+name: Grell Philosopher
+oracle_id: d5dc00cb-1510-4ce9-8dd9-0722f65d34b4
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Horror Wizard
+power/toughness: 1/4
+oracle_text:
+  Aberrant Tinkering — When this creature enters and at the beginning of your upkeep, each Horror you control gains all activated abilities of target artifact an opponent controls until end of turn. You may spend blue mana as though it were mana of any color to activate those abilities.
+keywords: Aberrant Tinkering

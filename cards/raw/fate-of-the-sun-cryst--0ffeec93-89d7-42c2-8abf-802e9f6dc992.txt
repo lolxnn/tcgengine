@@ -1,0 +1,8 @@
+name: Fate of the Sun-Cryst
+oracle_id: 0ffeec93-89d7-42c2-8abf-802e9f6dc992
+layout: normal
+mana_cost: {4}{W}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it targets a tapped creature.
+  Destroy target nonland permanent.

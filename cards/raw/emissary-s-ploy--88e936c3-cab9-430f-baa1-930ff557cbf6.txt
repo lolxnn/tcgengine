@@ -1,0 +1,9 @@
+name: Emissary's Ploy
+oracle_id: 88e936c3-cab9-430f-baa1-930ff557cbf6
+layout: normal
+mana_cost: 
+type_line: Conspiracy
+oracle_text:
+  (Start the game with this conspiracy face up in the command zone.)
+  Before drawing your opening hand, choose 1, 2, or 3.
+  You may spend mana as though it were mana of any color to cast creature spells with mana value equal to the chosen number.

@@ -1,0 +1,12 @@
+name: Rogue Class
+oracle_id: 76f0f39a-ce1b-4935-a6b8-5c4e1a27ab24
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Each Class has five abilities. The three in the major sections of its text box are class abilities. Class abilities can be static, activated, or triggered abilities. The other two are level abilities, one activated ability to advance the Class to level 2 and another to advance the Class to level 3.
+- 2021-07-23 (wotc): Each Class starts with only the first of three class abilities. As the first level ability resolves, the Class becomes level 2 and gains the second class ability. As the second level ability resolves, the Class becomes level 3 and gains the third class ability.
+- 2021-07-23 (wotc): Gaining a level is a normal activated ability. It uses the stack and can be responded to.
+- 2021-07-23 (wotc): Gaining a level won't remove abilities that a Class had at a previous level.
+- 2021-07-23 (wotc): If you have more than one Rogue Class on the battlefield, they each track exiled cards individually.
+- 2021-07-23 (wotc): Some Class cards have an effect that increases when more are under your control. For example, if you have multiple Barbarian Class cards, you roll that many additional dice and ignore that many of the lowest rolls.
+- 2021-07-23 (wotc): You can multiclass or even control multiple Class enchantments of the same class. Each Class permanent tracks its own level separately.
+- 2021-07-23 (wotc): You can't activate the first level ability of a Class unless that Class is level 1. Similarly, you can't activate the second level ability of a Class unless that Class is level 2.

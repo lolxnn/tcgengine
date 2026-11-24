@@ -1,0 +1,17 @@
+name: Uvilda, Dean of Perfection // Nassari, Dean of Expression
+oracle_id: 63c4915f-5ad9-468f-95c5-d44f1b71631e
+layout: modal_dfc
+faces: 2
+face 1: Uvilda, Dean of Perfection
+  mana_cost: {2}{U}
+  type_line: Legendary Creature — Djinn Wizard
+  power/toughness: 2/2
+  oracle_text:
+    {T}: You may exile an instant or sorcery card from your hand and put three refine counters on it. It gains "At the beginning of your upkeep, if this card is exiled, remove a refine counter from it" and "When the last refine counter is removed from this card, if it's exiled, you may cast it. It costs {4} less to cast this way."
+face 2: Nassari, Dean of Expression
+  mana_cost: {3}{R}{R}
+  type_line: Legendary Creature — Efreet Shaman
+  power/toughness: 4/4
+  oracle_text:
+    At the beginning of your upkeep, exile the top card of each opponent's library. Until end of turn, you may cast spells from among those exiled cards, and you may spend mana as though it were mana of any color to cast those spells.
+    Whenever you cast a spell from exile, put a +1/+1 counter on Nassari.

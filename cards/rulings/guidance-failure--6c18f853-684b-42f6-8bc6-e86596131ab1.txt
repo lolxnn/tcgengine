@@ -1,0 +1,5 @@
+name: Guidance Failure
+oracle_id: 6c18f853-684b-42f6-8bc6-e86596131ab1
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions (such as that of Guidance Failure's first ability). The mana value of the spell remains unchanged, no matter what the total cost to cast it was.

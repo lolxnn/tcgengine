@@ -1,0 +1,8 @@
+name: Magnificent End
+oracle_id: 82bdf9cb-61fe-4eaf-8762-c32002403d96
+layout: normal
+mana_cost: {4}{W}
+type_line: Instant
+oracle_text:
+  This spell costs {3} less to cast if it targets a tapped creature.
+  Magnificent End deals 5 damage to target creature.

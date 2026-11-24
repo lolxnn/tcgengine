@@ -1,0 +1,10 @@
+name: Intellect Devourer
+oracle_id: a06fa827-900b-46d4-8f48-b4e15964951a
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Horror
+power/toughness: 2/4
+oracle_text:
+  Devour Intellect — When this creature enters, each opponent exiles a card from their hand until this creature leaves the battlefield.
+  Body Thief — You may play lands and cast spells from among cards exiled with this creature. If you cast a spell this way, you may spend mana as though it were mana of any color to cast it.
+keywords: Devour Intellect, Body Thief

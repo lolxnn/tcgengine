@@ -1,0 +1,8 @@
+name: Dream-Thief's Bandana
+oracle_id: 3c958b5f-680b-45fc-8c3d-27b23677436e
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): If you leave the game, any remaining face-down exiled cards remain exiled face down indefinitely. No player may look at them.
+- 2024-04-12 (wotc): Playing an exiled card causes it to leave exile. You can't play it multiple times.
+- 2024-04-12 (wotc): You may look at and play cards exiled face down with Dream-Thief's Bandana's first ability (and spend mana of any type to do so) even if Dream-Thief's Bandana and/or the equipped creature leaves the battlefield. If another player gains control of Dream-Thief's Bandana and/or the equipped creature, that player can't look at or play cards already exiled with Dream-Thief's Bandana, and you still can.
+- 2024-04-12 (wotc): You pay all costs and follow all normal timing rules for cards played from exile with Dream-Thief's Bandana's first ability. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty.

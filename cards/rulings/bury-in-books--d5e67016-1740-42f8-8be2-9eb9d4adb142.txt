@@ -1,0 +1,5 @@
+name: Bury in Books
+oracle_id: d5e67016-1740-42f8-8be2-9eb9d4adb142
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If the target creature's controller has zero cards left in their library when Bury in Books resolves, that creature becomes the top card of their library.

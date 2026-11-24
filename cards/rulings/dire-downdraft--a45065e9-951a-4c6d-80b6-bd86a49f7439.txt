@@ -1,0 +1,5 @@
+name: Dire Downdraft
+oracle_id: a45065e9-951a-4c6d-80b6-bd86a49f7439
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): The creature’s owner chooses whether to put it on the top or bottom of their library. If multiple cards are put into the library this way (such as when the spell targets a melded permanent), that creature’s owner puts all the cards on top or all the cards on the bottom. They put them in whatever order they wish, and do not need to reveal the order.

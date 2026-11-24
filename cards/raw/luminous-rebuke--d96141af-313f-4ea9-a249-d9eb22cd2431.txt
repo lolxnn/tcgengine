@@ -1,0 +1,8 @@
+name: Luminous Rebuke
+oracle_id: d96141af-313f-4ea9-a249-d9eb22cd2431
+layout: normal
+mana_cost: {4}{W}
+type_line: Instant
+oracle_text:
+  This spell costs {3} less to cast if it targets a tapped creature.
+  Destroy target creature.

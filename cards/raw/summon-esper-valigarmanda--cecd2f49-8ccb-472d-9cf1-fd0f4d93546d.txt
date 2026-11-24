@@ -1,0 +1,12 @@
+name: Summon: Esper Valigarmanda
+oracle_id: cecd2f49-8ccb-472d-9cf1-fd0f4d93546d
+layout: saga
+mana_cost: {3}{R}
+type_line: Enchantment Creature — Saga Drake
+power/toughness: 3/3
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  I — Exile an instant or sorcery card from each graveyard.
+  II, III, IV — Add {R} for each lore counter on this Saga. You may cast an instant or sorcery card exiled with this Saga, and mana of any type can be spent to cast that spell.
+  Flying, haste
+keywords: Flying, Haste

@@ -1,0 +1,16 @@
+name: Bloodsoaked Insight // Sanguine Morass
+oracle_id: c52fc8a1-43c6-41f8-b010-03be7c89ef1d
+layout: modal_dfc
+faces: 2
+face 1: Bloodsoaked Insight
+  mana_cost: {5}{B/R}{B/R}
+  type_line: Sorcery
+  oracle_text:
+    This spell costs {1} less to cast for each 1 life your opponents have lost this turn.
+    Target opponent exiles the top three cards of their library. Until the end of your next turn, you may play those cards. If you cast a spell this way, mana of any type can be spent to cast it.
+face 2: Sanguine Morass
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {B} or {R}.

@@ -18,7 +18,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Cost parts | 13 | 0 |
 | Expressions | 78 | 0 |
 | Predicates | 67 | 0 |
-| Modifications: what an `affect` or an effect changes | 69 | 0 |
+| Modifications: what an `affect` or an effect changes | 70 | 0 |
 | Event patterns: what triggers and replacements match | 37 | 0 |
 
 ## Card fields
@@ -2114,6 +2114,12 @@ Objects: these subtypes replace the ones they have of the same set (creature typ
 `(set-types TYPE…)`
 
 Objects: their card types become these, replacing the others; instant and sorcery are kept (205.1a). Layer 4 (613.1d).
+
+### `spend-mana-as`
+
+`(spend-mana-as any-color|any-type [PRED])`
+
+Players: they may spend mana as though it were mana of any color (of any type: {C} too) to pay for what matches PRED: a spell they cast, or an ability whose source it is (tell them apart with `spell`); left out, for any cost (609.4b). Objects: the effect's controller may, to cast that card from where it is, or to activate that permanent's abilities. It changes neither the cost nor what mana was spent.
 
 ### `spend-only-from`
 

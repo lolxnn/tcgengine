@@ -1,0 +1,8 @@
+name: Mystical Dispute
+oracle_id: 48390b8d-db41-48a5-9bac-316660ab7252
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it targets a blue spell.
+  Counter target spell unless its controller pays {3}.

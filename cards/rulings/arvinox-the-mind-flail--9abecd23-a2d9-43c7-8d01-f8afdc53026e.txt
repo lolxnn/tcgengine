@@ -1,0 +1,5 @@
+name: Arvinox, the Mind Flail
+oracle_id: 9abecd23-a2d9-43c7-8d01-f8afdc53026e
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): For the purposes of deck construction, format legality, and all rules, abilities, and effects that refer to a card’s name, this card’s name is the same as that of Mind Flayer, the Shadow.

@@ -1,0 +1,9 @@
+name: Ian Malcolm, Chaotician
+oracle_id: 57ff1665-0a7b-4d98-bd8f-cc07cf04f701
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Legendary Creature — Human Scientist
+power/toughness: 2/2
+oracle_text:
+  Whenever a player draws their second card each turn, that player exiles the top card of their library.
+  During each player's turn, that player may cast a spell from among the cards they don't own exiled with Ian Malcolm, and mana of any type can be spent to cast it.

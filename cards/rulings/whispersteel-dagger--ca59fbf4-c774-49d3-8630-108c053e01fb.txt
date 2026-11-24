@@ -1,0 +1,8 @@
+name: Whispersteel Dagger
+oracle_id: ca59fbf4-c774-49d3-8630-108c053e01fb
+source: Scryfall rulings API
+
+- 2020-09-25 (wotc): In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. If you leave the game, any spells and/or permanents you control from Whispersteel Dagger’s ability are exiled.
+- 2020-09-25 (wotc): You don’t choose a card to cast as Whispersteel Dagger’s ability resolves. You simply get a permission to cast one later.
+- 2020-09-25 (wotc): You must follow the normal timing permissions and restrictions for the spell you wish to cast.
+- 2020-09-25 (wotc): You’ll still pay all costs for a spell cast this way, including additional costs. You may also pay alternative costs if any are available.

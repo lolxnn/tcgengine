@@ -1,0 +1,5 @@
+name: Mascot Interception
+oracle_id: ae3da0be-2a3f-498a-8854-73d0a5526ec2
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you’re paying, add any cost increases, then apply any cost reductions (such as that of Mascot Interception). Mascot Interception’s mana value is always 4, no matter what the total cost to cast it was.

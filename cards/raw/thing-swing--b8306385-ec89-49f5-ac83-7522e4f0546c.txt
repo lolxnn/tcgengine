@@ -1,0 +1,8 @@
+name: Thing Swing
+oracle_id: b8306385-ec89-49f5-ac83-7522e4f0546c
+layout: normal
+mana_cost: {3}{G}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it targets a Hero you control.
+  Target creature you control deals damage equal to twice its power to target creature an opponent controls.

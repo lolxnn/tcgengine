@@ -38,6 +38,7 @@ impl Game {
             kick_asked: false,
             kick_pending: false,
             opt_asked: 0,
+            wild: self.wild_for(player, card),
             opt_pending: None,
             args: Vec::new(),
         }))
@@ -78,6 +79,7 @@ impl Game {
             kick_asked: false,
             kick_pending: false,
             opt_asked: 0,
+            wild: 0,
             opt_pending: None,
             args,
         }))
@@ -104,6 +106,7 @@ impl Game {
             kick_asked: false,
             kick_pending: false,
             opt_asked: 0,
+            wild: 0,
             opt_pending: None,
             args: Vec::new(),
         }))

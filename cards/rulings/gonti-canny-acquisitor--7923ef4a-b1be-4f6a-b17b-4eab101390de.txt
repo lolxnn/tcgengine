@@ -1,0 +1,8 @@
+name: Gonti, Canny Acquisitor
+oracle_id: 7923ef4a-b1be-4f6a-b17b-4eab101390de
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): If you leave the game, any remaining face-down exiled cards remain exiled face down indefinitely. No player may look at them.
+- 2024-04-12 (wotc): Playing an exiled card causes it to leave exile. You can’t play it multiple times.
+- 2024-04-12 (wotc): You may look at and play cards exiled face down with Gonti’s last ability (and spend mana of any type to do so) even if Gonti leaves the battlefield. If another player gains control of Gonti, that player can’t look at or play cards already exiled with Gonti, and you still can.
+- 2024-04-12 (wotc): You pay all costs and follow all normal timing rules for cards played from exile with Gonti’s last ability. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty.

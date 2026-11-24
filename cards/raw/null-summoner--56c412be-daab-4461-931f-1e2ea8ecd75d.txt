@@ -1,0 +1,10 @@
+name: Null Summoner
+oracle_id: 56c412be-daab-4461-931f-1e2ea8ecd75d
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Creature — Human Warlock
+power/toughness: 4/2
+oracle_text:
+  When this creature enters, if you cast it, target opponent reveals their hand. You choose a nonland card from it. Exile that card.
+  Threshold — As long as there are seven or more cards in your graveyard, you may cast the exiled card, and mana of any type can be spent to cast that spell.
+keywords: Threshold

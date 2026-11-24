@@ -1,0 +1,8 @@
+name: This Town Ain't Big Enough
+oracle_id: 2550c2ae-834d-46e7-9ab4-d7bf7bfa6a78
+layout: normal
+mana_cost: {4}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {3} less to cast if it targets a permanent you control.
+  Return up to two target nonland permanents to their owners' hands.

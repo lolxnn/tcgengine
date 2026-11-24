@@ -1,0 +1,11 @@
+name: Opposition Agent
+oracle_id: 1f438b8f-fe23-4f3b-ab2e-f6c33676c462
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Rogue
+power/toughness: 3/2
+oracle_text:
+  Flash
+  You control your opponents while they're searching their libraries.
+  While an opponent is searching their library, they exile each card they find. You may play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast them.
+keywords: Flash

@@ -1,0 +1,10 @@
+name: King Narfi's Betrayal
+oracle_id: 35c416c6-f522-4b4c-93db-75c4e01843d1
+layout: saga
+mana_cost: {1}{U}{B}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Each player mills four cards. Then you may exile a creature or planeswalker card from each graveyard.
+  II, III — Until end of turn, you may cast spells from among cards exiled with this Saga, and you may spend mana as though it were mana of any color to cast those spells.
+keywords: Mill

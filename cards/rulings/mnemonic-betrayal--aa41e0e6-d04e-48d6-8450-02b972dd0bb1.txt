@@ -1,0 +1,9 @@
+name: Mnemonic Betrayal
+oracle_id: aa41e0e6-d04e-48d6-8450-02b972dd0bb1
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): If you cast a spell this way and that card is exiled, it’s considered a new object. Mnemonic Betrayal no longer allows you to cast it. It remains in exile when Mnemonic Betrayal’s delayed triggered ability resolves.
+- 2018-10-05 (wotc): In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. If you leave the game, any spells or permanents you control from Mnemonic Betrayal’s effect are exiled. If you leave the game before Mnemonic Betrayal’s delayed triggered ability resolves, the cards remain exiled.
+- 2018-10-05 (wotc): Mnemonic Betrayal doesn’t change when you can cast the exiled cards. For example, if you exile a sorcery card, you can cast it only during your main phase when the stack is empty.
+- 2018-10-05 (wotc): Only the cards that remain in exile are returned to their owners’ graveyards. For example, a permanent spell cast this way will remain on the battlefield.
+- 2018-10-05 (wotc): You can’t play land cards exiled this way.

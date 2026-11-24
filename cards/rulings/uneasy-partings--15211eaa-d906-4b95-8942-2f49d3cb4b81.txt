@@ -1,0 +1,5 @@
+name: Uneasy Partings
+oracle_id: 15211eaa-d906-4b95-8942-2f49d3cb4b81
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): The creature's owner chooses whether to put it on the top or bottom of their library. If multiple cards are put into the library this way (such as when the spell targets a melded creature), that creature's owner puts all the cards on top or all the cards on the bottom. They put them in whatever order they wish, and do not need to reveal the order.

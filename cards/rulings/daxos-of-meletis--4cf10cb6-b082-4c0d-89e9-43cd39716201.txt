@@ -1,0 +1,8 @@
+name: Daxos of Meletis
+oracle_id: 4cf10cb6-b082-4c0d-89e9-43cd39716201
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): Daxos doesn't change when you can cast the exiled card. For example, if you exile a creature card without flash, you can cast it only during your main phase when the stack is empty.
+- 2013-09-15 (wotc): If Daxos is blocked by a creature, raising that creature's power to 3 or greater won't change or undo the block.
+- 2013-09-15 (wotc): If the exiled card is a land card, you won't gain any life and you won't be able to play the land.
+- 2013-09-15 (wotc): You must pay all costs to cast the exiled card. You may pay alternative or additional costs. If the card has any mandatory additional costs, you must pay those.

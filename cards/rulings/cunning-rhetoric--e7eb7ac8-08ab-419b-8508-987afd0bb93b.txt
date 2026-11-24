@@ -1,0 +1,7 @@
+name: Cunning Rhetoric
+oracle_id: e7eb7ac8-08ab-419b-8508-987afd0bb93b
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If you play a card this way, it leaves exile and becomes a new object. If it returns to exile later in the turn, you can't play it again.
+- 2021-04-16 (wotc): You must follow the normal timing permissions and restrictions for the exiled card. If it's a land, you can't play it unless you have land plays available.
+- 2021-04-16 (wotc): You'll still pay all costs for a spell cast this way, including additional costs. You may also pay alternative costs if any are available.

@@ -1,0 +1,11 @@
+name: Drana and Linvala
+oracle_id: 7abc2a1b-b758-480b-9415-f8f5369ab52f
+layout: normal
+mana_cost: {1}{W}{W}{B}
+type_line: Legendary Creature — Vampire Angel
+power/toughness: 3/4
+oracle_text:
+  Flying, vigilance
+  Activated abilities of creatures your opponents control can't be activated.
+  Drana and Linvala has all activated abilities of all creatures your opponents control. You may spend mana as though it were mana of any color to activate those abilities.
+keywords: Flying, Vigilance

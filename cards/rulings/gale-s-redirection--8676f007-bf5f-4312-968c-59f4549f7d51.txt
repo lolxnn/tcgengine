@@ -1,0 +1,7 @@
+name: Gale's Redirection
+oracle_id: 8676f007-bf5f-4312-968c-59f4549f7d51
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): Gale's Redirection exiles the spell directly from the stack without countering it. Because of this, it's effective against spells that can't be countered.
+- 2022-06-10 (wotc): If the exiled card is an adventurer card, you may cast the Adventure spell this way.
+- 2022-06-10 (wotc): If the spell had {X} in its mana cost, X will be whatever value it had on the stack when calculating its mana value.

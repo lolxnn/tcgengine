@@ -121,6 +121,8 @@ pub(crate) struct CastFrame {
     /// 601.2b: how many optional additional costs were asked; the one awaiting its answer.
     opt_asked: u8,
     opt_pending: Option<alloc::string::String>,
+    /// 609.4b: what an effect on the card where it was lets be spent (`PayFrame::wild`).
+    wild: u8,
     /// An activated ability instance's arguments, bound once it's on the stack.
     args: Vec<Value>,
 }
@@ -210,6 +212,9 @@ pub(crate) struct PayFrame {
     pub(crate) convoke: bool,
     /// 702.66a: the spell being paid for has delve.
     pub(crate) delve: bool,
+    /// 609.4b: 1: any mana may pay colored symbols ("as though it were mana of any color"); 2: {C}
+    /// too ("of any type").
+    pub(crate) wild: u8,
     /// 107.4e: the hybrid symbols still owed, as color masks; bit 7 marks a {2/c} symbol (one
     /// mana of its color or two generic). While there are any, mana not paying a colored or
     /// Phyrexian symbol is committed to `spent` (W U B R G C = 0..5) instead of paying a
@@ -222,6 +227,13 @@ pub(crate) struct PayFrame {
 impl PayFrame {
     /// Mana still owed: generic, and W U B R G.
     pub fn owed(&self) -> (u32, [u32; 5]) {
+        // 609.4b: any mana pays the colored symbols: owed like generic mana.
+        if self.wild > 0 {
+            let flexible: u32 =
+                self.generic + self.hybrid.iter().map(|&h| if h & 0x80 != 0 { 2 } else { 1 }).sum::<u32>();
+            let left = flexible.saturating_sub(self.spent.len() as u32);
+            return (left + self.colorless + self.colored.iter().sum::<u32>(), [0; 5]);
+        }
         // (Shown to hosts with the generic: which mana may pay it is the kernel's legal spends.)
         if self.hybrid.is_empty() {
             return (self.generic + self.colorless, self.colored);
@@ -271,6 +283,7 @@ impl PayFrame {
             rebind: None,
             convoke: false,
             delve: false,
+            wild: 0,
             hybrid: hybrid_masks(&m),
             spent: Vec::new(),
         }
@@ -307,10 +320,12 @@ pub(crate) fn flexible_fit(units: &[u8], generic: u32, hybrid: &[u8]) -> (bool, 
                 _ => masks.push(h & 0x1f),
             }
         }
-        let ok = (1u8..64).all(|set| {
-            let n = units.iter().filter(|&&u| set & (1 << u) != 0).count() as u32;
-            n <= g + masks.iter().filter(|&&m| m & set != 0).count() as u32
-        });
+        // (Unit 6: mana spent as though it were of any color, 609.4b: it fits any symbol.)
+        let ok = units.len() as u32 <= g + masks.len() as u32
+            && (1u8..64).all(|set| {
+                let n = units.iter().filter(|&&u| set & (1 << u) != 0).count() as u32;
+                n <= g + masks.iter().filter(|&&m| m & set != 0).count() as u32
+            });
         if ok {
             fits = true;
             if units.len() as u32 == g + masks.len() as u32 {

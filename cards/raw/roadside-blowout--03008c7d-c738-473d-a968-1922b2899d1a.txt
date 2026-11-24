@@ -1,0 +1,9 @@
+name: Roadside Blowout
+oracle_id: 03008c7d-c738-473d-a968-1922b2899d1a
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  This spell costs {2} less to cast if it targets a permanent with mana value 1.
+  Return target creature or Vehicle an opponent controls to its owner's hand.
+  Draw a card.

@@ -1,0 +1,10 @@
+name: Price of Fame
+oracle_id: 45d5cd4c-7285-4507-8cbf-eace7a734f41
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it targets a legendary creature.
+  Destroy target creature.
+  Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Surveil

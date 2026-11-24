@@ -1,0 +1,8 @@
+name: Ride's End
+oracle_id: 89e209f3-c474-453f-9659-ccebfc88bc0f
+layout: normal
+mana_cost: {4}{W}
+type_line: Instant
+oracle_text:
+  This spell costs {3} less to cast if it targets a tapped permanent.
+  Exile target creature or Vehicle.

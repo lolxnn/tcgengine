@@ -1,0 +1,9 @@
+name: Unexpected Potential
+oracle_id: 1acbbf61-edf7-4f67-968b-6832c2dd54d1
+layout: normal
+mana_cost: 
+type_line: Conspiracy
+oracle_text:
+  Hidden agenda (Start the game with this conspiracy face down in the command zone and secretly choose a card name. You may turn this conspiracy face up any time and reveal that name.)
+  You may spend mana as though it were mana of any color to cast spells with the chosen name.
+keywords: Hidden agenda

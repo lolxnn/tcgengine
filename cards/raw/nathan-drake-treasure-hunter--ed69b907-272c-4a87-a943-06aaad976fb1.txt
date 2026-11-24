@@ -1,0 +1,11 @@
+name: Nathan Drake, Treasure Hunter
+oracle_id: ed69b907-272c-4a87-a943-06aaad976fb1
+layout: normal
+mana_cost: {U}{B}{R}
+type_line: Legendary Creature — Human Rogue
+power/toughness: 3/2
+oracle_text:
+  First strike
+  You may spend mana as though it were mana of any color to cast spells you don't own or to activate abilities of permanents you control but don't own.
+  Whenever Nathan Drake attacks, exile the top card of each player's library. You may cast a spell from among those cards.
+keywords: First strike

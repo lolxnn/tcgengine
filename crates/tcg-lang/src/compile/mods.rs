@@ -286,6 +286,24 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             l.get(1).ok_or_else(|| Error { message: "(spend-only-from PRED)".into(), span: x.span() })?,
             cx,
         )?),
+        //: (spend-mana-as any-color|any-type [PRED])
+        //: Players: they may spend mana as though it were mana of any color (of any type: {C} too) to pay
+        //: for what matches PRED: a spell they cast, or an ability whose source it is (tell them apart
+        //: with `spell`); left out, for any cost (609.4b). Objects: the effect's controller may, to cast
+        //: that card from where it is, or to activate that permanent's abilities. It changes neither
+        //: the cost nor what mana was spent.
+        "spend-mana-as" => Mod::SpendManaAs {
+            any_type: match l.get(1).map(|k| atom(k, "any-color or any-type")).transpose()? {
+                Some("any-color") => false,
+                Some("any-type") => true,
+                _ => return err(x, "(spend-mana-as any-color|any-type [PRED])"),
+            },
+            what: match l {
+                [_, _] => Pred::Any,
+                [_, _, p] => pred(p, cx)?,
+                _ => return err(x, "(spend-mana-as any-color|any-type [PRED])"),
+            },
+        },
         //: (flash-for PRED)
         //: Players: they may cast spells matching PRED as though those spells had flash (601.3b).
         "flash-for" => Mod::FlashFor(pred(

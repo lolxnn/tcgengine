@@ -1,0 +1,8 @@
+name: Mascot Interception
+oracle_id: ae3da0be-2a3f-498a-8854-73d0a5526ec2
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  This spell costs {3} less to cast if it targets a creature token.
+  Gain control of target creature until end of turn. Untap that creature. It gets +2/+0 and gains haste until end of turn.

@@ -1,0 +1,9 @@
+name: Mycosynth Lattice
+oracle_id: ae1f2ab5-c6a5-4d49-a746-3cb4668bf805
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  All permanents are artifacts in addition to their other types.
+  All cards that aren't on the battlefield, spells, and permanents are colorless.
+  Players may spend mana as though it were mana of any color.

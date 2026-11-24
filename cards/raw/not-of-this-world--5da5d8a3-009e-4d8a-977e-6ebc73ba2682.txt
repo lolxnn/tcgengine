@@ -1,0 +1,8 @@
+name: Not of This World
+oracle_id: 5da5d8a3-009e-4d8a-977e-6ebc73ba2682
+layout: normal
+mana_cost: {7}
+type_line: Kindred Instant — Eldrazi
+oracle_text:
+  Counter target spell or ability that targets a permanent you control.
+  This spell costs {7} less to cast if it targets a spell or ability that targets a creature you control with power 7 or greater.

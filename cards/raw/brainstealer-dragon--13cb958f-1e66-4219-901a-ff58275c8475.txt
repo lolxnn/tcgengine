@@ -1,0 +1,11 @@
+name: Brainstealer Dragon
+oracle_id: 13cb958f-1e66-4219-901a-ff58275c8475
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Creature — Dragon Horror
+power/toughness: 6/6
+oracle_text:
+  Flying
+  At the beginning of your end step, exile the top card of each opponent's library. You may play those cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though it were mana of any color to cast it.
+  Whenever a nonland permanent an opponent owns enters the battlefield under your control, they lose life equal to its mana value.
+keywords: Flying

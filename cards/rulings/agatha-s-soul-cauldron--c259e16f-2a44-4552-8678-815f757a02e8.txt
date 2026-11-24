@@ -1,0 +1,7 @@
+name: Agatha's Soul Cauldron
+oracle_id: c259e16f-2a44-4552-8678-815f757a02e8
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keyword abilities are activated abilities and will have colons in their reminder text.
+- 2023-09-01 (wotc): Agatha's Soul Cauldron grants only activated abilities. It doesn't grant keyword abilities (unless those keyword abilities are activated), triggered abilities, or static abilities.
+- 2023-09-01 (wotc): The granted abilities effectively use "this permanent" rather than "[that card's name]," so you treat the abilities as though they were printed on the creature that gained the ability. For example, say you exiled the card Argothian Sprite with Agatha's Soul Cauldron. Argothian Sprite has the ability "{7}: Put two +1/+1 counters on Argothian Sprite." If you controlled a Callous Sell-Sword with a +1/+1 counter on it, you'd treat it as though it had the ability "{7}: Put two +1/+1 counters on Callous Sell-Sword."

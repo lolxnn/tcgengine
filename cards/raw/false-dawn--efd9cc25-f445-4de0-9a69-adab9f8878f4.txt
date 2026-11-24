@@ -1,0 +1,8 @@
+name: False Dawn
+oracle_id: efd9cc25-f445-4de0-9a69-adab9f8878f4
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Until end of turn, spells and abilities you control that would add colored mana instead add that much white mana. Until end of turn, you may spend white mana as though it were mana of any color.
+  Draw a card.

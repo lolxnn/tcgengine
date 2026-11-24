@@ -1,0 +1,8 @@
+name: Grounded for Life
+oracle_id: 9a334434-072a-4486-810a-63efb29dea6d
+layout: normal
+mana_cost: {4}{W}
+type_line: Instant
+oracle_text:
+  This spell costs {3} less to cast if it targets a tapped creature.
+  Destroy target creature.

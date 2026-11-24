@@ -1,0 +1,6 @@
+name: Heartless Conscription
+oracle_id: cb9b317b-bb31-4c19-8b78-0fb9a61324b3
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): If any of the cards are land cards (perhaps because they were lands that had become creatures), you can play them from exile, following the normal timing rules for playing lands.
+- 2024-04-12 (wotc): You pay all costs and follow all normal timing rules for cards played from exile this way. For example, if the exiled card is a creature card without flash, you may cast it only during your main phase while the stack is empty.

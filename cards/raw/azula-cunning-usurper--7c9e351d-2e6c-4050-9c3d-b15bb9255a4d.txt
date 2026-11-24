@@ -1,0 +1,11 @@
+name: Azula, Cunning Usurper
+oracle_id: 7c9e351d-2e6c-4050-9c3d-b15bb9255a4d
+layout: normal
+mana_cost: {2}{U}{B}{B}
+type_line: Legendary Creature — Human Noble Rogue
+power/toughness: 4/4
+oracle_text:
+  Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana lasts until end of combat.)
+  When Azula enters, target opponent exiles a nontoken creature they control, then they exile a nonland card from their graveyard.
+  During your turn, you may cast cards exiled with Azula and you may cast them as though they had flash. Mana of any type can be spent to cast those spells.
+keywords: Firebending

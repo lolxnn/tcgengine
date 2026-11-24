@@ -1,0 +1,6 @@
+name: Revoke Demise
+oracle_id: 83f0b573-58a0-457d-80e5-6e0b690e5f4e
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If the target creature card is an illegal target as Revoke Demise tries to resolve, it won't resolve and none of its effects will happen. You won't gain life.
+- 2024-11-08 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions. The mana value of the spell remains unchanged, no matter what the total cost to cast it was.

@@ -1,0 +1,6 @@
+name: Nita, Forum Conciliator
+oracle_id: f589e5ee-399c-4613-b7a2-9ab2866cc830
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): Nita's first ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.
+- 2026-03-20 (wotc): You pay all costs and follow all timing rules for spells cast this way. For example, if the exiled card is a sorcery, you may cast it only during your main phase while the stack is empty.

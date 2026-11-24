@@ -1,0 +1,8 @@
+name: Guidance Failure
+oracle_id: 6c18f853-684b-42f6-8bc6-e86596131ab1
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {1} less to cast if it targets an attacking creature.
+  Target creature or Spacecraft's owner puts it on their choice of the top or bottom of their library.

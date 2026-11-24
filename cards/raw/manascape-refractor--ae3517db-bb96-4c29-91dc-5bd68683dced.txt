@@ -1,0 +1,9 @@
+name: Manascape Refractor
+oracle_id: ae3517db-bb96-4c29-91dc-5bd68683dced
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  This artifact has all activated abilities of all lands on the battlefield.
+  You may spend mana as though it were mana of any color to pay the activation costs of this artifact's abilities.

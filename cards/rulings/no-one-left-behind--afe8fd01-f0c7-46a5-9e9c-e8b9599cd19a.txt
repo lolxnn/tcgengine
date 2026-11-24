@@ -1,0 +1,5 @@
+name: No One Left Behind
+oracle_id: afe8fd01-f0c7-46a5-9e9c-e8b9599cd19a
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): If the targeted creature card has an {X} in its mana cost, X is 0.

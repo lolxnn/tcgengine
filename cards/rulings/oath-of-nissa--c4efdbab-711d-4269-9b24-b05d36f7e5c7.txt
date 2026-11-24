@@ -1,0 +1,7 @@
+name: Oath of Nissa
+oracle_id: c4efdbab-711d-4269-9b24-b05d36f7e5c7
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): Each of the Oaths is legendary: if you control more than one of any particular Oath, you choose one to remain on the battlefield and the others are put into your graveyard.
+- 2016-01-22 (wotc): Even if you control a particular Oath, you can cast another of that Oath to take advantage of its enters-the-battlefield ability. It will enter the battlefield, causing its first ability to trigger. You will then choose one to keep, as detailed above, and then its enters-the-battlefield ability will resolve.
+- 2016-01-22 (wotc): The “legend rule” checks the full names of legendary permanents. You can control Oath of Gideon and Oath of Chandra at the same time, for example.

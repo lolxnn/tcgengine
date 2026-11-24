@@ -1,0 +1,5 @@
+name: Curse of Hospitality
+oracle_id: 0fb70b94-0847-4155-8953-cb53fef82ef1
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Curse of Hospitality's triggered ability triggers once for each creature that dealt combat damage to the enchanted player.

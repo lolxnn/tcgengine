@@ -1,0 +1,7 @@
+name: Heartless Conscription
+oracle_id: cb9b317b-bb31-4c19-8b78-0fb9a61324b3
+layout: normal
+mana_cost: {6}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Exile all creatures. For each card exiled this way, you may play that card for as long as it remains exiled, and mana of any type can be spent to cast that spell. Exile Heartless Conscription.

@@ -1,0 +1,6 @@
+name: Black Cat, Cunning Thief
+oracle_id: f5cdb413-2b72-4dc6-b93d-2532ac2ae568
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): If there are fewer than nine cards left in the opponent's library as the ability resolves, you look at all of the remaining cards.
+- 2025-09-19 (wotc): You must follow all normal timing rules when playing a land or casting a spell this way.

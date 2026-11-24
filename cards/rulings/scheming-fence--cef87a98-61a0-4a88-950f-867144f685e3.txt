@@ -1,0 +1,8 @@
+name: Scheming Fence
+oracle_id: cef87a98-61a0-4a88-950f-867144f685e3
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keywords are activated abilities and will have colons in their reminder text.
+- 2022-04-29 (wotc): If an ability that Scheming Fence gains refers to the permanent it is on by name, the ability Scheming Fence has refers to Scheming Fence instead.
+- 2022-04-29 (wotc): Scheming Fence gains only activated abilities. It doesn't gain keyword abilities (unless those keyword abilities are activated), triggered abilities, or static abilities.
+- 2022-04-29 (wotc): Some activated abilities won't do anything when activated by Scheming Fence. For example, if the chosen permanent is an Equipment with an equip ability, activating that equip ability will not cause Scheming Fence to become attached because it isn't one of the subtypes which can be attached to permanents (Aura, Equipment, and Fortification).

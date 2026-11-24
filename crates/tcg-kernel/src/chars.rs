@@ -1381,10 +1381,30 @@ impl Game {
     /// 601.2f: the change to the generic mana for casting this card (increases minus reductions).
     pub(crate) fn cost_change(&self, card: ObjectId) -> i32 {
         let incs = self.with_projection(|p| p.cost_increases.clone());
-        incs.iter()
-            .filter(|(pred, _, ctx, env)| self.matches(*ctx, env, card, pred))
-            .map(|(_, n, ctx, env)| self.eval(*ctx, env, n).int() as i32)
-            .sum()
+        incs.iter().map(|(pred, n, ctx, env)| self.cost_change_of(*ctx, env, card, pred, n)).sum()
+    }
+
+    /// 601.2f: what one cost change adds to a spell's generic mana (0 if it doesn't apply). While
+    /// pricing a card for the best targets it could have, a reduction that depends on targets
+    /// applies if it could; an increase only if it does.
+    pub(crate) fn cost_change_of(
+        &self,
+        ctx: Ctx,
+        env: &[crate::value::Value],
+        card: ObjectId,
+        pred: &tcg_ir::Pred,
+        n: &tcg_ir::Expr,
+    ) -> i32 {
+        if self.matches(ctx, env, card, pred) {
+            return self.eval(ctx, env, n).int() as i32;
+        }
+        if self.target_pricing.get().is_none() {
+            return 0;
+        }
+        self.target_probe.set(true);
+        let could = self.matches(ctx, env, card, pred);
+        self.target_probe.set(false);
+        if could { (self.eval(ctx, env, n).int() as i32).min(0) } else { 0 }
     }
 
     /// 602.2b, 601.2f: an activated ability's cost with the changes to its source's abilities

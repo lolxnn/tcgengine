@@ -1,0 +1,7 @@
+name: Ephara's Dispersal
+oracle_id: 1e0bb57a-f5c7-45e9-b5b9-5bb3ec930108
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): The cost reduction ability of Ephara's Dispersal doesn't affect its mana cost or mana value. It affects only the total cost you pay. Specifically, its mana value is always 3.
+- 2024-01-12 (wotc): When you surveil, you may put all the cards you look at back on top of your library, you may put all of those cards into your graveyard, or you may put some of those cards on top and the rest of them into your graveyard.
+- 2024-01-12 (wotc): You perform the actions stated on a card in sequence. For some spells and abilities, you'll surveil last. For others, you'll surveil and then perform other actions.

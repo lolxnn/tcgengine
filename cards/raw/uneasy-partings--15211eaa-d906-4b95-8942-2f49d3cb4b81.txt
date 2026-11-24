@@ -1,0 +1,8 @@
+name: Uneasy Partings
+oracle_id: 15211eaa-d906-4b95-8942-2f49d3cb4b81
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {1} less to cast if it targets an attacking nontoken creature.
+  Target creature's owner puts it on their choice of the top or bottom of their library.

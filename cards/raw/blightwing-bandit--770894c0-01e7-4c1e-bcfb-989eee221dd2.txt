@@ -1,0 +1,10 @@
+name: Blightwing Bandit
+oracle_id: 770894c0-01e7-4c1e-bcfb-989eee221dd2
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Faerie Rogue
+power/toughness: 2/2
+oracle_text:
+  Flying, deathtouch
+  Whenever you cast your first spell during each opponent's turn, look at the top card of that player's library, then exile it face down. You may play that card for as long as it remains exiled, and mana of any type can be spent to cast it.
+keywords: Deathtouch, Flying

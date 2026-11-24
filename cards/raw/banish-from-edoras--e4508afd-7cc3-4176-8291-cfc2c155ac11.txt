@@ -1,0 +1,8 @@
+name: Banish from Edoras
+oracle_id: e4508afd-7cc3-4176-8291-cfc2c155ac11
+layout: normal
+mana_cost: {4}{W}
+type_line: Sorcery
+oracle_text:
+  This spell costs {2} less to cast if it targets a tapped creature.
+  Exile target creature.

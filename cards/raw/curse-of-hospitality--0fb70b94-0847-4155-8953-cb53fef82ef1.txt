@@ -1,0 +1,10 @@
+name: Curse of Hospitality
+oracle_id: 0fb70b94-0847-4155-8953-cb53fef82ef1
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  Creatures attacking enchanted player have trample.
+  Whenever a creature deals combat damage to enchanted player, that player exiles the top card of their library. Until end of turn, that creature's controller may play that card and they may spend mana as though it were mana of any color to cast that spell.
+keywords: Enchant

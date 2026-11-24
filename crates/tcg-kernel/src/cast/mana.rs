@@ -289,6 +289,43 @@ impl Game {
         }
     }
 
+    /// 609.4b: what `p` may spend mana as, paying for `subject` (the spell, or the ability's source;
+    /// none: another cost): 0 as it is, 1 as though of any color, 2 of any type.
+    pub(crate) fn wild_mana(&self, p: PlayerId, subject: Option<ObjectId>) -> u8 {
+        let any = self.with_projection(|x| x.legal.iter().any(|l| matches!(l.rule, Mod::SpendManaAs { .. })));
+        if !any {
+            return 0;
+        }
+        let of_player = self
+            .legal_mods_env(Subject::Player(p))
+            .iter()
+            .filter_map(|(m, ctx, env)| match m {
+                Mod::SpendManaAs { any_type, what }
+                    if *what == tcg_ir::Pred::Any || subject.is_some_and(|s| self.matches(*ctx, env, s, what)) =>
+                {
+                    Some(1 + u8::from(*any_type))
+                }
+                _ => None,
+            })
+            .max()
+            .unwrap_or(0);
+        of_player.max(subject.map_or(0, |s| self.wild_for(p, s)))
+    }
+
+    /// 609.4b: the same from effects on the card or permanent itself, for the effects' controller.
+    pub(crate) fn wild_for(&self, p: PlayerId, o: ObjectId) -> u8 {
+        self.legal_mods_env(Subject::Object(o))
+            .iter()
+            .filter_map(|(m, ctx, env)| match m {
+                Mod::SpendManaAs { any_type, what } if ctx.you == p && self.matches(*ctx, env, o, what) => {
+                    Some(1 + u8::from(*any_type))
+                }
+                _ => None,
+            })
+            .max()
+            .unwrap_or(0)
+    }
+
     /// v0.5 §5.8.3: whether `p` can pay `cost`. Exact (Hall's condition over the five colors)
     /// while every mana source gives one unit of one of a set of colors; `Unknown` otherwise.
     pub(crate) fn afford(&self, p: PlayerId, ctx: Ctx, cost: &Cost, source: Option<ObjectId>) -> Afford {
@@ -462,17 +499,24 @@ impl Game {
         // 106.3: "spend only mana produced by …" on what's being paid for.
         let only_from = self.spend_only_from(ctx.this);
         let pool = self.state.player(p).pool();
+        // 609.4b: each unit of mana may pay more symbols than its color's.
+        let wild = self.wild_mana(p, Some(ctx.this));
+        let widen = |mask: u8| match wild {
+            0 => mask,
+            1 => mask | 0x1f,
+            _ => 0x3f,
+        };
         let mut units: Vec<u8> = Vec::new();
         match &only_from {
             None => {
                 for (c, n) in pool.iter().enumerate() {
-                    units.extend(core::iter::repeat_n(1u8 << c, *n as usize));
+                    units.extend(core::iter::repeat_n(widen(1u8 << c), *n as usize));
                 }
             }
             Some(from) => {
                 for u in self.state.player(p).mana.iter().filter(|u| u.only.is_none()) {
                     if unit_from(u, from) {
-                        units.push(1u8 << u.color);
+                        units.push(widen(1u8 << u.color));
                     }
                 }
             }
@@ -484,7 +528,7 @@ impl Game {
                 && only_from.as_ref().is_none_or(|from| unit_from(u, from))
                 && self.matches(Ctx { this: r.this, you: r.you, it: None }, &[], ctx.this, &r.only)
             {
-                units.push(1u8 << u.color);
+                units.push(widen(1u8 << u.color));
             }
         }
         // A source's {T} abilities share one tap: they're one supply (the union of their
@@ -524,7 +568,7 @@ impl Game {
                 if cost.mana.is_some() {
                     unknown = true;
                 }
-                units.extend(core::iter::repeat_n(mask, n as usize));
+                units.extend(core::iter::repeat_n(widen(mask), n as usize));
                 continue;
             }
             let i = match tapped.iter().position(|t| t.0 == o) {
@@ -540,7 +584,9 @@ impl Game {
                     if t.3.is_some() {
                         unknown = true; // two filters on one source: not modelled
                     }
-                    t.3 = Some((mask, n, c));
+                    t.3 = Some((widen(mask), n, c));
+                    // (The filter's own cost isn't what is paid for: an upper bound.)
+                    over |= wild > 0;
                 }
                 None => {
                     // One tap, either ability: the union of colors is exact when both make the
@@ -550,7 +596,7 @@ impl Game {
                     if t.2 != 0 && t.2 != n {
                         over = true;
                     }
-                    t.1 |= mask;
+                    t.1 |= widen(mask);
                     t.2 = t.2.max(n);
                 }
             }

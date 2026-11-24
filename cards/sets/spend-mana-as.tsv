@@ -1,0 +1,82 @@
+# n	oracle_id	name
+1	c259e16f-2a44-4552-8678-815f757a02e8	Agatha's Soul Cauldron
+2	7849426d-895d-4dfe-a94d-b8df634618a5	Apple of Eden, Isu Relic
+3	9abecd23-a2d9-43c7-8d01-f8afdc53026e	Arvinox, the Mind Flail
+4	8bad4e43-4375-4e7f-897e-d28be72308d7	Author of Shadows
+5	7c9e351d-2e6c-4050-9c3d-b15bb9255a4d	Azula, Cunning Usurper
+6	f5cdb413-2b72-4dc6-b93d-2532ac2ae568	Black Cat, Cunning Thief
+7	579f9a86-a1af-4c2a-a7e5-8fea0bd0eb61	Black Widow, Super Spy
+8	770894c0-01e7-4c1e-bcfb-989eee221dd2	Blightwing Bandit
+9	c52fc8a1-43c6-41f8-b010-03be7c89ef1d	Bloodsoaked Insight // Sanguine Morass
+10	13cb958f-1e66-4219-901a-ff58275c8475	Brainstealer Dragon
+11	eb77f7dc-e9e4-44ef-8616-9f4e737e8ca5	Breeches, Brazen Plunderer
+12	8c612741-2b30-43b3-bd3f-7df19662d298	Case File Auditor
+13	95c3976c-33f3-490b-bfd3-7f1af2fe0416	Chromatic Orrery
+14	6106ba65-f07b-41ec-8b59-e052bbde5529	Court of Locthwain
+15	6f52008f-3365-4cf9-9cae-8e761d657902	Covetous Urge
+16	7a0bc265-6b40-48d6-a588-c9624df7d1bc	Cruelclaw's Heist
+17	e7eb7ac8-08ab-419b-8508-987afd0bb93b	Cunning Rhetoric
+18	0fb70b94-0847-4155-8953-cb53fef82ef1	Curse of Hospitality
+19	4cf10cb6-b082-4c0d-89e9-43cd39716201	Daxos of Meletis
+20	e5fdd6fd-6492-47ec-8b74-9ff22ff9849a	Dead Man's Chest
+21	7a3e50a5-c163-4c41-b62d-d52c233c55b7	Dire Fleet Daredevil
+22	7abc2a1b-b758-480b-9415-f8f5369ab52f	Drana and Linvala
+23	3c958b5f-680b-45fc-8c3d-27b23677436e	Dream-Thief's Bandana
+24	e537bd23-7368-459b-badf-b7b7c112c88a	Elder Brain
+25	88e936c3-cab9-430f-baa1-930ff557cbf6	Emissary's Ploy
+26	4ab6f615-1f04-4ed2-88b2-49faa8356dd0	Evelyn, the Covetous
+27	8676f007-bf5f-4312-968c-59f4549f7d51	Gale's Redirection
+28	7923ef4a-b1be-4f6a-b17b-4eab101390de	Gonti, Canny Acquisitor
+29	d5be0ff6-39d9-4f9f-a028-e62dc38463f2	Gonti, Lord of Luxury
+30	e16f79c1-ffbb-4893-b62a-d4e9d15e2b16	Gonti, Night Minister
+31	80788290-1569-4c7f-b263-b4da7b31a9d1	Grenzo, Havoc Raiser
+32	6a0b78fb-3838-47d9-8d1a-b6b0c0e8927d	Haldan, Avid Arcanist
+33	cb9b317b-bb31-4c19-8b78-0fb9a61324b3	Heartless Conscription
+34	c5c2d209-e3ef-4b0d-85f5-e7402dcf09eb	Hostage Taker
+35	4254c048-7207-4ca0-bd20-ebb418d9ed1a	Hurl Through Hell
+36	57ff1665-0a7b-4d98-bd8f-cc07cf04f701	Ian Malcolm, Chaotician
+37	a06fa827-900b-46d4-8f48-b4e15964951a	Intellect Devourer
+38	9fb7982f-fe35-4dea-a515-a0039ddbbaec	Ixhel, Scion of Atraxa
+39	35c416c6-f522-4b4c-93db-75c4e01843d1	King Narfi's Betrayal
+40	8eaa8833-ab9e-4bd8-92de-63e195b8d912	Klaw, Master of Sound
+41	bfef4daa-b950-46ce-8c08-11f9983741cf	Kotose, the Silent Spider
+42	bd7c5a8b-cf62-41e1-a664-b16e3e5d142b	Laughing Jasper Flint
+43	287aae84-b098-456e-b9cb-8eac51c36360	Lidless Gaze
+44	ae3517db-bb96-4c29-91dc-5bd68683dced	Manascape Refractor
+45	068699a9-dd5c-428b-96eb-fd085dda71e9	Mezzio Mugger
+46	aa41e0e6-d04e-48d6-8450-02b972dd0bb1	Mnemonic Betrayal
+47	ae1f2ab5-c6a5-4d49-a746-3cb4668bf805	Mycosynth Lattice
+48	ed69b907-272c-4a87-a943-06aaad976fb1	Nathan Drake, Treasure Hunter
+49	f589e5ee-399c-4613-b7a2-9ab2866cc830	Nita, Forum Conciliator
+50	9109437a-da80-463f-a92a-77d693d05d91	North Star
+51	56c412be-daab-4461-931f-1e2ea8ecd75d	Null Summoner
+52	c4efdbab-711d-4269-9b24-b05d36f7e5c7	Oath of Nissa
+53	1f438b8f-fe23-4f3b-ab2e-f6c33676c462	Opposition Agent
+54	5b194438-6946-45dd-8d77-c9de8c115d09	Outrageous Robbery
+55	5513a221-dfff-4e02-8037-dcff3d0381d7	Petty Larceny
+56	4d504d5f-02a4-4104-89b7-88884483f53a	Predators' Hour
+57	fdb10291-b5e0-4da8-a103-8e7ac7f8177b	Psychic Intrusion
+58	821e8648-222c-4b33-a8bd-e8bfff7dcd9e	Quistis Trepe
+59	e2c141af-925e-42bd-8d83-e1a71f4c9794	Rakdos, the Muscle
+60	f749a6d6-2c55-439f-bb02-e95fa54c2ef3	Reno and Rude
+61	4df0d381-fc05-4d30-9307-48963aa2ecfd	Robber of the Rich
+62	76f0f39a-ce1b-4935-a6b8-5c4e1a27ab24	Rogue Class
+63	cef87a98-61a0-4a88-950f-867144f685e3	Scheming Fence
+64	4f0c72ff-cd93-46a6-8649-2cd9ce8b8625	Shadow of the Enemy
+65	d39af66c-4997-48b8-a704-f21d93247d7d	Share the Spoils
+66	93a476c0-c77e-43b0-8695-ada40368a002	Sharkey, Tyrant of the Shire
+67	aee82122-d13e-4175-b499-9dde718e4da9	Siphon Insight
+68	6807167a-e290-4259-940e-3cbbfa75d0a1	Stolen Strategy
+69	cecd2f49-8ccb-472d-9cf1-fd0f4d93546d	Summon: Esper Valigarmanda
+70	020aae46-cdba-4c37-9c54-283727c09994	Taster of Wares
+71	283054ed-5fbd-4202-bc02-294079aaff03	The Ruinous Powers
+72	68b51d58-7566-4a26-8c31-8da32799bea7	Thief of Sanity
+73	fd335b2f-e6a2-45ac-949e-a67278b21cb6	Tinybones, Bauble Burglar
+74	7bc4c7e2-6758-4a85-84e7-03ab93981106	Tinybones, the Pickpocket
+75	1acbbf61-edf7-4f67-968b-6832c2dd54d1	Unexpected Potential
+76	63c4915f-5ad9-468f-95c5-d44f1b71631e	Uvilda, Dean of Perfection // Nassari, Dean of Expression
+77	907ae517-22d5-4ac7-bc3a-3f4d5eaeeb57	Valki, God of Lies // Tibalt, Cosmic Impostor
+78	a6aa204a-0be9-4a38-b54c-82538adfe7f1	Vulcan Mind-Meld
+79	ca59fbf4-c774-49d3-8630-108c053e01fb	Whispersteel Dagger
+80	1a168ba5-8e11-41dd-8f8a-8cb23bbde056	Xanathar, Guild Kingpin
+81	467c526a-02a7-405d-98de-c632ea83519b	You Find Some Prisoners

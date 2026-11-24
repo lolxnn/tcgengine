@@ -1,0 +1,8 @@
+name: Out of Air
+oracle_id: fcea912b-58b1-4068-ac4d-1bc89aa7f33c
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it targets a creature spell.
+  Counter target spell.

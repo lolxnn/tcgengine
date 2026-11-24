@@ -1,0 +1,9 @@
+name: Lidless Gaze
+oracle_id: 287aae84-b098-456e-b9cb-8eac51c36360
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Sorcery
+oracle_text:
+  Exile the top card of each player's library. Until the end of your next turn, you may play those cards, and mana of any type can be spent to cast those spells.
+  Flashback {2}{B}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

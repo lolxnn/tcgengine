@@ -688,6 +688,60 @@ impl Game {
 
     /// The cast modes `p` can pay for (with the spell's additional cost).
     pub(super) fn payable_modes(&self, p: PlayerId, o: ObjectId, extra: Option<&Cost>) -> Vec<CastMode> {
+        let mut out = self.payable_modes_priced(p, o, extra);
+        // 601.2c, 601.2f: or with targets that make it cheaper ("costs {2} less to cast if it
+        // targets a tapped creature"): they're chosen before the cost is determined.
+        if out.len() < self.cast_modes(p, o).len() && self.target_priced(o) {
+            self.target_pricing.set(Some(p));
+            let more = self.payable_modes_priced(p, o, extra);
+            self.target_pricing.set(None);
+            for m in more {
+                if !out.contains(&m) {
+                    out.push(m);
+                }
+            }
+        }
+        out
+    }
+
+    /// Whether a cost change that may apply to `o` as a spell reads its targets.
+    fn target_priced(&self, o: ObjectId) -> bool {
+        fn reads(p: &tcg_ir::Pred) -> bool {
+            use tcg_ir::Pred;
+            match p {
+                Pred::Targets(_) => true,
+                Pred::And(v) | Pred::Or(v) => v.iter().any(reads),
+                _ => false,
+            }
+        }
+        let own = self.state.object(o).is_some_and(|x| {
+            self.db.def(x.card).abilities.iter().any(|a| match a {
+                Ability::Static { rules, .. } => {
+                    rules.iter().any(|r| matches!(r, tcg_ir::Rule::CostChange { spells, .. } if reads(spells)))
+                }
+                _ => false,
+            })
+        });
+        own || self.with_projection(|p| p.cost_increases.iter().any(|(pred, ..)| reads(pred)))
+    }
+
+    /// Whether `card`, not yet cast, could be cast by `you` with a target `ok` accepts.
+    pub(crate) fn could_target_matching(&self, card: ObjectId, you: PlayerId, ok: &dyn Fn(ObjectId) -> bool) -> bool {
+        let slots = match self.spell_program(card) {
+            Some((_, p)) => p.header.targets.clone(),
+            None => self.aura_targets(self.face_card(card)),
+        };
+        let ctx = Ctx { this: card, you, it: None };
+        // (What could be targeted is asked of the game as it is, not priced.)
+        let probing = self.target_probe.replace(false);
+        let any = slots.iter().any(|t| {
+            target_candidates(self, ctx, &[], &t.from).iter().any(|t| matches!(t, TargetChoice::Object(o) if ok(*o)))
+        });
+        self.target_probe.set(probing);
+        any
+    }
+
+    fn payable_modes_priced(&self, p: PlayerId, o: ObjectId, extra: Option<&Cost>) -> Vec<CastMode> {
         let plain = self.payable_modes_with(p, o, extra, &[]);
         // 601.2b: or with its optional additional costs paid, when they make it cheaper
         // (bargain: "this spell costs {2} less to cast if it's bargained").
@@ -828,8 +882,12 @@ impl Game {
             rules
                 .iter()
                 .map(|r| match r {
-                    tcg_ir::Rule::CostChange { spells, generic } if self.matches(ctx, env, card, spells) => {
-                        self.eval(ctx, env, generic).int() as i32
+                    tcg_ir::Rule::CostChange { spells, generic } => {
+                        // (`targets` on the card reads the probe.)
+                        self.casting_probe.set(Some(card));
+                        let n = self.cost_change_of(ctx, env, card, spells, generic);
+                        self.casting_probe.set(None);
+                        n
                     }
                     _ => 0,
                 })

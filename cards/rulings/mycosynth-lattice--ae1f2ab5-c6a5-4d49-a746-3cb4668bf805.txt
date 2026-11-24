@@ -1,0 +1,8 @@
+name: Mycosynth Lattice
+oracle_id: ae1f2ab5-c6a5-4d49-a746-3cb4668bf805
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Mycosynth Lattice turns all permanents on the battlefield into artifacts. Spells on the stack and cards in other zones aren’t permanents, so those spells and cards don’t become artifacts.
+- 2004-12-01 (wotc): Mycosynth Lattice’s second ability makes everything, in every zone of the game, colorless.
+- 2004-12-01 (wotc): The Lattice’s third ability lets players spend even colorless mana as though it had a color. However, it doesn’t remove restrictions on the mana. For example, Mycosynth Lattice doesn’t allow mana from Vedalken Engineer to be used to cast a nonartifact spell.
+- 2009-10-01 (wotc): The Lattice’s first ability causes Auras to become artifacts. Combined with March of the Machines from the Mirrodin set, this can then make those Auras become creatures. An Aura that’s also a creature can’t enchant anything. It’s unattached the next time state-based actions are checked, and then immediately put into its owner’s graveyard as a second state-based action.

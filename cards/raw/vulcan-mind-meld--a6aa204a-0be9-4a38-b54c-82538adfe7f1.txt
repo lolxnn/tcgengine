@@ -1,0 +1,7 @@
+name: Vulcan Mind-Meld
+oracle_id: a6aa204a-0be9-4a38-b54c-82538adfe7f1
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Target opponent looks at the top card of your library, then exiles it face down. You look at the top two cards of their library, then exile them face down. For each card exiled this way, the player who exiled it may play it for as long as it remains exiled. Mana of any type can be spent to cast spells this way.

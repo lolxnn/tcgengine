@@ -1,0 +1,8 @@
+name: Hawkeye's Shot
+oracle_id: 6bbd1316-02d3-46ab-ba1a-0ecab51ec4c4
+layout: normal
+mana_cost: {4}{W}
+type_line: Sorcery
+oracle_text:
+  This spell costs {2} less to cast if it targets a tapped creature.
+  Exile target creature.

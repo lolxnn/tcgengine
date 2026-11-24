@@ -1,0 +1,5 @@
+name: Animist's Might
+oracle_id: 4940783f-2534-41c1-b614-5dabb0dff405
+source: Scryfall rulings API
+
+- 2023-05-12 (wotc): The cost-reduction ability of Animist's Might doesn't change its mana cost or mana value, only the total cost you pay. Specifically, the mana value of Animist's Might is always 3.

@@ -1,0 +1,8 @@
+name: Dire Downdraft
+oracle_id: a45065e9-951a-4c6d-80b6-bd86a49f7439
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {1} less to cast if it targets an attacking or tapped creature.
+  Target creature's owner puts it on their choice of the top or bottom of their library.

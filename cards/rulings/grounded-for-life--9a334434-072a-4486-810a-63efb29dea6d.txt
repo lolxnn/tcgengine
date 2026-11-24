@@ -1,0 +1,5 @@
+name: Grounded for Life
+oracle_id: 9a334434-072a-4486-810a-63efb29dea6d
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions (such as that of Grounded for Life's first ability). The mana value of the spell remains unchanged, no matter what the total cost to cast it was.

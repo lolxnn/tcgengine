@@ -1,0 +1,9 @@
+name: Gale's Redirection
+oracle_id: 8676f007-bf5f-4312-968c-59f4549f7d51
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  Exile target spell, then roll a d20 and add that spell's mana value.
+  1—14 | You may cast the exiled card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell.
+  15+ | You may cast the exiled card without paying its mana cost for as long as it remains exiled.

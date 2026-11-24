@@ -1,0 +1,8 @@
+name: Whack
+oracle_id: 19becb14-3774-4732-b792-d2d0e5a94b35
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  This spell costs {3} less to cast if it targets a white creature.
+  Target creature gets -4/-4 until end of turn.

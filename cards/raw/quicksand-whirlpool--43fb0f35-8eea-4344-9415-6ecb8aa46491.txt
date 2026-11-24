@@ -1,0 +1,8 @@
+name: Quicksand Whirlpool
+oracle_id: 43fb0f35-8eea-4344-9415-6ecb8aa46491
+layout: normal
+mana_cost: {5}{W}
+type_line: Instant
+oracle_text:
+  This spell costs {3} less to cast if it targets a tapped creature.
+  Exile target creature.

@@ -1,0 +1,5 @@
+name: Roadside Blowout
+oracle_id: 03008c7d-c738-473d-a968-1922b2899d1a
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): If there’s an {X} in a permanent’s mana cost, X is 0 when determining its mana value.

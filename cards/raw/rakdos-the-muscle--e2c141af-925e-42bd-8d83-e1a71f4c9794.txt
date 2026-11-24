@@ -1,0 +1,11 @@
+name: Rakdos, the Muscle
+oracle_id: e2c141af-925e-42bd-8d83-e1a71f4c9794
+layout: normal
+mana_cost: {2}{B}{B}{R}
+type_line: Legendary Creature — Demon Mercenary
+power/toughness: 6/5
+oracle_text:
+  Flying, trample
+  Whenever you sacrifice another creature, exile cards equal to its mana value from the top of target player's library. Until your next end step, you may play those cards, and mana of any type can be spent to cast those spells.
+  Sacrifice another creature: Rakdos gains indestructible until end of turn. Tap it. Activate only once each turn.
+keywords: Flying, Trample

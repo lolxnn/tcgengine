@@ -1,0 +1,8 @@
+name: Oath of Nissa
+oracle_id: c4efdbab-711d-4269-9b24-b05d36f7e5c7
+layout: normal
+mana_cost: {G}
+type_line: Legendary Enchantment
+oracle_text:
+  When Oath of Nissa enters, look at the top three cards of your library. You may reveal a creature, land, or planeswalker card from among them and put it into your hand. Put the rest on the bottom of your library in any order.
+  You may spend mana as though it were mana of any color to cast planeswalker spells.

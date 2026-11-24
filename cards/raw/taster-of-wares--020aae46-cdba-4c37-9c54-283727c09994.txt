@@ -1,0 +1,8 @@
+name: Taster of Wares
+oracle_id: 020aae46-cdba-4c37-9c54-283727c09994
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Goblin Warlock
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, target opponent reveals X cards from their hand, where X is the number of Goblins you control. You choose one of those cards. That player exiles it. If an instant or sorcery card is exiled this way, you may cast it for as long as you control this creature, and mana of any type can be spent to cast that spell.

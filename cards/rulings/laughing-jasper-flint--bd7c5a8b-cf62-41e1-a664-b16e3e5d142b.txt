@@ -1,0 +1,10 @@
+name: Laughing Jasper Flint
+oracle_id: bd7c5a8b-cf62-41e1-a664-b16e3e5d142b
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): A card, spell, or permanent is an outlaw if it has the Assassin, Mercenary, Pirate, Rogue, or Warlock creature type. It doesn’t matter if it has more than one of those creature types; as long as it has at least one, it’s an outlaw.
+- 2024-04-12 (wotc): If an ability refers to an outlaw or whether a player controls an outlaw, it’s referring only to permanents with one or more of the creature types specified above. Notably, it’s not referring to any spell or card not on the battlefield. However, other abilities may refer to an “outlaw spell” or “outlaw card” in a zone other than the battlefield. Those abilities refer to spells and cards with one or more of the specified creature types.
+- 2024-04-12 (wotc): Laughing Jasper Flint’s first ability applies to creatures you control but don’t own as they enter the battlefield. For example, if you control Laughing Jasper Flint and Vial Smasher, Gleeful Grenadier, having a creature an opponent owns that normally isn’t an outlaw enter the battlefield under your control will cause Vial Smasher’s ability to trigger.
+- 2024-04-12 (wotc): Outlaw is not a creature type. If an effect asks you to choose a creature type, you can’t choose outlaw.
+- 2024-04-12 (wotc): The value of X is determined as Laughing Jasper Flint’s last ability resolves.
+- 2024-04-12 (wotc): You pay all costs and follow all normal timing rules for cards played from exile with Laughing Jasper Flint’s last ability. For example, if you exile a creature card this way, you must wait until your main phase to cast it.

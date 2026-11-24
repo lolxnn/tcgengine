@@ -1,0 +1,11 @@
+name: Klaw, Master of Sound
+oracle_id: 8eaa8833-ab9e-4bd8-92de-63e195b8d912
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Elemental Rogue Villain
+power/toughness: 3/3
+oracle_text:
+  Deathtouch
+  Whenever you play a card from exile, Klaw gains indestructible until end of turn.
+  Whenever Klaw deals combat damage to a player, look at the top card of that player's library, then exile it face down. You may play it for as long as it remains exiled. Mana of any type can be spent to cast a spell this way.
+keywords: Deathtouch

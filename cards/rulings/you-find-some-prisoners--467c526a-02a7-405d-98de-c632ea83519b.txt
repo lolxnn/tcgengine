@@ -1,0 +1,5 @@
+name: You Find Some Prisoners
+oracle_id: 467c526a-02a7-405d-98de-c632ea83519b
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): For the Interrogate Them mode, the cards you didn't choose remain in exile. If you don't play the chosen card, it also remains in exile.

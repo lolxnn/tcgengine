@@ -1,0 +1,8 @@
+name: Ajani's Response
+oracle_id: bf7ec320-64bb-46ca-aac0-ca3d4224b69e
+layout: normal
+mana_cost: {4}{W}
+type_line: Instant
+oracle_text:
+  This spell costs {3} less to cast if it targets a tapped creature.
+  Destroy target creature.

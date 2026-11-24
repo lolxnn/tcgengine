@@ -1841,7 +1841,7 @@
     {
       "rule": "601.2f",
       "status": "implemented",
-      "reasoning": "Cost changes (cost-increase / cost-reduction) add a signed amount to the generic part, never below {0}. A card not yet cast is priced as the spell it would become (casting probe), including its own stack-zone cost changes, so affordability sees reductions.",
+      "reasoning": "A reduction that reads the spell's targets is priced for the best targets it could have before the cast (target_pricing); increases only if they apply.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs",
@@ -2377,6 +2377,16 @@
         "k2"
       ],
       "text_hash": "d72d9fdf653525a1"
+    },
+    {
+      "rule": "609.4b",
+      "status": "implemented",
+      "reasoning": "spend-mana-as any-color|any-type on players or objects: PayFrame.wild lets any unit pay colored symbols (and {C}); owed cost and recorded mana are unchanged; afford widens each unit's mask. Not built: one color as though another (Celestial Dawn).",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-kernel/src/cast/mana.rs"
+      ],
+      "text_hash": "31fe3f076ddff8fc"
     },
     {
       "rule": "610.3",

@@ -58,7 +58,7 @@ impl Game {
             return false;
         }
         let mut units = f.spent.clone();
-        units.push(color);
+        units.push(if f.wild > 0 { 6 } else { color });
         flexible_fit(&units, f.generic, &f.hybrid).0
     }
 
@@ -75,6 +75,9 @@ impl Game {
         let fits = |c: u8| {
             (c < 5 && (f.colored[c as usize] > 0 || phyrexian(c)))
                 || (c == 5 && f.colorless > 0)
+                // 609.4b
+                || (f.wild > 0 && (f.colored != [0; 5] || (0..5).any(&phyrexian)))
+                || (f.wild > 1 && f.colorless > 0)
                 || if f.hybrid.is_empty() { f.generic > 0 } else { self.flexible_takes(f, c) }
         };
         let pool = p.pool();
@@ -398,17 +401,26 @@ impl Game {
                 let source = mana[unit].source.clone();
                 // Colored first, then a Phyrexian symbol of that color (only its color or life
                 // pays it, so this is never worse than paying generic), then generic.
-                let phyrexian = f.parts.iter().position(|(_, p)| c < 5 && *p == CostPart::Phyrexian(c));
+                let phyrexian = f.parts.iter().position(|(_, p)| match p {
+                    CostPart::Phyrexian(k) => c == *k || f.wild > 0,
+                    _ => false,
+                });
                 if c < 5 && f.colored[c as usize] > 0 {
                     f.colored[c as usize] -= 1;
                 } else if c == 5 && f.colorless > 0 {
                     // 107.4c: colorless mana pays {C} first (only it can).
                     f.colorless -= 1;
+                } else if f.wild > 0 && f.colored != [0; 5] {
+                    // 609.4b: as though it were of a color still owed.
+                    let k = f.colored.iter().position(|&n| n > 0).expect("owed");
+                    f.colored[k] -= 1;
+                } else if f.wild > 1 && f.colorless > 0 {
+                    f.colorless -= 1;
                 } else if let Some(k) = phyrexian {
                     f.parts.remove(k);
                 } else if !f.hybrid.is_empty() {
                     // 107.4e: toward the generic and hybrid symbols.
-                    f.spent.push(c);
+                    f.spent.push(if f.wild > 0 { 6 } else { c });
                 } else {
                     f.generic -= 1;
                 }

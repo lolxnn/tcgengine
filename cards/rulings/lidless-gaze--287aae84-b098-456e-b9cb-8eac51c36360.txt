@@ -1,0 +1,6 @@
+name: Lidless Gaze
+oracle_id: 287aae84-b098-456e-b9cb-8eac51c36360
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Lidless Gaze uses a new template indicating that you may spend mana as though it were mana of any type to cast the exiled cards. The six types of mana are white, blue, black, red, green, and colorless.
+- 2023-06-16 (wotc): Snow mana is not a type of mana. Lidless Gaze won't let you pay a snow cost using mana produced by a nonsnow source.

@@ -1,0 +1,8 @@
+name: Knockout Blow
+oracle_id: 7068637c-b025-41a5-be31-df1850f33b68
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it targets a red creature.
+  Knockout Blow deals 4 damage to target attacking or blocking creature and you gain 2 life.

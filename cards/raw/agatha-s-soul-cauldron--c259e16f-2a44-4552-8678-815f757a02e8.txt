@@ -1,0 +1,9 @@
+name: Agatha's Soul Cauldron
+oracle_id: c259e16f-2a44-4552-8678-815f757a02e8
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact
+oracle_text:
+  You may spend mana as though it were mana of any color to activate abilities of creatures you control.
+  Creatures you control with +1/+1 counters on them have all activated abilities of all creature cards exiled with Agatha's Soul Cauldron.
+  {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.
