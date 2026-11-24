@@ -1,0 +1,10 @@
+(card "Enraged Huorn"
+  (oracle-id "8a7dbf4e-f121-40c5-a688-3398e04c1311")
+  (cost {4}{G})
+  (types creature)
+  (subtypes treefolk)
+  (pt 4 5)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, the Ring tempts you.
+  (triggered (enters x (is this)) (the-ring-tempts-you)))

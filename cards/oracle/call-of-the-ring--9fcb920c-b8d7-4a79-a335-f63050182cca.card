@@ -1,0 +1,10 @@
+(card "Call of the Ring"
+  (oracle-id "9fcb920c-b8d7-4a79-a335-f63050182cca")
+  (cost {1}{B})
+  (types enchantment)
+  ; At the beginning of your upkeep, the Ring tempts you.
+  (triggered (step-begins upkeep :of you) (the-ring-tempts-you))
+  ; Whenever you choose a creature as your Ring-bearer, you may pay 2 life. If you do, draw a card.
+  (triggered (performs x (controlled-by you) :action the-ring-tempts)
+    (as paid (pay (cost (pay-life 2)) :by you :optional))
+    (if paid (draw you 1))))

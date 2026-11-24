@@ -1,0 +1,12 @@
+(card "Venomous Brutalizer"
+  (oracle-id "766c3528-2c5c-4e92-aa85-b1e0e115d491")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes phyrexian knight)
+  (pt 4 4)
+  ; Toxic 3 (Players dealt combat damage by this creature also get three poison counters.)
+  (keyword toxic 3)
+  ; When this creature enters, you may pay {1}{G}. If you do, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (triggered (enters x (is this))
+    (as paid (pay (cost {1}{G}) :by you :optional))
+    (if paid (proliferate you))))

@@ -1,0 +1,17 @@
+(card "Polis Crusher"
+  (oracle-id "ffd6f55f-2592-46a5-94da-cb9424783004")
+  (cost {2}{R}{G})
+  (types creature)
+  (subtypes cyclops)
+  (pt 4 4)
+  ; Trample, protection from enchantments
+  (keyword trample)
+  (static (affect this (protection enchantment)))
+  ; {4}{R}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {4}{R}{G}) (monstrosity 3))
+  ; Whenever this creature deals combat damage to a player, if this creature is monstrous, destroy target enchantment that player controls.
+  ; (Monstrous is judged in the pattern: it can only be lost by leaving the battlefield, and the ability
+  ; resolves even then, as the ruling says.)
+  (triggered (dealt-damage :source (s (and (is this) (designated monstrous))) :to-player (p (players)) :combat)
+    (target t (permanents (and enchantment (controlled-by p))))
+    (destroy t)))

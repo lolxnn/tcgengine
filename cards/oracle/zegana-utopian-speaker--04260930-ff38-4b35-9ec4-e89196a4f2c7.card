@@ -1,0 +1,16 @@
+(card "Zegana, Utopian Speaker"
+  (oracle-id "04260930-ff38-4b35-9ec4-e89196a4f2c7")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 4 4)
+  ; When Zegana enters, if you control another creature with a +1/+1 counter on it, draw a card.
+  (triggered (enters x (is this))
+    :if (exists (permanents (and creature other (controlled-by you) (counters +1/+1 >= 1))))
+    (draw you 1))
+  ; {4}{G}{U}: Adapt 4. (If this creature has no +1/+1 counters on it, put four +1/+1 counters on it.)
+  (activated (cost {4}{G}{U}) (adapt 4))
+  ; Each creature you control with a +1/+1 counter on it has trample.
+  (static (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+    (add-ability (keyword trample)))))

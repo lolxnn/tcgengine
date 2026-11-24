@@ -1,0 +1,11 @@
+(card "Fleecemane Lion"
+  (oracle-id "e3c8cdf7-a26a-45eb-9498-99b618cfba99")
+  (cost {G}{W})
+  (types creature)
+  (subtypes cat)
+  (pt 3 3)
+  ; {3}{G}{W}: Monstrosity 1. (If this creature isn't monstrous, put a +1/+1 counter on it and it becomes monstrous.)
+  (activated (cost {3}{G}{W}) (monstrosity 1))
+  ; As long as this creature is monstrous, it has hexproof and indestructible.
+  (static :if (holds this (designated monstrous))
+    (affect this (add-ability (keyword hexproof)) (add-ability (keyword indestructible)))))

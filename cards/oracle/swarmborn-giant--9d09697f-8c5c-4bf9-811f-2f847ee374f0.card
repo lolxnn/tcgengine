@@ -1,0 +1,12 @@
+(card "Swarmborn Giant"
+  (oracle-id "9d09697f-8c5c-4bf9-811f-2f847ee374f0")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes giant)
+  (pt 6 6)
+  ; When you're dealt combat damage, sacrifice this creature.
+  (triggered (one-or-more (dealt-damage :to-player (p you) :combat)) (sacrifice this))
+  ; {4}{G}{G}: Monstrosity 2. (If this creature isn't monstrous, put two +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {4}{G}{G}) (monstrosity 2))
+  ; As long as this creature is monstrous, it has reach.
+  (static :if (holds this (designated monstrous)) (affect this (add-ability (keyword reach)))))

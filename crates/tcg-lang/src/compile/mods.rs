@@ -127,6 +127,17 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 })
                 .collect::<Result<Vec<_>, _>>()?,
         ),
+        //: (add-supertypes SUPERTYPE…)
+        //: Objects: they have these supertypes in addition to their others (205.4b). Layer 4 (613.1d).
+        "add-supertypes" => Mod::AddSupertypes(
+            l[1..]
+                .iter()
+                .map(|t| {
+                    Supertype::parse(atom(t, "supertype")?)
+                        .ok_or_else(|| Error { message: "unknown supertype".into(), span: t.span() })
+                })
+                .collect::<Result<Vec<_>, _>>()?,
+        ),
         //: (set-subtypes SUBTYPE…)
         //: Objects: these subtypes replace the ones they have of the same set (creature types, land types, …;
         //: 205.1a). A land given a basic land type also loses the abilities it had (305.7). Layer 4 (613.1d).
@@ -307,7 +318,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         }
         //: (block-restriction PRED)
         //: Objects: these attackers can't be blocked except by creatures matching PRED (509.1b); flying is `(or
-        //: (has flying) (has reach))` (702.9b).
+        //: (has flying) (has reach))` (702.9b). In PRED, `it` is the attacker: `(not (power > (power it)))`.
         "block-restriction" => Mod::BlockRestriction(pred(
             l.get(1).ok_or_else(|| Error { message: "(block-restriction PRED)".into(), span: x.span() })?,
             cx,

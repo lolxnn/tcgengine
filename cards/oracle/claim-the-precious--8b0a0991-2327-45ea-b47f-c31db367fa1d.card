@@ -1,0 +1,6 @@
+(card "Claim the Precious"
+  (oracle-id "8b0a0991-2327-45ea-b47f-c31db367fa1d")
+  (cost {1}{B}{B})
+  (types sorcery)
+  ; Destroy target creature. The Ring tempts you.
+  (spell (target t (permanents creature)) (destroy t) (the-ring-tempts-you)))

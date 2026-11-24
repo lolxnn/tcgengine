@@ -938,6 +938,8 @@ impl State {
                 if let Some(o) = self.core.objects.get_mut(object.0) {
                     o.control_turn = turn;
                 }
+                // 701.54a: a Ring-bearer is one until another player gains control of it.
+                self.core.designations.retain(|(o, n, _)| !(o == object && n == "ring-bearer"));
             }
             Event::WatchFailed { object } => self.stack_data_mut(*object).watch_failed = true,
             Event::TriggerStacked { index } => {

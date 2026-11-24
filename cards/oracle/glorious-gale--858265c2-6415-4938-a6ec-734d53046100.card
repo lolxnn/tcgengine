@@ -1,0 +1,10 @@
+(card "Glorious Gale"
+  (oracle-id "858265c2-6415-4938-a6ec-734d53046100")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target creature spell. If it was a legendary spell, the Ring tempts you.
+  ; (Asked of the spell as it last existed on the stack, 608.2h.)
+  (spell
+    (target s (spells creature))
+    (counter s)
+    (if (was s (supertype legendary)) (the-ring-tempts-you))))

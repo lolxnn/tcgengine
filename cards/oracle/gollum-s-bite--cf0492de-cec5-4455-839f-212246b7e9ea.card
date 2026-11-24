@@ -1,0 +1,11 @@
+(card "Gollum's Bite"
+  (oracle-id "cf0492de-cec5-4455-839f-212246b7e9ea")
+  (cost {B})
+  (types instant)
+  ; Target creature gets -2/-2 until end of turn.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt -2 -2))))
+  ; {3}{B}, Exile this card from your graveyard: The Ring tempts you. Activate only as a sorcery.
+  (activated (cost {3}{B} (exile-from e (cards-in you graveyard (is this)))) :zone graveyard :sorcery
+    (the-ring-tempts-you)))

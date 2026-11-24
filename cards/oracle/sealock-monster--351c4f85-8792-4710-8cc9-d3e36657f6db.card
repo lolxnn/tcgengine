@@ -1,0 +1,15 @@
+(card "Sealock Monster"
+  (oracle-id "351c4f85-8792-4710-8cc9-d3e36657f6db")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes octopus)
+  (pt 5 5)
+  ; This creature can't attack unless defending player controls an Island.
+  (static (affect this
+    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d)))))))
+  ; {5}{U}{U}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {5}{U}{U}) (monstrosity 3))
+  ; When this creature becomes monstrous, target land becomes an Island in addition to its other types.
+  (triggered (performs m (is this) :action monstrosity)
+    (target t (permanents land))
+    (effect :forever (affect t (add-subtypes island)))))

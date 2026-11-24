@@ -1,0 +1,11 @@
+(card "Crawling Chorus"
+  (oracle-id "99ba0d4f-b2bf-48ea-95d6-b6b85ee077ab")
+  (cost {W})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 1 1)
+  ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  (keyword toxic 1)
+  ; When this creature dies, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
+  (triggered (dies x (is this)) (create-tokens 1
+    (token "Phyrexian Mite" (types artifact creature) (subtypes phyrexian mite) (pt 1 1) (keyword toxic 1) (static (affect this (cant-block)))))))

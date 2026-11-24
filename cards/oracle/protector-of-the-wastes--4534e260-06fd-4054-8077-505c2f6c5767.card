@@ -1,0 +1,17 @@
+(card "Protector of the Wastes"
+  (oracle-id "4534e260-06fd-4054-8077-505c2f6c5767")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters or becomes monstrous, exile up to two target artifacts and/or enchantments controlled by different players.
+  (triggered (enters x (is this))
+    (target ts (permanents (or artifact enchantment)) :up-to 2 :one-each controller)
+    (exile ts))
+  (triggered (performs m (is this) :action monstrosity)
+    (target ts (permanents (or artifact enchantment)) :up-to 2 :one-each controller)
+    (exile ts))
+  ; {4}{W}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {4}{W}) (monstrosity 3)))

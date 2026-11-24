@@ -1,0 +1,15 @@
+(card "Growth-Chamber Guardian"
+  (oracle-id "1a49ec1c-6150-4b46-b671-b7d6f4e301ae")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf crab warrior)
+  (pt 2 2)
+  ; {2}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+  (activated (cost {2}{G}) (adapt 2))
+  ; Whenever one or more +1/+1 counters are put on this creature, you may search your library for a card named Growth-Chamber Guardian, reveal it, put it into your hand, then shuffle.
+  (triggered (one-or-more (counters-put x (is this) :kind +1/+1))
+    (may :by you
+      (search c you library (name "Growth-Chamber Guardian") 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

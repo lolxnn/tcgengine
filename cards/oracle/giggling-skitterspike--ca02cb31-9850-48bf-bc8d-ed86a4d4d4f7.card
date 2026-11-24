@@ -1,0 +1,17 @@
+(card "Giggling Skitterspike"
+  (oracle-id "ca02cb31-9850-48bf-bc8d-ed86a4d4d4f7")
+  (cost {4})
+  (types artifact creature)
+  (subtypes toy)
+  (pt 1 1)
+  ; Indestructible
+  (keyword indestructible)
+  ; Whenever this creature attacks, blocks, or becomes the target of a spell, it deals damage equal to its power to each opponent.
+  (triggered (attacks x (is this))
+    (together (for-each p (opponents) (damage this (power this) p))))
+  (triggered (blocks x (is this))
+    (together (for-each p (opponents) (damage this (power this) p))))
+  (triggered (becomes-target x (is this) :by (s spell))
+    (together (for-each p (opponents) (damage this (power this) p))))
+  ; {5}: Monstrosity 5. (If this creature isn't monstrous, put five +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {5}) (monstrosity 5)))

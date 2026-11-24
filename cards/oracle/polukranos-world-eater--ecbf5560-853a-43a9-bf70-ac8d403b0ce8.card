@@ -1,0 +1,15 @@
+(card "Polukranos, World Eater"
+  (oracle-id "ecbf5560-853a-43a9-bf70-ac8d403b0ce8")
+  (cost {2}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes hydra)
+  (pt 5 5)
+  ; {X}{X}{G}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {X}{X}{G}) (monstrosity x))
+  ; When Polukranos becomes monstrous, it deals X damage divided as you choose among any number of target creatures your opponents control. Each of those creatures deals damage equal to its power to Polukranos.
+  (triggered (performs m (is this) :action monstrosity)
+    (target ts (permanents (and creature (controlled-by (opponents)))) :any-number
+      :divide (designation-value this monstrous))
+    (together (for-each t ts (damage this (share ts t) t)))
+    (together (for-each t ts (damage t (power t) this)))))

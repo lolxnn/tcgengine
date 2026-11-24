@@ -1,0 +1,12 @@
+(card "Scuttlegator"
+  (oracle-id "9bc0ca04-26ab-4743-bc65-0b5f4115c8f7")
+  (cost {4}{G/U}{G/U})
+  (types creature)
+  (subtypes crab turtle crocodile)
+  (pt 6 6)
+  ; Defender
+  (keyword defender)
+  ; {6}{G/U}{G/U}: Adapt 3. (If this creature has no +1/+1 counters on it, put three +1/+1 counters on it.)
+  (activated (cost {6}{G/U}{G/U}) (adapt 3))
+  ; As long as this creature has a +1/+1 counter on it, it can attack as though it didn't have defender.
+  (static :if (>= (counters this +1/+1) 1) (affect this (attacks-despite-defender))))

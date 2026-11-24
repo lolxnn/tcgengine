@@ -1,0 +1,12 @@
+(card "Hydra Broodmaster"
+  (oracle-id "9e4fb4b1-9b28-4a49-b4ac-d5549c08594d")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes hydra)
+  (pt 7 7)
+  ; {X}{X}{G}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {X}{X}{G}) (monstrosity x))
+  ; When this creature becomes monstrous, create X X/X green Hydra creature tokens.
+  (triggered (performs m (is this) :action monstrosity)
+    (let n (designation-value this monstrous))
+    (create-tokens n (token "Hydra" (types creature) (subtypes hydra) (colors green)) :pt (n n))))

@@ -1,0 +1,10 @@
+(card "Slip On the Ring"
+  (oracle-id "a6b28298-9624-49d7-ad73-fcd1fd3556d2")
+  (cost {1}{W})
+  (types instant)
+  ; Exile target creature you own, then return it to the battlefield under your control. The Ring tempts you.
+  (spell
+    (target t (permanents (and creature (owned-by you))))
+    (as e (exile t))
+    (move e :to battlefield :under you)
+    (the-ring-tempts-you)))

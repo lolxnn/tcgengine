@@ -223,9 +223,16 @@ impl State {
     pub(crate) fn saddled(&self, o: ObjectId) -> bool {
         self.core.saddled.contains(&o)
     }
-    /// 701.37b, 701.54b: the value of `o`'s designation of that name, if it has it.
+    /// 701.37b, 701.54b: the value of `o`'s designation of that name, if it has it (608.2h: had
+    /// it, as it last existed).
     pub(crate) fn designation(&self, o: ObjectId, name: &str) -> Option<i64> {
-        self.core.designations.iter().find(|(x, n, _)| *x == o && n == name).map(|(.., v)| *v)
+        match self.object(o) {
+            Some(_) => self.core.designations.iter().find(|(x, n, _)| *x == o && n == name).map(|(.., v)| *v),
+            None => self.lki(o)?.designations.iter().find(|(n, _)| n == name).map(|(_, v)| *v),
+        }
+    }
+    pub(crate) fn designations_of(&self, o: ObjectId) -> Vec<(alloc::string::String, i64)> {
+        self.core.designations.iter().filter(|(x, ..)| *x == o).map(|(_, n, v)| (n.clone(), *v)).collect()
     }
     /// 702.143a, 702.143c: the turn `o` became foretold, if it is a foretold card in exile or a
     /// spell that was one.

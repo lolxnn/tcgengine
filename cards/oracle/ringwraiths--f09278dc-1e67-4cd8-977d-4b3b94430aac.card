@@ -1,0 +1,13 @@
+(card "Ringwraiths"
+  (oracle-id "f09278dc-1e67-4cd8-977d-4b3b94430aac")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes wraith knight)
+  (pt 5 5)
+  ; When this creature enters, target creature an opponent controls gets -3/-3 until end of turn. If that creature is legendary, its controller loses 3 life.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (effect :end-of-turn (affect t (modify-pt -3 -3)))
+    (if (holds t (supertype legendary)) (lose-life (controller-of t) 3)))
+  ; When the Ring tempts you, return this card from your graveyard to your hand.
+  (triggered (acts p you :action the-ring-tempts) :zone graveyard (move this :to hand)))

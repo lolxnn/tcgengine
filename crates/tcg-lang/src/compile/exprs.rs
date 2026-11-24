@@ -74,11 +74,20 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: The number of different names among the objects, "differently named" (201.2b); an object without a
         //: name adds none. Yields a number.
         "names-among" => (Expr::NamesAmong(b(one(cx, &[Ty::Object, Ty::Objects])?)), Ty::Int),
+        //: (emblems PLAYERS "Name")
+        //: The players' emblems with that name, in the command zone (114.1). Yields objects.
+        "emblems" => {
+            let p = one(cx, &[Ty::Player, Ty::Players])?;
+            match l.get(2) {
+                Some(Sx::Str(n, _)) => (Expr::Emblems(b(p), n.clone()), Ty::Objects),
+                _ => return err(x, "(emblems PLAYERS \"Name\")"),
+            }
+        }
         //: (designation-value OBJECT NAME)
         //: The value the object's designation of that name was given with (701.37c: the X of "monstrosity X");
         //: 0 if it doesn't have the designation. Yields a number.
         "designation-value" => {
-            let o = one(cx, &[Ty::Object])?;
+            let o = one(cx, &[Ty::Object, Ty::Objects])?;
             let n =
                 l.get(2).ok_or_else(|| Error { message: "(designation-value OBJECT NAME)".into(), span: x.span() })?;
             (Expr::DesignationValue(b(o), atom(n, "a designation")?.to_string()), Ty::Int)

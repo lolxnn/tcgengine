@@ -135,22 +135,30 @@ impl Game {
         let chosen_mode = prog.header.mode.and_then(|b| env.get(b.0 as usize)).map(|v| v.int() as u32);
         let slots: Vec<&tcg_ir::Target> =
             prog.header.targets.iter().filter(|t| mode_applies(t.mode, chosen_mode, prog.header.modes_any)).collect();
-        let mut any_legal = slots.is_empty();
+        // 608.2b: it doesn't resolve if it has targets and all of them, over every slot, are
+        // illegal. Slots for which none was chosen ("up to", 115.6) don't count.
+        let mut any_legal = false;
+        let mut untargeted = true;
         for (slot, t) in slots.into_iter().enumerate() {
             let candidates = target_candidates(self, Ctx { this, you: controller, it: None }, &env, &t.from);
             if !(t.min == 1 && t.max == 1) {
                 // A multi-target slot: illegal targets are dropped (608.2b); with none left it's
                 // as if it had none.
                 let kept: Vec<TargetChoice> = match &env[t.bind.0 as usize] {
-                    Value::Targets(v) => v.iter().copied().filter(|x| candidates.contains(x)).collect(),
-                    _ => Vec::new(),
+                    Value::Targets(v) => {
+                        untargeted &= v.is_empty() && t.min == 0;
+                        v.iter().copied().filter(|x| candidates.contains(x)).collect()
+                    }
+                    _ => {
+                        untargeted &= t.min == 0;
+                        Vec::new()
+                    }
                 };
-                if !kept.is_empty() || t.min == 0 {
-                    any_legal = true;
-                }
+                any_legal |= !kept.is_empty();
                 env[t.bind.0 as usize] = Value::Targets(kept);
                 continue;
             }
+            untargeted = false;
             let chosen = data.targets.get(slot).copied().flatten();
             let legal = chosen.is_some_and(|c| candidates.contains(&c));
             if legal {
@@ -159,7 +167,7 @@ impl Game {
                 env[t.bind.0 as usize] = Value::None;
             }
         }
-        if !any_legal {
+        if !any_legal && !untargeted {
             let e = if is_ability {
                 Event::AbilityRemoved { object }
             } else {

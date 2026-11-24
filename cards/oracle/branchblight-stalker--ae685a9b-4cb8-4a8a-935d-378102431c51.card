@@ -1,0 +1,8 @@
+(card "Branchblight Stalker"
+  (oracle-id "ae685a9b-4cb8-4a8a-935d-378102431c51")
+  (cost {1}{G})
+  (types creature)
+  (subtypes phyrexian elf scout)
+  (pt 3 1)
+  ; Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)
+  (keyword toxic 2))

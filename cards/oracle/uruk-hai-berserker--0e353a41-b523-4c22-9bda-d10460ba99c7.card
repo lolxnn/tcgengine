@@ -1,0 +1,8 @@
+(card "Uruk-hai Berserker"
+  (oracle-id "0e353a41-b523-4c22-9bda-d10460ba99c7")
+  (cost {2}{B})
+  (types creature)
+  (subtypes orc berserker)
+  (pt 3 2)
+  ; When this creature enters, the Ring tempts you.
+  (triggered (enters x (is this)) (the-ring-tempts-you)))

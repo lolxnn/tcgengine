@@ -198,6 +198,14 @@ impl State {
                     s.u32(*n);
                 }
             }
+            if !l.designations.is_empty() {
+                s.u8(0x60);
+                s.len(l.designations.len());
+                for (n, v) in &l.designations {
+                    n.canon(s);
+                    s.u64(*v as u64);
+                }
+            }
             // 113.7a: a spell's last stack state (only for spells).
             if let Some(sp) = &l.spell {
                 s.u8(0x53);

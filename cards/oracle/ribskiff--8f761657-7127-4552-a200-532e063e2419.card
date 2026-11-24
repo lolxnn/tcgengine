@@ -1,0 +1,12 @@
+(card "Ribskiff"
+  (oracle-id "8f761657-7127-4552-a200-532e063e2419")
+  (cost {4})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 4 4)
+  ; Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)
+  (keyword toxic 2)
+  ; When this Vehicle enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 3))

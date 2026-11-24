@@ -200,7 +200,10 @@ impl Game {
                     })
                 };
                 let allowed = self.legal_mods(Subject::Object(attacker)).iter().all(|(m, ctx)| match m {
-                    Mod::BlockRestriction(p) => self.matches(*ctx, &[], id, p),
+                    // `it` is the attacker (The Ring: "creatures with greater power").
+                    Mod::BlockRestriction(p) => {
+                        self.matches(crate::interp::Ctx { it: Some(attacker), ..*ctx }, &[], id, p)
+                    }
                     Mod::Protection(p) => !self.matches(*ctx, &[], id, p),
                     Mod::Unblockable => false,
                     Mod::Landwalk(t) => !defender_lands(t),

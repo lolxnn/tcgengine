@@ -1,0 +1,10 @@
+(card "Now for Wrath, Now for Ruin!"
+  (oracle-id "8141fb64-7b55-40fb-8fe4-5efd805d8fef")
+  (cost {3}{W})
+  (types sorcery)
+  ; Put a +1/+1 counter on each creature you control. They gain vigilance until end of turn. The Ring tempts you.
+  (spell
+    (let mine (permanents (and creature (controlled-by you))))
+    (put-counters mine +1/+1 1)
+    (effect :end-of-turn (affect mine (add-ability (keyword vigilance))))
+    (the-ring-tempts-you)))

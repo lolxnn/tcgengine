@@ -1,0 +1,16 @@
+(card "Frodo, Adventurous Hobbit"
+  (oracle-id "58ee8c10-7be8-4889-944d-13cae0a4166d")
+  (cost {W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling scout)
+  (pt 1 3)
+  ; Partner with Sam, Loyal Attendant
+  (keyword partner-with (name "Sam, Loyal Attendant"))
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever Frodo attacks, if you gained 3 or more life this turn, the Ring tempts you. Then if Frodo is your Ring-bearer and the Ring has tempted you two or more times this game, draw a card.
+  (triggered (attacks x (is this)) :if (>= (life-gained-this-turn you) 3)
+    (the-ring-tempts-you)
+    (if (and (holds this (and (designated ring-bearer) (controlled-by you))) (>= (ring-temptations) 2))
+      (draw you 1))))

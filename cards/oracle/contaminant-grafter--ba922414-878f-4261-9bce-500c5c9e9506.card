@@ -1,0 +1,17 @@
+(card "Contaminant Grafter"
+  (oracle-id "ba922414-878f-4261-9bce-500c5c9e9506")
+  (cost {4}{G})
+  (types creature)
+  (subtypes phyrexian druid)
+  (pt 5 5)
+  ; Trample, toxic 1
+  (keyword trample)
+  (keyword toxic 1)
+  ; Whenever one or more creatures you control deal combat damage to one or more players, proliferate.
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat))
+    (proliferate you))
+  ; Corrupted — At the beginning of your end step, if an opponent has three or more poison counters, draw a card, then you may put a land card from your hand onto the battlefield.
+  (triggered (step-begins end :of you) :if (some-player q (opponents) (>= (counters q poison) 3))
+    (draw you 1)
+    (choose c (cards-in you hand land) :by you :up-to 1)
+    (move c :to battlefield)))

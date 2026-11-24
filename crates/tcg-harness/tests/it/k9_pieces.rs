@@ -892,3 +892,191 @@ fn toxic_adds_up() {
     d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
     assert_eq!((d.game.life(P1), poison(&d)), (17, 4), "2 + 1 + 1");
 }
+
+/// Nothing on the stack and a player has priority (no choice of a resolution is pending).
+fn settled(g: &Game) -> bool {
+    g.stack_len() == 0 && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority))
+}
+
+/// The Ring tempts you: the emblem, its Ring-bearer (legendary; can't be blocked by creatures with
+/// greater power), its level from the number of temptations; with no creature it still tempts.
+/// CR: 701.54a, 701.54c, 701.54d, 701.54e
+#[test]
+fn the_ring_tempts_you() {
+    let src = r#"(card "Temptation" (cost {0}) (types instant) (spell (the-ring-tempts-you)))
+      (card "Counter" (cost {0}) (types enchantment)
+        (triggered (acts p you :action the-ring-tempts) (gain-life you 1))
+        (triggered (performs x (controlled-by you) :action the-ring-tempts) (gain-life you 10)))
+      (card "Hobbit" (cost {0}) (types creature) (pt 2 2))
+      (card "Wall" (cost {0}) (types creature) (pt 2 9))
+      (card "Ogre" (cost {0}) (types creature) (pt 3 3))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Counter", "Hobbit"], hand: vec!["Temptation"; 4], ..Spec::default() },
+        Spec { battlefield: vec!["Ogre", "Wall"], ..Spec::default() },
+    );
+    for i in 1..=4 {
+        d.cast(P0, "Temptation", &[], vec![]);
+        d.pass_until(settled);
+        assert_eq!(d.game.life(P0), 20 + 11 * i, "the same creature counts as chosen each time");
+    }
+    let hobbit = named(&d, "Hobbit").unwrap();
+    assert!(d.game.chars(hobbit).unwrap().supertypes.contains(&tcg_ir::Supertype::Legendary));
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers))));
+    let before = d.game.view(Audience::Omniscient);
+    let (hand, grave) = (before.players[0].hand.len(), before.players[0].graveyard.len());
+    d.answer(Response::Attack { attacker: hobbit, defender: P1 });
+    // The Ring's second ability: the discard.
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseObject { .. })));
+    d.answer(legal(&d)[0].clone());
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Blockers))));
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.players[0].hand.len(), hand, "drew, then discarded");
+    assert_eq!(d.game.turn_number(), 1, "still the first turn");
+    assert_eq!(v.players[0].graveyard.len(), grave + 1, "one discard");
+    let (ogre, wall) = (named(&d, "Ogre").unwrap(), named(&d, "Wall").unwrap());
+    assert!(!legal(&d).iter().any(|r| matches!(r, Response::Block { blocker, .. } if *blocker == ogre)), "power 3");
+    d.answer(Response::Block { blocker: wall, attacker: hobbit });
+    d.pass_until(|g| g.step() == Some(Step::PostcombatMain));
+    assert!(named(&d, "Wall").is_none(), "sacrificed at end of combat (it survives the damage)");
+}
+
+/// The fourth temptation's ability: combat damage to a player, each opponent loses 3. With no
+/// creature, the Ring still tempts you and nothing is chosen.
+/// CR: 701.54c, 701.54d
+#[test]
+fn the_ring_fourth_ability_and_no_creature() {
+    let src = r#"(card "Temptation" (cost {0}) (types instant) (spell (the-ring-tempts-you)))
+      (card "Counter" (cost {0}) (types enchantment)
+        (triggered (acts p you :action the-ring-tempts) (gain-life you 1))
+        (triggered (performs x (controlled-by you) :action the-ring-tempts) (gain-life you 10)))
+      (card "Hobbit" (cost {0}) (types creature) (pt 2 2) (keyword haste))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Counter"],
+            hand: [vec!["Temptation"; 4], vec!["Hobbit"]].concat(),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    for i in 1..=4 {
+        if i == 4 {
+            d.cast(P0, "Hobbit", &[], vec![]);
+            d.pass_until(settled);
+        }
+        d.cast(P0, "Temptation", &[], vec![]);
+        d.pass_until(settled);
+    }
+    assert_eq!(d.game.life(P0), 20 + 4 + 10, "a creature was chosen only the fourth time");
+    let hobbit = named(&d, "Hobbit").unwrap();
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: hobbit, defender: P1 });
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseObject { .. })));
+    d.answer(legal(&d)[0].clone());
+    d.pass_until(|g| g.step() == Some(Step::PostcombatMain));
+    assert_eq!(d.game.life(P1), 20 - 2 - 3);
+}
+
+/// A Ring-bearer stops being one when another player gains control of it, for good.
+/// CR: 701.54a
+#[test]
+fn a_ring_bearer_under_another_players_control() {
+    let src = r#"(card "Temptation" (cost {0}) (types instant) (spell (the-ring-tempts-you)))
+      (card "Lend" (cost {0}) (types instant)
+        (spell (target t (permanents creature)) (target q (opponents)) (effect :end-of-turn (affect t (control q)))))
+      (card "Hobbit" (cost {0}) (types creature) (pt 2 2))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Hobbit"], hand: vec!["Temptation", "Lend"], ..Spec::default() },
+        Spec::default(),
+    );
+    let hobbit = named(&d, "Hobbit").unwrap();
+    let legendary = |d: &Driver| d.game.chars(hobbit).unwrap().supertypes.contains(&tcg_ir::Supertype::Legendary);
+    d.cast(P0, "Temptation", &[], vec![]);
+    d.pass_until(settled);
+    assert!(legendary(&d));
+    d.cast(P0, "Lend", &[TargetChoice::Object(hobbit), TargetChoice::Player(P1)], vec![]);
+    d.pass_until(settled);
+    assert!(!legendary(&d));
+    let turn = d.game.turn_number();
+    d.pass_until(|g| g.turn_number() > turn);
+    assert_eq!(d.game.chars(hobbit).unwrap().controller, P0, "back");
+    assert!(!legendary(&d));
+}
+
+/// X of "monstrosity X" is read as the permanent last existed, if it left before its "becomes
+/// monstrous" ability resolved (Hydra Broodmaster ruling).
+/// CR: 701.37c, 608.2h
+#[test]
+fn monstrosity_x_after_it_left() {
+    let src = r#"(card "Brood" (cost {0}) (types creature) (pt 1 1)
+        (activated (cost {0}) (monstrosity 3))
+        (triggered (performs m (is this) :action monstrosity) (gain-life you (designation-value this monstrous)))
+        (activated (cost (sacrifice s (permanents (is this)))) (gain-life you 1)))"#;
+    let mut d =
+        tcg_harness::scenario_with(cards(src), Spec { battlefield: vec!["Brood"], ..Spec::default() }, Spec::default());
+    let acts = |d: &Driver| legal(d).into_iter().filter(|r| matches!(r, Response::Activate { .. })).collect::<Vec<_>>();
+    let monstrous = acts(&d)[0].clone();
+    d.answer(monstrous);
+    // Until the trigger is on the stack.
+    d.pass_until(|g| {
+        g.stack_len() == 1
+            && g.battlefield().iter().any(|&o| g.chars(o).is_some_and(|c| c.name == "Brood" && c.power == Some(4)))
+            && g.pending().is_some_and(|p| p.decider == P0 && matches!(p.kind, DecisionKind::Priority))
+    });
+    let sac = acts(&d)[1].clone();
+    d.answer(sac);
+    for _ in 0..6 {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::ChooseObject { .. } | DecisionKind::Pay { .. }) => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+            _ => break,
+        }
+    }
+    d.pass_until(settled);
+    assert!(named(&d, "Brood").is_none());
+    assert_eq!(d.game.life(P0), 20 + 1 + 3);
+}
+
+/// "Up to one target": with a target chosen that is illegal on resolution, nothing happens (Rangers
+/// of Ithilien ruling); with no target chosen, the rest does.
+/// CR: 608.2b
+#[test]
+fn up_to_targets_all_illegal() {
+    let src = r#"(card "Coax" (cost {0}) (types instant)
+        (spell (target t (permanents creature) :up-to 1) (tap t) (gain-life you 5)))
+      (card "Newt" (cost {0}) (types creature) (pt 1 1))
+      (card "Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))"#;
+    for choose in [true, false] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Newt"], hand: vec!["Coax", "Zap"], ..Spec::default() },
+            Spec::default(),
+        );
+        let newt = named(&d, "Newt").unwrap();
+        let coax = d.find(P0, "Coax", false);
+        d.answer(Response::Cast(coax));
+        for _ in 0..10 {
+            let l = legal(&d);
+            let target = Response::Target(TargetChoice::Object(newt));
+            if choose && l.contains(&target) {
+                d.answer(target);
+            } else if let Some(r) = l.iter().find(|r| matches!(r, Response::Done)) {
+                d.answer(r.clone());
+            } else {
+                break;
+            }
+            if d.game.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority)) {
+                break;
+            }
+        }
+        d.pay(vec![]);
+        assert_eq!(d.game.stack_len(), 1, "Coax is cast");
+        d.cast(P0, "Zap", &[TargetChoice::Object(newt)], vec![]);
+        d.pass_until(settled);
+        assert_eq!(d.game.life(P0), if choose { 20 } else { 25 });
+    }
+}

@@ -306,6 +306,8 @@ pub(crate) struct Lki {
     /// 608.2h: its counters as it last existed ("draw a card for each +1/+1 counter on it";
     /// census c3: Toothy, Slurrk, Nikara).
     pub counters: Vec<(alloc::string::String, u32)>,
+    /// 608.2h: its named designations (701.37c: the X of "monstrosity X").
+    pub designations: Vec<(alloc::string::String, i64)>,
     /// 608.2h: whether it was a token, and tapped, as it last existed ("whenever a nontoken
     /// creature dies"; found by firing coverage: these read the live object, gone by then).
     pub token: bool,

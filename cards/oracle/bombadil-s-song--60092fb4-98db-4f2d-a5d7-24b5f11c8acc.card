@@ -1,0 +1,9 @@
+(card "Bombadil's Song"
+  (oracle-id "60092fb4-98db-4f2d-a5d7-24b5f11c8acc")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature you control gets +1/+1 and gains hexproof until end of turn. The Ring tempts you. (A creature with hexproof can't be the target of spells or abilities your opponents control.)
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword hexproof))))
+    (the-ring-tempts-you)))

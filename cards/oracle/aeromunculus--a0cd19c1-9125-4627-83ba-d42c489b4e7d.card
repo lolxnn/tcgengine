@@ -1,0 +1,10 @@
+(card "Aeromunculus"
+  (oracle-id "a0cd19c1-9125-4627-83ba-d42c489b4e7d")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes homunculus mutant)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; {2}{G}{U}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)
+  (activated (cost {2}{G}{U}) (adapt 1)))

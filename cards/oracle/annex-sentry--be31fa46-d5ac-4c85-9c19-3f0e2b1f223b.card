@@ -1,0 +1,12 @@
+(card "Annex Sentry"
+  (oracle-id "be31fa46-d5ac-4c85-9c19-3f0e2b1f223b")
+  (cost {2}{W})
+  (types artifact creature)
+  (subtypes phyrexian cleric)
+  (pt 1 4)
+  ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  (keyword toxic 1)
+  ; When this creature enters, exile target artifact or creature an opponent controls with mana value 3 or less until this creature leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and (or artifact creature) (mana-value <= 3) (controlled-by (opponents)))))
+    (exile-until t)))

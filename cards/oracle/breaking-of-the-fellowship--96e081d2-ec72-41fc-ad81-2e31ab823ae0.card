@@ -1,0 +1,10 @@
+(card "Breaking of the Fellowship"
+  (oracle-id "96e081d2-ec72-41fc-ad81-2e31ab823ae0")
+  (cost {1}{R})
+  (types sorcery)
+  ; Target creature an opponent controls deals damage equal to its power to another target creature that player controls. The Ring tempts you.
+  (spell
+    (target a (permanents (and creature (controlled-by (opponents)))))
+    (target b (permanents (and creature (controlled-by (controller-of a)))) :other-than a)
+    (damage a (power a) b)
+    (the-ring-tempts-you)))

@@ -1,0 +1,12 @@
+(card "Fetid Gargantua"
+  (oracle-id "b8c35a80-2c72-49ff-af5c-e8885c97f6fc")
+  (cost {4}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 4 4)
+  ; {2}{B}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+  (activated (cost {2}{B}) (adapt 2))
+  ; Whenever one or more +1/+1 counters are put on this creature, you may draw two cards. If you do, you lose 2 life.
+  (triggered (one-or-more (counters-put x (is this) :kind +1/+1))
+    (as drew (may :by you (draw you 2)))
+    (if drew (lose-life you 2))))

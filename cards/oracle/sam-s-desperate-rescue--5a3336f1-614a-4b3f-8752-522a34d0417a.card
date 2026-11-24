@@ -1,0 +1,6 @@
+(card "Sam's Desperate Rescue"
+  (oracle-id "5a3336f1-614a-4b3f-8752-522a34d0417a")
+  (cost {B})
+  (types sorcery)
+  ; Return target creature card from your graveyard to your hand. The Ring tempts you.
+  (spell (target t (cards-in you graveyard creature)) (move t :to hand) (the-ring-tempts-you)))

@@ -1,0 +1,17 @@
+(card "Boromir, Warden of the Tower"
+  (oracle-id "d72b57e5-1c6e-4f02-968f-7e2dd24f0d3c")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever an opponent casts a spell, if no mana was spent to cast it, counter that spell.
+  (triggered (casts s any :by (opponents)) :if (= (mana-spent s) 0)
+    (counter s))
+  ; Sacrifice Boromir: Creatures you control gain indestructible until end of turn. The Ring tempts you.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword indestructible))))
+    (the-ring-tempts-you)))

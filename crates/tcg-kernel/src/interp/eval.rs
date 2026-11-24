@@ -474,6 +474,15 @@ impl Game {
                 let id = ev(o).objects().first().copied();
                 Value::Int(id.and_then(|i| self.state.designation(i, n)).unwrap_or(0))
             }
+            Expr::Emblems(ps, name) => {
+                let ps = ev(ps).players();
+                let mine = |o: &ObjectId| {
+                    self.state
+                        .object(*o)
+                        .is_some_and(|x| x.emblem && ps.contains(&x.controller) && self.db.def(x.card).name == *name)
+                };
+                Value::Objects(self.state.command().iter().copied().filter(mine).collect())
+            }
             Expr::CounterKinds(o) => {
                 let id = ev(o).objects().first().copied();
                 let n = id

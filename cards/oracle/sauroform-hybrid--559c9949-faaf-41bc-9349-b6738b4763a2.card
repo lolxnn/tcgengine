@@ -1,0 +1,8 @@
+(card "Sauroform Hybrid"
+  (oracle-id "559c9949-faaf-41bc-9349-b6738b4763a2")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human lizard warrior)
+  (pt 2 2)
+  ; {4}{G}{G}: Adapt 4. (If this creature has no +1/+1 counters on it, put four +1/+1 counters on it.)
+  (activated (cost {4}{G}{G}) (adapt 4)))

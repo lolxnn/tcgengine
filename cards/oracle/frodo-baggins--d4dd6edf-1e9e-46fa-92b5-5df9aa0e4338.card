@@ -1,0 +1,13 @@
+(card "Frodo Baggins"
+  (oracle-id "d4dd6edf-1e9e-46fa-92b5-5df9aa0e4338")
+  (cost {G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling scout)
+  (pt 1 3)
+  ; Whenever Frodo Baggins or another legendary creature you control enters, the Ring tempts you.
+  (triggered (enters x (or (is this) (and creature (supertype legendary) (controlled-by you))))
+    (the-ring-tempts-you))
+  ; As long as Frodo Baggins is your Ring-bearer, it must be blocked if able.
+  (static :if (holds this (and (designated ring-bearer) (controlled-by you)))
+    (affect this (must-be-blocked))))

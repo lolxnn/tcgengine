@@ -1,0 +1,13 @@
+(card "Shipbreaker Kraken"
+  (oracle-id "dda7a088-61e3-4c47-b9e0-529fc047f77e")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes kraken)
+  (pt 6 6)
+  ; {6}{U}{U}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {6}{U}{U}) (monstrosity 4))
+  ; When this creature becomes monstrous, tap up to four target creatures. Those creatures don't untap during their controllers' untap steps for as long as you control this creature.
+  (triggered (performs m (is this) :action monstrosity)
+    (target ts creature-permanent :up-to 4)
+    (tap ts)
+    (effect (:while (holds this (controlled-by you))) (forbid (untaps u (is ts) :untap-step)))))

@@ -1,0 +1,11 @@
+(card "Knighted Myr"
+  (oracle-id "dfee20a6-7737-49a8-b1cb-0a4914ac0ad3")
+  (cost {2}{W})
+  (types artifact creature)
+  (subtypes myr knight)
+  (pt 2 2)
+  ; {2}{W}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)
+  (activated (cost {2}{W}) (adapt 1))
+  ; Whenever one or more +1/+1 counters are put on this creature, it gains double strike until end of turn.
+  (triggered (one-or-more (counters-put x (is this) :kind +1/+1))
+    (effect :end-of-turn (affect this (add-ability (keyword double-strike))))))

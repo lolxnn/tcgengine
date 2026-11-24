@@ -273,7 +273,9 @@
     (choose os (permanents (counters any > 0)) :by p :up-to (count (permanents (counters any > 0))))
     (add-counter-of-each-kind os)
     (for-each pl (players)
-      (if (> (counters pl any) 0) (may :by p (add-counter-of-each-kind pl))))))
+      (if (> (counters pl any) 0) (may :by p (add-counter-of-each-kind pl)))))
+  ; "Whenever you proliferate", also if nothing was chosen: (acts p you :action proliferate).
+  (keyword-action p proliferate))
 
 ; 701.17a Mill: a player puts that many cards from the top of their library into their graveyard.
 (defverb mill (p n)
@@ -407,6 +409,40 @@
     (put-counters this +1/+1 msn)
     (designate this monstrous msn)
     (keyword-action (controller-of this) monstrosity this)))
+
+; 701.54 The Ring tempts you: you get the emblem The Ring if you have none, it gains its next ability
+; (701.54c: how often the Ring has tempted you is the emblem's `tempted` value, `(ring-temptations)`),
+; then you choose a creature you control, which becomes your Ring-bearer (701.54a: until another does
+; or another player gains control of it) if you control one. 701.54d: "whenever the Ring tempts you"
+; is (acts p you :action the-ring-tempts); "whenever you choose a creature as your Ring-bearer" and
+; "if you chose a creature other than this" are (performs x PRED :action the-ring-tempts), PRED with
+; (controlled-by you), x the creature chosen. 701.54e: "is your Ring-bearer" is the predicate
+; (and (designated ring-bearer) (controlled-by you)).
+(defselector ring-temptations () (designation-value (emblems you "The Ring") tempted))
+(defverb the-ring-tempts-you ()
+  (if (= (count (emblems you "The Ring")) 0)
+    (create-emblem
+      (emblem "The Ring"
+        (static (affect (permanents (and (designated ring-bearer) (controlled-by you)))
+          (add-supertypes legendary)
+          (block-restriction (not (power > (power it))))))
+        (triggered (attacks x (and (designated ring-bearer) (controlled-by you)))
+          :if (>= (designation-value this tempted) 2)
+          (draw you 1)
+          (choose c (cards-in you hand) :by you)
+          (discard c))
+        (triggered (blocked-by x (and (designated ring-bearer) (controlled-by you)) :blocker (b creature))
+          :if (>= (designation-value this tempted) 3)
+          (delayed (step-begins end-of-combat) :once (sacrifice b)))
+        (triggered (dealt-damage :source (s (and (designated ring-bearer) (controlled-by you))) :to-player (p (players)) :combat)
+          :if (>= (designation-value this tempted) 4)
+          (together (for-each o (opponents) (lose-life o 3)))))))
+  (designate (emblems you "The Ring") tempted (+ (ring-temptations) 1))
+  (choose rb (permanents (and creature (controlled-by you))) :by you)
+  (for-each r (permanents (is rb))
+    (undesignate (permanents (and (designated ring-bearer) (controlled-by you))) ring-bearer)
+    (designate r ring-bearer))
+  (keyword-action you the-ring-tempts rb))
 
 ; 701.46a Adapt N: "If this permanent has no +1/+1 counters on it, put N +1/+1 counters on it."
 (defverb adapt (n)

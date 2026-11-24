@@ -1,0 +1,6 @@
+(card "Soothing of Sméagol"
+  (oracle-id "35a17b42-9d3f-49ef-8218-2780c5ef5f08")
+  (cost {1}{U})
+  (types instant)
+  ; Return target nontoken creature to its owner's hand. The Ring tempts you.
+  (spell (target t (permanents (and creature (not token)))) (move t :to hand) (the-ring-tempts-you)))

@@ -1,0 +1,10 @@
+(card "Blightbelly Rat"
+  (oracle-id "b0102259-7a2c-470e-b04b-4a1f615d057c")
+  (cost {1}{B})
+  (types creature)
+  (subtypes phyrexian rat)
+  (pt 2 2)
+  ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  (keyword toxic 1)
+  ; When this creature dies, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (triggered (dies x (is this)) (proliferate you)))

@@ -75,6 +75,7 @@ impl Game {
                     mana_value: c.mana_value,
                     attached_to: o.attached,
                     counters: o.counters.clone(),
+                    designations: self.state.designations_of(id),
                     token: o.token,
                     tapped: o.tapped,
                     // (A spell's stack data exists only once something was recorded for it.)

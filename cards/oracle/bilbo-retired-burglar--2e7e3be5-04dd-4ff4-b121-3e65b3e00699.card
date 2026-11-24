@@ -1,0 +1,14 @@
+(card "Bilbo, Retired Burglar"
+  (oracle-id "2e7e3be5-04dd-4ff4-b121-3e65b3e00699")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling rogue)
+  (pt 1 3)
+  ; When Bilbo enters or leaves the battlefield, the Ring tempts you.
+  ; (Two abilities, one per event: one event never matches both.)
+  (triggered (enters x (is this)) (the-ring-tempts-you))
+  (triggered (moves x (is this) :from battlefield) (the-ring-tempts-you))
+  ; Whenever Bilbo deals combat damage to a player, create a Treasure token.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (create-treasures 1)))

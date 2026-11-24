@@ -1,0 +1,14 @@
+(card "Tainted Observer"
+  (oracle-id "420aaa77-f429-4f3d-a73e-91dc25cb38db")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes phyrexian bird)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  (keyword toxic 1)
+  ; Whenever another creature you control enters, you may pay {2}. If you do, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (triggered (enters x (and creature other (controlled-by you)))
+    (as paid (pay (cost {2}) :by you :optional))
+    (if paid (proliferate you))))

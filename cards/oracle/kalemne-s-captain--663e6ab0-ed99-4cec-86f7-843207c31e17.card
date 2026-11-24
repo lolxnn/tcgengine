@@ -1,0 +1,13 @@
+(card "Kalemne's Captain"
+  (oracle-id "663e6ab0-ed99-4cec-86f7-843207c31e17")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes giant soldier)
+  (pt 5 5)
+  ; Vigilance
+  (keyword vigilance)
+  ; {5}{W}{W}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {5}{W}{W}) (monstrosity 3))
+  ; When this creature becomes monstrous, exile all artifacts and enchantments.
+  (triggered (performs m (is this) :action monstrosity)
+    (exile (permanents (or artifact enchantment)))))

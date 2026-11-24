@@ -193,6 +193,7 @@ fn layer_of(m: &Mod) -> Option<Layer> {
         | Mod::RemoveTypes(_)
         | Mod::AddTypes(_)
         | Mod::RemoveSupertypes(_)
+        | Mod::AddSupertypes(_)
         | Mod::AllCreatureTypes
         | Mod::NoCreatureTypes
         | Mod::SetSubtypes(_)
@@ -1232,6 +1233,11 @@ impl Game {
                         c.types.dedup();
                     }
                     Mod::RemoveSupertypes(v) => c.supertypes.retain(|s| !v.contains(s)),
+                    Mod::AddSupertypes(v) => {
+                        c.supertypes.extend(v.iter().copied());
+                        c.supertypes.sort();
+                        c.supertypes.dedup();
+                    }
                     Mod::AllCreatureTypes => {
                         c.subtypes.extend(tcg_ir::CREATURE_TYPES.iter().map(|t| String::from(*t)));
                         c.subtypes.sort();

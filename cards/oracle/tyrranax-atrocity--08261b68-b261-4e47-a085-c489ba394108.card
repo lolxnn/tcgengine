@@ -1,0 +1,10 @@
+(card "Tyrranax Atrocity"
+  (oracle-id "08261b68-b261-4e47-a085-c489ba394108")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes phyrexian dinosaur)
+  (pt 4 4)
+  ; Haste
+  (keyword haste)
+  ; Toxic 3 (Players dealt combat damage by this creature also get three poison counters.)
+  (keyword toxic 3))

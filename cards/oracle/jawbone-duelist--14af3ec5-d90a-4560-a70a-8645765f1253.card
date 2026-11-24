@@ -1,0 +1,10 @@
+(card "Jawbone Duelist"
+  (oracle-id "14af3ec5-d90a-4560-a70a-8645765f1253")
+  (cost {1}{W})
+  (types creature)
+  (subtypes phyrexian soldier)
+  (pt 1 1)
+  ; Double strike
+  (keyword double-strike)
+  ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  (keyword toxic 1))

@@ -1,0 +1,10 @@
+(card "Stalwarts of Osgiliath"
+  (oracle-id "d41b2a4f-e137-4e61-99eb-6261ab3edd03")
+  (cost {4}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 4 3)
+  ; When this creature enters, the Ring tempts you.
+  (triggered (enters x (is this)) (the-ring-tempts-you))
+  ; Whenever you draw your second card each turn, put a +1/+1 counter on this creature.
+  (triggered (draws you) :nth 2 (put-counters this +1/+1 1)))

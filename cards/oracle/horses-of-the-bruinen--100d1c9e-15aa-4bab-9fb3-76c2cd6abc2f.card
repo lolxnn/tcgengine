@@ -1,0 +1,10 @@
+(card "Horses of the Bruinen"
+  (oracle-id "100d1c9e-15aa-4bab-9fb3-76c2cd6abc2f")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Return up to two target creatures to their owners' hands. Scry 1. The Ring tempts you.
+  (spell
+    (target ts (permanents creature) :up-to 2)
+    (move ts :to hand)
+    (scry you 1)
+    (the-ring-tempts-you)))

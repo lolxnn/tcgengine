@@ -1,0 +1,10 @@
+(card "Bilious Skulldweller"
+  (oracle-id "83bf5610-a798-4508-88d2-c60d96f60d23")
+  (cost {B})
+  (types creature)
+  (subtypes phyrexian insect)
+  (pt 1 1)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  (keyword toxic 1))

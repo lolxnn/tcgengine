@@ -1,0 +1,11 @@
+(card "Skatewing Spy"
+  (oracle-id "49701c15-c6f7-4b72-9e89-d34148e5c675")
+  (cost {3}{U})
+  (types creature)
+  (subtypes vedalken rogue mutant)
+  (pt 2 3)
+  ; {5}{U}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+  (activated (cost {5}{U}) (adapt 2))
+  ; Each creature you control with a +1/+1 counter on it has flying.
+  (static (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+    (add-ability (keyword flying)))))

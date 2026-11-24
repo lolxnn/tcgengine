@@ -1,0 +1,13 @@
+(card "Rangers of Ithilien"
+  (oracle-id "4d5fd9f0-ecb3-4b91-ae55-f02336d7cf37")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes human ranger)
+  (pt 3 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, gain control of up to one target creature with lesser power for as long as you control this creature. Then the Ring tempts you.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (power < (power this)))) :up-to 1)
+    (effect (:while (holds this (controlled-by you))) (affect t (control you)))
+    (the-ring-tempts-you)))

@@ -1,0 +1,8 @@
+(card "Mirrormere Guardian"
+  (oracle-id "97c188c4-3f27-428e-a4f6-4213f44898fc")
+  (cost {2}{G})
+  (types creature)
+  (subtypes dwarf soldier)
+  (pt 4 2)
+  ; When this creature dies, the Ring tempts you.
+  (triggered (dies x (is this)) (the-ring-tempts-you)))

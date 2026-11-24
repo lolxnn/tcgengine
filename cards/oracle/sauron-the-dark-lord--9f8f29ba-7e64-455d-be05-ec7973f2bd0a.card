@@ -1,0 +1,19 @@
+(card "Sauron, the Dark Lord"
+  (oracle-id "9f8f29ba-7e64-455d-be05-ec7973f2bd0a")
+  (cost {3}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes avatar horror)
+  (pt 7 6)
+  ; Ward—Sacrifice a legendary artifact or legendary creature.
+  (keyword ward (cost (sacrifice c (permanents (and (supertype legendary) (or artifact creature) (controlled-by you))))))
+  ; Whenever an opponent casts a spell, amass Orcs 1.
+  (triggered (casts s any :by (opponents)) (amass you orc 1))
+  ; Whenever an Army you control deals combat damage to a player, the Ring tempts you.
+  (triggered (dealt-damage :source (s (and (subtype army) (controlled-by you))) :to-player (p (players)) :combat)
+    (the-ring-tempts-you))
+  ; Whenever the Ring tempts you, you may discard your hand. If you do, draw four cards.
+  (triggered (acts p you :action the-ring-tempts)
+    (may :by you
+      (discard (cards-in you hand))
+      (draw you 4))))

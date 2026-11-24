@@ -16,9 +16,9 @@ workflow of converting a card, are in the card-conversion skill.
 | Statements: targets, choices, control flow | 23 | 0 |
 | Verbs: statements that change the game | 55 | 0 |
 | Cost parts | 13 | 0 |
-| Expressions | 77 | 0 |
+| Expressions | 78 | 0 |
 | Predicates | 67 | 0 |
-| Modifications: what an `affect` or an effect changes | 68 | 0 |
+| Modifications: what an `affect` or an effect changes | 69 | 0 |
 | Event patterns: what triggers and replacements match | 37 | 0 |
 
 ## Card fields
@@ -985,6 +985,12 @@ The player's devotion to the color, or to the two colors: the mana symbols of th
 
 Whether the current step or main phase is the named one (500.1). Yields yes/no.
 
+### `emblems`
+
+`(emblems PLAYERS "Name")`
+
+The players' emblems with that name, in the command zone (114.1). Yields objects.
+
 ### `enchanted`
 
 `(enchanted)`
@@ -1755,6 +1761,12 @@ Objects: they are the creature type TYPE in addition to their other types, TYPE 
 
 Objects: they have these subtypes in addition to their other subtypes (205.1b). Layer 4 (613.1d).
 
+### `add-supertypes`
+
+`(add-supertypes SUPERTYPE…)`
+
+Objects: they have these supertypes in addition to their others (205.4b). Layer 4 (613.1d).
+
 ### `add-types`
 
 `(add-types TYPE…)`
@@ -1801,7 +1813,7 @@ Objects: each can block N more creatures each combat than the one it normally ca
 
 `(block-restriction PRED)`
 
-Objects: these attackers can't be blocked except by creatures matching PRED (509.1b); flying is `(or (has flying) (has reach))` (702.9b).
+Objects: these attackers can't be blocked except by creatures matching PRED (509.1b); flying is `(or (has flying) (has reach))` (702.9b). In PRED, `it` is the attacker: `(not (power > (power it)))`.
 
 ### `can-block-only`
 

@@ -1,0 +1,8 @@
+(card "Inherited Envelope"
+  (oracle-id "2f1ae834-f6b8-458c-ac0d-3510ddb85193")
+  (cost {3})
+  (types artifact)
+  ; When this artifact enters, the Ring tempts you.
+  (triggered (enters x (is this)) (the-ring-tempts-you))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

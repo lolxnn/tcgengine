@@ -1,0 +1,17 @@
+(card "Alpha Deathclaw"
+  (oracle-id "0a7d0d1f-a5ac-4db9-860c-9fcbe3fd9e71")
+  (cost {4}{B}{G})
+  (types creature)
+  (subtypes lizard mutant)
+  (pt 6 6)
+  ; Menace, trample
+  (keyword menace) (keyword trample)
+  ; When this creature enters or becomes monstrous, destroy target permanent.
+  (triggered (enters x (is this))
+    (target t (permanents any))
+    (destroy t))
+  (triggered (performs m (is this) :action monstrosity)
+    (target t (permanents any))
+    (destroy t))
+  ; {5}{B}{G}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {5}{B}{G}) (monstrosity 4)))

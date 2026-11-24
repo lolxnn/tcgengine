@@ -1,0 +1,8 @@
+(card "Relentless Rohirrim"
+  (oracle-id "1212cc74-ff66-479e-8e1b-504446e1c6d9")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human knight)
+  (pt 4 3)
+  ; When this creature enters, the Ring tempts you.
+  (triggered (enters x (is this)) (the-ring-tempts-you)))

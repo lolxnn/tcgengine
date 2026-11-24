@@ -1,0 +1,8 @@
+(card "Gluttonous Cyclops"
+  (oracle-id "35101c6c-0bcc-4b1f-9cb5-a82e4d2f8220")
+  (cost {5}{R})
+  (types creature)
+  (subtypes cyclops)
+  (pt 5 4)
+  ; {5}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {5}{R}{R}) (monstrosity 3)))

@@ -2290,7 +2290,7 @@
     {
       "rule": "608.2b",
       "status": "implemented",
-      "reasoning": "Targets rechecked against their target sets; all illegal: the spell doesn't resolve (to the graveyard); illegal ones are unbound (actions do nothing).",
+      "reasoning": "A spell or ability whose chosen targets are all illegal doesn't resolve, also when every slot is 'up to' (it resolved until 2026-11-24); with no target chosen it resolves (115.6).",
       "code": [
         "crates/tcg-kernel/src/cast/resolve.rs"
       ],
@@ -2310,7 +2310,7 @@
     {
       "rule": "608.2h",
       "status": "partial",
-      "reasoning": "Turn history (count_turn_matches) reads a permanent that entered and has since left as it last existed; a recorded effect keeps its source's card (RecordedEffect::source_card) so an inline grant outlives the turn's last known information. Both fixed 2026-11-23 (Saddled Rimestag, Cosima; XMage).",
+      "reasoning": "Designations (701.37c's X) are part of last known information.",
       "code": [
         "crates/tcg-kernel/src/interp/eval.rs",
         "crates/tcg-kernel/src/chars.rs",
@@ -3314,6 +3314,16 @@
         "k9"
       ],
       "text_hash": "4c71d412580d5f22"
+    },
+    {
+      "rule": "701.54",
+      "status": "implemented",
+      "reasoning": "Prelude verb the-ring-tempts-you: the emblem The Ring (Expr::Emblems) holds the number of temptations as its 'tempted' designation value; Ring-bearer is a designation, dropped on ControlChanged (apply.rs). Triggers: acts/performs :action the-ring-tempts.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "text_hash": "509714a34f74b9fe"
     },
     {
       "rule": "701.58a",

@@ -1,0 +1,13 @@
+(card "Colossus of Akros"
+  (oracle-id "96d508a6-ecd2-4a97-8802-df099a372084")
+  (cost {8})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 10 10)
+  ; Defender, indestructible
+  (keyword defender) (keyword indestructible)
+  ; {10}: Monstrosity 10. (If this creature isn't monstrous, put ten +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {10}) (monstrosity 10))
+  ; As long as this creature is monstrous, it has trample and can attack as though it didn't have defender.
+  (static :if (holds this (designated monstrous))
+    (affect this (add-ability (keyword trample)) (attacks-despite-defender))))

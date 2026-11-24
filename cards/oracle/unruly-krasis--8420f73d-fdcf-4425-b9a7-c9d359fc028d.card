@@ -1,0 +1,16 @@
+(card "Unruly Krasis"
+  (oracle-id "8420f73d-fdcf-4425-b9a7-c9d359fc028d")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes shark octopus lizard)
+  (pt 4 4)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature attacks, you may have the base power and toughness of another target creature you control become X/X until end of turn, where X is this creature's power.
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature other (controlled-by you))))
+    (may :by you
+      (let n (power this))
+      (effect :end-of-turn (affect t (set-base-pt n n)))))
+  ; {3}{G}{U}: Adapt 3. (If this creature has no +1/+1 counters on it, put three +1/+1 counters on it.)
+  (activated (cost {3}{G}{U}) (adapt 3)))

@@ -1,0 +1,12 @@
+(card "Venerated Rotpriest"
+  (oracle-id "eafd7ba5-691d-4f8d-94bb-70a5612245a1")
+  (cost {G})
+  (types creature)
+  (subtypes phyrexian druid)
+  (pt 1 2)
+  ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  (keyword toxic 1)
+  ; Whenever a creature you control becomes the target of a spell, target opponent gets a poison counter.
+  (triggered (becomes-target x (and creature (controlled-by you)) :by (s spell))
+    (target p (opponents))
+    (put-counters p poison 1)))

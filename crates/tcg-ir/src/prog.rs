@@ -331,6 +331,8 @@ pub enum Expr {
     NamesAmong(Box<Expr>),
     /// The number of kinds of counters on an object (122.1).
     CounterKinds(Box<Expr>),
+    /// 114: the players' emblems with this name.
+    Emblems(Box<Expr>, alloc::string::String),
     /// 701.37c: the value the object's named designation was given with (0: it hasn't it).
     DesignationValue(Box<Expr>, alloc::string::String),
     /// A mana cost N times over (cumulative upkeep: "[cost] for each age counter", 702.24a).
@@ -1089,6 +1091,8 @@ pub enum Mod {
     AddTypes(Vec<CardType>),
     /// Layer 4 (205.4): it loses these supertypes ("except it isn't legendary", 707.9b).
     RemoveSupertypes(Vec<Supertype>),
+    /// Layer 4 (205.4b): it has these supertypes in addition to its others.
+    AddSupertypes(Vec<Supertype>),
     /// Layer 4 (205.3m): it is every creature type ("gains all creature types").
     AllCreatureTypes,
     /// Layer 4 (205.3m): it loses all creature types (other subtypes stay).

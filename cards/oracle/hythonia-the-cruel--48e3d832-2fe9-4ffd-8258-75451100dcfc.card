@@ -1,0 +1,14 @@
+(card "Hythonia the Cruel"
+  (oracle-id "48e3d832-2fe9-4ffd-8258-75451100dcfc")
+  (cost {4}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes gorgon)
+  (pt 4 6)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; {6}{B}{B}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  (activated (cost {6}{B}{B}) (monstrosity 3))
+  ; When Hythonia becomes monstrous, destroy all non-Gorgon creatures.
+  (triggered (performs m (is this) :action monstrosity)
+    (destroy (permanents (and creature (not (subtype gorgon)))))))

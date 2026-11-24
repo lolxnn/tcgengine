@@ -1,0 +1,14 @@
+(card "Gandalf, Friend of the Shire"
+  (oracle-id "7f7c917b-f940-4f43-bafa-31f50a6d9d6f")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes avatar wizard)
+  (pt 2 4)
+  ; Flash
+  (keyword flash)
+  ; You may cast sorcery spells as though they had flash.
+  (static (affect you (flash-for sorcery)))
+  ; Whenever the Ring tempts you, if you chose a creature other than Gandalf as your Ring-bearer, draw a card.
+  (triggered (performs x (and (not (is this)) (controlled-by you)) :action the-ring-tempts)
+    (draw you 1)))

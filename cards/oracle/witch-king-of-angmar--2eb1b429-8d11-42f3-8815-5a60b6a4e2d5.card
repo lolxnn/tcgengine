@@ -1,0 +1,23 @@
+(card "Witch-king of Angmar"
+  (oracle-id "2eb1b429-8d11-42f3-8815-5a60b6a4e2d5")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes wraith noble)
+  (pt 5 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever one or more creatures deal combat damage to you, each opponent sacrifices a creature of their choice that dealt combat damage to you this turn. The Ring tempts you.
+  (triggered (one-or-more (dealt-damage :source (s creature) :to-player (p you) :combat))
+    (together
+      (for-each o (opponents)
+        (as dealt (for-each c (permanents (and creature (controlled-by o)))
+          (if (> (this-turn (dealt-damage :source (s (is c)) :to-player (p you) :combat)) 0)
+            (yield c))))
+        (choose v dealt :by o)
+        (sacrifice v)))
+    (the-ring-tempts-you))
+  ; Discard a card: Witch-king of Angmar gains indestructible until end of turn. Tap him.
+  (activated (cost (discard d (cards-in you hand)))
+    (effect :end-of-turn (affect this (add-ability (keyword indestructible))))
+    (tap this)))

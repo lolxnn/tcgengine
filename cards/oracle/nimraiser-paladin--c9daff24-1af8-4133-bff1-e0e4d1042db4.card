@@ -1,0 +1,12 @@
+(card "Nimraiser Paladin"
+  (oracle-id "c9daff24-1af8-4133-bff1-e0e4d1042db4")
+  (cost {4}{B})
+  (types creature)
+  (subtypes phyrexian knight)
+  (pt 4 4)
+  ; Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)
+  (keyword toxic 2)
+  ; When this creature enters, return target creature card with mana value 3 or less from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard (and creature (mana-value <= 3))))
+    (move t :to hand)))

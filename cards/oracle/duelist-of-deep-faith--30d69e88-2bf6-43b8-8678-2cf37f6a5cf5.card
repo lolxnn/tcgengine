@@ -1,0 +1,10 @@
+(card "Duelist of Deep Faith"
+  (oracle-id "30d69e88-2bf6-43b8-8678-2cf37f6a5cf5")
+  (cost {1}{W})
+  (types creature)
+  (subtypes phyrexian soldier)
+  (pt 2 2)
+  ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  (keyword toxic 1)
+  ; During your turn, this creature has first strike.
+  (static :if (your-turn) (affect this (add-ability (keyword first-strike)))))

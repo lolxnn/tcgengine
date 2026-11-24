@@ -1,0 +1,16 @@
+(card "Vishgraz, the Doomhive"
+  (oracle-id "7b1599c0-bb4f-48f8-a358-dc60166b13e7")
+  (cost {2}{W}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian insect)
+  (pt 3 3)
+  ; Menace, toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  (keyword menace)
+  (keyword toxic 1)
+  ; When Vishgraz enters, create three 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and "This token can't block."
+  (triggered (enters x (is this)) (create-tokens 3
+    (token "Phyrexian Mite" (types artifact creature) (subtypes phyrexian mite) (pt 1 1) (keyword toxic 1) (static (affect this (cant-block))))))
+  ; Vishgraz gets +1/+1 for each poison counter your opponents have.
+  (static (affect this
+    (modify-pt (sum-over p (opponents) (counters p poison)) (sum-over p (opponents) (counters p poison))))))

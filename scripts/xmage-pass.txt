@@ -1,4 +1,6 @@
 # XMage tests that pass (scripts/xmage-ratchet.py keeps this; it only grows)
+abilities/activated/NemesisOfMortalsTests.java::testNoCostReduction
+abilities/activated/NemesisOfMortalsTests.java::testWithCostReduction
 abilities/curses/CurseOfShallowGravesTest.java::test_AttackPlayer
 abilities/curses/CursesTest.java::testCurseOfBloodletting
 abilities/curses/CursesTest.java::testCurseOfDeathsHold
@@ -173,6 +175,7 @@ abilities/oneshot/counterspell/CrypticCommandTest.java::testCommand
 abilities/oneshot/counterspell/DisruptingShoalTest.java::testWithManaPaymentDifferent
 abilities/oneshot/counterspell/DisruptingShoalTest.java::testWithManaPaymentEqual
 abilities/oneshot/counterspell/ForceOfWillTest.java::testWithBlueCardsInHand
+abilities/oneshot/counterspell/ForceOfWillTest.java::testWithBoromir
 abilities/oneshot/damage/LightningBoltTest.java::testDamageBigCreature
 abilities/oneshot/damage/LightningBoltTest.java::testDamageBigCreatureTwice
 abilities/oneshot/damage/LightningBoltTest.java::testDamageOpponent

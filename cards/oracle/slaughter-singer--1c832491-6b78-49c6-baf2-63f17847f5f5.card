@@ -1,0 +1,11 @@
+(card "Slaughter Singer"
+  (oracle-id "1c832491-6b78-49c6-baf2-63f17847f5f5")
+  (cost {G}{W})
+  (types creature)
+  (subtypes phyrexian cleric)
+  (pt 2 2)
+  ; Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)
+  (keyword toxic 2)
+  ; Whenever another creature you control with toxic attacks, it gets +1/+1 until end of turn.
+  (triggered (attacks x (and creature other (has toxic) (controlled-by you)))
+    (effect :end-of-turn (affect x (modify-pt 1 1)))))

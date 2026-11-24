@@ -1,0 +1,17 @@
+(card "Galadriel of Lothlórien"
+  (oracle-id "8d3c9646-2b6b-4315-939d-5a920efc0a60")
+  (cost {1}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf noble)
+  (pt 3 3)
+  ; Whenever the Ring tempts you, if you chose a creature other than Galadriel as your Ring-bearer, scry 3.
+  (triggered (performs x (and (not (is this)) (controlled-by you)) :action the-ring-tempts)
+    (scry you 3))
+  ; Whenever you scry, you may reveal the top card of your library. If a land card is revealed this way, put it onto the battlefield tapped.
+  (triggered (acts p you :action scry)
+    (may :by you
+      (let top (top-of-library you 1))
+      (reveal top)
+      (for-each c top
+        (if (holds c land) (move c :to battlefield :tapped))))))

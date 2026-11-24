@@ -1,0 +1,14 @@
+(card "Tyrranax Rex"
+  (oracle-id "6e42da0c-151e-468d-91cb-5a5b117a9298")
+  (cost {4}{G}{G}{G})
+  (types creature)
+  (subtypes phyrexian dinosaur)
+  (pt 8 8)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Trample, ward {4}, haste
+  (keyword trample)
+  (keyword ward {4})
+  (keyword haste)
+  ; Toxic 4 (Players dealt combat damage by this creature also get four poison counters.)
+  (keyword toxic 4))

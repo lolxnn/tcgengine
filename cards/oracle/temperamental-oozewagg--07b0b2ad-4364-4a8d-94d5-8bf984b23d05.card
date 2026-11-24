@@ -1,0 +1,10 @@
+(card "Temperamental Oozewagg"
+  (oracle-id "07b0b2ad-4364-4a8d-94d5-8bf984b23d05")
+  (cost {3}{G})
+  (types creature)
+  (subtypes ooze brushwagg)
+  (pt 4 4)
+  ; {2}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+  (activated (cost {2}{G}) (adapt 2))
+  ; Modified creatures you control have trample. (Equipment, Auras you control, and counters are modifications.)
+  (static (affect (permanents (and creature modified (controlled-by you))) (add-ability (keyword trample)))))
