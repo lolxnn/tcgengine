@@ -16,7 +16,4 @@
   ; {T}, Sacrifice this creature: Choose an exiled card an opponent owns with a void counter on it. You may play it this turn without paying its mana cost.
   (activated (cost (tap) (sacrifice s (permanents (is this))))
     (choose c (objects exile (and (owned-by (opponents)) (counters void >= 1))) :by you)
-    (if (holds c land)
-      (effect :end-of-turn (affect c (may-play)))
-      :else
-      (effect :end-of-turn (affect c (may-cast :from exile :cost (cost {0})))))))
+    (effect :end-of-turn (affect c (may-play :free)))))

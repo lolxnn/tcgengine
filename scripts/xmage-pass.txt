@@ -800,6 +800,8 @@ single/msc/DaredevilFearlessFighterTest.java::test_AttackExilesDealsDamageAndPla
 single/msc/DaredevilFearlessFighterTest.java::test_CantPlayNextTurn
 single/msc/DaredevilFearlessFighterTest.java::test_ManaValueZeroDealsNoDamage
 single/msc/DaredevilFearlessFighterTest.java::test_OtherSourceYouControl
+single/msc/ExtractPowerTest.java::test_CastOwnAndOpponentsCardsWithoutPaying
+single/msc/ExtractPowerTest.java::test_ModalDoubleFacedAndAdventureCards
 single/msc/ExtractPowerTest.java::test_PlayLand_AndCastOnLaterTurn
 single/msc/FlyingDroneTest.java::test_FullCost
 single/msc/FlyingDroneTest.java::test_NonFlyingCreatureDoesNotReduce

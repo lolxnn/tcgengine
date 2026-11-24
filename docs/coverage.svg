@@ -1020,7 +1020,7 @@
 <text x="301.0" y="566.0" class="t" font-size="12" text-anchor="start">not attempted yet</text>
 <rect x="431.2" y="556.0" width="12.0" height="12.0" class="s-critical"/>
 <text x="448.2" y="566.0" class="t" font-size="12" text-anchor="start">quarantined</text>
-<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 21.5% (685 of 3,182)</text>
+<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 21.6% (687 of 3,182)</text>
 <text x="16.0" y="629.0" class="m" font-size="12" text-anchor="start">Every numbered rule, by chapter and section. A rule counts once its implementation is written down against the rule text; grey ones may already be followed.</text>
 <rect x="18.0" y="659.0" width="80.7" height="9.8" class="s-good"/>
 <rect x="18.0" y="668.8" width="9.0" height="9.8" class="s-warning"/>
@@ -1041,8 +1041,9 @@
 <rect x="100.7" y="659.0" width="67.2" height="48.9" class="grid" fill="url(#g19)"/>
 <rect x="100.7" y="707.9" width="57.6" height="9.8" class="grid" fill="url(#g19)"/>
 <rect x="18.0" y="719.7" width="53.9" height="9.9" class="s-good"/>
-<rect x="18.0" y="729.6" width="9.0" height="9.9" class="s-warning"/>
-<rect x="27.0" y="729.6" width="44.9" height="9.9" class="s-none"/>
+<rect x="18.0" y="729.6" width="9.0" height="9.9" class="s-good"/>
+<rect x="27.0" y="729.6" width="9.0" height="9.9" class="s-warning"/>
+<rect x="36.0" y="729.6" width="35.9" height="9.9" class="s-none"/>
 <rect x="18.0" y="739.5" width="53.9" height="9.9" class="s-none"/>
 <rect x="18.0" y="749.4" width="53.9" height="9.9" class="s-none"/>
 <rect x="18.0" y="759.3" width="53.9" height="9.9" class="s-none"/>
@@ -1310,8 +1311,8 @@
 <rect x="171.9" y="891.3" width="37.6" height="19.4" class="grid" fill="url(#g60)"/>
 <rect x="171.9" y="910.7" width="22.6" height="9.7" class="grid" fill="url(#g60)"/>
 <rect x="211.6" y="817.0" width="33.9" height="9.0" class="s-good"/>
-<rect x="211.6" y="826.0" width="8.5" height="9.0" class="s-good"/>
-<rect x="220.0" y="826.0" width="25.4" height="9.0" class="s-none"/>
+<rect x="211.6" y="826.0" width="16.9" height="9.0" class="s-good"/>
+<rect x="228.5" y="826.0" width="16.9" height="9.0" class="s-none"/>
 <rect x="211.6" y="835.1" width="25.4" height="9.0" class="s-none"/>
 <rect x="211.6" y="817.0" width="33.9" height="18.1" class="grid" fill="url(#g61)"/>
 <rect x="211.6" y="835.1" width="25.4" height="9.0" class="grid" fill="url(#g61)"/>

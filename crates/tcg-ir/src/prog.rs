@@ -1165,6 +1165,9 @@ pub enum Mod {
     /// play this object from the zone it's in (601.3, 305.1); a new object (400.7) has no such
     /// permission, so it lasts as long as the card stays there.
     MayPlay,
+    /// "You may play that card without paying its mana cost": `MayPlay`, but a spell cast this way
+    /// costs {0} rather than its mana cost (118.9), as whichever face it is cast.
+    MayPlayFree,
     /// "Can attack as though it didn't have defender" (702.3b).
     AttacksDespiteDefender,
     /// 122.1: can't have counters put on it (or a player can't get them); only of this kind

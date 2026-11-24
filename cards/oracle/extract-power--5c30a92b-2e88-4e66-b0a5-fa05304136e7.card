@@ -3,15 +3,10 @@
   (cost {5}{U})
   (types sorcery)
   ; Look at the top card of each player's library, then exile those cards face down. You may play them without paying their mana costs for as long as they remain exiled.
-  ; (A land is played as usual (305.1); a spell is cast for {0}, X being 0. Whether a card is a
-  ; land is read before it is exiled face down, since a face-down card has no characteristics
-  ; (406.3a). The permission ends when the card leaves exile, 400.7.)
+  ; (The permission ends when the card leaves exile, 400.7.)
   (spell
     (as tops (for-each p (players) (yield (top-of-library p 1))))
     (look-at you tops)
-    (let lands (objects library (and (is tops) land)))
-    (let rest (objects library (and (is tops) (not land))))
     (move tops :to exile :face-down :cause exile)
     ; (Bound first: an object is followed through its zone change only during that turn.)
-    (for-each c lands (let n (new-object c)) (effect :forever (affect n (may-play))))
-    (for-each c rest (let n (new-object c)) (effect :forever (affect n (may-cast :from exile :cost (cost {0})))))))
+    (for-each c tops (let n (new-object c)) (effect :forever (affect n (may-play :free))))))

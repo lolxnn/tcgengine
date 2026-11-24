@@ -1393,6 +1393,18 @@
       "text_hash": "6bf49458d96e4b8d"
     },
     {
+      "rule": "406.3a",
+      "status": "implemented",
+      "reasoning": "A card exiled face down has no characteristics; cast, it is judged and cast as its card (spell_program reads its text in exile: until 2026-11-24 an instant or sorcery cast from there, foretold ones included, had no targets and no effect). A land there is played, never cast (305.9).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "6250e966585b31b8"
+    },
+    {
       "rule": "500.7",
       "reasoning": "Extra turns: a stack of extra turns, taken most recent first; the turn order resumes after the last regular turn. Test census_c1::extra_turn.",
       "code": [

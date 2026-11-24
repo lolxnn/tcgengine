@@ -2005,13 +2005,13 @@ Objects: all creatures able to block one of these attackers do so (a blocking re
 
 `(may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME])`
 
-Objects (cards): the controller of the effect may cast them from ZONE (601.3). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`.
+Objects (cards): the controller of the effect may cast them from ZONE (601.3). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3).
 
 ### `may-play`
 
-`(may-play)`
+`(may-play [:free])`
 
-Objects (cards): the controller of the effect may play them from the zone they are in, casting them (601.3) or playing them as lands (116.2a), at the usual times and for the usual costs. The permission ends when the card changes zones (400.7).
+Objects (cards): the controller of the effect may play them from the zone they are in, casting them (601.3) or playing them as lands (116.2a), at the usual times and for the usual costs, as any face (712.8b, 709.3, 716.3). The permission ends when the card changes zones (400.7). `:free`: "without paying its mana cost": a spell cast this way costs {0} instead, with no other alternative cost (118.9a), so neither bestowed nor face down.
 
 ### `min-blockers`
 

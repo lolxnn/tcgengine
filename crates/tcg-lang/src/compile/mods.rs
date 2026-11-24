@@ -259,11 +259,17 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: Objects: these permanents untap during each other player's untap step too, with that player's
         //: (502.3).
         "untaps-during-others-untap-steps" => Mod::UntapsDuringOthersUntapSteps,
-        //: (may-play)
+        //: (may-play [:free])
         //: Objects (cards): the controller of the effect may play them from the zone they are in, casting them
-        //: (601.3) or playing them as lands (116.2a), at the usual times and for the usual costs. The
-        //: permission ends when the card changes zones (400.7).
-        "may-play" => Mod::MayPlay,
+        //: (601.3) or playing them as lands (116.2a), at the usual times and for the usual costs, as any face
+        //: (712.8b, 709.3, 716.3). The permission ends when the card changes zones (400.7). `:free`: "without
+        //: paying its mana cost": a spell cast this way costs {0} instead, with no other alternative cost
+        //: (118.9a), so neither bestowed nor face down.
+        "may-play" => match l {
+            [_] => Mod::MayPlay,
+            [_, f] if f.atom() == Some(":free") => Mod::MayPlayFree,
+            _ => return err(x, "(may-play [:free])"),
+        },
         //: (attack-tax PLAYER (cost …))
         //: Objects: each of these creatures can't attack PLAYER, or a planeswalker they control, unless its
         //: controller pays the cost; it is added to the total cost to attack (508.1h), and no requirement
@@ -496,7 +502,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: (may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME])
         //: Objects (cards): the controller of the effect may cast them from ZONE (601.3). With `:cost`, only by
         //: paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of
-        //: putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`.
+        //: putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From
+        //: exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3).
         "may-cast" => {
             let (_, named) = args(&l[1..], &["exile"]);
             let label =

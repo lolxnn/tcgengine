@@ -9,8 +9,4 @@
   ; Whenever this creature deals combat damage to a player, that player exiles the top two cards of their library. Until end of turn, you may play those cards without paying their mana costs.
   (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
     (as e (exile (top-of-library p 2)))
-    (for-each c (objects exile (is e))
-      (if (holds c land)
-        (effect :end-of-turn (affect c (may-play)))
-        :else
-        (effect :end-of-turn (affect c (may-cast :from exile :cost (cost {0}))))))))
+    (effect :end-of-turn (affect e (may-play :free)))))

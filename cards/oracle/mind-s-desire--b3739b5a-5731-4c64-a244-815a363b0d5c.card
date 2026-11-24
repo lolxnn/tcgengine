@@ -6,10 +6,6 @@
   (spell
     (shuffle you)
     (as e (exile (top-of-library you 1)))
-    (for-each c (objects exile (is e))
-      (if (holds c land)
-        (effect :end-of-turn (affect c (may-play)))
-        :else
-        (effect :end-of-turn (affect c (may-cast :from exile :cost (cost {0})))))))
+    (effect :end-of-turn (affect e (may-play :free))))
   ; Storm
   (keyword storm))

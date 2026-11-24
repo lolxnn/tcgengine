@@ -72,7 +72,6 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 
 **First: approximate cards still in the pool** (2026-11-24; `docs/reports/2026-11-24-recap.md`). Build the form or
 block the card in `cards/gaps.tsv`:
-- a play permission at a cost, for every face: Dauthi Voidwalker, Fallen Shinobi, Mind's Desire, Extract Power;
 - an additional effect of a copy exception, dropped by a later copy effect (707.9e): Spark Double, Altered Ego.
 
 **Proposed 2026-11-24, not yet adopted by the owner: an endpoint and an order by use.** Measured in the recap:
@@ -95,10 +94,9 @@ each failing test and its reason):
   - a copy entering doesn't make the copied card's as-enters choice (614.12);
   - `is_mana_ability` checks the effect for 605.1a's "moves a card to or from a library", not the
     cost.
-- Test runner: a keyword chosen by name; face-down exiled cards by name; goad's required attackers; the scripted X of an activation; the trigger-order choice; a noncreature's
+- Test runner: a keyword chosen by name; goad's required attackers; the scripted X of an activation; the trigger-order choice; a noncreature's
   P/T (we report none, XMage asserts 0/0); a name queued for a choice the engine made itself.
-- Not yet investigated: one Plow Through Reito test, Grist casting Gravecrawler, Esika's back face,
-  Extract Power's exiled cards (none of its three tests can cast them).
+- Not yet investigated: one Plow Through Reito test, Grist casting Gravecrawler, Esika's back face.
 - Decided and built (2026-11-23): "last turn" on turn 1 is false (`last-turn`); seek and conjure
   are quarantined (`docs/corpus/problematic-cards.md`); "is dealt damage" by several sources at
   once triggers once, for the total (a damage pattern that doesn't bind its source;

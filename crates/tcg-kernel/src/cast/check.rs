@@ -8,8 +8,9 @@ impl Game {
     pub(crate) fn spell_program(&self, id: ObjectId) -> Option<(u16, &Program)> {
         let o = self.state.object(id)?;
         // 708.2a: a face-down spell has no text: it resolves as the permanent its
-        // characteristics say (a 2/2 creature).
-        if o.face_down {
+        // characteristics say (a 2/2 creature). 406.3a: a card exiled face down is turned face up
+        // just before it is cast.
+        if o.face_down && o.zone != Zone::Exile {
             return None;
         }
         let card = self.face_card(id);
@@ -138,6 +139,10 @@ impl Game {
         let hidden = st.object(o).is_some_and(|x| x.face_down && x.zone != Zone::Battlefield);
         let c = if adventure || hidden { None } else { self.chars(o) };
         let is = |t: CardType| c.as_ref().map_or(d.has_type(t), |c| c.is(t));
+        // 305.9: a land is never cast, nor a card exiled face down that is one (no characteristics).
+        if is(CardType::Land) {
+            return Err(Unplayable::Land);
+        }
         let has_flash = c.as_ref().map_or_else(
             || d.abilities.iter().any(|a| matches!(a, Ability::Keyword(k, _) if k == "flash")),
             |c| c.has("flash"),
@@ -269,7 +274,9 @@ impl Game {
 
     /// "You may play that card": an effect lets `p` play `o` from the zone it's in.
     pub(crate) fn may_play(&self, p: PlayerId, o: ObjectId) -> bool {
-        self.legal_mods_env(Subject::Object(o)).iter().any(|(m, ctx, _)| *m == Mod::MayPlay && ctx.you == p)
+        self.legal_mods_env(Subject::Object(o))
+            .iter()
+            .any(|(m, ctx, _)| matches!(m, Mod::MayPlay | Mod::MayPlayFree) && ctx.you == p)
     }
 
     /// 601.3: the permissions to cast `o` from the zone it's in, for `p` (its owner): each
@@ -362,10 +369,10 @@ impl Game {
                         label: Some(label),
                     })
                 }
-                Mod::MayPlay if ctx.you == p => Some(CastMode {
-                    alt: None,
+                Mod::MayPlay | Mod::MayPlayFree if ctx.you == p => Some(CastMode {
+                    alt: (m == Mod::MayPlayFree).then(Cost::default),
                     exile: false,
-                    coupled: false,
+                    coupled: m == Mod::MayPlayFree,
                     face_down: false,
                     down_as: crate::state::FaceDown::Plain,
                     face: CastFace::Front,
@@ -644,17 +651,40 @@ impl Game {
         // could be cast as (702.103a, 712.8b, 716.3, 719.3), for that face's cost. (A permission for
         // some kind of spells, "cast creature spells from your graveyard", reads the front face only:
         // 601.3e, 702.103d.)
-        let that_card = obj.zone == Zone::Exile
-            && self.legal_mods_env(Subject::Object(o)).iter().any(|(m, ctx, _)| {
-                ctx.you == p
-                    && matches!(m, Mod::MayCast { from, cost: None, exile: false }
-                        if crate::interp::zone_of(*from) == Zone::Exile)
-            });
-        if self.may_play(p, o) || that_card {
+        let mine = self.legal_mods_env(Subject::Object(o));
+        let usual_cost = mine.iter().any(|(m, ctx, _)| {
+            ctx.you == p
+                && match m {
+                    Mod::MayPlay => true,
+                    Mod::MayCast { from, cost: None, exile: false } => {
+                        obj.zone == Zone::Exile && crate::interp::zone_of(*from) == Zone::Exile
+                    }
+                    _ => false,
+                }
+        });
+        if usual_cost {
             out.extend(adventure.clone());
             out.extend(back.clone());
             out.extend(proto.clone());
             out.extend(bestow.clone());
+        }
+        // The same at a cost the permission sets, whichever face: not bestowed, whose cost is an
+        // alternative cost of its own (118.9a).
+        for (m, ctx, env) in mine {
+            let cost = match m {
+                Mod::MayPlayFree if ctx.you == p => Cost::default(),
+                Mod::MayCast { from, cost: Some(c), exile: false }
+                    if ctx.you == p && obj.zone == Zone::Exile && crate::interp::zone_of(from) == Zone::Exile =>
+                {
+                    self.fix_cost(ctx, &env, c)
+                }
+                _ => continue,
+            };
+            out.extend([&adventure, &back, &proto].into_iter().flatten().map(|w| CastMode {
+                alt: Some(cost.clone()),
+                coupled: true,
+                ..w.clone()
+            }));
         }
         // 716.3d: sent on an Adventure, it may be cast from exile, but not as an Adventure.
         if obj.zone == Zone::Exile && self.state.on_adventure(o, p) {

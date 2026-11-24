@@ -2455,6 +2455,136 @@ fn under_and_by_are_refused_where_unread() {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Play permissions
+
+const FREE: &str = r#"
+(card "Test Heist" (cost {0}) (types sorcery)
+  (spell (target q (players)) (as e (exile (top-of-library q 1))) (effect :end-of-turn (affect e (may-play :free)))))
+(card "Test Hidden Heist" (cost {0}) (types sorcery)
+  (spell (target q (players)) (let t (top-of-library q 1)) (look-at you t)
+    (move t :to exile :face-down :cause exile)
+    (for-each c t (let n (new-object c)) (effect :forever (affect n (may-play :free))))))
+(card "Test Offer" (cost {0}) (types sorcery)
+  (spell (target q (players)) (as e (exile (top-of-library q 1)))
+    (effect :forever (affect e (may-cast :from exile :cost (cost {0}))))))
+(card "Test Front" (layout modal-dfc) (cost {9}) (types creature) (pt 1 1)
+  (back-face "Test Back" (cost {9}) (types creature) (pt 7 7)))
+(card "Test Spell" (layout modal-dfc) (cost {9}) (types creature) (pt 1 1)
+  (back-face "Test Cave" (types land)))
+(card "Test Shape" (cost {9}) (types artifact creature) (pt 9 9) (prototype {8} 3 2))
+(card "Test Knight" (cost {9}) (types creature) (pt 2 2)
+  (adventure "Test Errand" (cost {9}) (types instant) (subtypes adventure) (spell (gain-life you 3))))
+(card "Test One // Test Two"
+  (half "Test One" (cost {9}) (types instant) (spell (gain-life you 1)))
+  (half "Test Two" (cost {9}) (types instant) (spell (gain-life you 3))))
+(card "Test Veil" (cost {9}) (types enchantment creature) (pt 1 1) (bestow (cost {0})))
+(card "Test Bolt" (cost {9}) (types instant) (spell (target p (players)) (damage this 3 p)))
+"#;
+
+/// P0 resolves `heist` on P1's library of `card`; the exiled card.
+fn heisted(heist: &'static str, card: &'static str) -> (Driver, ObjectId) {
+    let mut d = scenario_with(
+        cards(FREE),
+        Spec { hand: vec![heist, "Test Bear"], ..Spec::default() },
+        Spec { library: Some(vec![card; 30]), ..Spec::default() },
+    );
+    cast(&mut d, P0, heist, &prefer(&[Response::Target(TargetChoice::Player(P1))]));
+    let o = view(&d).exile.iter().map(|o| o.id).next().expect("exiled");
+    (d, o)
+}
+
+/// Cast `o` the way numbered `alt` (the front face is the last), and resolve it.
+fn cast_way(d: &mut Driver, o: ObjectId, alt: u32) {
+    announce(d, Response::Cast(o), &Ans { alt, ..yes() });
+    run(d, &yes(), settled);
+}
+
+/// "You may play that card without paying its mana cost": as any face it could be cast as, and
+/// for nothing; also with the permission only to cast it.
+/// CR: 118.9, 712.8b, 716.3, 709.3, 719.3
+#[test]
+fn may_play_free_any_face() {
+    for heist in ["Test Heist", "Test Hidden Heist", "Test Offer"] {
+        for (card, alt, power) in [
+            ("Test Front", 0, 7),
+            ("Test Front", 1, 1),
+            ("Test Shape", 0, 3),
+            ("Test Shape", 1, 9),
+            ("Test Knight", 1, 2),
+        ] {
+            let (mut d, o) = heisted(heist, card);
+            cast_way(&mut d, o, alt);
+            let powers: Vec<_> = d.game.battlefield().iter().filter_map(|&o| d.game.chars(o)?.power).collect();
+            assert_eq!(powers, [power], "{heist} {card}");
+        }
+        for (card, alt) in [("Test Knight", 0), ("Test One // Test Two", 1)] {
+            let (mut d, o) = heisted(heist, card);
+            cast_way(&mut d, o, alt);
+            assert_eq!(d.game.life(P0), 23, "{heist} {card}");
+        }
+    }
+}
+
+/// A land is played, never cast, face down in exile too; a modal card's land back face as well.
+/// CR: 305.9, 305.1, 406.3a
+#[test]
+fn may_play_free_lands() {
+    for heist in ["Test Heist", "Test Hidden Heist"] {
+        let (mut d, o) = heisted(heist, "Forest");
+        assert!(!legal(&d).contains(&Response::Cast(o)), "{heist}");
+        announce(&mut d, Response::PlayLand(o), &yes());
+        assert_eq!(on_bf(&d, "Forest").len(), 1, "{heist}");
+        let (mut d, o) = heisted(heist, "Test Spell");
+        assert!(legal(&d).contains(&Response::Cast(o)), "{heist}");
+        announce(&mut d, Response::PlayLandBack(o), &yes());
+        assert!(named(&d, "Test Cave").is_some(), "{heist}");
+    }
+    let (d, o) = heisted("Test Offer", "Forest");
+    assert!(!legal(&d).contains(&Response::PlayLand(o)), "only to cast it");
+}
+
+/// Bestow's cost is an alternative cost, and only one can apply: no way to bestow it.
+/// CR: 118.9a, 702.103a
+#[test]
+fn may_play_free_not_bestowed() {
+    for alt in [0, u32::MAX] {
+        let (mut d, o) = heisted("Test Heist", "Test Veil");
+        cast(&mut d, P0, "Test Bear", &yes());
+        cast_way(&mut d, o, alt);
+        let v = the(&d, "Test Veil");
+        assert!(d.game.chars(v).unwrap().is(tcg_ir::CardType::Creature));
+    }
+}
+
+/// A spell cast from face down in exile has its text: it's turned face up just before (it was
+/// cast with no targets and did nothing). A foretold sorcery too.
+/// CR: 406.3a, 708.4, 702.143a
+#[test]
+fn a_spell_cast_from_face_down_exile_has_its_text() {
+    let (mut d, o) = heisted("Test Hidden Heist", "Test Bolt");
+    let at = prefer(&[Response::Target(TargetChoice::Player(P1))]);
+    announce(&mut d, Response::Cast(o), &at);
+    run(&mut d, &yes(), settled);
+    assert_eq!(d.game.life(P1), 17);
+
+    let src = r#"(card "Test Omen" (cost {9}) (types sorcery) (keyword foretell (cost {0}))
+      (spell (target p (players)) (damage this 3 p)))"#;
+    let mut d = scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Forest", "Forest"], hand: vec!["Test Omen"], ..Spec::default() },
+        Spec::default(),
+    );
+    let c = in_zone(&d, P0, "hand", "Test Omen")[0];
+    activate(&mut d, c, &yes());
+    next_turn(&mut d, &yes());
+    to_main(&mut d, P0);
+    let c = view(&d).exile[0].id;
+    announce(&mut d, Response::Cast(c), &at);
+    run(&mut d, &yes(), settled);
+    assert_eq!(d.game.life(P1), 17, "foretold");
+}
+
+// ---------------------------------------------------------------------------------------------
 // Players who left
 
 /// What a player who has left the game did this turn is found: spells cast, life lost, damage;
