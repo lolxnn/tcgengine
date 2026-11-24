@@ -7,7 +7,7 @@
   import { settings } from '../lib/settings.svelte';
   import type { Seat } from '../lib/types';
 
-  let { seat, top, last }: { seat: Seat; top: boolean; last: Set<string> } = $props();
+  let { seat, top, last, height = $bindable(0) }: { seat: Seat; top: boolean; last: Set<string>; height?: number } = $props();
   const hand = $derived(game.state!.players[seat].hand);
   // On phones the computer's hand is shown as backs (no room, and no peeking at it).
   const forceBacks = $derived(ui.compact && seat === 1 && settings.opponent !== 'human');
@@ -26,6 +26,7 @@
     class:hidden
     data-seat={top ? 'top' : 'bottom'}
     bind:clientWidth={width}
+    bind:offsetHeight={height}
     style:--overlap="{overlap}px"
   >
     {#each hand as o, i (o.key)}

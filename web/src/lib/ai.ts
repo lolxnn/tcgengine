@@ -26,7 +26,7 @@ const FRIENDLY = /gets \+|gains? (flying|indestructible|hexproof|trample|first s
 const REMOVAL = /destroy target|exile target|deals \d+ damage to (any target|target creature)|target creature gets -\d|-\d\/-\d/i;
 const COUNTER = /counter target (spell|creature spell|noncreature spell|instant|sorcery)/i;
 
-export function chooseFor(state: State, me: Seat, pool: Map<string, PoolCard>, failed: (obj: string) => boolean = () => false): Choice {
+export function chooseFor(state: State, me: Seat, pool: Map<string, PoolCard>, failed: (obj: string) => boolean = () => false, autoPay = false): Choice {
   const p = state.pending!;
   // Casts and activations already tried and rolled back this step are left out.
   const opts = p.options.filter((o) => !(o.obj && ['cast', 'activate', 'play'].includes(o.cat) && failed(o.obj)));
@@ -176,6 +176,9 @@ export function chooseFor(state: State, me: Seat, pool: Map<string, PoolCard>, f
       return { i: pick.i, why: `Targeting ${name(pick)}` };
     }
     default: {
+      // Auto-pay found no way to pay: cancel, rather than tapping sources one by one.
+      const cancel = opts.find((o) => o.cat === 'cancel');
+      if (p.type === 'mana' && autoPay && cancel) return { i: cancel.i, why: '' };
       // Costs and other choices: the first real option (the engine only offers legal ones).
       const real = opts.filter((o) => o.cat !== 'cancel');
       const choice = real.find((o) => o.cat !== 'pass' && o.cat !== 'done') ?? real[0] ?? opts[0];

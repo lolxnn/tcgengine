@@ -215,7 +215,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-play
 
-- **`src/auto.rs`** (294 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
+- **`src/auto.rs`** (298 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
   - types: `Produces`
   - fns: `auto`, `pass_until`, `auto_pay`, `agent_moves`, `pay_pick`, `pay_pick_with`, `greedy_finishes`
 - **`src/labels.rs`** (503 lines): Wording: every option, decision, cost and amount of mana as the page shows it.

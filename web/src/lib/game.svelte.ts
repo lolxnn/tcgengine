@@ -382,7 +382,7 @@ class Game {
     this.#aiCount = this.#aiStep === step ? this.#aiCount + 1 : 0;
     this.#aiStep = step;
     if (this.#aiCount > 150) return this.run('agent 1');
-    const c = chooseFor(s, p.decider, this.#poolByName, (obj) => this.#aiFailed.has(`${step}|${obj}`));
+    const c = chooseFor(s, p.decider, this.#poolByName, (obj) => this.#aiFailed.has(`${step}|${obj}`), settings.autoPay);
     if (c.why) {
       this.aiIntent = c.why;
       this.aiSeat = p.decider;

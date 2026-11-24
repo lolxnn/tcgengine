@@ -6,7 +6,7 @@
   import { ui } from '../lib/ui.svelte';
   import type { Obj, Seat } from '../lib/types';
 
-  let { seat, top, last }: { seat: Seat; top: boolean; last: Set<string> } = $props();
+  let { seat, top, last, room = 300 }: { seat: Seat; top: boolean; last: Set<string>; room?: number } = $props();
 
   const s = $derived(game.state!);
   const isLand = (o: Obj) => /\bLand\b/.test(o.types) && !/Creature/.test(o.types);
@@ -24,13 +24,16 @@
   const columns = $derived(
     Math.max([...new Set(lands.map((o) => `${o.name}|${o.tapped}`))].reduce((n, k) => n + (k.endsWith('|true') ? 1.4 : 1), 0), perms.length + perms.filter((o) => o.tapped).length * 0.4),
   );
-  // Two rows per half, four in all, besides the hands, the middle and the margins.
+  // Two rows fill the half's room, besides its padding and the gap between them; a row with
+  // something attached is taller by the part that shows (Permanents.svelte).
+  const attached = (row: Obj[]) => row.some((h) => s.battlefield.some((o) => o.attached === h.id));
+  const rows = $derived(2 + (attached(lands) ? 0.14 : 0) + (attached(perms) ? 0.14 : 0));
   // On phones the bars and the decision take ~400px, and the cards may go smaller (the board
   // scrolls past that).
   const scale = $derived(
     ui.compact
       ? Math.max(0.45, Math.min(0.8, (width - 16) / Math.max(1, columns * 100), (height - (landscape ? 150 : 430)) / (4 * 128 + 40)))
-      : Math.max(0.55, Math.min(1, (width - 40) / Math.max(1, columns * 108), (height - 320 - (game.watch ? 48 : 0)) / (4 * 128 + 60))),
+      : Math.max(0.55, Math.min((width - 40) / Math.max(1, columns * 108), (room - 34) / (rows * 128))),
   );
 </script>
 

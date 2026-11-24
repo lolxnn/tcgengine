@@ -225,7 +225,11 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
                 h.respond(p.id, legal[i].clone()).is_ok() && greedy_finishes(&mut h, known)
             };
             let choice = if lookahead && short && choice.is_none_or(|c| !finishes(c)) {
-                cands.iter().map(|c| c.0).find(|&i| finishes(i)).or(choice)
+                // None finishes: the greedy choice anyway (a Phyrexian symbol is the player's to pay),
+                // but not a source with a cost of its own: that cost couldn't be paid, it was rolled
+                // back, and auto-pay tried it again for ever (Crypt of the Eternals, watch mode).
+                let filter = |i: &usize| cands.iter().any(|c| c.0 == *i && c.1.len() == 6);
+                cands.iter().map(|c| c.0).find(|&i| finishes(i)).or(choice.filter(|i| !filter(i)))
             } else {
                 choice
             };

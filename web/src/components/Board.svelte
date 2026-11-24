@@ -8,15 +8,21 @@
 
   // The last action's objects pulse.
   const last = $derived(new Set(game.state?.recent?.at(-1)?.ids ?? []));
+
+  // The height left for the two halves: the board's less both hands (HandStrip.svelte's heights;
+  // hidden hands are shorter), the divider and the history bar's room.
+  let height = $state(800);
+  let hands = $state([128, 142]);
+  const room = $derived(height - hands[0] - hands[1] - 1 - (game.history ? 64 : 0));
 </script>
 
-<section id="board" data-board class:history={!!game.history && !ui.compact} class:engine={ui.engineOpen && !ui.compact} class:paying={!!game.state?.owed} class:watching={!!game.watch && !game.history && !ui.compact}>
+<section id="board" data-board bind:clientHeight={height} class:history={!!game.history && !ui.compact} class:engine={ui.engineOpen && !ui.compact} class:paying={!!game.state?.owed} class:watching={!!game.watch && !game.history && !ui.compact}>
   {#if game.state}
-    <HandStrip seat={game.top} top {last} />
-    <BoardHalf seat={game.top} top {last} />
+    <HandStrip seat={game.top} top {last} bind:height={hands[0]} />
+    <BoardHalf seat={game.top} top {last} room={room / 2} />
     <Middle {last} />
-    <BoardHalf seat={game.bottom} top={false} {last} />
-    <HandStrip seat={game.bottom} top={false} {last} />
+    <BoardHalf seat={game.bottom} top={false} {last} room={room / 2} />
+    <HandStrip seat={game.bottom} top={false} {last} bind:height={hands[1]} />
   {:else if game.loading}
     <div class="empty"><div class="spinner"></div><p class="hint">Loading the engine…</p></div>
   {:else}
