@@ -1,5 +1,6 @@
 <script lang="ts">
-  // Between the two halves: what happened lately, the stack (top resolves first), exile.
+  // Between the two halves: the stack (top resolves first) and exile, floating over the board; on
+  // phones, whose log is a sheet, also what happened lately.
   import Card from './Card.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -19,6 +20,7 @@
 </script>
 
 <div id="middle">
+  {#if ui.compact}
   <div class="recent">
     {#if !s.pending}<div class="now over">Game over — {outcomeText(s.outcome)}</div>{/if}
     {#if recent.length}
@@ -28,11 +30,12 @@
       <div class="before">No actions yet</div>
     {/if}
   </div>
-  <button class="chip click" data-zone="exile" style:visibility={s.exile.length ? 'visible' : 'hidden'} onclick={showExile}>
+  {/if}
+  <button class="chip click exile" data-zone="exile" style:visibility={s.exile.length ? 'visible' : 'hidden'} onclick={showExile}>
     Exile {s.exile.length}
   </button>
   {#if s.stack.length}
-    <div class="stack">
+    <div class="stack over">
       <span class="hint">Stack{#if s.stack.length > 1}<br />top resolves first{/if}</span>
       <div class="pile">
         {#each s.stack as o, k (o.key)}
@@ -41,21 +44,28 @@
         {/each}
       </div>
     </div>
-  {:else}
+  {:else if ui.compact}
     <div class="stack hint">Stack empty</div>
   {/if}
 </div>
 
 <style>
   #middle {
+    /* A line: what happens must not move the board. */
     border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    background: rgba(12, 17, 15, 0.85);
-    padding: 6px 14px;
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    min-height: 58px;
+    position: relative;
+    height: 0;
+    z-index: 6;
+  }
+  .exile {
+    position: absolute;
+    left: 14px;
+    top: 0;
+    translate: 0 -50%;
+  }
+  :global(.compact-shell) .exile {
+    position: static;
+    translate: none;
   }
   .recent {
     flex: 1;
@@ -68,13 +78,24 @@
     font-weight: 700;
     font-size: 14px;
   }
+  .now,
+  .before {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .now.over {
     color: var(--pick);
   }
   :global(.compact-shell) #middle {
+    border-bottom: 1px solid var(--line);
+    background: rgba(12, 17, 15, 0.85);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
     padding: 4px 8px;
     gap: 8px;
-    min-height: 40px;
+    height: 40px;
   }
   :global(.compact-shell) .before {
     display: none;
@@ -96,6 +117,23 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+  /* The stack floats over the battlefield instead of stretching the strip. */
+  .stack.over {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    translate: 0 -50%;
+    z-index: 6;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(12, 17, 15, 0.82);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    pointer-events: none;
+  }
+  .stack.over :global(.card) {
+    pointer-events: auto;
   }
   .pile {
     display: flex;

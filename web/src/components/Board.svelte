@@ -37,8 +37,10 @@
     min-width: 0;
     overflow-x: hidden;
     overflow-y: auto;
+    /* No scrollbar (the wheel scrolls): a card in flight must not narrow the board. */
+    scrollbar-width: none;
   }
-  #board > :global(*) {
+  #board >:global(*) {
     flex-shrink: 0;
     /* The rows fit the board (the hand overlaps, permanents shrink) instead of widening it. */
     min-width: 0;

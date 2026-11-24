@@ -19,7 +19,7 @@
   const mid = $derived((hand.length - 1) / 2);
 </script>
 
-{#if hand.length}
+{#if hand.length || !ui.compact}
   <div
     class="handstrip"
     class:top
@@ -41,7 +41,10 @@
   .handstrip {
     --card-w: 80px;
     --card-h: 111px;
-    padding: 10px 14px 6px;
+    /* Room for the fan's droop; as tall when empty, so the board doesn't move. */
+    padding: 10px 14px 20px;
+    box-sizing: border-box;
+    height: 142px;
     background: linear-gradient(to top, rgba(5, 7, 7, 0.85), rgba(5, 7, 7, 0.55));
     display: flex;
     align-items: flex-start;
@@ -52,12 +55,15 @@
   .handstrip.top {
     border-top: none;
     border-bottom: 1px solid var(--line);
+    padding: 6px 14px 10px;
+    height: 128px;
     background: linear-gradient(to bottom, rgba(5, 7, 7, 0.85), rgba(5, 7, 7, 0.55));
     align-items: flex-end;
   }
   :global(.compact-shell) .handstrip {
     --card-w: 60px;
     --card-h: 84px;
+    height: auto;
     padding: 8px 6px 4px;
   }
   /* Phones: your hand stays at the bottom of the board while the board scrolls. */
@@ -75,6 +81,7 @@
   .handstrip.hidden {
     --card-w: 34px;
     --card-h: 47px;
+    height: auto;
     padding: 6px 14px;
   }
   .slot {

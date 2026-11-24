@@ -22,7 +22,7 @@
   let innerW = $state(1200);
   const landscape = $derived(innerW > height);
   const columns = $derived(
-    Math.max(new Set(lands.map((o) => `${o.name}|${o.tapped}`)).size, perms.length + perms.filter((o) => o.tapped).length * 0.4),
+    Math.max([...new Set(lands.map((o) => `${o.name}|${o.tapped}`))].reduce((n, k) => n + (k.endsWith('|true') ? 1.4 : 1), 0), perms.length + perms.filter((o) => o.tapped).length * 0.4),
   );
   // Two rows per half, four in all, besides the hands, the middle and the margins.
   // On phones the bars and the decision take ~400px, and the cards may go smaller (the board
@@ -30,7 +30,7 @@
   const scale = $derived(
     ui.compact
       ? Math.max(0.45, Math.min(0.8, (width - 16) / Math.max(1, columns * 100), (height - (landscape ? 150 : 430)) / (4 * 128 + 40)))
-      : Math.max(0.55, Math.min(1, (width - 40) / Math.max(1, columns * 108), (height - 330) / (4 * 128 + 60))),
+      : Math.max(0.55, Math.min(1, (width - 40) / Math.max(1, columns * 108), (height - 320 - (game.watch ? 48 : 0)) / (4 * 128 + 60))),
   );
 </script>
 
@@ -65,8 +65,9 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    min-height: 170px;
-    flex: 1 0 auto;
+    /* Halves of equal height, whatever is on them (unless one needs more). */
+    min-height: max-content;
+    flex: 1 0 0;
     transition: background 0.4s;
   }
   .half.active.s0 {
