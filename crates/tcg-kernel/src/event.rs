@@ -527,6 +527,12 @@ pub enum Event {
     Foretell {
         object: ObjectId,
     },
+    /// A permanent gets (or, with no value, loses) a named designation (701.37b, 701.54b).
+    Designate {
+        object: ObjectId,
+        name: alloc::string::String,
+        value: Option<i64>,
+    },
     /// 702.171a: the permanent becomes saddled (until end of turn).
     Saddle {
         object: ObjectId,

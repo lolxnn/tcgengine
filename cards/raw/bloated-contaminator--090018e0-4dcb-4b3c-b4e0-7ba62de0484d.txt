@@ -1,0 +1,11 @@
+name: Bloated Contaminator
+oracle_id: 090018e0-4dcb-4b3c-b4e0-7ba62de0484d
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Phyrexian Beast
+power/toughness: 4/4
+oracle_text:
+  Trample
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  Whenever this creature deals combat damage to a player, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Toxic, Trample, Proliferate

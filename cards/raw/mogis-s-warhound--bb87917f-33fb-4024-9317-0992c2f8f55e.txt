@@ -1,0 +1,11 @@
+name: Mogis's Warhound
+oracle_id: bb87917f-33fb-4024-9317-0992c2f8f55e
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment Creature — Dog
+power/toughness: 2/2
+oracle_text:
+  Bestow {2}{R} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  This creature attacks each combat if able.
+  Enchanted creature gets +2/+2 and attacks each combat if able.
+keywords: Bestow

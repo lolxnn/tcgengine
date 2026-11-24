@@ -1,0 +1,11 @@
+name: Emperor of Bones
+oracle_id: cb70a360-898e-443a-b053-38e35ea2baa2
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Skeleton Noble
+power/toughness: 2/2
+oracle_text:
+  At the beginning of combat on your turn, exile up to one target card from a graveyard.
+  {1}{B}: Adapt 2.
+  Whenever one or more +1/+1 counters are put on this creature, put a creature card exiled with this creature onto the battlefield under your control with a finality counter on it. It gains haste. Sacrifice it at the beginning of the next end step.
+keywords: Adapt

@@ -1,0 +1,9 @@
+name: War of the Last Alliance
+oracle_id: e376702a-f56e-4e47-aa8c-3f80384d12a9
+layout: saga
+mana_cost: {3}{W}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I, II — Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.
+  III — Creatures you control gain double strike until end of turn. The Ring tempts you.

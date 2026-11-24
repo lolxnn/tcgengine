@@ -1,0 +1,11 @@
+name: Polis Crusher
+oracle_id: ffd6f55f-2592-46a5-94da-cb9424783004
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Creature — Cyclops
+power/toughness: 4/4
+oracle_text:
+  Trample, protection from enchantments
+  {4}{R}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  Whenever this creature deals combat damage to a player, if this creature is monstrous, destroy target enchantment that player controls.
+keywords: Protection, Trample, Monstrosity

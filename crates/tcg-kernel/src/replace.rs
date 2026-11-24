@@ -954,7 +954,7 @@ impl Game {
 
     /// 120.3: the results of a damage event, as events of the same batch.
     fn damage_results(&self, e: &Event) -> Vec<Event> {
-        let Event::Damage { source, to, amount, wither, infect, deathtouch, .. } = e else { return Vec::new() };
+        let Event::Damage { source, to, amount, combat, wither, infect, deathtouch, .. } = e else { return Vec::new() };
         let mut out = Vec::new();
         // 120.10: excess damage: beyond lethal damage to a creature (120.6, 702.2c: any from a
         // deathtouch source), beyond loyalty or defense; the greatest of those that apply.
@@ -987,6 +987,27 @@ impl Game {
             } else {
                 Event::LifeLoss { player: *p, amount: *amount }
             });
+        }
+        // 120.3g, 702.164c: combat damage to a player by a creature with toxic: also poison counters
+        // equal to its total toxic value (702.164b).
+        if let DamageTarget::Player(p) = to
+            && *combat
+        {
+            let toxic: i64 = self
+                .legal_mods_env(crate::chars::Subject::Object(*source))
+                .iter()
+                .map(|(m, ctx, env)| match m {
+                    tcg_ir::Mod::Toxic(n) => self.eval(*ctx, env, n).int().max(0),
+                    _ => 0,
+                })
+                .sum();
+            if toxic > 0 {
+                out.push(Event::PutPlayerCounters {
+                    player: *p,
+                    kind: alloc::string::String::from("poison"),
+                    amount: toxic as u32,
+                });
+            }
         }
         // 120.3d, 702.90c: to a creature, from a source with wither or infect: -1/-1 counters.
         if let DamageTarget::Object(o) = to

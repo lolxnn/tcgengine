@@ -1,0 +1,8 @@
+name: Relentless Rohirrim
+oracle_id: 1212cc74-ff66-479e-8e1b-504446e1c6d9
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Knight
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, the Ring tempts you.

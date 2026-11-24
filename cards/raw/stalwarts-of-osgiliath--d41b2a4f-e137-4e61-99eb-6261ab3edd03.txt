@@ -1,0 +1,9 @@
+name: Stalwarts of Osgiliath
+oracle_id: d41b2a4f-e137-4e61-99eb-6261ab3edd03
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Human Soldier
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, the Ring tempts you.
+  Whenever you draw your second card each turn, put a +1/+1 counter on this creature.

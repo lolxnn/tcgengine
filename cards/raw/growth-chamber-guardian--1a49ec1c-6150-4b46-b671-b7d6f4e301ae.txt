@@ -1,0 +1,10 @@
+name: Growth-Chamber Guardian
+oracle_id: 1a49ec1c-6150-4b46-b671-b7d6f4e301ae
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Crab Warrior
+power/toughness: 2/2
+oracle_text:
+  {2}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+  Whenever one or more +1/+1 counters are put on this creature, you may search your library for a card named Growth-Chamber Guardian, reveal it, put it into your hand, then shuffle.
+keywords: Adapt

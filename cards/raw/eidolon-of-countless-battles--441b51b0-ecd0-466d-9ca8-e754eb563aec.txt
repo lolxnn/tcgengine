@@ -1,0 +1,10 @@
+name: Eidolon of Countless Battles
+oracle_id: 441b51b0-ecd0-466d-9ca8-e754eb563aec
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Enchantment Creature — Spirit
+power/toughness: 0/0
+oracle_text:
+  Bestow {2}{W}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  This creature and enchanted creature each get +1/+1 for each creature you control and +1/+1 for each Aura you control.
+keywords: Bestow

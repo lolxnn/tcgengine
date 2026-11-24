@@ -1,0 +1,10 @@
+name: Ill-Tempered Cyclops
+oracle_id: 07f62413-92cc-4f44-a827-a7c3a7318602
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Cyclops
+power/toughness: 3/3
+oracle_text:
+  Trample
+  {5}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+keywords: Trample, Monstrosity

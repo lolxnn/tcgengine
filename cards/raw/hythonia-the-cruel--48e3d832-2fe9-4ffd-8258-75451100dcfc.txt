@@ -1,0 +1,11 @@
+name: Hythonia the Cruel
+oracle_id: 48e3d832-2fe9-4ffd-8258-75451100dcfc
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Legendary Creature — Gorgon
+power/toughness: 4/6
+oracle_text:
+  Deathtouch
+  {6}{B}{B}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  When Hythonia becomes monstrous, destroy all non-Gorgon creatures.
+keywords: Monstrosity, Deathtouch

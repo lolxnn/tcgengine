@@ -1,0 +1,11 @@
+name: Death Kiss
+oracle_id: 42410e81-f4a6-4501-82e4-6e745934976c
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Beholder
+power/toughness: 5/5
+oracle_text:
+  Whenever a creature an opponent controls attacks one of your opponents, double its power until end of turn.
+  {X}{X}{R}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)
+  When this creature becomes monstrous, goad up to X target creatures your opponents control.
+keywords: Goad, Monstrosity, Double

@@ -1,0 +1,10 @@
+name: Fleecemane Lion
+oracle_id: e3c8cdf7-a26a-45eb-9498-99b618cfba99
+layout: normal
+mana_cost: {G}{W}
+type_line: Creature — Cat
+power/toughness: 3/3
+oracle_text:
+  {3}{G}{W}: Monstrosity 1. (If this creature isn't monstrous, put a +1/+1 counter on it and it becomes monstrous.)
+  As long as this creature is monstrous, it has hexproof and indestructible.
+keywords: Monstrosity

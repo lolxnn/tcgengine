@@ -1,0 +1,12 @@
+name: Hypnotic Siren
+oracle_id: 54aede54-4f7d-40f5-bad0-2448293e2cf0
+layout: normal
+mana_cost: {U}
+type_line: Enchantment Creature — Siren
+power/toughness: 1/1
+oracle_text:
+  Bestow {5}{U}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Flying
+  You control enchanted creature.
+  Enchanted creature gets +1/+1 and has flying.
+keywords: Flying, Bestow

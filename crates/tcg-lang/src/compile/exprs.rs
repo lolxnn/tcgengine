@@ -74,6 +74,15 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: The number of different names among the objects, "differently named" (201.2b); an object without a
         //: name adds none. Yields a number.
         "names-among" => (Expr::NamesAmong(b(one(cx, &[Ty::Object, Ty::Objects])?)), Ty::Int),
+        //: (designation-value OBJECT NAME)
+        //: The value the object's designation of that name was given with (701.37c: the X of "monstrosity X");
+        //: 0 if it doesn't have the designation. Yields a number.
+        "designation-value" => {
+            let o = one(cx, &[Ty::Object])?;
+            let n =
+                l.get(2).ok_or_else(|| Error { message: "(designation-value OBJECT NAME)".into(), span: x.span() })?;
+            (Expr::DesignationValue(b(o), atom(n, "a designation")?.to_string()), Ty::Int)
+        }
         //: (counter-kinds OBJECT)
         //: The number of kinds of counters on the object (122.1). Yields a number.
         "counter-kinds" => (Expr::CounterKinds(b(one(cx, &[Ty::Object])?)), Ty::Int),
@@ -869,6 +878,9 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         //: (in-zone ZONE)
         //: An object that is in that zone now (400.1).
         "in-zone" => Pred::InZone(zone(arg(1)?)?),
+        //: (designated NAME)
+        //: A permanent with that designation (701.37b: monstrous), given by `designate`.
+        "designated" => Pred::Designated(atom(arg(1)?, "a designation")?.to_string()),
         //: (cast-via NAME)
         //: A spell cast by paying the alternative cost of that name (118.9) or the optional cost of that name, or
         //: the permanent it became: `(cast-via evoke)`.

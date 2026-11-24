@@ -1,0 +1,11 @@
+name: Arbor Colossus
+oracle_id: bec585af-0c59-46a7-838f-d747c80a9e97
+layout: normal
+mana_cost: {2}{G}{G}{G}
+type_line: Creature — Giant
+power/toughness: 6/6
+oracle_text:
+  Reach
+  {3}{G}{G}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  When this creature becomes monstrous, destroy target creature with flying an opponent controls.
+keywords: Reach, Monstrosity

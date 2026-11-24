@@ -1,0 +1,11 @@
+name: Alpha Deathclaw
+oracle_id: 0a7d0d1f-a5ac-4db9-860c-9fcbe3fd9e71
+layout: normal
+mana_cost: {4}{B}{G}
+type_line: Creature — Lizard Mutant
+power/toughness: 6/6
+oracle_text:
+  Menace, trample
+  When this creature enters or becomes monstrous, destroy target permanent.
+  {5}{B}{G}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)
+keywords: Trample, Menace, Monstrosity

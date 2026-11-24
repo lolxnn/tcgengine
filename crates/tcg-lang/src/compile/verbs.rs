@@ -423,6 +423,22 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: The exiled cards become foretold (702.143a, 702.143d): from a later turn, their owner may cast each
         //: for its printed foretell cost, as an alternative cost (601.2b, 601.2f-h), at its normal timing.
         "foretell" => Verb::Foretell(objs(0, cx)?),
+        //: (designate OBJECTS NAME [VALUE])
+        //: They get the designation NAME, a marker that lasts until they leave the battlefield and isn't
+        //: copiable (701.37b, 701.54b), with a number read by `designation-value` (1 if omitted).
+        "designate" => {
+            let n = pos
+                .get(1)
+                .ok_or_else(|| Error { message: "(designate OBJECTS NAME [VALUE])".into(), span: x.span() })?;
+            let v = if pos.len() > 2 { typed(2, &[Ty::Int], cx)? } else { Expr::Int(1) };
+            Verb::Designate(objs(0, cx)?, atom(n, "a designation")?.to_string(), Some(v))
+        }
+        //: (undesignate OBJECTS NAME)
+        //: They lose the designation NAME.
+        "undesignate" => {
+            let n = pos.get(1).ok_or_else(|| Error { message: "(undesignate OBJECTS NAME)".into(), span: x.span() })?;
+            Verb::Designate(objs(0, cx)?, atom(n, "a designation")?.to_string(), None)
+        }
         //: (become-saddled OBJECTS [:by CREATURES])
         //: They become saddled until end of turn (702.171a); `:by` records the creatures that saddled them.
         "become-saddled" => Verb::BecomeSaddled(

@@ -1,0 +1,11 @@
+name: Flitterstep Eidolon
+oracle_id: 4280191f-e2cb-4cee-a3b4-660b3efd62e9
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  Bestow {5}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  This creature can't be blocked.
+  Enchanted creature gets +1/+1 and can't be blocked.
+keywords: Bestow

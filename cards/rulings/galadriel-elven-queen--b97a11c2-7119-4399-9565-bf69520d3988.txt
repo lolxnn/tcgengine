@@ -1,0 +1,17 @@
+name: Galadriel, Elven-Queen
+oracle_id: b97a11c2-7119-4399-9565-bf69520d3988
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Abilities that trigger "whenever players finish voting" trigger once all players have voted or once all secret votes are revealed, but they won't go on the stack until the current spell or ability finishes resolving.
+- 2023-06-16 (wotc): As the Ring tempts you, you get an emblem named The Ring if you don't have one. Then your emblem gains its next ability and you choose a creature you control to become (or remain) your Ring-bearer.
+- 2023-06-16 (wotc): Each player can have only one emblem named The Ring and only one Ring-bearer at a time.
+- 2023-06-16 (wotc): Each player must vote for one of the available options. They can't abstain.
+- 2023-06-16 (wotc): Each time the Ring tempts you, you must choose a creature if you control one.
+- 2023-06-16 (wotc): If another Elf hasn't entered the battlefield under your control this turn as your beginning of combat step starts, Galadriel, Elven-Queen's ability won't trigger. No one will vote, and none of the other effects will happen. Putting another Elf onto the battlefield during the beginning of combat step won't cause the ability to trigger.
+- 2023-06-16 (wotc): If the creature you choose as your Ring-bearer was already your Ring-bearer, that still counts as choosing that creature as your Ring-bearer for the purpose of abilities that trigger "whenever you choose a creature as your Ring-bearer" or abilities that care about which creature was chosen as your Ring-bearer.
+- 2023-06-16 (wotc): In the case of non-secret voting, votes are cast in turn order, and each player will know the votes of players who voted beforehand.
+- 2023-06-16 (wotc): No player votes until the spell or ability resolves. Any responses to that spell or ability must be made without knowing the outcome of the vote.
+- 2023-06-16 (wotc): Some spells and abilities that cause the Ring to tempt you may require targets. If each target chosen is an illegal target as that spell or ability tries to resolve, it won't resolve. The Ring won't tempt you.
+- 2023-06-16 (wotc): The Ring can tempt you even if you don't control a creature. In this case, abilities that trigger "whenever the Ring tempts you" will still trigger.
+- 2023-06-16 (wotc): The Ring gains its abilities in order from top to bottom. Once it gains an ability, it has that ability for the rest of the game.
+- 2023-06-16 (wotc): The phrase "the vote is tied" refers only to when there is more than one choice that received the most votes. For example, if a 5-player vote from among three different choices ends 3 votes to 1 vote to 1 vote, the vote isn't tied.

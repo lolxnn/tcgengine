@@ -1,0 +1,10 @@
+name: Fetid Gargantua
+oracle_id: b8c35a80-2c72-49ff-af5c-e8885c97f6fc
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Horror
+power/toughness: 4/4
+oracle_text:
+  {2}{B}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+  Whenever one or more +1/+1 counters are put on this creature, you may draw two cards. If you do, you lose 2 life.
+keywords: Adapt

@@ -1,0 +1,9 @@
+name: Dúnedain Rangers
+oracle_id: 7de2a364-4383-437a-b6d6-55e4721a0141
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Ranger
+power/toughness: 4/4
+oracle_text:
+  Landfall — Whenever a land you control enters, if you don't control a Ring-bearer, the Ring tempts you.
+keywords: Landfall

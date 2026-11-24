@@ -1,0 +1,10 @@
+name: Hydra Trainer
+oracle_id: c428cbe2-17fd-4bd2-9810-de2561519f14
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Warrior
+power/toughness: 1/1
+oracle_text:
+  You may exert this creature as it attacks. When you do, target creature gets +X/+X until end of turn, where X is the number of counters on permanents you control. (An exerted creature won't untap during your next untap step.)
+  {2}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+keywords: Adapt, Exert

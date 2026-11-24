@@ -1,0 +1,10 @@
+name: Incubation Druid
+oracle_id: 34428f42-03ac-4795-8286-6cbea796df2b
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Druid
+power/toughness: 0/2
+oracle_text:
+  {T}: Add one mana of any type that a land you control could produce. If this creature has a +1/+1 counter on it, add three mana of that type instead.
+  {3}{G}{G}: Adapt 3. (If this creature has no +1/+1 counters on it, put three +1/+1 counters on it.)
+keywords: Adapt

@@ -1,0 +1,7 @@
+name: Chillerpillar
+oracle_id: 5607bc18-f3b7-40b0-b97d-2e06affa99ac
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): Chillerpillar gaining flying after it becomes blocked won’t remove the blocking creature from combat or cause Chillerpillar to become unblocked.
+- 2019-06-14 (wotc): Monstrous isn’t an ability that a creature has. It’s just something true about that creature. If the creature stops being a creature, loses its abilities, or loses its +1/+1 counters, it will continue to be monstrous.
+- 2019-06-14 (wotc): Once a creature becomes monstrous, it can’t become monstrous again. If the creature is already monstrous when the monstrosity ability resolves, nothing happens.

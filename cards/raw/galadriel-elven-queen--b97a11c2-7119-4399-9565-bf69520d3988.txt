@@ -1,0 +1,9 @@
+name: Galadriel, Elven-Queen
+oracle_id: b97a11c2-7119-4399-9565-bf69520d3988
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Legendary Creature — Elf Noble
+power/toughness: 4/5
+oracle_text:
+  Will of the council — At the beginning of combat on your turn, if another Elf entered the battlefield under your control this turn, starting with you, each player votes for dominion or guidance. If dominion gets more votes, the Ring tempts you, then you put a +1/+1 counter on your Ring-bearer. If guidance gets more votes or the vote is tied, draw a card.
+keywords: Will of the council

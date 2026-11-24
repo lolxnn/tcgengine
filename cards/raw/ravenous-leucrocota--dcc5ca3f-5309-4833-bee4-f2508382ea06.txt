@@ -1,0 +1,10 @@
+name: Ravenous Leucrocota
+oracle_id: dcc5ca3f-5309-4833-bee4-f2508382ea06
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Beast
+power/toughness: 2/4
+oracle_text:
+  Vigilance
+  {6}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+keywords: Vigilance, Monstrosity

@@ -1,0 +1,11 @@
+name: Necrogen Rotpriest
+oracle_id: 7d9a424e-cab1-410f-9c04-ee0025d04169
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Creature — Phyrexian Zombie Cleric
+power/toughness: 1/5
+oracle_text:
+  Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)
+  Whenever a creature you control with toxic deals combat damage to a player, that player gets an additional poison counter.
+  {1}{B}{G}: Target creature you control with toxic gains deathtouch until end of turn.
+keywords: Toxic

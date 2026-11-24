@@ -1,0 +1,10 @@
+name: Jawbone Duelist
+oracle_id: 14af3ec5-d90a-4560-a70a-8645765f1253
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Phyrexian Soldier
+power/toughness: 1/1
+oracle_text:
+  Double strike
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+keywords: Toxic, Double strike

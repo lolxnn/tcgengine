@@ -1,0 +1,6 @@
+name: Zegana, Utopian Speaker
+oracle_id: 04260930-ff38-4b35-9ec4-e89196a4f2c7
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): If a creature somehow loses all of its +1/+1 counters, it can adapt again and get more +1/+1 counters.
+- 2019-01-25 (wotc): You can always activate an ability that will cause a creature to adapt. As that ability resolves, if the creature has a +1/+1 counter on it for any reason, you simply won't put any +1/+1 counters on it.

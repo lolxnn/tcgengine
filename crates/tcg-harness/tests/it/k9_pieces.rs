@@ -795,3 +795,100 @@ fn simultaneous_damage_prevented_once() {
     assert_eq!(v.battlefield.iter().find(|o| o.id == wurm).unwrap().damage, 0, "all prevented");
     assert_eq!(d.game.chars(wurm).unwrap().toughness, Some(3), "one counter removed");
 }
+
+/// Monstrosity: the counters and the designation once only; "becomes monstrous" triggers, and
+/// X is read by the creature's other abilities. A copy isn't monstrous (not copiable).
+/// CR: 701.37a, 701.37b, 701.37c
+#[test]
+fn monstrosity() {
+    let src = r#"(card "Hydra" (cost {0}) (types creature) (pt 1 1)
+        (activated (cost {X}{G}) (monstrosity x))
+        (triggered (performs m (is this) :action monstrosity) (gain-life you (designation-value this monstrous)))
+        (static :if (holds this (designated monstrous)) (affect this (add-ability (keyword trample)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: [vec!["Forest"; 8], vec!["Hydra"]].concat(), ..Spec::default() },
+        Spec::default(),
+    );
+    let hydra = named(&d, "Hydra").unwrap();
+    let activate = |d: &mut Driver, x: u32| {
+        let act = legal(d)
+            .into_iter()
+            .find(|r| matches!(r, Response::Activate { source, .. } if *source == hydra))
+            .expect("monstrosity");
+        d.answer(act);
+        for _ in 0..40 {
+            let Some(p) = d.game.pending() else { break };
+            match p.kind {
+                DecisionKind::ChooseNumber { reason: Reason::ChooseX, .. } => d.answer(Response::Number(x)),
+                DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+                _ => break,
+            }
+        }
+        d.pass_until(|g| g.stack_len() == 0);
+    };
+    activate(&mut d, 3);
+    let c = d.game.chars(hydra).unwrap();
+    assert_eq!(c.power, Some(4));
+    assert!(c.has("trample"));
+    assert_eq!(d.game.life(P0), 23, "X = 3 as it became monstrous");
+    activate(&mut d, 2);
+    assert_eq!(d.game.chars(hydra).unwrap().power, Some(4), "already monstrous");
+    assert_eq!(d.game.life(P0), 23);
+}
+
+/// Adapt does nothing with a +1/+1 counter already there.
+/// CR: 701.46a
+#[test]
+fn adapt() {
+    let src = r#"(card "Newt" (cost {0}) (types creature) (pt 1 1) (activated (cost {0}) (adapt 2)))"#;
+    let mut d =
+        tcg_harness::scenario_with(cards(src), Spec { battlefield: vec!["Newt"], ..Spec::default() }, Spec::default());
+    let newt = named(&d, "Newt").unwrap();
+    for _ in 0..2 {
+        let act = legal(&d)
+            .into_iter()
+            .find(|r| matches!(r, Response::Activate { source, .. } if *source == newt))
+            .expect("adapt");
+        d.answer(act);
+        d.pass_until(|g| g.stack_len() == 0 && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority)));
+        assert_eq!(d.game.chars(newt).unwrap().power, Some(3));
+    }
+}
+
+/// Toxic: combat damage to a player also gives poison counters equal to the total toxic value,
+/// several toxic abilities added up, beside the life loss; noncombat damage doesn't.
+/// CR: 702.164a, 702.164b, 702.164c, 120.3g
+#[test]
+fn toxic_adds_up() {
+    let src = r#"(card "Viper" (cost {0}) (types creature) (pt 2 2) (keyword toxic 2)
+        (activated (cost {0}) (target t (players)) (damage this 1 t)))
+      (card "Nurse" (cost {0}) (types enchantment)
+        (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword toxic 1)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Viper", "Nurse", "Nurse"], ..Spec::default() },
+        Spec::default(),
+    );
+    let poison = |d: &Driver| {
+        d.game.view(Audience::Omniscient).players[1]
+            .counters
+            .iter()
+            .filter(|c| c.0 == "poison")
+            .map(|c| c.1)
+            .sum::<u32>()
+    };
+    let viper = named(&d, "Viper").unwrap();
+    let act = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, .. } if *source == viper))
+        .expect("ping");
+    d.answer(act);
+    d.answer(Response::Target(TargetChoice::Player(P1)));
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!((d.game.life(P1), poison(&d)), (19, 0), "noncombat damage");
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: viper, defender: P1 });
+    d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
+    assert_eq!((d.game.life(P1), poison(&d)), (17, 4), "2 + 1 + 1");
+}

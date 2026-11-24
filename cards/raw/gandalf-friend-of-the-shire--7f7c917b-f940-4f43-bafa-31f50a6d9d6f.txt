@@ -1,0 +1,11 @@
+name: Gandalf, Friend of the Shire
+oracle_id: 7f7c917b-f940-4f43-bafa-31f50a6d9d6f
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Avatar Wizard
+power/toughness: 2/4
+oracle_text:
+  Flash
+  You may cast sorcery spells as though they had flash.
+  Whenever the Ring tempts you, if you chose a creature other than Gandalf as your Ring-bearer, draw a card.
+keywords: Flash

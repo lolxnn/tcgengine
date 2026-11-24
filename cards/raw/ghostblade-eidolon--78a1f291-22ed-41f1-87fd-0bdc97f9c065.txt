@@ -1,0 +1,11 @@
+name: Ghostblade Eidolon
+oracle_id: 78a1f291-22ed-41f1-87fd-0bdc97f9c065
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  Bestow {5}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Double strike (This creature deals both first-strike and regular combat damage.)
+  Enchanted creature gets +1/+1 and has double strike.
+keywords: Bestow, Double strike

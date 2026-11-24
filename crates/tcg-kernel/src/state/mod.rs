@@ -446,6 +446,8 @@ pub(crate) struct Core {
     saddlers: Vec<(ObjectId, ObjectId)>,
     /// 702.170a: plotted cards, with the turn each became plotted.
     plotted: Vec<(ObjectId, u32)>,
+    /// Named designations of objects, each with its value (701.37, 701.54); sorted by object.
+    designations: Vec<(ObjectId, alloc::string::String, i64)>,
     /// 702.143a, 702.143c: foretold cards in exile, and spells cast from them, with the turn
     /// each became foretold.
     foretold: Vec<(ObjectId, u32)>,

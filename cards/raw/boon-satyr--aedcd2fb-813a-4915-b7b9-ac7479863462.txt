@@ -1,0 +1,11 @@
+name: Boon Satyr
+oracle_id: aedcd2fb-813a-4915-b7b9-ac7479863462
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Enchantment Creature — Satyr
+power/toughness: 4/2
+oracle_text:
+  Flash
+  Bestow {3}{G}{G} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Enchanted creature gets +4/+2.
+keywords: Bestow, Flash

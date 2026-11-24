@@ -1,0 +1,11 @@
+name: Swarmborn Giant
+oracle_id: 9d09697f-8c5c-4bf9-811f-2f847ee374f0
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Giant
+power/toughness: 6/6
+oracle_text:
+  When you're dealt combat damage, sacrifice this creature.
+  {4}{G}{G}: Monstrosity 2. (If this creature isn't monstrous, put two +1/+1 counters on it and it becomes monstrous.)
+  As long as this creature is monstrous, it has reach.
+keywords: Monstrosity

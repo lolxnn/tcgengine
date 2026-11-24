@@ -1,0 +1,8 @@
+name: Mirrormere Guardian
+oracle_id: 97c188c4-3f27-428e-a4f6-4213f44898fc
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Dwarf Soldier
+power/toughness: 4/2
+oracle_text:
+  When this creature dies, the Ring tempts you.

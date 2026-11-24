@@ -1,0 +1,10 @@
+name: Dune Mover
+oracle_id: 38d2176c-1a1e-4030-9c63-e28ba4a69b6d
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Phyrexian Golem
+power/toughness: 2/1
+oracle_text:
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  When this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.
+keywords: Toxic

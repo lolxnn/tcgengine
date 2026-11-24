@@ -1,0 +1,11 @@
+name: Sealock Monster
+oracle_id: 351c4f85-8792-4710-8cc9-d3e36657f6db
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Octopus
+power/toughness: 5/5
+oracle_text:
+  This creature can't attack unless defending player controls an Island.
+  {5}{U}{U}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  When this creature becomes monstrous, target land becomes an Island in addition to its other types.
+keywords: Monstrosity

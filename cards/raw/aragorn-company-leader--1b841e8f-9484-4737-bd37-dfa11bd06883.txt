@@ -1,0 +1,10 @@
+name: Aragorn, Company Leader
+oracle_id: 1b841e8f-9484-4737-bd37-dfa11bd06883
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Creature — Human Ranger
+power/toughness: 3/3
+oracle_text:
+  Whenever the Ring tempts you, if you chose a creature other than Aragorn as your Ring-bearer, put your choice of a counter from among first strike, vigilance, deathtouch, and lifelink on Aragorn.
+  Whenever you put one or more counters on Aragorn, put one of each of those kinds of counters on up to one other target creature.
+keywords: Vigilance, Deathtouch

@@ -1,0 +1,10 @@
+name: Shipbreaker Kraken
+oracle_id: dda7a088-61e3-4c47-b9e0-529fc047f77e
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Kraken
+power/toughness: 6/6
+oracle_text:
+  {6}{U}{U}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)
+  When this creature becomes monstrous, tap up to four target creatures. Those creatures don't untap during their controllers' untap steps for as long as you control this creature.
+keywords: Monstrosity

@@ -1,0 +1,8 @@
+name: Gollum's Bite
+oracle_id: cf0492de-cec5-4455-839f-212246b7e9ea
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Target creature gets -2/-2 until end of turn.
+  {3}{B}, Exile this card from your graveyard: The Ring tempts you. Activate only as a sorcery.

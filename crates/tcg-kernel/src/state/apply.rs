@@ -694,6 +694,15 @@ impl State {
                     self.core.foretold.push((*object, turn));
                 }
             }
+            Event::Designate { object, name, value } => {
+                let there = self.core.objects.get(object.0).is_some();
+                let d = &mut self.core.designations;
+                d.retain(|(o, n, _)| !(o == object && n == name));
+                if there && let Some(v) = value {
+                    d.push((*object, name.clone(), *v));
+                    d.sort();
+                }
+            }
             Event::Saddle { object, by } => {
                 if !self.core.saddled.contains(object) {
                     self.core.saddled.push(*object);
@@ -1123,6 +1132,8 @@ impl State {
                 }
             }
         }
+        // 701.37b: designations end as the object leaves (400.7).
+        self.core.designations.retain(|(x, ..)| *x != id);
         // 702.143c: a spell cast from a foretold card is a foretold spell; the card's entry goes.
         if old.zone == Zone::Exile
             && let Some(i) = self.core.foretold.iter().position(|(x, _)| *x == id)

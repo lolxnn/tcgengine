@@ -1,0 +1,10 @@
+name: Nyxborn Eidolon
+oracle_id: bd7fd82f-154a-4001-bb8f-7fb50ac77b6b
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment Creature — Spirit
+power/toughness: 2/1
+oracle_text:
+  Bestow {4}{B} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Enchanted creature gets +2/+1.
+keywords: Bestow

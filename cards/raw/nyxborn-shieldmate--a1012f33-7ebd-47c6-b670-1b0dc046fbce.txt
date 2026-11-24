@@ -1,0 +1,10 @@
+name: Nyxborn Shieldmate
+oracle_id: a1012f33-7ebd-47c6-b670-1b0dc046fbce
+layout: normal
+mana_cost: {W}
+type_line: Enchantment Creature — Human Soldier
+power/toughness: 1/2
+oracle_text:
+  Bestow {2}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Enchanted creature gets +1/+2.
+keywords: Bestow

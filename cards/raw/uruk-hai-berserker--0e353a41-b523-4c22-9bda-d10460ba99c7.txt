@@ -1,0 +1,8 @@
+name: Uruk-hai Berserker
+oracle_id: 0e353a41-b523-4c22-9bda-d10460ba99c7
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Orc Berserker
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, the Ring tempts you.

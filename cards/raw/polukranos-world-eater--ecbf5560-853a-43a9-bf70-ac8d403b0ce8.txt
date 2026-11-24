@@ -1,0 +1,10 @@
+name: Polukranos, World Eater
+oracle_id: ecbf5560-853a-43a9-bf70-ac8d403b0ce8
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Legendary Creature — Hydra
+power/toughness: 5/5
+oracle_text:
+  {X}{X}{G}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)
+  When Polukranos becomes monstrous, it deals X damage divided as you choose among any number of target creatures your opponents control. Each of those creatures deals damage equal to its power to Polukranos.
+keywords: Monstrosity

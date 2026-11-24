@@ -539,6 +539,18 @@ impl Game {
                     .collect(),
                 Capture::Moved,
             ),
+            Verb::Designate(x, name, value) => {
+                let value = value.as_ref().map(|v| ev(self, v).int());
+                (
+                    Cause::Effect,
+                    live(self, x)
+                        .into_iter()
+                        .filter(|&o| on(self, o, Zone::Battlefield) || on(self, o, Zone::Command))
+                        .map(|object| Event::Designate { object, name: name.clone(), value })
+                        .collect(),
+                    Capture::Moved,
+                )
+            }
             Verb::Foretell(x) => (
                 Cause::Effect,
                 live(self, x)

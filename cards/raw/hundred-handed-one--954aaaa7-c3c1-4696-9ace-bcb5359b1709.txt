@@ -1,0 +1,11 @@
+name: Hundred-Handed One
+oracle_id: 954aaaa7-c3c1-4696-9ace-bcb5359b1709
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Giant
+power/toughness: 3/5
+oracle_text:
+  Vigilance
+  {3}{W}{W}{W}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  As long as this creature is monstrous, it has reach and can block an additional ninety-nine creatures each combat.
+keywords: Vigilance, Monstrosity

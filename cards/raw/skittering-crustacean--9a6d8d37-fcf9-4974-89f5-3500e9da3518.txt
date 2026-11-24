@@ -1,0 +1,10 @@
+name: Skittering Crustacean
+oracle_id: 9a6d8d37-fcf9-4974-89f5-3500e9da3518
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Crab
+power/toughness: 2/3
+oracle_text:
+  {6}{U}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)
+  As long as this creature is monstrous, it has hexproof. (It can't be the target of spells or abilities your opponents control.)
+keywords: Monstrosity

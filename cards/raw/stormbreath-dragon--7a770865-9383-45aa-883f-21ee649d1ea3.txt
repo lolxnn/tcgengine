@@ -1,0 +1,11 @@
+name: Stormbreath Dragon
+oracle_id: 7a770865-9383-45aa-883f-21ee649d1ea3
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying, haste, protection from white
+  {5}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  When this creature becomes monstrous, it deals damage to each opponent equal to the number of cards in that player's hand.
+keywords: Flying, Protection, Haste, Monstrosity

@@ -1,0 +1,10 @@
+name: Scroll of Isildur
+oracle_id: aa9a45a5-0250-465b-962e-f2d45dea26f9
+layout: saga
+mana_cost: {2}{U}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Gain control of up to one target artifact for as long as you control this Saga. The Ring tempts you.
+  II — Tap up to two target creatures. Put a stun counter on each of them.
+  III — Draw a card for each tapped creature target opponent controls.

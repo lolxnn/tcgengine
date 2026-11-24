@@ -14,11 +14,11 @@ workflow of converting a card, are in the card-conversion skill.
 | Abilities | 6 | 0 |
 | Rules of a static ability or an effect | 11 | 0 |
 | Statements: targets, choices, control flow | 23 | 0 |
-| Verbs: statements that change the game | 53 | 0 |
+| Verbs: statements that change the game | 55 | 0 |
 | Cost parts | 13 | 0 |
-| Expressions | 76 | 0 |
-| Predicates | 66 | 0 |
-| Modifications: what an `affect` or an effect changes | 67 | 0 |
+| Expressions | 77 | 0 |
+| Predicates | 67 | 0 |
+| Modifications: what an `affect` or an effect changes | 68 | 0 |
 | Event patterns: what triggers and replacements match | 37 | 0 |
 
 ## Card fields
@@ -515,6 +515,12 @@ Create N tokens of that definition (111.1), under P's control (default: you). `:
 
 The source deals N damage to the object, player or target (120.1); `:unpreventable` is "can't be prevented" (615.12).
 
+### `designate`
+
+`(designate OBJECTS NAME [VALUE])`
+
+They get the designation NAME, a marker that lasts until they leave the battlefield and isn't copiable (701.37b, 701.54b), with a number read by `designation-value` (1 if omitted).
+
 ### `destroy`
 
 `(destroy OBJECTS [:no-regenerate])`
@@ -730,6 +736,12 @@ Turn them face up (708.8).
 `(unattach OBJECTS)`
 
 They become unattached and stay on the battlefield (701.3d).
+
+### `undesignate`
+
+`(undesignate OBJECTS NAME)`
+
+They lose the designation NAME.
 
 ### `unprepare`
 
@@ -954,6 +966,12 @@ The player the attacker (default: this creature) attacks or was attacking, or wh
 `(defending-players)`
 
 Every defending player of this combat, in turn order: one with two players (506.2), each opponent the active player may attack otherwise (802.2). Yields players.
+
+### `designation-value`
+
+`(designation-value OBJECT NAME)`
+
+The value the object's designation of that name was given with (701.37c: the X of "monstrosity X"); 0 if it doesn't have the designation. Yields a number.
 
 ### `devotion`
 
@@ -1420,6 +1438,12 @@ Atom: an object that was dealt damage this turn, by any source.
 `(dealt-damage-by OBJECT)`
 
 An object that was dealt damage this turn by the object.
+
+### `designated`
+
+`(designated NAME)`
+
+A permanent with that designation (701.37b: monstrous), given by `designate`.
 
 ### `drawn-this-turn`
 
@@ -2084,6 +2108,12 @@ Objects (spells): only mana whose source (106.3) is a permanent matching PRED ca
 `(switch-pt)`
 
 Objects: their power and toughness are switched. Layer 7d (613.4d).
+
+### `toxic-value`
+
+`(toxic-value N)`
+
+Objects: a toxic ability's N (702.164a): combat damage a creature deals to a player also gives that player poison counters equal to the sum of its toxic values (702.164b-c). The keyword `toxic` is this.
 
 ### `unblockable`
 

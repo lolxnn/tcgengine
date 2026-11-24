@@ -1,0 +1,11 @@
+name: Celestial Archon
+oracle_id: d2b29bb0-9fb5-46cd-a546-fa6c4ff6113c
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Enchantment Creature — Archon
+power/toughness: 4/4
+oracle_text:
+  Bestow {5}{W}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Flying, first strike
+  Enchanted creature gets +4/+4 and has flying and first strike.
+keywords: Flying, First strike, Bestow

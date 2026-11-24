@@ -68,6 +68,7 @@ impl State {
                 saddlers: Vec::new(),
                 plotted: Vec::new(),
                 foretold: Vec::new(),
+                designations: Vec::new(),
                 spent_perm: Vec::new(),
                 spent_from_perm: Vec::new(),
                 prepare_copies: Vec::new(),
@@ -221,6 +222,10 @@ impl State {
     /// 702.171b: whether the permanent is saddled.
     pub(crate) fn saddled(&self, o: ObjectId) -> bool {
         self.core.saddled.contains(&o)
+    }
+    /// 701.37b, 701.54b: the value of `o`'s designation of that name, if it has it.
+    pub(crate) fn designation(&self, o: ObjectId, name: &str) -> Option<i64> {
+        self.core.designations.iter().find(|(x, n, _)| *x == o && n == name).map(|(.., v)| *v)
     }
     /// 702.143a, 702.143c: the turn `o` became foretold, if it is a foretold card in exile or a
     /// spell that was one.

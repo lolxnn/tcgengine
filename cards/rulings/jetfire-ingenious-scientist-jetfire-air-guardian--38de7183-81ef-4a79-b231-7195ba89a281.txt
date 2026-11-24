@@ -1,0 +1,20 @@
+name: Jetfire, Ingenious Scientist // Jetfire, Air Guardian
+oracle_id: 38de7183-81ef-4a79-b231-7195ba89a281
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): "Living metal" means "As long as it's your turn, this permanent is an artifact creature in addition to its other types."
+- 2022-10-14 (wotc): "More Than Meets the Eye [cost]" means "You may cast this card converted by paying [cost] rather than its mana cost." It functions in any zone from which the spell can be cast.
+- 2022-10-14 (wotc): A spell cast this way enters the battlefield with its back face up.
+- 2022-10-14 (wotc): Any triggered ability of another card that triggers whenever a permanent transforms will also trigger whenever a permanent converts.
+- 2022-10-14 (wotc): Because it has a target, Jetfire, Ingenious Scientist's activated ability isn't a mana ability. It uses the stack and can be responded to.
+- 2022-10-14 (wotc): Converting a permanent doesn't affect any Auras or Equipment that are attached to it. Similarly, any counters on the permanent will remain on that permanent after it converts. Any continuous effects from a resolved spell or ability will continue to affect it. Any spells or abilities on the stack that target a permanent continue to do so after that permanent converts.
+- 2022-10-14 (wotc): If a static ability of another permanent applies only to noncreature permanents, that ability applies to a Vehicle with living metal only during your opponents' turns. For example, if you control Arcee, Acrobatic Coupe and March of the Machines, Arcee will be a 2/2 artifact creature during your turn and a 3/3 artifact creature (because its mana value is 3) during each opponent's turn.
+- 2022-10-14 (wotc): If you copy a permanent spell cast this way, the copy has the characteristics of the card's back face, even though it isn't itself a double-faced card.
+- 2022-10-14 (wotc): Mana that you add with Jetfire, Ingenious Scientist's activated ability can be used on anything that isn't a nonartifact spell. This includes paying costs to activate abilities of both artifact and nonartifact permanents, paying ward costs, and so on.
+- 2022-10-14 (wotc): Similarly, an ability of another card that instructs you to "transform" one of these cards will cause you to convert it, even if that ability doesn't use the word "convert."
+- 2022-10-14 (wotc): The convert keyword action functions the same way as the transform keyword action found on some other cards; to convert a permanent on the battlefield, turn it over so that its other face is up.
+- 2022-10-14 (wotc): The cost is an alternative cost, so it can't be combined with any other alternative costs. It can be combined with any applicable additional costs.
+- 2022-10-14 (wotc): The mana value of a converted permanent on the battlefield is equal to the mana value of the card's front face, no matter which face is up.
+- 2022-10-14 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost (such as a More Than Meets the Eye cost) you're paying, add any cost increases, then apply any cost reductions. The mana value of a spell cast using More Than Meets the Eye is determined by the mana cost on the front face of the card, no matter what the total cost to cast the spell was.
+- 2022-10-14 (wotc): When you cast a spell using its More Than Meets the Eye ability, the card is put onto the stack with its back face up. The resulting spell has all characteristics of that face.
+- 2022-10-14 (wotc): While it's a creature, the Vehicle has its printed power and toughness.

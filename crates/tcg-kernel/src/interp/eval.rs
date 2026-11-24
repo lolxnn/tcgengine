@@ -470,6 +470,10 @@ impl Game {
                 let bits = ev(set).objects().into_iter().filter_map(cv).fold(0u8, |m, c| m | (c.colors & 0x1f));
                 Value::Int(i64::from(bits.count_ones()))
             }
+            Expr::DesignationValue(o, n) => {
+                let id = ev(o).objects().first().copied();
+                Value::Int(id.and_then(|i| self.state.designation(i, n)).unwrap_or(0))
+            }
             Expr::CounterKinds(o) => {
                 let id = ev(o).objects().first().copied();
                 let n = id
@@ -773,6 +777,7 @@ impl Game {
                 None => false,
             },
             Pred::Plotted => self.state.plotted(id).is_some(),
+            Pred::Designated(n) => self.state.designation(id, n).is_some(),
             Pred::Foretold => self.state.foretold(id).is_some(),
             Pred::CastVia(l) => {
                 self.state.cast_via(id) == Some(l.as_str())

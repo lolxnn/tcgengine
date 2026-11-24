@@ -1,0 +1,10 @@
+name: Crawling Chorus
+oracle_id: 99ba0d4f-b2bf-48ea-95d6-b6b85ee077ab
+layout: normal
+mana_cost: {W}
+type_line: Creature — Phyrexian Horror
+power/toughness: 1/1
+oracle_text:
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  When this creature dies, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
+keywords: Toxic

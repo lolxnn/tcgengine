@@ -1,0 +1,12 @@
+name: Nazgûl
+oracle_id: 48a62778-7c11-486f-a0e1-020c283a7ef9
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Wraith Knight
+power/toughness: 1/2
+oracle_text:
+  Deathtouch
+  When this creature enters, the Ring tempts you.
+  Whenever the Ring tempts you, put a +1/+1 counter on each Wraith you control.
+  A deck can have up to nine cards named Nazgûl.
+keywords: Deathtouch

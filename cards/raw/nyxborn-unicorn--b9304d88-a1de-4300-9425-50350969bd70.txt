@@ -1,0 +1,11 @@
+name: Nyxborn Unicorn
+oracle_id: b9304d88-a1de-4300-9425-50350969bd70
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment Creature — Unicorn
+power/toughness: 2/2
+oracle_text:
+  Bestow {3}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+  Enchanted creature gets +2/+2 and has mentor.
+keywords: Mentor, Bestow

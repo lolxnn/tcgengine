@@ -1,0 +1,10 @@
+name: Ichorspit Basilisk
+oracle_id: 5a2f8474-b032-4567-a569-3f9725805f10
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Phyrexian Basilisk
+power/toughness: 1/3
+oracle_text:
+  Deathtouch
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+keywords: Toxic, Deathtouch

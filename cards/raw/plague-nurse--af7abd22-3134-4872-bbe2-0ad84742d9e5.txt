@@ -1,0 +1,10 @@
+name: Plague Nurse
+oracle_id: af7abd22-3134-4872-bbe2-0ad84742d9e5
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Phyrexian Cleric
+power/toughness: 3/4
+oracle_text:
+  Toxic 2
+  {2}{G}: Each other creature you control with toxic gains toxic 1 until end of turn. Activate only once each turn. (A player dealt combat damage by a creature with toxic also gets poison counters equal to that creature's total toxic value.)
+keywords: Toxic

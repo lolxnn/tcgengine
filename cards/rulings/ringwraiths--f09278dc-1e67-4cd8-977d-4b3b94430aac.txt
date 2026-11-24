@@ -1,0 +1,6 @@
+name: Ringwraiths
+oracle_id: f09278dc-1e67-4cd8-977d-4b3b94430aac
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If the target is not legal as Ringwraiths's first ability tries to resolve, the ability is removed from the stack. The creature's controller won't lose life.
+- 2023-06-16 (wotc): The Ring can tempt you even if you don't control a creature. In this case, abilities that trigger "whenever the Ring tempts you" will still trigger.

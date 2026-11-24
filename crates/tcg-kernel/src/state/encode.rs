@@ -347,6 +347,19 @@ impl State {
                 s.u32(*t);
             }
         }
+        // 701.37b: written only when there are some.
+        if !c.designations.is_empty() {
+            s.u8(0x5f);
+            s.len(c.designations.len());
+            for (o, n, v) in &c.designations {
+                o.canon(s);
+                s.len(n.len());
+                for b in n.bytes() {
+                    s.u8(b);
+                }
+                s.u64(*v as u64);
+            }
+        }
         // 702.143a: written only when there are some.
         if !c.foretold.is_empty() {
             s.u8(0x5e);

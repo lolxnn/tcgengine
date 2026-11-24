@@ -1,0 +1,7 @@
+name: Alpha Deathclaw
+oracle_id: 0a7d0d1f-a5ac-4db9-860c-9fcbe3fd9e71
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): An ability that triggers when a creature becomes monstrous won’t trigger if that creature isn’t on the battlefield when its monstrosity ability resolves.
+- 2024-03-08 (wotc): Monstrous isn’t an ability that a creature has. It’s just something true about that creature. If the creature stops being a creature or loses its abilities, it will continue to be monstrous.
+- 2024-03-08 (wotc): Once a creature becomes monstrous, it can’t become monstrous again. If the creature is already monstrous when the monstrosity ability resolves, nothing happens.

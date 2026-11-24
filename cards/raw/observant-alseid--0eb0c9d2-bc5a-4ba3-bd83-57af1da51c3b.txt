@@ -1,0 +1,11 @@
+name: Observant Alseid
+oracle_id: 0eb0c9d2-bc5a-4ba3-bd83-57af1da51c3b
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment Creature — Nymph
+power/toughness: 2/2
+oracle_text:
+  Bestow {4}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Vigilance
+  Enchanted creature gets +2/+2 and has vigilance.
+keywords: Vigilance, Bestow

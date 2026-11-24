@@ -1,0 +1,9 @@
+name: Ringwraiths
+oracle_id: f09278dc-1e67-4cd8-977d-4b3b94430aac
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Wraith Knight
+power/toughness: 5/5
+oracle_text:
+  When this creature enters, target creature an opponent controls gets -3/-3 until end of turn. If that creature is legendary, its controller loses 3 life.
+  When the Ring tempts you, return this card from your graveyard to your hand.

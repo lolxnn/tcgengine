@@ -1,0 +1,10 @@
+name: Enraged Huorn
+oracle_id: 8a7dbf4e-f121-40c5-a688-3398e04c1311
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Treefolk
+power/toughness: 4/5
+oracle_text:
+  Trample
+  When this creature enters, the Ring tempts you.
+keywords: Trample

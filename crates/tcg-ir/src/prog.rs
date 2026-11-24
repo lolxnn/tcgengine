@@ -103,6 +103,8 @@ pub enum Pred {
     Saddled,
     /// 702.170a: a plotted card (in exile).
     Plotted,
+    /// A permanent with the named designation (701.37b monstrous, 701.54b Ring-bearer).
+    Designated(alloc::string::String),
     /// 702.143c: a foretold card in exile, or a spell that was a foretold card.
     Foretold,
     /// 118.9: a spell (or the permanent it became) cast with the alternative cost of this name.
@@ -329,6 +331,8 @@ pub enum Expr {
     NamesAmong(Box<Expr>),
     /// The number of kinds of counters on an object (122.1).
     CounterKinds(Box<Expr>),
+    /// 701.37c: the value the object's named designation was given with (0: it hasn't it).
+    DesignationValue(Box<Expr>, alloc::string::String),
     /// A mana cost N times over (cumulative upkeep: "[cost] for each age counter", 702.24a).
     ManaTimes(Box<Expr>, Box<Expr>),
     /// 105.1: the number of different colors among these objects ("for each color among
@@ -628,6 +632,9 @@ pub enum Verb {
     BecomeSaddled(Expr, Option<Expr>),
     /// 702.170a, 702.170c: the exiled cards become plotted (this turn).
     Plot(Expr),
+    /// 701.37b, 701.54b: the permanents get the named designation, with a value, or lose it
+    /// (`None`).
+    Designate(Expr, alloc::string::String, Option<Expr>),
     /// 702.143a, 702.143d: the exiled cards become foretold (this turn).
     Foretell(Expr),
     /// 702.95a, 702.95c: pair two creatures (soulbond), if both are still unpaired creatures on
@@ -1150,6 +1157,8 @@ pub enum Mod {
     /// 509.1a: can block this many additional creatures (an expression: "for each Equipment
     /// attached to it").
     BlockAdditional(Expr),
+    /// 702.164: a toxic ability's N; a creature's total toxic value is their sum (702.164b).
+    Toxic(Expr),
     /// Can be blocked only by creatures matching (flying: `(or (has flying) (has reach))`).
     BlockRestriction(Pred),
     /// Players: can't cast spells matching.

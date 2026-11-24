@@ -1,0 +1,12 @@
+name: Indebted Spirit
+oracle_id: c4c0a622-7325-4024-8b2e-6335f9a729e9
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Auras attached to a creature don't become tapped when the creature becomes tapped. Except in some rare cases, an Aura with bestow remains untapped when it becomes unattached and becomes a creature.
+- 2024-06-07 (wotc): Because blockers are chosen all at once, you can't block with a creature with afterlife, wait for it to die, then block with the resulting Spirit tokens.
+- 2024-06-07 (wotc): If Indebted Spirit is put into a graveyard from the battlefield while it's an Aura, its afterlife ability will still trigger.
+- 2024-06-07 (wotc): If a bestowed Indebted Spirit and the creature it's attached to are put into a graveyard from the battlefield at the same time, each of their afterlife abilities will trigger.
+- 2024-06-07 (wotc): If a permanent with bestow enters the battlefield by any method other than being cast, it will be an enchantment creature. You can't choose to pay the bestow cost and have it become an Aura.
+- 2024-06-07 (wotc): On the stack, a spell with bestow is either a creature spell or an Aura spell. It's never both, although it's an enchantment spell in either case.
+- 2024-06-07 (wotc): Unlike other Aura spells, an Aura spell with bestow isn't countered if its target is illegal as it begins to resolve. Rather, the effect making it an Aura spell ends, it loses enchant creature, it returns to being an enchantment creature spell, and it resolves and enters the battlefield as an enchantment creature.
+- 2024-06-07 (wotc): Unlike other Auras, an Aura with bestow isn't put into its owner's graveyard if it becomes unattached. Rather, the effect making it an Aura ends, it loses enchant creature, and it remains on the battlefield as an enchantment creature. It can attack (and its {T} abilities can be activated, if it has any) on the turn it becomes unattached if it's been under your control continuously, even as an Aura, since your most recent turn began.

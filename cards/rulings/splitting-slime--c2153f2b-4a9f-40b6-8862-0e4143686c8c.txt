@@ -1,0 +1,5 @@
+name: Splitting Slime
+oracle_id: c2153f2b-4a9f-40b6-8862-0e4143686c8c
+source: Scryfall rulings API
+
+- 2016-08-23 (wotc): The token that’s put onto the battlefield isn’t monstrous at first. If you activate the token’s ability, it will get counters, it will become monstrous, and a new token will be put onto the battlefield.

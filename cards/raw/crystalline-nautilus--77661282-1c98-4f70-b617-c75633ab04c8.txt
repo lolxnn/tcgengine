@@ -1,0 +1,11 @@
+name: Crystalline Nautilus
+oracle_id: 77661282-1c98-4f70-b617-c75633ab04c8
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment Creature — Nautilus
+power/toughness: 4/4
+oracle_text:
+  Bestow {3}{U}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  When this permanent becomes the target of a spell or ability, sacrifice it.
+  Enchanted creature gets +4/+4 and has "When this creature becomes the target of a spell or ability, sacrifice it."
+keywords: Bestow

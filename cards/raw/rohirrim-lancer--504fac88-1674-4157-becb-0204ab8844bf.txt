@@ -1,0 +1,10 @@
+name: Rohirrim Lancer
+oracle_id: 504fac88-1674-4157-becb-0204ab8844bf
+layout: normal
+mana_cost: {R}
+type_line: Creature — Human Knight
+power/toughness: 1/1
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  When this creature dies, the Ring tempts you.
+keywords: Menace

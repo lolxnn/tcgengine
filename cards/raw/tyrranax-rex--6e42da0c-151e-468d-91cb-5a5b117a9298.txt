@@ -1,0 +1,11 @@
+name: Tyrranax Rex
+oracle_id: 6e42da0c-151e-468d-91cb-5a5b117a9298
+layout: normal
+mana_cost: {4}{G}{G}{G}
+type_line: Creature — Phyrexian Dinosaur
+power/toughness: 8/8
+oracle_text:
+  This spell can't be countered.
+  Trample, ward {4}, haste
+  Toxic 4 (Players dealt combat damage by this creature also get four poison counters.)
+keywords: Toxic, Haste, Trample, Ward

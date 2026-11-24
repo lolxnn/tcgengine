@@ -1,0 +1,10 @@
+name: Skatewing Spy
+oracle_id: 49701c15-c6f7-4b72-9e89-d34148e5c675
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Vedalken Rogue Mutant
+power/toughness: 2/3
+oracle_text:
+  {5}{U}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+  Each creature you control with a +1/+1 counter on it has flying.
+keywords: Adapt

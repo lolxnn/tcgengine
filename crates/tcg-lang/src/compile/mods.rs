@@ -295,6 +295,16 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 e
             }
         }),
+        //: (toxic-value N)
+        //: Objects: a toxic ability's N (702.164a): combat damage a creature deals to a player also gives that
+        //: player poison counters equal to the sum of its toxic values (702.164b-c). The keyword `toxic` is
+        //: this.
+        "toxic-value" => {
+            let n = l.get(1).ok_or_else(|| Error { message: "(toxic-value N)".into(), span: x.span() })?;
+            let (e, t) = expr(n, cx)?;
+            expect(n, t, &[Ty::Int], "a number")?;
+            Mod::Toxic(e)
+        }
         //: (block-restriction PRED)
         //: Objects: these attackers can't be blocked except by creatures matching PRED (509.1b); flying is `(or
         //: (has flying) (has reach))` (702.9b).

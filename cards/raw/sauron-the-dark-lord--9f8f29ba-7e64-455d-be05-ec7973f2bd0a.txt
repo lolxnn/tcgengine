@@ -1,0 +1,12 @@
+name: Sauron, the Dark Lord
+oracle_id: 9f8f29ba-7e64-455d-be05-ec7973f2bd0a
+layout: normal
+mana_cost: {3}{U}{B}{R}
+type_line: Legendary Creature — Avatar Horror
+power/toughness: 7/6
+oracle_text:
+  Ward—Sacrifice a legendary artifact or legendary creature.
+  Whenever an opponent casts a spell, amass Orcs 1.
+  Whenever an Army you control deals combat damage to a player, the Ring tempts you.
+  Whenever the Ring tempts you, you may discard your hand. If you do, draw four cards.
+keywords: Amass, Ward

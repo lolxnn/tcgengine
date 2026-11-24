@@ -1,0 +1,11 @@
+name: Ribskiff
+oracle_id: 8f761657-7127-4552-a200-532e063e2419
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Vehicle
+power/toughness: 4/4
+oracle_text:
+  Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)
+  When this Vehicle enters, draw a card.
+  Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Toxic, Crew

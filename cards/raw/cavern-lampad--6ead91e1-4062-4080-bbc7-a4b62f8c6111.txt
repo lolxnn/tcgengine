@@ -1,0 +1,11 @@
+name: Cavern Lampad
+oracle_id: 6ead91e1-4062-4080-bbc7-a4b62f8c6111
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment Creature — Nymph
+power/toughness: 2/2
+oracle_text:
+  Bestow {5}{B} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+  Enchanted creature gets +2/+2 and has intimidate.
+keywords: Bestow, Intimidate

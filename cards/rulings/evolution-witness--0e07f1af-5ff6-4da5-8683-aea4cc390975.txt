@@ -1,0 +1,6 @@
+name: Evolution Witness
+oracle_id: 0e07f1af-5ff6-4da5-8683-aea4cc390975
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): If a creature somehow loses all of its +1/+1 counters, it can adapt again and get more +1/+1 counters.
+- 2024-06-07 (wotc): You can always activate an ability that will cause a creature to adapt. As that ability resolves, if the creature has a +1/+1 counter on it for any reason, you simply won't put any +1/+1 counters on it.

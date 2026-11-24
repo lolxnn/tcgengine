@@ -1,0 +1,9 @@
+name: In the Darkness Bind Them
+oracle_id: c8689a83-cefa-4ef3-8ec1-58b4c64e332b
+layout: saga
+mana_cost: {2}{U}{B}{R}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  I, II, III — Create a 3/3 black Wraith creature token with menace. The Ring tempts you.
+  IV — For each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of turn. The Ring tempts you.

@@ -1,0 +1,7 @@
+name: Slip On the Ring
+oracle_id: a6b28298-9624-49d7-ad73-fcd1fd3556d2
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Exile target creature you own, then return it to the battlefield under your control. The Ring tempts you.

@@ -1,0 +1,10 @@
+name: Annex Sentry
+oracle_id: be31fa46-d5ac-4c85-9c19-3f0e2b1f223b
+layout: normal
+mana_cost: {2}{W}
+type_line: Artifact Creature — Phyrexian Cleric
+power/toughness: 1/4
+oracle_text:
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  When this creature enters, exile target artifact or creature an opponent controls with mana value 3 or less until this creature leaves the battlefield.
+keywords: Toxic

@@ -1,0 +1,7 @@
+name: Soothing of Sméagol
+oracle_id: 35a17b42-9d3f-49ef-8218-2780c5ef5f08
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Return target nontoken creature to its owner's hand. The Ring tempts you.

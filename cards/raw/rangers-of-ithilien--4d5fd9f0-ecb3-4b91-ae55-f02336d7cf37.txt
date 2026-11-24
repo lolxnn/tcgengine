@@ -1,0 +1,10 @@
+name: Rangers of Ithilien
+oracle_id: 4d5fd9f0-ecb3-4b91-ae55-f02336d7cf37
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Human Ranger
+power/toughness: 3/3
+oracle_text:
+  Vigilance
+  When this creature enters, gain control of up to one target creature with lesser power for as long as you control this creature. Then the Ring tempts you.
+keywords: Vigilance

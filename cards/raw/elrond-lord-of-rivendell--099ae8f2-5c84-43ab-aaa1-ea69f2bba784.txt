@@ -1,0 +1,9 @@
+name: Elrond, Lord of Rivendell
+oracle_id: 099ae8f2-5c84-43ab-aaa1-ea69f2bba784
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Elf Noble
+power/toughness: 3/2
+oracle_text:
+  Whenever Elrond or another creature you control enters, scry 1. If this is the second time this ability has resolved this turn, the Ring tempts you.
+keywords: Scry

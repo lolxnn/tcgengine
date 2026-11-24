@@ -1,0 +1,7 @@
+name: Giggling Skitterspike
+oracle_id: ca02cb31-9850-48bf-bc8d-ed86a4d4d4f7
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): If Giggling Skitterspike is no longer on the battlefield when its second ability resolves, use its power as it last existed on the battlefield to determine how much damage it deals.
+- 2024-09-20 (wotc): Monstrous isn't an ability that a creature has. It's just something true about that creature. If the creature stops being a creature or loses its abilities, it will continue to be monstrous.
+- 2024-09-20 (wotc): Once a creature becomes monstrous, it can't become monstrous again. If the creature is already monstrous when the monstrosity ability resolves, nothing happens.

@@ -1,0 +1,10 @@
+name: Unctus's Retrofitter
+oracle_id: 998d8d8a-743d-43f9-8e9b-42460f170243
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Phyrexian Artificer
+power/toughness: 2/3
+oracle_text:
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  When this creature enters, up to one target artifact you control becomes an artifact creature with base power and toughness 4/4 for as long as this creature remains on the battlefield.
+keywords: Toxic

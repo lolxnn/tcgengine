@@ -1,0 +1,10 @@
+name: Trickster's Elk
+oracle_id: 5bca05c1-1c0a-45f4-aa20-69f68b99cd7e
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment Creature — Elk
+power/toughness: 3/3
+oracle_text:
+  Bestow {1}{G} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Enchanted creature loses all abilities and is a green Elk creature with base power and toughness 3/3.
+keywords: Bestow

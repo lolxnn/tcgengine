@@ -1,0 +1,7 @@
+name: Ranger's Firebrand
+oracle_id: 796d3836-d820-440c-b0ad-5907b3cfcb10
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Ranger's Firebrand deals 2 damage to any target. The Ring tempts you.

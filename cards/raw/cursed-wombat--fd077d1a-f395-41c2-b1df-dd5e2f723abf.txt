@@ -1,0 +1,10 @@
+name: Cursed Wombat
+oracle_id: fd077d1a-f395-41c2-b1df-dd5e2f723abf
+layout: normal
+mana_cost: {B}{G}
+type_line: Creature — Nightmare Wombat
+power/toughness: 2/3
+oracle_text:
+  {2}{B}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+  Permanents you control have "Whenever one or more +1/+1 counters are put on this permanent, put an additional +1/+1 counter on it. This ability triggers only once each turn."
+keywords: Adapt

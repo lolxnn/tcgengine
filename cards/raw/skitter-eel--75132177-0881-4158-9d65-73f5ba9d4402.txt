@@ -1,0 +1,9 @@
+name: Skitter Eel
+oracle_id: 75132177-0881-4158-9d65-73f5ba9d4402
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Fish Crab
+power/toughness: 3/3
+oracle_text:
+  {2}{U}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+keywords: Adapt

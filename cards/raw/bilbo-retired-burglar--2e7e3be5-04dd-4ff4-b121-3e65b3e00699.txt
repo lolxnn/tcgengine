@@ -1,0 +1,10 @@
+name: Bilbo, Retired Burglar
+oracle_id: 2e7e3be5-04dd-4ff4-b121-3e65b3e00699
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Legendary Creature — Halfling Rogue
+power/toughness: 1/3
+oracle_text:
+  When Bilbo enters or leaves the battlefield, the Ring tempts you.
+  Whenever Bilbo deals combat damage to a player, create a Treasure token.
+keywords: Treasure

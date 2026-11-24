@@ -1,0 +1,7 @@
+name: Ringsight
+oracle_id: 66e42be3-5125-41b4-9efe-8a6a66899bb6
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Sorcery
+oracle_text:
+  The Ring tempts you. Search your library for a card that shares a color with a legendary creature you control, reveal it, put it into your hand, then shuffle.

@@ -1,0 +1,12 @@
+name: Herald of Torment
+oracle_id: 3c04aeda-ae09-4162-ab51-983e29d21225
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Enchantment Creature — Demon
+power/toughness: 3/3
+oracle_text:
+  Bestow {3}{B}{B} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Flying
+  At the beginning of your upkeep, you lose 1 life.
+  Enchanted creature gets +3/+3 and has flying.
+keywords: Flying, Bestow

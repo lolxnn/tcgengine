@@ -1,0 +1,11 @@
+name: Karumonix, the Rat King
+oracle_id: c017f54c-e4c0-411e-b8c1-eb20b1b86c56
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Legendary Creature — Phyrexian Rat
+power/toughness: 3/3
+oracle_text:
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  Other Rats you control have toxic 1.
+  When Karumonix enters, look at the top five cards of your library. You may reveal any number of Rat cards from among them and put the revealed cards into your hand. Put the rest on the bottom of your library in a random order.
+keywords: Toxic

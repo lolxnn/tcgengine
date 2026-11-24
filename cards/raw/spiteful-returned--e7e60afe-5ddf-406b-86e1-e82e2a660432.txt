@@ -1,0 +1,11 @@
+name: Spiteful Returned
+oracle_id: e7e60afe-5ddf-406b-86e1-e82e2a660432
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  Bestow {3}{B} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Whenever this creature or enchanted creature attacks, defending player loses 2 life.
+  Enchanted creature gets +1/+1.
+keywords: Bestow

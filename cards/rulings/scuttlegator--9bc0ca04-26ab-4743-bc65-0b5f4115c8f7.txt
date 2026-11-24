@@ -1,0 +1,6 @@
+name: Scuttlegator
+oracle_id: 9bc0ca04-26ab-4743-bc65-0b5f4115c8f7
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): If a creature somehow loses all of its +1/+1 counters, it can adapt again and get more +1/+1 counters.
+- 2019-01-25 (wotc): You can always activate an ability that will cause a creature to adapt. As that ability resolves, if the creature has a +1/+1 counter on it for any reason, you simply won’t put any +1/+1 counters on it.

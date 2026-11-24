@@ -1,0 +1,7 @@
+name: Sauron's Ransom
+oracle_id: fe04a81b-413c-4bc8-bb83-29978da9a43d
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Instant
+oracle_text:
+  Choose an opponent. They look at the top four cards of your library and separate them into a face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard. The Ring tempts you.

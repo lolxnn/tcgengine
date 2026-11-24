@@ -1,0 +1,10 @@
+name: Pestilent Syphoner
+oracle_id: 1b27303b-756e-45b9-956f-6bbbd83d31ab
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Phyrexian Insect
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+keywords: Flying, Toxic

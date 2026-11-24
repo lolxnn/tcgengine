@@ -1,0 +1,7 @@
+name: Kalemne's Captain
+oracle_id: 663e6ab0-ed99-4cec-86f7-843207c31e17
+source: Scryfall rulings API
+
+- 2015-11-04 (wotc): An ability that triggers when a creature becomes monstrous won’t trigger if that creature isn’t on the battlefield when its monstrosity ability resolves.
+- 2015-11-04 (wotc): Monstrous isn’t an ability that the creature has. It’s just something true about that creature. If the creature stops being a creature or loses its abilities, it continues to be monstrous.
+- 2015-11-04 (wotc): Once a creature becomes monstrous, it can’t become monstrous again. If Kalemne’s Captain is already monstrous, the activated ability won’t do anything.

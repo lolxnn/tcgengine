@@ -1,0 +1,7 @@
+name: Glorious Gale
+oracle_id: 858265c2-6415-4938-a6ec-734d53046100
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target creature spell. If it was a legendary spell, the Ring tempts you.

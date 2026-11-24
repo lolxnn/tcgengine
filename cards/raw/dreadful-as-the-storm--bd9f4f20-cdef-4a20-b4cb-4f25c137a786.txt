@@ -1,0 +1,7 @@
+name: Dreadful as the Storm
+oracle_id: bd9f4f20-cdef-4a20-b4cb-4f25c137a786
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Target creature has base power and toughness 5/5 until end of turn. The Ring tempts you.

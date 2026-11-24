@@ -1,0 +1,10 @@
+name: Bilious Skulldweller
+oracle_id: 83bf5610-a798-4508-88d2-c60d96f60d23
+layout: normal
+mana_cost: {B}
+type_line: Creature — Phyrexian Insect
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+keywords: Toxic, Deathtouch

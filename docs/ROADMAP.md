@@ -98,8 +98,9 @@ each failing test and its reason):
   applying in the order written; The Omenkeel's "play lands" doesn't offer a modal double-faced
   card's land back face (712.9?); Canopy Cover's `cant-be-targeted-by` judges an ability by its
   source's controller; Sigarda's Splendor's `remember`; Kira's `:nth` on a granted trigger.
-- Prelude proposals from tier 4: `adapt` (701.46a, 23 cards), a domain count, `:tapped` on
-  `create-treasures`.
+- Prelude proposals from tier 4: a domain count, `:tapped` on `create-treasures`.
+- Two equal granted instances of affinity count once (702.41b: each applies); `chars.rs` keeps
+  equal instances only of keywords made of triggered abilities and of toxic (2026-11-24).
 - Tier 3's doubts (2026-11-23), unconfirmed by a test: Umezawa's Jitte's +2/+2 mode after the
   Jitte left (does `(enchanted)` read the last attachment?); Psychic Theft's move of a card
   already cast; Cryptek's `dies` binding; Felix Five-Boots' `trigger-mod` on batch triggers;

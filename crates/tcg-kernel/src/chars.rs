@@ -1284,7 +1284,15 @@ impl Game {
                                 .iter()
                                 .any(|x| matches!(&x.def, AbilityRef::Keyword(y) if y == k) && x.args == args);
                             if !dup
-                                || self.db.keyword(k).iter().any(|x| matches!(x.unhidden(), Ability::Triggered { .. }))
+                                || self.db.keyword(k).iter().any(|x| match x.unhidden() {
+                                    Ability::Triggered { .. } => true,
+                                    // 702.164b: toxic values add up.
+                                    Ability::Static { rules, .. } => rules.iter().any(|r| {
+                                        matches!(r, Rule::Affect { mods, .. }
+                                            if mods.iter().any(|m| matches!(m, Mod::Toxic(_))))
+                                    }),
+                                    _ => false,
+                                })
                             {
                                 c.abilities.push(AbilityInst {
                                     def: AbilityRef::Keyword(k.clone()),

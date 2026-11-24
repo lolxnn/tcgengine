@@ -1,0 +1,11 @@
+name: Indebted Spirit
+oracle_id: c4c0a622-7325-4024-8b2e-6335f9a729e9
+layout: normal
+mana_cost: {W}
+type_line: Enchantment Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  Bestow {2}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Afterlife 1 (When this permanent is put into a graveyard from the battlefield, create a 1/1 white and black Spirit creature token with flying.)
+  Enchanted creature gets +1/+1 and has afterlife 1.
+keywords: Afterlife, Bestow

@@ -1,0 +1,11 @@
+name: Scuttlegator
+oracle_id: 9bc0ca04-26ab-4743-bc65-0b5f4115c8f7
+layout: normal
+mana_cost: {4}{G/U}{G/U}
+type_line: Creature — Crab Turtle Crocodile
+power/toughness: 6/6
+oracle_text:
+  Defender
+  {6}{G/U}{G/U}: Adapt 3. (If this creature has no +1/+1 counters on it, put three +1/+1 counters on it.)
+  As long as this creature has a +1/+1 counter on it, it can attack as though it didn't have defender.
+keywords: Adapt, Defender

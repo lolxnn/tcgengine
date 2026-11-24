@@ -1,0 +1,11 @@
+name: Contaminant Grafter
+oracle_id: ba922414-878f-4261-9bce-500c5c9e9506
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Phyrexian Druid
+power/toughness: 5/5
+oracle_text:
+  Trample, toxic 1
+  Whenever one or more creatures you control deal combat damage to one or more players, proliferate.
+  Corrupted — At the beginning of your end step, if an opponent has three or more poison counters, draw a card, then you may put a land card from your hand onto the battlefield.
+keywords: Toxic, Trample, Corrupted, Proliferate

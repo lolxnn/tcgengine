@@ -1,0 +1,10 @@
+name: Paladin of Predation
+oracle_id: fb5a02ce-6080-47f9-815a-fef3758d753b
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Phyrexian Knight
+power/toughness: 6/7
+oracle_text:
+  Toxic 6 (Players dealt combat damage by this creature also get six poison counters.)
+  This creature can't be blocked by creatures with power 2 or less.
+keywords: Toxic

@@ -1,0 +1,11 @@
+name: Kalemne's Captain
+oracle_id: 663e6ab0-ed99-4cec-86f7-843207c31e17
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Giant Soldier
+power/toughness: 5/5
+oracle_text:
+  Vigilance
+  {5}{W}{W}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  When this creature becomes monstrous, exile all artifacts and enchantments.
+keywords: Vigilance, Monstrosity

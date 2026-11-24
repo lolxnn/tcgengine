@@ -1,0 +1,11 @@
+name: Thassa's Emissary
+oracle_id: fcb97d06-e0b8-4a13-ab7c-1304ccb7ace2
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment Creature — Crab
+power/toughness: 3/3
+oracle_text:
+  Bestow {5}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Whenever this creature or enchanted creature deals combat damage to a player, draw a card.
+  Enchanted creature gets +3/+3.
+keywords: Bestow

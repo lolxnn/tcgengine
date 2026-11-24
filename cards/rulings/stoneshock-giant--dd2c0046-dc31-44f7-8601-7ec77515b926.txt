@@ -1,0 +1,9 @@
+name: Stoneshock Giant
+oracle_id: dd2c0046-dc31-44f7-8601-7ec77515b926
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): An ability that triggers when a creature becomes monstrous won't trigger if that creature isn't on the battlefield when its monstrosity ability resolves.
+- 2013-09-15 (wotc): If blockers have already been declared when Stoneshock Giant's last ability resolves, those blocks won't change or become undone.
+- 2013-09-15 (wotc): Monstrous isn't an ability that a creature has. It's just something true about that creature. If the creature stops being a creature or loses its abilities, it will continue to be monstrous.
+- 2013-09-15 (wotc): Once a creature becomes monstrous, it can't become monstrous again. If the creature is already monstrous when the monstrosity ability resolves, nothing happens.
+- 2013-09-15 (wotc): Your opponents can't assign any creature without flying to block that turn, even if that creature had flying or wasn't on the battlefield under one of your opponent's control when Stoneshock Giant's ability resolved.

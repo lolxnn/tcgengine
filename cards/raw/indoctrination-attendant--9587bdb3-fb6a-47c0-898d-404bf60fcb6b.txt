@@ -1,0 +1,10 @@
+name: Indoctrination Attendant
+oracle_id: 9587bdb3-fb6a-47c0-898d-404bf60fcb6b
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Phyrexian Cleric
+power/toughness: 3/4
+oracle_text:
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  When this creature enters, you may return another permanent you control to its owner's hand. If you do, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
+keywords: Toxic

@@ -1,0 +1,11 @@
+name: Baleful Eidolon
+oracle_id: 0930a976-f69e-44a8-8b19-72095f20ed13
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  Bestow {4}{B} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  Enchanted creature gets +1/+1 and has deathtouch.
+keywords: Bestow, Deathtouch

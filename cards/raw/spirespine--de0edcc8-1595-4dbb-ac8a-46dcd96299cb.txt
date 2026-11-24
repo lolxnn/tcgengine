@@ -1,0 +1,11 @@
+name: Spirespine
+oracle_id: de0edcc8-1595-4dbb-ac8a-46dcd96299cb
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment Creature — Beast
+power/toughness: 4/1
+oracle_text:
+  Bestow {4}{G} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  This creature blocks each combat if able.
+  Enchanted creature gets +4/+1 and blocks each combat if able.
+keywords: Bestow

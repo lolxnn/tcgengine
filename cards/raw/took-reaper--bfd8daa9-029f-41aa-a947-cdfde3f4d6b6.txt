@@ -1,0 +1,8 @@
+name: Took Reaper
+oracle_id: bfd8daa9-029f-41aa-a947-cdfde3f4d6b6
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Halfling Peasant
+power/toughness: 2/1
+oracle_text:
+  When this creature dies, the Ring tempts you.

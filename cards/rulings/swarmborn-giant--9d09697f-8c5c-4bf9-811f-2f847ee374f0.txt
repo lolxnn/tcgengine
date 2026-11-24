@@ -1,0 +1,7 @@
+name: Swarmborn Giant
+oracle_id: 9d09697f-8c5c-4bf9-811f-2f847ee374f0
+source: Scryfall rulings API
+
+- 2014-04-26 (wotc): An ability that triggers when a creature becomes monstrous won't trigger if that creature isn't on the battlefield when its monstrosity ability resolves.
+- 2014-04-26 (wotc): Monstrous isn't an ability that a creature has. It's just something true about that creature. If the creature stops being a creature or loses its abilities, it will continue to be monstrous.
+- 2014-04-26 (wotc): Once a creature becomes monstrous, it can't become monstrous again. If the creature is already monstrous when the monstrosity ability resolves, nothing happens.

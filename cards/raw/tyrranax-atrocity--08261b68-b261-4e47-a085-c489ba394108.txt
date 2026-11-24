@@ -1,0 +1,10 @@
+name: Tyrranax Atrocity
+oracle_id: 08261b68-b261-4e47-a085-c489ba394108
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Phyrexian Dinosaur
+power/toughness: 4/4
+oracle_text:
+  Haste
+  Toxic 3 (Players dealt combat damage by this creature also get three poison counters.)
+keywords: Toxic, Haste

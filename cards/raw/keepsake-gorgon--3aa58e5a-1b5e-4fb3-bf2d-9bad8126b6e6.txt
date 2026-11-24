@@ -1,0 +1,11 @@
+name: Keepsake Gorgon
+oracle_id: 3aa58e5a-1b5e-4fb3-bf2d-9bad8126b6e6
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Gorgon
+power/toughness: 2/5
+oracle_text:
+  Deathtouch
+  {5}{B}{B}: Monstrosity 1. (If this creature isn't monstrous, put a +1/+1 counter on it and it becomes monstrous.)
+  When this creature becomes monstrous, destroy target non-Gorgon creature an opponent controls.
+keywords: Monstrosity, Deathtouch

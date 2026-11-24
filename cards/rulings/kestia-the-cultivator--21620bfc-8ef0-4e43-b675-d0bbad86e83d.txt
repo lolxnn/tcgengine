@@ -1,0 +1,14 @@
+name: Kestia, the Cultivator
+oracle_id: 21620bfc-8ef0-4e43-b675-d0bbad86e83d
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): A spell with bestow is either a creature spell or an Aura spell. It's never both. Similarly, a permanent with bestow is either a creature or an Aura, but not both.
+- 2018-07-13 (wotc): Auras attached to a creature don't become tapped when the creature becomes tapped. Except in some rare cases, an Aura with bestow remains untapped when it becomes unattached and becomes a creature.
+- 2018-07-13 (wotc): Bestow is an alternative cost to cast the spell with bestow. It can't be combined with other alternative costs, such as casting a spell "without paying its mana cost."
+- 2018-07-13 (wotc): If a permanent with bestow enters the battlefield by any method other than being cast, it will be an enchantment creature. You can't choose to pay the bestow cost and have it become an Aura.
+- 2018-07-13 (wotc): If an enchanted enchantment creature attacks, you draw only one card for it.
+- 2018-07-13 (wotc): If multiple enchanted or enchantment creatures you control attack, you draw that many cards.
+- 2018-07-13 (wotc): The phrase "you control" applies to both "enchanted creature" and "enchantment creature." That is, Kestia's ability triggers when an enchanted creature you control attacks, not any player's enchanted creature.
+- 2018-07-13 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost (such as a bestow cost) you're paying, add any cost increases, then apply any cost reductions. The mana value of the spell remains unchanged, no matter what the total cost to cast it was.
+- 2018-07-13 (wotc): Unlike other Aura spells, an Aura spell with bestow still resolves if its target is illegal. Instead of entering the battlefield as an Aura, the effect making it an Aura spell ends, it loses enchant creature, and it resolves and enters the battlefield as an enchantment creature.
+- 2018-07-13 (wotc): Unlike other Auras, an Aura with bestow isn't put into its owner's graveyard if the enchanted creature leaves the battlefield or becomes an illegal creature for the Aura to enchant. Rather, the effect making it an Aura ends, it loses enchant creature, and it remains on the battlefield as an enchantment creature. It can attack (and its abilities can be activated, if it has any) on the turn it becomes unattached if it's been under your control continuously, even as an Aura, since your most recent turn began.

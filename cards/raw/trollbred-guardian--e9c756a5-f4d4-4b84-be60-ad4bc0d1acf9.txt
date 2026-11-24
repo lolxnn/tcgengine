@@ -1,0 +1,10 @@
+name: Trollbred Guardian
+oracle_id: e9c756a5-f4d4-4b84-be60-ad4bc0d1acf9
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Troll Frog Warrior
+power/toughness: 5/5
+oracle_text:
+  {2}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+  Each creature you control with a +1/+1 counter on it has trample.
+keywords: Adapt

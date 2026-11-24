@@ -1,0 +1,8 @@
+name: Fiery Inscription
+oracle_id: 111889d4-bcca-4b1f-ad48-3077e2f5136f
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, the Ring tempts you.
+  Whenever you cast an instant or sorcery spell, this enchantment deals 2 damage to each opponent.

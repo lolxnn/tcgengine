@@ -1,0 +1,11 @@
+name: Fleetfeather Cockatrice
+oracle_id: d5006683-f1c4-4a18-bf64-2d075372534c
+layout: normal
+mana_cost: {3}{G}{U}
+type_line: Creature — Cockatrice
+power/toughness: 3/3
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying, deathtouch
+  {5}{G}{U}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+keywords: Deathtouch, Flying, Monstrosity, Flash

@@ -1,0 +1,10 @@
+name: Nimraiser Paladin
+oracle_id: c9daff24-1af8-4133-bff1-e0e4d1042db4
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Phyrexian Knight
+power/toughness: 4/4
+oracle_text:
+  Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)
+  When this creature enters, return target creature card with mana value 3 or less from your graveyard to your hand.
+keywords: Toxic

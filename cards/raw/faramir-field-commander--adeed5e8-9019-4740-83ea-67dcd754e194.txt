@@ -1,0 +1,9 @@
+name: Faramir, Field Commander
+oracle_id: adeed5e8-9019-4740-83ea-67dcd754e194
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/3
+oracle_text:
+  At the beginning of your end step, if a creature died under your control this turn, draw a card.
+  Whenever the Ring tempts you, if you chose a creature other than Faramir as your Ring-bearer, create a 1/1 white Human Soldier creature token.

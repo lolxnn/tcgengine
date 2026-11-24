@@ -1,0 +1,11 @@
+name: Noble Quarry
+oracle_id: d549abd0-fea5-417f-93f9-255cb87ec989
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment Creature — Unicorn
+power/toughness: 1/1
+oracle_text:
+  Bestow {5}{G} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  All creatures able to block this creature or enchanted creature do so.
+  Enchanted creature gets +1/+1.
+keywords: Bestow

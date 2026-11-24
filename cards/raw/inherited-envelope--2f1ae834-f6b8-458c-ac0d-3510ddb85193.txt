@@ -1,0 +1,8 @@
+name: Inherited Envelope
+oracle_id: 2f1ae834-f6b8-458c-ac0d-3510ddb85193
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, the Ring tempts you.
+  {T}: Add one mana of any color.

@@ -1,0 +1,11 @@
+name: Zegana, Utopian Speaker
+oracle_id: 04260930-ff38-4b35-9ec4-e89196a4f2c7
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Legendary Creature — Merfolk Wizard
+power/toughness: 4/4
+oracle_text:
+  When Zegana enters, if you control another creature with a +1/+1 counter on it, draw a card.
+  {4}{G}{U}: Adapt 4. (If this creature has no +1/+1 counters on it, put four +1/+1 counters on it.)
+  Each creature you control with a +1/+1 counter on it has trample.
+keywords: Adapt

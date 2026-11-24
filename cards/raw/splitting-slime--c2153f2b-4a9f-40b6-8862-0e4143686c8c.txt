@@ -1,0 +1,10 @@
+name: Splitting Slime
+oracle_id: c2153f2b-4a9f-40b6-8862-0e4143686c8c
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Ooze
+power/toughness: 3/3
+oracle_text:
+  {4}{G}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  When this creature becomes monstrous, create a token that's a copy of this creature. (The token has no counters and isn't monstrous.)
+keywords: Monstrosity

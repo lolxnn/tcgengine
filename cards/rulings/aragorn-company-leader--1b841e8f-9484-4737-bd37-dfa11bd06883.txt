@@ -1,0 +1,5 @@
+name: Aragorn, Company Leader
+oracle_id: 1b841e8f-9484-4737-bd37-dfa11bd06883
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If the creature you choose as your Ring-bearer was already your Ring-bearer, that still counts as choosing that creature as your Ring-bearer for the purpose of abilities that trigger "whenever you choose a creature as your Ring-bearer" or abilities that care about which creature was chosen as your Ring-bearer.

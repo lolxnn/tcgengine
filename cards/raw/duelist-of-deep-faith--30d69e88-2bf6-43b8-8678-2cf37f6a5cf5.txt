@@ -1,0 +1,10 @@
+name: Duelist of Deep Faith
+oracle_id: 30d69e88-2bf6-43b8-8678-2cf37f6a5cf5
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Phyrexian Soldier
+power/toughness: 2/2
+oracle_text:
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  During your turn, this creature has first strike.
+keywords: Toxic

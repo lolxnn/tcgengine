@@ -1,0 +1,10 @@
+name: Aeromunculus
+oracle_id: a0cd19c1-9125-4627-83ba-d42c489b4e7d
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Homunculus Mutant
+power/toughness: 2/3
+oracle_text:
+  Flying
+  {2}{G}{U}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)
+keywords: Flying, Adapt

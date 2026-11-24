@@ -1,0 +1,7 @@
+name: Bombadil's Song
+oracle_id: 60092fb4-98db-4f2d-a5d7-24b5f11c8acc
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Target creature you control gets +1/+1 and gains hexproof until end of turn. The Ring tempts you. (A creature with hexproof can't be the target of spells or abilities your opponents control.)

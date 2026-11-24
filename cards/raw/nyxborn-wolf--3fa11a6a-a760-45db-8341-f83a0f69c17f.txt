@@ -1,0 +1,10 @@
+name: Nyxborn Wolf
+oracle_id: 3fa11a6a-a760-45db-8341-f83a0f69c17f
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment Creature — Wolf
+power/toughness: 3/1
+oracle_text:
+  Bestow {4}{G} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Enchanted creature gets +3/+1.
+keywords: Bestow

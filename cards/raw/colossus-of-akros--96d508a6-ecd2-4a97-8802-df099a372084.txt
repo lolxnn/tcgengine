@@ -1,0 +1,11 @@
+name: Colossus of Akros
+oracle_id: 96d508a6-ecd2-4a97-8802-df099a372084
+layout: normal
+mana_cost: {8}
+type_line: Artifact Creature — Golem
+power/toughness: 10/10
+oracle_text:
+  Defender, indestructible
+  {10}: Monstrosity 10. (If this creature isn't monstrous, put ten +1/+1 counters on it and it becomes monstrous.)
+  As long as this creature is monstrous, it has trample and can attack as though it didn't have defender.
+keywords: Indestructible, Monstrosity, Defender

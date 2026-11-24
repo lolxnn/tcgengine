@@ -1,0 +1,5 @@
+name: Sinuous Vermin
+oracle_id: 658f5cfb-326d-4da9-a39b-2ecd393a1f54
+source: Scryfall rulings API
+
+- 2016-08-23 (wotc): Once Sinuous Vermin has been legally blocked by one creature, activating the monstrosity ability to give it menace won’t change or undo that block.

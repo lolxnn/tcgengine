@@ -1,0 +1,11 @@
+name: Vitality Hunter
+oracle_id: d383c589-d8c7-4c4d-8084-37034d14b385
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Nightmare
+power/toughness: 3/4
+oracle_text:
+  Lifelink
+  {X}{W}{W}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)
+  When this creature becomes monstrous, put a lifelink counter on each of up to X target creatures.
+keywords: Lifelink, Monstrosity

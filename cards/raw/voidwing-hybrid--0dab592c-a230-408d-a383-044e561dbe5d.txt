@@ -1,0 +1,11 @@
+name: Voidwing Hybrid
+oracle_id: 0dab592c-a230-408d-a383-044e561dbe5d
+layout: normal
+mana_cost: {U}{B}
+type_line: Creature — Phyrexian Bat
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  When you proliferate, return this card from your graveyard to your hand.
+keywords: Flying, Toxic, Proliferate

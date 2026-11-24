@@ -1,0 +1,10 @@
+name: Stinging Hivemaster
+oracle_id: 6b1f750c-0f01-4b1c-ad8f-260e26fbbfea
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Phyrexian Warlock
+power/toughness: 3/2
+oracle_text:
+  Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  When this creature dies, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
+keywords: Toxic

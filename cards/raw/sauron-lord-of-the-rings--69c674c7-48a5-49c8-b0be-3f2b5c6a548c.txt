@@ -1,0 +1,11 @@
+name: Sauron, Lord of the Rings
+oracle_id: 69c674c7-48a5-49c8-b0be-3f2b5c6a548c
+layout: normal
+mana_cost: {5}{U}{B}{R}
+type_line: Legendary Creature — Avatar Horror
+power/toughness: 9/9
+oracle_text:
+  When you cast this spell, amass Orcs 5, mill five cards, then return a creature card from your graveyard to the battlefield.
+  Trample
+  Whenever a commander an opponent controls dies, the Ring tempts you.
+keywords: Amass, Trample, Mill

@@ -1,0 +1,10 @@
+name: Samwise the Stouthearted
+oracle_id: 0e26b429-0469-474a-818a-2d4696c38a05
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Halfling Peasant
+power/toughness: 2/1
+oracle_text:
+  Flash
+  When Samwise enters, choose up to one target permanent card in your graveyard that was put there from the battlefield this turn. Return it to your hand. Then the Ring tempts you.
+keywords: Flash

@@ -1,0 +1,10 @@
+name: Ember Swallower
+oracle_id: 0cdc86c4-8c68-4ba6-8165-511f32156a4c
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 4/5
+oracle_text:
+  {5}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+  When this creature becomes monstrous, each player sacrifices three lands of their choice.
+keywords: Monstrosity

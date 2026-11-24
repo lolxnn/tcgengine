@@ -1,0 +1,10 @@
+name: Sheoldred's Headcleaver
+oracle_id: a7df9a4e-d556-4345-9884-0724a3f9d5f8
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Phyrexian Warrior
+power/toughness: 2/4
+oracle_text:
+  Menace
+  Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)
+keywords: Toxic, Menace

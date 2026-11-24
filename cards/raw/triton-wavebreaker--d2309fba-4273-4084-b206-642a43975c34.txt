@@ -1,0 +1,11 @@
+name: Triton Wavebreaker
+oracle_id: d2309fba-4273-4084-b206-642a43975c34
+layout: normal
+mana_cost: {U}
+type_line: Enchantment Creature — Merfolk Wizard
+power/toughness: 1/1
+oracle_text:
+  Bestow {1}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  As long as this permanent is a creature, it has prowess. (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  Enchanted creature gets +1/+1 and has prowess.
+keywords: Bestow

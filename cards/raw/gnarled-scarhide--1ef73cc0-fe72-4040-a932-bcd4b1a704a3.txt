@@ -1,0 +1,11 @@
+name: Gnarled Scarhide
+oracle_id: 1ef73cc0-fe72-4040-a932-bcd4b1a704a3
+layout: normal
+mana_cost: {B}
+type_line: Enchantment Creature — Minotaur
+power/toughness: 2/1
+oracle_text:
+  Bestow {3}{B} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  This creature can't block.
+  Enchanted creature gets +2/+1 and can't block.
+keywords: Bestow

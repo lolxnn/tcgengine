@@ -1,0 +1,10 @@
+name: Evolution Witness
+oracle_id: 0e07f1af-5ff6-4da5-8683-aea4cc390975
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Shaman Mutant
+power/toughness: 2/1
+oracle_text:
+  {1}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+  Whenever one or more +1/+1 counters are put on this creature, return target permanent card from your graveyard to your hand.
+keywords: Adapt

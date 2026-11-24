@@ -1,0 +1,10 @@
+name: Benthic Biomancer
+oracle_id: b9000917-4f09-42f4-ae85-fc1ac7571d93
+layout: normal
+mana_cost: {U}
+type_line: Creature — Merfolk Wizard Mutant
+power/toughness: 1/1
+oracle_text:
+  {1}{U}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)
+  Whenever one or more +1/+1 counters are put on this creature, draw a card, then discard a card.
+keywords: Adapt

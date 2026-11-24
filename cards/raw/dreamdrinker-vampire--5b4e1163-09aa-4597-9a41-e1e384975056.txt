@@ -1,0 +1,11 @@
+name: Dreamdrinker Vampire
+oracle_id: 5b4e1163-09aa-4597-9a41-e1e384975056
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Vampire
+power/toughness: 2/1
+oracle_text:
+  Lifelink
+  {1}{B}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)
+  Whenever one or more +1/+1 counters are put on this creature, it gains menace until end of turn.
+keywords: Lifelink, Adapt

@@ -1,0 +1,7 @@
+name: Breaking of the Fellowship
+oracle_id: 96e081d2-ec72-41fc-ad81-2e31ab823ae0
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Target creature an opponent controls deals damage equal to its power to another target creature that player controls. The Ring tempts you.

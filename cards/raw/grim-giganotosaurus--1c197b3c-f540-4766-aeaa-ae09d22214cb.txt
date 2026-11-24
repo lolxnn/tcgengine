@@ -1,0 +1,10 @@
+name: Grim Giganotosaurus
+oracle_id: 1c197b3c-f540-4766-aeaa-ae09d22214cb
+layout: normal
+mana_cost: {5}{B}{G}
+type_line: Creature — Dinosaur
+power/toughness: 10/10
+oracle_text:
+  {10}{B}{G}: Monstrosity 10. This ability costs {1} less to activate for each creature with power 4 or greater your opponents control. (If this creature isn't monstrous, put ten +1/+1 counters on it and it becomes monstrous.)
+  When this creature becomes monstrous, destroy all artifacts and creatures other than this creature.
+keywords: Monstrosity

@@ -1,0 +1,8 @@
+name: Horses of the Bruinen
+oracle_id: 100d1c9e-15aa-4bab-9fb3-76c2cd6abc2f
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Return up to two target creatures to their owners' hands. Scry 1. The Ring tempts you.
+keywords: Scry

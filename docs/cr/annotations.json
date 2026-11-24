@@ -845,6 +845,15 @@
       "text_hash": "376b3b54e1e1b5ff"
     },
     {
+      "rule": "120.3g",
+      "status": "implemented",
+      "reasoning": "See 702.164.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "text_hash": "cbf1dd27f9683eaf"
+    },
+    {
       "rule": "120.8",
       "status": "implemented",
       "reasoning": "0 damage isn't dealt.",
@@ -3175,6 +3184,16 @@
       "text_hash": "e8036656c94fbe32"
     },
     {
+      "rule": "701.37",
+      "status": "implemented",
+      "reasoning": "Prelude verb monstrosity; designations are named markers with a value (Event::Designate), dropped as the object leaves; becomes monstrous is (performs x PRED :action monstrosity).",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "text_hash": "1aef094ad45496ce"
+    },
+    {
       "rule": "701.40a",
       "status": "implemented",
       "reasoning": "(manifest OBJS): Verb::PutFaceDown: TurnFace (known to you, FaceDown::Manifested) then a move onto the battlefield under your control, one batch. Recorded bound (701.40e): several at once, not one at a time.",
@@ -3229,6 +3248,15 @@
         "cards/prelude.card"
       ],
       "text_hash": "a03f5923bb6cda88"
+    },
+    {
+      "rule": "701.46",
+      "status": "implemented",
+      "reasoning": "Prelude verb adapt.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "cf22530e2b879fdf"
     },
     {
       "rule": "701.47a",
@@ -4179,6 +4207,16 @@
         "crates/tcg-lang/src/compile/mod.rs"
       ],
       "text_hash": "ee460588a02047aa"
+    },
+    {
+      "rule": "702.164",
+      "status": "implemented",
+      "reasoning": "Keyword toxic N is a static toxic-value; combat damage to a player adds a PutPlayerCounters poison result for the sum of the source's toxic values. Equal granted instances each count (chars.rs).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs",
+        "cards/prelude.card"
+      ],
+      "text_hash": "5675aae4020035ec"
     },
     {
       "rule": "702.166a",

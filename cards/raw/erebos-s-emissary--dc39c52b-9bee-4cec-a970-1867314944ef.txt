@@ -1,0 +1,11 @@
+name: Erebos's Emissary
+oracle_id: dc39c52b-9bee-4cec-a970-1867314944ef
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment Creature — Snake
+power/toughness: 3/3
+oracle_text:
+  Bestow {5}{B} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Discard a creature card: This creature gets +2/+2 until end of turn. If this permanent is an Aura, enchanted creature gets +2/+2 until end of turn instead.
+  Enchanted creature gets +3/+3.
+keywords: Bestow

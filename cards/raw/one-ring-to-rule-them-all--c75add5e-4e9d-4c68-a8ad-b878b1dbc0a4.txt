@@ -1,0 +1,11 @@
+name: One Ring to Rule Them All
+oracle_id: c75add5e-4e9d-4c68-a8ad-b878b1dbc0a4
+layout: saga
+mana_cost: {2}{B}{B}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — The Ring tempts you, then each player mills cards equal to your Ring-bearer's power.
+  II — Destroy all nonlegendary creatures.
+  III — Each opponent loses 1 life for each creature card in that player's graveyard.
+keywords: Mill
