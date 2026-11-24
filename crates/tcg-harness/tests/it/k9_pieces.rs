@@ -1669,3 +1669,116 @@ fn may_play_any_face() {
         assert_eq!(d.game.life(P0), 23, "{card}");
     }
 }
+
+/// A modal double-faced card cast as its back face from exile, or prototyped, is that on the stack
+/// and the battlefield (it entered as its front face for the back face's cost).
+/// CR: 712.8b, 719.3b
+#[test]
+fn may_play_back_face_and_prototype() {
+    let src = r#"(card "Test Heist" (cost {0}) (types instant)
+        (spell (target q (players)) (as e (move (top-of-library q 1) :to exile))
+          (effect :end-of-turn (affect e (may-play)))))
+      (card "Test Front" (layout modal-dfc) (cost {9}) (types creature) (pt 1 1)
+        (back-face "Test Back" (cost {0}) (types creature) (pt 7 7)))
+      (card "Test Shape" (cost {9}) (types artifact creature) (pt 9 9) (prototype {0} 3 2))
+      (card "Test Free" (cost {0}) (types instant)
+        (spell (target q (players)) (as e (exile (top-of-library q 1))) (for-each c e (play-free c))))"#;
+    for (spell, card, power) in
+        [("Test Heist", "Test Front", 7), ("Test Heist", "Test Shape", 3), ("Test Free", "Test Front", 7)]
+    {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { hand: vec![spell], ..Spec::default() },
+            Spec { library: Some(vec![card; 30]), ..Spec::default() },
+        );
+        d.cast(P0, spell, &[TargetChoice::Player(P1)], vec![]);
+        for _ in 0..40 {
+            match d.game.pending().map(|p| p.kind.clone()) {
+                // The last way offered: the other face.
+                Some(DecisionKind::ChooseNumber { reason: Reason::CastingCost, max, .. }) => {
+                    d.answer(Response::Number(max))
+                }
+                Some(DecisionKind::Priority) if settled(&d.game) => {
+                    match legal(&d).into_iter().find(|r| matches!(r, Response::Cast(_))) {
+                        Some(c) if spell == "Test Heist" => {
+                            d.answer(c);
+                            d.pay(vec![]);
+                        }
+                        _ => break,
+                    }
+                }
+                Some(DecisionKind::YesNo { .. }) => d.answer(Response::Bool(true)),
+                Some(DecisionKind::ManaAbilities | DecisionKind::Pay { .. }) => d.pay(vec![]),
+                _ => d.answer(Response::Pass),
+            }
+        }
+        let powers: Vec<_> = d.game.battlefield().iter().filter_map(|&o| d.game.chars(o)?.power).collect();
+        assert_eq!(powers, [power], "{spell} {card}");
+    }
+}
+
+/// A creature that phases out, or whose controller changes, leaves combat: an attacker deals no
+/// damage, and an attacker whose blocker left stays blocked.
+/// CR: 506.4, 702.26b, 509.1h
+#[test]
+fn phasing_out_and_control_change_leave_combat() {
+    let src = r#"(card "Test Cub" (cost {0}) (types creature) (pt 2 2))
+      (card "Test Wall" (cost {0}) (types creature) (pt 0 5))
+      (card "Test Fade" (cost {0}) (types instant) (spell (target t (permanents creature)) (phase-out t)))
+      (card "Test Grab" (cost {0}) (types instant)
+        (spell (target t (permanents creature)) (target q (players)) (effect :end-of-turn (affect t (control q)))))"#;
+    for (spell, at_blocker) in [("Test Fade", false), ("Test Grab", false), ("Test Fade", true)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Test Cub"], hand: vec![spell], ..Spec::default() },
+            Spec { battlefield: vec!["Test Wall"], ..Spec::default() },
+        );
+        let [cub, wall] = ["Test Cub", "Test Wall"].map(|n| named(&d, n).unwrap());
+        let declaring = |g: &Game, k: DeclareKind| {
+            g.pending().is_some_and(|p| matches!(&p.kind, DecisionKind::Declare(x) if *x == k))
+        };
+        d.pass_until(|g| declaring(g, DeclareKind::Attackers));
+        d.answer(Response::Attack { attacker: cub, defender: P1 });
+        if at_blocker {
+            d.pass_until(|g| declaring(g, DeclareKind::Blockers));
+            d.answer(Response::Block { blocker: wall, attacker: cub });
+        }
+        let step = if at_blocker { Step::DeclareBlockers } else { Step::DeclareAttackers };
+        d.pass_until(|g| {
+            g.step() == Some(step) && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority))
+        });
+        let t = TargetChoice::Object(if at_blocker { wall } else { cub });
+        let targets = [t, TargetChoice::Player(P1)];
+        d.cast(P0, spell, if spell == "Test Grab" { &targets[..] } else { &targets[..1] }, vec![]);
+        d.pass_until(|g| g.step() == Some(Step::PostcombatMain) || g.turn_number() == 2);
+        assert_eq!(d.game.life(P1), 20, "{spell} {at_blocker}");
+    }
+}
+
+/// A player who can't search finds nothing in the library, whatever else the effect searches.
+/// CR: 701.23a, 101.2
+#[test]
+fn cant_search_the_library_of_several_zones() {
+    let src = r#"(card "Test Lock" (cost {0}) (types artifact) (static (affect (players) (cant-search))))
+      (card "Test Dot" (cost {0}) (types instant) (spell (gain-life you 0)))"#;
+    for lock in [false, true] {
+        let mut field = vec!["Swamp"; 5];
+        if lock {
+            field.push("Test Lock");
+        }
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: field, hand: vec!["Surgical Extraction"], ..Spec::default() },
+            Spec { graveyard: vec!["Test Dot"], library: Some(vec!["Test Dot"; 30]), ..Spec::default() },
+        );
+        let dot = d.game.view(Audience::Omniscient).players[1].graveyard[0].id;
+        let s = d.find(P0, "Surgical Extraction", false);
+        d.answer(Response::Cast(s));
+        d.answer(Response::Target(TargetChoice::Object(dot)));
+        d.pay(vec![]);
+        d.pass_until(|g| g.pending().is_some_and(|p| !matches!(p.kind, DecisionKind::Priority)));
+        let offered = legal(&d).iter().filter(|r| matches!(r, Response::Object(_))).count();
+        // Locked: the graveyard and the seven cards of the hand.
+        assert_eq!(offered, if lock { 8 } else { 31 }, "lock {lock}");
+    }
+}

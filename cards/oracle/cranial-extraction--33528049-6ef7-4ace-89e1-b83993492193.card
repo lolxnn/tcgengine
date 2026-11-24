@@ -9,7 +9,7 @@
   (spell
     (target p (players))
     (choose-card-name n :by you :of (not land))
-    (let hidden (union (cards-in p hand (named n)) (cards-in p library (named n))))
+    (let hidden (union (cards-in p hand (named n)) (cards-in (when (some-player sq (can-search you) true) p) library (named n))))
     (choose cs hidden :by you :up-to (count hidden) :hidden)
     (exile (union (cards-in p graveyard (named n)) cs))
     (shuffle p)))

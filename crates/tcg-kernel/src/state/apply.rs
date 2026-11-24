@@ -10,6 +10,18 @@ impl State {
         (self.core.batches_this_turn > self.limits.max_batches_per_turn).then_some(Limit::BatchesPerTurn)
     }
 
+    /// 506.4: no longer an attacker or a blocker; an attacker it blocked stays blocked (509.1h).
+    fn remove_from_combat(&mut self, object: ObjectId) {
+        if let Some(c) = self.core.combat.as_mut() {
+            // 802.2a: it keeps referring to the player it was attacking.
+            if let Some(&a) = c.attackers.iter().find(|a| a.0 == object) {
+                c.removed.push(a);
+            }
+            c.attackers.retain(|a| a.0 != object);
+            c.blocks.retain(|b| b.0 != object && b.1 != object);
+        }
+    }
+
     /// Apply one event (P6). Fills in what only applying reveals (the drawn card, the new object
     /// of a move), appends it to the log, and returns `Err(limit)` if a limit was reached.
     pub fn apply(&mut self, db: &CardDb, mut env: EventEnv) -> Result<(), Limit> {
@@ -293,16 +305,7 @@ impl State {
                 }
             }
             Event::CombatEnded => self.core.combat = None,
-            Event::RemovedFromCombat { object } => {
-                if let Some(c) = self.core.combat.as_mut() {
-                    // 802.2a: it keeps referring to the player it was attacking.
-                    if let Some(&a) = c.attackers.iter().find(|a| a.0 == *object) {
-                        c.removed.push(a);
-                    }
-                    c.attackers.retain(|a| a.0 != *object);
-                    c.blocks.retain(|b| b.0 != *object && b.1 != *object);
-                }
-            }
+            Event::RemovedFromCombat { object } => self.remove_from_combat(*object),
             Event::CombatDamageStep { first, had } => {
                 let c = self.core.combat.get_or_insert_with(Combat::default);
                 if *first {
@@ -567,6 +570,8 @@ impl State {
             Event::PhaseOut { object, with } => {
                 self.core.battlefield.retain(|x| x != object);
                 self.core.phased.push(*object);
+                // 506.4, 702.26b
+                self.remove_from_combat(*object);
                 if let Some(host) = with {
                     self.core.phased_with.push((*object, *host));
                 }
@@ -971,6 +976,8 @@ impl State {
                 }
                 // 701.54a: a Ring-bearer is one until another player gains control of it.
                 self.core.designations.retain(|(o, n, _)| !(o == object && n == "ring-bearer"));
+                // 506.4: its controller changed.
+                self.remove_from_combat(*object);
             }
             Event::WatchFailed { object } => self.stack_data_mut(*object).watch_failed = true,
             Event::TriggerStacked { index } => {
@@ -1130,10 +1137,11 @@ impl State {
             face_down: stays_down,
             down_as: if stays_down { old.down_as } else { crate::state::FaceDown::Plain },
             // 712.8a, 712.3: a modal double-faced card cast or played back face up stays so onto the
-            // stack and the battlefield; anywhere else (and any other card) it is front face up.
+            // stack and the battlefield, from whatever zone (exile, the command zone: cascade, "you may
+            // play that card"); anywhere else (and any other card) it is front face up.
             transformed: old.transformed
                 && db.def(old.card).modal
-                && matches!(old.zone, Zone::Hand | Zone::Stack | Zone::Library)
+                && old.zone != Zone::Battlefield
                 && matches!(to, Zone::Stack | Zone::Battlefield),
             transformed_at: 0,
             // 719.3b, 719.4: a prototyped spell stays prototyped onto the battlefield; anywhere

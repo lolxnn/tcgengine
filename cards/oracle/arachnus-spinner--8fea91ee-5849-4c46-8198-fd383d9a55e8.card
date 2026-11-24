@@ -9,7 +9,7 @@
   (keyword reach)
   (activated (cost (tap-untapped s (permanents (and (subtype spider) (controlled-by you)))))
     (target t creature-permanent)
-    (choose w (union (cards-in you graveyard (name "Arachnus Web")) (cards-in you library (name "Arachnus Web"))) :by you :hidden)
+    (choose w (union (cards-in you graveyard (name "Arachnus Web")) (cards-in (can-search you) library (name "Arachnus Web"))) :by you :hidden)
     (let from-library (holds w (in-zone library)))
     (move w :to battlefield :attached-to t)
     (if from-library (shuffle you))))

@@ -131,8 +131,12 @@ each failing test and its reason):
   keeps them (Reflector Mage's "can't cast" did nothing). Left: a mana's `:only` restriction is
   stored without its program's bindings (`cast/mana.rs`, `cast/pay.rs`), so one that reads a
   binding would be judged wrong; the compiler doesn't refuse it.
-- Phasing (2026-11-24): not tested, a phased-out permanent whose owner leaves the game (702.26k);
-  not checked, that a permanent phasing out leaves combat (506.4).
+- Phasing (2026-11-24): not tested, a phased-out permanent whose owner leaves the game (702.26k).
+- Sanity check of 2026-11-24 (`docs/reports/2026-11-24-sanity-check.md`): next, turn the open doubts into
+  tests, and convert about 100 random cards again independently (`scripts/census-blind.py`) to measure
+  the silent error rate. `cost/hybrid` and `prose/conditional-play-permission` are open rows whose listed
+  cards were converted: check whether the rows are built. 89 imported cards are neither playable nor
+  listed as blocked.
 - A permission to cast some kind of spells from a zone ("creature spells from your graveyard") offers the
   front face only (601.3e, 702.103d: no Adventure, back face, prototype or bestow); "that card" offers
   every face (2026-11-24). A reduction by targets is priced by the front face's targets only, and a

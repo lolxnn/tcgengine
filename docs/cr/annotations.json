@@ -1426,6 +1426,14 @@
       "text_hash": "33e8e7d6bfcfb2fa"
     },
     {
+      "rule": "506.4",
+      "reasoning": "Phasing out and a change of control remove from combat (remove_from_combat in apply.rs).",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "text_hash": "0e0b70e3459bc10d"
+    },
+    {
       "rule": "506.5",
       "status": "implemented",
       "reasoning": "(attacks NAME PRED :alone): the only AttackerDeclared event of its declaration batch (PatCause::Alone).",

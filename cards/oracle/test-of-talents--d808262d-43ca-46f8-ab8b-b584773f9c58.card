@@ -8,7 +8,7 @@
     (let p (controller-of t))
     (counter t)
     (let inhand (cards-in p hand (same-name-as t)))
-    (let others (union (cards-in p graveyard (same-name-as t)) (cards-in p library (same-name-as t))))
+    (let others (union (cards-in p graveyard (same-name-as t)) (cards-in (when (some-player sq (can-search you) true) p) library (same-name-as t))))
     (choose ch inhand :by you :up-to (count inhand) :hidden)
     (choose co others :by you :up-to (count others) :hidden)
     (as eh (exile ch))

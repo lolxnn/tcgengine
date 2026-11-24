@@ -6,7 +6,7 @@
   (spell
     (target p (players))
     (choose-card-name n :by you :of (not land))
-    (let found (union (cards-in p graveyard (named n)) (cards-in p hand (named n)) (cards-in p library (named n))))
+    (let found (union (cards-in p graveyard (named n)) (cards-in p hand (named n)) (cards-in (when (some-player sq (can-search you) true) p) library (named n))))
     (choose cs found :by you :up-to (count found) :hidden)
     (exile cs)
     (shuffle p)))

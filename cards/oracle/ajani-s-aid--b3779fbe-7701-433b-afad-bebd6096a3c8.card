@@ -8,7 +8,7 @@
   (triggered (enters x (is this))
     (may :by you
       (choose a (union (cards-in you graveyard (name "Ajani, Valiant Protector"))
-                       (cards-in you library (name "Ajani, Valiant Protector"))) :by you :hidden)
+                       (cards-in (can-search you) library (name "Ajani, Valiant Protector"))) :by you :hidden)
       (let from-library (holds a (in-zone library)))
       (move a :to hand)
       (if from-library (shuffle you))))
