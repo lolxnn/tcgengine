@@ -13,10 +13,6 @@
   ; From the battlefield the ability looks back (603.10a) and triggers from the battlefield; from
   ; any other zone it triggers from the graveyard it was put into (113.6). Two abilities, one for
   ; each case; exactly one of them triggers on any one move.
-  (triggered (moves x (is this) :from battlefield :to graveyard)
-    (let o (owner-of x))
-    (move (cards-in o graveyard) :to library)
-    (shuffle o))
   (triggered (moves x (is this) :to graveyard) :zone graveyard
     (let o (owner-of x))
     (move (cards-in o graveyard) :to library)

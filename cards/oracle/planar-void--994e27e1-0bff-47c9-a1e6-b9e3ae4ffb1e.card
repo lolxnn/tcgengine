@@ -6,9 +6,4 @@
   ; (A token isn't a card. From the battlefield the pattern binds the permanent as it last existed
   ; (603.10a), so the card is the object it became; from any other zone it is the card in the
   ; graveyard. One ability for each zone a card can come from; exactly one triggers on a move.)
-  (triggered (moves x (and other (not token)) :from battlefield :to graveyard) (exile (new-object x)))
-  (triggered (moves x (and other (not token)) :from hand :to graveyard) (exile x))
-  (triggered (moves x (and other (not token)) :from library :to graveyard) (exile x))
-  (triggered (moves x (and other (not token)) :from stack :to graveyard) (exile x))
-  (triggered (moves x (and other (not token)) :from exile :to graveyard) (exile x))
-  (triggered (moves x (and other (not token)) :from command :to graveyard) (exile x)))
+  (triggered (moves x (and other (not token)) :to graveyard) (exile x)))

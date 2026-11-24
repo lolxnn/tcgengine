@@ -28,3 +28,20 @@ Not expressible: "that player" of an entering object whose controller has since 
 Seeker, Suture Priest, Invader Parasite, Polluted Bonds, Tunnel Ignus, Manabarbs); a play permission at a cost for every
 face (Dauthi Voidwalker, Fallen Shinobi, Mind's Desire, Extract Power: no Adventure or land back face); 707.9e
 (Spark Double, Altered Ego).
+
+## The rest, the same evening
+
+The four fixers' patches were reviewed and merged one at a time, each with its own gate: `b89a2033` (verbs),
+`989e5646` (costs, casting), `44e22c0b` (layers, copies, combat requirements), `92f1c54b` (triggers, replacements).
+**All 121 form defects are fixed and their tests run.** Then, with tests: a "from anywhere" trigger no longer looks
+back (603.6c: Planar Void, Dread, Hostility, Purity, the Eldrazi), a permanent knows where its spell was cast from
+(Grist, Prized Amalgam, Amped Raptor), a copied replacement isn't mistaken for the copier's own (707.9e),
+`same-name-as` reads a whole set.
+
+The cards listed above as waiting are right now, except those under "Not expressible". Library of Leng's
+"an effect causes you to discard" and Kira Nerys's "enters tapped and attacking" use the new `:effect` and
+`(modify attacking)`.
+
+Still open: 104.3f; 506.3a for `(move … :attacking)` and tokens; 506.4d; `some-player` over players who left
+(Mindbreak Trap); an `instead`'s other events are batches of their own; as-enters `choose` offers the entering
+object (614.13a); `:while (holds …)` and phasing (702.26f); freerunning can now be built.

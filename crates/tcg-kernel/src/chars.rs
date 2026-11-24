@@ -763,7 +763,17 @@ impl Game {
                             Rule::Affect { mods, .. } => mods.clone(),
                             _ => Vec::new(),
                         };
-                        let key = (0u8, (u64::from(id.0.slot) << 32) | u64::from(id.0.generation), ai, ri as u32);
+                        // An ability it got by copying isn't the one its own card has at that index
+                        // (707.9e's example: each copy effect's replacement applies in turn).
+                        let ki = match &inst.def {
+                            AbilityRef::Card { card, .. }
+                                if *card != o.card && inst.provenance == Provenance::Printed =>
+                            {
+                                0x4000_0000 | (card.0 << 10) | (ai & 0x3ff)
+                            }
+                            _ => ai,
+                        };
+                        let key = (0u8, (u64::from(id.0.slot) << 32) | u64::from(id.0.generation), ki, ri as u32);
                         // 613.7a: its object's timestamp, or that of the effect that granted the
                         // ability, whichever is later.
                         let timestamp = match inst.provenance {

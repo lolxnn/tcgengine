@@ -1321,7 +1321,6 @@ fn copy_of_a_permanent_spell_becomes_a_token() {
 #[test]
 fn put_into_a_graveyard_from_anywhere() {
     let src = r#"(card "Gy Watcher" (cost {0}) (types creature) (pt 1 1)
-  (triggered (moves x (is this) :from battlefield :to graveyard) (gain-life you 1))
   (triggered (moves x (is this) :to graveyard) :zone graveyard (gain-life you 1)))
 (card "Kill" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
 (card "Toss" (cost {0}) (types sorcery) (spell (discard (cards-in you hand (name "Gy Watcher")))))"#;

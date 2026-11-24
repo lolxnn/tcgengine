@@ -1623,7 +1623,7 @@ Atom: a saddled permanent; it stays saddled until end of turn (702.171b).
 
 `(same-name-as OBJECT)`
 
-An object with a name in common with the object (201.2a), read as it last existed if it has left.
+An object with a name in common with the object, or with one of the set (201.2a), read as it last existed if it has left.
 
 ### `shares-color-with`
 

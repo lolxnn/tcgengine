@@ -16,10 +16,6 @@
   ; When Emrakul is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.
   ; (From the battlefield the ability looks back (603.10a); from any other zone it triggers from
   ; the graveyard, where the card now is.)
-  (triggered (moves x (is this) :from battlefield :to graveyard)
-    (let o (owner-of this))
-    (move (cards-in o graveyard) :to library)
-    (shuffle o))
   (triggered (moves x (is this) :to graveyard) :zone graveyard
     (let o (owner-of this))
     (move (cards-in o graveyard) :to library)

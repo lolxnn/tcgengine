@@ -1020,7 +1020,7 @@
 <text x="301.0" y="566.0" class="t" font-size="12" text-anchor="start">not attempted yet</text>
 <rect x="431.2" y="556.0" width="12.0" height="12.0" class="s-critical"/>
 <text x="448.2" y="566.0" class="t" font-size="12" text-anchor="start">quarantined</text>
-<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 21.5% (683 of 3,182)</text>
+<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 21.5% (685 of 3,182)</text>
 <text x="16.0" y="629.0" class="m" font-size="12" text-anchor="start">Every numbered rule, by chapter and section. A rule counts once its implementation is written down against the rule text; grey ones may already be followed.</text>
 <rect x="18.0" y="659.0" width="80.7" height="9.8" class="s-good"/>
 <rect x="18.0" y="668.8" width="9.0" height="9.8" class="s-warning"/>
@@ -1370,8 +1370,8 @@
 <rect x="169.9" y="759.3" width="110.1" height="163.1" class="frame"/>
 <text x="172.9" y="772.3" class="bl" font-size="12" text-anchor="start">3. Card Types:…</text>
 <rect x="171.9" y="941.4" width="38.2" height="9.4" class="s-good"/>
-<rect x="171.9" y="950.9" width="15.3" height="9.4" class="s-good"/>
-<rect x="187.2" y="950.9" width="22.9" height="9.4" class="s-none"/>
+<rect x="171.9" y="950.9" width="22.9" height="9.4" class="s-good"/>
+<rect x="194.9" y="950.9" width="15.3" height="9.4" class="s-none"/>
 <rect x="171.9" y="960.3" width="38.2" height="9.4" class="s-none"/>
 <rect x="171.9" y="969.7" width="38.2" height="9.4" class="s-none"/>
 <rect x="171.9" y="979.1" width="38.2" height="9.4" class="s-none"/>
@@ -1416,7 +1416,7 @@
 <text x="215.1" y="952.4" class="bl" font-size="10" text-anchor="start">405…</text>
 <text x="215.1" y="986.6" class="bl" font-size="10" text-anchor="start">406…</text>
 <rect x="169.9" y="922.4" width="110.1" height="77.6" class="frame"/>
-<text x="172.9" y="935.4" class="bl" font-size="12" text-anchor="start">4. Zones: 18% …</text>
+<text x="172.9" y="935.4" class="bl" font-size="12" text-anchor="start">4. Zones: 19% …</text>
 <rect x="282.1" y="659.0" width="61.8" height="8.9" class="s-good"/>
 <rect x="282.1" y="667.9" width="61.8" height="8.9" class="s-good"/>
 <rect x="282.1" y="676.7" width="8.8" height="8.9" class="s-good"/>
@@ -1710,9 +1710,9 @@
 <rect x="659.2" y="935.9" width="52.8" height="51.8" class="grid" fill="url(#g116)"/>
 <rect x="659.2" y="987.6" width="35.2" height="10.4" class="grid" fill="url(#g116)"/>
 <rect x="714.0" y="794.4" width="69.6" height="9.1" class="s-good"/>
-<rect x="714.0" y="803.5" width="34.8" height="9.1" class="s-good"/>
-<rect x="748.7" y="803.5" width="8.7" height="9.1" class="s-warning"/>
-<rect x="757.4" y="803.5" width="26.1" height="9.1" class="s-none"/>
+<rect x="714.0" y="803.5" width="43.5" height="9.1" class="s-good"/>
+<rect x="757.4" y="803.5" width="8.7" height="9.1" class="s-warning"/>
+<rect x="766.1" y="803.5" width="17.4" height="9.1" class="s-none"/>
 <rect x="714.0" y="812.7" width="69.6" height="9.1" class="s-none"/>
 <rect x="714.0" y="821.8" width="69.6" height="9.1" class="s-none"/>
 <rect x="714.0" y="830.9" width="8.7" height="9.1" class="s-none"/>
@@ -1890,7 +1890,7 @@
 <text x="829.3" y="929.1" class="bl" font-size="10" text-anchor="start">714…</text>
 <text x="862.1" y="929.1" class="bl" font-size="10" text-anchor="start">717…</text>
 <rect x="422.7" y="640.0" width="469.1" height="360.0" class="frame"/>
-<text x="425.7" y="653.0" class="bl" font-size="12" text-anchor="start">7. Additional Rules: 20% (309/1,542)</text>
+<text x="425.7" y="653.0" class="bl" font-size="12" text-anchor="start">7. Additional Rules: 20% (310/1,542)</text>
 <rect x="893.8" y="659.0" width="43.9" height="9.5" class="s-none"/>
 <rect x="893.8" y="668.5" width="43.9" height="9.5" class="s-none"/>
 <rect x="893.8" y="678.1" width="43.9" height="9.5" class="s-none"/>

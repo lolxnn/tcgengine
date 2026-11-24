@@ -197,3 +197,74 @@ fn library_of_leng() {
         assert_eq!(d.game.view(Audience::Omniscient).players[0].graveyard.len(), graveyard, "{name}");
     }
 }
+
+/// "From anywhere" isn't a leaves-the-battlefield ability: what is put into the graveyard together
+/// with the source isn't seen by it.
+/// CR: 603.6c, 603.10a
+#[test]
+fn from_anywhere_doesnt_look_back() {
+    let src = format!(
+        "{ZAP} {}",
+        r#"(card "Test Wrath" (cost {0}) (types instant) (spell (destroy (permanents (or creature enchantment)))))"#
+    );
+    for (spell, exiled) in [("Test Zap", 1), ("Test Wrath", 0)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(&src),
+            Spec { battlefield: vec!["Planar Void"], hand: vec![spell], ..Spec::default() },
+            Spec { battlefield: vec!["Test Man"], ..Spec::default() },
+        );
+        let man = named(&d, "Test Man").unwrap();
+        let t = [TargetChoice::Object(man)];
+        d.cast(P0, spell, if spell == "Test Zap" { &t } else { &[] }, vec![]);
+        settle(&mut d, None);
+        // (Zap itself goes to the graveyard too, and is exiled.)
+        let n = d.game.view(Audience::Omniscient).exile.len();
+        assert_eq!(n, if exiled == 1 { 2 } else { 0 }, "{spell}");
+    }
+}
+
+/// A permanent knows the zone its spell was cast from.
+/// CR: 400.7d, 601.2a
+#[test]
+fn permanent_cast_from_hand() {
+    let src = r#"(card "Test Guest" (cost {0}) (types creature) (pt 1 1)
+        (triggered (enters x (and (is this) (cast-from hand))) (gain-life you 2)))"#;
+    let mut d =
+        tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Test Guest"], ..Spec::default() }, Spec::default());
+    d.cast(P0, "Test Guest", &[], vec![]);
+    settle(&mut d, None);
+    assert_eq!(d.game.life(P0), 22);
+}
+
+/// Evil Twin as a copy of a Clone that copied nothing: the Clone's own copy effect applies in turn.
+/// CR: 707.9e, 616.1f
+#[test]
+fn copy_of_an_uncopied_clone() {
+    let src = r#"(card "Test Clone" (cost {0}) (types creature) (pt 0 1)
+          (static (replace (enters h (is this)) (as-enters (may :by you
+            (choose c (permanents (and creature other)) :by you) (effect :forever (affect this (copy-of c))))))))
+        (card "Test Twin" (cost {0}) (types creature) (pt 0 2)
+          (static (replace (enters h (is this)) (as-enters (may :by you
+            (choose c (permanents (and creature other)) :by you) (effect :forever (affect this (copy-of c))))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Clone", "Grizzly Bears"], hand: vec!["Test Twin"], ..Spec::default() },
+        Spec::default(),
+    );
+    let (clone, bears) = (d.find(P0, "Test Clone", true), d.find(P0, "Grizzly Bears", true));
+    d.answer(Response::Cast(d.find(P0, "Test Twin", false)));
+    let mut picks = vec![bears, clone];
+    for _ in 0..40 {
+        let mut l = Vec::new();
+        d.game.legal(&mut l);
+        match d.pending() {
+            DecisionKind::Priority if d.game.stack_len() == 0 => break,
+            DecisionKind::Priority => d.answer(Response::Pass),
+            DecisionKind::YesNo { .. } => d.answer(Response::Bool(true)),
+            DecisionKind::ChooseObject { .. } => d.answer(Response::Object(picks.pop().unwrap())),
+            _ => d.answer(l[0].clone()),
+        }
+    }
+    let n = d.game.battlefield().iter().filter(|&&o| d.game.chars(o).is_some_and(|c| c.name == "Grizzly Bears"));
+    assert_eq!(n.count(), 2);
+}

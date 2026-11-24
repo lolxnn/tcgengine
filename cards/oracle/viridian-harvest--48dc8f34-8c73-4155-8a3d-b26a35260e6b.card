@@ -6,4 +6,4 @@
   ; Enchant artifact
   ; When enchanted artifact is put into a graveyard, you gain 6 life.
   (enchant artifact)
-  (triggered (moves x (is (enchanted)) :to graveyard) (gain-life you 6)))
+  (triggered (moves x (is (enchanted)) :from battlefield :to graveyard) (gain-life you 6)))

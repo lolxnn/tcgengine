@@ -852,7 +852,7 @@ impl Game {
             Pred::Is(x) => ev(x).objects().contains(&id),
             // 201.2: the names as they are now (a copy has the copied name, 707.2), or as the
             // object last existed; an object with no name (face down, 708.2) shares none.
-            Pred::SameNameAs(x) => ev(x).objects().first().is_some_and(|&o| {
+            Pred::SameNameAs(x) => ev(x).objects().iter().any(|&o| {
                 let name = self.chars(o).map(|x| x.name).or_else(|| self.state.lki(o).map(|l| l.chars.name.clone()));
                 // 201.2a: at least one name in common.
                 name.is_some_and(|n| names_of(&n).any(|a| names_of(&c.name).any(|b| a == b)))

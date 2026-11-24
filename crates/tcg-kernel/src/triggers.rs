@@ -59,7 +59,8 @@ pub(crate) struct Before {
 fn looks_back(p: &EventPattern, e: &Event) -> bool {
     match e {
         // 603.10a: leaving the battlefield.
-        Event::Move { from: Zone::Battlefield, .. } | Event::LeftGame { from: Zone::Battlefield, .. } => true,
+        Event::Move { from: Zone::Battlefield, .. } => !from_anywhere(p),
+        Event::LeftGame { from: Zone::Battlefield, .. } => true,
         // 603.10a: a card leaving a graveyard (not an ability about entering the battlefield from
         // one, 603.6a), and an object all players can see put into a hand or library.
         Event::Move { from, to, .. } if p.kind == EventKind::Move => {
@@ -79,14 +80,18 @@ fn looks_back(p: &EventPattern, e: &Event) -> bool {
     }
 }
 
+/// 603.6c: an ability that triggers when a card is put into a zone "from anywhere" is never a
+/// leaves-the-battlefield ability.
+fn from_anywhere(p: &EventPattern) -> bool {
+    p.kind == EventKind::Move && p.from.is_none() && p.to.is_some()
+}
+
 /// Whether some pattern looks back at this event (`looks_back`): always (`Some(true)`), depending
 /// on the pattern (`Some(false)`), or none does.
 fn looked_back_at(e: &Event) -> Option<bool> {
     match e {
-        Event::Move { from: Zone::Battlefield, .. }
-        | Event::LeftGame { from: Zone::Battlefield, .. }
-        | Event::LoseGame { .. } => Some(true),
-        Event::Move { from: Zone::Graveyard, .. }
+        Event::LeftGame { from: Zone::Battlefield, .. } | Event::LoseGame { .. } => Some(true),
+        Event::Move { from: Zone::Battlefield | Zone::Graveyard, .. }
         | Event::Move { from: Zone::Exile | Zone::Stack | Zone::Command, to: Zone::Hand | Zone::Library, .. }
         | Event::Unattach { .. }
         | Event::Attach { from: Some(_), .. }
@@ -294,11 +299,17 @@ impl Game {
         (ok(a) && ok(b)).then_some(if a == o { b } else { a })
     }
 
-    /// 601.2a: the zone a spell was cast from (the move that put it on the stack); `None` for a
-    /// copy, which wasn't cast (707.10).
-    pub(crate) fn cast_zone(&self, spell: ObjectId) -> Option<Zone> {
+    /// 601.2a: the zone a spell, or the spell this permanent was (400.7d), was cast from (the move that
+    /// put it on the stack); `None` for a copy, which wasn't cast (707.10).
+    pub(crate) fn cast_zone(&self, id: ObjectId) -> Option<Zone> {
+        // The log is searched backward: the permanent's arrival first, then its spell's.
+        let mut spell = id;
         self.state.log().iter().rev().filter(|e| !e.undone).find_map(|e| match e.env.event {
             Event::Move { new: Some(n), from, to: Zone::Stack, .. } if n == spell => Some(from),
+            Event::Move { object, new: Some(n), from: Zone::Stack, to: Zone::Battlefield, .. } if n == spell => {
+                spell = object;
+                None
+            }
             _ => None,
         })
     }
@@ -1115,7 +1126,7 @@ impl Game {
                 // Leaving the battlefield: the object as it last existed there (603.10a); otherwise
                 // the object it became, or, in turn history, its stand-in if it has since left
                 // (608.2h: `before` holds it; a live match has none for a new object).
-                let id = if *from == Zone::Battlefield { *object } else { *new };
+                let id = if *from == Zone::Battlefield && !from_anywhere(p) { *object } else { *new };
                 // Another look-back (a card leaving a graveyard): the object it became, with the
                 // characteristics it had there.
                 let was = |o: ObjectId| match seen {

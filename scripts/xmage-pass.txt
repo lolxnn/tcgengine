@@ -313,6 +313,7 @@ copy/MimicVatTest.java::TestPhyrexianMetamorph
 copy/MirrorworksTest.java::TestCopyWithoutLand
 copy/MirrorworksTest.java::TestCorrectCopy
 copy/PhantasmalImageTest.java::testCopiedFlyingWorks
+copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility
 copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility2
 copy/PhantasmalImageTest.java::testCopyCreature
 copy/PhantasmalImageTest.java::testDiesTriggered2
@@ -734,6 +735,7 @@ single/mh3/EmrakulTheWorldAnewTest.java::test_NoProtection_IfNotCast
 single/mh3/EmrakulTheWorldAnewTest.java::test_Protection_Spells
 single/mh3/GristVoraciousLarvaTest.java::test_Bloodghast_Trigger
 single/mh3/GristVoraciousLarvaTest.java::test_CastBloodghast_NoTrigger
+single/mh3/GristVoraciousLarvaTest.java::test_CastGravecrawler_Trigger
 single/mh3/GristVoraciousLarvaTest.java::test_PlusOne_MillBlack
 single/mh3/GristVoraciousLarvaTest.java::test_PlusOne_MillNonBlack
 single/mh3/GristVoraciousLarvaTest.java::test_PlusOne_NoLibrary

@@ -778,7 +778,8 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         //: (is OBJECTS)
         //: That very object, or any object of the set: `(is this)`, `(is t)`.
         //: (same-name-as OBJECT)
-        //: An object with a name in common with the object (201.2a), read as it last existed if it has left.
+        //: An object with a name in common with the object, or with one of the set (201.2a), read as it last
+        //: existed if it has left.
         "is" | "same-name-as" => {
             let (e, t) = expr(arg(1)?, cx)?;
             // `is` tests membership: one object, or any of a set.
