@@ -292,7 +292,8 @@ impl Session {
                         .map(|o| o.id)
                         .collect(),
                     Reason::OpeningHand(o) | Reason::AsThoughUnblocked(o) | Reason::CombatDamageTo(o) => vec![*o],
-                    Reason::Replacement { sources } => sources.clone(),
+                    Reason::Replacement { sources } | Reason::TriggerEvent { objects: sources } => sources.clone(),
+                    Reason::Prevent { source, .. } => vec![*source],
                     Reason::May
                     | Reason::Effect
                     | Reason::ChooseX

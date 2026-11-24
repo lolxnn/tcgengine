@@ -75,6 +75,12 @@ pub enum Reason {
     ChooseColor,
     /// Choose a card name (201.4): the answer is an index into `cards`.
     CardName { cards: Vec<crate::db::CardId> },
+    /// 603.7b: which of simultaneous events a delayed triggered ability triggered for, answered with
+    /// the index into `objects` (the object each event is about).
+    TriggerEvent { objects: Vec<ObjectId> },
+    /// 615.7: how much of this damage (from `source` to `to`) a shield prevents, when it could
+    /// prevent other damage dealt at the same time instead.
+    Prevent { source: ObjectId, to: TargetChoice },
     /// 603.3b: which of your triggered abilities to put on the stack next, answered with the
     /// index into `sources` (the object each ability comes from).
     TriggerOrder { sources: Vec<ObjectId>, abilities: Vec<(crate::db::CardId, u16, Option<TriggerOrigin>)> },

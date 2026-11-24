@@ -6,6 +6,6 @@
   ; Enchant creature an opponent controls
   (enchant (and creature (controlled-by (opponents))))
   ; When enchanted creature dies, exile cards equal to its power from the top of its owner's library. You may cast spells from among those cards for as long as they remain exiled, and mana of any type can be spent to cast them.
-  (triggered (dies d (is (enchanted)))
+  (triggered (dies d (and creature (is (enchanted))))
     (as e (exile (top-of-library (owner-of d) (power d))))
     (effect :forever (affect e (may-cast :from exile) (spend-mana-as any-type)))))

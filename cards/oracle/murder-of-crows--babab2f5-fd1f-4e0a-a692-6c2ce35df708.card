@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; Whenever another creature dies, you may draw a card. If you do, discard a card.
-  (triggered (dies x other)
+  (triggered (dies x (and creature other))
     (as drew (may :by you (draw you 1)))
     (if drew
       (choose c (cards-in you hand) :by you)

@@ -6,4 +6,4 @@
   (static (affect you (no-max-hand-size)))
   ; If an effect causes you to discard a card, discard it, but you may put it on top of your
   ; library instead of into your graveyard.
-  (static (replace (discarded c (owned-by you)) :may you (modify (to library)))))
+  (static (replace (discarded c (owned-by you) :effect) :may you (modify (to library)))))

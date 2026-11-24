@@ -9,7 +9,7 @@
   (static (affect (enchanted) (modify-pt 1 0) (add-ability (keyword vigilance))))
   ; When enchanted creature dies, return this card to the battlefield transformed under your
   ; control attached to target opponent.
-  (triggered (dies d (is (enchanted)))
+  (triggered (dies d (and creature (is (enchanted))))
     (target o (opponents))
     (move (objects graveyard (is (new-object this))) :to battlefield :transformed :under you :attached-to o))
   (back-face "Radiant Restraints"

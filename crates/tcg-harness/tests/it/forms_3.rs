@@ -227,7 +227,6 @@ fn loses_life_of_each_opponent() {
 /// opponent, as "their second spell each turn" is counted for each player.
 /// CR: 603.2
 #[test]
-#[ignore = "defect: :nth counts the losses of all opponents together"]
 fn nth_loss_of_life_counts_each_opponent() {
     let src = r#"(card "Test Leech" (cost {0}) (types enchantment)
   (triggered (loses-life q (opponents)) :nth 1 (gain-life you 1)))"#
@@ -269,7 +268,6 @@ fn nth_counts_the_turn_not_the_source() {
 /// are one time.
 /// CR: 603.2c
 #[test]
-#[ignore = "defect: :nth under one-or-more counts events, not batches"]
 fn nth_under_one_or_more_counts_batches() {
     let src = r#"(card "Test Diary" (cost {0}) (types artifact)
   (triggered (one-or-more (dies x any)) :nth 2 (gain-life you 1)))"#
@@ -340,7 +338,6 @@ fn counters_removed_in_pairs() {
 /// Damage to a planeswalker removes loyalty counters: no more than it has.
 /// CR: 120.3c, 122.1
 #[test]
-#[ignore = "defect: the amount of loyalty removed by damage isn't capped at the counters there"]
 fn counters_removed_from_a_planeswalker_by_damage() {
     let src = r#"(card "Test Walker" (cost {0}) (types planeswalker) (loyalty 3)
   (loyalty-ability +1 (draw you 1)))
@@ -489,7 +486,6 @@ fn block_patterns_with_a_double_blocker() {
 /// controller, though the permanent is another player's afterwards.
 /// CR: 603.10d
 #[test]
-#[ignore = "defect: loses-control doesn't look back, the listener is already the new controller's"]
 fn losing_control_of_the_source_itself() {
     let src = r#"(card "Test Heirloom" (cost {0}) (types artifact)
   (triggered (loses-control x (is this) :by you) (gain-life you 5)))"#
@@ -555,7 +551,6 @@ fn source_stolen_in_response_keeps_the_controller() {
 /// with the cards sees them leave.
 /// CR: 603.10a
 #[test]
-#[ignore = "defect: leaving a graveyard doesn't look back"]
 fn leaving_a_graveyard_looks_back_for_the_source() {
     let src = r#"(card "Test Crypt" (cost {0}) (types artifact)
   (triggered (moves x (owned-by you) :from graveyard) (gain-life you 1)))"#
@@ -580,7 +575,6 @@ fn leaving_a_graveyard_looks_back_for_the_source() {
 /// battlefield just before, so its own ability doesn't see the cards leaving with it.
 /// CR: 603.10a
 #[test]
-#[ignore = "defect: leaving a graveyard doesn't look back"]
 fn leaving_a_graveyard_ignores_a_source_arriving_with_it() {
     let src = r#"(card "Test Crypt" (cost {0}) (types artifact)
   (triggered (moves x (owned-by you) :from graveyard) (gain-life you 1)))"#
@@ -600,7 +594,6 @@ fn leaving_a_graveyard_ignores_a_source_arriving_with_it() {
 /// a card that isn't a creature as it enters was a creature card.
 /// CR: 603.10a, 603.10
 #[test]
-#[ignore = "defect: a card leaving a graveyard is read as the object it became"]
 fn a_card_leaving_a_graveyard_is_read_as_it_was_there() {
     let src = r#"(card "Test God" (cost {0}) (types enchantment creature) (pt 5 5)
   (static (affect this (remove-types creature))))
@@ -688,7 +681,6 @@ fn graveyard_trigger_of_a_card_dying_in_the_same_event() {
 /// "Becomes unattached from a creature" when the creature dies: it looks back at the creature.
 /// CR: 603.10c, 701.3d
 #[test]
-#[ignore = "defect: the host that left can't be read by the :host predicate"]
 fn unattached_from_a_creature_that_died() {
     let src = r#"(card "Test Blade" (cost {0}) (types artifact) (subtypes equipment)
   (triggered (unattached x (is this) :host (h creature)) (gain-life you 1)))"#
@@ -707,7 +699,6 @@ fn unattached_from_a_creature_that_died() {
 /// creature is read as it was just before. Moved to another creature, it becomes unattached too.
 /// CR: 603.10c, 701.3d
 #[test]
-#[ignore = "defect: unattached reads the host after the event"]
 fn unattached_reads_the_host_before() {
     let src = r#"(card "Test Mask" (cost {0}) (types artifact) (subtypes equipment)
   (static (affect (enchanted) (add-subtypes goblin)))
@@ -772,7 +763,6 @@ fn loses_game_triggers_without_players() {
 /// "An opponent loses" reads the players just before.
 /// CR: 104.3b, 603.2c, 603.10f
 #[test]
-#[ignore = "defect: PLAYERS is read after the event, when the loser is no player any more"]
 fn loses_game_triggers_for_each_player() {
     let src = r#"(card "Test Throne" (cost {0}) (types enchantment)
   (triggered (loses-game q (opponents)) (gain-life you 5)))"#
@@ -793,7 +783,6 @@ fn loses_game_triggers_for_each_player() {
 /// A player who concedes loses the game.
 /// CR: 104.3a, 603.2
 #[test]
-#[ignore = "defect: a concession isn't matched against triggers"]
 fn loses_game_triggers_for_a_concession() {
     let src = r#"(card "Test Throne" (cost {0}) (types enchantment)
   (triggered (loses-game) (gain-life you 5)))"#;
@@ -836,7 +825,6 @@ const BOMB: &str = r#"(card "Test Bomb" (cost {0}) (types creature) (colors red)
 /// cost is the source, by its last known information.
 /// CR: 608.2h, 113.7a, 120.7
 #[test]
-#[ignore = "defect: a damage source that left isn't matched by its last known information"]
 fn damage_source_that_left_matches_a_trigger() {
     let src = BOMB.to_string()
         + r#"(card "Test Watcher" (cost {0}) (types enchantment)
@@ -850,7 +838,6 @@ fn damage_source_that_left_matches_a_trigger() {
 /// The same source under a replacement of damage from red sources.
 /// CR: 608.2h, 113.7a, 614.1
 #[test]
-#[ignore = "defect: a damage source that left isn't matched by its last known information"]
 fn damage_source_that_left_matches_a_replacement() {
     let src = BOMB.to_string()
         + r#"(card "Test Furnace" (cost {0}) (types enchantment)
@@ -864,7 +851,6 @@ fn damage_source_that_left_matches_a_replacement() {
 /// The same source under a prevention of damage from red sources.
 /// CR: 608.2h, 113.7a, 615.1
 #[test]
-#[ignore = "defect: a damage source that left isn't matched by its last known information"]
 fn damage_source_that_left_matches_a_prevention() {
     let src = BOMB.to_string()
         + r#"(card "Test Ward" (cost {0}) (types enchantment)
@@ -906,7 +892,6 @@ fn becomes_target_of_an_ability_whose_source_left() {
 /// (701.19c only keeps regeneration from applying).
 /// CR: 701.8a, 701.8b, 701.19c
 #[test]
-#[ignore = "defect: the destroyed trigger doesn't see a destruction that can't be regenerated"]
 fn destroyed_without_regeneration_triggers() {
     let src = r#"(card "Test Witness" (cost {0}) (types enchantment)
   (triggered (destroyed x creature) (gain-life you 1)))"#
@@ -1003,7 +988,6 @@ fn exiled_instead_is_sacrificed_and_discarded_but_not_dead() {
 /// triggering too: they are triggered abilities.
 /// CR: 603.7, 603.2
 #[test]
-#[ignore = "defect: suppression isn't applied to delayed triggers"]
 fn suppression_applies_to_delayed_triggers() {
     let src = r#"(card "Test Orb" (cost {0}) (types artifact)
   (static (trigger-mod (enters x creature) (suppress))))"#
@@ -1056,7 +1040,6 @@ fn additional_triggers() {
 /// leaving the battlefield looks back, with the continuous effects just before the event.
 /// CR: 603.10, 603.10a, 603.2d
 #[test]
-#[ignore = "defect: trigger modifiers are read after the event for look-back triggers"]
 fn a_trigger_modifier_dying_too_looks_back() {
     let src = r#"(card "Test Teysa" (cost {0}) (types creature) (pt 2 4)
   (static (trigger-mod (dies x creature) :of (permanents (controlled-by you)) (additional 1))))
@@ -1200,7 +1183,6 @@ fn delayed_next_turn_only() {
 /// delayed ability's controller chooses which of them it triggers for.
 /// CR: 603.7b
 #[test]
-#[ignore = "defect: the first of simultaneous events is taken instead of asking"]
 fn delayed_once_chooses_among_simultaneous_events() {
     let src = r#"(card "Test Giant" (cost {0}) (types creature) (pt 5 5))"#.to_string()
         + &instant("Omen", "(delayed (dies x any) :once (gain-life you (power x)))")
@@ -1237,7 +1219,6 @@ fn delayed_about_an_object_that_came_back() {
 /// "Discard your hand, then draw that many cards", the hand being momentarily empty.
 /// CR: 603.8
 #[test]
-#[ignore = "defect: state triggers are checked only before a player receives priority"]
 fn state_trigger_during_a_resolution() {
     let src = r#"(card "Test Beggar" (cost {0}) (types artifact)
   (triggered (state (= (count (cards-in you hand)) 0)) (gain-life you 1)))"#
@@ -1274,7 +1255,6 @@ fn state_trigger_again_after_it_resolved() {
 /// An emblem's state trigger: an emblem's abilities function in the command zone.
 /// CR: 114.4, 603.8
 #[test]
-#[ignore = "defect: state triggers are looked for on the battlefield only"]
 fn state_trigger_of_an_emblem() {
     let src = instant(
         "Crown",
@@ -1320,7 +1300,6 @@ fn intervening_if_both_times() {
 /// aren't affected either.
 /// CR: 614.12
 #[test]
-#[ignore = "defect: a general enters replacement applies to its own source entering"]
 fn a_general_enters_replacement_doesnt_affect_its_source() {
     let src = r#"(card "Test Warden" (cost {0}) (types creature) (pt 1 1)
   (static (replace (enters x creature) (modify tapped)))
@@ -1343,7 +1322,6 @@ fn a_general_enters_replacement_doesnt_affect_its_source() {
 /// Unpreventable damage doesn't reduce a "prevent the next N damage" shield, nor end it.
 /// CR: 615.12, 615.7
 #[test]
-#[ignore = "defect: unpreventable damage uses up the shield"]
 fn unpreventable_damage_leaves_the_shield() {
     let src =
         instant("Shield", "(effect (:next-time :this-turn) (prevent (dealt-damage :to-player (p you)) :amount 3))")
@@ -1361,7 +1339,6 @@ fn unpreventable_damage_leaves_the_shield() {
 /// remainder.
 /// CR: 615.5, 615.7
 #[test]
-#[ignore = "defect: a shield with an additional effect ends the first time it applies"]
 fn a_shield_with_an_additional_effect_keeps_its_remainder() {
     let src = instant(
         "Shield",
@@ -1381,7 +1358,6 @@ fn a_shield_with_an_additional_effect_keeps_its_remainder() {
 /// the shield prevents.
 /// CR: 615.7
 #[test]
-#[ignore = "defect: the shield prevents the first event's damage without asking"]
 fn a_shield_against_two_sources_asks_which_damage() {
     let src = r#"(card "Test Vampire" (cost {0}) (types creature) (pt 2 2) (keyword lifelink))
 (card "Test Brute" (cost {0}) (types creature) (pt 2 2))"#
@@ -1400,7 +1376,6 @@ fn a_shield_against_two_sources_asks_which_damage() {
 /// getting the mana chooses the order.
 /// CR: 616.1, 616.1e
 #[test]
-#[ignore = "defect: the active player chooses among replacements of mana"]
 fn the_player_getting_the_mana_orders_the_replacements() {
     let src = r#"(card "Test Double" (cost {0}) (types enchantment)
   (static (replace (adds-mana you :amount n :tapped-for-mana) (modify (amount (* 2 n))))))
@@ -1480,7 +1455,6 @@ fn the_dying_creatures_controller_chooses() {
 /// copy of something untapped, it never had "enters tapped" to apply (the rule's example).
 /// CR: 616.1c, 616.1f
 #[test]
-#[ignore = "defect: 616.1a-d's order isn't kept, the copy isn't forced first"]
 fn entering_as_a_copy_comes_first() {
     let src = r#"(card "Test Essence" (cost {0}) (types creature) (pt 6 6)
   (static (replace (enters h (and creature (controlled-by you)))
@@ -1896,4 +1870,312 @@ fn step_begins_of_the_controller() {
     let diff = |a: Vec<u32>, b: &[u32]| a.iter().zip(b).map(|(x, y)| x - y).collect::<Vec<_>>();
     assert_eq!(diff(player_counters(&d, "energy"), &e0), [0, 0, 1]);
     assert_eq!(diff(player_counters(&d, "poison"), &p0), [1, 1, 1]);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Replacements that keep what they replace
+
+/// "If it would die, exile it instead": the creature leaves together with the others that die
+/// (one batch), what the program binds is that creature alone, and the rest of the program runs
+/// once they have left.
+/// CR: 614.6, 603.2c, 700.4
+#[test]
+fn an_instead_move_happens_with_the_rest() {
+    let src = r#"(card "Test Ghost" (cost {0}) (types creature) (pt 1 1)
+  (static (replace (dies h (is this)) (instead (as e (move h :to exile)) (put-counters e time (count e))))))
+(card "Test Watcher" (cost {0}) (types enchantment)
+  (triggered (one-or-more (moves x creature :from battlefield) :count n) :once-each-turn (gain-life you n)))"#
+        .to_string()
+        + &wrath();
+    let mut d = many(
+        &src,
+        vec![
+            side(vec!["Test Watcher", "Runeclaw Bear"], vec!["Test Wrath"]),
+            side(vec!["Test Ghost", "Runeclaw Bear"], vec![]),
+            side(vec!["Test Ghost"], vec![]),
+        ],
+    );
+    cast(&mut d, P0, "Test Wrath", &[]);
+    assert_eq!(d.game.life(P0), 24, "four at once");
+    let v = d.game.view(Audience::Omniscient);
+    let time: Vec<u32> = v.exile.iter().map(|o| o.counters.iter().map(|c| c.1).sum()).collect();
+    assert_eq!(time, vec![1, 1], "one counter each");
+}
+
+/// "It enters tapped instead" as a program that moves it: the player it enters under, the
+/// counters it enters with and the others entering with it are kept.
+/// CR: 614.6, 614.1c, 122.6, 110.2a
+#[test]
+fn an_instead_move_onto_the_battlefield_keeps_how_it_enters() {
+    let src = r#"(card "Test Mire" (cost {0}) (types enchantment)
+  (static (replace (enters h (and creature (controlled-by you))) (instead (move h :to battlefield :tapped)))))
+(card "Test Watcher" (cost {0}) (types enchantment)
+  (triggered (one-or-more (enters x (controlled-by you)) :count n) :once-each-turn (gain-life you n)))"#
+        .to_string()
+        + &instant("Raise", "(move (objects graveyard creature) :to battlefield :under you :with-counters charge 2)");
+    let mut d = two(
+        &src,
+        Spec {
+            battlefield: vec!["Test Mire", "Test Watcher"],
+            hand: vec!["Test Raise"],
+            graveyard: vec!["Elite Vanguard"],
+            ..Spec::default()
+        },
+        Spec { graveyard: vec!["Runeclaw Bear"], ..Spec::default() },
+    );
+    cast(&mut d, P0, "Test Raise", &[]);
+    for n in ["Runeclaw Bear", "Elite Vanguard"] {
+        let id = perm(&d, n);
+        assert_eq!(d.game.chars(id).unwrap().controller, P0, "{n}");
+        assert_eq!(counters(&d, n, "charge"), 2, "{n}");
+        let v = d.game.view(Audience::Omniscient);
+        assert!(v.battlefield.iter().find(|o| o.id == id).unwrap().tapped, "{n}");
+    }
+    assert_eq!(d.game.life(P0), 22, "both at once");
+}
+
+/// A permanent that no longer enters gets nothing it would have entered with.
+/// CR: 614.6, 122.6
+#[test]
+fn a_move_redirected_from_the_battlefield_gets_no_counters() {
+    for action in ["(modify (to exile))", "(instead (exile h))"] {
+        let src = format!(
+            "(card \"Test Priest\" (cost {{0}}) (types enchantment)
+  (static (replace (enters h (and creature (owned-by you))) {action})))"
+        ) + &instant("Raise", "(move (objects graveyard creature) :to battlefield :with-counters charge 2)");
+        let mut d = two(
+            &src,
+            Spec {
+                battlefield: vec!["Test Priest"],
+                hand: vec!["Test Raise"],
+                graveyard: vec!["Runeclaw Bear"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        cast(&mut d, P0, "Test Raise", &[]);
+        let v = d.game.view(Audience::Omniscient);
+        assert_eq!(v.exile.len(), 1, "{action}");
+        assert!(v.exile[0].counters.is_empty(), "{action}");
+    }
+}
+
+/// A spell exiled "instead of going to the graveyard as it resolves" still goes there as it
+/// resolves: the pattern that asks so matches both effects' events.
+/// CR: 608.2n, 614.6, 616.1
+#[test]
+fn an_instead_move_keeps_the_resolution() {
+    let src = instant("Sip", "(gain-life you 1)")
+        + r#"(card "Test Vault" (cost {0}) (types enchantment)
+  (static (replace (moves h any :to graveyard :resolves) (instead (move h :to exile)))))"#
+        + r#"(card "Test Echo" (cost {0}) (types enchantment)
+  (triggered (moves x any :to exile :resolves) (gain-life you 10)))"#;
+    let mut d = two(&src, side(vec!["Test Vault", "Test Echo"], vec!["Test Sip"]), Spec::default());
+    cast(&mut d, P0, "Test Sip", &[]);
+    assert_eq!(d.game.view(Audience::Omniscient).exile.len(), 1);
+    assert_eq!(d.game.life(P0), 31);
+}
+
+const RAIDER: &str = r#"(card "Test Horn" (cost {0}) (types artifact)
+  (static (replace (enters x (and creature (controlled-by you))) (modify attacking))))
+(card "Test Raider" (cost {0}) (types creature) (pt 1 1)
+  (triggered (attacks a (is this)) (move (cards-in you hand creature) :to battlefield)))
+(card "Test Giant" (cost {0}) (types creature) (pt 5 5))
+(card "Test Idol" (cost {0}) (types creature) (pt 1 1)
+  (static (affect this (remove-types creature))))
+"#;
+
+/// "Creatures you control enter attacking": the player it enters under chooses what it attacks; it
+/// isn't tapped by it, and never attacked.
+/// CR: 508.4, 506.3a, 508.3a
+#[test]
+fn enters_attacking_by_a_replacement() {
+    let mut d = many(
+        RAIDER,
+        vec![side(vec!["Test Horn", "Test Raider"], vec!["Test Giant", "Test Idol"]), Spec::default(), Spec::default()],
+    );
+    let raider = perm(&d, "Test Raider");
+    attack(&mut d, &[(raider, P1)]);
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Attacking { .. })));
+    assert_eq!(d.decider(), P0);
+    d.answer(Response::Target(TargetChoice::Player(P2)));
+    d.pass_until(settled);
+    let v = d.game.view(Audience::Omniscient);
+    let of = |n: &str| v.battlefield.iter().find(|o| o.id == perm(&d, n)).unwrap();
+    assert!(of("Test Giant").attacking && !of("Test Giant").tapped);
+    assert!(!of("Test Idol").attacking, "not a creature");
+    d.pass_until(|g| g.step() == Some(Step::PostcombatMain));
+    assert_eq!((d.game.life(P1), d.game.life(P2)), (19, 15));
+}
+
+/// `(modify tapped attacking)`: both. Outside combat it enters tapped only.
+/// CR: 508.4, 614.1d
+#[test]
+fn enters_tapped_and_attacking() {
+    let src = RAIDER.replace("(modify attacking)", "(modify tapped attacking)")
+        + &instant("Drop", "(move (cards-in you hand creature) :to battlefield)");
+    let mut d = two(
+        &src,
+        side(vec!["Test Horn", "Test Raider"], vec!["Test Giant", "Test Drop", "Runeclaw Bear"]),
+        Spec::default(),
+    );
+    let raider = perm(&d, "Test Raider");
+    attack(&mut d, &[(raider, P1)]);
+    d.pass_until(|g| g.stack_len() == 0 && g.battlefield_len() == 4 && settled(g));
+    let state = |d: &Driver, n: &str| {
+        let v = d.game.view(Audience::Omniscient);
+        let o = v.battlefield.iter().find(|o| o.id == perm(d, n)).unwrap();
+        (o.tapped, o.attacking)
+    };
+    assert_eq!(state(&d, "Test Giant"), (true, true));
+    let mut d = two(&src, side(vec!["Test Horn"], vec!["Test Drop", "Runeclaw Bear"]), Spec::default());
+    cast(&mut d, P0, "Test Drop", &[]);
+    assert_eq!(state(&d, "Runeclaw Bear"), (true, false));
+}
+
+/// Put onto the battlefield attacking already: nothing more is asked. Under a player who isn't
+/// attacking, it enters, and isn't an attacking creature.
+/// CR: 508.4, 506.3b
+#[test]
+fn enters_attacking_already_or_under_another_player() {
+    let src = RAIDER.replace(
+        "(cards-in you hand creature) :to battlefield",
+        "(cards-in you hand creature) :to battlefield :attacking",
+    );
+    let mut d =
+        many(&src, vec![side(vec!["Test Horn", "Test Raider"], vec!["Test Giant"]), Spec::default(), Spec::default()]);
+    let raider = perm(&d, "Test Raider");
+    attack(&mut d, &[(raider, P1)]);
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Attacking { .. })));
+    d.answer(Response::Target(TargetChoice::Player(P1)));
+    d.pass_until(settled);
+    assert!(named(&d, "Test Giant").is_some(), "asked once");
+    let src = RAIDER.to_string() + &instant("Drop", "(move (cards-in you hand creature) :to battlefield)");
+    let mut d = many(
+        &src,
+        vec![
+            side(vec!["Test Raider"], vec![]),
+            side(vec!["Test Horn"], vec!["Test Drop", "Test Giant"]),
+            Spec::default(),
+        ],
+    );
+    let raider = perm(&d, "Test Raider");
+    attack(&mut d, &[(raider, P2)]);
+    cast(&mut d, P1, "Test Drop", &[]);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(!v.battlefield.iter().find(|o| o.id == perm(&d, "Test Giant")).unwrap().attacking);
+}
+
+/// "If an effect causes you to discard a card" doesn't see a discard that pays a cost, nor one for
+/// hand size; "whenever you discard a card" sees them all.
+/// CR: 701.9a, 601.2h, 514.1
+#[test]
+fn discarded_by_an_effect_only() {
+    let src = r#"(card "Test Leng" (cost {0}) (types artifact)
+  (static (replace (discarded x (owned-by you) :effect) (modify (to library))))
+  (triggered (discarded x (owned-by you)) (gain-life you 1))
+  (triggered (discarded x (owned-by you) :effect) (gain-life you 10)))
+(card "Test Altar" (cost {0}) (types artifact)
+  (activated (cost (discard c (cards-in you hand creature))) (gain-life you 100)))"#
+        .to_string()
+        + &instant("Mind", "(discard (cards-in you hand creature))");
+    let mut d = two(
+        &src,
+        side(vec!["Test Leng", "Test Altar"], vec!["Runeclaw Bear", "Elite Vanguard", "Test Mind"]),
+        Spec::default(),
+    );
+    let altar = perm(&d, "Test Altar");
+    let bear = d.find(P0, "Runeclaw Bear", false);
+    d.activate(altar);
+    d.pay(vec![Response::Object(bear)]);
+    d.pass_until(settled);
+    assert!(in_graveyard(&d, P0, "Runeclaw Bear").is_some(), "a cost");
+    assert_eq!(d.game.life(P0), 121);
+    let library = d.game.view(Audience::Omniscient).players[0].library;
+    cast(&mut d, P0, "Test Mind", &[]);
+    assert!(in_graveyard(&d, P0, "Elite Vanguard").is_none());
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].library, library + 1, "an effect");
+    assert_eq!(d.game.life(P0), 132);
+}
+
+/// "Dies" is said of any permanent put into a graveyard from the battlefield.
+/// CR: 700.4
+#[test]
+fn dies_of_a_noncreature() {
+    let src = r#"(card "Test Relic" (cost {0}) (types artifact) (triggered (dies x (is this)) (gain-life you 1)))
+(card "Test Watcher" (cost {0}) (types enchantment)
+  (triggered (dies x creature) (gain-life you 100))
+  (triggered (dies x any) (gain-life you 10)))"#
+        .to_string()
+        + &instant("Shatter", "(destroy (permanents artifact))");
+    let mut d = two(&src, side(vec!["Test Relic", "Test Watcher"], vec!["Test Shatter"]), Spec::default());
+    cast(&mut d, P0, "Test Shatter", &[]);
+    assert_eq!(d.game.life(P0), 31);
+}
+
+/// Protection from red against a red source that has left.
+/// CR: 702.16e, 113.7a, 608.2h
+#[test]
+fn protection_from_a_source_that_left() {
+    let src = r#"(card "Test Bomb" (cost {0}) (types creature) (colors red) (pt 1 1)
+  (activated (cost (sacrifice s (permanents (is this)))) (for-each c (permanents creature) (damage this 2 c))))
+(card "Test Knight" (cost {0}) (types creature) (pt 1 9) (static (affect this (protection (color red)))))
+(card "Test Grey" (cost {0}) (types creature) (pt 1 9))"#;
+    let mut d = two(src, side(vec!["Test Bomb", "Test Grey", "Test Knight"], vec![]), Spec::default());
+    let b = perm(&d, "Test Bomb");
+    activate(&mut d, P0, b, &[]);
+    let damage = |n: &str| {
+        let v = d.game.view(Audience::Omniscient);
+        v.battlefield.iter().find(|o| o.id == perm(&d, n)).unwrap().damage
+    };
+    assert_eq!((damage("Test Grey"), damage("Test Knight")), (2, 0));
+}
+
+/// A shield against two sources: how much of each is prevented, the whole shield used.
+/// CR: 615.7
+#[test]
+fn a_shield_divided_among_two_sources() {
+    let src = r#"(card "Test Vampire" (cost {0}) (types creature) (pt 2 2) (keyword lifelink))
+(card "Test Brute" (cost {0}) (types creature) (pt 2 2))"#
+        .to_string()
+        + &instant("Shield", "(effect (:next-time :this-turn) (prevent (dealt-damage :to-player (p you)) :amount 3))")
+        + &instant("Sting", "(together (for-each q (opponents) (for-each c (permanents creature) (damage c 2 q))))");
+    for (n, gained) in [(1, 1), (2, 0)] {
+        let mut d =
+            two(&src, side(vec!["Test Vampire", "Test Brute"], vec!["Test Sting"]), side(vec![], vec!["Test Shield"]));
+        cast(&mut d, P1, "Test Shield", &[]);
+        cast_and_pass(&mut d, P0, "Test Sting", &[]);
+        let vampire = perm(&d, "Test Vampire");
+        let DecisionKind::ChooseNumber { reason: Reason::Prevent { source, .. }, min, max } = d.pending() else {
+            panic!("{:?}", d.pending())
+        };
+        assert_eq!((min, max), (1, 2), "at least 1 of these 2: the other 2 can't use up the shield");
+        let n = if source == vampire { n } else { 3 - n };
+        d.answer(Response::Number(n));
+        d.pass_until(settled);
+        assert_eq!(d.game.life(P1), 19);
+        assert_eq!(d.game.life(P0), 20 + gained);
+    }
+}
+
+/// A delayed ability that triggers once, for the event its controller chose.
+/// CR: 603.7b
+#[test]
+fn delayed_once_for_the_chosen_event() {
+    for (which, life) in [("Runeclaw Bear", 22), ("Test Giant", 25)] {
+        let src = r#"(card "Test Giant" (cost {0}) (types creature) (pt 5 5))"#.to_string()
+            + &instant("Omen", "(delayed (dies x any) :once (gain-life you (power x)))")
+            + &wrath();
+        let mut d =
+            two(&src, side(vec!["Runeclaw Bear", "Test Giant"], vec!["Test Omen", "Test Wrath"]), Spec::default());
+        let id = perm(&d, which);
+        cast(&mut d, P0, "Test Omen", &[]);
+        cast_and_pass(&mut d, P0, "Test Wrath", &[]);
+        let DecisionKind::ChooseNumber { reason: Reason::TriggerEvent { objects }, .. } = d.pending() else {
+            panic!("{:?}", d.pending())
+        };
+        d.answer(Response::Number(objects.iter().position(|&o| o == id).unwrap() as u32));
+        d.pass_until(settled);
+        assert_eq!(d.game.life(P0), life);
+    }
 }

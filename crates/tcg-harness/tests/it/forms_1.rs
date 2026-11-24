@@ -1582,7 +1582,6 @@ fn damage_cant_be_prevented_protection_and_shield() {
 /// A prevention shield isn't reduced by damage that can't be prevented: it works later.
 /// CR: 615.12, 615.7
 #[test]
-#[ignore = "defect: unpreventable damage uses up a prevention shield"]
 fn unpreventable_damage_keeps_the_shield() {
     let mut d = shield(&["Test Shield"]);
     d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(Step::PrecombatMain) && at_priority(g));

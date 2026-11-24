@@ -931,7 +931,7 @@ fn ward_with_a_cost() {
     assert_eq!(hands(&d), (before.0, before.1 - 2), "P1 cast Shock and discarded; P0 discarded nothing");
     assert!(
         d.game.view(Audience::Omniscient).players[1].graveyard.iter().any(|o| o.id == theirs)
-            || d.game.log().iter().any(|e| e.env.cause == Cause::Discard
+            || d.game.log().iter().any(|e| e.env.cause == Cause::DiscardCost
                 && matches!(e.env.event, Event::Move { object, .. } if object == theirs)),
         "the Bear was discarded"
     );

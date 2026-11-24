@@ -1607,12 +1607,13 @@
     {
       "rule": "508.4",
       "status": "implemented",
-      "reasoning": "Cards put onto the battlefield attacking ((move … :attacking)) join combat after the move through Event::JoinCombat (by their old id's successor); never declared, so no attack triggers. Test: census_c1::put_onto_battlefield_attacking.",
+      "reasoning": "Cards put onto the battlefield attacking ((move … :attacking), or a replacement's (modify attacking)) join combat after the move through Event::JoinCombat (by their old id's successor); never declared, so no attack triggers. Test: census_c1::put_onto_battlefield_attacking.",
       "code": [
         "crates/tcg-kernel/src/interp/verbs.rs",
         "crates/tcg-kernel/src/interp/exec.rs",
         "crates/tcg-kernel/src/frames/attack.rs",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
         "multiplayer"
@@ -2203,9 +2204,18 @@
       "text_hash": "1b4acf199f46a167"
     },
     {
+      "rule": "603.7b",
+      "status": "implemented",
+      "reasoning": "A delayed ability that triggers once, matched by several simultaneous events: the trigger carries the other bindings (PendingTrigger.among) and its controller chooses when it is put on the stack (Reason::TriggerEvent).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "text_hash": "767867ecd29f5e76"
+    },
+    {
       "rule": "603.8",
       "status": "implemented",
-      "reasoning": "(triggered (state COND) …): checked when no state-based action is left before a player receives priority; triggers unless the same ability is already waiting or on the stack (Game::state_triggers).",
+      "reasoning": "(triggered (state COND) ...): checked after every batch of events (also in the middle of a resolution) and again before a player receives priority; permanents and emblems; not while the same ability waits or is on the stack. Not during setup (turn 0).",
       "code": [
         "crates/tcg-kernel/src/triggers.rs",
         "crates/tcg-kernel/src/frames/mod.rs"
@@ -2222,8 +2232,11 @@
     },
     {
       "rule": "603.10",
-      "status": "needed",
-      "reasoning": "Look-back trigger kinds match against the pre-batch projection and listener index (M1 materialization); a creature and its Aura leaving together both use the abilities they had.",
+      "status": "partial",
+      "reasoning": "triggers.rs looks_back: per event and pattern, the listeners, characteristics and trigger modifiers of the projection kept from before the batch (Before), else those after. Countering (603.10e) and phasing out (603.10b) have no pattern yet.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
       "design": [
         "docs/architectures/v0.5.md §5.6",
         "docs/architectures/v0.5.md §5.11"
@@ -2235,8 +2248,8 @@
     },
     {
       "rule": "603.10a",
-      "status": "partial",
-      "reasoning": "Leaves-the-battlefield events are matched against pre-batch listeners and characteristics (Morbid Opportunist dying in its own Wrath). Other look-back kinds (phasing, control loss, countered) when their cards arrive.",
+      "status": "implemented",
+      "reasoning": "Leaving the battlefield, a card leaving a graveyard (a pattern :from graveyard, not onto the battlefield), an object all players can see put into a hand or library: pre-batch listeners, characteristics and trigger modifiers. A card that left a graveyard is bound as the object it became, read with the characteristics it had there.",
       "code": [
         "crates/tcg-kernel/src/triggers.rs"
       ],
@@ -2244,6 +2257,35 @@
         "k4"
       ],
       "text_hash": "ded2b9cd88aaa57d"
+    },
+    {
+      "rule": "603.10c",
+      "status": "implemented",
+      "reasoning": "Unattach and moving to another host: pre-batch listeners and host; a host that left is read by its last known information (it becomes unattached as a state-based action).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "text_hash": "b2830545a6187955"
+    },
+    {
+      "rule": "603.10d",
+      "status": "implemented",
+      "reasoning": "ControlLost patterns: control changes are found after a batch (projection diff) and matched against the listeners of the projection before it (before_control_change).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-kernel/src/frames/events.rs"
+      ],
+      "text_hash": "c1b3024c9f04881a"
+    },
+    {
+      "rule": "603.10f",
+      "status": "implemented",
+      "reasoning": "Pre-batch listeners; PLAYERS and OPPONENTS still count a player who lost and hasn't left yet (losers_are_players). A concession too.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "text_hash": "49d640574f9aaa75"
     },
     {
       "rule": "603.12",
@@ -2775,7 +2817,7 @@
     {
       "rule": "614.6",
       "status": "implemented",
-      "reasoning": "A replaced event never happens; the modified event (or the program's events) happen instead.",
+      "reasoning": "An instead program's move of the object whose move it replaces takes that event's place in its batch (join_replaced): simultaneity, a discard's, sacrifice's or resolution's cause, and for a permanent still entering its controller and tapped. The rest of the program runs after the batch. Other events it proposes are batches of their own, before it.",
       "code": [
         "crates/tcg-kernel/src/replace.rs"
       ],
@@ -2787,7 +2829,7 @@
     {
       "rule": "614.12",
       "status": "implemented",
-      "reasoning": "Replacements of how a permanent enters are found and matched against it as it would exist on the battlefield (hypothetical projection: a face-down 2/2, a back face); face changes are applied before the move is proposed. Test audit_paths::enters_replacements_see_the_face_that_enters.",
+      "reasoning": "Replacements of how a permanent enters are found and matched against it as it would exist on the battlefield (hypothetical projection: a face-down 2/2, a back face); face changes are applied before the move is proposed. Of its own static abilities only those whose pattern names just it (is this) apply (Orb of Dreams). Test audit_paths::enters_replacements_see_the_face_that_enters.",
       "code": [
         "crates/tcg-kernel/src/chars.rs",
         "crates/tcg-kernel/src/replace.rs"
@@ -2839,7 +2881,7 @@
     {
       "rule": "615.7",
       "status": "implemented",
-      "reasoning": "A next-time prevention effect with an amount is a shield: it records the damage it prevented (ShieldUsed) and ends once used up; it applies to several damage events.",
+      "reasoning": "A next-time prevention effect with an amount, with or without an additional effect, is a shield: it records the damage it prevented (ShieldUsed) and ends once used up. With other damage it could prevent at the same time, the affected player chooses how much of each (Reason::Prevent).",
       "code": [
         "crates/tcg-kernel/src/replace.rs"
       ],
@@ -2856,8 +2898,11 @@
     },
     {
       "rule": "615.8",
-      "status": "needed",
-      "reasoning": "'The next time a source would deal damage': prevents the whole next instance, then used up.",
+      "status": "implemented",
+      "reasoning": "'The next time a source would deal damage': prevents the whole next instance, then used up; not by unpreventable damage.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
       "design": [
         "docs/architectures/v0.5.md §5.5.4",
         "docs/architectures/stress-catalog.md S3"
@@ -2870,7 +2915,7 @@
     {
       "rule": "615.12",
       "status": "implemented",
-      "reasoning": "Mod::DamageCantBePrevented makes damage events unpreventable in the propose step. A plain prevention then prevents nothing; a prevention with :then still applies once (615.12a, marked applied), runs its additional effect with the pattern's amount ('that much') and `prevented` = 0 ('damage prevented this way'). Test audit_paths::damage_cant_be_prevented.",
+      "reasoning": "Mod::DamageCantBePrevented makes damage events unpreventable in the propose step. A plain prevention then prevents nothing; a prevention with :then still applies once (615.12a, marked applied), runs its additional effect with the pattern's amount ('that much') and `prevented` = 0 ('damage prevented this way'). A shield isn't reduced and 'the next time' isn't used up. Test audit_paths::damage_cant_be_prevented.",
       "code": [
         "crates/tcg-kernel/src/replace.rs"
       ],
@@ -2882,7 +2927,7 @@
     {
       "rule": "616.1",
       "status": "partial",
-      "reasoning": "More than one applicable: the affected player or the affected object's controller chooses (ChooseNumber, Reason::Replacement). 616.1a-d ordering steps later, with self-replacement and ETB control/copy cards.",
+      "reasoning": "More than one applicable: the affected player or the affected object's controller chooses (ChooseNumber, Reason::Replacement). 616.1c's copy effects first; 616.1a, b, d have no effects expressed as rules yet.",
       "code": [
         "crates/tcg-kernel/src/replace.rs"
       ],
@@ -2894,6 +2939,15 @@
         "k4"
       ],
       "text_hash": "2bba9743daf82831"
+    },
+    {
+      "rule": "616.1c",
+      "status": "implemented",
+      "reasoning": "An as-enters program with a copy-of effect is chosen before the other candidates (enters_as_copy).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "text_hash": "d8d88a8472c0fc73"
     },
     {
       "rule": "616.1e",
@@ -2970,7 +3024,7 @@
     {
       "rule": "700.4",
       "status": "implemented",
-      "reasoning": "dies = put into a graveyard from the battlefield, as a creature (Rest in Peace's exile isn't dying).",
+      "reasoning": "dies = put into a graveyard from the battlefield, any permanent; a card that says 'a creature dies' writes (dies x creature). Rest in Peace's exile isn't dying.",
       "code": [
         "crates/tcg-lang/src/compile/patterns.rs"
       ],
@@ -3056,11 +3110,12 @@
     {
       "rule": "701.9a",
       "status": "implemented",
-      "reasoning": "A discard wherever the card goes: discard patterns don't require the graveyard, and a replacement's move of the replaced card keeps the discard (or cycling, sacrifice) cause (Inherit::cause; census r3).",
+      "reasoning": "A discard wherever the card goes: discard patterns don't require the graveyard, and a replacement's move of the replaced card keeps the discard (or cycling, sacrifice) cause (Inherit::cause; census r3). Cause::is_discard: by an effect (Discard), as a cost (DiscardCost, Cycle), for hand size (Cleanup); (discarded x :effect) sees only the first.",
       "code": [
         "crates/tcg-kernel/src/interp/verbs.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-kernel/src/interp/mod.rs"
+        "crates/tcg-kernel/src/interp/mod.rs",
+        "crates/tcg-kernel/src/event.rs"
       ],
       "tags": [
         "k2",

@@ -49,8 +49,50 @@ pub(crate) struct Listener {
 
 /// What the trigger matching of one batch needs from before it was applied.
 pub(crate) struct Before {
+    /// Empty unless an event of the batch is one some ability looks back at (603.10a-g).
     listeners: Vec<Listener>,
-    chars: BTreeMap<ObjectId, Chars>,
+    projection: alloc::sync::Arc<crate::chars::Projection>,
+}
+
+/// 603.10: whether a pattern that matches this event looks back in time: the abilities, the
+/// characteristics and the continuous effects just before the event count.
+fn looks_back(p: &EventPattern, e: &Event) -> bool {
+    match e {
+        // 603.10a: leaving the battlefield.
+        Event::Move { from: Zone::Battlefield, .. } | Event::LeftGame { from: Zone::Battlefield, .. } => true,
+        // 603.10a: a card leaving a graveyard (not an ability about entering the battlefield from
+        // one, 603.6a), and an object all players can see put into a hand or library.
+        Event::Move { from, to, .. } if p.kind == EventKind::Move => {
+            *from == Zone::Graveyard
+                && p.from == Some(tcg_ir::ZoneName::Graveyard)
+                && p.to != Some(tcg_ir::ZoneName::Battlefield)
+                || matches!(from, Zone::Graveyard | Zone::Exile | Zone::Stack | Zone::Command)
+                    && matches!(to, Zone::Hand | Zone::Library)
+        }
+        // 603.10c
+        Event::Unattach { .. } | Event::Attach { from: Some(_), .. } => p.kind == EventKind::Unattached,
+        // 603.10d
+        Event::ControlChanged { .. } => p.kind == EventKind::ControlLost,
+        // 603.10f
+        Event::LoseGame { .. } => true,
+        _ => false,
+    }
+}
+
+/// Whether some pattern looks back at this event (`looks_back`): always (`Some(true)`), depending
+/// on the pattern (`Some(false)`), or none does.
+fn looked_back_at(e: &Event) -> Option<bool> {
+    match e {
+        Event::Move { from: Zone::Battlefield, .. }
+        | Event::LeftGame { from: Zone::Battlefield, .. }
+        | Event::LoseGame { .. } => Some(true),
+        Event::Move { from: Zone::Graveyard, .. }
+        | Event::Move { from: Zone::Exile | Zone::Stack | Zone::Command, to: Zone::Hand | Zone::Library, .. }
+        | Event::Unattach { .. }
+        | Event::Attach { from: Some(_), .. }
+        | Event::ControlChanged { .. } => Some(false),
+        _ => None,
+    }
 }
 
 pub(crate) fn step_name(s: Step) -> StepName {
@@ -103,6 +145,7 @@ fn kernel_only(e: &Event) -> bool {
         e,
         Event::AbilityTriggered { .. }
             | Event::TriggerStacked { .. }
+            | Event::TriggerEventChosen { .. }
             | Event::EndEffect { .. }
             | Event::Link { .. }
             | Event::JoinCombat { .. }
@@ -158,10 +201,19 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
 /// What a trigger pattern reads objects from, besides the game as it is.
 #[derive(Clone, Copy)]
 pub(crate) enum Seen<'a> {
-    /// The characteristics as they were before the batch, when something left the battlefield.
+    /// The characteristics as they were before the batch, for a pattern that looks back (603.10).
+    Back(&'a BTreeMap<ObjectId, Chars>),
+    /// Those before the batch, for objects that are gone after it.
     Live(&'a BTreeMap<ObjectId, Chars>),
     /// Turn history: the event's objects as they were then (608.2i).
     History(&'a BTreeMap<ObjectId, Chars>),
+}
+
+impl Before {
+    /// What a pattern reads when it is matched against `e`.
+    fn seen(&self, p: &EventPattern, e: &Event) -> Seen<'_> {
+        if looks_back(p, e) { Seen::Back(&self.projection.chars) } else { Seen::Live(&self.projection.chars) }
+    }
 }
 
 /// The kind of an event, as `CardDb::looks_back` names the patterns that look back at it.
@@ -252,129 +304,149 @@ impl Game {
     }
 
     /// The triggered abilities of permanents, from the projection (v0.5 §5.6).
-    fn listeners(&self) -> Vec<Listener> {
+    fn listeners(&self, p: &crate::chars::Projection) -> Vec<Listener> {
+        // 113.6: triggered abilities function on the battlefield, or in the zone they name.
+        // 114.4: an emblem's abilities function in the command zone.
+        // 114.4: an emblem's abilities function in the command zone; another object's there
+        // (a commander) only those that say so (113.6: eminence, `:zone command`).
+        let mut objects: Vec<(ObjectId, Option<tcg_ir::ZoneName>)> =
+            self.state.battlefield().iter().map(|&o| (o, None)).collect();
+        objects.extend(self.state.command().iter().map(|&o| {
+            let emblem = self.state.object(o).is_some_and(|x| x.emblem);
+            (o, (!emblem).then_some(tcg_ir::ZoneName::Command))
+        }));
+        for pl in 0..self.state.players() {
+            let g = &self.state.player(PlayerId(pl)).graveyard;
+            objects.extend(g.iter().map(|&o| (o, Some(tcg_ir::ZoneName::Graveyard))));
+        }
+        // 113.6: abilities that say they function in exile (madness's "when this card is
+        // exiled this way", 702.35a).
+        objects.extend(
+            self.state
+                .exile()
+                .iter()
+                .filter(|&&o| self.state.object(o).is_some_and(|x| self.db.exile_triggers(x.card)))
+                .map(|&o| (o, Some(tcg_ir::ZoneName::Exile))),
+        );
+        // 113.6k: a spell's abilities that say they function on the stack ("when you cast
+        // this spell"); abilities on the stack aren't cards and have none.
+        objects.extend(
+            self.state
+                .stack()
+                .iter()
+                .filter(|&&o| self.state.stack_data(o).is_none_or(|d| d.ability.is_none()))
+                .map(|&o| (o, Some(tcg_ir::ZoneName::Stack))),
+        );
+        self.listeners_among(p, objects)
+    }
+
+    /// `listeners`, among these objects (each with the zone its abilities must name).
+    fn listeners_among(
+        &self,
+        p: &crate::chars::Projection,
+        objects: Vec<(ObjectId, Option<tcg_ir::ZoneName>)>,
+    ) -> Vec<Listener> {
         let db = self.db.clone();
-        self.with_projection(|p| {
-            let mut out = Vec::new();
-            // 113.6: triggered abilities function on the battlefield, or in the zone they name.
-            // 114.4: an emblem's abilities function in the command zone.
-            // 114.4: an emblem's abilities function in the command zone; another object's there
-            // (a commander) only those that say so (113.6: eminence, `:zone command`).
-            let mut objects: Vec<(ObjectId, Option<tcg_ir::ZoneName>)> =
-                self.state.battlefield().iter().map(|&o| (o, None)).collect();
-            objects.extend(self.state.command().iter().map(|&o| {
-                let emblem = self.state.object(o).is_some_and(|x| x.emblem);
-                (o, (!emblem).then_some(tcg_ir::ZoneName::Command))
-            }));
-            for pl in 0..self.state.players() {
-                let g = &self.state.player(PlayerId(pl)).graveyard;
-                objects.extend(g.iter().map(|&o| (o, Some(tcg_ir::ZoneName::Graveyard))));
-            }
-            // 113.6: abilities that say they function in exile (madness's "when this card is
-            // exiled this way", 702.35a).
-            objects.extend(
-                self.state
-                    .exile()
-                    .iter()
-                    .filter(|&&o| self.state.object(o).is_some_and(|x| db.exile_triggers(x.card)))
-                    .map(|&o| (o, Some(tcg_ir::ZoneName::Exile))),
-            );
-            // 113.6k: a spell's abilities that say they function on the stack ("when you cast
-            // this spell"); abilities on the stack aren't cards and have none.
-            objects.extend(
-                self.state
-                    .stack()
-                    .iter()
-                    .filter(|&&o| self.state.stack_data(o).is_none_or(|d| d.ability.is_none()))
-                    .map(|&o| (o, Some(tcg_ir::ZoneName::Stack))),
-            );
-            for (id, zone) in objects {
-                let Some(c) = p.chars.get(&id) else { continue };
-                // A spell is controlled by its caster; in a graveyard or the command zone, the
-                // owner controls the ability.
-                let controller = if zone.is_some_and(|z| z != tcg_ir::ZoneName::Stack) {
-                    self.state.object(id).map_or(c.controller, |o| o.owner)
-                } else {
-                    c.controller
-                };
-                let here = |opts: &TriggerOpts| opts.zone.filter(|z| *z != tcg_ir::ZoneName::Battlefield) == zone;
-                for a in &c.abilities {
-                    match &a.def {
-                        crate::chars::AbilityRef::Card { card, index } => {
-                            if let Ability::Triggered { opts, .. } = db.def(*card).abilities[*index as usize].unhidden()
+        let mut out = Vec::new();
+        for (id, zone) in objects {
+            let Some(c) = p.chars.get(&id) else { continue };
+            // A spell is controlled by its caster; in a graveyard or the command zone, the
+            // owner controls the ability.
+            let controller = if zone.is_some_and(|z| z != tcg_ir::ZoneName::Stack) {
+                self.state.object(id).map_or(c.controller, |o| o.owner)
+            } else {
+                c.controller
+            };
+            let here = |opts: &TriggerOpts| opts.zone.filter(|z| *z != tcg_ir::ZoneName::Battlefield) == zone;
+            for a in &c.abilities {
+                match &a.def {
+                    crate::chars::AbilityRef::Card { card, index } => {
+                        if let Ability::Triggered { opts, .. } = db.def(*card).abilities[*index as usize].unhidden()
+                            && here(opts)
+                        {
+                            out.push(Listener {
+                                source: id,
+                                card: *card,
+                                ability: *index,
+                                controller,
+                                args: a.args.clone(),
+                                keyword: None,
+                                instance: a.ident(u32::from(*index)),
+                            });
+                        }
+                    }
+                    // A keyword defined as a triggered ability (702.91a battle cry, …).
+                    crate::chars::AbilityRef::Keyword(k) => {
+                        for (i, ab) in db.keyword(k).iter().enumerate() {
+                            if let Ability::Triggered { opts, .. } = ab.unhidden()
                                 && here(opts)
                             {
                                 out.push(Listener {
                                     source: id,
-                                    card: *card,
-                                    ability: *index,
+                                    card: c.card,
+                                    ability: u16::MAX,
                                     controller,
                                     args: a.args.clone(),
-                                    keyword: None,
-                                    instance: a.ident(u32::from(*index)),
+                                    keyword: Some((k.clone(), i)),
+                                    instance: a.ident(0x1_0000 + i as u32),
                                 });
-                            }
-                        }
-                        // A keyword defined as a triggered ability (702.91a battle cry, …).
-                        crate::chars::AbilityRef::Keyword(k) => {
-                            for (i, ab) in db.keyword(k).iter().enumerate() {
-                                if let Ability::Triggered { opts, .. } = ab.unhidden()
-                                    && here(opts)
-                                {
-                                    out.push(Listener {
-                                        source: id,
-                                        card: c.card,
-                                        ability: u16::MAX,
-                                        controller,
-                                        args: a.args.clone(),
-                                        keyword: Some((k.clone(), i)),
-                                        instance: a.ident(0x1_0000 + i as u32),
-                                    });
-                                }
                             }
                         }
                     }
                 }
             }
-            out
-        })
+        }
+        out
     }
 
     /// 603.8: state triggers whose condition holds and that aren't already waiting to be put
     /// on the stack or on it ("doesn't trigger again until the ability has resolved, has been
     /// countered, or has otherwise left the stack").
     pub(crate) fn state_triggers(&self) -> Vec<Event> {
+        // 114.4: an emblem's abilities function in the command zone.
+        let emblems = self.state.command().iter().filter(|&&o| self.state.object(o).is_some_and(|x| x.emblem));
+        let objects = self.state.battlefield().iter().chain(emblems).map(|&o| (o, None)).collect();
+        self.state_triggers_among(&self.listeners_among(&self.projection_now(), objects))
+    }
+
+    fn state_triggers_among(&self, listeners: &[Listener]) -> Vec<Event> {
         let mut out = Vec::new();
-        for &id in self.state.battlefield() {
-            let Some(c) = self.chars(id) else { continue };
-            for a in &c.abilities {
-                let crate::chars::AbilityRef::Card { card, index } = &a.def else { continue };
-                let Ability::Triggered { pattern, .. } = self.db.def(*card).abilities[*index as usize].unhidden()
-                else {
-                    continue;
-                };
-                let Some(cond) = pattern.state.as_ref().filter(|_| pattern.kind == EventKind::State) else { continue };
-                let waiting = self.state.triggers().iter().any(|t| t.source == id && t.ability == *index);
-                let on_stack = self
-                    .state
-                    .stack()
-                    .iter()
-                    .any(|&s| self.state.stack_data(s).and_then(|d| d.ability) == Some((id, *index)));
-                let mut env = a.args.clone();
-                let ctx = Ctx { this: id, you: c.controller, it: None };
-                env.resize(env.len().max(16), Value::None);
-                if !waiting && !on_stack && self.eval(ctx, &env, cond).truthy() {
-                    out.push(Event::AbilityTriggered {
-                        source: id,
-                        card: *card,
-                        ability: *index,
-                        controller: c.controller,
-                        env: a.args.clone(),
-                        program: None,
-                        origin: None,
-                        instance: a.ident(u32::from(*index)),
-                    });
-                }
+        // (While the game is being set up, its state isn't a game state yet.)
+        if self.state.turn_number() == 0 {
+            return out;
+        }
+        for l in listeners {
+            let ability = match &l.keyword {
+                Some((k, i)) => &self.db.keyword(k)[*i],
+                None => &self.db.def(l.card).abilities[l.ability as usize],
+            };
+            let Ability::Triggered { pattern, program, .. } = ability.unhidden() else { continue };
+            let Some(cond) = pattern.state.as_ref().filter(|_| pattern.kind == EventKind::State) else { continue };
+            let program = l.keyword.as_ref().map(|_| alloc::sync::Arc::new(program.clone()));
+            let waiting =
+                self.state.triggers().iter().any(|t| {
+                    t.source == l.source && t.card == l.card && t.ability == l.ability && t.program == program
+                });
+            let on_stack = self.state.stack().iter().any(|&s| {
+                self.state
+                    .stack_data(s)
+                    .is_some_and(|d| d.ability == Some((l.source, l.ability)) && d.program == program)
+            });
+            let mut env = l.args.clone();
+            let ctx = Ctx { this: l.source, you: l.controller, it: None };
+            env.resize(env.len().max(16), Value::None);
+            if !waiting && !on_stack && self.eval(ctx, &env, cond).truthy() {
+                out.push(Event::AbilityTriggered {
+                    source: l.source,
+                    card: l.card,
+                    ability: l.ability,
+                    controller: l.controller,
+                    env: l.args.clone(),
+                    program,
+                    origin: l.keyword.as_ref().map(|(k, _)| crate::protocol::TriggerOrigin::Keyword(k.clone())),
+                    instance: l.instance,
+                    among: Vec::new(),
+                });
             }
         }
         out
@@ -385,14 +457,31 @@ impl Game {
         if events.iter().all(|(_, e, _)| kernel_only(e)) {
             return None;
         }
-        let leaves = events.iter().any(|(_, e, _)| {
-            matches!(e, Event::Move { object, .. } | Event::LeftGame { object, .. }
-                if self.state.object(*object).is_some_and(|o| o.zone == Zone::Battlefield))
+        // (A proposed move doesn't name the zone it leaves yet.)
+        let zone = |o: &ObjectId| self.state.object(*o).map(|x| x.zone);
+        let back = events.iter().any(|(_, e, _)| match e {
+            Event::Move { object, to, .. } => match zone(object) {
+                Some(Zone::Battlefield | Zone::Graveyard) => true,
+                Some(Zone::Exile | Zone::Stack | Zone::Command) => matches!(to, Zone::Hand | Zone::Library),
+                _ => false,
+            },
+            Event::LeftGame { object, .. } => zone(object) == Some(Zone::Battlefield),
+            e => looked_back_at(e).is_some(),
         });
-        if !leaves {
-            return Some(Before { listeners: Vec::new(), chars: BTreeMap::new() });
-        }
-        Some(Before { listeners: self.listeners(), chars: self.with_projection(|p| p.chars.clone()) })
+        let projection = self.projection_now();
+        let listeners = if back { self.listeners(&projection) } else { Vec::new() };
+        Some(Before { listeners, projection })
+    }
+
+    /// `before_batch` for the control changes a batch made (603.10d): the abilities of permanents
+    /// as that batch found them.
+    pub(crate) fn before_control_change(
+        &self,
+        projection: alloc::sync::Arc<crate::chars::Projection>,
+        battlefield: impl Iterator<Item = ObjectId>,
+    ) -> Before {
+        let listeners = self.listeners_among(&projection, battlefield.map(|o| (o, None)).collect());
+        Before { listeners, projection }
     }
 
     /// 608.2i: remember the objects of this batch's events as they are now (those that left the
@@ -410,7 +499,7 @@ impl Game {
             let mut out = Vec::new();
             for o in history_objects(&e) {
                 let l = self.state.lki(o);
-                let chars = before.chars.get(&o).cloned().filter(|_| self.state.object(o).is_none());
+                let chars = before.projection.chars.get(&o).cloned().filter(|_| self.state.object(o).is_none());
                 let chars = chars.or_else(|| self.chars(o)).or_else(|| l.map(|l| l.chars.clone()));
                 let (owner, token) = match (self.state.object(o), l) {
                     (Some(x), _) => (x.owner, x.token),
@@ -445,7 +534,8 @@ impl Game {
             .collect();
         // 111.1: tokens enter the battlefield by a move from staging (after_batch), matched by
         // "enters" patterns like any other entering object.
-        let after = self.listeners();
+        let projection = self.projection_now();
+        let after = self.listeners(&projection);
         if after.is_empty()
             && before.listeners.is_empty()
             && self.state.delayed().is_empty()
@@ -454,25 +544,22 @@ impl Game {
             return;
         }
         let db = self.db.clone();
-        let mods: Vec<_> =
-            self.event_rules().into_iter().filter(|r| matches!(r.rule, Rule::TriggerMod { .. })).collect();
         let mut out: Vec<Event> = Vec::new();
         let mut batch_done: Vec<(Listener, Option<Value>)> = Vec::new();
         let mut damage_done: Vec<(Listener, crate::event::DamageTarget)> = Vec::new();
-        let mut ended: Vec<u32> = Vec::new();
+        // The delayed abilities that trigger once, and their places in `out`.
+        let mut ended: Vec<(u32, core::ops::Range<usize>)> = Vec::new();
         let once: Vec<(ObjectId, u32)> = Vec::new();
         let mut fired = once;
         for (k, (cause, e)) in applied.iter().enumerate() {
             if kernel_only(e) {
                 continue;
             }
-            // 603.10a: leaves-the-battlefield abilities look back in time.
-            let look_back = matches!(
-                e,
-                Event::Move { from: Zone::Battlefield, .. } | Event::LeftGame { from: Zone::Battlefield, .. }
-            );
-            let listeners = if look_back { &before.listeners } else { &after };
-            for l in listeners {
+            // 603.10: the abilities that look back are those just before the event.
+            let class = looked_back_at(e);
+            let old = if class.is_some() { before.listeners.as_slice() } else { &[] };
+            let new = if class == Some(true) { &[] } else { after.as_slice() };
+            for (l, old) in old.iter().map(|l| (l, true)).chain(new.iter().map(|l| (l, false))) {
                 let ability = match &l.keyword {
                     Some((k, i)) => &db.keyword(k)[*i],
                     None => &db.def(l.card).abilities[l.ability as usize],
@@ -480,6 +567,10 @@ impl Game {
                 let Ability::Triggered { pattern, opts, program } = ability.unhidden() else {
                     continue;
                 };
+                if class == Some(false) && looks_back(pattern, e) != old {
+                    continue;
+                }
+                let seen = before.seen(pattern, e);
                 // "One or more": once per batch, and once per attacked player for an attack
                 // pattern that binds one (508.3b): the key is checked after matching.
                 // With :each-player, once per bound player ("one or more … deal combat damage to
@@ -494,7 +585,7 @@ impl Game {
                 let ctx = Ctx { this: l.source, you: l.controller, it: None };
                 let mut env = alloc::vec![Value::None; program.binds.len().max(l.args.len())];
                 env[..l.args.len()].clone_from_slice(&l.args);
-                if !self.trigger_matches(pattern, ctx, &mut env, *cause, e, Seen::Live(&before.chars)) {
+                if !self.trigger_matches(pattern, ctx, &mut env, *cause, e, seen) {
                     continue;
                 }
                 // 603.2c, 510.2: "whenever X is dealt damage", dealt by several sources at once
@@ -517,8 +608,7 @@ impl Game {
                                 Event::Damage { to: t2, amount, .. } if t2 == to => {
                                     let mut env2 = alloc::vec![Value::None; env.len()];
                                     env2[..l.args.len()].clone_from_slice(&l.args);
-                                    self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, Seen::Live(&before.chars))
-                                        .then_some(*amount)
+                                    self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, seen).then_some(*amount)
                                 }
                                 _ => None,
                             })
@@ -538,7 +628,11 @@ impl Game {
                 }
                 // "Your second spell each turn": this is the Nth matching event of the turn.
                 if let Some(n) = opts.nth
-                    && self.nth_of_turn(pattern, ctx, l, program.binds.len(), places[k], &before.chars) != n
+                    && {
+                        let mut env2 = alloc::vec![Value::None; env.len()];
+                        env2[..l.args.len()].clone_from_slice(&l.args);
+                        self.nth_of_turn(pattern, opts, ctx, &env2, places[k]) != n
+                    }
                 {
                     continue;
                 }
@@ -551,7 +645,7 @@ impl Game {
                         .filter(|(c2, e2)| {
                             let mut env2 = alloc::vec![Value::None; env.len()];
                             env2[..l.args.len()].clone_from_slice(&l.args);
-                            self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, Seen::Live(&before.chars))
+                            self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, before.seen(pattern, e2))
                                 && key
                                     .as_ref()
                                     .is_none_or(|k| pattern.player.and_then(|p| env2.get(p.0 as usize)) == Some(k))
@@ -582,26 +676,9 @@ impl Game {
                     continue;
                 }
                 // 603.2d (S1): suppression first, then additional times.
-                let mut times = 1u32;
-                let mut suppressed = false;
-                for m in &mods {
-                    let Rule::TriggerMod { pattern: mp, sources, action } = &m.rule else { continue };
-                    let mut menv = m.env.clone();
-                    menv.resize(menv.len().max(16), Value::None);
-                    if !self.trigger_matches(mp, m.ctx, &mut menv, *cause, e, Seen::Live(&before.chars)) {
-                        continue;
-                    }
-                    if let Some(s) = sources
-                        && !self.eval(m.ctx, &menv, s).objects().contains(&l.source)
-                    {
-                        continue;
-                    }
-                    match action {
-                        TriggerAction::Suppress => suppressed = true,
-                        TriggerAction::Additional(n) => times += n,
-                    }
-                }
-                if suppressed {
+                let rules = if old { &before.projection.events } else { &projection.events };
+                let times = self.trigger_times(rules, Some(l.source), *cause, e, &before);
+                if times == 0 {
                     continue;
                 }
                 if opts.per_batch {
@@ -642,18 +719,41 @@ impl Game {
                         program: l.keyword.as_ref().map(|_| alloc::sync::Arc::new(program.clone())),
                         origin: l.keyword.as_ref().map(|(k, _)| crate::protocol::TriggerOrigin::Keyword(k.clone())),
                         instance: l.instance,
+                        among: Vec::new(),
                     });
                 }
             }
             // 603.7: delayed triggered abilities.
             for d in self.state.delayed().to_vec() {
-                if ended.contains(&d.id) || d.only_turn.is_some_and(|t| t != self.state.turn_number()) {
+                if d.only_turn.is_some_and(|t| t != self.state.turn_number()) {
                     continue;
                 }
                 let ctx = Ctx { this: d.source, you: d.controller, it: None };
                 let mut env = d.env.clone();
                 env.resize(d.program.binds.len().max(env.len()), Value::None);
-                if !self.trigger_matches(&d.pattern, ctx, &mut env, *cause, e, Seen::Live(&before.chars)) {
+                if !self.trigger_matches(&d.pattern, ctx, &mut env, *cause, e, before.seen(&d.pattern, e)) {
+                    continue;
+                }
+                // 603.2d, 603.7: a triggered ability too, though no ability of a permanent.
+                let back = class == Some(true) || looks_back(&d.pattern, e);
+                let rules = if back { &before.projection.events } else { &projection.events };
+                let times = self.trigger_times(rules, None, *cause, e, &before);
+                if times == 0 {
+                    continue;
+                }
+                // 603.7b: it triggers once, for an event its controller chooses among these
+                // simultaneous ones.
+                if d.once
+                    && let Some((_, at)) = ended.iter().find(|(id, _)| *id == d.id)
+                {
+                    for x in &mut out[at.clone()] {
+                        if let Event::AbilityTriggered { env: first, among, .. } = x
+                            && *first != env
+                            && !among.contains(&env)
+                        {
+                            among.push(env.clone());
+                        }
+                    }
                     continue;
                 }
                 let card = self
@@ -662,19 +762,21 @@ impl Game {
                     .map(|o| o.card)
                     .or_else(|| self.state.lki(d.source).map(|l| l.card))
                     .unwrap_or(crate::db::CardId(0));
-                out.push(Event::AbilityTriggered {
-                    source: d.source,
-                    card,
-                    ability: u16::MAX,
-                    controller: d.controller,
-                    env,
-                    program: Some(d.program.clone()),
-                    origin: d.from.map(crate::protocol::TriggerOrigin::Ability),
-                    instance: u32::MAX,
-                });
                 if d.once {
-                    ended.push(d.id);
-                    out.push(Event::EndDelayed { id: d.id });
+                    ended.push((d.id, out.len()..out.len() + times as usize));
+                }
+                for _ in 0..times {
+                    out.push(Event::AbilityTriggered {
+                        source: d.source,
+                        card,
+                        ability: u16::MAX,
+                        controller: d.controller,
+                        env: env.clone(),
+                        program: Some(d.program.clone()),
+                        origin: d.from.map(crate::protocol::TriggerOrigin::Ability),
+                        instance: u32::MAX,
+                        among: Vec::new(),
+                    });
                 }
             }
         }
@@ -693,7 +795,7 @@ impl Game {
                         if *p == m
                             && self
                                 .chars(*source)
-                                .or_else(|| before.chars.get(source).cloned())
+                                .or_else(|| before.projection.chars.get(source).cloned())
                                 .is_some_and(|c| c.is(tcg_ir::CardType::Creature)) =>
                     {
                         Some((monarch_steal(), alloc::vec![Value::Object(*source)]))
@@ -710,13 +812,50 @@ impl Game {
                         program: Some(alloc::sync::Arc::new(program)),
                         origin: None,
                         instance: u32::MAX,
+                        among: Vec::new(),
                     });
                 }
             }
         }
+        out.extend(ended.into_iter().map(|(id, _)| Event::EndDelayed { id }));
+        // 603.8: a state trigger triggers as soon as the game state matches, in the middle of a
+        // resolution too.
+        out.extend(self.state_triggers_among(&after));
         if !out.is_empty() {
             self.apply_events(out.into_iter().map(|e| (Cause::Procedure, e, None)).collect());
         }
+    }
+
+    /// 603.2d (S1): how many times an ability that triggers on `e` does: never if suppressed, else
+    /// once and the additional times. `source`: the object whose ability it is, if it is one's (a
+    /// delayed triggered ability isn't an ability of the permanent that created it).
+    fn trigger_times(
+        &self,
+        rules: &[crate::chars::EventRule],
+        source: Option<ObjectId>,
+        cause: Cause,
+        e: &Event,
+        before: &Before,
+    ) -> u32 {
+        let mut times = 1;
+        for m in rules {
+            let Rule::TriggerMod { pattern: mp, sources, action } = &m.rule else { continue };
+            let mut menv = m.env.clone();
+            menv.resize(menv.len().max(16), Value::None);
+            if !self.trigger_matches(mp, m.ctx, &mut menv, cause, e, before.seen(mp, e)) {
+                continue;
+            }
+            if let Some(s) = sources
+                && source.is_none_or(|l| !self.eval(m.ctx, &menv, s).objects().contains(&l))
+            {
+                continue;
+            }
+            match action {
+                TriggerAction::Suppress => return 0,
+                TriggerAction::Additional(n) => times += n,
+            }
+        }
+        times
     }
 
     /// 715.2b: whether the lore counters put on `saga` by this batch took their number from
@@ -773,7 +912,7 @@ impl Game {
         seen: Seen,
     ) -> bool {
         let (before, history) = match seen {
-            Seen::Live(b) => (b, false),
+            Seen::Back(b) | Seen::Live(b) => (b, false),
             Seen::History(b) => (b, true),
         };
         let set = |env: &mut Vec<Value>, b: Option<tcg_ir::Bind>, v: Value| {
@@ -788,7 +927,12 @@ impl Game {
             None => true,
             Some(x) => self.eval(ctx, env, x).players().contains(&pl),
         };
-        let pre = |o: ObjectId| before.get(&o).cloned().or_else(|| self.chars(o));
+        let pre = |o: ObjectId| match seen {
+            Seen::Live(_) => self.chars(o).or_else(|| before.get(&o).cloned()),
+            _ => before.get(&o).cloned().or_else(|| self.chars(o)),
+        };
+        // 608.2h: and one that had left before, as it last existed.
+        let last = |o: ObjectId| pre(o).or_else(|| self.chars_or_lki(o));
         let now = |o: ObjectId| if history { pre(o) } else { self.chars(o) };
         match (p.kind, e) {
             (EventKind::KeywordAction, Event::KeywordAction { player, action, object }) => {
@@ -807,10 +951,17 @@ impl Game {
                 set(env, p.player, Value::Player(*player));
                 player_ok(env, *player)
             }
-            (EventKind::Draw, Event::Draw { player, card: Some(_) })
-            | (EventKind::LoseGame, Event::LoseGame { player, .. }) => {
+            (EventKind::Draw, Event::Draw { player, card: Some(_) }) => {
                 set(env, p.player, Value::Player(*player));
                 player_ok(env, *player)
+            }
+            // 603.10f: the players just before the event.
+            (EventKind::LoseGame, Event::LoseGame { player, .. }) => {
+                set(env, p.player, Value::Player(*player));
+                self.losers_are_players.set(!history);
+                let ok = player_ok(env, *player);
+                self.losers_are_players.set(false);
+                ok
             }
             (EventKind::LifeGain, Event::LifeGain { player, amount })
             | (EventKind::LifeLoss, Event::LifeLoss { player, amount }) => {
@@ -863,15 +1014,16 @@ impl Game {
             | (EventKind::Unattached, Event::Attach { object, from: Some(from), .. }) => {
                 set(env, p.object, Value::Object(*object));
                 set(env, p.source, Value::Object(*from));
+                // 603.10c; 701.3d: what it was attached to may have left before it became unattached.
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *object, q))
-                    && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *from, q))
+                    && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&last, ctx, env, *from, q))
             }
             (EventKind::Unattached, Event::Move { object, from: Zone::Battlefield, .. }) => {
                 let Some(host) = self.state.lki(*object).and_then(|l| l.attached_to) else { return false };
                 set(env, p.object, Value::Object(*object));
                 set(env, p.source, Value::Object(host));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *object, q))
-                    && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, host, q))
+                    && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&last, ctx, env, host, q))
             }
             (EventKind::Blocks, Event::Blocks { blocker }) => {
                 set(env, p.object, Value::Object(*blocker));
@@ -914,8 +1066,9 @@ impl Game {
             }
             (EventKind::ControlLost, Event::ControlChanged { object, from, .. }) => {
                 set(env, p.object, Value::Object(*object));
+                // 603.10d: as it was under the control of the player who lost it.
                 player_ok(env, *from)
-                    && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
+                    && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *object, q))
             }
             (EventKind::ControlChanged, Event::ControlChanged { object, .. }) => {
                 set(env, p.object, Value::Object(*object));
@@ -948,9 +1101,13 @@ impl Game {
                     return false;
                 }
                 match p.cause {
-                    Some(PatCause::Discard) if !matches!(cause, Cause::Discard | Cause::Cycle) => return false,
+                    Some(PatCause::Discard) if !cause.is_discard() => return false,
+                    Some(PatCause::DiscardByEffect) if cause != Cause::Discard => return false,
                     Some(PatCause::Cycle) if cause != Cause::Cycle => return false,
-                    Some(PatCause::Destroy) if cause != Cause::Destroy => return false,
+                    // 701.8b: also a destruction that can't be regenerated (701.19c).
+                    Some(PatCause::Destroy) if !matches!(cause, Cause::Destroy | Cause::DestroyNoRegen) => {
+                        return false;
+                    }
                     Some(PatCause::Sacrifice) if cause != Cause::Sacrifice => return false,
                     Some(PatCause::Resolve) if cause != Cause::Resolve => return false,
                     _ => {}
@@ -959,9 +1116,14 @@ impl Game {
                 // the object it became, or, in turn history, its stand-in if it has since left
                 // (608.2h: `before` holds it; a live match has none for a new object).
                 let id = if *from == Zone::Battlefield { *object } else { *new };
-                let cv: &dyn Fn(ObjectId) -> Option<Chars> = &pre;
+                // Another look-back (a card leaving a graveyard): the object it became, with the
+                // characteristics it had there.
+                let was = |o: ObjectId| match seen {
+                    Seen::Back(b) if o == *new => b.get(object).cloned().or_else(|| pre(o)),
+                    _ => pre(o),
+                };
                 set(env, p.object, Value::Object(id));
-                p.object_pred.as_ref().is_none_or(|q| self.matches_in(cv, ctx, env, id, q))
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&was, ctx, env, id, q))
             }
             // 603.6c: a permanent that leaves the game because its owner left triggers
             // leaves-the-battlefield abilities (looking back, 603.10a); it goes to no zone, so a
@@ -984,7 +1146,8 @@ impl Game {
                 }
                 set(env, p.source, Value::Object(*source));
                 set(env, p.amount, Value::Int(i64::from(*amount)));
-                if !p.source_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *source, q)) {
+                // 113.7a, 608.2h: a source that has left, as it last existed.
+                if !p.source_pred.as_ref().is_none_or(|q| self.matches_in(&last, ctx, env, *source, q)) {
                     return false;
                 }
                 match to {
@@ -1008,7 +1171,8 @@ impl Game {
             // 122.1: counters removed from an object, in any zone (time counters in exile);
             // `:last`: none of that kind is left (matched once the batch is applied).
             (EventKind::RemoveCounters, Event::RemoveCounters { object, kind, amount }) => {
-                if p.counter.as_ref().is_some_and(|k| k != kind) {
+                // (Nothing removed is no event.)
+                if *amount == 0 || p.counter.as_ref().is_some_and(|k| k != kind) {
                     return false;
                 }
                 if p.cause == Some(PatCause::LastCounter) && self.counters_on(*object, kind) > 0 {
@@ -1069,7 +1233,7 @@ impl Game {
         let mine = self.next_triggers();
         let controller = ts[mine[0] as usize].controller;
         if self.state.player(controller).lost.is_some() {
-            return Next::Call(Frame::Triggers { choices: None }, self.drop_trigger(mine[0]));
+            return Next::Call(Frame::Triggers { choices: None, event_of: None }, self.drop_trigger(mine[0]));
         }
         if mine.len() > 1 {
             let sources = mine.iter().map(|&i| ts[i as usize].source).collect();
@@ -1079,7 +1243,7 @@ impl Game {
                 .collect();
             let max = mine.len() as u32 - 1;
             let kind = DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { sources, abilities }, min: 0, max };
-            return Next::Ask(Frame::Triggers { choices: Some(mine) }, controller, kind);
+            return Next::Ask(Frame::Triggers { choices: Some(mine), event_of: None }, controller, kind);
         }
         self.put_trigger(mine[0])
     }
@@ -1087,8 +1251,22 @@ impl Game {
     /// The pending trigger chosen to go on the stack next.
     pub(crate) fn put_trigger(&mut self, index: u32) -> Next {
         let t = self.state.triggers()[index as usize].clone();
+        // 603.7b: which of simultaneous events a delayed ability triggered for.
+        if !t.among.is_empty() {
+            let objects =
+                core::iter::once(&t.env).chain(&t.among).map(|env| t.event_object(env).unwrap_or(t.source)).collect();
+            let max = t.among.len() as u32;
+            let kind = DecisionKind::ChooseNumber { reason: Reason::TriggerEvent { objects }, min: 0, max };
+            return Next::Ask(Frame::Triggers { choices: None, event_of: Some(index) }, t.controller, kind);
+        }
         let cast = self.begin_trigger(t, index);
-        Next::Call(Frame::Triggers { choices: None }, cast)
+        Next::Call(Frame::Triggers { choices: None, event_of: None }, cast)
+    }
+
+    /// 603.7b: the event chosen for a delayed ability; it then goes on the stack.
+    pub(crate) fn choose_trigger_event(&mut self, index: u32, which: u32) -> Next {
+        self.apply_events(alloc::vec![(Cause::Procedure, Event::TriggerEventChosen { index, which }, None)]);
+        self.put_trigger(index)
     }
 
     fn drop_trigger(&self, index: u32) -> Frame {
@@ -1100,39 +1278,52 @@ impl Game {
     /// How many events of this turn, up to and including the one at `upto` in the log, match a
     /// trigger pattern for this listener (`:nth`: "your second spell each turn"); objects that
     /// have since changed zones are read as they last existed.
-    fn nth_of_turn(
-        &self,
-        pattern: &tcg_ir::EventPattern,
-        ctx: Ctx,
-        l: &Listener,
-        binds: usize,
-        upto: usize,
-        chars: &BTreeMap<ObjectId, crate::chars::Chars>,
-    ) -> u32 {
-        let _ = chars;
+    fn nth_of_turn(&self, pattern: &EventPattern, opts: &TriggerOpts, ctx: Ctx, env: &[Value], upto: usize) -> u32 {
         let log = self.state.log();
         let start =
             log[..upto].iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
-        let mut env = alloc::vec![Value::None; binds.max(l.args.len())];
-        env[..l.args.len()].clone_from_slice(&l.args);
-        // "Their second spell each turn", "their second card": counted per player, the one who
-        // acted (found by conversion agents: Kraum counted all opponents' spells together).
+        // "Their second spell each turn", "an opponent loses life for the first time": counted for
+        // each player, the one who acted or to whom it happened (found by conversion agents: Kraum
+        // counted all opponents' spells together).
         let actor = |i: usize| -> Option<PlayerId> {
-            match log[i].env.event {
-                Event::Draw { player, .. } => Some(player),
+            match &log[i].env.event {
+                Event::Draw { player, .. }
+                | Event::LifeGain { player, .. }
+                | Event::LifeLoss { player, .. }
+                | Event::PutPlayerCounters { player, .. }
+                | Event::CreateTokens { controller: player, .. } => Some(*player),
+                Event::KeywordAction { player, .. } if pattern.object.is_none() => Some(*player),
                 Event::Cast { spell } => log[..i].iter().rev().find_map(|e| match e.env.event {
-                    Event::Move { new: Some(n), to: Zone::Stack, controller, .. } if n == spell => controller,
+                    Event::Move { new: Some(n), to: Zone::Stack, controller, .. } if n == *spell => controller,
                     _ => None,
                 }),
                 _ => None,
             }
         };
-        match actor(upto) {
-            Some(who) => (start..=upto)
-                .filter(|&i| actor(i) == Some(who) && self.count_turn_matches(pattern, ctx, &env, i, i + 1) > 0)
-                .count() as u32,
-            None => self.count_turn_matches(pattern, ctx, &env, start, upto + 1) as u32,
+        let who = actor(upto);
+        // 603.2c: simultaneous events are one time for "one or more", and for "is dealt damage"
+        // (one event for each recipient, as `match_triggers` counts them).
+        let per_recipient = pattern.kind == EventKind::Damage && pattern.source.is_none();
+        let mut times: Vec<(crate::ids::BatchId, Option<DamageTarget>)> = Vec::new();
+        let mut n = 0;
+        for (i, e) in log.iter().enumerate().take(upto + 1).skip(start) {
+            if actor(i) != who || self.count_turn_matches(pattern, ctx, env, i, i + 1) == 0 {
+                continue;
+            }
+            let key = match &e.env.event {
+                _ if opts.per_batch => Some((e.env.batch, None)),
+                Event::Damage { to, .. } if per_recipient => Some((e.env.batch, Some(*to))),
+                _ => None,
+            };
+            match key {
+                Some(k) if times.contains(&k) => {}
+                k => {
+                    times.extend(k);
+                    n += 1;
+                }
+            }
         }
+        n
     }
 }
 

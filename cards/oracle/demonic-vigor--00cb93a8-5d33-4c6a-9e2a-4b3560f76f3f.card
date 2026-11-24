@@ -8,4 +8,4 @@
   ; Enchanted creature gets +1/+1.
   (static (affect (enchanted) (modify-pt 1 1)))
   ; When enchanted creature dies, return that card to its owner's hand.
-  (triggered (dies d (is (enchanted))) (move (new-object d) :to hand)))
+  (triggered (dies d (and creature (is (enchanted)))) (move (new-object d) :to hand)))

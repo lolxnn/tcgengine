@@ -15,9 +15,10 @@
 //! Damage adds its result events (120.3) to the batch; they go through the same step. A used-up
 //! effect (615.7, 701.19a) ends as it applies.
 //!
-//! Deviation, recorded: the events an `instead` program proposes are applied as their own
-//! batches, before the rest of the replaced event's batch (v0.5 §5.3.2 keeps them in it). No
-//! catalog card distinguishes the two yet.
+//! An `instead` program's move of the object whose move it replaces joins the replaced event's
+//! batch, and the program goes on once that batch is applied (`join_replaced`). Deviation,
+//! recorded: the other events it proposes are applied as their own batches, before the rest of
+//! the replaced event's batch (v0.5 §5.3.2 keeps them in it).
 
 use alloc::boxed::Box;
 use alloc::vec;
@@ -44,6 +45,18 @@ pub(crate) struct Inherit {
     /// still that action (701.9a, 701.21a; census r3: a discard exiled instead triggered no
     /// "whenever you discard"). A destruction replaced isn't a destruction (701.8a).
     pub cause: Cause,
+    /// The replaced event, if it was a move.
+    pub moved: Option<Replaced>,
+}
+
+/// 614.6: a replaced move, what an `instead` program's move of the same object keeps of it.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Replaced {
+    object: ObjectId,
+    to: Zone,
+    tapped: bool,
+    controller: Option<PlayerId>,
+    cause: Cause,
 }
 
 /// A proposed event on its way through the replacement step.
@@ -70,6 +83,10 @@ enum Wait {
     Commander,
     /// 303.4f: what this Aura entering the battlefield will enchant.
     Aura(ObjectId),
+    /// 615.7: how much of the first queued event's damage the shield prevents.
+    Shield(Box<(EventRule, Vec<Value>)>),
+    /// 508.4: what this permanent entering attacking attacks.
+    Attacking(ObjectId),
 }
 
 #[derive(Clone, Debug)]
@@ -79,6 +96,8 @@ pub(crate) struct ProposeFrame {
     wait: Option<Wait>,
     /// 615.5: the additional effects of preventions applied to this batch, not yet run.
     after: Vec<Additional>,
+    /// The `instead` programs whose move is part of this batch, to go on once it is applied.
+    later: Vec<ProgFrame>,
 }
 
 /// 615.5: one prevention effect's additional effect. The effect is applied once to all the
@@ -108,7 +127,7 @@ impl ProposeFrame {
                 aura_asked: false,
             })
             .collect();
-        ProposeFrame { queue, done: Vec::new(), wait: None, after: Vec::new() }
+        ProposeFrame { queue, done: Vec::new(), wait: None, after: Vec::new(), later: Vec::new() }
     }
 
     /// A batch whose events have different causes (state-based actions, 704.3).
@@ -124,8 +143,66 @@ impl ProposeFrame {
                 aura_asked: false,
             })
             .collect();
-        ProposeFrame { queue, done: Vec::new(), wait: None, after: Vec::new() }
+        ProposeFrame { queue, done: Vec::new(), wait: None, after: Vec::new(), later: Vec::new() }
     }
+}
+
+impl Pend {
+    fn new(cause: Cause, event: Event) -> Pend {
+        Pend { event, cause, lineage: None, applied: Vec::new(), commander_asked: false, aura_asked: false }
+    }
+}
+
+impl ProposeFrame {
+    /// 615.13: one additional effect for all the simultaneous damage its effect prevents.
+    fn additional(&mut self, a: Additional) {
+        match self.after.iter_mut().find(|x| x.rule.key == a.rule.key && x.to == a.to && x.source == a.source) {
+            Some(x) => {
+                x.prevented += a.prevented;
+                x.amount += a.amount;
+            }
+            None => self.after.push(a),
+        }
+    }
+
+    /// What was to happen to a permanent as it entered doesn't: it no longer enters.
+    fn drop_companions(&mut self, entering: ObjectId) {
+        self.queue.retain(|p| match &p.event {
+            Event::PutCounters { object, .. }
+            | Event::JoinCombat { object, .. }
+            | Event::Attach { object, .. }
+            | Event::AttachPlayer { object, .. }
+            | Event::Prepare { object, .. } => *object != entering,
+            _ => true,
+        });
+    }
+}
+
+/// 614.12: whether a pattern's predicate matches only the object the rule is of.
+fn only_this(p: &tcg_ir::Pred) -> bool {
+    match p {
+        tcg_ir::Pred::Is(e) => **e == tcg_ir::Expr::This,
+        tcg_ir::Pred::And(ps) => ps.iter().any(only_this),
+        _ => false,
+    }
+}
+
+/// 616.1c: whether a replacement makes an object enter as a copy of another.
+fn enters_as_copy(r: &Rule) -> bool {
+    use tcg_ir::Stmt;
+    fn copies(stmts: &[Stmt]) -> bool {
+        stmts.iter().any(|s| match s {
+            Stmt::Effect { rules, .. } => rules.iter().any(|r| {
+                matches!(r, Rule::Affect { mods, .. }
+                    if mods.iter().any(|m| matches!(m, tcg_ir::Mod::CopyOf(..))))
+            }),
+            Stmt::As { stmt, .. } => copies(core::slice::from_ref(stmt)),
+            Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => copies(body),
+            Stmt::If { then, otherwise, .. } => copies(then) || copies(otherwise),
+            _ => false,
+        })
+    }
+    matches!(r, Rule::Replace { action: ReplaceAction::AsEnters(p), .. } if copies(&p.body))
 }
 
 impl ProposeFrame {
@@ -210,6 +287,11 @@ impl Game {
             .any(|(m, ctx, env)| matches!(m, tcg_ir::Mod::CantSacrificeForCosts(q) if self.matches(*ctx, env, o, q)))
     }
 
+    /// A predicate of a damage source: one that has left is read as it last existed (113.7a, 608.2h).
+    fn source_matches(&self, ctx: crate::interp::Ctx, env: &[Value], source: ObjectId, q: &tcg_ir::Pred) -> bool {
+        self.matches_in(&|o| self.chars_or_lki(o), ctx, env, source, q)
+    }
+
     pub(crate) fn step_propose(&mut self, mut f: Box<ProposeFrame>) -> Next {
         loop {
             if self.state.outcome().is_some() {
@@ -233,7 +315,12 @@ impl Game {
                 // Step 4: 610.3 returns are proposed immediately, as their own batch.
                 let follow = core::mem::take(&mut self.follow_up);
                 if !follow.is_empty() && self.state.outcome().is_none() {
-                    return Next::Then(propose(Cause::Procedure, follow));
+                    let follow = propose(Cause::Procedure, follow);
+                    return if f.later.is_empty() { Next::Then(follow) } else { Next::Call(Frame::Propose(f), follow) };
+                }
+                if !f.later.is_empty() && self.state.outcome().is_none() {
+                    let pf = Box::new(f.later.remove(0));
+                    return Next::Call(Frame::Propose(f), Frame::Program(pf));
                 }
                 return Next::Pop;
             }
@@ -359,17 +446,7 @@ impl Game {
                             _ => unreachable!(),
                         };
                         let cause = f.queue[0].cause;
-                        f.queue.insert(
-                            1,
-                            Pend {
-                                event: e,
-                                cause,
-                                lineage: None,
-                                applied: Vec::new(),
-                                commander_asked: false,
-                                aura_asked: false,
-                            },
-                        );
+                        f.queue.insert(1, Pend::new(cause, e));
                         continue;
                     }
                     f.wait = Some(Wait::Aura(object));
@@ -422,7 +499,7 @@ impl Game {
                 let prevented = match to {
                     DamageTarget::Player(p) => self.protected(p),
                     DamageTarget::Object(o) => self.legal_mods_env(crate::chars::Subject::Object(o)).iter().any(
-                        |(m, ctx, env)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*ctx, env, source, p)),
+                        |(m, ctx, env)| matches!(m, tcg_ir::Mod::Protection(p) if self.source_matches(*ctx, env, source, p)),
                     ),
                 };
                 if prevented {
@@ -453,6 +530,10 @@ impl Game {
             }
             let pend = &f.queue[0];
             let mut cands = self.replacements(pend, pend.cause);
+            // 616.1c: an effect that makes it enter as a copy is chosen before the others.
+            if cands.len() > 1 && cands.iter().any(|(r, _)| enters_as_copy(&r.rule)) {
+                cands.retain(|(r, _)| enters_as_copy(&r.rule));
+            }
             match cands.len() {
                 0 => {
                     let p = f.queue.remove(0);
@@ -481,17 +562,7 @@ impl Game {
                     let cause = p.cause;
                     f.done.push(p);
                     for (i, r) in results.into_iter().enumerate() {
-                        f.queue.insert(
-                            i,
-                            Pend {
-                                event: r,
-                                cause,
-                                lineage: None,
-                                applied: Vec::new(),
-                                commander_asked: false,
-                                aura_asked: false,
-                            },
-                        );
+                        f.queue.insert(i, Pend::new(cause, r));
                     }
                 }
                 1 => {
@@ -543,17 +614,17 @@ impl Game {
                     r => unreachable!("an Aura's choice {r:?}"),
                 };
                 let cause = f.queue[0].cause;
-                f.queue.insert(
-                    1,
-                    Pend {
-                        event: e,
-                        cause,
-                        lineage: None,
-                        applied: Vec::new(),
-                        commander_asked: false,
-                        aura_asked: false,
-                    },
-                );
+                f.queue.insert(1, Pend::new(cause, e));
+                Next::Keep(Frame::Propose(f))
+            }
+            // 615.7
+            (Some(Wait::Shield(b)), Response::Number(n)) => {
+                let (rule, env) = *b;
+                self.apply_shield(&mut f, rule, env, n);
+                Next::Keep(Frame::Propose(f))
+            }
+            (Some(Wait::Attacking(object)), Response::Target(t)) => {
+                self.join_attack(&mut f, object, t);
                 Next::Keep(Frame::Propose(f))
             }
             (w, r) => unreachable!("propose response {r:?} while waiting for {w:?}"),
@@ -580,32 +651,49 @@ impl Game {
                 .find(|e| e.id == id && matches!(e.duration, tcg_ir::Duration::NextTime { .. }))
                 .map(|e| (id, e.used))
         });
+        // 615.12: damage that can't be prevented doesn't reduce a shield, nor use up "the next time"
+        // (615.8: that is the next damage prevented); additional effects take place.
+        let prevents = matches!(action, ReplaceAction::Prevent(_) | ReplaceAction::PreventThen(..));
+        let unpreventable = matches!(f.queue[0].event, Event::Damage { unpreventable: true, .. });
         // 615.7: "prevent the next N damage" is a shield used up across damage events.
-        if let (Some((id, used)), ReplaceAction::Prevent(Some(n))) = (next_time, action)
-            && !matches!(f.queue[0].event, Event::Damage { unpreventable: true, .. })
+        if let (Some((_, used)), ReplaceAction::Prevent(Some(n)) | ReplaceAction::PreventThen(Some(n), ..)) =
+            (next_time, action)
+            && !unpreventable
+            && let Event::Damage { source, to, amount, .. } = f.queue[0].event
         {
-            // 614.5: it applies once to this event.
-            let lineage = f.queue[0].lineage.unwrap_or_else(|| self.state.new_lineage());
-            f.queue[0].lineage = Some(lineage);
-            f.queue[0].applied.push(rule.key);
-            let n = self.eval(rule.ctx, &env, n).int().max(0) as u32;
-            let left = n.saturating_sub(used);
-            if let Event::Damage { amount, .. } = &mut f.queue[0].event {
-                let prevented = left.min(*amount);
-                *amount -= prevented;
-                let mut events = vec![(Cause::Procedure, Event::ShieldUsed { id, amount: prevented }, None)];
-                if prevented >= left {
-                    events.push((Cause::Procedure, Event::EndEffect { id }, None));
-                }
-                self.apply_events(events);
+            // Other damage dealt at the same time that it could prevent: the player or the
+            // permanent's controller chooses which it prevents, the whole shield being used.
+            let left = (self.eval(rule.ctx, &env, n).int().max(0) as u32).saturating_sub(used);
+            let others: u32 = f.queue[1..]
+                .iter()
+                .filter_map(|p| match p.event {
+                    Event::Damage { amount, unpreventable: false, .. }
+                        if !p.applied.contains(&rule.key) && self.rule_applies(&rule, p) =>
+                    {
+                        Some(amount)
+                    }
+                    _ => None,
+                })
+                .fold(0, u32::saturating_add);
+            let max = left.min(amount);
+            let min = left.saturating_sub(others).min(max);
+            if min < max {
+                let to = match to {
+                    DamageTarget::Object(o) => crate::protocol::TargetChoice::Object(o),
+                    DamageTarget::Player(p) => crate::protocol::TargetChoice::Player(p),
+                };
+                let decider = self.affected(&f.queue[0].event);
+                f.wait = Some(Wait::Shield(Box::new((rule, env))));
+                let kind = DecisionKind::ChooseNumber { reason: Reason::Prevent { source, to }, min, max };
+                return Some(Next::Ask(Frame::Propose(f.clone()), decider, kind));
             }
-            if matches!(f.queue[0].event, Event::Damage { amount: 0, .. }) {
-                f.queue.remove(0);
-            }
+            self.apply_shield(f, rule, env, max);
             return None;
         }
         // A used-up effect ends as it applies (701.19a: a regeneration shield).
-        if let Some((id, _)) = next_time {
+        if let Some((id, _)) = next_time
+            && !(prevents && unpreventable)
+        {
             self.apply_events(vec![(Cause::Procedure, Event::EndEffect { id }, None)]);
         }
         let lineage = match f.queue[0].lineage {
@@ -639,17 +727,7 @@ impl Game {
                         if let Some(face) = face {
                             let companion = Event::Prepare { object: *object, face, copy: None };
                             let cause = f.queue[0].cause;
-                            f.queue.insert(
-                                1,
-                                Pend {
-                                    event: companion,
-                                    cause,
-                                    lineage: None,
-                                    applied: Vec::new(),
-                                    commander_asked: false,
-                                    aura_asked: false,
-                                },
-                            );
+                            f.queue.insert(1, Pend::new(cause, companion));
                         }
                         continue;
                     }
@@ -658,19 +736,17 @@ impl Game {
                         if amount > 0 {
                             let companion = Event::PutCounters { object: *object, kind: kind.clone(), amount };
                             let cause = f.queue[0].cause;
-                            f.queue.insert(
-                                1,
-                                Pend {
-                                    event: companion,
-                                    cause,
-                                    lineage: None,
-                                    applied: Vec::new(),
-                                    commander_asked: false,
-                                    aura_asked: false,
-                                },
-                            );
+                            f.queue.insert(1, Pend::new(cause, companion));
                         }
                         continue;
+                    }
+                    // It no longer enters: nor what was to happen to it as it entered.
+                    if let (Event::Move { object, to: Zone::Battlefield, .. }, Change::To(z, _)) =
+                        (&f.queue[0].event, c)
+                        && zone_of(*z) != Zone::Battlefield
+                    {
+                        let object = *object;
+                        f.drop_companions(object);
                     }
                     match (&mut f.queue[0].event, c) {
                         (Event::Move { to, position, .. }, Change::To(z, place)) => {
@@ -690,6 +766,17 @@ impl Game {
                         ) => *a = amount,
                         _ => {}
                     }
+                }
+                // 508.4: it enters attacking, once the other changes are made.
+                if changes.contains(&Change::Attacking)
+                    && let Some((object, by, among)) = self.enters_attacking(f)
+                {
+                    if among.len() > 1 {
+                        f.wait = Some(Wait::Attacking(object));
+                        let kind = DecisionKind::Attacking { among, remaining: 1 };
+                        return Some(Next::Ask(Frame::Propose(f.clone()), by, kind));
+                    }
+                    self.join_attack(f, object, among[0]);
                 }
                 // 120.8, 119.8 analog: nothing happens with an amount of zero.
                 if matches!(
@@ -727,13 +814,7 @@ impl Game {
                 if matches!(f.queue[0].event, Event::Damage { amount: 0, .. }) {
                     f.queue.remove(0);
                 }
-                match f.after.iter_mut().find(|a| a.rule.key == rule.key && a.to == to && a.source == source) {
-                    Some(a) => {
-                        a.prevented += prevented;
-                        a.amount += total;
-                    }
-                    None => f.after.push(Additional { rule, to, source, env, prevented, amount: total }),
-                }
+                f.additional(Additional { rule, to, source, env, prevented, amount: total });
                 None
             }
             ReplaceAction::Prevent(up_to) => {
@@ -758,13 +839,141 @@ impl Game {
             }
             ReplaceAction::Instead(program) => {
                 let p = f.queue.remove(0);
-                let inherit = Inherit { lineage, applied: p.applied, cause: p.cause };
+                let moved = match p.event {
+                    Event::Move { object, to, tapped, controller, .. } => {
+                        Some(Replaced { object, to, tapped, controller, cause: p.cause })
+                    }
+                    _ => None,
+                };
+                let inherit = Inherit { lineage, applied: p.applied, cause: p.cause, moved };
                 let mut prog_env = env;
                 prog_env.resize(program.binds.len().max(prog_env.len()), Value::None);
                 let pf = ProgFrame::with_inherit(Prog::Rule(program.clone()), rule.ctx, prog_env, inherit);
                 Some(Next::Call(Frame::Propose(f.clone()), Frame::Program(Box::new(pf))))
             }
         }
+    }
+
+    /// 615.7: a "prevent the next N damage" shield prevents `n` of the first queued event's damage.
+    fn apply_shield(&mut self, f: &mut Box<ProposeFrame>, rule: EventRule, env: Vec<Value>, n: u32) {
+        let Rule::Replace {
+            pattern,
+            action: ReplaceAction::Prevent(Some(size)) | ReplaceAction::PreventThen(Some(size), ..),
+            ..
+        } = &rule.rule
+        else {
+            unreachable!("a shield")
+        };
+        let id = rule.effect().expect("a recorded effect");
+        let used = self.state.effects().iter().find(|e| e.id == id).map_or(0, |e| e.used);
+        let left = (self.eval(rule.ctx, &env, size).int().max(0) as u32).saturating_sub(used);
+        // 614.5: it applies once to this event.
+        let lineage = f.queue[0].lineage.unwrap_or_else(|| self.state.new_lineage());
+        f.queue[0].lineage = Some(lineage);
+        f.queue[0].applied.push(rule.key);
+        let Event::Damage { source, to, amount, .. } = &mut f.queue[0].event else {
+            unreachable!("prevention of damage")
+        };
+        let (from, to, total) = (*source, *to, *amount);
+        let n = n.min(total);
+        *amount -= n;
+        if total == n {
+            f.queue.remove(0);
+        }
+        if n == 0 {
+            return;
+        }
+        let mut events = vec![(Cause::Procedure, Event::ShieldUsed { id, amount: n }, None)];
+        if n >= left {
+            events.push((Cause::Procedure, Event::EndEffect { id }, None));
+        }
+        self.apply_events(events);
+        // 615.5
+        if matches!(&rule.rule, Rule::Replace { action: ReplaceAction::PreventThen(..), .. }) {
+            let source = pattern.source.map(|_| from);
+            f.additional(Additional { rule, to, source, env, prevented: n, amount: total });
+        }
+    }
+
+    /// Whether a replacement or prevention rule would apply to a queued event.
+    fn rule_applies(&self, r: &EventRule, p: &Pend) -> bool {
+        let Rule::Replace { pattern, cond, .. } = &r.rule else { return false };
+        self.pattern_env(pattern, r, &p.event, p.cause)
+            .is_some_and(|env| cond.as_ref().is_none_or(|c| self.eval(r.ctx, &env, c).truthy()))
+    }
+
+    /// 508.4: the permanent whose entering is first in the queue, to enter attacking: the player
+    /// it enters under, and what they may choose. Nothing when it can't: not during combat, for a
+    /// noncreature (506.3a), for another than the attacking player (506.3b), or when it enters
+    /// attacking already.
+    fn enters_attacking(&self, f: &ProposeFrame) -> Option<(ObjectId, PlayerId, Vec<crate::protocol::TargetChoice>)> {
+        let Event::Move { object, to: Zone::Battlefield, controller, .. } = f.queue[0].event else { return None };
+        let by = controller.or_else(|| self.state.object(object).map(|o| o.owner))?;
+        let joins = |p: &Pend| matches!(p.event, Event::JoinCombat { object: o, .. } if o == object);
+        if !self.state.in_combat_phase() || f.queue.iter().chain(&f.done).any(joins) || by != self.state.active() {
+            return None;
+        }
+        let p = self.project_hypothetical(object, by);
+        if !p.chars.get(&object).is_some_and(|c| c.is(tcg_ir::CardType::Creature)) {
+            return None;
+        }
+        let among = self.attackable();
+        (!among.is_empty()).then_some((object, by, among))
+    }
+
+    /// 508.4: the entering permanent attacks this (a companion event after its move).
+    fn join_attack(&self, f: &mut ProposeFrame, object: ObjectId, t: crate::protocol::TargetChoice) {
+        let (player, walker) = match t {
+            crate::protocol::TargetChoice::Player(p) => (p, None),
+            crate::protocol::TargetChoice::Object(w) => (self.controller(w), Some(w)),
+        };
+        let cause = f.queue[0].cause;
+        f.queue.insert(1, Pend::new(cause, Event::JoinCombat { object, player, walker }));
+    }
+
+    /// 614.6: an `instead` program that moves the object whose move it replaces: that modified move
+    /// takes the replaced event's place in its batch (it happens at the same time as the rest),
+    /// with its cause where it is still that action (701.9a, 701.21a, 608.2n) and, for a permanent
+    /// still entering, the player it enters under and whether it enters tapped. The program goes
+    /// on once the batch is applied.
+    pub(crate) fn join_replaced(&mut self, next: Next) -> Next {
+        let Next::Call(Frame::Program(mut pf), Frame::Propose(mut child)) = next else { return next };
+        let was = match pf.replaced() {
+            Some(was)
+                if matches!(self.frames.last(), Some(Frame::Propose(_)))
+                    && child
+                        .queue
+                        .iter()
+                        .any(|p| matches!(p.event, Event::Move { object, .. } if object == was.object)) =>
+            {
+                was
+            }
+            _ => return Next::Call(Frame::Program(pf), Frame::Propose(child)),
+        };
+        let Some(Frame::Propose(f)) = self.frames.last_mut() else { unreachable!("checked") };
+        let mut still_enters = false;
+        for p in &mut child.queue {
+            if let Event::Move { object, to, tapped, controller, .. } = &mut p.event
+                && *object == was.object
+            {
+                if was.cause.is_discard() || matches!(was.cause, Cause::Sacrifice | Cause::Resolve) {
+                    p.cause = was.cause;
+                }
+                if *to == Zone::Battlefield && was.to == Zone::Battlefield {
+                    still_enters = true;
+                    p.cause = was.cause;
+                    *controller = controller.or(was.controller);
+                    *tapped |= was.tapped;
+                }
+            }
+        }
+        if was.to == Zone::Battlefield && !still_enters {
+            f.drop_companions(was.object);
+        }
+        f.queue.splice(0..0, child.queue);
+        pf.joined();
+        f.later.push(*pf);
+        Next::Pop
     }
 
     /// 615.5: the program of a prevention's additional effect, with the totals bound.
@@ -846,6 +1055,15 @@ impl Game {
             if pend.applied.contains(&r.key) {
                 continue;
             }
+            // 614.12: of the entering permanent's own static abilities, only those that affect just
+            // that permanent, not a general set that includes it (Orb of Dreams).
+            if let Event::Move { object, to: Zone::Battlefield, .. } = pend.event
+                && r.ctx.this == object
+                && r.effect().is_none()
+                && !pattern.object_pred.as_ref().is_some_and(only_this)
+            {
+                continue;
+            }
             let Some(env) = self.pattern_env_in(pattern, &r, &pend.event, cause, hyp.as_ref()) else { continue };
             if let Some(c) = cond
                 && !self.eval(r.ctx, &env, c).truthy()
@@ -925,7 +1143,8 @@ impl Game {
                     return None;
                 }
                 match p.cause {
-                    Some(PatCause::Discard) if !matches!(cause, Cause::Discard | Cause::Cycle) => return None,
+                    Some(PatCause::Discard) if !cause.is_discard() => return None,
+                    Some(PatCause::DiscardByEffect) if cause != Cause::Discard => return None,
                     Some(PatCause::Cycle) if cause != Cause::Cycle => return None,
                     Some(PatCause::Resolve) if cause != Cause::Resolve => return None,
                     // 701.19c: a destruction that can't be regenerated, or of something that can't be.
@@ -978,7 +1197,7 @@ impl Game {
                 }
                 set(&mut env, p.source, Value::Object(*source));
                 set(&mut env, p.amount, Value::Int(i64::from(*amount)));
-                if !object_ok(&env, *source, &p.source_pred) {
+                if !p.source_pred.as_ref().is_none_or(|q| self.source_matches(r.ctx, &env, *source, q)) {
                     return None;
                 }
                 match to {
@@ -1012,8 +1231,9 @@ impl Game {
             | Event::RemovePlayerCounters { player, .. }
             | Event::LifeGain { player, .. }
             | Event::LifeLoss { player, .. }
+            | Event::AddMana { player, .. }
             | Event::LoseGame { player, .. } => *player,
-            Event::Move { object, .. } | Event::PutCounters { object, .. } => of(*object),
+            Event::Move { object, .. } | Event::PutCounters { object, .. } | Event::Untap { object } => of(*object),
             Event::CreateTokens { controller, .. } => *controller,
             Event::Damage { to: DamageTarget::Player(p), .. } => *p,
             Event::Damage { to: DamageTarget::Object(o), .. } => of(*o),

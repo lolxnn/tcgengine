@@ -32,7 +32,7 @@ pub enum Cause {
     PlayLand,
     /// 103.5
     Mulligan,
-    /// 514.1
+    /// 514.1: discarding down to the maximum hand size (a discard, 701.9a).
     Cleanup,
     /// 601.2a, 602.2a
     Cast,
@@ -52,8 +52,10 @@ pub enum Cause {
     DestroyNoRegen,
     /// 701.21
     Sacrifice,
-    /// 701.9
+    /// 701.9: by an effect.
     Discard,
+    /// 701.9, 601.2h: to pay a cost.
+    DiscardCost,
     /// 702.29a, 702.29c: discarding a card to pay a cycling cost ("cycling" it); it is a discard
     /// too (701.9a), so discard patterns see it.
     Cycle,
@@ -63,6 +65,13 @@ pub enum Cause {
     Resolve,
     /// 608.2b: every target illegal; the spell doesn't resolve.
     Fizzle,
+}
+
+impl Cause {
+    /// 701.9a: a move that is a discard, whatever made it.
+    pub fn is_discard(self) -> bool {
+        matches!(self, Cause::Discard | Cause::DiscardCost | Cause::Cycle | Cause::Cleanup)
+    }
 }
 
 /// Why a player lost (104.3).
@@ -357,6 +366,15 @@ pub enum Event {
         /// mixing in what granted it. "Only once each turn" counts per instance (two Dionus grant
         /// two abilities that each trigger, its ruling).
         instance: u32,
+        /// 603.7b: the bindings for the other simultaneous events a delayed ability that triggers
+        /// once could have triggered for; its controller chooses (`TriggerEventChosen`).
+        among: Vec<Vec<Value>>,
+    },
+    /// 603.7b: which event the pending trigger `index` triggered for (kernel-only): 0, the one it
+    /// has, or one of its `among`.
+    TriggerEventChosen {
+        index: u32,
+        which: u32,
     },
     /// 614.12a: `object` remembers a choice (it carries to the permanent it becomes).
     Remember {

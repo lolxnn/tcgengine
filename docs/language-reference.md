@@ -265,13 +265,13 @@ Events matching PATTERN can't happen: "can't" wins over what would make them hap
 
 `(instead STMT…)`
 
-A `replace` action: the event doesn't happen and the statements run in its place (614.1a, 614.6). With no statement, nothing happens instead.
+A `replace` action: the event doesn't happen and the statements run in its place (614.1a, 614.6). With no statement, nothing happens instead. A `move` (`exile`, …) of the object whose move is replaced happens as part of the event it replaces: together with the rest of that event, as the same discard, sacrifice or resolution, and, onto the battlefield, under the same player's control; the statements after it run once that event has happened.
 
 ### `modify`
 
 `(modify CHANGE…)`
 
-A `replace` action: the event happens with these changes (614.1). `tapped`: the permanent enters tapped (614.1d). `prepared`: it enters prepared (723.3a). `(with-counters KIND Q)`: it enters with Q counters of that kind (614.1c, 122.6). `(to ZONE [:bottom])`: the object goes to that zone instead, on top of a library unless `:bottom`. `(amount Q)`: the new amount of damage, life gained or lost, mana, counters or tokens; at zero nothing happens. `(to-player P)`: the damage is dealt to that player instead (614.9). A change that doesn't fit the kind of event does nothing.
+A `replace` action: the event happens with these changes (614.1). `tapped`: the permanent enters tapped (614.1d). `attacking`: it enters attacking what the player it enters under chooses (508.4), if it is a creature of the attacking player (506.3a-b) and the effect that puts it there doesn't already say so; it enters tapped only with `tapped`. `prepared`: it enters prepared (723.3a). `(with-counters KIND Q)`: it enters with Q counters of that kind (614.1c, 122.6). `(to ZONE [:bottom])`: the object goes to that zone instead, on top of a library unless `:bottom`. `(amount Q)`: the new amount of damage, life gained or lost, mana, counters or tokens; at zero nothing happens. `(to-player P)`: the damage is dealt to that player instead (614.9). A change that doesn't fit the kind of event does nothing.
 
 ### `prevent`
 
@@ -2255,13 +2255,13 @@ A permanent matching PRED is destroyed: put into a graveyard from the battlefiel
 
 `(dies NAME [PRED])`
 
-A creature matching PRED is put into a graveyard from the battlefield (700.4). NAME and PRED are the creature as it last existed on the battlefield (603.10a).
+A permanent matching PRED is put into a graveyard from the battlefield (700.4), creature or not: "a creature dies" is `(dies x creature)`, "this creature dies" `(dies x (is this))`. NAME and PRED are the permanent as it last existed on the battlefield (603.10a).
 
 ### `discarded`
 
-`(discarded NAME [PRED])`
+`(discarded NAME [PRED] [:effect])`
 
-A card matching PRED is discarded from a hand, by an effect or to pay a cost (cycling included), wherever it goes (701.9a; a madness card goes to exile, 702.35a). NAME is the card in the zone it went to; under `replace`, the card still in hand.
+A card matching PRED is discarded from a hand, by an effect, to pay a cost (cycling included) or down to the maximum hand size (514.1), wherever it goes (701.9a; a madness card goes to exile, 702.35a). `:effect`: only a discard an effect causes, "if an effect causes you to discard a card" (Library of Leng's ruling: not one that pays a cost). NAME is the card in the zone it went to; under `replace`, the card still in hand.
 
 ### `door-unlocked`
 

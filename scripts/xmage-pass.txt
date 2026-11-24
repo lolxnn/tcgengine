@@ -1105,6 +1105,7 @@ triggers/dies/VengefulTownsfolkTest.java::testOnNonToken
 triggers/dies/VengefulTownsfolkTest.java::testOnTokens
 triggers/dies/VengefulTownsfolkTest.java::testTwoSeparateDestroy
 triggers/state/SynodCenturionTest.java::testAlone
+triggers/state/SynodCenturionTest.java::testWithFlicker
 watchers/AzoriusHeraldTest.java::testBlueManaWasPaid
 watchers/AzoriusHeraldTest.java::testNoBlueManaWasPaid
 watchers/CardsPutIntoGraveyardWatcherTest.java::test_FromBattlefield_FaithsReward

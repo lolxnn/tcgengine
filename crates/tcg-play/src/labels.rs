@@ -247,7 +247,8 @@ impl Session {
                 DecisionKind::ChooseNumber { reason: Reason::CreatureType, .. } => {
                     g.db().creature_types().get(*n as usize).cloned().unwrap_or_default()
                 }
-                DecisionKind::ChooseNumber { reason: Reason::Replacement { sources }, .. } => {
+                DecisionKind::ChooseNumber { reason: Reason::TriggerEvent { objects: sources }, .. }
+                | DecisionKind::ChooseNumber { reason: Reason::Replacement { sources }, .. } => {
                     sources.get(*n as usize).map_or("?".into(), |s| self.name(*s))
                 }
                 // 603.3b: the source and the ability (two triggers of one source differ).
@@ -356,6 +357,8 @@ impl Session {
                 Reason::May => resolving.as_ref().map_or_else(|| "You may".into(), |n| format!("{n}: you may")),
                 Reason::ManaColor { .. } => "Choose a color of mana".into(),
                 Reason::Replacement { .. } => "Which replacement effect applies first?".into(),
+                Reason::TriggerEvent { .. } => "Which of these did the ability trigger for?".into(),
+                Reason::Prevent { source, .. } => format!("How much damage from {} to prevent?", self.name(*source)),
                 Reason::TriggerOrder { .. } => "Which triggered ability goes on the stack next?".into(),
                 Reason::Order { bottom } => {
                     let what = match bottom {

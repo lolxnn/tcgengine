@@ -175,3 +175,25 @@ fn as_binds_moves_and_draws() {
     assert_eq!(d.game.view(Audience::Omniscient).exile.len(), before);
     assert_eq!(d.game.life(P0), 20 + before as i64 + 3);
 }
+
+/// Library of Leng: only a discard an effect causes may go to the library, not one paid as a cost.
+/// CR: 614.6, 701.9a
+#[test]
+fn library_of_leng() {
+    let src = r#"(card "Test Pitch" (cost {0}) (types instant)
+          (spell (choose c (cards-in you hand creature) :by you) (discard c)))
+        (card "Test Toll" (cost {0}) (types instant)
+          (additional-cost (cost (discard x (cards-in you hand creature))))
+          (spell (gain-life you 1)))"#;
+    for (name, graveyard) in [("Test Pitch", 1), ("Test Toll", 2)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Library of Leng"], hand: vec![name, "Grizzly Bears"], ..Spec::default() },
+            Spec::default(),
+        );
+        let (bear, spell) = (d.find(P0, "Grizzly Bears", false), d.find(P0, name, false));
+        d.answer(Response::Cast(spell));
+        settle(&mut d, Some(bear));
+        assert_eq!(d.game.view(Audience::Omniscient).players[0].graveyard.len(), graveyard, "{name}");
+    }
+}

@@ -424,7 +424,9 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             let action = match act.head().unwrap_or("") {
                 //: (modify CHANGE…)
                 //: A `replace` action: the event happens with these changes (614.1). `tapped`: the permanent
-                //: enters tapped (614.1d). `prepared`: it enters prepared (723.3a). `(with-counters KIND Q)`:
+                //: enters tapped (614.1d). `attacking`: it enters attacking what the player it enters under
+                //: chooses (508.4), if it is a creature of the attacking player (506.3a-b) and the effect that
+                //: puts it there doesn't already say so; it enters tapped only with `tapped`. `prepared`: it enters prepared (723.3a). `(with-counters KIND Q)`:
                 //: it enters with Q counters of that kind (614.1c, 122.6). `(to ZONE [:bottom])`: the object
                 //: goes to that zone instead, on top of a library unless `:bottom`. `(amount Q)`: the new
                 //: amount of damage, life gained or lost, mana, counters or tokens; at zero nothing happens.
@@ -435,6 +437,8 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                     for c in &al[1..] {
                         changes.push(match (c.atom(), c.head()) {
                             (Some("tapped"), _) => Change::Tapped,
+                            // 508.4: "enters attacking".
+                            (Some("attacking"), _) => Change::Attacking,
                             // 723.3a: "enters prepared".
                             (Some("prepared"), _) => Change::Prepared,
                             (_, Some("to")) => {
@@ -481,7 +485,12 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                                 expect(a, t, &[Ty::Int], "a number")?;
                                 Change::WithCounters(k.to_string(), e)
                             }
-                            _ => return err(c, "a change: tapped, (to ZONE), (amount Q), (with-counters KIND Q)"),
+                            _ => {
+                                return err(
+                                    c,
+                                    "a change: tapped, attacking, (to ZONE), (amount Q), (with-counters KIND Q)",
+                                );
+                            }
                         });
                     }
                     ReplaceAction::Modify(changes)
@@ -500,7 +509,10 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                 }
                 //: (instead STMT…)
                 //: A `replace` action: the event doesn't happen and the statements run in its place (614.1a,
-                //: 614.6). With no statement, nothing happens instead.
+                //: 614.6). With no statement, nothing happens instead. A `move` (`exile`, …) of the object whose
+                //: move is replaced happens as part of the event it replaces: together with the rest of that
+                //: event, as the same discard, sacrifice or resolution, and, onto the battlefield, under the same
+                //: player's control; the statements after it run once that event has happened.
                 "instead" => {
                     let body = nested(&al[1..], cx)?;
                     ReplaceAction::Instead(std::sync::Arc::new(Program {

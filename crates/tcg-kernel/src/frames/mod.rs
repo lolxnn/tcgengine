@@ -128,6 +128,8 @@ pub(crate) enum Frame {
     /// 603.3: put pending triggered abilities on the stack; `choices`: a pending order decision.
     Triggers {
         choices: Option<Vec<u32>>,
+        /// 603.7b: the trigger whose event is being chosen.
+        event_of: Option<u32>,
     },
 }
 
@@ -209,7 +211,10 @@ impl Game {
                 } else if !self.state.triggers().is_empty() {
                     // 603.3: triggered abilities go on the stack before a player receives priority;
                     // then state-based actions are checked again (117.5).
-                    Next::Call(Frame::Priority { player, passes: 0, sba: true }, Frame::Triggers { choices: None })
+                    Next::Call(
+                        Frame::Priority { player, passes: 0, sba: true },
+                        Frame::Triggers { choices: None, event_of: None },
+                    )
                 } else {
                     Next::Ask(Frame::Priority { player, passes, sba }, player, DecisionKind::Priority)
                 }
@@ -285,7 +290,10 @@ impl Game {
             }
             Frame::Ignore { player, source, ability, stage } => self.step_ignore(player, source, ability, stage),
             Frame::Resolve { object, stage } => self.step_resolve(object, stage),
-            Frame::Program(f) => self.step_program(f),
+            Frame::Program(f) => {
+                let next = self.step_program(f);
+                self.join_replaced(next)
+            }
             Frame::Triggers { .. } => self.step_triggers(),
         }
     }
@@ -361,7 +369,8 @@ impl Game {
             (Frame::Pay(f), r) => self.handle_pay(f, r),
             (Frame::Program(f), r) => self.handle_program(f, r),
             (Frame::Propose(f), r) => self.handle_propose(f, r),
-            (Frame::Triggers { choices: Some(v) }, Response::Number(n)) => self.put_trigger(v[n as usize]),
+            (Frame::Triggers { event_of: Some(i), .. }, Response::Number(n)) => self.choose_trigger_event(i, n),
+            (Frame::Triggers { choices: Some(v), .. }, Response::Number(n)) => self.put_trigger(v[n as usize]),
             // 116.2b, 702.37e: pay the morph cost, then turn it face up; no stack, and the player
             // receives priority again (117.3c).
             (Frame::Priority { player, .. }, Response::TurnFaceUp(object)) => {
@@ -456,10 +465,10 @@ impl Game {
                 Next::Keep(Frame::Damage(d))
             }
             // 514.1: the player discards to their maximum hand size: a discard (701.9a), which
-            // "whenever a player discards" sees (found in census c2: it had its own cause).
+            // "whenever a player discards" sees (found in census c2), that no effect causes.
             (Frame::Cleanup { stage }, Response::Object(card)) => Next::Call(
                 Frame::Cleanup { stage },
-                propose(Cause::Discard, vec![move_to(card, Zone::Graveyard, Position::Top)]),
+                propose(Cause::Cleanup, vec![move_to(card, Zone::Graveyard, Position::Top)]),
             ),
             (frame, r) => unreachable!("validated response {r:?} for frame {frame:?}"),
         }

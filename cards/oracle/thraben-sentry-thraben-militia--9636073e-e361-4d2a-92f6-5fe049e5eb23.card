@@ -7,7 +7,7 @@
   ; Vigilance
   (keyword vigilance)
   ; Whenever another creature you control dies, you may transform this creature.
-  (triggered (dies x (and other (controlled-by you)))
+  (triggered (dies x (and creature other (controlled-by you)))
     (may :by you (transform this)))
   (back-face "Thraben Militia"
     (types creature)

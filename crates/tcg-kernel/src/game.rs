@@ -82,7 +82,7 @@ pub struct Game {
     /// no object on the stack holds the cost's bindings.
     pub(crate) last_bound: Vec<(u16, crate::value::Value)>,
     /// The projection, cached for one epoch (log length; v0.5 §5.11). Not part of the state.
-    pub(crate) projection: RefCell<Option<(usize, Projection)>>,
+    pub(crate) projection: RefCell<Option<(usize, Arc<Projection>)>>,
     /// While the projection is being computed: a nested request (turn history read by a static's
     /// condition) gets no projection, and characteristics fall back to the printed ones, instead
     /// of computing the projection again forever.
@@ -112,6 +112,9 @@ pub struct Game {
     /// could target such an object).
     pub(crate) target_pricing: core::cell::Cell<Option<PlayerId>>,
     pub(crate) target_probe: core::cell::Cell<bool>,
+    /// 603.10f: while a "loses the game" pattern is matched: a player who lost and hasn't left the
+    /// game yet is still a player, and an opponent.
+    pub(crate) losers_are_players: core::cell::Cell<bool>,
     pub(crate) x_probe: core::cell::Cell<Option<(ObjectId, u32)>>,
     /// `legal()` for the pending decision, cached for one epoch (respond() reuses it).
     legal_cache: RefCell<Option<(usize, DecisionId, Vec<Response>)>>,
@@ -219,6 +222,7 @@ impl Game {
             optional_probe: RefCell::new(None),
             target_pricing: core::cell::Cell::new(None),
             target_probe: core::cell::Cell::new(false),
+            losers_are_players: core::cell::Cell::new(false),
             x_probe: core::cell::Cell::new(None),
             legal_cache: RefCell::new(None),
             follow_up: Vec::new(),
@@ -325,18 +329,11 @@ impl Game {
             return Err(RulesError::NotAPlayer);
         }
         self.commands.push(Command::Concede(p));
-        let batch = self.state.new_batch();
-        let env =
-            self.state.envelope(batch, Cause::Procedure, Event::LoseGame { player: p, reason: LossReason::Concession });
-        let _ = self.state.apply(&self.db, env);
-        self.check_game_over();
-        if self.state.outcome().is_some() {
-            self.pending = None;
-            return Ok(());
-        }
-        // 800.4a: the game goes on without them. A decision that was theirs passes on (800.4a
-        // priority, 800.4h choices): the frame that asked is stepped again.
-        self.leave_game(&[p]);
+        // 603.2: a loss like any other for triggered abilities. 800.4a: the game goes on without
+        // them. A decision that was theirs passes on (800.4a priority, 800.4h choices): the frame
+        // that asked is stepped again.
+        let loss = Event::LoseGame { player: p, reason: LossReason::Concession };
+        self.apply_events(alloc::vec![(Cause::Procedure, loss, None)]);
         if self.state.outcome().is_some() {
             self.pending = None;
             return Ok(());

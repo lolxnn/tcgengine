@@ -321,6 +321,14 @@ impl State {
             t.env.canon(s);
             alloc::format!("{:?}", t.program).canon(s);
             alloc::format!("{:?}", t.origin).canon(s);
+            // 603.7b: written only while an event is to be chosen (other states hash as before).
+            if !t.among.is_empty() {
+                s.u8(0x62);
+                s.len(t.among.len());
+                for e in &t.among {
+                    e.canon(s);
+                }
+            }
         }
         c.drawn_this_turn.canon(s);
         s.len(c.memory.len());

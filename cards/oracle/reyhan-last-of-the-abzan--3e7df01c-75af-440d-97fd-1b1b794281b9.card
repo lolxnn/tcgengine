@@ -10,7 +10,7 @@
   ; Whenever a creature you control dies or is put into the command zone, if it had one or more +1/+1 counters on it, you may put that many +1/+1 counters on target creature.
   ; (Two abilities, one per destination: one event never matches both. The counters are the ones
   ; it had as it last existed, 608.2h.)
-  (triggered (dies x (controlled-by you))
+  (triggered (dies x (and creature (controlled-by you)))
     :if (> (counters x +1/+1) 0)
     (target t (permanents creature))
     (may :by you (put-counters t +1/+1 (counters x +1/+1))))

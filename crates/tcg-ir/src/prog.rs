@@ -1444,8 +1444,11 @@ pub enum PatCause {
     /// 506.5, 702.83b: the creature attacks alone, the only one declared as an attacker; on
     /// `attacks` patterns (`:alone`).
     Alone,
-    /// 701.9a, discarded by an effect (not as a cost).
+    /// 701.9a: discarded, by an effect, to pay a cost (cycling included) or for hand size (514.1).
     Discard,
+    /// 701.9a: discarded because an effect says so, not to pay a cost nor for hand size; on
+    /// `discarded` patterns (`:effect`).
+    DiscardByEffect,
     /// 702.29c: discarded to pay a cycling cost (`cycles`).
     Cycle,
     /// 701.8, a destruction that can be regenerated (701.19c).
@@ -1533,6 +1536,9 @@ pub enum Change {
     /// 614.1c, 122.6: the permanent enters with counters (a companion `PutCounters` in the same
     /// batch, S5).
     WithCounters(alloc::string::String, Expr),
+    /// 508.4: the permanent enters attacking, what its controller chooses (a companion `JoinCombat`
+    /// in the same batch); not tapped by this.
+    Attacking,
     /// 723.3a: the permanent enters prepared (a companion `Prepare` in the same batch).
     Prepared,
 }

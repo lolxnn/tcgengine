@@ -11,4 +11,4 @@
       (modify-pt 4 4) (add-ability (keyword flying)) (add-ability (keyword first-strike))
       (add-subtypes angel)))
   ; When enchanted creature dies, return this card to its owner's hand (400.7f).
-  (triggered (dies d (is (enchanted))) (move (objects graveyard (is (new-object this))) :to hand)))
+  (triggered (dies d (and creature (is (enchanted)))) (move (objects graveyard (is (new-object this))) :to hand)))

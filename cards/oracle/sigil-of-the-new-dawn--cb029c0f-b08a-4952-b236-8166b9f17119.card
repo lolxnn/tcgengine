@@ -3,6 +3,6 @@
   (cost {3}{W})
   (types enchantment)
   ; Whenever a creature is put into your graveyard from the battlefield, you may pay {1}{W}. If you do, return that card to your hand.
-  (triggered (dies x (owned-by you))
+  (triggered (dies x (and creature (owned-by you)))
     (as paid (pay (cost {1}{W}) :by you :optional))
     (if paid (move (new-object x) :to hand))))

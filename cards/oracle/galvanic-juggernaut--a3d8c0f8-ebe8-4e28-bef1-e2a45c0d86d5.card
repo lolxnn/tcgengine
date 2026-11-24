@@ -9,4 +9,4 @@
   ; This creature doesn't untap during your untap step.
   (static (forbid (untaps u (is this) :untap-step)))
   ; Whenever another creature dies, untap this creature.
-  (triggered (dies x other) (untap this)))
+  (triggered (dies x (and creature other)) (untap this)))

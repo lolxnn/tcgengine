@@ -15,7 +15,8 @@ impl Game {
         if matches!(f.wait, Some(Wait::Child { .. }))
             && let Some(Wait::Child { bind, kind, log_from, of }) = f.wait.take()
         {
-            let v = self.capture(kind, log_from, &of);
+            let joined = f.joined.take();
+            let v = self.capture(kind, log_from, &of, joined);
             if let Some(slot) = f.env.get_mut(bind as usize) {
                 *slot = v;
             }
@@ -398,6 +399,7 @@ impl Game {
                         Prog::Rule(_) => None,
                     },
                     instance: u32::MAX,
+                    among: Vec::new(),
                 };
                 Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
             }
@@ -627,7 +629,13 @@ impl Game {
         Next::Call(Frame::Program(f.clone()), Frame::Pay(Box::new(pay)))
     }
 
-    pub(super) fn capture(&mut self, kind: Capture, log_from: usize, of: &Acted) -> Value {
+    pub(super) fn capture(
+        &mut self,
+        kind: Capture,
+        log_from: usize,
+        of: &Acted,
+        joined: Option<crate::ids::EventId>,
+    ) -> Value {
         match kind {
             Capture::Link(_) | Capture::LinkedOnly(_) => {
                 let (source, auto) = match kind {
@@ -635,7 +643,7 @@ impl Game {
                     Capture::LinkedOnly(s) => (s, false),
                     _ => unreachable!(),
                 };
-                let moved = self.capture(Capture::Moved, log_from, of);
+                let moved = self.capture(Capture::Moved, log_from, of, joined);
                 let links: Vec<_> = moved
                     .objects()
                     .into_iter()
@@ -662,7 +670,7 @@ impl Game {
             Capture::Moved => {
                 let mut out = Vec::new();
                 let mut made: Vec<ObjectId> = Vec::new();
-                for e in &self.state.log()[log_from..] {
+                for e in self.state.log()[log_from..].iter().filter(|e| joined.is_none_or(|l| e.env.lineage == l)) {
                     match &e.env.event {
                         Event::Move { object, new: Some(n), .. }
                             if of.objects.contains(object) || made.contains(object) =>

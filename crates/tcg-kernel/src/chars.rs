@@ -645,15 +645,26 @@ impl Game {
                 return f(p);
             }
         }
+        f(&self.projection_now())
+    }
+
+    /// The projection, shared: it stays as it is while events are applied (what a trigger looks
+    /// back at, 603.10).
+    pub(crate) fn projection_now(&self) -> alloc::sync::Arc<Projection> {
+        let epoch = self.state.log().len();
+        if let Some((e, p)) = self.projection.borrow().as_ref()
+            && *e == epoch
+        {
+            return p.clone();
+        }
         if self.projecting.get() {
-            return f(&Projection::default());
+            return alloc::sync::Arc::default();
         }
         self.projecting.set(true);
-        let p = self.project();
+        let p = alloc::sync::Arc::new(self.project());
         self.projecting.set(false);
-        let r = f(&p);
-        *self.projection.borrow_mut() = Some((epoch, p));
-        r
+        *self.projection.borrow_mut() = Some((epoch, p.clone()));
+        p
     }
 
     /// The abilities of a static or keyword ability reference.

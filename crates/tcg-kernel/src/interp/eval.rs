@@ -766,8 +766,7 @@ impl Game {
                     log.iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
                 log[start..].iter().filter(|e| !e.undone).any(|e| match &e.env.event {
                     Event::Move { new: Some(n), from: z, .. } if *n == id => {
-                        from.is_none_or(|f| crate::interp::zone_of(f) == *z)
-                            && (!discarded || matches!(e.env.cause, Cause::Discard | Cause::Cycle))
+                        from.is_none_or(|f| crate::interp::zone_of(f) == *z) && (!discarded || e.env.cause.is_discard())
                     }
                     // 111.1: a token created this turn entered the battlefield from no zone.
                     Event::CreateTokens { created, .. } => from.is_none() && !discarded && created.contains(&id),
@@ -1128,14 +1127,20 @@ impl Game {
         Departed(&self.departed, self.departed.replace(true))
     }
 
-    /// The players an expression ranges over, in turn order (800.4i: see `with_departed`).
+    /// The players an expression ranges over, in turn order: also those who have left, while turn
+    /// history is asked (800.4i: see `with_departed`), and those who lost in the event, while a
+    /// "loses the game" pattern looks back (603.10f).
     fn players_now(&self) -> Vec<PlayerId> {
         let from = self.state.active();
-        if !self.departed.get() {
+        let (departed, losers) = (self.departed.get(), self.losers_are_players.get());
+        if !departed && !losers {
             return self.state.turn_order_from(from);
         }
         let n = self.state.players();
-        (0..n).map(|i| PlayerId((from.0 + i) % n)).collect()
+        (0..n)
+            .map(|i| PlayerId((from.0 + i) % n))
+            .filter(|p| departed || self.state.player(*p).lost.is_none() || !self.state.player(*p).left)
+            .collect()
     }
 }
 

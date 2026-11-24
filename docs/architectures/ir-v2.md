@@ -437,7 +437,7 @@ authored.
 |---|---|---|
 | `(enters NAME PRED [:from ZONE])` | `Move` to the battlefield | 603.6a |
 | `(leaves NAME PRED [:to ZONE])` | `Move` from the battlefield (look-back) | 603.6c, 603.10a |
-| `(dies NAME PRED)` | prelude: `leaves` with creature and `:to graveyard` | 700.4 |
+| `(dies NAME PRED)` | `leaves` with `:to graveyard`, any permanent | 700.4 |
 | `(moves NAME PRED :from Z :to Z)` | `Move` | 603.6 |
 | `(cast NAME PRED [:by P])` | `Cast` | 601.2i |
 | `(attacks NAME PRED)`, `(blocks NAME PRED)` | `AttackerDeclared`, `BlockerDeclared` | 508.3a, 509.3a |

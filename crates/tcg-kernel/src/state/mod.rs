@@ -205,6 +205,20 @@ pub(crate) struct PendingTrigger {
     pub program: Option<alloc::sync::Arc<tcg_ir::Program>>,
     /// What a delayed or keyword trigger comes from.
     pub origin: Option<crate::protocol::TriggerOrigin>,
+    /// 603.7b: the bindings for the other events it could have triggered for.
+    pub among: Vec<Vec<Value>>,
+}
+
+impl PendingTrigger {
+    /// The object the triggering event was about, by these bindings: the first one that differs
+    /// from another event's (the bindings before a pattern's are the same for every event).
+    pub fn event_object(&self, env: &[Value]) -> Option<ObjectId> {
+        let envs = || core::iter::once(&self.env).chain(&self.among);
+        env.iter().enumerate().find_map(|(i, v)| match v {
+            Value::Object(o) if envs().any(|e| e.get(i) != Some(v)) => Some(*o),
+            _ => None,
+        })
+    }
 }
 
 /// 603.7: a delayed triggered ability waiting for its event.

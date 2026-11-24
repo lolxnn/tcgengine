@@ -518,7 +518,7 @@ impl State {
                     e.started = true;
                 }
             }
-            Event::AbilityTriggered { source, card, ability, controller, env, program, origin, instance } => {
+            Event::AbilityTriggered { source, card, ability, controller, env, program, origin, instance, among } => {
                 self.core.triggered_this_turn.push((*source, *instance));
                 self.core.triggers.push(PendingTrigger {
                     source: *source,
@@ -528,7 +528,16 @@ impl State {
                     env: env.clone(),
                     program: program.clone(),
                     origin: origin.clone(),
+                    among: among.clone(),
                 });
+            }
+            Event::TriggerEventChosen { index, which } => {
+                if let Some(t) = self.core.triggers.get_mut(*index as usize) {
+                    let among = core::mem::take(&mut t.among);
+                    if let Some(env) = which.checked_sub(1).and_then(|i| among.get(i as usize)) {
+                        t.env = env.clone();
+                    }
+                }
             }
             Event::CreateDelayed {
                 source,
@@ -677,10 +686,17 @@ impl State {
             Event::LoyaltyActivated { object } => self.core.loyalty_used.push(*object),
             Event::RemoveCounters { object, kind, amount } => {
                 if let Some(o) = self.core.objects.get_mut(object.0) {
+                    // 122.1: no more than are there: the event is what was removed (damage to a
+                    // planeswalker, 120.3c; two sources' at once).
+                    let mut removed = 0;
                     if let Some((_, n)) = o.counters.iter_mut().find(|(k, _)| k == kind) {
-                        *n = n.saturating_sub(*amount);
+                        removed = (*n).min(*amount);
+                        *n -= removed;
                     }
                     o.counters.retain(|(_, n)| *n > 0);
+                    if let Event::RemoveCounters { amount, .. } = &mut env.event {
+                        *amount = removed;
+                    }
                 }
             }
             Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,

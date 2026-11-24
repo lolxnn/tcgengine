@@ -5,7 +5,17 @@ use super::*;
 
 impl Game {
     /// Steps 2–5 of v0.5 §5.3.2 for the final events of a batch (with their lineage).
-    pub(crate) fn apply_events(&mut self, mut events: Vec<(Cause, Event, Option<crate::ids::EventId>)>) {
+    pub(crate) fn apply_events(&mut self, events: Vec<(Cause, Event, Option<crate::ids::EventId>)>) {
+        self.apply_events_after(events, None);
+    }
+
+    /// `apply_events`; `earlier`: what its triggered abilities look back at, when the events are
+    /// the result of a batch that was applied already (603.10d).
+    fn apply_events_after(
+        &mut self,
+        mut events: Vec<(Cause, Event, Option<crate::ids::EventId>)>,
+        earlier: Option<crate::triggers::Before>,
+    ) {
         // 122.1: counters aren't put on a permanent (or given to a player) that can't have them.
         let blocked = |mods: Vec<(Mod, crate::interp::Ctx)>, kind: &str| {
             mods.iter().any(|(m, _)| matches!(m, Mod::CantHaveCounters(k) if k.as_deref().is_none_or(|k| k == kind)))
@@ -48,7 +58,8 @@ impl Game {
             self.state.end_on_limit(limit);
             return;
         }
-        let before = self.before_batch(&events);
+        let before = earlier.or_else(|| self.before_batch(&events));
+        let projection = self.projection_now();
         let controllers = self.controllers();
         let log_from = self.state.log().len();
         let batch = self.state.new_batch();
@@ -127,7 +138,7 @@ impl Game {
             }
         }
         if self.state.outcome().is_none() {
-            self.after_batch(log_from, controllers);
+            self.after_batch(log_from, controllers, projection);
         }
         // Step 8: trigger matching.
         if let Some(b) = before
@@ -150,7 +161,12 @@ impl Game {
         })
     }
 
-    pub(super) fn after_batch(&mut self, log_from: usize, before: Vec<(ObjectId, PlayerId)>) {
+    fn after_batch(
+        &mut self,
+        log_from: usize,
+        before: Vec<(ObjectId, PlayerId)>,
+        projection: alloc::sync::Arc<crate::chars::Projection>,
+    ) {
         use crate::value::Value;
         let mut out: Vec<(Cause, Event, Option<crate::ids::EventId>)> = Vec::new();
         // Step 4, 610.3: a source that left returns what it exiled, right away.
@@ -200,10 +216,13 @@ impl Game {
         }
         // Step 6, v0.5 §5.3.5: control changes from the projection diff.
         let after = self.controllers();
-        for (id, from) in before {
+        let mut back = false;
+        for &(id, from) in &before {
             if let Some(&(_, to)) = after.iter().find(|(x, _)| *x == id)
                 && to != from
             {
+                // 603.10d
+                back = true;
                 out.push((Cause::Procedure, Event::ControlChanged { object: id, from, to }, None));
             }
         }
@@ -357,7 +376,8 @@ impl Game {
             }
         }
         if !out.is_empty() {
-            self.apply_events(out);
+            let earlier = back.then(|| self.before_control_change(projection, before.into_iter().map(|(o, _)| o)));
+            self.apply_events_after(out, earlier);
         }
     }
 }

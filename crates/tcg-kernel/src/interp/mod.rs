@@ -211,6 +211,8 @@ pub(crate) struct ProgFrame {
     wait: Option<Wait>,
     /// A replacement program: what its events inherit (614.5).
     inherit: Option<Inherit>,
+    /// The lineage of the events the program waits for, when they're in a batch with others.
+    joined: Option<crate::ids::EventId>,
     /// The resolving spell or ability (S4 watches).
     pub stack: Option<ObjectId>,
     /// 611.2b: a one-way condition of the resolving spell or ability failed while it was on the
@@ -237,6 +239,7 @@ impl ProgFrame {
             together: Vec::new(),
             wait: None,
             inherit: None,
+            joined: None,
             stack: None,
             while_regained: false,
             mana_cause: None,
@@ -260,7 +263,7 @@ impl ProgFrame {
         // cause (Inherit::cause).
         let cause = match &self.inherit {
             Some(i)
-                if matches!(i.cause, Cause::Discard | Cause::Cycle | Cause::Sacrifice)
+                if (i.cause.is_discard() || i.cause == Cause::Sacrifice)
                     && !events.is_empty()
                     && events.iter().all(|e| matches!(e, Event::Move { .. })) =>
             {
@@ -269,6 +272,17 @@ impl ProgFrame {
             _ => cause,
         };
         Frame::Propose(Box::new(ProposeFrame::new(cause, events, self.inherit.as_ref())))
+    }
+
+    /// 614.6: the replaced move this program runs instead of.
+    pub fn replaced(&self) -> Option<crate::replace::Replaced> {
+        self.inherit.as_ref().and_then(|i| i.moved)
+    }
+
+    /// What the program moved is applied with the batch of the event it replaced: of that batch,
+    /// its own events (its lineage) are what it binds.
+    pub fn joined(&mut self) {
+        self.joined = self.inherit.as_ref().map(|i| i.lineage);
     }
 }
 

@@ -6,7 +6,7 @@
   ; Enchant creature
   (enchant creature)
   ; When enchanted creature dies, you may put a creature card you own with lesser mana value from your hand or from the command zone onto the battlefield. If you do, return this card to the battlefield attached to that creature at the beginning of the next end step.
-  (triggered (dies d (is (enchanted)))
+  (triggered (dies d (and creature (is (enchanted))))
     (let n (mana-value d))
     (let aura (new-object this))
     (may :by you

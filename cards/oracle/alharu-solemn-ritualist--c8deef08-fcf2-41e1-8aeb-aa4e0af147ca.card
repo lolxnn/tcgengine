@@ -11,7 +11,7 @@
     (put-counters ts +1/+1 1))
   ; Whenever a nontoken creature you control with a +1/+1 counter on it dies, create a 1/1 white Spirit creature token with flying.
   ; (The creature as it last existed on the battlefield, 603.10a.)
-  (triggered (dies x (and (not token) (controlled-by you) (counters +1/+1 >= 1)))
+  (triggered (dies x (and creature (not token) (controlled-by you) (counters +1/+1 >= 1)))
     (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))))
   ; Partner (You can have two commanders if both have partner.)
   (keyword partner))
