@@ -1,0 +1,14 @@
+(card "U.S.S. Cerritos, Following Up"
+  (oracle-id "472eac8f-2b82-4fa9-a40c-af11ec40f19e")
+  (cost {5})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; When U.S.S. Cerritos enters, create two 1/1 red Officer creature tokens.
+  (triggered (enters x (is this))
+    (create-tokens 2 (token "Officer" (types creature) (subtypes officer) (colors red) (pt 1 1))))
+  ; Station
+  (keyword station)
+  ; 6+ | Flying [4/4]
+  (static :if (>= (counters this charge) 6)
+    (affect this (add-types creature) (set-base-pt 4 4) (add-ability (keyword flying)))))

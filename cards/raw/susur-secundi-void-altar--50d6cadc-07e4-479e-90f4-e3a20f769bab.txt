@@ -1,0 +1,11 @@
+name: Susur Secundi, Void Altar
+oracle_id: 50d6cadc-07e4-479e-90f4-e3a20f769bab
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B}.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Planet. Station only as a sorcery.)
+  12+ | {1}{B}, {T}, Pay 2 life, Sacrifice a creature: Draw cards equal to the sacrificed creature's power. Activate only as a sorcery.
+keywords: Station

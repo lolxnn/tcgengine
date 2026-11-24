@@ -1,0 +1,12 @@
+name: Romulan Bird-of-Prey
+oracle_id: e614f97b-da8e-4569-9bdd-f76371c66836
+layout: normal
+mana_cost: {1}{U}
+type_line: Artifact — Spacecraft
+power/toughness: 4/4
+oracle_text:
+  Cloaking Device — As long as this Spacecraft isn't a creature, it has hexproof.
+  Whenever you cast a noncreature spell, if this Spacecraft isn't a creature, put two charge counters on it.
+  Station
+  8+ | Flying
+keywords: Station, Cloaking Device

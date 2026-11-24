@@ -1,0 +1,12 @@
+name: Borg Cube
+oracle_id: a59b854c-0e04-4581-b9d3-1516263d7ace
+layout: normal
+mana_cost: {5}{W}{B}
+type_line: Artifact — Spacecraft
+power/toughness: 6/6
+oracle_text:
+  Affinity for artifact creatures
+  Whenever this Spacecraft enters or attacks, assimilate a creature card exiled with it. If you can't, exile up to one target creature. (To assimilate a card, put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+  Station
+  12+ | Artifact creatures you control have flying.
+keywords: Assimilate, Affinity, Station

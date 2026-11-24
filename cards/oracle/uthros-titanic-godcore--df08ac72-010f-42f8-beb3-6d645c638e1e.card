@@ -1,0 +1,16 @@
+(card "Uthros, Titanic Godcore"
+  (oracle-id "df08ac72-010f-42f8-beb3-6d645c638e1e")
+  (types land)
+  (subtypes planet)
+  ; This land enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; Station
+  (keyword station)
+  ; 12+ | {U}, {T}: Add {U} for each artifact you control.
+  (static :if (>= (counters this charge) 12)
+    (affect this
+      (add-ability
+        (activated (cost {U} (tap))
+          (add-mana you {U} :times (count (permanents (and artifact (controlled-by you))))))))))

@@ -1,0 +1,15 @@
+(card "Evendo, Waking Haven"
+  (oracle-id "83161d59-2520-4741-9328-e2a4a8b5d5bc")
+  (types land)
+  (subtypes planet)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; Station
+  (keyword station)
+  ; 12+ | {G}, {T}: Add {G} for each creature you control.
+  (static :if (>= (counters this charge) 12)
+    (affect this
+      (add-ability (activated (cost {G} (tap))
+        (add-mana you {G} :times (count (permanents (and creature (controlled-by you))))))))))

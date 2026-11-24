@@ -1,0 +1,11 @@
+name: U.S.S. Farragut, Bold Explorer
+oracle_id: 3b2e3deb-1f21-4311-b8a9-4153089ac5ff
+layout: normal
+mana_cost: {6}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 4/4
+oracle_text:
+  Landfall — Whenever a land you control enters, you may put a creature card from your hand onto the battlefield. That creature gains haste. At the beginning of the next end step, put it on the bottom of your library. When you do, draw a card.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)
+  7+ | Flying
+keywords: Station, Landfall

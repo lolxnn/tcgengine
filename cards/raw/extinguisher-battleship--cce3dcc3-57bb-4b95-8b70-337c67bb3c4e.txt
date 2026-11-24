@@ -1,0 +1,11 @@
+name: Extinguisher Battleship
+oracle_id: cce3dcc3-57bb-4b95-8b70-337c67bb3c4e
+layout: normal
+mana_cost: {8}
+type_line: Artifact — Spacecraft
+power/toughness: 10/10
+oracle_text:
+  When this Spacecraft enters, destroy target noncreature permanent. Then this Spacecraft deals 4 damage to each creature.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 5+.)
+  5+ | Flying, trample
+keywords: Station

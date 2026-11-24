@@ -1,0 +1,12 @@
+name: Entropic Battlecruiser
+oracle_id: 90c5ea2b-d004-4219-b60c-d51bc1a5ee6b
+layout: normal
+mana_cost: {3}{B}
+type_line: Artifact — Spacecraft
+power/toughness: 3/10
+oracle_text:
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  1+ | Whenever an opponent discards a card, they lose 3 life.
+  8+ | Flying, deathtouch
+  Whenever this Spacecraft attacks, each opponent discards a card. Each opponent who can't loses 3 life.
+keywords: Station

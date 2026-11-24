@@ -1,0 +1,23 @@
+(card "Inspirit, Flagship Vessel"
+  (oracle-id "554df866-3dbb-4811-8573-6033481591aa")
+  (cost {U}{R}{W})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; Station
+  (keyword station)
+  ; 1+ | At the beginning of combat on your turn, put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.
+  ; (The choice is made on resolution: 0 is a +1/+1 counter, 1 two charge counters.)
+  (static :if (>= (counters this charge) 1)
+    (affect this
+      (add-ability (triggered (step-begins beginning-of-combat :of you)
+        (target t (permanents (and artifact other)) :up-to 1)
+        (choose-number k :by you :max 1)
+        (for-each o t
+          (if (= k 0) (put-counters o +1/+1 1) :else (put-counters o charge 2)))))))
+  ; 8+ | Flying
+  ; Other artifacts you control have hexproof and indestructible. [5/5]
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature) (set-base-pt 5 5) (add-ability (keyword flying)))
+    (affect (permanents (and artifact other (controlled-by you)))
+      (add-ability (keyword hexproof)) (add-ability (keyword indestructible)))))

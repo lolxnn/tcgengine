@@ -1,0 +1,21 @@
+(card "Hearthhull, the Worldseed"
+  (oracle-id "8d6f82d9-5c5b-4c41-8857-c0936f2d894c")
+  (cost {1}{B}{R}{G})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; Station
+  (keyword station)
+  ; 2+ | {1}, {T}, Sacrifice a land: Draw two cards. You may play an additional land this turn.
+  (static :if (>= (counters this charge) 2)
+    (affect this
+      (add-ability (activated (cost {1} (tap) (sacrifice s (permanents (and land (controlled-by you)))))
+        (draw you 2)
+        (effect :end-of-turn (affect you (extra-land-drops 1)))))))
+  ; 8+ | Flying, vigilance, haste
+  ; Whenever you sacrifice a land, each opponent loses 2 life. [6/7]
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature) (set-base-pt 6 7)
+      (add-ability (keyword flying)) (add-ability (keyword vigilance)) (add-ability (keyword haste))
+      (add-ability (triggered (sacrificed s (and land (controlled-by you)))
+        (together (for-each p (opponents) (lose-life p 2))))))))

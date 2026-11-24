@@ -1,0 +1,17 @@
+(card "Enterprise NX-01"
+  (oracle-id "947729a8-f8b0-4e08-9a87-6602af0e3c0a")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; When Enterprise NX-01 enters, tap target creature an opponent controls and put a stun counter on it.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)
+    (put-counters t stun 1))
+  ; Station
+  (keyword station)
+  ; 6+ | Flying, vigilance [4/3]
+  (static :if (>= (counters this charge) 6)
+    (affect this (add-types creature) (set-base-pt 4 3)
+      (add-ability (keyword flying)) (add-ability (keyword vigilance)))))

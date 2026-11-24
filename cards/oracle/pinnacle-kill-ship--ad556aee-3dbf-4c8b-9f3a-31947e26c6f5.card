@@ -1,0 +1,14 @@
+(card "Pinnacle Kill-Ship"
+  (oracle-id "ad556aee-3dbf-4c8b-9f3a-31947e26c6f5")
+  (cost {7})
+  (types artifact)
+  (subtypes spacecraft)
+  ; When this Spacecraft enters, it deals 10 damage to up to one target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent :up-to 1)
+    (for-each o t (damage this 10 o)))
+  ; Station
+  (keyword station)
+  ; 7+ | Flying [7/7]
+  (static :if (>= (counters this charge) 7)
+    (affect this (add-types creature) (set-base-pt 7 7) (add-ability (keyword flying)))))

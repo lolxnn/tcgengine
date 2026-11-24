@@ -1,0 +1,19 @@
+(card "Specimen Freighter"
+  (oracle-id "fb84b94c-dc8c-4182-9b96-abd092b20981")
+  (cost {5}{U})
+  (types artifact)
+  (subtypes spacecraft)
+  ; When this Spacecraft enters, return up to two target non-Spacecraft creatures to their owners' hands.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (not (subtype spacecraft)))) :up-to 2)
+    (move t :to hand))
+  ; Station
+  (keyword station)
+  ; 9+ | Flying
+  ; Whenever this Spacecraft attacks, defending player mills four cards.
+  ; [4/7]
+  (static :if (>= (counters this charge) 9)
+    (affect this (add-types creature) (set-base-pt 4 7) (add-ability (keyword flying))
+      (add-ability
+        (triggered (attacks x (is this))
+          (mill (defending-player x) 4))))))

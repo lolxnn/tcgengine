@@ -1,0 +1,11 @@
+name: U.S.S. Defiant, Tough Little Ship
+oracle_id: 87b8fef3-f40e-44a9-afd5-31d3917b1d59
+layout: normal
+mana_cost: {6}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 7/4
+oracle_text:
+  When U.S.S. Defiant enters, destroy up to one target artifact or enchantment.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 5+.)
+  5+ | Flying, hexproof
+keywords: Station

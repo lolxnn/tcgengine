@@ -1,0 +1,11 @@
+name: Larval Scoutlander
+oracle_id: b3f3d55c-a3f6-441b-a380-60c0734dc514
+layout: normal
+mana_cost: {2}{G}
+type_line: Artifact — Spacecraft
+power/toughness: 3/3
+oracle_text:
+  When this Spacecraft enters, you may sacrifice a land or Lander. If you do, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)
+  7+ | Flying
+keywords: Station

@@ -1,0 +1,11 @@
+name: U.S.S. Enterprise-D, Galaxy-Class
+oracle_id: d95af032-3efd-40c7-8229-ade9d974934f
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 4/5
+oracle_text:
+  Whenever one or more charge counters are put on U.S.S. Enterprise-D for the first time each turn, exile the top card of your library. You may play that card this turn.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)
+  7+ | Flying, vigilance
+keywords: Station

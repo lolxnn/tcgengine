@@ -1,0 +1,12 @@
+name: Infinite Guideline Station
+oracle_id: cda39514-86c9-483e-8d95-fd08138ce33a
+layout: normal
+mana_cost: {W}{U}{B}{R}{G}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 7/15
+oracle_text:
+  When Infinite Guideline Station enters, create a tapped 2/2 colorless Robot artifact creature token for each multicolored permanent you control.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 12+.)
+  12+ | Flying
+  Whenever Infinite Guideline Station attacks, draw a card for each multicolored permanent you control.
+keywords: Station

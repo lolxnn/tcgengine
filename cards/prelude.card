@@ -631,6 +631,15 @@
     (as e (move this :to exile :face-down))
     (foretell e)))
 
+; 702.184a Station: "Tap another untapped creature you control: Put a number of charge counters on
+; this permanent equal to the tapped creature's power. Activate only as a sorcery." (The power is
+; read as it was tapped, 608.2h if it has left.) The station symbols are statics on the card
+; (722.2a-b): (static :if (>= (counters this charge) N) (affect this …)). 702.184c's changes
+; (Tapestry Warden: toughness instead) aren't expressible yet.
+(defkeyword station ()
+  (activated (cost (tap-untapped stn (permanents (and creature other (controlled-by you))))) :sorcery
+    (put-counters this charge (power stn))))
+
 ; 702.171a Saddle N: "Tap any number of other untapped creatures you control with total power N
 ; or greater: This permanent becomes saddled until end of turn. Activate only as a sorcery."
 ; (702.171b: saddled is a designation, not an ability: the predicate `saddled`; 702.171c: the

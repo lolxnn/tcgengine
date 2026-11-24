@@ -1,0 +1,6 @@
+name: Hearthhull, the Worldseed
+oracle_id: 8d6f82d9-5c5b-4c41-8857-c0936f2d894c
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): Hearthhull’s second ability doesn’t allow you to play lands on other players’ turns.
+- 2025-07-25 (wotc): The effect of Hearthhull’s second ability is cumulative with similar effects. For example, if you control Icetill Explorer and you activate Hearthhull’s ability, you’ll be able to play three lands on that turn.

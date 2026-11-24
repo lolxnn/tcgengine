@@ -1,0 +1,11 @@
+name: Pinnacle Kill-Ship
+oracle_id: ad556aee-3dbf-4c8b-9f3a-31947e26c6f5
+layout: normal
+mana_cost: {7}
+type_line: Artifact — Spacecraft
+power/toughness: 7/7
+oracle_text:
+  When this Spacecraft enters, it deals 10 damage to up to one target creature.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)
+  7+ | Flying
+keywords: Station

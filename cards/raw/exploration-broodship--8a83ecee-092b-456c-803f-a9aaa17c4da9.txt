@@ -1,0 +1,12 @@
+name: Exploration Broodship
+oracle_id: 8a83ecee-092b-456c-803f-a9aaa17c4da9
+layout: normal
+mana_cost: {G}
+type_line: Artifact — Spacecraft
+power/toughness: 4/4
+oracle_text:
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  3+ | You may play an additional land on each of your turns.
+  8+ | Flying
+  Once during each of your turns, you may cast a permanent spell from your graveyard by sacrificing a land in addition to paying its other costs.
+keywords: Station

@@ -1,0 +1,17 @@
+(card "U.S.S. Defiant, Mirror Migrant"
+  (oracle-id "c7c529c4-08eb-480b-a699-0d783215419b")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; Flash
+  (keyword flash)
+  ; When U.S.S. Defiant enters, it and up to one target creature you control phase out.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))) :up-to 1)
+    (phase-out (union (permanents (is this)) t)))
+  ; Station
+  (keyword station)
+  ; 8+ | Flying [5/5]
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature) (set-base-pt 5 5) (add-ability (keyword flying)))))

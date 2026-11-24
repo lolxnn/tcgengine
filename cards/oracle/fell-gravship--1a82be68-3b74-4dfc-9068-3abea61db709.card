@@ -1,0 +1,16 @@
+(card "Fell Gravship"
+  (oracle-id "1a82be68-3b74-4dfc-9068-3abea61db709")
+  (cost {2}{B})
+  (types artifact)
+  (subtypes spacecraft)
+  ; When this Spacecraft enters, mill three cards, then return a creature or Spacecraft card from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (mill you 3)
+    (choose c (cards-in you graveyard (or creature (subtype spacecraft))) :by you)
+    (move c :to hand))
+  ; Station
+  (keyword station)
+  ; 8+ | Flying, lifelink [3/2]
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature) (set-base-pt 3 2)
+      (add-ability (keyword flying)) (add-ability (keyword lifelink)))))

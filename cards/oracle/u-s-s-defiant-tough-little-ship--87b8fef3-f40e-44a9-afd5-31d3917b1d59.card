@@ -1,0 +1,16 @@
+(card "U.S.S. Defiant, Tough Little Ship"
+  (oracle-id "87b8fef3-f40e-44a9-afd5-31d3917b1d59")
+  (cost {6})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; When U.S.S. Defiant enters, destroy up to one target artifact or enchantment.
+  (triggered (enters x (is this))
+    (target t (permanents (or artifact enchantment)) :up-to 1)
+    (destroy t))
+  ; Station
+  (keyword station)
+  ; 5+ | Flying, hexproof [7/4]
+  (static :if (>= (counters this charge) 5)
+    (affect this (add-types creature) (set-base-pt 7 4)
+      (add-ability (keyword flying)) (add-ability (keyword hexproof)))))

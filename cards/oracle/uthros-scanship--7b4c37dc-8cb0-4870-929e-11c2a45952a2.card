@@ -1,0 +1,15 @@
+(card "Uthros Scanship"
+  (oracle-id "7b4c37dc-8cb0-4870-929e-11c2a45952a2")
+  (cost {3}{U})
+  (types artifact)
+  (subtypes spacecraft)
+  ; When this Spacecraft enters, draw two cards, then discard a card.
+  (triggered (enters x (is this))
+    (draw you 2)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; Station
+  (keyword station)
+  ; 8+ | Flying [4/4]
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature) (set-base-pt 4 4) (add-ability (keyword flying)))))

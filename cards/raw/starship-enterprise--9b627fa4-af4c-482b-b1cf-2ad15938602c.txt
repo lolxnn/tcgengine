@@ -1,0 +1,12 @@
+name: Starship Enterprise
+oracle_id: 9b627fa4-af4c-482b-b1cf-2ad15938602c
+layout: normal
+mana_cost: {5}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 4/6
+oracle_text:
+  Landfall — Whenever a land you control enters, put four charge counters on Starship Enterprise.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 16+.)
+  16+ | Flying
+  Whenever Starship Enterprise deals combat damage to a player, draw that many cards.
+keywords: Station, Landfall

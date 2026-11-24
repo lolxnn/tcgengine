@@ -1,0 +1,17 @@
+(card "Kavaron, Memorial World"
+  (oracle-id "4fa826ca-d361-4391-ad0d-989ebcfa4a91")
+  (types land)
+  (subtypes planet)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; Station
+  (keyword station)
+  ; 12+ | {1}{R}, {T}, Sacrifice a land: Create a 2/2 colorless Robot artifact creature token, then creatures you control get +1/+0 and gain haste until end of turn.
+  (static :if (>= (counters this charge) 12)
+    (affect this
+      (add-ability (activated (cost {1}{R} (tap) (sacrifice s (permanents (and land (controlled-by you)))))
+        (create-tokens 1 (token "Robot" (types artifact creature) (subtypes robot) (pt 2 2)))
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0) (add-ability (keyword haste)))))))))

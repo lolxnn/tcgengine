@@ -1,0 +1,11 @@
+name: U.S.S. Discovery, at Black Alert
+oracle_id: 13dbfe3f-1e04-4c4f-953c-7c949dba9d33
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 5/5
+oracle_text:
+  Whenever U.S.S. Discovery enters or attacks, discover 5. (Exile cards from the top of your library until you exile a nonland card with mana value 5 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
+  Station
+  6+ | Flying
+keywords: Station, Discover

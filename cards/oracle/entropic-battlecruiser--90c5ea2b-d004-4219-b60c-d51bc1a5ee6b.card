@@ -1,0 +1,24 @@
+(card "Entropic Battlecruiser"
+  (oracle-id "90c5ea2b-d004-4219-b60c-d51bc1a5ee6b")
+  (cost {3}{B})
+  (types artifact)
+  (subtypes spacecraft)
+  ; Station
+  (keyword station)
+  ; 1+ | Whenever an opponent discards a card, they lose 3 life.
+  (static :if (>= (counters this charge) 1)
+    (affect this
+      (add-ability (triggered (discarded d (owned-by (opponents))) (lose-life (owner-of d) 3)))))
+  ; 8+ | Flying, deathtouch
+  ; Whenever this Spacecraft attacks, each opponent discards a card. Each opponent who can't loses 3 life. [3/10]
+  ; (Each opponent chooses a card without revealing it, the cards are discarded at once; an
+  ; opponent with no card in hand can't, and loses 3 life.)
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature) (set-base-pt 3 10)
+      (add-ability (keyword flying)) (add-ability (keyword deathtouch))
+      (add-ability (triggered (attacks x (is this))
+        (together
+          (for-each p (opponents)
+            (choose d (cards-in p hand) :by p :hidden)
+            (discard d)
+            (if (not (exists (objects any (is d)))) (lose-life p 3)))))))))

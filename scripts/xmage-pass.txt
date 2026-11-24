@@ -941,10 +941,16 @@ single/tmp/MongrelPackTest.java::testNotDuringCombat
 single/tmp/SpiritMirrorTest.java::destroyChangelingTest
 single/tmp/SpiritMirrorTest.java::destroyCreatedTokenTest
 single/trc/DeliverFromChaosTest.java::test_TargetBlinks_SpellDoesNotResolve
+single/trc/TranswarpHubTest.java::test_Station3_AbilityOnlyAtThreshold
+single/trc/TranswarpHubTest.java::test_Station3_TargetCreatureCantBeBlocked
+single/trc/TranswarpHubTest.java::test_Station_PutChargeCountersEqualToPower
+single/trc/USSDefiantMirrorMigrantTest.java::test_PhaseOut
+single/trc/USSDefiantMirrorMigrantTest.java::test_PhaseOut_NoTarget
 single/trc/VoqTorchbearerTest.java::test_CopiedEntersAbilityWorks
 single/trc/VoqTorchbearerTest.java::test_CopyCreatureCardInGraveyard
 single/trc/VoqTorchbearerTest.java::test_CopyDoubleFacedCard
 single/trc/VoqTorchbearerTest.java::test_DontCopy
+single/trk/DeepSpace9Test.java::test_Station9_CreaturesYouControlGetBoost
 single/trk/KiraNerysFirebrandTest.java::test_EnterAttacking_AmbushViper
 single/trk/KiraNerysFirebrandTest.java::test_EnterAttacking_CacklingCounterpart
 single/trk/KiraNerysFirebrandTest.java::test_NotEnterAttacking_BeginningOfCombat

@@ -1,0 +1,5 @@
+name: Rescue Skiff
+oracle_id: 112aaaf0-3301-4f79-9640-d36c75a0fb30
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): If an Aura is put onto the battlefield without being cast, the Aura’s controller-to-be chooses what it will enchant as it comes back onto the battlefield. An Aura put onto the battlefield this way doesn’t target anything (so it could be attached to an opponent’s permanent with hexproof, for example), but the Aura’s enchant ability restricts what it can be attached to. If the Aura can’t legally be attached to anything, it remains in its current zone.

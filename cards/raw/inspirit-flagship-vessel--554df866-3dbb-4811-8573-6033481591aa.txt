@@ -1,0 +1,12 @@
+name: Inspirit, Flagship Vessel
+oracle_id: 554df866-3dbb-4811-8573-6033481591aa
+layout: normal
+mana_cost: {U}{R}{W}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 5/5
+oracle_text:
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  1+ | At the beginning of combat on your turn, put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.
+  8+ | Flying
+  Other artifacts you control have hexproof and indestructible.
+keywords: Station

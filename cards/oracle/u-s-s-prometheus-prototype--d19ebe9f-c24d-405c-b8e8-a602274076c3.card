@@ -1,0 +1,17 @@
+(card "U.S.S. Prometheus, Prototype"
+  (oracle-id "d19ebe9f-c24d-405c-b8e8-a602274076c3")
+  (cost {5})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; Station
+  (keyword station)
+  ; 4+ | Flying [6/6]
+  (static :if (>= (counters this charge) 4)
+    (affect this (add-types creature) (set-base-pt 6 6) (add-ability (keyword flying))))
+  ; 8+ | Multivector Assault Mode — Whenever U.S.S. Prometheus deals combat damage to an opponent, it deals that much damage to each other opponent.
+  (static :if (>= (counters this charge) 8)
+    (affect this
+      (add-ability
+        (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)) :combat :amount n)
+          (together (for-each q (except (opponents) p) (damage this n q))))))))

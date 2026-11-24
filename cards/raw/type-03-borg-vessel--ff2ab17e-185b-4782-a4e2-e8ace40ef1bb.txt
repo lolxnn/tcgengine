@@ -1,0 +1,12 @@
+name: Type-03 Borg Vessel
+oracle_id: ff2ab17e-185b-4782-a4e2-e8ace40ef1bb
+layout: normal
+mana_cost: {3}{W}
+type_line: Artifact — Spacecraft
+power/toughness: 5/5
+oracle_text:
+  Artifact spells you cast cost {1} less to cast.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)
+  7+ | Flying
+  Whenever you cast a spell, create a 1/1 colorless Borg artifact creature token.
+keywords: Station

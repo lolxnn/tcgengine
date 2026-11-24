@@ -203,6 +203,13 @@ prepare spell. "This creature enters prepared" is
 `(prepare X)`, "becomes unprepared" `(unprepare X)`; "if it's prepared" is the predicate
 `prepared`. See Goblin Glasswright.
 
+**Station cards** (722): `(keyword station)`; each station symbol is
+`(static :if (>= (counters this charge) N) (affect this …))`, and a Spacecraft's P/T box is part
+of its symbol: `(add-types creature) (set-base-pt P T)` (722.2b), with no `(pt …)` field. Which
+abilities a symbol has: in the raw Oracle text, abilities outside the striations come before the
+"Station (…)" line; an unprefixed line after an "N+ | …" line belongs to that striation. See
+Atmospheric Greenhouse.
+
 **Sagas** (714): each chapter ability is `(chapter 1 2 BODY…)` (chapters I and II) or
 `(chapter 3 BODY…)`. See The Sea Devils.
 

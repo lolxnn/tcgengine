@@ -1,0 +1,11 @@
+name: Queen's Diamond
+oracle_id: 44837c9b-971a-44b6-8e55-301cebc3a361
+layout: normal
+mana_cost: {4}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 5/5
+oracle_text:
+  {T}: Choose a color. Add one mana of that color for each charge counter on Queen's Diamond. Spend this mana only to cast your commander.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  8+ | Flying, vigilance, haste
+keywords: Station

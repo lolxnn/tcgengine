@@ -1,0 +1,11 @@
+name: Enterprise NX-01
+oracle_id: 947729a8-f8b0-4e08-9a87-6602af0e3c0a
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 4/3
+oracle_text:
+  When Enterprise NX-01 enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 6+.)
+  6+ | Flying, vigilance
+keywords: Station

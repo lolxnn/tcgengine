@@ -119,19 +119,31 @@ pub fn vanilla_pool(root: &Path) -> Vec<CardDef> {
 /// Every card in `cards/oracle/`, compiled with `cards/prelude.card`. Panics on a compile error:
 /// a checked-in card that doesn't compile is a bug.
 pub fn oracle_pool(root: &Path) -> Vec<CardDef> {
+    let (cards, errors) = oracle_pool_skipping(root);
+    if let Some(e) = errors.first() {
+        panic!("{e}");
+    }
+    cards
+}
+
+/// `oracle_pool`, skipping the files that don't compile, each reported as "FILE: error": for
+/// tools that should run on the rest (`tcg xmage` while cards are being written).
+pub fn oracle_pool_skipping(root: &Path) -> (Vec<CardDef>, Vec<String>) {
     let prelude_src = std::fs::read_to_string(root.join("cards/prelude.card")).expect("cards/prelude.card");
     let prelude = tcg_lang::load_prelude(&prelude_src).expect("prelude compiles");
     let mut files: Vec<PathBuf> = std::fs::read_dir(root.join("cards/oracle"))
         .map(|rd| rd.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "card")).collect())
         .unwrap_or_default();
     files.sort();
-    let mut out = Vec::new();
+    let (mut out, mut errors) = (Vec::new(), Vec::new());
     for f in files {
         let src = std::fs::read_to_string(&f).expect("card file");
-        let cards = tcg_lang::compile_source(&src, &prelude).unwrap_or_else(|e| panic!("{}: {e:?}", f.display()));
-        out.extend(cards);
+        match tcg_lang::compile_source(&src, &prelude) {
+            Ok(cards) => out.extend(cards),
+            Err(e) => errors.push(format!("{}: {e:?}", f.display())),
+        }
     }
-    out
+    (out, errors)
 }
 
 /// The whole pool, sorted by name (deterministic ids).
@@ -147,6 +159,20 @@ pub fn pool(root: &Path) -> Vec<CardDef> {
 pub fn keywords(root: &Path) -> Vec<(String, Vec<tcg_ir::Ability>)> {
     let src = std::fs::read_to_string(root.join("cards/prelude.card")).expect("cards/prelude.card");
     tcg_lang::load_prelude(&src).expect("prelude compiles").keywords().expect("keywords compile")
+}
+
+/// `db`, skipping card files that don't compile (each reported on stderr).
+pub fn db_skipping() -> Arc<CardDb> {
+    let root = repo_root();
+    let mut cards = vanilla_pool(&root);
+    let (oracle, errors) = oracle_pool_skipping(&root);
+    for e in &errors {
+        eprintln!("skipped (doesn't compile): {e}");
+    }
+    cards.extend(oracle);
+    cards.sort_by(|a, b| a.name.cmp(&b.name));
+    cards.dedup_by(|a, b| a.name == b.name);
+    Arc::new(CardDb::with_keywords(cards, keywords(&root)).expect("card pool fits"))
 }
 
 pub fn db() -> Arc<CardDb> {

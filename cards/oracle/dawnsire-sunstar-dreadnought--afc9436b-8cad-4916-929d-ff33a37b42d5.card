@@ -1,0 +1,17 @@
+(card "Dawnsire, Sunstar Dreadnought"
+  (oracle-id "afc9436b-8cad-4916-929d-ff33a37b42d5")
+  (cost {5})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; Station
+  (keyword station)
+  ; 10+ | Whenever you attack, Dawnsire deals 100 damage to up to one target creature or planeswalker.
+  (static :if (>= (counters this charge) 10)
+    (affect this
+      (add-ability (triggered (one-or-more (attacks x (controlled-by you)))
+        (target t (permanents (or creature planeswalker)) :up-to 1)
+        (for-each o t (damage this 100 o))))))
+  ; 20+ | Flying [20/20]
+  (static :if (>= (counters this charge) 20)
+    (affect this (add-types creature) (set-base-pt 20 20) (add-ability (keyword flying)))))

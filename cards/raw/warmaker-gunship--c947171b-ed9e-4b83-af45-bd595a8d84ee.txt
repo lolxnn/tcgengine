@@ -1,0 +1,11 @@
+name: Warmaker Gunship
+oracle_id: c947171b-ed9e-4b83-af45-bd595a8d84ee
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact — Spacecraft
+power/toughness: 4/3
+oracle_text:
+  When this Spacecraft enters, it deals damage equal to the number of artifacts you control to target creature an opponent controls.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 6+.)
+  6+ | Flying
+keywords: Station

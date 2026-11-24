@@ -1,0 +1,21 @@
+(card "Uthros Research Craft"
+  (oracle-id "e1c9783a-1d1b-40d7-872e-0ca11b229ce6")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes spacecraft)
+  ; Station
+  (keyword station)
+  ; 3+ | Whenever you cast an artifact spell, draw a card. Put a charge counter on this Spacecraft.
+  (static :if (>= (counters this charge) 3)
+    (affect this
+      (add-ability
+        (triggered (casts s artifact :by you)
+          (draw you 1)
+          (put-counters this charge 1)))))
+  ; 12+ | Flying
+  ; This Spacecraft gets +1/+0 for each artifact you control.
+  ; [0/8]
+  (static :if (>= (counters this charge) 12)
+    (affect this (add-types creature) (set-base-pt 0 8) (add-ability (keyword flying))
+      (add-ability
+        (static (affect this (modify-pt (count (permanents (and artifact (controlled-by you)))) 0)))))))

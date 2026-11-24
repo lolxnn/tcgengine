@@ -1,0 +1,5 @@
+name: Exploration Broodship
+oracle_id: 8a83ecee-092b-456c-803f-a9aaa17c4da9
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): You pay all costs and follow all timing rules for cards cast with the permission granted by Exploration Broodship’s last ability. For example, you may cast a creature spell from your graveyard only during your main phase while the stack is empty.

@@ -1,0 +1,12 @@
+name: Specimen Freighter
+oracle_id: fb84b94c-dc8c-4182-9b96-abd092b20981
+layout: normal
+mana_cost: {5}{U}
+type_line: Artifact — Spacecraft
+power/toughness: 4/7
+oracle_text:
+  When this Spacecraft enters, return up to two target non-Spacecraft creatures to their owners' hands.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 9+.)
+  9+ | Flying
+  Whenever this Spacecraft attacks, defending player mills four cards.
+keywords: Station, Mill

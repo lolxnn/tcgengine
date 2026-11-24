@@ -1,0 +1,17 @@
+(card "K't'inga-Class Battle Cruiser"
+  (oracle-id "8ea8ee52-30e1-415c-af52-66b209f05f0a")
+  (cost {3})
+  (types artifact)
+  (subtypes spacecraft)
+  ; Whenever this Spacecraft enters or attacks, one or two target Klingons and/or Warriors you control gain flying until end of turn.
+  (triggered (enters x (is this))
+    (target ts (permanents (and (or (subtype klingon) (subtype warrior)) (controlled-by you))) :up-to 2 :min 1)
+    (effect :end-of-turn (affect ts (add-ability (keyword flying)))))
+  (triggered (attacks x (is this))
+    (target ts (permanents (and (or (subtype klingon) (subtype warrior)) (controlled-by you))) :up-to 2 :min 1)
+    (effect :end-of-turn (affect ts (add-ability (keyword flying)))))
+  ; Station
+  (keyword station)
+  ; 4+ | Flying [5/5]
+  (static :if (>= (counters this charge) 4)
+    (affect this (add-types creature) (set-base-pt 5 5) (add-ability (keyword flying)))))

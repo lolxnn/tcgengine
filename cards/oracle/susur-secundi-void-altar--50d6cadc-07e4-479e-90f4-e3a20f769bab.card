@@ -1,0 +1,17 @@
+(card "Susur Secundi, Void Altar"
+  (oracle-id "50d6cadc-07e4-479e-90f4-e3a20f769bab")
+  (types land)
+  (subtypes planet)
+  ; This land enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; Station
+  (keyword station)
+  ; 12+ | {1}{B}, {T}, Pay 2 life, Sacrifice a creature: Draw cards equal to the sacrificed creature's power. Activate only as a sorcery.
+  (static :if (>= (counters this charge) 12)
+    (affect this
+      (add-ability
+        (activated (cost {1}{B} (tap) (pay-life 2) (sacrifice s (permanents (and creature (controlled-by you)))))
+          :sorcery
+          (draw you (power s)))))))

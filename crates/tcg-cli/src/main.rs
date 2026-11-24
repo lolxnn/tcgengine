@@ -42,7 +42,10 @@ fn raw_mismatches(d: &tcg_ir::CardDef, raw: &str) -> Vec<String> {
     if loyalty != d.loyalty && (loyalty.is_some() || d.loyalty.is_some()) {
         out.push(format!("starting loyalty {:?}, printed {:?}", d.loyalty, loyalty));
     }
-    if let Some((p, t)) = field("power/toughness:").and_then(|v| v.split_once('/')) {
+    // 722.2b-c: a station card's printed P/T box is part of a station symbol's static ability
+    // (its base P/T at N+ counters); the card has none of its own.
+    let station = d.abilities.iter().any(|a| matches!(a, tcg_ir::Ability::Keyword(k, _) if k == "station"));
+    if let Some((p, t)) = field("power/toughness:").filter(|_| !station).and_then(|v| v.split_once('/')) {
         if let Ok(p) = p.parse::<i32>()
             && d.power != Some(p)
         {
@@ -322,7 +325,7 @@ fn main() -> ExitCode {
             let forms = tcg_lang::read(&src).expect("tests.sx reads");
             let only = args.iter().position(|a| a == "--only").and_then(|i| args.get(i + 1)).cloned();
             let show = args.iter().any(|a| a == "--show");
-            let db = db();
+            let db = tcg_harness::db_skipping();
             let (mut pass, mut fail, mut missing, mut unsupported, mut error, mut ambiguous) = (0, 0, 0, 0, 0, 0);
             // Tests whose expectation contradicts our reading of the rules, with the reason
             // (scripts/xmage-disputed.txt: "TEST<TAB>REASON"): a failure there is "disputed".

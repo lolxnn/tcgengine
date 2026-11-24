@@ -1,0 +1,11 @@
+name: Atmospheric Greenhouse
+oracle_id: 52c6afc6-aff1-46a8-b1ea-b183facec1ae
+layout: normal
+mana_cost: {4}{G}
+type_line: Artifact — Spacecraft
+power/toughness: 5/4
+oracle_text:
+  When this Spacecraft enters, put a +1/+1 counter on each creature you control.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  8+ | Flying, trample
+keywords: Station

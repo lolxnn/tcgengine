@@ -1,0 +1,20 @@
+(card "Shuttlecraft Galileo"
+  (oracle-id "12e4e6b6-e684-49df-9373-d1e057664272")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; Landfall — Whenever a land you control enters, create a 1/1 red Officer creature token.
+  (triggered (enters x (and land (controlled-by you)))
+    (create-tokens 1 (token "Officer" (types creature) (subtypes officer) (colors red) (pt 1 1))))
+  ; Station
+  (keyword station)
+  ; 6+ | Flying
+  ; Whenever Shuttlecraft Galileo attacks, up to seven target attacking creatures gain flying until end of turn.
+  ; [3/3]
+  (static :if (>= (counters this charge) 6)
+    (affect this (add-types creature) (set-base-pt 3 3) (add-ability (keyword flying))
+      (add-ability
+        (triggered (attacks x (is this))
+          (target t (permanents (and creature attacking)) :up-to 7)
+          (effect :end-of-turn (affect t (add-ability (keyword flying)))))))))

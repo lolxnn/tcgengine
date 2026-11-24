@@ -1,0 +1,11 @@
+name: U.S.S. Reliant, From Hell's Heart
+oracle_id: edaa05ba-8b15-4156-b725-1e0c418a9ae5
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 4/3
+oracle_text:
+  Whenever U.S.S. Reliant enters or deals combat damage to a player, return target creature card with mana value 4 or less from your graveyard to the battlefield with a finality counter on it.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 10+.)
+  10+ | Flying
+keywords: Station

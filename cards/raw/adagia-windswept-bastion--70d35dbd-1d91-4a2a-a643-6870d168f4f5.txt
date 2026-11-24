@@ -1,0 +1,11 @@
+name: Adagia, Windswept Bastion
+oracle_id: 70d35dbd-1d91-4a2a-a643-6870d168f4f5
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W}.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Planet. Station only as a sorcery.)
+  12+ | {3}{W}, {T}: Create a token that's a copy of target artifact or enchantment you control, except it's legendary. Activate only as a sorcery.
+keywords: Station

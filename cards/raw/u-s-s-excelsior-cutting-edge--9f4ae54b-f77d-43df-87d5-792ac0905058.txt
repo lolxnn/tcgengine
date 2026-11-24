@@ -1,0 +1,11 @@
+name: U.S.S. Excelsior, Cutting Edge
+oracle_id: 9f4ae54b-f77d-43df-87d5-792ac0905058
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 4/4
+oracle_text:
+  When U.S.S. Excelsior enters, destroy target tapped creature an opponent controls.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  8+ | Flying
+keywords: Station

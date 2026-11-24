@@ -706,3 +706,63 @@ fn x_in_an_alternative_cost_is_announced() {
     assert!(asked.is_some(), "X announced");
     assert_eq!(d.game.life(P0), 23, "X = 3");
 }
+
+/// Station: tap another creature you control (sorcery timing) to put charge counters equal to
+/// its power on this; at 8+ the Spacecraft is an artifact creature with base P/T 5/4 and its
+/// station abilities, and before that it has no P/T.
+/// CR: 702.184a, 722.2a, 722.2b, 722.2c
+#[test]
+fn station() {
+    let src = r#"(card "Hauler" (cost {0}) (types creature) (pt 6 6))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Atmospheric Greenhouse", "Grizzly Bears", "Hauler"], ..Spec::default() },
+        Spec::default(),
+    );
+    let ship = named(&d, "Atmospheric Greenhouse").unwrap();
+    let charge = |d: &Driver| {
+        d.game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .find(|o| o.id == ship)
+            .unwrap()
+            .counters
+            .iter()
+            .filter(|c| c.0 == "charge")
+            .map(|c| c.1)
+            .sum::<u32>()
+    };
+    let station_with = |d: &mut Driver, name: &str| {
+        let tapper = named(d, name).unwrap();
+        let act = legal(d)
+            .into_iter()
+            .find(|r| matches!(r, Response::Activate { source, .. } if *source == ship))
+            .expect("station");
+        d.answer(act);
+        for _ in 0..20 {
+            let Some(p) = d.game.pending() else { break };
+            match p.kind {
+                DecisionKind::ChooseObject { .. } => d.answer(Response::Object(tapper)),
+                DecisionKind::Pay { .. } => {
+                    let l = legal(d);
+                    d.answer(
+                        l.iter().find(|r| matches!(r, Response::PayPart(_))).cloned().unwrap_or_else(|| l[0].clone()),
+                    );
+                }
+                _ => break,
+            }
+        }
+        d.pass_until(|g| g.stack_len() == 0 && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority)));
+    };
+    assert_eq!(d.game.chars(ship).unwrap().power, None, "no P/T below 8 (722.2c)");
+    station_with(&mut d, "Grizzly Bears");
+    assert_eq!(charge(&d), 2, "the Bears' power");
+    assert!(!d.game.chars(ship).unwrap().is(tcg_ir::CardType::Creature));
+    station_with(&mut d, "Hauler");
+    assert_eq!(charge(&d), 8);
+    let c = d.game.chars(ship).unwrap();
+    assert!(c.is(tcg_ir::CardType::Creature) && c.is(tcg_ir::CardType::Artifact));
+    assert_eq!((c.power, c.toughness), (Some(5), Some(4)));
+    assert!(c.has("flying") && c.has("trample"));
+}

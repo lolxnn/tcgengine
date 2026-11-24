@@ -1,0 +1,11 @@
+name: U.S.S. Prometheus, Prototype
+oracle_id: d19ebe9f-c24d-405c-b8e8-a602274076c3
+layout: normal
+mana_cost: {5}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 6/6
+oracle_text:
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 4+.)
+  4+ | Flying
+  8+ | Multivector Assault Mode — Whenever U.S.S. Prometheus deals combat damage to an opponent, it deals that much damage to each other opponent.
+keywords: Station

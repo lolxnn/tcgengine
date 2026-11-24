@@ -110,8 +110,6 @@ each failing test and its reason):
   (Copy Enchantment) isn't recognized as one, so it enters unattached.
 - 14 cards read `(holds X PRED)` on an object that may have left its zone; "if it was a …" needs
   `(was X PRED)`. Death's Caress is the likely case.
-- One card file that doesn't compile stops the whole XMage pool from loading. It should be
-  skipped and reported.
 - `hidden` keeps only one ability per name; a second with the same name is dropped.
 - The UI's log cites rule 705 (coin flips) for a player chosen at random
   (`crates/tcg-play/src/log.rs`); no rule covers that.
@@ -171,8 +169,8 @@ a form that compiles and then does less than its rule says, or an option that is
 **Constructs to build next.** The XMage-ranked cards still blocked (141 of 246, and 111 of tier
 3's 298: `cards/sets/xmage-tier3.tsv`) need mostly
 these; counts are corpus cards from `cards/gaps.tsv`:
-- station (66), bestow (43) (echo, connive with its event, energy with "whenever you get {E}",
-  suspend, foretell built 2026-11-23/24; foretell's granted costs, triggers and action
+- bestow (43) (echo, connive with its event, energy with "whenever you get {E}", suspend,
+  foretell, station built 2026-11-23/24; station's toughness variant is `prose/station-modifier`; foretell's granted costs, triggers and action
   modifiers are `prose/granted-foretell-cost`, `prose/foretell-trigger`,
   `prose/foretell-action-modifier`; suspend X waits on `cost/x-minimum`, and
   "whenever a time counter is removed" on `prose/trigger-per-counter-removed`),

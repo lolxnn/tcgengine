@@ -1,0 +1,16 @@
+(card "D-7 Battle Cruiser"
+  (oracle-id "5e696f9a-425c-470a-870e-10d2ba3bb27d")
+  (cost {1}{R})
+  (types artifact)
+  (subtypes spacecraft)
+  ; Station
+  (keyword station)
+  ; 3+ | At the beginning of combat on your turn, create a 2/1 red Klingon Warrior creature token with haste. Sacrifice it at the beginning of the next end step.
+  (static :if (>= (counters this charge) 3)
+    (affect this
+      (add-ability (triggered (step-begins beginning-of-combat :of you)
+        (as t (create-tokens 1 (token "Klingon Warrior" (types creature) (subtypes klingon warrior) (colors red) (pt 2 1) (keyword haste))))
+        (delayed (step-begins end) :once (sacrifice t))))))
+  ; 8+ | Flying [3/3]
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature) (set-base-pt 3 3) (add-ability (keyword flying)))))

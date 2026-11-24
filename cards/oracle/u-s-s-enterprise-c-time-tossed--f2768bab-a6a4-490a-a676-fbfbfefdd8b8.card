@@ -1,0 +1,20 @@
+(card "U.S.S. Enterprise-C, Time-Tossed"
+  (oracle-id "f2768bab-a6a4-490a-a676-fbfbfefdd8b8")
+  (cost {5})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; When U.S.S. Enterprise-C enters or dies, you may discard your hand. If you do, draw a card for each card discarded this way.
+  (triggered (enters x (is this))
+    (may :by you
+      (as d (discard (cards-in you hand)))
+      (draw you (count d))))
+  (triggered (dies x (is this))
+    (may :by you
+      (as d (discard (cards-in you hand)))
+      (draw you (count d))))
+  ; Station
+  (keyword station)
+  ; 3+ | Flying [6/6]
+  (static :if (>= (counters this charge) 3)
+    (affect this (add-types creature) (set-base-pt 6 6) (add-ability (keyword flying)))))

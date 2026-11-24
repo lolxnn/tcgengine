@@ -1,0 +1,14 @@
+(card "Wedgelight Rammer"
+  (oracle-id "03259ab0-caa8-4620-b070-127e2c712252")
+  (cost {3}{W})
+  (types artifact)
+  (subtypes spacecraft)
+  ; When this Spacecraft enters, create a 2/2 colorless Robot artifact creature token.
+  (triggered (enters x (is this))
+    (create-tokens 1 (token "Robot" (types artifact creature) (subtypes robot) (pt 2 2))))
+  ; Station
+  (keyword station)
+  ; 9+ | Flying, first strike [3/4]
+  (static :if (>= (counters this charge) 9)
+    (affect this (add-types creature) (set-base-pt 3 4)
+      (add-ability (keyword flying)) (add-ability (keyword first-strike)))))

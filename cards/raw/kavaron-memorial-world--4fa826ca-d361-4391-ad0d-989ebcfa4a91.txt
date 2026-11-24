@@ -1,0 +1,11 @@
+name: Kavaron, Memorial World
+oracle_id: 4fa826ca-d361-4391-ad0d-989ebcfa4a91
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R}.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Planet. Station only as a sorcery.)
+  12+ | {1}{R}, {T}, Sacrifice a land: Create a 2/2 colorless Robot artifact creature token, then creatures you control get +1/+0 and gain haste until end of turn.
+keywords: Station

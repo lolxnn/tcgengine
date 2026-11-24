@@ -1,0 +1,13 @@
+(card "Borg Scout Sphere"
+  (oracle-id "4cfb6f06-137c-4b41-97ef-6710e899473b")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes spacecraft)
+  ; When this Spacecraft enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Station
+  (keyword station)
+  ; 6+ | Artifact creatures you control have flying. [5/5]
+  (static :if (>= (counters this charge) 6)
+    (affect this (add-types creature) (set-base-pt 5 5))
+    (affect (permanents (and artifact creature (controlled-by you))) (add-ability (keyword flying)))))

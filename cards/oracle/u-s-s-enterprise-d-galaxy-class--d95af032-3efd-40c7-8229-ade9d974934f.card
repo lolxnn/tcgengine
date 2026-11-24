@@ -1,0 +1,16 @@
+(card "U.S.S. Enterprise-D, Galaxy-Class"
+  (oracle-id "d95af032-3efd-40c7-8229-ade9d974934f")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; Whenever one or more charge counters are put on U.S.S. Enterprise-D for the first time each turn, exile the top card of your library. You may play that card this turn.
+  (triggered (counters-put x (is this) :kind charge) :nth 1
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play))))
+  ; Station
+  (keyword station)
+  ; 7+ | Flying, vigilance [4/5]
+  (static :if (>= (counters this charge) 7)
+    (affect this (add-types creature) (set-base-pt 4 5)
+      (add-ability (keyword flying)) (add-ability (keyword vigilance)))))

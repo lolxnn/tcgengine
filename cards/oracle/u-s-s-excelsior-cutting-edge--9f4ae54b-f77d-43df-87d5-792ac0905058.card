@@ -1,0 +1,15 @@
+(card "U.S.S. Excelsior, Cutting Edge"
+  (oracle-id "9f4ae54b-f77d-43df-87d5-792ac0905058")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; When U.S.S. Excelsior enters, destroy target tapped creature an opponent controls.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature tapped (controlled-by (opponents)))))
+    (destroy t))
+  ; Station
+  (keyword station)
+  ; 8+ | Flying [4/4]
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature) (set-base-pt 4 4) (add-ability (keyword flying)))))

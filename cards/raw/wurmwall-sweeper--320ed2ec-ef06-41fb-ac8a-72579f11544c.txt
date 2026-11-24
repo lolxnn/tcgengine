@@ -1,0 +1,11 @@
+name: Wurmwall Sweeper
+oracle_id: 320ed2ec-ef06-41fb-ac8a-72579f11544c
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Spacecraft
+power/toughness: 2/2
+oracle_text:
+  When this Spacecraft enters, surveil 2.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 4+.)
+  4+ | Flying
+keywords: Surveil, Station

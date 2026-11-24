@@ -1,0 +1,11 @@
+name: Susurian Dirgecraft
+oracle_id: f1d826d1-d2da-46ce-b1db-81393c88d865
+layout: normal
+mana_cost: {4}{B}
+type_line: Artifact — Spacecraft
+power/toughness: 4/3
+oracle_text:
+  When this Spacecraft enters, each opponent sacrifices a nontoken creature of their choice.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)
+  7+ | Flying
+keywords: Station

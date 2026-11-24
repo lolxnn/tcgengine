@@ -1,0 +1,13 @@
+(card "Atmospheric Greenhouse"
+  (oracle-id "52c6afc6-aff1-46a8-b1ea-b183facec1ae")
+  (cost {4}{G})
+  (types artifact)
+  (subtypes spacecraft)
+  ; When this Spacecraft enters, put a +1/+1 counter on each creature you control.
+  (triggered (enters x (is this)) (put-counters (permanents (and creature (controlled-by you))) +1/+1 1))
+  ; Station
+  (keyword station)
+  ; 8+ | Flying, trample [5/4] (722.2b: an artifact creature with base power and toughness 5/4)
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature) (set-base-pt 5 4)
+      (add-ability (keyword flying)) (add-ability (keyword trample)))))

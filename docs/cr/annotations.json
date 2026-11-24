@@ -4269,6 +4269,18 @@
       "text_hash": "4d483ce0744f7a82"
     },
     {
+      "rule": "702.184a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword station (tap-untapped another creature you control, sorcery: charge counters equal to its power); station symbols are statics (static :if (>= (counters this charge) N) (affect this ...)); a station card has no P/T of its own (tcg check skips the printed box). Test: k9_pieces::station.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "5244a5301973902c"
+    },
+    {
       "rule": "704.3",
       "status": "implemented",
       "reasoning": "All applicable SBAs as one batch, repeated until none apply.",
@@ -5027,6 +5039,42 @@
         "crates/tcg-kernel/src/state/apply.rs"
       ],
       "text_hash": "da578eb09e260420"
+    },
+    {
+      "rule": "722.2a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword station (tap-untapped another creature you control, sorcery: charge counters equal to its power); station symbols are statics (static :if (>= (counters this charge) N) (affect this ...)); a station card has no P/T of its own (tcg check skips the printed box). Test: k9_pieces::station.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "a67a7ff39ca14c66"
+    },
+    {
+      "rule": "722.2b",
+      "status": "implemented",
+      "reasoning": "Prelude keyword station (tap-untapped another creature you control, sorcery: charge counters equal to its power); station symbols are statics (static :if (>= (counters this charge) N) (affect this ...)); a station card has no P/T of its own (tcg check skips the printed box). Test: k9_pieces::station.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "3c4cbbe0710a9a87"
+    },
+    {
+      "rule": "722.2c",
+      "status": "implemented",
+      "reasoning": "Prelude keyword station (tap-untapped another creature you control, sorcery: charge counters equal to its power); station symbols are statics (static :if (>= (counters this charge) N) (affect this ...)); a station card has no P/T of its own (tcg check skips the printed box). Test: k9_pieces::station.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "420de49a4d91e85e"
     },
     {
       "rule": "723.3a",

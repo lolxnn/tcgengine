@@ -1,0 +1,16 @@
+(card "Sarcophagus, Ship of the Dead"
+  (oracle-id "22b86863-c992-405b-949a-bdf8859884ef")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; Other creatures you control get +1/+0.
+  (static (affect (permanents (and creature other (controlled-by you))) (modify-pt 1 0)))
+  ; Whenever a creature dies, if Sarcophagus isn't a creature, put a charge counter on it.
+  (triggered (dies x creature) :if (not (holds this creature))
+    (put-counters this charge 1))
+  ; Station
+  (keyword station)
+  ; 10+ | Flying [4/4]
+  (static :if (>= (counters this charge) 10)
+    (affect this (add-types creature) (set-base-pt 4 4) (add-ability (keyword flying)))))

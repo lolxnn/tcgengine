@@ -1,0 +1,16 @@
+(card "Susurian Dirgecraft"
+  (oracle-id "f1d826d1-d2da-46ce-b1db-81393c88d865")
+  (cost {4}{B})
+  (types artifact)
+  (subtypes spacecraft)
+  ; When this Spacecraft enters, each opponent sacrifices a nontoken creature of their choice.
+  (triggered (enters x (is this))
+    (together
+      (for-each p (opponents)
+        (choose c (permanents (and creature (not token) (controlled-by p))) :by p)
+        (sacrifice c))))
+  ; Station
+  (keyword station)
+  ; 7+ | Flying [4/3]
+  (static :if (>= (counters this charge) 7)
+    (affect this (add-types creature) (set-base-pt 4 3) (add-ability (keyword flying)))))

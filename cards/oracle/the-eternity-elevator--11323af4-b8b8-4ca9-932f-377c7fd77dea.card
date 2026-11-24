@@ -1,0 +1,16 @@
+(card "The Eternity Elevator"
+  (oracle-id "11323af4-b8b8-4ca9-932f-377c7fd77dea")
+  (cost {5})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; {T}: Add {C}{C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C}{C}))
+  ; Station
+  (keyword station)
+  ; 20+ | {T}: Add X mana of any one color, where X is the number of charge counters on The Eternity Elevator.
+  (static :if (>= (counters this charge) 20)
+    (affect this
+      (add-ability
+        (activated (cost (tap))
+          (add-mana you (one-of W U B R G) :times (counters this charge)))))))

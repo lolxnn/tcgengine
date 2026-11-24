@@ -1,0 +1,15 @@
+(card "I.K.S. Negh'Var, Imperial Flagship"
+  (oracle-id "373e2b58-ccf0-444b-aeb2-0b6e8d4e80e7")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; Klingons and Warriors you control have vigilance.
+  (static (affect (permanents (and (or (subtype klingon) (subtype warrior)) (controlled-by you)))
+    (add-ability (keyword vigilance))))
+  ; Station
+  (keyword station)
+  ; 10+ | Flying, vigilance [6/6]
+  (static :if (>= (counters this charge) 10)
+    (affect this (add-types creature) (set-base-pt 6 6)
+      (add-ability (keyword flying)) (add-ability (keyword vigilance)))))

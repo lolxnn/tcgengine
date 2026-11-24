@@ -1,0 +1,12 @@
+(card "Suurok-Class Science Vessel"
+  (oracle-id "5d2016ed-3ea0-4938-b95e-ee582307e475")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes spacecraft)
+  ; When this Spacecraft enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Station
+  (keyword station)
+  ; 5+ | Flying [3/2]
+  (static :if (>= (counters this charge) 5)
+    (affect this (add-types creature) (set-base-pt 3 2) (add-ability (keyword flying)))))

@@ -1,0 +1,14 @@
+(card "Lumen-Class Frigate"
+  (oracle-id "3aa0cda4-fb2d-4fd4-84f6-482089a85547")
+  (cost {1}{W})
+  (types artifact)
+  (subtypes spacecraft)
+  ; Station
+  (keyword station)
+  ; 2+ | Other creatures you control get +1/+1.
+  (static :if (>= (counters this charge) 2)
+    (affect (permanents (and creature other (controlled-by you))) (modify-pt 1 1)))
+  ; 12+ | Flying, lifelink [3/5]
+  (static :if (>= (counters this charge) 12)
+    (affect this (add-types creature) (set-base-pt 3 5)
+      (add-ability (keyword flying)) (add-ability (keyword lifelink)))))

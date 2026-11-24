@@ -1,0 +1,11 @@
+name: U.S.S. Enterprise-C, Time-Tossed
+oracle_id: f2768bab-a6a4-490a-a676-fbfbfefdd8b8
+layout: normal
+mana_cost: {5}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 6/6
+oracle_text:
+  When U.S.S. Enterprise-C enters or dies, you may discard your hand. If you do, draw a card for each card discarded this way.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 3+.)
+  3+ | Flying
+keywords: Station

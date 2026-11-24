@@ -1,0 +1,17 @@
+(card "Type-03 Borg Vessel"
+  (oracle-id "ff2ab17e-185b-4782-a4e2-e8ace40ef1bb")
+  (cost {3}{W})
+  (types artifact)
+  (subtypes spacecraft)
+  ; Artifact spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell artifact (controlled-by you)) 1))
+  ; Station
+  (keyword station)
+  ; 7+ | Flying
+  ; Whenever you cast a spell, create a 1/1 colorless Borg artifact creature token.
+  ; [5/5]
+  (static :if (>= (counters this charge) 7)
+    (affect this (add-types creature) (set-base-pt 5 5) (add-ability (keyword flying))
+      (add-ability
+        (triggered (casts s any :by you)
+          (create-tokens 1 (token "Borg" (types artifact creature) (subtypes borg) (pt 1 1))))))))

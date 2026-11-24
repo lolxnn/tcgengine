@@ -1,0 +1,5 @@
+name: Uthros Research Craft
+oracle_id: e1c9783a-1d1b-40d7-872e-0ca11b229ce6
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): The triggered ability granted by Uthros Research Craft’s second ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack without resolving.

@@ -1,0 +1,11 @@
+name: Uthros Scanship
+oracle_id: 7b4c37dc-8cb0-4870-929e-11c2a45952a2
+layout: normal
+mana_cost: {3}{U}
+type_line: Artifact — Spacecraft
+power/toughness: 4/4
+oracle_text:
+  When this Spacecraft enters, draw two cards, then discard a card.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  8+ | Flying
+keywords: Station

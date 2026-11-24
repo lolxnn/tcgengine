@@ -1,0 +1,16 @@
+(card "Oberth-Class Starship"
+  (oracle-id "fb5e53cf-e12e-469b-b9ea-9debc967e77e")
+  (cost {1}{W})
+  (types artifact)
+  (subtypes spacecraft)
+  ; When this Spacecraft enters, search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.
+  (triggered (enters x (is this))
+    (search c you library (and (supertype basic) (subtype plains)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; Station
+  (keyword station)
+  ; 6+ | Flying [2/2]
+  (static :if (>= (counters this charge) 6)
+    (affect this (add-types creature) (set-base-pt 2 2) (add-ability (keyword flying)))))

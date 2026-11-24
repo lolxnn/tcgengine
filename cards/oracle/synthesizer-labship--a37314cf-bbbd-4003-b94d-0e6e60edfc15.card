@@ -1,0 +1,20 @@
+(card "Synthesizer Labship"
+  (oracle-id "a37314cf-bbbd-4003-b94d-0e6e60edfc15")
+  (cost {U})
+  (types artifact)
+  (subtypes spacecraft)
+  ; Station
+  (keyword station)
+  ; 2+ | At the beginning of combat on your turn, up to one other target artifact you control becomes an artifact creature with base power and toughness 2/2 and gains flying until end of turn.
+  ; (205.1b: "becomes an artifact creature" keeps its other types.)
+  (static :if (>= (counters this charge) 2)
+    (affect this
+      (add-ability
+        (triggered (step-begins beginning-of-combat :of you)
+          (target t (permanents (and artifact other (controlled-by you))) :up-to 1)
+          (effect :end-of-turn
+            (affect t (add-types creature) (set-base-pt 2 2) (add-ability (keyword flying))))))))
+  ; 9+ | Flying, vigilance [4/4]
+  (static :if (>= (counters this charge) 9)
+    (affect this (add-types creature) (set-base-pt 4 4)
+      (add-ability (keyword flying)) (add-ability (keyword vigilance)))))

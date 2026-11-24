@@ -1,0 +1,11 @@
+name: D-7 Battle Cruiser
+oracle_id: 5e696f9a-425c-470a-870e-10d2ba3bb27d
+layout: normal
+mana_cost: {1}{R}
+type_line: Artifact — Spacecraft
+power/toughness: 3/3
+oracle_text:
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  3+ | At the beginning of combat on your turn, create a 2/1 red Klingon Warrior creature token with haste. Sacrifice it at the beginning of the next end step.
+  8+ | Flying
+keywords: Station

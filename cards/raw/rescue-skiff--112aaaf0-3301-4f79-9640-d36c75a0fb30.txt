@@ -1,0 +1,11 @@
+name: Rescue Skiff
+oracle_id: 112aaaf0-3301-4f79-9640-d36c75a0fb30
+layout: normal
+mana_cost: {5}{W}
+type_line: Artifact — Spacecraft
+power/toughness: 5/6
+oracle_text:
+  When this Spacecraft enters, return target creature or enchantment card from your graveyard to the battlefield.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 10+.)
+  10+ | Flying
+keywords: Station

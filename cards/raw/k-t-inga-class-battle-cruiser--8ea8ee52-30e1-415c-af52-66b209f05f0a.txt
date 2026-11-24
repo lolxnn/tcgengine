@@ -1,0 +1,11 @@
+name: K't'inga-Class Battle Cruiser
+oracle_id: 8ea8ee52-30e1-415c-af52-66b209f05f0a
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Spacecraft
+power/toughness: 5/5
+oracle_text:
+  Whenever this Spacecraft enters or attacks, one or two target Klingons and/or Warriors you control gain flying until end of turn.
+  Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 4+.)
+  4+ | Flying
+keywords: Station
