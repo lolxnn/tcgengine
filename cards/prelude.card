@@ -242,8 +242,8 @@
   (triggered (casts s (is this)) :zone stack
     (let mv (mana-value this))
     (as ex (exile (library-until you (and (not land) (mana-value < mv)))))
-    (choose c (objects exile (and (is ex) (not land) (mana-value < mv))) :by you :up-to 1)
-    (for-each o c (play-free o))
+    (choose c (objects exile (and (is ex) (not land) (mana-value < mv) (as-spell (mana-value < mv)))) :by you :up-to 1)
+    (for-each o c (play-free o :as-spell (mana-value < mv)))
     (let rest (objects exile (is ex)))
     (choose-random order rest :count (count rest))
     (move order :to library :position bottom)))
@@ -593,16 +593,17 @@
 ; it." (The alternative cost is named, so the permanent knows it was evoked.)
 (defkeyword evoke ((c mana))
   (static :zone any (affect (players) (alternative-cost (is this) (cost (mana c)) :as evoke)))
-  (triggered (enters x (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))
+  (triggered (enters x (is this)) :if (holds this (cast-via evoke))
+    (sacrifice (permanents (is this)))))
 
 ; 702.109a Dash [cost]: "You may cast this card by paying [cost] rather than its mana cost," "If
 ; this spell's dash cost was paid, return the permanent this spell becomes to its owner's hand at
 ; the beginning of the next end step," and "As long as this permanent's dash cost was paid, it has
-; haste." (The delayed trigger is created as the spell resolves, not by a trigger: a replacement
-; of how it enters, judged as the permanent it will be, 614.12.)
+; haste." (The delayed trigger is created as the spell resolves, by an ability of the spell: what
+; the permanent's abilities will be doesn't matter.)
 (defkeyword dash ((c mana))
   (static :zone any (affect (players) (alternative-cost (is this) (cost (mana c)) :as dash)))
-  (static
+  (static :zone stack
     (replace (enters h (is this)) :if (holds this (cast-via dash))
       (as-enters (delayed (step-begins end) :once (move this :to hand)))))
   (static :if (holds this (cast-via dash)) (affect this (add-ability (keyword haste)))))
@@ -615,7 +616,7 @@
 ; triggered ability judged by the permanent as it last existed, 603.10a).
 (defkeyword blitz ((c cost))
   (static :zone any (affect (players) (alternative-cost (is this) (cost (given c)) :as blitz)))
-  (static
+  (static :zone stack
     (replace (enters h (is this)) :if (holds this (cast-via blitz))
       (as-enters (delayed (step-begins end) :once (sacrifice (permanents (and (is this) (controlled-by you))))))))
   (static :if (holds this (cast-via blitz)) (affect this (add-ability (keyword haste))))

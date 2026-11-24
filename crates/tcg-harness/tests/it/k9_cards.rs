@@ -157,3 +157,21 @@ fn undead_alchemist() {
     assert_eq!(d.game.view(Audience::Omniscient).exile.len(), 1);
     assert!(named(&d, "Zombie").is_some());
 }
+
+/// `as` over a `together` of moves and draws binds both, though the draws are a batch of their own.
+/// CR: 121.2, 608.2c
+#[test]
+fn as_binds_moves_and_draws() {
+    let src = r#"(card "Test Swap" (cost {0}) (types sorcery)
+        (spell (as r (together (exile (cards-in you hand)) (draw you 3))) (gain-life you (count r))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Test Swap", "Grizzly Bears", "Plains"], ..Spec::default() },
+        Spec::default(),
+    );
+    let before = d.game.view(Audience::Omniscient).players[0].hand.len() - 1;
+    d.cast(P0, "Test Swap", &[], vec![]);
+    settle(&mut d, None);
+    assert_eq!(d.game.view(Audience::Omniscient).exile.len(), before);
+    assert_eq!(d.game.life(P0), 20 + before as i64 + 3);
+}

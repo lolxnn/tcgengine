@@ -78,6 +78,9 @@ pub struct Game {
     commands: Vec<Command>,
     /// The result of the last `Pay` frame, read by the frame that called it.
     pub(crate) last_pay: Option<bool>,
+    /// What its cost parts bound (118.12: "sacrifice a creature. If you do, … that card"), when
+    /// no object on the stack holds the cost's bindings.
+    pub(crate) last_bound: Vec<(u16, crate::value::Value)>,
     /// The projection, cached for one epoch (log length; v0.5 §5.11). Not part of the state.
     pub(crate) projection: RefCell<Option<(usize, Projection)>>,
     /// While the projection is being computed: a nested request (turn history read by a static's
@@ -93,9 +96,11 @@ pub struct Game {
     /// While deciding whether a card could be cast (its total cost, 601.2f): the card treated as
     /// the spell it would become, so "spells cost less" rules see it.
     pub(crate) casting_probe: core::cell::Cell<Option<ObjectId>>,
+    /// 800.4i: turn history is being read: players who left the game count. Not part of the state.
+    pub(crate) departed: core::cell::Cell<bool>,
     /// The way the probed card would be cast, when it changes its characteristics (719.3b: a
-    /// prototype's mana cost, color, power and toughness).
-    pub(crate) probe_face: core::cell::Cell<Option<crate::cast::CastFace>>,
+    /// prototype's mana cost, color, power and toughness), and who would cast (and control) it.
+    pub(crate) probe_face: core::cell::Cell<Option<(crate::cast::CastFace, PlayerId)>>,
     /// While deciding whether a card could be cast with its optional additional costs paid
     /// (601.2b: bargain's "costs {2} less if it's bargained"): those costs' names, read by
     /// `(cast-via NAME)` on that card. Not part of the state.
@@ -203,11 +208,13 @@ impl Game {
             next_decision: 0,
             commands: Vec::new(),
             last_pay: None,
+            last_bound: Vec::new(),
             projection: RefCell::new(None),
             projecting: core::cell::Cell::new(false),
             convoking: core::cell::Cell::new(None),
             hypothetical: core::cell::Cell::new(None),
             casting_probe: core::cell::Cell::new(None),
+            departed: core::cell::Cell::new(false),
             probe_face: core::cell::Cell::new(None),
             optional_probe: RefCell::new(None),
             target_pricing: core::cell::Cell::new(None),

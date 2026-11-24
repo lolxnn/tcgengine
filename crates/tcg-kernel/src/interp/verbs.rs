@@ -920,10 +920,10 @@ impl Game {
             ),
             // Play it without paying its mana cost: a land is played (305.1, 305.2: only with a land
             // play left on your turn), anything else is cast now (601.2b).
-            Verb::PlayFree(x) => {
+            Verb::PlayFree(x, spell) => {
                 let card = ev(self, x).objects().first().copied().filter(|&o| self.state.object(o).is_some())?;
                 let land = self.chars(card).is_some_and(|c| c.is(tcg_ir::CardType::Land));
-                if land {
+                if land && spell.is_none() {
                     let st = &self.state;
                     // 305.2, 305.4: only on your turn, and it uses a land play (extra ones count).
                     let ok = st.active() == ctx.you && self.land_play_left(ctx.you);
@@ -943,14 +943,14 @@ impl Game {
                     };
                     (Cause::PlayLand, e, Capture::Moved)
                 } else {
-                    // 101.2: a "can't cast" rule applies to a cast during resolution too (found in
-                    // census r3: free casts skipped it).
-                    if self.legal_mods_env(crate::chars::Subject::Player(ctx.you)).iter().any(
-                        |(m, mctx, menv)| matches!(m, tcg_ir::Mod::CantCast(pred) if self.matches(*mctx, menv, card, pred)),
-                    ) {
+                    let faces = self.castable_faces(ctx, &env, card, spell.as_ref());
+                    if faces.is_empty() {
+                        if let Some(b) = capture {
+                            f.env[b as usize] = Value::Objects(Vec::new());
+                        }
                         return None;
                     }
-                    let cast = self.begin_cast_free(ctx.you, card);
+                    let cast = self.begin_cast_free(ctx.you, card, faces);
                     if let Some(b) = capture {
                         f.wait = Some(Wait::Child {
                             bind: b,
@@ -963,13 +963,13 @@ impl Game {
                 }
             }
             // 608.2g: cast it now for the given cost (not a land; "can't cast" applies, 101.2).
-            Verb::CastPaying(x, cost) => {
+            Verb::CastPaying(x, cost, spell) => {
                 let card = ev(self, x).objects().first().copied().filter(|&o| self.state.object(o).is_some())?;
-                if self.chars(card).is_none_or(|c| c.is(tcg_ir::CardType::Land))
-                    || self.legal_mods_env(crate::chars::Subject::Player(ctx.you)).iter().any(
-                        |(m, mctx, menv)| matches!(m, tcg_ir::Mod::CantCast(pred) if self.matches(*mctx, menv, card, pred)),
-                    )
-                {
+                let faces = self.castable_faces(ctx, &env, card, spell.as_ref());
+                if faces.is_empty() {
+                    if let Some(b) = capture {
+                        f.env[b as usize] = Value::Objects(Vec::new());
+                    }
                     return None;
                 }
                 // A mana part given by an expression (a keyword's cost parameter) is fixed now,
@@ -987,7 +987,7 @@ impl Game {
                     _ => true,
                 });
                 cost.mana = Some(mana);
-                let cast = self.begin_cast_paying(ctx.you, card, cost);
+                let cast = self.begin_cast_paying(ctx.you, card, cost, faces);
                 if let Some(b) = capture {
                     f.wait = Some(Wait::Child {
                         bind: b,

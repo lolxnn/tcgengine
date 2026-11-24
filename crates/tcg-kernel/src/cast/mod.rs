@@ -208,6 +208,9 @@ pub(crate) struct PayFrame {
     /// objects they became, which the effects can find. (A sacrifice keeps the permanent as it
     /// was: its last known information, 608.2h.)
     rebind: Option<(u16, Vec<ObjectId>, bool)>,
+    /// What the parts paid so far bound, when no object on the stack holds the bindings (a
+    /// payment during resolution, a mana ability's cost).
+    bound: Vec<(u16, Value)>,
     /// 702.51a: the spell being paid for has convoke.
     pub(crate) convoke: bool,
     /// 702.66a: the spell being paid for has delve.
@@ -281,6 +284,7 @@ impl PayFrame {
             subject: None,
             env: Vec::new(),
             rebind: None,
+            bound: Vec::new(),
             convoke: false,
             delve: false,
             wild: 0,

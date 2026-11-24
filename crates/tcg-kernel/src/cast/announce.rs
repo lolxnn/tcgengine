@@ -112,43 +112,87 @@ impl Game {
         }))
     }
 
-    /// Cast a card paying `cost` rather than its mana cost, as part of a resolving effect (madness).
-    pub(crate) fn begin_cast_paying(&self, player: PlayerId, card: ObjectId, cost: tcg_ir::Cost) -> Frame {
+    /// Cast a card paying `cost` rather than its mana cost, as part of a resolving effect (madness),
+    /// as one of `faces`.
+    pub(crate) fn begin_cast_paying(
+        &self,
+        player: PlayerId,
+        card: ObjectId,
+        cost: tcg_ir::Cost,
+        faces: Vec<CastFace>,
+    ) -> Frame {
         let Frame::Cast(mut c) = self.begin_cast(player, card) else { unreachable!() };
-        c.modes = Vec::new();
-        c.mode = Some(CastMode { alt: Some(cost), ..Self::free_mode(CastFace::Front) });
+        let mode = |face| CastMode { alt: Some(cost.clone()), ..Self::free_mode(face) };
+        c.modes = faces.into_iter().map(mode).collect();
+        c.mode = (c.modes.len() == 1).then(|| c.modes[0].clone());
         Frame::Cast(c)
     }
 
-    /// Cast a card without paying its mana cost, as part of a resolving effect. It may be cast as
-    /// any face it could be cast as (found by XMage's AdventureCardsTest: cascade into Curious
-    /// Pair could only cast the creature): 716.3 its Adventure, 712.8b a modal double-faced
-    /// card's back face (not a land), 709.3 one half of a split card (never whole).
-    pub(crate) fn begin_cast_free(&self, player: PlayerId, card: ObjectId) -> Frame {
+    /// Cast a card without paying its mana cost, as part of a resolving effect, as one of `faces`.
+    pub(crate) fn begin_cast_free(&self, player: PlayerId, card: ObjectId, faces: Vec<CastFace>) -> Frame {
         let Frame::Cast(mut c) = self.begin_cast(player, card) else { unreachable!() };
         c.free = true;
-        let def = self.state.object(card).map(|o| o.card);
-        let mut faces = Vec::new();
-        match def.and_then(|d| self.db.halves_of(d)) {
-            Some(_) => faces.extend([CastFace::Half(0), CastFace::Half(1)]),
-            None => faces.push(CastFace::Front),
-        }
-        if let Some(d) = def {
-            if self.db.adventure_of(d).is_some() {
-                faces.push(CastFace::Adventure);
-            }
-            if self.db.prototype_of(d).is_some() {
-                faces.push(CastFace::Prototype);
-            }
-            if self.db.def(d).modal
-                && self.db.back_of(d).is_some_and(|b| !self.db.def(b).has_type(tcg_ir::CardType::Land))
-            {
-                faces.push(CastFace::Back);
-            }
-        }
         c.modes = faces.into_iter().map(Self::free_mode).collect();
         c.mode = (c.modes.len() == 1).then(|| c.modes[0].clone());
         Frame::Cast(c)
+    }
+
+    /// The faces `card` could be cast as by an effect that casts it for some cost of its own (found
+    /// by XMage's AdventureCardsTest: cascade into Curious Pair could only cast the creature):
+    /// 716.3 its Adventure, 712.8b a modal double-faced card's back face (not a land), 709.3 one
+    /// half of a split card (never whole), 719.3 its prototype. Not a land.
+    pub(crate) fn free_faces(&self, card: ObjectId) -> Vec<CastFace> {
+        let Some(d) = self.state.object(card).map(|o| o.card) else { return Vec::new() };
+        if self.db.halves_of(d).is_some() {
+            return alloc::vec![CastFace::Half(0), CastFace::Half(1)];
+        }
+        let mut faces = Vec::new();
+        if !self.chars(card).is_some_and(|c| c.is(CardType::Land)) && !self.db.def(d).has_type(CardType::Land) {
+            faces.push(CastFace::Front);
+        }
+        if self.db.adventure_of(d).is_some() {
+            faces.push(CastFace::Adventure);
+        }
+        if self.db.prototype_of(d).is_some() {
+            faces.push(CastFace::Prototype);
+        }
+        if self.db.def(d).modal && self.db.back_of(d).is_some_and(|b| !self.db.def(b).has_type(CardType::Land)) {
+            faces.push(CastFace::Back);
+        }
+        faces
+    }
+
+    /// The faces `ctx.you` may cast `card` as now by a resolving effect: each judged as the spell it
+    /// would become (601.3e) by the rules against casting it (101.2; found in census r3: free casts
+    /// skipped them) and by what the effect asks of the spell.
+    pub(crate) fn castable_faces(
+        &self,
+        ctx: Ctx,
+        env: &[Value],
+        card: ObjectId,
+        spell: Option<&tcg_ir::Pred>,
+    ) -> Vec<CastFace> {
+        let mods = self.legal_mods_env(crate::chars::Subject::Player(ctx.you));
+        let mut faces = self.free_faces(card);
+        faces.retain(|&face| {
+            self.judged_as(ctx.you, card, face, || {
+                spell.is_none_or(|p| self.matches(ctx, env, card, p))
+                    && !mods.iter().any(
+                        |(m, mctx, menv)| matches!(m, Mod::CantCast(pred) if self.matches(*mctx, menv, card, pred)),
+                    )
+            })
+        });
+        faces
+    }
+
+    /// 601.3e: evaluate with `card` judged as the spell it would become, cast as `face` by `you`.
+    pub(crate) fn judged_as<R>(&self, you: PlayerId, card: ObjectId, face: CastFace, f: impl FnOnce() -> R) -> R {
+        let probe = self.casting_probe.replace(Some(card));
+        let was = self.probe_face.replace(Some((face, you)));
+        let r = f();
+        self.casting_probe.set(probe);
+        self.probe_face.set(was);
+        r
     }
 
     fn free_mode(face: CastFace) -> CastMode {

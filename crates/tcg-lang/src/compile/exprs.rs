@@ -2,6 +2,16 @@
 
 use super::*;
 
+/// Whether a predicate asks for a zone.
+fn zoned(p: &Pred) -> bool {
+    match p {
+        Pred::InZone(_) => true,
+        Pred::Not(q) => zoned(q),
+        Pred::And(v) | Pred::Or(v) => v.iter().any(zoned),
+        _ => false,
+    }
+}
+
 pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
     if let Some(a) = x.atom() {
         if let Ok(n) = a.parse::<i64>() {
@@ -494,10 +504,19 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         }
         //: (was OBJECT PRED)
         //: Whether the object matches the predicate as it is now or, if it has left, as it last existed (608.2h):
-        //: "if the sacrificed creature was legendary". Yields yes/no.
+        //: "if the sacrificed creature was legendary". An `in-zone` inside is refused (an object that left is in no
+        //: zone): use `holds`. Yields yes/no.
         "was" => {
             let o = one(cx, &[Ty::Object])?;
             let p = pred(l.get(2).ok_or_else(|| Error { message: "(was OBJECT PRED)".into(), span: x.span() })?, cx)?;
+            // An object that left is in no zone (400.7): the test would always fail.
+            if zoned(&p) {
+                return err(
+                    x,
+                    "in-zone inside was: an object that left is in no zone; ask (holds X (in-zone Z)) about the object \
+                     as it is, or (holds (new-object X) (in-zone Z)) about what it became",
+                );
+            }
             (Expr::Was(b(o), p), Ty::Bool)
         }
         //: (not COND)
@@ -841,6 +860,11 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         //: A spell or ability whose targets are one single object, however many times it targets it, and that
         //: object matches the predicate (115.9c).
         "targets-only" => Pred::TargetsOnly(Box::new(pred(arg(1)?, cx)?)),
+        //: (as-spell PRED)
+        //: A card that could be cast as a spell matching the predicate: the card itself, its Adventure, a modal
+        //: double-faced card's back face, a half of a split card, its prototype (601.3e; no land). For choosing a
+        //: card to `play-free` with `:as-spell`.
+        "as-spell" => Pred::AsSpell(Box::new(pred(arg(1)?, cx)?)),
         //: (could-target SPELL)
         //: An object the spell on the stack could target: a legal choice for one of its targets (115.1).
         "could-target" => {

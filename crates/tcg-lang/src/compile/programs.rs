@@ -380,6 +380,17 @@ pub(super) fn expect(x: &Sx, ty: Ty, want: &[Ty], what: &str) -> Result<(), Erro
     if want.contains(&ty) { Ok(()) } else { err(x, format!("expected {what}, found {ty:?}")) }
 }
 
+/// Whether a block pays a cost.
+fn pays(body: &[Stmt]) -> bool {
+    body.iter().any(|s| match s {
+        Stmt::Pay { .. } => true,
+        Stmt::As { stmt, .. } => pays(core::slice::from_ref(stmt)),
+        Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => pays(body),
+        Stmt::If { then, otherwise, .. } => pays(then) || pays(otherwise),
+        _ => false,
+    })
+}
+
 /// Compile one statement; prelude verbs may expand to several.
 pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
     let l = list(x, "a statement")?;
@@ -562,12 +573,22 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         //: (together BODY…)
         //: The body's choices are made in order, then what it does happens at the same time, as one event (101.4,
         //: 608.2e). `as` binds the objects moved. `exile-linked` and `exile-until` are refused inside it (their
-        //: links would be lost): collect the objects first, then exile them at once.
+        //: links would be lost): collect the objects first, then exile them at once. So is `pay`, which would be
+        //: paid before the others choose: make the choices first (`choose … :up-to 1`), then act together. Cards
+        //: are drawn after the rest, one at a time (121.2).
         "together" => {
             let body = nested(&l[1..], cx)?;
             let text = format!("{body:?}");
             if text.contains("ExileLinked {") || text.contains("ExileUntil(") {
                 return err(x, "exile-linked and exile-until inside together would lose their links");
+            }
+            // 101.4: every choice comes before the actions; a payment would be paid at once.
+            if pays(&body) {
+                return err(
+                    x,
+                    "pay (or unless-pays) inside together would be paid at once, before the others choose (101.4): \
+                     make the choices first, then do what was chosen in a together",
+                );
             }
             Stmt::Together(body)
         }
@@ -860,7 +881,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         }
         //: (pay (cost …) :by P [:optional])
         //: The player pays the cost during resolution (118.12). `:optional`: they may pay; a player who can't
-        //: isn't asked (118.3). `as` binds whether it was paid.
+        //: isn't asked (118.3). `as` binds whether it was paid; the cost's parts bind what was sacrificed,
+        //: discarded, exiled, returned or tapped (nothing if it wasn't paid).
         "pay" => {
             let [c] = pos[..] else { return err(x, "(pay (cost …) :by P [:optional])") };
             let cost = cost(c, cx)?;

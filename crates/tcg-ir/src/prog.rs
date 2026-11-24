@@ -42,6 +42,20 @@ pub fn unbound(parts: &[CostPart]) -> Vec<CostPart> {
         .collect()
 }
 
+/// What the parts of a cost bind.
+pub fn binds_of(parts: &[CostPart]) -> impl Iterator<Item = Bind> + '_ {
+    parts.iter().filter_map(|p| match p {
+        CostPart::Sacrifice { bind, .. }
+        | CostPart::Discard { bind, .. }
+        | CostPart::ExileFrom { bind, .. }
+        | CostPart::ReturnToHand { bind, .. }
+        | CostPart::ExileX { bind, .. }
+        | CostPart::TapUntapped { bind, .. }
+        | CostPart::TapPower { bind, .. } => (*bind != Bind::NONE).then_some(*bind),
+        _ => None,
+    })
+}
+
 /// ir-v2 §6.2
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum BindKind {
@@ -185,6 +199,8 @@ pub enum Pred {
         from: Option<ZoneName>,
         discarded: bool,
     },
+    /// 601.3e: a card that could be cast as a spell matching the predicate, as some face of it.
+    AsSpell(Box<Pred>),
     /// A keyword's predicate parameter (`Expr::PredLit` bound as its argument): matches what
     /// that predicate matches, evaluated in the keyword instance's context ("affinity for
     /// [text]", "[type]cycling", 702.41a, 702.29e).
@@ -532,9 +548,10 @@ pub enum Verb {
         objs: Expr,
     },
     /// Play a card without paying its mana cost (601.2b alternative cost; 305.1 for a land).
-    PlayFree(Expr),
+    /// 601.3e: only as a spell that matches the predicate, if there is one.
+    PlayFree(Expr, Option<Pred>),
     /// 608.2g: cast it now, paying this cost rather than its mana cost (madness, 702.35a).
-    CastPaying(Expr, Cost),
+    CastPaying(Expr, Cost, Option<Pred>),
     /// 707.10: put a copy of a spell on the stack under your control (it isn't cast).
     /// 707.10: copy a spell; `by` controls the copy (default: you).
     CopySpell {

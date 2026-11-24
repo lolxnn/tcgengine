@@ -336,6 +336,7 @@ cost/adventure/AdventureCardsTest.java::test_Cascade_CuriousPair
 cost/adventure/AdventureCardsTest.java::test_Cascade_FlaxenIntruder
 cost/adventure/AdventureCardsTest.java::test_SramsExpertise_CuriousPair
 cost/adventure/AdventureCardsTest.java::test_SramsExpertise_FlaxenIntruder
+cost/adventure/AdventureCardsTest.java::test_SramsExpertise_LonesomeUnicorn
 cost/alternate/CastFromHandWithoutPayingManaCostTest.java::testCastingCreature
 cost/alternate/CastFromHandWithoutPayingManaCostTest.java::testCastingUnpayableCost
 cost/alternate/CastFromHandWithoutPayingManaCostTest.java::testColorlessMana

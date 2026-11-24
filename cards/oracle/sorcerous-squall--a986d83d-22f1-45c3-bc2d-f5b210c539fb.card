@@ -9,7 +9,7 @@
   (spell
     (target p (opponents))
     (mill p 9)
-    (choose c (cards-in p graveyard (or instant sorcery)) :by you :up-to 1)
+    (choose c (cards-in p graveyard (as-spell (or instant sorcery))) :by you :up-to 1)
     (for-each o c
-      (as s (play-free o))
+      (as s (play-free o :as-spell (or instant sorcery)))
       (effect :forever (replace (moves h (is s) :to graveyard) (instead (exile h)))))))

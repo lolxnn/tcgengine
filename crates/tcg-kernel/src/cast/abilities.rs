@@ -52,6 +52,14 @@ impl Game {
                     Ctx { this: source, you: player, it: None },
                     vec![Value::None; program_of(self, key).binds.len()],
                 );
+                // What its cost bound ("sacrifice a creature: add … its mana value").
+                if stage == 2 {
+                    for (slot, v) in core::mem::take(&mut self.last_bound) {
+                        if let Some(x) = pf.env.get_mut(usize::from(slot)) {
+                            *x = v;
+                        }
+                    }
+                }
                 // 106.12: a {T} mana ability taps its permanent for mana.
                 if tapped_for_mana {
                     pf.mana_cause = Some(Cause::TapForMana);

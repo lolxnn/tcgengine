@@ -13,7 +13,25 @@ impl Game {
             }
         }
         self.last_pay = Some(paid);
+        self.last_bound = if paid { f.bound.clone() } else { Vec::new() };
         Next::Pop
+    }
+
+    /// Bind what a cost part was paid with: on the spell or ability on the stack, or, with none (a
+    /// payment during resolution, 118.12; a mana ability), in the payment's own bindings, which
+    /// go to the program that asked for it.
+    fn bind_paid(f: &mut PayFrame, slot: u16, value: Value) -> Option<Event> {
+        if let Some(object) = f.object {
+            return Some(Event::Bound { object, slot, value });
+        }
+        let i = usize::from(slot);
+        if f.env.len() <= i {
+            f.env.resize(i + 1, Value::None);
+        }
+        f.env[i] = value.clone();
+        f.bound.retain(|(s, _)| *s != slot);
+        f.bound.push((slot, value));
+        None
     }
 
     /// What can be spent now: a color of the pool (0..5), or 6 + the index of a restricted
@@ -172,8 +190,8 @@ impl Game {
     fn finish_tap_power(&mut self, mut f: Box<PayFrame>, i: u32, bind: tcg_ir::Bind, chosen: Vec<ObjectId>) -> Next {
         f.parts.retain(|(j, _)| *j != i);
         let mut events: Vec<Event> = Vec::new();
-        if let Some(object) = f.object.filter(|_| bind != tcg_ir::Bind::NONE) {
-            events.push(Event::Bound { object, slot: bind.0, value: Value::Objects(chosen.clone()) });
+        if bind != tcg_ir::Bind::NONE {
+            events.extend(Self::bind_paid(&mut f, bind.0, Value::Objects(chosen.clone())));
         }
         events.extend(chosen.iter().map(|&object| Event::Tap { object }));
         Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
@@ -201,7 +219,7 @@ impl Game {
             return self.finish_pay(&f, false);
         }
         // 400.7j: the cards a cost moved to a public zone, as the objects they became.
-        if let (Some((slot, old, many)), Some(object)) = (f.rebind.take(), f.object) {
+        if let Some((slot, old, many)) = f.rebind.take() {
             let new: Vec<ObjectId> = old
                 .iter()
                 .filter_map(|&o| {
@@ -210,7 +228,10 @@ impl Game {
                 .collect();
             if new.len() == old.len() {
                 let value = if many { Value::Objects(new) } else { Value::Object(new[0]) };
-                return Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::Bound { object, slot, value }]));
+                return match Self::bind_paid(&mut f, slot, value) {
+                    Some(e) => Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![e])),
+                    None => Next::Keep(Frame::Pay(f)),
+                };
             }
         }
         // A mana cost that depends on what another part chose ("pay its mana cost"): added to
@@ -532,9 +553,9 @@ impl Game {
                     }
                     f.parts.retain(|(j, _)| *j != i);
                     let mut events: Vec<Event> = Vec::new();
-                    if let Some(object) = f.object.filter(|_| bind != tcg_ir::Bind::NONE) {
+                    if bind != tcg_ir::Bind::NONE {
                         let value = if count == 1 { Value::Object(chosen[0]) } else { Value::Objects(chosen.clone()) };
-                        events.push(Event::Bound { object, slot: bind.0, value });
+                        events.extend(Self::bind_paid(&mut f, bind.0, value));
                     }
                     events.extend(chosen.iter().map(|&object| Event::Tap { object }));
                     return Next::Call(Frame::Pay(f), propose(Cause::Cost, events));
@@ -553,9 +574,9 @@ impl Game {
                 f.parts.retain(|(j, _)| *j != i);
                 let mut events: Vec<Event> = Vec::new();
                 // The binding is Live: the objects as they were (608.2h reads their LKI).
-                if let Some(object) = f.object.filter(|_| bind != tcg_ir::Bind::NONE) {
+                if bind != tcg_ir::Bind::NONE {
                     let value = if count == 1 { Value::Object(chosen[0]) } else { Value::Objects(chosen.clone()) };
-                    events.push(Event::Bound { object, slot: bind.0, value });
+                    events.extend(Self::bind_paid(&mut f, bind.0, value));
                     if cause != Cause::Sacrifice {
                         f.rebind = Some((bind.0, chosen.clone(), count != 1));
                     }

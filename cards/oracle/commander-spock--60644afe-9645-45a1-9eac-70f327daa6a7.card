@@ -10,8 +10,9 @@
     (let top (top-of-library you 1))
     (reveal top)
     (for-each c top
-      (if (and (holds c (not land)) (<= (mana-value c) (names-among (permanents (and land (controlled-by you))))))
-        (may :by you (play-free c)))
+      (let n (names-among (permanents (and land (controlled-by you)))))
+      (if (holds c (as-spell (mana-value <= n)))
+        (may :by you (play-free c :as-spell (mana-value <= n))))
       (if (holds c land)
         (may :by you (move c :to battlefield :tapped)))
       (for-each t (top-of-library you 1)
@@ -20,8 +21,9 @@
     (let top (top-of-library you 1))
     (reveal top)
     (for-each c top
-      (if (and (holds c (not land)) (<= (mana-value c) (names-among (permanents (and land (controlled-by you))))))
-        (may :by you (play-free c)))
+      (let n (names-among (permanents (and land (controlled-by you)))))
+      (if (holds c (as-spell (mana-value <= n)))
+        (may :by you (play-free c :as-spell (mana-value <= n))))
       (if (holds c land)
         (may :by you (move c :to battlefield :tapped)))
       (for-each t (top-of-library you 1)

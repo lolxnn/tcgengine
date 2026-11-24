@@ -77,6 +77,7 @@ impl Game {
                     .collect(),
             ),
             Expr::ThisTurn(p) | Expr::LastTurn(p) => {
+                let _departed = self.with_departed();
                 let log = self.state.log();
                 let began =
                     |before: usize| log[..before].iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. }));
@@ -180,7 +181,10 @@ impl Game {
                 Value::Int(if matches!(e, Expr::SumOver { .. }) { vals.sum() } else { vals.max().unwrap_or(0) })
             }
             Expr::LifeThisTurn(ps, gained) => {
-                let ps = ev(ps).players();
+                let ps = {
+                    let _departed = self.with_departed();
+                    ev(ps).players()
+                };
                 let log = self.state.log();
                 let start =
                     log.iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
@@ -199,6 +203,7 @@ impl Game {
                 Value::Int(n as i64)
             }
             Expr::DealtDamageThisTurn(ps) => {
+                let _departed = self.with_departed();
                 Value::Bool(ev(ps).players().iter().any(|p| self.state.damaged_this_turn(*p)))
             }
             Expr::Chosen => self.state.memory(ctx.this).cloned().unwrap_or_default(),
@@ -341,12 +346,10 @@ impl Game {
             ),
             Expr::You => Value::Player(ctx.you),
             Expr::Var(b) => env.get(b.0 as usize).cloned().unwrap_or_default(),
-            Expr::Players => Value::Players(self.state.turn_order_from(self.state.active())),
+            Expr::Players => Value::Players(self.players_now()),
             Expr::Opponents(of) => {
                 let me = ev(of).players();
-                Value::Players(
-                    self.state.turn_order_from(self.state.active()).into_iter().filter(|p| !me.contains(p)).collect(),
-                )
+                Value::Players(self.players_now().into_iter().filter(|p| !me.contains(p)).collect())
             }
             Expr::ControllerOf(o) => match ev(o) {
                 Value::Player(p) => Value::Player(p),
@@ -885,6 +888,10 @@ impl Game {
                 ts.dedup();
                 matches!(ts[..], [crate::protocol::TargetChoice::Object(o)] if self.matches_in(cv, ctx, env, o, q))
             }),
+            Pred::AsSpell(q) => self
+                .free_faces(id)
+                .into_iter()
+                .any(|f| self.judged_as(ctx.you, id, f, || self.matches(ctx, env, id, q))),
             Pred::CouldTarget(s) => ev(s).objects().first().is_some_and(|&spell| {
                 let Some(o) = self.state.object(spell).filter(|o| o.zone == Zone::Stack) else { return false };
                 let data = self.state.stack_data(spell).cloned().unwrap_or_default();
@@ -1111,6 +1118,33 @@ impl Game {
                 )
             })
             .count()
+    }
+}
+
+impl Game {
+    /// 800.4i: while turn history is asked ("if an opponent lost life this turn"), `players` and
+    /// `opponents` include those who have left the game: what they did is found.
+    pub(crate) fn with_departed(&self) -> Departed<'_> {
+        Departed(&self.departed, self.departed.replace(true))
+    }
+
+    /// The players an expression ranges over, in turn order (800.4i: see `with_departed`).
+    fn players_now(&self) -> Vec<PlayerId> {
+        let from = self.state.active();
+        if !self.departed.get() {
+            return self.state.turn_order_from(from);
+        }
+        let n = self.state.players();
+        (0..n).map(|i| PlayerId((from.0 + i) % n)).collect()
+    }
+}
+
+/// Resets `Game::departed` when dropped.
+pub(crate) struct Departed<'a>(&'a core::cell::Cell<bool>, bool);
+
+impl Drop for Departed<'_> {
+    fn drop(&mut self) {
+        self.0.set(self.1);
     }
 }
 

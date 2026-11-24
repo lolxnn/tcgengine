@@ -232,20 +232,33 @@ impl Game {
                 // 602.2b, 107.14, 119.4: an activation cost paying X {E} or X life ("Pay X {E},
                 // Sacrifice this land: …") announces X too; it is at most what the player has
                 // (found by an energy batch: X stayed 0).
-                let part_x = c.ability.and_then(|i| {
-                    match self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden) {
-                        Some(Ability::Activated { cost, .. }) => cost.parts.iter().find_map(|p| match p {
-                            CostPart::PayEnergy(tcg_ir::Expr::X) => Some(self.player_counters(c.player, "energy")),
-                            CostPart::PayLifeExpr(tcg_ir::Expr::X) => {
-                                Some(self.state.player(c.player).life.max(0) as u32)
-                            }
-                            _ => None,
-                        }),
+                // 601.2b: so does a spell's additional cost, or the alternative cost it's cast for.
+                let x_of = |parts: &[CostPart]| {
+                    parts.iter().find_map(|p| match p {
+                        CostPart::PayEnergy(tcg_ir::Expr::X) => Some(self.player_counters(c.player, "energy")),
+                        // 119.8
+                        CostPart::PayLifeExpr(tcg_ir::Expr::X) if self.cant_pay_life(c.player) => Some(0),
+                        CostPart::PayLifeExpr(tcg_ir::Expr::X) => Some(self.state.player(c.player).life.max(0) as u32),
                         _ => None,
+                    })
+                };
+                let part_x = match (c.ability, &c.trigger) {
+                    (_, Some(_)) => None,
+                    (Some(i), None) => match self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden) {
+                        Some(Ability::Activated { cost, .. }) => x_of(&cost.parts),
+                        _ => None,
+                    },
+                    (None, None) => match self.header(c.key) {
+                        Some(p) => p.header.additional_cost.as_ref().and_then(|a| x_of(&a.parts)),
+                        None => self.card_additional_cost(c.key.card).and_then(|a| x_of(&a.parts)),
                     }
-                });
+                    .or_else(|| c.mode.as_ref().and_then(|m| m.alt.as_ref()).and_then(|a| x_of(&a.parts))),
+                };
+                // (A cost with X in its mana too announces that one X, below.)
+                let spell_x = c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0);
                 if let Some(max) = part_x
                     && !ability_x
+                    && !spell_x
                 {
                     let player = c.player;
                     return Next::Ask(
@@ -315,7 +328,7 @@ impl Game {
                         self.casting_probe.set(None);
                         (-n).max(0) as u32
                     });
-                    let max = max + reduced;
+                    let max = (max + reduced).min(part_x.unwrap_or(u32::MAX));
                     let player = c.player;
                     return Next::Ask(
                         Frame::Cast(c),
@@ -493,13 +506,16 @@ impl Game {
                         // 602.2b: with the changes to its source's activated abilities.
                         // A keyword's cost parameter (plot): fixed with the instance's arguments, its
                         // first bindings.
-                        Ability::Activated { cost, .. }
+                        // 116.1: a special action's cost isn't an activation cost.
+                        Ability::Activated { cost, opts, .. }
                             if cost.parts.iter().any(|p| matches!(p, CostPart::Given(_))) =>
                         {
                             let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
                             let ctx = Ctx { this: c.from, you: c.player, it: None };
-                            self.fix_cost(ctx, &env, self.ability_cost(c.from, cost))
+                            let cost = if opts.special { cost.clone() } else { self.ability_cost(c.from, cost) };
+                            self.fix_cost(ctx, &env, cost)
                         }
+                        Ability::Activated { cost, opts, .. } if opts.special => cost.clone(),
                         Ability::Activated { cost, .. } => self.ability_cost(c.from, cost),
                         _ => Cost::default(),
                     },

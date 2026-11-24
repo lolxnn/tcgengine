@@ -7,12 +7,25 @@
   ; Lifelink
   (keyword lifelink)
   ; Delirium — At the beginning of your end step, if there are four or more card types among cards in your graveyard, each opponent may sacrifice a nonland permanent of their choice or discard a card. Then this creature deals damage equal to its power to each opponent who didn't sacrifice a permanent or discard a card this way.
-  ; (Each opponent in turn order declines or picks one of the two; as in Court of Ambition, the
-  ; damage is proposed in the same batch as the sacrifices and discards.)
+  ; (101.4: each opponent in turn order picks one of the two or neither; then all of it happens at
+  ; once, then the damage.)
   (triggered (step-begins end :of you)
     :if (>= (card-types-among (cards-in you graveyard)) 4)
+    (as chosen
+      (for-each o (opponents)
+        (choose s (permanents (and (not land) (controlled-by o))) :by o :up-to 1)
+        (yield s)
+        (if (not (exists s))
+          (choose d (cards-in o hand) :by o :up-to 1 :hidden)
+          (yield d))))
+    (together
+      (sacrifice (permanents (is chosen)))
+      (discard (objects hand (is chosen))))
     (together
       (for-each o (opponents)
-        (unless-pays o (cost (sacrifice s (permanents (and (not land) (controlled-by o)))))
-          (unless-pays o (cost (discard d (cards-in o hand)))
-            (damage this (power this) o)))))))
+        ; (What was sacrificed is read as it last existed; a discarded card, as the card it became.)
+        (as did
+          (for-each c chosen
+            (if (or (was c (controlled-by o)) (and (not (was c any)) (was (new-object c) (owned-by o))))
+              (yield c))))
+        (if (not (exists did)) (damage this (power this) o))))))

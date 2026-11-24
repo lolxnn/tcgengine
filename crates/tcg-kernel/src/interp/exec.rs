@@ -19,12 +19,20 @@ impl Game {
             if let Some(slot) = f.env.get_mut(bind as usize) {
                 *slot = v;
             }
+            // 118.12: what the cost's parts bound (the object sacrificed, the card exiled).
+            if matches!(kind, Capture::Paid) {
+                for (slot, v) in core::mem::take(&mut self.last_bound) {
+                    if let Some(x) = f.env.get_mut(usize::from(slot)) {
+                        *x = v;
+                    }
+                }
+            }
         }
         loop {
             let Some(top) = f.work.last_mut() else { return Next::Pop };
             match top {
-                Work::EndTogether { capture } => {
-                    let capture = *capture;
+                Work::EndTogether { capture, from } => {
+                    let (mut capture, from) = (*capture, from.take());
                     f.work.pop();
                     let mut events = f.together.pop().unwrap_or_default();
                     // Two parts that move the same object move it once (the first part's way).
@@ -43,10 +51,20 @@ impl Game {
                         }
                         continue;
                     }
+                    // 121.2: cards are drawn one at a time, after the batch's other events: a
+                    // replacement of the draws sees those done (a hand exiled in the same
+                    // instruction is empty by then).
+                    let is_draw = |e: &Event| matches!(e, Event::Draw { .. });
+                    let (log_from, mut of) = from.unwrap_or((self.state.log().len(), Acted::default()));
+                    of.add(&events);
+                    if events.iter().any(is_draw) && !events.iter().all(is_draw) {
+                        let draws = events.iter().filter(|e| is_draw(e)).cloned().collect();
+                        events.retain(|e| !is_draw(e));
+                        f.together.push(draws);
+                        f.work.push(Work::EndTogether { capture: capture.take(), from: Some((log_from, of.clone())) });
+                    }
                     if let Some(b) = capture {
-                        let of = Acted::of(&events);
-                        f.wait =
-                            Some(Wait::Child { bind: b, kind: Capture::Moved, log_from: self.state.log().len(), of });
+                        f.wait = Some(Wait::Child { bind: b, kind: Capture::Moved, log_from, of });
                     }
                     let child = f.propose(Cause::Effect, events);
                     return Next::Call(Frame::Program(f), child);
@@ -182,12 +200,18 @@ impl Game {
                 None
             }
             Stmt::Together(_) => {
-                f.work.push(Work::EndTogether { capture });
+                f.work.push(Work::EndTogether { capture, from: None });
                 f.together.push(Vec::new());
                 f.work.push(Work::Block { path: at, next: 0 });
                 None
             }
             Stmt::Pay { by, optional, cost, .. } => {
+                // Not paid, its parts bind nothing (also when the statement runs again in a loop).
+                for b in tcg_ir::binds_of(&cost.parts) {
+                    if let Some(slot) = f.env.get_mut(usize::from(b.0)) {
+                        *slot = Value::None;
+                    }
+                }
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
                 // 118.3: a player can't pay a cost without the resources; an optional payment
                 // they can't afford isn't offered (as if declined).
@@ -585,7 +609,8 @@ impl Game {
         let mut ctx = f.ctx;
         if let [tcg_ir::CostPart::Given(e)] = cost.parts.as_slice() {
             cost = match self.eval(f.ctx, &env, e) {
-                Value::Cost(c) => (*c).clone(),
+                // (Its bindings are its own definition's, not this program's.)
+                Value::Cost(c) => tcg_ir::Cost { mana: c.mana, parts: tcg_ir::unbound(&c.parts) },
                 _ => tcg_ir::Cost::default(),
             };
             ctx.you = by;

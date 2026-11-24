@@ -823,7 +823,17 @@ impl Game {
         let (rules, hyp) = match &pend.event {
             Event::Move { object, to: Zone::Battlefield, controller, .. } => match self.state.object(*object) {
                 Some(o) => {
-                    let p = self.project_hypothetical(*object, controller.unwrap_or(o.owner));
+                    let mut p = self.project_hypothetical(*object, controller.unwrap_or(o.owner));
+                    // And those of the spell it was, which function on the stack (702.109a dash,
+                    // 702.152a blitz): what the permanent's abilities will be doesn't matter.
+                    if o.zone == Zone::Stack {
+                        self.with_projection(|now| {
+                            let own = now.events.iter().filter(|r| r.ctx.this == *object);
+                            let own: Vec<EventRule> =
+                                own.filter(|r| p.events.iter().all(|h| h.key != r.key)).cloned().collect();
+                            p.events.extend(own);
+                        });
+                    }
                     (p.events, Some(p.chars))
                 }
                 None => (Vec::new(), None),

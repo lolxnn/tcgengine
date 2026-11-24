@@ -7,11 +7,22 @@
     (become-monarch you))
   ; At the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If you're the monarch, instead each opponent loses 6 life unless they discard two cards.
   (triggered (step-begins upkeep :of you)
+    ; (101.4: every opponent chooses, in turn order; then they discard or lose life at once.)
     (if (is-monarch you)
-      (together
+      (as chosen
         (for-each o (opponents)
-          (unless-pays o (cost (discard d (cards-in o hand) :count 2)) (lose-life o 6))))
+          (if (>= (count (cards-in o hand)) 2)
+            (may :by o (choose d (cards-in o hand) :by o :count 2 :hidden) (yield d)))))
+      (together
+        (discard (objects hand (is chosen)))
+        (for-each o (opponents)
+          (if (not (exists (objects hand (and (is chosen) (owned-by o))))) (lose-life o 6))))
       :else
-      (together
+      (as chosen1
         (for-each o (opponents)
-          (unless-pays o (cost (discard d (cards-in o hand))) (lose-life o 3)))))))
+          (choose d1 (cards-in o hand) :by o :up-to 1 :hidden)
+          (yield d1)))
+      (together
+        (discard (objects hand (is chosen1)))
+        (for-each o (opponents)
+          (if (not (exists (objects hand (and (is chosen1) (owned-by o))))) (lose-life o 3)))))))

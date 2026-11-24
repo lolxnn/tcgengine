@@ -700,9 +700,10 @@
     {
       "rule": "118.12",
       "status": "partial",
-      "reasoning": "Unless-pays: the player chooses to pay; the payment runs in its own journal scope.",
+      "reasoning": "Unless-pays: the player chooses to pay; the payment runs in its own journal scope. What the cost's parts were paid with is bound into the program that asked (bind_paid).",
       "code": [
-        "cards/prelude.card"
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
         "k2"
@@ -1976,6 +1977,15 @@
         "k7"
       ],
       "text_hash": "e644c2d20f1cc7e8"
+    },
+    {
+      "rule": "601.3e",
+      "status": "implemented",
+      "reasoning": "judged_as: a card judged as the spell a face of it would become (characteristics of that face, controlled by its caster); as-spell, castable_faces, way_check. Bound: continuous effects on the card where it is aren't applied to an Adventure, back face or half.",
+      "code": [
+        "crates/tcg-kernel/src/cast/announce.rs"
+      ],
+      "text_hash": "d21bf988a3447866"
     },
     {
       "rule": "602.1b",
@@ -4210,7 +4220,8 @@
       "status": "implemented",
       "reasoning": "Dash is offered from any zone the card may be cast from (a commander in the command zone).",
       "code": [
-        "cards/prelude.card"
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/replace.rs"
       ],
       "text_hash": "c6562291ae7ff5c7"
     },
@@ -5538,7 +5549,10 @@
     {
       "rule": "800.4i",
       "status": "partial",
-      "reasoning": "A player who left keeps their player record (life, counters) as last known information, and the log keeps what they did. Not yet: the 'last turn' limit on finding their actions.",
+      "reasoning": "A player who left keeps their player record (life, counters) as last known information, and the log keeps what they did. While turn history is read (this-turn, last-turn, life-lost-this-turn, dealt-damage-this-turn), players and opponents include those who left (with_departed). Not yet: the 'last turn' limit, and some-player ranging over players around a history condition.",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
       "tags": [
         "multiplayer"
       ],

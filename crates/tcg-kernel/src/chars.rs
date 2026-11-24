@@ -390,27 +390,32 @@ impl Game {
         {
             return Some(c);
         }
-        let d = self.db.def(card);
-        let abilities = if o.instance == NO_INSTANCE {
-            Vec::new() // an ability on the stack has no abilities of its own
-        } else {
-            d.abilities
-                .iter()
-                .enumerate()
-                .filter_map(|(i, a)| match a {
-                    // A printed keyword's arguments are constants (`flashback {2}{U}`).
-                    Ability::Keyword(k, args) => Some(AbilityInst {
-                        def: AbilityRef::Keyword(k.clone()),
-                        args: args.iter().map(crate::interp::constant).collect(),
-                        provenance: Provenance::Printed,
-                    }),
-                    // A hidden ability is only granted by an effect of the card (`GrantOwn`).
-                    Ability::Hidden(_) => None,
-                    _ => Some(AbilityInst::printed(AbilityRef::Card { card, index: i as u16 })),
-                })
-                .collect()
+        let mut c = self.card_chars(card, o.controller);
+        if o.instance == NO_INSTANCE {
+            c.abilities.clear(); // an ability on the stack has no abilities of its own
+        }
+        // 111.3: a token's P/T set by the effect that created it.
+        if let Some((p, t)) = o.base_pt {
+            (c.power, c.toughness) = (Some(p), Some(t));
+        }
+        // 712.6d: a nonmodal card back face up has its front face's mana value; a modal
+        // back face, an Adventure (716.3b) and a split half (709.3b) have their own.
+        let modal = self.db.def(o.card).modal;
+        let face = if o.transformed && !modal { self.db.def(o.card) } else { self.db.def(card) };
+        // 202.3e: on the stack, each {X} counts as the number chosen for it (it was left
+        // out: Blaze with X=3 had mana value 1; found by XMage).
+        let x = match (o.zone, face.mana_cost) {
+            (crate::state::Zone::Stack, Some(c)) if c.x > 0 => c.x * self.state.stack_data(id).map_or(0, |sd| sd.x),
+            _ => 0,
         };
-        Some(Chars {
+        c.mana_value = face.mana_cost.map_or(0, |c| c.mana_value()) + x;
+        Some(c)
+    }
+
+    /// The characteristics printed on a card (or one of its faces), under `controller`.
+    fn card_chars(&self, card: CardId, controller: PlayerId) -> Chars {
+        let d = self.db.def(card);
+        Chars {
             card,
             name: d.name.clone(),
             mana_cost: d.mana_cost,
@@ -435,28 +440,28 @@ impl Game {
             } else {
                 d.subtypes.clone()
             },
-            // 111.3: a token's P/T set by the effect that created it.
-            power: o.base_pt.map(|p| p.0).or(d.power),
-            toughness: o.base_pt.map(|p| p.1).or(d.toughness),
-            // 712.6d: a back face's mana value is the front face's.
-            // 712.6d: a nonmodal card back face up has its front face's mana value; a modal
-            // back face, an Adventure (716.3b) and a split half (709.3b) have their own.
-            mana_value: {
-                let face = if o.transformed && !self.db.def(o.card).modal { self.db.def(o.card) } else { d };
-                // 202.3e: on the stack, each {X} counts as the number chosen for it (it was left
-                // out: Blaze with X=3 had mana value 1; found by XMage).
-                let x = match (o.zone, face.mana_cost) {
-                    (crate::state::Zone::Stack, Some(c)) if c.x > 0 => {
-                        c.x * self.state.stack_data(id).map_or(0, |sd| sd.x)
-                    }
-                    _ => 0,
-                };
-                face.mana_cost.map_or(0, |c| c.mana_value()) + x
-            },
-            controller: o.controller,
-            abilities,
+            power: d.power,
+            toughness: d.toughness,
+            mana_value: d.mana_cost.map_or(0, |c| c.mana_value()),
+            controller,
+            abilities: d
+                .abilities
+                .iter()
+                .enumerate()
+                .filter_map(|(i, a)| match a {
+                    // A printed keyword's arguments are constants (`flashback {2}{U}`).
+                    Ability::Keyword(k, args) => Some(AbilityInst {
+                        def: AbilityRef::Keyword(k.clone()),
+                        args: args.iter().map(crate::interp::constant).collect(),
+                        provenance: Provenance::Printed,
+                    }),
+                    // A hidden ability is only granted by an effect of the card (`GrantOwn`).
+                    Ability::Hidden(_) => None,
+                    _ => Some(AbilityInst::printed(AbilityRef::Card { card, index: i as u16 })),
+                })
+                .collect(),
             lent_mana: 0,
-        })
+        }
     }
 
     /// An object's characteristics (P5): projected, or copiable values for objects outside the
@@ -501,33 +506,68 @@ impl Game {
             return Some(l.chars.clone());
         }
         let c = self.with_projection(|p| p.chars.get(&id).cloned()).or_else(|| self.base_chars(id));
-        // 719.3b: a card judged as the prototyped spell it would become has the prototype's
-        // mana cost, power and toughness, and its colors ("red spells cost {1} less" for Blitz
-        // Automaton cast prototyped; found by XMage).
         if self.casting_probe.get() == Some(id)
-            && self.probe_face.get() == Some(crate::cast::CastFace::Prototype)
-            && let Some(p) = self.state.object(id).and_then(|o| self.db.prototype_of(o.card))
-            && let Some(mut c) = c.clone()
+            && let Some((face, you)) = self.probe_face.get()
         {
-            let d = self.db.def(p);
-            c.mana_cost = d.mana_cost;
-            c.mana_value = d.mana_cost.map_or(0, |m| m.mana_value());
-            c.colors = colors_of(d.mana_cost);
-            (c.power, c.toughness) = (d.power, d.toughness);
-            return Some(c);
-        }
-        // 702.103d: and one judged as the bestowed Aura spell it would become.
-        if self.casting_probe.get() == Some(id)
-            && self.probe_face.get() == Some(crate::cast::CastFace::Bestow)
-            && let Some(b) = self.state.object(id).and_then(|o| self.db.bestow_of(o.card))
-            && let Some(mut c) = c.clone()
-        {
-            let d = self.db.def(b);
-            (c.types, c.subtypes) = (d.types.clone(), d.subtypes.clone());
-            (c.power, c.toughness) = (None, None);
-            return Some(c);
+            return self.chars_as_cast(id, c, face, you);
         }
         c
+    }
+
+    /// 601.3e: the characteristics `id`, whose own are `c`, would have as a spell `you` cast as `face`.
+    /// (Recorded bound: an Adventure, a back face or a half is read as printed: continuous effects
+    /// on the card where it is aren't applied to it.)
+    fn chars_as_cast(
+        &self,
+        id: ObjectId,
+        c: Option<Chars>,
+        face: crate::cast::CastFace,
+        you: PlayerId,
+    ) -> Option<Chars> {
+        use crate::cast::CastFace;
+        let mut c = c?;
+        let o = self.state.object(id)?;
+        // 112.2: its controller is the player who casts it ("spells you cast but don't own").
+        c.controller = you;
+        let other = match face {
+            // A face-down card outside the battlefield (foretold) is judged as its card.
+            CastFace::Front => (o.face_down
+                && !matches!(o.zone, crate::state::Zone::Battlefield | crate::state::Zone::Stack))
+            .then_some(o.card),
+            // 719.3b: a prototyped spell has the prototype's mana cost, power and toughness, and its
+            // colors ("red spells cost {1} less" for Blitz Automaton cast prototyped; found by XMage).
+            CastFace::Prototype => {
+                if let Some(p) = self.db.prototype_of(o.card) {
+                    let d = self.db.def(p);
+                    c.mana_cost = d.mana_cost;
+                    c.mana_value = d.mana_cost.map_or(0, |m| m.mana_value());
+                    c.colors = colors_of(d.mana_cost);
+                    (c.power, c.toughness) = (d.power, d.toughness);
+                }
+                None
+            }
+            // 702.103d: the bestowed Aura spell.
+            CastFace::Bestow => {
+                if let Some(b) = self.db.bestow_of(o.card) {
+                    let d = self.db.def(b);
+                    (c.types, c.subtypes) = (d.types.clone(), d.subtypes.clone());
+                    (c.power, c.toughness) = (None, None);
+                }
+                None
+            }
+            // 716.3a, 712.8c, 709.3a (already so once it is on the stack, or turned over).
+            CastFace::Adventure => self.db.adventure_of(o.card),
+            CastFace::Back => self.db.back_of(o.card),
+            CastFace::Half(h) => self.db.halves_of(o.card).map(|(l, r)| if h == 0 { l } else { r }),
+        };
+        match other {
+            Some(card) if c.card != card || o.face_down => {
+                let mut k = self.card_chars(card, c.controller);
+                k.lent_mana = c.lent_mana;
+                Some(k)
+            }
+            _ => Some(c),
+        }
     }
 
     /// Creatures on the battlefield, in battlefield order.
@@ -737,6 +777,14 @@ impl Game {
     }
 
     fn project_with(&self, hyp: Hyp) -> Projection {
+        // (Not as of turn history being read, 800.4i.)
+        let departed = self.departed.replace(false);
+        let p = self.project_now(hyp);
+        self.departed.set(departed);
+        p
+    }
+
+    fn project_now(&self, hyp: Hyp) -> Projection {
         crate::stats::PROJECT.bump();
         // Projected zones: everything but libraries (no K3 rule ranges over a library).
         let mut partial: Partial = BTreeMap::new();

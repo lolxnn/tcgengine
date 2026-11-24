@@ -14,6 +14,11 @@ fn attacks_opt(named: &Named, cx: &mut Cx) -> Result<Option<Expr>, Error> {
     }
 }
 
+/// `:as-spell PRED`: what the spell must be (601.3e).
+fn as_spell_opt(named: &Named, cx: &mut Cx) -> Result<Option<Pred>, Error> {
+    named.get("as-spell").copied().flatten().map(|p| pred(p, cx)).transpose()
+}
+
 pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) -> Result<Verb, Error> {
     let objs = |i: usize, cx: &mut Cx| -> Result<Expr, Error> {
         let a = pos.get(i).ok_or_else(|| Error { message: format!("({head} OBJECTS)"), span: x.span() })?;
@@ -149,15 +154,18 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (look-at P OBJECTS)
         //: The player looks at them (701.20e).
         "look-at" => Verb::LookAt { who: typed(0, &[Ty::Player], cx)?, objs: objs(1, cx)? },
-        //: (play-free CARD)
+        //: (play-free CARD [:as-spell PRED])
         //: Play it now without paying its mana cost: cast it (601.2b), or play it if it is a land (305.1).
-        //: `as` binds the spell.
-        "play-free" => Verb::PlayFree(typed(0, &[Ty::Object], cx)?),
-        //: (cast-paying CARD (cost …))
-        //: Cast it now, paying that cost rather than its mana cost (608.2g; madness). `as` binds the spell.
+        //: `:as-spell`: only as a spell that matches the predicate (601.3e): each face it could be cast as is
+        //: judged as the spell it would become ("a spell with mana value 3 or less", "if the resulting spell's mana
+        //: value is less"); choose the card with the predicate `as-spell`. `as` binds the spell.
+        "play-free" => Verb::PlayFree(typed(0, &[Ty::Object], cx)?, as_spell_opt(named, cx)?),
+        //: (cast-paying CARD (cost …) [:as-spell PRED])
+        //: Cast it now, paying that cost rather than its mana cost (608.2g; madness), as any face it could be cast
+        //: as. `:as-spell` as for `play-free`. `as` binds the spell.
         "cast-paying" => {
             let c = pos.get(1).ok_or_else(|| Error { message: "(cast-paying X (cost …))".into(), span: x.span() })?;
-            Verb::CastPaying(typed(0, &[Ty::Object], cx)?, super::programs::cost(c, cx)?)
+            Verb::CastPaying(typed(0, &[Ty::Object], cx)?, super::programs::cost(c, cx)?, as_spell_opt(named, cx)?)
         }
         //: (copy-spell SPELL [:by P])
         //: Put a copy of the spell on the stack, controlled by P (default: you); it isn't cast (707.10).

@@ -59,6 +59,9 @@ enum Work {
     /// End of a `together`: propose the collected events as one batch.
     EndTogether {
         capture: Option<u16>,
+        /// 121.2: the draws of the batch, proposed after the rest: where the log was before it
+        /// (what `capture` binds starts there), and what the rest acts on.
+        from: Option<(usize, Acted)>,
     },
 }
 
@@ -173,15 +176,21 @@ struct Acted {
 impl Acted {
     fn of(events: &[Event]) -> Acted {
         let mut a = Acted::default();
+        a.add(events);
+        a
+    }
+
+    fn add(&mut self, events: &[Event]) {
         for e in events {
             match e {
-                Event::Move { object, .. } | Event::Tap { object } | Event::Untap { object } => a.objects.push(*object),
-                Event::CreateTokens { .. } => a.tokens = true,
-                Event::Draw { .. } => a.draws = true,
+                Event::Move { object, .. } | Event::Tap { object } | Event::Untap { object } => {
+                    self.objects.push(*object)
+                }
+                Event::CreateTokens { .. } => self.tokens = true,
+                Event::Draw { .. } => self.draws = true,
                 _ => {}
             }
         }
-        a
     }
 }
 

@@ -142,23 +142,19 @@ impl Game {
             || d.abilities.iter().any(|a| matches!(a, Ability::Keyword(k, _) if k == "flash")),
             |c| c.has("flash"),
         );
-        // 702.103d: cast bestowed, only its characteristics as a bestowed spell count for what may
-        // be cast, and when.
-        if way == CastFace::Bestow {
-            self.casting_probe.set(Some(o));
-            self.probe_face.set(Some(way));
-        }
+        // 601.3e, 702.103d: cast as another face (or bestowed), only its characteristics as that
+        // spell count for what may be cast, and when.
+        let probed = |f: &dyn Fn() -> bool| {
+            if way != CastFace::Front || hidden { self.judged_as(p, o, way, f) } else { f() }
+        };
         let judged = |ok: &dyn Fn(&Mod, Ctx, &[Value]) -> bool| {
-            self.legal_mods_env(Subject::Player(p)).iter().any(|(m, ctx, env)| ok(m, *ctx, env))
+            let mods = self.legal_mods_env(Subject::Player(p));
+            probed(&|| mods.iter().any(|(m, ctx, env)| ok(m, *ctx, env)))
         };
         let cant = judged(&|m, ctx, env| matches!(m, Mod::CantCast(pred) if self.matches(ctx, env, o, pred)));
         // 702.8a: flash lets a spell be cast any time an instant could be; 601.3b: so does an
         // effect letting the player cast it as though it had flash.
         let flash_for = judged(&|m, ctx, env| matches!(m, Mod::FlashFor(pred) if self.matches(ctx, env, o, pred)));
-        if way == CastFace::Bestow {
-            self.casting_probe.set(None);
-            self.probe_face.set(None);
-        }
         if !(is(CardType::Instant) || has_flash || flash_for) || self.plot_timing(p, o) {
             if p != st.active() || !st.step().is_some_and(crate::state::Step::is_main) {
                 return Err(Unplayable::SorceryTiming);
@@ -784,7 +780,7 @@ impl Game {
             .into_iter()
             .filter(|mode| {
                 // The probes below judge the card as the spell this way makes it (719.3b).
-                self.probe_face.set(Some(mode.face));
+                self.probe_face.set(Some((mode.face, p)));
                 let mut cost = extra.cloned().unwrap_or_default();
                 for (_, oc) in optional {
                     cost.parts.extend(oc.parts.iter().cloned());
@@ -1049,7 +1045,8 @@ impl Game {
                 // 605.1a: a loyalty ability is never a mana ability, even when it adds mana.
                 if (is_mana_ability(program) && !opts.loyalty)
                     || functions_in != zone
-                    || self.activation_forbidden(p, o, false)
+                    // 116.1, 702.61b: a special action isn't an activated ability.
+                    || (!opts.special && self.activation_forbidden(p, o, false))
                 {
                     continue;
                 }
@@ -1080,7 +1077,9 @@ impl Game {
                 if !x_cost && !self.targets_possible(ctx, &env, &program.header.targets) {
                     continue;
                 }
-                if self.afford_env(p, ctx, &env, &self.ability_cost(o, cost), Some(o)) != Afford::Unpayable {
+                // 116.1: nor is its cost an activation cost.
+                let cost = if opts.special { cost.clone() } else { self.ability_cost(o, cost) };
+                if self.afford_env(p, ctx, &env, &cost, Some(o)) != Afford::Unpayable {
                     out.push((o, card, i, nth));
                 }
             }

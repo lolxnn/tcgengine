@@ -257,7 +257,6 @@ const EVOKER: &str = r#"(card "Test Evoker" (cost {4}) (types creature) (pt 2 2)
 /// resolves, not the player the trigger belongs to.
 /// CR: 702.74a, 701.21a
 #[test]
-#[ignore = "defect: evoke isn't sacrificed by a new controller"]
 fn evoke_sacrificed_by_its_new_controller() {
     let mut d = scenario_with(
         cards(EVOKER),
@@ -347,7 +346,6 @@ const DASHER: &str = r#"(card "Test Dasher" (cost {4}) (types creature) (pt 2 2)
 /// of the permanent, is lost.
 /// CR: 702.109a
 #[test]
-#[ignore = "defect: dash's return is lost with the permanent's abilities"]
 fn dash_without_abilities_still_returns() {
     let mut d = scenario_with(
         cards(DASHER),
@@ -364,7 +362,6 @@ fn dash_without_abilities_still_returns() {
 /// Blitz's "sacrifice the permanent this spell becomes" functions on the stack too.
 /// CR: 702.152a
 #[test]
-#[ignore = "defect: blitz's sacrifice is lost with the permanent's abilities"]
 fn blitz_without_abilities_still_sacrificed() {
     let src = r#"(card "Test Blitzer" (cost {4}) (types creature) (pt 2 2) (keyword blitz (cost {0})))"#;
     let mut d = scenario_with(
@@ -425,7 +422,6 @@ const CASCADER: &str = r#"(card "Test Cascader" (cost {3}) (types creature) (pt 
 /// Adventure (mana value 6) of a card with mana value 1 isn't offered.
 /// CR: 702.85a, 716.2
 #[test]
-#[ignore = "defect: cascade casts an Adventure of any mana value"]
 fn cascade_not_into_a_bigger_adventure() {
     let src = format!(
         r#"{CASCADER}
@@ -450,7 +446,6 @@ fn cascade_not_into_a_bigger_adventure() {
 /// The same for the back face of a modal double-faced card: front face mana value 1, back 6.
 /// CR: 702.85a, 712.8b
 #[test]
-#[ignore = "defect: cascade casts a back face of any mana value"]
 fn cascade_not_into_a_bigger_back_face() {
     let src = format!(
         r#"{CASCADER}
@@ -764,7 +759,6 @@ const SPECIAL: &str = r#"
 /// needs the card to be castable now, which split second forbids.
 /// CR: 702.143b, 702.61b, 702.170a, 702.62c, 116.2
 #[test]
-#[ignore = "defect: split second stops special actions (foretell)"]
 fn special_actions_under_split_second() {
     let mut d = scenario_with(
         cards(SPECIAL),
@@ -789,7 +783,6 @@ fn special_actions_under_split_second() {
 /// {2} alone.
 /// CR: 702.143b, 116.1, 602.2b
 #[test]
-#[ignore = "defect: activation cost reductions apply to special actions"]
 fn foretell_is_not_an_activated_ability() {
     let d = scenario_with(
         cards(SPECIAL),
@@ -1678,7 +1671,6 @@ fn tap_power_dead_end() {
 /// the player's life.
 /// CR: 601.2b, 107.3a, 119.4
 #[test]
-#[ignore = "defect: a spell's additional cost paying X life doesn't announce X"]
 fn pay_x_life_as_an_additional_cost() {
     let src = r#"(card "Test Hatred" (cost {0}) (types instant)
   (spell (additional-cost (cost (pay-life x))) (target t (permanents creature))
@@ -2043,4 +2035,325 @@ fn echo_twice_and_exalted_twice() {
     done(&mut d);
     run(&mut d, &yes(), |g| g.step() == Some(Step::DeclareAttackers) && settled(g));
     assert_eq!(pt(&d, b), (6, 6), "four instances of yours");
+}
+
+// ---------------------------------------------------------------------------------------------
+// Payments during resolution, and together
+
+/// A cost paid during a resolution binds what it was paid with: the sacrificed permanent (as it
+/// was), the exiled and discarded cards (as they became); not paid, nothing.
+/// CR: 118.12, 608.2h, 400.7j
+#[test]
+fn a_cost_paid_during_resolution_binds_its_objects() {
+    let src = r#"
+(card "Test Herb" (cost {0}) (types sorcery)
+  (spell (as paid (pay (cost (sacrifice s (permanents (and creature (controlled-by you))))) :by you :optional))
+    (if paid (gain-life you (power s)) (move (new-object s) :to battlefield))))
+(card "Test Gift" (cost {0}) (types sorcery)
+  (spell (as paid (pay (cost (exile-from c (cards-in you graveyard creature))) :by you :optional))
+    (if paid (create-token-copy c))))
+(card "Test Dump" (cost {0}) (types sorcery)
+  (spell (as paid (pay (cost (discard c (cards-in you hand creature) :count 2)) :by you :optional))
+    (move c :to battlefield)
+    (gain-life you (count c))))
+(card "Test Round" (cost {0}) (types sorcery)
+  (spell (for-each p (players)
+    (as paid (pay (cost (sacrifice s (permanents (and creature (controlled-by p))))) :by p :optional))
+    (gain-life p (+ 1 (power s))))))
+(card "Test Ward" (cost {0}) (types creature) (pt 1 1)
+  (keyword ward (cost (sacrifice w (permanents (and creature (controlled-by you)))))))"#;
+    let bf = || Spec { battlefield: vec!["Test Bear"], ..Spec::default() };
+    let mut d = scenario_with(cards(src), Spec { hand: vec!["Test Herb"], ..bf() }, Spec::default());
+    let old = the(&d, "Test Bear");
+    cast(&mut d, P0, "Test Herb", &yes());
+    assert_eq!(d.game.life(P0), 22);
+    assert_ne!(the(&d, "Test Bear"), old, "a new object");
+    let mut d = scenario_with(
+        cards(src),
+        Spec { hand: vec!["Test Gift"], graveyard: vec!["Test Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    cast(&mut d, P0, "Test Gift", &yes());
+    assert_eq!(on_bf(&d, "Test Bear").len(), 1);
+    assert_eq!(in_zone(&d, P0, "exile", "Test Bear").len(), 1);
+    let mut d = scenario_with(
+        cards(src),
+        Spec { hand: vec!["Test Dump", "Test Bear", "Test Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    cast(&mut d, P0, "Test Dump", &yes());
+    assert_eq!((on_bf(&d, "Test Bear").len(), d.game.life(P0)), (2, 22));
+    // P0 pays, P1 (no creature) can't: nothing of P0's payment is left for P1.
+    let mut d = scenario_with(cards(src), Spec { hand: vec!["Test Round"], ..bf() }, Spec::default());
+    cast(&mut d, P0, "Test Round", &yes());
+    assert_eq!((d.game.life(P0), d.game.life(P1)), (23, 21));
+    // A cost that is a keyword's parameter binds nothing of the program that pays it.
+    let mut d = scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Ward"], ..Spec::default() },
+        Spec { battlefield: vec!["Test Bear"], hand: vec!["Test Kill"], ..Spec::default() },
+    );
+    run(&mut d, &yes(), |g| priority_of(g, P1));
+    let w = the(&d, "Test Ward");
+    put(&mut d, P1, "Test Kill", &prefer(&[tgt(w)]));
+    run(&mut d, &yes(), settled);
+    assert!(named(&d, "Test Ward").is_none() && named(&d, "Test Bear").is_none());
+}
+
+/// So does the cost of a mana ability.
+/// CR: 605.3b, 608.2h
+#[test]
+fn a_mana_abilitys_cost_binds_its_objects() {
+    let src = r#"
+(card "Test Altar" (cost {0}) (types artifact)
+  (activated (cost (sacrifice s (permanents (and creature (controlled-by you)))))
+    (add-mana you {B} :times (power s))))"#;
+    let mut d = scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Altar", "Test Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    let r = legal(&d).into_iter().find(|r| matches!(r, Response::ActivateMana { .. })).expect("a mana ability");
+    announce(&mut d, r, &yes());
+    assert_eq!(d.game.pool(P0).iter().sum::<u32>(), 2);
+}
+
+/// Cards whose text pays during resolution and reads what was paid.
+/// CR: 118.12
+#[test]
+fn heart_shaped_herb_and_god_pharaohs_gift() {
+    let mut d = scenario_with(
+        cards(""),
+        Spec { battlefield: vec!["Heart-Shaped Herb", "Test Bear", "Forest", "Forest"], ..Spec::default() },
+        Spec::default(),
+    );
+    let h = the(&d, "Heart-Shaped Herb");
+    activate(&mut d, h, &yes());
+    run(&mut d, &yes(), settled);
+    let b = the(&d, "Test Bear");
+    assert_eq!(pt(&d, b), (5, 5));
+    let mut d = scenario_with(
+        cards(""),
+        Spec { battlefield: vec!["God-Pharaoh's Gift"], graveyard: vec!["Test Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    to_attack(&mut d);
+    let b = the(&d, "Test Bear");
+    assert_eq!(pt(&d, b), (4, 4));
+    assert!(d.game.chars(b).unwrap().has("haste"));
+}
+
+/// 101.4: a payment inside `together` would happen before the other players chose.
+/// And an object that left is in no zone.
+/// CR: 101.4, 400.7
+#[test]
+fn refused_forms() {
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
+    let error = |body: &str| {
+        let src = format!(r#"(card "Test Bad" (cost {{0}}) (types sorcery) (spell (target t (permanents)) {body}))"#);
+        format!("{:?}", tcg_lang::compile_source(&src, &prelude).expect_err("refused"))
+    };
+    let e = error("(together (for-each o (opponents) (unless-pays o (cost (pay-life 1)) (draw you 1))))");
+    assert!(e.contains("101.4"), "{e}");
+    let e = error("(each-player p (if (your-turn) (pay (cost (pay-life 1)) :by p)))");
+    assert!(e.contains("101.4"), "{e}");
+    let e = error("(if (was t (and creature (not (in-zone battlefield)))) (draw you 1))");
+    assert!(e.contains("in-zone"), "{e}");
+}
+
+/// Wheel of Potential with Blood Scrivener: the hand is exiled before the cards are drawn, so
+/// the first draw is replaced (two cards and 1 life). Paying 1 {E}: both players agree.
+/// CR: 121.2, 614.6
+#[test]
+fn draws_of_a_together_come_after_the_rest() {
+    let mut d = scenario_with(
+        cards(""),
+        Spec {
+            battlefield: vec!["Blood Scrivener", "Mountain", "Mountain", "Mountain"],
+            hand: vec!["Wheel of Potential", "Test Bear"],
+            ..Spec::default()
+        },
+        Spec { hand: vec!["Test Bear"], ..Spec::default() },
+    );
+    cast(&mut d, P0, "Wheel of Potential", &Ans { n: 1, ..yes() });
+    assert_eq!((hand(&d, P0), d.game.life(P0)), (2, 19));
+    assert_eq!((hand(&d, P1), d.game.life(P1)), (1, 20));
+    // `as` binds what moved before the draws.
+    let src = r#"
+(card "Test Wheel" (cost {0}) (types sorcery)
+  (spell (as moved (together (exile (cards-in you hand)) (draw you 2)))
+    (gain-life you (count (objects exile (is moved))))))"#;
+    let mut d =
+        scenario_with(cards(src), Spec { hand: vec!["Test Wheel", "Test Bear"], ..Spec::default() }, Spec::default());
+    cast(&mut d, P0, "Test Wheel", &yes());
+    assert_eq!((hand(&d, P0), in_zone(&d, P0, "exile", "Test Bear").len()), (2, 1));
+    assert_eq!(d.game.life(P0), 28, "the Bear and the opening hand, not the cards drawn");
+}
+
+/// Court of Ambition: the opponents choose first, then discard or lose life at once; Osseous
+/// Sticktwister: each sacrifices, discards or is dealt damage.
+/// CR: 101.4
+#[test]
+fn court_of_ambition_and_osseous_sticktwister() {
+    let three = |p0: Spec, p1: Spec, p2: Spec| scenario_with_n(cards(""), vec![p0, p1, p2], Options::default());
+    for agree in [true, false] {
+        let mut d = three(
+            Spec { battlefield: vec!["Swamp"; 4], hand: vec!["Court of Ambition"], ..Spec::default() },
+            Spec::default(),
+            Spec::default(),
+        );
+        cast(&mut d, P0, "Court of Ambition", &yes());
+        let a = Ans { yes: agree, ..Ans::default() };
+        run(&mut d, &a, |g| g.turn_number() == 4 && at_priority(g));
+        let discarded = |d: &Driver| [1, 2].map(|p| view(d).players[p].graveyard.len());
+        let before = discarded(&d);
+        run(&mut d, &a, |g| g.step() == Some(Step::PrecombatMain));
+        // P0 is the monarch: two cards, or 6 life.
+        let (n, life) = if agree { (2, 20) } else { (0, 14) };
+        assert_eq!(discarded(&d), before.map(|x| x + n));
+        assert_eq!((d.game.life(P1), d.game.life(P2)), (life, life));
+    }
+    for agree in [true, false] {
+        let mut d = three(
+            Spec {
+                battlefield: vec!["Osseous Sticktwister"],
+                graveyard: vec!["Test Bear", "Forest", "Test Kill", "Test Blank"],
+                ..Spec::default()
+            },
+            Spec { battlefield: vec!["Test Bear"], ..Spec::default() },
+            Spec::default(),
+        );
+        let a = if agree { yes() } else { prefer(&[Response::Done]) };
+        run(&mut d, &a, |g| g.turn_number() == 2 && at_priority(g));
+        // P1 sacrifices the Bear, P2 discards; or neither does anything.
+        let gone = (in_zone(&d, P1, "graveyard", "Test Bear").len(), view(&d).players[2].graveyard.len());
+        assert_eq!(gone, if agree { (1, 1) } else { (0, 0) });
+        let life = if agree { 20 } else { 18 };
+        assert_eq!((d.game.life(P1), d.game.life(P2)), (life, life));
+        assert_eq!(d.game.life(P0), if agree { 20 } else { 24 }, "lifelink");
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Casting during a resolution: the resulting spell
+
+const FACES: &str = r#"
+(card "Test Sage" (cost {6}) (types creature) (pt 1 1)
+  (adventure "Test Boon" (cost {1}) (types sorcery) (spell (gain-life you 10))))
+(card "Test Front" (cost {6}) (types creature) (pt 1 1) (layout modal-dfc)
+  (back-face "Test Back" (cost {1}) (types sorcery) (spell (gain-life you 10))))
+(card "Test Cheap // Test Dear" (half "Test Cheap" (cost {1}) (types sorcery) (spell (gain-life you 10)))
+  (half "Test Dear" (cost {6}) (types sorcery) (spell (gain-life you 100))))
+(card "Test Expert" (cost {0}) (types instant)
+  (spell (choose c (objects hand (and (owned-by you) (as-spell (mana-value <= 3)))) :by you :up-to 1)
+    (for-each o c (as s (play-free o :as-spell (mana-value <= 3))) (gain-life you (count s)))))
+(card "Test Price" (cost {0}) (types instant)
+  (spell (choose c (objects hand (and (owned-by you) (as-spell sorcery))) :by you :up-to 1)
+    (for-each o c (cast-paying o (cost (pay-life 1)) :as-spell sorcery))))
+(card "Test Any" (cost {0}) (types instant) (spell (choose c (cards-in you hand) :by you) (play-free c)))
+(card "Test Ban" (cost {0}) (types enchantment)
+  (static (affect (players) (cant-cast (and sorcery (mana-value <= 1))))))"#;
+
+/// "Cast a spell with mana value 3 or less": a card is judged by the face it would be cast as,
+/// and only the faces that match are offered; a "can't cast" rule judges the face too.
+/// CR: 601.3e, 101.2, 709.3, 712.8c, 716.3a
+#[test]
+fn free_casts_judge_the_resulting_spell() {
+    let play = |how: &'static str, name: &'static str, ban: bool| {
+        let mut d = scenario_with(
+            cards(FACES),
+            Spec { battlefield: if ban { vec!["Test Ban"] } else { vec![] }, hand: vec![how, name], ..Spec::default() },
+            Spec::default(),
+        );
+        cast(&mut d, P0, how, &yes());
+        (d.game.life(P0), on_bf(&d, name).len())
+    };
+    for name in ["Test Sage", "Test Front", "Test Cheap // Test Dear"] {
+        assert_eq!(play("Test Expert", name, false), (31, 0), "{name}");
+        assert_eq!(play("Test Expert", name, true), (20, 0), "{name}: nothing can be cast");
+        assert_eq!(play("Test Price", name, false), (29, 0), "{name}");
+        // The split card's other half is a sorcery too, with a bigger mana value.
+        let half = name == "Test Cheap // Test Dear";
+        assert_eq!(play("Test Price", name, true), (if half { 119 } else { 20 }, 0), "{name}");
+        assert_eq!(play("Test Any", name, true), if half { (120, 0) } else { (20, 1) }, "{name}");
+    }
+}
+
+/// Sorcerous Squall casts the Adventure of a creature card, not an adventurer creature of a
+/// sorcery's kind: only instant and sorcery spells.
+/// CR: 601.3e
+#[test]
+fn sorcerous_squall_casts_an_adventure() {
+    let mut d = scenario_with(
+        cards(FACES),
+        Spec { battlefield: vec!["Island"; 9], hand: vec!["Sorcerous Squall"], ..Spec::default() },
+        Spec { graveyard: vec!["Test Sage"], ..Spec::default() },
+    );
+    let sage = in_zone(&d, P1, "graveyard", "Test Sage")[0];
+    cast(&mut d, P0, "Sorcerous Squall", &prefer(&[obj(sage)]));
+    assert_eq!(d.game.life(P0), 30);
+    assert!(named(&d, "Test Sage").is_none());
+}
+
+/// A card you don't own is priced and judged as a spell you control.
+/// CR: 112.2, 601.3e
+#[test]
+fn another_players_card_is_judged_as_your_spell() {
+    let src = r#"
+(card "Test Cheaper" (cost {0}) (types enchantment)
+  (static (cost-reduction (and spell (controlled-by you) (not (owned-by you))) 1)))
+(card "Test Four" (cost {4}) (types creature) (pt 4 4))
+(card "Test Borrow" (cost {0}) (types sorcery)
+  (spell (target t (objects graveyard)) (as e (exile t)) (effect :end-of-turn (affect e (may-play)))))"#;
+    let mut d = scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Test Cheaper", "Forest", "Forest", "Forest"],
+            hand: vec!["Test Borrow"],
+            ..Spec::default()
+        },
+        Spec { graveyard: vec!["Test Four"], ..Spec::default() },
+    );
+    cast(&mut d, P0, "Test Borrow", &yes());
+    let c = in_zone(&d, P1, "exile", "Test Four")[0];
+    announce(&mut d, Response::Cast(c), &yes());
+    run(&mut d, &yes(), settled);
+    assert!(named(&d, "Test Four").is_some());
+}
+
+// ---------------------------------------------------------------------------------------------
+// Players who left
+
+/// What a player who has left the game did this turn is found: spells cast, life lost, damage;
+/// they aren't a player for anything else.
+/// CR: 800.4i
+#[test]
+fn turn_history_of_a_player_who_left() {
+    let src = r#"
+(card "Test Bolt" (cost {0}) (types instant) (spell (target p (players)) (damage this 3 p)))
+(card "Test Ask" (cost {0}) (types instant)
+  (spell
+    (gain-life you (life-lost-this-turn (opponents)))
+    (if (dealt-damage-this-turn (opponents)) (gain-life you 100))
+    (gain-life you (* 1000 (this-turn (casts s any :by (opponents)))))
+    (gain-life you (* 10000 (count (opponents))))))"#;
+    let mut d = scenario_with_n(
+        cards(src),
+        vec![
+            Spec { hand: vec!["Test Ask", "Test Bolt"], ..Spec::default() },
+            Spec::default(),
+            Spec { hand: vec!["Test Bolt"], ..Spec::default() },
+        ],
+        Options::default(),
+    );
+    let at = prefer(&[Response::Target(TargetChoice::Player(P2))]);
+    cast(&mut d, P0, "Test Bolt", &at);
+    run(&mut d, &yes(), |g| priority_of(g, P2));
+    put(&mut d, P2, "Test Bolt", &at);
+    run(&mut d, &yes(), |g| g.stack_len() == 0 && priority_of(g, P0));
+    assert_eq!(d.game.turn_number(), 1);
+    d.game.concede(P2).unwrap();
+    run(&mut d, &yes(), |g| priority_of(g, P0));
+    cast(&mut d, P0, "Test Ask", &yes());
+    assert_eq!(d.game.life(P0), 20 + 6 + 100 + 1000 + 10000);
 }

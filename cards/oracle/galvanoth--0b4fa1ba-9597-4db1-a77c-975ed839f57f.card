@@ -9,4 +9,5 @@
     (may :by you
       (let c (top-of-library you 1))
       (look-at you c)
-      (for-each o c (if (holds o (or instant sorcery)) (may :by you (play-free o)))))))
+      (for-each o c (if (holds o (as-spell (or instant sorcery)))
+        (may :by you (play-free o :as-spell (or instant sorcery))))))))

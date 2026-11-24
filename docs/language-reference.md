@@ -17,7 +17,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Verbs: statements that change the game | 55 | 0 |
 | Cost parts | 13 | 0 |
 | Expressions | 78 | 0 |
-| Predicates | 67 | 0 |
+| Predicates | 68 | 0 |
 | Modifications: what an `affect` or an effect changes | 70 | 0 |
 | Event patterns: what triggers and replacements match | 37 | 0 |
 
@@ -407,7 +407,7 @@ The player chooses whether to do the body, as the effect is applied (608.2d). `a
 
 `(pay (cost …) :by P [:optional])`
 
-The player pays the cost during resolution (118.12). `:optional`: they may pay; a player who can't isn't asked (118.3). `as` binds whether it was paid.
+The player pays the cost during resolution (118.12). `:optional`: they may pay; a player who can't isn't asked (118.3). `as` binds whether it was paid; the cost's parts bind what was sacrificed, discarded, exiled, returned or tapped (nothing if it wasn't paid).
 
 ### `reflexive`
 
@@ -425,7 +425,7 @@ This object remembers the value, a choice made as it enters (614.12a); `(chosen)
 
 `(together BODY…)`
 
-The body's choices are made in order, then what it does happens at the same time, as one event (101.4, 608.2e). `as` binds the objects moved. `exile-linked` and `exile-until` are refused inside it (their links would be lost): collect the objects first, then exile them at once.
+The body's choices are made in order, then what it does happens at the same time, as one event (101.4, 608.2e). `as` binds the objects moved. `exile-linked` and `exile-until` are refused inside it (their links would be lost): collect the objects first, then exile them at once. So is `pay`, which would be paid before the others choose: make the choices first (`choose … :up-to 1`), then act together. Cards are drawn after the rest, one at a time (121.2).
 
 ### `yield`
 
@@ -469,9 +469,9 @@ They become saddled until end of turn (702.171a); `:by` records the creatures th
 
 ### `cast-paying`
 
-`(cast-paying CARD (cost …))`
+`(cast-paying CARD (cost …) [:as-spell PRED])`
 
-Cast it now, paying that cost rather than its mana cost (608.2g; madness). `as` binds the spell.
+Cast it now, paying that cost rather than its mana cost (608.2g; madness), as any face it could be cast as. `:as-spell` as for `play-free`. `as` binds the spell.
 
 ### `cloak`
 
@@ -637,9 +637,9 @@ They phase out (702.26a).
 
 ### `play-free`
 
-`(play-free CARD)`
+`(play-free CARD [:as-spell PRED])`
 
-Play it now without paying its mana cost: cast it (601.2b), or play it if it is a land (305.1). `as` binds the spell.
+Play it now without paying its mana cost: cast it (601.2b), or play it if it is a land (305.1). `:as-spell`: only as a spell that matches the predicate (601.3e): each face it could be cast as is judged as the spell it would become ("a spell with mana value 3 or less", "if the resulting spell's mana value is less"); choose the card with the predicate `as-spell`. `as` binds the spell.
 
 ### `plot`
 
@@ -1295,7 +1295,7 @@ The number of unlocked halves (doors, 709.5j) among the Rooms (709.5c). Yields a
 
 `(was OBJECT PRED)`
 
-Whether the object matches the predicate as it is now or, if it has left, as it last existed (608.2h): "if the sacrificed creature was legendary". Yields yes/no.
+Whether the object matches the predicate as it is now or, if it has left, as it last existed (608.2h): "if the sacrificed creature was legendary". An `in-zone` inside is refused (an object that left is in no zone): use `holds`. Yields yes/no.
 
 ### `when`
 
@@ -1348,6 +1348,12 @@ An object put this turn into the zone it is in (a token created this turn includ
 `(artifact)`
 
 Atom: an object with the card type artifact (205.2a).
+
+### `as-spell`
+
+`(as-spell PRED)`
+
+A card that could be cast as a spell matching the predicate: the card itself, its Adventure, a modal double-faced card's back face, a half of a split card, its prototype (601.3e; no land). For choosing a card to `play-free` with `:as-spell`.
 
 ### `attached-to`
 
