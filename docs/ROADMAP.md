@@ -70,14 +70,33 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 
 ## Open now
 
+**First: approximate cards still in the pool** (2026-11-24; `docs/reports/2026-11-24-recap.md`). Build the form or
+block the card in `cards/gaps.tsv`:
+- `enters` can't bind the player it entered under: Archaeomancer's Map, Blood Seeker, Suture Priest, Invader Parasite,
+  Polluted Bonds, Tunnel Ignus, Manabarbs;
+- a play permission at a cost, for every face: Dauthi Voidwalker, Fallen Shinobi, Mind's Desire, Extract Power;
+- an additional effect of a copy exception, dropped by a later copy effect (707.9e): Spark Double, Altered Ego.
+
+**Proposed 2026-11-24, not yet adopted by the owner: an endpoint and an order by use.** Measured in the recap:
+the engine can express far more cards than are written.
+1. Write by script the unattempted cards whose every line is an exact known template, refusing the rest; start with
+   the 789 that have no text or only common keywords.
+2. Convert the unattempted cards of the EDHREC top 5,000 (3,412), most played first; one 50-card batch first, to
+   measure its token cost. Blind-check about 5% of each batch, more if the error rate is high.
+3. Headline numbers: how many of the top 1,000 (201 now) and the top 5,000 (805 now) are playable. A missing piece
+   is built when it blocks those.
+
+**Open rules cases** (2026-11-24): 104.3f; 506.3a for `(move … :attacking)` and tokens; 506.4d; `some-player` over
+players who left, and 800.4i's "last turn" limit (Mindbreak Trap); an `instead`'s other events are batches of their
+own; an as-enters `choose` offers the entering object (614.13a); `:while (holds …)` and phasing (702.26f); `except`
+rejects attack-target; freerunning can now be built (witnessed history).
+
 **XMage failures of ours** (2026-11-23: 1,070 of 1,101 runnable pass, 3 disputed; `scripts/xmage-known.txt` has
 each failing test and its reason):
 - Engine:
   - a copy entering doesn't make the copied card's as-enters choice (614.12);
   - `is_mana_ability` checks the effect for 605.1a's "moves a card to or from a library", not the
-    cost;
-  - Sram's Expertise's "mana value 3 or less" reads a card's normal characteristics, not the
-    Adventure it would be cast as (716.3a, 601.3e; gap prose/cast-permission-spell-filter).
+    cost.
 - Test runner: a keyword chosen by name; face-down exiled cards by name; goad's required attackers; the scripted X of an activation; the trigger-order choice; a noncreature's
   P/T (we report none, XMage asserts 0/0); a name queued for a choice the engine made itself.
 - Not yet investigated: one Plow Through Reito test, Grist casting Gravecrawler, Esika's back face,
@@ -89,8 +108,6 @@ each failing test and its reason):
   superseded).
 
 **Defects and doubts found in conversion, not yet handled:**
-- Engine, found by tier 4 (2026-11-23): state triggers are checked only before priority, not at
-  a state that holds for a moment during a resolution (603.8; Synod Centurion with Cloudshift).
 - Aggravate deals damage to each creature in a `for-each` (it binds the damage each one was
   dealt), so it isn't one simultaneous event (608.2e). The 15 other cards that dealt damage
   in a `for-each` are now wrapped in `together` (2026-11-23).
