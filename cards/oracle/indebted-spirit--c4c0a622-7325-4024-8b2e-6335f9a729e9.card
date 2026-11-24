@@ -1,0 +1,12 @@
+(card "Indebted Spirit"
+  (oracle-id "c4c0a622-7325-4024-8b2e-6335f9a729e9")
+  (cost {W})
+  (types enchantment creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; Bestow {2}{W}
+  (bestow (cost {2}{W}))
+  ; Afterlife 1
+  (keyword afterlife 1)
+  ; Enchanted creature gets +1/+1 and has afterlife 1.
+  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword afterlife 1)))))

@@ -1,0 +1,8 @@
+(card "Blade Instructor"
+  (oracle-id "77cff683-013c-4568-8ae0-f86ef0590fe1")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 1)
+  ; Mentor
+  (keyword mentor))

@@ -1,0 +1,11 @@
+name: Aurelia, Exemplar of Justice
+oracle_id: 2e1e0385-1537-4cb6-9d24-e4593d9a8f4a
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 2/5
+oracle_text:
+  Flying
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+  At the beginning of combat on your turn, choose up to one target creature you control. Until end of turn, that creature gets +2/+0, gains trample if it's red, and gains vigilance if it's white.
+keywords: Flying, Mentor

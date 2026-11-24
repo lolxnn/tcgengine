@@ -1,0 +1,10 @@
+(card "Boros Challenger"
+  (oracle-id "bc6b40b1-0d17-4dd2-bec9-f1653611dba3")
+  (cost {R}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 3)
+  ; Mentor
+  (keyword mentor)
+  ; {2}{R}{W}: This creature gets +1/+1 until end of turn.
+  (activated (cost {2}{R}{W}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

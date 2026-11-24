@@ -1,0 +1,10 @@
+name: Orzhov Racketeers
+oracle_id: 4f6c9cee-5af7-4b00-a2a4-2770dab0a2dc
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Human Rogue
+power/toughness: 3/2
+oracle_text:
+  Whenever this creature deals combat damage to a player, that player discards a card.
+  Afterlife 2 (When this creature dies, create two 1/1 white and black Spirit creature tokens with flying.)
+keywords: Afterlife

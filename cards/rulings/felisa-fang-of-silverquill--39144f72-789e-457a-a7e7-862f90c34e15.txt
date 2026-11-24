@@ -1,0 +1,8 @@
+name: Felisa, Fang of Silverquill
+oracle_id: 39144f72-789e-457a-a7e7-862f90c34e15
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If the creature with mentor leaves the battlefield with mentor on the stack, use its power as that creature last existed on the battlefield to determine whether the target creature has less power.
+- 2021-04-16 (wotc): If the target creature's power is no longer less than the attacking creature's power as the ability resolves, mentor doesn't add a +1/+1 counter. For example, if two 3/3 creatures with mentor attack and both mentor triggers target the same 2/2 creature, the first to resolve puts a +1/+1 counter on it and the second does nothing.
+- 2021-04-16 (wotc): Mentor compares the power of the creature with mentor with that of the target creature at two different times: once as the triggered ability is put onto the stack, and once as the triggered ability resolves. If you wish to raise a creature's power so its mentor ability can target a bigger creature, the last chance you have to do so is during the beginning of combat step.
+- 2021-04-16 (wotc): The last ability counts the number of all kinds of counters, not just +1/+1 counters.

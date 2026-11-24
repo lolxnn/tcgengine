@@ -59,7 +59,7 @@ impl Game {
                 Event::Move { object, .. }
                 | Event::AbilityRemoved { object }
                 | Event::LeftGame { object, .. }
-                | Event::PhaseOut { object } => *object,
+                | Event::PhaseOut { object, .. } => *object,
                 _ => continue,
             };
             if let (Some(o), Some(c)) = (self.state.object(id), self.chars(id))

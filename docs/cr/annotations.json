@@ -2358,6 +2358,15 @@
       "text_hash": "0c7ff7a486506bc4"
     },
     {
+      "rule": "608.3c",
+      "status": "implemented",
+      "reasoning": "The Attach is a companion of the Move, its target read from the stack data (a copy's too).",
+      "code": [
+        "crates/tcg-kernel/src/cast/resolve.rs"
+      ],
+      "text_hash": "32fa80874aa943b9"
+    },
+    {
       "rule": "609.3",
       "status": "implemented",
       "reasoning": "Choices of N among fewer than N objects take all of them.",
@@ -3614,6 +3623,25 @@
       "text_hash": "dd47292ccdeae8f0"
     },
     {
+      "rule": "702.26g",
+      "status": "implemented",
+      "reasoning": "Verb::PhaseOut proposes PhaseOut for everything attached, with its host; phased_with keeps it, and the untap step phases it in with the host only.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs",
+        "crates/tcg-kernel/src/frames/turn.rs"
+      ],
+      "text_hash": "3aa089e8867a8588"
+    },
+    {
+      "rule": "702.26h",
+      "status": "implemented",
+      "reasoning": "An object phasing out directly and indirectly at once is recorded as indirect.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "a1275810e0282dbc"
+    },
+    {
       "rule": "702.27a",
       "status": "implemented",
       "reasoning": "Prelude keyword: (affect this (optional-cost (cost (given c)) :as buyback)), an optional additional cost asked as the spell is cast (Reason::OptionalCost; added to the total cost, 601.2f; recorded in StackData.optional, read by (cast-via buyback)); and a replacement of its move from the stack to the graveyard as it resolves (to hand). Test audit_paths::buyback.",
@@ -4173,6 +4201,24 @@
         "commander"
       ],
       "text_hash": "9e22853fbbaed0ff"
+    },
+    {
+      "rule": "702.134a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword mentor.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "fbdffb99c4fd0408"
+    },
+    {
+      "rule": "702.135a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword afterlife.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "4b24640df2f2de5c"
     },
     {
       "rule": "702.138a",

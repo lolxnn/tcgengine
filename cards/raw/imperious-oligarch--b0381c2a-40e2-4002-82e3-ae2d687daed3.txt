@@ -1,0 +1,10 @@
+name: Imperious Oligarch
+oracle_id: b0381c2a-40e2-4002-82e3-ae2d687daed3
+layout: normal
+mana_cost: {W}{B}
+type_line: Creature — Human Cleric
+power/toughness: 2/1
+oracle_text:
+  Vigilance
+  Afterlife 1 (When this creature dies, create a 1/1 white and black Spirit creature token with flying.)
+keywords: Afterlife, Vigilance

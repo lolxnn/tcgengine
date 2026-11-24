@@ -901,15 +901,31 @@ impl Game {
                 }
                 return Some(Next::Call(Frame::Program(f.clone()), cast));
             }
-            Verb::PhaseOut(x) => (
-                Cause::Effect,
-                live(self, x)
-                    .into_iter()
-                    .filter(|&o| on(self, o, Zone::Battlefield))
-                    .map(|object| Event::PhaseOut { object })
-                    .collect(),
-                Capture::Moved,
-            ),
+            Verb::PhaseOut(x) => {
+                // 702.26b: a permanent already phased out can't be affected.
+                let mut out: Vec<ObjectId> = live(self, x);
+                out.retain(|o| self.state.battlefield().contains(o));
+                // 702.26g: what is attached to it phases out too, indirectly.
+                let mut i = 0;
+                while i < out.len() {
+                    let host = out[i];
+                    for &a in self.state.battlefield() {
+                        if !out.contains(&a) && self.state.object(a).is_some_and(|o| o.attached == Some(host)) {
+                            out.push(a);
+                        }
+                    }
+                    i += 1;
+                }
+                let events = out
+                    .iter()
+                    .map(|&object| Event::PhaseOut {
+                        object,
+                        // 702.26h: directly and indirectly at once is indirectly.
+                        with: self.state.object(object).and_then(|o| o.attached).filter(|h| out.contains(h)),
+                    })
+                    .collect();
+                (Cause::Effect, events, Capture::Moved)
+            }
             Verb::ExileUntil(x) => {
                 let here = self.state.object(ctx.this).is_some_and(|o| o.zone == Zone::Battlefield);
                 let objs = if here { live(self, x) } else { Vec::new() };

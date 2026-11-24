@@ -945,6 +945,20 @@ impl Game {
                 };
                 added(partial) != added(&trial)
             }
+            // … in layer 2, who it gives control to ("you control enchanted creature" on an Aura
+            // whose own control changes).
+            Some((i, _)) if layer == Layer::Control && i.ctx.you != a.ctx.you => {
+                let given = |base: &Partial, inst: &Inst| -> Vec<Option<PlayerId>> {
+                    let mut with = base.clone();
+                    self.apply_layer(&mut with, layer, inst);
+                    let of = |s: &Subject| match s {
+                        Subject::Object(id) => with.get(id).map(|c| c.controller),
+                        _ => None,
+                    };
+                    a.set.iter().map(of).collect()
+                };
+                given(partial, a) != given(&trial, i)
+            }
             Some(_) => false,
         }
     }

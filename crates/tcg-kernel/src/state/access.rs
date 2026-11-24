@@ -31,6 +31,7 @@ impl State {
                 links: Vec::new(),
                 entered_as: Vec::new(),
                 phased: Vec::new(),
+                phased_with: Vec::new(),
                 ending: false,
                 delayed: Vec::new(),
                 next_delayed: 0,
@@ -146,6 +147,11 @@ impl State {
 
     pub fn phased(&self) -> &[ObjectId] {
         &self.core.phased
+    }
+
+    /// 702.26g: what phased out indirectly, with what.
+    pub(crate) fn phased_with(&self) -> &[(ObjectId, ObjectId)] {
+        &self.core.phased_with
     }
 
     pub fn links(&self) -> &[(ObjectId, ObjectId, bool)] {

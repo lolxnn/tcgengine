@@ -100,6 +100,14 @@ impl State {
             }
         }
         c.phased.canon(s);
+        if !c.phased_with.is_empty() {
+            s.u8(0x5e);
+            s.len(c.phased_with.len());
+            for (x, host) in &c.phased_with {
+                x.canon(s);
+                host.canon(s);
+            }
+        }
         s.bool(c.ending);
         alloc::format!("{:?}", c.delayed).canon(s);
         s.u32(c.next_delayed);

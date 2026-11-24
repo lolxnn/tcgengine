@@ -1,0 +1,12 @@
+(card "Nyxborn Unicorn"
+  (oracle-id "b9304d88-a1de-4300-9425-50350969bd70")
+  (cost {1}{W})
+  (types enchantment creature)
+  (subtypes unicorn)
+  (pt 2 2)
+  ; Bestow {3}{W}
+  (bestow (cost {3}{W}))
+  ; Mentor
+  (keyword mentor)
+  ; Enchanted creature gets +2/+2 and has mentor.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword mentor)))))

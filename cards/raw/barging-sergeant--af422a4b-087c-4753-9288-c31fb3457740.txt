@@ -1,0 +1,10 @@
+name: Barging Sergeant
+oracle_id: af422a4b-087c-4753-9288-c31fb3457740
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Minotaur Soldier
+power/toughness: 4/2
+oracle_text:
+  Haste
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+keywords: Mentor, Haste

@@ -553,12 +553,16 @@ impl State {
                 self.core.player_control.retain(|(p, _, t)| !(*p == *player && t.is_none()));
                 self.core.player_control.push((*player, *controller, None));
             }
-            Event::PhaseOut { object } => {
+            Event::PhaseOut { object, with } => {
                 self.core.battlefield.retain(|x| x != object);
                 self.core.phased.push(*object);
+                if let Some(host) = with {
+                    self.core.phased_with.push((*object, *host));
+                }
             }
             Event::PhaseIn { object } => {
                 self.core.phased.retain(|x| x != object);
+                self.core.phased_with.retain(|(x, _)| x != object);
                 self.core.battlefield.push(*object);
             }
             // 406.3: face down, known only to `known`; 708.8-style: face up, known to everyone.
@@ -592,7 +596,10 @@ impl State {
                 } else {
                     self.successor(*object).unwrap_or(*object)
                 };
-                self.object_mut(id).attached = Some(*to);
+                // (Replaced, the move it accompanies may have ended elsewhere.)
+                if let Some(o) = self.core.objects.get_mut(id.0).filter(|o| o.zone == Zone::Battlefield) {
+                    o.attached = Some(*to);
+                }
             }
             // 303.4, 613.7e: attached to a player, with a new timestamp.
             Event::AttachPlayer { object, to } => {
@@ -602,9 +609,10 @@ impl State {
                 } else {
                     self.successor(*object).unwrap_or(*object)
                 };
-                let o = self.object_mut(id);
-                o.attached_player = Some(*to);
-                o.timestamp = ts;
+                if let Some(o) = self.core.objects.get_mut(id.0).filter(|o| o.zone == Zone::Battlefield) {
+                    o.attached_player = Some(*to);
+                    o.timestamp = ts;
+                }
             }
             Event::Unattach { object, .. } => {
                 let o = self.object_mut(*object);
@@ -989,6 +997,8 @@ impl State {
                 self.core.links.retain(|(_, x, _)| *x != gone);
                 self.core.memory.retain(|(x, _)| *x != gone);
                 self.core.phased.retain(|&x| x != gone);
+                // 702.26k: what phased out with it then phases in by itself.
+                self.core.phased_with.retain(|&(x, host)| x != gone && host != gone);
                 self.core.stack_data.retain(|(x, _)| *x != gone);
                 let list = match *from {
                     Zone::Library => &mut self.core.players[owner.0 as usize].library,

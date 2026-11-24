@@ -1,0 +1,10 @@
+name: Tributary Instructor
+oracle_id: 1c70b9d8-b04e-48f8-a4e0-12ce077d22f2
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Merfolk Shaman
+power/toughness: 4/4
+oracle_text:
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+  Whenever a creature you control with a +1/+1 counter on it dies, draw a card.
+keywords: Mentor

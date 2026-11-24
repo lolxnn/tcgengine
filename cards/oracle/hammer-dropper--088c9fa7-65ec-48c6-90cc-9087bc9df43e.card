@@ -1,0 +1,8 @@
+(card "Hammer Dropper"
+  (oracle-id "088c9fa7-65ec-48c6-90cc-9087bc9df43e")
+  (cost {2}{R}{W})
+  (types creature)
+  (subtypes giant soldier)
+  (pt 5 2)
+  ; Mentor
+  (keyword mentor))

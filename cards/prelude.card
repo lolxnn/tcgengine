@@ -709,3 +709,18 @@
 ; "if it escaped").
 (defkeyword escape ((c cost))
   (static :zone graveyard (affect this (may-cast :from graveyard :cost (cost (given c)) :as escape))))
+
+; 702.134a Mentor: "Whenever this creature attacks, put a +1/+1 counter on target attacking creature
+; with power less than this creature's power." Each instance triggers separately (702.134b).
+(defkeyword mentor ()
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature attacking (power < (power this)))))
+    (put-counters t +1/+1 1)))
+
+; 702.135a Afterlife N: "When this permanent is put into a graveyard from the battlefield, create N
+; 1/1 white and black Spirit creature tokens with flying." Each instance triggers separately
+; (702.135b).
+(defkeyword afterlife ((n int))
+  (triggered (moves x (is this) :from battlefield :to graveyard)
+    (create-tokens n (token "Spirit" (types creature) (subtypes spirit) (colors white black) (pt 1 1)
+      (keyword flying)))))

@@ -1,0 +1,10 @@
+name: Knight of the Last Breath
+oracle_id: 67791323-bf21-4c72-bf57-32197d3d5775
+layout: normal
+mana_cost: {5}{W}{B}
+type_line: Creature — Giant Knight
+power/toughness: 4/4
+oracle_text:
+  {3}, Sacrifice another nontoken creature: Create a 1/1 white and black Spirit creature token with flying.
+  Afterlife 3 (When this creature dies, create three 1/1 white and black Spirit creature tokens with flying.)
+keywords: Afterlife

@@ -1,0 +1,12 @@
+(card "Truefire Captain"
+  (oracle-id "3677e743-8d3d-4ec7-8bfe-21e36979a79b")
+  (cost {R}{R}{W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 4 3)
+  ; Mentor
+  (keyword mentor)
+  ; Whenever this creature is dealt damage, it deals that much damage to target player.
+  (triggered (dealt-damage :to-object (o (is this)) :amount n)
+    (target t (players))
+    (damage this n t)))

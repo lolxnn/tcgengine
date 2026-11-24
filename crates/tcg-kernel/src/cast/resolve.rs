@@ -4,23 +4,6 @@ use super::*;
 
 impl Game {
     pub(crate) fn step_resolve(&mut self, object: ObjectId, stage: u8) -> Next {
-        // 303.4f: an Aura that entered becomes attached to what it targeted.
-        if stage == 2 {
-            let target = self.state.log().iter().rev().find_map(|e| match e.env.event {
-                Event::BecameTarget { object: o, target, .. } if o == object => Some(target),
-                _ => None,
-            });
-            return match (self.state.successor(object), target) {
-                (Some(aura), Some(to)) if self.state.object(aura).is_some_and(|a| a.zone == Zone::Battlefield) => {
-                    let e = match to {
-                        TargetChoice::Object(to) => Event::Attach { object: aura, to, from: None },
-                        TargetChoice::Player(to) => Event::AttachPlayer { object: aura, to },
-                    };
-                    Next::Then(propose(Cause::Resolve, vec![e]))
-                }
-                _ => Next::Pop,
-            };
-        }
         let Some(obj) = self.state.object(object) else { return Next::Pop };
         if obj.zone != Zone::Stack {
             return Next::Pop;
@@ -98,7 +81,15 @@ impl Game {
                 if !legal {
                     return Next::Then(propose(Cause::Fizzle, vec![e]));
                 }
-                return Next::Call(Frame::Resolve { object, stage: 2 }, propose(Cause::Resolve, vec![e]));
+                // 608.3c: it enters attached to what it was targeting (a companion in the batch, so
+                // enters triggers see it attached). The stack data has the target, for a copy too
+                // (707.10).
+                let mut events = vec![e];
+                events.extend(data.targets.first().copied().flatten().map(|t| match t {
+                    TargetChoice::Object(to) => Event::Attach { object, to, from: None },
+                    TargetChoice::Player(to) => Event::AttachPlayer { object, to },
+                }));
+                return Next::Then(propose(Cause::Resolve, events));
             }
             // 608.3: a permanent spell enters the battlefield under its controller's control.
             let mut events = vec![Event::Move {

@@ -1,0 +1,9 @@
+name: Hammer Dropper
+oracle_id: 088c9fa7-65ec-48c6-90cc-9087bc9df43e
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Creature — Giant Soldier
+power/toughness: 5/2
+oracle_text:
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+keywords: Mentor

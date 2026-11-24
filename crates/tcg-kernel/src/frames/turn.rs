@@ -85,13 +85,24 @@ impl Game {
                     // 502.3: untap all permanents the active player controls.
                     Step::Untap => {
                         // 502.1: the active player's phased-out permanents phase in, then 502.3 untap.
-                        let phasing: Vec<ObjectId> = self
+                        let mut phasing: Vec<ObjectId> = self
                             .state
                             .phased()
                             .iter()
                             .copied()
-                            .filter(|&o| self.state.object(o).is_some_and(|x| x.controller == active))
+                            .filter(|&o| {
+                                self.state.object(o).is_some_and(|x| x.controller == active)
+                                    && !self.state.phased_with().iter().any(|(x, _)| *x == o)
+                            })
                             .collect();
+                        // 702.26g: with each, what phased out indirectly with it.
+                        let mut i = 0;
+                        while i < phasing.len() {
+                            let host = phasing[i];
+                            phasing
+                                .extend(self.state.phased_with().iter().filter(|(_, h)| *h == host).map(|(x, _)| *x));
+                            i += 1;
+                        }
                         let mut untaps: Vec<Event> = phasing.iter().map(|&object| Event::PhaseIn { object }).collect();
                         untaps.extend(
                             self.state

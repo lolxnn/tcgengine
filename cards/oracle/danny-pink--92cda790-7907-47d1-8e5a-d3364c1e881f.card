@@ -1,0 +1,13 @@
+(card "Danny Pink"
+  (oracle-id "92cda790-7907-47d1-8e5a-d3364c1e881f")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier advisor)
+  (pt 4 3)
+  ; Mentor
+  (keyword mentor)
+  ; Creatures you control have "Whenever one or more counters are put on this creature for the
+  ; first time each turn, draw a card."
+  (static (affect (permanents (and creature (controlled-by you)))
+    (add-ability (triggered (one-or-more (counters-put x (is this))) :nth 1 (draw you 1))))))

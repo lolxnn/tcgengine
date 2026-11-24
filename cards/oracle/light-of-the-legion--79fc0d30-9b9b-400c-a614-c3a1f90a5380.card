@@ -1,0 +1,13 @@
+(card "Light of the Legion"
+  (oracle-id "79fc0d30-9b9b-400c-a614-c3a1f90a5380")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Mentor
+  (keyword mentor)
+  ; When this creature dies, put a +1/+1 counter on each white creature you control.
+  (triggered (dies x (is this))
+    (put-counters (permanents (and creature (color white) (controlled-by you))) +1/+1 1)))

@@ -1,0 +1,12 @@
+(card "Orzhov Racketeers"
+  (oracle-id "4f6c9cee-5af7-4b00-a2a4-2770dab0a2dc")
+  (cost {4}{B})
+  (types creature)
+  (subtypes human rogue)
+  (pt 3 2)
+  ; Whenever this creature deals combat damage to a player, that player discards a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (choose d (cards-in p hand) :by p :hidden)
+    (discard d))
+  ; Afterlife 2
+  (keyword afterlife 2))

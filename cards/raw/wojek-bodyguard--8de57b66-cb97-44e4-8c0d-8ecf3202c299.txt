@@ -1,0 +1,10 @@
+name: Wojek Bodyguard
+oracle_id: 8de57b66-cb97-44e4-8c0d-8ecf3202c299
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Soldier
+power/toughness: 3/3
+oracle_text:
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+  This creature can't attack or block alone.
+keywords: Mentor

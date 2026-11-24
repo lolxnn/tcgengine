@@ -1,0 +1,10 @@
+(card "Tributary Instructor"
+  (oracle-id "1c70b9d8-b04e-48f8-a4e0-12ce077d22f2")
+  (cost {3}{G})
+  (types creature)
+  (subtypes merfolk shaman)
+  (pt 4 4)
+  ; Mentor
+  (keyword mentor)
+  ; Whenever a creature you control with a +1/+1 counter on it dies, draw a card.
+  (triggered (dies x (and creature (controlled-by you) (counters +1/+1 >= 1))) (draw you 1)))

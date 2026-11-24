@@ -615,6 +615,8 @@ pub enum Event {
     /// 702.26a: a permanent phases out / in (no zone change).
     PhaseOut {
         object: ObjectId,
+        /// 702.26g: indirectly, with what it is attached to.
+        with: Option<ObjectId>,
     },
     PhaseIn {
         object: ObjectId,

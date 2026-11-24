@@ -1,0 +1,11 @@
+name: Light of the Legion
+oracle_id: 79fc0d30-9b9b-400c-a614-c3a1f90a5380
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Angel
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+  When this creature dies, put a +1/+1 counter on each white creature you control.
+keywords: Flying, Mentor

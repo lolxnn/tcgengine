@@ -1,0 +1,10 @@
+name: Danny Pink
+oracle_id: 92cda790-7907-47d1-8e5a-d3364c1e881f
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Human Soldier Advisor
+power/toughness: 4/3
+oracle_text:
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+  Creatures you control have "Whenever one or more counters are put on this creature for the first time each turn, draw a card."
+keywords: Mentor

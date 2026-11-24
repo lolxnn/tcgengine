@@ -1,0 +1,10 @@
+name: Legion Warboss
+oracle_id: 0ccb9af3-6902-4130-a59c-4c882dc3a2fd
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Soldier
+power/toughness: 2/2
+oracle_text:
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+  At the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token gains haste until end of turn and attacks this combat if able.
+keywords: Mentor

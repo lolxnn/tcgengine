@@ -1,0 +1,10 @@
+name: Ordruun Mentor
+oracle_id: 56c8b610-0753-45ce-b1cc-6a5e58538286
+layout: normal
+mana_cost: {2}{R/W}
+type_line: Creature — Minotaur Soldier
+power/toughness: 3/2
+oracle_text:
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+  Whenever you attack a player, target creature that's attacking that player gains first strike until end of turn.
+keywords: Mentor

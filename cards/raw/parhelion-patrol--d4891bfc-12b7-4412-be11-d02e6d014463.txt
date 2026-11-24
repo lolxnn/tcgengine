@@ -1,0 +1,11 @@
+name: Parhelion Patrol
+oracle_id: d4891bfc-12b7-4412-be11-d02e6d014463
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Vigilance (Attacking doesn't cause this creature to tap.)
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+keywords: Flying, Mentor, Vigilance

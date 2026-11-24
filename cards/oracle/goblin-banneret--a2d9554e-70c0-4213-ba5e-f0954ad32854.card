@@ -1,0 +1,10 @@
+(card "Goblin Banneret"
+  (oracle-id "a2d9554e-70c0-4213-ba5e-f0954ad32854")
+  (cost {R})
+  (types creature)
+  (subtypes goblin soldier)
+  (pt 1 1)
+  ; Mentor
+  (keyword mentor)
+  ; {1}{R}: This creature gets +2/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

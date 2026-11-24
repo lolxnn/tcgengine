@@ -1,0 +1,9 @@
+name: Debtors' Transport
+oracle_id: 72f89173-2998-45e6-94da-5b5bb9738a6b
+layout: normal
+mana_cost: {5}{B}
+type_line: Creature — Thrull
+power/toughness: 5/3
+oracle_text:
+  Afterlife 2 (When this creature dies, create two 1/1 white and black Spirit creature tokens with flying.)
+keywords: Afterlife

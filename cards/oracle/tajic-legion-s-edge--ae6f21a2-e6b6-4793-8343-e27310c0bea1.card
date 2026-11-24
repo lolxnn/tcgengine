@@ -1,0 +1,15 @@
+(card "Tajic, Legion's Edge"
+  (oracle-id "ae6f21a2-e6b6-4793-8343-e27310c0bea1")
+  (cost {1}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 2)
+  ; Haste
+  (keyword haste)
+  ; Mentor
+  (keyword mentor)
+  ; Prevent all noncombat damage that would be dealt to other creatures you control.
+  (static (prevent (dealt-damage :to-object (o (and creature other (controlled-by you))) :noncombat)))
+  ; {R}{W}: Tajic gains first strike until end of turn.
+  (activated (cost {R}{W}) (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))

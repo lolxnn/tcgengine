@@ -1,0 +1,10 @@
+name: Syndicate Messenger
+oracle_id: f5f4d78b-ed2b-471b-9ece-237fb55adc13
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Bird
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Afterlife 1 (When this creature dies, create a 1/1 white and black Spirit creature token with flying.)
+keywords: Flying, Afterlife

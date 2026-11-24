@@ -1,0 +1,10 @@
+(card "Sunhome Stalwart"
+  (oracle-id "340d6218-d351-4b2e-80da-7d4afa77190a")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; Mentor
+  (keyword mentor))

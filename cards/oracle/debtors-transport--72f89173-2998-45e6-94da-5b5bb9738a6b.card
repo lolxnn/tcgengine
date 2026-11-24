@@ -1,0 +1,8 @@
+(card "Debtors' Transport"
+  (oracle-id "72f89173-2998-45e6-94da-5b5bb9738a6b")
+  (cost {5}{B})
+  (types creature)
+  (subtypes thrull)
+  (pt 5 3)
+  ; Afterlife 2
+  (keyword afterlife 2))

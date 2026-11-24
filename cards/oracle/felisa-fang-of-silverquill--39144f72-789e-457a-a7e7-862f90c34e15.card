@@ -1,0 +1,17 @@
+(card "Felisa, Fang of Silverquill"
+  (oracle-id "39144f72-789e-457a-a7e7-862f90c34e15")
+  (cost {2}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire wizard)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; Mentor
+  (keyword mentor)
+  ; Whenever a nontoken creature you control dies, if it had counters on it, create X tapped 2/1
+  ; white and black Inkling creature tokens with flying, where X is the number of counters it
+  ; had on it.
+  (triggered (dies x (and creature (not token) (controlled-by you) (counters any >= 1)))
+    (create-tokens (counters x any)
+      (token "Inkling" (types creature) (subtypes inkling) (colors white black) (pt 2 1) (keyword flying)) :tapped)))

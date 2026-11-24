@@ -394,6 +394,8 @@ pub(crate) struct Core {
     player_control: Vec<(PlayerId, PlayerId, Option<u32>)>,
     /// 702.26: phased-out permanents (zone battlefield, not in `battlefield`).
     phased: Vec<ObjectId>,
+    /// 702.26g: (what phased out indirectly, what it was attached to): it phases in with it.
+    phased_with: Vec<(ObjectId, ObjectId)>,
     /// 610.3: (source, exiled object): the object returns when the source leaves the battlefield.
     links: Vec<(ObjectId, ObjectId, bool)>,
     /// Kept for the current turn (bindings never outlive a turn in K2).

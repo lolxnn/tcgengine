@@ -1,0 +1,14 @@
+(card "Seraph of the Scales"
+  (oracle-id "4a3acbf7-0699-4d7c-b4fa-aa15c7cde189")
+  (cost {2}{W}{B})
+  (types creature)
+  (subtypes angel)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; {W}: This creature gains vigilance until end of turn.
+  (activated (cost {W}) (effect :end-of-turn (affect this (add-ability (keyword vigilance)))))
+  ; {B}: This creature gains deathtouch until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (add-ability (keyword deathtouch)))))
+  ; Afterlife 2
+  (keyword afterlife 2))

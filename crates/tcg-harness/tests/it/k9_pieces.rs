@@ -1218,3 +1218,218 @@ fn rules_with_bindings() {
         assert_eq!(blockers, [named(&d, "Grizzly Bears").unwrap()], "{spell}");
     }
 }
+
+const AURAS: &str = r#"(card "Bear" (cost {0}) (types creature) (subtypes bear) (pt 2 2))
+      (card "Bond" (cost {0}) (types enchantment) (subtypes aura) (enchant creature)
+        (static (affect (enchanted) (modify-pt 1 1))))
+      (card "Dominate" (cost {0}) (types enchantment) (subtypes aura) (enchant creature)
+        (static (affect (enchanted) (control you))))
+      (card "Echo Spell" (cost {0}) (types instant) (spell (target s (spells any)) (copy-spell s)))
+      (card "Pilfer" (cost {0}) (types instant)
+        (spell (target t (permanents enchantment)) (effect :forever (affect t (control you)))))
+      (card "Fade" (cost {0}) (types instant) (spell (target t (permanents creature)) (phase-out t)))
+      (card "Witness" (cost {0}) (types creature) (pt 5 5)
+        (triggered (enters x (and enchantment (attached-to (permanents (subtype bear))))) (gain-life you 1)))"#;
+
+/// A copy of an Aura spell has the original's target: the token enchants it.
+/// CR: 707.10, 707.10f, 608.3c
+#[test]
+fn copy_of_an_aura_spell_enchants_its_target() {
+    let mut d = tcg_harness::scenario_with(
+        cards(AURAS),
+        Spec { battlefield: vec!["Bear"], hand: vec!["Bond", "Echo Spell"], ..Spec::default() },
+        Spec::default(),
+    );
+    let bear = named(&d, "Bear").unwrap();
+    d.cast(P0, "Bond", &[TargetChoice::Object(bear)], vec![]);
+    let bond = d.game.stack_top().unwrap();
+    d.cast(P0, "Echo Spell", &[TargetChoice::Object(bond)], vec![]);
+    d.pass_until(settled);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.battlefield.iter().filter(|o| o.attached == Some(bear)).count(), 2, "the Aura and its copy");
+    assert_eq!(d.game.chars(bear).unwrap().power, Some(4));
+}
+
+/// An Aura phases out with the creature it enchants, whoever controls it, and phases in only with
+/// it: the Aura's controller's untap step doesn't bring it back.
+/// CR: 702.26g
+#[test]
+fn an_aura_phases_out_with_what_it_enchants() {
+    let mut d = tcg_harness::scenario_with(
+        cards(AURAS),
+        Spec { hand: vec!["Bond", "Fade"], ..Spec::default() },
+        Spec { battlefield: vec!["Bear"], ..Spec::default() },
+    );
+    let bear = named(&d, "Bear").unwrap();
+    d.cast(P0, "Bond", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(settled);
+    let bond = named(&d, "Bond").unwrap();
+    d.cast(P0, "Fade", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(settled);
+    assert!(!d.game.battlefield().contains(&bear) && !d.game.battlefield().contains(&bond), "both phased out");
+    d.pass_until(|g| g.turn_number() == 2 && g.step() == Some(Step::PrecombatMain));
+    assert!(d.game.battlefield().contains(&bear) && d.game.battlefield().contains(&bond), "in together");
+    assert_eq!(d.game.chars(bear).unwrap().power, Some(3));
+    // The creature's controller is the other player now: the Aura waits for the creature.
+    let mut d = tcg_harness::scenario_with(
+        cards(AURAS),
+        Spec { battlefield: vec!["Bear"], ..Spec::default() },
+        Spec { hand: vec!["Bond", "Fade"], ..Spec::default() },
+    );
+    d.pass_until(|g| g.turn_number() == 2 && g.step() == Some(Step::PrecombatMain));
+    let bear = named(&d, "Bear").unwrap();
+    d.cast(P1, "Bond", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(settled);
+    let bond = named(&d, "Bond").unwrap();
+    d.pass_until(|g| g.turn_number() == 2 && g.step() == Some(Step::PostcombatMain));
+    d.cast(P1, "Fade", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(settled);
+    assert!(!d.game.battlefield().contains(&bond));
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(Step::PrecombatMain));
+    assert!(d.game.battlefield().contains(&bear) && d.game.battlefield().contains(&bond));
+}
+
+/// "You control enchanted creature" depends on an effect that changes the control of its Aura: the
+/// player who took the Aura controls the creature.
+/// CR: 613.8a, 613.8b, 109.5
+#[test]
+fn a_stolen_control_aura_gives_the_thief_the_creature() {
+    let mut d = tcg_harness::scenario_with(
+        cards(AURAS),
+        Spec { hand: vec!["Dominate"], ..Spec::default() },
+        Spec { battlefield: vec!["Bear"], hand: vec!["Pilfer"], ..Spec::default() },
+    );
+    let bear = named(&d, "Bear").unwrap();
+    d.cast(P0, "Dominate", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(settled);
+    assert_eq!(d.game.chars(bear).unwrap().controller, P0);
+    let aura = named(&d, "Dominate").unwrap();
+    d.pass_until(|g| g.turn_number() == 2 && g.step() == Some(Step::PrecombatMain));
+    d.cast(P1, "Pilfer", &[TargetChoice::Object(aura)], vec![]);
+    d.pass_until(settled);
+    assert_eq!(d.game.chars(aura).unwrap().controller, P1);
+    assert_eq!(d.game.chars(bear).unwrap().controller, P1);
+}
+
+/// A resolving Aura enters attached: an enters trigger sees what it enchants.
+/// CR: 608.3c, 603.6a
+#[test]
+fn a_resolving_aura_enters_attached() {
+    let mut d = tcg_harness::scenario_with(
+        cards(AURAS),
+        Spec { battlefield: vec!["Bear", "Witness"], hand: vec!["Bond"], ..Spec::default() },
+        Spec::default(),
+    );
+    let bear = named(&d, "Bear").unwrap();
+    d.cast(P0, "Bond", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(settled);
+    assert_eq!(d.game.life(P0), 21);
+}
+
+/// Mentor targets an attacking creature with less power than its own, judged again on resolution.
+/// CR: 702.134a, 608.2b
+#[test]
+fn mentor() {
+    let src = r#"(card "Coach" (cost {0}) (types creature) (pt 3 3) (keyword mentor))
+      (card "Cub" (cost {0}) (types creature) (pt 2 2))
+      (card "Peer" (cost {0}) (types creature) (pt 3 3))
+      (card "Idle" (cost {0}) (types creature) (pt 1 1))
+      (card "Swell" (cost {0}) (types instant)
+        (spell (target t (permanents creature)) (effect :end-of-turn (affect t (modify-pt 3 3)))))"#;
+    for swell in [false, true] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Coach", "Cub", "Peer", "Idle"], hand: vec!["Swell"], ..Spec::default() },
+            Spec::default(),
+        );
+        let [coach, cub, peer] = ["Coach", "Cub", "Peer"].map(|n| named(&d, n).unwrap());
+        d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers))));
+        for attacker in [coach, cub, peer] {
+            d.answer(Response::Attack { attacker, defender: P1 });
+        }
+        d.pass_until(|g| {
+            g.stack_len() > 0 || g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseTarget { .. }))
+        });
+        if let DecisionKind::ChooseTarget { among, .. } = d.pending() {
+            assert_eq!(among, &[TargetChoice::Object(cub)], "an attacker with less power only");
+            d.answer(Response::Target(TargetChoice::Object(cub)));
+        }
+        d.pass_until(|g| g.stack_len() > 0);
+        if swell {
+            d.cast(P0, "Swell", &[TargetChoice::Object(cub)], vec![]);
+        }
+        d.pass_until(settled);
+        assert_eq!(d.game.chars(cub).unwrap().power, Some(if swell { 5 } else { 3 }));
+    }
+}
+
+/// Afterlife N makes N Spirits as its permanent dies; two instances trigger separately.
+/// CR: 702.135a, 702.135b
+#[test]
+fn afterlife() {
+    let src = r#"(card "Ghostly" (cost {0}) (types creature) (pt 1 1) (keyword afterlife 2) (keyword afterlife 1))
+      (card "Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Ghostly"], hand: vec!["Zap"], ..Spec::default() },
+        Spec::default(),
+    );
+    let g = named(&d, "Ghostly").unwrap();
+    d.cast(P0, "Zap", &[TargetChoice::Object(g)], vec![]);
+    d.pass_until(settled);
+    let spirits: Vec<_> = d
+        .game
+        .battlefield()
+        .iter()
+        .filter_map(|&o| d.game.chars(o))
+        .filter(|c| c.name == "Spirit" && c.power == Some(1) && c.is(tcg_ir::CardType::Creature))
+        .collect();
+    assert_eq!(spirits.len(), 3);
+}
+
+/// Mentor's source gone before it resolves: its power as it last existed is compared (Aurelia ruling).
+/// "Whenever one or more counters are put on this creature for the first time each turn" triggers
+/// once for two kinds put on it at once, and not for later ones (Danny Pink).
+/// CR: 702.134a, 608.2h, 603.2c
+#[test]
+fn mentor_after_it_left_and_first_counters_each_turn() {
+    let src = r#"(card "Coach" (cost {0}) (types creature) (subtypes coach) (pt 3 3) (keyword mentor))
+      (card "Cub" (cost {0}) (types creature) (pt 2 2)
+        (triggered (one-or-more (counters-put x (is this))) :nth 1 (gain-life you 1)))
+      (card "Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
+      (card "Both" (cost {0}) (types instant)
+        (spell (target t (permanents creature))
+          (together (put-counters t +1/+1 1) (put-counters t charge 1))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Coach", "Cub"], hand: vec!["Zap", "Both", "Both"], ..Spec::default() },
+        Spec::default(),
+    );
+    let [coach, cub] = ["Coach", "Cub"].map(|n| named(&d, n).unwrap());
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers))));
+    for attacker in [coach, cub] {
+        d.answer(Response::Attack { attacker, defender: P1 });
+    }
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseTarget { .. })));
+    d.answer(Response::Target(TargetChoice::Object(cub)));
+    d.pass_until(|g| g.stack_len() > 0);
+    d.cast(P0, "Zap", &[TargetChoice::Object(coach)], vec![]);
+    d.pass_until(settled);
+    assert_eq!(d.game.chars(cub).unwrap().power, Some(3), "3 > 2 as it last existed");
+    assert_eq!(d.game.life(P0), 21);
+    d.cast(P0, "Both", &[TargetChoice::Object(cub)], vec![]);
+    d.pass_until(settled);
+    assert_eq!(d.game.life(P0), 21, "not the first time");
+    // The first time, two kinds at once: one trigger.
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Cub"], hand: vec!["Both", "Both"], ..Spec::default() },
+        Spec::default(),
+    );
+    let cub = named(&d, "Cub").unwrap();
+    for _ in 0..2 {
+        d.cast(P0, "Both", &[TargetChoice::Object(cub)], vec![]);
+        d.pass_until(settled);
+        assert_eq!(d.game.life(P0), 21);
+    }
+}

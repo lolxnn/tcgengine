@@ -1,0 +1,5 @@
+name: Knight of the Last Breath
+oracle_id: 67791323-bf21-4c72-bf57-32197d3d5775
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): Because blockers are chosen all at once, you can't block with a creature with afterlife, wait for it to die, then block with the resulting Spirit tokens.

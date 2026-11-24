@@ -433,7 +433,7 @@ impl Session {
                 Event::CopySpell { original, .. } => {
                     Some(("detail", format!("{} is copied", n(original)), "707.10", vec![oid(*original)]))
                 }
-                Event::PhaseOut { object } => {
+                Event::PhaseOut { object, .. } => {
                     Some(("detail", format!("{} phases out", n(object)), "702.26a", vec![oid(*object)]))
                 }
                 Event::PhaseIn { object } => {

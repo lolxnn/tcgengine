@@ -1,0 +1,10 @@
+(card "Knight of Sorrows"
+  (oracle-id "50f644d6-2597-4ad6-8ea8-6b09056f90c0")
+  (cost {4}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 3)
+  ; This creature can block an additional creature each combat.
+  (static (affect this (block-additional 1)))
+  ; Afterlife 1
+  (keyword afterlife 1))

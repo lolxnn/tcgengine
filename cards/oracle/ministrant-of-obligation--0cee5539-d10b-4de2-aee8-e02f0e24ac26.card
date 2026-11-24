@@ -1,0 +1,8 @@
+(card "Ministrant of Obligation"
+  (oracle-id "0cee5539-d10b-4de2-aee8-e02f0e24ac26")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 1)
+  ; Afterlife 2
+  (keyword afterlife 2))

@@ -1,0 +1,10 @@
+(card "Barging Sergeant"
+  (oracle-id "af422a4b-087c-4753-9288-c31fb3457740")
+  (cost {4}{R})
+  (types creature)
+  (subtypes minotaur soldier)
+  (pt 4 2)
+  ; Haste
+  (keyword haste)
+  ; Mentor
+  (keyword mentor))

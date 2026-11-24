@@ -1,0 +1,12 @@
+name: Wojek Bodyguard
+oracle_id: 8de57b66-cb97-44e4-8c0d-8ecf3202c299
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): If the creature with mentor leaves the battlefield with mentor on the stack, use its power as that creature last existed on the battlefield to determine whether the target creature has less power.
+- 2018-10-05 (wotc): If the target creature's power is no longer less than the attacking creature's power as the ability resolves, mentor doesn't add a +1/+1 counter. For example, if two 3/3 creatures with mentor attack and both mentor triggers target the same 2/2 creature, the first to resolve puts a +1/+1 counter on it and the second does nothing.
+- 2018-10-05 (wotc): Mentor compares the power of the creature with mentor with that of the target creature at two different times: once as the triggered ability is put onto the stack, and once as the triggered ability resolves. If you wish to raise a creature's power so its mentor ability can target a bigger creature, the last chance you have to do so is during the beginning of combat step.
+- 2024-01-12 (wotc): Although Wojek Bodyguard can't attack alone, other attacking creatures don't have to attack the same player, planeswalker, or battle. For example, Wojek Bodyguard could attack an opponent and another creature could attack a planeswalker that opponent controls. Similarly, other blocking creatures don't have to block the same creature that Wojek Bodyguard blocks.
+- 2024-01-12 (wotc): If an effect says that Wojek Bodyguard attacks or blocks if able and you control another creature able to attack or block, you must attack or block with Wojek Bodyguard and another creature.
+- 2024-01-12 (wotc): If you control more than one Wojek Bodyguard, they can attack or block together, even if no other creatures attack or block.
+- 2024-01-12 (wotc): In a Two-Headed Giant game, Wojek Bodyguard can attack or block with a creature controlled by your teammate, even if no other creatures you control are attacking or blocking.
+- 2024-01-12 (wotc): Once Wojek Bodyguard has attacked or blocked, it will remain in combat even if you no longer control another attacking or blocking creature.

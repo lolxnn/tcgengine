@@ -1,0 +1,22 @@
+(card "Aurelia, Exemplar of Justice"
+  (oracle-id "2e1e0385-1537-4cb6-9d24-e4593d9a8f4a")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes angel)
+  (pt 2 5)
+  ; Flying
+  (keyword flying)
+  ; Mentor
+  (keyword mentor)
+  ; At the beginning of combat on your turn, choose up to one target creature you control. Until
+  ; end of turn, that creature gets +2/+0, gains trample if it's red, and gains vigilance if
+  ; it's white.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target ts (permanents (and creature (controlled-by you))) :up-to 1)
+    (for-each t ts
+      (let red (holds t (color red)))
+      (let white (holds t (color white)))
+      (effect :end-of-turn (affect t (modify-pt 2 0)))
+      (if red (effect :end-of-turn (affect t (add-ability (keyword trample)))))
+      (if white (effect :end-of-turn (affect t (add-ability (keyword vigilance))))))))
