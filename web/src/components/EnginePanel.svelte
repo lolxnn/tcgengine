@@ -37,6 +37,23 @@
     walk(0, 0);
     return out;
   });
+  // The timeline follows the last decision ("now"; other branches are listed below it), unless
+  // scrolled away from it to read.
+  let timeline: HTMLDivElement | undefined = $state();
+  let pinned = true;
+  function nowTop(box: HTMLDivElement): number {
+    const now = box.querySelector<HTMLElement>('.now');
+    if (!now) return box.scrollHeight;
+    const bottom = now.getBoundingClientRect().bottom - box.getBoundingClientRect().top + box.scrollTop;
+    return Math.max(0, bottom + 8 - box.clientHeight);
+  }
+  function onTimelineScroll() {
+    if (timeline) pinned = Math.abs(timeline.scrollTop - Math.min(nowTop(timeline), timeline.scrollHeight - timeline.clientHeight)) < 30;
+  }
+  $effect(() => {
+    void lines;
+    if (timeline && pinned) timeline.scrollTop = nowTop(timeline);
+  });
   const toggle = (k: string) => {
     const s = new Set(open);
     s.has(k) ? s.delete(k) : s.add(k);
@@ -44,7 +61,7 @@
   };
 </script>
 
-<div class="engine">
+<div class="engine" class:watching={!!game.watch}>
   <div class="bar">
     <b>ENGINE</b>
     {#if debug}
@@ -55,7 +72,7 @@
     <button onclick={() => (ui.engineOpen = false)}>Close</button>
   </div>
   <div class="cols">
-    <div class="col">
+    <div class="col" bind:this={timeline} onscroll={onTimelineScroll}>
       <h4>Timeline (your decisions)</h4>
       {#if tree?.current === 0}<div class="now">▶ now (start)</div>{/if}
       {#each lines as { n, indent, branch } (n[0])}
@@ -123,6 +140,10 @@
     border-top: 2px solid #6b4ea0;
     box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
     font-size: 12px;
+  }
+  /* Above the watch bar. */
+  .engine.watching {
+    bottom: 60px;
   }
   /* Phones: the whole screen, one column. */
   @media (max-width: 760px), (max-height: 520px) {

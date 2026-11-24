@@ -2,6 +2,7 @@
   // A player: life (a target when it glows), library, hand, graveyard, mana pool, counters, and
   // the turn and priority badges.
   import { untrack } from 'svelte';
+  import Icon from './Icon.svelte';
   import { game } from '../lib/game.svelte';
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -53,14 +54,21 @@
 
 <div class="pinfo p{seat}" class:top class:deciding>
   <div class="name c{seat}">
-    <span class="avatar">{computer ? '🤖' : seat === 0 ? '♛' : '♜'}</span>
+    <span class="avatar"><Icon name={computer ? 'robot' : 'person'} /></span>
     Player {seat + 1}{computer ? ' · computer' : ''}
+  </div>
+  <!-- Rows of fixed height: what comes and goes must not move the panel. -->
+  <div class="badges">
     {#if s.active === seat}<span class="badge-turn">TURN</span>{/if}
     {#if deciding}<span class="badge-prio c{seat}">● {s.pending?.type === 'priority' ? 'PRIORITY' : 'DECIDING'}</span>{/if}
     {#if p.lost}<span class="lost">LOST</span>{/if}
   </div>
-  {#if computer && game.aiIntent && game.aiSeat === seat}
-    {#key game.aiIntent}<div class="intent">🤖 {game.aiIntent}</div>{/key}
+  {#if computer}
+    <div class="says">
+      {#if game.aiIntent && game.aiSeat === seat}
+        {#key game.aiIntent}<div class="intent" title={game.aiIntent}>{game.aiIntent}</div>{/key}
+      {/if}
+    </div>
   {/if}
   <div>
     <button class="life" class:pick={targetable} data-life={seat} data-id="p{seat}" onclick={clickLife}
@@ -69,9 +77,11 @@
     </button>
   </div>
   <div class="counts">
-    <span class="chip" data-zone="lib{seat}" title="Library">📚 {p.library}</span>
-    <span class="chip" data-zone="hand{seat}" title="Hand">✋ {p.hand.length}</span>
-    <button class="chip click" data-zone="gy{seat}" onclick={showZone} title="Graveyard">🪦 {p.graveyard.length}</button>
+    <span class="chip" data-zone="lib{seat}" title="Library"><Icon name="library" size={14} /> {p.library}</span>
+    <span class="chip" data-zone="hand{seat}" title="Hand"><Icon name="hand" size={14} /> {p.hand.length}</span>
+    <button class="chip click" data-zone="gy{seat}" onclick={showZone} title="Graveyard"><Icon name="grave" size={14} /> {p.graveyard.length}</button>
+  </div>
+  <div class="counts extra">
     {#each pool as x (x.c)}<span class="chip mana"><span class="pip {x.c}">{x.c === 'C' ? '◇' : x.c}</span>{x.n}</span>{/each}
     {#each p.counters as [k, n] (k)}
       <span class="chip" class:poison={k === 'poison'} title="{k} counters{k === 'poison' ? ' (10 or more: the player loses, 704.5c)' : ''}">{n} {k}</span>
@@ -104,7 +114,17 @@
     display: flex;
     gap: 6px;
     align-items: center;
-    flex-wrap: wrap;
+    white-space: nowrap;
+  }
+  .badges {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    height: 17px;
+    white-space: nowrap;
+  }
+  .says {
+    height: 25px;
   }
   .avatar {
     width: 26px;
@@ -158,6 +178,9 @@
     border: 1px solid rgba(127, 168, 216, 0.3);
     border-radius: 8px;
     padding: 3px 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     animation: say 0.35s ease-out;
   }
   @keyframes say {
@@ -169,7 +192,14 @@
   .counts {
     display: flex;
     gap: 6px;
-    flex-wrap: wrap;
+    height: 22px;
+  }
+  .counts.extra {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .counts .chip {
+    flex: none;
   }
   .chip.mana {
     color: var(--pick);

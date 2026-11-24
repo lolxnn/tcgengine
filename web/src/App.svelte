@@ -173,8 +173,7 @@
   <aside id="left">
     {#if game.state}
       <PlayerPanel seat={game.top} top />
-      <Decision />
-      <div class="grow"></div>
+      <div class="decide"><Decision /></div>
       <PlayerPanel seat={game.bottom} top={false} />
     {:else}
       <Decision />
@@ -229,6 +228,10 @@
     min-width: 0;
     overflow-x: hidden;
     overflow-y: auto;
+    scrollbar-width: none;
+  }
+  #left > :global(*:not(.decide)) {
+    flex-shrink: 0;
   }
   #left {
     border-right: 1px solid var(--line);
@@ -238,6 +241,18 @@
   }
   .grow {
     flex: 1;
+  }
+  /* The space between the two players, whatever the decision needs: it scrolls inside. */
+  .decide {
+    flex: 1 1 0;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .decide > :global(*) {
+    flex-shrink: 0;
   }
   .drawer {
     display: none;

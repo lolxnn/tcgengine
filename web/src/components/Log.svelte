@@ -152,6 +152,7 @@
   .log {
     flex: 1;
     overflow: auto;
+    scrollbar-gutter: stable;
     padding: 6px 10px;
     font-size: 12px;
     line-height: 1.4;

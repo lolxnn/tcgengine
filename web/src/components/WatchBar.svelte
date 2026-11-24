@@ -2,6 +2,7 @@
   // Watch mode's bar: the computer plays both seats with random decks, one game after another.
   // Opening the report dialog pauses it, so what you saw is still there.
   import { untrack } from 'svelte';
+  import Icon from './Icon.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
   import { outcomeText } from '../lib/format';
@@ -14,8 +15,8 @@
 </script>
 
 <div class="watchbar" class:crash={!!w.crash}>
-  <button class="play" onclick={() => game.pauseWatch(!w.paused)} disabled={!!w.crash} title="Pause / go on (Space)">{w.paused ? '▶' : '❚❚'}</button>
-  <button onclick={() => game.stepWatch()} disabled={!s?.pending || !!w.crash} title="One decision (→)">▶▏</button>
+  <button class="iconbtn play" onclick={() => game.pauseWatch(!w.paused)} disabled={!!w.crash} title="Pause / go on (Space)"><Icon name={w.paused ? 'play' : 'pause'} /></button>
+  <button class="iconbtn" onclick={() => game.stepWatch()} disabled={!s?.pending || !!w.crash} title="One decision (→)"><Icon name="forward" /></button>
   <span class="label">
     {#if w.crash}
       <b>The engine stopped:</b> {w.crash}
@@ -28,8 +29,8 @@
   <select value={String(w.speed)} onchange={(e) => (w.speed = +e.currentTarget.value)} title="Speed">
     <option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="10">10×</option>
   </select>
-  <button onclick={() => (ui.report = true)} title="Something looks wrong: save it with the game (R)">🐞</button>
-  <button onclick={() => game.enterHistory()} title="Step back through this game (H)">⏱</button>
+  <button class="iconbtn" onclick={() => (ui.report = true)} title="Something looks wrong: save it with the game (R)"><Icon name="report" /></button>
+  <button class="iconbtn" onclick={() => game.enterHistory()} title="Step back through this game (H)"><Icon name="history" /></button>
   <button onclick={() => game.nextWatched()} title="Another game (N)">Next game</button>
   <button onclick={() => game.stopWatch()} title="Take over from here (Esc)">Stop watching</button>
 </div>
@@ -45,6 +46,7 @@
     align-items: center;
     gap: 8px;
     padding: 8px 14px;
+    min-height: 60px;
     background: linear-gradient(to top, #0b0f0e, #121a17);
     border-top: 2px solid var(--pick);
     box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
@@ -65,14 +67,14 @@
   .crash .label b {
     color: var(--atk);
   }
-  button {
-    padding: 4px 10px;
+  button:not(.iconbtn),
+  select {
+    height: 34px;
     white-space: nowrap;
   }
   .play {
     background: #4d3c17;
     border-color: var(--pick);
-    min-width: 38px;
   }
   @media (max-width: 1180px) {
     .watchbar {

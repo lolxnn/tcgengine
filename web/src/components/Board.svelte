@@ -30,7 +30,7 @@
       <h1>tcg-engine</h1>
       <p class="hint">A deterministic Magic rules engine, running in this page.</p>
       <button class="big" onclick={() => (ui.newGame = true)}>New game</button>
-      <button onclick={() => game.startWatch()}>Watch games 👁</button>
+      <button onclick={() => game.startWatch()}>Watch games</button>
     </div>
   {/if}
 </section>
@@ -70,7 +70,7 @@
   }
   /* The watch bar's room: the board itself is shorter, so the hand stays above the bar. */
   #board.watching {
-    margin-bottom: 48px;
+    margin-bottom: 64px;
   }
   .empty {
     margin: auto;

@@ -4,6 +4,7 @@
   import { game } from '../lib/game.svelte';
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
+  import Icon from './Icon.svelte';
   import Mana from './Mana.svelte';
   import Picker from './Picker.svelte';
   import { outcomeText } from '../lib/format';
@@ -79,7 +80,7 @@
 {:else if !s}
   <div class="decision">
     <button class="primary" onclick={() => (ui.newGame = true)}><span>New game</span><span class="key">N</span></button>
-    <button onclick={() => game.startWatch()} disabled={game.loading}>Watch games 👁</button>
+    <button onclick={() => game.startWatch()} disabled={game.loading}><Icon name="eye" /> Watch games</button>
   </div>
 {:else if !p}
   <div class="decision over">
@@ -146,15 +147,13 @@
 {#if s && !game.history}
   <!-- Always here during a game: rewinds, passing the turn; on phones also the log and history. -->
   <div class="tools" class:compact={ui.compact}>
-    <button onclick={() => game.undo()} disabled={!s.answers} title="Undo your last decision (Ctrl+Z)">↶ <span>Undo</span></button>
-    <button onclick={() => game.undo(true)} disabled={!settings.rewinds} title="Redo (Ctrl+Shift+Z)">↷ <span>Redo</span></button>
-    {#if canPassTurn && !game.computerDecides && !game.passTurn}
-      <button onclick={() => game.startPassTurn()} title="Pass until the end of the turn; stops if anything goes on the stack (hold Space)">⏭ <span>Pass turn</span></button>
-    {/if}
-    <button onclick={() => (ui.report = true)} title="Report something that doesn't work (R): it's saved with the game">🐞 <span>Report</span></button>
+    <button onclick={() => game.undo()} disabled={!s.answers} title="Undo your last decision (Ctrl+Z)"><Icon name="undo" /> <span>Undo</span></button>
+    <button onclick={() => game.undo(true)} disabled={!settings.rewinds} title="Redo (Ctrl+Shift+Z)"><Icon name="redo" /> <span>Redo</span></button>
+    <button onclick={() => game.startPassTurn()} disabled={!canPassTurn || game.computerDecides || !!game.passTurn} title="Pass until the end of the turn; stops if anything goes on the stack (hold Space)"><Icon name="skip" /> <span>Pass turn</span></button>
+    <button onclick={() => (ui.report = true)} title="Report something that doesn't work (R): it's saved with the game"><Icon name="report" /> <span>Report</span></button>
     {#if ui.compact}
-      <button onclick={() => ui.openSheet('log')} title="Turn, phases and log">☰ <span>Log</span></button>
-      <button onclick={() => game.enterHistory()} title="Watch the game so far">⏱ <span>History</span></button>
+      <button onclick={() => ui.openSheet('log')} title="Turn, phases and log"><Icon name="log" /> <span>Log</span></button>
+      <button onclick={() => game.enterHistory()} title="Watch the game so far"><Icon name="history" /> <span>History</span></button>
     {/if}
   </div>
 {/if}
@@ -246,20 +245,30 @@
     letter-spacing: 0.08em;
     margin-right: 4px;
   }
+  /* Two lines, always: the computer's decisions change several times a second. */
+  .thinking .hint {
+    height: 33px;
+    overflow: hidden;
+  }
+  /* At the bottom of the decision's area, wherever the decision itself ends. */
   .tools {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 6px;
-    margin: -2px 10px 8px;
-    flex-wrap: wrap;
+    margin: auto 10px 8px;
   }
   .tools button {
     font-size: 12px;
     padding: 4px 9px;
-    flex: 1;
     white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
   }
   /* Phones: a row of large, equal buttons. */
   .tools.compact {
+    display: flex;
     margin: 0;
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     gap: 6px;
@@ -268,6 +277,7 @@
     border-top: 1px solid var(--line);
   }
   .tools.compact button {
+    flex: 1;
     min-height: 44px;
     font-size: 12px;
     display: flex;

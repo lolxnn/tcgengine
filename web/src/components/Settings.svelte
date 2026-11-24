@@ -48,6 +48,8 @@
 </script>
 
 <div class="settings">
+  <details open={ui.compact}>
+  <summary>Options</summary>
   <label title="Pay mana costs automatically from your lands"><input type="checkbox" bind:checked={settings.autoPay} onchange={save} /> Auto-pay mana</label>
   <label title="Pass priority automatically. Stops: both main phases of the active player; when the other player can respond to something on the stack; and steps marked with a red dot on the phase track (click a step)."
     ><input type="checkbox" bind:checked={settings.autoPass} onchange={save} /> Auto-pass (stops: ● on phases)</label>
@@ -75,17 +77,18 @@
       <input type="range" min="0" max="1200" step="50" bind:value={settings.aiDelay} onchange={save} />
     </label>
   {/if}
+  </details>
   <div class="row2">
     <button onclick={() => (ui.newGame = true)}>New game</button>
-    <button class="gold" onclick={() => game.startWatch()} disabled={game.loading} title="The computer plays both sides with random decks, one game after another (W)">Watch games 👁</button>
+    <button class="gold" onclick={() => game.startWatch()} disabled={game.loading} title="The computer plays both sides with random decks, one game after another (W)">Watch games</button>
     <button onclick={() => (ui.deckBuilder = { seat: 0 })} title="Build a deck from the card pool">Deck builder</button>
     <button onclick={downloadReplay} disabled={!game.state} title="Save this game as a replay file (send it with bug reports)">Save replay</button>
     <button onclick={() => file.click()}>Load replay</button>
-    <button onclick={copyLink} disabled={!game.state} title="Copy a link that opens this game in history mode">{linkCopied ? 'Link copied ✓' : 'Share link 🔗'}</button>
+    <button onclick={copyLink} disabled={!game.state} title="Copy a link that opens this game in history mode">{linkCopied ? 'Link copied' : 'Share link'}</button>
     <button onclick={() => game.run('agent 1')} disabled={!game.state?.pending} title="The random agent answers the current decision">Random move</button>
-    <button class="gold" onclick={() => game.enterHistory()} disabled={!game.state} title="Watch the game so far: step and seek, animated both ways (H)">History ⏱</button>
-    <button class="purple" onclick={() => (ui.engineOpen = !ui.engineOpen)} title="Engine panel: timeline, continuation stack, event trace, inspector (D)">Engine ⚙</button>
-    <button onclick={() => (ui.summary = true)} disabled={!game.state} title="Life totals over the game and statistics">Stats 📈</button>
+    <button class="gold" onclick={() => game.enterHistory()} disabled={!game.state} title="Watch the game so far: step and seek, animated both ways (H)">History</button>
+    <button class="purple" onclick={() => (ui.engineOpen = !ui.engineOpen)} title="Engine panel: timeline, continuation stack, event trace, inspector (D)">Engine</button>
+    <button onclick={() => (ui.summary = true)} disabled={!game.state} title="Life totals over the game and statistics">Stats</button>
     <button onclick={() => (ui.help = true)} title="Keyboard shortcuts (?)">?</button>
   </div>
   <input type="file" bind:this={file} style="display:none" onchange={loadReplay} />
@@ -99,10 +102,15 @@
     gap: 4px;
     color: var(--muted);
   }
+  summary {
+    cursor: pointer;
+    padding: 4px 0;
+  }
   label {
     display: flex;
     gap: 6px;
     align-items: center;
+    min-height: 24px;
   }
   label select {
     min-width: 0;

@@ -53,7 +53,7 @@
 </div>
 {#if s.pending}
   {@const d = s.pending.decider}
-  <div class="prio c{d}">● {s.pending.type === 'priority' ? 'Priority' : 'Deciding'}: Player {d + 1}{d !== s.active ? ' (responding)' : ''}</div>
+  <div class="prio c{d}">● {d !== s.active ? 'Responds' : s.pending.type === 'priority' ? 'Priority' : 'Deciding'}: Player {d + 1}</div>
 {:else}
   <div class="prio">Game over</div>
 {/if}
@@ -108,6 +108,10 @@
     letter-spacing: 0.14em;
     border: 1px solid currentColor;
     text-transform: uppercase;
+    /* One line, always: it must not push the phases and the log down. */
+    white-space: nowrap;
+    overflow: hidden;
+    flex: none;
   }
   .phases {
     margin: 0 10px;

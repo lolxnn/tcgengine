@@ -1,5 +1,6 @@
 <script lang="ts">
   // History mode's play bar: step, play/pause, seek, speed; the board animates both ways.
+  import Icon from './Icon.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
 
@@ -24,18 +25,18 @@
 </script>
 
 <div class="playbar" class:inline>
-  <button onclick={() => game.seek(0)} title="Start (Home)">⏮</button>
-  <button onclick={() => game.step(-1)} title="Back (←)">◀</button>
-  <button class="play" onclick={() => game.play(ui.speed)} title="Play / pause (Space)">{game.playing ? '❚❚' : '▶'}</button>
-  <button onclick={() => game.step(1)} title="Forward (→)">▶▏</button>
-  <button onclick={() => game.seek(h.steps.length - 1)} title="Now (End)">⏭</button>
+  <button class="iconbtn" onclick={() => game.seek(0)} title="Start (Home)"><Icon name="start" /></button>
+  <button class="iconbtn" onclick={() => game.step(-1)} title="Back (←)"><Icon name="back" /></button>
+  <button class="iconbtn play" onclick={() => game.play(ui.speed)} title="Play / pause (Space)"><Icon name={game.playing ? 'pause' : 'play'} /></button>
+  <button class="iconbtn" onclick={() => game.step(1)} title="Forward (→)"><Icon name="forward" /></button>
+  <button class="iconbtn" onclick={() => game.seek(h.steps.length - 1)} title="Now (End)"><Icon name="end" /></button>
   <div class="track">
     <input type="range" min="0" max={h.steps.length - 1} value={h.pos} oninput={(e) => game.seek(+e.currentTarget.value, true)} />
     <div class="marks">
       {#each turns as t (t.k)}<span style:left="{(t.k / Math.max(1, h.steps.length - 1)) * 100}%" title="Turn {t.t}"></span>{/each}
     </div>
+    <div class="label"><b>{h.pos}/{h.steps.length - 1}</b> · {h.pos ? `T${node[1]} · P${node[2] + 1}: ` : ''}{node[4]}</div>
   </div>
-  <span class="label"><b>{h.pos}/{h.steps.length - 1}</b> · {h.pos ? `T${node[1]} · P${node[2] + 1}: ` : ''}{node[4]}</span>
   <select value={String(ui.speed)} onchange={setSpeed} title="Speed">
     <option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
   </select>
@@ -76,13 +77,6 @@
     order: -1;
     flex-basis: 100%;
   }
-  .inline .label {
-    order: -1;
-    flex-basis: 100%;
-    min-width: 0;
-    max-width: none;
-    font-size: 12px;
-  }
   .inline select {
     min-height: 44px;
     flex: 1;
@@ -93,11 +87,12 @@
     font-weight: 700;
     border-color: var(--pick);
   }
-  button {
-    font-size: 15px;
-    padding: 4px 10px;
-    min-width: 38px;
+  .exit {
+    height: 34px;
     white-space: nowrap;
+  }
+  select {
+    height: 34px;
   }
   .play {
     background: #4d3c17;
@@ -105,10 +100,13 @@
   }
   .track {
     flex: 1;
+    min-width: 0;
     position: relative;
   }
   .track input {
+    display: block;
     width: 100%;
+    margin: 0;
     accent-color: var(--pick);
   }
   .marks {
@@ -126,9 +124,11 @@
     background: var(--muted);
     opacity: 0.6;
   }
+  /* Under the track, taking no width from it: it must not resize under the pointer while seeking. */
   .label {
-    min-width: 220px;
-    max-width: 320px;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

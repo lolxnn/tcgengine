@@ -36,7 +36,6 @@
   </button>
   {#if s.stack.length}
     <div class="stack over">
-      <span class="hint">Stack{#if s.stack.length > 1}<br />top resolves first{/if}</span>
       <div class="pile">
         {#each s.stack as o, k (o.key)}
           {@const top = k === s.stack.length - 1}
