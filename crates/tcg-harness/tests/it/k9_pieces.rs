@@ -766,3 +766,32 @@ fn station() {
     assert_eq!((c.power, c.toughness), (Some(5), Some(4)));
     assert!(c.has("flying") && c.has("trample"));
 }
+
+/// Damage from several sources at once, prevented by one effect: the additional effect happens
+/// once for all of it (Phantom Wurm ruling: "only one +1/+1 counter is removed").
+/// CR: 615.5, 615.13
+#[test]
+fn simultaneous_damage_prevented_once() {
+    let src = r#"(card "Phantom" (cost {0}) (types creature) (subtypes spirit) (pt 2 0)
+        (static (replace (enters h (is this)) (modify (with-counters +1/+1 4))))
+        (static (prevent (dealt-damage :to-object (o (is this))) :then (remove-counters this +1/+1 1))))
+      (card "Crossfire" (cost {0}) (types instant)
+        (spell (target t (permanents (subtype spirit))) (together (for-each c (permanents (subtype bear)) (damage c 2 t)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Grizzly Bears", "Runeclaw Bear"],
+            hand: vec!["Phantom", "Crossfire"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Phantom", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let wurm = named(&d, "Phantom").unwrap();
+    d.cast(P0, "Crossfire", &[TargetChoice::Object(wurm)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.battlefield.iter().find(|o| o.id == wurm).unwrap().damage, 0, "all prevented");
+    assert_eq!(d.game.chars(wurm).unwrap().toughness, Some(3), "one counter removed");
+}

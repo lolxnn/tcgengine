@@ -156,9 +156,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (51 lines): The rules kernel (`docs/architectures/v0.5.md` §5).
 - **`src/protocol.rs`** (266 lines): The decision protocol (v0.5 §5.10): one pending decision at a time, a small closed set of kinds, atomic choices (combinatorial choices are sequences of small ones).
   - types: `TriggerOrigin`, `Reason`, `TargetChoice`, `ManaAbility`, `DeclareKind`, `DecisionKind`, `Pending`, `Response`, `Outcome`, `RulesError`, `Audience`
-- **`src/replace.rs`** (972 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
-  - types: `Inherit`, `Pend`, `Wait`, `ProposeFrame`
-  - fns: `new`, `mixed`, `propose`, `life_cant_change`, `cant_pay_life`, `sac_forbidden`, `step_propose`, `handle_propose`, `ask_may`, `replace_first`, `protected`, `forbidden`, `replacements`, `pattern_env`, `pattern_env_in`, `affected`, `damage_results`
+- **`src/replace.rs`** (1017 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
+  - types: `Inherit`, `Pend`, `Wait`, `ProposeFrame`, `Additional`
+  - fns: `new`, `mixed`, `propose`, `life_cant_change`, `cant_pay_life`, `sac_forbidden`, `step_propose`, `handle_propose`, `ask_may`, `replace_first`, `additional_effect`, `protected`, `forbidden`, `replacements`, `pattern_env`, `pattern_env_in`, `affected`, `damage_results`
 - **`src/setup.rs`** (166 lines): Game setup and limits (v0.5 §5.12).
   - types: `Limit`, `Limits`, `PlayerSetup`, `AttackOption`, `Options`, `CommanderOptions`, `Setup`, `SetupError`
   - fns: `default`, `deck`, `canon`

@@ -77,6 +77,22 @@ pub(crate) struct ProposeFrame {
     queue: Vec<Pend>,
     done: Vec<Pend>,
     wait: Option<Wait>,
+    /// 615.5: the additional effects of preventions applied to this batch, not yet run.
+    after: Vec<Additional>,
+}
+
+/// 615.5: one prevention effect's additional effect. The effect is applied once to all the
+/// simultaneous damage it prevents (615.13; Phantom Wurm ruling), so it is run once, with the
+/// batch's totals, after the batch's last damage event. Damage to another recipient, or from
+/// another source where the pattern binds the source, is its own application.
+#[derive(Clone, Debug)]
+struct Additional {
+    rule: EventRule,
+    to: DamageTarget,
+    source: Option<ObjectId>,
+    env: Vec<Value>,
+    prevented: u32,
+    amount: u32,
 }
 
 impl ProposeFrame {
@@ -92,7 +108,7 @@ impl ProposeFrame {
                 aura_asked: false,
             })
             .collect();
-        ProposeFrame { queue, done: Vec::new(), wait: None }
+        ProposeFrame { queue, done: Vec::new(), wait: None, after: Vec::new() }
     }
 
     /// A batch whose events have different causes (state-based actions, 704.3).
@@ -108,7 +124,7 @@ impl ProposeFrame {
                 aura_asked: false,
             })
             .collect();
-        ProposeFrame { queue, done: Vec::new(), wait: None }
+        ProposeFrame { queue, done: Vec::new(), wait: None, after: Vec::new() }
     }
 }
 
@@ -141,6 +157,11 @@ impl Game {
         loop {
             if self.state.outcome().is_some() {
                 return Next::Pop;
+            }
+            if !f.after.is_empty() && !f.queue.iter().any(|p| matches!(p.event, Event::Damage { .. })) {
+                let a = f.after.remove(0);
+                let pf = self.additional_effect(a);
+                return Next::Call(Frame::Propose(f), Frame::Program(Box::new(pf)));
             }
             if f.queue.is_empty() {
                 let done = core::mem::take(&mut f.done);
@@ -629,22 +650,32 @@ impl Game {
             ReplaceAction::Prevent(_) if matches!(f.queue[0].event, Event::Damage { unpreventable: true, .. }) => None,
             // 615.5: the prevention, then the additional effect immediately afterward; 615.12:
             // with damage that can't be prevented, none is, but the additional effect happens.
-            ReplaceAction::PreventThen(up_to, program, pv) => {
+            // It is run after the batch's last damage event, once (`Additional`).
+            ReplaceAction::PreventThen(up_to, ..) => {
                 let n = up_to.as_ref().map(|e| self.eval(rule.ctx, &env, e).int().max(0) as u32);
+                let Event::Damage { source, to, amount, unpreventable, .. } = &mut f.queue[0].event else {
+                    unreachable!("prevention of damage")
+                };
+                let (to, total) = (*to, *amount);
                 let mut prevented = 0;
-                if let Event::Damage { amount, unpreventable: false, .. } = &mut f.queue[0].event {
-                    let left = n.map_or(0, |n| amount.saturating_sub(n));
-                    prevented = *amount - left;
+                if !*unpreventable {
+                    let left = n.map_or(0, |n| total.saturating_sub(n));
+                    prevented = total - left;
                     *amount = left;
                 }
+                let binds_source = matches!(&rule.rule, Rule::Replace { pattern, .. } if pattern.source.is_some());
+                let source = binds_source.then_some(*source);
                 if matches!(f.queue[0].event, Event::Damage { amount: 0, .. }) {
                     f.queue.remove(0);
                 }
-                let mut prog_env = env;
-                prog_env.resize(program.binds.len().max(prog_env.len()).max(usize::from(pv.0) + 1), Value::None);
-                prog_env[usize::from(pv.0)] = Value::Int(i64::from(prevented));
-                let pf = ProgFrame::rule(Prog::Rule(program.clone()), rule.ctx, prog_env);
-                Some(Next::Call(Frame::Propose(f.clone()), Frame::Program(Box::new(pf))))
+                match f.after.iter_mut().find(|a| a.rule.key == rule.key && a.to == to && a.source == source) {
+                    Some(a) => {
+                        a.prevented += prevented;
+                        a.amount += total;
+                    }
+                    None => f.after.push(Additional { rule, to, source, env, prevented, amount: total }),
+                }
+                None
             }
             ReplaceAction::Prevent(up_to) => {
                 let n = up_to.as_ref().map(|e| self.eval(rule.ctx, &env, e).int().max(0) as u32);
@@ -675,6 +706,20 @@ impl Game {
                 Some(Next::Call(Frame::Propose(f.clone()), Frame::Program(Box::new(pf))))
             }
         }
+    }
+
+    /// 615.5: the program of a prevention's additional effect, with the totals bound.
+    fn additional_effect(&self, a: Additional) -> ProgFrame {
+        let Rule::Replace { pattern, action: ReplaceAction::PreventThen(_, program, pv), .. } = &a.rule.rule else {
+            unreachable!("a prevention with an additional effect")
+        };
+        let mut env = a.env;
+        env.resize(program.binds.len().max(env.len()).max(usize::from(pv.0) + 1), Value::None);
+        env[usize::from(pv.0)] = Value::Int(i64::from(a.prevented));
+        if let Some(b) = pattern.amount {
+            env[usize::from(b.0)] = Value::Int(i64::from(a.amount));
+        }
+        ProgFrame::rule(Prog::Rule(program.clone()), a.rule.ctx, env)
     }
 
     /// 702.16j: a player with protection from everything.

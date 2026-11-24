@@ -113,8 +113,10 @@ each failing test and its reason):
 - `hidden` keeps only one ability per name; a second with the same name is dropped.
 - The UI's log cites rule 705 (coin flips) for a player chosen at random
   (`crates/tcg-play/src/log.rs`); no rule covers that.
-- Simultaneous damage from several sources is one event per source, so a prevention that should
-  apply once applies per source (Phantom Wurm double-blocked).
+- Simultaneous damage from several sources is one event per source. A prevention's additional
+  effect now happens once for all of it (2026-11-24, Phantom Wurm); still per event: a shield
+  (615.7) is used up in event order, where the shielded player should choose which damage it
+  prevents, and a one-shot "next time" prevention naming no source ends with the first event.
 - Loose patterns (2026-11-23): 18 open prose rows have a pattern that matches a card we play,
   so they classify nothing (`python3 -I scripts/gaps.py loose`). Each is either too broad (the
   card composes: `copy that spell` mostly copies a spell still on the stack) or a hint that the

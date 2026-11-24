@@ -2687,7 +2687,7 @@
     {
       "rule": "615.5",
       "status": "implemented",
-      "reasoning": "(prevent PATTERN [:amount Q] :then STMT…): the prevention, then the additional effect immediately afterward (ReplaceAction::PreventThen).",
+      "reasoning": "The additional effect runs once per recipient for all the simultaneous damage of a batch, with the totals, after the batch's last damage event (replace.rs, Additional).",
       "code": [
         "crates/tcg-kernel/src/replace.rs"
       ],
