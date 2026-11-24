@@ -196,7 +196,6 @@ fn add_colors_by_timestamp() {
 /// nonartifact creature.
 /// CR: 105.2c, 702.13b
 #[test]
-#[ignore = "defect: set-colors colorless sets a sixth color bit that shares-color-with reads"]
 fn set_colors_colorless_shares_no_color() {
     let src = format!(
         r#"{BEAR}
@@ -275,7 +274,6 @@ fn add_subtype_value_chosen() {
 /// adds no type.
 /// CR: 614.12a, 707.2
 #[test]
-#[ignore = "defect: no choice adds the first creature type"]
 fn add_subtype_value_without_a_choice() {
     let src = format!(
         r#"{BEAR}{CHOOSER}
@@ -297,7 +295,6 @@ fn add_subtype_value_without_a_choice() {
 /// of turn and made a Zombie for good isn't a Zombie next turn.
 /// CR: 205.3d, 613.1d
 #[test]
-#[ignore = "defect: a noncreature gains a creature type"]
 fn add_subtypes_only_of_its_types() {
     let src = r#"(card "Test Rock" (cost {0}) (types artifact))
 (card "Test Wake" (cost {0}) (types sorcery)
@@ -350,7 +347,6 @@ fn set_subtypes_basic_land_type() {
 /// go, and return with the type.
 /// CR: 205.1a, 506.4
 #[test]
-#[ignore = "defect: a creature that stops being one isn't removed from combat"]
 fn remove_types_creature_leaves_combat() {
     let src = r#"(card "Test Golem" (cost {3}) (types artifact creature) (subtypes golem) (pt 3 3))
 (card "Test Still" (cost {0}) (types instant)
@@ -456,7 +452,6 @@ fn set_base_toughness_layers() {
 /// 1/1.
 /// CR: 613.7a
 #[test]
-#[ignore = "defect: a granted static's effect uses its object's timestamp"]
 fn granted_static_has_the_grants_timestamp() {
     let src = format!(
         r#"{BEAR}
@@ -484,7 +479,6 @@ const FOLLOWER: &str = r#"(card "Test Big" (cost {1}) (types creature) (pt 2 2))
 /// changes what the first does), so it waits for it even with an earlier timestamp.
 /// CR: 613.8a, 613.8b, 613.4c
 #[test]
-#[ignore = "defect: no dependency on values in layer 7"]
 fn modify_pt_depends_on_a_changed_power() {
     for bf in [["Test Anthem", "Test Big", "Test Follower"], ["Test Follower", "Test Big", "Test Anthem"]] {
         let d = game(FOLLOWER, vec![side(&bf, &[]), Spec::default()]);
@@ -496,7 +490,6 @@ fn modify_pt_depends_on_a_changed_power() {
 /// The same with a +1/+1 counter on Big, which modifies its power in the same sublayer.
 /// CR: 613.8a, 613.4c
 #[test]
-#[ignore = "defect: counters apply after every other layer 7c effect"]
 fn modify_pt_reads_a_power_with_counters() {
     let mut d = game(FOLLOWER, vec![side(&["Test Follower", "Test Big"], &["Test Count"]), Spec::default()]);
     let f = named(&d, "Test Follower").unwrap();
@@ -509,7 +502,6 @@ fn modify_pt_reads_a_power_with_counters() {
 /// A characteristic-defining power that reads another one waits for it, whichever is older.
 /// CR: 613.8a, 613.4a, 604.3
 #[test]
-#[ignore = "defect: no dependency on values in layer 7"]
 fn cda_pt_depends_on_another_cda() {
     let src = r#"(card "Test Echo" (cost {1}) (types creature) (pt 0 0)
   (static (affect this (cda-pt (max-over k (permanents (name "Test Source")) (power k)) 4))))
@@ -525,7 +517,6 @@ fn cda_pt_depends_on_another_cda() {
 /// is determined on its own, so a creature that arrives later isn't pumped but can't be blocked.
 /// CR: 611.2c
 #[test]
-#[ignore = "defect: the rules part of a mixed effect keeps the fixed set"]
 fn mixed_effect_sets_are_independent() {
     let src = format!(
         r#"{BEAR}
@@ -585,7 +576,6 @@ fn lose_ability_by_timestamp() {
 /// its abilities by a later effect.
 /// CR: 613.1f, 613.7, 305.6
 #[test]
-#[ignore = "defect: a lent intrinsic mana ability survives losing all abilities"]
 fn lost_abilities_include_lent_mana() {
     let src = format!(
         r#"{BEAR}{MUTE}
@@ -602,7 +592,6 @@ fn lost_abilities_include_lent_mana() {
 /// A land creature that loses all abilities loses the mana ability of its basic land type.
 /// CR: 305.6, 613.1f
 #[test]
-#[ignore = "defect: an intrinsic mana ability survives losing all abilities"]
 fn lost_abilities_include_intrinsic_mana() {
     let src = format!(r#"{MUTE}(card "Test Arbor" (types land creature) (subtypes forest dryad) (pt 1 1))"#);
     let mut d = game(&src, vec![side(&["Test Arbor"], &["Test Mute"]), Spec::default()]);
@@ -615,7 +604,6 @@ fn lost_abilities_include_intrinsic_mana() {
 /// "Has all activated abilities of …" includes activated abilities that keywords represent: crew.
 /// CR: 702.122a, 602.1
 #[test]
-#[ignore = "defect: activated abilities of keywords aren't lent"]
 fn activated_abilities_of_includes_keywords() {
     let src = format!(
         r#"{BEAR}
@@ -670,7 +658,6 @@ const BECOME: &str = r#"(card "Test One" (cost {0}) (types creature) (pt 1 1))
 /// except it's 7/7 and a Golem in addition" is a 7/7 Bear Golem.
 /// CR: 707.9b, 707.2
 #[test]
-#[ignore = "defect: copying a copy drops the exceptions"]
 fn copy_of_a_copy_keeps_the_exceptions() {
     let src = format!("{BEAR}{BECOME}");
     let bf = ["Test Bear", "Test One", "Test Two"];
@@ -688,7 +675,6 @@ fn copy_of_a_copy_keeps_the_exceptions() {
 /// The same for a token copy of the copy.
 /// CR: 707.9b, 707.2
 #[test]
-#[ignore = "defect: a token copy ignores copy effects"]
 fn token_copy_of_a_copy_keeps_the_exceptions() {
     let src = format!("{BEAR}{BECOME}");
     let mut d = game(&src, vec![side(&["Test Bear", "Test One"], &["Test Become", "Test Token"]), Spec::default()]);
@@ -704,7 +690,6 @@ fn token_copy_of_a_copy_keeps_the_exceptions() {
 /// it every creature type.
 /// CR: 702.73a, 604.3a, 707.9a
 #[test]
-#[ignore = "defect: the capability gate refuses a keyword as a copy exception"]
 fn copy_except_it_has_changeling() {
     let src = format!("{BEAR}{BECOME}");
     let mut d = game(&src, vec![side(&["Test Bear", "Test One"], &["Test Shift"]), Spec::default()]);
@@ -950,7 +935,6 @@ fn block_additional_amounts() {
 /// another blocker, and a second creature with menace together with the same one.
 /// CR: 509.1a, 509.1b, 702.111b
 #[test]
-#[ignore = "defect: a blocker of several attackers has one choice in the search"]
 fn block_additional_two_menace_attackers() {
     let src = r#"(card "Test Menace" (cost {1}) (types creature) (pt 2 2) (keyword menace))
 (card "Test Many" (cost {1}) (types creature) (pt 1 9) (static (affect this (block-additional 1))))"#;
@@ -1009,7 +993,6 @@ fn goaded_attacks_a_player_not_a_planeswalker() {
 /// requirements (it attacks, twice; another player than one goader), a planeswalker only two.
 /// CR: 701.15b, 701.15c, 508.1d
 #[test]
-#[ignore = "defect: requirements aren't counted: a planeswalker is offered"]
 fn goaded_by_every_opponent() {
     let mut d =
         game(GOAD, vec![side(&["Test Bear"], &["Test Goad", "Test Goad"]), Spec::default(), side(&["Test Jace"], &[])]);
@@ -1037,7 +1020,6 @@ fn goaded_with_an_attack_tax() {
 /// Two requirements to attack different players: either may be obeyed, the active player chooses.
 /// CR: 508.1d
 #[test]
-#[ignore = "defect: only the first must-attack requirement is offered"]
 fn must_attack_two_players_is_a_choice() {
     let mut d = game(GOAD, vec![side(&["Test Bear"], &["Test Must", "Test Must"]), Spec::default(), Spec::default()]);
     let b = named(&d, "Test Bear").unwrap();
@@ -1051,7 +1033,6 @@ fn must_attack_two_players_is_a_choice() {
 /// Required once to attack P1 and twice to attack P2: the declaration obeys the most requirements.
 /// CR: 508.1d
 #[test]
-#[ignore = "defect: requirements aren't counted: the first must-attack wins"]
 fn must_attack_counts_requirements() {
     let hand = ["Test Must", "Test Must", "Test Must"];
     let mut d = game(GOAD, vec![side(&["Test Bear"], &hand), Spec::default(), Spec::default()]);
@@ -1067,7 +1048,6 @@ fn must_attack_counts_requirements() {
 /// P2 obeys two (attacks, attacks another player): a choice.
 /// CR: 508.1d, 701.15b
 #[test]
-#[ignore = "defect: must-attack hides the goaded attack"]
 fn must_attack_the_goader_is_a_choice() {
     let mut d = game(GOAD, vec![side(&["Test Bear"], &["Test Must", "Test Goad"]), Spec::default(), Spec::default()]);
     let b = named(&d, "Test Bear").unwrap();
@@ -1303,7 +1283,6 @@ fn bomb_targets(p1: &[&str]) -> (Driver, Vec<TargetChoice>) {
 /// Shroud stops an ability whose source has left the battlefield.
 /// CR: 702.18a, 113.7a
 #[test]
-#[ignore = "defect: can't-be-targeted isn't read when the source has left"]
 fn shroud_stops_an_ability_of_a_dead_source() {
     let (d, t) = bomb_targets(&["Test Veil", "Test Bear"]);
     assert_eq!(t, vec![obj(named(&d, "Test Bear").unwrap())]);
@@ -1312,7 +1291,6 @@ fn shroud_stops_an_ability_of_a_dead_source() {
 /// Protection from red stops an ability of a red source that has left the battlefield.
 /// CR: 702.16b, 113.7a, 608.2h
 #[test]
-#[ignore = "defect: protection isn't read when the source has left"]
 fn protection_stops_an_ability_of_a_dead_source() {
     let (d, t) = bomb_targets(&["Test Holy", "Test Bear"]);
     assert_eq!(t, vec![obj(named(&d, "Test Bear").unwrap())]);

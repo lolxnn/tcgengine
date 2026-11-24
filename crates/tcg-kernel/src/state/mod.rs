@@ -258,6 +258,18 @@ pub(crate) struct RecordedEffect {
     pub source_card: Option<crate::CardId>,
 }
 
+/// 707.2, 707.8a: what a token that copies an object is created from: the definition, the face
+/// that's up, a token's own power and toughness (111.3), and either the exceptions it was itself
+/// copied with or, for an object that is a copy or face down, its copiable values.
+#[derive(Clone, PartialEq, Eq, Debug, Default)]
+pub(crate) struct CopySource {
+    pub card: CardId,
+    pub transformed: bool,
+    pub pt: Option<(i32, i32)>,
+    pub except: Vec<crate::event::CopyExcept>,
+    pub values: Option<alloc::boxed::Box<crate::chars::Chars>>,
+}
+
 /// 106.6: what restricted mana may be spent on: spells matching `only`, or abilities whose
 /// source matches it, evaluated for the mana ability's source and controller.
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -319,6 +331,8 @@ pub(crate) struct Lki {
     /// 113.7a, 707.10: a spell as it last existed on the stack (its object and the decisions made
     /// casting it), so it can still be copied after it left (storm's copies of a countered spell).
     pub spell: Option<alloc::boxed::Box<(Object, StackData)>>,
+    /// 608.2h, 707.2: what a copy of it is made from, when its definition alone doesn't say.
+    pub copy: Option<alloc::boxed::Box<CopySource>>,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]

@@ -744,7 +744,6 @@ const TWIN: &str = r#"
 /// A token copy of a creature that is a copy of another: the copied values, not the card's.
 /// CR: 707.2, 707.3
 #[test]
-#[ignore = "defect: copies the card, not the copied values"]
 fn token_copy_of_a_copy() {
     let mut d = game(TWIN, vec![side(vec!["Test Shift"], vec!["Test Twin"]), side(vec!["Test Bear"], vec![])]);
     let (s, b) = (named(&d, "Test Shift"), named(&d, "Test Bear"));
@@ -759,7 +758,6 @@ fn token_copy_of_a_copy() {
 /// A token copy of a creature that has died and was a copy of another: as it last existed.
 /// CR: 707.2, 608.2h
 #[test]
-#[ignore = "defect: copies the card, not the copied values"]
 fn token_copy_of_a_dead_copy() {
     let mut d = game(TWIN, vec![side(vec!["Test Shift"], vec!["Test Reborn"]), side(vec!["Test Bear"], vec![])]);
     let (s, b) = (named(&d, "Test Shift"), named(&d, "Test Bear"));
@@ -772,7 +770,6 @@ fn token_copy_of_a_dead_copy() {
 /// can transform back.
 /// CR: 707.8a
 #[test]
-#[ignore = "defect: the token is front face up"]
 fn token_copy_of_a_transformed_permanent() {
     let src = format!(
         r#"{TWIN}
@@ -796,7 +793,6 @@ fn token_copy_of_a_transformed_permanent() {
 /// the card.
 /// CR: 707.2, 708.2a
 #[test]
-#[ignore = "defect: copies the hidden card"]
 fn token_copy_of_a_face_down_permanent() {
     let src = format!("{TWIN}\n{HIDE}");
     let mut d = game(&src, vec![side(vec!["Test Wall"], vec!["Test Hide", "Test Twin"]), Spec::default()]);
@@ -811,7 +807,6 @@ fn token_copy_of_a_face_down_permanent() {
 /// A token copy of a token that has died has the power and toughness it was created with.
 /// CR: 707.2, 111.3, 608.2h
 #[test]
-#[ignore = "defect: a dead token's power and toughness are lost"]
 fn token_copy_of_a_dead_sized_token() {
     let src = format!(
         r#"{TWIN}
@@ -831,7 +826,6 @@ fn token_copy_of_a_dead_sized_token() {
 /// 5/5 too.
 /// CR: 707.9b, 707.3
 #[test]
-#[ignore = "defect: exceptions aren't copied (recorded bound)"]
 fn token_copy_of_a_token_with_exceptions() {
     let src = format!(
         r#"{TWIN}
@@ -845,6 +839,29 @@ fn token_copy_of_a_token_with_exceptions() {
     assert_eq!(pt(&d, t), (Some(5), Some(5)));
     go(&mut d, P0, "Test Twin", &[t]);
     assert_eq!(pt(&d, token(&d, &[t])), (Some(5), Some(5)));
+}
+
+/// The same once the token with the exceptions has died: as it last existed. The exceptions of the
+/// second copy apply after those of the first.
+/// CR: 707.9b, 608.2h
+#[test]
+fn token_copy_of_a_dead_token_with_exceptions() {
+    let src = format!(
+        r#"{TWIN}
+(card "Test Big" (cost {{0}}) (types sorcery)
+  (spell (target t (permanents creature))
+    (create-token-copy t :except ((set-base-pt 5 5) (add-types artifact)))))
+(card "Test Redo" (cost {{0}}) (types sorcery)
+  (spell (target t (permanents token)) (destroy t) (create-token-copy t :except ((set-base-pt 3 3)))))"#
+    );
+    let mut d = game(&src, vec![side(vec!["Test Bear"], vec!["Test Big", "Test Redo"]), Spec::default()]);
+    let b = named(&d, "Test Bear");
+    go(&mut d, P0, "Test Big", &[b]);
+    let t = token(&d, &[]);
+    go(&mut d, P0, "Test Redo", &[t]);
+    let t = token(&d, &[]);
+    assert_eq!(pt(&d, t), (Some(3), Some(3)));
+    assert!(d.game.chars(t).unwrap().is(tcg_ir::CardType::Artifact));
 }
 
 /// A token copy copies no counters, tapped status, designations or effects; `:under` another

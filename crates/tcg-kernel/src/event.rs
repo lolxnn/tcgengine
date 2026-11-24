@@ -86,9 +86,19 @@ pub enum DamageTarget {
     Object(ObjectId),
 }
 
-/// 707.9: a token copy's exceptions: the modifications, the creating ability's `this` and `you`,
-/// and its bindings.
-pub type CopyExcept = (Vec<tcg_ir::Mod>, ObjectId, PlayerId, Vec<crate::value::Value>);
+/// What a token copy has beyond its definition (707.2): 707.8a the back face up; the copied
+/// object's copiable values, if a copy effect or being face down changed them; 707.9 its exceptions,
+/// in the order they apply.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct CopyOrigin {
+    pub transformed: bool,
+    pub values: Option<alloc::boxed::Box<crate::chars::Chars>>,
+    pub except: Vec<CopyExcept>,
+}
+
+/// 707.9: exceptions of a token copy ("except it's a 4/4 black Zombie"): the modifications, the
+/// creating ability's `this` and `you`, its bindings, and the card of `this`.
+pub type CopyExcept = (Vec<tcg_ir::Mod>, ObjectId, PlayerId, Vec<crate::value::Value>, Option<CardId>);
 
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Event {
@@ -470,9 +480,9 @@ pub enum Event {
         /// 111.3: power and toughness set by the creating effect ("an X/X token").
         pt: Option<(i32, i32)>,
         created: Vec<ObjectId>,
-        /// 707.9: a token copy's exceptions, applied as it's created (so enters triggers see
-        /// them): the modifications, the creating ability's `this` and `you`, and its bindings.
-        except: Option<alloc::boxed::Box<CopyExcept>>,
+        /// 707.2, 707.9: a token copy's copiable values beyond its definition's, applied as it's
+        /// created (so enters triggers see them).
+        copy: Option<alloc::boxed::Box<CopyOrigin>>,
     },
     /// 114.1: a player gets an emblem (`created`: filled in when applied).
     CreateEmblem {

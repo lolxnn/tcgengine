@@ -49,7 +49,8 @@ impl State {
                 s.i64(i64::from(p));
                 s.i64(i64::from(t));
             }
-            if o.transformed_at != 0 {
+            // 707.8a: a token created with its back face up has no such time.
+            if o.transformed_at != 0 || (o.transformed && o.token) {
                 s.u8(0x54);
                 s.bool(o.transformed);
                 s.u64(o.transformed_at);
@@ -228,6 +229,11 @@ impl State {
             if let Some(sp) = &l.spell {
                 s.u8(0x53);
                 alloc::format!("{sp:?}").canon(s);
+            }
+            // Written only for a permanent that was a copy, transformed, sized or face down.
+            if let Some(c) = &l.copy {
+                s.u8(0x59);
+                alloc::format!("{c:?}").canon(s);
             }
         }
         s.len(c.effects.len());

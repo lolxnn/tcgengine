@@ -81,6 +81,11 @@ impl Game {
                     designations: self.state.designations_of(id),
                     token: o.token,
                     tapped: o.tapped,
+                    copy: self
+                        .copy_source(id)
+                        .filter(|s| *s != crate::state::CopySource { card: o.card, ..Default::default() })
+                        .filter(|_| o.zone == Zone::Battlefield)
+                        .map(alloc::boxed::Box::new),
                     // (A spell's stack data exists only once something was recorded for it.)
                     spell: (o.zone == Zone::Stack && o.instance != crate::state::NO_INSTANCE).then(|| {
                         alloc::boxed::Box::new((o.clone(), self.state.stack_data(id).cloned().unwrap_or_default()))
@@ -201,6 +206,28 @@ impl Game {
             {
                 out.push((Cause::Procedure, Event::ControlChanged { object: id, from, to }, None));
             }
+        }
+        // 506.4: an attacking or blocking creature that stopped being a creature, or an attacked
+        // planeswalker that stopped being a planeswalker, is removed from combat.
+        if let Some(k) = self.state.combat() {
+            let mut lost: Vec<ObjectId> = Vec::new();
+            self.with_projection(|p| {
+                let is = |o: ObjectId, t: CardType| p.chars.get(&o).is_none_or(|c| c.is(t));
+                let fighting = k.attackers.iter().map(|a| a.0).chain(k.blocks.iter().map(|b| b.0));
+                lost.extend(fighting.filter(|&o| !is(o, CardType::Creature)));
+                let walkers = k.at_planeswalker.iter().map(|a| a.1).filter(|o| !k.lost_targets.contains(o));
+                // 506.4d: one that is still a blocking creature stays.
+                lost.extend(walkers.filter(|&o| {
+                    !is(o, CardType::Planeswalker) && !k.blocks.iter().any(|b| b.0 == o && is(o, CardType::Creature))
+                }));
+            });
+            lost.sort();
+            lost.dedup();
+            out.extend(
+                lost.into_iter()
+                    .filter(|o| self.state.battlefield().contains(o))
+                    .map(|object| (Cause::Procedure, Event::RemovedFromCombat { object }, None)),
+            );
         }
         // "Doesn't untap during its controller's next untap step": over once that step is.
         let upkeep_of: Vec<PlayerId> = self.state.log()[log_from..]

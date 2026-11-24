@@ -692,7 +692,7 @@ impl Game {
                         attacking: attacks,
                         pt,
                         created: Vec::new(),
-                        except: None,
+                        copy: None,
                     }],
                     _ => Vec::new(),
                 };
@@ -709,25 +709,10 @@ impl Game {
                 };
                 (Cause::Effect, e, Capture::Moved)
             }
-            // 707.2, 111.10: tokens that are copies of an object: created from its card, the
-            // copiable values (copy effects on it aren't followed yet: a copy of a copy is a copy
-            // of the original card).
+            // 707.2, 111.10: tokens that are copies of an object: created from its copiable values.
             Verb::CreateTokenCopy { of, count, under, except, tapped, attacking, attacks } => {
                 let n = ev(self, count).int().max(0) as u32;
-                let source = ev(self, of).objects().first().copied();
-                // 719.3d: a copy of a prototyped permanent has the prototype's characteristics
-                // (found by a conversion doubt: the token copy was the normal 6/4 Blitz Automaton).
-                let card = source.and_then(|o| {
-                    self.state
-                        .object(o)
-                        .map(|x| match self.db.prototype_of(x.card) {
-                            Some(p) if x.prototyped && matches!(x.zone, Zone::Stack | Zone::Battlefield) => p,
-                            _ => x.card,
-                        })
-                        .or_else(|| self.state.lki(o).map(|l| l.card))
-                });
-                // 707.2: a token's own power and toughness are copiable values.
-                let pt = source.and_then(|o| self.state.object(o)).and_then(|x| x.base_pt);
+                let source = ev(self, of).objects().first().copied().and_then(|o| self.copy_source(o));
                 // 800.4b, 800.4d: not under the control of a player who left.
                 let under = player(self, under).filter(|p| self.state.player(*p).lost.is_none());
                 // 508.4, 110.5b: "tapped and attacking", as for other tokens.
@@ -736,18 +721,42 @@ impl Game {
                     Ok(a) => a,
                     Err(next) => return Some(*next),
                 };
-                let e = match (card, under, n) {
-                    (Some(card), Some(controller), 1..) => {
+                let e = match (source, under, n) {
+                    (Some(s), Some(controller), 1..) => {
+                        let mut excepts = s.except;
+                        if !except.is_empty() {
+                            // 707.2: the amounts of its exceptions are fixed as it's created.
+                            let fix = |e: &Expr| Expr::Int(ev(self, e).int());
+                            let mods = except
+                                .iter()
+                                .map(|m| match m {
+                                    tcg_ir::Mod::SetBasePt(p, t) => tcg_ir::Mod::SetBasePt(fix(p), fix(t)),
+                                    _ => m.clone(),
+                                })
+                                .collect();
+                            let card = self
+                                .state
+                                .object(ctx.this)
+                                .map(|o| o.card)
+                                .or_else(|| self.state.lki(ctx.this).map(|l| l.card));
+                            excepts.push((mods, ctx.this, ctx.you, env.to_vec(), card));
+                        }
+                        let copy = (s.transformed || s.values.is_some() || !excepts.is_empty()).then(|| {
+                            alloc::boxed::Box::new(crate::event::CopyOrigin {
+                                transformed: s.transformed,
+                                values: s.values,
+                                except: excepts,
+                            })
+                        });
                         vec![Event::CreateTokens {
-                            card,
+                            card: s.card,
                             controller,
                             count: n,
                             tapped: *tapped,
                             attacking: attacks,
-                            pt,
+                            pt: s.pt,
                             created: Vec::new(),
-                            except: (!except.is_empty())
-                                .then(|| alloc::boxed::Box::new((except.clone(), ctx.this, ctx.you, env.to_vec()))),
+                            copy,
                         }]
                     }
                     _ => Vec::new(),

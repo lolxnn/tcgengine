@@ -370,13 +370,19 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
         out.retain(|t| *t != TargetChoice::Object(ctx.this));
     }
     // 702.11b hexproof (opponents' spells and abilities); 702.16b protection from the source.
-    let source = g.chars(ctx.this);
+    // 113.7a, 608.2h: the source as it last existed, if it has left its zone.
+    let source = g.chars_or_lki(ctx.this);
+    let gone = g.state.object(ctx.this).is_none();
+    let matches = |mctx: Ctx, menv: &[Value], p: &Pred| match gone {
+        false => g.matches(mctx, menv, ctx.this, p),
+        true => g.matches_in(&|o| g.chars_or_lki(o), mctx, menv, ctx.this, p),
+    };
     out.retain(|t| match t {
         TargetChoice::Object(o) => {
             g.legal_mods_env(crate::chars::Subject::Object(*o)).iter().all(|(m, mctx, menv)| match m {
                 tcg_ir::Mod::Hexproof => g.chars(*o).is_none_or(|c| c.controller == ctx.you),
                 tcg_ir::Mod::Protection(p) | tcg_ir::Mod::CantBeTargetedBy(p) => {
-                    source.is_none() || !g.matches(*mctx, menv, ctx.this, p)
+                    source.is_none() || !matches(*mctx, menv, p)
                 }
                 _ => true,
             })

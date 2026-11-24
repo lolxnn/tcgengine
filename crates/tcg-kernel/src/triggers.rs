@@ -1282,7 +1282,7 @@ mod tests {
                     attacking: Vec::new(),
                     pt: None,
                     created: Vec::new(),
-                    except: None,
+                    copy: None,
                 },
                 EventKind::BecomesTarget => Event::BecameTarget { object: q, slot: 0, target: TargetChoice::Object(o) },
                 // Not matched against events: state triggers are checked by the kernel (603.8),

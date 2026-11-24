@@ -1091,6 +1091,15 @@
       "text_hash": "ef9b78510576b38b"
     },
     {
+      "rule": "205.3d",
+      "status": "implemented",
+      "reasoning": "Subtypes gained in layer 4 that correspond to none of the types are dropped as the layer ends.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "text_hash": "57822aa5482e0e13"
+    },
+    {
       "rule": "205.3m",
       "reasoning": "The creature types are the rules' list (tcg_ir::CREATURE_TYPES) only, not subtypes found on creature cards (an artifact creature's Equipment). (all-creature-types), (no-creature-types) in layer 4. Test census_c1::all_and_no_creature_types.",
       "code": [
@@ -1475,9 +1484,11 @@
     },
     {
       "rule": "506.4",
-      "reasoning": "Phasing out and a change of control remove from combat (remove_from_combat in apply.rs).",
+      "status": "implemented",
+      "reasoning": "Phasing out and a change of control (remove_from_combat in apply.rs); after each batch, an attacker or blocker that isn't a creature or an attacked planeswalker that isn't one (after_batch).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/frames/events.rs"
       ],
       "text_hash": "0e0b70e3459bc10d"
     },
@@ -1535,7 +1546,7 @@
     {
       "rule": "508.1d",
       "status": "implemented",
-      "reasoning": "(must-attack X) forces an attack on X; (must-attack) with no argument requires an attack on any player or planeswalker: Done isn't offered until it attacks. A requirement binds only toward a defender the restrictions allow and that costs nothing to attack (no one must pay a cost to attack).",
+      "reasoning": "Each creature's attacks are ranked by the requirements they obey (must-attack, goad 701.15b-d); only those obeying at least as many as the best free attack are offered, and Done isn't while one could be obeyed. No restriction spans attackers, so each is judged alone.",
       "code": [
         "crates/tcg-kernel/src/frames/mod.rs"
       ],
@@ -2579,6 +2590,15 @@
       "text_hash": "981a7f8764f05cfe"
     },
     {
+      "rule": "613.2c",
+      "status": "implemented",
+      "reasoning": "copiable_values: the base values and layer 1 alone (copy effects with exceptions, 707.9b; face-down, 613.2b), or last known (Lki.copy).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "text_hash": "616bebf981e2b7b3"
+    },
+    {
       "rule": "613.4",
       "status": "partial",
       "reasoning": "7b set, 7c modify, 7d switch; 7a (CDAs) and counters later.",
@@ -2631,6 +2651,15 @@
       "text_hash": "6d885f13d3cdb992"
     },
     {
+      "rule": "613.7a",
+      "status": "partial",
+      "reasoning": "A static ability's effect has the later of its object's timestamp and that of the effect that granted it. New timestamps on receiving one (613.7e) keep that.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "text_hash": "03a7637bc89614da"
+    },
+    {
       "rule": "613.7f",
       "status": "implemented",
       "reasoning": "Event::TurnFace sets a new timestamp on a permanent that turns.",
@@ -2656,7 +2685,7 @@
     {
       "rule": "613.8a",
       "status": "partial",
-      "reasoning": "613.8: an effect waits for those it depends on (decided by applying the other to a copy), else timestamps. Effects already applying (613.6) and effects from a resolved spell or ability (fixed set and values, 611.2c-d) can't depend on anything: taken once per layer, only static abilities' effects re-instantiated at each pick (census r1: hundreds of until-end-of-turn effects made projection cubic).",
+      "reasoning": "613.8: an effect waits for those it depends on (decided by applying the other to a copy), else timestamps. The set of an effect already applying (613.6) or from a resolved spell or ability (611.2c) is fixed; in layer 7 every effect whose amounts read a power or toughness also waits for one that changes them. Counters apply first in layer 7c.",
       "code": [
         "crates/tcg-kernel/src/chars.rs"
       ],
@@ -4750,6 +4779,15 @@
         "crates/tcg-kernel/src/chars.rs"
       ],
       "text_hash": "33a26fb7fd4088a4"
+    },
+    {
+      "rule": "707.8a",
+      "status": "implemented",
+      "reasoning": "copy_source: a token copy has both faces and enters with the same face up; its recorded exceptions modify both. A copy of an object that is a copy has its values and one face.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "text_hash": "e9c6ccb47a18ba7d"
     },
     {
       "rule": "707.9",

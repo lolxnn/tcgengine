@@ -567,78 +567,63 @@ impl Game {
                                 .is_some_and(|c| c.is(CardType::Planeswalker) && defenders.contains(&c.controller))
                         })
                         .collect();
-                    // 508.1d: a creature that attacks a player or planeswalker "if able" is offered
-                    // only that attack, and the declaration can't end without it.
+                    // 508.1d: each creature's attack must obey as many requirements as any attack of
+                    // it that the restrictions allow and that has no cost; only those are offered,
+                    // and the declaration can't end while one that could obey some isn't attacking.
+                    // (No restriction spans several attackers, so each creature is judged alone.)
                     let mut required = false;
-                    // An attack the restrictions allow, without a cost to attack (508.1d).
-                    let free =
-                        |a: ObjectId, p: PlayerId| self.may_attack(a, p) && self.attack_cost(&[(a, p)]).is_none();
                     for a in self.attack_candidates(declared) {
                         let mods = self.legal_mods_env(Subject::Object(a));
-                        let must = mods.iter().find_map(|(m, ctx, env)| match m {
-                            // 508.1d: a requirement is obeyed only as far as the restrictions allow,
-                            // and never by paying a cost to attack.
-                            Mod::MustAttack(Some(e)) => match self.eval(*ctx, env, e) {
-                                crate::value::Value::Player(p) if defenders.contains(&p) && free(a, p) => {
-                                    Some(Response::Attack { attacker: a, defender: p })
+                        let mut anywhere = 0;
+                        let mut at: Vec<crate::value::Value> = Vec::new();
+                        // 701.15d: each player that goaded it counts once.
+                        let mut goaders: Vec<PlayerId> = Vec::new();
+                        for (m, ctx, env) in &mods {
+                            match m {
+                                Mod::MustAttack(None) => anywhere += 1,
+                                Mod::MustAttack(Some(e)) => at.push(self.eval(*ctx, env, e)),
+                                Mod::Goaded(e) => goaders.extend(self.eval(*ctx, env, e).players()),
+                                _ => {}
+                            }
+                        }
+                        goaders.sort();
+                        goaders.dedup();
+                        // 701.15b: goaded: it attacks if able, and a player other than that goader if
+                        // able (a planeswalker is no player).
+                        let obeyed = |r: &Response| {
+                            let goads = match r {
+                                Response::Attack { defender, .. } => {
+                                    goaders.iter().map(|g| if g == defender { 1 } else { 2 }).sum::<usize>()
                                 }
-                                crate::value::Value::Object(w)
-                                    if walkers.contains(&w) && free(a, self.controller(w)) =>
-                                {
-                                    Some(Response::AttackPlaneswalker { attacker: a, planeswalker: w })
-                                }
-                                _ => None,
-                            },
-                            _ => None,
-                        });
-                        // 701.15b: goaded: it attacks each combat if able, a player other than its
-                        // goaders if able (only those attacks are offered then: the declaration
-                        // obeys the most requirements, 508.1d).
-                        let goaders: Vec<PlayerId> = mods
+                                _ => goaders.len(),
+                            };
+                            let aimed = at.iter().filter(|v| match r {
+                                Response::Attack { defender, .. } => v.players().contains(defender),
+                                Response::AttackPlaneswalker { planeswalker, .. } => v.objects().contains(planeswalker),
+                                _ => false,
+                            });
+                            anywhere + goads + aimed.count()
+                        };
+                        let options: Vec<(Response, PlayerId)> = defenders
                             .iter()
-                            .filter_map(|(m, ctx, env)| match m {
-                                Mod::Goaded(e) => Some(self.eval(*ctx, env, e).players()),
-                                _ => None,
-                            })
-                            .flatten()
+                            .map(|&d| (Response::Attack { attacker: a, defender: d }, d))
+                            .chain(walkers.iter().map(|&w| {
+                                (Response::AttackPlaneswalker { attacker: a, planeswalker: w }, self.controller(w))
+                            }))
+                            .filter(|(_, d)| self.may_attack(a, *d))
                             .collect();
-                        if must.is_none() && !mods.iter().all(|(m, _, _)| !matches!(m, Mod::Goaded(_))) {
-                            let others: Vec<PlayerId> =
-                                defenders.iter().copied().filter(|&d| free(a, d) && !goaders.contains(&d)).collect();
-                            if !others.is_empty() {
-                                required = true;
-                                out.extend(others.into_iter().map(|d| Response::Attack { attacker: a, defender: d }));
-                                continue;
-                            }
-                            if defenders.iter().any(|&d| free(a, d)) {
-                                required = true;
-                            }
-                        }
-                        // "attacks each combat if able": any defender, but it must attack (if it
-                        // can attack one for free, 508.1d).
-                        if must.is_none()
-                            && mods.iter().any(|(m, _, _)| *m == Mod::MustAttack(None))
-                            && defenders.iter().any(|&d| free(a, d))
-                        {
-                            required = true;
-                        }
-                        if let Some(r) = must {
-                            required = true;
-                            out.push(r);
-                            continue;
-                        }
-                        out.extend(
-                            defenders
+                        let most = if anywhere == 0 && at.is_empty() && goaders.is_empty() {
+                            0
+                        } else {
+                            options
                                 .iter()
-                                .filter(|&&d| self.may_attack(a, d))
-                                .map(|&d| Response::Attack { attacker: a, defender: d }),
-                        );
-                        out.extend(
-                            walkers
-                                .iter()
-                                .filter(|&&w| self.may_attack(a, self.controller(w)))
-                                .map(|&w| Response::AttackPlaneswalker { attacker: a, planeswalker: w }),
-                        );
+                                .filter(|(_, d)| self.attack_cost(&[(a, *d)]).is_none())
+                                .map(|(r, _)| obeyed(r))
+                                .max()
+                                .unwrap_or(0)
+                        };
+                        required |= most > 0;
+                        out.extend(options.into_iter().map(|x| x.0).filter(|r| obeyed(r) >= most));
                     }
                     if !required {
                         out.push(Response::Done);

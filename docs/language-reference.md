@@ -507,7 +507,7 @@ The player gets an emblem with those abilities (114.1).
 
 `(create-token-copy OBJECT [:count N] [:under P] [:except (MOD…)] [:tapped] [:attacking] [:attacks TARGET])`
 
-Create tokens that are copies of the object (707.2), with the exceptions given (707.9). `as` binds them.
+Create tokens that are copies of the object (707.2: as modified by copy effects and being face down; of the face that is up, 707.8a; as it last existed if it left), with the exceptions given, which are part of the tokens' copiable values too (707.9b). `as` binds them.
 
 ### `create-tokens`
 

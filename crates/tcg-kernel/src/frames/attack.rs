@@ -182,13 +182,7 @@ impl Game {
                 continue;
             }
             // 509.1a: one attacker each, plus any additional creatures it can block.
-            let can_block: u32 = 1 + own
-                .iter()
-                .map(|(m, ctx, env)| match m {
-                    Mod::BlockAdditional(n) => self.eval(*ctx, env, n).int().max(0) as u32,
-                    _ => 0,
-                })
-                .sum::<u32>();
+            let can_block = self.block_capacity(id);
             if declared.iter().filter(|d| d.0 == id).count() as u32 >= can_block {
                 continue;
             }
@@ -220,6 +214,18 @@ impl Game {
             }
         }
         out
+    }
+
+    /// 509.1a: how many attackers a creature can block: one, plus any additional creatures.
+    pub(crate) fn block_capacity(&self, id: ObjectId) -> u32 {
+        1 + self
+            .legal_mods_env(Subject::Object(id))
+            .iter()
+            .map(|(m, ctx, env)| match m {
+                Mod::BlockAdditional(n) => self.eval(*ctx, env, n).int().max(0) as u32,
+                _ => 0,
+            })
+            .sum::<u32>()
     }
 
     pub(super) fn finish_blockers(&mut self, declared: Vec<(ObjectId, ObjectId)>) -> Next {

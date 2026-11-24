@@ -92,7 +92,8 @@ pub struct Chars {
     pub abilities: Vec<AbilityInst>,
     /// 305.6: the basic land types' mana abilities ("{T}: Add {G}") lent by an effect that grants
     /// the activated abilities of lands (`abilities-of`): bits W U B R G. A land's own come from
-    /// its subtypes. (Lent ones were missing: Steward of the Harvest; found by XMage.)
+    /// its subtypes. (Lent ones were missing: Steward of the Harvest; found by XMage.) Bit 7: the
+    /// object has lost all abilities (613.1f), those of its own basic land types with them.
     pub lent_mana: u8,
 }
 
@@ -100,10 +101,26 @@ impl Chars {
     pub fn is(&self, t: CardType) -> bool {
         self.types.contains(&t)
     }
+    /// 305.6: the basic land types' mana abilities it has, its own and those lent to it: bits W U
+    /// B R G.
+    pub fn intrinsic_mana(&self) -> u8 {
+        let mut m = self.lent_mana & 0x1f;
+        if self.lent_mana & LOST_OWN_MANA == 0 && self.is(CardType::Land) {
+            for (i, t) in BASIC_LAND_TYPES.iter().enumerate() {
+                if self.subtypes.iter().any(|s| s == t) {
+                    m |= 1 << i;
+                }
+            }
+        }
+        m
+    }
     pub fn has(&self, keyword: &str) -> bool {
         self.abilities.iter().any(|a| matches!(&a.def, AbilityRef::Keyword(k) if k == keyword))
     }
 }
+
+/// In `Chars::lent_mana`: its own basic land types' mana abilities are lost.
+const LOST_OWN_MANA: u8 = 0x80;
 
 /// Who a legality rule applies to.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -251,6 +268,42 @@ fn colors_of(cost: Option<ManaCost>) -> u8 {
     cost.map_or(0, |c| c.color_bits())
 }
 
+/// Does the modification add subtypes (205.3d)?
+fn gains_subtypes(m: &Mod) -> bool {
+    matches!(m, Mod::SetSubtypes(_) | Mod::AddSubtypes(_) | Mod::AddSubtypeValue(_) | Mod::AllCreatureTypes)
+}
+
+/// 205.3d: only subtypes that correspond to one of the object's types.
+fn own_subtypes(c: &mut Chars) {
+    let types = &c.types;
+    c.subtypes.retain(|s| {
+        let set = crate::subtypes::set_of(s);
+        types.iter().any(|&t| set.correlated(t))
+    });
+}
+
+/// Does an amount read a power or toughness (what layer 7 changes)? Decided on its debug form, as
+/// it is written, without building the text.
+fn reads_pt(e: &tcg_ir::Expr) -> bool {
+    use core::fmt::Write;
+    struct Find(bool);
+    impl Write for Find {
+        fn write_str(&mut self, s: &str) -> core::fmt::Result {
+            if s.contains("Power") || s.contains("Toughness") {
+                self.0 = true;
+                return Err(core::fmt::Error);
+            }
+            Ok(())
+        }
+    }
+    if matches!(e, tcg_ir::Expr::Int(_)) {
+        return false;
+    }
+    let mut f = Find(false);
+    let _ = write!(f, "{e:?}");
+    f.0
+}
+
 type Partial = BTreeMap<ObjectId, Chars>;
 
 /// A hypothetical overlay (614.12): this object on the battlefield under this controller.
@@ -390,31 +443,49 @@ impl Game {
         {
             return Some(c);
         }
-        let mut c = self.card_chars(card, o.controller);
-        if o.instance == NO_INSTANCE {
-            c.abilities.clear(); // an ability on the stack has no abilities of its own
-        }
+        // An ability on the stack has no abilities of its own.
+        let mut c = self.card_chars(card, o.controller, o.instance != NO_INSTANCE);
         // 111.3: a token's P/T set by the effect that created it.
         if let Some((p, t)) = o.base_pt {
             (c.power, c.toughness) = (Some(p), Some(t));
         }
-        // 712.6d: a nonmodal card back face up has its front face's mana value; a modal
-        // back face, an Adventure (716.3b) and a split half (709.3b) have their own.
-        let modal = self.db.def(o.card).modal;
-        let face = if o.transformed && !modal { self.db.def(o.card) } else { self.db.def(card) };
-        // 202.3e: on the stack, each {X} counts as the number chosen for it (it was left
-        // out: Blaze with X=3 had mana value 1; found by XMage).
-        let x = match (o.zone, face.mana_cost) {
-            (crate::state::Zone::Stack, Some(c)) if c.x > 0 => c.x * self.state.stack_data(id).map_or(0, |sd| sd.x),
-            _ => 0,
-        };
-        c.mana_value = face.mana_cost.map_or(0, |c| c.mana_value()) + x;
+        // 712.6d: a nonmodal card back face up has its front face's mana value; a modal back face, an
+        // Adventure (716.3b) and a split half (709.3b) have their own.
+        if o.transformed && !self.db.def(o.card).modal {
+            c.mana_value = self.db.def(o.card).mana_cost.map_or(0, |m| m.mana_value());
+        }
+        // 202.3e: on the stack, each {X} counts as the number chosen for it (it was left out: Blaze
+        // with X=3 had mana value 1; found by XMage).
+        if o.zone == Zone::Stack
+            && let Some(x) = c.mana_cost.map(|m| m.x).filter(|x| *x > 0)
+        {
+            c.mana_value += x * self.state.stack_data(id).map_or(0, |sd| sd.x);
+        }
         Some(c)
     }
 
-    /// The characteristics printed on a card (or one of its faces), under `controller`.
-    fn card_chars(&self, card: CardId, controller: PlayerId) -> Chars {
+    /// The characteristics printed on a definition (a face's, for a card with several).
+    fn card_chars(&self, card: CardId, controller: PlayerId, with_abilities: bool) -> Chars {
         let d = self.db.def(card);
+        let abilities = if with_abilities {
+            d.abilities
+                .iter()
+                .enumerate()
+                .filter_map(|(i, a)| match a {
+                    // A printed keyword's arguments are constants (`flashback {2}{U}`).
+                    Ability::Keyword(k, args) => Some(AbilityInst {
+                        def: AbilityRef::Keyword(k.clone()),
+                        args: args.iter().map(crate::interp::constant).collect(),
+                        provenance: Provenance::Printed,
+                    }),
+                    // A hidden ability is only granted by an effect of the card (`GrantOwn`).
+                    Ability::Hidden(_) => None,
+                    _ => Some(AbilityInst::printed(AbilityRef::Card { card, index: i as u16 })),
+                })
+                .collect()
+        } else {
+            Vec::new()
+        };
         Chars {
             card,
             name: d.name.clone(),
@@ -444,22 +515,7 @@ impl Game {
             toughness: d.toughness,
             mana_value: d.mana_cost.map_or(0, |c| c.mana_value()),
             controller,
-            abilities: d
-                .abilities
-                .iter()
-                .enumerate()
-                .filter_map(|(i, a)| match a {
-                    // A printed keyword's arguments are constants (`flashback {2}{U}`).
-                    Ability::Keyword(k, args) => Some(AbilityInst {
-                        def: AbilityRef::Keyword(k.clone()),
-                        args: args.iter().map(crate::interp::constant).collect(),
-                        provenance: Provenance::Printed,
-                    }),
-                    // A hidden ability is only granted by an effect of the card (`GrantOwn`).
-                    Ability::Hidden(_) => None,
-                    _ => Some(AbilityInst::printed(AbilityRef::Card { card, index: i as u16 })),
-                })
-                .collect(),
+            abilities,
             lent_mana: 0,
         }
     }
@@ -562,7 +618,7 @@ impl Game {
         };
         match other {
             Some(card) if c.card != card || o.face_down => {
-                let mut k = self.card_chars(card, c.controller);
+                let mut k = self.card_chars(card, c.controller, true);
                 k.lent_mana = c.lent_mana;
                 Some(k)
             }
@@ -618,7 +674,8 @@ impl Game {
     }
 
     /// Instantiate the static abilities of every object, from the partial projection.
-    fn instantiate(&self, partial: &Partial, which: Pass, hyp: Hyp) -> Vec<(Inst, Rule)> {
+    /// `applied`: the effects applied so far, whose grants' timestamps 613.7a reads.
+    fn instantiate(&self, partial: &Partial, which: Pass, hyp: Hyp, applied: &[Inst]) -> Vec<(Inst, Rule)> {
         let mut out = Vec::new();
         for (&id, c) in partial {
             let Some(o) = self.state.object(id) else { continue };
@@ -696,14 +753,20 @@ impl Game {
                             _ => Vec::new(),
                         };
                         let key = (0u8, (u64::from(id.0.slot) << 32) | u64::from(id.0.generation), ai, ri as u32);
+                        // 613.7a: its object's timestamp, or that of the effect that granted the
+                        // ability, whichever is later.
+                        let timestamp = match inst.provenance {
+                            Provenance::Printed => o.timestamp,
+                            Provenance::Granted { key, .. } | Provenance::Query { key, .. } => applied
+                                .iter()
+                                .find(|l| l.key == key)
+                                .map_or(o.timestamp, |l| l.timestamp.max(o.timestamp)),
+                        };
                         let card = match &inst.def {
                             AbilityRef::Card { card, .. } => Some(*card),
                             AbilityRef::Keyword(_) => None,
                         };
-                        out.push((
-                            Inst { key, timestamp: o.timestamp, ctx, env: args.clone(), set, mods, card },
-                            r.clone(),
-                        ));
+                        out.push((Inst { key, timestamp, ctx, env: args.clone(), set, mods, card }, r.clone()));
                     }
                 }
             }
@@ -829,7 +892,7 @@ impl Game {
         }
         let recorded = self.recorded();
         // Fast path: no static ability functions anywhere and no recorded effect.
-        if recorded.is_empty() && self.instantiate(&partial, Pass::Exists, hyp).is_empty() {
+        if recorded.is_empty() && self.instantiate(&partial, Pass::Exists, hyp, &[]).is_empty() {
             let mut partial = partial;
             self.apply_keyword_counters(&mut partial);
             self.apply_counters(&mut partial);
@@ -839,6 +902,12 @@ impl Game {
         for layer in LAYERS {
             if layer == Layer::Ability {
                 self.apply_keyword_counters(&mut partial);
+            }
+            // 613.4c: counters that modify power and toughness apply in layer 7c too: first, as
+            // they depend on nothing, and an effect that reads a power they change depends on them
+            // (613.8a); among independent modifications the order doesn't matter.
+            if layer == Layer::PtModify {
+                self.apply_counters(&mut partial);
             }
             // The effects whose existence, set and values can't change while the layers apply
             // (613.6: already applying; 611.2c-d: from a resolved spell or ability) are taken once
@@ -861,7 +930,7 @@ impl Game {
             loop {
                 let started: alloc::collections::BTreeSet<_> = latched.iter().map(|l| l.key).collect();
                 let statics: Vec<Inst> = self
-                    .instantiate(&partial, Pass::Layer(layer), hyp)
+                    .instantiate(&partial, Pass::Layer(layer), hyp, &latched)
                     .into_iter()
                     .map(|(i, _)| i)
                     .filter(|i| {
@@ -882,9 +951,12 @@ impl Game {
                     .position(|c| {
                         // 613.6: an effect that already started applying keeps applying to the same
                         // set; its existence and set can't depend on anything.
-                        started.contains(&c.key)
-                            || c.key.0 == 1
-                            || !cands.iter().any(|d| d.key != c.key && self.depends(&partial, layer, c, d, hyp))
+                        let fixed = started.contains(&c.key) || c.key.0 == 1;
+                        // ... but in layer 7 what it does can, if its amounts aren't fixed.
+                        if fixed && !Self::pt_reader(layer, c) {
+                            return true;
+                        }
+                        !cands.iter().any(|d| d.key != c.key && self.depends(&partial, layer, c, d, hyp, fixed))
                     })
                     .unwrap_or(0);
                 let inst = cands[pick].clone();
@@ -896,20 +968,31 @@ impl Game {
                     latched.push(inst);
                 }
             }
-            // 613.4c: counters that modify power and toughness apply in layer 7c too.
-            if layer == Layer::PtModify {
-                self.apply_counters(&mut partial);
+            // 205.3d: once the types are settled (an effect adding a subtype waits for one giving
+            // the type, 613.8a), a subtype gained that corresponds to none of them goes.
+            if layer == Layer::Type {
+                for l in latched.iter().filter(|l| applied.contains(&l.key) && l.mods.iter().any(gains_subtypes)) {
+                    for s in &l.set {
+                        if let Subject::Object(id) = s
+                            && let Some(c) = partial.get_mut(id)
+                        {
+                            own_subtypes(c);
+                        }
+                    }
+                }
             }
         }
         // Rules from the final abilities (v0.5 §5.4.3).
         let mut proj = Projection { chars: partial.clone(), ..Projection::default() };
-        for (mut inst, rule) in self.instantiate(&partial, Pass::Final, hyp).into_iter().chain(recorded) {
+        for (mut inst, rule) in self.instantiate(&partial, Pass::Final, hyp, &[]).into_iter().chain(recorded) {
             // 611.2c: only an effect changing characteristics or control fixes its set; a rule
             // effect ("creatures without flying can't block this turn") applies to whatever
             // matches as the game goes on.
+            // The parts of one that does both are independent.
             if inst.key.0 == 1
                 && let Rule::Affect { set, mods } = &rule
-                && mods.iter().all(|m| layer_of(m).is_none())
+                && mods.iter().any(|m| layer_of(m).is_none())
+                && (matches!(set, tcg_ir::Expr::Objects { .. }) || mods.iter().all(|m| layer_of(m).is_none()))
             {
                 inst.set = self.subjects_env(&partial, inst.ctx, &inst.env, set);
             }
@@ -955,13 +1038,18 @@ impl Game {
 
     /// 613.8a: does `a` depend on `b` (same layer, applying `b` changes `a`'s existence or what it
     /// applies to)? Decided by applying `b` to a copy of the partial projection.
-    fn depends(&self, partial: &Partial, layer: Layer, a: &Inst, b: &Inst, hyp: Hyp) -> bool {
-        if a.key.0 == 1 {
-            return false; // a recorded effect's existence and affected set are fixed
-        }
+    fn depends(&self, partial: &Partial, layer: Layer, a: &Inst, b: &Inst, hyp: Hyp, fixed: bool) -> bool {
+        let reader = Self::pt_reader(layer, a);
         let mut trial = partial.clone();
         self.apply_layer(&mut trial, layer, b);
-        let after = self.instantiate(&trial, Pass::Layer(layer), hyp);
+        // "… or what it does to any of the things it applies to": in layer 7, its amounts.
+        if reader && self.pt_amounts(partial, layer, a) != self.pt_amounts(&trial, layer, a) {
+            return true;
+        }
+        if fixed {
+            return false; // its existence and affected set are fixed
+        }
+        let after = self.instantiate(&trial, Pass::Layer(layer), hyp, &[]);
         match after.iter().find(|(i, _)| i.key == a.key) {
             None => true,
             Some((i, _)) if i.set != a.set => true,
@@ -1009,6 +1097,35 @@ impl Game {
             }
             Some(_) => false,
         }
+    }
+
+    /// Does the effect's part in this sublayer of layer 7 read powers or toughnesses?
+    fn pt_reader(layer: Layer, inst: &Inst) -> bool {
+        layer >= Layer::PtCda
+            && inst.mods.iter().filter(|m| layer_of(m) == Some(layer)).any(|m| match m {
+                Mod::CdaPt(a, b) | Mod::SetBasePt(a, b) | Mod::ModifyPt(a, b) => reads_pt(a) || reads_pt(b),
+                Mod::SetBaseToughness(t) => reads_pt(t),
+                _ => false,
+            })
+    }
+
+    /// The amounts of an effect in a sublayer of layer 7, for each object it applies to.
+    fn pt_amounts(&self, partial: &Partial, layer: Layer, inst: &Inst) -> Vec<(i64, i64)> {
+        let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
+        let mut out = Vec::new();
+        for s in &inst.set {
+            let Subject::Object(id) = s else { continue };
+            let ctx = Ctx { it: Some(*id), ..inst.ctx };
+            let num = |e: &tcg_ir::Expr| self.eval_in(&view, ctx, &inst.env, e).int();
+            for m in inst.mods.iter().filter(|m| layer_of(m) == Some(layer)) {
+                match m {
+                    Mod::CdaPt(a, b) | Mod::SetBasePt(a, b) | Mod::ModifyPt(a, b) => out.push((num(a), num(b))),
+                    Mod::SetBaseToughness(t) => out.push((0, num(t))),
+                    _ => {}
+                }
+            }
+        }
+        out
     }
 
     /// 122.1a, 613.4c: +1/+1 and -1/-1 counters.
@@ -1066,6 +1183,15 @@ impl Game {
     fn apply_layer(&self, partial: &mut Partial, layer: Layer, inst: &Inst) {
         for &s in &inst.set {
             let Subject::Object(id) = s else { continue };
+            // 613.2b: face down, it has the characteristics 708.2 gives it, whatever it is a copy of.
+            if layer == Layer::Copy
+                && self
+                    .state
+                    .object(id)
+                    .is_some_and(|o| o.face_down && matches!(o.zone, Zone::Stack | Zone::Battlefield))
+            {
+                continue;
+            }
             for (mi, m) in inst.mods.iter().enumerate().filter(|(_, m)| layer_of(m) == Some(layer)) {
                 let ctx = Ctx { it: Some(id), ..inst.ctx };
                 // Read what the modification needs before changing anything (no copy of the
@@ -1091,7 +1217,11 @@ impl Game {
                         }
                         Mod::SetBasePt(a, b) | Mod::ModifyPt(a, b) | Mod::CdaPt(a, b) => (None, None, num(a), num(b)),
                         Mod::SetBaseToughness(t) => (None, None, 0, num(t)),
-                        Mod::AddSubtypeValue(e) => (None, None, num(e), 0),
+                        // 614.12a: no type chosen (a copy that never entered): no type.
+                        Mod::AddSubtypeValue(e) => match self.eval_in(&view, ctx, &inst.env, e) {
+                            crate::value::Value::Int(n) => (None, None, n as i32, 0),
+                            _ => (None, None, -1, 0),
+                        },
                         _ => (None, None, 0, 0),
                     }
                 };
@@ -1104,8 +1234,15 @@ impl Game {
                         let db = &self.db;
                         let wanted = |a: &AbilityInst| match (&a.def, kind) {
                             (_, tcg_ir::AbilityKind::All) => true,
+                            // 702.1: a keyword stands for its abilities (crew and equip for an
+                            // activated one, annihilator for a triggered one).
+                            (AbilityRef::Keyword(k), tcg_ir::AbilityKind::Activated) => {
+                                db.keyword(k).iter().any(|x| matches!(x.unhidden(), Ability::Activated { .. }))
+                            }
+                            (AbilityRef::Keyword(k), tcg_ir::AbilityKind::Triggered) => {
+                                db.keyword(k).iter().any(|x| matches!(x.unhidden(), Ability::Triggered { .. }))
+                            }
                             (AbilityRef::Keyword(_), tcg_ir::AbilityKind::Static) => true,
-                            (AbilityRef::Keyword(_), _) => false,
                             (AbilityRef::Card { card, index }, k) => {
                                 matches!(
                                     (db.def(*card).abilities.get(*index as usize).map(|x| x.unhidden()), k),
@@ -1140,14 +1277,7 @@ impl Game {
                             .into_iter()
                             .filter(|&o| o != id)
                             .filter_map(view)
-                            .filter(|c| c.is(CardType::Land))
-                            .fold(0u8, |m, c| {
-                                ["plains", "island", "swamp", "mountain", "forest"]
-                                    .iter()
-                                    .enumerate()
-                                    .filter(|(_, t)| c.subtypes.iter().any(|s| s == *t))
-                                    .fold(m, |m, (i, _)| m | 1 << i)
-                            })
+                            .fold(0u8, |m, c| m | c.intrinsic_mana())
                     }
                     _ => 0,
                 };
@@ -1193,59 +1323,8 @@ impl Game {
                                 *c = r;
                             }
                             // 707.9b: exceptions are part of the copiable values.
-                            for x in except {
-                                match x {
-                                    Mod::AddSubtypes(v) => {
-                                        c.subtypes.extend(v.iter().cloned());
-                                        c.subtypes.sort();
-                                        c.subtypes.dedup();
-                                    }
-                                    Mod::AddTypes(v) => {
-                                        c.types.extend(v.iter().copied());
-                                        c.types.sort();
-                                        c.types.dedup();
-                                    }
-                                    Mod::RemoveSupertypes(v) => c.supertypes.retain(|s| !v.contains(s)),
-                                    // "except it has menace" (Voq; found by XMage: it was dropped).
-                                    Mod::AddAbility(a) if matches!(a.as_ref(), Ability::Keyword(..)) => {
-                                        let Ability::Keyword(k, es) = a.as_ref() else { unreachable!() };
-                                        c.abilities.push(AbilityInst {
-                                            def: AbilityRef::Keyword(k.clone()),
-                                            args: es.iter().map(crate::interp::constant).collect(),
-                                            provenance: Provenance::Granted { source: inst.ctx.this, key: inst.key },
-                                        });
-                                    }
-                                    Mod::GrantOwn(i) => {
-                                        if let Some(card) = own_card {
-                                            c.abilities.push(AbilityInst {
-                                                def: AbilityRef::Card { card, index: *i },
-                                                args: Vec::new(),
-                                                provenance: Provenance::Granted {
-                                                    source: inst.ctx.this,
-                                                    key: inst.key,
-                                                },
-                                            });
-                                        }
-                                    }
-                                    // "except it's 7/7": the copy's power and toughness; 707.9d: a
-                                    // characteristic-defining P/T ability isn't copied.
-                                    Mod::SetBasePt(tcg_ir::Expr::Int(p), tcg_ir::Expr::Int(t)) => {
-                                        c.power = Some(*p as i32);
-                                        c.toughness = Some(*t as i32);
-                                        let db = &self.db;
-                                        c.abilities.retain(|a| match &a.def {
-                                            AbilityRef::Card { card, index } => {
-                                                !db.def(*card).abilities.get(*index as usize).is_some_and(|ab| {
-                                                    matches!(ab.unhidden(), tcg_ir::Ability::Static { rules, .. }
-                                                        if rules.iter().any(|r| matches!(r, tcg_ir::Rule::Affect { mods, .. }
-                                                            if mods.iter().any(|m| matches!(m, Mod::CdaPt(..))))))
-                                                })
-                                            }
-                                            AbilityRef::Keyword(_) => true,
-                                        });
-                                    }
-                                    _ => {}
-                                }
+                            if !except.is_empty() {
+                                self.apply_exceptions(partial, inst, id, except);
                             }
                         }
                     }
@@ -1340,10 +1419,11 @@ impl Game {
                         c.subtypes.dedup();
                     }
                     Mod::AddSubtypeValue(_) => {
-                        if let Some(t) = self.db.creature_types().get(pt_a.max(0) as usize)
-                            && !c.subtypes.contains(t)
+                        if let Ok(i) = usize::try_from(pt_a)
+                            && let Some(t) = self.db.creature_types().get(i).cloned()
+                            && !c.subtypes.contains(&t)
                         {
-                            c.subtypes.push(t.clone());
+                            c.subtypes.push(t);
                             c.subtypes.sort();
                         }
                     }
@@ -1352,8 +1432,11 @@ impl Game {
                         c.subtypes.sort();
                         c.subtypes.dedup();
                     }
-                    Mod::SetColors(cs) => c.colors = cs.iter().fold(0u8, |m, &x: &ColorIndex| m | 1 << x),
-                    Mod::AddColors(cs) => c.colors |= cs.iter().fold(0u8, |m, &x| m | 1 << x),
+                    // 105.2c: "colorless" (index 5) has no bit.
+                    Mod::SetColors(cs) => {
+                        c.colors = cs.iter().filter(|&&x| x < 5).fold(0u8, |m, &x: &ColorIndex| m | 1 << x)
+                    }
+                    Mod::AddColors(cs) => c.colors |= cs.iter().filter(|&&x| x < 5).fold(0u8, |m, &x| m | 1 << x),
                     Mod::AddAbility(a) => {
                         // 702.9c and similar: an identical instance is redundant (a keyword
                         // without arguments only once); one with other arguments is another.
@@ -1398,7 +1481,11 @@ impl Game {
                         }
                     }
                     Mod::LoseAbility(k) => c.abilities.retain(|a| !matches!(&a.def, AbilityRef::Keyword(x) if x == k)),
-                    Mod::LoseAllAbilities => c.abilities.clear(),
+                    Mod::LoseAllAbilities => {
+                        c.abilities.clear();
+                        // 305.6: its basic land types' mana abilities (from layer 4) and lent ones.
+                        c.lent_mana = LOST_OWN_MANA;
+                    }
                     Mod::SetBasePt(..) | Mod::CdaPt(..) => (c.power, c.toughness) = (Some(pt_a), Some(pt_b)),
                     Mod::ModifyPt(..) => {
                         c.power = c.power.map(|p| p + pt_a);
@@ -1521,14 +1608,177 @@ impl Game {
         self.state.effects().iter().find(|e| u64::from(e.id) == inst.key.1).and_then(|e| e.copied.as_deref().cloned())
     }
 
-    /// 707.2: an object's copiable values now: those of the latest copy effect recorded on it,
-    /// else its printed face (the face it shows, 712).
+    /// 707.9b: the exceptions of a copy effect on an object, part of its copiable values, applied
+    /// in the order of the layers. (`key.2 == 1`: their arguments aren't the recorded grants'.)
+    fn apply_exceptions(&self, partial: &mut Partial, inst: &Inst, id: ObjectId, except: &[Mod]) {
+        // 707.9d: a characteristic-defining ability that defines a characteristic the exceptions
+        // provide isn't copied.
+        let db = &self.db;
+        if let Some(c) = partial.get_mut(&id) {
+            if except.iter().any(|m| matches!(m, Mod::SetBasePt(..))) {
+                c.abilities.retain(|a| match &a.def {
+                    AbilityRef::Card { card, index } => {
+                        !db.def(*card).abilities.get(*index as usize).is_some_and(|ab| {
+                            matches!(ab.unhidden(), Ability::Static { rules, .. }
+                                if rules.iter().any(|r| matches!(r, Rule::Affect { mods, .. }
+                                    if mods.iter().any(|m| matches!(m, Mod::CdaPt(..))))))
+                        })
+                    }
+                    AbilityRef::Keyword(_) => true,
+                });
+            }
+            let creature = |s: &String| crate::subtypes::set_of(s) == crate::subtypes::SubtypeSet::Creature;
+            if except.iter().any(|m| matches!(m, Mod::SetSubtypes(v) if v.iter().any(creature))) {
+                c.abilities.retain(|a| !matches!(&a.def, AbilityRef::Keyword(k) if k == "changeling"));
+            }
+        }
+        let x = Inst {
+            key: (inst.key.0, inst.key.1, 1, inst.key.3),
+            timestamp: inst.timestamp,
+            ctx: inst.ctx,
+            env: inst.env.clone(),
+            set: alloc::vec![Subject::Object(id)],
+            mods: except.to_vec(),
+            card: inst.card,
+        };
+        for layer in [Layer::Type, Layer::Color, Layer::Ability, Layer::PtSet] {
+            self.apply_layer(partial, layer, &x);
+        }
+        if let Some(c) = partial.get_mut(&id) {
+            // 702.73a, 604.3a: changeling got from the copy effect defines its types.
+            let changeling = |m: &Mod| {
+                matches!(m, Mod::AddAbility(a)
+                    if matches!(a.as_ref(), Ability::Keyword(k, _) if k == "changeling"))
+            };
+            if except.iter().any(changeling) {
+                c.subtypes.extend(tcg_ir::CREATURE_TYPES.iter().map(|t| String::from(*t)));
+                c.subtypes.sort();
+                c.subtypes.dedup();
+            }
+            if except.iter().any(|m| gains_subtypes(m) || changeling(m)) {
+                own_subtypes(c);
+            }
+        }
+    }
+
+    /// The copy effects recorded on an object (613.2a), oldest first: the effect and its rule.
+    fn copy_effects(&self, o: ObjectId) -> Vec<(&crate::state::RecordedEffect, usize)> {
+        let is_copy =
+            |r: &Rule| matches!(r, Rule::Affect { mods, .. } if mods.iter().any(|m| matches!(m, Mod::CopyOf(..))));
+        self.state
+            .effects()
+            .iter()
+            .flat_map(|e| (0..e.rules.len()).map(move |i| (e, i)))
+            .filter(|(e, i)| e.sets.get(*i).is_some_and(|s| s.contains(&o)) && is_copy(&e.rules[*i]))
+            .collect()
+    }
+
+    /// 707.2, 613.2c: an object's copiable values: its printed face (the face it shows, 712), or
+    /// its face-down status, as modified by copy effects and their exceptions; as it last existed if
+    /// it has left its zone (608.2h).
     pub(crate) fn copiable_values(&self, o: ObjectId) -> Option<Chars> {
-        let from_copy = self.state.effects().iter().rev().find_map(|e| {
-            let on_it = e.sets.iter().any(|s| s.contains(&o));
-            if on_it { e.copied.as_deref().cloned() } else { None }
-        });
-        from_copy.or_else(|| self.base_chars(o)).map(|c| self.unbestowed(c))
+        let Some(base) = self.base_chars(o) else {
+            return self.copy_source(o).map(|s| self.source_chars(o, &s));
+        };
+        let mut partial: Partial = BTreeMap::new();
+        partial.insert(o, base);
+        for (e, i) in self.copy_effects(o) {
+            let Rule::Affect { mods, .. } = &e.rules[i] else { continue };
+            let inst = Inst {
+                key: (1, u64::from(e.id), 0, i as u32),
+                timestamp: e.timestamp,
+                ctx: e.ctx,
+                env: e.env.clone(),
+                set: alloc::vec![Subject::Object(o)],
+                mods: mods.clone(),
+                card: None,
+            };
+            self.apply_layer(&mut partial, Layer::Copy, &inst);
+        }
+        partial.remove(&o).map(|c| self.unbestowed(c))
+    }
+
+    /// 707.2: what a token that copies this object is created from. A plain object's is its
+    /// definition (707.8a: with the face that's up, so that a double-faced token has both); one whose
+    /// values were changed by another copy effect or by being face down, those values.
+    pub(crate) fn copy_source(&self, o: ObjectId) -> Option<crate::state::CopySource> {
+        use crate::state::CopySource;
+        let Some(x) = self.state.object(o) else {
+            let l = self.state.lki(o)?;
+            return Some(l.copy.as_deref().cloned().unwrap_or(CopySource { card: l.card, ..Default::default() }));
+        };
+        let stacked = matches!(x.zone, Zone::Stack | Zone::Battlefield);
+        let effects = self.copy_effects(o);
+        // A token copy's own exceptions (`CopyOf(It, …)`) modify both of its faces; they go along.
+        let own = |(e, i): &(&crate::state::RecordedEffect, usize)| {
+            e.copied.is_none()
+                && matches!(&e.rules[*i], Rule::Affect { mods, .. }
+                    if matches!(mods.as_slice(), [Mod::CopyOf(tcg_ir::Expr::It, _)]))
+        };
+        if !x.face_down && effects.iter().all(own) {
+            let mut except = Vec::new();
+            for (e, i) in effects {
+                if let Rule::Affect { mods, .. } = &e.rules[i]
+                    && let [Mod::CopyOf(_, m)] = mods.as_slice()
+                {
+                    except.push((m.clone(), e.ctx.this, e.ctx.you, e.env.clone(), e.source_card));
+                }
+            }
+            // 719.3d: a copy of a prototyped permanent has the prototype's characteristics.
+            let card = match self.db.prototype_of(x.card) {
+                Some(p) if x.prototyped && stacked => p,
+                _ => x.card,
+            };
+            return Some(CopySource {
+                card,
+                transformed: x.transformed && stacked,
+                pt: x.base_pt,
+                except,
+                values: None,
+            });
+        }
+        let values = self.copiable_values(o)?;
+        if x.face_down {
+            // Nothing of the card it is may follow.
+            let values = Chars { card: self.db.blank(), ..values };
+            return Some(CopySource { card: values.card, values: Some(values.into()), ..Default::default() });
+        }
+        let printed = self.card_chars(values.card, values.controller, true);
+        let card = values.card;
+        // (707.8a: a permanent that only copies a double-faced one has a single face: its values
+        // stay, whichever face of the definition is up.)
+        let own_face = values != printed || self.db.back_of(card).is_some();
+        Some(CopySource { card, values: own_face.then(|| values.into()), ..Default::default() })
+    }
+
+    /// The copiable values a copy source stands for (an object that has left its zone).
+    fn source_chars(&self, o: ObjectId, s: &crate::state::CopySource) -> Chars {
+        if let Some(v) = &s.values {
+            return (**v).clone();
+        }
+        let face = if s.transformed { self.db.back_of(s.card).unwrap_or(s.card) } else { s.card };
+        let mut c = self.card_chars(face, PlayerId(0), true);
+        if s.transformed && !self.db.def(s.card).modal {
+            c.mana_value = self.db.def(s.card).mana_cost.map_or(0, |m| m.mana_value());
+        }
+        if let Some((p, t)) = s.pt {
+            (c.power, c.toughness) = (Some(p), Some(t));
+        }
+        let mut partial: Partial = BTreeMap::new();
+        partial.insert(o, c);
+        for (mods, this, you, env, card) in &s.except {
+            let inst = Inst {
+                key: (4, 0, 0, 0),
+                timestamp: 0,
+                ctx: Ctx { this: *this, you: *you, it: None },
+                env: env.clone(),
+                set: Vec::new(),
+                mods: Vec::new(),
+                card: *card,
+            };
+            self.apply_exceptions(&mut partial, &inst, o, mods);
+        }
+        partial.remove(&o).expect("inserted above")
     }
 
     pub(crate) fn cant_win(&self, p: PlayerId) -> bool {
@@ -1547,6 +1797,7 @@ impl Game {
         partial: &Partial,
     ) -> Vec<crate::value::Value> {
         if inst.key.0 == 1
+            && inst.key.2 == 0
             && let Some(e) = self.state.effects().iter().find(|e| u64::from(e.id) == inst.key.1)
             && let Some(g) = e.grant_args.iter().find(|g| g.0 == inst.key.3 && g.1 == mi && g.2 == subject)
         {

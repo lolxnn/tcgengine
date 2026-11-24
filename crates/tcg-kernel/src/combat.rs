@@ -11,8 +11,7 @@
 //!
 //! Only blockers that could block a constrained attacker are enumerated: the others can't affect
 //! legality. Recorded bound: a space beyond `SEARCH_LIMIT` assignments is not checked (the
-//! per-pair rules still apply). Recorded bound: the search gives each relevant blocker one
-//! choice; a blocker that can block additional creatures (509.1a) is checked per pair only.
+//! per-pair rules still apply).
 
 use alloc::vec::Vec;
 
@@ -24,9 +23,9 @@ use crate::ids::{ObjectId, PlayerId};
 
 const SEARCH_LIMIT: usize = 1 << 16;
 
-/// One relevant blocker's choice: blocking a constrained attacker, or not (blocking another
-/// attacker, or none).
-type Choice = Option<ObjectId>;
+/// One relevant blocker's choice: the constrained attackers it blocks, as bits of its options; none
+/// may mean it blocks other attackers. 509.1a: several, if it can block additional creatures.
+type Choice = u32;
 
 impl Game {
     /// The block pairs that can still lead to a legal declaration, and whether the declaration so
@@ -99,73 +98,114 @@ impl Game {
                 }
             }
         }
-        let size: usize = options.iter().map(|o| o.len() + 1).product();
+        if options.iter().any(|o| o.len() > 32) {
+            return (open, true);
+        }
+        let room: Vec<u32> = blockers.iter().map(|&b| self.block_capacity(b)).collect();
+        // 509.1a: the sets of attackers each may block, within its number.
+        let mut size: usize = 1;
+        for (o, &n) in options.iter().zip(&room) {
+            size = size.saturating_mul(subsets(o.len(), n));
+        }
         if size > SEARCH_LIMIT {
             return (open, true);
         }
+        let choices: Vec<Vec<Choice>> = options
+            .iter()
+            .zip(&room)
+            .map(|(o, &n)| {
+                let mut out = Vec::new();
+                choose(o.len(), n, 0, 0, &mut out);
+                out
+            })
+            .collect();
+        let blocks = |i: usize, c: Choice, a: ObjectId| {
+            options[i].iter().position(|&x| x == a).is_some_and(|k| c & (1 << k) != 0)
+        };
         // Every assignment that breaks no restriction, with the requirements it obeys.
         let mut legal: Vec<(Vec<Choice>, u32)> = Vec::new();
         let mut current: Vec<Choice> = Vec::with_capacity(blockers.len());
-        enumerate(&options, &mut current, &mut |v| {
-            let menace_ok = constrained.iter().all(|&(a, min, _)| {
-                let n = v.iter().filter(|c| **c == Some(a)).count() as u32;
+        enumerate(&choices, &mut current, &mut |v| {
+            let on = |a: ObjectId| v.iter().enumerate().filter(|&(i, &c)| blocks(i, c, a)).count() as u32;
+            if !constrained.iter().all(|&(a, min, _)| {
+                let n = on(a);
                 n == 0 || n >= min
-            });
-            if menace_ok {
-                let lure_obeyed: u32 = v
-                    .iter()
-                    .zip(&options)
-                    .map(|(c, opts)| {
-                        opts.iter().filter(|&&a| constrained.iter().any(|x| x.0 == a && x.2) && *c == Some(a)).count()
-                            as u32
-                    })
-                    .sum();
-                let must_obeyed = v
-                    .iter()
-                    .zip(&blockers)
-                    .filter(|(c, b)| must_block.iter().any(|x| x.0 == **b && **c == Some(x.1)))
-                    .count() as u32;
-                // 509.1c: "must be blocked if able": obeyed when one or more creatures block it.
-                let blocked_obeyed = must_be_blocked.iter().filter(|&&a| v.contains(&Some(a))).count() as u32;
-                let obeyed = lure_obeyed + must_obeyed + blocked_obeyed;
-                legal.push((v.to_vec(), obeyed));
+            }) {
+                return;
             }
+            let lure_obeyed: u32 = constrained.iter().filter(|x| x.2).map(|x| on(x.0)).sum();
+            let must_obeyed = must_block
+                .iter()
+                .filter(|(b, a)| blockers.iter().position(|x| x == b).is_some_and(|i| blocks(i, v[i], *a)))
+                .count() as u32;
+            // 509.1c: "must be blocked if able": obeyed when one or more creatures block it.
+            let blocked_obeyed = must_be_blocked.iter().filter(|&&a| on(a) > 0).count() as u32;
+            legal.push((v.to_vec(), lure_obeyed + must_obeyed + blocked_obeyed));
         });
         let best = legal.iter().map(|x| x.1).max().unwrap_or(0);
         let valid: Vec<Vec<Choice>> = legal.into_iter().filter(|x| x.1 == best).map(|x| x.0).collect();
-        // What is fixed so far, per relevant blocker.
-        let fixed: Vec<Option<Choice>> = blockers
+        // What is fixed so far, per relevant blocker: the constrained attackers it blocks, and the
+        // number of others.
+        let fixed: Vec<(Choice, u32)> = blockers
             .iter()
-            .map(|&b| declared.iter().find(|d| d.0 == b).map(|&(_, a)| is_constrained(a).then_some(a)))
+            .zip(&options)
+            .map(|(&b, opts)| {
+                let mine = declared.iter().filter(|d| d.0 == b);
+                mine.fold((0, 0), |(set, others), d| match opts.iter().position(|&x| x == d.1) {
+                    Some(k) => (set | 1 << k, others),
+                    None => (set, others + 1),
+                })
+            })
             .collect();
-        let consistent = |v: &[Choice]| v.iter().zip(&fixed).all(|(c, f)| f.is_none_or(|f| f == *c));
-        let done = valid.iter().any(|v| v.iter().zip(&fixed).all(|(c, f)| *c == f.unwrap_or(None)));
+        // Can the declaration so far still become this one, with `more` other blocks by blocker `i`?
+        let reachable = |v: &[Choice], i: usize, more: u32| {
+            v.iter().zip(&fixed).zip(&room).enumerate().all(|(k, ((&c, &(set, others)), &n))| {
+                let others = others + if k == i { more } else { 0 };
+                c & set == set && c.count_ones() + others <= n
+            })
+        };
+        let done = valid.iter().any(|v| v.iter().zip(&fixed).all(|(c, f)| *c == f.0));
         let pairs = open
             .into_iter()
             .filter(|&(b, a)| match blockers.iter().position(|&x| x == b) {
                 None => true,
-                Some(i) => {
-                    let target = is_constrained(a).then_some(a);
-                    valid.iter().any(|v| consistent(v) && v[i] == target)
-                }
+                Some(i) if is_constrained(a) => valid.iter().any(|v| blocks(i, v[i], a) && reachable(v, i, 0)),
+                Some(i) => valid.iter().any(|v| reachable(v, i, 1)),
             })
             .collect();
         (pairs, done)
     }
 }
 
-fn enumerate(options: &[Vec<ObjectId>], current: &mut Vec<Choice>, visit: &mut dyn FnMut(&[Choice])) {
+/// How many sets of at most `n` of `len` attackers there are.
+fn subsets(len: usize, n: u32) -> usize {
+    let (mut total, mut of_size) = (1usize, 1usize);
+    for k in 1..=len.min(n as usize) {
+        of_size = of_size.saturating_mul(len + 1 - k) / k;
+        total = total.saturating_add(of_size);
+    }
+    total
+}
+
+/// Those sets, as bits.
+fn choose(len: usize, n: u32, from: usize, set: Choice, out: &mut Vec<Choice>) {
+    out.push(set);
+    if n > 0 {
+        for k in from..len {
+            choose(len, n - 1, k + 1, set | 1 << k, out);
+        }
+    }
+}
+
+fn enumerate(choices: &[Vec<Choice>], current: &mut Vec<Choice>, visit: &mut dyn FnMut(&[Choice])) {
     let i = current.len();
-    if i == options.len() {
+    if i == choices.len() {
         visit(current);
         return;
     }
-    current.push(None);
-    enumerate(options, current, visit);
-    current.pop();
-    for &a in &options[i] {
-        current.push(Some(a));
-        enumerate(options, current, visit);
+    for &c in &choices[i] {
+        current.push(c);
+        enumerate(choices, current, visit);
         current.pop();
     }
 }

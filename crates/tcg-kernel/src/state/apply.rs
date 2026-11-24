@@ -877,7 +877,9 @@ impl State {
                 }
             }
             // 111.1: tokens enter the battlefield under that player's control.
-            Event::CreateTokens { card, controller, count, attacking, pt, created, except, .. } => {
+            Event::CreateTokens { card, controller, count, attacking, pt, created, copy, .. } => {
+                // 707.8a: a copy of a double-faced permanent with its back face up.
+                let transformed = copy.as_ref().is_some_and(|c| c.transformed);
                 for i in 0..*count {
                     let attacks = attacking.get(i as usize).copied();
                     if self.core.objects.len() >= self.limits.max_objects {
@@ -908,7 +910,7 @@ impl State {
                                 deathtouched: false,
                                 face_down: false,
                                 down_as: crate::state::FaceDown::Plain,
-                                transformed: false,
+                                transformed,
                                 transformed_at: 0,
                                 prototyped: false,
                                 bestowed: false,
@@ -922,30 +924,38 @@ impl State {
                     created.push(id);
                     let _ = attacks;
                 }
-                // 707.9: the copy's exceptions, an effect on the tokens from the moment they exist
-                // (applied in their layers; a copy of such a token copies the card, a recorded bound).
-                if let Some(x) = except {
-                    let (mods, this, you, env) = x.as_ref();
-                    let ts = self.timestamp();
-                    self.core.next_effect += 1;
-                    let eid = self.core.next_effect;
-                    self.core.effects.push(RecordedEffect {
-                        id: eid,
-                        timestamp: ts,
-                        ctx: Ctx { this: *this, you: *you, it: None },
-                        duration: tcg_ir::Duration::Forever,
-                        rules: alloc::vec![tcg_ir::Rule::Affect { set: tcg_ir::Expr::This, mods: mods.clone() }],
-                        sets: alloc::vec![created.clone()],
-                        players: alloc::vec![Vec::new()],
-                        started: false,
-                        used: 0,
-                        env: env.clone(),
-                        x: 0,
-                        grant_args: Vec::new(),
-                        follows: None,
-                        copied: None,
-                        source_card: self.core.objects.get(this.0).map(|o| o.card),
-                    });
+                // 707.2, 707.9: the copied values and the copy's exceptions (part of its copiable
+                // values too, 707.9b), copy effects on the tokens from the moment they exist.
+                if let Some(c) = copy.as_ref().filter(|_| !created.is_empty()) {
+                    let mut effects = c.except.clone();
+                    if c.values.is_some() {
+                        effects.insert(0, (Vec::new(), created[0], *controller, Vec::new(), None));
+                    }
+                    for (i, (mods, this, you, env, source_card)) in effects.into_iter().enumerate() {
+                        let ts = self.timestamp();
+                        self.core.next_effect += 1;
+                        let eid = self.core.next_effect;
+                        self.core.effects.push(RecordedEffect {
+                            id: eid,
+                            timestamp: ts,
+                            ctx: Ctx { this, you, it: None },
+                            duration: tcg_ir::Duration::Forever,
+                            rules: alloc::vec![tcg_ir::Rule::Affect {
+                                set: tcg_ir::Expr::This,
+                                mods: alloc::vec![tcg_ir::Mod::CopyOf(tcg_ir::Expr::It, mods)],
+                            }],
+                            sets: alloc::vec![created.clone()],
+                            players: alloc::vec![Vec::new()],
+                            started: false,
+                            used: 0,
+                            env,
+                            x: 0,
+                            grant_args: Vec::new(),
+                            follows: None,
+                            copied: if i == 0 { c.values.clone() } else { None },
+                            source_card,
+                        });
+                    }
                 }
             }
             // 114.1: an emblem in its owner's command zone.
@@ -1182,7 +1192,9 @@ impl State {
             transformed: old.transformed
                 && db.def(old.card).modal
                 && old.zone != Zone::Battlefield
-                && matches!(to, Zone::Stack | Zone::Battlefield),
+                && matches!(to, Zone::Stack | Zone::Battlefield)
+                // 707.8a: a token created with its back face up.
+                || (old.transformed && old.zone == Zone::Staging),
             transformed_at: 0,
             // 719.3b, 719.4: a prototyped spell stays prototyped onto the battlefield; anywhere
             // else it has its normal characteristics.

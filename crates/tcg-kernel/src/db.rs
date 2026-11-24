@@ -6,7 +6,7 @@ use alloc::vec::Vec;
 use tcg_base::{Canon, Hash128, Sink, SipHasher128};
 use tcg_ir::{CardDef, CardType};
 
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Default)]
 pub struct CardId(pub u32);
 
 impl Canon for CardId {
@@ -48,6 +48,9 @@ pub struct CardDb {
     /// as a generated definition of their own, so an activation addresses them like any card's
     /// (`ProgKey { card, ability }`).
     keyword_holders: Vec<(String, CardId)>,
+    /// A definition with no characteristics: what a copy of a face-down permanent is created from
+    /// (708.2; its values come with the copy).
+    blank: CardId,
     /// 205.3m: the creature types of its creature and kindred cards, sorted.
     creature_types: Vec<String>,
     /// 113.6: cards with a triggered ability that functions in exile (madness): the only
@@ -240,6 +243,27 @@ impl CardDb {
                 });
             }
         }
+        let blank = CardId(cards.len() as u32);
+        cards.push(CardDef {
+            name: String::new(),
+            oracle_id: None,
+            mana_cost: None,
+            supertypes: Vec::new(),
+            types: Vec::new(),
+            subtypes: Vec::new(),
+            power: None,
+            toughness: None,
+            colors: Vec::new(),
+            loyalty: None,
+            abilities: Vec::new(),
+            back: None,
+            adventure: None,
+            prototype: None,
+            bestow: None,
+            prepare: None,
+            modal: false,
+            halves: Vec::new(),
+        });
         if u32::try_from(cards.len()).is_err() {
             return Err(DbError::TooManyCards);
         }
@@ -349,6 +373,7 @@ impl CardDb {
             identity,
             spend_rules,
             keyword_holders,
+            blank,
         })
     }
 
@@ -379,6 +404,11 @@ impl CardDb {
     /// typecycling: the keywords whose names end in "cycling").
     pub(crate) fn is_cycling_holder(&self, card: CardId) -> bool {
         self.keyword_holders.iter().any(|(n, c)| *c == card && n.ends_with("cycling"))
+    }
+
+    /// The definition with no characteristics.
+    pub(crate) fn blank(&self) -> CardId {
+        self.blank
     }
 
     /// The generated definition holding a keyword's abilities, if it has activated ones.
@@ -561,6 +591,7 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
                                     | Mod::AddTypes(_)
                                     | Mod::RemoveSupertypes(_)
                                     | Mod::GrantOwn(..)
+                                    | Mod::AddAbility(_)
                                     | Mod::SetBasePt(tcg_ir::Expr::Int(_), tcg_ir::Expr::Int(_))
                             )
                         })

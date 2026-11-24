@@ -110,10 +110,7 @@ impl Game {
                 if c.is(CardType::Creature) && self.state.summoning_sick(q, p) && !c.has("haste") {
                     return false;
                 }
-                let basic = c.is(CardType::Land)
-                    && c.subtypes
-                        .iter()
-                        .any(|s| ["plains", "island", "swamp", "mountain", "forest"].contains(&s.as_str()));
+                let basic = c.intrinsic_mana() != 0;
                 // 106.6: a source whose mana can be spent only on something else doesn't count.
                 let spendable = |program: &tcg_ir::Program| {
                     program.body.iter().any(|st| match st {
@@ -154,11 +151,10 @@ impl Game {
                 continue;
             }
             if can_tap {
-                for (i, t) in ["plains", "island", "swamp", "mountain", "forest"].iter().enumerate() {
-                    // A land's own basic land types, or one lent by `abilities-of` (305.6).
-                    if (c.is(CardType::Land) && c.subtypes.iter().any(|s| s == t)) || c.lent_mana & (1 << i) != 0 {
-                        out.push((o, ManaAbility::Intrinsic(i as u8)));
-                    }
+                // A land's own basic land types, or one lent by `abilities-of` (305.6).
+                let basic = c.intrinsic_mana();
+                for i in (0..5).filter(|i| basic & (1 << i) != 0) {
+                    out.push((o, ManaAbility::Intrinsic(i)));
                 }
             }
             if self.activation_forbidden(p, o, true) {
