@@ -233,6 +233,30 @@ impl Game {
         !specs.is_empty() && specs.iter().all(|m| matches!(m, ManaSpec::Identity(_)))
     }
 
+    /// Whether the amount a mana ability makes reads a binding (what its cost sacrifices).
+    fn amount_reads_cost(&self, a: ManaAbility) -> bool {
+        let ManaAbility::Printed { card, ability } = a else { return false };
+        match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
+            Some(Ability::Activated { program, .. }) => program.body.iter().any(|s| {
+                matches!(s, Stmt::Verb(Verb::AddMana { times: Some(t), .. })
+                    if alloc::format!("{t:?}").contains("Var("))
+            }),
+            _ => false,
+        }
+    }
+
+    /// Whether a mana ability does nothing but add fixed amounts of mana: `produces` is then no
+    /// less than what it makes.
+    fn fixed_mana(&self, a: ManaAbility) -> bool {
+        let ManaAbility::Printed { card, ability } = a else { return true };
+        match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
+            Some(Ability::Activated { program, .. }) => {
+                program.body.iter().all(|s| matches!(s, Stmt::Verb(Verb::AddMana { times: None, .. })))
+            }
+            _ => false,
+        }
+    }
+
     /// The colors one activation of a mana ability can produce, and how many units.
     pub(super) fn produces(&self, source: ObjectId, a: ManaAbility) -> (u8, u32) {
         match a {
@@ -527,12 +551,14 @@ impl Game {
                 units.push(widen(1u8 << u.color));
             }
         }
+        // 106.6: mana (or a source of it) that can't pay for this, but could for a filter's cost.
+        let mut elsewhere = self.state.player(p).mana.iter().any(|u| u.only.is_some());
         // A source's {T} abilities share one tap: they're one supply (the union of their
         // colors). An ability that also costs mana (a filter, "{1}, {T}: Add one mana of any
         // color") is an alternative use of the tap whose mana cost joins the demand.
-        // Per source: (free colors, free units, filter: (colors, units, its mana cost)).
-        type Filter = Option<(u8, u32, tcg_ir::ManaCost)>;
-        let mut tapped: Vec<(ObjectId, u8, u32, Filter)> = Vec::new();
+        // Per source: (free colors, free units, filters: (colors, units, its mana cost)).
+        type Filters = Vec<(u8, u32, tcg_ir::ManaCost)>;
+        let mut tapped: Vec<(ObjectId, u8, u32, Filters)> = Vec::new();
         let mut over = false;
         for (o, a) in self.mana_abilities(p) {
             let (mask, n) = self.produces(o, a);
@@ -543,8 +569,13 @@ impl Game {
             if let Some(only) = self.restricted_producer(o, a)
                 && !self.matches(Ctx { this: o, you: p, it: None }, &[], ctx.this, &only)
             {
+                // (Its mana may still pay for a filter.)
+                elsewhere = true;
                 continue;
             }
+            // "Add {C} for each charge counter on it", of what its cost sacrifices: not known before
+            // it's paid.
+            unknown |= self.amount_reads_cost(a);
             // 106.3: the mana this source would make carries what it is now.
             if let Some(from) = &only_from
                 && !self.mana_source(o).is_some_and(|s| source_from(&s, from))
@@ -555,9 +586,15 @@ impl Game {
                 unknown = true;
                 continue;
             }
-            // Several units of one color ({C}{C}) are exact; mixed or chosen colors aren't.
+            // Several units of one color ({C}{C}) are exact; mixed or chosen colors aren't. Taking
+            // each unit as any of the colors ({R}{G}) is an upper bound, if the ability makes
+            // nothing more than it shows.
             if n != 1 && mask.count_ones() != 1 {
-                unknown = true;
+                if n > 0 && self.fixed_mana(a) {
+                    over = true;
+                } else {
+                    unknown = true;
+                }
             }
             let cost = self.mana_ability_cost(a);
             if !cost.parts.contains(&CostPart::Tap) {
@@ -570,17 +607,14 @@ impl Game {
             let i = match tapped.iter().position(|t| t.0 == o) {
                 Some(i) => i,
                 None => {
-                    tapped.push((o, 0, 0, None));
+                    tapped.push((o, 0, 0, Vec::new()));
                     tapped.len() - 1
                 }
             };
             let t = &mut tapped[i];
             match cost.mana {
                 Some(c) => {
-                    if t.3.is_some() {
-                        unknown = true; // two filters on one source: not modelled
-                    }
-                    t.3 = Some((widen(mask), n, c));
+                    t.3.push((widen(mask), n, c));
                     // (The filter's own cost isn't what is paid for: an upper bound.)
                     over |= wild > 0;
                 }
@@ -616,28 +650,32 @@ impl Game {
                         tapped[i].1 |= mask;
                         tapped[i].2 = tapped[i].2.max(1);
                     }
-                    None => tapped.push((o, mask, 1, None)),
+                    None => tapped.push((o, mask, 1, Vec::new())),
                 }
             }
         }
-        // Which filters are used: every combination (few sources have one).
-        let filters: Vec<usize> = (0..tapped.len()).filter(|&i| tapped[i].3.is_some()).collect();
-        if filters.len() > 6 {
+        unknown |= elsewhere && tapped.iter().any(|t| !t.3.is_empty());
+        // Which filters are used: every combination (few sources have one), each source making its
+        // free mana or using one of its filters.
+        let combos = tapped.iter().try_fold(1u32, |n, t| n.checked_mul(t.3.len() as u32 + 1)).filter(|&n| n <= 64);
+        if combos.is_none() {
             unknown = true;
         }
-        let combos = if filters.len() > 6 { 1u32 } else { 1u32 << filters.len() };
         let mut any_ok = false;
-        for combo in 0..combos {
+        for combo in 0..combos.unwrap_or(1) {
             let mut units = units.clone();
             let mut m = m;
-            for (i, t) in tapped.iter().enumerate() {
-                let used = filters.iter().position(|&f| f == i).is_some_and(|k| combo & (1 << k) != 0);
-                match (&t.3, used) {
-                    (Some((mask, n, c)), true) => {
+            let mut rest = combo;
+            for t in &tapped {
+                let ways = t.3.len() as u32 + 1;
+                let used = rest % ways;
+                rest /= ways;
+                match used.checked_sub(1).and_then(|k| t.3.get(k as usize)) {
+                    Some((mask, n, c)) => {
                         units.extend(core::iter::repeat_n(*mask, *n as usize));
                         m.add(c);
                     }
-                    _ => units.extend(core::iter::repeat_n(t.1, t.2 as usize)),
+                    None => units.extend(core::iter::repeat_n(t.1, t.2 as usize)),
                 }
             }
             if Self::hall(&units, &m) {
