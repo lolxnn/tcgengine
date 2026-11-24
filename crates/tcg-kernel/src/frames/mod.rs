@@ -574,11 +574,11 @@ impl Game {
                     let free =
                         |a: ObjectId, p: PlayerId| self.may_attack(a, p) && self.attack_cost(&[(a, p)]).is_none();
                     for a in self.attack_candidates(declared) {
-                        let mods = self.legal_mods(Subject::Object(a));
-                        let must = mods.iter().find_map(|(m, ctx)| match m {
+                        let mods = self.legal_mods_env(Subject::Object(a));
+                        let must = mods.iter().find_map(|(m, ctx, env)| match m {
                             // 508.1d: a requirement is obeyed only as far as the restrictions allow,
                             // and never by paying a cost to attack.
-                            Mod::MustAttack(Some(e)) => match self.eval(*ctx, &[], e) {
+                            Mod::MustAttack(Some(e)) => match self.eval(*ctx, env, e) {
                                 crate::value::Value::Player(p) if defenders.contains(&p) && free(a, p) => {
                                     Some(Response::Attack { attacker: a, defender: p })
                                 }
@@ -596,13 +596,13 @@ impl Game {
                         // obeys the most requirements, 508.1d).
                         let goaders: Vec<PlayerId> = mods
                             .iter()
-                            .filter_map(|(m, ctx)| match m {
-                                Mod::Goaded(e) => Some(self.eval(*ctx, &[], e).players()),
+                            .filter_map(|(m, ctx, env)| match m {
+                                Mod::Goaded(e) => Some(self.eval(*ctx, env, e).players()),
                                 _ => None,
                             })
                             .flatten()
                             .collect();
-                        if must.is_none() && !mods.iter().all(|(m, _)| !matches!(m, Mod::Goaded(_))) {
+                        if must.is_none() && !mods.iter().all(|(m, _, _)| !matches!(m, Mod::Goaded(_))) {
                             let others: Vec<PlayerId> =
                                 defenders.iter().copied().filter(|&d| free(a, d) && !goaders.contains(&d)).collect();
                             if !others.is_empty() {
@@ -617,7 +617,7 @@ impl Game {
                         // "attacks each combat if able": any defender, but it must attack (if it
                         // can attack one for free, 508.1d).
                         if must.is_none()
-                            && mods.iter().any(|(m, _)| *m == Mod::MustAttack(None))
+                            && mods.iter().any(|(m, _, _)| *m == Mod::MustAttack(None))
                             && defenders.iter().any(|&d| free(a, d))
                         {
                             required = true;

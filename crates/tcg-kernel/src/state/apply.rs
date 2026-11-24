@@ -243,7 +243,18 @@ impl State {
                     }
                 }
                 self.core.batches_this_turn = 0;
-                self.core.lki.clear();
+                // 608.2h: what an effect or a delayed trigger that outlives the turn refers to keeps
+                // its last known information (Reflector Mage: "the same name as that creature").
+                let mut kept: Vec<ObjectId> = Vec::new();
+                for e in &self.core.effects {
+                    kept.push(e.ctx.this);
+                    kept.extend(e.env.iter().flat_map(Value::objects));
+                }
+                for d in &self.core.delayed {
+                    kept.push(d.source);
+                    kept.extend(d.env.iter().flat_map(Value::objects));
+                }
+                self.core.lki.retain(|(id, _)| kept.contains(id));
                 self.core.entered_as.clear();
                 self.core.drawn_this_turn.clear();
                 self.core.triggered_this_turn.clear();

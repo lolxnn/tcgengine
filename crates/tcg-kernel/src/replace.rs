@@ -148,9 +148,9 @@ impl Game {
 
     /// 118.3: whether `p` can't sacrifice `o` as a cost.
     pub(crate) fn sac_forbidden(&self, p: PlayerId, o: ObjectId) -> bool {
-        self.legal_mods(crate::chars::Subject::Player(p))
+        self.legal_mods_env(crate::chars::Subject::Player(p))
             .iter()
-            .any(|(m, ctx)| matches!(m, tcg_ir::Mod::CantSacrificeForCosts(q) if self.matches(*ctx, &[], o, q)))
+            .any(|(m, ctx, env)| matches!(m, tcg_ir::Mod::CantSacrificeForCosts(q) if self.matches(*ctx, env, o, q)))
     }
 
     pub(crate) fn step_propose(&mut self, mut f: Box<ProposeFrame>) -> Next {

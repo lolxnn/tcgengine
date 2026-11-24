@@ -164,10 +164,12 @@ impl Game {
                     .into_iter()
                     .filter(|&o| {
                         on(self, o, Zone::Stack)
-                            && !self.legal_mods(crate::chars::Subject::Object(o)).iter().any(|(m, mctx)| match m {
-                                tcg_ir::Mod::CantBeCountered => true,
-                                tcg_ir::Mod::CantBeCounteredBy(p) => self.matches(*mctx, &[], ctx.this, p),
-                                _ => false,
+                            && !self.legal_mods_env(crate::chars::Subject::Object(o)).iter().any(|(m, mctx, menv)| {
+                                match m {
+                                    tcg_ir::Mod::CantBeCountered => true,
+                                    tcg_ir::Mod::CantBeCounteredBy(p) => self.matches(*mctx, menv, ctx.this, p),
+                                    _ => false,
+                                }
                             })
                     })
                     .map(|o| match self.state.stack_data(o).and_then(|d| d.ability) {
@@ -858,8 +860,8 @@ impl Game {
                 } else {
                     // 101.2: a "can't cast" rule applies to a cast during resolution too (found in
                     // census r3: free casts skipped it).
-                    if self.legal_mods(crate::chars::Subject::Player(ctx.you)).iter().any(
-                        |(m, mctx)| matches!(m, tcg_ir::Mod::CantCast(pred) if self.matches(*mctx, &[], card, pred)),
+                    if self.legal_mods_env(crate::chars::Subject::Player(ctx.you)).iter().any(
+                        |(m, mctx, menv)| matches!(m, tcg_ir::Mod::CantCast(pred) if self.matches(*mctx, menv, card, pred)),
                     ) {
                         return None;
                     }
@@ -874,8 +876,8 @@ impl Game {
             Verb::CastPaying(x, cost) => {
                 let card = ev(self, x).objects().first().copied().filter(|&o| self.state.object(o).is_some())?;
                 if self.chars(card).is_none_or(|c| c.is(tcg_ir::CardType::Land))
-                    || self.legal_mods(crate::chars::Subject::Player(ctx.you)).iter().any(
-                        |(m, mctx)| matches!(m, tcg_ir::Mod::CantCast(pred) if self.matches(*mctx, &[], card, pred)),
+                    || self.legal_mods_env(crate::chars::Subject::Player(ctx.you)).iter().any(
+                        |(m, mctx, menv)| matches!(m, tcg_ir::Mod::CantCast(pred) if self.matches(*mctx, menv, card, pred)),
                     )
                 {
                     return None;

@@ -398,7 +398,7 @@ pub(crate) struct Core {
     phased_with: Vec<(ObjectId, ObjectId)>,
     /// 610.3: (source, exiled object): the object returns when the source leaves the battlefield.
     links: Vec<(ObjectId, ObjectId, bool)>,
-    /// Kept for the current turn (bindings never outlive a turn in K2).
+    /// Kept for the current turn, and longer for what a lasting effect or delayed trigger refers to.
     lki: Vec<(ObjectId, Lki)>,
     /// 608.2h, turn history: each permanent that entered this turn, as it was once that event's
     /// batch was applied ("two nonland permanents entered this turn" judges them as they

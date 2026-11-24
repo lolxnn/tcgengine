@@ -47,9 +47,9 @@ impl Game {
         blockers_all.sort();
         blockers_all.dedup();
         for &b in &blockers_all {
-            for (m, ctx) in self.legal_mods(Subject::Object(b)) {
+            for (m, ctx, env) in self.legal_mods_env(Subject::Object(b)) {
                 if let Mod::MustBlock(e) = m {
-                    for a in self.eval(ctx, &[], &e).objects() {
+                    for a in self.eval(ctx, &env, &e).objects() {
                         if attackers.contains(&a) {
                             must_block.push((b, a));
                         }

@@ -46,8 +46,8 @@ impl Game {
                     self.db.bestow_of(self.state.object(o).expect("top card").card),
                     self.db.back_of(self.state.object(o).expect("top card").card),
                 ];
-                self.legal_mods(Subject::Player(p)).iter().any(|(m, ctx)| {
-                    matches!(m, Mod::PlayFromTop(pr) if self.matches(*ctx, &[], o, pr)
+                self.legal_mods_env(Subject::Player(p)).iter().any(|(m, ctx, env)| {
+                    matches!(m, Mod::PlayFromTop(pr) if self.matches(*ctx, env, o, pr)
                         || faces.iter().flatten().any(|&f| crate::interp::def_matches(self.db.def(f), pr)))
                 })
             })
@@ -95,9 +95,9 @@ impl Game {
             return Err(Unplayable::Land);
         }
         let flash_for = self
-            .legal_mods(Subject::Player(p))
+            .legal_mods_env(Subject::Player(p))
             .iter()
-            .any(|(m, ctx)| matches!(m, Mod::FlashFor(pred) if self.matches(*ctx, &[], o, pred)));
+            .any(|(m, ctx, env)| matches!(m, Mod::FlashFor(pred) if self.matches(*ctx, env, o, pred)));
         if !(c.is(CardType::Instant) || c.has("flash") || flash_for) {
             if p != st.active() || !st.step().is_some_and(crate::state::Step::is_main) {
                 return Err(Unplayable::SorceryTiming);
@@ -107,9 +107,9 @@ impl Game {
             }
         }
         if self
-            .legal_mods(Subject::Player(p))
+            .legal_mods_env(Subject::Player(p))
             .iter()
-            .any(|(m, ctx)| matches!(m, Mod::CantCast(pred) if self.matches(*ctx, &[], o, pred)))
+            .any(|(m, ctx, env)| matches!(m, Mod::CantCast(pred) if self.matches(*ctx, env, o, pred)))
         {
             return Err(Unplayable::CantCast);
         }
@@ -148,12 +148,13 @@ impl Game {
             self.casting_probe.set(Some(o));
             self.probe_face.set(Some(way));
         }
-        let judged =
-            |ok: &dyn Fn(&Mod, Ctx) -> bool| self.legal_mods(Subject::Player(p)).iter().any(|(m, ctx)| ok(m, *ctx));
-        let cant = judged(&|m, ctx| matches!(m, Mod::CantCast(pred) if self.matches(ctx, &[], o, pred)));
+        let judged = |ok: &dyn Fn(&Mod, Ctx, &[Value]) -> bool| {
+            self.legal_mods_env(Subject::Player(p)).iter().any(|(m, ctx, env)| ok(m, *ctx, env))
+        };
+        let cant = judged(&|m, ctx, env| matches!(m, Mod::CantCast(pred) if self.matches(ctx, env, o, pred)));
         // 702.8a: flash lets a spell be cast any time an instant could be; 601.3b: so does an
         // effect letting the player cast it as though it had flash.
-        let flash_for = judged(&|m, ctx| matches!(m, Mod::FlashFor(pred) if self.matches(ctx, &[], o, pred)));
+        let flash_for = judged(&|m, ctx, env| matches!(m, Mod::FlashFor(pred) if self.matches(ctx, env, o, pred)));
         if way == CastFace::Bestow {
             self.casting_probe.set(None);
             self.probe_face.set(None);
@@ -601,11 +602,11 @@ impl Game {
             // 601.3e: a permission to cast spells matching PRED from the top of the library is
             // judged by the face each way casts: Melek casts Treats to Share (an instant), not
             // Curious Pair (a creature). Both were offered or refused together; found by XMage.
-            let preds: Vec<(tcg_ir::Pred, crate::interp::Ctx)> = self
-                .legal_mods(Subject::Player(p))
+            let preds: Vec<(tcg_ir::Pred, crate::interp::Ctx, Vec<Value>)> = self
+                .legal_mods_env(Subject::Player(p))
                 .into_iter()
-                .filter_map(|(m, ctx)| match m {
-                    Mod::PlayFromTop(pr) => Some((pr, ctx)),
+                .filter_map(|(m, ctx, env)| match m {
+                    Mod::PlayFromTop(pr) => Some((pr, ctx, env)),
                     _ => None,
                 })
                 .collect();
@@ -614,11 +615,11 @@ impl Game {
             let multi = self.db.adventure_of(obj.card).is_some()
                 || self.db.bestow_of(obj.card).is_some()
                 || self.db.back_of(obj.card).is_some();
-            let card_ok = preds.iter().any(|(pr, ctx)| {
-                self.matches(*ctx, &[], o, pr) && (!multi || crate::interp::def_matches(self.db.def(obj.card), pr))
+            let card_ok = preds.iter().any(|(pr, ctx, env)| {
+                self.matches(*ctx, env, o, pr) && (!multi || crate::interp::def_matches(self.db.def(obj.card), pr))
             });
             let face_ok = |face: Option<crate::db::CardId>| {
-                face.is_some_and(|f| preds.iter().any(|(pr, _)| crate::interp::def_matches(self.db.def(f), pr)))
+                face.is_some_and(|f| preds.iter().any(|(pr, _, _)| crate::interp::def_matches(self.db.def(f), pr)))
             };
             if card_ok {
                 out.extend(normal(false));

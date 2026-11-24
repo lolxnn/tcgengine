@@ -127,10 +127,12 @@ each failing test and its reason):
 - Approximations noted on the cards: Step Between Worlds (players decide and act in turn; the
   ruling has all decide first); several offspring instances on one spell (702.175b).
 
-- Rules read without their effect's bindings (`legal_mods` with an empty environment): fixed for
-  protection and blocking (2026-11-24, a chosen color's protection did nothing); about ten other
-  `matches(ctx, &[], …)` sites in the kernel haven't been audited. A `cant-cast` or `flash-for` with a
-  choice in it is the likely next one.
+- Rules read without their effect's bindings: audited 2026-11-24, every rule on a player or object now
+  keeps them (Reflector Mage's "can't cast" did nothing). Left: a mana's `:only` restriction is
+  stored without its program's bindings (`cast/mana.rs`, `cast/pay.rs`), so one that reads a
+  binding would be judged wrong; the compiler doesn't refuse it.
+- Phasing (2026-11-24): not tested, a phased-out permanent whose owner leaves the game (702.26k);
+  not checked, that a permanent phasing out leaves combat (506.4).
 - Bestow (702.103) isn't offered under a permission to cast some kind of spells from a zone, only under
   "you may play that card".
 - Auto-pay is slow on some boards: a session test took 1.1 s to answer "cast Emrakul" under load (limit

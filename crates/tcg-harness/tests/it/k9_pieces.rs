@@ -1433,3 +1433,51 @@ fn mentor_after_it_left_and_first_counters_each_turn() {
         assert_eq!(d.game.life(P0), 21);
     }
 }
+
+/// Rules on players and objects keep the bindings of the effect that made them: "can't cast spells
+/// with the same name as that creature" (Reflector Mage; also once the turn it was made in is over),
+/// "as though they had flash" and "can't be countered by" for a chosen color.
+/// CR: 611.2d, 101.2, 601.3b, 608.2h
+#[test]
+fn rules_on_players_with_bindings() {
+    let src = r#"(card "Reflect" (cost {0}) (types instant)
+        (spell (target t (permanents creature)) (let o (owner-of t)) (move t :to hand)
+          (effect :until-your-next-turn (affect o (cant-cast (same-name-as t))))))
+      (card "Haste Maker" (cost {0}) (types instant)
+        (spell (choose-color c :by you) (effect :end-of-turn (affect you (flash-for (color-is c))))))
+      (card "White Cat" (cost {0}) (types creature) (colors white) (pt 1 1))
+      (card "Red Cat" (cost {0}) (types creature) (colors red) (pt 1 1))
+      (card "Blank" (cost {0}) (types instant) (spell (gain-life you 0)))"#;
+    let castable = |d: &Driver, p: PlayerId, n: &str| {
+        let o = d.find(p, n, false);
+        legal(d).contains(&Response::Cast(o))
+    };
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Reflect"], ..Spec::default() },
+        Spec { battlefield: vec!["Red Cat"], hand: vec!["White Cat"], ..Spec::default() },
+    );
+    let cat = named(&d, "Red Cat").unwrap();
+    d.cast(P0, "Reflect", &[TargetChoice::Object(cat)], vec![]);
+    d.pass_until(settled);
+    d.pass_until(|g| {
+        g.turn_number() == 2
+            && g.step() == Some(Step::PrecombatMain)
+            && g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority))
+    });
+    assert!(castable(&d, P1, "White Cat"));
+    assert!(!castable(&d, P1, "Red Cat"), "the same name as the creature returned");
+    // Flash for a chosen color (white is the first), with a spell on the stack.
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Haste Maker", "White Cat", "Red Cat", "Blank"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Haste Maker", &[], vec![]);
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseNumber { .. })));
+    d.answer(Response::Number(0));
+    d.pass_until(settled);
+    d.cast(P0, "Blank", &[], vec![]);
+    assert!(castable(&d, P0, "White Cat"), "as though it had flash");
+    assert!(!castable(&d, P0, "Red Cat"));
+}

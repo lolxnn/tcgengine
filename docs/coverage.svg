@@ -1021,7 +1021,7 @@
 <text x="301.0" y="566.0" class="t" font-size="12" text-anchor="start">not attempted yet</text>
 <rect x="431.2" y="556.0" width="12.0" height="12.0" class="s-critical"/>
 <text x="448.2" y="566.0" class="t" font-size="12" text-anchor="start">quarantined</text>
-<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 17.9% (570 of 3,182)</text>
+<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 17.9% (571 of 3,182)</text>
 <text x="16.0" y="629.0" class="m" font-size="12" text-anchor="start">Every numbered rule, by chapter and section. A rule counts once its implementation is written down against the rule text; grey ones may already be followed.</text>
 <rect x="18.0" y="659.0" width="62.8" height="9.8" class="s-good"/>
 <rect x="80.8" y="659.0" width="9.0" height="9.8" class="s-warning"/>
@@ -1529,10 +1529,9 @@
 <rect x="282.1" y="886.7" width="55.5" height="10.1" class="s-none"/>
 <rect x="282.1" y="836.4" width="55.5" height="60.3" class="grid" fill="url(#g98)"/>
 <rect x="339.6" y="836.4" width="41.2" height="10.1" class="s-good"/>
-<rect x="339.6" y="846.5" width="32.9" height="10.1" class="s-good"/>
-<rect x="372.5" y="846.5" width="8.2" height="10.1" class="s-warning"/>
-<rect x="339.6" y="856.5" width="8.2" height="10.1" class="s-warning"/>
-<rect x="347.8" y="856.5" width="32.9" height="10.1" class="s-none"/>
+<rect x="339.6" y="846.5" width="41.2" height="10.1" class="s-good"/>
+<rect x="339.6" y="856.5" width="16.5" height="10.1" class="s-warning"/>
+<rect x="356.1" y="856.5" width="24.7" height="10.1" class="s-none"/>
 <rect x="339.6" y="866.6" width="41.2" height="10.1" class="s-none"/>
 <rect x="339.6" y="876.6" width="41.2" height="10.1" class="s-none"/>
 <rect x="339.6" y="886.7" width="16.5" height="10.1" class="s-none"/>
