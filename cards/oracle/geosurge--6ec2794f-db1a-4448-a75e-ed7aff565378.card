@@ -3,4 +3,4 @@
   (cost {R}{R}{R}{R})
   (types sorcery)
   ; Add {R}{R}{R}{R}{R}{R}{R}. Spend this mana only to cast artifact or creature spells.
-  (spell (add-mana you {R}{R}{R}{R}{R}{R}{R} :only (or artifact creature))))
+  (spell (add-mana you {R}{R}{R}{R}{R}{R}{R} :only (and spell (or artifact creature)))))

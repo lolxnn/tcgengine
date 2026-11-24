@@ -124,19 +124,19 @@ each failing test and its reason):
   matching card we play is partial (Circle of Protection: Red, `prose/choose-damage-source`).
   Repair the pattern or check the card. The largest: commander-designation (33 cards we play),
   copy-spell-that-left-stack, each-player-may-then-act-simultaneously, choose-damage-source.
-- Approximations noted on the cards: Step Between Worlds (players decide and act in turn; the
-  ruling has all decide first); several offspring instances on one spell (702.175b).
+- Approximations noted on the cards: several offspring instances on one spell (702.175b).
 
 - Rules read without their effect's bindings: audited 2026-11-24, every rule on a player or object now
   keeps them (Reflector Mage's "can't cast" did nothing). Left: a mana's `:only` restriction is
   stored without its program's bindings (`cast/mana.rs`, `cast/pay.rs`), so one that reads a
   binding would be judged wrong; the compiler doesn't refuse it.
 - Phasing (2026-11-24): not tested, a phased-out permanent whose owner leaves the game (702.26k).
-- Sanity check of 2026-11-24 (`docs/reports/2026-11-24-sanity-check.md`): next, turn the open doubts into
-  tests, and convert about 100 random cards again independently (`scripts/census-blind.py`) to measure
-  the silent error rate. `cost/hybrid` and `prose/conditional-play-permission` are open rows whose listed
-  cards were converted: check whether the rows are built. 89 imported cards are neither playable nor
-  listed as blocked.
+- Blind second conversion of 100 random cards (2026-11-24, `docs/reports/2026-11-24-blind-conversion.md`):
+  6 silently wrong, 1 recorded approximation. Mistakes both conversions share aren't seen. Each wrong
+  pattern was searched for in the pool. `cost/hybrid` and `prose/conditional-play-permission` are open
+  rows whose listed cards were converted: check whether they are built. 89 imported cards are neither
+  playable nor listed as blocked. "Search your graveyard and/or library" (3 cards) shuffles only when the
+  card came from the library: the player isn't asked which zones they search.
 - A permission to cast some kind of spells from a zone ("creature spells from your graveyard") offers the
   front face only (601.3e, 702.103d: no Adventure, back face, prototype or bestow); "that card" offers
   every face (2026-11-24). A reduction by targets is priced by the front face's targets only, and a

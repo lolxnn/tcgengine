@@ -6,7 +6,7 @@
   (subtypes human noble wizard)
   (pt 2 2)
   ; {T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell.
-  (activated (cost (tap)) (add-mana you (one-of U R) :only (not creature)))
+  (activated (cost (tap)) (add-mana you (one-of U R) :only (and spell (not creature))))
   ; Whenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more +1/+1 counters on it, transform it.
   (triggered (casts s (not creature) :by you) :if (>= (mana-spent s) 4)
     (put-counters this +1/+1 1)

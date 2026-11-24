@@ -7,6 +7,6 @@
   ; Bestow {3}{B}
   (bestow (cost {3}{B}))
   ; Whenever this creature or enchanted creature attacks, defending player loses 2 life.
-  (triggered (attacks x (or (is this) (is (enchanted)))) (lose-life (defending-player) 2))
+  (triggered (attacks x (or (is this) (is (enchanted)))) (lose-life (defending-player x) 2))
   ; Enchanted creature gets +1/+1.
   (static (affect (enchanted) (modify-pt 1 1))))

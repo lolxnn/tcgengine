@@ -11,4 +11,4 @@
   (static (affect (union (permanents (and (is this) paired)) (paired-with this))
     (add-ability
       (triggered (attacks a (is this))
-        (for-each p (opponents) (mill p (toughness this))))))))
+        (together (for-each p (opponents) (mill p (toughness this)))))))))

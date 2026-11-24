@@ -1782,3 +1782,202 @@ fn cant_search_the_library_of_several_zones() {
         assert_eq!(offered, if lock { 8 } else { 31 }, "lock {lock}");
     }
 }
+
+/// Each rule an effect makes keeps its bindings: "attacks that player if able", "blocks target creature
+/// if able", goaded by a player, "can't be countered by" a chosen color.
+/// CR: 611.2d, 508.1d, 509.1c, 701.15b, 101.2
+#[test]
+fn combat_and_counter_rules_with_bindings() {
+    let src = r#"(card "Test Lure" (cost {0}) (types instant)
+        (spell (target t (permanents creature)) (target q (players)) (effect :end-of-turn (affect t (must-attack q)))))
+      (card "Test Goad" (cost {0}) (types instant)
+        (spell (target t (permanents creature)) (target q (players)) (effect :end-of-turn (affect t (goaded q)))))
+      (card "Test Duel" (cost {0}) (types instant)
+        (spell (target t (permanents creature)) (target u (permanents creature) :other-than t)
+          (effect :end-of-turn (affect t (must-block u)))))
+      (card "Test Shield" (cost {0}) (types instant)
+        (spell (choose-color c :by you)
+          (effect :end-of-turn (affect (spells (controlled-by you)) (cant-be-countered-by (color-is c))))))
+      (card "Test No" (cost {0}) (types instant) (colors white) (spell (target s (spells any)) (counter s)))
+      (card "Test Red No" (cost {0}) (types instant) (colors red) (spell (target s (spells any)) (counter s)))
+      (card "Test Gain" (cost {0}) (types instant) (spell (gain-life you 5)))
+      (card "Test Cub" (cost {0}) (types creature) (pt 2 2))
+      (card "Test Wall" (cost {0}) (types creature) (pt 0 9))"#;
+    let p2 = PlayerId(2);
+    let declaring =
+        |g: &Game, k: DeclareKind| g.pending().is_some_and(|p| matches!(&p.kind, DecisionKind::Declare(x) if *x == k));
+    for (spell, named_player, want) in [("Test Lure", p2, p2), ("Test Goad", P1, p2)] {
+        let mut d = tcg_harness::scenario_with_n(
+            cards(src),
+            vec![
+                Spec { battlefield: vec!["Test Cub"], hand: vec![spell], ..Spec::default() },
+                Spec::default(),
+                Spec::default(),
+            ],
+            Options::default(),
+        );
+        let cub = named(&d, "Test Cub").unwrap();
+        d.cast(P0, spell, &[TargetChoice::Object(cub), TargetChoice::Player(named_player)], vec![]);
+        d.pass_until(|g| declaring(g, DeclareKind::Attackers));
+        assert_eq!(legal(&d), [Response::Attack { attacker: cub, defender: want }], "{spell}");
+    }
+    // Must block.
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Cub"], hand: vec!["Test Duel"], ..Spec::default() },
+        Spec { battlefield: vec!["Test Wall"], ..Spec::default() },
+    );
+    let [cub, wall] = ["Test Cub", "Test Wall"].map(|n| named(&d, n).unwrap());
+    d.cast(P0, "Test Duel", &[TargetChoice::Object(wall), TargetChoice::Object(cub)], vec![]);
+    d.pass_until(|g| declaring(g, DeclareKind::Attackers));
+    d.answer(Response::Attack { attacker: cub, defender: P1 });
+    d.pass_until(|g| declaring(g, DeclareKind::Blockers));
+    assert_eq!(legal(&d), [Response::Block { blocker: wall, attacker: cub }]);
+    // White (the first color) can't counter; red can.
+    for (no, life) in [("Test No", 25), ("Test Red No", 20)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { hand: vec!["Test Shield", "Test Gain", no], ..Spec::default() },
+            Spec::default(),
+        );
+        d.cast(P0, "Test Gain", &[], vec![]);
+        let gain = d.game.stack_top().unwrap();
+        d.cast(P0, "Test Shield", &[], vec![]);
+        d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseNumber { .. })));
+        d.answer(Response::Number(0));
+        d.cast(P0, no, &[TargetChoice::Object(gain)], vec![]);
+        d.pass_until(settled);
+        assert_eq!(d.game.life(P0), life, "{no}");
+    }
+}
+
+/// "You may look at" a card exiled face down by another player: its controller sees it, its owner
+/// doesn't; it can be played (Ixhel).
+/// CR: 406.3, 609.4b
+#[test]
+fn look_at_a_card_another_player_exiled_face_down() {
+    let src = r#"(card "Test Peek" (cost {0}) (types instant)
+        (spell (target q (players)) (as e (together (move (top-of-library q 1) :to exile :face-down :cause exile)))
+          (look-at you e) (effect :forever (affect e (may-play) (spend-mana-as any-color)))))
+      (card "Test Cub" (cost {R}) (types creature) (pt 2 2))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Forest"], hand: vec!["Test Peek"], ..Spec::default() },
+        Spec { library: Some(vec!["Test Cub"; 30]), ..Spec::default() },
+    );
+    d.cast(P0, "Test Peek", &[TargetChoice::Player(P1)], vec![]);
+    d.pass_until(settled);
+    let sees = |p| d.game.view(Audience::Player(p)).exile[0].card.is_some();
+    assert!(sees(P0));
+    assert!(!sees(P1));
+    let cub = d.game.view(Audience::Omniscient).exile[0].id;
+    assert!(legal(&d).contains(&Response::Cast(cub)));
+}
+
+/// A phased-out creature leaves the game with its owner; another player's Aura that phased out with
+/// it phases in by itself in that player's untap step, attached to nothing, and is put into the
+/// graveyard.
+/// CR: 702.26k, 702.26g, 704.5m, 800.4a
+#[test]
+fn a_phased_out_host_leaves_the_game() {
+    let mut d = tcg_harness::scenario_with_n(
+        cards(AURAS),
+        vec![
+            Spec { hand: vec!["Bond", "Fade"], ..Spec::default() },
+            Spec { battlefield: vec!["Bear"], ..Spec::default() },
+            Spec::default(),
+        ],
+        Options::default(),
+    );
+    let bear = named(&d, "Bear").unwrap();
+    d.cast(P0, "Bond", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(settled);
+    d.cast(P0, "Fade", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(settled);
+    d.game.concede(P1).unwrap();
+    d.pass_until(|g| g.active_player() == P0 && g.turn_number() > 1 && g.step() == Some(Step::PrecombatMain));
+    assert!(named(&d, "Bond").is_none() && named(&d, "Bear").is_none());
+    let v = d.game.view(Audience::Omniscient);
+    let bonds = |o: &&ObjectView| o.card.and_then(|c| d.game.db().get(c)).is_some_and(|c| c.name == "Bond");
+    assert_eq!(v.players[0].graveyard.iter().filter(bonds).count(), 1);
+}
+
+/// A commander cast as its back face from the command zone is that face (712.8b).
+/// CR: 712.8b, 903.8
+#[test]
+fn a_commander_cast_as_its_back_face() {
+    let src = r#"(card "Test Chief" (layout modal-dfc) (cost {9}) (supertypes legendary) (types creature) (pt 1 1)
+        (back-face "Test Banner" (cost {0}) (types artifact)))"#;
+    let mut d = tcg_harness::scenario_with_n(
+        cards(src),
+        vec![Spec { commanders: vec!["Test Chief"], ..Spec::default() }, Spec::default()],
+        Options {
+            commander: Some(CommanderOptions { check_decks: false, ..CommanderOptions::default() }),
+            ..Options::default()
+        },
+    );
+    let chief = d.game.view(Audience::Omniscient).command[0].id;
+    d.answer(Response::Cast(chief));
+    d.pay(vec![]);
+    d.pass_until(settled);
+    assert!(named(&d, "Test Banner").is_some(), "the back face");
+}
+
+/// Found by the blind second conversion of 2026-11-24. Shirei: a creature that dies during an end step
+/// returns at the next turn's end step. Spiteful Returned: the enchanted creature's defending player,
+/// with several opponents. Geosurge: mana for spells doesn't pay for abilities.
+/// CR: 603.7c, 400.7j, 802.2a, 106.6
+#[test]
+fn blind_conversion_fixes() {
+    let src = r#"(card "Test Cub" (cost {0}) (types creature) (pt 1 1))
+      (card "Test Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
+      (card "Test Robot" (cost {0}) (types artifact) (activated (cost {R}) (gain-life you 1)))
+      (card "Test Toy" (cost {R}) (types artifact))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Shirei, Shizo's Caretaker", "Test Cub"], hand: vec!["Test Zap"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.pass_until(|g| g.step() == Some(Step::End) && g.pending().is_some_and(|p| p.decider == P0));
+    let cub = named(&d, "Test Cub").unwrap();
+    d.cast(P0, "Test Zap", &[TargetChoice::Object(cub)], vec![]);
+    play_until(&mut d, 3, P0, true);
+    assert!(named(&d, "Test Cub").is_some(), "returned at the next end step");
+    // Spiteful Returned.
+    let p2 = PlayerId(2);
+    let mut d = tcg_harness::scenario_with_n(
+        cards(src),
+        vec![
+            Spec {
+                battlefield: [vec!["Swamp"; 4], vec!["Test Cub"]].concat(),
+                hand: vec!["Spiteful Returned"],
+                ..Spec::default()
+            },
+            Spec::default(),
+            Spec::default(),
+        ],
+        Options::default(),
+    );
+    let cub = named(&d, "Test Cub").unwrap();
+    bestow(&mut d, "Spiteful Returned", cub);
+    d.pass_until(settled);
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: cub, defender: p2 });
+    d.pass_until(|g| g.step() == Some(Step::PostcombatMain));
+    assert_eq!((d.game.life(P1), d.game.life(p2)), (20, 16), "2 from the trigger, 2 from the attack");
+    // Geosurge.
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: [vec!["Mountain"; 4], vec!["Test Robot"]].concat(),
+            hand: vec!["Geosurge", "Test Toy"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Geosurge", &[], vec![]);
+    d.pass_until(settled);
+    assert!(can_cast_now(&d, P0, "Test Toy"));
+    let robot = named(&d, "Test Robot").unwrap();
+    assert!(!legal(&d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == robot)));
+}

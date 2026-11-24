@@ -8,8 +8,8 @@
   (triggered (enters x (is this))
     (may :by you
       (choose a (union (cards-in you graveyard (name "Ajani, Valiant Protector"))
-                       (cards-in (can-search you) library (name "Ajani, Valiant Protector"))) :by you :hidden)
-      (let from-library (holds a (in-zone library)))
+                       (cards-in (can-search you) library (name "Ajani, Valiant Protector"))) :by you :up-to 1 :hidden)
+      (let from-library (exists (objects library (is a))))
       (move a :to hand)
       (if from-library (shuffle you))))
   ; Sacrifice this enchantment: Prevent all combat damage a creature of your choice would deal this turn.
