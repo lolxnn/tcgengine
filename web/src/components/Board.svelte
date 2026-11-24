@@ -10,7 +10,7 @@
   const last = $derived(new Set(game.state?.recent?.at(-1)?.ids ?? []));
 </script>
 
-<section id="board" data-board class:history={!!game.history && !ui.compact} class:engine={ui.engineOpen && !ui.compact} class:paying={!!game.state?.owed}>
+<section id="board" data-board class:history={!!game.history && !ui.compact} class:engine={ui.engineOpen && !ui.compact} class:paying={!!game.state?.owed} class:watching={!!game.watch && !game.history && !ui.compact}>
   {#if game.state}
     <HandStrip seat={game.top} top {last} />
     <BoardHalf seat={game.top} top {last} />
@@ -24,6 +24,7 @@
       <h1>tcg-engine</h1>
       <p class="hint">A deterministic Magic rules engine, running in this page.</p>
       <button class="big" onclick={() => (ui.newGame = true)}>New game</button>
+      <button onclick={() => game.startWatch()}>Watch games 👁</button>
     </div>
   {/if}
 </section>
@@ -58,6 +59,10 @@
   }
   #board.history {
     padding-bottom: 64px;
+  }
+  /* The watch bar's room: the board itself is shorter, so the hand stays above the bar. */
+  #board.watching {
+    margin-bottom: 48px;
   }
   .empty {
     margin: auto;

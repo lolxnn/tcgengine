@@ -125,8 +125,9 @@ each failing test and its reason):
 - 14 cards read `(holds X PRED)` on an object that may have left its zone; "if it was a …" needs
   `(was X PRED)`. Death's Caress is the likely case.
 - `hidden` keeps only one ability per name; a second with the same name is dropped.
-- The UI's log cites rule 705 (coin flips) for a player chosen at random
-  (`crates/tcg-play/src/log.rs`); no rule covers that.
+- The simulator (2026-11-24): a choice made with nothing on the stack has a bare prompt ("You may", "Choose"; 53 in
+  200 audited games); the log names some triggers "object 71.3" and "keyword suspend (ability)". Watch mode (W) plays
+  both seats; untested on phones.
 - Simultaneous damage from several sources is one event per source. A prevention's additional
   effect now happens once for all of it (2026-11-24, Phantom Wurm); still per event: a shield
   (615.7) is used up in event order, where the shielded player should choose which damage it

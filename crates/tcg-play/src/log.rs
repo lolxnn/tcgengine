@@ -412,7 +412,7 @@ impl Session {
                     c.iter().map(|o| oid(*o)).collect(),
                 )),
                 Event::RandomPlayer { chosen: Some(p), .. } => {
-                    Some(("detail", format!("{} is chosen at random", player(p)), "705", vec![]))
+                    Some(("detail", format!("{} is chosen at random", player(p)), "", vec![]))
                 }
                 Event::Reveal { objects, .. } => Some((
                     "detail",

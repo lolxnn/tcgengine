@@ -13,7 +13,7 @@
   const p = $derived(s.players[seat]);
   const targetable = $derived((game.byObj['p' + seat] ?? []).length > 0);
   const deciding = $derived(s.pending?.decider === seat);
-  const computer = $derived(seat === 1 && settings.opponent !== 'human');
+  const computer = $derived(game.isComputer(seat));
   const pool = $derived(
     p.pool
       .map((n, c) => (n ? { n, c: 'WUBRGC'[c] } : null))
@@ -59,7 +59,7 @@
     {#if deciding}<span class="badge-prio c{seat}">● {s.pending?.type === 'priority' ? 'PRIORITY' : 'DECIDING'}</span>{/if}
     {#if p.lost}<span class="lost">LOST</span>{/if}
   </div>
-  {#if computer && game.aiIntent}
+  {#if computer && game.aiIntent && game.aiSeat === seat}
     {#key game.aiIntent}<div class="intent">🤖 {game.aiIntent}</div>{/key}
   {/if}
   <div>

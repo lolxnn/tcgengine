@@ -66,6 +66,7 @@ class Game {
   aiThinking = $state(false);
   /** What the computer said it's doing last (shown on its panel). */
   aiIntent = $state('');
+  aiSeat = $state<Seat>(1);
   #poolByName = new Map<string, PoolCard>();
   /** Casts and activations of the computer that were rolled back: "turn|step|object". */
   #aiFailed = new Set<string>();
@@ -93,9 +94,14 @@ class Game {
   top = $derived<Seat>(this.bottom === 0 ? 1 : 0);
 
   /** Whether the pending decision is the computer's to make. */
-  computerDecides = $derived(
-    !!this.state?.pending && settings.opponent !== 'human' && this.state.pending.decider === 1 && !this.history,
-  );
+  computerDecides = $derived(!!this.state?.pending && !this.history && this.isComputer(this.state.pending.decider));
+
+  /** Watch mode: the computer plays both seats, game after game. */
+  watch = $state<{ paused: boolean; games: number; speed: number; crash: string } | null>(null);
+
+  isComputer(seat: Seat): boolean {
+    return !!this.watch || (seat === 1 && settings.opponent !== 'human');
+  }
 
   /** Players are clicked on the board only as targets; other player choices are buttons. */
   onBoard(o: Option): boolean {
@@ -165,7 +171,8 @@ class Game {
   }
 
   #viewed(r: State): State {
-    return settings.view ? call<State>('state ' + settings.view) : r;
+    const view = this.watch ? 'all' : settings.view;
+    return view ? call<State>('state ' + view) : r;
   }
 
   #set(s: State, fresh = false): void {
@@ -224,7 +231,9 @@ class Game {
     }, 60);
   }
 
-  newGame(seed: number, deck0: string, deck1: string): boolean {
+  newGame(seed: number, deck0: string, deck1: string, watched = false): boolean {
+    if (!watched) this.stopWatch();
+    this.#aiFailed.clear();
     const r = call<State>(`new ${seed}\n${deck0}\n---\n${deck1}`);
     if (isError(r)) {
       this.showError(r.error);
@@ -238,6 +247,7 @@ class Game {
   }
 
   loadReplay(text: string): boolean {
+    this.stopWatch();
     const r = call<State>('load-replay ' + text);
     if (isError(r)) {
       this.showError(r.error);
@@ -288,7 +298,7 @@ class Game {
 
   /** Redraw with the current view setting. */
   refresh(): void {
-    if (this.state) this.#set(call<State>('state ' + settings.view));
+    if (this.state) this.#set(call<State>('state ' + (this.watch ? 'all' : settings.view)));
   }
 
   debug(): Debug {
@@ -329,32 +339,105 @@ class Game {
   #scheduleComputer(): void {
     clearTimeout(this.#aiTimer);
     this.aiThinking = false;
+    const w = this.watch;
+    if (w && (w.paused || this.history)) return;
+    if (w && this.state && !this.state.pending) {
+      this.#aiTimer = setTimeout(() => this.nextWatched(), 4000);
+      return;
+    }
     if (!this.computerDecides) return;
     this.aiThinking = true;
-    this.#aiTimer = setTimeout(() => {
-      this.aiThinking = false;
-      const s = this.state;
-      if (!s?.pending || !this.computerDecides) return;
-      if (settings.opponent === 'random') return this.run('agent 1');
-      const step = `${s.turn}|${s.step}`;
-      // A backstop for loops the heuristics don't foresee: past 150 decisions in one step, the
-      // random agent answers (it always moves the game on eventually).
-      this.#aiCount = this.#aiStep === step ? this.#aiCount + 1 : 0;
-      this.#aiStep = step;
-      if (this.#aiCount > 150) return this.run('agent 1');
-      const c = chooseFor(s, 1, this.#poolByName, (obj) => this.#aiFailed.has(`${step}|${obj}`));
-      if (c.why) this.aiIntent = c.why;
-      // What it starts (casting, activating) can be rolled back further on (no legal target for
-      // the mode it picked, a cost it can't pay): then it doesn't try that card again this step,
-      // or it would loop.
-      const opt = s.pending.options.find((o) => o.i === c.i);
-      if (opt?.obj && ['cast', 'activate', 'play'].includes(opt.cat)) this.#aiStarted = `${step}|${opt.obj}`;
-      this.run('respond ' + c.i);
-      if (this.#aiStarted && this.state?.recent?.some((r) => r.text === '(cancelled)')) {
-        this.#aiFailed.add(this.#aiStarted);
-        this.#aiStarted = '';
-      }
-    }, settings.aiDelay);
+    this.#aiTimer = setTimeout(() => this.#computerMoves(), w ? this.#watchDelay(w.speed) : settings.aiDelay);
+  }
+
+  /** Watching, routine answers go by quickly and what changes the board slowly. */
+  #watchDelay(speed: number): number {
+    const p = this.state?.pending;
+    const routine = !!p && p.options.length <= 1;
+    return (routine || !p ? 250 : 900) / speed;
+  }
+
+  #computerMoves(): void {
+    this.aiThinking = false;
+    const s = this.state;
+    if (!s?.pending || !this.computerDecides) return;
+    if (!this.watch) return this.#computerAnswers(s);
+    try {
+      this.#computerAnswers(s);
+      // An answer the engine refused would leave the game where it was.
+      if (this.state === s) this.run('agent 1');
+    } catch (e) {
+      // The engine panicked: stop here, with the game as it was, to report it.
+      this.watch.paused = true;
+      this.watch.crash = e instanceof Error ? e.message : String(e);
+    }
+  }
+
+  #computerAnswers(s: State): void {
+    const p = s.pending!;
+    if (!this.watch && settings.opponent === 'random') return this.run('agent 1');
+    const step = `${s.turn}|${s.step}`;
+    // A backstop for loops the heuristics don't foresee: past 150 decisions in one step, the
+    // random agent answers (it always moves the game on eventually).
+    this.#aiCount = this.#aiStep === step ? this.#aiCount + 1 : 0;
+    this.#aiStep = step;
+    if (this.#aiCount > 150) return this.run('agent 1');
+    const c = chooseFor(s, p.decider, this.#poolByName, (obj) => this.#aiFailed.has(`${step}|${obj}`));
+    if (c.why) {
+      this.aiIntent = c.why;
+      this.aiSeat = p.decider;
+    }
+    // What it starts (casting, activating) can be rolled back further on (no legal target for
+    // the mode it picked, a cost it can't pay): then it doesn't try that card again this step,
+    // or it would loop.
+    const opt = p.options.find((o) => o.i === c.i);
+    if (opt?.obj && ['cast', 'activate', 'play'].includes(opt.cat)) this.#aiStarted = `${step}|${opt.obj}`;
+    this.run('respond ' + c.i);
+    if (this.#aiStarted && this.state?.recent?.some((r) => r.text === '(cancelled)')) {
+      this.#aiFailed.add(this.#aiStarted);
+      this.#aiStarted = '';
+    }
+  }
+
+  // ---- watch mode ----
+
+  startWatch(): void {
+    this.exitHistory();
+    this.passTurn = null;
+    this.watch = { paused: false, games: 0, speed: 1, crash: '' };
+    this.nextWatched();
+  }
+
+  nextWatched(): void {
+    const w = this.watch;
+    if (!w) return;
+    this.exitHistory();
+    w.paused = false;
+    w.crash = '';
+    w.games++;
+    this.newGame(1 + Math.floor(Math.random() * 1e6), this.randomDeck(), this.randomDeck(), true);
+  }
+
+  stopWatch(): void {
+    if (!this.watch) return;
+    clearTimeout(this.#aiTimer);
+    this.watch = null;
+    this.aiThinking = false;
+    this.refresh();
+  }
+
+  pauseWatch(paused: boolean): void {
+    if (!this.watch || this.watch.crash) return;
+    this.watch.paused = paused;
+    this.#scheduleComputer();
+  }
+
+  /** Paused: one decision. */
+  stepWatch(): void {
+    if (!this.watch || this.history || this.watch.crash) return;
+    this.watch.paused = true;
+    clearTimeout(this.#aiTimer);
+    this.#computerMoves();
   }
 
   // ---- history mode ----

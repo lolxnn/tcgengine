@@ -77,6 +77,7 @@
   {/if}
   <div class="row2">
     <button onclick={() => (ui.newGame = true)}>New game</button>
+    <button class="gold" onclick={() => game.startWatch()} disabled={game.loading} title="The computer plays both sides with random decks, one game after another (W)">Watch games 👁</button>
     <button onclick={() => (ui.deckBuilder = { seat: 0 })} title="Build a deck from the card pool">Deck builder</button>
     <button onclick={downloadReplay} disabled={!game.state} title="Save this game as a replay file (send it with bug reports)">Save replay</button>
     <button onclick={() => file.click()}>Load replay</button>

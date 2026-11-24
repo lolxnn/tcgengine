@@ -77,7 +77,10 @@
     <button class="primary" onclick={() => game.exitHistory()}><span>Back to the game</span><span class="key">ESC</span></button>
   </div>
 {:else if !s}
-  <div class="decision"><button class="primary" onclick={() => (ui.newGame = true)}><span>New game</span><span class="key">N</span></button></div>
+  <div class="decision">
+    <button class="primary" onclick={() => (ui.newGame = true)}><span>New game</span><span class="key">N</span></button>
+    <button onclick={() => game.startWatch()} disabled={game.loading}>Watch games 👁</button>
+  </div>
 {:else if !p}
   <div class="decision over">
     <div class="q">Game over</div>
@@ -93,8 +96,8 @@
     <button onclick={() => (game.passTurn = null)}>Stop passing</button>
   </div>
 {:else if game.computerDecides}
-  <div class="decision d1 thinking">
-    <div class="who c1">Player 2 · computer</div>
+  <div class="decision d{p.decider} thinking">
+    <div class="who c{p.decider}">Player {p.decider + 1} · computer</div>
     <div class="q">Thinking<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
     <div class="hint">{p.kind}</div>
   </div>

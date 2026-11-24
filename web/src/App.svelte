@@ -19,6 +19,7 @@
   import Settings from './components/Settings.svelte';
   import Summary from './components/Summary.svelte';
   import TurnPanel from './components/TurnPanel.svelte';
+  import WatchBar from './components/WatchBar.svelte';
   import MobileShell from './components/mobile/MobileShell.svelte';
   import { animate, snapshot, type Snapshot } from './lib/animate';
   import { makeFx } from './lib/fx';
@@ -53,7 +54,7 @@
   $effect(() => {
     const s = game.state;
     const playing = !!s?.pending;
-    if (s && !playing && wasPlaying && !game.history) setTimeout(() => (ui.summary = true), 1400);
+    if (s && !playing && wasPlaying && !game.history && !game.watch) setTimeout(() => (ui.summary = true), 1400);
     wasPlaying = s ? playing : null;
   });
   // One dialog at a time: opening the new-game dialog or the deck builder closes the others.
@@ -103,7 +104,23 @@
       return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (game.watch) {
+      const keys: Record<string, () => void> = {
+        ' ': () => game.pauseWatch(!game.watch!.paused),
+        ArrowRight: () => game.stepWatch(),
+        n: () => game.nextWatched(),
+        Escape: () => game.stopWatch(),
+      };
+      if (keys[e.key]) {
+        keys[e.key]();
+        e.preventDefault();
+        return;
+      }
+    }
     switch (e.key) {
+      case 'w':
+        if (!game.loading && !game.watch) game.startWatch();
+        break;
       case ' ':
         // A tap passes (or confirms) once; holding passes to the end of the turn (on key up,
         // so the hold can be told apart).
@@ -192,6 +209,7 @@
 {#if ui.report}<Report />{/if}
 {#if ui.engineOpen && game.state && !game.history}<EnginePanel />{/if}
 {#if game.history && !ui.compact}<HistoryBar />{/if}
+{#if game.watch && !game.history}<WatchBar />{/if}
 {#if ui.newGame}<NewGame />{/if}
 {#if ui.deckBuilder}<DeckBuilder />{/if}
 {#if ui.summary}<Summary />{/if}

@@ -1,48 +1,43 @@
 #!/usr/bin/env python3
-"""Fetch card image URLs from Scryfall for every card in cards/raw (one-off, polite).
+"""Fill in card image URLs for every card in cards/raw, from Scryfall's bulk file (no API request
+per card; scryfall_bulk caches the file in target/scryfall).
 
 Writes cards/images.tsv: oracle_id <TAB> name <TAB> image URL (image_uris.normal, e.g.
-https://cards.scryfall.io/normal/front/b/3/<scryfall id>.jpg?<timestamp>). M12 cards use their
-M12 printing. Uses POST /cards/collection (75 identifiers per request), 150 ms apart, with a
-generic User-Agent, as Scryfall's API guidelines ask. Card data and images (c) Wizards of the
+https://cards.scryfall.io/normal/front/b/3/<scryfall id>.jpg?<timestamp>). Rows already there are
+kept (an imported set's cards show that set's printing). Card data and images (c) Wizards of the
 Coast, served by Scryfall (https://scryfall.com).
 """
-import glob, json, os, re, sys, time, urllib.request
+import glob, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scryfall_bulk  # noqa: E402
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-m12 = {l.split('\t')[1] for l in open(os.path.join(root, 'cards/sets/m12.tsv')) if not l.startswith('#')}
-cards = []
+path = os.path.join(root, 'cards/images.tsv')
+rows = {}
+for line in open(path):
+    if not line.startswith('#') and line.strip():
+        oid, name, url = line.rstrip('\n').split('\t')
+        rows[oid] = (name, url)
+kept = len(rows)
+
+wanted = {}
 for f in sorted(glob.glob(os.path.join(root, 'cards/raw/*.txt'))):
     t = open(f).read()
     oid = re.search(r'^oracle_id: (.+)$', t, re.M).group(1).strip()
-    name = re.search(r'^name: (.+)$', t, re.M).group(1).strip()
-    cards.append((oid, name))
+    if oid not in rows:
+        wanted[oid] = re.search(r'^name: (.+)$', t, re.M).group(1).strip()
 
-def post(identifiers):
-    req = urllib.request.Request(
-        'https://api.scryfall.com/cards/collection',
-        data=json.dumps({'identifiers': identifiers}).encode(),
-        headers={'User-Agent': 'tcg-engine-scryfall/0.1', 'Accept': 'application/json',
-                 'Content-Type': 'application/json'})
-    with urllib.request.urlopen(req) as r:
-        return json.load(r)
+for c in scryfall_bulk.records('oracle_cards'):
+    oid = c.get('oracle_id') or (c.get('card_faces') or [{}])[0].get('oracle_id')
+    if oid not in wanted:
+        continue
+    uris = c.get('image_uris') or (c.get('card_faces') or [{}])[0].get('image_uris') or {}
+    if 'normal' in uris:
+        rows[oid] = (wanted.pop(oid), uris['normal'])
 
-out = {}
-for i in range(0, len(cards), 75):
-    chunk = cards[i:i + 75]
-    ids = [{'name': n, 'set': 'm12'} if oid in m12 else {'oracle_id': oid} for oid, n in chunk]
-    data = post(ids)
-    for c in data.get('data', []):
-        uris = c.get('image_uris') or (c.get('card_faces') or [{}])[0].get('image_uris') or {}
-        if 'normal' in uris:
-            out[c['oracle_id']] = (c['name'], uris['normal'])
-    for nf in data.get('not_found', []):
-        print('not found:', nf, file=sys.stderr)
-    time.sleep(0.15)
-
-with open(os.path.join(root, 'cards/images.tsv'), 'w') as f:
+with open(path, 'w') as f:
     f.write('# oracle_id\tname\timage (Scryfall image_uris.normal; scripts/scryfall-images.py)\n')
-    for oid, name in cards:
-        if oid in out:
-            f.write(f'{oid}\t{name}\t{out[oid][1]}\n')
-print(f'{len(out)} of {len(cards)} images', file=sys.stderr)
+    for oid, (name, url) in sorted(rows.items(), key=lambda r: r[1][0]):
+        f.write(f'{oid}\t{name}\t{url}\n')
+print(f'{kept} kept, {len(rows) - kept} added, {len(wanted)} without an image', file=sys.stderr)
