@@ -259,6 +259,9 @@ impl Session {
                         _ => "?".into(),
                     }
                 }
+                DecisionKind::ChooseNumber { reason: Reason::ChangeTarget { targets }, .. } => {
+                    targets.get(*n as usize).map_or_else(|| "?".into(), |t| self.target(t))
+                }
                 // 700.2: a mode in the card's own words (its Oracle text's bullets, in order).
                 DecisionKind::ChooseNumber { reason: Reason::Mode, .. } => {
                     let (bullets, any, _) = self.mode_info(g);
@@ -379,6 +382,7 @@ impl Session {
                 Reason::OptionalCost(l) => {
                     casting.as_ref().map_or_else(|| format!("Pay {l}?"), |n| format!("Pay {l} for {n}?"))
                 }
+                Reason::ChangeTarget { .. } => "Which target is changed?".into(),
                 Reason::LegendRule => "Legend rule: keep which one?".into(),
                 Reason::Divide(t) => format!("Divide: how much to {}", self.target(t)),
             }

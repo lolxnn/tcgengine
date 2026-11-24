@@ -151,6 +151,11 @@ impl State {
         &self.core.phased
     }
 
+    /// 702.26b: whether this is a phased-out permanent (treated as though it doesn't exist).
+    pub(crate) fn phased_out(&self, o: ObjectId) -> bool {
+        self.core.phased.contains(&o)
+    }
+
     /// 702.26g: what phased out indirectly, with what.
     pub(crate) fn phased_with(&self) -> &[(ObjectId, ObjectId)] {
         &self.core.phased_with
@@ -172,7 +177,8 @@ impl State {
         &self.core.triggers
     }
 
-    /// 400.7: the object `id` became by its most recent zone change, if that object still exists.
+    /// 400.7: the object `id` became by its most recent zone change, if that object still exists (in
+    /// any zone: an effect finds it only in a public one, 400.7e, 400.7j).
     pub fn successor(&self, id: ObjectId) -> Option<ObjectId> {
         self.core.successors.iter().rev().find(|(a, _)| *a == id).map(|(_, b)| *b).filter(|b| self.object(*b).is_some())
     }

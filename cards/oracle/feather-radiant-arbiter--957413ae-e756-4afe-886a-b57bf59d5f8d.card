@@ -19,4 +19,4 @@
       (if paid
         (for-each g cs
           (as c (copy-spell s))
-          (retarget c g))))))
+          (retarget c g :all))))))

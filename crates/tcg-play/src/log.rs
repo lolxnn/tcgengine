@@ -454,7 +454,6 @@ impl Session {
                         LossReason::Life => ("has 0 or less life", "704.5a"),
                         LossReason::EmptyLibrary => ("drew from an empty library", "704.5b"),
                         LossReason::Poison => ("has 10 or more poison counters", "704.5c"),
-                        LossReason::OpponentWon => ("lost: an opponent won", "104.2b"),
                         LossReason::CommanderDamage => {
                             ("was dealt 21 or more combat damage by one commander", "704.6c")
                         }

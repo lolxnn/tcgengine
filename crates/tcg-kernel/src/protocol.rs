@@ -65,6 +65,8 @@ pub enum Reason {
     Kicker,
     /// 601.2b: pay this named optional additional cost (1) or not (0)? (buyback, 702.27a)
     OptionalCost(alloc::string::String),
+    /// 115.7b: which target to change, answered with the index into `targets` (the current ones).
+    ChangeTarget { targets: Vec<TargetChoice> },
     /// 704.5j: the legendary permanent to keep.
     LegendRule,
     /// 903.9: whether to put this commander into the command zone.

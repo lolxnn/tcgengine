@@ -173,9 +173,15 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 None => None,
             },
         },
-        //: (retarget SPELL OBJECT)
-        //: Change every target of the spell to that object (115.7).
-        "retarget" => Verb::Retarget { spell: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object], cx)? },
+        //: (retarget SPELL OBJECT [:all])
+        //: Change a target of the spell or ability to that object, if it's another legal target; you choose
+        //: which one, if several can be changed (115.7a-b). `:all`: every target that can be ("the copy
+        //: targets that creature").
+        "retarget" => Verb::Retarget {
+            spell: typed(0, &[Ty::Object], cx)?,
+            to: typed(1, &[Ty::Object], cx)?,
+            all: named.contains_key("all"),
+        },
         //: (end-turn)
         //: End the turn (725.1).
         "end-turn" => Verb::EndTurn,
@@ -345,7 +351,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             },
         ),
         //: (win-game P)
-        //: The player wins the game (104.2b).
+        //: The player wins the game (104.2b), also if an opponent can't lose.
         "win-game" => Verb::WinGame(typed(0, &[Ty::Player], cx)?),
         //: (become-monarch P)
         //: The player becomes the monarch (726.1).
@@ -368,8 +374,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: The player draws N cards (121.1).
         "draw" => Verb::Draw { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
         //: (damage SOURCE N TARGET [:unpreventable])
-        //: The source deals N damage to the object, player or target (120.1); `:unpreventable` is "can't be
-        //: prevented" (615.12).
+        //: The source deals N damage to the object, player or target (120.1), not to a permanent that isn't a
+        //: creature, planeswalker or battle (120.1a); `:unpreventable` is "can't be prevented" (615.12).
         "damage" => Verb::Damage {
             source: typed(0, &[Ty::Object], cx)?,
             amount: typed(1, &[Ty::Int], cx)?,
@@ -383,7 +389,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: Turn each double-faced permanent's other face up (701.27a).
         "transform" => Verb::Transform(objs(0, cx)?),
         //: (turn-face-down OBJECTS)
-        //: Turn them face down (708.2); those who knew the cards still do.
+        //: Turn them face down (708.2), not double-faced ones (712.13); those who knew the cards still do.
         "turn-face-down" => Verb::TurnFace { objs: objs(0, cx)?, down: true },
         //: (manifest CARDS)
         //: Put each onto the battlefield face down as a 2/2 creature (701.40a).
@@ -392,10 +398,11 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: As manifest, with ward {2} (701.58a).
         "cloak" => Verb::PutFaceDown { objs: objs(0, cx)?, cloak: true },
         //: (turn-face-up OBJECTS)
-        //: Turn them face up (708.8).
+        //: Turn them face up (708.8); an instant or sorcery card is revealed and stays face down (701.40g).
         "turn-face-up" => Verb::TurnFace { objs: objs(0, cx)?, down: false },
         //: (attach WHAT OBJECT-OR-PLAYER)
-        //: Attach an Aura or Equipment to it (701.3a).
+        //: Attach an Aura, Equipment or Fortification to it (701.3a); nothing happens if it can't be attached to
+        //: it, already is, or is something else (701.3b).
         "attach" => Verb::Attach { what: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object, Ty::Player], cx)? },
         //: (exile-linked OBJECTS [:face-down])
         //: Exile them, linked to this object's other abilities, which read them with `(linked)` (607.1);

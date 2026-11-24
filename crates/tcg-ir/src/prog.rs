@@ -541,10 +541,12 @@ pub enum Verb {
         spell: Expr,
         by: Option<Expr>,
     },
-    /// 115.7: a spell's object targets all become this object.
+    /// 115.7b: one target of a spell or ability becomes this object; `all`: every target that can
+    /// be it.
     Retarget {
         spell: Expr,
         to: Expr,
+        all: bool,
     },
     /// 702.26a: phase out (phased-out permanents are treated as though they don't exist).
     PhaseOut(Expr),

@@ -322,9 +322,13 @@ impl Game {
                 }
                 .map_or(Value::None, Value::Player)
             }
-            Expr::NewObject(o) => {
-                ev(o).objects().first().and_then(|&id| self.state.successor(id)).map_or(Value::None, Value::Object)
-            }
+            // 400.7e, 400.7f, 400.7j: found only in a public zone.
+            Expr::NewObject(o) => ev(o)
+                .objects()
+                .first()
+                .and_then(|&id| self.state.successor(id))
+                .filter(|&n| self.state.object(n).is_some_and(|x| x.zone.is_public()))
+                .map_or(Value::None, Value::Object),
             Expr::Was(o, p) => Value::Bool(ev(o).objects().first().is_some_and(|&id| {
                 let last = |x: ObjectId| cv(x).or_else(|| self.state.lki(x).map(|l| l.chars.clone()));
                 self.matches_in(&last, ctx, env, id, p)
@@ -473,7 +477,8 @@ impl Game {
             }
             Expr::Exists(s) => {
                 let v = ev(s);
-                Value::Bool(!v.objects().is_empty() || !v.players().is_empty())
+                // 702.26b: a phased-out permanent is treated as though it doesn't exist.
+                Value::Bool(v.objects().iter().any(|&o| !self.state.phased_out(o)) || !v.players().is_empty())
             }
             Expr::And(xs) => Value::Bool(xs.iter().all(|x| ev(x).truthy())),
             Expr::Or(xs) => Value::Bool(xs.iter().any(|x| ev(x).truthy())),

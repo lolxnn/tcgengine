@@ -177,7 +177,6 @@ const BLINK: &str = r#"
 /// A token that has left the battlefield doesn't come back, even within one effect.
 /// CR: 111.8
 #[test]
-#[ignore = "defect: a token that left the battlefield comes back"]
 fn move_exiled_token_does_not_return() {
     let src = format!(
         r#"{BLINK}
@@ -201,7 +200,6 @@ fn move_exiled_token_does_not_return() {
 /// under its owner's control.
 /// CR: 610.3, 400.7
 #[test]
-#[ignore = "defect: `as` also binds what an exile-until returned"]
 fn as_binds_only_what_the_verb_moved() {
     let src = format!(
         r#"{BLINK}
@@ -223,7 +221,6 @@ fn as_binds_only_what_the_verb_moved() {
 /// The same, counted: exiling the jailer exiles one permanent.
 /// CR: 610.3
 #[test]
-#[ignore = "defect: `as` also binds what an exile-until returned"]
 fn as_counts_only_what_the_verb_moved() {
     let src = format!(
         r#"{BLINK}
@@ -260,7 +257,6 @@ fn as_binds_a_replaced_move() {
 /// get to choose another host.
 /// CR: 303.4i
 #[test]
-#[ignore = "defect: :attached-to an undefined host asks for another"]
 fn move_aura_attached_to_nothing_stays() {
     let mut d = game(
         r#"(card "Test Aura" (cost {0}) (types enchantment) (subtypes aura) (enchant creature)
@@ -402,6 +398,110 @@ fn move_attacking_chosen_for_each() {
     assert!(object(&d, named(&d, "Test Ox")).tapped && object(&d, named(&d, "Test Bear")).tapped);
 }
 
+/// Cards of several owners put onto the battlefield attacking under their owners' control: only
+/// those under the attacking player's control attack, and only they are chosen for.
+/// CR: 506.3b, 508.4
+#[test]
+fn move_attacking_several_owners() {
+    let mut d = game(
+        r#"(card "Test Horn" (cost {0}) (types creature) (pt 1 1)
+  (triggered (attacks x (is this)) (move (objects graveyard creature) :to battlefield :attacking)))
+(card "Test Ox" (cost {0}) (types creature) (pt 5 5))
+(card "Test Elk" (cost {0}) (types creature) (pt 4 4))"#,
+        vec![
+            Spec { battlefield: vec!["Test Horn"], graveyard: vec!["Test Ox"], ..Spec::default() },
+            Spec { graveyard: vec!["Test Elk"], ..Spec::default() },
+            Spec::default(),
+        ],
+    );
+    let h = named(&d, "Test Horn");
+    attack(&mut d, Response::Attack { attacker: h, defender: P1 });
+    let mut asked = 0;
+    play(
+        &mut d,
+        |d| match d.pending() {
+            DecisionKind::Attacking { .. } => {
+                asked += 1;
+                assert_eq!(d.decider(), P0);
+                Some(Response::Target(TargetChoice::Player(P2)))
+            }
+            _ => None,
+        },
+        settled,
+    );
+    assert_eq!(asked, 1);
+    assert!(object(&d, named(&d, "Test Ox")).attacking);
+    assert_eq!(d.game.chars(named(&d, "Test Elk")).unwrap().controller, P1);
+    assert!(!object(&d, named(&d, "Test Elk")).attacking);
+}
+
+// ---------------------------------------------------------------------------------------------
+// several times the same object, what `as` binds, new objects
+
+/// A verb acts once on each object, however often it was collected; two parts of one event that
+/// move the same object move it once.
+/// CR: 608.2c, 400.7
+#[test]
+fn verbs_act_on_each_object_once() {
+    for (body, left) in [
+        ("(as s (for-each p (players) (yield (permanents creature)))) (as e (destroy s)) (gain-life you (count e))", 0),
+        ("(as s (for-each p (players) (yield (permanents creature)))) (put-counters s +1/+1 1)", 1),
+        (
+            "(as e (together (for-each p (players) (destroy (permanents creature))) (exile (permanents creature))))
+             (gain-life you (count e))",
+            0,
+        ),
+    ] {
+        let src = format!(r#"(card "Test Twice" (cost {{0}}) (types sorcery) (spell {body}))"#);
+        let mut d = game(&src, vec![side(vec!["Test Bear"], vec!["Test Twice"]), Spec::default()]);
+        go(&mut d, P0, "Test Twice", &[]);
+        let bears = all_named(&d, "Test Bear");
+        assert_eq!(bears.len(), left, "{body}");
+        match bears.first() {
+            Some(&b) => assert_eq!(counters(&d, b, "+1/+1"), 1, "{body}"),
+            None => assert_eq!((d.game.life(P0), graveyard(&d, 0)[0].as_str()), (21, "Test Bear"), "{body}"),
+        }
+    }
+}
+
+/// `as` binds the damage dealt, not its results as well (life lost, gained by lifelink); the cards
+/// drawn; the permanents tapped.
+/// CR: 120.3, 121.1, 701.26a
+#[test]
+fn as_binds_what_was_done() {
+    let mut d = game(
+        r#"(card "Test Zap" (cost {0}) (types sorcery)
+  (spell (target p (players)) (as n (damage this 3 p)) (put-counters you energy n)))
+(card "Test Read" (cost {0}) (types sorcery) (spell (as ds (draw you 2)) (put-counters you energy (count ds))))
+(card "Test Press" (cost {0}) (types sorcery)
+  (spell (tap (permanents (subtype wall))) (as ts (tap (permanents creature))) (put-counters ts charge 1)))"#,
+        vec![side(vec!["Test Bear", "Test Wall"], vec!["Test Zap", "Test Read", "Test Press"]), Spec::default()],
+    );
+    go_at(&mut d, "Test Zap", P1);
+    assert_eq!((d.game.life(P1), player_counters(&d, 0, "energy")), (17, 3));
+    go(&mut d, P0, "Test Read", &[]);
+    assert_eq!(player_counters(&d, 0, "energy"), 5);
+    go(&mut d, P0, "Test Press", &[]);
+    assert_eq!(counters(&d, named(&d, "Test Bear"), "charge"), 1);
+    assert_eq!(counters(&d, named(&d, "Test Wall"), "charge"), 0, "it was tapped already");
+}
+
+/// The new object something became is found only in a public zone.
+/// CR: 400.7e, 400.7j
+#[test]
+fn new_object_in_a_hidden_zone() {
+    for (zone, found) in [("hand", false), ("library", false), ("exile", true), ("graveyard", true)] {
+        let src = format!(
+            r#"(card "Test Lose" (cost {{0}}) (types sorcery)
+  (spell (target t (permanents creature)) (move t :to {zone}) (move (new-object t) :to battlefield)))"#
+        );
+        let mut d = game(&src, vec![side(vec!["Test Bear"], vec!["Test Lose"]), Spec::default()]);
+        let b = named(&d, "Test Bear");
+        go(&mut d, P0, "Test Lose", &[b]);
+        assert_eq!(!all_named(&d, "Test Bear").is_empty(), found, "{zone}");
+    }
+}
+
 // ---------------------------------------------------------------------------------------------
 // objects phased out
 
@@ -431,7 +531,6 @@ fn phased_out_unaffected(verb: &str) {
 /// A phased-out permanent isn't destroyed.
 /// CR: 702.26b
 #[test]
-#[ignore = "defect: verbs affect phased-out permanents"]
 fn phased_out_isnt_destroyed() {
     phased_out_unaffected("(destroy t)");
 }
@@ -439,7 +538,6 @@ fn phased_out_isnt_destroyed() {
 /// A phased-out permanent isn't sacrificed.
 /// CR: 702.26b
 #[test]
-#[ignore = "defect: verbs affect phased-out permanents"]
 fn phased_out_isnt_sacrificed() {
     phased_out_unaffected("(sacrifice t)");
 }
@@ -447,7 +545,6 @@ fn phased_out_isnt_sacrificed() {
 /// A phased-out permanent isn't returned to its owner's hand.
 /// CR: 702.26b
 #[test]
-#[ignore = "defect: verbs affect phased-out permanents"]
 fn phased_out_isnt_moved() {
     phased_out_unaffected("(move t :to hand)");
 }
@@ -455,7 +552,6 @@ fn phased_out_isnt_moved() {
 /// A phased-out permanent isn't exiled.
 /// CR: 702.26b
 #[test]
-#[ignore = "defect: verbs affect phased-out permanents"]
 fn phased_out_isnt_exiled() {
     phased_out_unaffected("(exile t)");
 }
@@ -463,7 +559,6 @@ fn phased_out_isnt_exiled() {
 /// A phased-out permanent gets no counters.
 /// CR: 702.26b
 #[test]
-#[ignore = "defect: verbs affect phased-out permanents"]
 fn phased_out_gets_no_counters() {
     phased_out_unaffected("(put-counters t +1/+1 1)");
 }
@@ -471,7 +566,6 @@ fn phased_out_gets_no_counters() {
 /// A phased-out permanent isn't given a designation.
 /// CR: 702.26b
 #[test]
-#[ignore = "defect: verbs affect phased-out permanents"]
 fn phased_out_isnt_designated() {
     phased_out_unaffected("(designate t monstrous)");
 }
@@ -479,7 +573,6 @@ fn phased_out_isnt_designated() {
 /// A phased-out permanent isn't turned face down.
 /// CR: 702.26b
 #[test]
-#[ignore = "defect: verbs affect phased-out permanents"]
 fn phased_out_isnt_turned_face_down() {
     phased_out_unaffected("(turn-face-down t)");
 }
@@ -487,7 +580,6 @@ fn phased_out_isnt_turned_face_down() {
 /// An Equipment isn't attached to a phased-out creature.
 /// CR: 702.26b, 701.3b
 #[test]
-#[ignore = "defect: verbs affect phased-out permanents"]
 fn phased_out_isnt_equipped() {
     phased_out_unaffected("(for-each s (permanents (subtype equipment)) (attach s t))");
 }
@@ -495,7 +587,6 @@ fn phased_out_isnt_equipped() {
 /// A continuous effect doesn't include a phased-out permanent.
 /// CR: 702.26e
 #[test]
-#[ignore = "defect: verbs affect phased-out permanents"]
 fn phased_out_isnt_in_an_effect() {
     phased_out_unaffected("(effect :forever (affect t (modify-pt 1 1)))");
 }
@@ -503,7 +594,6 @@ fn phased_out_isnt_in_an_effect() {
 /// Damage to a phased-out creature isn't dealt: no amount is bound.
 /// CR: 702.26b, 120.1
 #[test]
-#[ignore = "defect: verbs affect phased-out permanents"]
 fn phased_out_isnt_damaged() {
     let mut d = game(
         r#"(card "Test Verb" (cost {0}) (types sorcery)
@@ -541,7 +631,6 @@ fn designation_and_counters_survive_phasing() {
 /// one counter.
 /// CR: 111.1, 614.1a
 #[test]
-#[ignore = "defect: `as` binds each token twice (created and entered)"]
 fn create_tokens_as_binds_each_once() {
     let mut d = game(
         r#"(card "Test Make" (cost {0}) (types sorcery)
@@ -603,7 +692,6 @@ fn create_tokens_under_each_opponent() {
 /// attacks.
 /// CR: 508.4a, 800.4a
 #[test]
-#[ignore = "defect: attacks a player who left"]
 fn create_attacking_a_player_who_left() {
     let mut d = game(
         r#"(card "Test Horn" (cost {0}) (types creature) (pt 1 1)
@@ -626,7 +714,6 @@ fn create_attacking_a_player_who_left() {
 /// but never attacks.
 /// CR: 508.4a
 #[test]
-#[ignore = "defect: attacks a planeswalker that left"]
 fn create_attacking_a_planeswalker_that_left() {
     let mut d = game(
         r#"(card "Test Horn" (cost {0}) (types creature) (pt 1 1)
@@ -847,7 +934,6 @@ fn add_counter_of_each_kind_replaced_per_kind() {
 /// Moving a counter onto something that can't have it moves nothing: it isn't removed either.
 /// CR: 122.5
 #[test]
-#[ignore = "defect: the counter is removed though it can't be put"]
 fn move_counters_to_what_cant_have_them() {
     let mut d = game(
         r#"(card "Test Pure" (cost {0}) (types creature) (subtypes elf) (pt 1 1)
@@ -953,7 +1039,6 @@ const SWORDS: &str = r#"
 /// toughness, the one attached last wins.
 /// CR: 701.3c, 613.7e
 #[test]
-#[ignore = "defect: attaching gives no new timestamp"]
 fn attach_gives_a_new_timestamp() {
     let field = vec!["Test Small", "Test Large", "Test Bear", "Test Wall"];
     let mut d = game(SWORDS, vec![side(field, vec![]), Spec::default()]);
@@ -972,7 +1057,6 @@ fn attach_gives_a_new_timestamp() {
 /// Attaching to the creature it's already attached to does nothing: it doesn't become unattached.
 /// CR: 701.3b
 #[test]
-#[ignore = "defect: attaching to the same host counts as becoming unattached"]
 fn attach_to_the_same_creature() {
     let field = vec!["Test Small", "Test Watch", "Test Bear", "Test Wall"];
     let mut d = game(SWORDS, vec![side(field, vec![]), Spec::default()]);
@@ -987,7 +1071,6 @@ fn attach_to_the_same_creature() {
 /// Attaching something that isn't an Aura, Equipment or Fortification does nothing.
 /// CR: 701.3b
 #[test]
-#[ignore = "defect: attach moves any permanent"]
 fn attach_a_plain_artifact() {
     let mut d = game(
         r#"(card "Test Glue" (cost {0}) (types sorcery)
@@ -1031,7 +1114,6 @@ fn attach_and_unattach_edge_cases() {
 /// Damage isn't dealt to a permanent that isn't a creature, planeswalker or battle.
 /// CR: 120.1
 #[test]
-#[ignore = "defect: damage is dealt to any permanent"]
 fn damage_to_a_noncreature() {
     let mut d = game(
         r#"(card "Test Zap" (cost {0}) (types sorcery)
@@ -1313,7 +1395,6 @@ fn copy_spell_keeps_x() {
 /// "Change a target" changes one target only: a spell with two targets keeps the other (Spellskite).
 /// CR: 115.7b
 #[test]
-#[ignore = "defect: retarget changes every target (Spellskite)"]
 fn retarget_changes_one_target() {
     let mut d = game(
         r#"(card "Test Twofer" (cost {0}) (types instant)
@@ -1329,6 +1410,37 @@ fn retarget_changes_one_target() {
     let moved = counters(&d, k, "charge") + counters(&d, k, "+1/+1");
     let kept = counters(&d, r, "charge") + counters(&d, b, "+1/+1");
     assert_eq!((moved, kept), (1, 1), "one of the two targets changed");
+}
+
+/// The player changing a target chooses which one.
+/// CR: 115.7b
+#[test]
+fn retarget_chooses_which_target() {
+    let mut d = game(
+        r#"(card "Test Twofer" (cost {0}) (types instant)
+  (spell (target a (permanents artifact)) (target b (permanents creature))
+    (put-counters a charge 1) (put-counters b +1/+1 1)))"#,
+        vec![side(vec!["Test Relic", "Test Bear"], vec!["Test Twofer"]), side(vec!["Spellskite", "Island"], vec![])],
+    );
+    let (r, b, k) = (named(&d, "Test Relic"), named(&d, "Test Bear"), named(&d, "Spellskite"));
+    d.cast(P0, "Test Twofer", &[TargetChoice::Object(r), TargetChoice::Object(b)], vec![]);
+    let s = d.game.stack_top().unwrap();
+    d.answer(Response::Pass);
+    d.activate(k);
+    let t = Response::Target(TargetChoice::Object(s));
+    play(
+        &mut d,
+        |d| match d.pending() {
+            DecisionKind::ChooseNumber { reason: Reason::ChangeTarget { targets }, .. } => {
+                assert_eq!(d.decider(), P1);
+                let i = targets.iter().position(|t| *t == TargetChoice::Object(b)).unwrap();
+                Some(Response::Number(i as u32))
+            }
+            _ => legal(d).contains(&t).then(|| t.clone()),
+        },
+        settled,
+    );
+    assert_eq!((counters(&d, r, "charge"), counters(&d, k, "+1/+1"), counters(&d, b, "+1/+1")), (1, 1, 0));
 }
 
 const OFFER: &str = r#"
@@ -1403,7 +1515,6 @@ fn cast_paying_taxed() {
 /// A player wins by an effect although an opponent can't lose the game.
 /// CR: 104.2b, 104.1
 #[test]
-#[ignore = "defect: the game goes on"]
 fn win_although_an_opponent_cant_lose() {
     let mut d = game(
         r#"(card "Test Undead" (cost {0}) (types enchantment) (static (forbid (loses-game you))))
@@ -1459,7 +1570,6 @@ fn turn_face_down_and_up() {
 /// A double-faced permanent can't be turned face down.
 /// CR: 712.13
 #[test]
-#[ignore = "defect: a double-faced permanent is turned face down"]
 fn double_faced_isnt_turned_face_down() {
     let src = format!(
         r#"{HIDE}
@@ -1496,7 +1606,6 @@ fn face_down_isnt_turned_face_down_again() {
 /// A manifested instant told to turn face up stays face down; no "turned face up" trigger.
 /// CR: 701.40g
 #[test]
-#[ignore = "defect: turn-face-up turns a manifested instant up"]
 fn manifested_instant_stays_face_down() {
     let mut d = game(
         HIDE,
@@ -1521,7 +1630,6 @@ fn manifested_instant_stays_face_down() {
 /// A face-up permanent told to turn face up doesn't turn: no trigger.
 /// CR: 708.8
 #[test]
-#[ignore = "defect: turn-face-up of a face-up permanent triggers"]
 fn face_up_isnt_turned_face_up() {
     let mut d = game(HIDE, vec![side(vec!["Test Peek", "Test Bear"], vec!["Test Show"]), Spec::default()]);
     go(&mut d, P0, "Test Show", &[]);
@@ -2093,7 +2201,6 @@ fn scry_a_short_library() {
 /// Exchanging control: nothing if one of the two has phased out.
 /// CR: 701.12a, 702.26b
 #[test]
-#[ignore = "defect: verbs affect phased-out permanents"]
 fn exchange_control_with_a_phased_out_permanent() {
     let mut d = game(
         r#"(card "Test Swap" (cost {0}) (types sorcery)

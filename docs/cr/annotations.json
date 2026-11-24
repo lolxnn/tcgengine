@@ -130,7 +130,7 @@
     {
       "rule": "104.2b",
       "status": "implemented",
-      "reasoning": "A player who can't win the game doesn't (win-game checks cant_win). Test audit_paths::cant_win_is_obeyed.",
+      "reasoning": "A player who can't win the game doesn't (win-game checks cant_win). Test audit_paths::cant_win_is_obeyed. win-game ends the game (Event::GameOver); the others don't lose by an event.",
       "code": [
         "crates/tcg-kernel/src/interp/verbs.rs",
         "crates/tcg-kernel/src/frames/events.rs"
@@ -367,6 +367,15 @@
       "text_hash": "8125b69829be89e1"
     },
     {
+      "rule": "111.8",
+      "status": "implemented",
+      "reasoning": "Proposed moves of a token that is off the battlefield (not created or cast) are dropped.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "text_hash": "3a6698849e44b2bb"
+    },
+    {
       "rule": "113.6",
       "status": "partial",
       "reasoning": "Triggered abilities are listened for in exile when they say :zone exile (madness).",
@@ -506,6 +515,15 @@
         "k4"
       ],
       "text_hash": "0ff8cf2d6cf25f29"
+    },
+    {
+      "rule": "115.7b",
+      "status": "implemented",
+      "reasoning": "retarget changes one target, chosen by the effect's controller; :all changes each that can be.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "4202cd8816b0b676"
     },
     {
       "rule": "115.9b",
@@ -750,6 +768,15 @@
       "text_hash": "400fbb2172fd8355"
     },
     {
+      "rule": "120.1a",
+      "status": "implemented",
+      "reasoning": "The damage verb deals none to another permanent.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "2f063249c73729cd"
+    },
+    {
       "rule": "120.2b",
       "reasoning": "(dealt-damage … :noncombat) matches damage not dealt as combat damage (EventPattern.noncombat), for triggers, replacements and this-turn counts. Test audit_paths::noncombat_damage_and_bolster.",
       "code": [
@@ -936,7 +963,8 @@
     },
     {
       "rule": "122.5",
-      "reasoning": "(move-counters FROM TO [N] [:kind K]): remove and put in one batch; nothing if either object is gone or the same; the kind chosen on resolution when not named. Test census_c1::move_counters.",
+      "status": "implemented",
+      "reasoning": "move-counters checks that each kind can be put (and how many are there) before removing it.",
       "code": [
         "crates/tcg-kernel/src/interp/verbs.rs"
       ],
@@ -1153,9 +1181,10 @@
     {
       "rule": "303.4i",
       "status": "implemented",
-      "reasoning": "An Aura moved onto the battlefield :attached-to something not among its legal candidates (its enchant ability, protection) stays in its zone, or goes to the graveyard from the stack, or isn't created as a token; the attach is dropped. A target entering in the same event isn't judged (704.5m then applies). Fixed 2026-11-23: the Aura used to enter and die to 704.5m (Flickerform ruling).",
+      "reasoning": "An Aura moved onto the battlefield :attached-to something not among its legal candidates (its enchant ability, protection) stays in its zone, or goes to the graveyard from the stack, or isn't created as a token; the attach is dropped. A target entering in the same event isn't judged (704.5m then applies). Fixed 2026-11-23: the Aura used to enter and die to 704.5m (Flickerform ruling). Also an undefined :attached-to: the Aura isn't moved (from the stack: to the graveyard).",
       "code": [
-        "crates/tcg-kernel/src/replace.rs"
+        "crates/tcg-kernel/src/replace.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "text_hash": "b286d4b1e961d40d"
     },
@@ -1271,6 +1300,15 @@
         "crates/tcg-kernel/src/state/apply.rs"
       ],
       "text_hash": "ce28832309a1346d"
+    },
+    {
+      "rule": "400.7e",
+      "status": "implemented",
+      "reasoning": "new-object finds a successor only in a public zone.",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "text_hash": "c79847a88e8faf7d"
     },
     {
       "rule": "400.7f",
@@ -1426,6 +1464,15 @@
       "text_hash": "33e8e7d6bfcfb2fa"
     },
     {
+      "rule": "506.3b",
+      "status": "implemented",
+      "reasoning": "token_attacks and move :attacking: only creatures entering under the active player's control attack.",
+      "code": [
+        "crates/tcg-kernel/src/interp/exec.rs"
+      ],
+      "text_hash": "30231cf4f51d95de"
+    },
+    {
       "rule": "506.4",
       "reasoning": "Phasing out and a change of control remove from combat (remove_from_combat in apply.rs).",
       "code": [
@@ -1559,6 +1606,15 @@
         "multiplayer"
       ],
       "text_hash": "0dcd0873b89085fd"
+    },
+    {
+      "rule": "508.4a",
+      "status": "implemented",
+      "reasoning": "token_attacks: a player who lost, or what isn't attackable now, isn't attacked.",
+      "code": [
+        "crates/tcg-kernel/src/interp/exec.rs"
+      ],
+      "text_hash": "3c9cdd416ceff070"
     },
     {
       "rule": "508.8",
@@ -2565,6 +2621,15 @@
       "text_hash": "6d885f13d3cdb992"
     },
     {
+      "rule": "613.7f",
+      "status": "implemented",
+      "reasoning": "Event::TurnFace sets a new timestamp on a permanent that turns.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "text_hash": "477778a1cbd008da"
+    },
+    {
       "rule": "613.8",
       "status": "needed",
       "reasoning": "Dependency ordering, re-evaluated after each application (613.8c). Open: general algorithm from the start vs detect-and-recompute.",
@@ -2906,7 +2971,7 @@
     {
       "rule": "701.3b",
       "status": "implemented",
-      "reasoning": "attachment_legal: Equipment only to creatures, Auras per their enchant ability, never to a permanent with protection from it; an illegal attach doesn't happen.",
+      "reasoning": "attachment_legal: Equipment only to creatures, Auras per their enchant ability, never to a permanent with protection from it; an illegal attach doesn't happen. Attaching to the same host, or something that can't be attached, does nothing.",
       "code": [
         "crates/tcg-kernel/src/interp/eval.rs",
         "crates/tcg-kernel/src/interp/verbs.rs"
@@ -2915,6 +2980,15 @@
         "k7"
       ],
       "text_hash": "abd07f4ca0673131"
+    },
+    {
+      "rule": "701.3c",
+      "status": "implemented",
+      "reasoning": "Event::Attach to another host sets a new timestamp.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "text_hash": "353496ae37d99129"
     },
     {
       "rule": "701.3d",
@@ -3259,9 +3333,10 @@
     {
       "rule": "701.40g",
       "status": "implemented",
-      "reasoning": "An instant or sorcery manifested isn't offered to turn face up (face_up_cost: creature cards only).",
+      "reasoning": "An instant or sorcery manifested isn't offered to turn face up (face_up_cost: creature cards only). turn-face-up reveals it and leaves it face down.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "face-down"
@@ -3639,6 +3714,15 @@
         "k4"
       ],
       "text_hash": "dd47292ccdeae8f0"
+    },
+    {
+      "rule": "702.26e",
+      "status": "implemented",
+      "reasoning": "An effect's sets leave out phased-out permanents.",
+      "code": [
+        "crates/tcg-kernel/src/interp/exec.rs"
+      ],
+      "text_hash": "88bce10b056bc21f"
     },
     {
       "rule": "702.26g",
@@ -4968,6 +5052,15 @@
         "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "text_hash": "c43d77defc547606"
+    },
+    {
+      "rule": "712.13",
+      "status": "implemented",
+      "reasoning": "turn-face-down skips a double-faced permanent.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "03cbe9cba6c72876"
     },
     {
       "rule": "715.2",

@@ -128,11 +128,68 @@ impl ProposeFrame {
     }
 }
 
+impl ProposeFrame {
+    /// The first event doesn't happen; nor do the companions of a move onto the battlefield (its
+    /// counters, what it would be attached to, its attack: 122.6, 303.4f, 508.4).
+    fn drop_first(&mut self, g: &Game) {
+        if let Event::Move { object: o, to: Zone::Battlefield, .. } = self.queue.remove(0).event
+            && g.state.object(o).is_none_or(|x| x.zone != Zone::Battlefield)
+        {
+            let with = |p: &Pend| {
+                matches!(p.event,
+                    Event::PutCounters { object, .. }
+                    | Event::Attach { object, .. }
+                    | Event::AttachPlayer { object, .. }
+                    | Event::JoinCombat { object, .. }
+                    | Event::Prepare { object, .. }
+                    | Event::Unlock { object, .. } if object == o)
+            };
+            self.queue.retain(|p| !with(p));
+            self.done.retain(|p| !with(p));
+        }
+    }
+}
+
 pub(crate) fn propose(cause: Cause, events: Vec<Event>) -> Frame {
     Frame::Propose(Box::new(ProposeFrame::new(cause, events, None)))
 }
 
 impl Game {
+    /// An event that can't happen to what it's about: a move of an object that is gone, or of a
+    /// token that has left the battlefield (111.8; a copy is cast from where it is, 707.12); 702.26b:
+    /// anything to a phased-out permanent.
+    fn impossible(&self, e: &Event, cause: Cause) -> bool {
+        if let Event::Move { object, .. } = e {
+            let Some(o) = self.state.object(*object) else { return true };
+            if o.token && cause != Cause::Cast && !matches!(o.zone, Zone::Battlefield | Zone::Staging | Zone::Stack) {
+                return true;
+            }
+        }
+        if self.state.phased().is_empty() {
+            return false;
+        }
+        match e {
+            Event::Attach { object, to, .. } => self.state.phased_out(*object) || self.state.phased_out(*to),
+            Event::Move { object, .. }
+            | Event::Tap { object }
+            | Event::Untap { object }
+            | Event::Damage { to: DamageTarget::Object(object), .. }
+            | Event::PutCounters { object, .. }
+            | Event::RemoveCounters { object, .. }
+            | Event::TurnFace { object, .. }
+            | Event::Transform { object }
+            | Event::AttachPlayer { object, .. }
+            | Event::Unattach { object, .. }
+            | Event::Designate { object, .. }
+            | Event::Prepare { object, .. }
+            | Event::Unprepare { object }
+            | Event::Unlock { object, .. }
+            | Event::Saddle { object, .. }
+            | Event::RemovedFromCombat { object } => self.state.phased_out(*object),
+            _ => false,
+        }
+    }
+
     /// 119.7, 119.8: a player's life total can't change.
     pub(crate) fn life_cant_change(&self, p: PlayerId) -> bool {
         self.legal_mods(crate::chars::Subject::Player(p)).iter().any(|(m, _)| *m == tcg_ir::Mod::LifeCantChange)
@@ -180,6 +237,10 @@ impl Game {
                 }
                 return Next::Pop;
             }
+            if self.impossible(&f.queue[0].event, f.queue[0].cause) {
+                f.drop_first(self);
+                continue;
+            }
             // 303.4f: an Aura entering the battlefield other than by resolving as an Aura spell: the
             // player putting it there chooses what it will enchant (not targeted); 303.4g: with
             // nothing it could enchant, it stays where it is (found by XMage's AttachmentTest:
@@ -189,13 +250,14 @@ impl Game {
                 && let Some(o) = self.state.object(object).cloned()
                 // (A resolving Aura spell attaches to its target, 303.4f's exception.)
                 && !(o.zone == Zone::Stack && f.queue[0].cause == Cause::Resolve)
-                && self.db.def(o.card).subtypes.iter().any(|s| s == "aura")
+                && let card = self.face_card(object)
+                && self.db.def(card).subtypes.iter().any(|s| s == "aura")
             {
                 f.queue[0].aura_asked = true;
                 let preset = f.queue.iter().chain(f.done.iter()).any(|p| {
                     matches!(p.event, Event::Attach { object: a, .. } | Event::AttachPlayer { object: a, .. } if a == object)
                 });
-                if let Some(t) = self.aura_targets(o.card).first() {
+                if let Some(t) = self.aura_targets(card).first() {
                     let you = controller.unwrap_or(o.owner);
                     let ctx = crate::interp::Ctx { this: object, you, it: None };
                     let cands: Vec<crate::protocol::TargetChoice> = {
@@ -285,9 +347,7 @@ impl Game {
                                 }
                             }
                             Zone::Staging => f.queue[0].event = Event::CeaseToExist { object },
-                            _ => {
-                                f.queue.remove(0);
-                            }
+                            _ => f.drop_first(self),
                         }
                         continue;
                     }
@@ -380,7 +440,7 @@ impl Game {
             }
             let pend = &f.queue[0];
             if self.forbidden(&pend.event, pend.cause) {
-                f.queue.remove(0);
+                f.drop_first(self);
                 continue;
             }
             // 122.1d: a permanent with a stun counter that would become untapped has one stun

@@ -299,7 +299,7 @@ Compiled in `crates/tcg-lang/src/compile/programs.rs` (`fn stmt`).
 
 `(as NAME STATEMENT)`
 
-Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made, as they became (400.7); damage, life gained or lost: the amount; a coin flip: whether it was won; a die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded.
+Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made, as they became (400.7), drew, tapped or untapped (not what moved because of that, 610.3); damage, life gained or lost: the amount; a coin flip: whether it was won; a die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded.
 
 ### `choose`
 
@@ -453,7 +453,7 @@ Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-
 
 `(attach WHAT OBJECT-OR-PLAYER)`
 
-Attach an Aura or Equipment to it (701.3a).
+Attach an Aura, Equipment or Fortification to it (701.3a); nothing happens if it can't be attached to it, already is, or is something else (701.3b).
 
 ### `become-monarch`
 
@@ -519,7 +519,7 @@ Create N tokens of that definition (111.1), under P's control (default: you). `:
 
 `(damage SOURCE N TARGET [:unpreventable])`
 
-The source deals N damage to the object, player or target (120.1); `:unpreventable` is "can't be prevented" (615.12).
+The source deals N damage to the object, player or target (120.1), not to a permanent that isn't a creature, planeswalker or battle (120.1a); `:unpreventable` is "can't be prevented" (615.12).
 
 ### `designate`
 
@@ -679,9 +679,9 @@ Remove them from combat (506.4).
 
 ### `retarget`
 
-`(retarget SPELL OBJECT)`
+`(retarget SPELL OBJECT [:all])`
 
-Change every target of the spell to that object (115.7).
+Change a target of the spell or ability to that object, if it's another legal target; you choose which one, if several can be changed (115.7a-b). `:all`: every target that can be ("the copy targets that creature").
 
 ### `reveal`
 
@@ -729,13 +729,13 @@ Turn each double-faced permanent's other face up (701.27a).
 
 `(turn-face-down OBJECTS)`
 
-Turn them face down (708.2); those who knew the cards still do.
+Turn them face down (708.2), not double-faced ones (712.13); those who knew the cards still do.
 
 ### `turn-face-up`
 
 `(turn-face-up OBJECTS)`
 
-Turn them face up (708.8).
+Turn them face up (708.8); an instant or sorcery card is revealed and stays face down (701.40g).
 
 ### `unattach`
 
@@ -765,7 +765,7 @@ Untap them (701.26b).
 
 `(win-game P)`
 
-The player wins the game (104.2b).
+The player wins the game (104.2b), also if an opponent can't lose.
 
 ## Cost parts
 
@@ -1151,7 +1151,7 @@ The number of different names among the objects, "differently named" (201.2b); a
 
 `(new-object OBJECT)`
 
-The new object the object became by its last zone change (400.7), for the cases an effect can find it (400.7j); none if it has not moved. Yields an object.
+The new object the object became by its last zone change (400.7), in a public zone (400.7e, 400.7j); none if it has not moved, or into a hidden zone. Yields an object.
 
 ### `not`
 

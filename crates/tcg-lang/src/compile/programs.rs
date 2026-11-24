@@ -442,7 +442,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
     let s = match head {
         //: (as NAME STATEMENT)
         //: Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made,
-        //: as they became (400.7); damage, life gained or lost: the amount; a coin flip: whether it was won; a
+        //: as they became (400.7), drew, tapped or untapped (not what moved because of that, 610.3); damage, life gained or lost: the amount; a coin flip: whether it was won; a
         //: die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded.
         "as" => {
             let [name, inner] = pos[..] else { return err(x, "(as NAME STATEMENT)") };

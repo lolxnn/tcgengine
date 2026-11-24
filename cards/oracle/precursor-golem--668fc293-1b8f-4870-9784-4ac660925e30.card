@@ -14,4 +14,4 @@
     (for-each g (permanents (and (subtype golem) (could-target s)))
       (if (not (holds s (targets (is g))))
         (as c (copy-spell s :by (controller-of s)))
-        (retarget c g)))))
+        (retarget c g :all)))))

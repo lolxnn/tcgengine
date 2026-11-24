@@ -482,8 +482,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             (Expr::Counters(b(o), k.to_string()), Ty::Int)
         }
         //: (new-object OBJECT)
-        //: The new object the object became by its last zone change (400.7), for the cases an effect can find it
-        //: (400.7j); none if it has not moved. Yields an object.
+        //: The new object the object became by its last zone change (400.7), in a public zone
+        //: (400.7e, 400.7j); none if it has not moved, or into a hidden zone. Yields an object.
         "new-object" => (Expr::NewObject(b(one(cx, &[Ty::Object])?)), Ty::Object),
         //: (holds OBJECT PRED)
         //: Whether the object still exists as that object (400.7) and matches the predicate now. Yields yes/no.

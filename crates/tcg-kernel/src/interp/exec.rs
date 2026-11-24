@@ -12,9 +12,10 @@ impl Game {
             return n;
         }
         // Resume: bind what a child frame produced.
-        if let Some(Wait::Child { bind, kind, log_from }) = f.wait.clone() {
-            f.wait = None;
-            let v = self.capture(kind, log_from);
+        if matches!(f.wait, Some(Wait::Child { .. }))
+            && let Some(Wait::Child { bind, kind, log_from, of }) = f.wait.take()
+        {
+            let v = self.capture(kind, log_from, &of);
             if let Some(slot) = f.env.get_mut(bind as usize) {
                 *slot = v;
             }
@@ -25,7 +26,17 @@ impl Game {
                 Work::EndTogether { capture } => {
                     let capture = *capture;
                     f.work.pop();
-                    let events = f.together.pop().unwrap_or_default();
+                    let mut events = f.together.pop().unwrap_or_default();
+                    // Two parts that move the same object move it once (the first part's way).
+                    let mut moved: Vec<ObjectId> = Vec::new();
+                    events.retain(|e| match e {
+                        Event::Move { object, .. } if moved.contains(object) => false,
+                        Event::Move { object, .. } => {
+                            moved.push(*object);
+                            true
+                        }
+                        _ => true,
+                    });
                     if events.is_empty() {
                         if let Some(b) = capture {
                             f.env[b as usize] = Value::Objects(Vec::new());
@@ -33,7 +44,9 @@ impl Game {
                         continue;
                     }
                     if let Some(b) = capture {
-                        f.wait = Some(Wait::Child { bind: b, kind: Capture::Moved, log_from: self.state.log().len() });
+                        let of = Acted::of(&events);
+                        f.wait =
+                            Some(Wait::Child { bind: b, kind: Capture::Moved, log_from: self.state.log().len(), of });
                     }
                     let child = f.propose(Cause::Effect, events);
                     return Next::Call(Frame::Program(f), child);
@@ -204,7 +217,12 @@ impl Game {
                 let sets: Vec<Vec<ObjectId>> = rules
                     .iter()
                     .map(|r| match r {
-                        tcg_ir::Rule::Affect { set, .. } => self.eval(ctx, &env, set).objects(),
+                        // 702.26e: a phased-out permanent isn't included.
+                        tcg_ir::Rule::Affect { set, .. } => {
+                            let mut s = self.eval(ctx, &env, set).objects();
+                            s.retain(|&o| !self.state.phased_out(o));
+                            s
+                        }
                         _ => Vec::new(),
                     })
                     .collect();
@@ -362,16 +380,24 @@ impl Game {
             Stmt::ChooseRandom { bind, from, count } => {
                 let among = self.eval(ctx, &env, from).objects();
                 let count = self.eval(ctx, &env, count).int().max(0) as u32;
-                f.wait =
-                    Some(Wait::Child { bind: bind.0, kind: Capture::RandomObjects, log_from: self.state.log().len() });
+                f.wait = Some(Wait::Child {
+                    bind: bind.0,
+                    kind: Capture::RandomObjects,
+                    log_from: self.state.log().len(),
+                    of: Acted::default(),
+                });
                 let child = f.propose(Cause::Effect, vec![Event::RandomObjects { among, count, chosen: Vec::new() }]);
                 Some(Next::Call(Frame::Program(f.clone()), child))
             }
             // 705
             Stmt::ChooseRandomPlayer { bind, from } => {
                 let among = self.eval(ctx, &env, from).players();
-                f.wait =
-                    Some(Wait::Child { bind: bind.0, kind: Capture::RandomPlayer, log_from: self.state.log().len() });
+                f.wait = Some(Wait::Child {
+                    bind: bind.0,
+                    kind: Capture::RandomPlayer,
+                    log_from: self.state.log().len(),
+                    of: Acted::default(),
+                });
                 let child = f.propose(Cause::Effect, vec![Event::RandomPlayer { among, chosen: None }]);
                 Some(Next::Call(Frame::Program(f.clone()), child))
             }
@@ -420,9 +446,10 @@ impl Game {
         Next::Ask(Frame::Program(f.clone()), by, DecisionKind::Attacking { among, remaining })
     }
 
-    /// 508.4: what each of `n` tokens put onto the battlefield attacking attacks: during combat,
-    /// a defending player or a planeswalker one controls, chosen by their controller (asked
-    /// when there's more than one; `Err` is that question).
+    /// 508.4: what each of `n` creatures put onto the battlefield attacking under this player's
+    /// control attacks: during combat, a defending player or a planeswalker one controls, chosen by
+    /// their controller (asked when there's more than one; `Err` is that question). 506.3b: none
+    /// when they aren't the attacking player.
     #[allow(clippy::type_complexity)]
     pub(super) fn token_attacks(
         &self,
@@ -433,12 +460,18 @@ impl Game {
         fixed: Option<&Value>,
     ) -> Result<Vec<(PlayerId, Option<ObjectId>)>, alloc::boxed::Box<Next>> {
         let mut attacks = Vec::new();
+        let under = under.filter(|p| *p == self.state.active());
         // `:attacks X`: each attacks that player or planeswalker (none when X is neither).
         if let Some(v) = fixed {
             if attacking && n > 0 && under.is_some() && self.state.in_combat_phase() {
                 let t = match v {
-                    Value::Player(p) => Some((*p, None)),
-                    Value::Object(w) => Some((self.controller(*w), Some(*w))),
+                    // 508.4a: a player who has left the game isn't attacked, nor what is no longer a
+                    // planeswalker a defending player controls.
+                    Value::Player(p) => self.state.player(*p).lost.is_none().then_some((*p, None)),
+                    Value::Object(w) => self
+                        .attackable()
+                        .contains(&crate::protocol::TargetChoice::Object(*w))
+                        .then(|| (self.controller(*w), Some(*w))),
                     _ => None,
                 };
                 if let Some(t) = t {
@@ -558,7 +591,8 @@ impl Game {
             ctx.you = by;
         }
         let bind = capture.unwrap_or(u16::MAX);
-        f.wait = Some(Wait::Child { bind, kind: Capture::Paid, log_from: self.state.log().len() });
+        f.wait =
+            Some(Wait::Child { bind, kind: Capture::Paid, log_from: self.state.log().len(), of: Acted::default() });
         self.state.open_scope();
         let mut pay = crate::cast::PayFrame::new(by, None, ctx, &cost, true, true);
         // The parts computed from this program's bindings (`(pay-life n)`) read them: the payment
@@ -568,7 +602,7 @@ impl Game {
         Next::Call(Frame::Program(f.clone()), Frame::Pay(Box::new(pay)))
     }
 
-    pub(super) fn capture(&mut self, kind: Capture, log_from: usize) -> Value {
+    pub(super) fn capture(&mut self, kind: Capture, log_from: usize, of: &Acted) -> Value {
         match kind {
             Capture::Link(_) | Capture::LinkedOnly(_) => {
                 let (source, auto) = match kind {
@@ -576,7 +610,7 @@ impl Game {
                     Capture::LinkedOnly(s) => (s, false),
                     _ => unreachable!(),
                 };
-                let moved = self.capture(Capture::Moved, log_from);
+                let moved = self.capture(Capture::Moved, log_from, of);
                 let links: Vec<_> = moved
                     .objects()
                     .into_iter()
@@ -599,16 +633,29 @@ impl Game {
                     .into_iter()
                     .collect(),
             ),
-            Capture::Moved => Value::Objects(
-                self.state.log()[log_from..]
-                    .iter()
-                    .flat_map(|e| match &e.env.event {
-                        Event::Move { new: Some(n), .. } => vec![*n],
-                        Event::CreateTokens { created, .. } => created.clone(),
-                        _ => Vec::new(),
-                    })
-                    .collect(),
-            ),
+            // Each object once, as it is now: a token by its move onto the battlefield (111.1).
+            Capture::Moved => {
+                let mut out = Vec::new();
+                let mut made: Vec<ObjectId> = Vec::new();
+                for e in &self.state.log()[log_from..] {
+                    match &e.env.event {
+                        Event::Move { object, new: Some(n), .. }
+                            if of.objects.contains(object) || made.contains(object) =>
+                        {
+                            out.push(*n);
+                        }
+                        Event::CreateTokens { created, .. } if of.tokens => made.extend(created),
+                        Event::Draw { card: Some(c), .. } if of.draws => out.push(*c),
+                        Event::Tap { object } | Event::Untap { object }
+                            if of.objects.contains(object) && self.state.object(*object).is_some() =>
+                        {
+                            out.push(*object);
+                        }
+                        _ => {}
+                    }
+                }
+                Value::Objects(out)
+            }
             Capture::RandomObjects => self.state.log()[log_from..]
                 .iter()
                 .find_map(|e| match &e.env.event {
@@ -644,13 +691,17 @@ impl Game {
                     _ => None,
                 })
                 .unwrap_or_default(),
-            Capture::Amount => Value::Int(
+            // Not damage's results (120.3: the life lost, gained by lifelink).
+            Capture::Damage | Capture::Life => Value::Int(
                 self.state.log()[log_from..]
                     .iter()
                     .map(|e| match e.env.event {
-                        Event::Damage { amount, .. }
-                        | Event::LifeGain { amount, .. }
-                        | Event::LifeLoss { amount, .. } => i64::from(amount),
+                        Event::Damage { amount, .. } if matches!(kind, Capture::Damage) => i64::from(amount),
+                        Event::LifeGain { amount, .. } | Event::LifeLoss { amount, .. }
+                            if matches!(kind, Capture::Life) =>
+                        {
+                            i64::from(amount)
+                        }
                         _ => 0,
                     })
                     .sum(),
@@ -737,6 +788,15 @@ impl Game {
                 let child = f.propose(Cause::Effect, events);
                 Next::Call(Frame::Program(f), child)
             }
+            (Some(Wait::Retarget { spell, to, slots }), Response::Number(i)) => {
+                let events = self.retarget_events(spell, to, &slots[i as usize..=i as usize]);
+                if let Some(buf) = f.together.last_mut() {
+                    buf.extend(events);
+                    return Next::Keep(Frame::Program(f));
+                }
+                let child = f.propose(Cause::Effect, events);
+                Next::Call(Frame::Program(f), child)
+            }
             (Some(Wait::Number { bind }), Response::Number(n)) => {
                 f.env[bind as usize] = Value::Int(i64::from(n));
                 Next::Keep(Frame::Program(f))
@@ -761,6 +821,19 @@ impl Game {
             }
             (w, r) => unreachable!("program response {r:?} while waiting for {w:?}"),
         }
+    }
+
+    /// 115.7: these target slots of the spell become that object: the target, and the binding the
+    /// spell reads it from (as 707.10c).
+    pub(super) fn retarget_events(&self, spell: ObjectId, to: ObjectId, slots: &[u16]) -> Vec<Event> {
+        let binds = self.spell_targets(spell);
+        let mut e = Vec::new();
+        for &slot in slots {
+            let bind = binds.get(slot as usize).map_or(slot, |x| x.bind.0);
+            e.push(Event::BecameTarget { object: spell, slot, target: crate::protocol::TargetChoice::Object(to) });
+            e.push(Event::Bound { object: spell, slot: bind, value: Value::Object(to) });
+        }
+        e
     }
 
     /// The target slots of a spell on the stack (its program's header).

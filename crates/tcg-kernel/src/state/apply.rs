@@ -617,8 +617,14 @@ impl State {
                     if !(*down && o.face_down && o.zone == Zone::Battlefield) {
                         o.down_as = if *down { *how } else { crate::state::FaceDown::Plain };
                     }
+                    // 613.7f: a permanent that turns face up or face down gets a new timestamp.
+                    let turned = o.zone == Zone::Battlefield && o.face_down != *down;
                     o.face_down = *down;
                     o.known_to = if *down { *known } else { all };
+                    if turned {
+                        let ts = self.timestamp();
+                        self.object_mut(id).timestamp = ts;
+                    }
                 }
             }
             // 701.27a, 701.27c, 613.7g: the other face up, the same object, a new timestamp.
@@ -637,8 +643,14 @@ impl State {
                     self.successor(*object).unwrap_or(*object)
                 };
                 // (Replaced, the move it accompanies may have ended elsewhere.)
-                if let Some(o) = self.core.objects.get_mut(id.0).filter(|o| o.zone == Zone::Battlefield) {
+                // 701.3c, 613.7e: to a different object, with a new timestamp.
+                let ts = self.timestamp();
+                if let Some(o) = self.core.objects.get_mut(id.0).filter(|o| o.zone == Zone::Battlefield)
+                    && o.attached != Some(*to)
+                {
                     o.attached = Some(*to);
+                    o.attached_player = None;
+                    o.timestamp = ts;
                 }
             }
             // 303.4, 613.7e: attached to a player, with a new timestamp.
@@ -651,6 +663,7 @@ impl State {
                 };
                 if let Some(o) = self.core.objects.get_mut(id.0).filter(|o| o.zone == Zone::Battlefield) {
                     o.attached_player = Some(*to);
+                    o.attached = None;
                     o.timestamp = ts;
                 }
             }

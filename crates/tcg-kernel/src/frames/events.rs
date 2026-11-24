@@ -23,6 +23,8 @@ impl Game {
             })
             .collect();
         events.retain(|(_, e, _)| match e {
+            // (Gone since it was proposed: an "as it enters" choice of the same batch moved it.)
+            Event::Move { object, .. } => self.state.object(*object).is_some(),
             Event::PutCounters { object, kind, .. }
                 if let Some(&(_, c)) = entering.iter().find(|(o, _)| o == object) =>
             {

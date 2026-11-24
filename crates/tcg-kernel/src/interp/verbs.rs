@@ -9,7 +9,14 @@ impl Game {
         let (ctx, env) = (f.ctx, f.env.clone());
         let ev = |g: &Self, e: &Expr| g.eval(ctx, &env, e);
         let live = |g: &Self, e: &Expr| -> Vec<ObjectId> {
-            ev(g, e).objects().into_iter().filter(|&o| g.state.object(o).is_some()).collect()
+            // Each object once; 702.26b: not a phased-out permanent.
+            let mut out: Vec<ObjectId> = Vec::new();
+            for o in ev(g, e).objects() {
+                if g.state.object(o).is_some() && !g.state.phased_out(o) && !out.contains(&o) {
+                    out.push(o);
+                }
+            }
+            out
         };
         let player = |g: &Self, e: &Expr| ev(g, e).players().first().copied();
         let mv = |o: ObjectId, to: Zone, place: Place, tapped: bool, controller: Option<PlayerId>| Event::Move {
@@ -22,7 +29,15 @@ impl Game {
             controller,
             new: None,
         };
-        let on = |g: &Self, o: ObjectId, z: Zone| g.state.object(o).is_some_and(|x| x.zone == z);
+        let on =
+            |g: &Self, o: ObjectId, z: Zone| g.state.object(o).is_some_and(|x| x.zone == z) && !g.state.phased_out(o);
+        // 301.5, 303.4: the card (its face up as it enters) is an Aura.
+        let aura = |g: &Self, o: ObjectId, transformed: bool| {
+            g.state.object(o).is_some_and(|x| {
+                let face = if transformed { g.db.back_of(x.card).unwrap_or(x.card) } else { g.face_card(o) };
+                g.db.def(face).subtypes.iter().any(|s| s == "aura")
+            })
+        };
         let (cause, events, kind): (Cause, Vec<Event>, Capture) = match v {
             Verb::Move {
                 objs,
@@ -60,19 +75,40 @@ impl Game {
                 // chooses, joining combat after it moves (JoinCombat finds it by its old id).
                 let mut joins = Vec::new();
                 if *attacking && to == Zone::Battlefield {
-                    let by = under.or_else(|| objs.first().and_then(|&o| self.state.object(o)).map(|o| o.owner));
+                    // 506.3b: only those entering under the attacking player's control.
+                    let active = self.state.active();
+                    let theirs: Vec<ObjectId> = objs
+                        .iter()
+                        .copied()
+                        .filter(|&o| under.or_else(|| self.state.object(o).map(|x| x.owner)) == Some(active))
+                        .collect();
                     let fixed = attacks.as_ref().map(|a| ev(self, a));
-                    let attacks = match self.token_attacks(f, by, true, objs.len() as u32, fixed.as_ref()) {
+                    let attacks = match self.token_attacks(f, Some(active), true, theirs.len() as u32, fixed.as_ref()) {
                         Ok(a) => a,
                         Err(next) => return Some(*next),
                     };
-                    joins = objs
+                    joins = theirs
                         .iter()
                         .zip(attacks)
                         .map(|(&object, (player, walker))| Event::JoinCombat { object, player, walker })
                         .collect();
                 }
                 let mut e: Vec<Event> = Vec::new();
+                // 303.4f: attached as it enters, to what the effect says (a companion in the batch).
+                let attach = attached_to.as_ref().filter(|_| to == Zone::Battlefield).map(|a| ev(self, a));
+                // 303.4i: an Aura put onto the battlefield attached to something undefined stays in its
+                // zone (from the stack it goes to its owner's graveyard); 301.5e: an Equipment enters
+                // unattached.
+                if attach.as_ref().is_some_and(|v| !matches!(v, Value::Player(_)) && v.objects().is_empty()) {
+                    let auras: Vec<ObjectId> = objs.iter().copied().filter(|&o| aura(self, o, *transformed)).collect();
+                    objs.retain(|o| !auras.contains(o));
+                    e.extend(
+                        auras
+                            .into_iter()
+                            .filter(|&o| on(self, o, Zone::Stack))
+                            .map(|o| mv(o, Zone::Graveyard, Place::Top, false, None)),
+                    );
+                }
                 // 614.12: marked before the move is proposed, so the replacements of how it
                 // enters see the back face (audit S2).
                 if *transformed && to == Zone::Battlefield {
@@ -82,11 +118,13 @@ impl Game {
                         let _ = self.state.apply(&self.db, env);
                     }
                 }
-                // 303.4f: attached as it enters, to what the effect says (a companion in the batch).
-                let attach = attached_to.as_ref().filter(|_| to == Zone::Battlefield).map(|a| ev(self, a));
                 let attaches: Vec<Event> = match &attach {
                     Some(Value::Player(p)) => {
-                        objs.iter().map(|&object| Event::AttachPlayer { object, to: *p }).collect()
+                        // 301.5: an Equipment can't be attached to a player.
+                        objs.iter()
+                            .filter(|&&o| aura(self, o, *transformed))
+                            .map(|&object| Event::AttachPlayer { object, to: *p })
+                            .collect()
                     }
                     Some(v) => match v.objects().first() {
                         Some(&t) => objs.iter().map(|&object| Event::Attach { object, to: t, from: None }).collect(),
@@ -198,17 +236,14 @@ impl Game {
                     .collect(),
                 Capture::Moved,
             ),
-            // 104.2b: each other player loses.
-            // 104.2b; a player who can't win the game doesn't (audit S7: "can't win" was computed
-            // but never read).
+            // 104.2b, 104.1: the player wins and the game ends, also when an opponent can't lose (the
+            // others don't "lose" by the effect, so nothing that replaces or forbids losing applies); a
+            // player who can't win the game doesn't (audit S7: "can't win" was computed but never read).
             Verb::WinGame(p) => {
-                let winner = player(self, p).filter(|w| !self.cant_win(*w));
-                let e = self
-                    .state
-                    .turn_order_from(self.state.active())
+                let e = player(self, p)
+                    .filter(|w| !self.cant_win(*w) && self.state.player(*w).lost.is_none())
+                    .map(|w| Event::GameOver { outcome: crate::protocol::Outcome::Win(w) })
                     .into_iter()
-                    .filter(|q| Some(*q) != winner && winner.is_some())
-                    .map(|q| Event::LoseGame { player: q, reason: crate::event::LossReason::OpponentWon })
                     .collect();
                 (Cause::Effect, e, Capture::Moved)
             }
@@ -261,9 +296,18 @@ impl Game {
                         }
                         _ => Vec::new(),
                     };
+                    // 122.5: each counter that can be removed here and put there.
+                    let mods = self.legal_mods(crate::chars::Subject::Object(t));
                     for (k, amount) in moves.into_iter().filter(|m| m.1 > 0) {
-                        e.push(Event::RemoveCounters { object: s, kind: k.clone(), amount });
-                        e.push(Event::PutCounters { object: t, kind: k, amount });
+                        let put = Event::PutCounters { object: t, kind: k.clone(), amount };
+                        if mods.iter().any(|(m, _)| {
+                            matches!(m, tcg_ir::Mod::CantHaveCounters(x) if x.as_ref().is_none_or(|x| *x == k))
+                        }) || self.forbidden(&put, Cause::Effect)
+                        {
+                            continue;
+                        }
+                        e.push(Event::RemoveCounters { object: s, kind: k, amount });
+                        e.push(put);
                     }
                 }
                 (Cause::Effect, e, Capture::Moved)
@@ -306,8 +350,8 @@ impl Game {
                 let how = if *cloak { crate::state::FaceDown::Cloaked } else { crate::state::FaceDown::Manifested };
                 let known = crate::ids::PlayerSet::only(ctx.you);
                 let mut e = Vec::new();
-                for object in ev(self, objs).objects() {
-                    if self.state.object(object).is_none_or(|x| x.zone == Zone::Battlefield) {
+                for object in live(self, objs) {
+                    if on(self, object, Zone::Battlefield) {
                         continue;
                     }
                     // 614.12, 708.2: turned face down before its move is proposed, so the
@@ -330,21 +374,34 @@ impl Game {
                 }
                 (Cause::Effect, e, Capture::Moved)
             }
-            Verb::TurnFace { objs, down } => (
-                Cause::Effect,
-                ev(self, objs)
-                    .objects()
-                    .into_iter()
-                    .filter_map(|o| self.state.object(o).map(|x| (o, x.known_to)))
-                    .map(|(object, known)| Event::TurnFace {
-                        object,
-                        down: *down,
-                        known,
-                        how: crate::state::FaceDown::Plain,
-                    })
-                    .collect(),
-                Capture::Moved,
-            ),
+            // 708.2b: a face-down permanent isn't turned face down again, nor a double-faced one at all
+            // (712.13); 708.8: only a face-down object is turned face up, and not a permanent that is
+            // an instant or sorcery card: it's revealed and stays face down (701.40g).
+            Verb::TurnFace { objs, down } => {
+                let mut e = Vec::new();
+                let mut shown = Vec::new();
+                for object in live(self, objs) {
+                    let Some(x) = self.state.object(object) else { continue };
+                    let d = self.db.def(x.card);
+                    let field = x.zone == Zone::Battlefield;
+                    if x.face_down == *down || (*down && field && d.back.is_some()) {
+                        continue;
+                    }
+                    if !*down
+                        && field
+                        && (d.has_type(tcg_ir::CardType::Instant) || d.has_type(tcg_ir::CardType::Sorcery))
+                    {
+                        shown.push(object);
+                        continue;
+                    }
+                    let (known, how) = (x.known_to, crate::state::FaceDown::Plain);
+                    e.push(Event::TurnFace { object, down: *down, known, how });
+                }
+                if !shown.is_empty() {
+                    e.push(Event::Reveal { objects: shown, to: crate::ids::PlayerSet::all(self.state.players()) });
+                }
+                (Cause::Effect, e, Capture::Moved)
+            }
             // 701.3d
             Verb::Unattach(x) => (
                 Cause::Effect,
@@ -364,7 +421,10 @@ impl Game {
                         let card = self.state.object(object).map(|o| o.card);
                         let set = card.and_then(|c| self.enchant_players(c));
                         let ctx2 = Ctx { this: object, you: self.controller(object), it: None };
+                        let same = self.state.object(object).and_then(|o| o.attached_player) == Some(to);
                         match set {
+                            // 701.3b: not to the player it's already attached to.
+                            _ if same => Vec::new(),
                             Some(set) if self.eval(ctx2, &[], &set).players().contains(&to) => {
                                 vec![Event::AttachPlayer { object, to }]
                             }
@@ -378,10 +438,18 @@ impl Game {
             Verb::Attach { what, to } => {
                 let w = ev(self, what).objects().first().copied().filter(|&o| on(self, o, Zone::Battlefield));
                 let t = ev(self, to).objects().first().copied().filter(|&o| on(self, o, Zone::Battlefield));
-                // 701.3b: an attachment that wouldn't be legal doesn't happen.
+                // 701.3b: an attachment that wouldn't be legal doesn't happen, nor one to what it's
+                // already attached to, nor of what isn't an Aura, Equipment or Fortification.
+                let attaches = |o: ObjectId| {
+                    self.chars(o).is_some_and(|c| {
+                        c.subtypes.iter().any(|s| matches!(s.as_str(), "aura" | "equipment" | "fortification"))
+                    })
+                };
+                let from = w.and_then(|o| self.state.object(o)).and_then(|o| o.attached);
                 let e = match (w, t) {
-                    (Some(object), Some(to)) if object != to && self.attachment_legal(object, to) => {
-                        let from = self.state.object(object).and_then(|o| o.attached);
+                    (Some(object), Some(to))
+                        if from != Some(to) && attaches(object) && self.attachment_legal(object, to) =>
+                    {
                         vec![Event::Attach { object, to, from }]
                     }
                     _ => Vec::new(),
@@ -414,7 +482,16 @@ impl Game {
                 let amount = ev(self, amount).int().max(0) as u32;
                 let src = ev(self, source).objects().first().copied();
                 let to = match ev(self, to) {
-                    Value::Object(o) if self.state.object(o).is_some() => Some(DamageTarget::Object(o)),
+                    // 120.1a: only to a creature, planeswalker or battle (on the battlefield).
+                    Value::Object(o)
+                        if on(self, o, Zone::Battlefield)
+                            && self.chars(o).is_some_and(|c| {
+                                use tcg_ir::CardType::{Battle, Creature, Planeswalker};
+                                c.is(Creature) || c.is(Planeswalker) || c.is(Battle)
+                            }) =>
+                    {
+                        Some(DamageTarget::Object(o))
+                    }
                     Value::Player(p) if self.state.player(p).lost.is_none() => Some(DamageTarget::Player(p)),
                     _ => None,
                 };
@@ -432,7 +509,7 @@ impl Game {
                     }],
                     _ => Vec::new(), // 120.8: 0 damage isn't dealt
                 };
-                (Cause::Effect, e, Capture::Amount)
+                (Cause::Effect, e, Capture::Damage)
             }
             Verb::GainLife { who, n } => {
                 let n = ev(self, n).int().max(0) as u32;
@@ -444,7 +521,7 @@ impl Game {
                         .filter(|_| n > 0)
                         .map(|p| Event::LifeGain { player: p, amount: n })
                         .collect(),
-                    Capture::Amount,
+                    Capture::Life,
                 )
             }
             Verb::LoseLife { who, n } => {
@@ -457,7 +534,7 @@ impl Game {
                         .filter(|_| n > 0)
                         .map(|p| Event::LifeLoss { player: p, amount: n })
                         .collect(),
-                    Capture::Amount,
+                    Capture::Life,
                 )
             }
             Verb::Shuffle(p) => (
@@ -784,8 +861,9 @@ impl Game {
                     Capture::Copied,
                 )
             }
-            // 115.7: every object target of the spell becomes this one.
-            Verb::Retarget { spell, to } => {
+            // 115.7b: one target of the spell becomes this object (its changer chooses which), or,
+            // with `all`, every target that can.
+            Verb::Retarget { spell, to, all } => {
                 let spell = ev(self, spell).objects().into_iter().find(|&o| on(self, o, Zone::Stack));
                 let to = ev(self, to).objects().first().copied();
                 let mut e = Vec::new();
@@ -802,17 +880,21 @@ impl Game {
                                 .contains(&crate::protocol::TargetChoice::Object(to))
                         })
                     };
-                    for (i, t) in targets.iter().enumerate() {
-                        // 115.7: any target, a player's included (found by XMage's Spellskite
-                        // test: a Lightning Bolt aimed at a player wasn't redirected).
-                        if t.is_some() && legal(i) {
-                            // The target and the binding the spell reads it from (as 707.10c).
-                            let bind = slots.get(i).map_or(i as u16, |x| x.bind.0);
-                            let target = crate::protocol::TargetChoice::Object(to);
-                            e.push(Event::BecameTarget { object: s, slot: i as u16, target });
-                            e.push(Event::Bound { object: s, slot: bind, value: Value::Object(to) });
-                        }
+                    // 115.7: any target, a player's included (found by XMage's Spellskite test: a
+                    // Lightning Bolt aimed at a player wasn't redirected); 115.7a: to another target.
+                    let new = crate::protocol::TargetChoice::Object(to);
+                    let can: Vec<u16> = (0..targets.len())
+                        .filter(|&i| targets[i].is_some_and(|t| t != new) && legal(i))
+                        .map(|i| i as u16)
+                        .collect();
+                    if !*all && can.len() > 1 {
+                        let targets = can.iter().filter_map(|&i| targets[i as usize]).collect();
+                        let max = can.len() as u32 - 1;
+                        f.wait = Some(Wait::Retarget { spell: s, to, slots: can });
+                        let kind = DecisionKind::ChooseNumber { reason: Reason::ChangeTarget { targets }, min: 0, max };
+                        return Some(Next::Ask(Frame::Program(f.clone()), ctx.you, kind));
                     }
+                    e = self.retarget_events(s, to, &can);
                 }
                 (Cause::Effect, e, Capture::Moved)
             }
@@ -870,7 +952,12 @@ impl Game {
                     }
                     let cast = self.begin_cast_free(ctx.you, card);
                     if let Some(b) = capture {
-                        f.wait = Some(Wait::Child { bind: b, kind: Capture::Cast, log_from: self.state.log().len() });
+                        f.wait = Some(Wait::Child {
+                            bind: b,
+                            kind: Capture::Cast,
+                            log_from: self.state.log().len(),
+                            of: Acted::default(),
+                        });
                     }
                     return Some(Next::Call(Frame::Program(f.clone()), cast));
                 }
@@ -902,7 +989,12 @@ impl Game {
                 cost.mana = Some(mana);
                 let cast = self.begin_cast_paying(ctx.you, card, cost);
                 if let Some(b) = capture {
-                    f.wait = Some(Wait::Child { bind: b, kind: Capture::Cast, log_from: self.state.log().len() });
+                    f.wait = Some(Wait::Child {
+                        bind: b,
+                        kind: Capture::Cast,
+                        log_from: self.state.log().len(),
+                        of: Acted::default(),
+                    });
                 }
                 return Some(Next::Call(Frame::Program(f.clone()), cast));
             }
@@ -1017,15 +1109,19 @@ impl Game {
         }
         if events.is_empty() {
             if let Some(b) = capture {
-                f.env[b as usize] =
-                    if matches!(kind, Capture::Amount) { Value::Int(0) } else { Value::Objects(Vec::new()) };
+                f.env[b as usize] = if matches!(kind, Capture::Damage | Capture::Life) {
+                    Value::Int(0)
+                } else {
+                    Value::Objects(Vec::new())
+                };
             }
             return None;
         }
         // A link is recorded after the move even when nothing binds the result.
         let bind = capture.or(matches!(kind, Capture::Link(_) | Capture::LinkedOnly(_)).then_some(u16::MAX));
         if let Some(b) = bind {
-            f.wait = Some(Wait::Child { bind: b, kind, log_from: self.state.log().len() });
+            let of = Acted::of(&events);
+            f.wait = Some(Wait::Child { bind: b, kind, log_from: self.state.log().len(), of });
         }
         Some(Next::Call(Frame::Program(f.clone()), f.propose(cause, events)))
     }

@@ -13,7 +13,7 @@ of an undone action don't count (734.1). The others are marked `ignore` with the
 
 ## Blind conversion of the remaining 456 risky cards
 
-Seventeen blind batches, ten judges. 257 identical; every difference was judged against the rules, many by running a
+Seventeen blind batches, ten judges. 248 identical, 203 different, 5 not written; every difference was judged against the rules, many by running a
 scenario, and each mistake's pattern was searched for in the pool. 80 cards were corrected in this commit. Some did
 nothing at all or the wrong thing: Psychic Miasma, Break the Spell, Death's Caress, Lethal Throwdown, Pitchstone
 Wall, Undead Alchemist, Pillar of Flame; Doubling Chant could crash the engine. `k9_cards.rs` tests five; the others

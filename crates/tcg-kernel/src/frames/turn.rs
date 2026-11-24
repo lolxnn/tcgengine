@@ -285,12 +285,13 @@ impl Game {
                 }
                 Next::Keep(Frame::Cleanup { stage: 1 })
             }
-            // 514.2: damage wears off.
+            // 514.2: damage wears off, on phased-out permanents too.
             1 => {
                 let events: Vec<Event> = self
                     .state
                     .battlefield()
                     .iter()
+                    .chain(self.state.phased())
                     .copied()
                     .filter(|&o| self.state.object(o).is_some_and(|x| x.damage > 0))
                     .map(|object| Event::DamageRemoved { object })

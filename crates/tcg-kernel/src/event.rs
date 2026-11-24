@@ -76,10 +76,8 @@ pub enum LossReason {
     EmptyLibrary,
     /// 704.5c
     Poison,
-    /// 104.2b: another player won the game by an effect.
-    OpponentWon,
-    /// 903.10a, 704.6c: 21 or more combat damage from one commander.
-    CommanderDamage,
+    /// 903.10a, 704.6c: 21 or more combat damage from one commander. (The number is encoded.)
+    CommanderDamage = 5,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

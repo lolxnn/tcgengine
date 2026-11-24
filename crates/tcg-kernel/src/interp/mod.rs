@@ -70,6 +70,7 @@ enum Wait {
         bind: u16,
         kind: Capture,
         log_from: usize,
+        of: Acted,
     },
     Choose {
         bind: u16,
@@ -115,6 +116,12 @@ enum Wait {
         slot: u16,
         by: PlayerId,
     },
+    /// 115.7b: which one of these target slots of `spell` becomes `to`.
+    Retarget {
+        spell: ObjectId,
+        to: ObjectId,
+        slots: Vec<u16>,
+    },
     /// `choose-value`: a number in the domain.
     Value {
         bind: u16,
@@ -144,8 +151,38 @@ enum Capture {
     RandomPlayer,
     RandomObjects,
     Moved,
-    Amount,
+    /// The damage dealt.
+    Damage,
+    /// The life gained or lost.
+    Life,
     Paid,
+}
+
+/// What the events a verb proposed act on, so that `as` binds what the verb did and not what
+/// happened because of it (610.3 returns, what an "as it enters" effect moved).
+#[derive(Clone, Debug, Default)]
+struct Acted {
+    /// The objects moved, tapped or untapped.
+    objects: Vec<ObjectId>,
+    /// Tokens are created.
+    tokens: bool,
+    /// Cards are drawn.
+    draws: bool,
+}
+
+impl Acted {
+    fn of(events: &[Event]) -> Acted {
+        let mut a = Acted::default();
+        for e in events {
+            match e {
+                Event::Move { object, .. } | Event::Tap { object } | Event::Untap { object } => a.objects.push(*object),
+                Event::CreateTokens { .. } => a.tokens = true,
+                Event::Draw { .. } => a.draws = true,
+                _ => {}
+            }
+        }
+        a
+    }
 }
 
 /// Which program a frame runs: an ability of a card, or a rule's (a replacement's `instead`).
