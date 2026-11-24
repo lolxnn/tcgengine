@@ -1,0 +1,17 @@
+(card "Agatha's Soul Cauldron"
+  (oracle-id "c259e16f-2a44-4552-8678-815f757a02e8")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  ; You may spend mana as though it were mana of any color to activate abilities of creatures you control.
+  (static (affect you (spend-mana-as any-color (and creature (in-zone battlefield) (controlled-by you)))))
+  ; Creatures you control with +1/+1 counters on them have all activated abilities of all creature cards exiled with Agatha's Soul Cauldron.
+  (static (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+    (activated-abilities-of (objects exile (and (is (linked)) creature)))))
+  ; {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.
+  (activated (cost (tap))
+    (target c (cards-in (players) graveyard))
+    (as e (exile-linked c))
+    (if (exists (objects exile (and (is e) creature)))
+      (reflexive (target t (permanents (and creature (controlled-by you))))
+        (put-counters t +1/+1 1)))))

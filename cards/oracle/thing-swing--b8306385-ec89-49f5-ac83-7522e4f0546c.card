@@ -1,0 +1,11 @@
+(card "Thing Swing"
+  (oracle-id "b8306385-ec89-49f5-ac83-7522e4f0546c")
+  (cost {3}{G})
+  (types instant)
+  ; This spell costs {2} less to cast if it targets a Hero you control.
+  (static :zone stack (cost-reduction (and (is this) (targets (and (subtype hero) (controlled-by you)))) 2))
+  ; Target creature you control deals damage equal to twice its power to target creature an opponent controls.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (controlled-by (opponents)))))
+    (damage a (* 2 (power a)) b)))

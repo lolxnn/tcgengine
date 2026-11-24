@@ -1,0 +1,16 @@
+(card "Gale's Redirection"
+  (oracle-id "8676f007-bf5f-4312-968c-59f4549f7d51")
+  (cost {3}{U}{U})
+  (types instant)
+  ; Exile target spell, then roll a d20 and add that spell's mana value.
+  ; 1—14 | You may cast the exiled card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell.
+  ; 15+ | You may cast the exiled card without paying its mana cost for as long as it remains exiled.
+  (spell
+    (target t (spells))
+    (let m (mana-value t))
+    (as e (exile t))
+    (as r (roll-die you 20))
+    (if (<= (+ r m) 14)
+      (effect :forever (affect e (may-cast :from exile) (spend-mana-as any-color)))
+      :else
+      (effect :forever (affect e (may-cast :from exile :cost (cost {0})))))))

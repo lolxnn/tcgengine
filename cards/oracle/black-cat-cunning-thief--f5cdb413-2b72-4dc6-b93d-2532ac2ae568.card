@@ -1,0 +1,18 @@
+(card "Black Cat, Cunning Thief"
+  (oracle-id "f5cdb413-2b72-4dc6-b93d-2532ac2ae568")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rogue villain)
+  (pt 2 3)
+  ; When Black Cat enters, look at the top nine cards of target opponent's library, exile two of them face down, then put the rest on the bottom of their library in a random order. You may play the exiled cards for as long as they remain exiled. Mana of any type can be spent to cast spells this way.
+  (triggered (enters x (is this))
+    (target o (opponents))
+    (let cs (top-of-library o 9))
+    (look-at you cs)
+    (choose c cs :by you :count 2 :hidden)
+    (as e (move c :to exile :face-down :cause exile))
+    (let rest (objects library (is cs)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)
+    (effect :forever (affect e (may-play) (spend-mana-as any-type)))))

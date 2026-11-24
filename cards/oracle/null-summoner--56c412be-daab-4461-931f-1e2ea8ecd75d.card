@@ -1,0 +1,17 @@
+(card "Null Summoner"
+  (oracle-id "56c412be-daab-4461-931f-1e2ea8ecd75d")
+  (cost {2}{U}{B})
+  (types creature)
+  (subtypes human warlock)
+  (pt 4 2)
+  ; When this creature enters, if you cast it, target opponent reveals their hand. You choose a nonland card from it. Exile that card.
+  ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3; a token
+  ; entering from the stack is a copy of a spell, which wasn't cast, 707.10.)
+  (triggered (enters x (and (is this) (not token)) :from stack)
+    (target o (opponents))
+    (reveal (cards-in o hand))
+    (choose c (cards-in o hand (not land)) :by you)
+    (exile-linked c))
+  ; Threshold — As long as there are seven or more cards in your graveyard, you may cast the exiled card, and mana of any type can be spent to cast that spell.
+  (static :if (>= (count (cards-in you graveyard)) 7)
+    (affect (linked) (may-cast :from exile) (spend-mana-as any-type))))

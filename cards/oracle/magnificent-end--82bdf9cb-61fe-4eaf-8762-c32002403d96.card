@@ -1,0 +1,10 @@
+(card "Magnificent End"
+  (oracle-id "82bdf9cb-61fe-4eaf-8762-c32002403d96")
+  (cost {4}{W})
+  (types instant)
+  ; This spell costs {3} less to cast if it targets a tapped creature.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature tapped))) 3))
+  ; Magnificent End deals 5 damage to target creature.
+  (spell
+    (target t (permanents creature))
+    (damage this 5 t)))

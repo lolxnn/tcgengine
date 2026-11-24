@@ -1,0 +1,9 @@
+(card "Shadow of the Enemy"
+  (oracle-id "4f0c72ff-cd93-46a6-8649-2cd9ce8b8625")
+  (cost {3}{B}{B}{B})
+  (types sorcery)
+  ; Exile all creature cards from target player's graveyard. You may cast spells from among those cards for as long as they remain exiled, and mana of any type can be spent to cast them.
+  (spell
+    (target p (players))
+    (as e (exile (cards-in p graveyard creature)))
+    (effect :forever (affect e (may-cast :from exile) (spend-mana-as any-type)))))

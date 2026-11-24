@@ -1,0 +1,9 @@
+(card "Heartless Conscription"
+  (oracle-id "cb9b317b-bb31-4c19-8b78-0fb9a61324b3")
+  (cost {6}{B}{B})
+  (types sorcery)
+  ; Exile all creatures. For each card exiled this way, you may play that card for as long as it remains exiled, and mana of any type can be spent to cast that spell. Exile Heartless Conscription.
+  (spell
+    (as e (exile (permanents creature)))
+    (effect :forever (affect e (may-play) (spend-mana-as any-type)))
+    (exile this)))

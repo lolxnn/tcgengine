@@ -1,0 +1,11 @@
+(card "Revoke Demise"
+  (oracle-id "83f0b573-58a0-457d-80e5-6e0b690e5f4e")
+  (cost {4}{B})
+  (types sorcery)
+  ; This spell costs {2} less to cast if it targets a creature card with mana value 3 or less.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature (mana-value <= 3)))) 2))
+  ; Return target creature card from your graveyard to the battlefield. You gain 2 life.
+  (spell
+    (target c (cards-in you graveyard creature))
+    (move c :to battlefield)
+    (gain-life you 2)))

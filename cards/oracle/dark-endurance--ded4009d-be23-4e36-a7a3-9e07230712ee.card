@@ -1,0 +1,10 @@
+(card "Dark Endurance"
+  (oracle-id "ded4009d-be23-4e36-a7a3-9e07230712ee")
+  (cost {1}{B})
+  (types instant)
+  ; This spell costs {1} less to cast if it targets a blocking creature.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature blocking))) 1))
+  ; Target creature gets +2/+0 and gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 2 0) (add-ability (keyword indestructible))))))

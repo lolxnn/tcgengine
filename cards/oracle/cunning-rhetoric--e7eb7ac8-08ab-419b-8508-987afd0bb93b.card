@@ -1,0 +1,8 @@
+(card "Cunning Rhetoric"
+  (oracle-id "e7eb7ac8-08ab-419b-8508-987afd0bb93b")
+  (cost {2}{B})
+  (types enchantment)
+  ; Whenever an opponent attacks you and/or one or more planeswalkers you control, exile the top card of that player's library. You may play that card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast it.
+  (triggered (one-or-more (attacks x (and creature (controlled-by (opponents))) :defender (p you) :or-planeswalkers))
+    (as e (exile (top-of-library (active-player) 1)))
+    (effect :forever (affect e (may-play) (spend-mana-as any-color)))))

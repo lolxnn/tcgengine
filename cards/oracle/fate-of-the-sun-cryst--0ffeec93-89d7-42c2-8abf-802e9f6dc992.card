@@ -1,0 +1,10 @@
+(card "Fate of the Sun-Cryst"
+  (oracle-id "0ffeec93-89d7-42c2-8abf-802e9f6dc992")
+  (cost {4}{W})
+  (types instant)
+  ; This spell costs {2} less to cast if it targets a tapped creature.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature tapped))) 2))
+  ; Destroy target nonland permanent.
+  (spell
+    (target t (permanents (not land)))
+    (destroy t)))

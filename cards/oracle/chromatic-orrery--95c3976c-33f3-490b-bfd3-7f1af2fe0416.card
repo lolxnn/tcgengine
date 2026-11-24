@@ -1,0 +1,11 @@
+(card "Chromatic Orrery"
+  (oracle-id "95c3976c-33f3-490b-bfd3-7f1af2fe0416")
+  (cost {7})
+  (supertypes legendary)
+  (types artifact)
+  ; You may spend mana as though it were mana of any color.
+  (static (affect you (spend-mana-as any-color)))
+  ; {T}: Add {C}{C}{C}{C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C}{C}{C}{C}))
+  ; {5}, {T}: Draw a card for each color among permanents you control.
+  (activated (cost {5} (tap)) (draw you (colors-among (permanents (controlled-by you))))))

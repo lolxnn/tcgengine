@@ -1,0 +1,11 @@
+(card "Author of Shadows"
+  (oracle-id "8bad4e43-4375-4e7f-897e-d28be72308d7")
+  (cost {4}{B})
+  (types creature)
+  (subtypes shade warlock)
+  (pt 3 3)
+  ; When this creature enters, exile all opponents' graveyards. Choose a nonland card exiled this way. You may cast that card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell.
+  (triggered (enters x (is this))
+    (as e (exile (cards-in (opponents) graveyard)))
+    (choose c (objects exile (and (is e) (not land))) :by you)
+    (effect :forever (affect c (may-cast :from exile) (spend-mana-as any-color)))))

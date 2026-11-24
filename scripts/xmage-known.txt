@@ -22,3 +22,4 @@ cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_SramsExpertise_Cosima
 prevention/TestOfFaithTest.java::testOneAttackerTwoBlockerOneUsingFaith	runner: the attacker's combat damage division between two blockers (510.1c) isn't scripted; XMage's AI divides differently
 prevention/TestOfFaithTest.java::testOneAttackerTwoBlockerTwoUsingFaith	runner: the attacker's combat damage division between two blockers (510.1c) isn't scripted; XMage's AI divides differently
 continuous/EnsoulArtifactTest.java::test_BoostDisappearedOnBlink	runner: a noncreature's P/T is None where XMage asserts 0/0 (208.3)
+asthough/SpendOtherManaTest.java::testUseSpendManaAsThoughWithManaFromPool	runner: "{T}: Add {B}." on a basic land isn't found as an ability to activate; every assertion holds

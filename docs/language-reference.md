@@ -425,7 +425,7 @@ This object remembers the value, a choice made as it enters (614.12a); `(chosen)
 
 `(together BODY…)`
 
-The body's choices are made in order, then what it does happens at the same time, as one event (101.4, 608.2e). `as` binds the objects moved.
+The body's choices are made in order, then what it does happens at the same time, as one event (101.4, 608.2e). `as` binds the objects moved. `exile-linked` and `exile-until` are refused inside it (their links would be lost): collect the objects first, then exile them at once.
 
 ### `yield`
 

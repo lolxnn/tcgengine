@@ -1,0 +1,16 @@
+(card "Thief of Sanity"
+  (oracle-id "68b51d58-7566-4a26-8c31-8da32799bea7")
+  (cost {1}{U}{B})
+  (types creature)
+  (subtypes specter)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals combat damage to a player, look at the top three cards of that player's library, exile one of them face down, then put the rest into their graveyard. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (let cs (top-of-library p 3))
+    (look-at you cs)
+    (choose c cs :by you :hidden)
+    (as e (move c :to exile :face-down :cause exile))
+    (move (objects library (is cs)) :to graveyard)
+    (effect :forever (affect e (may-cast :from exile) (spend-mana-as any-type)))))

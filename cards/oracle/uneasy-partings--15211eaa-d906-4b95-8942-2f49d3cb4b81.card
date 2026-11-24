@@ -1,0 +1,14 @@
+(card "Uneasy Partings"
+  (oracle-id "15211eaa-d906-4b95-8942-2f49d3cb4b81")
+  (cost {3}{U})
+  (types instant)
+  ; This spell costs {1} less to cast if it targets an attacking nontoken creature.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature attacking (not token)))) 1))
+  ; Target creature's owner puts it on their choice of the top or bottom of their library.
+  (spell
+    (target t (permanents creature))
+    ; (The owner's choice: 0 top, 1 bottom.)
+    (choose-number k :by (owner-of t) :max 1)
+    (if (= k 0)
+      (move t :to library)
+      :else (move t :to library :position bottom))))

@@ -1,0 +1,20 @@
+(card "Nita, Forum Conciliator"
+  (oracle-id "f589e5ee-399c-4613-b7a2-9ab2866cc830")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 2 3)
+  ; Whenever you cast a spell you don't own, put a +1/+1 counter on each creature you control.
+  (triggered (casts s (not (owned-by you)) :by you)
+    (put-counters (permanents (and creature (controlled-by you))) +1/+1 1))
+  ; {2}, Sacrifice another creature: Exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead. Activate only as a sorcery.
+  ; (The spell is the object the exiled card becomes as it's cast, 400.7.)
+  (activated (cost {2} (sacrifice s (permanents (and creature other (controlled-by you))))) :sorcery
+    (target t (cards-in (opponents) graveyard (or instant sorcery)))
+    (as e (exile t))
+    (for-each c e
+      (effect :end-of-turn
+        (affect c (may-cast :from exile) (spend-mana-as any-type))
+        (replace (moves h (and (is (new-object c)) (controlled-by you)) :from stack :to graveyard)
+          (modify (to exile)))))))

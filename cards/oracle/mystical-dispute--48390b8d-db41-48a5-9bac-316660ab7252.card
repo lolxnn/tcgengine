@@ -1,0 +1,10 @@
+(card "Mystical Dispute"
+  (oracle-id "48390b8d-db41-48a5-9bac-316660ab7252")
+  (cost {2}{U})
+  (types instant)
+  ; This spell costs {2} less to cast if it targets a blue spell.
+  (static :zone stack (cost-reduction (and (is this) (targets (and spell (color blue)))) 2))
+  ; Counter target spell unless its controller pays {3}.
+  (spell
+    (target s (spells))
+    (unless-pays (controller-of s) (cost {3}) (counter s))))

@@ -1,0 +1,12 @@
+(card "Out of the Way"
+  (oracle-id "9300874a-32a9-4869-b3e1-1b996403df4e")
+  (cost {3}{U})
+  (types instant)
+  ; This spell costs {2} less to cast if it targets a green permanent.
+  (static :zone stack (cost-reduction (and (is this) (targets (color green))) 2))
+  ; Return target nonland permanent an opponent controls to its owner's hand.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (move t :to hand)
+    (draw you 1)))

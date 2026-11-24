@@ -1,0 +1,11 @@
+(card "Dead Man's Chest"
+  (oracle-id "e5fdd6fd-6492-47ec-8b74-9ff22ff9849a")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature an opponent controls
+  (enchant (and creature (controlled-by (opponents))))
+  ; When enchanted creature dies, exile cards equal to its power from the top of its owner's library. You may cast spells from among those cards for as long as they remain exiled, and mana of any type can be spent to cast them.
+  (triggered (dies d (is (enchanted)))
+    (as e (exile (top-of-library (owner-of d) (power d))))
+    (effect :forever (affect e (may-cast :from exile) (spend-mana-as any-type)))))

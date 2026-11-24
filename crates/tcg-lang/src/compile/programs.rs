@@ -561,8 +561,16 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         }
         //: (together BODY…)
         //: The body's choices are made in order, then what it does happens at the same time, as one event (101.4,
-        //: 608.2e). `as` binds the objects moved.
-        "together" => Stmt::Together(nested(&l[1..], cx)?),
+        //: 608.2e). `as` binds the objects moved. `exile-linked` and `exile-until` are refused inside it (their
+        //: links would be lost): collect the objects first, then exile them at once.
+        "together" => {
+            let body = nested(&l[1..], cx)?;
+            let text = format!("{body:?}");
+            if text.contains("ExileLinked {") || text.contains("ExileUntil(") {
+                return err(x, "exile-linked and exile-until inside together would lose their links");
+            }
+            Stmt::Together(body)
+        }
         //: (choose-color NAME :by P)
         //: The player chooses one of the five colors (105.1), bound to NAME. As a permanent enters, with
         //: `remember` (614.12a).

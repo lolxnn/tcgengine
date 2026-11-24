@@ -133,8 +133,12 @@ each failing test and its reason):
   binding would be judged wrong; the compiler doesn't refuse it.
 - Phasing (2026-11-24): not tested, a phased-out permanent whose owner leaves the game (702.26k);
   not checked, that a permanent phasing out leaves combat (506.4).
-- Bestow (702.103) isn't offered under a permission to cast some kind of spells from a zone, only under
-  "you may play that card".
+- A permission to cast some kind of spells from a zone ("creature spells from your graveyard") offers the
+  front face only (601.3e, 702.103d: no Adventure, back face, prototype or bestow); "that card" offers
+  every face (2026-11-24). A reduction by targets is priced by the front face's targets only, and a
+  target set that reads X is priced without X.
+- A card cast with target-dependent reductions can be announced with a target that makes it
+  unpayable; only Cancel is legal then (734), as with optional costs.
 - Auto-pay is slow on some boards: a session test took 1.1 s to answer "cast Emrakul" under load (limit
   1 s); it passes alone. `auto_pass_stops_are_predictable` may fail again under load.
 
@@ -189,8 +193,9 @@ these; counts are corpus cards from `cards/gaps.tsv`:
   modifiers are `prose/granted-foretell-cost`, `prose/foretell-trigger`,
   `prose/foretell-action-modifier`; suspend X waits on `cost/x-minimum`, and
   "whenever a time counter is removed" on `prose/trigger-per-counter-removed`);
-- "look at the top card of your library any time" (52), spending mana as though it were any
-  color (50), choosing a damage source (65), copying a spell that left the stack (79), copying
+- blitz (18 cards) and freerunning (13): prelude bodies in
+  `docs/reports/2026-11-24-spend-mana-target-reductions.md`, tried in a scratch prelude;
+- "look at the top card of your library any time" (52), choosing a damage source (65), copying a spell that left the stack (79), copying
   an ability, additional combat phases (45);
 - a delayed trigger lasting "until your next turn";
 - class (34) and case layouts;

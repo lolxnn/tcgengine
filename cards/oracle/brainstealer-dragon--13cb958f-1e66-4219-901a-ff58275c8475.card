@@ -1,0 +1,17 @@
+(card "Brainstealer Dragon"
+  (oracle-id "13cb958f-1e66-4219-901a-ff58275c8475")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes dragon horror)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your end step, exile the top card of each opponent's library. You may play those cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though it were mana of any color to cast it.
+  (triggered (step-begins end :of you)
+    (as e
+      (together
+        (for-each p (opponents) (exile (top-of-library p 1)))))
+    (effect :forever (affect e (may-play) (spend-mana-as any-color))))
+  ; Whenever a nonland permanent an opponent owns enters the battlefield under your control, they lose life equal to its mana value.
+  (triggered (enters x (and (not land) (controlled-by you) (owned-by (opponents))))
+    (lose-life (owner-of x) (mana-value x))))

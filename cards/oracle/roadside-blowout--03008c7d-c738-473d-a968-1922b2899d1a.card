@@ -1,0 +1,12 @@
+(card "Roadside Blowout"
+  (oracle-id "03008c7d-c738-473d-a968-1922b2899d1a")
+  (cost {2}{U})
+  (types sorcery)
+  ; This spell costs {2} less to cast if it targets a permanent with mana value 1.
+  (static :zone stack (cost-reduction (and (is this) (targets (mana-value = 1))) 2))
+  ; Return target creature or Vehicle an opponent controls to its owner's hand.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and (or creature (subtype vehicle)) (controlled-by (opponents)))))
+    (move t :to hand)
+    (draw you 1)))

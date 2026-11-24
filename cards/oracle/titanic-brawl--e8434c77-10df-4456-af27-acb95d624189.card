@@ -1,0 +1,11 @@
+(card "Titanic Brawl"
+  (oracle-id "e8434c77-10df-4456-af27-acb95d624189")
+  (cost {1}{G})
+  (types instant)
+  ; This spell costs {1} less to cast if it targets a creature you control with a +1/+1 counter on it.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature (controlled-by you) (counters +1/+1 >= 1)))) 1))
+  ; Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (fight a b)))

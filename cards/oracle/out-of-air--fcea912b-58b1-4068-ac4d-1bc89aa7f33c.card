@@ -1,0 +1,10 @@
+(card "Out of Air"
+  (oracle-id "fcea912b-58b1-4068-ac4d-1bc89aa7f33c")
+  (cost {2}{U}{U})
+  (types instant)
+  ; This spell costs {2} less to cast if it targets a creature spell.
+  (static :zone stack (cost-reduction (and (is this) (targets (and spell creature))) 2))
+  ; Counter target spell.
+  (spell
+    (target s (spells))
+    (counter s)))

@@ -1,0 +1,10 @@
+(card "This Town Ain't Big Enough"
+  (oracle-id "2550c2ae-834d-46e7-9ab4-d7bf7bfa6a78")
+  (cost {4}{U})
+  (types instant)
+  ; This spell costs {3} less to cast if it targets a permanent you control.
+  (static :zone stack (cost-reduction (and (is this) (targets (controlled-by you))) 3))
+  ; Return up to two target nonland permanents to their owners' hands.
+  (spell
+    (target ts (permanents (not land)) :up-to 2)
+    (move ts :to hand)))

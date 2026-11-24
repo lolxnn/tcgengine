@@ -1,0 +1,11 @@
+(card "Swampsnare Trap"
+  (oracle-id "fc532d1d-6cf5-4b59-afb3-325d0bc0db77")
+  (cost {2}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; This spell costs {1} less to cast if it targets a creature with flying.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature (has flying)))) 1))
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets -5/-3.
+  (static (affect (enchanted) (modify-pt -5 -3))))

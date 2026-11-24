@@ -1,0 +1,14 @@
+(card "Daxos of Meletis"
+  (oracle-id "4cf10cb6-b082-4c0d-89e9-43cd39716201")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Daxos can't be blocked by creatures with power 3 or greater.
+  (static (affect this (block-restriction (not (power >= 3)))))
+  ; Whenever Daxos deals combat damage to a player, exile the top card of that player's library. You gain life equal to that card's mana value. Until end of turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (as e (exile (top-of-library p 1)))
+    (gain-life you (sum-over c e (mana-value c)))
+    (effect :end-of-turn (affect e (may-cast :from exile) (spend-mana-as any-color)))))

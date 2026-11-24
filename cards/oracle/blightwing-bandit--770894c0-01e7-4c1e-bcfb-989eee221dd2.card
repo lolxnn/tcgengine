@@ -1,0 +1,18 @@
+(card "Blightwing Bandit"
+  (oracle-id "770894c0-01e7-4c1e-bcfb-989eee221dd2")
+  (cost {3}{B})
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 2 2)
+  ; Flying, deathtouch
+  (keyword flying)
+  (keyword deathtouch)
+  ; Whenever you cast your first spell during each opponent's turn, look at the top card of that player's library, then exile it face down. You may play that card for as long as it remains exiled, and mana of any type can be spent to cast it.
+  ; (Every other player is an opponent: an opponent's turn is a turn that isn't yours. The turn
+  ; can't change while the trigger waits on the stack, so the 603.4 recheck changes nothing.)
+  (triggered (casts s any :by you) :nth 1 :if (not (your-turn))
+    (let p (active-player))
+    (let c (top-of-library p 1))
+    (look-at you c)
+    (as e (move c :to exile :face-down :cause exile))
+    (effect :forever (affect e (may-play) (spend-mana-as any-type)))))

@@ -1,0 +1,15 @@
+(card "Gonti, Canny Acquisitor"
+  (oracle-id "7923ef4a-b1be-4f6a-b17b-4eab101390de")
+  (cost {2}{B}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes aetherborn rogue)
+  (pt 5 5)
+  ; Spells you cast but don't own cost {1} less to cast.
+  (static (cost-reduction (and spell (controlled-by you) (not (owned-by you))) 1))
+  ; Whenever one or more creatures you control deal combat damage to a player, look at the top card of that player's library, then exile it face down. You may play that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat) :each-player)
+    (let c (top-of-library p 1))
+    (look-at you c)
+    (as e (move c :to exile :face-down :cause exile))
+    (effect :forever (affect e (may-play) (spend-mana-as any-type)))))

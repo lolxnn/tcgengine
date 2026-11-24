@@ -1,0 +1,14 @@
+(card "Dire Downdraft"
+  (oracle-id "a45065e9-951a-4c6d-80b6-bd86a49f7439")
+  (cost {3}{U})
+  (types instant)
+  ; This spell costs {1} less to cast if it targets an attacking or tapped creature.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature (or attacking tapped)))) 1))
+  ; Target creature's owner puts it on their choice of the top or bottom of their library.
+  (spell
+    (target t (permanents creature))
+    ; (The owner's choice: 0 top, 1 bottom.)
+    (choose-number k :by (owner-of t) :max 1)
+    (if (= k 0)
+      (move t :to library)
+      :else (move t :to library :position bottom))))

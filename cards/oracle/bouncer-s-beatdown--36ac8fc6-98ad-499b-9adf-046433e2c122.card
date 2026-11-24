@@ -1,0 +1,13 @@
+(card "Bouncer's Beatdown"
+  (oracle-id "36ac8fc6-98ad-499b-9adf-046433e2c122")
+  (cost {2}{G})
+  (types instant)
+  ; This spell costs {2} less to cast if it targets a black permanent.
+  (static :zone stack (cost-reduction (and (is this) (targets (color black))) 2))
+  ; Bouncer's Beatdown deals X damage to target creature or planeswalker, where X is the greatest power among creatures you control. If that creature or planeswalker would die this turn, exile it instead.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (damage this (max-over c (permanents (and creature (controlled-by you))) (power c)) t)
+    (effect :end-of-turn
+      (replace (moves h (is t) :from battlefield :to graveyard)
+        (instead (exile h))))))

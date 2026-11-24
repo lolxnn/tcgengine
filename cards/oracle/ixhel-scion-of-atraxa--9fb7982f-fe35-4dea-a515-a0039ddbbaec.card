@@ -1,0 +1,20 @@
+(card "Ixhel, Scion of Atraxa"
+  (oracle-id "9fb7982f-fe35-4dea-a515-a0039ddbbaec")
+  (cost {1}{W}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian angel)
+  (pt 2 5)
+  ; Flying, vigilance, toxic 2
+  (keyword flying)
+  (keyword vigilance)
+  (keyword toxic 2)
+  ; Corrupted — At the beginning of your end step, each opponent who has three or more poison counters exiles the top card of their library face down. You may look at and play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast those spells.
+  (triggered (step-begins end :of you)
+    (as e
+      (together
+        (for-each p (opponents)
+          (if (>= (counters p poison) 3)
+            (move (top-of-library p 1) :to exile :face-down :cause exile)))))
+    (look-at you e)
+    (effect :forever (affect e (may-play) (spend-mana-as any-color)))))

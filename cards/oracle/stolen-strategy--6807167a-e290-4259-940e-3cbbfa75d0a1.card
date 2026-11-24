@@ -1,0 +1,8 @@
+(card "Stolen Strategy"
+  (oracle-id "6807167a-e290-4259-940e-3cbbfa75d0a1")
+  (cost {4}{R})
+  (types enchantment)
+  ; At the beginning of your upkeep, exile the top card of each opponent's library. Until end of turn, you may cast spells from among those exiled cards, and you may spend mana as though it were mana of any color to cast those spells.
+  (triggered (step-begins upkeep :of you)
+    (as e (together (for-each p (opponents) (exile (top-of-library p 1)))))
+    (effect :end-of-turn (affect e (may-cast :from exile) (spend-mana-as any-color)))))

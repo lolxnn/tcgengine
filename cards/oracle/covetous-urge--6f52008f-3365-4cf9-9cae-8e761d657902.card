@@ -1,0 +1,11 @@
+(card "Covetous Urge"
+  (oracle-id "6f52008f-3365-4cf9-9cae-8e761d657902")
+  (cost {U/B}{U/B}{U/B}{U/B})
+  (types sorcery)
+  ; Target opponent reveals their hand. You choose a nonland card from that player's graveyard or hand and exile it. You may cast that card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell.
+  (spell
+    (target o (opponents))
+    (reveal (cards-in o hand))
+    (choose c (union (cards-in o graveyard (not land)) (cards-in o hand (not land))) :by you)
+    (as e (exile c))
+    (effect :forever (affect e (may-cast :from exile) (spend-mana-as any-color)))))

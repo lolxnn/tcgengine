@@ -1,0 +1,10 @@
+(card "Manascape Refractor"
+  (oracle-id "ae3517db-bb96-4c29-91dc-5bd68683dced")
+  (cost {3})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; This artifact has all activated abilities of all lands on the battlefield.
+  (static (affect this (activated-abilities-of (permanents land))))
+  ; You may spend mana as though it were mana of any color to pay the activation costs of this artifact's abilities.
+  (static (affect this (spend-mana-as any-color))))

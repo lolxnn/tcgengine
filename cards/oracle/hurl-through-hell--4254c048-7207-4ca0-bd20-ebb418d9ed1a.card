@@ -1,0 +1,9 @@
+(card "Hurl Through Hell"
+  (oracle-id "4254c048-7207-4ca0-bd20-ebb418d9ed1a")
+  (cost {2}{B}{R})
+  (types instant)
+  ; Exile target creature. Until the end of your next turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.
+  (spell
+    (target t (permanents creature))
+    (as e (exile t))
+    (effect :until-end-of-your-next-turn (affect e (may-cast :from exile) (spend-mana-as any-color)))))

@@ -1,0 +1,12 @@
+(card "Bitter Downfall"
+  (oracle-id "19c22e08-29b6-4b3d-bf6e-28a5add620bb")
+  (cost {3}{B})
+  (types instant)
+  ; This spell costs {3} less to cast if it targets a creature that was dealt damage this turn.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature damaged-this-turn))) 3))
+  ; Destroy target creature. Its controller loses 2 life.
+  (spell
+    (target t (permanents creature))
+    (let p (controller-of t))
+    (destroy t)
+    (lose-life p 2)))

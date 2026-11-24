@@ -1,0 +1,10 @@
+(card "Mycosynth Lattice"
+  (oracle-id "ae1f2ab5-c6a5-4d49-a746-3cb4668bf805")
+  (cost {6})
+  (types artifact)
+  ; All permanents are artifacts in addition to their other types.
+  (static (affect (permanents) (add-types artifact)))
+  ; All cards that aren't on the battlefield, spells, and permanents are colorless.
+  (static (affect (union (objects any) (objects command)) (set-colors colorless)))
+  ; Players may spend mana as though it were mana of any color.
+  (static (affect (players) (spend-mana-as any-color))))

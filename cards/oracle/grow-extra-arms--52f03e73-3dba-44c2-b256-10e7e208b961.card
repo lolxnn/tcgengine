@@ -1,0 +1,10 @@
+(card "Grow Extra Arms"
+  (oracle-id "52f03e73-3dba-44c2-b256-10e7e208b961")
+  (cost {1}{G})
+  (types instant)
+  ; This spell costs {1} less to cast if it targets a Spider.
+  (static :zone stack (cost-reduction (and (is this) (targets (subtype spider))) 1))
+  ; Target creature gets +4/+4 until end of turn.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 4 4)))))

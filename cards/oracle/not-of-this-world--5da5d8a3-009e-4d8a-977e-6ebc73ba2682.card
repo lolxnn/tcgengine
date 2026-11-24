@@ -1,0 +1,13 @@
+(card "Not of This World"
+  (oracle-id "5da5d8a3-009e-4d8a-977e-6ebc73ba2682")
+  (cost {7})
+  (types kindred instant)
+  (subtypes eldrazi)
+  ; Counter target spell or ability that targets a permanent you control.
+  (spell
+    (target s (union
+      (spells (targets (and (in-zone battlefield) (controlled-by you))))
+      (abilities (targets (and (in-zone battlefield) (controlled-by you))))))
+    (counter s))
+  ; This spell costs {7} less to cast if it targets a spell or ability that targets a creature you control with power 7 or greater.
+  (static :zone stack (cost-reduction (and (is this) (targets (targets (and creature (in-zone battlefield) (controlled-by you) (power >= 7))))) 7)))

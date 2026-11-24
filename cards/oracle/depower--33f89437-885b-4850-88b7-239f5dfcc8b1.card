@@ -1,0 +1,12 @@
+(card "Depower"
+  (oracle-id "33f89437-885b-4850-88b7-239f5dfcc8b1")
+  (cost {2}{U})
+  (types instant)
+  ; This spell costs {2} less to cast if it targets an attacking creature.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature attacking))) 2))
+  ; Target creature gets -4/-0 until end of turn.
+  ; Draw a card.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt -4 0)))
+    (draw you 1)))

@@ -1,0 +1,10 @@
+(card "Hawkeye's Shot"
+  (oracle-id "6bbd1316-02d3-46ab-ba1a-0ecab51ec4c4")
+  (cost {4}{W})
+  (types sorcery)
+  ; This spell costs {2} less to cast if it targets a tapped creature.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature tapped))) 2))
+  ; Exile target creature.
+  (spell
+    (target t (permanents creature))
+    (exile t)))

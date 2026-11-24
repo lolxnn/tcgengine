@@ -1,0 +1,10 @@
+(card "Outrageous Robbery"
+  (oracle-id "5b194438-6946-45dd-8d77-c9de8c115d09")
+  (cost {X}{B}{B})
+  (types instant)
+  ; Target opponent exiles the top X cards of their library face down. You may look at and play those cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though it were mana of any type to cast it.
+  (spell
+    (target o (opponents))
+    (as e (move (top-of-library o x) :to exile :face-down :cause exile))
+    (look-at you e)
+    (effect :forever (affect e (may-play) (spend-mana-as any-type)))))

@@ -1,0 +1,11 @@
+(card "Knockout Blow"
+  (oracle-id "7068637c-b025-41a5-be31-df1850f33b68")
+  (cost {2}{W})
+  (types instant)
+  ; This spell costs {2} less to cast if it targets a red creature.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature (color red)))) 2))
+  ; Knockout Blow deals 4 damage to target attacking or blocking creature and you gain 2 life.
+  (spell
+    (target t (permanents (and creature (or attacking blocking))))
+    (damage this 4 t)
+    (gain-life you 2)))

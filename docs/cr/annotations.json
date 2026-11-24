@@ -1841,7 +1841,7 @@
     {
       "rule": "601.2f",
       "status": "implemented",
-      "reasoning": "A reduction that reads the spell's targets is priced for the best targets it could have before the cast (target_pricing); increases only if they apply.",
+      "reasoning": "Additional costs, X and extra generic are added before reductions apply (total_from); the X offered counts reductions.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs",

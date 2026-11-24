@@ -306,6 +306,16 @@ impl Game {
                     let pool: u32 = self.state.player(c.player).pool().iter().sum();
                     let sources = self.mana_abilities(c.player).len() as u32;
                     let max = pool + if self.mana_can_grow() { 4 * sources } else { sources };
+                    // 601.2f: reductions may pay part of it (targets are chosen after: the best ones).
+                    let reduced = c.object.filter(|_| c.ability.is_none()).map_or(0, |o| {
+                        self.casting_probe.set(Some(o));
+                        self.target_pricing.set(Some(c.player));
+                        let n = self.cost_change(o);
+                        self.target_pricing.set(None);
+                        self.casting_probe.set(None);
+                        (-n).max(0) as u32
+                    });
+                    let max = max + reduced;
                     let player = c.player;
                     return Next::Ask(
                         Frame::Cast(c),
@@ -439,29 +449,19 @@ impl Game {
                             .or_else(|| self.card_additional_cost(c.key.card))
                             .unwrap_or_default();
                         let alt = c.mode.as_ref().and_then(|m| m.alt.clone());
-                        let mut m = match (&alt, c.free) {
-                            // 118.9d, 903.8: "without paying its mana cost" is an alternative cost of {0};
-                            // cost increases and the commander tax still apply (census c5: Geode Golem).
-                            (_, true) => self.total_from(object, ManaCost::default()),
-                            // 118.9: an alternative cost instead of the mana cost.
-                            (Some(a), false) => {
-                                cost.parts.extend(tcg_ir::unbound(&a.parts));
-                                self.total_from(object, a.mana.unwrap_or_default())
-                            }
-                            (None, false) => self.total_mana_cost(object),
-                        };
+                        let mut added = ManaCost::default();
                         // 601.2f: the kicker cost, an additional cost (702.33a).
                         if self.kicked(object)
                             && let Some(k) = self.kicker_cost(object)
                         {
-                            m.add(&k);
+                            added.add(&k);
                         }
                         // 601.2f: the optional additional costs paid (buyback).
                         let paid = self.state.stack_data(object).map(|d| d.optional.clone()).unwrap_or_default();
                         for (label, oc) in self.optional_costs(object) {
                             if paid.contains(&label) {
                                 if let Some(om) = &oc.mana {
-                                    m.add(om);
+                                    added.add(om);
                                 }
                                 cost.parts.extend(tcg_ir::unbound(&oc.parts));
                             }
@@ -469,9 +469,23 @@ impl Game {
                         // 601.2f: extra generic from the choices made (Fireball).
                         if let Some(e) = self.header(c.key).and_then(|p| p.header.extra_generic.clone()) {
                             let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
-                            m.generic +=
+                            added.generic +=
                                 self.eval(Ctx { this: object, you: c.player, it: None }, &env, &e).int().max(0) as u32;
                         }
+                        let m = match (&alt, c.free) {
+                            // 118.9d, 903.8: "without paying its mana cost" is an alternative cost of {0};
+                            // cost increases and the commander tax still apply (census c5: Geode Golem).
+                            (_, true) => self.total_from(object, ManaCost::default(), &added),
+                            // 118.9: an alternative cost instead of the mana cost.
+                            (Some(a), false) => {
+                                cost.parts.extend(tcg_ir::unbound(&a.parts));
+                                self.total_from(object, a.mana.unwrap_or_default(), &added)
+                            }
+                            (None, false) => {
+                                let m = self.chars(object).and_then(|x| x.mana_cost).unwrap_or_default();
+                                self.total_from(object, m, &added)
+                            }
+                        };
                         cost.mana = Some(m);
                         cost
                     }

@@ -1,0 +1,10 @@
+(card "Seized from Slumber"
+  (oracle-id "7ac608bc-dc2a-43c9-9b3b-1b985c121d60")
+  (cost {4}{W})
+  (types instant)
+  ; This spell costs {3} less to cast if it targets a tapped creature.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature tapped))) 3))
+  ; Destroy target creature.
+  (spell
+    (target t (permanents creature))
+    (destroy t)))

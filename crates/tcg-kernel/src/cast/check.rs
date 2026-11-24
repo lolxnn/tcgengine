@@ -644,9 +644,20 @@ impl Game {
             out.extend(proto.clone());
             out.extend(bestow.clone());
         }
-        // 702.103a: from any zone an effect lets them play that card from. (A permission for some
-        // kind of spells, "cast creature spells from your graveyard", isn't read here: 702.103d.)
-        if self.may_play(p, o) {
+        // "You may play that card" from any zone, "you may cast that card" from exile: as any face it
+        // could be cast as (702.103a, 712.8b, 716.3, 719.3), for that face's cost. (A permission for
+        // some kind of spells, "cast creature spells from your graveyard", reads the front face only:
+        // 601.3e, 702.103d.)
+        let that_card = obj.zone == Zone::Exile
+            && self.legal_mods_env(Subject::Object(o)).iter().any(|(m, ctx, _)| {
+                ctx.you == p
+                    && matches!(m, Mod::MayCast { from, cost: None, exile: false }
+                        if crate::interp::zone_of(*from) == Zone::Exile)
+            });
+        if self.may_play(p, o) || that_card {
+            out.extend(adventure.clone());
+            out.extend(back.clone());
+            out.extend(proto.clone());
             out.extend(bestow.clone());
         }
         // 716.3d: sent on an Adventure, it may be cast from exile, but not as an Adventure.
@@ -656,6 +667,12 @@ impl Game {
         // 723.3c: the copy of a prepared permanent's prepare spell, by that permanent's controller.
         if obj.zone == Zone::Exile && self.prepare_caster(o) == Some(p) {
             out.extend(normal(false));
+        }
+        for perm in self.permissions(p, o) {
+            match perm.alt {
+                Some(_) => out.push(perm),
+                None => out.extend(normal(perm.exile)),
+            }
         }
         // 709.3: a split card is cast as one of its halves, never whole: each way becomes one way
         // per half (for the half's mana cost, unless the way has a cost of its own).
@@ -676,12 +693,6 @@ impl Game {
                     })
                 })
                 .collect();
-        }
-        for perm in self.permissions(p, o) {
-            match perm.alt {
-                Some(_) => out.push(perm),
-                None => out.extend(normal(perm.exile)),
-            }
         }
         out
     }
@@ -778,10 +789,17 @@ impl Game {
                 for (_, oc) in optional {
                     cost.parts.extend(oc.parts.iter().cloned());
                 }
+                let mut added = ManaCost::default();
+                for (_, oc) in optional {
+                    if let Some(om) = &oc.mana {
+                        added.add(om);
+                    }
+                }
                 let mut m = match &mode.alt {
                     // 601.2f: the alternative cost plus increases.
                     Some(alt) => {
                         let mut m = alt.mana.unwrap_or_default();
+                        m.add(&added);
                         // 601.2f: cost changes apply to an alternative cost too, judged on the card
                         // as the spell it would become ("red spells cost {1} less" for a dash cost;
                         // it read the card in hand, not a spell; found by XMage).
@@ -792,14 +810,9 @@ impl Game {
                         cost.parts.extend(alt.parts.iter().cloned());
                         m
                     }
-                    None => self.prospective_mana_cost(o, p),
+                    None => self.prospective_mana_cost(o, p, &added),
                 };
                 m.x = 0;
-                for (_, oc) in optional {
-                    if let Some(om) = &oc.mana {
-                        m.add(om);
-                    }
-                }
                 // 702.66a: a spell with delve may exile graveyard cards for its generic mana.
                 if self.chars(o).is_some_and(|c| c.has("delve")) {
                     let gy = self.state.player(p).graveyard.iter().filter(|&&x| x != o).count() as u32;
@@ -864,9 +877,10 @@ impl Game {
     /// 601.2f for a card not yet cast: its total mana cost as the spell it would become. Rules
     /// for "spells" see it (the casting probe), and its own cost changes that function on the
     /// stack (Stoic Rebuttal) count when their condition holds.
-    pub(crate) fn prospective_mana_cost(&self, card: ObjectId, p: PlayerId) -> ManaCost {
+    pub(crate) fn prospective_mana_cost(&self, card: ObjectId, p: PlayerId, additional: &ManaCost) -> ManaCost {
         self.casting_probe.set(Some(card));
-        let mut m = self.total_mana_cost(card);
+        let base = self.chars(card).and_then(|c| c.mana_cost).unwrap_or_default();
+        let mut m = self.total_from(card, base, additional);
         self.casting_probe.set(None);
         let Some(def) = self.state.object(card).map(|o| self.db.def(o.card)) else { return m };
         let ctx = Ctx { this: card, you: p, it: None };
@@ -947,13 +961,17 @@ impl Game {
         out
     }
 
-    pub(crate) fn total_mana_cost(&self, card: ObjectId) -> ManaCost {
-        let m = self.chars(card).and_then(|c| c.mana_cost).unwrap_or_default();
-        self.total_from(card, m)
-    }
-
-    /// 601.2f: the total mana cost from a base (the mana cost or an alternative cost).
-    pub(super) fn total_from(&self, card: ObjectId, mut m: ManaCost) -> ManaCost {
+    /// 601.2f: the total mana cost from a base (the mana cost or an alternative cost) and the mana
+    /// of the additional costs: everything is added before reductions apply.
+    pub(super) fn total_from(&self, card: ObjectId, mut m: ManaCost, additional: &ManaCost) -> ManaCost {
+        m.add(additional);
+        // 107.3: each X is the announced value ("spend only black mana on X": colored pips).
+        let x = m.x * self.state.stack_data(card).map_or(0, |d| d.x);
+        match self.spell_program(card).and_then(|(_, p)| p.header.x_color) {
+            Some(c) => m.colored[c as usize] += x,
+            None => m.generic += x,
+        }
+        m.x = 0;
         // 903.8: the commander tax is an additional cost; 601.2f: increases, then reductions; the
         // generic part can't go below {0}.
         m.generic += self.commander_tax(card);
@@ -973,13 +991,6 @@ impl Game {
             }
         }
         m.generic = m.generic.saturating_add_signed(change);
-        // 107.3: each X is the announced value ("spend only black mana on X": colored pips).
-        let x = m.x * self.state.stack_data(card).map_or(0, |d| d.x);
-        match self.spell_program(card).and_then(|(_, p)| p.header.x_color) {
-            Some(c) => m.colored[c as usize] += x,
-            None => m.generic += x,
-        }
-        m.x = 0;
         m
     }
 

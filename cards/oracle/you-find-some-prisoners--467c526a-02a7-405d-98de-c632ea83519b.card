@@ -1,0 +1,17 @@
+(card "You Find Some Prisoners"
+  (oracle-id "467c526a-02a7-405d-98de-c632ea83519b")
+  (cost {1}{R})
+  (types instant)
+  ; Choose one —
+  ; • Break Their Chains — Destroy target artifact.
+  ; • Interrogate Them — Exile the top three cards of target opponent's library. Choose one of them. Until the end of your next turn, you may play that card, and you may spend mana as though it were mana of any color to cast it.
+  (spell
+    (choose-one
+      (mode
+        (target t (permanents artifact))
+        (destroy t))
+      (mode
+        (target o (opponents))
+        (as e (exile (top-of-library o 3)))
+        (choose c e :by you)
+        (effect :until-end-of-your-next-turn (affect c (may-play) (spend-mana-as any-color)))))))

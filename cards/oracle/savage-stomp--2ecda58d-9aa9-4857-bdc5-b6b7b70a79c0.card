@@ -1,0 +1,12 @@
+(card "Savage Stomp"
+  (oracle-id "2ecda58d-9aa9-4857-bdc5-b6b7b70a79c0")
+  (cost {2}{G})
+  (types sorcery)
+  ; This spell costs {2} less to cast if it targets a Dinosaur you control.
+  (static :zone stack (cost-reduction (and (is this) (targets (and (subtype dinosaur) (controlled-by you)))) 2))
+  ; Put a +1/+1 counter on target creature you control. Then that creature fights target creature you don't control. (Each deals damage equal to its power to the other.)
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (put-counters a +1/+1 1)
+    (fight a b)))

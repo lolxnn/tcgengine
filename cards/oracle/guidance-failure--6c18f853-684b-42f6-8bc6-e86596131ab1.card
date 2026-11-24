@@ -1,0 +1,14 @@
+(card "Guidance Failure"
+  (oracle-id "6c18f853-684b-42f6-8bc6-e86596131ab1")
+  (cost {3}{U})
+  (types instant)
+  ; This spell costs {1} less to cast if it targets an attacking creature.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature attacking))) 1))
+  ; Target creature or Spacecraft's owner puts it on their choice of the top or bottom of their library.
+  (spell
+    (target t (permanents (or creature (subtype spacecraft))))
+    ; (The owner's choice: 0 top, 1 bottom.)
+    (choose-number k :by (owner-of t) :max 1)
+    (if (= k 0)
+      (move t :to library)
+      :else (move t :to library :position bottom))))

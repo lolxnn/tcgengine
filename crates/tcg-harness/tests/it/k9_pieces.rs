@@ -1605,3 +1605,67 @@ fn reduction_by_target() {
     let v = d.game.view(Audience::Omniscient);
     assert_eq!(v.battlefield.iter().filter(|o| o.controller == P0 && o.tapped).count(), 3);
 }
+
+/// A reduction applies after everything is added: X, kicker, an optional additional cost. The X
+/// offered counts it.
+/// CR: 601.2f, 118.7a, 107.3
+#[test]
+fn reductions_apply_after_additions() {
+    let src = r#"(card "Medallion" (cost {0}) (types artifact) (static (cost-reduction (and spell (controlled-by you)) 2)))
+      (card "Test Blaze" (cost {X}{R}) (types instant) (spell (gain-life you x)))
+      (card "Test Kick" (cost {R}) (types instant) (keyword kicker {2})
+        (spell (gain-life you 1) (if (kicked) (gain-life you 2))))
+      (card "Test Back" (cost {R}) (types instant) (keyword buyback (cost {2})) (spell (gain-life you 1)))"#;
+    let tapped = |d: &Driver| {
+        let v = d.game.view(Audience::Omniscient);
+        v.battlefield.iter().filter(|o| o.controller == P0 && o.tapped).count()
+    };
+    for (card, lands, number, life, paid) in
+        [("Test Blaze", 2, 3, 23, 2), ("Test Kick", 1, 1, 23, 1), ("Test Back", 1, 1, 21, 1)]
+    {
+        let mut field = vec!["Mountain"; lands];
+        field.push("Medallion");
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: field, hand: vec![card], ..Spec::default() },
+            Spec::default(),
+        );
+        let o = d.find(P0, card, false);
+        d.answer(Response::Cast(o));
+        assert!(legal(&d).contains(&Response::Number(number)), "{card}: {:?}", legal(&d));
+        d.answer(Response::Number(number));
+        d.pay(vec![]);
+        d.pass_until(settled);
+        assert_eq!((d.game.life(P0), tapped(&d)), (life, paid), "{card}");
+    }
+}
+
+/// "You may play that card" lets it be cast as any face it could be cast as: its Adventure, one
+/// half of a split card (never the whole card).
+/// CR: 716.3, 709.3, 601.3
+#[test]
+fn may_play_any_face() {
+    let src = r#"(card "Test Heist" (cost {0}) (types instant)
+        (spell (target q (players)) (as e (move (top-of-library q 1) :to exile))
+          (effect :end-of-turn (affect e (may-play)))))
+      (card "Test Knight" (cost {9}) (types creature) (pt 2 2)
+        (adventure "Test Errand" (cost {0}) (types instant) (subtypes adventure) (spell (gain-life you 3))))
+      (card "Test One // Test Two"
+        (half "Test One" (cost {9}) (types instant) (spell (gain-life you 1)))
+        (half "Test Two" (cost {0}) (types instant) (spell (gain-life you 3))))"#;
+    for card in ["Test Knight", "Test One // Test Two"] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { hand: vec!["Test Heist"], ..Spec::default() },
+            Spec { library: Some(vec![card; 30]), ..Spec::default() },
+        );
+        d.cast(P0, "Test Heist", &[TargetChoice::Player(P1)], vec![]);
+        d.pass_until(settled);
+        let find = |r: &Response| matches!(r, Response::Cast(_));
+        let cast = legal(&d).into_iter().find(find).unwrap_or_else(|| panic!("{card}: not offered"));
+        d.answer(cast);
+        d.pay(vec![]);
+        d.pass_until(settled);
+        assert_eq!(d.game.life(P0), 23, "{card}");
+    }
+}

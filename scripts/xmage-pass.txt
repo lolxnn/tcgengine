@@ -326,6 +326,7 @@ cost/adventure/AdventureCardsTest.java::testCantCastTreatsToShareTwice
 cost/adventure/AdventureCardsTest.java::testCantCastTreatsToShareWithGarruksHorde
 cost/adventure/AdventureCardsTest.java::testCastCuriousPair
 cost/adventure/AdventureCardsTest.java::testCastCuriousPairWithGarruksHorde
+cost/adventure/AdventureCardsTest.java::testCastOpponentsHandTreatsToShare
 cost/adventure/AdventureCardsTest.java::testCastTreatsToShare
 cost/adventure/AdventureCardsTest.java::testCastTreatsToShareAndCounter
 cost/adventure/AdventureCardsTest.java::testCastTreatsToShareAndCuriousPair
@@ -390,6 +391,7 @@ flip/ReplayBeforeFlippedCardsTest.java::testHanweirMilitiaCaptainReturned
 mana/HybridManaTest.java::testCastReaperKingMonoHybrid
 mana/RosheenMeandererManaXTest.java::test_SimpleDragon
 mana/RosheenMeandererManaXTest.java::test_SimpleKicker
+mana/SpendManaAsThoughItWereManaOfAnyColorTest.java::testDaxosOfMeletis
 mana/conditional/ConditionalManaTest.java::EmpoweredAutogeneratorAddsCountWithMana
 mana/conditional/ConditionalManaTest.java::EmpoweredAutogeneratorAddsDoubleCountersWithDoubleSeason
 mana/conditional/ConditionalManaTest.java::EmpoweredAutogeneratorAddsDoubleCountersWithDoubleSeason_AutoPay
@@ -564,10 +566,13 @@ single/dmu/DanithaBenaliasHopeTest.java::testNothingToAttach
 single/dom/SimpleDominariaCards.java::jhoiraCastHistoric
 single/dom/SimpleDominariaCards.java::jhoiraCastNonHistoric
 single/dtk/LivingLoreTest.java::testCastSpell
+single/ecl/TasterOfWaresTest.java::testBasic
 single/eld/BarteredCowTest.java::testDiesTrigger
 single/eld/BarteredCowTest.java::testDiscardTrigger
 single/eld/DoomForetoldTest.java::test_Simple_OpponentCantSacrifice
 single/eld/DoomForetoldTest.java::test_Simple_Sac_It
+single/eld/RobberOfTheRichTest.java::testRobber
+single/eld/RobberOfTheRichTest.java::testRobberWithOtherRogue
 single/emn/TreeOfPerditionTest.java::testTreeOfPerditionBouncedAndReplayed
 single/emn/TreeOfPerditionTest.java::testTreeOfPerditionOnlyGainsToughnessEqualToLife
 single/eoe/CryoshatterTest.java::test_damage
@@ -636,6 +641,7 @@ single/khm/CripplingFearTest.java::testChooseCat
 single/khm/CripplingFearTest.java::testChooseElf
 single/khm/CripplingFearTest.java::testChooseGoblin
 single/khm/DemonicGiftsTest.java::test_Return
+single/khm/KingNarfisBetrayalTest.java::test_SimplePlay
 single/khm/RuneOfFlightTest.java::testGivesFlying
 single/khm/RuneOfFlightTest.java::testGivesFlying2
 single/ktk/KinTreeInvocationTest.java::test_no_creature
@@ -857,6 +863,8 @@ single/ori/ThopterSpyNetworkTest.java::NotArtifactNoTrigger
 single/ori/ThopterSpyNetworkTest.java::Simple
 single/ori/ThopterSpyNetworkTest.java::TwoAttackOneTrigger
 single/otc/CataclysmicProspectingTest.java::test_Zero_Desert
+single/otc/GontiCannyAcquisitorTest.java::test_Simple
+single/otc/HeartlessConscriptionTest.java::test_Simple
 single/otj/FortuneLoyalSteedTest.java::test_Saddling_FortuneBlinks
 single/otj/FortuneLoyalSteedTest.java::test_Saddling_FortuneBlinksAfterSaddlingBeforeCombat
 single/otj/FortuneLoyalSteedTest.java::test_Saddling_FortuneBlinksBefore
@@ -926,6 +934,7 @@ single/sos/SlumberingTrudgeTest.java::test_X_0
 single/sos/SlumberingTrudgeTest.java::test_X_1
 single/sos/SlumberingTrudgeTest.java::test_X_2
 single/sos/SlumberingTrudgeTest.java::test_X_3
+single/spm/BlackCatCunningThiefTest.java::testBlackCatCunningThief
 single/spm/SPDrPilotedByPeniTest.java::testBasic
 single/sth/WallOfEssenceTest.java::test_NonCombat_NoTrigger
 single/sth/WallOfEssenceTest.java::test_Trigger
@@ -1013,6 +1022,7 @@ single/znr/YasharnImplacableEarthTest.java::canSacrificeLandToActivate
 split/CastSplitCardsWithFlashbackTest.java::test_Flashback_Simple
 targets/TargetActivatedOrTriggeredAbilityTest.java::test_CounterAbilityNotSpell_NimbleObstructionist
 targets/TargetActivatedOrTriggeredAbilityTest.java::test_CounterAbility_NimbleObstructionist
+targets/TargetsPermanentConditionTest.java::testThisTownAintBigEnoughNoReduce
 targets/attacking/CondemnTest.java::testIllegalTarget
 triggers/BatwingBrumeTest.java::testOnlyBlackManaWasPaidCard
 triggers/BatwingBrumeTest.java::testWhiteAndBlackManaWasPaidCard

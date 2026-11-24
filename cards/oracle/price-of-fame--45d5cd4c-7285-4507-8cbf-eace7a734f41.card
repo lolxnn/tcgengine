@@ -1,0 +1,12 @@
+(card "Price of Fame"
+  (oracle-id "45d5cd4c-7285-4507-8cbf-eace7a734f41")
+  (cost {3}{B})
+  (types instant)
+  ; This spell costs {2} less to cast if it targets a legendary creature.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature (supertype legendary)))) 2))
+  ; Destroy target creature.
+  ; Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  (spell
+    (target t (permanents creature))
+    (destroy t)
+    (surveil you 2)))

@@ -1,0 +1,10 @@
+(card "Lidless Gaze"
+  (oracle-id "287aae84-b098-456e-b9cb-8eac51c36360")
+  (cost {2}{B}{R})
+  (types sorcery)
+  ; Exile the top card of each player's library. Until the end of your next turn, you may play those cards, and mana of any type can be spent to cast those spells.
+  (spell
+    (as e (together (for-each p (players) (exile (top-of-library p 1)))))
+    (effect :until-end-of-your-next-turn (affect e (may-play) (spend-mana-as any-type))))
+  ; Flashback {2}{B}{R}
+  (keyword flashback {2}{B}{R}))

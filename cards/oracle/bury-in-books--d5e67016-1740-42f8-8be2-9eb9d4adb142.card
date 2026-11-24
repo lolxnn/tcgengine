@@ -1,0 +1,13 @@
+(card "Bury in Books"
+  (oracle-id "d5e67016-1740-42f8-8be2-9eb9d4adb142")
+  (cost {4}{U})
+  (types instant)
+  ; This spell costs {2} less to cast if it targets an attacking creature.
+  (static :zone stack (cost-reduction (and (is this) (targets (and creature attacking))) 2))
+  ; Put target creature into its owner's library second from the top.
+  (spell
+    (target t (permanents creature))
+    ; (Put on top, then the card that was on top is put above it: with no other card it stays on top.)
+    (let above (top-of-library (owner-of t) 1))
+    (move t :to library)
+    (move above :to library)))

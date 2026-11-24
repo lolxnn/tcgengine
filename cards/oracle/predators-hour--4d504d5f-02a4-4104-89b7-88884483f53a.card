@@ -1,0 +1,14 @@
+(card "Predators' Hour"
+  (oracle-id "4d504d5f-02a4-4104-89b7-88884483f53a")
+  (cost {1}{B})
+  (types sorcery)
+  ; Until end of turn, creatures you control gain menace and "Whenever this creature deals combat damage to a player, exile the top card of that player's library face down. You may look at and play that card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell."
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (add-ability (keyword menace))
+        (add-ability
+          (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+            (as e (move (top-of-library p 1) :to exile :face-down :cause exile))
+            (look-at you e)
+            (effect :forever (affect e (may-play) (spend-mana-as any-color)))))))))

@@ -1,0 +1,13 @@
+(card "Elder Brain"
+  (oracle-id "e537bd23-7368-459b-badf-b7b7c112c88a")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 6 6)
+  ; Menace
+  (keyword menace)
+  ; Whenever this creature attacks a player, exile all cards from that player's hand, then they draw that many cards. You may play lands and cast spells from among the exiled cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though it were mana of any color to cast it.
+  (triggered (attacks x (is this) :defender (p (players)))
+    (as e (exile (cards-in p hand)))
+    (draw p (count e))
+    (effect :forever (affect e (may-play) (spend-mana-as any-color)))))

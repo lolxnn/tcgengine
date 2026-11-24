@@ -1,0 +1,18 @@
+(card "Bloodsoaked Insight"
+  (oracle-id "c52fc8a1-43c6-41f8-b010-03be7c89ef1d")
+  (layout modal-dfc)
+  (cost {5}{B/R}{B/R})
+  (types sorcery)
+  ; This spell costs {1} less to cast for each 1 life your opponents have lost this turn.
+  (static :zone stack (cost-reduction (is this) (life-lost-this-turn (opponents))))
+  ; Target opponent exiles the top three cards of their library. Until the end of your next turn, you may play those cards. If you cast a spell this way, mana of any type can be spent to cast it.
+  (spell
+    (target o (opponents))
+    (as e (exile (top-of-library o 3)))
+    (effect :until-end-of-your-next-turn (affect e (may-play) (spend-mana-as any-type))))
+  (back-face "Sanguine Morass"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {B} or {R}.
+    (activated (cost (tap)) (add-mana you (one-of B R)))))
