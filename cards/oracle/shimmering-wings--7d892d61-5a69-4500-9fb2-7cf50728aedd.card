@@ -1,0 +1,11 @@
+(card "Shimmering Wings"
+  (oracle-id "7d892d61-5a69-4500-9fb2-7cf50728aedd")
+  (cost {U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)
+  (enchant creature)
+  ; Enchanted creature has flying. (It can't be blocked except by creatures with flying or reach.)
+  (static (affect (enchanted) (add-ability (keyword flying))))
+  ; {U}: Return this Aura to its owner's hand.
+  (activated (cost {U}) (move this :to hand)))

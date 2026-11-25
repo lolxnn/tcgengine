@@ -1,0 +1,10 @@
+name: Mona Lisa, Science Geek
+oracle_id: e6490e98-37a9-4a8b-a04c-cceeb22b0c35
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Lizard Mutant
+power/toughness: 1/3
+oracle_text:
+  Reach
+  {T}: Add X mana of any one color, where X is Mona Lisa's power.
+keywords: Reach

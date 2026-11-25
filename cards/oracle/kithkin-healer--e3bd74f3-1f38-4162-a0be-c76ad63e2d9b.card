@@ -1,0 +1,12 @@
+(card "Kithkin Healer"
+  (oracle-id "e3bd74f3-1f38-4162-a0be-c76ad63e2d9b")
+  (cost {2}{W})
+  (types creature)
+  (subtypes kithkin cleric)
+  (pt 2 2)
+  ; {T}: Prevent the next 1 damage that would be dealt to any target this turn.
+  (activated (cost (tap))
+    (target t any-target)
+    (effect (:next-time :this-turn)
+      (prevent (dealt-damage :to-object (o (is t))) :amount 1)
+      (prevent (dealt-damage :to-player (p t)) :amount 1))))

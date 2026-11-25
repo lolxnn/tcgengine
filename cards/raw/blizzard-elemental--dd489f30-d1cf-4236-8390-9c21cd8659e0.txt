@@ -1,0 +1,10 @@
+name: Blizzard Elemental
+oracle_id: dd489f30-d1cf-4236-8390-9c21cd8659e0
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Elemental
+power/toughness: 5/5
+oracle_text:
+  Flying
+  {3}{U}: Untap this creature.
+keywords: Flying

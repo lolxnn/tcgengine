@@ -1,0 +1,5 @@
+name: Skewer Slinger
+oracle_id: 2e8433a2-ad71-4d30-84fe-12b709197824
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): The triggered ability triggers once for each creature blocking or blocked by Skewer Slinger. The ability resolves and deals damage to that creature before combat damage is dealt. If that damage destroys all creatures blocking Skewer Slinger, it doesn't become unblocked.

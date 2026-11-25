@@ -1049,11 +1049,11 @@ fn up_to_targets_all_illegal() {
     let src = r#"(card "Coax" (cost {0}) (types instant)
         (spell (target t (permanents creature) :up-to 1) (tap t) (gain-life you 5)))
       (card "Newt" (cost {0}) (types creature) (pt 1 1))
-      (card "Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))"#;
+      (card "Test Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))"#;
     for choose in [true, false] {
         let mut d = tcg_harness::scenario_with(
             cards(src),
-            Spec { battlefield: vec!["Newt"], hand: vec!["Coax", "Zap"], ..Spec::default() },
+            Spec { battlefield: vec!["Newt"], hand: vec!["Coax", "Test Zap"], ..Spec::default() },
             Spec::default(),
         );
         let newt = named(&d, "Newt").unwrap();
@@ -1075,7 +1075,7 @@ fn up_to_targets_all_illegal() {
         }
         d.pay(vec![]);
         assert_eq!(d.game.stack_len(), 1, "Coax is cast");
-        d.cast(P0, "Zap", &[TargetChoice::Object(newt)], vec![]);
+        d.cast(P0, "Test Zap", &[TargetChoice::Object(newt)], vec![]);
         d.pass_until(settled);
         assert_eq!(d.game.life(P0), if choose { 20 } else { 25 });
     }
@@ -1086,7 +1086,7 @@ const BESTOWER: &str = r#"(card "Eidolon" (cost {1}) (types enchantment creature
         (keyword lifelink)
         (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword lifelink)))))
       (card "Bear" (cost {0}) (types creature) (subtypes bear) (pt 2 2))
-      (card "Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
+      (card "Test Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
       (card "Imitate" (cost {0}) (types instant)
         (spell (target t (permanents enchantment)) (create-token-copy t)))"#;
 
@@ -1117,7 +1117,7 @@ fn bestowed_aura() {
         cards(BESTOWER),
         Spec {
             battlefield: vec!["Plains", "Plains", "Plains", "Bear"],
-            hand: vec!["Eidolon", "Zap", "Imitate"],
+            hand: vec!["Eidolon", "Test Zap", "Imitate"],
             ..Spec::default()
         },
         Spec::default(),
@@ -1137,7 +1137,7 @@ fn bestowed_aura() {
     let copies: Vec<_> = d.game.battlefield().iter().copied().filter(|&o| o != e).collect();
     let copy = copies.into_iter().find(|&o| d.game.chars(o).unwrap().name == "Eidolon").expect("the token");
     assert!(d.game.chars(copy).unwrap().is(tcg_ir::CardType::Creature), "not bestowed (707.2)");
-    d.cast(P0, "Zap", &[TargetChoice::Object(bear)], vec![]);
+    d.cast(P0, "Test Zap", &[TargetChoice::Object(bear)], vec![]);
     d.pass_until(settled);
     assert!(named(&d, "Bear").is_none());
     let c = d.game.chars(e).expect("still there");
@@ -1151,12 +1151,12 @@ fn bestowed_aura() {
 fn bestow_with_an_illegal_target() {
     let mut d = tcg_harness::scenario_with(
         cards(BESTOWER),
-        Spec { battlefield: vec!["Plains", "Plains", "Bear"], hand: vec!["Eidolon", "Zap"], ..Spec::default() },
+        Spec { battlefield: vec!["Plains", "Plains", "Bear"], hand: vec!["Eidolon", "Test Zap"], ..Spec::default() },
         Spec::default(),
     );
     let bear = named(&d, "Bear").unwrap();
     bestow(&mut d, "Eidolon", bear);
-    d.cast(P0, "Zap", &[TargetChoice::Object(bear)], vec![]);
+    d.cast(P0, "Test Zap", &[TargetChoice::Object(bear)], vec![]);
     d.pass_until(settled);
     let e = named(&d, "Eidolon").expect("it resolved");
     let c = d.game.chars(e).unwrap();
@@ -1368,14 +1368,14 @@ fn mentor() {
 #[test]
 fn afterlife() {
     let src = r#"(card "Ghostly" (cost {0}) (types creature) (pt 1 1) (keyword afterlife 2) (keyword afterlife 1))
-      (card "Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))"#;
+      (card "Test Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
-        Spec { battlefield: vec!["Ghostly"], hand: vec!["Zap"], ..Spec::default() },
+        Spec { battlefield: vec!["Ghostly"], hand: vec!["Test Zap"], ..Spec::default() },
         Spec::default(),
     );
     let g = named(&d, "Ghostly").unwrap();
-    d.cast(P0, "Zap", &[TargetChoice::Object(g)], vec![]);
+    d.cast(P0, "Test Zap", &[TargetChoice::Object(g)], vec![]);
     d.pass_until(settled);
     let spirits: Vec<_> = d
         .game
@@ -1396,13 +1396,13 @@ fn mentor_after_it_left_and_first_counters_each_turn() {
     let src = r#"(card "Coach" (cost {0}) (types creature) (subtypes coach) (pt 3 3) (keyword mentor))
       (card "Cub" (cost {0}) (types creature) (pt 2 2)
         (triggered (one-or-more (counters-put x (is this))) :nth 1 (gain-life you 1)))
-      (card "Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
+      (card "Test Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
       (card "Both" (cost {0}) (types instant)
         (spell (target t (permanents creature))
           (together (put-counters t +1/+1 1) (put-counters t charge 1))))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
-        Spec { battlefield: vec!["Coach", "Cub"], hand: vec!["Zap", "Both", "Both"], ..Spec::default() },
+        Spec { battlefield: vec!["Coach", "Cub"], hand: vec!["Test Zap", "Both", "Both"], ..Spec::default() },
         Spec::default(),
     );
     let [coach, cub] = ["Coach", "Cub"].map(|n| named(&d, n).unwrap());
@@ -1413,7 +1413,7 @@ fn mentor_after_it_left_and_first_counters_each_turn() {
     d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseTarget { .. })));
     d.answer(Response::Target(TargetChoice::Object(cub)));
     d.pass_until(|g| g.stack_len() > 0);
-    d.cast(P0, "Zap", &[TargetChoice::Object(coach)], vec![]);
+    d.cast(P0, "Test Zap", &[TargetChoice::Object(coach)], vec![]);
     d.pass_until(settled);
     assert_eq!(d.game.chars(cub).unwrap().power, Some(3), "3 > 2 as it last existed");
     assert_eq!(d.game.life(P0), 21);

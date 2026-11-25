@@ -1,0 +1,9 @@
+name: Skycrash
+oracle_id: 2343ebff-edf4-4132-ad9e-7800f8014072
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Destroy target artifact.
+  Cycling {R} ({R}, Discard this card: Draw a card.)
+keywords: Cycling

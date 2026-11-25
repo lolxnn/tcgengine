@@ -1,0 +1,10 @@
+(card "Herald of the Fair"
+  (oracle-id "6bb7d985-b033-46a2-9bbb-6f7ee62aaaff")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human)
+  (pt 3 2)
+  ; When this creature enters, target creature you control gets +1/+1 until end of turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 1 1)))))

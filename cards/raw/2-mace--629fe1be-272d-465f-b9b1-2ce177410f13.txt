@@ -1,0 +1,9 @@
+name: +2 Mace
+oracle_id: 629fe1be-272d-465f-b9b1-2ce177410f13
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

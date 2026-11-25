@@ -1,0 +1,9 @@
+(card "Illusory Wrappings"
+  (oracle-id "bda363b6-4be1-4415-8b3e-92882df1f630")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has base power and toughness 0/2.
+  (static (affect (enchanted) (set-base-pt 0 2))))

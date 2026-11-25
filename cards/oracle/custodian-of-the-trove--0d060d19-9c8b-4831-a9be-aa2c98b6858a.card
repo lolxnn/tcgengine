@@ -1,0 +1,10 @@
+(card "Custodian of the Trove"
+  (oracle-id "0d060d19-9c8b-4831-a9be-aa2c98b6858a")
+  (cost {3})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 2 5)
+  ; Defender
+  (keyword defender)
+  ; This creature enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

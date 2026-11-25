@@ -1,0 +1,8 @@
+(card "Automatic Librarian"
+  (oracle-id "eb570331-35da-44b8-b711-ccf7444d8e39")
+  (cost {3})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 3 2)
+  ; When this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+  (triggered (enters x (is this)) (scry you 2)))

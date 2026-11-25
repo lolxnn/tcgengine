@@ -1,0 +1,9 @@
+name: Vulcan
+oracle_id: c7b6bc1f-9161-415e-a097-d9c8cd81d4ae
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {W} or {U}.

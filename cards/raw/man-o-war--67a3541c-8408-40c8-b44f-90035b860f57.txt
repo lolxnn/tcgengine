@@ -1,0 +1,8 @@
+name: Man-o'-War
+oracle_id: 67a3541c-8408-40c8-b44f-90035b860f57
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Jellyfish
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, return target creature to its owner's hand.

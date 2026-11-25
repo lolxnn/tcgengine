@@ -1,0 +1,9 @@
+(card "Slashing Tiger"
+  (oracle-id "c07a86de-ec29-478c-b6cb-057eb9d3e126")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes cat)
+  (pt 3 3)
+  ; Whenever this creature becomes blocked, it gets +2/+2 until end of turn.
+  (triggered (becomes-blocked a (is this))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

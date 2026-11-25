@@ -1,0 +1,14 @@
+(card "Viashino Branchrider"
+  (oracle-id "50fcb431-626c-4db5-aa2c-445f3b81e7fa")
+  (cost {R})
+  (types creature)
+  (subtypes lizard warrior)
+  (pt 1 1)
+  ; Kicker {2}{G} (You may pay an additional {2}{G} as you cast this spell.)
+  (keyword kicker {2}{G})
+  ; Haste
+  (keyword haste)
+  ; If this creature was kicked, it enters with two +1/+1 counters on it.
+  (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 2))))
+  ; {2}{R}: This creature gets +2/+0 until end of turn.
+  (activated (cost {2}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

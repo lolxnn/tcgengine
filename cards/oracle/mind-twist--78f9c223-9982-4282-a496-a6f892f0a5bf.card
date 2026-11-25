@@ -1,0 +1,9 @@
+(card "Mind Twist"
+  (oracle-id "78f9c223-9982-4282-a496-a6f892f0a5bf")
+  (cost {X}{B})
+  (types sorcery)
+  ; Target player discards X cards at random.
+  (spell
+    (target p (players))
+    (choose-random c (cards-in p hand) :count x)
+    (discard c)))

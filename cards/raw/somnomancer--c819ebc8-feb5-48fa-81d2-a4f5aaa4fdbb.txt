@@ -1,0 +1,8 @@
+name: Somnomancer
+oracle_id: c819ebc8-feb5-48fa-81d2-a4f5aaa4fdbb
+layout: normal
+mana_cost: {1}{W/U}
+type_line: Creature — Kithkin Wizard
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, you may tap target creature.

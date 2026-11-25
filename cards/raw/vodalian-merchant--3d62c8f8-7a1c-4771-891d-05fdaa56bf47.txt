@@ -1,0 +1,8 @@
+name: Vodalian Merchant
+oracle_id: 3d62c8f8-7a1c-4771-891d-05fdaa56bf47
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, draw a card, then discard a card.

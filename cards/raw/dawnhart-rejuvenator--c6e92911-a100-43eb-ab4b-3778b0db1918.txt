@@ -1,0 +1,9 @@
+name: Dawnhart Rejuvenator
+oracle_id: c6e92911-a100-43eb-ab4b-3778b0db1918
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Warlock
+power/toughness: 2/4
+oracle_text:
+  When this creature enters, you gain 3 life.
+  {T}: Add one mana of any color.

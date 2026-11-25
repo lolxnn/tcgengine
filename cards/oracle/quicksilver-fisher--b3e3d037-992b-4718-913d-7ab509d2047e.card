@@ -1,0 +1,13 @@
+(card "Quicksilver Fisher"
+  (oracle-id "b3e3d037-992b-4718-913d-7ab509d2047e")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes phyrexian drake)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, draw a card, then discard a card.
+  (triggered (enters e (is this))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

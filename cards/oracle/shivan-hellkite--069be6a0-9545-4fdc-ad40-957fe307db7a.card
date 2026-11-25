@@ -1,0 +1,12 @@
+(card "Shivan Hellkite"
+  (oracle-id "069be6a0-9545-4fdc-ad40-957fe307db7a")
+  (cost {5}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; {1}{R}: This creature deals 1 damage to any target.
+  (activated (cost {1}{R})
+    (target t any-target)
+    (damage this 1 t)))

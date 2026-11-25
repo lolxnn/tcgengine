@@ -1,0 +1,5 @@
+name: Terra Stomper
+oracle_id: d688baac-0574-4d88-b7eb-a7384c298ef5
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Terra Stomper can be targeted by spells that try to counter it (such as Cancel). Those spells will resolve, but the part of their effect that would counter Terra Stomper won’t do anything. Any other effects those spells have will work as normal.

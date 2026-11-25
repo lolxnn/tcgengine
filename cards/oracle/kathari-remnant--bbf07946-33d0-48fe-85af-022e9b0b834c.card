@@ -1,0 +1,12 @@
+(card "Kathari Remnant"
+  (oracle-id "bbf07946-33d0-48fe-85af-022e9b0b834c")
+  (cost {2}{U}{B})
+  (types creature)
+  (subtypes bird skeleton)
+  (pt 0 1)
+  ; Flying
+  (keyword flying)
+  ; {B}: Regenerate this creature.
+  (activated (cost {B}) (regenerate this))
+  ; Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  (keyword cascade))

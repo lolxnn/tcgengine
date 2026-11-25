@@ -1,0 +1,11 @@
+name: Capture Sphere
+oracle_id: 2dc59566-10cb-468a-b6a2-17d6c0186e6d
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Enchant creature
+  When this Aura enters, tap enchanted creature.
+  Enchanted creature doesn't untap during its controller's untap step.
+keywords: Enchant, Flash

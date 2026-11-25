@@ -1,0 +1,10 @@
+(card "Worldsoul Colossus"
+  (oracle-id "6970f285-dc2b-437b-b099-ca1d3ef106ab")
+  (cost {X}{G}{W})
+  (types creature)
+  (subtypes elemental)
+  (pt 0 0)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x)))))

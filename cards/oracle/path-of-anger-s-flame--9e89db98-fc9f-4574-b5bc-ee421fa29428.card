@@ -1,0 +1,8 @@
+(card "Path of Anger's Flame"
+  (oracle-id "9e89db98-fc9f-4574-b5bc-ee421fa29428")
+  (cost {2}{R})
+  (types instant)
+  (subtypes arcane)
+  ; Creatures you control get +2/+0 until end of turn.
+  (spell
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 0)))))

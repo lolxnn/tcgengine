@@ -1,0 +1,6 @@
+(card "Inspiring Roar"
+  (oracle-id "96cf2810-35b8-437e-b609-f9765604b8cf")
+  (cost {3}{W})
+  (types sorcery)
+  ; Put a +1/+1 counter on each creature you control.
+  (spell (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))

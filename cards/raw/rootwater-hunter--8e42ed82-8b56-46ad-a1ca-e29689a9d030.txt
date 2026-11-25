@@ -1,0 +1,8 @@
+name: Rootwater Hunter
+oracle_id: 8e42ed82-8b56-46ad-a1ca-e29689a9d030
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Merfolk
+power/toughness: 1/1
+oracle_text:
+  {T}: This creature deals 1 damage to any target.

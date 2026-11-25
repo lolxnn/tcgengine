@@ -1,0 +1,10 @@
+name: Killer Bees
+oracle_id: 5da1f1af-d2e5-4e14-914b-d93f15626636
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Insect
+power/toughness: 0/1
+oracle_text:
+  Flying
+  {G}: This creature gets +1/+1 until end of turn.
+keywords: Flying

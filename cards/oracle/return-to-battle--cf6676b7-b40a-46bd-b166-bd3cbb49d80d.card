@@ -1,0 +1,6 @@
+(card "Return to Battle"
+  (oracle-id "cf6676b7-b40a-46bd-b166-bd3cbb49d80d")
+  (cost {B})
+  (types sorcery)
+  ; Return target creature card from your graveyard to your hand.
+  (spell (target t (cards-in you graveyard creature)) (move t :to hand)))

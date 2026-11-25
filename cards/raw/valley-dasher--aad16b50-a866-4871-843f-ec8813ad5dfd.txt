@@ -1,0 +1,10 @@
+name: Valley Dasher
+oracle_id: aad16b50-a866-4871-843f-ec8813ad5dfd
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Berserker
+power/toughness: 2/2
+oracle_text:
+  Haste
+  This creature attacks each combat if able.
+keywords: Haste

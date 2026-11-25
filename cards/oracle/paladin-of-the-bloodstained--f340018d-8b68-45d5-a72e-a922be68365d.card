@@ -1,0 +1,9 @@
+(card "Paladin of the Bloodstained"
+  (oracle-id "f340018d-8b68-45d5-a72e-a922be68365d")
+  (cost {3}{W})
+  (types creature)
+  (subtypes vampire knight)
+  (pt 3 2)
+  ; When this creature enters, create a 1/1 white Vampire creature token with lifelink.
+  (triggered (enters x (is this))
+    (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors white) (pt 1 1) (keyword lifelink)))))

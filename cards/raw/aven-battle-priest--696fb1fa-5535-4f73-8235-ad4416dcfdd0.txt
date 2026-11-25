@@ -1,0 +1,10 @@
+name: Aven Battle Priest
+oracle_id: 696fb1fa-5535-4f73-8235-ad4416dcfdd0
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Bird Cleric
+power/toughness: 3/3
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  When this creature enters, you gain 3 life.
+keywords: Flying

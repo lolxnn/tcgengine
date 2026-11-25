@@ -1,0 +1,13 @@
+(card "Windscouter"
+  (oracle-id "58232c49-f880-41ef-b808-62a6e804c715")
+  (cost {3}{U})
+  (types creature)
+  (subtypes human scout)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature attacks or blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)
+  (triggered (attacks x (is this))
+    (delayed (step-begins end-of-combat) :once (move this :to hand)))
+  (triggered (blocks x (is this))
+    (delayed (step-begins end-of-combat) :once (move this :to hand))))

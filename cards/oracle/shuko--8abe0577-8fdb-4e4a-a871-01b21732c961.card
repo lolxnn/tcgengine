@@ -1,0 +1,9 @@
+(card "Shuko"
+  (oracle-id "8abe0577-8fdb-4e4a-a871-01b21732c961")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+0.
+  (static (affect (enchanted) (modify-pt 1 0)))
+  ; Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {0}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

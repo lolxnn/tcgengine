@@ -1,0 +1,9 @@
+name: Uthden Troll
+oracle_id: d6329dcc-b450-482a-8ee3-45449f7a4b3d
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Troll
+power/toughness: 2/2
+oracle_text:
+  {R}: Regenerate this creature.
+keywords: Regenerate

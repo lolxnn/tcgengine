@@ -1,0 +1,12 @@
+(card "Hushwing Gryff"
+  (oracle-id "a0d615b3-7ee3-43d7-ad37-5f7f1544a8db")
+  (cost {2}{W})
+  (types creature)
+  (subtypes hippogriff)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Creatures entering don't cause abilities to trigger.
+  (static (trigger-mod (enters x creature) (suppress))))

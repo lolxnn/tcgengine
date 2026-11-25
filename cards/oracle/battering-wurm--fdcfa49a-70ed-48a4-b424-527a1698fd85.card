@@ -1,0 +1,10 @@
+(card "Battering Wurm"
+  (oracle-id "fdcfa49a-70ed-48a4-b424-527a1698fd85")
+  (cost {6}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 4 3)
+  ; Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)
+  (static (replace (enters h (is this)) :if (dealt-damage-this-turn (opponents)) (modify (with-counters +1/+1 1))))
+  ; Creatures with power less than this creature's power can't block it.
+  (static (affect this (block-restriction (not (power < (power this)))))))

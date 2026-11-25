@@ -1,0 +1,8 @@
+name: Pond Prophet
+oracle_id: 6eabebdf-c1a3-4789-a67f-859f0957c5df
+layout: normal
+mana_cost: {G/U}{G/U}
+type_line: Creature — Frog Advisor
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, draw a card.

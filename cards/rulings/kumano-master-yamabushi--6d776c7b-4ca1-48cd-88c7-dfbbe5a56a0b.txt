@@ -1,0 +1,6 @@
+name: Kumano, Master Yamabushi
+oracle_id: 6d776c7b-4ca1-48cd-88c7-dfbbe5a56a0b
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): If a creature dealt damage by Kumano this turn would be put into a graveyard, exile it, even if it's going to the graveyard at the same time as Kumano.
+- 2004-12-01 (wotc): Kumano, Master Yamabushi must be on the battlefield when the creature would be put into a graveyard in order to exile it.

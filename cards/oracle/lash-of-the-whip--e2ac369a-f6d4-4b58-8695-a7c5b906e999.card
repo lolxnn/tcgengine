@@ -1,0 +1,8 @@
+(card "Lash of the Whip"
+  (oracle-id "e2ac369a-f6d4-4b58-8695-a7c5b906e999")
+  (cost {4}{B})
+  (types instant)
+  ; Target creature gets -4/-4 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -4 -4)))))

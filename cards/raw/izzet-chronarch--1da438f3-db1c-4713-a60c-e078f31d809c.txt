@@ -1,0 +1,8 @@
+name: Izzet Chronarch
+oracle_id: 1da438f3-db1c-4713-a60c-e078f31d809c
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, return target instant or sorcery card from your graveyard to your hand.

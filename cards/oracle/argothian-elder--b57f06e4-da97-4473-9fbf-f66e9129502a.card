@@ -1,0 +1,10 @@
+(card "Argothian Elder"
+  (oracle-id "b57f06e4-da97-4473-9fbf-f66e9129502a")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 2 2)
+  ; {T}: Untap two target lands.
+  (activated (cost (tap))
+    (target ts (permanents land) :count 2)
+    (untap ts)))

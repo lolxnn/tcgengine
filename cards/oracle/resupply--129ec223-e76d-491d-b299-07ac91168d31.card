@@ -1,0 +1,9 @@
+(card "Resupply"
+  (oracle-id "129ec223-e76d-491d-b299-07ac91168d31")
+  (cost {5}{W})
+  (types instant)
+  ; You gain 6 life.
+  ; Draw a card.
+  (spell
+    (gain-life you 6)
+    (draw you 1)))

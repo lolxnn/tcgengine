@@ -1,0 +1,11 @@
+(card "Bramble Armor"
+  (oracle-id "25328cab-c7c0-4c55-99bb-a4149f6c511a")
+  (cost {1}{G})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, attach it to target creature you control.
+  (triggered (enters x (is this)) (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  ; Equipped creature gets +2/+1.
+  (static (affect (enchanted) (modify-pt 2 1)))
+  ; Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {4}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

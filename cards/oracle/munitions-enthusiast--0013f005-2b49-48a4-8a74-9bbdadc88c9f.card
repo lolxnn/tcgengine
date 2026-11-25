@@ -1,0 +1,10 @@
+(card "Munitions Enthusiast"
+  (oracle-id "0013f005-2b49-48a4-8a74-9bbdadc88c9f")
+  (cost {1}{R})
+  (types creature)
+  (subtypes klingon warrior)
+  (pt 3 2)
+  ; Trample
+  (keyword trample)
+  ; When this creature dies, it deals 1 damage to any target.
+  (triggered (dies x (is this)) (target t any-target) (damage this 1 t)))

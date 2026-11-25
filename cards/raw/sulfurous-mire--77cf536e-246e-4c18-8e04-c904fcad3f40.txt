@@ -1,0 +1,8 @@
+name: Sulfurous Mire
+oracle_id: 77cf536e-246e-4c18-8e04-c904fcad3f40
+layout: normal
+mana_cost: 
+type_line: Snow Land — Swamp Mountain
+oracle_text:
+  ({T}: Add {B} or {R}.)
+  This land enters tapped.

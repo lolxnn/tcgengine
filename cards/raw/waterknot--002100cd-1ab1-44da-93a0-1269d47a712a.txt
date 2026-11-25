@@ -1,0 +1,10 @@
+name: Waterknot
+oracle_id: 002100cd-1ab1-44da-93a0-1269d47a712a
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, tap enchanted creature.
+  Enchanted creature doesn't untap during its controller's untap step.
+keywords: Enchant

@@ -1,0 +1,10 @@
+name: Grafted Wargear
+oracle_id: c48cf069-eb20-4a61-b58c-b031ec22a5f0
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +3/+2.
+  Whenever this Equipment becomes unattached from a permanent, sacrifice that permanent.
+  Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

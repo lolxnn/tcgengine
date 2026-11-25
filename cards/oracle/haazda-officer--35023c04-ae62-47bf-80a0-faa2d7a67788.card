@@ -1,0 +1,10 @@
+(card "Haazda Officer"
+  (oracle-id "35023c04-ae62-47bf-80a0-faa2d7a67788")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 2)
+  ; When this creature enters, target creature you control gets +1/+1 until end of turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 1 1)))))

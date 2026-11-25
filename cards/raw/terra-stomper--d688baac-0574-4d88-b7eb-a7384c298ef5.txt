@@ -1,0 +1,10 @@
+name: Terra Stomper
+oracle_id: d688baac-0574-4d88-b7eb-a7384c298ef5
+layout: normal
+mana_cost: {3}{G}{G}{G}
+type_line: Creature — Beast
+power/toughness: 8/8
+oracle_text:
+  This spell can't be countered.
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Trample

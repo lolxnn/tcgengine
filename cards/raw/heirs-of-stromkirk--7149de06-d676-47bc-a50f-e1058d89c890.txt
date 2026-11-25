@@ -1,0 +1,10 @@
+name: Heirs of Stromkirk
+oracle_id: 7149de06-d676-47bc-a50f-e1058d89c890
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Vampire
+power/toughness: 2/2
+oracle_text:
+  Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+  Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+keywords: Intimidate

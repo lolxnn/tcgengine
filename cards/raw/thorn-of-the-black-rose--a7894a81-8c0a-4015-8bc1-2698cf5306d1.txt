@@ -1,0 +1,10 @@
+name: Thorn of the Black Rose
+oracle_id: a7894a81-8c0a-4015-8bc1-2698cf5306d1
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Assassin
+power/toughness: 1/3
+oracle_text:
+  Deathtouch
+  When this creature enters, you become the monarch.
+keywords: Deathtouch

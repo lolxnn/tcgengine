@@ -1,0 +1,12 @@
+(card "Cast Out"
+  (oracle-id "f90b00f6-36e0-4988-9409-57297483a952")
+  (cost {3}{W})
+  (types enchantment)
+  ; Flash
+  (keyword flash)
+  ; When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (exile-until t))
+  ; Cycling {W} ({W}, Discard this card: Draw a card.)
+  (keyword cycling {W}))

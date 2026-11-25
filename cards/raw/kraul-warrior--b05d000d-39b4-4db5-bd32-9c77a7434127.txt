@@ -1,0 +1,8 @@
+name: Kraul Warrior
+oracle_id: b05d000d-39b4-4db5-bd32-9c77a7434127
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Insect Warrior
+power/toughness: 2/2
+oracle_text:
+  {5}{G}: This creature gets +3/+3 until end of turn.

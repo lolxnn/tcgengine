@@ -1,0 +1,8 @@
+(card "Sundering Vitae"
+  (oracle-id "132c8a62-00bc-4b89-b775-099d8909f200")
+  (cost {2}{G})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Destroy target artifact or enchantment.
+  (spell (target t (permanents (or artifact enchantment))) (destroy t)))

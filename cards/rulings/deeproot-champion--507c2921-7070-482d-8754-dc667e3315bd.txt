@@ -1,0 +1,5 @@
+name: Deeproot Champion
+oracle_id: 507c2921-7070-482d-8754-dc667e3315bd
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Deeproot Champion’s ability resolves before the spell that caused it to trigger.

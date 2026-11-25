@@ -1,0 +1,10 @@
+(card "Appendage Amalgam"
+  (oracle-id "9fb95813-05e5-4aa0-bab9-53d8a071fe6a")
+  (cost {2}{B})
+  (types enchantment creature)
+  (subtypes horror)
+  (pt 3 2)
+  ; Flash
+  (keyword flash)
+  ; Whenever this creature attacks, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  (triggered (attacks x (is this)) (surveil you 1)))

@@ -1,0 +1,10 @@
+(card "Warden of Geometries"
+  (oracle-id "448da389-81db-4931-9cf7-3fde0ce9392f")
+  (cost {4})
+  (types creature)
+  (subtypes eldrazi drone)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; {T}: Add {C}. ({C} represents colorless mana.)
+  (activated (cost (tap)) (add-mana you {C})))

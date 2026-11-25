@@ -1,0 +1,10 @@
+(card "Teyo's Lightshield"
+  (oracle-id "f1305d49-e543-49e9-9b36-e56f93f63bc3")
+  (cost {2}{W})
+  (types creature)
+  (subtypes illusion)
+  (pt 0 3)
+  ; When this creature enters, put a +1/+1 counter on target creature you control.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)))

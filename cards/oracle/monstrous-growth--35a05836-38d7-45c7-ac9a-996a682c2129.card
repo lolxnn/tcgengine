@@ -1,0 +1,8 @@
+(card "Monstrous Growth"
+  (oracle-id "35a05836-38d7-45c7-ac9a-996a682c2129")
+  (cost {1}{G})
+  (types sorcery)
+  ; Target creature gets +4/+4 until end of turn.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 4 4)))))

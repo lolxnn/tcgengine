@@ -1,0 +1,10 @@
+(card "Scrapskin Drake"
+  (oracle-id "910e8269-6001-479a-ab2e-5a935569c33c")
+  (cost {2}{U})
+  (types creature)
+  (subtypes zombie drake)
+  (pt 2 3)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying)))))

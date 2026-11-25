@@ -1,0 +1,10 @@
+(card "Greenhouse Propagator"
+  (oracle-id "b6b77cb9-49a5-4d1a-ae2d-02ae176dc1fa")
+  (cost {2}{G})
+  (types creature)
+  (subtypes cat druid)
+  (pt 2 3)
+  ; Whenever another creature you control enters, you gain 1 life.
+  (triggered (enters x (and creature other (controlled-by you))) (gain-life you 1))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G})))

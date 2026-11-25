@@ -1,0 +1,6 @@
+(card "Blanket of Night"
+  (oracle-id "10e95489-a94d-4523-964c-ec9753103a62")
+  (cost {1}{B}{B})
+  (types enchantment)
+  ; Each land is a Swamp in addition to its other land types.
+  (static (affect (permanents land) (add-subtypes swamp))))

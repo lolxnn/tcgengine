@@ -1,0 +1,10 @@
+name: Fog of Gnats
+oracle_id: 41f58e06-5ce0-4b2d-a280-5bb3b6c56dfe
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Insect
+power/toughness: 1/1
+oracle_text:
+  Flying
+  {B}: Regenerate this creature.
+keywords: Flying, Regenerate

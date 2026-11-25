@@ -1,0 +1,6 @@
+(card "Ticked Off"
+  (oracle-id "91b89c21-5f35-4aa5-925b-c756ec6969b4")
+  (cost {1}{R})
+  (types sorcery)
+  ; Target creature gains double strike until end of turn. (It deals both first-strike and regular combat damage.)
+  (spell (target t creature-permanent) (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))

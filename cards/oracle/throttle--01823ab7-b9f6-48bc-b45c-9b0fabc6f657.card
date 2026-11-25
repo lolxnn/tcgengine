@@ -1,0 +1,8 @@
+(card "Throttle"
+  (oracle-id "01823ab7-b9f6-48bc-b45c-9b0fabc6f657")
+  (cost {4}{B})
+  (types instant)
+  ; Target creature gets -4/-4 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -4 -4)))))

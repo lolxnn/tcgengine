@@ -1,0 +1,13 @@
+(card "Valkyrie Aerial Unit"
+  (oracle-id "1333d690-a6dc-4ef8-8c57-2ba16727c0a5")
+  (cost {5}{U}{U})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 5 4)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  (triggered (enters x (is this))
+    (surveil you 2)))

@@ -1,0 +1,9 @@
+(card "Neurok Spy"
+  (oracle-id "d78cb7d8-9cfc-4d16-86ea-d49fc5d65db0")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 2)
+  ; This creature can't be blocked as long as defending player controls an artifact.
+  (static :if (exists (permanents (and artifact (controlled-by (defending-player)))))
+    (affect this (unblockable))))

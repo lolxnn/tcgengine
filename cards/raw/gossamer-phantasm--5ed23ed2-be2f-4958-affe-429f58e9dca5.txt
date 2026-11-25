@@ -1,0 +1,10 @@
+name: Gossamer Phantasm
+oracle_id: 5ed23ed2-be2f-4958-affe-429f58e9dca5
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Illusion
+power/toughness: 2/1
+oracle_text:
+  Flying
+  When this creature becomes the target of a spell or ability, sacrifice it.
+keywords: Flying

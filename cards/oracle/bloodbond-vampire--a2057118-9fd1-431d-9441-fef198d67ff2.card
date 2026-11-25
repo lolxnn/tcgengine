@@ -1,0 +1,8 @@
+(card "Bloodbond Vampire"
+  (oracle-id "a2057118-9fd1-431d-9441-fef198d67ff2")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes vampire shaman ally)
+  (pt 3 3)
+  ; Whenever you gain life, put a +1/+1 counter on this creature.
+  (triggered (gains-life p you) (put-counters this +1/+1 1)))

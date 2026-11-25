@@ -1,0 +1,8 @@
+(card "Spellgorger Weird"
+  (oracle-id "550811ca-0995-4886-aa8c-5cee118aa54f")
+  (cost {2}{R})
+  (types creature)
+  (subtypes weird)
+  (pt 2 2)
+  ; Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.
+  (triggered (casts s (not creature) :by you) (put-counters this +1/+1 1)))

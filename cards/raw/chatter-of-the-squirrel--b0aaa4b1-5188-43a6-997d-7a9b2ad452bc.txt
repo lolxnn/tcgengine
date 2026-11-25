@@ -1,0 +1,9 @@
+name: Chatter of the Squirrel
+oracle_id: b0aaa4b1-5188-43a6-997d-7a9b2ad452bc
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Create a 1/1 green Squirrel creature token.
+  Flashback {1}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

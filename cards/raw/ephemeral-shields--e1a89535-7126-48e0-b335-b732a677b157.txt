@@ -1,0 +1,9 @@
+name: Ephemeral Shields
+oracle_id: e1a89535-7126-48e0-b335-b732a677b157
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Target creature gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
+keywords: Convoke

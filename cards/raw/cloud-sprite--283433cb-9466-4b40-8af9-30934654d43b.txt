@@ -1,0 +1,10 @@
+name: Cloud Sprite
+oracle_id: 283433cb-9466-4b40-8af9-30934654d43b
+layout: normal
+mana_cost: {U}
+type_line: Creature — Faerie
+power/toughness: 1/1
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  This creature can block only creatures with flying.
+keywords: Flying

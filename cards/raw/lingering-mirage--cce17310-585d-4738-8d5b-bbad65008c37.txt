@@ -1,0 +1,10 @@
+name: Lingering Mirage
+oracle_id: cce17310-585d-4738-8d5b-bbad65008c37
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  Enchanted land is an Island.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Enchant, Cycling

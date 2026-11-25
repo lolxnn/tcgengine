@@ -1,0 +1,10 @@
+name: Jewel-Eyed Cobra
+oracle_id: bbfee53c-30a6-4ed0-beef-5c254be75fc5
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Snake
+power/toughness: 3/1
+oracle_text:
+  Deathtouch
+  When this creature dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure, Deathtouch

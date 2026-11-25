@@ -1,0 +1,10 @@
+name: Nightshade Stinger
+oracle_id: c57edca9-b71e-4ec1-84d5-4b178969ccb7
+layout: normal
+mana_cost: {B}
+type_line: Creature — Faerie Rogue
+power/toughness: 1/1
+oracle_text:
+  Flying
+  This creature can't block.
+keywords: Flying

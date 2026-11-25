@@ -1,0 +1,10 @@
+name: Nutrient Block
+oracle_id: 04a0382f-7e4e-4450-ae70-18999379d875
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Food
+oracle_text:
+  Indestructible (Effects that say "destroy" don't destroy this artifact.)
+  {2}, {T}, Sacrifice this artifact: You gain 3 life.
+  When this artifact is put into a graveyard from the battlefield, draw a card.
+keywords: Indestructible

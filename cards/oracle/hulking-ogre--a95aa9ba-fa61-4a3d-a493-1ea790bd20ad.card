@@ -1,0 +1,8 @@
+(card "Hulking Ogre"
+  (oracle-id "a95aa9ba-fa61-4a3d-a493-1ea790bd20ad")
+  (cost {2}{R})
+  (types creature)
+  (subtypes ogre)
+  (pt 3 3)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

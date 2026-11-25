@@ -1,0 +1,9 @@
+name: Hero's Resolve
+oracle_id: 1854a99d-f8c7-45b3-83a2-98ae1c5b5b09
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+5.
+keywords: Enchant

@@ -1,0 +1,6 @@
+name: New Horizons
+oracle_id: 8834d3c9-cdb5-423b-bc78-94a94add5e74
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): If the land this Aura would enchant is an illegal target by the time New Horizons resolves, the entire spell doesn't resolve. It won't enter the battlefield, so its ability won't trigger.
+- 2019-05-03 (wotc): You can cast New Horizons even if you control no creatures.

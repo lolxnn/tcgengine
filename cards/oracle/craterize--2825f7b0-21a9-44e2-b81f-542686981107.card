@@ -1,0 +1,8 @@
+(card "Craterize"
+  (oracle-id "2825f7b0-21a9-44e2-b81f-542686981107")
+  (cost {3}{R})
+  (types sorcery)
+  ; Destroy target land.
+  (spell
+    (target t (permanents land))
+    (destroy t)))

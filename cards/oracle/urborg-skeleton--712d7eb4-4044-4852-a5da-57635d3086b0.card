@@ -1,0 +1,12 @@
+(card "Urborg Skeleton"
+  (oracle-id "712d7eb4-4044-4852-a5da-57635d3086b0")
+  (cost {B})
+  (types creature)
+  (subtypes skeleton)
+  (pt 0 1)
+  ; Kicker {3} (You may pay an additional {3} as you cast this spell.)
+  (keyword kicker {3})
+  ; {B}: Regenerate this creature.
+  (activated (cost {B}) (regenerate this))
+  ; If this creature was kicked, it enters with a +1/+1 counter on it.
+  (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 1)))))

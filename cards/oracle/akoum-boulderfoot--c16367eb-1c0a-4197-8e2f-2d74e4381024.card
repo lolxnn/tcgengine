@@ -1,0 +1,8 @@
+(card "Akoum Boulderfoot"
+  (oracle-id "c16367eb-1c0a-4197-8e2f-2d74e4381024")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes giant warrior)
+  (pt 4 5)
+  ; When this creature enters, it deals 1 damage to any target.
+  (triggered (enters x (is this)) (target t any-target) (damage this 1 t)))

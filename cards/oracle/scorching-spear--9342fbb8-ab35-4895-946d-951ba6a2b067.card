@@ -1,0 +1,6 @@
+(card "Scorching Spear"
+  (oracle-id "9342fbb8-ab35-4895-946d-951ba6a2b067")
+  (cost {R})
+  (types sorcery)
+  ; Scorching Spear deals 1 damage to any target.
+  (spell (target t any-target) (damage this 1 t)))

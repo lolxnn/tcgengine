@@ -1,0 +1,9 @@
+name: TCRI Building
+oracle_id: 4139f40a-873b-4842-96a2-b7875de1c20a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {U} or {R}.

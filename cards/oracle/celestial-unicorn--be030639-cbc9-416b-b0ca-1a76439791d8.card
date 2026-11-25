@@ -1,0 +1,8 @@
+(card "Celestial Unicorn"
+  (oracle-id "be030639-cbc9-416b-b0ca-1a76439791d8")
+  (cost {2}{W})
+  (types creature)
+  (subtypes unicorn)
+  (pt 3 2)
+  ; Whenever you gain life, put a +1/+1 counter on this creature.
+  (triggered (gains-life p you) (put-counters this +1/+1 1)))

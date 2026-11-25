@@ -1,0 +1,8 @@
+(card "Void Snare"
+  (oracle-id "06e2ce8e-7341-4448-8625-cb1574eb179d")
+  (cost {U})
+  (types sorcery)
+  ; Return target nonland permanent to its owner's hand.
+  (spell
+    (target t (permanents (not land)))
+    (move t :to hand)))

@@ -1,0 +1,10 @@
+name: Urborg Drake
+oracle_id: 57d93683-8739-49ef-856a-5a70f92d8763
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Creature — Drake
+power/toughness: 2/3
+oracle_text:
+  Flying
+  This creature attacks each combat if able.
+keywords: Flying

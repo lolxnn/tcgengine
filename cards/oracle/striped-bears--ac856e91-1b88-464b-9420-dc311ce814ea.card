@@ -1,0 +1,8 @@
+(card "Striped Bears"
+  (oracle-id "ac856e91-1b88-464b-9420-dc311ce814ea")
+  (cost {3}{G})
+  (types creature)
+  (subtypes bear)
+  (pt 2 2)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

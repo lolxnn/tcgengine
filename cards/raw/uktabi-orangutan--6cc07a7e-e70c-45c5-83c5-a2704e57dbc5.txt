@@ -1,0 +1,8 @@
+name: Uktabi Orangutan
+oracle_id: 6cc07a7e-e70c-45c5-83c5-a2704e57dbc5
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Ape
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, destroy target artifact.

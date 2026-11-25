@@ -1,0 +1,10 @@
+name: Senate Griffin
+oracle_id: 7ddf9c12-8f75-481c-a218-d42f925c6503
+layout: normal
+mana_cost: {2}{W/U}{W/U}
+type_line: Creature — Griffin
+power/toughness: 3/2
+oracle_text:
+  Flying
+  When this creature enters, scry 1.
+keywords: Scry, Flying

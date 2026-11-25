@@ -1,0 +1,10 @@
+(card "Rune-Cervin Rider"
+  (oracle-id "5c6956ad-8031-4708-82ed-75491755d2a4")
+  (cost {3}{W})
+  (types creature)
+  (subtypes elf knight)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {G/W}{G/W}: This creature gets +1/+1 until end of turn.
+  (activated (cost {G/W}{G/W}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

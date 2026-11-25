@@ -1,0 +1,6 @@
+(card "Holy Day"
+  (oracle-id "98423a34-f044-4811-b288-56981d604b6e")
+  (cost {W})
+  (types instant)
+  ; Prevent all combat damage that would be dealt this turn.
+  (spell (effect :end-of-turn (prevent (dealt-damage :combat)))))

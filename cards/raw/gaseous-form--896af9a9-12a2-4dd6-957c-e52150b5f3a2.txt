@@ -1,0 +1,9 @@
+name: Gaseous Form
+oracle_id: 896af9a9-12a2-4dd6-957c-e52150b5f3a2
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Prevent all combat damage that would be dealt to and dealt by enchanted creature.
+keywords: Enchant

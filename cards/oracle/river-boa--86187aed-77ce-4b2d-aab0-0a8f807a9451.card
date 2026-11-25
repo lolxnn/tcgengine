@@ -1,0 +1,10 @@
+(card "River Boa"
+  (oracle-id "86187aed-77ce-4b2d-aab0-0a8f807a9451")
+  (cost {1}{G})
+  (types creature)
+  (subtypes snake)
+  (pt 2 1)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (keyword islandwalk)
+  ; {G}: Regenerate this creature.
+  (activated (cost {G}) (regenerate this)))

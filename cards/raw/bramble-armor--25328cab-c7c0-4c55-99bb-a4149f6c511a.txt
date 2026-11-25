@@ -1,0 +1,10 @@
+name: Bramble Armor
+oracle_id: 25328cab-c7c0-4c55-99bb-a4149f6c511a
+layout: normal
+mana_cost: {1}{G}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, attach it to target creature you control.
+  Equipped creature gets +2/+1.
+  Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

@@ -1,0 +1,10 @@
+name: Kyren Glider
+oracle_id: 6ae3a901-9f9a-4a99-94db-22c38fda7aef
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin
+power/toughness: 1/1
+oracle_text:
+  Flying
+  This creature can't block.
+keywords: Flying

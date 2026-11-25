@@ -1,0 +1,11 @@
+(card "Thorn of the Black Rose"
+  (oracle-id "a7894a81-8c0a-4015-8bc1-2698cf5306d1")
+  (cost {3}{B})
+  (types creature)
+  (subtypes human assassin)
+  (pt 1 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; When this creature enters, you become the monarch.
+  (triggered (enters x (is this))
+    (become-monarch you)))

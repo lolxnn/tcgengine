@@ -1,0 +1,14 @@
+(card "New Horizons"
+  (oracle-id "8834d3c9-cdb5-423b-bc78-94a94add5e74")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; When this Aura enters, put a +1/+1 counter on target creature you control.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1))
+  ; Enchanted land has "{T}: Add two mana of any one color."
+  (static (affect (enchanted)
+    (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G) :times 2))))))

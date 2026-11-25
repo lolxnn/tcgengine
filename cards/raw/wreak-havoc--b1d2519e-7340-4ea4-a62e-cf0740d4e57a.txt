@@ -1,0 +1,8 @@
+name: Wreak Havoc
+oracle_id: b1d2519e-7340-4ea4-a62e-cf0740d4e57a
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Sorcery
+oracle_text:
+  This spell can't be countered.
+  Destroy target artifact or land.

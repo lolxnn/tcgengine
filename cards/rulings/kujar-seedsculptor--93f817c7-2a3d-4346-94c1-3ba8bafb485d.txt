@@ -1,0 +1,5 @@
+name: Kujar Seedsculptor
+oracle_id: 93f817c7-2a3d-4346-94c1-3ba8bafb485d
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): Kujar Seedsculptor can be the target of its own triggered ability.

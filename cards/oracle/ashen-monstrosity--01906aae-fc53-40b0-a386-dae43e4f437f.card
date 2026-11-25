@@ -1,0 +1,10 @@
+(card "Ashen Monstrosity"
+  (oracle-id "01906aae-fc53-40b0-a386-dae43e4f437f")
+  (cost {5}{R}{R})
+  (types creature)
+  (subtypes spirit)
+  (pt 7 4)
+  ; Haste
+  (keyword haste)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

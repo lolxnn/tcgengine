@@ -1,0 +1,10 @@
+(card "Keldon Raider"
+  (oracle-id "004f82f0-74cc-4bc7-ab22-ab1a5247bc29")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 3)
+  ; When this creature enters, you may discard a card. If you do, draw a card.
+  (triggered (enters x (is this))
+    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1))))

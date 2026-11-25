@@ -1,0 +1,10 @@
+(card "Stone Kavu"
+  (oracle-id "01565f61-a3c8-42ca-99f3-07cfc64034a2")
+  (cost {4}{G})
+  (types creature)
+  (subtypes kavu)
+  (pt 3 3)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0))))
+  ; {W}: This creature gets +0/+1 until end of turn.
+  (activated (cost {W}) (effect :end-of-turn (affect this (modify-pt 0 1)))))

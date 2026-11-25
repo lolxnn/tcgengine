@@ -1,0 +1,9 @@
+name: Turn Against
+oracle_id: 634d6357-af76-4e25-8c63-81522bc726f5
+layout: normal
+mana_cost: {4}{R}
+type_line: Instant
+oracle_text:
+  Devoid (This card has no color.)
+  Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.
+keywords: Devoid

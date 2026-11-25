@@ -1,0 +1,8 @@
+(card "Dread Warlock"
+  (oracle-id "5791710d-c718-4f64-9c14-3668154716f1")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes human wizard warlock)
+  (pt 2 2)
+  ; This creature can't be blocked except by black creatures.
+  (static (affect this (block-restriction (color black)))))

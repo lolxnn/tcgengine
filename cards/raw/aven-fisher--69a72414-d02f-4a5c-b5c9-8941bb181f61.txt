@@ -1,0 +1,10 @@
+name: Aven Fisher
+oracle_id: 69a72414-d02f-4a5c-b5c9-8941bb181f61
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Bird Soldier
+power/toughness: 2/2
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  When this creature dies, you may draw a card.
+keywords: Flying

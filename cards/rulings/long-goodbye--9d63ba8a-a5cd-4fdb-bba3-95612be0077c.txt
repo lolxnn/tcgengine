@@ -1,0 +1,5 @@
+name: Long Goodbye
+oracle_id: 9d63ba8a-a5cd-4fdb-bba3-95612be0077c
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If you target a creature or planeswalker with ward, you may still pay the ward cost, but Long Goodbye won't be countered even if you don't.

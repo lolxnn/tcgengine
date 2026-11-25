@@ -1,0 +1,9 @@
+(card "Loam Dryad"
+  (oracle-id "1420b7db-859b-4ad5-9844-10413cc70478")
+  (cost {G})
+  (types creature)
+  (subtypes dryad horror)
+  (pt 1 2)
+  ; {T}, Tap an untapped creature you control: Add one mana of any color.
+  (activated (cost (tap) (tap-untapped c (permanents (and creature (controlled-by you)))))
+    (add-mana you (one-of W U B R G))))

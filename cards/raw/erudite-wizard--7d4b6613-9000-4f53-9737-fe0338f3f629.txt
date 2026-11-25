@@ -1,0 +1,8 @@
+name: Erudite Wizard
+oracle_id: 7d4b6613-9000-4f53-9737-fe0338f3f629
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/3
+oracle_text:
+  Whenever you draw your second card each turn, put a +1/+1 counter on this creature.

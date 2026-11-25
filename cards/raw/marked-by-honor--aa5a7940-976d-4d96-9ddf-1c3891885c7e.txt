@@ -1,0 +1,9 @@
+name: Marked by Honor
+oracle_id: aa5a7940-976d-4d96-9ddf-1c3891885c7e
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2 and has vigilance. (Attacking doesn't cause it to tap.)
+keywords: Enchant

@@ -1,0 +1,8 @@
+(card "Stonewood Invoker"
+  (oracle-id "9d277206-9156-4dc9-bdd2-9d9219787735")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf mutant)
+  (pt 2 2)
+  ; {7}{G}: This creature gets +5/+5 until end of turn.
+  (activated (cost {7}{G}) (effect :end-of-turn (affect this (modify-pt 5 5)))))

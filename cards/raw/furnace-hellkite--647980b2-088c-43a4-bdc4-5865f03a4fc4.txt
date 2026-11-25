@@ -1,0 +1,11 @@
+name: Furnace Hellkite
+oracle_id: 647980b2-088c-43a4-bdc4-5865f03a4fc4
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Artifact Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  Flying
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Flying, Affinity

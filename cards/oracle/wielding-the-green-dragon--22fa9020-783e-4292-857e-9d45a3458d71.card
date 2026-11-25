@@ -1,0 +1,8 @@
+(card "Wielding the Green Dragon"
+  (oracle-id "22fa9020-783e-4292-857e-9d45a3458d71")
+  (cost {1}{G})
+  (types sorcery)
+  ; Target creature gets +4/+4 until end of turn.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 4 4)))))

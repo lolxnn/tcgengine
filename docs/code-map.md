@@ -102,8 +102,8 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `modes_single`, `step_cast`, `finish_slot`, `abandon_cast`, `handle_cast`, `optional_costs`, `kicker_cost`, `kicked`
 - **`src/cast/check.rs`** (1176 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
   - fns: `spell_program`, `via_program`, `castable`, `cast_check`, `begin_check`, `way_check`, `targets_possible`, `some_mode_possible`, `mode_targets_possible`, `may_play_land`, `permissions`, `foretell_cost`, `plot_timing`, `mod_permissions`, `commander_identity`, `commander_tax`, `unlockable_doors`, `turnable_face_up`, `morph_cost`, `morph`, `face_up_cost`, `prepare_caster`, `cast_modes`, `payable_modes`, `target_priced`, `could_target_matching`, `payable_modes_priced`, `payable_modes_with`, `fix_cost`, `prospective_mana_cost`, `card_optional_costs`, `total_from`, `activation_forbidden`, `activatable`
-- **`src/cast/mana.rs`** (895 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
-  - fns: `sources_matter`, `spend_only_from`, `mana_can_grow`, `mana_potential`, `mana_on_hand`, `colors_on_hand`, `symbols_in`, `mana_abilities`, `mana_ability_cost`, `restricted_producer`, `could_produce`, `types_of`, `types_added`, `identity_only`, `amount_reads_cost`, `fixed_mana`, `produces`, `wild_mana`, `wild_for`, `afford`, `afford_env`, `hall`
+- **`src/cast/mana.rs`** (907 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
+  - fns: `sources_matter`, `spend_only_from`, `mana_can_grow`, `mana_potential`, `mana_on_hand`, `colors_on_hand`, `symbols_in`, `mana_abilities`, `mana_ability_cost`, `restricted_producer`, `could_produce`, `types_of`, `types_added`, `identity_only`, `amount_reads_cost`, `only_adds_mana`, `fixed_mana`, `produces`, `wild_mana`, `wild_for`, `afford`, `afford_env`, `hall`
 - **`src/cast/mod.rs`** (449 lines): Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118), resolving (608), and what `legal()` offers at priority (117.1a, v0.5 §5.8.3).
   - types: `Unplayable`, `Afford`, `Dividing`, `CastFrame`, `CastMode`, `CastFace`, `PayFrame`
   - fns: `rule`, `mode_applies`, `is_trigger`, `context`, `owed`, `parts`, `source`, `new`, `hybrid_masks`, `flexible_fit`, `source_from`, `m`, `same_kind`, `unit_from`, `is_mana_ability`, `library`, `adds`, `matching_not_greedy`, `twobrid`
@@ -125,7 +125,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `is_discard`, `canon`, `visible_to`
 - **`src/frames/attack.rs`** (416 lines): Combat (506–511): declaring attackers and blockers with their restrictions and requirements, and combat damage (510).
   - fns: `attack_candidates`, `cant_attack`, `may_attack`, `attack_cost`, `pay_to_attack`, `finish_attackers`, `defending_players`, `attackable`, `defender_of`, `own_blocks`, `attacked_players`, `block_options`, `block_capacity`, `finish_blockers`, `step_damage`, `power`, `controller`, `attack_target`
-- **`src/frames/events.rs`** (388 lines): Applying events (v0.5 §5.3.2, the pipeline): a batch through the state, then what follows it: triggers (603.2), control changes, and the checks that run after every batch.
+- **`src/frames/events.rs`** (394 lines): Applying events (v0.5 §5.3.2, the pipeline): a batch through the state, then what follows it: triggers (603.2), control changes, and the checks that run after every batch.
   - fns: `apply_events`, `apply_events_after`, `controllers`, `after_batch`
 - **`src/frames/leave.rs`** (108 lines): Leaving the game (800.4): unlike a two-player game, a multiplayer game goes on after a player leaves it (104.5: a player who loses leaves the game).
   - fns: `departing`, `leave_game`, `turn_would_have_begun`
@@ -205,7 +205,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
 - **`src/compile/programs.rs`** (927 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`
-- **`src/compile/verbs.rs`** (595 lines): The verbs (ir-v2 §6): each verb form and its options.
+- **`src/compile/verbs.rs`** (596 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `verb`
 - **`src/lib.rs`** (54 lines): The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.
   - fns: `load_prelude`, `compile_source`, `alloc_debug_has_renamed_word`, `line_col`
@@ -215,7 +215,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-play
 
-- **`src/auto.rs`** (323 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
+- **`src/auto.rs`** (333 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
   - types: `Produces`
   - fns: `auto`, `pass_until`, `auto_pay`, `agent_moves`, `pay_pick`, `pay_pick_with`, `greedy_finishes`
 - **`src/labels.rs`** (503 lines): Wording: every option, decision, cost and amount of mana as the page shows it.

@@ -1,0 +1,9 @@
+(card "Akoum Hellhound"
+  (oracle-id "05074b68-6b31-4f9f-b3ec-bffe3e7eab47")
+  (cost {R})
+  (types creature)
+  (subtypes elemental dog)
+  (pt 0 1)
+  ; Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+  (triggered (enters x (and land (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

@@ -1,0 +1,10 @@
+(card "Great Sable Stag"
+  (oracle-id "d6dbb83d-3215-4446-8480-8f1bf8cf2938")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes elk)
+  (pt 3 3)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Protection from blue and from black (This creature can't be blocked, targeted, dealt damage, or enchanted by anything blue or black.)
+  (static (affect this (protection (color blue)) (protection (color black)))))

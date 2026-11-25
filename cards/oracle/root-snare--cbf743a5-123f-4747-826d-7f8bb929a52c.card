@@ -1,0 +1,6 @@
+(card "Root Snare"
+  (oracle-id "cbf743a5-123f-4747-826d-7f8bb929a52c")
+  (cost {1}{G})
+  (types instant)
+  ; Prevent all combat damage that would be dealt this turn.
+  (spell (effect :end-of-turn (prevent (dealt-damage :combat)))))

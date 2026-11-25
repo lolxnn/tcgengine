@@ -1,0 +1,5 @@
+name: Heated Debate
+oracle_id: 06c3e85c-17d8-44e1-a0f8-07ef3f1624cb
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If Heated Debate’s target is illegal (perhaps because it gained protection from red in response) when it tries to resolve, it will be removed from the stack and no damage will be dealt.

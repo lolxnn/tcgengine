@@ -1,0 +1,8 @@
+(card "Open Fire"
+  (oracle-id "8b218023-50b8-4d9d-b17b-9647479d3675")
+  (cost {2}{R})
+  (types instant)
+  ; Open Fire deals 3 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 3 t)))

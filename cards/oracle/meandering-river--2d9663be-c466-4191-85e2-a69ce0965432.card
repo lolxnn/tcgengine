@@ -1,0 +1,7 @@
+(card "Meandering River"
+  (oracle-id "2d9663be-c466-4191-85e2-a69ce0965432")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {W} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of W U))))

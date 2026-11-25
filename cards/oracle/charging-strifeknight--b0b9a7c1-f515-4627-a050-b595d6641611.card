@@ -1,0 +1,10 @@
+(card "Charging Strifeknight"
+  (oracle-id "b0b9a7c1-f515-4627-a050-b595d6641611")
+  (cost {2}{R})
+  (types creature)
+  (subtypes spirit knight)
+  (pt 3 3)
+  ; Haste
+  (keyword haste)
+  ; {T}, Discard a card: Draw a card.
+  (activated (cost (tap) (discard d (cards-in you hand))) (draw you 1)))

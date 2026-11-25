@@ -1,0 +1,10 @@
+name: Barrier of Bones
+oracle_id: 4f25b125-1ded-4a34-9ed1-e6ce087ec48d
+layout: normal
+mana_cost: {B}
+type_line: Creature — Skeleton Wall
+power/toughness: 0/3
+oracle_text:
+  Defender
+  When this creature enters, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)
+keywords: Surveil, Defender

@@ -1,0 +1,11 @@
+name: Paladin's Shield
+oracle_id: dc548b03-ef5f-40df-8311-35d4cf26f3c5
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  Flash
+  When this Equipment enters, attach it to target creature you control.
+  Equipped creature gets +0/+2.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip, Flash

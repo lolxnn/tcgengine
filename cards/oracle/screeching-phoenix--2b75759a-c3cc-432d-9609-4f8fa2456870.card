@@ -1,0 +1,11 @@
+(card "Screeching Phoenix"
+  (oracle-id "2b75759a-c3cc-432d-9609-4f8fa2456870")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes phoenix)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; {2}{R}: Creatures you control get +1/+0 until end of turn.
+  (activated (cost {2}{R})
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0)))))

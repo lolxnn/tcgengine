@@ -1,0 +1,10 @@
+name: Atlantean Cavalry
+oracle_id: e929b730-9aa2-49e1-9a65-50afc0fbe3e0
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Merfolk Soldier
+power/toughness: 3/2
+oracle_text:
+  Vigilance
+  Whenever you draw your second card each turn, put a +1/+1 counter on this creature.
+keywords: Vigilance

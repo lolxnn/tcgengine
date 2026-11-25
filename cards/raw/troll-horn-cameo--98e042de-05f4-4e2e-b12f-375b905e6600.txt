@@ -1,0 +1,7 @@
+name: Troll-Horn Cameo
+oracle_id: 98e042de-05f4-4e2e-b12f-375b905e6600
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {R} or {G}.

@@ -1,0 +1,10 @@
+(card "Ember-Eye Wolf"
+  (oracle-id "0b21ab85-2405-4410-9624-fb3c7d11ba56")
+  (cost {1}{R})
+  (types creature)
+  (subtypes wolf)
+  (pt 1 2)
+  ; Haste
+  (keyword haste)
+  ; {1}{R}: This creature gets +2/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

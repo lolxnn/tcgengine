@@ -1,0 +1,12 @@
+name: Akroma, Angel of Fury
+oracle_id: 2b80faaf-92fd-4fa0-a3f6-8bb263e7ff1d
+layout: normal
+mana_cost: {5}{R}{R}{R}
+type_line: Legendary Creature — Angel
+power/toughness: 6/6
+oracle_text:
+  This spell can't be countered.
+  Flying, trample, protection from white and from blue
+  {R}: Akroma gets +1/+0 until end of turn.
+  Morph {3}{R}{R}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn her face up any time for her morph cost.)
+keywords: Flying, Morph, Protection, Trample

@@ -1,0 +1,8 @@
+(card "Fuel the Flames"
+  (oracle-id "e7d4e952-d7b9-489d-a9a7-c61d08bf17cc")
+  (cost {2}{R})
+  (types instant)
+  ; Fuel the Flames deals 2 damage to each creature.
+  (spell (together (for-each c (permanents creature) (damage this 2 c))))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

@@ -1,0 +1,7 @@
+name: Defiant Bloodlord
+oracle_id: 7bf5196d-a16c-418f-943c-2128e40c55da
+source: Scryfall rulings API
+
+- 2015-08-25 (wotc): A creature with lifelink dealing combat damage is a single life-gaining event. For example, if two creatures you control with lifelink deal combat damage at the same time, the ability will trigger twice. However, if a single creature with lifelink deals combat damage to multiple creatures, players, and/or planeswalkers at the same time (perhaps because it has trample or was blocked by more than one creature), the ability will trigger only once.
+- 2015-08-25 (wotc): In a Two-Headed Giant game, life gained by your teammate won’t cause the ability to trigger, even though it causes your team’s life total to increase.
+- 2015-08-25 (wotc): The ability triggers just once for each life-gaining event, whether it’s 1 life from Drana’s Emissary or 7 life from Nissa’s Renewal.

@@ -1,0 +1,7 @@
+name: Bilbo's Deadly Slice
+oracle_id: 4c054431-3667-4e28-9d68-03b43447c35b
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Instant
+oracle_text:
+  Destroy target creature.

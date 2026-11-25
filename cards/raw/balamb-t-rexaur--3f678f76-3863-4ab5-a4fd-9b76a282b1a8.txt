@@ -1,0 +1,11 @@
+name: Balamb T-Rexaur
+oracle_id: 3f678f76-3863-4ab5-a4fd-9b76a282b1a8
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 6/6
+oracle_text:
+  Trample
+  When this creature enters, you gain 3 life.
+  Forestcycling {2} ({2}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Trample, Forestcycling, Typecycling, Cycling

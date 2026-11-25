@@ -1,0 +1,8 @@
+name: Bright Reprisal
+oracle_id: 1de2c216-0921-45eb-9613-a68d18fbee77
+layout: normal
+mana_cost: {4}{W}
+type_line: Instant
+oracle_text:
+  Destroy target attacking creature.
+  Draw a card.

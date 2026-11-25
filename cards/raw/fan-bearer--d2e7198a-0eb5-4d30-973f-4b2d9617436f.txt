@@ -1,0 +1,8 @@
+name: Fan Bearer
+oracle_id: d2e7198a-0eb5-4d30-973f-4b2d9617436f
+layout: normal
+mana_cost: {W}
+type_line: Creature — Zombie
+power/toughness: 1/2
+oracle_text:
+  {2}, {T}: Tap target creature.

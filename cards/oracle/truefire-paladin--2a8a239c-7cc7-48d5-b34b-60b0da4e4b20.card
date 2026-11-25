@@ -1,0 +1,12 @@
+(card "Truefire Paladin"
+  (oracle-id "2a8a239c-7cc7-48d5-b34b-60b0da4e4b20")
+  (cost {R}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; {R}{W}: This creature gets +2/+0 until end of turn.
+  (activated (cost {R}{W}) (effect :end-of-turn (affect this (modify-pt 2 0))))
+  ; {R}{W}: This creature gains first strike until end of turn.
+  (activated (cost {R}{W}) (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))

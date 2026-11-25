@@ -1,0 +1,7 @@
+name: Hieromancer's Cage
+oracle_id: 207c7f93-3abf-44c5-ace6-3f86359c9745
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.

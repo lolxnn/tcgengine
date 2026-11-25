@@ -1,0 +1,10 @@
+(card "Cloud Djinn"
+  (oracle-id "4914d38d-ed6b-4531-b72c-06f0968c44e9")
+  (cost {5}{U})
+  (types creature)
+  (subtypes djinn)
+  (pt 5 4)
+  ; Flying
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying)))))

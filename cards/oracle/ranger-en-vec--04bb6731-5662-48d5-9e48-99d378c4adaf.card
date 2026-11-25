@@ -1,0 +1,10 @@
+(card "Ranger en-Vec"
+  (oracle-id "04bb6731-5662-48d5-9e48-99d378c4adaf")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes human soldier archer ranger)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; {G}: Regenerate this creature.
+  (activated (cost {G}) (regenerate this)))

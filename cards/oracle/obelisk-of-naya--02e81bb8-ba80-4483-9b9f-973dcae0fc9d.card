@@ -1,0 +1,6 @@
+(card "Obelisk of Naya"
+  (oracle-id "02e81bb8-ba80-4483-9b9f-973dcae0fc9d")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {R}, {G}, or {W}.
+  (activated (cost (tap)) (add-mana you (one-of R G W))))

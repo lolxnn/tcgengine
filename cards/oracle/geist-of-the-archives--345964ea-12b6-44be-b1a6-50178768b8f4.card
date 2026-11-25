@@ -1,0 +1,10 @@
+(card "Geist of the Archives"
+  (oracle-id "345964ea-12b6-44be-b1a6-50178768b8f4")
+  (cost {2}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; At the beginning of your upkeep, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  (triggered (step-begins upkeep :of you) (scry you 1)))

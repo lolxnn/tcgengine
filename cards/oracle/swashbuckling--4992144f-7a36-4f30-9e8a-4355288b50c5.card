@@ -1,0 +1,11 @@
+(card "Swashbuckling"
+  (oracle-id "4992144f-7a36-4f30-9e8a-4355288b50c5")
+  (cost {1}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2 and has haste.
+  (static (affect (enchanted)
+    (modify-pt 2 2)
+    (add-ability (keyword haste)))))

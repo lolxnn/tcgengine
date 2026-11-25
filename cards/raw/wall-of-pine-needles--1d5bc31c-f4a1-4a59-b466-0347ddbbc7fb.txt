@@ -1,0 +1,10 @@
+name: Wall of Pine Needles
+oracle_id: 1d5bc31c-f4a1-4a59-b466-0347ddbbc7fb
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Plant Wall
+power/toughness: 3/3
+oracle_text:
+  Defender (This creature can't attack.)
+  {G}: Regenerate this creature.
+keywords: Regenerate, Defender

@@ -1,0 +1,10 @@
+name: Wildfire Emissary
+oracle_id: 8fb44b03-017f-4cf3-a79b-8f6cc33570ca
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Efreet
+power/toughness: 2/4
+oracle_text:
+  Protection from white
+  {1}{R}: This creature gets +1/+0 until end of turn.
+keywords: Protection

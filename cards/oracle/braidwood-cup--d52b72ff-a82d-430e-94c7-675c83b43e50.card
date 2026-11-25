@@ -1,0 +1,6 @@
+(card "Braidwood Cup"
+  (oracle-id "d52b72ff-a82d-430e-94c7-675c83b43e50")
+  (cost {3})
+  (types artifact)
+  ; {T}: You gain 1 life.
+  (activated (cost (tap)) (gain-life you 1)))

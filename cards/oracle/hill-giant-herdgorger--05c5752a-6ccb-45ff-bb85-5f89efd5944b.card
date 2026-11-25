@@ -1,0 +1,8 @@
+(card "Hill Giant Herdgorger"
+  (oracle-id "05c5752a-6ccb-45ff-bb85-5f89efd5944b")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes giant)
+  (pt 7 6)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

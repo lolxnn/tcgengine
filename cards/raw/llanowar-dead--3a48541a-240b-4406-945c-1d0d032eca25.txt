@@ -1,0 +1,8 @@
+name: Llanowar Dead
+oracle_id: 3a48541a-240b-4406-945c-1d0d032eca25
+layout: normal
+mana_cost: {B}{G}
+type_line: Creature — Zombie Elf
+power/toughness: 2/2
+oracle_text:
+  {T}: Add {B}.

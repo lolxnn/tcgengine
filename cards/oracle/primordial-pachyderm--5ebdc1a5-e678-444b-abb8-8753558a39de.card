@@ -1,0 +1,11 @@
+(card "Primordial Pachyderm"
+  (oracle-id "5ebdc1a5-e678-444b-abb8-8753558a39de")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elephant avatar)
+  (pt 4 4)
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample)
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2)))

@@ -1,0 +1,10 @@
+name: Meticulous Artisan
+oracle_id: 2b2b3b16-389c-4581-b889-b8a2e76f83a2
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Djinn Artificer
+power/toughness: 3/3
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Prowess, Treasure

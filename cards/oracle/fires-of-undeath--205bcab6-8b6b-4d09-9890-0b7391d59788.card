@@ -1,0 +1,8 @@
+(card "Fires of Undeath"
+  (oracle-id "205bcab6-8b6b-4d09-9890-0b7391d59788")
+  (cost {2}{R})
+  (types instant)
+  ; Fires of Undeath deals 2 damage to any target.
+  (spell (target t any-target) (damage this 2 t))
+  ; Flashback {5}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {5}{B}))

@@ -1,0 +1,12 @@
+(card "Fledgling Mawcor"
+  (oracle-id "195f4bda-a5b9-4ac7-aa32-9ae5e5b0d374")
+  (cost {3}{U})
+  (types creature)
+  (subtypes beast)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap)) (target t any-target) (damage this 1 t))
+  ; Morph {U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {U}{U}))

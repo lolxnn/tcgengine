@@ -1,0 +1,8 @@
+name: Thieving Otter
+oracle_id: 5dee663f-9e2e-4503-8086-fc51664fdf29
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Otter
+power/toughness: 2/2
+oracle_text:
+  Whenever this creature deals damage to an opponent, draw a card.

@@ -1,0 +1,10 @@
+(card "Jewel-Eyed Cobra"
+  (oracle-id "bbfee53c-30a6-4ed0-beef-5c254be75fc5")
+  (cost {2}{G})
+  (types creature)
+  (subtypes snake)
+  (pt 3 1)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; When this creature dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (dies x (is this)) (create-treasures 1)))

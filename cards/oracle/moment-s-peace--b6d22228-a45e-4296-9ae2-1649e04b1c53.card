@@ -1,0 +1,8 @@
+(card "Moment's Peace"
+  (oracle-id "b6d22228-a45e-4296-9ae2-1649e04b1c53")
+  (cost {1}{G})
+  (types instant)
+  ; Prevent all combat damage that would be dealt this turn.
+  (spell (effect :end-of-turn (prevent (dealt-damage :combat))))
+  ; Flashback {2}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {2}{G}))

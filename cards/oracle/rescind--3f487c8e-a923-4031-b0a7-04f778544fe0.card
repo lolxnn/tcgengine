@@ -1,0 +1,8 @@
+(card "Rescind"
+  (oracle-id "3f487c8e-a923-4031-b0a7-04f778544fe0")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Return target permanent to its owner's hand.
+  (spell (target t (permanents any)) (move t :to hand))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

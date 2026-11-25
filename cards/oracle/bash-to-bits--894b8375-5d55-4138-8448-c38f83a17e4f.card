@@ -1,0 +1,8 @@
+(card "Bash to Bits"
+  (oracle-id "894b8375-5d55-4138-8448-c38f83a17e4f")
+  (cost {3}{R})
+  (types instant)
+  ; Destroy target artifact.
+  (spell (target t (permanents artifact)) (destroy t))
+  ; Flashback {4}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {4}{R}{R}))

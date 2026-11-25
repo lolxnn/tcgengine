@@ -1,0 +1,12 @@
+(card "Dark Tutelage"
+  (oracle-id "0c6ce7c9-316b-4171-a8fa-ca26af1eecb7")
+  (cost {2}{B})
+  (types enchantment)
+  ; At the beginning of your upkeep, reveal the top card of your library and put that card into your hand. You lose life equal to its mana value.
+  (triggered (step-begins upkeep :of you)
+    (let top (top-of-library you 1))
+    (reveal top)
+    (for-each c top
+      (let v (mana-value c))
+      (move c :to hand)
+      (lose-life you v))))

@@ -1,0 +1,11 @@
+(card "Twinblade Slasher"
+  (oracle-id "2375a9c6-28ef-4c8f-909c-0aa7e5fc085c")
+  (cost {G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 1 1)
+  ; Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  (keyword wither)
+  ; {1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+  (activated (cost {1}{G}) :once-each-turn
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

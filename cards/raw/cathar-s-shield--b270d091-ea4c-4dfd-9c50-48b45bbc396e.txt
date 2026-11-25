@@ -1,0 +1,9 @@
+name: Cathar's Shield
+oracle_id: b270d091-ea4c-4dfd-9c50-48b45bbc396e
+layout: normal
+mana_cost: {0}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +0/+3 and has vigilance.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

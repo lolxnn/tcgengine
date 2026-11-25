@@ -1,0 +1,7 @@
+(card "Unknown Shores"
+  (oracle-id "82c5ec8e-27be-475a-9921-ad61209fd022")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G))))

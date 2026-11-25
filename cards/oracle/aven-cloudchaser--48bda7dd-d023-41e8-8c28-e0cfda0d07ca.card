@@ -1,0 +1,10 @@
+(card "Aven Cloudchaser"
+  (oracle-id "48bda7dd-d023-41e8-8c28-e0cfda0d07ca")
+  (cost {3}{W})
+  (types creature)
+  (subtypes bird soldier)
+  (pt 2 2)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; When this creature enters, destroy target enchantment.
+  (triggered (enters x (is this)) (target t (permanents enchantment)) (destroy t)))

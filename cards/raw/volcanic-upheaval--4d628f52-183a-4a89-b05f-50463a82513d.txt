@@ -1,0 +1,7 @@
+name: Volcanic Upheaval
+oracle_id: 4d628f52-183a-4a89-b05f-50463a82513d
+layout: normal
+mana_cost: {3}{R}
+type_line: Instant
+oracle_text:
+  Destroy target land.

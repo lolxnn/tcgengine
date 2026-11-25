@@ -1,0 +1,9 @@
+name: Conclave Tribunal
+oracle_id: e938ee4c-d5df-4d93-bd61-9e518fb1dc30
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.
+keywords: Convoke

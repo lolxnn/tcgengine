@@ -1,0 +1,8 @@
+(card "Night Market Guard"
+  (oracle-id "3a7a27fe-60f0-4a21-a1c1-5fef8a528391")
+  (cost {3})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 3 1)
+  ; This creature can block an additional creature each combat.
+  (static (affect this (block-additional 1))))

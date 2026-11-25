@@ -1,0 +1,8 @@
+name: Gohn, Town of Ruin
+oracle_id: 13fbd525-c9ee-4bd6-b269-94fb264024b6
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B} or {G}.

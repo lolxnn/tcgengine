@@ -1,0 +1,10 @@
+(card "Senate Griffin"
+  (oracle-id "7ddf9c12-8f75-481c-a218-d42f925c6503")
+  (cost {2}{W/U}{W/U})
+  (types creature)
+  (subtypes griffin)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, scry 1.
+  (triggered (enters x (is this)) (scry you 1)))

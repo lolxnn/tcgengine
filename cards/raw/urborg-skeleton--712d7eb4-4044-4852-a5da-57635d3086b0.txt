@@ -1,0 +1,11 @@
+name: Urborg Skeleton
+oracle_id: 712d7eb4-4044-4852-a5da-57635d3086b0
+layout: normal
+mana_cost: {B}
+type_line: Creature — Skeleton
+power/toughness: 0/1
+oracle_text:
+  Kicker {3} (You may pay an additional {3} as you cast this spell.)
+  {B}: Regenerate this creature.
+  If this creature was kicked, it enters with a +1/+1 counter on it.
+keywords: Regenerate, Kicker

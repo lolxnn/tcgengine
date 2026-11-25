@@ -1,0 +1,8 @@
+(card "Ancestral Recall"
+  (oracle-id "550c74d4-1fcb-406a-b02a-639a760a4380")
+  (cost {U})
+  (types instant)
+  ; Target player draws three cards.
+  (spell
+    (target p (players))
+    (draw p 3)))

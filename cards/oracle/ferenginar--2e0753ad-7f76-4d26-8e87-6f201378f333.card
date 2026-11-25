@@ -1,0 +1,10 @@
+(card "Ferenginar"
+  (oracle-id "2e0753ad-7f76-4d26-8e87-6f201378f333")
+  (types land)
+  (subtypes planet)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {B} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of B G))))

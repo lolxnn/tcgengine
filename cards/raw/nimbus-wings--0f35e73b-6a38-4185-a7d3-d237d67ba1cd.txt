@@ -1,0 +1,9 @@
+name: Nimbus Wings
+oracle_id: 0f35e73b-6a38-4185-a7d3-d237d67ba1cd
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+2 and has flying.
+keywords: Enchant

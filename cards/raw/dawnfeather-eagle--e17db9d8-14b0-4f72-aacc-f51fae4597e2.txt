@@ -1,0 +1,10 @@
+name: Dawnfeather Eagle
+oracle_id: e17db9d8-14b0-4f72-aacc-f51fae4597e2
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Bird
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature enters, creatures you control get +1/+1 and gain vigilance until end of turn.
+keywords: Flying

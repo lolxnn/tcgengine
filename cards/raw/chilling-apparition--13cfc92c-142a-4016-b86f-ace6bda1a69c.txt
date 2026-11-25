@@ -1,0 +1,10 @@
+name: Chilling Apparition
+oracle_id: 13cfc92c-142a-4016-b86f-ace6bda1a69c
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  {B}: Regenerate this creature.
+  Whenever this creature deals combat damage to a player, that player discards a card.
+keywords: Regenerate

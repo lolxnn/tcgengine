@@ -1,0 +1,8 @@
+name: Orcish Vandal
+oracle_id: 933a1811-7e1a-4173-b1c9-34b2c858ba68
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Orc Warrior
+power/toughness: 1/1
+oracle_text:
+  {T}, Sacrifice an artifact: This creature deals 2 damage to any target.

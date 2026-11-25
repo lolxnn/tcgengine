@@ -1,0 +1,9 @@
+name: Fade from Memory
+oracle_id: 7c943883-06af-45a4-b5ed-b4564835dbb0
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Exile target card from a graveyard.
+  Cycling {B} ({B}, Discard this card: Draw a card.)
+keywords: Cycling

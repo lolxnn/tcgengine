@@ -1,0 +1,10 @@
+name: Colos Yearling
+oracle_id: 50cf702b-5647-415e-b9a8-56fa0e50da6d
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goat Beast
+power/toughness: 1/1
+oracle_text:
+  Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Landwalk, Mountainwalk

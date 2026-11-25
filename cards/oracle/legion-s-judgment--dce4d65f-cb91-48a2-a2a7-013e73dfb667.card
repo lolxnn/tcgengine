@@ -1,0 +1,6 @@
+(card "Legion's Judgment"
+  (oracle-id "dce4d65f-cb91-48a2-a2a7-013e73dfb667")
+  (cost {2}{W})
+  (types sorcery)
+  ; Destroy target creature with power 4 or greater.
+  (spell (target t (permanents (and creature (power >= 4)))) (destroy t)))

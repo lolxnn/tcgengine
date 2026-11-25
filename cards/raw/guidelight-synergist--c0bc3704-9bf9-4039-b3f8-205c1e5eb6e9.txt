@@ -1,0 +1,10 @@
+name: Guidelight Synergist
+oracle_id: c0bc3704-9bf9-4039-b3f8-205c1e5eb6e9
+layout: normal
+mana_cost: {3}{W}
+type_line: Artifact Creature — Robot Artificer
+power/toughness: 0/4
+oracle_text:
+  Flying
+  This creature gets +1/+0 for each artifact you control.
+keywords: Flying

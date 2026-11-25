@@ -1,0 +1,9 @@
+(card "Skyshroud Forest"
+  (oracle-id "117a5fae-7fc4-4e24-b646-5727ea392fa7")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {G} or {U}. This land deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of G U)) (damage this 1 you)))

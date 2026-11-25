@@ -1,0 +1,6 @@
+(card "Bombard"
+  (oracle-id "c0899c12-5462-4ff1-a9e5-d99cffa7c6cc")
+  (cost {2}{R})
+  (types instant)
+  ; Bombard deals 4 damage to target creature.
+  (spell (target t creature-permanent) (damage this 4 t)))

@@ -1,0 +1,10 @@
+(card "Stronghold Zeppelin"
+  (oracle-id "dbd86a37-8ac1-4bdb-9ba1-7caee99ab5f7")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes human)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying)))))

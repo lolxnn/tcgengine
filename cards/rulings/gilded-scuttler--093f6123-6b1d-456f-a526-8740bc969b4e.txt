@@ -1,0 +1,5 @@
+name: Gilded Scuttler
+oracle_id: 093f6123-6b1d-456f-a526-8740bc969b4e
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): You may target a creature that's already tapped with Gilded Scuttler's last ability. In that case, you'll just put a stun counter on that creature.

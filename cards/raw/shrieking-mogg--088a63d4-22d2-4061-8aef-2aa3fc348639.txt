@@ -1,0 +1,10 @@
+name: Shrieking Mogg
+oracle_id: 088a63d4-22d2-4061-8aef-2aa3fc348639
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin
+power/toughness: 1/1
+oracle_text:
+  Haste
+  When this creature enters, tap all other creatures.
+keywords: Haste

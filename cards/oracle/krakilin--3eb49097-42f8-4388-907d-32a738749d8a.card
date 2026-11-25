@@ -1,0 +1,10 @@
+(card "Krakilin"
+  (oracle-id "3eb49097-42f8-4388-907d-32a738749d8a")
+  (cost {X}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 0 0)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  ; {1}{G}: Regenerate this creature.
+  (activated (cost {1}{G}) (regenerate this)))

@@ -1,0 +1,10 @@
+name: Scragnoth
+oracle_id: 9e66f2d6-cc51-4747-914d-2c04e439da2b
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Beast
+power/toughness: 3/4
+oracle_text:
+  This spell can't be countered.
+  Protection from blue
+keywords: Protection

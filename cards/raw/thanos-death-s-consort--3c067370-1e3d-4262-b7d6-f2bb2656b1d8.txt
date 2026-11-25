@@ -1,0 +1,10 @@
+name: Thanos, Death's Consort
+oracle_id: 3c067370-1e3d-4262-b7d6-f2bb2656b1d8
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Creature — Eternal Villain
+power/toughness: 3/3
+oracle_text:
+  Lifelink
+  Whenever another creature dies, put a +1/+1 counter on Thanos.
+keywords: Lifelink

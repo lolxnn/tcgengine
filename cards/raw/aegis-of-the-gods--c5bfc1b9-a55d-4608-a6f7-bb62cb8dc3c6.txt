@@ -1,0 +1,8 @@
+name: Aegis of the Gods
+oracle_id: c5bfc1b9-a55d-4608-a6f7-bb62cb8dc3c6
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment Creature — Human Soldier
+power/toughness: 2/1
+oracle_text:
+  You have hexproof. (You can't be the target of spells or abilities your opponents control.)

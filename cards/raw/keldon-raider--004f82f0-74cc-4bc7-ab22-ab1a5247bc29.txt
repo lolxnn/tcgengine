@@ -1,0 +1,8 @@
+name: Keldon Raider
+oracle_id: 004f82f0-74cc-4bc7-ab22-ab1a5247bc29
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Human Warrior
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, you may discard a card. If you do, draw a card.

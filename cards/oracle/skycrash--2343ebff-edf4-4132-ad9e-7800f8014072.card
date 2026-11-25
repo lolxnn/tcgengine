@@ -1,0 +1,8 @@
+(card "Skycrash"
+  (oracle-id "2343ebff-edf4-4132-ad9e-7800f8014072")
+  (cost {1}{R})
+  (types instant)
+  ; Destroy target artifact.
+  (spell (target t (permanents artifact)) (destroy t))
+  ; Cycling {R} ({R}, Discard this card: Draw a card.)
+  (keyword cycling {R}))

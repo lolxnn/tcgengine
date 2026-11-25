@@ -1,0 +1,10 @@
+(card "Elvish Aberration"
+  (oracle-id "1d25b831-c1de-4f79-bbb3-1582eda96452")
+  (cost {5}{G})
+  (types creature)
+  (subtypes elf mutant)
+  (pt 4 5)
+  ; {T}: Add {G}{G}{G}.
+  (activated (cost (tap)) (add-mana you {G}{G}{G}))
+  ; Forestcycling {2} ({2}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype forest) {2}))

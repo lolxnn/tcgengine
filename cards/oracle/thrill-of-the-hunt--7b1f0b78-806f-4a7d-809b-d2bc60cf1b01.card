@@ -1,0 +1,10 @@
+(card "Thrill of the Hunt"
+  (oracle-id "7b1f0b78-806f-4a7d-809b-d2bc60cf1b01")
+  (cost {G})
+  (types instant)
+  ; Target creature gets +1/+2 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 1 2))))
+  ; Flashback {W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {W}))

@@ -1,0 +1,8 @@
+name: Dread Warlock
+oracle_id: 5791710d-c718-4f64-9c14-3668154716f1
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Human Wizard Warlock
+power/toughness: 2/2
+oracle_text:
+  This creature can't be blocked except by black creatures.

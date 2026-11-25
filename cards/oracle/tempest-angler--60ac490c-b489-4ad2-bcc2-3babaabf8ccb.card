@@ -1,0 +1,8 @@
+(card "Tempest Angler"
+  (oracle-id "60ac490c-b489-4ad2-bcc2-3babaabf8ccb")
+  (cost {1}{U/R}{U/R})
+  (types creature)
+  (subtypes otter wizard)
+  (pt 2 2)
+  ; Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.
+  (triggered (casts s (not creature) :by you) (put-counters this +1/+1 1)))

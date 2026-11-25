@@ -1,0 +1,8 @@
+name: Scatter Arc
+oracle_id: 424683a5-d239-400d-af2b-9c00d1d32d7f
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Counter target noncreature spell.
+  Draw a card.

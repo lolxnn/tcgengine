@@ -1,0 +1,8 @@
+name: Blood Researcher
+oracle_id: a465ba74-615a-4261-b4a0-fcb0819f10b3
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): An ability that triggers “whenever you gain life” triggers just once for each life gain event, no matter how much life you gain.
+- 2021-04-16 (wotc): Each creature with lifelink dealing combat damage causes a separate life gain event. For example, if two creatures you control with lifelink deal combat damage at the same time, a “whenever you gain life” ability will trigger twice. However, if a single creature you control with lifelink deals combat damage to multiple creatures, players, and/or planeswalkers at the same time (perhaps because it has trample or was blocked by more than one creature), the ability will trigger only once.
+- 2021-04-16 (wotc): If you gain an amount of life “for each” of something, that life is gained as one event and the ability will trigger only once.
+- 2021-04-16 (wotc): If you gain life at the same time Blood Researcher is dealt lethal damage, it dies before its ability can put a +1/+1 counter on it.

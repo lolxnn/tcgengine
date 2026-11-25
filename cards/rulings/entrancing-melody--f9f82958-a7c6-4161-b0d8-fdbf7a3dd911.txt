@@ -1,0 +1,7 @@
+name: Entrancing Melody
+oracle_id: f9f82958-a7c6-4161-b0d8-fdbf7a3dd911
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If a permanent has {X} in its mana cost, X is considered to be 0.
+- 2017-09-29 (wotc): In a multiplayer game, if a player leaves the game, all cards that player owns leave as well, and any effects that give the player control of permanents immediately end.
+- 2017-09-29 (wotc): The control-change effect of Entrancing Melody lasts indefinitely. It doesn't wear off during the cleanup step.

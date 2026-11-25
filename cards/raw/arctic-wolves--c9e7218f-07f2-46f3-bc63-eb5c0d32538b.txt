@@ -1,0 +1,10 @@
+name: Arctic Wolves
+oracle_id: c9e7218f-07f2-46f3-bc63-eb5c0d32538b
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Wolf
+power/toughness: 4/5
+oracle_text:
+  Cumulative upkeep {2} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  When this creature enters, draw a card.
+keywords: Cumulative upkeep

@@ -1,0 +1,11 @@
+(card "Golden Egg"
+  (oracle-id "25977c02-e2d4-4afd-b12d-37ce4d58f453")
+  (cost {2})
+  (types artifact)
+  (subtypes food)
+  ; When this artifact enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; {1}, {T}, Sacrifice this artifact: Add one mana of any color.
+  (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G)))
+  ; {2}, {T}, Sacrifice this artifact: You gain 3 life.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this)))) (gain-life you 3)))

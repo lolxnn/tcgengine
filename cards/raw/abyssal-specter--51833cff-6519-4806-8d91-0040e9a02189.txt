@@ -1,0 +1,10 @@
+name: Abyssal Specter
+oracle_id: 51833cff-6519-4806-8d91-0040e9a02189
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Specter
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Whenever this creature deals damage to a player, that player discards a card.
+keywords: Flying

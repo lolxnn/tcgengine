@@ -1,0 +1,8 @@
+name: Unhinge
+oracle_id: cb1ae4f2-4fec-4cac-8992-616af82e0ade
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Target player discards a card.
+  Draw a card.

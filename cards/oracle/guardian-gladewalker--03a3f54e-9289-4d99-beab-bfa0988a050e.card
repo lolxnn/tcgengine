@@ -1,0 +1,12 @@
+(card "Guardian Gladewalker"
+  (oracle-id "03a3f54e-9289-4d99-beab-bfa0988a050e")
+  (cost {1}{G})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 1 1)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; When this creature enters, put a +1/+1 counter on target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)))

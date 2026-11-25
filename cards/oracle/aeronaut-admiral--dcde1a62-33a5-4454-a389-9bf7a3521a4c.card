@@ -1,0 +1,10 @@
+(card "Aeronaut Admiral"
+  (oracle-id "dcde1a62-33a5-4454-a389-9bf7a3521a4c")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human pilot)
+  (pt 3 1)
+  ; Flying
+  (keyword flying)
+  ; Vehicles you control have flying.
+  (static (affect (permanents (and (subtype vehicle) (controlled-by you))) (add-ability (keyword flying)))))

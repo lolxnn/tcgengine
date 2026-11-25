@@ -1,0 +1,5 @@
+name: Flame Jet
+oracle_id: 8a9d6a30-e2c2-4da5-ad3b-d64fb2b5543c
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.

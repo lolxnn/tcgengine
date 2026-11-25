@@ -1,0 +1,10 @@
+(card "Prowling Felidar"
+  (oracle-id "ed26f6bf-fcd6-4cf4-9b65-a492cb79f2df")
+  (cost {3}{W})
+  (types creature)
+  (subtypes cat beast)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.
+  (triggered (enters x (and land (controlled-by you))) (put-counters this +1/+1 1)))

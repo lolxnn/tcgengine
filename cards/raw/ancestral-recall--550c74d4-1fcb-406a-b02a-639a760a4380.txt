@@ -1,0 +1,7 @@
+name: Ancestral Recall
+oracle_id: 550c74d4-1fcb-406a-b02a-639a760a4380
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Target player draws three cards.

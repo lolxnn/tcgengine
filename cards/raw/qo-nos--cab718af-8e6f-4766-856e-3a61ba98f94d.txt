@@ -1,0 +1,9 @@
+name: Qo'noS
+oracle_id: cab718af-8e6f-4766-856e-3a61ba98f94d
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {B} or {R}.

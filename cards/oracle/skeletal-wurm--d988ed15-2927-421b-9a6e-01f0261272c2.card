@@ -1,0 +1,8 @@
+(card "Skeletal Wurm"
+  (oracle-id "d988ed15-2927-421b-9a6e-01f0261272c2")
+  (cost {7}{B})
+  (types creature)
+  (subtypes skeleton wurm)
+  (pt 7 6)
+  ; {B}: Regenerate this creature.
+  (activated (cost {B}) (regenerate this)))

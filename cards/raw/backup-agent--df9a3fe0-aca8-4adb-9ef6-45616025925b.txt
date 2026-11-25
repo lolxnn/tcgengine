@@ -1,0 +1,8 @@
+name: Backup Agent
+oracle_id: df9a3fe0-aca8-4adb-9ef6-45616025925b
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Citizen
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, put a +1/+1 counter on target creature.

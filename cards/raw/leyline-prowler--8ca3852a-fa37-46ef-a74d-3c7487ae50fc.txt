@@ -1,0 +1,10 @@
+name: Leyline Prowler
+oracle_id: 8ca3852a-fa37-46ef-a74d-3c7487ae50fc
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Creature — Nightmare Beast
+power/toughness: 2/3
+oracle_text:
+  Deathtouch, lifelink
+  {T}: Add one mana of any color.
+keywords: Lifelink, Deathtouch

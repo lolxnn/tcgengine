@@ -1,0 +1,6 @@
+name: Unflinching Hortimancer
+oracle_id: 7cd0bd74-2463-4e9d-9802-69ac4ef6d543
+source: Scryfall rulings API
+
+- 2026-08-21 (wotc): If Unflinching Hortimancer is dealt lethal damage at the same time that you gain life, it won't receive a counter from its ability in time to save it.
+- 2026-08-21 (wotc): If more than one creature you control with lifelink deals combat damage at the same time, the last ability will trigger once for each of those creatures.

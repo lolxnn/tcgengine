@@ -1,0 +1,10 @@
+(card "Loxodon Restorer"
+  (oracle-id "77eb2374-44a0-4383-b229-edc116c7d835")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes elephant cleric)
+  (pt 3 4)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; When this creature enters, you gain 4 life.
+  (triggered (enters x (is this)) (gain-life you 4)))

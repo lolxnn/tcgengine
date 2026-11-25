@@ -1,0 +1,10 @@
+(card "Dazzling Ramparts"
+  (oracle-id "0527fc47-2bfc-4d02-90fa-5a1284f89a0a")
+  (cost {4}{W})
+  (types creature)
+  (subtypes wall)
+  (pt 0 7)
+  ; Defender
+  (keyword defender)
+  ; {1}{W}, {T}: Tap target creature.
+  (activated (cost {1}{W} (tap)) (target t creature-permanent) (tap t)))

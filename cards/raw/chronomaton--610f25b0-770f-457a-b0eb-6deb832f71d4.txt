@@ -1,0 +1,8 @@
+name: Chronomaton
+oracle_id: 610f25b0-770f-457a-b0eb-6deb832f71d4
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Golem
+power/toughness: 1/1
+oracle_text:
+  {1}, {T}: Put a +1/+1 counter on this creature.

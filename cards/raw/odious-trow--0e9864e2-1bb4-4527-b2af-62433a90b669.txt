@@ -1,0 +1,9 @@
+name: Odious Trow
+oracle_id: 0e9864e2-1bb4-4527-b2af-62433a90b669
+layout: normal
+mana_cost: {B/G}
+type_line: Creature — Troll
+power/toughness: 1/1
+oracle_text:
+  {1}{B/G}: Regenerate this creature.
+keywords: Regenerate

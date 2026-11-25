@@ -1,0 +1,8 @@
+(card "Entrancing Melody"
+  (oracle-id "f9f82958-a7c6-4161-b0d8-fdbf7a3dd911")
+  (cost {X}{U}{U})
+  (types sorcery)
+  ; Gain control of target creature with mana value X.
+  (spell
+    (target t (permanents (and creature (mana-value = x))))
+    (effect :forever (affect t (control you)))))

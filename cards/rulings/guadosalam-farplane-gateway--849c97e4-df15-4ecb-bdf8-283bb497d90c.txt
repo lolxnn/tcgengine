@@ -1,0 +1,5 @@
+name: Guadosalam, Farplane Gateway
+oracle_id: 849c97e4-df15-4ecb-bdf8-283bb497d90c
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Town is a land type with no special meaning. It doesn't grant the land any intrinsic abilities. Other cards may care about which lands are Towns.

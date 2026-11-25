@@ -1,0 +1,7 @@
+name: Dutiful Return
+oracle_id: c8f958da-3a31-4064-9a78-66e9b65b85ab
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Return up to two target creature cards from your graveyard to your hand.

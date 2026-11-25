@@ -1,0 +1,9 @@
+name: Hardened-Scale Armor
+oracle_id: 9eb58db8-7934-485c-8606-fb1a6cc60d42
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +3/+3.
+keywords: Enchant

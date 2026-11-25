@@ -1,0 +1,10 @@
+(card "Piranha Fly"
+  (oracle-id "58d87cfe-7402-43c3-81ce-13de8cd04005")
+  (cost {1}{U})
+  (types creature)
+  (subtypes fish insect)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; This creature enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

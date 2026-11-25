@@ -1,0 +1,10 @@
+name: Cloudreader Sphinx
+oracle_id: b5a4bf91-4d31-4557-9ec4-a96ff4d9be6b
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Sphinx
+power/toughness: 3/4
+oracle_text:
+  Flying
+  When this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+keywords: Scry, Flying

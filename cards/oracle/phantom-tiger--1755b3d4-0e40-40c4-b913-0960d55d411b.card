@@ -1,0 +1,10 @@
+(card "Phantom Tiger"
+  (oracle-id "1755b3d4-0e40-40c4-b913-0960d55d411b")
+  (cost {2}{G})
+  (types creature)
+  (subtypes cat spirit)
+  (pt 1 0)
+  ; This creature enters with two +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 2))))
+  ; If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature.
+  (static (prevent (dealt-damage :to-object (o (is this))) :then (remove-counters this +1/+1 1))))

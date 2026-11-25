@@ -1,0 +1,8 @@
+name: Lat-Nam Adept
+oracle_id: 0d5a1870-6d26-47e7-a86c-f3ff15cb0707
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Wizard
+power/toughness: 3/3
+oracle_text:
+  Whenever you draw your second card each turn, put a +1/+1 counter on this creature.

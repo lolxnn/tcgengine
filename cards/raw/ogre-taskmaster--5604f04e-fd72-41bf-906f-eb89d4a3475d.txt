@@ -1,0 +1,8 @@
+name: Ogre Taskmaster
+oracle_id: 5604f04e-fd72-41bf-906f-eb89d4a3475d
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Ogre
+power/toughness: 4/3
+oracle_text:
+  This creature can't block.

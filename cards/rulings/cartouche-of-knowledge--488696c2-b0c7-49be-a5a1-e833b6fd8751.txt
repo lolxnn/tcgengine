@@ -1,0 +1,7 @@
+name: Cartouche of Knowledge
+oracle_id: 488696c2-b0c7-49be-a5a1-e833b6fd8751
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Cartouche is an enchantment subtype with no special meaning. Other cards may care about which enchantments are Cartouches.
+- 2017-04-18 (wotc): Each Cartouche is an Aura with "Enchant creature you control." If another player gains control of either the Cartouche or the enchanted creature (but not both), then the Cartouche will be enchanting an illegal permanent and be put into its owner's graveyard as a state-based action.
+- 2017-04-18 (wotc): If the target creature becomes an illegal target before a Cartouche spell resolves, the spell doesn't resolve. It doesn't enter the battlefield.

@@ -1,0 +1,8 @@
+name: Llanowar Cavalry
+oracle_id: 3e6e70eb-6638-4aa6-997b-90f5810e12a0
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Soldier
+power/toughness: 1/4
+oracle_text:
+  {W}: This creature gains vigilance until end of turn.

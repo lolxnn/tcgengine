@@ -1,0 +1,10 @@
+(card "Demolition Stomper"
+  (oracle-id "282e5e5f-365a-4e11-aeac-ead71d1cf68a")
+  (cost {6})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 10 7)
+  ; This Vehicle can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2)))))
+  ; Crew 5 (Tap any number of creatures you control with total power 5 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 5))

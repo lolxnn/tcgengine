@@ -1,0 +1,8 @@
+name: Campus Guide
+oracle_id: 5b8e0913-47e9-4d56-971d-abd91b0f7587
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Golem
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.

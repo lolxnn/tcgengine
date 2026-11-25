@@ -1,0 +1,5 @@
+name: Dukhara Peafowl
+oracle_id: abc5ac3e-f196-49df-8a9d-16df3114ffad
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): Activating Dukhara Peafowl's ability after it's been blocked by a creature without flying or reach won't cause it to become unblocked.

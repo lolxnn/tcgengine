@@ -1,0 +1,10 @@
+(card "Aven Flock"
+  (oracle-id "fcf0bb85-bca9-4f4c-b954-ca3bc5f91dd8")
+  (cost {4}{W})
+  (types creature)
+  (subtypes bird soldier)
+  (pt 2 3)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; {W}: This creature gets +0/+1 until end of turn.
+  (activated (cost {W}) (effect :end-of-turn (affect this (modify-pt 0 1)))))

@@ -1,0 +1,11 @@
+(card "Thanos, Death's Consort"
+  (oracle-id "3c067370-1e3d-4262-b7d6-f2bb2656b1d8")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes eternal villain)
+  (pt 3 3)
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever another creature dies, put a +1/+1 counter on Thanos.
+  (triggered (dies x (and creature other)) (put-counters this +1/+1 1)))

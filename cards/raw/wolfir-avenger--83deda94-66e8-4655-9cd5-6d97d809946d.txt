@@ -1,0 +1,10 @@
+name: Wolfir Avenger
+oracle_id: 83deda94-66e8-4655-9cd5-6d97d809946d
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Wolf Warrior
+power/toughness: 3/3
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  {1}{G}: Regenerate this creature.
+keywords: Regenerate, Flash

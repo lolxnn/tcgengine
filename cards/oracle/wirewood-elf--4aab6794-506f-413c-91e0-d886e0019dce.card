@@ -1,0 +1,8 @@
+(card "Wirewood Elf"
+  (oracle-id "4aab6794-506f-413c-91e0-d886e0019dce")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 2)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G})))

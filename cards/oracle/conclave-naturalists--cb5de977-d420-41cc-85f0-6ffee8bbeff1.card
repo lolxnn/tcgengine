@@ -1,0 +1,10 @@
+(card "Conclave Naturalists"
+  (oracle-id "cb5de977-d420-41cc-85f0-6ffee8bbeff1")
+  (cost {4}{G})
+  (types creature)
+  (subtypes dryad)
+  (pt 4 4)
+  ; When this creature enters, you may destroy target artifact or enchantment.
+  (triggered (enters x (is this))
+    (target t (permanents (or artifact enchantment)))
+    (may :by you (destroy t))))

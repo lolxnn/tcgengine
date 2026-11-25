@@ -1,0 +1,7 @@
+name: Craterize
+oracle_id: 2825f7b0-21a9-44e2-b81f-542686981107
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target land.

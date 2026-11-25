@@ -1,0 +1,9 @@
+name: Ferenginar
+oracle_id: 2e0753ad-7f76-4d26-8e87-6f201378f333
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {B} or {G}.

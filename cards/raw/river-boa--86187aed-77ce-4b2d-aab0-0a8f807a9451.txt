@@ -1,0 +1,10 @@
+name: River Boa
+oracle_id: 86187aed-77ce-4b2d-aab0-0a8f807a9451
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Snake
+power/toughness: 2/1
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  {G}: Regenerate this creature.
+keywords: Landwalk, Regenerate, Islandwalk

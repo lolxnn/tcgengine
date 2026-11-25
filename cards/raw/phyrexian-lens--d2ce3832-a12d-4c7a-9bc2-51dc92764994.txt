@@ -1,0 +1,7 @@
+name: Phyrexian Lens
+oracle_id: d2ce3832-a12d-4c7a-9bc2-51dc92764994
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}, Pay 1 life: Add one mana of any color.

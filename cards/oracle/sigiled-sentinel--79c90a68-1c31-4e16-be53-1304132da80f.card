@@ -1,0 +1,14 @@
+(card "Sigiled Sentinel"
+  (oracle-id "79c90a68-1c31-4e16-be53-1304132da80f")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (if (holds t (not (is this)))
+      (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))
+  ; Vigilance
+  (keyword vigilance))

@@ -1,0 +1,7 @@
+name: Path of Anger's Flame
+oracle_id: 9e89db98-fc9f-4574-b5bc-ee421fa29428
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant — Arcane
+oracle_text:
+  Creatures you control get +2/+0 until end of turn.

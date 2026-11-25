@@ -1,0 +1,8 @@
+(card "Jungle Lion"
+  (oracle-id "45b42694-9ee8-44f3-9de3-aa2c0f1b6a13")
+  (cost {G})
+  (types creature)
+  (subtypes cat)
+  (pt 2 1)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

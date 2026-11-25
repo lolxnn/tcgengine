@@ -1,0 +1,9 @@
+(card "Enhanced Awareness"
+  (oracle-id "397964db-465a-407d-9dc7-d0a4944473ac")
+  (cost {4}{U})
+  (types instant)
+  ; Draw three cards, then discard a card.
+  (spell
+    (draw you 3)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

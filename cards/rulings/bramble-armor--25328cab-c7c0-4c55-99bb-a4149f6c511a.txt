@@ -1,0 +1,7 @@
+name: Bramble Armor
+oracle_id: 25328cab-c7c0-4c55-99bb-a4149f6c511a
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): Attaching an Equipment with its enters-the-battlefield triggered ability isn't the same as using its equip ability. You don't pay mana for the attachment, and the timing restrictions for equip abilities don't apply.
+- 2021-09-24 (wotc): If the target creature becomes an illegal target, the Equipment remains on the battlefield unattached.
+- 2021-11-19 (wotc): Bramble Armor doesn't enter the battlefield attached to a creature. Instead, the Equipment enters the battlefield and then a triggered ability attaches it to a creature. You may cast Bramble Armor even if you don't control any creatures.

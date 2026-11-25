@@ -1,0 +1,10 @@
+name: Grinning Demon
+oracle_id: 3db0207d-d80b-4915-b157-6a3e5b3a154e
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  At the beginning of your upkeep, you lose 2 life.
+  Morph {2}{B}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

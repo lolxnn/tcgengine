@@ -1,0 +1,8 @@
+name: Flame Javelin
+oracle_id: 58363090-bf89-4174-bbb2-636afc1c7a06
+layout: normal
+mana_cost: {2/R}{2/R}{2/R}
+type_line: Instant
+oracle_text:
+  ({2/R} can be paid with any two mana or with {R}. This card's mana value is 6.)
+  Flame Javelin deals 4 damage to any target.

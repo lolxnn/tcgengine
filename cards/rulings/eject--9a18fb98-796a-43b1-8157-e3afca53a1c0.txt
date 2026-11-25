@@ -1,0 +1,5 @@
+name: Eject
+oracle_id: 9a18fb98-796a-43b1-8157-e3afca53a1c0
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): If the target permanent is an illegal target as Eject tries to resolve, it won't resolve and none of its effects will happen. You won't draw a card.

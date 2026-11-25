@@ -1,0 +1,7 @@
+name: Sarkhan's Catharsis
+oracle_id: 787935ab-26a6-4b4a-9c14-e106160e951d
+layout: normal
+mana_cost: {4}{R}
+type_line: Instant
+oracle_text:
+  Sarkhan's Catharsis deals 5 damage to target player or planeswalker.

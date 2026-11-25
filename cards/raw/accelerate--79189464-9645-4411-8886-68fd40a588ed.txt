@@ -1,0 +1,8 @@
+name: Accelerate
+oracle_id: 79189464-9645-4411-8886-68fd40a588ed
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Target creature gains haste until end of turn.
+  Draw a card.

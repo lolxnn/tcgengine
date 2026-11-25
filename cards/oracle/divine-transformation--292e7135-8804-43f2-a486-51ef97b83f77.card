@@ -1,0 +1,9 @@
+(card "Divine Transformation"
+  (oracle-id "292e7135-8804-43f2-a486-51ef97b83f77")
+  (cost {2}{W}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +3/+3.
+  (static (affect (enchanted) (modify-pt 3 3))))

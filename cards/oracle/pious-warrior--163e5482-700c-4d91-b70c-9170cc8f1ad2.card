@@ -1,0 +1,8 @@
+(card "Pious Warrior"
+  (oracle-id "163e5482-700c-4d91-b70c-9170cc8f1ad2")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human rebel warrior)
+  (pt 2 3)
+  ; Whenever this creature is dealt combat damage, you gain that much life.
+  (triggered (dealt-damage :to-object (o (is this)) :combat :amount n) (gain-life you n)))

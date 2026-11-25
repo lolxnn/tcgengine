@@ -1,0 +1,8 @@
+name: Hellfire Mongrel
+oracle_id: 633a0919-9ac3-4645-8f0b-3f00c198db79
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Elemental Dog
+power/toughness: 2/2
+oracle_text:
+  At the beginning of each opponent's upkeep, if that player has two or fewer cards in hand, this creature deals 2 damage to that player.

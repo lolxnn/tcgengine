@@ -1,0 +1,10 @@
+(card "Cloud Elemental"
+  (oracle-id "0b751cc7-3a19-4207-9e64-83e18d279588")
+  (cost {2}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying)))))

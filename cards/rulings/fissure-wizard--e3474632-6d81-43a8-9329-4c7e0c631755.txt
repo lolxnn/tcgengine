@@ -1,0 +1,5 @@
+name: Fissure Wizard
+oracle_id: e3474632-6d81-43a8-9329-4c7e0c631755
+source: Scryfall rulings API
+
+- 2020-09-25 (wotc): While resolving Fissure Wizard's ability, you can't discard more than one card.

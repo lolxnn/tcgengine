@@ -1,0 +1,6 @@
+(card "Drown in Shapelessness"
+  (oracle-id "a3874282-9887-4b53-b80e-564ac99cca23")
+  (cost {1}{U})
+  (types instant)
+  ; Return target creature to its owner's hand.
+  (spell (target t creature-permanent) (move t :to hand)))

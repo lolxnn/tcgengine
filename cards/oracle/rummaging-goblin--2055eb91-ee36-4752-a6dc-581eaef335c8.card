@@ -1,0 +1,8 @@
+(card "Rummaging Goblin"
+  (oracle-id "2055eb91-ee36-4752-a6dc-581eaef335c8")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin rogue)
+  (pt 1 1)
+  ; {T}, Discard a card: Draw a card.
+  (activated (cost (tap) (discard d (cards-in you hand))) (draw you 1)))

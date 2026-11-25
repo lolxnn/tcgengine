@@ -1,0 +1,10 @@
+name: Scavenged Weaponry
+oracle_id: 2d3010d5-5c21-4342-ad79-a737b6731230
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, draw a card.
+  Enchanted creature gets +1/+1.
+keywords: Enchant

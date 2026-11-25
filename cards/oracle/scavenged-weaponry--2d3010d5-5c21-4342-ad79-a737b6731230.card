@@ -1,0 +1,11 @@
+(card "Scavenged Weaponry"
+  (oracle-id "2d3010d5-5c21-4342-ad79-a737b6731230")
+  (cost {2}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1))))

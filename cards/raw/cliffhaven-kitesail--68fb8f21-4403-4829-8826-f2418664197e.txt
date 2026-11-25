@@ -1,0 +1,10 @@
+name: Cliffhaven Kitesail
+oracle_id: 68fb8f21-4403-4829-8826-f2418664197e
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, attach it to target creature you control.
+  Equipped creature has flying.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

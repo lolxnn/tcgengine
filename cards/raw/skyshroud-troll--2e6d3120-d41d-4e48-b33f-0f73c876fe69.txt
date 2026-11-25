@@ -1,0 +1,9 @@
+name: Skyshroud Troll
+oracle_id: 2e6d3120-d41d-4e48-b33f-0f73c876fe69
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Troll Giant
+power/toughness: 3/3
+oracle_text:
+  {1}{G}: Regenerate this creature.
+keywords: Regenerate

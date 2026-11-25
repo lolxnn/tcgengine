@@ -1,0 +1,15 @@
+(card "Spider-Man, Web-Spinner"
+  (oracle-id "d586ef58-ca9e-4c6d-94d6-3b8d782b11e1")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spider human hero)
+  (pt 2 3)
+  ; Double strike (This creature deals both first-strike and regular combat damage.)
+  (keyword double-strike)
+  ; Haste (This creature can attack and {T} as soon as he comes under your control.)
+  (keyword haste)
+  ; Whenever Spider-Man attacks, target creature can't block this turn.
+  (triggered (attacks x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-block)))))

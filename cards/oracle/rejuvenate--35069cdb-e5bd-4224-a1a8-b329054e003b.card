@@ -1,0 +1,8 @@
+(card "Rejuvenate"
+  (oracle-id "35069cdb-e5bd-4224-a1a8-b329054e003b")
+  (cost {3}{G})
+  (types sorcery)
+  ; You gain 6 life.
+  (spell (gain-life you 6))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

@@ -1,0 +1,10 @@
+(card "Helionaut"
+  (oracle-id "8d4de785-20e9-430e-8df1-f39dac0ef07d")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G))))

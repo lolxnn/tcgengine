@@ -1,0 +1,12 @@
+(card "Rhox Veteran"
+  (oracle-id "a681c6ea-b10a-4061-abf4-7b45e06ccebd")
+  (cost {3}{W})
+  (types creature)
+  (subtypes rhino soldier)
+  (pt 2 4)
+  ; Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  (keyword battle-cry)
+  ; Whenever this creature attacks, tap target creature an opponent controls.
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)))

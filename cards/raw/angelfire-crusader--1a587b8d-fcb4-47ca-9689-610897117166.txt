@@ -1,0 +1,8 @@
+name: Angelfire Crusader
+oracle_id: 1a587b8d-fcb4-47ca-9689-610897117166
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Soldier Knight
+power/toughness: 2/3
+oracle_text:
+  {R}: This creature gets +1/+0 until end of turn.

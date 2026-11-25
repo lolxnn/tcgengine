@@ -1,0 +1,10 @@
+name: Excavation Mole
+oracle_id: 68e0b691-f332-4b0a-8173-bb8a48b463a1
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Mole
+power/toughness: 3/3
+oracle_text:
+  Trample
+  When this creature enters, mill three cards.
+keywords: Trample, Mill

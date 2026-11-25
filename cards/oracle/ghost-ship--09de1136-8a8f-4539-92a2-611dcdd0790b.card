@@ -1,0 +1,10 @@
+(card "Ghost Ship"
+  (oracle-id "09de1136-8a8f-4539-92a2-611dcdd0790b")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 4)
+  ; Flying
+  (keyword flying)
+  ; {U}{U}{U}: Regenerate this creature.
+  (activated (cost {U}{U}{U}) (regenerate this)))

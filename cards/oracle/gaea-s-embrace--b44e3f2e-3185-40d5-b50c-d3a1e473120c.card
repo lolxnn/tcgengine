@@ -1,0 +1,11 @@
+(card "Gaea's Embrace"
+  (oracle-id "b44e3f2e-3185-40d5-b50c-d3a1e473120c")
+  (cost {2}{G}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +3/+3 and has trample.
+  (static (affect (enchanted) (modify-pt 3 3) (add-ability (keyword trample))))
+  ; {G}: Regenerate enchanted creature.
+  (activated (cost {G}) (regenerate (enchanted))))

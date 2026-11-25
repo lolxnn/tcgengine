@@ -1,0 +1,8 @@
+name: Twilight Panther
+oracle_id: 5e19aa52-5b76-40d7-ba9c-0e5d64f2b773
+layout: normal
+mana_cost: {W}
+type_line: Creature — Cat Spirit
+power/toughness: 1/2
+oracle_text:
+  {B}: This creature gains deathtouch until end of turn.

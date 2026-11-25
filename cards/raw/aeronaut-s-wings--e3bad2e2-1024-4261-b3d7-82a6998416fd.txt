@@ -1,0 +1,9 @@
+name: Aeronaut's Wings
+oracle_id: e3bad2e2-1024-4261-b3d7-82a6998416fd
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+0 and has flying.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

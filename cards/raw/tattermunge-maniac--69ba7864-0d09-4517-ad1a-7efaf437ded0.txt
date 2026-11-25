@@ -1,0 +1,8 @@
+name: Tattermunge Maniac
+oracle_id: 69ba7864-0d09-4517-ad1a-7efaf437ded0
+layout: normal
+mana_cost: {R/G}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/1
+oracle_text:
+  This creature attacks each combat if able.

@@ -1,0 +1,10 @@
+(card "Colos Yearling"
+  (oracle-id "50cf702b-5647-415e-b9a8-56fa0e50da6d")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goat beast)
+  (pt 1 1)
+  ; Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+  (keyword mountainwalk)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

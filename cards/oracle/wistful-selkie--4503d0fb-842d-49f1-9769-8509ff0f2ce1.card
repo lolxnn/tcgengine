@@ -1,0 +1,8 @@
+(card "Wistful Selkie"
+  (oracle-id "4503d0fb-842d-49f1-9769-8509ff0f2ce1")
+  (cost {G/U}{G/U}{G/U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 2 2)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

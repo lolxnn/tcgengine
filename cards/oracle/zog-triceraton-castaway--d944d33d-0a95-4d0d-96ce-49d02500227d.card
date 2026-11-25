@@ -1,0 +1,16 @@
+(card "Zog, Triceraton Castaway"
+  (oracle-id "d944d33d-0a95-4d0d-96ce-49d02500227d")
+  (cost {4}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dinosaur soldier)
+  (pt 5 4)
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample)
+  ; When Zog enters, target creature can't block this turn.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-block))))
+  ; Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype mountain) {2}))

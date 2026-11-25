@@ -1,0 +1,10 @@
+name: Noxious Newt
+oracle_id: 1232c461-643c-40a3-901e-09b665f817da
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Salamander
+power/toughness: 1/2
+oracle_text:
+  Deathtouch
+  {T}: Add {G}.
+keywords: Deathtouch

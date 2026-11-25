@@ -1,0 +1,11 @@
+(card "Well-Worn Spatula"
+  (oracle-id "3cc333a1-c854-4b7c-8002-910e48222371")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2))
+  ; Equipped creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

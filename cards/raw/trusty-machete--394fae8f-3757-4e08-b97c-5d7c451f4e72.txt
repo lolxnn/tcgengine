@@ -1,0 +1,9 @@
+name: Trusty Machete
+oracle_id: 394fae8f-3757-4e08-b97c-5d7c451f4e72
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+1.
+  Equip {2}
+keywords: Equip

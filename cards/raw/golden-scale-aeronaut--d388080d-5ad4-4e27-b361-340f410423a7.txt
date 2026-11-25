@@ -1,0 +1,10 @@
+name: Golden-Scale Aeronaut
+oracle_id: d388080d-5ad4-4e27-b361-340f410423a7
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Dwarf Pilot
+power/toughness: 2/3
+oracle_text:
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  Flying
+keywords: Flying, Backup

@@ -1,0 +1,10 @@
+name: Sengir Bats
+oracle_id: ade8f21a-a7bb-4bd9-a7f2-9fa3060ff1e8
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Bat
+power/toughness: 1/2
+oracle_text:
+  Flying
+  Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.
+keywords: Flying

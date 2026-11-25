@@ -1,0 +1,6 @@
+name: Treachery
+oracle_id: 8ed57194-7508-4aef-9373-64f7e80612d8
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You can untap 0 to 5 lands.
+- 2022-12-08 (wotc): You choose which lands to untap as the triggered ability resolves. They aren't targeted, and they don't have to be lands that you control.

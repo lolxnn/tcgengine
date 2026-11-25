@@ -1,0 +1,9 @@
+name: Sanitation Automaton
+oracle_id: be2ab552-df82-49a0-8f0b-ee66de34e1a7
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Construct
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Surveil

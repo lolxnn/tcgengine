@@ -1,0 +1,8 @@
+(card "Frost Marsh"
+  (oracle-id "75a49bce-ab48-44d6-906d-6f51a30702ba")
+  (supertypes snow)
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {U} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of U B))))

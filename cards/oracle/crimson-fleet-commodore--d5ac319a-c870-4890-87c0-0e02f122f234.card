@@ -1,0 +1,11 @@
+(card "Crimson Fleet Commodore"
+  (oracle-id "d5ac319a-c870-4890-87c0-0e02f122f234")
+  (cost {3}{R})
+  (types creature)
+  (subtypes ogre pirate)
+  (pt 5 2)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, you become the monarch.
+  (triggered (enters x (is this))
+    (become-monarch you)))

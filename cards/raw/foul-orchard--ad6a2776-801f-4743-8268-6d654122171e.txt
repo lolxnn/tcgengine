@@ -1,0 +1,8 @@
+name: Foul Orchard
+oracle_id: ad6a2776-801f-4743-8268-6d654122171e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B} or {G}.

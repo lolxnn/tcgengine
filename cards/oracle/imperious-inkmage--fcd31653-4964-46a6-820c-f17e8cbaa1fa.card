@@ -1,0 +1,11 @@
+(card "Imperious Inkmage"
+  (oracle-id "fcd31653-4964-46a6-820c-f17e8cbaa1fa")
+  (cost {1}{W}{B})
+  (types creature)
+  (subtypes orc warlock)
+  (pt 3 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  (triggered (enters x (is this))
+    (surveil you 2)))

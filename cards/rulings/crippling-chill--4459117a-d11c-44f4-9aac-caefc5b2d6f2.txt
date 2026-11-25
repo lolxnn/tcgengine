@@ -1,0 +1,5 @@
+name: Crippling Chill
+oracle_id: 4459117a-d11c-44f4-9aac-caefc5b2d6f2
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): Crippling Chill can target a creature that’s already tapped. It still won’t untap during its controller’s next untap step.

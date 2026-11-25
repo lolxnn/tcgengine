@@ -1,0 +1,9 @@
+(card "Ant-Man, Scott Lang"
+  (oracle-id "1e4cf4a4-50a4-4856-bf7e-20899e8affd1")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human hero)
+  (pt 2 2)
+  ; {4}: Put a +1/+1 counter on Ant-Man.
+  (activated (cost {4}) (put-counters this +1/+1 1)))

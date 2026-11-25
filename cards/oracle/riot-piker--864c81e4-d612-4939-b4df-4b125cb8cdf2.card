@@ -1,0 +1,10 @@
+(card "Riot Piker"
+  (oracle-id "864c81e4-d612-4939-b4df-4b125cb8cdf2")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin berserker)
+  (pt 2 1)
+  ; First strike
+  (keyword first-strike)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

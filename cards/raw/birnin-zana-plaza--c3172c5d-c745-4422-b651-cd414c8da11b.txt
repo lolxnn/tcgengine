@@ -1,0 +1,9 @@
+name: Birnin Zana Plaza
+oracle_id: c3172c5d-c745-4422-b651-cd414c8da11b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {G} or {W}.

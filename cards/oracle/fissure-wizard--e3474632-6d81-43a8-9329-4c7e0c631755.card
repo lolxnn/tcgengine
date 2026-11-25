@@ -1,0 +1,10 @@
+(card "Fissure Wizard"
+  (oracle-id "e3474632-6d81-43a8-9329-4c7e0c631755")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin wizard)
+  (pt 2 1)
+  ; When this creature enters, you may discard a card. If you do, draw a card.
+  (triggered (enters x (is this))
+    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1))))

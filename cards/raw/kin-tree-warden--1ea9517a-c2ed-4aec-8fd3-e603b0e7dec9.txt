@@ -1,0 +1,10 @@
+name: Kin-Tree Warden
+oracle_id: 1ea9517a-c2ed-4aec-8fd3-e603b0e7dec9
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Warrior
+power/toughness: 1/1
+oracle_text:
+  {2}: Regenerate this creature.
+  Morph {G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph, Regenerate

@@ -1,0 +1,8 @@
+name: Zap
+oracle_id: 56115482-3fd4-45fb-b800-be68c5509cf2
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Zap deals 1 damage to any target.
+  Draw a card.

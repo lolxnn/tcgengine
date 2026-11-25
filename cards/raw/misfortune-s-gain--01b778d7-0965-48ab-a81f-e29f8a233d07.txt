@@ -1,0 +1,7 @@
+name: Misfortune's Gain
+oracle_id: 01b778d7-0965-48ab-a81f-e29f8a233d07
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy target creature. Its owner gains 4 life.

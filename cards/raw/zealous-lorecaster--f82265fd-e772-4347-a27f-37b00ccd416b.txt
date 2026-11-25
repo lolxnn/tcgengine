@@ -1,0 +1,8 @@
+name: Zealous Lorecaster
+oracle_id: f82265fd-e772-4347-a27f-37b00ccd416b
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Giant Sorcerer
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, return target instant or sorcery card from your graveyard to your hand.

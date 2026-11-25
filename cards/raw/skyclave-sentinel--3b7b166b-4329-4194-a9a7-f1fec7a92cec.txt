@@ -1,0 +1,12 @@
+name: Skyclave Sentinel
+oracle_id: 3b7b166b-4329-4194-a9a7-f1fec7a92cec
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Gargoyle
+power/toughness: 2/3
+oracle_text:
+  Kicker {4} (You may pay an additional {4} as you cast this spell.)
+  Flying, defender
+  If this creature was kicked, it enters with two +1/+1 counters on it.
+  As long as this creature has a +1/+1 counter on it, it can attack as though it didn't have defender.
+keywords: Kicker, Flying, Defender

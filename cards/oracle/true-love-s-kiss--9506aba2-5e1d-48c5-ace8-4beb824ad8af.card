@@ -1,0 +1,9 @@
+(card "True Love's Kiss"
+  (oracle-id "9506aba2-5e1d-48c5-ace8-4beb824ad8af")
+  (cost {2}{W}{W})
+  (types instant)
+  ; Exile target artifact or enchantment.
+  ; Draw a card.
+  (spell
+    (target t (permanents (or artifact enchantment))) (exile t)
+    (draw you 1)))

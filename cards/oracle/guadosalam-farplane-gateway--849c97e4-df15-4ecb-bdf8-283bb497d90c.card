@@ -1,0 +1,8 @@
+(card "Guadosalam, Farplane Gateway"
+  (oracle-id "849c97e4-df15-4ecb-bdf8-283bb497d90c")
+  (types land)
+  (subtypes town)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {G} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of G U))))

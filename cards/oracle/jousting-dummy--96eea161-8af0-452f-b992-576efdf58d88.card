@@ -1,0 +1,8 @@
+(card "Jousting Dummy"
+  (oracle-id "96eea161-8af0-452f-b992-576efdf58d88")
+  (cost {2})
+  (types artifact creature)
+  (subtypes scarecrow knight)
+  (pt 2 1)
+  ; {3}: This creature gets +1/+0 until end of turn.
+  (activated (cost {3}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

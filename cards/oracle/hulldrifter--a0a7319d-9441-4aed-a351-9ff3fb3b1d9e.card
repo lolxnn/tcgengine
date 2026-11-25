@@ -1,0 +1,12 @@
+(card "Hulldrifter"
+  (oracle-id "a0a7319d-9441-4aed-a351-9ff3fb3b1d9e")
+  (cost {3}{U}{U})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; When this Vehicle enters, draw two cards.
+  (triggered (enters x (is this)) (draw you 2))
+  ; Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 3))

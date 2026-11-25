@@ -1,0 +1,7 @@
+name: Bathe in Dragonfire
+oracle_id: 72d793e8-1d19-4ca1-894c-8851a2ebecde
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Bathe in Dragonfire deals 4 damage to target creature.

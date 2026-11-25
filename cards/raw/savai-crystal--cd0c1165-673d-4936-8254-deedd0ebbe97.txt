@@ -1,0 +1,9 @@
+name: Savai Crystal
+oracle_id: cd0c1165-673d-4936-8254-deedd0ebbe97
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {R}, {W}, or {B}.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

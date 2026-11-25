@@ -1,0 +1,10 @@
+(card "Chartooth Cougar"
+  (oracle-id "717152c3-2082-49aa-9274-a1a6abe54b65")
+  (cost {5}{R})
+  (types creature)
+  (subtypes cat beast)
+  (pt 4 4)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0))))
+  ; Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype mountain) {2}))

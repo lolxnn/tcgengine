@@ -1,0 +1,11 @@
+(card "Chronostutter"
+  (oracle-id "a7c46e5f-6e3a-405b-86fa-404d3b6971db")
+  (cost {5}{U})
+  (types instant)
+  ; Put target creature into its owner's library second from the top.
+  (spell
+    (target t (permanents creature))
+    ; (Put on top, then the card that was on top is put above it: with no other card it stays on top.)
+    (let above (top-of-library (owner-of t) 1))
+    (move t :to library)
+    (move above :to library)))

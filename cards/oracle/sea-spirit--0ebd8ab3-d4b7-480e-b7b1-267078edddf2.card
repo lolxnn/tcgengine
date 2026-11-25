@@ -1,0 +1,8 @@
+(card "Sea Spirit"
+  (oracle-id "0ebd8ab3-d4b7-480e-b7b1-267078edddf2")
+  (cost {4}{U})
+  (types creature)
+  (subtypes elemental spirit)
+  (pt 2 3)
+  ; {U}: This creature gets +1/+0 until end of turn.
+  (activated (cost {U}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

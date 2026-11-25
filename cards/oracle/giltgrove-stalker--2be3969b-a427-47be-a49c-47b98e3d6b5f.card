@@ -1,0 +1,8 @@
+(card "Giltgrove Stalker"
+  (oracle-id "2be3969b-a427-47be-a49c-47b98e3d6b5f")
+  (cost {1}{G})
+  (types creature)
+  (subtypes merfolk warrior)
+  (pt 2 1)
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2))))))

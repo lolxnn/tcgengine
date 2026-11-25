@@ -1,0 +1,6 @@
+(card "Ghostly Visit"
+  (oracle-id "73b6694a-47d4-417a-af9b-470da14b5b0e")
+  (cost {2}{B})
+  (types sorcery)
+  ; Destroy target nonblack creature.
+  (spell (target t (permanents (and creature (not (color black))))) (destroy t)))

@@ -1,0 +1,10 @@
+(card "Messenger Falcons"
+  (oracle-id "01fda82a-227d-4e3d-8481-a13c3812392a")
+  (cost {2}{G/U}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

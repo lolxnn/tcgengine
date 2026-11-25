@@ -1,0 +1,8 @@
+(card "Lavastep Raider"
+  (oracle-id "3a96782b-e9c8-4bc5-845d-45f6bf7b8dc4")
+  (cost {R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 1 2)
+  ; {2}{R}: This creature gets +2/+0 until end of turn.
+  (activated (cost {2}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

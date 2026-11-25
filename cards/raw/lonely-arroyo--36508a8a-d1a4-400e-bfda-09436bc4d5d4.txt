@@ -1,0 +1,9 @@
+name: Lonely Arroyo
+oracle_id: 36508a8a-d1a4-400e-bfda-09436bc4d5d4
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  When this land enters, it deals 1 damage to target opponent.
+  {T}: Add {W} or {U}.

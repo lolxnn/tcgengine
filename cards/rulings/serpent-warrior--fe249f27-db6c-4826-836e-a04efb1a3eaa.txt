@@ -1,0 +1,5 @@
+name: Serpent Warrior
+oracle_id: fe249f27-db6c-4826-836e-a04efb1a3eaa
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You can cast this if you have less than 3 life, since the life is lost as an effect and not a payment.

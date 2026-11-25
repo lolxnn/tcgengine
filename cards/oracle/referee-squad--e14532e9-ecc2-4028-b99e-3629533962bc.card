@@ -1,0 +1,15 @@
+(card "Referee Squad"
+  (oracle-id "e14532e9-ecc2-4028-b99e-3629533962bc")
+  (cost {2}{U})
+  (types creature)
+  (subtypes homunculus)
+  (pt 2 2)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)
+    (put-counters t stun 1)))

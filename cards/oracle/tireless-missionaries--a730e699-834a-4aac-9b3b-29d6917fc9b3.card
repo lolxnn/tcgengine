@@ -1,0 +1,8 @@
+(card "Tireless Missionaries"
+  (oracle-id "a730e699-834a-4aac-9b3b-29d6917fc9b3")
+  (cost {4}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 3)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

@@ -1,0 +1,6 @@
+(card "Flame Lash"
+  (oracle-id "c65e804b-9222-4fa8-88d1-df06a3279f22")
+  (cost {3}{R})
+  (types instant)
+  ; Flame Lash deals 4 damage to any target.
+  (spell (target t any-target) (damage this 4 t)))

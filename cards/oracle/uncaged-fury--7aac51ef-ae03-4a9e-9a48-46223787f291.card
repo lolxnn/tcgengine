@@ -1,0 +1,8 @@
+(card "Uncaged Fury"
+  (oracle-id "7aac51ef-ae03-4a9e-9a48-46223787f291")
+  (cost {2}{R})
+  (types instant)
+  ; Target creature gets +1/+1 and gains double strike until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword double-strike))))))

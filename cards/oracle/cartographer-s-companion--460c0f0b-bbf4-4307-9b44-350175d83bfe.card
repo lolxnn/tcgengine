@@ -1,0 +1,13 @@
+(card "Cartographer's Companion"
+  (oracle-id "460c0f0b-bbf4-4307-9b44-350175d83bfe")
+  (cost {3})
+  (types artifact creature)
+  (subtypes gnome)
+  (pt 2 1)
+  ; When this creature enters, create a Map token. (It's an artifact with "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.")
+  (triggered (enters x (is this))
+    (create-tokens 1
+      (token "Map" (types artifact) (subtypes map)
+        (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) :sorcery
+          (target t (permanents (and creature (controlled-by you))))
+          (explore t))))))

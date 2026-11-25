@@ -1,0 +1,10 @@
+name: Mire Boa
+oracle_id: e9a3a466-df78-49a0-add3-975b94c5cd09
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Snake
+power/toughness: 2/1
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  {G}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)
+keywords: Landwalk, Heal, Swampwalk, Regenerate

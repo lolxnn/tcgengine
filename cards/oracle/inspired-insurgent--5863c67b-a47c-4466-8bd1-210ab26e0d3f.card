@@ -1,0 +1,10 @@
+(card "Inspired Insurgent"
+  (oracle-id "5863c67b-a47c-4466-8bd1-210ab26e0d3f")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human peasant ally)
+  (pt 2 2)
+  ; {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+  (activated (cost {1} (sacrifice s (permanents (is this))))
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)))

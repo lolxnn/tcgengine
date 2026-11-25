@@ -1,0 +1,8 @@
+(card "Boreal Shelf"
+  (oracle-id "20b549e9-26db-40a5-8bcc-e8de6c559d32")
+  (supertypes snow)
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {W} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of W U))))

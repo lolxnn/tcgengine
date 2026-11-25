@@ -1,0 +1,10 @@
+name: Staunch Throneguard
+oracle_id: c8131fb3-3146-4434-9e4b-ac88ab3cbe37
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Construct
+power/toughness: 2/5
+oracle_text:
+  Vigilance
+  When this creature enters, you become the monarch.
+keywords: Vigilance

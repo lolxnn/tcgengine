@@ -1,0 +1,9 @@
+(card "Steam Frigate"
+  (oracle-id "2e00598c-4f06-45aa-87a7-c63b5e8e92f3")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human pirate)
+  (pt 3 3)
+  ; This creature can't attack unless defending player controls an Island.
+  (static (affect this
+    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d))))))))

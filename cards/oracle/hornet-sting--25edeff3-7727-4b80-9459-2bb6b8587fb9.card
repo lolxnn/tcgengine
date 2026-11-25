@@ -1,0 +1,6 @@
+(card "Hornet Sting"
+  (oracle-id "25edeff3-7727-4b80-9459-2bb6b8587fb9")
+  (cost {G})
+  (types instant)
+  ; Hornet Sting deals 1 damage to any target.
+  (spell (target t any-target) (damage this 1 t)))

@@ -1,0 +1,8 @@
+(card "Leaf Gilder"
+  (oracle-id "61324e37-4b79-4325-bf46-621b4270afe2")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 2 1)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G})))

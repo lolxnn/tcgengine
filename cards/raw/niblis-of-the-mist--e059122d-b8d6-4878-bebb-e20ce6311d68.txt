@@ -1,0 +1,10 @@
+name: Niblis of the Mist
+oracle_id: e059122d-b8d6-4878-bebb-e20ce6311d68
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Spirit
+power/toughness: 2/1
+oracle_text:
+  Flying
+  When this creature enters, you may tap target creature.
+keywords: Flying

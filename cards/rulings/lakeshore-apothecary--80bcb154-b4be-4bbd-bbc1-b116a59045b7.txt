@@ -1,0 +1,5 @@
+name: Lakeshore Apothecary
+oracle_id: 80bcb154-b4be-4bbd-bbc1-b116a59045b7
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): The triggered ability can trigger only once each turn. It doesn't matter whether Lakeshore Apothecary was on the battlefield when the first card was drawn. If it's not on the battlefield when the second card is drawn, the ability can't trigger at all that turn. It won't trigger when the third or fourth card is drawn.

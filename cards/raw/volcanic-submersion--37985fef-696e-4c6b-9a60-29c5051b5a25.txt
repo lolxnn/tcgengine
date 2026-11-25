@@ -1,0 +1,9 @@
+name: Volcanic Submersion
+oracle_id: 37985fef-696e-4c6b-9a60-29c5051b5a25
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target artifact or land.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

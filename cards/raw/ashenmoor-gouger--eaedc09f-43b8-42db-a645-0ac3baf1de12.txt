@@ -1,0 +1,8 @@
+name: Ashenmoor Gouger
+oracle_id: eaedc09f-43b8-42db-a645-0ac3baf1de12
+layout: normal
+mana_cost: {B/R}{B/R}{B/R}
+type_line: Creature — Elemental Warrior
+power/toughness: 4/4
+oracle_text:
+  This creature can't block.

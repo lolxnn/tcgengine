@@ -1,0 +1,11 @@
+(card "Neelix, Moral Support"
+  (oracle-id "7fba522b-a292-4d1f-9999-f787ba2d5fd1")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes talaxian advisor)
+  (pt 1 1)
+  ; When Neelix enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (enters x (is this)) (create-food 1))
+  ; Whenever you gain life, put a +1/+1 counter on Neelix.
+  (triggered (gains-life p you) (put-counters this +1/+1 1)))

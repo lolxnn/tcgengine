@@ -1,0 +1,6 @@
+(card "Snow-Covered Wastes"
+  (oracle-id "46a07b53-ff58-4bd6-80dd-ded2eb0e29a3")
+  (supertypes basic snow)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C})))

@@ -1,0 +1,8 @@
+(card "Quirion Sentinel"
+  (oracle-id "70bb2690-653b-4787-bdd1-d1739a8ae545")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 2 1)
+  ; When this creature enters, add one mana of any color.
+  (triggered (enters x (is this)) (add-mana you (one-of W U B R G))))

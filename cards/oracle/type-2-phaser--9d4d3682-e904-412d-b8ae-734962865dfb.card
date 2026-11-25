@@ -1,0 +1,14 @@
+(card "Type-2 Phaser"
+  (oracle-id "9d4d3682-e904-412d-b8ae-734962865dfb")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)
+    (put-counters t stun 1))
+  ; Equipped creature gets +3/+0.
+  (static (affect (enchanted) (modify-pt 3 0)))
+  ; Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

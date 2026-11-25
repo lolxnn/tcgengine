@@ -1,0 +1,8 @@
+name: Ostiary Thrull
+oracle_id: 1c99c9d9-3ea8-43bc-96d7-4dea12770b5c
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Thrull
+power/toughness: 2/2
+oracle_text:
+  {W}, {T}: Tap target creature.

@@ -1,0 +1,10 @@
+name: Faithful Watchdog
+oracle_id: 139fb542-89fd-4b9e-87e6-ec925bcca93a
+layout: normal
+mana_cost: {G}{W}
+type_line: Creature — Dog
+power/toughness: 0/0
+oracle_text:
+  Vigilance
+  This creature enters with three +1/+1 counters on it.
+keywords: Vigilance

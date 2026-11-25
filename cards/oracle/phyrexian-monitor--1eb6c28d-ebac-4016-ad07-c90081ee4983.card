@@ -1,0 +1,8 @@
+(card "Phyrexian Monitor"
+  (oracle-id "1eb6c28d-ebac-4016-ad07-c90081ee4983")
+  (cost {3}{B})
+  (types creature)
+  (subtypes phyrexian skeleton)
+  (pt 2 2)
+  ; {B}: Regenerate this creature.
+  (activated (cost {B}) (regenerate this)))

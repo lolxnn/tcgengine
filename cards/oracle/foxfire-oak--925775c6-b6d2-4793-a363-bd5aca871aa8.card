@@ -1,0 +1,8 @@
+(card "Foxfire Oak"
+  (oracle-id "925775c6-b6d2-4793-a363-bd5aca871aa8")
+  (cost {5}{G})
+  (types creature)
+  (subtypes treefolk shaman)
+  (pt 3 6)
+  ; {R/G}{R/G}{R/G}: This creature gets +3/+0 until end of turn.
+  (activated (cost {R/G}{R/G}{R/G}) (effect :end-of-turn (affect this (modify-pt 3 0)))))

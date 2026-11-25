@@ -1,0 +1,8 @@
+name: Razorclaw Bear
+oracle_id: 3ee07899-e6d6-4dcf-8596-4d2420690d7c
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Bear
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature becomes blocked, it gets +2/+2 until end of turn.

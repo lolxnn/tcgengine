@@ -1,0 +1,11 @@
+name: Storm Skreelix
+oracle_id: 0ccd1084-64bb-41ee-81c0-666af434b8df
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Creature — Drake Horror
+power/toughness: 2/4
+oracle_text:
+  Flying
+  Instant and sorcery spells you cast cost {1} less to cast.
+  Whenever you cast an instant or sorcery spell, this creature gets +2/+0 until end of turn.
+keywords: Flying

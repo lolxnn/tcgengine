@@ -1,0 +1,7 @@
+name: Mr. Spock, Science Officer
+oracle_id: 869bde03-8813-43a9-9df5-a21c62511b4b
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): If a spell or ability causes you to draw multiple cards, Mr. Spock's ability doubles each card draw. For example, if you cast Harmonize ("Draw three cards"), you'll draw six cards.
+- 2026-10-07 (wotc): If two or more replacement effects would apply to a card-drawing ability, the player who's drawing the card chooses the order in which to apply them.
+- 2026-10-07 (wotc): The effects of multiple such effects are cumulative. For example, if you control both Mr. Spock and Thought Reflection (an enchantment with the same ability), you'll draw four times the original number of cards.

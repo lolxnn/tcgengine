@@ -1,0 +1,8 @@
+(card "Rootwater Hunter"
+  (oracle-id "8e42ed82-8b56-46ad-a1ca-e29689a9d030")
+  (cost {2}{U})
+  (types creature)
+  (subtypes merfolk)
+  (pt 1 1)
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap)) (target t any-target) (damage this 1 t)))

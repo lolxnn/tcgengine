@@ -1,0 +1,8 @@
+name: Guided Strike
+oracle_id: a215e813-df7e-4f21-9718-eb264eb62813
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Target creature gets +1/+0 and gains first strike until end of turn.
+  Draw a card.

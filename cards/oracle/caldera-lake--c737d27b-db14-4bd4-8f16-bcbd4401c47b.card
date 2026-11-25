@@ -1,0 +1,9 @@
+(card "Caldera Lake"
+  (oracle-id "c737d27b-db14-4bd4-8f16-bcbd4401c47b")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {U} or {R}. This land deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of U R)) (damage this 1 you)))

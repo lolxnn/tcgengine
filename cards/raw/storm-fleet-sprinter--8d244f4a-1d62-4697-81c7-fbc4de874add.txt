@@ -1,0 +1,10 @@
+name: Storm Fleet Sprinter
+oracle_id: 8d244f4a-1d62-4697-81c7-fbc4de874add
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Creature — Human Pirate
+power/toughness: 2/2
+oracle_text:
+  Haste
+  This creature can't be blocked.
+keywords: Haste

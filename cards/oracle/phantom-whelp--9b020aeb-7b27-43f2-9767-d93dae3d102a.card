@@ -1,0 +1,11 @@
+(card "Phantom Whelp"
+  (oracle-id "9b020aeb-7b27-43f2-9767-d93dae3d102a")
+  (cost {1}{U})
+  (types creature)
+  (subtypes illusion dog)
+  (pt 2 2)
+  ; When this creature attacks or blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)
+  (triggered (attacks x (is this))
+    (delayed (step-begins end-of-combat) :once (move this :to hand)))
+  (triggered (blocks x (is this))
+    (delayed (step-begins end-of-combat) :once (move this :to hand))))

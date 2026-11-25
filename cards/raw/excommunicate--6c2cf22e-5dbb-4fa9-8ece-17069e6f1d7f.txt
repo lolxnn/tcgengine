@@ -1,0 +1,7 @@
+name: Excommunicate
+oracle_id: 6c2cf22e-5dbb-4fa9-8ece-17069e6f1d7f
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  Put target creature on top of its owner's library.

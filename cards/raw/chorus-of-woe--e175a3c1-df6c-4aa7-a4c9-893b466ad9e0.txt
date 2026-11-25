@@ -1,0 +1,7 @@
+name: Chorus of Woe
+oracle_id: e175a3c1-df6c-4aa7-a4c9-893b466ad9e0
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Creatures you control get +1/+0 until end of turn.

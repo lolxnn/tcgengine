@@ -1,0 +1,8 @@
+(card "Rampaging Ceratops"
+  (oracle-id "91d01119-9b3e-4629-8cf0-bbca2c19a7cc")
+  (cost {4}{R})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 5 4)
+  ; This creature can't be blocked except by three or more creatures.
+  (static (affect this (min-blockers 3))))

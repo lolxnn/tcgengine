@@ -1,0 +1,9 @@
+name: Gorilla Chieftain
+oracle_id: 4137ee86-bbf0-49dc-87c5-b48a384baac4
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Ape
+power/toughness: 3/3
+oracle_text:
+  {1}{G}: Regenerate this creature.
+keywords: Regenerate

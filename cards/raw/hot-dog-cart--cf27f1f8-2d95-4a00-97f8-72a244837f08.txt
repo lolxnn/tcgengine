@@ -1,0 +1,9 @@
+name: Hot Dog Cart
+oracle_id: cf27f1f8-2d95-4a00-97f8-72a244837f08
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  {T}: Add one mana of any color.
+keywords: Food

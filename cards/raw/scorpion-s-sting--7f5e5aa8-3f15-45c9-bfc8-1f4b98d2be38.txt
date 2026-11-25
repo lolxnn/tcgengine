@@ -1,0 +1,7 @@
+name: Scorpion's Sting
+oracle_id: 7f5e5aa8-3f15-45c9-bfc8-1f4b98d2be38
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Target creature gets -3/-3 until end of turn.

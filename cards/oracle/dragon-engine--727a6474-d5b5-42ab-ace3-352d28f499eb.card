@@ -1,0 +1,8 @@
+(card "Dragon Engine"
+  (oracle-id "727a6474-d5b5-42ab-ace3-352d28f499eb")
+  (cost {3})
+  (types artifact creature)
+  (subtypes dragon construct)
+  (pt 1 3)
+  ; {2}: This creature gets +1/+0 until end of turn.
+  (activated (cost {2}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

@@ -1,0 +1,10 @@
+name: Fearless Skald
+oracle_id: f055a941-8b83-464e-a57f-8f188dc69aaa
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Dwarf Berserker
+power/toughness: 3/2
+oracle_text:
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  Double strike
+keywords: Backup, Double strike

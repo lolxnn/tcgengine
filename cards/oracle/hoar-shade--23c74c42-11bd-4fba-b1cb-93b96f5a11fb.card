@@ -1,0 +1,8 @@
+(card "Hoar Shade"
+  (oracle-id "23c74c42-11bd-4fba-b1cb-93b96f5a11fb")
+  (cost {3}{B})
+  (types creature)
+  (subtypes shade)
+  (pt 1 2)
+  ; {B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

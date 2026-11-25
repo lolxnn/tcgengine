@@ -1,0 +1,8 @@
+name: Confiscate
+oracle_id: d599a38c-7719-443e-bb59-55bd43a8fee6
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Gaining control of a permanent doesn't cause you to gain control of any Auras or Equipment attached to it.
+- 2022-12-08 (wotc): Gaining control of an Aura or Equipment doesn't change what it's attached to.
+- 2024-11-08 (wotc): Gaining control of a permanent doesn't cause you to gain control of any Auras or Equipment attached to it.
+- 2024-11-08 (wotc): Gaining control of an Aura or Equipment doesn't change what it's attached to.

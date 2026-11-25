@@ -1,0 +1,10 @@
+(card "Pygmy Pyrosaur"
+  (oracle-id "667c39bc-92d6-4fee-bced-95f0e1f21455")
+  (cost {1}{R})
+  (types creature)
+  (subtypes lizard)
+  (pt 1 1)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

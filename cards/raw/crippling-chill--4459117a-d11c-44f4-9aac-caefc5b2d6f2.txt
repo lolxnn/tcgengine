@@ -1,0 +1,8 @@
+name: Crippling Chill
+oracle_id: 4459117a-d11c-44f4-9aac-caefc5b2d6f2
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Tap target creature. It doesn't untap during its controller's next untap step.
+  Draw a card.

@@ -1,0 +1,10 @@
+name: Take Possession
+oracle_id: 112df1e4-01aa-4e01-b56f-b5ae519c87fd
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+  Enchant permanent
+  You control enchanted permanent.
+keywords: Enchant, Split second

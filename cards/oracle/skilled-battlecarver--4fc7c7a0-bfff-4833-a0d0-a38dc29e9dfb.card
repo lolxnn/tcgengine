@@ -1,0 +1,10 @@
+(card "Skilled Battlecarver"
+  (oracle-id "4fc7c7a0-bfff-4833-a0d0-a38dc29e9dfb")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 1)
+  ; During your turn, this creature has first strike.
+  (static :if (your-turn) (affect this (add-ability (keyword first-strike))))
+  ; {1}{R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

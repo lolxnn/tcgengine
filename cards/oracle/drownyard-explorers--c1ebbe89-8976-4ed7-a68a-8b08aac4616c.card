@@ -1,0 +1,8 @@
+(card "Drownyard Explorers"
+  (oracle-id "c1ebbe89-8976-4ed7-a68a-8b08aac4616c")
+  (cost {3}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 4)
+  ; When this creature enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (triggered (enters x (is this)) (investigate)))

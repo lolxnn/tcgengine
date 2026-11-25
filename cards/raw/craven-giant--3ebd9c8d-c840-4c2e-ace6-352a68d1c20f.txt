@@ -1,0 +1,8 @@
+name: Craven Giant
+oracle_id: 3ebd9c8d-c840-4c2e-ace6-352a68d1c20f
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Giant
+power/toughness: 4/1
+oracle_text:
+  This creature can't block.

@@ -1,0 +1,8 @@
+(card "Firebolt"
+  (oracle-id "7aa31280-12c3-479d-a6dd-f1c669043083")
+  (cost {R})
+  (types sorcery)
+  ; Firebolt deals 2 damage to any target.
+  (spell (target t any-target) (damage this 2 t))
+  ; Flashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {4}{R}))

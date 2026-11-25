@@ -1,0 +1,7 @@
+name: Wing Snare
+oracle_id: 61ce6ec1-79d8-4dc9-ab2d-1623ed1459c1
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Destroy target creature with flying.

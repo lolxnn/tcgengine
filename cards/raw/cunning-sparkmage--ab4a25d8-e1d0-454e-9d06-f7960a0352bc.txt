@@ -1,0 +1,10 @@
+name: Cunning Sparkmage
+oracle_id: ab4a25d8-e1d0-454e-9d06-f7960a0352bc
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Shaman
+power/toughness: 0/1
+oracle_text:
+  Haste
+  {T}: This creature deals 1 damage to any target.
+keywords: Haste

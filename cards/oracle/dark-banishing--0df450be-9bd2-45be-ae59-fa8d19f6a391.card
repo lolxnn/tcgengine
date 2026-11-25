@@ -1,0 +1,8 @@
+(card "Dark Banishing"
+  (oracle-id "0df450be-9bd2-45be-ae59-fa8d19f6a391")
+  (cost {2}{B})
+  (types instant)
+  ; Destroy target nonblack creature. It can't be regenerated.
+  (spell
+    (target t (permanents (and creature (not (color black)))))
+    (destroy t :no-regenerate)))

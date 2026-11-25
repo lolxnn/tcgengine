@@ -1,0 +1,6 @@
+(card "Electrify"
+  (oracle-id "da952213-9a3c-4e13-bc5a-55d1e5dbaa5b")
+  (cost {3}{R})
+  (types instant)
+  ; Electrify deals 4 damage to target creature.
+  (spell (target t creature-permanent) (damage this 4 t)))

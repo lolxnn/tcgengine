@@ -1,0 +1,10 @@
+name: Nylea's Forerunner
+oracle_id: bf0948b7-f7af-4d99-a8aa-ea7e6a69232d
+layout: normal
+mana_cost: {4}{G}
+type_line: Enchantment Creature — Beast
+power/toughness: 5/3
+oracle_text:
+  Trample
+  Other creatures you control have trample.
+keywords: Trample

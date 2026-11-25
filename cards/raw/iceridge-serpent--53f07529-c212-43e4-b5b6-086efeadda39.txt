@@ -1,0 +1,8 @@
+name: Iceridge Serpent
+oracle_id: 53f07529-c212-43e4-b5b6-086efeadda39
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Serpent
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, return target creature an opponent controls to its owner's hand.

@@ -1,0 +1,5 @@
+name: Setessan Griffin
+oracle_id: fbab033e-3a8f-4c08-a445-46ae34c283eb
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): If Setessan Griffin's ability is activated by one player, then another player gains control of it during the same turn, the second player can't activate its ability that turn.

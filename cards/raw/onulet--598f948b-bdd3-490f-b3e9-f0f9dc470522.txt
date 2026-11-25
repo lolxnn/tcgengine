@@ -1,0 +1,8 @@
+name: Onulet
+oracle_id: 598f948b-bdd3-490f-b3e9-f0f9dc470522
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Construct
+power/toughness: 2/2
+oracle_text:
+  When this creature dies, you gain 2 life.

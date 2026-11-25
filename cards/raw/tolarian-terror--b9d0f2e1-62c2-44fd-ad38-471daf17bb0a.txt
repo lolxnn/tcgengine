@@ -1,0 +1,10 @@
+name: Tolarian Terror
+oracle_id: b9d0f2e1-62c2-44fd-ad38-471daf17bb0a
+layout: normal
+mana_cost: {6}{U}
+type_line: Creature — Serpent
+power/toughness: 5/5
+oracle_text:
+  This spell costs {1} less to cast for each instant and sorcery card in your graveyard.
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+keywords: Ward

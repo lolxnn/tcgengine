@@ -1,0 +1,10 @@
+(card "Daggerclaw Imp"
+  (oracle-id "689c5a47-24ec-4cbf-bc93-ebb492732cad")
+  (cost {2}{B})
+  (types creature)
+  (subtypes imp)
+  (pt 3 1)
+  ; Flying
+  (keyword flying)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

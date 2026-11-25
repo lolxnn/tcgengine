@@ -1,0 +1,8 @@
+name: Alchemax Slayer-Bots
+oracle_id: cdc7356c-9621-4420-9fda-c8b91df0ec7c
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact Creature — Robot Villain
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)

@@ -1,0 +1,9 @@
+(card "Riot Gear"
+  (oracle-id "3e150025-51c2-4b92-970c-a89e83210e68")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+2.
+  (static (affect (enchanted) (modify-pt 1 2)))
+  ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

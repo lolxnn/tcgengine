@@ -1,0 +1,6 @@
+(card "Protection of the Hekma"
+  (oracle-id "c5f611c9-9e6e-4719-ad71-8686327a8564")
+  (cost {4}{W})
+  (types enchantment)
+  ; If a source an opponent controls would deal damage to you, prevent 1 of that damage.
+  (static (prevent (dealt-damage :source (d (controlled-by (opponents))) :to-player (p you)) :amount 1)))

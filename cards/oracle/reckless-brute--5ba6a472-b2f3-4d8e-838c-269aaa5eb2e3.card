@@ -1,0 +1,10 @@
+(card "Reckless Brute"
+  (oracle-id "5ba6a472-b2f3-4d8e-838c-269aaa5eb2e3")
+  (cost {2}{R})
+  (types creature)
+  (subtypes ogre warrior)
+  (pt 3 1)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

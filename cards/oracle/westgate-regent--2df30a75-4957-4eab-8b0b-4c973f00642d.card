@@ -1,0 +1,13 @@
+(card "Westgate Regent"
+  (oracle-id "2df30a75-4957-4eab-8b0b-4c973f00642d")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Ward—Discard a card. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player discards a card.)
+  (keyword ward (cost (discard d (cards-in you hand))))
+  ; Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+    (put-counters this +1/+1 n)))

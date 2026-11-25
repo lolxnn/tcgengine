@@ -1,0 +1,9 @@
+name: One With the Wind
+oracle_id: 9203bee0-718a-4ede-9556-5521417c4080
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2 and has flying.
+keywords: Enchant

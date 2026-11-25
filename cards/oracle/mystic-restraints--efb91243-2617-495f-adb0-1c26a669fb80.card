@@ -1,0 +1,13 @@
+(card "Mystic Restraints"
+  (oracle-id "efb91243-2617-495f-adb0-1c26a669fb80")
+  (cost {2}{U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, tap enchanted creature.
+  (triggered (enters x (is this)) (tap (enchanted)))
+  ; Enchanted creature doesn't untap during its controller's untap step.
+  (static (forbid (untaps u (is (enchanted)) :untap-step))))

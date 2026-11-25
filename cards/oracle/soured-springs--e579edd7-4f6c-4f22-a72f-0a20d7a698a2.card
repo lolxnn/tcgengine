@@ -1,0 +1,12 @@
+(card "Soured Springs"
+  (oracle-id "e579edd7-4f6c-4f22-a72f-0a20d7a698a2")
+  (types land)
+  (subtypes desert)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, it deals 1 damage to target opponent.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (damage this 1 p))
+  ; {T}: Add {U} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of U B))))

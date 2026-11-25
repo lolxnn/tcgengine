@@ -1,0 +1,9 @@
+name: Romulus
+oracle_id: 14c4ad24-7f38-409b-8ef0-341f233982da
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {U} or {B}.

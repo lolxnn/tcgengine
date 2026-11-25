@@ -1,0 +1,10 @@
+name: Loxodon Restorer
+oracle_id: 77eb2374-44a0-4383-b229-edc116c7d835
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Elephant Cleric
+power/toughness: 3/4
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  When this creature enters, you gain 4 life.
+keywords: Convoke

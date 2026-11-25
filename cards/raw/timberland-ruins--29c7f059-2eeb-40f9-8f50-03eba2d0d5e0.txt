@@ -1,0 +1,9 @@
+name: Timberland Ruins
+oracle_id: 29c7f059-2eeb-40f9-8f50-03eba2d0d5e0
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G}.
+  {T}, Sacrifice this land: Add one mana of any color.

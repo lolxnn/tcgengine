@@ -1,0 +1,10 @@
+name: Akroan Phalanx
+oracle_id: 0edd4894-0df0-4a4e-8a96-d20360ea81c7
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/3
+oracle_text:
+  Vigilance
+  {2}{R}: Creatures you control get +1/+0 until end of turn.
+keywords: Vigilance

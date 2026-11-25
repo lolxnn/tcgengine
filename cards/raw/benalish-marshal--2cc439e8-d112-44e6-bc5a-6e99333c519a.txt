@@ -1,0 +1,8 @@
+name: Benalish Marshal
+oracle_id: 2cc439e8-d112-44e6-bc5a-6e99333c519a
+layout: normal
+mana_cost: {W}{W}{W}
+type_line: Creature — Human Knight
+power/toughness: 3/3
+oracle_text:
+  Other creatures you control get +1/+1.

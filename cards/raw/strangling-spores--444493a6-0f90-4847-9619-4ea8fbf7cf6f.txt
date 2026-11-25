@@ -1,0 +1,7 @@
+name: Strangling Spores
+oracle_id: 444493a6-0f90-4847-9619-4ea8fbf7cf6f
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  Target creature gets -3/-3 until end of turn.

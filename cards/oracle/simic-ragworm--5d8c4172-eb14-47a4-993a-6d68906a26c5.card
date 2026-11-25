@@ -1,0 +1,8 @@
+(card "Simic Ragworm"
+  (oracle-id "5d8c4172-eb14-47a4-993a-6d68906a26c5")
+  (cost {3}{G})
+  (types creature)
+  (subtypes worm)
+  (pt 3 3)
+  ; {U}: Untap this creature.
+  (activated (cost {U}) (untap this)))

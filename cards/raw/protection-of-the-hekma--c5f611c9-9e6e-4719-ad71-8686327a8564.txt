@@ -1,0 +1,7 @@
+name: Protection of the Hekma
+oracle_id: c5f611c9-9e6e-4719-ad71-8686327a8564
+layout: normal
+mana_cost: {4}{W}
+type_line: Enchantment
+oracle_text:
+  If a source an opponent controls would deal damage to you, prevent 1 of that damage.

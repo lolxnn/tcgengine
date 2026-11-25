@@ -1,0 +1,10 @@
+name: Indomitable Will
+oracle_id: cca60afe-b044-4401-8322-170aa015873c
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Enchant creature
+  Enchanted creature gets +1/+2.
+keywords: Enchant, Flash

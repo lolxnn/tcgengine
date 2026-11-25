@@ -1,0 +1,5 @@
+name: Mona Lisa, Science Geek
+oracle_id: e6490e98-37a9-4a8b-a04c-cceeb22b0c35
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): Mona Lisa's last ability is a mana ability. It doesn't use the stack and can't be responded to.

@@ -1,0 +1,11 @@
+(card "Spark Elemental"
+  (oracle-id "50608b7e-b6b2-40ca-91ec-db3e03dbb1af")
+  (cost {R})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 1)
+  ; Trample, haste (This creature can deal excess combat damage to the player or planeswalker it's attacking. This creature can attack and {T} as soon as it comes under your control.)
+  (keyword trample)
+  (keyword haste)
+  ; At the beginning of the end step, sacrifice this creature.
+  (triggered (step-begins end) (sacrifice this)))

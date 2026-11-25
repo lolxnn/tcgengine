@@ -1,0 +1,10 @@
+name: Great Sable Stag
+oracle_id: d6dbb83d-3215-4446-8480-8f1bf8cf2938
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Elk
+power/toughness: 3/3
+oracle_text:
+  This spell can't be countered.
+  Protection from blue and from black (This creature can't be blocked, targeted, dealt damage, or enchanted by anything blue or black.)
+keywords: Protection

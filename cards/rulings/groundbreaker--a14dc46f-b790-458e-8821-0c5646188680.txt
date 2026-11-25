@@ -1,0 +1,5 @@
+name: Groundbreaker
+oracle_id: a14dc46f-b790-458e-8821-0c5646188680
+source: Scryfall rulings API
+
+- 2007-02-01 (wotc): The creature is sacrificed at the end of every turn in which it is on the battlefield. There is no choice about what turn to sacrifice it.

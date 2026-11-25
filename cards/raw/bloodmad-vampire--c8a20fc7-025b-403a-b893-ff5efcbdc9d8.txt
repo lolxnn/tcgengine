@@ -1,0 +1,10 @@
+name: Bloodmad Vampire
+oracle_id: c8a20fc7-025b-403a-b893-ff5efcbdc9d8
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Vampire Berserker
+power/toughness: 4/1
+oracle_text:
+  Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+  Madness {1}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness

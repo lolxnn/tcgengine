@@ -1,0 +1,11 @@
+name: Generous Ent
+oracle_id: b6859c7a-4c4d-4652-938f-ecedce29d506
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Treefolk
+power/toughness: 5/7
+oracle_text:
+  Reach
+  When this creature enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Forestcycling {1} ({1}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)
+keywords: Reach, Landcycling, Food, Forestcycling, Typecycling, Cycling

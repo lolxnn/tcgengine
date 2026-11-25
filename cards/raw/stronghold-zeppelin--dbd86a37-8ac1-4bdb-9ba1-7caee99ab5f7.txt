@@ -1,0 +1,10 @@
+name: Stronghold Zeppelin
+oracle_id: dbd86a37-8ac1-4bdb-9ba1-7caee99ab5f7
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Human
+power/toughness: 3/3
+oracle_text:
+  Flying
+  This creature can block only creatures with flying.
+keywords: Flying

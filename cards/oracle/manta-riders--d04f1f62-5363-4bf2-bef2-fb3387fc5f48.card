@@ -1,0 +1,8 @@
+(card "Manta Riders"
+  (oracle-id "d04f1f62-5363-4bf2-bef2-fb3387fc5f48")
+  (cost {U})
+  (types creature)
+  (subtypes merfolk)
+  (pt 1 1)
+  ; {U}: This creature gains flying until end of turn.
+  (activated (cost {U}) (effect :end-of-turn (affect this (add-ability (keyword flying))))))

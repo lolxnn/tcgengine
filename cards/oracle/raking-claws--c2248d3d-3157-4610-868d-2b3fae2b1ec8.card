@@ -1,0 +1,8 @@
+(card "Raking Claws"
+  (oracle-id "c2248d3d-3157-4610-868d-2b3fae2b1ec8")
+  (cost {1}{R})
+  (types instant)
+  ; Target creature gains double strike until end of turn.
+  (spell (target t creature-permanent) (effect :end-of-turn (affect t (add-ability (keyword double-strike)))))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

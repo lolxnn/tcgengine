@@ -1,0 +1,6 @@
+(card "Repel"
+  (oracle-id "6e072b3a-7a83-4d77-bae3-72de0e646b81")
+  (cost {3}{U})
+  (types instant)
+  ; Put target creature on top of its owner's library.
+  (spell (target t creature-permanent) (move t :to library)))

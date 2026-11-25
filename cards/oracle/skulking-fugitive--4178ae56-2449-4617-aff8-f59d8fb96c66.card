@@ -1,0 +1,8 @@
+(card "Skulking Fugitive"
+  (oracle-id "4178ae56-2449-4617-aff8-f59d8fb96c66")
+  (cost {2}{B})
+  (types creature)
+  (subtypes horror mercenary)
+  (pt 3 4)
+  ; When this creature becomes the target of a spell or ability, sacrifice it.
+  (triggered (becomes-target t (is this)) (sacrifice this)))

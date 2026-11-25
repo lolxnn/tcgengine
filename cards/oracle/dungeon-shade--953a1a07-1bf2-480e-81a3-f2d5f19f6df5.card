@@ -1,0 +1,10 @@
+(card "Dungeon Shade"
+  (oracle-id "953a1a07-1bf2-480e-81a3-f2d5f19f6df5")
+  (cost {3}{B})
+  (types creature)
+  (subtypes shade spirit)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

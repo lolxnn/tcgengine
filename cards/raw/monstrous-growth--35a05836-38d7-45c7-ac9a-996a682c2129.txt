@@ -1,0 +1,7 @@
+name: Monstrous Growth
+oracle_id: 35a05836-38d7-45c7-ac9a-996a682c2129
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Target creature gets +4/+4 until end of turn.

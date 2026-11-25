@@ -1,0 +1,10 @@
+name: Future Flight
+oracle_id: bfd5b48a-698e-4ade-afb0-954ba288f9a7
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, draw two cards.
+  Enchanted creature gets +2/+0 and has flying. (It can't be blocked except by creatures with flying or reach.)
+keywords: Enchant

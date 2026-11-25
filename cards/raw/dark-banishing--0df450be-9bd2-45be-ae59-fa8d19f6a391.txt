@@ -1,0 +1,7 @@
+name: Dark Banishing
+oracle_id: 0df450be-9bd2-45be-ae59-fa8d19f6a391
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Destroy target nonblack creature. It can't be regenerated.

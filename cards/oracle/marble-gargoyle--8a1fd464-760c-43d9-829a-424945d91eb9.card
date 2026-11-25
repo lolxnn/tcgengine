@@ -1,0 +1,10 @@
+(card "Marble Gargoyle"
+  (oracle-id "8a1fd464-760c-43d9-829a-424945d91eb9")
+  (cost {2}{W})
+  (types artifact creature)
+  (subtypes gargoyle)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {W}: This creature gets +0/+1 until end of turn.
+  (activated (cost {W}) (effect :end-of-turn (affect this (modify-pt 0 1)))))

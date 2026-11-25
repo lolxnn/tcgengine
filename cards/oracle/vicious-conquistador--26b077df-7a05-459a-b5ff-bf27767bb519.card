@@ -1,0 +1,8 @@
+(card "Vicious Conquistador"
+  (oracle-id "26b077df-7a05-459a-b5ff-bf27767bb519")
+  (cost {B})
+  (types creature)
+  (subtypes vampire soldier)
+  (pt 1 2)
+  ; Whenever this creature attacks, each opponent loses 1 life.
+  (triggered (attacks x (is this)) (together (for-each p (opponents) (lose-life p 1)))))

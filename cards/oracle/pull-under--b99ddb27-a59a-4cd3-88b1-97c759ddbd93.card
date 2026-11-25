@@ -1,0 +1,7 @@
+(card "Pull Under"
+  (oracle-id "b99ddb27-a59a-4cd3-88b1-97c759ddbd93")
+  (cost {5}{B})
+  (types instant)
+  (subtypes arcane)
+  ; Target creature gets -5/-5 until end of turn.
+  (spell (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt -5 -5)))))

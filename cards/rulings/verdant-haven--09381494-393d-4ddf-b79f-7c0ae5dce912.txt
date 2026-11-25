@@ -1,0 +1,5 @@
+name: Verdant Haven
+oracle_id: 09381494-393d-4ddf-b79f-7c0ae5dce912
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): If the land targeted by Verdant Haven is an illegal target when Verdan Haven tries to resolve, Verdant Haven won't resolve. It won't enter the battlefield and its enters-the-battlefield ability won't trigger.

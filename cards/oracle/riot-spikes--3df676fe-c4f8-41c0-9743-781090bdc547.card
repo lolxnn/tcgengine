@@ -1,0 +1,9 @@
+(card "Riot Spikes"
+  (oracle-id "3df676fe-c4f8-41c0-9743-781090bdc547")
+  (cost {B/R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/-1.
+  (static (affect (enchanted) (modify-pt 2 -1))))

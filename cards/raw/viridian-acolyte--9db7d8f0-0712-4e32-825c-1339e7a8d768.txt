@@ -1,0 +1,8 @@
+name: Viridian Acolyte
+oracle_id: 9db7d8f0-0712-4e32-825c-1339e7a8d768
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Shaman
+power/toughness: 1/1
+oracle_text:
+  {1}, {T}: Add one mana of any color.

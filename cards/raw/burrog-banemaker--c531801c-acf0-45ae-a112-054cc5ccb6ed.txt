@@ -1,0 +1,10 @@
+name: Burrog Banemaker
+oracle_id: c531801c-acf0-45ae-a112-054cc5ccb6ed
+layout: normal
+mana_cost: {B}
+type_line: Creature — Frog Warlock
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+  {1}{B}: This creature gets +1/+1 until end of turn.
+keywords: Deathtouch

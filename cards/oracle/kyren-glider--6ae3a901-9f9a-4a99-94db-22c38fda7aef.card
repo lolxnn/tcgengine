@@ -1,0 +1,10 @@
+(card "Kyren Glider"
+  (oracle-id "6ae3a901-9f9a-4a99-94db-22c38fda7aef")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

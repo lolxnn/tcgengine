@@ -1,0 +1,6 @@
+name: Foriysian Interceptor
+oracle_id: 52989a30-773d-4daf-aea3-8dbee2a947fa
+source: Scryfall rulings API
+
+- 2006-09-25 (wotc): If an effect says Foriysian Interceptor can't block, then it can't block any creatures.
+- 2006-09-25 (wotc): The third ability normally lets Foriysian Interceptor block two creatures. If another effect also lets it block an additional creature, the effects are cumulative.

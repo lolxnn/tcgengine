@@ -1,0 +1,7 @@
+(card "Archaeological Dig"
+  (oracle-id "cf438848-da86-4db6-b3b8-4dd8570be3b8")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Sacrifice this land: Add one mana of any color.
+  (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))

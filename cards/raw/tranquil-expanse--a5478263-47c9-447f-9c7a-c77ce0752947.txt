@@ -1,0 +1,8 @@
+name: Tranquil Expanse
+oracle_id: a5478263-47c9-447f-9c7a-c77ce0752947
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G} or {W}.

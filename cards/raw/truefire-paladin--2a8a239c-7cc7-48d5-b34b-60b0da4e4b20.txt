@@ -1,0 +1,11 @@
+name: Truefire Paladin
+oracle_id: 2a8a239c-7cc7-48d5-b34b-60b0da4e4b20
+layout: normal
+mana_cost: {R}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Vigilance
+  {R}{W}: This creature gets +2/+0 until end of turn.
+  {R}{W}: This creature gains first strike until end of turn.
+keywords: Vigilance

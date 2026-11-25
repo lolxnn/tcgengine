@@ -1,0 +1,10 @@
+name: Crocodile of the Crossing
+oracle_id: e5e31d27-3907-4c65-a988-a754f217e061
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Crocodile
+power/toughness: 5/4
+oracle_text:
+  Haste
+  When this creature enters, put a -1/-1 counter on target creature you control.
+keywords: Haste

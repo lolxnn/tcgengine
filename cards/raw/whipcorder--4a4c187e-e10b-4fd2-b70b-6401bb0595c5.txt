@@ -1,0 +1,10 @@
+name: Whipcorder
+oracle_id: 4a4c187e-e10b-4fd2-b70b-6401bb0595c5
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Human Soldier Rebel
+power/toughness: 2/2
+oracle_text:
+  {W}, {T}: Tap target creature.
+  Morph {W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

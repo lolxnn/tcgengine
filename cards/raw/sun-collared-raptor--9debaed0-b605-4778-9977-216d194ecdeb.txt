@@ -1,0 +1,10 @@
+name: Sun-Collared Raptor
+oracle_id: 9debaed0-b605-4778-9977-216d194ecdeb
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Dinosaur
+power/toughness: 1/2
+oracle_text:
+  Trample
+  {2}{R}: This creature gets +3/+0 until end of turn.
+keywords: Trample

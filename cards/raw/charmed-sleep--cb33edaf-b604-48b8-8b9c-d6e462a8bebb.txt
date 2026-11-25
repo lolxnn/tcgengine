@@ -1,0 +1,10 @@
+name: Charmed Sleep
+oracle_id: cb33edaf-b604-48b8-8b9c-d6e462a8bebb
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, tap enchanted creature.
+  Enchanted creature doesn't untap during its controller's untap step.
+keywords: Enchant

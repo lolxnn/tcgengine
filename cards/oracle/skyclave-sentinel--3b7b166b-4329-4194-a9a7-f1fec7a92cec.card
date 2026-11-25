@@ -1,0 +1,15 @@
+(card "Skyclave Sentinel"
+  (oracle-id "3b7b166b-4329-4194-a9a7-f1fec7a92cec")
+  (cost {3})
+  (types artifact creature)
+  (subtypes gargoyle)
+  (pt 2 3)
+  ; Kicker {4} (You may pay an additional {4} as you cast this spell.)
+  (keyword kicker {4})
+  ; Flying, defender
+  (keyword flying)
+  (keyword defender)
+  ; If this creature was kicked, it enters with two +1/+1 counters on it.
+  (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 2))))
+  ; As long as this creature has a +1/+1 counter on it, it can attack as though it didn't have defender.
+  (static :if (>= (counters this +1/+1) 1) (affect this (attacks-despite-defender))))

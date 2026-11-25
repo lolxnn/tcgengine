@@ -1,0 +1,9 @@
+name: Leonin Scimitar
+oracle_id: cde26d69-f3e7-4dd0-a53b-cd0ec812d717
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

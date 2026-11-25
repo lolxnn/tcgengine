@@ -1,0 +1,8 @@
+(card "Dismissive Denial"
+  (oracle-id "99eff6e9-5911-4f89-bad1-0888067a7783")
+  (cost {2}{U}{U})
+  (types instant)
+  ; Counter target spell.
+  (spell (target s (spells)) (counter s))
+  ; Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (and land (supertype basic)) {2}))

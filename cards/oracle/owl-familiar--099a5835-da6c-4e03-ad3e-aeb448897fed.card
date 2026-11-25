@@ -1,0 +1,13 @@
+(card "Owl Familiar"
+  (oracle-id "099a5835-da6c-4e03-ad3e-aeb448897fed")
+  (cost {1}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, draw a card, then discard a card.
+  (triggered (enters e (is this))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

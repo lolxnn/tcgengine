@@ -1,0 +1,12 @@
+(card "Cold-Blooded Crew"
+  (oracle-id "d5e9b04f-4a97-4da1-bf86-3715fc75ab23")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes gorn warrior)
+  (pt 4 4)
+  ; When this creature enters, put two +1/+1 counters on target creature.
+  (triggered (enters x (is this)) (target t (permanents creature)) (put-counters t +1/+1 2))
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2)))))
+  ; Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (and land (supertype basic)) {2}))

@@ -1,0 +1,8 @@
+name: Berserkers of Blood Ridge
+oracle_id: 9e8a2d53-3145-421a-aad1-8f2b2f6eaec8
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Human Berserker
+power/toughness: 4/4
+oracle_text:
+  This creature attacks each combat if able.

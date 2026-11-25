@@ -1,0 +1,5 @@
+name: Qo'noS
+oracle_id: cab718af-8e6f-4766-856e-3a61ba98f94d
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Planet is a land subtype with no special meaning. It doesn't grant the land any intrinsic abilities.

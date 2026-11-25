@@ -1,0 +1,10 @@
+name: Spock, Logical Choice
+oracle_id: a877820f-8999-4dfe-a50d-09f63c885ce3
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Legendary Creature — Vulcan Human Scientist
+power/toughness: 3/5
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+  {T}: Draw a card.
+keywords: Vigilance

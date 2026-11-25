@@ -1,0 +1,10 @@
+(card "Deathbloom Gardener"
+  (oracle-id "0c7f9701-c39e-4f14-844a-15f2e3c41ca9")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

@@ -1,0 +1,10 @@
+(card "Yavimaya Gnats"
+  (oracle-id "828c1a94-36e1-484b-afc8-87f85956d60d")
+  (cost {2}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 0 1)
+  ; Flying
+  (keyword flying)
+  ; {G}: Regenerate this creature.
+  (activated (cost {G}) (regenerate this)))

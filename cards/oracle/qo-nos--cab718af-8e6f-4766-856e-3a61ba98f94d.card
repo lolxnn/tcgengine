@@ -1,0 +1,10 @@
+(card "Qo'noS"
+  (oracle-id "cab718af-8e6f-4766-856e-3a61ba98f94d")
+  (types land)
+  (subtypes planet)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {B} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of B R))))

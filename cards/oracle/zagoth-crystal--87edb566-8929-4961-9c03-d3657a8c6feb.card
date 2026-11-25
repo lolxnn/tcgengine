@@ -1,0 +1,8 @@
+(card "Zagoth Crystal"
+  (oracle-id "87edb566-8929-4961-9c03-d3657a8c6feb")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {B}, {G}, or {U}.
+  (activated (cost (tap)) (add-mana you (one-of B G U)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

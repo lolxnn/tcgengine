@@ -1,0 +1,7 @@
+name: Obzedat's Aid
+oracle_id: f3be91ce-e99b-4a51-a0f7-a000fd9d0e14
+layout: normal
+mana_cost: {3}{W}{B}
+type_line: Sorcery
+oracle_text:
+  Return target permanent card from your graveyard to the battlefield.

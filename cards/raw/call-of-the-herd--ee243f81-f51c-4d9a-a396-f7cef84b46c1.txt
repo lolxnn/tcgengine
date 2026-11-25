@@ -1,0 +1,9 @@
+name: Call of the Herd
+oracle_id: ee243f81-f51c-4d9a-a396-f7cef84b46c1
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Create a 3/3 green Elephant creature token.
+  Flashback {3}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

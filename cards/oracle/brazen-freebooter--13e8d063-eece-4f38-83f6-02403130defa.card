@@ -1,0 +1,8 @@
+(card "Brazen Freebooter"
+  (oracle-id "13e8d063-eece-4f38-83f6-02403130defa")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human pirate)
+  (pt 3 3)
+  ; When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters x (is this)) (create-treasures 1)))

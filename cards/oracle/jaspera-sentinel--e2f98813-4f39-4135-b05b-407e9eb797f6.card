@@ -1,0 +1,11 @@
+(card "Jaspera Sentinel"
+  (oracle-id "e2f98813-4f39-4135-b05b-407e9eb797f6")
+  (cost {G})
+  (types creature)
+  (subtypes elf rogue)
+  (pt 1 2)
+  ; Reach
+  (keyword reach)
+  ; {T}, Tap an untapped creature you control: Add one mana of any color.
+  (activated (cost (tap) (tap-untapped c (permanents (and creature (controlled-by you)))))
+    (add-mana you (one-of W U B R G))))

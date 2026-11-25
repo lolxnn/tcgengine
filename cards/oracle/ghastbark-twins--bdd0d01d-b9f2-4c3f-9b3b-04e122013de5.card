@@ -1,0 +1,10 @@
+(card "Ghastbark Twins"
+  (oracle-id "bdd0d01d-b9f2-4c3f-9b3b-04e122013de5")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes treefolk)
+  (pt 7 7)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample)
+  ; This creature can block an additional creature each combat.
+  (static (affect this (block-additional 1))))

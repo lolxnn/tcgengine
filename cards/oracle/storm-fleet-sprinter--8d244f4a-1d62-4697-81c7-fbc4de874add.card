@@ -1,0 +1,10 @@
+(card "Storm Fleet Sprinter"
+  (oracle-id "8d244f4a-1d62-4697-81c7-fbc4de874add")
+  (cost {1}{U}{R})
+  (types creature)
+  (subtypes human pirate)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable))))

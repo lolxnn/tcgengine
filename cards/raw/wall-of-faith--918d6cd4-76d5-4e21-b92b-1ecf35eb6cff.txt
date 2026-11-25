@@ -1,0 +1,10 @@
+name: Wall of Faith
+oracle_id: 918d6cd4-76d5-4e21-b92b-1ecf35eb6cff
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Wall
+power/toughness: 0/5
+oracle_text:
+  Defender (This creature can't attack.)
+  {W}: This creature gets +0/+1 until end of turn.
+keywords: Defender

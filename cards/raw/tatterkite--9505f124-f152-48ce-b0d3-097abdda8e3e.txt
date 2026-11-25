@@ -1,0 +1,10 @@
+name: Tatterkite
+oracle_id: 9505f124-f152-48ce-b0d3-097abdda8e3e
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Scarecrow
+power/toughness: 2/1
+oracle_text:
+  Flying
+  This creature can't have counters put on it.
+keywords: Flying

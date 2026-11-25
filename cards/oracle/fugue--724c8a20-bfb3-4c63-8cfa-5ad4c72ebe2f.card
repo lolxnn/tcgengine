@@ -1,0 +1,9 @@
+(card "Fugue"
+  (oracle-id "724c8a20-bfb3-4c63-8cfa-5ad4c72ebe2f")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Target player discards three cards.
+  (spell
+    (target p (players))
+    (choose c (cards-in p hand) :by p :count 3)
+    (discard c)))

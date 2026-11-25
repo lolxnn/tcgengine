@@ -1,0 +1,7 @@
+name: Null Rod
+oracle_id: 2f83ca86-e23d-40f7-8085-6928d8cfef9b
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Activated abilities of artifacts can't be activated.

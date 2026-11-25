@@ -1,0 +1,9 @@
+name: Avengers Hangar
+oracle_id: 10fc2009-4212-47c6-8a97-ab0f45c1f91b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {W} or {U}.

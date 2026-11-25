@@ -1,0 +1,8 @@
+(card "Kranioceros"
+  (oracle-id "c66342bb-bbc1-4aaf-8d99-0af68292081e")
+  (cost {4}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 5 2)
+  ; {1}{W}: This creature gets +0/+3 until end of turn.
+  (activated (cost {1}{W}) (effect :end-of-turn (affect this (modify-pt 0 3)))))

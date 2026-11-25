@@ -1,0 +1,5 @@
+name: Loam Lion
+oracle_id: 18961e25-3feb-4dba-a77f-240a4d664ecb
+source: Scryfall rulings API
+
+- 2010-03-01 (wotc): Loam Lion either gets +1/+2 or it doesn’t. It doesn’t get the bonus for each Forest you control.

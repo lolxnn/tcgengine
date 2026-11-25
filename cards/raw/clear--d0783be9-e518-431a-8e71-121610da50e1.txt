@@ -1,0 +1,9 @@
+name: Clear
+oracle_id: d0783be9-e518-431a-8e71-121610da50e1
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Destroy target enchantment.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

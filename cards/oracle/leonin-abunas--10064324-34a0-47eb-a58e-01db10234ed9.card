@@ -1,0 +1,8 @@
+(card "Leonin Abunas"
+  (oracle-id "10064324-34a0-47eb-a58e-01db10234ed9")
+  (cost {3}{W})
+  (types creature)
+  (subtypes cat cleric)
+  (pt 2 5)
+  ; Artifacts you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)
+  (static (affect (permanents (and artifact (controlled-by you))) (add-ability (keyword hexproof)))))

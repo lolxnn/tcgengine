@@ -1,0 +1,8 @@
+name: Scarland Thrinax
+oracle_id: 1a185f90-69eb-496b-8e38-8dcf241a84a4
+layout: normal
+mana_cost: {B}{R}{G}
+type_line: Creature — Lizard
+power/toughness: 2/2
+oracle_text:
+  Sacrifice a creature: Put a +1/+1 counter on this creature.

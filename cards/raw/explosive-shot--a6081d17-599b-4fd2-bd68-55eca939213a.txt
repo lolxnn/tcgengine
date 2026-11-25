@@ -1,0 +1,7 @@
+name: Explosive Shot
+oracle_id: a6081d17-599b-4fd2-bd68-55eca939213a
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Explosive Shot deals 4 damage to target creature.

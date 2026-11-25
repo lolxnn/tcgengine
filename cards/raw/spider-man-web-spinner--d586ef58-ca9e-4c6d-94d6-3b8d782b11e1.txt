@@ -1,0 +1,11 @@
+name: Spider-Man, Web-Spinner
+oracle_id: d586ef58-ca9e-4c6d-94d6-3b8d782b11e1
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Spider Human Hero
+power/toughness: 2/3
+oracle_text:
+  Double strike (This creature deals both first-strike and regular combat damage.)
+  Haste (This creature can attack and {T} as soon as he comes under your control.)
+  Whenever Spider-Man attacks, target creature can't block this turn.
+keywords: Haste, Double strike

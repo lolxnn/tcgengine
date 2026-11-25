@@ -1,0 +1,8 @@
+name: Joraga Visionary
+oracle_id: 7854f475-5470-4f2b-99df-af9026895595
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Wizard
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, draw a card.

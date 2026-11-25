@@ -1,0 +1,8 @@
+(card "Outland Boar"
+  (oracle-id "fdb109f6-d185-4d1e-92b9-768e77562f55")
+  (cost {2}{R}{G})
+  (types creature)
+  (subtypes boar)
+  (pt 4 4)
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2))))))

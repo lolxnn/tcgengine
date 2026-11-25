@@ -1,0 +1,6 @@
+name: Markov Blademaster
+oracle_id: 774e474a-f2a1-4b62-8cfe-40ad509f9062
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): If this creature deals combat damage to multiple players simultaneously, perhaps because some combat damage was redirected, its ability will trigger for each of those players.
+- 2011-01-22 (wotc): The +1/+1 counter isn't put on Markov Blademaster in time to increase the amount of combat damage dealt during that combat step. However, the +1/+1 counter put on Markov Blademaster when first-strike damage is dealt will increase the amount of damage dealt during the regular combat damage step.

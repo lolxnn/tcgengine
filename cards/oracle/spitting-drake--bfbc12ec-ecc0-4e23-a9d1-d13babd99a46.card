@@ -1,0 +1,11 @@
+(card "Spitting Drake"
+  (oracle-id "bfbc12ec-ecc0-4e23-a9d1-d13babd99a46")
+  (cost {3}{R})
+  (types creature)
+  (subtypes drake)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {R}: This creature gets +1/+0 until end of turn. Activate only once each turn.
+  (activated (cost {R}) :once-each-turn
+    (effect :end-of-turn (affect this (modify-pt 1 0)))))

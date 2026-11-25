@@ -1,0 +1,5 @@
+name: Rootwalla
+oracle_id: 4dda5f21-11d6-40ce-be24-7c9529272c25
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): If this card's ability is activated by one player, then another player takes control of it on the same turn, the second player can't activate its ability that turn.

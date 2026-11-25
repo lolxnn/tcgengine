@@ -1,0 +1,8 @@
+(card "Cryptic Serpent"
+  (oracle-id "0f26c04a-9bf7-4cbd-a95f-73ee4a3b1af1")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes serpent)
+  (pt 6 5)
+  ; This spell costs {1} less to cast for each instant and sorcery card in your graveyard.
+  (static :zone stack (cost-reduction (is this) (count (cards-in you graveyard (or instant sorcery))))))

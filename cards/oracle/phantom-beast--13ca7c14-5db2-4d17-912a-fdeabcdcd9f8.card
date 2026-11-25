@@ -1,0 +1,8 @@
+(card "Phantom Beast"
+  (oracle-id "13ca7c14-5db2-4d17-912a-fdeabcdcd9f8")
+  (cost {3}{U})
+  (types creature)
+  (subtypes illusion beast)
+  (pt 4 5)
+  ; When this creature becomes the target of a spell or ability, sacrifice it.
+  (triggered (becomes-target t (is this)) (sacrifice this)))

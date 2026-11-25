@@ -1,0 +1,8 @@
+name: Amphin Pathmage
+oracle_id: 53e4273c-3292-47a0-90d1-8a0eb0eaf381
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Salamander Wizard
+power/toughness: 3/2
+oracle_text:
+  {2}{U}: Target creature can't be blocked this turn.

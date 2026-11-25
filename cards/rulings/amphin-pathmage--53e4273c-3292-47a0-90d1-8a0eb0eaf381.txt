@@ -1,0 +1,5 @@
+name: Amphin Pathmage
+oracle_id: 53e4273c-3292-47a0-90d1-8a0eb0eaf381
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Activating the ability after blockers have been declared won’t have any effect. It won’t change or undo any blocks.

@@ -1,0 +1,8 @@
+(card "Council of Advisors"
+  (oracle-id "ff427657-173a-4845-89af-6f0a93467130")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human advisor)
+  (pt 1 1)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

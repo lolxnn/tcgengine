@@ -1,0 +1,13 @@
+(card "Skylasher"
+  (oracle-id "153a4c11-e75f-46d7-b684-17d500ea13e6")
+  (cost {1}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Reach, protection from blue
+  (keyword reach)
+  (static (affect this (protection (color blue)))))

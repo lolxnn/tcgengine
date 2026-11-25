@@ -1,0 +1,10 @@
+name: Sunrise Seeker
+oracle_id: db05f30f-2866-48ed-8a7d-264d94c0257a
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Human Scout
+power/toughness: 3/3
+oracle_text:
+  Vigilance
+  When this creature enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
+keywords: Vigilance, Explore

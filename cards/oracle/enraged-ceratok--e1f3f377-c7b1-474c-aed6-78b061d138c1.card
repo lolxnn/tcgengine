@@ -1,0 +1,8 @@
+(card "Enraged Ceratok"
+  (oracle-id "e1f3f377-c7b1-474c-aed6-78b061d138c1")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes rhino)
+  (pt 4 4)
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2))))))

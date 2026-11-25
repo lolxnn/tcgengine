@@ -1,0 +1,9 @@
+name: Mindful Biomancer
+oracle_id: 03af9d24-2df6-4318-82f2-8abdd22206f1
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Dryad Druid
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, you gain 1 life.
+  {2}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.

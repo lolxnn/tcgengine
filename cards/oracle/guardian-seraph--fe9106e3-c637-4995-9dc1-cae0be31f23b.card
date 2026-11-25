@@ -1,0 +1,10 @@
+(card "Guardian Seraph"
+  (oracle-id "fe9106e3-c637-4995-9dc1-cae0be31f23b")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; If a source an opponent controls would deal damage to you, prevent 1 of that damage.
+  (static (prevent (dealt-damage :source (d (controlled-by (opponents))) :to-player (p you)) :amount 1)))

@@ -1,0 +1,10 @@
+(card "Nightshade Stinger"
+  (oracle-id "c57edca9-b71e-4ec1-84d5-4b178969ccb7")
+  (cost {B})
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

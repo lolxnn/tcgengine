@@ -1,0 +1,9 @@
+name: Rejuvenate
+oracle_id: 35069cdb-e5bd-4224-a1a8-b329054e003b
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  You gain 6 life.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

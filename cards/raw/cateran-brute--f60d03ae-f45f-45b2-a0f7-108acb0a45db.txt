@@ -1,0 +1,8 @@
+name: Cateran Brute
+oracle_id: f60d03ae-f45f-45b2-a0f7-108acb0a45db
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Horror Mercenary
+power/toughness: 2/2
+oracle_text:
+  {2}, {T}: Search your library for a Mercenary permanent card with mana value 2 or less, put it onto the battlefield, then shuffle.

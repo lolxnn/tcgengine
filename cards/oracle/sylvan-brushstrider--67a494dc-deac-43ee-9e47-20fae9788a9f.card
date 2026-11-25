@@ -1,0 +1,8 @@
+(card "Sylvan Brushstrider"
+  (oracle-id "67a494dc-deac-43ee-9e47-20fae9788a9f")
+  (cost {2}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 3 2)
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2)))

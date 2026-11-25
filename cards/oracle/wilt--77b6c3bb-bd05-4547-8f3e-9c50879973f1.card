@@ -1,0 +1,8 @@
+(card "Wilt"
+  (oracle-id "77b6c3bb-bd05-4547-8f3e-9c50879973f1")
+  (cost {1}{G})
+  (types instant)
+  ; Destroy target artifact or enchantment.
+  (spell (target t (permanents (or artifact enchantment))) (destroy t))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

@@ -1,0 +1,14 @@
+(card "Golden-Scale Aeronaut"
+  (oracle-id "d388080d-5ad4-4e27-b361-340f410423a7")
+  (cost {4}{W})
+  (types creature)
+  (subtypes dwarf pilot)
+  (pt 2 3)
+  ; Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (if (holds t (not (is this)))
+      (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))
+  ; Flying
+  (keyword flying))

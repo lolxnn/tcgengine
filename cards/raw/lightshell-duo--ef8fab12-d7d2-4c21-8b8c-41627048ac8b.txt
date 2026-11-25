@@ -1,0 +1,10 @@
+name: Lightshell Duo
+oracle_id: ef8fab12-d7d2-4c21-8b8c-41627048ac8b
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Rat Otter
+power/toughness: 3/4
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Surveil, Prowess

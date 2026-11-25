@@ -1,0 +1,10 @@
+(card "Phantasmal Dreadmaw"
+  (oracle-id "cbde4b9d-1549-4892-b8ca-38256a6ac1ba")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes dinosaur illusion)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; When this creature becomes the target of a spell or ability, sacrifice it.
+  (triggered (becomes-target t (is this)) (sacrifice this)))

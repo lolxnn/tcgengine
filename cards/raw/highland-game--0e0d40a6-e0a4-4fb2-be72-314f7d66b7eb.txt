@@ -1,0 +1,8 @@
+name: Highland Game
+oracle_id: 0e0d40a6-e0a4-4fb2-be72-314f7d66b7eb
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elk
+power/toughness: 2/1
+oracle_text:
+  When this creature dies, you gain 2 life.

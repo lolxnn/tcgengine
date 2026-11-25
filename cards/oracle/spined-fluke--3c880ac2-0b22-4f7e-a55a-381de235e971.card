@@ -1,0 +1,12 @@
+(card "Spined Fluke"
+  (oracle-id "3c880ac2-0b22-4f7e-a55a-381de235e971")
+  (cost {2}{B})
+  (types creature)
+  (subtypes worm horror)
+  (pt 5 1)
+  ; When this creature enters, sacrifice a creature.
+  (triggered (enters x (is this))
+    (choose c (permanents (and creature (controlled-by you))) :by you)
+    (sacrifice c))
+  ; {B}: Regenerate this creature.
+  (activated (cost {B}) (regenerate this)))

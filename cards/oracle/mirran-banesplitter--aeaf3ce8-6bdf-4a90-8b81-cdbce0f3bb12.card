@@ -1,0 +1,13 @@
+(card "Mirran Banesplitter"
+  (oracle-id "aeaf3ce8-6bdf-4a90-8b81-cdbce0f3bb12")
+  (cost {R})
+  (types artifact)
+  (subtypes equipment)
+  ; Flash
+  (keyword flash)
+  ; When this Equipment enters, attach it to target creature you control.
+  (triggered (enters x (is this)) (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  ; Equipped creature gets +2/+0.
+  (static (affect (enchanted) (modify-pt 2 0)))
+  ; Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

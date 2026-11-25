@@ -1,0 +1,10 @@
+(card "Cloudchaser Eagle"
+  (oracle-id "add18787-2329-4355-a524-66fefda8d06e")
+  (cost {3}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, destroy target enchantment.
+  (triggered (enters x (is this)) (target t (permanents enchantment)) (destroy t)))

@@ -1,0 +1,5 @@
+name: Lonely Arroyo
+oracle_id: 36508a8a-d1a4-400e-bfda-09436bc4d5d4
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Desert is a land subtype with no special meaning. It doesn’t grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

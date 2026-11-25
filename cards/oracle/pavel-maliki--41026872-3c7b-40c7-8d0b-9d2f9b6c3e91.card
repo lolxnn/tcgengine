@@ -1,0 +1,9 @@
+(card "Pavel Maliki"
+  (oracle-id "41026872-3c7b-40c7-8d0b-9d2f9b6c3e91")
+  (cost {4}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human)
+  (pt 5 3)
+  ; {B}{R}: Pavel Maliki gets +1/+0 until end of turn.
+  (activated (cost {B}{R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

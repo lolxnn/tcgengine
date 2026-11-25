@@ -1,0 +1,10 @@
+name: Molten Monstrosity
+oracle_id: ea55886c-48a1-4339-81fd-03dbaa116c28
+layout: normal
+mana_cost: {7}{R}
+type_line: Creature — Hellion
+power/toughness: 5/5
+oracle_text:
+  This spell costs {X} less to cast, where X is the greatest power among creatures you control.
+  Trample
+keywords: Trample

@@ -1,0 +1,8 @@
+(card "Primeval Shambler"
+  (oracle-id "7a2722c6-04a0-4790-be45-dafb7832bb41")
+  (cost {4}{B})
+  (types creature)
+  (subtypes horror mercenary)
+  (pt 3 3)
+  ; {B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

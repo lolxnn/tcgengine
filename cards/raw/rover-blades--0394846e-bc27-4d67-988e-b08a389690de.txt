@@ -1,0 +1,12 @@
+name: Rover Blades
+oracle_id: 0394846e-bc27-4d67-988e-b08a389690de
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment Vehicle
+power/toughness: 2/2
+oracle_text:
+  Double strike
+  Equipped creature has double strike.
+  Equip {4}
+  Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn. Creatures can't be attached to other permanents.)
+keywords: Crew, Equip, Double strike

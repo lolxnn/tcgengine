@@ -1,0 +1,10 @@
+name: Jungle Barrier
+oracle_id: dcf65293-14a0-46a5-a0b0-ca2b7fda8bef
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Creature — Plant Wall
+power/toughness: 2/6
+oracle_text:
+  Defender (This creature can't attack.)
+  When this creature enters, draw a card.
+keywords: Defender

@@ -1,0 +1,6 @@
+(card "Sacred Nectar"
+  (oracle-id "30870ee5-6ad7-48a9-983e-d3b018f2344f")
+  (cost {1}{W})
+  (types sorcery)
+  ; You gain 4 life.
+  (spell (gain-life you 4)))

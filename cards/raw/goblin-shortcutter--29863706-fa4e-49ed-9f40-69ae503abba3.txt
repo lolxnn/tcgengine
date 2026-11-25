@@ -1,0 +1,8 @@
+name: Goblin Shortcutter
+oracle_id: 29863706-fa4e-49ed-9f40-69ae503abba3
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Scout
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, target creature can't block this turn.

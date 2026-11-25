@@ -1,0 +1,9 @@
+name: A.I.M. Labs
+oracle_id: 8417f2d5-93c9-474a-a143-5c4e17097a88
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {U} or {B}.

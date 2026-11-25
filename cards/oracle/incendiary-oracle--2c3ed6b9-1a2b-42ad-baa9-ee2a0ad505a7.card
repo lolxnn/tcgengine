@@ -1,0 +1,12 @@
+(card "Incendiary Oracle"
+  (oracle-id "2c3ed6b9-1a2b-42ad-baa9-ee2a0ad505a7")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 2)
+  ; {1}{R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 1 0))))
+  ; If a creature dealt damage by this creature this turn would die, exile it instead.
+  (static
+    (replace (moves h (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
+      (modify (to exile)))))

@@ -1,0 +1,8 @@
+(card "Neutralize"
+  (oracle-id "c2c60973-b4d5-43fa-a0c4-b5688b28df05")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Counter target spell.
+  (spell (target s (spells)) (counter s))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

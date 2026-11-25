@@ -1,0 +1,8 @@
+(card "Serpent Warrior"
+  (oracle-id "fe249f27-db6c-4826-836e-a04efb1a3eaa")
+  (cost {2}{B})
+  (types creature)
+  (subtypes snake warrior)
+  (pt 3 3)
+  ; When this creature enters, you lose 3 life.
+  (triggered (enters e (is this)) (lose-life you 3)))

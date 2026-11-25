@@ -1,0 +1,8 @@
+(card "Golden Hind"
+  (oracle-id "82679258-345c-4062-ac62-e94a1e5ace78")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elk)
+  (pt 2 1)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G})))

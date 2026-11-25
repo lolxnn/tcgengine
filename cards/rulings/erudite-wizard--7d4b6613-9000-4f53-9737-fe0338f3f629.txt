@@ -1,0 +1,5 @@
+name: Erudite Wizard
+oracle_id: 7d4b6613-9000-4f53-9737-fe0338f3f629
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Erudite Wizard doesn't need to have been under your control when the first card is drawn for its ability to trigger. As long as you control it when you draw your second card in a turn, that ability will trigger.

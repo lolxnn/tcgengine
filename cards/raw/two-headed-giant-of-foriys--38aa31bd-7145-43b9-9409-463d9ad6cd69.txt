@@ -1,0 +1,10 @@
+name: Two-Headed Giant of Foriys
+oracle_id: 38aa31bd-7145-43b9-9409-463d9ad6cd69
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Giant
+power/toughness: 4/4
+oracle_text:
+  Trample
+  This creature can block an additional creature each combat.
+keywords: Trample

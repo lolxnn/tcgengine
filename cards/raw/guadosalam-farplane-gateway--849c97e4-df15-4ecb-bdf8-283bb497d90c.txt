@@ -1,0 +1,8 @@
+name: Guadosalam, Farplane Gateway
+oracle_id: 849c97e4-df15-4ecb-bdf8-283bb497d90c
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G} or {U}.

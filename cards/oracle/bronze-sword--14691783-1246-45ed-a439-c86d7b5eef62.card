@@ -1,0 +1,9 @@
+(card "Bronze Sword"
+  (oracle-id "14691783-1246-45ed-a439-c86d7b5eef62")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+0.
+  (static (affect (enchanted) (modify-pt 2 0)))
+  ; Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

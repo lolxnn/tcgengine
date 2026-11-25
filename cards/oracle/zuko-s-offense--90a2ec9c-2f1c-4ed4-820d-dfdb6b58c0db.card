@@ -1,0 +1,6 @@
+(card "Zuko's Offense"
+  (oracle-id "90a2ec9c-2f1c-4ed4-820d-dfdb6b58c0db")
+  (cost {R})
+  (types sorcery)
+  ; Zuko's Offense deals 2 damage to any target.
+  (spell (target t any-target) (damage this 2 t)))

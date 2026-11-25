@@ -1,0 +1,8 @@
+name: Flame Spirit
+oracle_id: 123bfa86-4265-448f-97cd-2c0614212862
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Elemental Spirit
+power/toughness: 2/3
+oracle_text:
+  {R}: This creature gets +1/+0 until end of turn.

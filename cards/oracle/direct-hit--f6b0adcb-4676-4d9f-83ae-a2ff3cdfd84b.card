@@ -1,0 +1,8 @@
+(card "Direct Hit"
+  (oracle-id "f6b0adcb-4676-4d9f-83ae-a2ff3cdfd84b")
+  (cost {2}{R})
+  (types sorcery)
+  ; Direct Hit deals 5 damage to target creature.
+  (spell
+    (target t (permanents creature))
+    (damage this 5 t)))

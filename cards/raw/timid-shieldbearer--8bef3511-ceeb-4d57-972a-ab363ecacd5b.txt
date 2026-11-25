@@ -1,0 +1,8 @@
+name: Timid Shieldbearer
+oracle_id: 8bef3511-ceeb-4d57-972a-ab363ecacd5b
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Kithkin Soldier
+power/toughness: 2/2
+oracle_text:
+  {4}{W}: Creatures you control get +1/+1 until end of turn.

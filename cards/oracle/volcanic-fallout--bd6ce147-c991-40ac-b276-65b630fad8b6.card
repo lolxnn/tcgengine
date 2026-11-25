@@ -1,0 +1,11 @@
+(card "Volcanic Fallout"
+  (oracle-id "bd6ce147-c991-40ac-b276-65b630fad8b6")
+  (cost {1}{R}{R})
+  (types instant)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Volcanic Fallout deals 2 damage to each creature and each player.
+  (spell
+    (together
+      (for-each c (permanents creature) (damage this 2 c))
+      (for-each p (players) (damage this 2 p)))))

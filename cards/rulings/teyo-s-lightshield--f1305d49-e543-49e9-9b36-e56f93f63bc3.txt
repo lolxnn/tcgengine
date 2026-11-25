@@ -1,0 +1,5 @@
+name: Teyo's Lightshield
+oracle_id: f1305d49-e543-49e9-9b36-e56f93f63bc3
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): You may choose Teyo’s Lightshield as the target of its own ability.

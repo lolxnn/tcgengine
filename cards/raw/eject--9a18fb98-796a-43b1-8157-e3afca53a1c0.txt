@@ -1,0 +1,9 @@
+name: Eject
+oracle_id: 9a18fb98-796a-43b1-8157-e3afca53a1c0
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  This spell can't be countered.
+  Return target nonland permanent to its owner's hand.
+  Draw a card.

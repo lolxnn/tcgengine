@@ -1,0 +1,11 @@
+name: Shefet Archfiend
+oracle_id: 06355d3f-a82d-4f12-a399-016a12824795
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Creature — Demon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When this creature enters, all other creatures get -2/-2 until end of turn.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Flying, Cycling

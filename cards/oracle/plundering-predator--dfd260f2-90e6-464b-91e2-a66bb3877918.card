@@ -1,0 +1,12 @@
+(card "Plundering Predator"
+  (oracle-id "dfd260f2-90e6-464b-91e2-a66bb3877918")
+  (cost {4}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you may discard a card. If you do, draw a card.
+  (triggered (enters x (is this))
+    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1))))

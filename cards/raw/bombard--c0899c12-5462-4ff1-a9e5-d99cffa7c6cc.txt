@@ -1,0 +1,7 @@
+name: Bombard
+oracle_id: c0899c12-5462-4ff1-a9e5-d99cffa7c6cc
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Bombard deals 4 damage to target creature.

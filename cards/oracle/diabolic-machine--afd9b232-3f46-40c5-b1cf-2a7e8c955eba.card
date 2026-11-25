@@ -1,0 +1,8 @@
+(card "Diabolic Machine"
+  (oracle-id "afd9b232-3f46-40c5-b1cf-2a7e8c955eba")
+  (cost {7})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 4 4)
+  ; {3}: Regenerate this creature.
+  (activated (cost {3}) (regenerate this)))

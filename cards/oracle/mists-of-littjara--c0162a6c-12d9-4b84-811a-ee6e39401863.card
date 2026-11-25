@@ -1,0 +1,11 @@
+(card "Mists of Littjara"
+  (oracle-id "c0162a6c-12d9-4b84-811a-ee6e39401863")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature or Vehicle
+  (enchant (or creature (subtype vehicle)))
+  ; Enchanted creature gets -3/-0.
+  (static (affect (enchanted) (modify-pt -3 0))))

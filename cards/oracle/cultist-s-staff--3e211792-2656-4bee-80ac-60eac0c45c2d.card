@@ -1,0 +1,9 @@
+(card "Cultist's Staff"
+  (oracle-id "3e211792-2656-4bee-80ac-60eac0c45c2d")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2.
+  (static (affect (enchanted) (modify-pt 2 2)))
+  ; Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

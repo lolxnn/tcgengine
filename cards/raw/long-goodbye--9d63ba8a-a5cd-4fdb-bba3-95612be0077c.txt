@@ -1,0 +1,8 @@
+name: Long Goodbye
+oracle_id: 9d63ba8a-a5cd-4fdb-bba3-95612be0077c
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  This spell can't be countered. (This includes by the ward ability.)
+  Destroy target creature or planeswalker with mana value 3 or less.

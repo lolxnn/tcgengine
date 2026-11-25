@@ -1,0 +1,9 @@
+(card "One With the Wind"
+  (oracle-id "9203bee0-718a-4ede-9556-5521417c4080")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2 and has flying.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword flying)))))

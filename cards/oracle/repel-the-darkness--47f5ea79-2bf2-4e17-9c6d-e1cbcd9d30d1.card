@@ -1,0 +1,10 @@
+(card "Repel the Darkness"
+  (oracle-id "47f5ea79-2bf2-4e17-9c6d-e1cbcd9d30d1")
+  (cost {2}{W})
+  (types instant)
+  ; Tap up to two target creatures.
+  ; Draw a card.
+  (spell
+    (target ts creature-permanent :up-to 2)
+    (tap ts)
+    (draw you 1)))

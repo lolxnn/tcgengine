@@ -1,0 +1,8 @@
+(card "Lull"
+  (oracle-id "d53f4c24-8deb-485a-b03a-945211fdf10d")
+  (cost {1}{G})
+  (types instant)
+  ; Prevent all combat damage that would be dealt this turn.
+  (spell (effect :end-of-turn (prevent (dealt-damage :combat))))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

@@ -1,0 +1,11 @@
+name: Archive Dragon
+oracle_id: cddbd819-4895-4712-b44b-d6b51f3d8646
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Dragon Wizard
+power/toughness: 4/6
+oracle_text:
+  Flying
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  When this creature enters, scry 2.
+keywords: Scry, Flying, Ward

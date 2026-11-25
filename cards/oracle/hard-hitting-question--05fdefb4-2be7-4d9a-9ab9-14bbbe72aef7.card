@@ -1,0 +1,9 @@
+(card "Hard-Hitting Question"
+  (oracle-id "05fdefb4-2be7-4d9a-9ab9-14bbbe72aef7")
+  (cost {G})
+  (types sorcery)
+  ; Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and (or creature planeswalker) (not (controlled-by you)))))
+    (damage a (power a) b)))

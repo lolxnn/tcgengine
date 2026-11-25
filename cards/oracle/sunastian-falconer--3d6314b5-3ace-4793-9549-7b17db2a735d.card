@@ -1,0 +1,9 @@
+(card "Sunastian Falconer"
+  (oracle-id "3d6314b5-3ace-4793-9549-7b17db2a735d")
+  (cost {3}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human shaman)
+  (pt 4 4)
+  ; {T}: Add {C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C})))

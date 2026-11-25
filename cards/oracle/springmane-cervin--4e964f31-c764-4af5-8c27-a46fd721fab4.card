@@ -1,0 +1,8 @@
+(card "Springmane Cervin"
+  (oracle-id "4e964f31-c764-4af5-8c27-a46fd721fab4")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elk)
+  (pt 3 2)
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2)))

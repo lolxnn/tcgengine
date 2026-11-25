@@ -1,0 +1,6 @@
+name: Obzedat's Aid
+oracle_id: f3be91ce-e99b-4a51-a0f7-a000fd9d0e14
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): A permanent card is an artifact card, a creature card, an enchantment card, a land card, or a planeswalker card.
+- 2013-04-15 (wotc): If the target is an Aura card, you choose what it will enchant as Obzedat’s Aid resolves. If there’s nothing legal for it to enchant, it stays in the graveyard.

@@ -389,6 +389,17 @@ impl Game {
         }
     }
 
+    /// Whether a mana ability's statements all add mana: `produces` then reads all it makes.
+    fn only_adds_mana(&self, a: ManaAbility) -> bool {
+        let ManaAbility::Printed { card, ability } = a else { return true };
+        match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
+            Some(Ability::Activated { program, .. }) => {
+                program.body.iter().all(|s| matches!(s, Stmt::Verb(Verb::AddMana { .. })))
+            }
+            _ => false,
+        }
+    }
+
     /// Whether a mana ability does nothing but add fixed amounts of mana: `produces` is then no
     /// less than what it makes.
     fn fixed_mana(&self, a: ManaAbility) -> bool {
@@ -745,7 +756,8 @@ impl Game {
             // each unit as any of the colors ({R}{G}) is an upper bound, if the ability makes
             // nothing more than it shows.
             // (None of a fixed kind: no type to choose, 106.5; nothing to add.)
-            if n == 0 && mask == 0 && self.fixed_mana(a) {
+            // (Nor "{R} for each …" with none: Alena, found by XMage.)
+            if n == 0 && self.only_adds_mana(a) && !self.amount_reads_cost(a) {
                 continue;
             }
             if n != 1 && mask.count_ones() != 1 {

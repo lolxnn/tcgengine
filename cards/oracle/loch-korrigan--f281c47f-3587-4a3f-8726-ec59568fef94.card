@@ -1,0 +1,8 @@
+(card "Loch Korrigan"
+  (oracle-id "f281c47f-3587-4a3f-8726-ec59568fef94")
+  (cost {3}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; {U/B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {U/B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

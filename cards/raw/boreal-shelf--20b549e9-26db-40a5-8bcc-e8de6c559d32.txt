@@ -1,0 +1,8 @@
+name: Boreal Shelf
+oracle_id: 20b549e9-26db-40a5-8bcc-e8de6c559d32
+layout: normal
+mana_cost: 
+type_line: Snow Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W} or {U}.

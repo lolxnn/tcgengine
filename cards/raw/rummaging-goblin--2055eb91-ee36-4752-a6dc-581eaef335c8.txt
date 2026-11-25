@@ -1,0 +1,8 @@
+name: Rummaging Goblin
+oracle_id: 2055eb91-ee36-4752-a6dc-581eaef335c8
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Rogue
+power/toughness: 1/1
+oracle_text:
+  {T}, Discard a card: Draw a card.

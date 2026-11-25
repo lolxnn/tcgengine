@@ -1,0 +1,8 @@
+(card "Knotvine Mystic"
+  (oracle-id "5d045695-e4b3-4daa-bfab-d77640fedfd6")
+  (cost {R}{G}{W})
+  (types creature)
+  (subtypes elf druid)
+  (pt 2 2)
+  ; {1}, {T}: Add {R}{G}{W}.
+  (activated (cost {1} (tap)) (add-mana you {R}{G}{W})))

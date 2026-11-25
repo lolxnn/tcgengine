@@ -1,0 +1,10 @@
+name: Eyeless Watcher
+oracle_id: ba047b0b-d451-4566-8656-00b00611de8c
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Eldrazi Drone
+power/toughness: 1/1
+oracle_text:
+  Devoid (This card has no color.)
+  When this creature enters, create two 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token: Add {C}."
+keywords: Devoid

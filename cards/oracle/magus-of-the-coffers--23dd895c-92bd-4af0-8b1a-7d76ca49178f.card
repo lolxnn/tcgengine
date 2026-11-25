@@ -1,0 +1,9 @@
+(card "Magus of the Coffers"
+  (oracle-id "23dd895c-92bd-4af0-8b1a-7d76ca49178f")
+  (cost {4}{B})
+  (types creature)
+  (subtypes human wizard)
+  (pt 4 4)
+  ; {2}, {T}: Add {B} for each Swamp you control.
+  (activated (cost {2} (tap))
+    (add-mana you {B} :times (count (permanents (and (subtype swamp) (controlled-by you)))))))

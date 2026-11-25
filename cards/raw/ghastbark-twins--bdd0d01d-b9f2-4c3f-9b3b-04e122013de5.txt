@@ -1,0 +1,10 @@
+name: Ghastbark Twins
+oracle_id: bdd0d01d-b9f2-4c3f-9b3b-04e122013de5
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Treefolk
+power/toughness: 7/7
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  This creature can block an additional creature each combat.
+keywords: Trample

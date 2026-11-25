@@ -1,0 +1,5 @@
+name: True Love's Kiss
+oracle_id: 9506aba2-5e1d-48c5-ace8-4beb824ad8af
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): If the target artifact or enchantment is an illegal target by the time True Love's Kiss tries to resolve, the spell won't resolve. You won't draw a card or live happily ever after.

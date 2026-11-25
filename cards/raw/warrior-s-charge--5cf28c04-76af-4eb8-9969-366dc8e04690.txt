@@ -1,0 +1,7 @@
+name: Warrior's Charge
+oracle_id: 5cf28c04-76af-4eb8-9969-366dc8e04690
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  Creatures you control get +1/+1 until end of turn.

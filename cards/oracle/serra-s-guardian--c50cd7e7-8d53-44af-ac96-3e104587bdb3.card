@@ -1,0 +1,12 @@
+(card "Serra's Guardian"
+  (oracle-id "c50cd7e7-8d53-44af-ac96-3e104587bdb3")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 5 5)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; Other creatures you control have vigilance.
+  (static (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword vigilance)))))

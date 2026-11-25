@@ -1,0 +1,7 @@
+(card "Seismic Shudder"
+  (oracle-id "10c0f705-4c23-4761-afa9-4a29cf90e8ae")
+  (cost {1}{R})
+  (types instant)
+  ; Seismic Shudder deals 1 damage to each creature without flying.
+  (spell
+    (together (for-each c (permanents (and creature (not (has flying)))) (damage this 1 c)))))

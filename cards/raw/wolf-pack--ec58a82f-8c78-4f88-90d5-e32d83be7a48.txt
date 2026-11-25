@@ -1,0 +1,8 @@
+name: Wolf Pack
+oracle_id: ec58a82f-8c78-4f88-90d5-e32d83be7a48
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Creature — Wolf
+power/toughness: 7/6
+oracle_text:
+  You may have this creature assign its combat damage as though it weren't blocked.

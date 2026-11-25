@@ -1,0 +1,8 @@
+name: Annihilate
+oracle_id: 28f55673-7aa0-497e-8434-aa70df1b5e04
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Instant
+oracle_text:
+  Destroy target nonblack creature. It can't be regenerated.
+  Draw a card.

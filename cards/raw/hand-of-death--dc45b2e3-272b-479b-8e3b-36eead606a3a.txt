@@ -1,0 +1,7 @@
+name: Hand of Death
+oracle_id: dc45b2e3-272b-479b-8e3b-36eead606a3a
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target nonblack creature.

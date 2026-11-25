@@ -1,0 +1,7 @@
+name: Scragnoth
+oracle_id: 9e66f2d6-cc51-4747-914d-2c04e439da2b
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Side-effects of spells that would counter this card will still happen, because they happen even if the spell they’re trying to counter can’t be countered.
+- 2004-10-04 (wotc): Spells can target Scragnoth and affect it while it is on the stack. Only effects that counter spells are ignored.
+- 2004-10-04 (wotc): Spells with a side effect that only happens if a spell is countered do not have their side effect happen when the countering fails.

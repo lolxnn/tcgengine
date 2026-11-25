@@ -1,0 +1,8 @@
+name: Utopia Tree
+oracle_id: 73a9122c-60d2-4fdc-bc7b-3576bcbca241
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Plant
+power/toughness: 0/2
+oracle_text:
+  {T}: Add one mana of any color.

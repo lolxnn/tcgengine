@@ -1,0 +1,8 @@
+name: Lavastep Raider
+oracle_id: 3a96782b-e9c8-4bc5-845d-45f6bf7b8dc4
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/2
+oracle_text:
+  {2}{R}: This creature gets +2/+0 until end of turn.

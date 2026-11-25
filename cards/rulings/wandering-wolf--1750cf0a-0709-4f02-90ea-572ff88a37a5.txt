@@ -1,0 +1,5 @@
+name: Wandering Wolf
+oracle_id: 1750cf0a-0709-4f02-90ea-572ff88a37a5
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): The comparison of power is only done when blockers are declared. Increasing the power of a blocking creature (or decreasing the power of Wandering Wolf) after this point won’t cause any creature to stop blocking or become unblocked.

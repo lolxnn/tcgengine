@@ -1,0 +1,11 @@
+name: Cloudbound Moogle
+oracle_id: f718b520-d79d-4b91-9d85-de1f1c90c176
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Moogle
+power/toughness: 2/3
+oracle_text:
+  Flying
+  When this creature enters, put a +1/+1 counter on target creature.
+  Plainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)
+keywords: Flying, Plainscycling, Landcycling, Typecycling, Cycling

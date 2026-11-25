@@ -1,0 +1,5 @@
+name: Accursed Centaur
+oracle_id: b1e6921e-e460-4e58-82b0-d98ee31c279d
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If Accursed Centaur is the only creature on the battlefield, you must sacrifice it.

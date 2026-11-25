@@ -1,0 +1,8 @@
+name: Reckless Pangolin
+oracle_id: 1f384f19-7fb4-4120-8001-5b401b4debbd
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Pangolin
+power/toughness: 2/2
+oracle_text:
+  Whenever this creature attacks, it gets +1/+1 until end of turn.

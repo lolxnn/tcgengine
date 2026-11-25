@@ -1,0 +1,8 @@
+name: Enraged Ceratok
+oracle_id: e1f3f377-c7b1-474c-aed6-78b061d138c1
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Rhino
+power/toughness: 4/4
+oracle_text:
+  This creature can't be blocked by creatures with power 2 or less.

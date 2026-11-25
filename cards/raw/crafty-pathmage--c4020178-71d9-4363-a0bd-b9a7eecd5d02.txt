@@ -1,0 +1,8 @@
+name: Crafty Pathmage
+oracle_id: c4020178-71d9-4363-a0bd-b9a7eecd5d02
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  {T}: Target creature with power 2 or less can't be blocked this turn.

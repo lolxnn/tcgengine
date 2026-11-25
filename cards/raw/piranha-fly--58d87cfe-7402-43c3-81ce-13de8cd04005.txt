@@ -1,0 +1,10 @@
+name: Piranha Fly
+oracle_id: 58d87cfe-7402-43c3-81ce-13de8cd04005
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Fish Insect
+power/toughness: 2/1
+oracle_text:
+  Flying
+  This creature enters tapped.
+keywords: Flying

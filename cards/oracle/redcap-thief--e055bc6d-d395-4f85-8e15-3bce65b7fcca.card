@@ -1,0 +1,8 @@
+(card "Redcap Thief"
+  (oracle-id "e055bc6d-d395-4f85-8e15-3bce65b7fcca")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin rogue)
+  (pt 2 3)
+  ; When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters x (is this)) (create-treasures 1)))

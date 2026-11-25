@@ -1,0 +1,7 @@
+name: Seismic Shudder
+oracle_id: 10c0f705-4c23-4761-afa9-4a29cf90e8ae
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Seismic Shudder deals 1 damage to each creature without flying.

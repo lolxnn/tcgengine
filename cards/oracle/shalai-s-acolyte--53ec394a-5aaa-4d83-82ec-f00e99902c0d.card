@@ -1,0 +1,12 @@
+(card "Shalai's Acolyte"
+  (oracle-id "53ec394a-5aaa-4d83-82ec-f00e99902c0d")
+  (cost {4}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 4)
+  ; Kicker {1}{G} (You may pay an additional {1}{G} as you cast this spell.)
+  (keyword kicker {1}{G})
+  ; Flying
+  (keyword flying)
+  ; If this creature was kicked, it enters with two +1/+1 counters on it.
+  (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 2)))))

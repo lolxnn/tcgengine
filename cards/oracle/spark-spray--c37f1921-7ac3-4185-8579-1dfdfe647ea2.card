@@ -1,0 +1,8 @@
+(card "Spark Spray"
+  (oracle-id "c37f1921-7ac3-4185-8579-1dfdfe647ea2")
+  (cost {R})
+  (types instant)
+  ; Spark Spray deals 1 damage to any target.
+  (spell (target t any-target) (damage this 1 t))
+  ; Cycling {R} ({R}, Discard this card: Draw a card.)
+  (keyword cycling {R}))

@@ -1,0 +1,8 @@
+name: Humble Naturalist
+oracle_id: ff3a69a7-a244-4958-9e8b-d153942c1ba6
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Druid
+power/toughness: 1/3
+oracle_text:
+  {T}: Add one mana of any color. Spend this mana only to cast a creature spell.

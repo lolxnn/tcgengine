@@ -1,0 +1,8 @@
+name: Skittering Heartstopper
+oracle_id: d07f497e-4cf8-4e12-b17e-e3d58ff9df47
+layout: normal
+mana_cost: {B}
+type_line: Creature — Insect
+power/toughness: 1/2
+oracle_text:
+  {B}: This creature gains deathtouch until end of turn.

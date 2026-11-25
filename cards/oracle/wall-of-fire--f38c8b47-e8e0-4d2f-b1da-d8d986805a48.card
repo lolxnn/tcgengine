@@ -1,0 +1,10 @@
+(card "Wall of Fire"
+  (oracle-id "f38c8b47-e8e0-4d2f-b1da-d8d986805a48")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes wall)
+  (pt 0 5)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

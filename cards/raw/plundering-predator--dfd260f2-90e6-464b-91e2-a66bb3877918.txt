@@ -1,0 +1,10 @@
+name: Plundering Predator
+oracle_id: dfd260f2-90e6-464b-91e2-a66bb3877918
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Dragon
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature enters, you may discard a card. If you do, draw a card.
+keywords: Flying

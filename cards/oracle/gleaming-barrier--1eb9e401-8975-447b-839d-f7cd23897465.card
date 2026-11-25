@@ -1,0 +1,10 @@
+(card "Gleaming Barrier"
+  (oracle-id "1eb9e401-8975-447b-839d-f7cd23897465")
+  (cost {2})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; When this creature dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (dies x (is this)) (create-treasures 1)))

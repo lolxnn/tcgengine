@@ -1,0 +1,9 @@
+(card "Clash of Titans"
+  (oracle-id "198c05ca-fb2d-4f15-a28f-1dad36466a4f")
+  (cost {3}{R}{R})
+  (types instant)
+  ; Target creature fights another target creature. (Each deals damage equal to its power to the other.)
+  (spell
+    (target a creature-permanent)
+    (target b creature-permanent :other-than a)
+    (fight a b)))

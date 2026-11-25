@@ -1,0 +1,10 @@
+name: Screeching Harpy
+oracle_id: 58bbd316-e22c-4c23-8024-364122d1e9a2
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Harpy Beast
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {1}{B}: Regenerate this creature.
+keywords: Flying, Regenerate

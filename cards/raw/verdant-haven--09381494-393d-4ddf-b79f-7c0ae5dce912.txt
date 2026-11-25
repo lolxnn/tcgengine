@@ -1,0 +1,10 @@
+name: Verdant Haven
+oracle_id: 09381494-393d-4ddf-b79f-7c0ae5dce912
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  When this Aura enters, you gain 2 life.
+  Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.
+keywords: Enchant

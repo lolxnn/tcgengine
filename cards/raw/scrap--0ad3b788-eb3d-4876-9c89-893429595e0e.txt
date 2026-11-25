@@ -1,0 +1,9 @@
+name: Scrap
+oracle_id: 0ad3b788-eb3d-4876-9c89-893429595e0e
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Destroy target artifact.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

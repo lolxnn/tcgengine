@@ -1,0 +1,10 @@
+(card "Flame Jet"
+  (oracle-id "8a9d6a30-e2c2-4da5-ad3b-d64fb2b5543c")
+  (cost {1}{R})
+  (types sorcery)
+  ; Flame Jet deals 3 damage to target player or planeswalker.
+  (spell
+    (target t (players-or (permanents planeswalker)))
+    (damage this 3 t))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

@@ -1,0 +1,10 @@
+name: Charging Troll
+oracle_id: bbc1b96d-5a63-4091-a2c7-08bd289e0bf2
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Creature — Troll
+power/toughness: 3/3
+oracle_text:
+  Vigilance
+  {G}: Regenerate this creature.
+keywords: Vigilance, Regenerate

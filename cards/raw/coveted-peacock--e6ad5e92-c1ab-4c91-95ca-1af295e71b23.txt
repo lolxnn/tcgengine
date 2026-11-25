@@ -1,0 +1,10 @@
+name: Coveted Peacock
+oracle_id: e6ad5e92-c1ab-4c91-95ca-1af295e71b23
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Bird
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Whenever this creature attacks, you may goad target creature defending player controls. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)
+keywords: Flying, Goad

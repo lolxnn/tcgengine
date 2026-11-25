@@ -1,0 +1,10 @@
+name: Castaway's Despair
+oracle_id: 9dc4b172-da33-40c0-ab29-d68807dbe93f
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, tap enchanted creature.
+  Enchanted creature doesn't untap during its controller's untap step.
+keywords: Enchant

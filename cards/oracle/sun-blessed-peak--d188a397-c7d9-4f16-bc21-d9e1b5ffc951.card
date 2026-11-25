@@ -1,0 +1,9 @@
+(card "Sun-Blessed Peak"
+  (oracle-id "d188a397-c7d9-4f16-bc21-d9e1b5ffc951")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {R} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of R W)))
+  ; {4}, {T}, Sacrifice this land: Draw a card.
+  (activated (cost {4} (tap) (sacrifice s (permanents (is this)))) (draw you 1)))

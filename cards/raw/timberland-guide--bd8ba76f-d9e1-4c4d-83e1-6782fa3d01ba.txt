@@ -1,0 +1,8 @@
+name: Timberland Guide
+oracle_id: bd8ba76f-d9e1-4c4d-83e1-6782fa3d01ba
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Scout
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, put a +1/+1 counter on target creature.

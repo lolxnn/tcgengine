@@ -1,0 +1,9 @@
+name: Brazen Freebooter
+oracle_id: 13e8d063-eece-4f38-83f6-02403130defa
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Pirate
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

@@ -1,0 +1,10 @@
+(card "Thornwind Faeries"
+  (oracle-id "941a0e8d-c407-476b-9d0e-cffc1f8c6003")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes faerie)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap)) (target t any-target) (damage this 1 t)))

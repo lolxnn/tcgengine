@@ -1,0 +1,9 @@
+(card "Steppe Lynx"
+  (oracle-id "b16cef02-dcf8-4866-ac42-6ee929ddbea2")
+  (cost {W})
+  (types creature)
+  (subtypes cat)
+  (pt 0 1)
+  ; Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+  (triggered (enters x (and land (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

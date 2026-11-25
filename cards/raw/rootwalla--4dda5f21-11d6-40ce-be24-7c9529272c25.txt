@@ -1,0 +1,8 @@
+name: Rootwalla
+oracle_id: 4dda5f21-11d6-40ce-be24-7c9529272c25
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Lizard
+power/toughness: 2/2
+oracle_text:
+  {1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.

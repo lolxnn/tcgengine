@@ -1,0 +1,6 @@
+name: Ghoultree
+oracle_id: 5f2628e3-e29a-4d77-bc27-6e1ce240d192
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): Ghoultree’s ability can’t reduce the total cost to cast the spell below {G}.
+- 2025-01-24 (wotc): Once you begin to cast Ghoultree, no player may take actions until you’re done. Notably, opponents can’t try to remove creature cards from your graveyard to change Ghoultree’s cost.

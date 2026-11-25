@@ -1,0 +1,6 @@
+name: Cloudchaser Eagle
+oracle_id: add18787-2329-4355-a524-66fefda8d06e
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It destroys one of your enchantments if you are the only player with any enchantments.
+- 2004-10-04 (wotc): Nothing happens if there are no legal enchantments to target when it enters.

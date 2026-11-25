@@ -1,0 +1,8 @@
+(card "Flame Spirit"
+  (oracle-id "123bfa86-4265-448f-97cd-2c0614212862")
+  (cost {4}{R})
+  (types creature)
+  (subtypes elemental spirit)
+  (pt 2 3)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

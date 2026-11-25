@@ -1,0 +1,9 @@
+name: Oblivion Strike
+oracle_id: ad3564f5-11f7-456b-8881-4db00a18a2ed
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Devoid (This card has no color.)
+  Exile target creature.
+keywords: Devoid

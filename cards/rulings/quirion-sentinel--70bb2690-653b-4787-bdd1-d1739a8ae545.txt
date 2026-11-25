@@ -1,0 +1,8 @@
+name: Quirion Sentinel
+oracle_id: 70bb2690-653b-4787-bdd1-d1739a8ae545
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): This is not a mana ability. It uses the stack, and can be responded to.
+- 2009-10-01 (wotc): You get the mana whether you want it or not. If you don't spend it, it will disappear at the end of the current step (or phase).
+- 2011-01-25 (wotc): The triggered ability isn't a mana ability. It uses the stack and can be responded to.
+- 2011-01-25 (wotc): You get the mana whether you want it or not. If you don't spend it, it will disappear at the end of the current step (or phase).

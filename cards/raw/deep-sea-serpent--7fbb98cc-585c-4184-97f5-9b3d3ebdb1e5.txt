@@ -1,0 +1,8 @@
+name: Deep-Sea Serpent
+oracle_id: 7fbb98cc-585c-4184-97f5-9b3d3ebdb1e5
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Serpent
+power/toughness: 5/5
+oracle_text:
+  This creature can't attack unless defending player controls an Island.

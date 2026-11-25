@@ -1,0 +1,7 @@
+name: Quench
+oracle_id: fa1b722a-109e-4a43-bd7b-818292728cb3
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell unless its controller pays {2}.

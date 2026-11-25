@@ -1,0 +1,9 @@
+name: Kazandu Refuge
+oracle_id: 03332772-18b0-446a-a7e2-a4bdf38c4f0c
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {R} or {G}.

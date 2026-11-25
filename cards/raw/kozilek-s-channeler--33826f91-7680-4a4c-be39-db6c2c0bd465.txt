@@ -1,0 +1,8 @@
+name: Kozilek's Channeler
+oracle_id: 33826f91-7680-4a4c-be39-db6c2c0bd465
+layout: normal
+mana_cost: {5}
+type_line: Creature — Eldrazi
+power/toughness: 4/4
+oracle_text:
+  {T}: Add {C}{C}.

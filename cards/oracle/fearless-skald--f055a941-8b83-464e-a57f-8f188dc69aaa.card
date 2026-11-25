@@ -1,0 +1,14 @@
+(card "Fearless Skald"
+  (oracle-id "f055a941-8b83-464e-a57f-8f188dc69aaa")
+  (cost {4}{R})
+  (types creature)
+  (subtypes dwarf berserker)
+  (pt 3 2)
+  ; Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (if (holds t (not (is this)))
+      (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))
+  ; Double strike
+  (keyword double-strike))

@@ -1,0 +1,10 @@
+name: Battering Wurm
+oracle_id: fdcfa49a-70ed-48a4-b424-527a1698fd85
+layout: normal
+mana_cost: {6}{G}
+type_line: Creature — Wurm
+power/toughness: 4/3
+oracle_text:
+  Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)
+  Creatures with power less than this creature's power can't block it.
+keywords: Bloodthirst

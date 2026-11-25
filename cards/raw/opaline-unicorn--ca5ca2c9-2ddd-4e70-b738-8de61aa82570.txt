@@ -1,0 +1,8 @@
+name: Opaline Unicorn
+oracle_id: ca5ca2c9-2ddd-4e70-b738-8de61aa82570
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Unicorn
+power/toughness: 1/2
+oracle_text:
+  {T}: Add one mana of any color.

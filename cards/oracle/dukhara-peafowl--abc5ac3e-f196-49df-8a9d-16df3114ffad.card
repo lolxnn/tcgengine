@@ -1,0 +1,8 @@
+(card "Dukhara Peafowl"
+  (oracle-id "abc5ac3e-f196-49df-8a9d-16df3114ffad")
+  (cost {4})
+  (types artifact creature)
+  (subtypes bird)
+  (pt 2 4)
+  ; {U}: This creature gains flying until end of turn.
+  (activated (cost {U}) (effect :end-of-turn (affect this (add-ability (keyword flying))))))

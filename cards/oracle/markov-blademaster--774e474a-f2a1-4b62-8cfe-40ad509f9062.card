@@ -1,0 +1,11 @@
+(card "Markov Blademaster"
+  (oracle-id "774e474a-f2a1-4b62-8cfe-40ad509f9062")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes vampire warrior)
+  (pt 1 1)
+  ; Double strike (This creature deals both first-strike and regular combat damage.)
+  (keyword double-strike)
+  ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (put-counters this +1/+1 1)))

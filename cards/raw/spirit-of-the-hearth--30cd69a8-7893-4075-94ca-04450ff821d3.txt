@@ -1,0 +1,10 @@
+name: Spirit of the Hearth
+oracle_id: 30cd69a8-7893-4075-94ca-04450ff821d3
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Cat Spirit
+power/toughness: 4/5
+oracle_text:
+  Flying
+  You have hexproof. (You can't be the target of spells or abilities your opponents control.)
+keywords: Flying

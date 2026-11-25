@@ -1,0 +1,12 @@
+(card "Malevolent Whispers"
+  (oracle-id "b7ff27b6-7591-44b9-86b9-ee12f795ec25")
+  (cost {3}{R})
+  (types sorcery)
+  ; Gain control of target creature until end of turn. Untap that creature. It gets +2/+0 and gains haste until end of turn.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (control you)))
+    (untap t)
+    (effect :end-of-turn (affect t (modify-pt 2 0) (add-ability (keyword haste)))))
+  ; Madness {3}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+  (keyword madness {3}{R}))

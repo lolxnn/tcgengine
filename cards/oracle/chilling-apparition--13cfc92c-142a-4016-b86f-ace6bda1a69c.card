@@ -1,0 +1,12 @@
+(card "Chilling Apparition"
+  (oracle-id "13cfc92c-142a-4016-b86f-ace6bda1a69c")
+  (cost {2}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; {B}: Regenerate this creature.
+  (activated (cost {B}) (regenerate this))
+  ; Whenever this creature deals combat damage to a player, that player discards a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (choose d (cards-in p hand) :by p :hidden)
+    (discard d)))

@@ -1,0 +1,9 @@
+name: Expunge
+oracle_id: 4b1fee86-360d-41d8-9238-eff216376732
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Destroy target nonartifact, nonblack creature. It can't be regenerated.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

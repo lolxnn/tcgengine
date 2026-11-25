@@ -1,0 +1,5 @@
+name: Skeletal Kathari
+oracle_id: 5bcb63b4-6236-45c5-884d-188f8f5e8f02
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): You may sacrifice Skeletal Kathari to pay for its own regeneration ability. If you do, however, it won’t regenerate. It’ll just end up in its owner’s graveyard as a result of the sacrifice.

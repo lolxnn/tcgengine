@@ -1,0 +1,8 @@
+(card "Web Up"
+  (oracle-id "9b9b086c-d201-4574-a1e9-0d6f8de53d7d")
+  (cost {2}{W})
+  (types enchantment)
+  ; When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (exile-until t)))

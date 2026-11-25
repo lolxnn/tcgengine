@@ -1,0 +1,10 @@
+(card "Elephant Ambush"
+  (oracle-id "09386931-59bd-481f-bccc-32e8a8abc0f9")
+  (cost {2}{G}{G})
+  (types instant)
+  ; Create a 3/3 green Elephant creature token.
+  (spell
+    (create-tokens 1
+      (token "Elephant" (types creature) (subtypes elephant) (colors green) (pt 3 3))))
+  ; Flashback {6}{G}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {6}{G}{G}))

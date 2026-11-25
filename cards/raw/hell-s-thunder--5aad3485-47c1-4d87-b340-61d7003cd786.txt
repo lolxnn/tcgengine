@@ -1,0 +1,11 @@
+name: Hell's Thunder
+oracle_id: 5aad3485-47c1-4d87-b340-61d7003cd786
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 4/4
+oracle_text:
+  Flying, haste
+  At the beginning of the end step, sacrifice this creature.
+  Unearth {4}{R} ({4}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+keywords: Flying, Unearth, Haste

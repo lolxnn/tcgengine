@@ -1,0 +1,9 @@
+name: Angelsong
+oracle_id: fe7bad80-f853-4af9-82e2-5ccf8038d93b
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Prevent all combat damage that would be dealt this turn.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

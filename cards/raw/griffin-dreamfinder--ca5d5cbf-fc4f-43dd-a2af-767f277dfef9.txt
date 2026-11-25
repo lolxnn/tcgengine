@@ -1,0 +1,10 @@
+name: Griffin Dreamfinder
+oracle_id: ca5d5cbf-fc4f-43dd-a2af-767f277dfef9
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Griffin
+power/toughness: 1/4
+oracle_text:
+  Flying
+  When this creature enters, return target enchantment card from your graveyard to your hand.
+keywords: Flying

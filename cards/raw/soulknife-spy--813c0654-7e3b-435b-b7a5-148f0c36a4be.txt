@@ -1,0 +1,8 @@
+name: Soulknife Spy
+oracle_id: 813c0654-7e3b-435b-b7a5-148f0c36a4be
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Elf Rogue
+power/toughness: 3/2
+oracle_text:
+  Whenever this creature deals combat damage to a player, draw a card.

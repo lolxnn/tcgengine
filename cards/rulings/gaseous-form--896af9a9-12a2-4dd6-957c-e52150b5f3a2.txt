@@ -1,0 +1,5 @@
+name: Gaseous Form
+oracle_id: 896af9a9-12a2-4dd6-957c-e52150b5f3a2
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): The enchanted creature can still attack and block.

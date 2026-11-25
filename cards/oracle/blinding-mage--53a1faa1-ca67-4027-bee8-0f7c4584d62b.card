@@ -1,0 +1,8 @@
+(card "Blinding Mage"
+  (oracle-id "53a1faa1-ca67-4027-bee8-0f7c4584d62b")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 2)
+  ; {W}, {T}: Tap target creature.
+  (activated (cost {W} (tap)) (target t creature-permanent) (tap t)))

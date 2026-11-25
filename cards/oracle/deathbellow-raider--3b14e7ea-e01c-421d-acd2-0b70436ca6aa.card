@@ -1,0 +1,10 @@
+(card "Deathbellow Raider"
+  (oracle-id "3b14e7ea-e01c-421d-acd2-0b70436ca6aa")
+  (cost {1}{R})
+  (types creature)
+  (subtypes minotaur berserker)
+  (pt 2 3)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack)))
+  ; {2}{B}: Regenerate this creature.
+  (activated (cost {2}{B}) (regenerate this)))

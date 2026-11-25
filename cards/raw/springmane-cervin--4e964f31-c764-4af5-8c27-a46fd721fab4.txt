@@ -1,0 +1,8 @@
+name: Springmane Cervin
+oracle_id: 4e964f31-c764-4af5-8c27-a46fd721fab4
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elk
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, you gain 2 life.

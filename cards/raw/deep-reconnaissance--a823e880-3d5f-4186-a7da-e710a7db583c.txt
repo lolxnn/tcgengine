@@ -1,0 +1,9 @@
+name: Deep Reconnaissance
+oracle_id: a823e880-3d5f-4186-a7da-e710a7db583c
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  Flashback {4}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

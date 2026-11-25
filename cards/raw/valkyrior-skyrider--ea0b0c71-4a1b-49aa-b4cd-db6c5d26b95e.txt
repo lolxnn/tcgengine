@@ -1,0 +1,10 @@
+name: Valkyrior Skyrider
+oracle_id: ea0b0c71-4a1b-49aa-b4cd-db6c5d26b95e
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — God Warrior Hero
+power/toughness: 3/4
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  When this creature enters, you gain 4 life.
+keywords: Flying

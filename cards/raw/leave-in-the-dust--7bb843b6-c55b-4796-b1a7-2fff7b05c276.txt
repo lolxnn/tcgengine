@@ -1,0 +1,8 @@
+name: Leave in the Dust
+oracle_id: 7bb843b6-c55b-4796-b1a7-2fff7b05c276
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Return target nonland permanent to its owner's hand.
+  Draw a card.

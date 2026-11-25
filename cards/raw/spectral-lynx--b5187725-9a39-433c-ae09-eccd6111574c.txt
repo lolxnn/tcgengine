@@ -1,0 +1,10 @@
+name: Spectral Lynx
+oracle_id: b5187725-9a39-433c-ae09-eccd6111574c
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat Spirit
+power/toughness: 2/1
+oracle_text:
+  Protection from green
+  {B}: Regenerate this creature.
+keywords: Regenerate, Protection

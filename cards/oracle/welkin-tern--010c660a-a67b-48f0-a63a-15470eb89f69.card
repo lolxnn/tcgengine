@@ -1,0 +1,10 @@
+(card "Welkin Tern"
+  (oracle-id "010c660a-a67b-48f0-a63a-15470eb89f69")
+  (cost {1}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 2 1)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying)))))

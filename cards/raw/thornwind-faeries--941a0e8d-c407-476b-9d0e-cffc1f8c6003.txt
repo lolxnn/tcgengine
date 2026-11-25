@@ -1,0 +1,10 @@
+name: Thornwind Faeries
+oracle_id: 941a0e8d-c407-476b-9d0e-cffc1f8c6003
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Faerie
+power/toughness: 1/1
+oracle_text:
+  Flying
+  {T}: This creature deals 1 damage to any target.
+keywords: Flying

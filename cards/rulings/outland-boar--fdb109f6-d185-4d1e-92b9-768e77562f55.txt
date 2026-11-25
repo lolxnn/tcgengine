@@ -1,0 +1,5 @@
+name: Outland Boar
+oracle_id: fdb109f6-d185-4d1e-92b9-768e77562f55
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): Once a creature with power 3 or greater has blocked Outland Boar, changing the power of the blocking creature won’t cause Outland Boar to become unblocked.

@@ -1,0 +1,7 @@
+(card "Sunder from Within"
+  (oracle-id "09f75f28-09b9-4a6e-a1b0-671208d274d3")
+  (cost {2}{R}{R})
+  (types sorcery)
+  (subtypes arcane)
+  ; Destroy target artifact or land.
+  (spell (target t (permanents (or artifact land))) (destroy t)))

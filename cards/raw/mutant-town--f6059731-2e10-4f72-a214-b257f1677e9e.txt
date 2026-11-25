@@ -1,0 +1,9 @@
+name: Mutant Town
+oracle_id: f6059731-2e10-4f72-a214-b257f1677e9e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {G} or {U}.

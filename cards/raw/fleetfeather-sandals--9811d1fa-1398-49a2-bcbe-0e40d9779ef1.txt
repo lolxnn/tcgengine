@@ -1,0 +1,9 @@
+name: Fleetfeather Sandals
+oracle_id: 9811d1fa-1398-49a2-bcbe-0e40d9779ef1
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has flying and haste.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

@@ -1,0 +1,10 @@
+(card "Cinderbones"
+  (oracle-id "8e3c2f44-c4ca-4555-80c6-316e62c338dd")
+  (cost {2}{B})
+  (types creature)
+  (subtypes elemental skeleton)
+  (pt 1 1)
+  ; Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  (keyword wither)
+  ; {1}{B}: Regenerate this creature.
+  (activated (cost {1}{B}) (regenerate this)))

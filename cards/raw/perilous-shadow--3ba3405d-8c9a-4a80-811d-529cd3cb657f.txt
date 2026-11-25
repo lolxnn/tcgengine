@@ -1,0 +1,8 @@
+name: Perilous Shadow
+oracle_id: 3ba3405d-8c9a-4a80-811d-529cd3cb657f
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Insect Shade
+power/toughness: 0/4
+oracle_text:
+  {1}{B}: This creature gets +2/+2 until end of turn.

@@ -1,0 +1,10 @@
+(card "Dwarven Warriors"
+  (oracle-id "cfc553cd-3b4c-47a9-bffb-e5790befb32c")
+  (cost {2}{R})
+  (types creature)
+  (subtypes dwarf warrior)
+  (pt 1 1)
+  ; {T}: Target creature with power 2 or less can't be blocked this turn.
+  (activated (cost (tap))
+    (target t (permanents (and creature (power <= 2))))
+    (effect :end-of-turn (affect t (unblockable)))))

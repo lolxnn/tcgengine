@@ -1,0 +1,9 @@
+name: Orion
+oracle_id: 47e3aa22-8806-408f-b93e-0d0b800866f6
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {R} or {G}.

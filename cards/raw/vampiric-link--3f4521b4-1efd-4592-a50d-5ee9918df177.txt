@@ -1,0 +1,9 @@
+name: Vampiric Link
+oracle_id: 3f4521b4-1efd-4592-a50d-5ee9918df177
+layout: normal
+mana_cost: {B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Whenever enchanted creature deals damage, you gain that much life.
+keywords: Enchant

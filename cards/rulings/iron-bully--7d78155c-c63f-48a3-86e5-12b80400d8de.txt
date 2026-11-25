@@ -1,0 +1,5 @@
+name: Iron Bully
+oracle_id: 7d78155c-c63f-48a3-86e5-12b80400d8de
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Iron Bully can be the target of its own ability.

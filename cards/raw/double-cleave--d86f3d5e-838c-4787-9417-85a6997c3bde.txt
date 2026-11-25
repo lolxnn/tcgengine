@@ -1,0 +1,7 @@
+name: Double Cleave
+oracle_id: d86f3d5e-838c-4787-9417-85a6997c3bde
+layout: normal
+mana_cost: {1}{R/W}
+type_line: Instant
+oracle_text:
+  Target creature gains double strike until end of turn. (It deals both first-strike and regular combat damage.)

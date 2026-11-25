@@ -1,0 +1,9 @@
+name: Dematerialize
+oracle_id: d2fbad7d-d05a-4321-9aff-a93bd102a3f4
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Return target permanent to its owner's hand.
+  Flashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

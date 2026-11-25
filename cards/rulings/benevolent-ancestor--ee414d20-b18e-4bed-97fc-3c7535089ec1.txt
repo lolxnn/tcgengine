@@ -1,0 +1,5 @@
+name: Benevolent Ancestor
+oracle_id: ee414d20-b18e-4bed-97fc-3c7535089ec1
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If the target would be dealt damage by multiple sources at once, that player or that permanent’s controller chooses one of those sources at the time damage would be dealt, and 1 of that damage from that source is prevented.

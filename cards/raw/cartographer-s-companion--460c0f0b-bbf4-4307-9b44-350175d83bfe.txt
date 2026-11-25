@@ -1,0 +1,9 @@
+name: Cartographer's Companion
+oracle_id: 460c0f0b-bbf4-4307-9b44-350175d83bfe
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Gnome
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, create a Map token. (It's an artifact with "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.")
+keywords: Explore

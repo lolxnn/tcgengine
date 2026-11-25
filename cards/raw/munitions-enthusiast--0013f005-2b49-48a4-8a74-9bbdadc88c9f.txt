@@ -1,0 +1,10 @@
+name: Munitions Enthusiast
+oracle_id: 0013f005-2b49-48a4-8a74-9bbdadc88c9f
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Klingon Warrior
+power/toughness: 3/2
+oracle_text:
+  Trample
+  When this creature dies, it deals 1 damage to any target.
+keywords: Trample

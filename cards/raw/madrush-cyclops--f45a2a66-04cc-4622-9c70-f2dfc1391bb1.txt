@@ -1,0 +1,8 @@
+name: Madrush Cyclops
+oracle_id: f45a2a66-04cc-4622-9c70-f2dfc1391bb1
+layout: normal
+mana_cost: {1}{B}{R}{G}
+type_line: Creature — Cyclops Warrior
+power/toughness: 3/4
+oracle_text:
+  Creatures you control have haste.

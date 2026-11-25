@@ -1,0 +1,8 @@
+name: Shivan Oasis
+oracle_id: 9b64c0f4-b917-4a0d-b033-30ab71aab807
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R} or {G}.

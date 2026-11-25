@@ -1,0 +1,9 @@
+(card "Hero's Resolve"
+  (oracle-id "1854a99d-f8c7-45b3-83a2-98ae1c5b5b09")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+5.
+  (static (affect (enchanted) (modify-pt 1 5))))

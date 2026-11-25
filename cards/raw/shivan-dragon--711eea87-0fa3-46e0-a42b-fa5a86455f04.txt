@@ -1,0 +1,10 @@
+name: Shivan Dragon
+oracle_id: 711eea87-0fa3-46e0-a42b-fa5a86455f04
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Flying

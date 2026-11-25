@@ -1,0 +1,8 @@
+name: Knights of Dol Amroth
+oracle_id: 3f8b189e-775c-41ad-839a-153a3200c708
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Knight
+power/toughness: 3/3
+oracle_text:
+  Whenever you draw your second card each turn, put a +1/+1 counter on this creature.

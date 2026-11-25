@@ -1,0 +1,5 @@
+name: Cetacean Ops
+oracle_id: 64e39ec9-358a-4aa0-a7e9-164e8aa0b236
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Cetacean Ops's last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack without resolving.

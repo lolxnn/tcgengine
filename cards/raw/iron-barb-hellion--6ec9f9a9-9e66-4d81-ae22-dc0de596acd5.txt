@@ -1,0 +1,10 @@
+name: Iron-Barb Hellion
+oracle_id: 6ec9f9a9-9e66-4d81-ae22-dc0de596acd5
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Hellion Beast
+power/toughness: 5/4
+oracle_text:
+  Haste
+  This creature can't block.
+keywords: Haste

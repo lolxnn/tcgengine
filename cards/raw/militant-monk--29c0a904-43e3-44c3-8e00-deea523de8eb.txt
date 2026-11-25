@@ -1,0 +1,10 @@
+name: Militant Monk
+oracle_id: 29c0a904-43e3-44c3-8e00-deea523de8eb
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Human Monk Cleric
+power/toughness: 2/1
+oracle_text:
+  Vigilance
+  {T}: Prevent the next 1 damage that would be dealt to any target this turn.
+keywords: Vigilance

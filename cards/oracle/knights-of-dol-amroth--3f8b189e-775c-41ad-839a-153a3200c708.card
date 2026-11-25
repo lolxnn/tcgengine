@@ -1,0 +1,8 @@
+(card "Knights of Dol Amroth"
+  (oracle-id "3f8b189e-775c-41ad-839a-153a3200c708")
+  (cost {3}{U})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 3)
+  ; Whenever you draw your second card each turn, put a +1/+1 counter on this creature.
+  (triggered (draws you) :nth 2 (put-counters this +1/+1 1)))

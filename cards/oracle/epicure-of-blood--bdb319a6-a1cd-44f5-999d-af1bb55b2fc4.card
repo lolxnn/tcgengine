@@ -1,0 +1,8 @@
+(card "Epicure of Blood"
+  (oracle-id "bdb319a6-a1cd-44f5-999d-af1bb55b2fc4")
+  (cost {4}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 4 4)
+  ; Whenever you gain life, each opponent loses 1 life.
+  (triggered (gains-life p you) (together (for-each o (opponents) (lose-life o 1)))))

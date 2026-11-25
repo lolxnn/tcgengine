@@ -1,0 +1,8 @@
+(card "Bold Impaler"
+  (oracle-id "374e6c1b-5a9a-4d3f-8bff-2f6bc0419391")
+  (cost {R})
+  (types creature)
+  (subtypes vampire knight)
+  (pt 1 2)
+  ; {2}{R}: This creature gets +2/+0 until end of turn.
+  (activated (cost {2}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

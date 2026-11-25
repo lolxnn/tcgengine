@@ -1,0 +1,11 @@
+(card "Jewel Thief"
+  (oracle-id "470f0bbf-a0c9-4216-96f0-d400dac17aef")
+  (cost {2}{G})
+  (types creature)
+  (subtypes cat rogue)
+  (pt 3 3)
+  ; Vigilance, trample
+  (keyword vigilance)
+  (keyword trample)
+  ; When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters x (is this)) (create-treasures 1)))

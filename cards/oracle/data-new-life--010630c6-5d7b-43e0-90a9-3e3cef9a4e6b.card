@@ -1,0 +1,9 @@
+(card "Data, New Life"
+  (oracle-id "010630c6-5d7b-43e0-90a9-3e3cef9a4e6b")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes android scientist)
+  (pt 0 1)
+  ; Whenever you draw a card, put a +1/+1 counter on Data.
+  (triggered (draws you) (put-counters this +1/+1 1)))

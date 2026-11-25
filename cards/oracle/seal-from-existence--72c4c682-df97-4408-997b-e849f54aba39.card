@@ -1,0 +1,10 @@
+(card "Seal from Existence"
+  (oracle-id "72c4c682-df97-4408-997b-e849f54aba39")
+  (cost {1}{W}{W})
+  (types enchantment)
+  ; Ward {3} (Whenever this enchantment becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)
+  (keyword ward {3})
+  ; When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (exile-until t)))

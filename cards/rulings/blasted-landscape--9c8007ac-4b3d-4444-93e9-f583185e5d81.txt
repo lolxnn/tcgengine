@@ -1,0 +1,5 @@
+name: Blasted Landscape
+oracle_id: 9c8007ac-4b3d-4444-93e9-f583185e5d81
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.

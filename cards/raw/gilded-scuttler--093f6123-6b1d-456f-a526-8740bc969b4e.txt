@@ -1,0 +1,9 @@
+name: Gilded Scuttler
+oracle_id: 093f6123-6b1d-456f-a526-8740bc969b4e
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact Creature — Crab
+power/toughness: 1/3
+oracle_text:
+  This creature can't be blocked.
+  When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)

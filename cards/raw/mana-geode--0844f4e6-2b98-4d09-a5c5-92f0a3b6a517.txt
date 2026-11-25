@@ -1,0 +1,9 @@
+name: Mana Geode
+oracle_id: 0844f4e6-2b98-4d09-a5c5-92f0a3b6a517
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, scry 1.
+  {T}: Add one mana of any color.
+keywords: Scry

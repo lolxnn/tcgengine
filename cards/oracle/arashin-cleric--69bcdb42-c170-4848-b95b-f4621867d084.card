@@ -1,0 +1,8 @@
+(card "Arashin Cleric"
+  (oracle-id "69bcdb42-c170-4848-b95b-f4621867d084")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 3)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

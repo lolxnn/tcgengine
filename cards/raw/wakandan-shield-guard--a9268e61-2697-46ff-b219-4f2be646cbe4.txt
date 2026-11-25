@@ -1,0 +1,8 @@
+name: Wakandan Shield Guard
+oracle_id: a9268e61-2697-46ff-b219-4f2be646cbe4
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, create a 1/1 white Soldier creature token.

@@ -1,0 +1,9 @@
+name: Andoria
+oracle_id: 79134f5e-94db-4a40-ba75-2569b839cf35
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {U} or {R}.

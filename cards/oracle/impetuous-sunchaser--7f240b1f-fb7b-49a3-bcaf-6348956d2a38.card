@@ -1,0 +1,11 @@
+(card "Impetuous Sunchaser"
+  (oracle-id "7f240b1f-fb7b-49a3-bcaf-6348956d2a38")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

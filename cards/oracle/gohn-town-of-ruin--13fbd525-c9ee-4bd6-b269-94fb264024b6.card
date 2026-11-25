@@ -1,0 +1,8 @@
+(card "Gohn, Town of Ruin"
+  (oracle-id "13fbd525-c9ee-4bd6-b269-94fb264024b6")
+  (types land)
+  (subtypes town)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {B} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of B G))))

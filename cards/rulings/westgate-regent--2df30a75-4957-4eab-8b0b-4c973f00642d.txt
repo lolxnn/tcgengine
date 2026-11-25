@@ -1,0 +1,5 @@
+name: Westgate Regent
+oracle_id: 2df30a75-4957-4eab-8b0b-4c973f00642d
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): If a player casts a spell that targets multiple permanents their opponent controls with ward, each of those ward abilities will trigger. If that player doesn't pay for all of them, the spell will be countered.

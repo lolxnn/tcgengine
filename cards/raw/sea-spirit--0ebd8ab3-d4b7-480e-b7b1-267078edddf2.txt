@@ -1,0 +1,8 @@
+name: Sea Spirit
+oracle_id: 0ebd8ab3-d4b7-480e-b7b1-267078edddf2
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Elemental Spirit
+power/toughness: 2/3
+oracle_text:
+  {U}: This creature gets +1/+0 until end of turn.

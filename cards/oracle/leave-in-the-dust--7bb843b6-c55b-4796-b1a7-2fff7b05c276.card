@@ -1,0 +1,10 @@
+(card "Leave in the Dust"
+  (oracle-id "7bb843b6-c55b-4796-b1a7-2fff7b05c276")
+  (cost {3}{U})
+  (types instant)
+  ; Return target nonland permanent to its owner's hand.
+  ; Draw a card.
+  (spell
+    (target t (permanents (not land)))
+    (move t :to hand)
+    (draw you 1)))

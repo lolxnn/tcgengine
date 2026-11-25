@@ -1,0 +1,8 @@
+name: Noggle Bridgebreaker
+oracle_id: d7e127e4-56fd-4116-9c1a-421beab58e5c
+layout: normal
+mana_cost: {2}{U/R}{U/R}
+type_line: Creature — Noggle Rogue
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, return a land you control to its owner's hand.

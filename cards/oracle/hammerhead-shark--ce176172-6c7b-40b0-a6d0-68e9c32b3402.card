@@ -1,0 +1,9 @@
+(card "Hammerhead Shark"
+  (oracle-id "ce176172-6c7b-40b0-a6d0-68e9c32b3402")
+  (cost {1}{U})
+  (types creature)
+  (subtypes shark)
+  (pt 2 3)
+  ; This creature can't attack unless defending player controls an Island.
+  (static (affect this
+    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d))))))))

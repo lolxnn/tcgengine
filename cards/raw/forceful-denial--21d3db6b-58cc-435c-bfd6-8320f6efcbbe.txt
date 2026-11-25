@@ -1,0 +1,9 @@
+name: Forceful Denial
+oracle_id: 21d3db6b-58cc-435c-bfd6-8320f6efcbbe
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  Counter target spell.
+keywords: Cascade

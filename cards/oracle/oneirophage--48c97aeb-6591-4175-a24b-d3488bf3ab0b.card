@@ -1,0 +1,10 @@
+(card "Oneirophage"
+  (oracle-id "48c97aeb-6591-4175-a24b-d3488bf3ab0b")
+  (cost {3}{U})
+  (types creature)
+  (subtypes squid illusion)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever you draw a card, put a +1/+1 counter on this creature.
+  (triggered (draws you) (put-counters this +1/+1 1)))

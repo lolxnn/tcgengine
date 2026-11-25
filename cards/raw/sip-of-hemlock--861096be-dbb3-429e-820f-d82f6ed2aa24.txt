@@ -1,0 +1,7 @@
+name: Sip of Hemlock
+oracle_id: 861096be-dbb3-429e-820f-d82f6ed2aa24
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target creature. Its controller loses 2 life.

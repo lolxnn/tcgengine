@@ -1,0 +1,9 @@
+name: Assert Authority
+oracle_id: 085bc7be-bd44-40af-8e8f-a1a8006fe22c
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Instant
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  Counter target spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.
+keywords: Affinity

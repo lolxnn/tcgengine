@@ -1,0 +1,8 @@
+name: Painted Bluffs
+oracle_id: b66deeb5-7371-4f06-b10e-d65165bc07b2
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.

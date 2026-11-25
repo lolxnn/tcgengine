@@ -1,0 +1,5 @@
+name: Orion
+oracle_id: 47e3aa22-8806-408f-b93e-0d0b800866f6
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Planet is a land subtype with no special meaning. It doesn't grant the land any intrinsic abilities.

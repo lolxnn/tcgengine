@@ -1,0 +1,5 @@
+name: Misleading Motes
+oracle_id: 09eec5a2-7835-4b24-9dd1-594612ee9152
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): The creature's owner chooses whether to put it on the top or bottom of their library. If multiple cards are put into the library this way (such as when the spell targets a melded permanent), that creature's owner puts all the cards on top or all the cards on the bottom. They put them in whatever order they wish, and do not need to reveal the order.

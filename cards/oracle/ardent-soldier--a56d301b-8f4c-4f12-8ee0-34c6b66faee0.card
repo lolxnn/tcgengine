@@ -1,0 +1,12 @@
+(card "Ardent Soldier"
+  (oracle-id "a56d301b-8f4c-4f12-8ee0-34c6b66faee0")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 2)
+  ; Kicker {2} (You may pay an additional {2} as you cast this spell.)
+  (keyword kicker {2})
+  ; Vigilance
+  (keyword vigilance)
+  ; If this creature was kicked, it enters with a +1/+1 counter on it.
+  (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 1)))))

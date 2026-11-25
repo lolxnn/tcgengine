@@ -1,0 +1,7 @@
+name: Eviscerate
+oracle_id: c3a89c67-1931-4d42-98c8-94a40cfd046e
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target creature.

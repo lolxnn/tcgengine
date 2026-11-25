@@ -1,0 +1,9 @@
+name: Pygmy Pyrosaur
+oracle_id: 667c39bc-92d6-4fee-bced-95f0e1f21455
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Lizard
+power/toughness: 1/1
+oracle_text:
+  This creature can't block.
+  {R}: This creature gets +1/+0 until end of turn.

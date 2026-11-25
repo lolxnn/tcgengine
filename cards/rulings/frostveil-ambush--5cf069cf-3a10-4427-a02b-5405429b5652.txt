@@ -1,0 +1,5 @@
+name: Frostveil Ambush
+oracle_id: 5cf069cf-3a10-4427-a02b-5405429b5652
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Frostveil Ambush can target a creature that’s already tapped. That creature won’t untap during its controller’s next untap step.

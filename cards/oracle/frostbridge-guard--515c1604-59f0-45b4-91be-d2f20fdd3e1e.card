@@ -1,0 +1,8 @@
+(card "Frostbridge Guard"
+  (oracle-id "515c1604-59f0-45b4-91be-d2f20fdd3e1e")
+  (cost {1}{W})
+  (types creature)
+  (subtypes elemental soldier)
+  (pt 2 2)
+  ; {2}{W}, {T}: Tap target creature.
+  (activated (cost {2}{W} (tap)) (target t creature-permanent) (tap t)))

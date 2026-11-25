@@ -1,0 +1,6 @@
+(card "Spring of Eternal Peace"
+  (oracle-id "6fcdb870-a1b6-49fe-8b5c-cdde074a7f7d")
+  (cost {3}{G}{G})
+  (types sorcery)
+  ; You gain 8 life.
+  (spell (gain-life you 8)))

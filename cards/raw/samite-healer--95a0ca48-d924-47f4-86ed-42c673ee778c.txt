@@ -1,0 +1,8 @@
+name: Samite Healer
+oracle_id: 95a0ca48-d924-47f4-86ed-42c673ee778c
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  {T}: Prevent the next 1 damage that would be dealt to any target this turn.

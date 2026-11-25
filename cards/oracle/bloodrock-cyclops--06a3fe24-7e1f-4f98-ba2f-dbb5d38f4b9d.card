@@ -1,0 +1,8 @@
+(card "Bloodrock Cyclops"
+  (oracle-id "06a3fe24-7e1f-4f98-ba2f-dbb5d38f4b9d")
+  (cost {2}{R})
+  (types creature)
+  (subtypes cyclops)
+  (pt 3 3)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

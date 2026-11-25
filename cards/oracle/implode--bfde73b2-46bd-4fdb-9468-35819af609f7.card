@@ -1,0 +1,10 @@
+(card "Implode"
+  (oracle-id "bfde73b2-46bd-4fdb-9468-35819af609f7")
+  (cost {4}{R})
+  (types sorcery)
+  ; Destroy target land.
+  ; Draw a card.
+  (spell
+    (target t (permanents land))
+    (destroy t)
+    (draw you 1)))

@@ -1,0 +1,5 @@
+name: Inspired Charge
+oracle_id: d465a3d6-5830-456c-8e7a-908b464db846
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): The set of creatures affected by Inspired Charge is determined as the spell resolves. Creatures you begin to control later in the turn and noncreature permanents that become creatures later in the turn won't get +2/+1.

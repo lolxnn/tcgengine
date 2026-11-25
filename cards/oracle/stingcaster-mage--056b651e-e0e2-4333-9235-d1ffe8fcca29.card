@@ -1,0 +1,12 @@
+(card "Stingcaster Mage"
+  (oracle-id "056b651e-e0e2-4333-9235-d1ffe8fcca29")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; Haste
+  (keyword haste)
+  ; When this creature enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard (or instant sorcery)))
+    (effect :end-of-turn (affect t (add-ability (keyword flashback (mana-cost-of it)))))))

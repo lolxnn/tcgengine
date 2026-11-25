@@ -1,0 +1,8 @@
+(card "Umbral Expanse"
+  (oracle-id "5a1dfc60-645d-4bc0-8883-e06ed9c80706")
+  (types land)
+  (subtypes plains swamp)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

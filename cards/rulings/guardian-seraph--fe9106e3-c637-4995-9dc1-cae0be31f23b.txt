@@ -1,0 +1,7 @@
+name: Guardian Seraph
+oracle_id: fe9106e3-c637-4995-9dc1-cae0be31f23b
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Spells and permanents have controllers, but cards that aren’t on the stack or the battlefield don’t. If a source without a controller (such as a cycled Jund Sojourners, for example) would deal damage to you, 1 of that damage is prevented if an opponent owns that source.
+- 2009-10-01 (wotc): The effects from multiple Guardian Seraphs are cumulative.
+- 2009-10-01 (wotc): This ability prevents 1 damage from each source an opponent controls each time that source would deal damage to you. It prevents 1 of any damage, not just combat damage.

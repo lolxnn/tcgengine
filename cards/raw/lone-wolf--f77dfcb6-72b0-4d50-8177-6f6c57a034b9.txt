@@ -1,0 +1,8 @@
+name: Lone Wolf
+oracle_id: f77dfcb6-72b0-4d50-8177-6f6c57a034b9
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Wolf
+power/toughness: 2/2
+oracle_text:
+  You may have this creature assign its combat damage as though it weren't blocked.

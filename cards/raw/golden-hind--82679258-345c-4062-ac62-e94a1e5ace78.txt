@@ -1,0 +1,8 @@
+name: Golden Hind
+oracle_id: 82679258-345c-4062-ac62-e94a1e5ace78
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elk
+power/toughness: 2/1
+oracle_text:
+  {T}: Add {G}.

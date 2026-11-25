@@ -1,0 +1,10 @@
+(card "Grey Havens Navigator"
+  (oracle-id "14291205-1ac2-4804-b365-4f65377d5803")
+  (cost {2}{U})
+  (types creature)
+  (subtypes elf pilot)
+  (pt 3 2)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, scry 1.
+  (triggered (enters x (is this)) (scry you 1)))

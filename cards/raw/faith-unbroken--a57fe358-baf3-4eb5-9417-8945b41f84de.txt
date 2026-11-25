@@ -1,0 +1,10 @@
+name: Faith Unbroken
+oracle_id: a57fe358-baf3-4eb5-9417-8945b41f84de
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature you control
+  When this Aura enters, exile target creature an opponent controls until this Aura leaves the battlefield.
+  Enchanted creature gets +2/+2.
+keywords: Enchant

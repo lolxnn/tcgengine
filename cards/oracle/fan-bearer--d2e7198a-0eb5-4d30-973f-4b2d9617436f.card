@@ -1,0 +1,8 @@
+(card "Fan Bearer"
+  (oracle-id "d2e7198a-0eb5-4d30-973f-4b2d9617436f")
+  (cost {W})
+  (types creature)
+  (subtypes zombie)
+  (pt 1 2)
+  ; {2}, {T}: Tap target creature.
+  (activated (cost {2} (tap)) (target t creature-permanent) (tap t)))

@@ -1,0 +1,8 @@
+name: Jhessian Infiltrator
+oracle_id: 6ec8dc98-adc7-4fc3-94e5-31037235ceab
+layout: normal
+mana_cost: {G}{U}
+type_line: Creature — Human Rogue
+power/toughness: 2/2
+oracle_text:
+  This creature can't be blocked.

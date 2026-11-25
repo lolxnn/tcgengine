@@ -1,0 +1,10 @@
+name: Warden of Geometries
+oracle_id: 448da389-81db-4931-9cf7-3fde0ce9392f
+layout: normal
+mana_cost: {4}
+type_line: Creature — Eldrazi Drone
+power/toughness: 2/3
+oracle_text:
+  Vigilance
+  {T}: Add {C}. ({C} represents colorless mana.)
+keywords: Vigilance

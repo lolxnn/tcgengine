@@ -1,0 +1,11 @@
+name: Saiba Cryptomancer
+oracle_id: 15f89b06-5025-4c9f-bf51-e25bc5c2dd6b
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Moonfolk Ninja
+power/toughness: 0/1
+oracle_text:
+  Flash
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  Hexproof
+keywords: Backup, Hexproof, Flash

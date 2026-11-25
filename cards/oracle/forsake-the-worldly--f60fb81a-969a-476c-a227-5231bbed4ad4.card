@@ -1,0 +1,8 @@
+(card "Forsake the Worldly"
+  (oracle-id "f60fb81a-969a-476c-a227-5231bbed4ad4")
+  (cost {2}{W})
+  (types instant)
+  ; Exile target artifact or enchantment.
+  (spell (target t (permanents (or artifact enchantment))) (exile t))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

@@ -1,0 +1,10 @@
+name: Loxodon Stalwart
+oracle_id: 6b2eb774-08f3-46cb-aeca-2ab82fdd5f03
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Elephant Soldier
+power/toughness: 3/3
+oracle_text:
+  Vigilance
+  {W}: This creature gets +0/+1 until end of turn.
+keywords: Vigilance

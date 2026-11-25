@@ -1,0 +1,8 @@
+name: Wistful Selkie
+oracle_id: 4503d0fb-842d-49f1-9769-8509ff0f2ce1
+layout: normal
+mana_cost: {G/U}{G/U}{G/U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, draw a card.

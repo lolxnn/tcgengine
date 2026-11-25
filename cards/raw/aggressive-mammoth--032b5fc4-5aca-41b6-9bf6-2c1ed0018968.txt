@@ -1,0 +1,10 @@
+name: Aggressive Mammoth
+oracle_id: 032b5fc4-5aca-41b6-9bf6-2c1ed0018968
+layout: normal
+mana_cost: {3}{G}{G}{G}
+type_line: Creature — Elephant
+power/toughness: 8/8
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  Other creatures you control have trample.
+keywords: Trample

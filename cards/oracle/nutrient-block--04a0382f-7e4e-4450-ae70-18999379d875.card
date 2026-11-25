@@ -1,0 +1,11 @@
+(card "Nutrient Block"
+  (oracle-id "04a0382f-7e4e-4450-ae70-18999379d875")
+  (cost {1})
+  (types artifact)
+  (subtypes food)
+  ; Indestructible (Effects that say "destroy" don't destroy this artifact.)
+  (keyword indestructible)
+  ; {2}, {T}, Sacrifice this artifact: You gain 3 life.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this)))) (gain-life you 3))
+  ; When this artifact is put into a graveyard from the battlefield, draw a card.
+  (triggered (moves x (is this) :from battlefield :to graveyard) (draw you 1)))

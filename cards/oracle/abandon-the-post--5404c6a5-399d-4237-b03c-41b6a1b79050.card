@@ -1,0 +1,10 @@
+(card "Abandon the Post"
+  (oracle-id "5404c6a5-399d-4237-b03c-41b6a1b79050")
+  (cost {1}{R})
+  (types sorcery)
+  ; Up to two target creatures can't block this turn.
+  (spell
+    (target ts creature-permanent :up-to 2)
+    (effect :end-of-turn (affect ts (cant-block))))
+  ; Flashback {3}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {3}{R}))

@@ -1,0 +1,11 @@
+(card "Argivian Blacksmith"
+  (oracle-id "80240b6b-d20d-4dfb-a2c5-c272c3b43a70")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 2)
+  ; {T}: Prevent the next 2 damage that would be dealt to target artifact creature this turn.
+  (activated (cost (tap))
+    (target t (permanents (and artifact creature)))
+    (effect (:next-time :this-turn)
+      (prevent (dealt-damage :to-object (o (is t))) :amount 2))))

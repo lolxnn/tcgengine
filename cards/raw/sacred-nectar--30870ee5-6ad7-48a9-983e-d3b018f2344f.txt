@@ -1,0 +1,7 @@
+name: Sacred Nectar
+oracle_id: 30870ee5-6ad7-48a9-983e-d3b018f2344f
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  You gain 4 life.

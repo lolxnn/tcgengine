@@ -1,0 +1,8 @@
+name: Unhallowed Phalanx
+oracle_id: 94c98a3b-9c3e-497f-b954-8f2248ca01ac
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Zombie Soldier
+power/toughness: 1/13
+oracle_text:
+  This creature enters tapped.

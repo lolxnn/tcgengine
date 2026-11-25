@@ -1,0 +1,9 @@
+name: Valakut Predator
+oracle_id: b86a5d90-0820-46cb-b43c-c03a423a3a9f
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Elemental
+power/toughness: 2/2
+oracle_text:
+  Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+keywords: Landfall

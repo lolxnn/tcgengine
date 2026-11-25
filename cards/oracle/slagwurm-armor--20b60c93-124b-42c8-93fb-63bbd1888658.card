@@ -1,0 +1,9 @@
+(card "Slagwurm Armor"
+  (oracle-id "20b60c93-124b-42c8-93fb-63bbd1888658")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +0/+6.
+  (static (affect (enchanted) (modify-pt 0 6)))
+  ; Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

@@ -1,0 +1,9 @@
+(card "Hardened-Scale Armor"
+  (oracle-id "9eb58db8-7934-485c-8606-fb1a6cc60d42")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +3/+3.
+  (static (affect (enchanted) (modify-pt 3 3))))

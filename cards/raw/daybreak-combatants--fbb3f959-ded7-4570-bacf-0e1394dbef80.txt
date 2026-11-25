@@ -1,0 +1,10 @@
+name: Daybreak Combatants
+oracle_id: fbb3f959-ded7-4570-bacf-0e1394dbef80
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  When this creature enters, target creature gets +2/+0 until end of turn.
+keywords: Haste

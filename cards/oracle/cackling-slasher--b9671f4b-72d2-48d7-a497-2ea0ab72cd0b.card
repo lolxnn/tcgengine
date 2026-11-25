@@ -1,0 +1,12 @@
+(card "Cackling Slasher"
+  (oracle-id "b9671f4b-72d2-48d7-a497-2ea0ab72cd0b")
+  (cost {3}{B})
+  (types creature)
+  (subtypes human assassin)
+  (pt 3 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; This creature enters with a +1/+1 counter on it if a creature died this turn.
+  (static
+    (replace (enters h (is this)) :if (> (this-turn (dies d creature)) 0)
+      (modify (with-counters +1/+1 1)))))

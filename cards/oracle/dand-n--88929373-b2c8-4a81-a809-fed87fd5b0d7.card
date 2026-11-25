@@ -1,0 +1,12 @@
+(card "Dandân"
+  (oracle-id "88929373-b2c8-4a81-a809-fed87fd5b0d7")
+  (cost {U}{U})
+  (types creature)
+  (subtypes fish)
+  (pt 4 1)
+  ; This creature can't attack unless defending player controls an Island.
+  (static (affect this
+    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d)))))))
+  ; When you control no Islands, sacrifice this creature.
+  (triggered (state (not (exists (permanents (and land (subtype island) (controlled-by you))))))
+    (sacrifice this)))

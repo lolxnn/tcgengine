@@ -1,0 +1,8 @@
+name: Ridgeline Rager
+oracle_id: 54e7a6d4-d405-4627-93ab-8d8bd945fe02
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Beast
+power/toughness: 1/2
+oracle_text:
+  {R}: This creature gets +1/+0 until end of turn.

@@ -1,0 +1,8 @@
+(card "Igneous Cur"
+  (oracle-id "0d899095-cef7-43d2-aaf7-eb73b62f5ec8")
+  (cost {1}{R})
+  (types creature)
+  (subtypes elemental dog)
+  (pt 1 2)
+  ; {1}{R}: This creature gets +2/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

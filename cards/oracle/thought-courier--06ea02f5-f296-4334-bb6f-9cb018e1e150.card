@@ -1,0 +1,11 @@
+(card "Thought Courier"
+  (oracle-id "06ea02f5-f296-4334-bb6f-9cb018e1e150")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; {T}: Draw a card, then discard a card.
+  (activated (cost (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

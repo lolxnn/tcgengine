@@ -1,0 +1,8 @@
+name: Inspired Insurgent
+oracle_id: 5863c67b-a47c-4466-8bd1-210ab26e0d3f
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Peasant Ally
+power/toughness: 2/2
+oracle_text:
+  {1}, Sacrifice this creature: Destroy target artifact or enchantment.

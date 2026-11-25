@@ -1,0 +1,8 @@
+(card "Koala-Sheep"
+  (oracle-id "2e0226eb-20a3-488c-8f2b-f99a5b4d0cf4")
+  (cost {2}{W})
+  (types creature)
+  (subtypes bear sheep)
+  (pt 3 2)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

@@ -1,0 +1,9 @@
+(card "+2 Mace"
+  (oracle-id "629fe1be-272d-465f-b9b1-2ce177410f13")
+  (cost {1}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2.
+  (static (affect (enchanted) (modify-pt 2 2)))
+  ; Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

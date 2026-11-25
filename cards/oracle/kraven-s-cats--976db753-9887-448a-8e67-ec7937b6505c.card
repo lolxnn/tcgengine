@@ -1,0 +1,9 @@
+(card "Kraven's Cats"
+  (oracle-id "976db753-9887-448a-8e67-ec7937b6505c")
+  (cost {1}{G})
+  (types creature)
+  (subtypes cat villain)
+  (pt 2 2)
+  ; {2}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+  (activated (cost {2}{G}) :once-each-turn
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

@@ -1,0 +1,10 @@
+(card "Tibalt's Rager"
+  (oracle-id "0d7d8f4f-abf3-408b-a289-1dd6a3ebdbf6")
+  (cost {1}{R})
+  (types creature)
+  (subtypes devil)
+  (pt 1 2)
+  ; When this creature dies, it deals 1 damage to any target.
+  (triggered (dies x (is this)) (target t any-target) (damage this 1 t))
+  ; {1}{R}: This creature gets +2/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

@@ -1,0 +1,8 @@
+name: Skeleton Archer
+oracle_id: 3792763c-7aa0-4055-b8a1-3257e0443ef1
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Skeleton Archer
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, it deals 1 damage to any target.

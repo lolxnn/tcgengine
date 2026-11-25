@@ -1,0 +1,12 @@
+(card "Canyon Crawler"
+  (oracle-id "bac94fc9-808b-4dc9-b405-408dd2aa6194")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes spider beast)
+  (pt 6 6)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; When this creature enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (enters x (is this)) (create-food 1))
+  ; Swampcycling {2} ({2}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype swamp) {2}))

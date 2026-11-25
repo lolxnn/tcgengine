@@ -1,0 +1,10 @@
+(card "Lionheart Maverick"
+  (oracle-id "5058b9f1-9941-495d-9eed-554ae2f6d500")
+  (cost {W})
+  (types creature)
+  (subtypes human knight)
+  (pt 1 1)
+  ; Vigilance
+  (keyword vigilance)
+  ; {4}{W}: This creature gets +1/+2 until end of turn.
+  (activated (cost {4}{W}) (effect :end-of-turn (affect this (modify-pt 1 2)))))

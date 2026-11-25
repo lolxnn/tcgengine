@@ -1,0 +1,9 @@
+name: Razaketh's Rite
+oracle_id: 0ab0be8e-d6be-411b-827f-584bb5d03766
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Search your library for a card, put that card into your hand, then shuffle.
+  Cycling {B} ({B}, Discard this card: Draw a card.)
+keywords: Cycling

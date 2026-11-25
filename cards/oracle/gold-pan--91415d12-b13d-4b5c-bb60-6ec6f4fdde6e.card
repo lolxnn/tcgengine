@@ -1,0 +1,11 @@
+(card "Gold Pan"
+  (oracle-id "91415d12-b13d-4b5c-bb60-6ec6f4fdde6e")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters x (is this)) (create-treasures 1))
+  ; Equipped creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

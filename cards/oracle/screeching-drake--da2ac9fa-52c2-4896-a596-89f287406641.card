@@ -1,0 +1,13 @@
+(card "Screeching Drake"
+  (oracle-id "da2ac9fa-52c2-4896-a596-89f287406641")
+  (cost {3}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, draw a card, then discard a card.
+  (triggered (enters e (is this))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

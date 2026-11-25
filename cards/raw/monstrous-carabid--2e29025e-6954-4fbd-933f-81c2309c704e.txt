@@ -1,0 +1,10 @@
+name: Monstrous Carabid
+oracle_id: 2e29025e-6954-4fbd-933f-81c2309c704e
+layout: normal
+mana_cost: {3}{B}{R}
+type_line: Creature — Insect
+power/toughness: 4/4
+oracle_text:
+  This creature attacks each combat if able.
+  Cycling {B/R} ({B/R}, Discard this card: Draw a card.)
+keywords: Cycling

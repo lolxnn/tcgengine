@@ -1,0 +1,7 @@
+name: Throttle
+oracle_id: 01823ab7-b9f6-48bc-b45c-9b0fabc6f657
+layout: normal
+mana_cost: {4}{B}
+type_line: Instant
+oracle_text:
+  Target creature gets -4/-4 until end of turn.

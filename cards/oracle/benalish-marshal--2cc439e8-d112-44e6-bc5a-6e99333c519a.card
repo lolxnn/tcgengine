@@ -1,0 +1,8 @@
+(card "Benalish Marshal"
+  (oracle-id "2cc439e8-d112-44e6-bc5a-6e99333c519a")
+  (cost {W}{W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 3)
+  ; Other creatures you control get +1/+1.
+  (static (affect (permanents (and creature other (controlled-by you))) (modify-pt 1 1))))

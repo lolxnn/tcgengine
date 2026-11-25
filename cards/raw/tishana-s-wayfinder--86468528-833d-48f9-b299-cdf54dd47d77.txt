@@ -1,0 +1,9 @@
+name: Tishana's Wayfinder
+oracle_id: 86468528-833d-48f9-b299-cdf54dd47d77
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Merfolk Scout
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
+keywords: Explore

@@ -1,0 +1,7 @@
+name: Cryptic Serpent
+oracle_id: 0f26c04a-9bf7-4cbd-a95f-73ee4a3b1af1
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): A split card only counts once for Cryptic Serpent's ability, even if it's both an instant and a sorcery.
+- 2017-04-18 (wotc): Cryptic Serpent's ability can't reduce its cost to less than {U}{U}.
+- 2017-04-18 (wotc): Cryptic Serpent's ability doesn't change its mana cost or mana value. It just reduces the cost to cast the spell.

@@ -1,0 +1,10 @@
+name: Deathbloom Gardener
+oracle_id: 0c7f9701-c39e-4f14-844a-15f2e3c41ca9
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+  {T}: Add one mana of any color.
+keywords: Deathtouch

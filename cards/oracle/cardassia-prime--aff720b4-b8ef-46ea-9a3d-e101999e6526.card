@@ -1,0 +1,10 @@
+(card "Cardassia Prime"
+  (oracle-id "aff720b4-b8ef-46ea-9a3d-e101999e6526")
+  (types land)
+  (subtypes planet)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B))))

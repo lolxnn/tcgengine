@@ -1,0 +1,8 @@
+name: Mardu Hateblade
+oracle_id: acff2573-cf8a-4aee-96a3-28721a4128f6
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Warrior
+power/toughness: 1/1
+oracle_text:
+  {B}: This creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)

@@ -1,0 +1,10 @@
+name: Dori, Bearer of Friends
+oracle_id: 58acd6b2-730c-4472-a34a-f2784977aca8
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Dwarf Warrior
+power/toughness: 3/2
+oracle_text:
+  Trample
+  When Dori enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure, Trample

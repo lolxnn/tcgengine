@@ -1,0 +1,10 @@
+(card "Lay Waste"
+  (oracle-id "04cc9d99-69a9-499b-91bc-f2f30d217bdd")
+  (cost {3}{R})
+  (types sorcery)
+  ; Destroy target land.
+  (spell
+    (target t (permanents land))
+    (destroy t))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

@@ -1,0 +1,10 @@
+(card "Pyre Spawn"
+  (oracle-id "13b0a3f3-04a5-465f-898b-13a28f795a16")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 6 4)
+  ; When this creature dies, it deals 3 damage to any target.
+  (triggered (dies x (is this))
+    (target t any-target)
+    (damage this 3 t)))

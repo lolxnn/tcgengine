@@ -1,0 +1,10 @@
+name: Quicksilver Fisher
+oracle_id: b3e3d037-992b-4718-913d-7ab509d2047e
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Phyrexian Drake
+power/toughness: 4/3
+oracle_text:
+  Flying
+  When this creature enters, draw a card, then discard a card.
+keywords: Flying

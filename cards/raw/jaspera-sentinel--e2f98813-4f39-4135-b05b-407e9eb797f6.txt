@@ -1,0 +1,10 @@
+name: Jaspera Sentinel
+oracle_id: e2f98813-4f39-4135-b05b-407e9eb797f6
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Rogue
+power/toughness: 1/2
+oracle_text:
+  Reach
+  {T}, Tap an untapped creature you control: Add one mana of any color.
+keywords: Reach

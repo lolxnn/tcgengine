@@ -1,0 +1,9 @@
+(card "Unhinge"
+  (oracle-id "cb1ae4f2-4fec-4cac-8992-616af82e0ade")
+  (cost {2}{B})
+  (types sorcery)
+  ; Target player discards a card.
+  ; Draw a card.
+  (spell
+    (target p (players)) (choose c (cards-in p hand) :by p) (discard c)
+    (draw you 1)))

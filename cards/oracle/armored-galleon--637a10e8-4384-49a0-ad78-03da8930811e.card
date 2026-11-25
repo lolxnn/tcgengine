@@ -1,0 +1,9 @@
+(card "Armored Galleon"
+  (oracle-id "637a10e8-4384-49a0-ad78-03da8930811e")
+  (cost {4}{U})
+  (types creature)
+  (subtypes human pirate)
+  (pt 5 4)
+  ; This creature can't attack unless defending player controls an Island.
+  (static (affect this
+    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d))))))))

@@ -1,0 +1,10 @@
+(card "Killer Bees"
+  (oracle-id "5da1f1af-d2e5-4e14-914b-d93f15626636")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 0 1)
+  ; Flying
+  (keyword flying)
+  ; {G}: This creature gets +1/+1 until end of turn.
+  (activated (cost {G}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

@@ -1,0 +1,6 @@
+(card "False Mourning"
+  (oracle-id "31a331a0-3065-4ecb-9e6a-ab11e241833b")
+  (cost {G})
+  (types sorcery)
+  ; Put target card from your graveyard on top of your library.
+  (spell (target t (cards-in you graveyard)) (move t :to library)))

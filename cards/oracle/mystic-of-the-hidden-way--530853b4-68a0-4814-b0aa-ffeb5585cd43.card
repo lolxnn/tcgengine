@@ -1,0 +1,10 @@
+(card "Mystic of the Hidden Way"
+  (oracle-id "530853b4-68a0-4814-b0aa-ffeb5585cd43")
+  (cost {4}{U})
+  (types creature)
+  (subtypes human monk)
+  (pt 3 2)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable)))
+  ; Morph {2}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {2}{U}))

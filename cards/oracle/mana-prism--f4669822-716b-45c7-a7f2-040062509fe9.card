@@ -1,0 +1,8 @@
+(card "Mana Prism"
+  (oracle-id "f4669822-716b-45c7-a7f2-040062509fe9")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G))))

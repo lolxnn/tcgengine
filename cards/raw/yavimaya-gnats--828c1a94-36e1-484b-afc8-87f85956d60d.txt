@@ -1,0 +1,10 @@
+name: Yavimaya Gnats
+oracle_id: 828c1a94-36e1-484b-afc8-87f85956d60d
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Insect
+power/toughness: 0/1
+oracle_text:
+  Flying
+  {G}: Regenerate this creature.
+keywords: Flying, Regenerate

@@ -1,0 +1,6 @@
+(card "Cleansing Screech"
+  (oracle-id "4523c22b-363b-4bc6-ba23-b428054abc5d")
+  (cost {4}{R})
+  (types sorcery)
+  ; Cleansing Screech deals 4 damage to any target.
+  (spell (target t any-target) (damage this 4 t)))

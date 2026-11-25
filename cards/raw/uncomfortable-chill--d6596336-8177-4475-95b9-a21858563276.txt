@@ -1,0 +1,8 @@
+name: Uncomfortable Chill
+oracle_id: d6596336-8177-4475-95b9-a21858563276
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Creatures your opponents control get -2/-0 until end of turn.
+  Draw a card.

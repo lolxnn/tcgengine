@@ -1,0 +1,10 @@
+(card "Bronze Walrus"
+  (oracle-id "3fdc76b0-450a-4fcb-8a64-113edce67f3d")
+  (cost {3})
+  (types artifact creature)
+  (subtypes walrus)
+  (pt 2 2)
+  ; When this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+  (triggered (enters x (is this)) (scry you 2))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

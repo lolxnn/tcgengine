@@ -1,0 +1,8 @@
+(card "Ghoultree"
+  (oracle-id "5f2628e3-e29a-4d77-bc27-6e1ce240d192")
+  (cost {7}{G})
+  (types creature)
+  (subtypes zombie treefolk)
+  (pt 10 10)
+  ; This spell costs {1} less to cast for each creature card in your graveyard.
+  (static :zone stack (cost-reduction (is this) (count (cards-in you graveyard creature)))))

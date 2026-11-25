@@ -1,0 +1,8 @@
+name: Spiritual Guardian
+oracle_id: d03860b4-c663-4230-9200-6b89fa849ae7
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Spirit
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, you gain 4 life.

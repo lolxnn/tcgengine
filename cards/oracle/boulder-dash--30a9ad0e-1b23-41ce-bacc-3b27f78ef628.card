@@ -1,0 +1,9 @@
+(card "Boulder Dash"
+  (oracle-id "30a9ad0e-1b23-41ce-bacc-3b27f78ef628")
+  (cost {1}{R})
+  (types sorcery)
+  ; Boulder Dash deals 2 damage to any target and 1 damage to any other target.
+  (spell
+    (target a any-target)
+    (target b any-target :other-than a)
+    (together (damage this 2 a) (damage this 1 b))))

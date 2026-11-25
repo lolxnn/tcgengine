@@ -1,0 +1,12 @@
+(card "Kavu Aggressor"
+  (oracle-id "84c00644-d0e2-418b-b931-4e972ecb3366")
+  (cost {2}{R})
+  (types creature)
+  (subtypes kavu)
+  (pt 3 2)
+  ; Kicker {4} (You may pay an additional {4} as you cast this spell.)
+  (keyword kicker {4})
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; If this creature was kicked, it enters with a +1/+1 counter on it.
+  (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 1)))))

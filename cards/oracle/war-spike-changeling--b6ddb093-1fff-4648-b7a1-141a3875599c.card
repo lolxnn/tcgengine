@@ -1,0 +1,10 @@
+(card "War-Spike Changeling"
+  (oracle-id "b6ddb093-1fff-4648-b7a1-141a3875599c")
+  (cost {3}{R})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 3 3)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; {R}: This creature gains first strike until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))

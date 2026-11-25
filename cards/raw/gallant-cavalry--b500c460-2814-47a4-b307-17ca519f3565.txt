@@ -1,0 +1,10 @@
+name: Gallant Cavalry
+oracle_id: b500c460-2814-47a4-b307-17ca519f3565
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+  When this creature enters, create a 2/2 white Knight creature token with vigilance.
+keywords: Vigilance

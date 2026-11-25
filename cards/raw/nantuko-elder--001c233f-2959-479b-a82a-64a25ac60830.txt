@@ -1,0 +1,8 @@
+name: Nantuko Elder
+oracle_id: 001c233f-2959-479b-a82a-64a25ac60830
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Insect Druid
+power/toughness: 1/2
+oracle_text:
+  {T}: Add {C}{G}.

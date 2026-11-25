@@ -1,0 +1,8 @@
+name: Argothian Elder
+oracle_id: b57f06e4-da97-4473-9fbf-f66e9129502a
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Druid
+power/toughness: 2/2
+oracle_text:
+  {T}: Untap two target lands.

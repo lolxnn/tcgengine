@@ -1,0 +1,10 @@
+name: Phantasmal Dreadmaw
+oracle_id: cbde4b9d-1549-4892-b8ca-38256a6ac1ba
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Dinosaur Illusion
+power/toughness: 6/6
+oracle_text:
+  Trample
+  When this creature becomes the target of a spell or ability, sacrifice it.
+keywords: Trample

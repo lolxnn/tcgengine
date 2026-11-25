@@ -1,0 +1,10 @@
+(card "Valley Dasher"
+  (oracle-id "aad16b50-a866-4871-843f-ec8813ad5dfd")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human berserker)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

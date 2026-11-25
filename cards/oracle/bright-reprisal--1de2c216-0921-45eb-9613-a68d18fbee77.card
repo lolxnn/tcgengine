@@ -1,0 +1,9 @@
+(card "Bright Reprisal"
+  (oracle-id "1de2c216-0921-45eb-9613-a68d18fbee77")
+  (cost {4}{W})
+  (types instant)
+  ; Destroy target attacking creature.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and creature attacking))) (destroy t)
+    (draw you 1)))

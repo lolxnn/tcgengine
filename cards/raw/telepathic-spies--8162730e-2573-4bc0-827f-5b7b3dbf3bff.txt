@@ -1,0 +1,8 @@
+name: Telepathic Spies
+oracle_id: 8162730e-2573-4bc0-827f-5b7b3dbf3bff
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, look at target opponent's hand.

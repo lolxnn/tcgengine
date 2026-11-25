@@ -1,0 +1,8 @@
+(card "Scour All Possibilities"
+  (oracle-id "3fb9f0d9-6514-4005-b65a-7929f7c4df06")
+  (cost {1}{U})
+  (types sorcery)
+  ; Scry 2, then draw a card.
+  (spell (scry you 2) (draw you 1))
+  ; Flashback {4}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {4}{U}))

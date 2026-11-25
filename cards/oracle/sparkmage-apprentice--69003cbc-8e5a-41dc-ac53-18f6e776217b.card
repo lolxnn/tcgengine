@@ -1,0 +1,8 @@
+(card "Sparkmage Apprentice"
+  (oracle-id "69003cbc-8e5a-41dc-ac53-18f6e776217b")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; When this creature enters, it deals 1 damage to any target.
+  (triggered (enters x (is this)) (target t any-target) (damage this 1 t)))

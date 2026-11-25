@@ -1,0 +1,11 @@
+name: Hellkite Overlord
+oracle_id: 1d05e441-84d4-482f-95a8-7842e776cad2
+layout: normal
+mana_cost: {4}{B}{R}{R}{G}
+type_line: Creature — Dragon
+power/toughness: 8/8
+oracle_text:
+  Flying, trample, haste
+  {R}: This creature gets +1/+0 until end of turn.
+  {B}{G}: Regenerate this creature.
+keywords: Flying, Regenerate, Haste, Trample

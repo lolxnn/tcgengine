@@ -1,0 +1,9 @@
+(card "Deep-Sea Serpent"
+  (oracle-id "7fbb98cc-585c-4184-97f5-9b3d3ebdb1e5")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes serpent)
+  (pt 5 5)
+  ; This creature can't attack unless defending player controls an Island.
+  (static (affect this
+    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d))))))))

@@ -1,0 +1,9 @@
+name: Sage's Row Savant
+oracle_id: 6eaf5cdc-2843-4167-bd18-df4c2ac73ac0
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Vedalken Wizard
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, scry 2.
+keywords: Scry

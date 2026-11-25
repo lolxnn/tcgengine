@@ -1,0 +1,8 @@
+(card "Sigiled Starfish"
+  (oracle-id "94a4f70a-8aac-412a-99f0-933e3ff87fe0")
+  (cost {1}{U})
+  (types creature)
+  (subtypes starfish)
+  (pt 0 3)
+  ; {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  (activated (cost (tap)) (scry you 1)))

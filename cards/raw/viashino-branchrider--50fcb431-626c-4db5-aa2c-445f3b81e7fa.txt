@@ -1,0 +1,12 @@
+name: Viashino Branchrider
+oracle_id: 50fcb431-626c-4db5-aa2c-445f3b81e7fa
+layout: normal
+mana_cost: {R}
+type_line: Creature — Lizard Warrior
+power/toughness: 1/1
+oracle_text:
+  Kicker {2}{G} (You may pay an additional {2}{G} as you cast this spell.)
+  Haste
+  If this creature was kicked, it enters with two +1/+1 counters on it.
+  {2}{R}: This creature gets +2/+0 until end of turn.
+keywords: Haste, Kicker

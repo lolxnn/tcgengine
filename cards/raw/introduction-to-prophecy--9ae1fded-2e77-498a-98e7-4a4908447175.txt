@@ -1,0 +1,8 @@
+name: Introduction to Prophecy
+oracle_id: 9ae1fded-2e77-498a-98e7-4a4908447175
+layout: normal
+mana_cost: {3}
+type_line: Sorcery — Lesson
+oracle_text:
+  Scry 2, then draw a card.
+keywords: Scry

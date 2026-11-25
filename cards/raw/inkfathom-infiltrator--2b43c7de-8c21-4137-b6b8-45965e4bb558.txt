@@ -1,0 +1,8 @@
+name: Inkfathom Infiltrator
+oracle_id: 2b43c7de-8c21-4137-b6b8-45965e4bb558
+layout: normal
+mana_cost: {U/B}{U/B}
+type_line: Creature — Merfolk Rogue
+power/toughness: 2/1
+oracle_text:
+  This creature can't block and can't be blocked.

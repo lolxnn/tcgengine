@@ -1,0 +1,10 @@
+name: Basking Rootwalla
+oracle_id: b2ec080f-ad5d-4274-91e3-bc6ac89fc3e4
+layout: normal
+mana_cost: {G}
+type_line: Creature — Lizard
+power/toughness: 1/1
+oracle_text:
+  {1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+  Madness {0} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness

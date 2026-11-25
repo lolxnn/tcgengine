@@ -1,0 +1,10 @@
+name: Belbe's Percher
+oracle_id: 81b51bb1-89b9-46a0-ad7a-a43c0d214f11
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Bird
+power/toughness: 2/2
+oracle_text:
+  Flying
+  This creature can block only creatures with flying.
+keywords: Flying

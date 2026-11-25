@@ -1,0 +1,7 @@
+name: Quiet Purity
+oracle_id: 3f16dc14-3d3f-4ffa-90bc-9abc67db75cf
+layout: normal
+mana_cost: {W}
+type_line: Instant — Arcane
+oracle_text:
+  Destroy target enchantment.

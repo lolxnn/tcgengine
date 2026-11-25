@@ -1,0 +1,8 @@
+name: Checkpoint Officer
+oracle_id: 03e25120-b4e4-409e-8dbc-7574ea4c78d6
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/2
+oracle_text:
+  {1}{W}, {T}: Tap target creature.

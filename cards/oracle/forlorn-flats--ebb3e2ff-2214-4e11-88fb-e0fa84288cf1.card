@@ -1,0 +1,12 @@
+(card "Forlorn Flats"
+  (oracle-id "ebb3e2ff-2214-4e11-88fb-e0fa84288cf1")
+  (types land)
+  (subtypes desert)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, it deals 1 damage to target opponent.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (damage this 1 p))
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B))))

@@ -1,0 +1,10 @@
+name: Fear of Being Hunted
+oracle_id: a23293cf-4352-4ce6-8a68-3b30f908e137
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Enchantment Creature — Nightmare
+power/toughness: 4/2
+oracle_text:
+  Haste
+  This creature must be blocked if able.
+keywords: Haste

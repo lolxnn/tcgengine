@@ -1,0 +1,12 @@
+(card "Viashivan Dragon"
+  (oracle-id "86fb1fc1-7784-4c94-a80c-21ad87e50fc4")
+  (cost {2}{R}{R}{G}{G})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0))))
+  ; {G}: This creature gets +0/+1 until end of turn.
+  (activated (cost {G}) (effect :end-of-turn (affect this (modify-pt 0 1)))))

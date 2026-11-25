@@ -1,0 +1,9 @@
+name: Riot Gear
+oracle_id: 3e150025-51c2-4b92-970c-a89e83210e68
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+2.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

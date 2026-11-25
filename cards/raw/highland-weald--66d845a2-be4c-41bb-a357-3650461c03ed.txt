@@ -1,0 +1,8 @@
+name: Highland Weald
+oracle_id: 66d845a2-be4c-41bb-a357-3650461c03ed
+layout: normal
+mana_cost: 
+type_line: Snow Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R} or {G}.

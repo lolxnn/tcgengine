@@ -1,0 +1,8 @@
+(card "Centaur Healer"
+  (oracle-id "ff435f84-73ab-4a16-8af6-6576af4e4edb")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes centaur cleric)
+  (pt 3 3)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

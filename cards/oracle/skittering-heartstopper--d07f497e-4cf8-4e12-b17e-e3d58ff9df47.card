@@ -1,0 +1,8 @@
+(card "Skittering Heartstopper"
+  (oracle-id "d07f497e-4cf8-4e12-b17e-e3d58ff9df47")
+  (cost {B})
+  (types creature)
+  (subtypes insect)
+  (pt 1 2)
+  ; {B}: This creature gains deathtouch until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (add-ability (keyword deathtouch))))))

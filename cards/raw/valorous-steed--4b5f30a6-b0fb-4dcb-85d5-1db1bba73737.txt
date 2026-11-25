@@ -1,0 +1,10 @@
+name: Valorous Steed
+oracle_id: 4b5f30a6-b0fb-4dcb-85d5-1db1bba73737
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Unicorn
+power/toughness: 3/3
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+  When this creature enters, create a 2/2 white Knight creature token with vigilance.
+keywords: Vigilance

@@ -1,0 +1,9 @@
+name: Vulshok Morningstar
+oracle_id: 12a8adc4-927f-4314-b2ef-9c647ace68d5
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

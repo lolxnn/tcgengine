@@ -1,0 +1,10 @@
+name: Wolfsbane, Highland Hero
+oracle_id: 23d3ff11-bf19-4315-b53b-3e4f20c6a89b
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Mutant Werewolf Hero
+power/toughness: 2/2
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player she's attacking.)
+  {2}{G}: Wolfsbane gets +2/+2 until end of turn. Activate only once each turn.
+keywords: Trample

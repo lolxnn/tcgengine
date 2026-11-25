@@ -1,0 +1,10 @@
+(card "Long Road Home"
+  (oracle-id "a8f53018-c496-41f3-bc3f-3c4703b9e4e1")
+  (cost {1}{W})
+  (types instant)
+  ; Exile target creature. At the beginning of the next end step, return that card to the battlefield under its owner's control with a +1/+1 counter on it.
+  (spell
+    (target t creature-permanent)
+    (as e (exile t))
+    (delayed (step-begins end) :once
+      (move e :to battlefield :with-counters +1/+1 1))))

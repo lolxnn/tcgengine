@@ -1,0 +1,8 @@
+name: Rhox Oracle
+oracle_id: d26d1cce-3bcf-48d4-abce-8b12ca7b7432
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Rhino Monk
+power/toughness: 4/2
+oracle_text:
+  When this creature enters, draw a card.

@@ -1,0 +1,6 @@
+name: Paralyzing Grasp
+oracle_id: c1459d75-2bc2-4dae-8c7e-4e759a4dffc9
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Paralyzing Grasp may target, and may enchant, an untapped creature. If it does, it will have no effect unless that creature becomes tapped somehow.
+- 2012-10-01 (wotc): The enchanted creature can still be untapped by a spell or ability at other times.

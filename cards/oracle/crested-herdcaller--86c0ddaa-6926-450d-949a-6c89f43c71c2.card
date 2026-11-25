@@ -1,0 +1,12 @@
+(card "Crested Herdcaller"
+  (oracle-id "86c0ddaa-6926-450d-949a-6c89f43c71c2")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 3 3)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, create a 3/3 green Dinosaur creature token with trample.
+  (triggered (enters x (is this))
+    (create-tokens 1
+      (token "Dinosaur" (types creature) (subtypes dinosaur) (colors green) (pt 3 3) (keyword trample)))))

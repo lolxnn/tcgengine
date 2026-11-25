@@ -1,0 +1,5 @@
+name: Skull of Ramos
+oracle_id: b5ae2532-e642-47d1-bb5f-53f408e2fdc2
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You can activate the sacrifice ability while this card is tapped.

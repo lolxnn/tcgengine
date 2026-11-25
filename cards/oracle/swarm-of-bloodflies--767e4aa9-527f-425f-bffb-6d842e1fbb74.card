@@ -1,0 +1,12 @@
+(card "Swarm of Bloodflies"
+  (oracle-id "767e4aa9-527f-425f-bffb-6d842e1fbb74")
+  (cost {4}{B})
+  (types creature)
+  (subtypes insect)
+  (pt 0 0)
+  ; Flying
+  (keyword flying)
+  ; This creature enters with two +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 2))))
+  ; Whenever another creature dies, put a +1/+1 counter on this creature.
+  (triggered (dies x (and creature other)) (put-counters this +1/+1 1)))

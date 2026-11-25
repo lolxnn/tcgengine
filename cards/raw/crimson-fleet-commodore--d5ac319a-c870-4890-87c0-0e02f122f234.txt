@@ -1,0 +1,10 @@
+name: Crimson Fleet Commodore
+oracle_id: d5ac319a-c870-4890-87c0-0e02f122f234
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Ogre Pirate
+power/toughness: 5/2
+oracle_text:
+  Trample
+  When this creature enters, you become the monarch.
+keywords: Trample

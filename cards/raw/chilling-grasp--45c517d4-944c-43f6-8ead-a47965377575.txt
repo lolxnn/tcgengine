@@ -1,0 +1,9 @@
+name: Chilling Grasp
+oracle_id: 45c517d4-944c-43f6-8ead-a47965377575
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Tap up to two target creatures. Those creatures don't untap during their controller's next untap step.
+  Madness {3}{U} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness

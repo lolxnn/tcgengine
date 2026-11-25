@@ -1,0 +1,11 @@
+name: Dueling Rapier
+oracle_id: 7ceec1fd-4af5-40d4-9d17-424e21889d64
+layout: normal
+mana_cost: {R}
+type_line: Artifact — Equipment
+oracle_text:
+  Flash
+  When this Equipment enters, attach it to target creature you control.
+  Equipped creature gets +2/+0.
+  Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip, Flash

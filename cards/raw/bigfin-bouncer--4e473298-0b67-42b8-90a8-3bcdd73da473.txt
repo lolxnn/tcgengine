@@ -1,0 +1,8 @@
+name: Bigfin Bouncer
+oracle_id: 4e473298-0b67-42b8-90a8-3bcdd73da473
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Shark Pirate
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, return target creature an opponent controls to its owner's hand.

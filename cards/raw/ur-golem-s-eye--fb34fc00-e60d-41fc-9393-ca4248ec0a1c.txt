@@ -1,0 +1,7 @@
+name: Ur-Golem's Eye
+oracle_id: fb34fc00-e60d-41fc-9393-ca4248ec0a1c
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}{C}.

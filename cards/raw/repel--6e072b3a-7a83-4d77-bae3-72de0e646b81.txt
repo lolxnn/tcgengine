@@ -1,0 +1,7 @@
+name: Repel
+oracle_id: 6e072b3a-7a83-4d77-bae3-72de0e646b81
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Put target creature on top of its owner's library.

@@ -1,0 +1,11 @@
+(card "Boulderborn Dragon"
+  (oracle-id "1654cab1-0697-4547-b1fe-2d0a61385199")
+  (cost {5})
+  (types artifact creature)
+  (subtypes dragon)
+  (pt 3 3)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Whenever this creature attacks, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  (triggered (attacks x (is this)) (surveil you 1)))

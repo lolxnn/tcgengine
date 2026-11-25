@@ -1,0 +1,5 @@
+name: Cultbrand Cinder
+oracle_id: cbb030aa-ba4f-4d9e-920d-001a40982f5e
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): If there are no other creatures on the battlefield when Cultbrand Cinder enters, it must target itself.

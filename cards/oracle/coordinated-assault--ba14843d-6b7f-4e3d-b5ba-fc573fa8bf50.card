@@ -1,0 +1,9 @@
+(card "Coordinated Assault"
+  (oracle-id "ba14843d-6b7f-4e3d-b5ba-fc573fa8bf50")
+  (cost {R})
+  (types instant)
+  ; Up to two target creatures each get +1/+0 and gain first strike until end of turn. (They deal combat damage before creatures without first strike.)
+  (spell
+    (target ts (permanents creature) :up-to 2)
+    (for-each t ts
+      (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword first-strike)))))))

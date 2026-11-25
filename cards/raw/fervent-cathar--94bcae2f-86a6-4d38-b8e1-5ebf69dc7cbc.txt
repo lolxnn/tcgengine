@@ -1,0 +1,10 @@
+name: Fervent Cathar
+oracle_id: 94bcae2f-86a6-4d38-b8e1-5ebf69dc7cbc
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Knight
+power/toughness: 2/1
+oracle_text:
+  Haste
+  When this creature enters, target creature can't block this turn.
+keywords: Haste

@@ -1,0 +1,10 @@
+(card "Mob"
+  (oracle-id "5307a61f-2142-4e12-8329-ceb729f6eb79")
+  (cost {4}{B})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Destroy target creature.
+  (spell
+    (target t (permanents creature))
+    (destroy t)))

@@ -1,0 +1,8 @@
+name: Goldmeadow Harrier
+oracle_id: 546f037b-aea8-4c7a-9b66-373f1be0bac6
+layout: normal
+mana_cost: {W}
+type_line: Creature — Kithkin Soldier
+power/toughness: 1/1
+oracle_text:
+  {W}, {T}: Tap target creature.

@@ -1,0 +1,8 @@
+name: Fiery Fall
+oracle_id: f014b1a1-20ef-475c-bf83-f1a82e68ab97
+source: Scryfall rulings API
+
+- 2009-02-01 (wotc): Basic landcycling is a form of cycling. Any ability that triggers on a card being cycled also triggers on a card being basic landcycled. Any ability that stops a cycling ability from being activated also stops a basic landcycling ability from being activated.
+- 2009-02-01 (wotc): Basic landcycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with basic landcycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.
+- 2009-02-01 (wotc): Unlike the normal cycling ability, basic landcycling doesn't allow you to draw a card. Instead, it lets you search your library for a basic land card. You don't choose the type of basic land card you'll find until you're performing the search. After you choose a basic land card in your library, you reveal it, put it into your hand, then shuffle your library.
+- 2009-02-01 (wotc): You can choose not to find a basic land card, even if there is one in your library.

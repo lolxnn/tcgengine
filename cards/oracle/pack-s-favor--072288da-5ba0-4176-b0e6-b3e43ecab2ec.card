@@ -1,0 +1,10 @@
+(card "Pack's Favor"
+  (oracle-id "072288da-5ba0-4176-b0e6-b3e43ecab2ec")
+  (cost {2}{G})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Target creature gets +3/+3 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 3)))))

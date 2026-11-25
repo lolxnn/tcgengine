@@ -1,0 +1,10 @@
+(card "Guardian Kirin"
+  (oracle-id "e9dbfda3-e162-49f0-b9bf-f8213e27c17d")
+  (cost {3}{W})
+  (types creature)
+  (subtypes kirin)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever another creature you control dies, put a +1/+1 counter on this creature.
+  (triggered (dies x (and creature (controlled-by you) other)) (put-counters this +1/+1 1)))

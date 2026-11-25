@@ -1,0 +1,5 @@
+name: Phantasmal Abomination
+oracle_id: f4925e05-1332-4466-b2ea-9f6f4ccf7db4
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): If Phantasmal Abomination becomes the target of a spell or ability, Phantasmal Abomination’s ability triggers and goes on the stack on top of that spell or ability. Phantasmal Abomination’s ability will resolve (causing it to be sacrificed) first. Unless the spell or ability has another target, it will then be countered when it tries to resolve for having no legal targets.

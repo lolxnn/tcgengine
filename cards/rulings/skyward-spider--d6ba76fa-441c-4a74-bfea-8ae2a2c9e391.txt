@@ -1,0 +1,7 @@
+name: Skyward Spider
+oracle_id: d6ba76fa-441c-4a74-bfea-8ae2a2c9e391
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): A creature that is equipped is considered modified no matter who controls the Equipment that's attached to it.
+- 2025-09-19 (wotc): A creature with a counter on it is considered modified no matter what kind of counter it is or which player put it on that creature.
+- 2025-09-19 (wotc): An Aura controlled by an opponent does not cause a creature you control to be modified.

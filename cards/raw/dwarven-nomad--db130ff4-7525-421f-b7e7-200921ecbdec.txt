@@ -1,0 +1,8 @@
+name: Dwarven Nomad
+oracle_id: db130ff4-7525-421f-b7e7-200921ecbdec
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dwarf Nomad
+power/toughness: 1/1
+oracle_text:
+  {T}: Target creature with power 2 or less can't be blocked this turn.

@@ -1,0 +1,8 @@
+(card "Foriysian Brigade"
+  (oracle-id "7261dc6d-7669-4682-977b-1304f57a201d")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 4)
+  ; This creature can block an additional creature each combat.
+  (static (affect this (block-additional 1))))

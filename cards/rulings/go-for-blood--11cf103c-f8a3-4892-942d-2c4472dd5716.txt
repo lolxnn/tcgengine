@@ -1,0 +1,5 @@
+name: Go for Blood
+oracle_id: 11cf103c-f8a3-4892-942d-2c4472dd5716
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If either target is an illegal target as Go for Blood resolves, no creature will deal or be dealt damage.

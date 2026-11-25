@@ -1,0 +1,7 @@
+name: Cleansing Screech
+oracle_id: 4523c22b-363b-4bc6-ba23-b428054abc5d
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Cleansing Screech deals 4 damage to any target.

@@ -1,0 +1,8 @@
+name: Dauntless Escort
+oracle_id: c0516c2c-d7c9-4763-9180-980f60205a28
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Creature — Rhino Soldier
+power/toughness: 3/3
+oracle_text:
+  Sacrifice this creature: Creatures you control gain indestructible until end of turn.

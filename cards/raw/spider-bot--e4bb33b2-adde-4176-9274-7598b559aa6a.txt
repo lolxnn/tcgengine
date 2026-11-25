@@ -1,0 +1,10 @@
+name: Spider-Bot
+oracle_id: e4bb33b2-adde-4176-9274-7598b559aa6a
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Spider Robot Scout
+power/toughness: 2/1
+oracle_text:
+  Reach
+  When this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.
+keywords: Reach

@@ -1,0 +1,10 @@
+name: Jungle Troll
+oracle_id: f1bb17d7-5396-4c99-88bb-f7ab7d47b023
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Creature — Troll
+power/toughness: 2/1
+oracle_text:
+  {R}: Regenerate this creature.
+  {G}: Regenerate this creature.
+keywords: Regenerate

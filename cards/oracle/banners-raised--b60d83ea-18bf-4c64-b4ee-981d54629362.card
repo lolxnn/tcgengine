@@ -1,0 +1,7 @@
+(card "Banners Raised"
+  (oracle-id "b60d83ea-18bf-4c64-b4ee-981d54629362")
+  (cost {R})
+  (types instant)
+  ; Creatures you control get +1/+0 until end of turn.
+  (spell
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0)))))

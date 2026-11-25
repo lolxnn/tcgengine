@@ -1,0 +1,8 @@
+name: Meandering River
+oracle_id: 2d9663be-c466-4191-85e2-a69ce0965432
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W} or {U}.

@@ -1,0 +1,10 @@
+name: Queen's Agent
+oracle_id: 59104038-28c0-4ebd-9201-d7ae60d79c1c
+layout: normal
+mana_cost: {5}{B}
+type_line: Creature — Vampire Scout
+power/toughness: 3/3
+oracle_text:
+  Lifelink
+  When this creature enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
+keywords: Lifelink, Explore

@@ -1,0 +1,8 @@
+name: Dosan's Oldest Chant
+oracle_id: 59aeeb18-d263-426f-aebc-0f687b09801b
+layout: normal
+mana_cost: {4}{G}
+type_line: Sorcery
+oracle_text:
+  You gain 6 life.
+  Draw a card.

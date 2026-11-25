@@ -1,0 +1,10 @@
+name: Auriok Windwalker
+oracle_id: f8a06210-de30-4e87-835e-80a6df5716ca
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Wizard
+power/toughness: 2/3
+oracle_text:
+  Flying
+  {T}: Attach target Equipment you control to target creature you control.
+keywords: Flying

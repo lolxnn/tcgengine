@@ -1,0 +1,12 @@
+(card "Ritual of Steel"
+  (oracle-id "0af91b63-a874-4184-8f8f-3871429fd1ad")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, draw a card at the beginning of the next turn's upkeep.
+  (triggered (enters x (is this))
+    (delayed (step-begins upkeep) :next-turn (draw you 1)))
+  ; Enchanted creature gets +0/+2.
+  (static (affect (enchanted) (modify-pt 0 2))))

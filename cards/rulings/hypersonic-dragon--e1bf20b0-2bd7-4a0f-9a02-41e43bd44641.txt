@@ -1,0 +1,6 @@
+name: Hypersonic Dragon
+oracle_id: e1bf20b0-2bd7-4a0f-9a02-41e43bd44641
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): Hypersonic Dragon’s last ability applies to sorcery cards in any zone, provided something is allowing you to cast them. For example, you could cast a sorcery with flashback as though it had flash.
+- 2017-11-17 (wotc): Hypersonic Dragon’s last ability has no effect on abilities that you can activate “any time you could cast a sorcery.”

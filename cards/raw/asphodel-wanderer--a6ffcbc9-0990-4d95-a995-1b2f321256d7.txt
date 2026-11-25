@@ -1,0 +1,9 @@
+name: Asphodel Wanderer
+oracle_id: a6ffcbc9-0990-4d95-a995-1b2f321256d7
+layout: normal
+mana_cost: {B}
+type_line: Creature — Skeleton Soldier
+power/toughness: 1/1
+oracle_text:
+  {2}{B}: Regenerate this creature.
+keywords: Regenerate

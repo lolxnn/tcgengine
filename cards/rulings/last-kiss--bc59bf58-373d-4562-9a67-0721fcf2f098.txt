@@ -1,0 +1,6 @@
+name: Last Kiss
+oracle_id: bc59bf58-373d-4562-9a67-0721fcf2f098
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): If the targeted creature is an illegal target by the time Last Kiss resolves, the spell doesn’t resolve. You won’t gain life.
+- 2010-06-15 (wotc): You gain 2 life even if the damage is prevented.

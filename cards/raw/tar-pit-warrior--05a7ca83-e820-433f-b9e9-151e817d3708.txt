@@ -1,0 +1,8 @@
+name: Tar Pit Warrior
+oracle_id: 05a7ca83-e820-433f-b9e9-151e817d3708
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Cyclops Warrior
+power/toughness: 3/4
+oracle_text:
+  When this creature becomes the target of a spell or ability, sacrifice it.

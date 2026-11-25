@@ -1,0 +1,8 @@
+(card "Kraul Warrior"
+  (oracle-id "b05d000d-39b4-4db5-bd32-9c77a7434127")
+  (cost {1}{G})
+  (types creature)
+  (subtypes insect warrior)
+  (pt 2 2)
+  ; {5}{G}: This creature gets +3/+3 until end of turn.
+  (activated (cost {5}{G}) (effect :end-of-turn (affect this (modify-pt 3 3)))))

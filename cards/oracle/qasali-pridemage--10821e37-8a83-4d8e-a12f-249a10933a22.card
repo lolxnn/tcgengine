@@ -1,0 +1,12 @@
+(card "Qasali Pridemage"
+  (oracle-id "10821e37-8a83-4d8e-a12f-249a10933a22")
+  (cost {G}{W})
+  (types creature)
+  (subtypes cat wizard)
+  (pt 2 2)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted)
+  ; {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+  (activated (cost {1} (sacrifice s (permanents (is this))))
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)))

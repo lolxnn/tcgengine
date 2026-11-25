@@ -1,0 +1,10 @@
+(card "Mage-Ring Bully"
+  (oracle-id "a0b4fa95-4c61-40ff-b645-a1dbe8825750")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

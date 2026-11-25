@@ -1,0 +1,5 @@
+name: Lorescale Coatl
+oracle_id: c87440aa-4616-49ff-a211-ebdc37767f62
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If a spell or ability causes you to put a card into your hand without specifically using the word "draw," it's not a card drawn.

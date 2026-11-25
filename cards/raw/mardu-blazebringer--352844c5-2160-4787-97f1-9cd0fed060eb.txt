@@ -1,0 +1,8 @@
+name: Mardu Blazebringer
+oracle_id: 352844c5-2160-4787-97f1-9cd0fed060eb
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Ogre Warrior
+power/toughness: 4/4
+oracle_text:
+  When this creature attacks or blocks, sacrifice it at end of combat.

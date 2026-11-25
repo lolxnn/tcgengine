@@ -1,0 +1,5 @@
+name: Ironshell Beetle
+oracle_id: 693ca077-2b91-4de1-8136-8fe45f8ea5a7
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): You may choose Ironshell Beetle as the target of its own ability.

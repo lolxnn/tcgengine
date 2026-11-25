@@ -1,0 +1,13 @@
+(card "Ghastly Gloomhunter"
+  (oracle-id "70ab65ff-724f-4126-b472-97fa03ca3a34")
+  (cost {1}{B})
+  (types creature)
+  (subtypes zombie bat)
+  (pt 1 1)
+  ; Kicker {3}{B} (You may pay an additional {3}{B} as you cast this spell.)
+  (keyword kicker {3}{B})
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; If this creature was kicked, it enters with two +1/+1 counters on it.
+  (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 2)))))

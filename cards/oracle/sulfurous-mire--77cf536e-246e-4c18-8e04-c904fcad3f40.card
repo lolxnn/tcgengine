@@ -1,0 +1,7 @@
+(card "Sulfurous Mire"
+  (oracle-id "77cf536e-246e-4c18-8e04-c904fcad3f40")
+  (supertypes snow)
+  (types land)
+  (subtypes swamp mountain)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

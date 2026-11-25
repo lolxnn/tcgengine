@@ -1,0 +1,5 @@
+name: Battering Wurm
+oracle_id: fdcfa49a-70ed-48a4-b424-527a1698fd85
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): Battering Wurm compares each blocker's power against its own as blockers are being declared.

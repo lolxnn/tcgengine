@@ -1,0 +1,9 @@
+(card "Hedron Rover"
+  (oracle-id "1b2826ea-a3d5-4b8a-b362-0b0880d1cc48")
+  (cost {4})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 2 2)
+  ; Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+  (triggered (enters x (and land (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

@@ -1,0 +1,10 @@
+name: Rust-Shield Rampager
+oracle_id: 23878990-dcbd-4a2a-b4f7-ee7edb396c71
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Raccoon Warrior
+power/toughness: 4/4
+oracle_text:
+  Offspring {2} (You may pay an additional {2} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  This creature can't be blocked by creatures with power 2 or less.
+keywords: Offspring

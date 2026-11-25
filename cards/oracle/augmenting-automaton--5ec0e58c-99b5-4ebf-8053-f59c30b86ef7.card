@@ -1,0 +1,8 @@
+(card "Augmenting Automaton"
+  (oracle-id "5ec0e58c-99b5-4ebf-8053-f59c30b86ef7")
+  (cost {1})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 1 1)
+  ; {1}{B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {1}{B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

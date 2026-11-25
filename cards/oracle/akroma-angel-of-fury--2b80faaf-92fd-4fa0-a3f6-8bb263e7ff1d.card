@@ -1,0 +1,17 @@
+(card "Akroma, Angel of Fury"
+  (oracle-id "2b80faaf-92fd-4fa0-a3f6-8bb263e7ff1d")
+  (cost {5}{R}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes angel)
+  (pt 6 6)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Flying, trample, protection from white and from blue
+  (keyword flying)
+  (keyword trample)
+  (static (affect this (protection (color white)) (protection (color blue))))
+  ; {R}: Akroma gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0))))
+  ; Morph {3}{R}{R}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn her face up any time for her morph cost.)
+  (keyword morph {3}{R}{R}{R}))

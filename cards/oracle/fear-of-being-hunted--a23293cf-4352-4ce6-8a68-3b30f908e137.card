@@ -1,0 +1,10 @@
+(card "Fear of Being Hunted"
+  (oracle-id "a23293cf-4352-4ce6-8a68-3b30f908e137")
+  (cost {1}{R}{R})
+  (types enchantment creature)
+  (subtypes nightmare)
+  (pt 4 2)
+  ; Haste
+  (keyword haste)
+  ; This creature must be blocked if able.
+  (static (affect this (must-be-blocked))))

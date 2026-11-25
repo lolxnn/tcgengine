@@ -1,0 +1,10 @@
+(card "Carven Caryatid"
+  (oracle-id "bddf5e9a-7c41-45a8-8fa1-18093c408e15")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 5)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

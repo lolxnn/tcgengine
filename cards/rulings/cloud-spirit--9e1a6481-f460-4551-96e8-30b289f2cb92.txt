@@ -1,0 +1,5 @@
+name: Cloud Spirit
+oracle_id: 9e1a6481-f460-4551-96e8-30b289f2cb92
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If it loses Flying, it will be unable to block any creatures.

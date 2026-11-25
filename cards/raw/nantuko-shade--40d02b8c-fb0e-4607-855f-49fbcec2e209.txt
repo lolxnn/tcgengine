@@ -1,0 +1,8 @@
+name: Nantuko Shade
+oracle_id: 40d02b8c-fb0e-4607-855f-49fbcec2e209
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Insect Shade
+power/toughness: 2/1
+oracle_text:
+  {B}: This creature gets +1/+1 until end of turn.

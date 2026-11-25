@@ -1,0 +1,11 @@
+name: Big Wheel
+oracle_id: b0941bc2-f482-4821-a96b-720b08c7334a
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact — Vehicle
+power/toughness: 4/4
+oracle_text:
+  Trample
+  When this Vehicle enters, you may discard a card. If you do, draw a card.
+  Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew, Trample

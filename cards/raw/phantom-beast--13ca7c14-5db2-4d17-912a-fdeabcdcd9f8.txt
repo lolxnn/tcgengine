@@ -1,0 +1,8 @@
+name: Phantom Beast
+oracle_id: 13ca7c14-5db2-4d17-912a-fdeabcdcd9f8
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Illusion Beast
+power/toughness: 4/5
+oracle_text:
+  When this creature becomes the target of a spell or ability, sacrifice it.

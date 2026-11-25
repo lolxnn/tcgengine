@@ -1,0 +1,9 @@
+name: Redcap Thief
+oracle_id: e055bc6d-d395-4f85-8e15-3bce65b7fcca
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Rogue
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

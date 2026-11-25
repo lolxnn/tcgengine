@@ -1,0 +1,11 @@
+(card "Saruli Caretaker"
+  (oracle-id "5e2736e6-b812-43a4-bd79-6f6095344fe1")
+  (cost {G})
+  (types creature)
+  (subtypes dryad)
+  (pt 0 3)
+  ; Defender
+  (keyword defender)
+  ; {T}, Tap an untapped creature you control: Add one mana of any color.
+  (activated (cost (tap) (tap-untapped c (permanents (and creature (controlled-by you)))))
+    (add-mana you (one-of W U B R G))))

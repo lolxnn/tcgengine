@@ -1,0 +1,8 @@
+name: Corrupt Eunuchs
+oracle_id: 77e604fe-d6ca-495f-ba22-a7d8ba88c8b5
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Advisor
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, it deals 2 damage to target creature.

@@ -1,0 +1,7 @@
+name: Spell Blast
+oracle_id: 04477339-7ed5-4770-9e5c-6e481ffcc858
+layout: normal
+mana_cost: {X}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell with mana value X. (For example, if that spell's mana cost is {3}{U}{U}, X is 5.)

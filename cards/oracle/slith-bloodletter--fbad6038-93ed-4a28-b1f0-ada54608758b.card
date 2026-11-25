@@ -1,0 +1,11 @@
+(card "Slith Bloodletter"
+  (oracle-id "fbad6038-93ed-4a28-b1f0-ada54608758b")
+  (cost {B}{B})
+  (types creature)
+  (subtypes slith)
+  (pt 1 1)
+  ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (put-counters this +1/+1 1))
+  ; {1}{B}: Regenerate this creature.
+  (activated (cost {1}{B}) (regenerate this)))

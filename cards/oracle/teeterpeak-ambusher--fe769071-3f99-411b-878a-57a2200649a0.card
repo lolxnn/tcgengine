@@ -1,0 +1,8 @@
+(card "Teeterpeak Ambusher"
+  (oracle-id "fe769071-3f99-411b-878a-57a2200649a0")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 1 3)
+  ; {2}{R}: This creature gets +2/+0 until end of turn.
+  (activated (cost {2}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

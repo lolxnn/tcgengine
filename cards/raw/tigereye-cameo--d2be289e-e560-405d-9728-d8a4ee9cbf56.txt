@@ -1,0 +1,7 @@
+name: Tigereye Cameo
+oracle_id: d2be289e-e560-405d-9728-d8a4ee9cbf56
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {G} or {W}.

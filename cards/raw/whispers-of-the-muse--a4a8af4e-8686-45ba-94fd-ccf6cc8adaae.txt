@@ -1,0 +1,9 @@
+name: Whispers of the Muse
+oracle_id: a4a8af4e-8686-45ba-94fd-ccf6cc8adaae
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Buyback {5} (You may pay an additional {5} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Draw a card.
+keywords: Buyback

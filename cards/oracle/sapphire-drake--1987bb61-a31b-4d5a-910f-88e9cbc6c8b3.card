@@ -1,0 +1,11 @@
+(card "Sapphire Drake"
+  (oracle-id "1987bb61-a31b-4d5a-910f-88e9cbc6c8b3")
+  (cost {5}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Each creature you control with a +1/+1 counter on it has flying.
+  (static (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+    (add-ability (keyword flying)))))

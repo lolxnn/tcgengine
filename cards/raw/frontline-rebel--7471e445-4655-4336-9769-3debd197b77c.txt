@@ -1,0 +1,8 @@
+name: Frontline Rebel
+oracle_id: 7471e445-4655-4336-9769-3debd197b77c
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  This creature attacks each combat if able.

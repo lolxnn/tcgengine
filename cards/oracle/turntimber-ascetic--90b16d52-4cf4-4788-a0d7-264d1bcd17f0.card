@@ -1,0 +1,8 @@
+(card "Turntimber Ascetic"
+  (oracle-id "90b16d52-4cf4-4788-a0d7-264d1bcd17f0")
+  (cost {4}{G})
+  (types creature)
+  (subtypes giant cleric)
+  (pt 5 4)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

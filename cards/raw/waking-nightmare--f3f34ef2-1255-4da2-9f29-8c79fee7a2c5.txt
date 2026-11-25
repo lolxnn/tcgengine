@@ -1,0 +1,7 @@
+name: Waking Nightmare
+oracle_id: f3f34ef2-1255-4da2-9f29-8c79fee7a2c5
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery — Arcane
+oracle_text:
+  Target player discards two cards.

@@ -1,0 +1,8 @@
+name: Hulking Ogre
+oracle_id: a95aa9ba-fa61-4a3d-a493-1ea790bd20ad
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Ogre
+power/toughness: 3/3
+oracle_text:
+  This creature can't block.

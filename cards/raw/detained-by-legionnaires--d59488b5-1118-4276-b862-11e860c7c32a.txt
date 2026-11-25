@@ -1,0 +1,9 @@
+name: Detained by Legionnaires
+oracle_id: d59488b5-1118-4276-b862-11e860c7c32a
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature can't attack or block.
+keywords: Enchant

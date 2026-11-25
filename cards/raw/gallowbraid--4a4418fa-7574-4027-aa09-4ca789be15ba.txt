@@ -1,0 +1,10 @@
+name: Gallowbraid
+oracle_id: 4a4418fa-7574-4027-aa09-4ca789be15ba
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Creature — Phyrexian Horror
+power/toughness: 5/5
+oracle_text:
+  Trample
+  Cumulative upkeep—Pay 1 life. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+keywords: Trample, Cumulative upkeep

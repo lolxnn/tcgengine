@@ -1,0 +1,13 @@
+(card "Trelane, Squire of Gothos"
+  (oracle-id "3c516327-00a3-4d03-87a3-73b4a90719d3")
+  (cost {5}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes q)
+  (pt 4 5)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  (keyword ward {2})
+  ; Trelane can't be blocked.
+  (static (affect this (unblockable))))

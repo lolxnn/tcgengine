@@ -1,0 +1,9 @@
+(card "Sea Gate Banneret"
+  (oracle-id "ddf12758-b356-4ff8-b0ce-547083498335")
+  (cost {W})
+  (types creature)
+  (subtypes kor warrior)
+  (pt 1 2)
+  ; {4}{W}: Creatures you control get +1/+1 until end of turn.
+  (activated (cost {4}{W})
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

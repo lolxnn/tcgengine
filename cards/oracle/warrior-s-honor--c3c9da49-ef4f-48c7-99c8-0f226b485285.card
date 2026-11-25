@@ -1,0 +1,6 @@
+(card "Warrior's Honor"
+  (oracle-id "c3c9da49-ef4f-48c7-99c8-0f226b485285")
+  (cost {2}{W})
+  (types instant)
+  ; Creatures you control get +1/+1 until end of turn.
+  (spell (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

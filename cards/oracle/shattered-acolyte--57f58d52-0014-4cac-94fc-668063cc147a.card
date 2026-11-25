@@ -1,0 +1,12 @@
+(card "Shattered Acolyte"
+  (oracle-id "57f58d52-0014-4cac-94fc-668063cc147a")
+  (cost {1}{W})
+  (types creature)
+  (subtypes dwarf warlock)
+  (pt 2 2)
+  ; Lifelink
+  (keyword lifelink)
+  ; {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+  (activated (cost {1} (sacrifice s (permanents (is this))))
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)))

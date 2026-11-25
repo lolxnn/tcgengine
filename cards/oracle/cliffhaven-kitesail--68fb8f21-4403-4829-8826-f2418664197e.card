@@ -1,0 +1,11 @@
+(card "Cliffhaven Kitesail"
+  (oracle-id "68fb8f21-4403-4829-8826-f2418664197e")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, attach it to target creature you control.
+  (triggered (enters x (is this)) (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  ; Equipped creature has flying.
+  (static (affect (enchanted) (add-ability (keyword flying))))
+  ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

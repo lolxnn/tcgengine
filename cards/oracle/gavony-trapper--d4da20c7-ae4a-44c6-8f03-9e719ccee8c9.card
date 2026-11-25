@@ -1,0 +1,8 @@
+(card "Gavony Trapper"
+  (oracle-id "d4da20c7-ae4a-44c6-8f03-9e719ccee8c9")
+  (cost {W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 0 2)
+  ; {2}, {T}: Tap target creature.
+  (activated (cost {2} (tap)) (target t creature-permanent) (tap t)))

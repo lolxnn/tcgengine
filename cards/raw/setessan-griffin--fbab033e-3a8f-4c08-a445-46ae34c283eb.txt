@@ -1,0 +1,10 @@
+name: Setessan Griffin
+oracle_id: fbab033e-3a8f-4c08-a445-46ae34c283eb
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Griffin
+power/toughness: 3/2
+oracle_text:
+  Flying
+  {2}{G}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+keywords: Flying

@@ -1,0 +1,6 @@
+name: Mental Journey
+oracle_id: 94e71162-7c9d-46f4-90e8-413a1b08a198
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Typecycling is a form of cycling. Any ability that triggers on a card being cycled also triggers on a card being typecycled. Any ability that stops a cycling ability from being activated also stops a typecycling ability from being activated.
+- 2021-06-18 (wotc): Unlike the normal cycling ability, typecycling doesn't allow you to draw a card. Rather, it lets you search your library for a card with the type or types indicated by the ability name. For example, a card with basic landcycling lets you search for a basic land card, and a card with Wizardcycling lets you search for a Wizard card.

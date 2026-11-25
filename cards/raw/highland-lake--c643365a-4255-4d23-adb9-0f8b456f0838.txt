@@ -1,0 +1,8 @@
+name: Highland Lake
+oracle_id: c643365a-4255-4d23-adb9-0f8b456f0838
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U} or {R}.

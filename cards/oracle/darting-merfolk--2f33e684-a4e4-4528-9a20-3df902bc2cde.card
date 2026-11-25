@@ -1,0 +1,8 @@
+(card "Darting Merfolk"
+  (oracle-id "2f33e684-a4e4-4528-9a20-3df902bc2cde")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk)
+  (pt 1 1)
+  ; {U}: Return this creature to its owner's hand.
+  (activated (cost {U}) (move this :to hand)))

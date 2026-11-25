@@ -1,0 +1,11 @@
+(card "Slimebind"
+  (oracle-id "87aa2cbe-841c-40ff-9b1c-b259b4cc631e")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets -4/-0.
+  (static (affect (enchanted) (modify-pt -4 0))))

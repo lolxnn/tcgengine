@@ -1,0 +1,6 @@
+(card "Douse in Gloom"
+  (oracle-id "1fd754fd-c053-4638-b379-46d903357b01")
+  (cost {2}{B})
+  (types instant)
+  ; Douse in Gloom deals 2 damage to target creature and you gain 2 life.
+  (spell (target t creature-permanent) (damage this 2 t) (gain-life you 2)))

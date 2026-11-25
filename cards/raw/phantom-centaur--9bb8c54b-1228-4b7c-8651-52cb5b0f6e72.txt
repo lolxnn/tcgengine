@@ -1,0 +1,11 @@
+name: Phantom Centaur
+oracle_id: 9bb8c54b-1228-4b7c-8651-52cb5b0f6e72
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Centaur Spirit
+power/toughness: 2/0
+oracle_text:
+  Protection from black
+  This creature enters with three +1/+1 counters on it.
+  If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature.
+keywords: Protection

@@ -1,0 +1,10 @@
+(card "Mesa Cavalier"
+  (oracle-id "898763f8-a333-43f5-9f66-52e2adbe5758")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2)))

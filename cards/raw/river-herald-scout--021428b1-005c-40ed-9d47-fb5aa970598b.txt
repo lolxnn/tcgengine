@@ -1,0 +1,9 @@
+name: River Herald Scout
+oracle_id: 021428b1-005c-40ed-9d47-fb5aa970598b
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Scout
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
+keywords: Explore

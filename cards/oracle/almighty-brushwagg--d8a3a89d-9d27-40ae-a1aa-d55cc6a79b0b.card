@@ -1,0 +1,10 @@
+(card "Almighty Brushwagg"
+  (oracle-id "d8a3a89d-9d27-40ae-a1aa-d55cc6a79b0b")
+  (cost {G})
+  (types creature)
+  (subtypes brushwagg)
+  (pt 1 1)
+  ; Trample
+  (keyword trample)
+  ; {3}{G}: This creature gets +3/+3 until end of turn.
+  (activated (cost {3}{G}) (effect :end-of-turn (affect this (modify-pt 3 3)))))

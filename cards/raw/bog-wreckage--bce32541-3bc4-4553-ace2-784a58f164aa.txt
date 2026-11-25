@@ -1,0 +1,9 @@
+name: Bog Wreckage
+oracle_id: bce32541-3bc4-4553-ace2-784a58f164aa
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B}.
+  {T}, Sacrifice this land: Add one mana of any color.

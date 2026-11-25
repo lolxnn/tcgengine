@@ -1,0 +1,8 @@
+(card "Spike-Tailed Ceratops"
+  (oracle-id "399ea8a4-55f5-4f14-ad7a-7af306959496")
+  (cost {4}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 4 4)
+  ; This creature can block an additional creature each combat.
+  (static (affect this (block-additional 1))))

@@ -1,0 +1,12 @@
+(card "Abyssal Specter"
+  (oracle-id "51833cff-6519-4806-8d91-0040e9a02189")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes specter)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals damage to a player, that player discards a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)))
+    (choose d (cards-in p hand) :by p :hidden)
+    (discard d)))

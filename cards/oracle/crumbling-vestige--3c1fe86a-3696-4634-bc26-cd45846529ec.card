@@ -1,0 +1,9 @@
+(card "Crumbling Vestige"
+  (oracle-id "3c1fe86a-3696-4634-bc26-cd45846529ec")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, add one mana of any color.
+  (triggered (enters x (is this)) (add-mana you (one-of W U B R G)))
+  ; {T}: Add {C}. ({C} represents colorless mana.)
+  (activated (cost (tap)) (add-mana you {C})))

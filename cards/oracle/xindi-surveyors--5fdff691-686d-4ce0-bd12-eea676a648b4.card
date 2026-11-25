@@ -1,0 +1,8 @@
+(card "Xindi Surveyors"
+  (oracle-id "5fdff691-686d-4ce0-bd12-eea676a648b4")
+  (cost {2}{G})
+  (types creature)
+  (subtypes xindi scientist)
+  (pt 3 2)
+  ; Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.
+  (triggered (enters x (and land (controlled-by you))) (put-counters this +1/+1 1)))

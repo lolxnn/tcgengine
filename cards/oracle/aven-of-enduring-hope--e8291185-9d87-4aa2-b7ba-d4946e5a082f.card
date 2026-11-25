@@ -1,0 +1,10 @@
+(card "Aven of Enduring Hope"
+  (oracle-id "e8291185-9d87-4aa2-b7ba-d4946e5a082f")
+  (cost {4}{W})
+  (types creature)
+  (subtypes bird cleric)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

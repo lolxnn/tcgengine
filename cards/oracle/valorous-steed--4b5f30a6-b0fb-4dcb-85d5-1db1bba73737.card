@@ -1,0 +1,11 @@
+(card "Valorous Steed"
+  (oracle-id "4b5f30a6-b0fb-4dcb-85d5-1db1bba73737")
+  (cost {4}{W})
+  (types creature)
+  (subtypes unicorn)
+  (pt 3 3)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; When this creature enters, create a 2/2 white Knight creature token with vigilance.
+  (triggered (enters x (is this))
+    (create-tokens 1 (token "Knight" (types creature) (subtypes knight) (colors white) (pt 2 2) (keyword vigilance)))))

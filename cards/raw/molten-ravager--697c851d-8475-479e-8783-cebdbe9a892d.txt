@@ -1,0 +1,8 @@
+name: Molten Ravager
+oracle_id: 697c851d-8475-479e-8783-cebdbe9a892d
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Elemental
+power/toughness: 0/4
+oracle_text:
+  {R}: This creature gets +1/+0 until end of turn.

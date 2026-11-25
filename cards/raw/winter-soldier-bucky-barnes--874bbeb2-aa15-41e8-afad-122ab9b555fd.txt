@@ -1,0 +1,8 @@
+name: Winter Soldier, Bucky Barnes
+oracle_id: 874bbeb2-aa15-41e8-afad-122ab9b555fd
+layout: normal
+mana_cost: {W}
+type_line: Legendary Creature — Human Soldier Hero
+power/toughness: 2/2
+oracle_text:
+  Winter Soldier enters tapped.

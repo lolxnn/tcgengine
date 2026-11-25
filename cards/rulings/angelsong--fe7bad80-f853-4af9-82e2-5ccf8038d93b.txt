@@ -1,0 +1,5 @@
+name: Angelsong
+oracle_id: fe7bad80-f853-4af9-82e2-5ccf8038d93b
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.

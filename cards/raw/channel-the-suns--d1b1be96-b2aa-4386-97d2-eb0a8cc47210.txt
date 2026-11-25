@@ -1,0 +1,7 @@
+name: Channel the Suns
+oracle_id: d1b1be96-b2aa-4386-97d2-eb0a8cc47210
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Add {W}{U}{B}{R}{G}.

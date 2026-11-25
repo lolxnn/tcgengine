@@ -1,0 +1,10 @@
+name: Screeching Phoenix
+oracle_id: 2b75759a-c3cc-432d-9609-4f8fa2456870
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Phoenix
+power/toughness: 4/4
+oracle_text:
+  Flying
+  {2}{R}: Creatures you control get +1/+0 until end of turn.
+keywords: Flying

@@ -1,0 +1,8 @@
+(card "Uthden Troll"
+  (oracle-id "d6329dcc-b450-482a-8ee3-45449f7a4b3d")
+  (cost {2}{R})
+  (types creature)
+  (subtypes troll)
+  (pt 2 2)
+  ; {R}: Regenerate this creature.
+  (activated (cost {R}) (regenerate this)))

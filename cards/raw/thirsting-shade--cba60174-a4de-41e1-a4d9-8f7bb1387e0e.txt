@@ -1,0 +1,10 @@
+name: Thirsting Shade
+oracle_id: cba60174-a4de-41e1-a4d9-8f7bb1387e0e
+layout: normal
+mana_cost: {B}
+type_line: Creature — Shade
+power/toughness: 1/1
+oracle_text:
+  Lifelink
+  {2}{B}: This creature gets +1/+1 until end of turn.
+keywords: Lifelink

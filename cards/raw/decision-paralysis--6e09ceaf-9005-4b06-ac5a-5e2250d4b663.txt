@@ -1,0 +1,7 @@
+name: Decision Paralysis
+oracle_id: 6e09ceaf-9005-4b06-ac5a-5e2250d4b663
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Tap up to two target creatures. Those creatures don't untap during their controller's next untap step.

@@ -1,0 +1,10 @@
+name: Duty-Bound Dead
+oracle_id: 44ee7def-6de3-473a-a0ae-6cac1b00dab4
+layout: normal
+mana_cost: {B}
+type_line: Creature — Skeleton
+power/toughness: 0/2
+oracle_text:
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  {3}{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)
+keywords: Exalted, Heal, Regenerate

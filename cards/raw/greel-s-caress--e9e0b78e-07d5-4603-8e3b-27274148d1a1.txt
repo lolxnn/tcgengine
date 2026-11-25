@@ -1,0 +1,10 @@
+name: Greel's Caress
+oracle_id: e9e0b78e-07d5-4603-8e3b-27274148d1a1
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  Enchanted creature gets -3/-0.
+keywords: Enchant, Flash

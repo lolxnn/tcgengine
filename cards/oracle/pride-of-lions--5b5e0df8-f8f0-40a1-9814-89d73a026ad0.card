@@ -1,0 +1,8 @@
+(card "Pride of Lions"
+  (oracle-id "5b5e0df8-f8f0-40a1-9814-89d73a026ad0")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes cat)
+  (pt 4 4)
+  ; You may have this creature assign its combat damage as though it weren't blocked.
+  (static (affect this (assign-as-though-unblocked))))

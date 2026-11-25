@@ -1,0 +1,8 @@
+name: Sylvan Brushstrider
+oracle_id: 67a494dc-deac-43ee-9e47-20fae9788a9f
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Beast
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, you gain 2 life.

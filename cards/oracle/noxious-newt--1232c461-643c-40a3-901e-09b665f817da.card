@@ -1,0 +1,10 @@
+(card "Noxious Newt"
+  (oracle-id "1232c461-643c-40a3-901e-09b665f817da")
+  (cost {1}{G})
+  (types creature)
+  (subtypes salamander)
+  (pt 1 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G})))

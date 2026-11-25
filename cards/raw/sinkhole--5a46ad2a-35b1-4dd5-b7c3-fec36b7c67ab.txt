@@ -1,0 +1,7 @@
+name: Sinkhole
+oracle_id: 5a46ad2a-35b1-4dd5-b7c3-fec36b7c67ab
+layout: normal
+mana_cost: {B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target land.

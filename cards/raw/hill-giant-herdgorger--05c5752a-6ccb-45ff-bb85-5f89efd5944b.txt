@@ -1,0 +1,8 @@
+name: Hill Giant Herdgorger
+oracle_id: 05c5752a-6ccb-45ff-bb85-5f89efd5944b
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Giant
+power/toughness: 7/6
+oracle_text:
+  When this creature enters, you gain 3 life.

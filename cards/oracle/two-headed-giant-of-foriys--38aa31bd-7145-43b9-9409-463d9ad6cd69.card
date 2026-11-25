@@ -1,0 +1,10 @@
+(card "Two-Headed Giant of Foriys"
+  (oracle-id "38aa31bd-7145-43b9-9409-463d9ad6cd69")
+  (cost {4}{R})
+  (types creature)
+  (subtypes giant)
+  (pt 4 4)
+  ; Trample
+  (keyword trample)
+  ; This creature can block an additional creature each combat.
+  (static (affect this (block-additional 1))))

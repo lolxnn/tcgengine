@@ -1,0 +1,10 @@
+name: Flamekin Gildweaver
+oracle_id: bc8427fb-e5ee-4b44-9a4f-6d9f01b4b896
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Elemental Sorcerer
+power/toughness: 4/3
+oracle_text:
+  Trample
+  When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure, Trample

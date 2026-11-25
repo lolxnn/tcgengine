@@ -1,0 +1,10 @@
+name: Wreckage Wickerfolk
+oracle_id: 8ba5af76-2485-4fd6-bd2e-fe90d1f2691c
+layout: normal
+mana_cost: {1}{B}
+type_line: Artifact Creature — Scarecrow
+power/toughness: 1/3
+oracle_text:
+  Flying
+  When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Flying, Surveil

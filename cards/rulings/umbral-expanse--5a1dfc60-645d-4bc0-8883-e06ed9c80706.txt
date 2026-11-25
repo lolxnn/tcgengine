@@ -1,0 +1,5 @@
+name: Umbral Expanse
+oracle_id: 5a1dfc60-645d-4bc0-8883-e06ed9c80706
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): Unlike some other dual lands, Umbral Expanse has two basic land types. It's not basic, so effects that search for basic lands can't find it, but it does have the appropriate land types for effects such as that of Shineshadow Snarl (included in the Secrets of Strixhaven Commander decks).

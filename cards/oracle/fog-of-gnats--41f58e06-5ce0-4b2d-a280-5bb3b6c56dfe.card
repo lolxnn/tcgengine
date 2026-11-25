@@ -1,0 +1,10 @@
+(card "Fog of Gnats"
+  (oracle-id "41f58e06-5ce0-4b2d-a280-5bb3b6c56dfe")
+  (cost {B}{B})
+  (types creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {B}: Regenerate this creature.
+  (activated (cost {B}) (regenerate this)))

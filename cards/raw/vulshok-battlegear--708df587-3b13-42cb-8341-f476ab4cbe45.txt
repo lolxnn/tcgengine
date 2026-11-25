@@ -1,0 +1,9 @@
+name: Vulshok Battlegear
+oracle_id: 708df587-3b13-42cb-8341-f476ab4cbe45
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +3/+3.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

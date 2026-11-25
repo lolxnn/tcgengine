@@ -1,0 +1,10 @@
+(card "Kujar Seedsculptor"
+  (oracle-id "93f817c7-2a3d-4346-94c1-3ba8bafb485d")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 2)
+  ; When this creature enters, put a +1/+1 counter on target creature you control.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)))

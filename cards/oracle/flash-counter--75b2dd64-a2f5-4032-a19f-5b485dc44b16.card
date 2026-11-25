@@ -1,0 +1,6 @@
+(card "Flash Counter"
+  (oracle-id "75b2dd64-a2f5-4032-a19f-5b485dc44b16")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target instant spell.
+  (spell (target t (spells instant)) (counter t)))

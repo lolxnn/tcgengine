@@ -1,0 +1,13 @@
+(card "Fog Elemental"
+  (oracle-id "b304fcc0-899e-433f-b6df-5cea504dc4ba")
+  (cost {2}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 4)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; When this creature attacks or blocks, sacrifice it at end of combat.
+  (triggered (attacks x (is this))
+    (delayed (step-begins end-of-combat) :once (sacrifice this)))
+  (triggered (blocks x (is this))
+    (delayed (step-begins end-of-combat) :once (sacrifice this))))

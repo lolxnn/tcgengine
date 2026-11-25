@@ -1,0 +1,8 @@
+(card "Skeleton Archer"
+  (oracle-id "3792763c-7aa0-4055-b8a1-3257e0443ef1")
+  (cost {3}{B})
+  (types creature)
+  (subtypes skeleton archer)
+  (pt 3 3)
+  ; When this creature enters, it deals 1 damage to any target.
+  (triggered (enters x (is this)) (target t any-target) (damage this 1 t)))

@@ -1,0 +1,5 @@
+name: Nightveil Sprite
+oracle_id: 8ac23863-0aa7-41bc-b9b7-c5f0566172cf
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): You perform the actions stated on a card in sequence. For some spells and abilities, you'll surveil last. For others, you'll surveil and then perform other actions.

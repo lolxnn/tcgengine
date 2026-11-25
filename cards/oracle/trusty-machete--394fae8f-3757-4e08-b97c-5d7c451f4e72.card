@@ -1,0 +1,9 @@
+(card "Trusty Machete"
+  (oracle-id "394fae8f-3757-4e08-b97c-5d7c451f4e72")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+1.
+  (static (affect (enchanted) (modify-pt 2 1)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

@@ -1,0 +1,8 @@
+name: Red Alert!
+oracle_id: 4636afb5-453a-4f27-8916-1cbc32459ba6
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if a creature is attacking you.
+  Creatures you control get +2/+0 until end of turn.

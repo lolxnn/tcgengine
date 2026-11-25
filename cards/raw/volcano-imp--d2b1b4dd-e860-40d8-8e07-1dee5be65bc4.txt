@@ -1,0 +1,10 @@
+name: Volcano Imp
+oracle_id: d2b1b4dd-e860-40d8-8e07-1dee5be65bc4
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Imp
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {1}{R}: This creature gains first strike until end of turn.
+keywords: Flying

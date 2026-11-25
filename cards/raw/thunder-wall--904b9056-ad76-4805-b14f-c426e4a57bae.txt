@@ -1,0 +1,11 @@
+name: Thunder Wall
+oracle_id: 904b9056-ad76-4805-b14f-c426e4a57bae
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Wall
+power/toughness: 0/2
+oracle_text:
+  Defender (This creature can't attack.)
+  Flying
+  {U}: This creature gets +1/+1 until end of turn.
+keywords: Flying, Defender

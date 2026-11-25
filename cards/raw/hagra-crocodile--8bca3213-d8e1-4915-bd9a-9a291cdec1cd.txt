@@ -1,0 +1,10 @@
+name: Hagra Crocodile
+oracle_id: 8bca3213-d8e1-4915-bd9a-9a291cdec1cd
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Crocodile
+power/toughness: 3/1
+oracle_text:
+  This creature can't block.
+  Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+keywords: Landfall

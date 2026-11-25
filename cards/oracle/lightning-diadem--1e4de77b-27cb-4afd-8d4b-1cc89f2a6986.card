@@ -1,0 +1,13 @@
+(card "Lightning Diadem"
+  (oracle-id "1e4de77b-27cb-4afd-8d4b-1cc89f2a6986")
+  (cost {5}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, it deals 2 damage to any target.
+  (triggered (enters x (is this))
+    (target t any-target)
+    (damage this 2 t))
+  ; Enchanted creature gets +2/+2.
+  (static (affect (enchanted) (modify-pt 2 2))))

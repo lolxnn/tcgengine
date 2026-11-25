@@ -1,0 +1,12 @@
+(card "Generous Ent"
+  (oracle-id "b6859c7a-4c4d-4652-938f-ecedce29d506")
+  (cost {5}{G})
+  (types creature)
+  (subtypes treefolk)
+  (pt 5 7)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (enters x (is this)) (create-food 1))
+  ; Forestcycling {1} ({1}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype forest) {1}))

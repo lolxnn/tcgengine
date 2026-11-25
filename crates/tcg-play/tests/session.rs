@@ -13,6 +13,17 @@ fn deck(s: &mut Session, seed: u64) -> String {
     r[start..r.len() - 2].replace("\\n", "\n")
 }
 
+/// A random deck of the bench's frozen pool: adding cards doesn't change it.
+fn frozen_deck(pool: &Pool, seed: u64) -> String {
+    let text = std::fs::read_to_string(tcg_harness::repo_root().join("scripts/bench-pool.txt")).unwrap();
+    let names: Vec<&str> = text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).collect();
+    let cards = tcg_harness::pool_of(&pool.db, &names).expect("the frozen pool");
+    let limits = tcg_kernel::Limits::default();
+    let setup = tcg_harness::random_setup_among(&pool.db, &cards, seed, limits, 2, tcg_kernel::Options::default());
+    let name = |c: &tcg_kernel::CardId| format!("1 {}", pool.db.get(*c).unwrap().name);
+    setup.players[0].deck.iter().map(name).collect::<Vec<_>>().join("\n")
+}
+
 #[test]
 fn a_game_plays_and_replays() {
     let mut s = Session::new(pool());
@@ -41,9 +52,11 @@ fn a_game_plays_and_replays() {
 /// never stops in the middle of a payment while a mana ability could still be activated.
 #[test]
 fn auto_pay_pays_colors() {
+    let cards = pool();
     let mut s = Session::new(pool());
-    for seed in 1..4u64 {
-        let (d0, d1) = (deck(&mut s, seed * 10), deck(&mut s, seed * 10 + 1));
+    // (More games than when the decks came from the whole pool: these don't change with it.)
+    for seed in 1..9u64 {
+        let (d0, d1) = (frozen_deck(&cards, seed * 10), frozen_deck(&cards, seed * 10 + 1));
         s.command(&format!("new {seed}\n{d0}\n---\n{d1}"));
         let mut casts = 0;
         for _ in 0..400 {

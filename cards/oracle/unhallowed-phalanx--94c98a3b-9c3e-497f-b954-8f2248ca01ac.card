@@ -1,0 +1,8 @@
+(card "Unhallowed Phalanx"
+  (oracle-id "94c98a3b-9c3e-497f-b954-8f2248ca01ac")
+  (cost {4}{B})
+  (types creature)
+  (subtypes zombie soldier)
+  (pt 1 13)
+  ; This creature enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

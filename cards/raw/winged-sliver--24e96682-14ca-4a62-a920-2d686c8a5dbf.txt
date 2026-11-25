@@ -1,0 +1,8 @@
+name: Winged Sliver
+oracle_id: 24e96682-14ca-4a62-a920-2d686c8a5dbf
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  All Sliver creatures have flying.

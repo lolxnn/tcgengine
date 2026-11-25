@@ -1,0 +1,10 @@
+name: Battlefly Swarm
+oracle_id: 1396e7f1-ac91-4778-9f71-493c7a44bd51
+layout: normal
+mana_cost: {B}
+type_line: Creature — Phyrexian Insect
+power/toughness: 1/1
+oracle_text:
+  Flying
+  {B}: This creature gains deathtouch until end of turn.
+keywords: Flying

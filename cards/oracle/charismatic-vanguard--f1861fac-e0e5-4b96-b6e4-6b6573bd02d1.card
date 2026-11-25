@@ -1,0 +1,9 @@
+(card "Charismatic Vanguard"
+  (oracle-id "f1861fac-e0e5-4b96-b6e4-6b6573bd02d1")
+  (cost {2}{W})
+  (types creature)
+  (subtypes dwarf soldier)
+  (pt 3 2)
+  ; {4}{W}: Creatures you control get +1/+1 until end of turn.
+  (activated (cost {4}{W})
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

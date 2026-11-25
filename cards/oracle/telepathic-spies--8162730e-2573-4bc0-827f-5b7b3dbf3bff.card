@@ -1,0 +1,10 @@
+(card "Telepathic Spies"
+  (oracle-id "8162730e-2573-4bc0-827f-5b7b3dbf3bff")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; When this creature enters, look at target opponent's hand.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (look-at you (cards-in p hand))))

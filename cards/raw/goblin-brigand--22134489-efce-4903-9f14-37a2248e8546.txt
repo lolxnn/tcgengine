@@ -1,0 +1,8 @@
+name: Goblin Brigand
+oracle_id: 22134489-efce-4903-9f14-37a2248e8546
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/2
+oracle_text:
+  This creature attacks each combat if able.

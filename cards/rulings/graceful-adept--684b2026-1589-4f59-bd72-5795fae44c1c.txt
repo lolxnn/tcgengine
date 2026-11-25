@@ -1,0 +1,5 @@
+name: Graceful Adept
+oracle_id: 684b2026-1589-4f59-bd72-5795fae44c1c
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If multiple effects modify your hand size, apply them in timestamp order. For example, if you put Null Profusion (an enchantment that says your maximum hand size is two) onto the battlefield and then put Graceful Adept onto the battlefield, you'll have no maximum hand size. However, if those permanents entered in the opposite order, your maximum hand size would be two.

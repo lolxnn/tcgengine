@@ -1,0 +1,8 @@
+(card "Break Asunder"
+  (oracle-id "d2c53737-c265-46e3-a779-52c6b4f82d7d")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; Destroy target artifact or enchantment.
+  (spell (target t (permanents (or artifact enchantment))) (destroy t))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

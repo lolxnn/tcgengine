@@ -1,0 +1,8 @@
+name: Pelia, Immortal Innovator
+oracle_id: 4c0be0d0-766b-4c50-b1ca-cce527196666
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Lanthanite Artificer
+power/toughness: 3/3
+oracle_text:
+  When Pelia enters, return target creature an opponent controls to its owner's hand.

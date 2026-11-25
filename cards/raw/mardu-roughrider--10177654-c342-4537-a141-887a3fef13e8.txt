@@ -1,0 +1,8 @@
+name: Mardu Roughrider
+oracle_id: 10177654-c342-4537-a141-887a3fef13e8
+layout: normal
+mana_cost: {2}{R}{W}{B}
+type_line: Creature — Orc Warrior
+power/toughness: 5/4
+oracle_text:
+  Whenever this creature attacks, target creature can't block this turn.

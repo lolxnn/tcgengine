@@ -1,0 +1,8 @@
+name: Ghoultree
+oracle_id: 5f2628e3-e29a-4d77-bc27-6e1ce240d192
+layout: normal
+mana_cost: {7}{G}
+type_line: Creature — Zombie Treefolk
+power/toughness: 10/10
+oracle_text:
+  This spell costs {1} less to cast for each creature card in your graveyard.

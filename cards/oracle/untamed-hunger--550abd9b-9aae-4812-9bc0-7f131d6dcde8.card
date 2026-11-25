@@ -1,0 +1,9 @@
+(card "Untamed Hunger"
+  (oracle-id "550abd9b-9aae-4812-9bc0-7f131d6dcde8")
+  (cost {2}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+1 and has menace. (It can't be blocked except by two or more creatures.)
+  (static (affect (enchanted) (modify-pt 2 1) (add-ability (keyword menace)))))

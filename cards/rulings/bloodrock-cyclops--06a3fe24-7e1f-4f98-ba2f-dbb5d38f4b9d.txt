@@ -1,0 +1,5 @@
+name: Bloodrock Cyclops
+oracle_id: 06a3fe24-7e1f-4f98-ba2f-dbb5d38f4b9d
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): There is no penalty if it can’t attack.

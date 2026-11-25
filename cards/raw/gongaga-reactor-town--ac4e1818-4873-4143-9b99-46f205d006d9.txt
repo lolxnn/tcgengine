@@ -1,0 +1,8 @@
+name: Gongaga, Reactor Town
+oracle_id: ac4e1818-4873-4143-9b99-46f205d006d9
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R} or {G}.

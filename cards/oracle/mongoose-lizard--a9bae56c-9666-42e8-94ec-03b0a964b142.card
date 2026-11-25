@@ -1,0 +1,12 @@
+(card "Mongoose Lizard"
+  (oracle-id "a9bae56c-9666-42e8-94ec-03b0a964b142")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes mongoose lizard)
+  (pt 5 6)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; When this creature enters, it deals 1 damage to any target.
+  (triggered (enters x (is this)) (target t any-target) (damage this 1 t))
+  ; Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype mountain) {2}))

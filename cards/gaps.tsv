@@ -37,7 +37,6 @@ keyword/gift	open	702.174		25	25	2e5b8973-4f6e-4abe-bbbe-81fdca784997,37c06f89-d
 keyword/banding	open	702.22		24	24	f71f01bc-caae-426b-a25a-bfbfeb9feb67		the banding keyword
 keyword/craft	open	702.167		24	22	883a4180-9ede-4249-a4b8-3a29c998fb63,fa1ed9fa-5f77-4f7d-bab0-47c719cdc5bc		the craft keyword
 keyword/modular	open	702.43		24	21	6d9af084-cd5d-4242-b0f0-24a36d0a75d4,fd6ffa00-170b-46d2-810a-f255de62b9d7,51577a8b-28d6-4f9e-8d3f-6a1380270fab		the modular keyword
-keyword/backup	open	702.165		23	21	6a871d70-a46d-4357-8c7d-876f7a004eb7,c17d4818-5825-4bff-8fc5-5fd740cc0c70		the backup keyword
 keyword/behold	open	701.4		23	19	82aa1402-4b1c-4343-aba5-dd3271cc1ac5,c7ca6371-73bb-4717-a148-0804b8f4c1e6,9cb7f23f-322d-4a87-b6c6-15b9d446aef3		the behold keyword
 keyword/devour	open	702.82		23	23	a9a6c2ba-30ba-4e45-9ea0-ea9833342069		the devour keyword
 keyword/exploit	open	702.110		23	23	e0f47fe2-9e97-400e-98c1-a80ca8be66f3,77216efa-4f34-4534-9df3-918f0b888ce1		the exploit keyword
@@ -71,12 +70,13 @@ keyword/cipher	open	702.99		15	15	30b533a3-afc3-4500-a8f0-54e84301988f		the ciph
 keyword/convert	open	701.28		15	0	8dfd9baf-c3cc-4d2f-a0b0-b323b6480562,59c2af34-a2e5-4c67-af2d-a782e41a8e1e,7ead01b9-def3-4f9d-a860-af64e94cb45e,38de7183-81ef-4a79-b231-7195ba89a281		the convert keyword
 keyword/embalm	open	702.128		15	15	d22b7d4a-0ac7-4221-80fd-a47edad03b84,253bec96-108c-4880-9c04-8bc99ceafa64		the embalm keyword
 keyword/emerge	open	702.119		15	15			the emerge keyword
-keyword/fading	open	702.32		15	15			the fading keyword
 keyword/hideaway	open	702.75		15	13	277aafa6-4270-4d24-a888-cf9e8e635d4b,3589bcfc-42b0-414a-adce-bc690dc631c8		the hideaway keyword
 keyword/more than meets the eye	open	702.162		15	0	8dfd9baf-c3cc-4d2f-a0b0-b323b6480562,59c2af34-a2e5-4c67-af2d-a782e41a8e1e,7ead01b9-def3-4f9d-a860-af64e94cb45e,38de7183-81ef-4a79-b231-7195ba89a281		the more than meets the eye keyword
 keyword/skulk	open	702.118		15	15	306b6b9b-f488-4ea8-9f5e-9e8e7354df64,99d42ae8-8cee-449b-812b-98a81a593077		the skulk keyword
 keyword/umbra armor	open	702.89		15	15	7cf1fa2e-1572-4d9d-8e93-e49016b34458,95e8e6bb-d83b-46fd-bfdf-fc042d8edd4a,e475c96f-6cf8-4139-92fd-f68ecaae4893,2b143ef1-afbb-499c-9189-1009105b406b		the umbra armor keyword
+keyword/backup	open	702.165		14	12	6a871d70-a46d-4357-8c7d-876f7a004eb7,c17d4818-5825-4bff-8fc5-5fd740cc0c70		the backup keyword
 keyword/dredge	open	702.52		14	14			the dredge keyword
+keyword/fading	open	702.32		14	14			the fading keyword
 keyword/scavenge	open	702.97		14	14	b6b83b88-0660-4227-895e-78ac43d01b66		the scavenge keyword
 keyword/transmute	open	702.53		14	13			the transmute keyword
 keyword/unleash	open	702.98		14	14			the unleash keyword

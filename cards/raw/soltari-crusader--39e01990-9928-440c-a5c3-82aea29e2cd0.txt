@@ -1,0 +1,10 @@
+name: Soltari Crusader
+oracle_id: 39e01990-9928-440c-a5c3-82aea29e2cd0
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Soltari Knight
+power/toughness: 2/1
+oracle_text:
+  Shadow (This creature can block or be blocked by only creatures with shadow.)
+  {1}{W}: This creature gets +1/+0 until end of turn.
+keywords: Shadow

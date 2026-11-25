@@ -1,0 +1,6 @@
+name: Protection of the Hekma
+oracle_id: c5f611c9-9e6e-4719-ad71-8686327a8564
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Damage that would be dealt to creatures you control is unaffected.
+- 2017-04-18 (wotc): If multiple sources would deal damage to you at once (for example, several attacking creatures), 1 damage from each of those sources is prevented.

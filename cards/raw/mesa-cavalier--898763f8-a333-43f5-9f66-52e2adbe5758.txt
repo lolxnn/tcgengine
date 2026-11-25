@@ -1,0 +1,10 @@
+name: Mesa Cavalier
+oracle_id: 898763f8-a333-43f5-9f66-52e2adbe5758
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/1
+oracle_text:
+  Flying
+  When this creature enters, you gain 2 life.
+keywords: Flying

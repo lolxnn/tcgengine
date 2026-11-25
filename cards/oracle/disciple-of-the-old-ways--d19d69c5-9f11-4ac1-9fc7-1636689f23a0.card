@@ -1,0 +1,8 @@
+(card "Disciple of the Old Ways"
+  (oracle-id "d19d69c5-9f11-4ac1-9fc7-1636689f23a0")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; {R}: This creature gains first strike until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))

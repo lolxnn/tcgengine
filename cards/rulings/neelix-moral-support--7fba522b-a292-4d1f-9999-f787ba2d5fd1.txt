@@ -1,0 +1,9 @@
+name: Neelix, Moral Support
+oracle_id: 7fba522b-a292-4d1f-9999-f787ba2d5fd1
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Each creature with lifelink dealing combat damage causes a separate life-gaining event. For example, if two creatures you control with lifelink deal combat damage at the same time, Neelix's second ability will trigger twice. However, if a single creature you control with lifelink deals combat damage to multiple creatures, players, planeswalkers, and/or battles at the same time (perhaps because it has trample or was blocked by more than one creature), the ability will trigger only once.
+- 2026-10-07 (wotc): If Neelix is dealt lethal damage at the same time that you gain life, he will die before his second ability would resolve.
+- 2026-10-07 (wotc): If you gain an amount of life "for each" of something or "equal to the number" of something, that life is gained as one event and Neelix's second ability triggers only once.
+- 2026-10-07 (wotc): In a Two-Headed Giant game, life gained by your teammate won't cause Neelix's second ability to trigger, even though it caused your team's life total to increase.
+- 2026-10-07 (wotc): Neelix's second ability triggers just once for each life-gaining event, whether it's 1 life from Jake Sisko, War Correspondent or 2 life from Elim Garak, Simple Tailor.

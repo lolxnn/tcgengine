@@ -1,0 +1,10 @@
+(card "Territorial Hammerskull"
+  (oracle-id "a690c1de-158a-4f33-a916-ed2a130f92eb")
+  (cost {2}{W})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 2 3)
+  ; Whenever this creature attacks, tap target creature an opponent controls.
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)))

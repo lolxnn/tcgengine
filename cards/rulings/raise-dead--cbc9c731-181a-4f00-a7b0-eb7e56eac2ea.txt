@@ -1,0 +1,6 @@
+name: Raise Dead
+oracle_id: cbc9c731-181a-4f00-a7b0-eb7e56eac2ea
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The creature being brought back is chosen on announcement and not on resolution of the spell because it is targeted.
+- 2004-10-04 (wotc): You must show the card you bring out of the graveyard to your opponent.

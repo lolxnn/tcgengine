@@ -1,0 +1,10 @@
+name: Supply-Line Cranes
+oracle_id: bf3811b3-f3d2-4ffb-8019-e403a2cc1d81
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Bird
+power/toughness: 2/4
+oracle_text:
+  Flying
+  When this creature enters, put a +1/+1 counter on target creature.
+keywords: Flying

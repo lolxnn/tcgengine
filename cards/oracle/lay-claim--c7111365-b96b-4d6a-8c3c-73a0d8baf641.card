@@ -1,0 +1,11 @@
+(card "Lay Claim"
+  (oracle-id "c7111365-b96b-4d6a-8c3c-73a0d8baf641")
+  (cost {5}{U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant permanent
+  (enchant any)
+  ; You control enchanted permanent.
+  (static (affect (enchanted) (control you)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

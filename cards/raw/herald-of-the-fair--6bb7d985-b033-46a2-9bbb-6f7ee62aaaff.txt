@@ -1,0 +1,8 @@
+name: Herald of the Fair
+oracle_id: 6bb7d985-b033-46a2-9bbb-6f7ee62aaaff
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, target creature you control gets +1/+1 until end of turn.

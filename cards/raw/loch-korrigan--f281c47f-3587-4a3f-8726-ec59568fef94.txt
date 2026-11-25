@@ -1,0 +1,8 @@
+name: Loch Korrigan
+oracle_id: f281c47f-3587-4a3f-8726-ec59568fef94
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  {U/B}: This creature gets +1/+1 until end of turn.

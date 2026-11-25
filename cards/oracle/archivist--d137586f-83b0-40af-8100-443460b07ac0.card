@@ -1,0 +1,8 @@
+(card "Archivist"
+  (oracle-id "d137586f-83b0-40af-8100-443460b07ac0")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; {T}: Draw a card.
+  (activated (cost (tap)) (draw you 1)))

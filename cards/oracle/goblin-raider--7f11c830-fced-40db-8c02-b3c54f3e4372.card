@@ -1,0 +1,8 @@
+(card "Goblin Raider"
+  (oracle-id "7f11c830-fced-40db-8c02-b3c54f3e4372")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

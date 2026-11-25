@@ -1,0 +1,9 @@
+name: Fervent Denial
+oracle_id: 2e56bc34-1e35-4b95-9525-cb58ac8ba060
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell.
+  Flashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

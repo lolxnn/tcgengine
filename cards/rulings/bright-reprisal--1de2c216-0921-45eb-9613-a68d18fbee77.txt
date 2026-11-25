@@ -1,0 +1,5 @@
+name: Bright Reprisal
+oracle_id: 1de2c216-0921-45eb-9613-a68d18fbee77
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If the target creature is an illegal target by the time Bright Reprisal resolves, the entire spell doesn’t resolve. You won’t draw a card. If, on the other hand, the target is a legal target but isn’t destroyed (most likely because it has indestructible), you’ll draw a card.

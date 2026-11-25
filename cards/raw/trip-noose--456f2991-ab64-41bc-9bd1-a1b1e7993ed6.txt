@@ -1,0 +1,7 @@
+name: Trip Noose
+oracle_id: 456f2991-ab64-41bc-9bd1-a1b1e7993ed6
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {2}, {T}: Tap target creature.

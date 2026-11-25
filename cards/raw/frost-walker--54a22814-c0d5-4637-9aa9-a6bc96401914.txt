@@ -1,0 +1,8 @@
+name: Frost Walker
+oracle_id: 54a22814-c0d5-4637-9aa9-a6bc96401914
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Elemental
+power/toughness: 4/1
+oracle_text:
+  When this creature becomes the target of a spell or ability, sacrifice it.

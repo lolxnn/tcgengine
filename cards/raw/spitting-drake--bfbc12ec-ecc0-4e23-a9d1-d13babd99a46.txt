@@ -1,0 +1,10 @@
+name: Spitting Drake
+oracle_id: bfbc12ec-ecc0-4e23-a9d1-d13babd99a46
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Drake
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {R}: This creature gets +1/+0 until end of turn. Activate only once each turn.
+keywords: Flying

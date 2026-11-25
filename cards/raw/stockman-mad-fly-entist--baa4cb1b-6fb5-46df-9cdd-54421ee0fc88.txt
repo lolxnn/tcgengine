@@ -1,0 +1,11 @@
+name: Stockman, Mad Fly-entist
+oracle_id: baa4cb1b-6fb5-46df-9cdd-54421ee0fc88
+layout: normal
+mana_cost: {4}{U}
+type_line: Legendary Creature — Insect Mutant Scientist
+power/toughness: 3/4
+oracle_text:
+  Flying
+  When Stockman enters, draw a card, then discard a card.
+  Islandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)
+keywords: Flying, Islandcycling, Landcycling, Typecycling, Cycling

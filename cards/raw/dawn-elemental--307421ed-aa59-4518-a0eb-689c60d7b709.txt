@@ -1,0 +1,10 @@
+name: Dawn Elemental
+oracle_id: 307421ed-aa59-4518-a0eb-689c60d7b709
+layout: normal
+mana_cost: {W}{W}{W}{W}
+type_line: Creature — Elemental
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Prevent all damage that would be dealt to this creature.
+keywords: Flying

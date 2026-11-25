@@ -1,0 +1,9 @@
+name: Skyshroud Forest
+oracle_id: 117a5fae-7fc4-4e24-b646-5727ea392fa7
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {C}.
+  {T}: Add {G} or {U}. This land deals 1 damage to you.

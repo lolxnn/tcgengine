@@ -1,0 +1,9 @@
+(card "Giant Spectacle"
+  (oracle-id "97e34c3a-070e-406a-8505-657f4d57def8")
+  (cost {1}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+1 and has menace.
+  (static (affect (enchanted) (modify-pt 2 1) (add-ability (keyword menace)))))

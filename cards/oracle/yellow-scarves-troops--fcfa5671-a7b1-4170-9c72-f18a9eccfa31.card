@@ -1,0 +1,8 @@
+(card "Yellow Scarves Troops"
+  (oracle-id "fcfa5671-a7b1-4170-9c72-f18a9eccfa31")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

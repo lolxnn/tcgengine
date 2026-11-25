@@ -1,0 +1,10 @@
+name: Virtuous Variant
+oracle_id: fa4ed027-6e18-4a87-9845-e13f274d9994
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Spider Human Hero
+power/toughness: 1/2
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  When this creature enters, put a +1/+1 counter on target creature you control.
+keywords: Flying

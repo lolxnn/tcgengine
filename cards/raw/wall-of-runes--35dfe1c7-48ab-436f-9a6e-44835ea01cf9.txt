@@ -1,0 +1,10 @@
+name: Wall of Runes
+oracle_id: 35dfe1c7-48ab-436f-9a6e-44835ea01cf9
+layout: normal
+mana_cost: {U}
+type_line: Creature — Wall
+power/toughness: 0/4
+oracle_text:
+  Defender (This creature can't attack.)
+  When this creature enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+keywords: Defender, Scry

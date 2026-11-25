@@ -1,0 +1,14 @@
+(card "Sedraxis Specter"
+  (oracle-id "eccc1230-df5a-44a0-859b-9e1e0d176dff")
+  (cost {U}{B}{R})
+  (types creature)
+  (subtypes specter)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals combat damage to a player, that player discards a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (choose d (cards-in p hand) :by p :hidden)
+    (discard d))
+  ; Unearth {1}{B} ({1}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+  (keyword unearth {1}{B}))

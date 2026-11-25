@@ -1,0 +1,14 @@
+(card "Militant Monk"
+  (oracle-id "29c0a904-43e3-44c3-8e00-deea523de8eb")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes human monk cleric)
+  (pt 2 1)
+  ; Vigilance
+  (keyword vigilance)
+  ; {T}: Prevent the next 1 damage that would be dealt to any target this turn.
+  (activated (cost (tap))
+    (target t any-target)
+    (effect (:next-time :this-turn)
+      (prevent (dealt-damage :to-object (o (is t))) :amount 1)
+      (prevent (dealt-damage :to-player (p t)) :amount 1))))

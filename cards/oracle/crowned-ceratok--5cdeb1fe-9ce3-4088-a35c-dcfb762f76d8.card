@@ -1,0 +1,11 @@
+(card "Crowned Ceratok"
+  (oracle-id "5cdeb1fe-9ce3-4088-a35c-dcfb762f76d8")
+  (cost {3}{G})
+  (types creature)
+  (subtypes rhino)
+  (pt 4 3)
+  ; Trample
+  (keyword trample)
+  ; Each creature you control with a +1/+1 counter on it has trample.
+  (static (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+    (add-ability (keyword trample)))))

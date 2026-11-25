@@ -1,0 +1,10 @@
+(card "Daybreak Combatants"
+  (oracle-id "fbb3f959-ded7-4570-bacf-0e1394dbef80")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste)
+  ; When this creature enters, target creature gets +2/+0 until end of turn.
+  (triggered (enters x (is this)) (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt 2 0)))))

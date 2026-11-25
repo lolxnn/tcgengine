@@ -1,0 +1,10 @@
+name: Gift of Granite
+oracle_id: e1abac67-ae07-4bb2-a048-7e41e0fc0371
+layout: normal
+mana_cost: {W}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Enchant creature
+  Enchanted creature gets +0/+2.
+keywords: Enchant, Flash

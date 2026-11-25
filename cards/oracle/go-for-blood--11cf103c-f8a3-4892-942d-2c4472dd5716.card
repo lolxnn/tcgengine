@@ -1,0 +1,11 @@
+(card "Go for Blood"
+  (oracle-id "11cf103c-f8a3-4892-942d-2c4472dd5716")
+  (cost {1}{R})
+  (types sorcery)
+  ; Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (fight a b))
+  ; Cycling {1} ({1}, Discard this card: Draw a card.)
+  (keyword cycling {1}))

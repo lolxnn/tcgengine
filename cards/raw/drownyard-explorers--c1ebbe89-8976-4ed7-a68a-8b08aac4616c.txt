@@ -1,0 +1,9 @@
+name: Drownyard Explorers
+oracle_id: c1ebbe89-8976-4ed7-a68a-8b08aac4616c
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/4
+oracle_text:
+  When this creature enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+keywords: Investigate

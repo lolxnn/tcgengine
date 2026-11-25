@@ -1,0 +1,10 @@
+(card "Selesnya Sagittars"
+  (oracle-id "027484b8-0df5-48b6-b69b-bb4e39c5ba81")
+  (cost {3}{G}{W})
+  (types creature)
+  (subtypes elf archer)
+  (pt 2 5)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; This creature can block an additional creature each combat.
+  (static (affect this (block-additional 1))))

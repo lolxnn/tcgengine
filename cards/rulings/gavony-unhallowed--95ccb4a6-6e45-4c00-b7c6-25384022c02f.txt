@@ -1,0 +1,5 @@
+name: Gavony Unhallowed
+oracle_id: 95ccb4a6-6e45-4c00-b7c6-25384022c02f
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): If Gavony Unhallowed and another creature you control die simultaneously (perhaps because they were both attacking or blocking), Gavony Unhallowed won’t be on the battlefield as its triggered ability resolves. It can’t be saved by the +1/+1 counter that would have been put on it.

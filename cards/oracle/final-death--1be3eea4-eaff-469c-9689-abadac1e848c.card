@@ -1,0 +1,8 @@
+(card "Final Death"
+  (oracle-id "1be3eea4-eaff-469c-9689-abadac1e848c")
+  (cost {4}{B})
+  (types instant)
+  ; Exile target creature.
+  (spell
+    (target t (permanents creature))
+    (exile t)))

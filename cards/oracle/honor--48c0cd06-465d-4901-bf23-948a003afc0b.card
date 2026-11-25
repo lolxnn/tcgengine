@@ -1,0 +1,10 @@
+(card "Honor"
+  (oracle-id "48c0cd06-465d-4901-bf23-948a003afc0b")
+  (cost {W})
+  (types sorcery)
+  ; Put a +1/+1 counter on target creature.
+  ; Draw a card.
+  (spell
+    (target t (permanents creature))
+    (put-counters t +1/+1 1)
+    (draw you 1)))

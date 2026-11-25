@@ -1,0 +1,8 @@
+(card "Hulking Goblin"
+  (oracle-id "1451b623-8214-4d81-9436-62dbe8b79539")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 2 2)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

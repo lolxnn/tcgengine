@@ -1,0 +1,6 @@
+(card "Forced Retreat"
+  (oracle-id "ccf1336c-2ea5-4582-84a5-0b29b3cca6c2")
+  (cost {2}{U})
+  (types sorcery)
+  ; Put target creature on top of its owner's library.
+  (spell (target t creature-permanent) (move t :to library)))

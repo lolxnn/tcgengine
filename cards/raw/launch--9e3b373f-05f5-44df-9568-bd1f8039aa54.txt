@@ -1,0 +1,10 @@
+name: Launch
+oracle_id: 9e3b373f-05f5-44df-9568-bd1f8039aa54
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has flying.
+  When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.
+keywords: Enchant

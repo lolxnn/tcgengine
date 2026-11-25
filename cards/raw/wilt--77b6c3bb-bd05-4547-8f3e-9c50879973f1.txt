@@ -1,0 +1,9 @@
+name: Wilt
+oracle_id: 77b6c3bb-bd05-4547-8f3e-9c50879973f1
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Destroy target artifact or enchantment.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

@@ -1,0 +1,10 @@
+name: Ravine Raider
+oracle_id: 4c2e84dc-b4f5-4eca-af07-1c53a1caae7c
+layout: normal
+mana_cost: {B}
+type_line: Creature — Lizard Rogue
+power/toughness: 1/1
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  {1}{B}: This creature gets +1/+1 until end of turn.
+keywords: Menace

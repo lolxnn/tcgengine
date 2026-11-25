@@ -1,0 +1,10 @@
+name: Whisper Agent
+oracle_id: 2ed76a99-fe5c-4d68-b572-a30848055c8a
+layout: normal
+mana_cost: {1}{U/B}{U/B}
+type_line: Creature — Human Rogue
+power/toughness: 3/2
+oracle_text:
+  Flash
+  When this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Surveil, Flash

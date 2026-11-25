@@ -1,0 +1,8 @@
+(card "Deep Reconnaissance"
+  (oracle-id "a823e880-3d5f-4186-a7da-e710a7db583c")
+  (cost {2}{G})
+  (types sorcery)
+  ; Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  (spell (search c you library (and land (supertype basic)) 1) (move c :to battlefield :tapped) (shuffle you))
+  ; Flashback {4}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {4}{G}))

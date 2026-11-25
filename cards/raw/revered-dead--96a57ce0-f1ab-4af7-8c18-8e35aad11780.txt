@@ -1,0 +1,9 @@
+name: Revered Dead
+oracle_id: 96a57ce0-f1ab-4af7-8c18-8e35aad11780
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Spirit Soldier
+power/toughness: 1/1
+oracle_text:
+  {W}: Regenerate this creature.
+keywords: Regenerate

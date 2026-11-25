@@ -1,0 +1,10 @@
+(card "Ravine Raider"
+  (oracle-id "4c2e84dc-b4f5-4eca-af07-1c53a1caae7c")
+  (cost {B})
+  (types creature)
+  (subtypes lizard rogue)
+  (pt 1 1)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; {1}{B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {1}{B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

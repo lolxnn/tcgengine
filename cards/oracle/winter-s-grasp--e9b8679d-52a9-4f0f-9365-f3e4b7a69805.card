@@ -1,0 +1,8 @@
+(card "Winter's Grasp"
+  (oracle-id "e9b8679d-52a9-4f0f-9365-f3e4b7a69805")
+  (cost {1}{G}{G})
+  (types sorcery)
+  ; Destroy target land.
+  (spell
+    (target t (permanents land))
+    (destroy t)))

@@ -1,0 +1,10 @@
+name: Daring Thunder-Thief
+oracle_id: 0f5401c2-0189-4a07-8e7b-a765ccd7c954
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Turtle Rogue
+power/toughness: 4/4
+oracle_text:
+  Flash
+  This creature enters tapped.
+keywords: Flash

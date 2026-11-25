@@ -1,0 +1,8 @@
+name: Sunastian Falconer
+oracle_id: 3d6314b5-3ace-4793-9549-7b17db2a735d
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Legendary Creature — Human Shaman
+power/toughness: 4/4
+oracle_text:
+  {T}: Add {C}{C}.

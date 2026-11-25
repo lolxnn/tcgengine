@@ -1,0 +1,8 @@
+(card "Plated Onslaught"
+  (oracle-id "1589d90d-411a-4e77-9771-51518b2b224b")
+  (cost {3}{W}{W})
+  (types instant)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact)
+  ; Creatures you control get +2/+1 until end of turn.
+  (spell (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 1)))))

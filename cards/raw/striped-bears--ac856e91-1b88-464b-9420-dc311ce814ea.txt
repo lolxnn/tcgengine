@@ -1,0 +1,8 @@
+name: Striped Bears
+oracle_id: ac856e91-1b88-464b-9420-dc311ce814ea
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Bear
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, draw a card.

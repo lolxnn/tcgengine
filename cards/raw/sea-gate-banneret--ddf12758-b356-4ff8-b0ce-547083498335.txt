@@ -1,0 +1,8 @@
+name: Sea Gate Banneret
+oracle_id: ddf12758-b356-4ff8-b0ce-547083498335
+layout: normal
+mana_cost: {W}
+type_line: Creature — Kor Warrior
+power/toughness: 1/2
+oracle_text:
+  {4}{W}: Creatures you control get +1/+1 until end of turn.

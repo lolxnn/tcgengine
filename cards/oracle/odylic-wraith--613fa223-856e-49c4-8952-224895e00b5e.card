@@ -1,0 +1,12 @@
+(card "Odylic Wraith"
+  (oracle-id "613fa223-856e-49c4-8952-224895e00b5e")
+  (cost {3}{B})
+  (types creature)
+  (subtypes wraith)
+  (pt 2 2)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk)
+  ; Whenever this creature deals damage to a player, that player discards a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)))
+    (choose d (cards-in p hand) :by p :hidden)
+    (discard d)))

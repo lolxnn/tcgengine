@@ -1,0 +1,7 @@
+name: Salvage
+oracle_id: c01a090a-11e4-469e-aded-74203c06fef4
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Put target card from your graveyard on top of your library.

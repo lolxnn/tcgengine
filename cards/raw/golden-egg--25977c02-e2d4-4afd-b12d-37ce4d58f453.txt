@@ -1,0 +1,9 @@
+name: Golden Egg
+oracle_id: 25977c02-e2d4-4afd-b12d-37ce4d58f453
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Food
+oracle_text:
+  When this artifact enters, draw a card.
+  {1}, {T}, Sacrifice this artifact: Add one mana of any color.
+  {2}, {T}, Sacrifice this artifact: You gain 3 life.

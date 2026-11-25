@@ -1,0 +1,6 @@
+(card "Drake-Skull Cameo"
+  (oracle-id "8fbdec25-4222-4b96-aeea-82a4b5b8b80e")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {U} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of U B))))

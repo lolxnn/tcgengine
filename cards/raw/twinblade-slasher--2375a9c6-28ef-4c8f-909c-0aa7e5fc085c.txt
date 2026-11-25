@@ -1,0 +1,10 @@
+name: Twinblade Slasher
+oracle_id: 2375a9c6-28ef-4c8f-909c-0aa7e5fc085c
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Warrior
+power/toughness: 1/1
+oracle_text:
+  Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  {1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+keywords: Wither

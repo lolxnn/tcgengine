@@ -1,0 +1,8 @@
+(card "Silent Attendant"
+  (oracle-id "4fa30e29-94c1-4537-bebd-dc7124e4ef71")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 0 2)
+  ; {T}: You gain 1 life.
+  (activated (cost (tap)) (gain-life you 1)))

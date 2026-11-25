@@ -1,0 +1,5 @@
+name: Honor
+oracle_id: 48c0cd06-465d-4901-bf23-948a003afc0b
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): If the target creature is an illegal target as Honor tries to resolve, it won’t resolve and none of its effects will happen. You won’t draw a card.

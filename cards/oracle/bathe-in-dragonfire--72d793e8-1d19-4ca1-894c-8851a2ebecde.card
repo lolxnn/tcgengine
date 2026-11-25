@@ -1,0 +1,6 @@
+(card "Bathe in Dragonfire"
+  (oracle-id "72d793e8-1d19-4ca1-894c-8851a2ebecde")
+  (cost {2}{R})
+  (types sorcery)
+  ; Bathe in Dragonfire deals 4 damage to target creature.
+  (spell (target t creature-permanent) (damage this 4 t)))

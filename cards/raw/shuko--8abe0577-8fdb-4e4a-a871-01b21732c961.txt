@@ -1,0 +1,9 @@
+name: Shuko
+oracle_id: 8abe0577-8fdb-4e4a-a871-01b21732c961
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+0.
+  Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

@@ -1,0 +1,5 @@
+name: Watcher in the Mist
+oracle_id: e8c0fbea-a678-46b0-b385-e36f14c07672
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): You perform the actions stated on a card in sequence. For some spells and abilities, you'll surveil last. For others, you'll surveil and then perform other actions.

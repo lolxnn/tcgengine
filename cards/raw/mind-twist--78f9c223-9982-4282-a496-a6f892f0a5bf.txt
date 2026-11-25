@@ -1,0 +1,7 @@
+name: Mind Twist
+oracle_id: 78f9c223-9982-4282-a496-a6f892f0a5bf
+layout: normal
+mana_cost: {X}{B}
+type_line: Sorcery
+oracle_text:
+  Target player discards X cards at random.

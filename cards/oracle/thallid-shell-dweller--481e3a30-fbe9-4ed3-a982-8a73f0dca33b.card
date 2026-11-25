@@ -1,0 +1,13 @@
+(card "Thallid Shell-Dweller"
+  (oracle-id "481e3a30-fbe9-4ed3-a982-8a73f0dca33b")
+  (cost {1}{G})
+  (types creature)
+  (subtypes fungus)
+  (pt 0 5)
+  ; Defender
+  (keyword defender)
+  ; At the beginning of your upkeep, put a spore counter on this creature.
+  (triggered (step-begins upkeep :of you) (put-counters this spore 1))
+  ; Remove three spore counters from this creature: Create a 1/1 green Saproling creature token.
+  (activated (cost (remove-counters spore 3))
+    (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

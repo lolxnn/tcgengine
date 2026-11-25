@@ -1,0 +1,10 @@
+(card "Rampant Elephant"
+  (oracle-id "aaaaf370-6486-4e17-9a93-92e05ebcf29f")
+  (cost {3}{W})
+  (types creature)
+  (subtypes elephant)
+  (pt 2 2)
+  ; {G}: Target creature blocks this creature this turn if able.
+  (activated (cost {G})
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (must-block this)))))

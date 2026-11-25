@@ -1,0 +1,10 @@
+(card "Jeong Jeong's Deserters"
+  (oracle-id "6a06d281-3ca2-498f-91d0-e13e7b0869f9")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human rebel ally)
+  (pt 1 2)
+  ; When this creature enters, put a +1/+1 counter on target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)))

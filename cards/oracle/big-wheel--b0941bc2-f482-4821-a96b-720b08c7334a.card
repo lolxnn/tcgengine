@@ -1,0 +1,14 @@
+(card "Big Wheel"
+  (oracle-id "b0941bc2-f482-4821-a96b-720b08c7334a")
+  (cost {2}{R})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 4 4)
+  ; Trample
+  (keyword trample)
+  ; When this Vehicle enters, you may discard a card. If you do, draw a card.
+  (triggered (enters x (is this))
+    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1)))
+  ; Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 2))

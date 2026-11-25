@@ -1,0 +1,7 @@
+name: Flatten
+oracle_id: bc5d5084-77de-4dc5-8769-300eafcbfee7
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  Target creature gets -4/-4 until end of turn.

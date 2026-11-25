@@ -1,0 +1,6 @@
+name: Red Alert!
+oracle_id: 4636afb5-453a-4f27-8916-1cbc32459ba6
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): The cost reduction ability of Red Alert! doesn't apply if creatures are attacking only planeswalkers you control and/or battles you're protecting.
+- 2026-10-07 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions. The mana value of the spell is determined only by its mana cost, no matter what the total cost to cast the spell was.

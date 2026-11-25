@@ -1,0 +1,10 @@
+name: Crested Herdcaller
+oracle_id: 86c0ddaa-6926-450d-949a-6c89f43c71c2
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 3/3
+oracle_text:
+  Trample
+  When this creature enters, create a 3/3 green Dinosaur creature token with trample.
+keywords: Trample

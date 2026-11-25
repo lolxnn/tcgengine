@@ -1,0 +1,6 @@
+(card "Fate Forgotten"
+  (oracle-id "7f591bfb-a241-4980-9cb3-fb5af3355f6b")
+  (cost {2}{W})
+  (types instant)
+  ; Exile target artifact or enchantment.
+  (spell (target t (permanents (or artifact enchantment))) (exile t)))

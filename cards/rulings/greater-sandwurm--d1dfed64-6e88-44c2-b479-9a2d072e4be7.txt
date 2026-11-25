@@ -1,0 +1,5 @@
+name: Greater Sandwurm
+oracle_id: d1dfed64-6e88-44c2-b479-9a2d072e4be7
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Once a creature with power 3 or greater has blocked Greater Sandwurm, changing the power of the blocking creature won’t cause Greater Sandwurm to become unblocked.

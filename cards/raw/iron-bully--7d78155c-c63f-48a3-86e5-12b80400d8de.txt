@@ -1,0 +1,10 @@
+name: Iron Bully
+oracle_id: 7d78155c-c63f-48a3-86e5-12b80400d8de
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Golem
+power/toughness: 1/1
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  When this creature enters, put a +1/+1 counter on target creature.
+keywords: Menace

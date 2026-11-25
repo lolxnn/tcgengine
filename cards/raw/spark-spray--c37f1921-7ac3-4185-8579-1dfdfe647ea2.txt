@@ -1,0 +1,9 @@
+name: Spark Spray
+oracle_id: c37f1921-7ac3-4185-8579-1dfdfe647ea2
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Spark Spray deals 1 damage to any target.
+  Cycling {R} ({R}, Discard this card: Draw a card.)
+keywords: Cycling

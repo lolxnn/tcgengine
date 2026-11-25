@@ -1,0 +1,11 @@
+(card "Scavenged Blade"
+  (oracle-id "2e7b4df3-7c36-469f-8db8-b3081a2c5691")
+  (cost {1}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, attach it to target creature you control.
+  (triggered (enters x (is this)) (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  ; Equipped creature gets +2/+0.
+  (static (affect (enchanted) (modify-pt 2 0)))
+  ; Equip {2}{R} ({2}{R}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {2}{R}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

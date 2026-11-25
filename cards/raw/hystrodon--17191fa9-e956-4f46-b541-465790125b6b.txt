@@ -1,0 +1,11 @@
+name: Hystrodon
+oracle_id: 17191fa9-e956-4f46-b541-465790125b6b
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Beast
+power/toughness: 3/4
+oracle_text:
+  Trample
+  Whenever this creature deals combat damage to a player, you may draw a card.
+  Morph {1}{G}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph, Trample

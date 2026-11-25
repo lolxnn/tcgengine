@@ -1,0 +1,9 @@
+name: Pause for Reflection
+oracle_id: a7f266b5-7258-4eaa-b447-66460ec38505
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Prevent all combat damage that would be dealt this turn.
+keywords: Convoke

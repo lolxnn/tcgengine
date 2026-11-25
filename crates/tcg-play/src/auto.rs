@@ -311,6 +311,16 @@ fn greedy_finishes(h: &mut Game, known: &mut Produces) -> bool {
             return true;
         }
         let Some(q) = h.pending() else { return false };
+        // The mana is all paid: what's left of the cost asks what to exile, sacrifice, … (the player's
+        // choice; not a Phyrexian symbol, which a color could pay).
+        let mana = !matches!(q.kind, DecisionKind::ManaAbilities) && h.paying() == Some((0, [0; 5]));
+        if mana
+            && h.paying_hybrid().is_empty()
+            && !matches!(h.decision_context(), Some(DecisionContext::Pay { parts, .. })
+                if parts.iter().any(|(_, x)| matches!(x, tcg_ir::CostPart::Phyrexian(_))))
+        {
+            return true;
+        }
         let Some(j) = pay_pick_with(h, false, known) else { return false };
         let mut l = Vec::new();
         h.legal(&mut l);

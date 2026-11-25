@@ -1,0 +1,10 @@
+(card "Rishadan Airship"
+  (oracle-id "3c4661da-db2e-4834-9bba-d9a5592465d2")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human pirate)
+  (pt 3 1)
+  ; Flying
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying)))))

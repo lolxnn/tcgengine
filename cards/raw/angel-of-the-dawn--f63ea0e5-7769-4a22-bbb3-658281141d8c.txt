@@ -1,0 +1,10 @@
+name: Angel of the Dawn
+oracle_id: f63ea0e5-7769-4a22-bbb3-658281141d8c
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Angel
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature enters, creatures you control get +1/+1 and gain vigilance until end of turn.
+keywords: Flying

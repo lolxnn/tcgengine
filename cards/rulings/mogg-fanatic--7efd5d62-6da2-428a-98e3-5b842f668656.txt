@@ -1,0 +1,5 @@
+name: Mogg Fanatic
+oracle_id: 7efd5d62-6da2-428a-98e3-5b842f668656
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): Once Mogg Fanatic has dealt and been dealt combat damage, it’s too late to activate its ability before it’s destroyed.

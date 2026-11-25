@@ -1,0 +1,10 @@
+name: Slith Firewalker
+oracle_id: ea1af948-686d-4b40-ad4e-cb48a0258269
+layout: normal
+mana_cost: {R}{R}
+type_line: Creature — Slith
+power/toughness: 1/1
+oracle_text:
+  Haste
+  Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+keywords: Haste

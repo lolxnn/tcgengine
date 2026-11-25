@@ -1,0 +1,10 @@
+(card "Fanning the Flames"
+  (oracle-id "1d5f0a1c-88e0-4603-97af-8ed47766812e")
+  (cost {X}{R}{R})
+  (types sorcery)
+  ; Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {3}))
+  ; Fanning the Flames deals X damage to any target.
+  (spell
+    (target t any-target)
+    (damage this x t)))

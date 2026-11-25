@@ -1,0 +1,10 @@
+(card "Djeru's Renunciation"
+  (oracle-id "11b21086-0779-4d16-8a56-252c6bee9bed")
+  (cost {1}{W})
+  (types instant)
+  ; Tap up to two target creatures.
+  (spell
+    (target ts creature-permanent :up-to 2)
+    (tap ts))
+  ; Cycling {W} ({W}, Discard this card: Draw a card.)
+  (keyword cycling {W}))

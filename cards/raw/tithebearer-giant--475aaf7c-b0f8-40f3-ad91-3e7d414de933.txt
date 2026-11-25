@@ -1,0 +1,8 @@
+name: Tithebearer Giant
+oracle_id: 475aaf7c-b0f8-40f3-ad91-3e7d414de933
+layout: normal
+mana_cost: {5}{B}
+type_line: Creature — Giant Warrior
+power/toughness: 4/5
+oracle_text:
+  When this creature enters, you draw a card and you lose 1 life.

@@ -1,0 +1,9 @@
+name: Null Group Biological Assets
+oracle_id: 49598fd5-2aad-4974-b499-38b60fc371b6
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Mutant Mercenary
+power/toughness: 3/1
+oracle_text:
+  During your turn, this creature has first strike.
+  Whenever this creature attacks, you may discard a card. If you do, draw a card.

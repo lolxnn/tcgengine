@@ -1,0 +1,10 @@
+name: Thundermare
+oracle_id: 58fa33fd-02a4-4ec9-9226-82594cfec363
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Elemental Horse
+power/toughness: 5/5
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  When this creature enters, tap all other creatures.
+keywords: Haste

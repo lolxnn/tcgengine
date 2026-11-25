@@ -1,0 +1,8 @@
+(card "Arlinn's Wolf"
+  (oracle-id "fe4c0f02-c5fd-4cd5-9f80-0936e3875f1c")
+  (cost {2}{G})
+  (types creature)
+  (subtypes wolf)
+  (pt 3 2)
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2))))))

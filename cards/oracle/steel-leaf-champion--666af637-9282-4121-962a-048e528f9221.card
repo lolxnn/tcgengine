@@ -1,0 +1,8 @@
+(card "Steel Leaf Champion"
+  (oracle-id "666af637-9282-4121-962a-048e528f9221")
+  (cost {G}{G}{G})
+  (types creature)
+  (subtypes elf knight)
+  (pt 5 4)
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2))))))

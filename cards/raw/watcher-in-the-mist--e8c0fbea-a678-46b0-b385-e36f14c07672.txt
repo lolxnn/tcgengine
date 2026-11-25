@@ -1,0 +1,10 @@
+name: Watcher in the Mist
+oracle_id: e8c0fbea-a678-46b0-b385-e36f14c07672
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Spirit
+power/toughness: 3/4
+oracle_text:
+  Flying
+  When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Flying, Surveil

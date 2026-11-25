@@ -1,0 +1,8 @@
+(card "Thwart the Enemy"
+  (oracle-id "5799baed-3457-4bf2-adf3-239a41dcc1c8")
+  (cost {2}{G})
+  (types instant)
+  ; Prevent all damage that would be dealt this turn by creatures your opponents control.
+  (spell
+    (effect :end-of-turn
+      (prevent (dealt-damage :source (s (and creature (controlled-by (opponents)))))))))

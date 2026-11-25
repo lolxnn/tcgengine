@@ -1,0 +1,9 @@
+(card "Bloodflow Connoisseur"
+  (oracle-id "ddb2fb87-235a-4365-aa25-40c197425e43")
+  (cost {2}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 1 1)
+  ; Sacrifice a creature: Put a +1/+1 counter on this creature.
+  (activated (cost (sacrifice s (permanents (and creature (controlled-by you)))))
+    (put-counters this +1/+1 1)))

@@ -1,0 +1,9 @@
+name: Wings of Hope
+oracle_id: c1df6359-edf4-48cf-b8d1-6240ac291cf7
+layout: normal
+mana_cost: {W}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+3 and has flying.
+keywords: Enchant

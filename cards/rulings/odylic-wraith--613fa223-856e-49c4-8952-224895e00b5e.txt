@@ -1,0 +1,5 @@
+name: Odylic Wraith
+oracle_id: 613fa223-856e-49c4-8952-224895e00b5e
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): Odylic Wraith’s ability triggers when it deals any kind of damage to a player, not just when it deals combat damage.

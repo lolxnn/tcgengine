@@ -1,0 +1,8 @@
+name: Slum Reaper
+oracle_id: 0cf742c1-feb5-4108-9976-37fa58528212
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Horror
+power/toughness: 4/2
+oracle_text:
+  When this creature enters, each player sacrifices a creature of their choice.

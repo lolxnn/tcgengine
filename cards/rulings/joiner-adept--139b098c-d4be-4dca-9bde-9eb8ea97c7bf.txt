@@ -1,0 +1,5 @@
+name: Joiner Adept
+oracle_id: 139b098c-d4be-4dca-9bde-9eb8ea97c7bf
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Each land you control gets this ability.

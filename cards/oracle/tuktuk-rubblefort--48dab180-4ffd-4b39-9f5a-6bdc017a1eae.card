@@ -1,0 +1,11 @@
+(card "Tuktuk Rubblefort"
+  (oracle-id "48dab180-4ffd-4b39-9f5a-6bdc017a1eae")
+  (cost {2}{R})
+  (types creature)
+  (subtypes wall)
+  (pt 0 3)
+  ; Defender, reach
+  (keyword defender)
+  (keyword reach)
+  ; Creatures you control have haste.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste)))))

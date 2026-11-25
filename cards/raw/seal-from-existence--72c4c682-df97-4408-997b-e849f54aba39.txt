@@ -1,0 +1,9 @@
+name: Seal from Existence
+oracle_id: 72c4c682-df97-4408-997b-e849f54aba39
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Ward {3} (Whenever this enchantment becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)
+  When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.
+keywords: Ward

@@ -1,0 +1,8 @@
+(card "Clay Statue"
+  (oracle-id "cc1ba59c-bb70-4da9-bbd0-a466075f9053")
+  (cost {4})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 3 1)
+  ; {2}: Regenerate this creature.
+  (activated (cost {2}) (regenerate this)))

@@ -1,0 +1,11 @@
+(card "Torpor Dust"
+  (oracle-id "da1ca3ec-8bef-4b7e-896e-4d50e8cffbe5")
+  (cost {2}{U/B})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets -3/-0.
+  (static (affect (enchanted) (modify-pt -3 0))))

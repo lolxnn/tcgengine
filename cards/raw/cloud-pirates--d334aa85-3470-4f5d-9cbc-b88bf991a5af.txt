@@ -1,0 +1,10 @@
+name: Cloud Pirates
+oracle_id: d334aa85-3470-4f5d-9cbc-b88bf991a5af
+layout: normal
+mana_cost: {U}
+type_line: Creature — Human Pirate
+power/toughness: 1/1
+oracle_text:
+  Flying
+  This creature can block only creatures with flying.
+keywords: Flying

@@ -1,0 +1,10 @@
+(card "Satyr Grovedancer"
+  (oracle-id "49f3bd5a-9c2a-45b8-aa10-9c6471028a0f")
+  (cost {1}{G})
+  (types creature)
+  (subtypes satyr shaman)
+  (pt 1 1)
+  ; When this creature enters, put a +1/+1 counter on target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)))

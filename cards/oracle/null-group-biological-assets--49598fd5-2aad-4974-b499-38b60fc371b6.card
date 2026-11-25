@@ -1,0 +1,12 @@
+(card "Null Group Biological Assets"
+  (oracle-id "49598fd5-2aad-4974-b499-38b60fc371b6")
+  (cost {2}{R})
+  (types creature)
+  (subtypes mutant mercenary)
+  (pt 3 1)
+  ; During your turn, this creature has first strike.
+  (static :if (your-turn) (affect this (add-ability (keyword first-strike))))
+  ; Whenever this creature attacks, you may discard a card. If you do, draw a card.
+  (triggered (attacks x (is this))
+    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1))))

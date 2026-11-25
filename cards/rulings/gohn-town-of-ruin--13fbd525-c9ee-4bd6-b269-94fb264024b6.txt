@@ -1,0 +1,5 @@
+name: Gohn, Town of Ruin
+oracle_id: 13fbd525-c9ee-4bd6-b269-94fb264024b6
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Town is a land type with no special meaning. It doesn't grant the land any intrinsic abilities. Other cards may care about which lands are Towns.

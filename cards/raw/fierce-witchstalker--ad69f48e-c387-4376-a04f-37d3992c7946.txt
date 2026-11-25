@@ -1,0 +1,10 @@
+name: Fierce Witchstalker
+oracle_id: ad69f48e-c387-4376-a04f-37d3992c7946
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Wolf
+power/toughness: 4/4
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  When this creature enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+keywords: Food, Trample

@@ -1,0 +1,8 @@
+(card "Wolf Cove Villager"
+  (oracle-id "549a3f53-f90e-4af0-bbc5-2c4b9df30008")
+  (cost {W})
+  (types creature)
+  (subtypes human peasant)
+  (pt 2 2)
+  ; This creature enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

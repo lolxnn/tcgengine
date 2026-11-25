@@ -1,0 +1,10 @@
+(card "Sip of Hemlock"
+  (oracle-id "861096be-dbb3-429e-820f-d82f6ed2aa24")
+  (cost {4}{B}{B})
+  (types sorcery)
+  ; Destroy target creature. Its controller loses 2 life.
+  (spell
+    (target t (permanents creature))
+    (let p (controller-of t))
+    (destroy t)
+    (lose-life p 2)))

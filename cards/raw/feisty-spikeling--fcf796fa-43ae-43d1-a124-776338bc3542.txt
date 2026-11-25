@@ -1,0 +1,10 @@
+name: Feisty Spikeling
+oracle_id: fcf796fa-43ae-43d1-a124-776338bc3542
+layout: normal
+mana_cost: {1}{R/W}
+type_line: Creature — Shapeshifter
+power/toughness: 2/1
+oracle_text:
+  Changeling (This card is every creature type.)
+  During your turn, this creature has first strike.
+keywords: Changeling

@@ -1,0 +1,9 @@
+name: Wander in Death
+oracle_id: f25c5451-58fa-4916-8342-ae88c5e406cc
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Return up to two target creature cards from your graveyard to your hand.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

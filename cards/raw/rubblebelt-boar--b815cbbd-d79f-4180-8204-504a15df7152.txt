@@ -1,0 +1,8 @@
+name: Rubblebelt Boar
+oracle_id: b815cbbd-d79f-4180-8204-504a15df7152
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Boar
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, target creature gets +2/+0 until end of turn.

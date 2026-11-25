@@ -1,0 +1,5 @@
+name: Rummaging Goblin
+oracle_id: 2055eb91-ee36-4752-a6dc-581eaef335c8
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): Discarding a card is part of the cost to activate Rummaging Goblin's ability. If you don't have a card in your hand, you can't pay this part of the cost and you can't activate the ability.

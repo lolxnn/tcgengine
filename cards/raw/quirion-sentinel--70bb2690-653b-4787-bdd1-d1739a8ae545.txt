@@ -1,0 +1,8 @@
+name: Quirion Sentinel
+oracle_id: 70bb2690-653b-4787-bdd1-d1739a8ae545
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Druid
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, add one mana of any color.

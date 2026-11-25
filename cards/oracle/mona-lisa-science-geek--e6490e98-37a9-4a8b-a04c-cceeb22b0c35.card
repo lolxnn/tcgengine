@@ -1,0 +1,11 @@
+(card "Mona Lisa, Science Geek"
+  (oracle-id "e6490e98-37a9-4a8b-a04c-cceeb22b0c35")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes lizard mutant)
+  (pt 1 3)
+  ; Reach
+  (keyword reach)
+  ; {T}: Add X mana of any one color, where X is Mona Lisa's power.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :times (power this))))

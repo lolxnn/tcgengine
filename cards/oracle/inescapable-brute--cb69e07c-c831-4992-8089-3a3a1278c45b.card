@@ -1,0 +1,10 @@
+(card "Inescapable Brute"
+  (oracle-id "cb69e07c-c831-4992-8089-3a3a1278c45b")
+  (cost {5}{R})
+  (types creature)
+  (subtypes giant warrior)
+  (pt 3 3)
+  ; Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  (keyword wither)
+  ; This creature must be blocked if able.
+  (static (affect this (must-be-blocked))))

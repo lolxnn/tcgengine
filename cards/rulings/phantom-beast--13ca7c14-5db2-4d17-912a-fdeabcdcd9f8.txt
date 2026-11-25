@@ -1,0 +1,5 @@
+name: Phantom Beast
+oracle_id: 13ca7c14-5db2-4d17-912a-fdeabcdcd9f8
+source: Scryfall rulings API
+
+- 2010-08-15 (wotc): If Phantom Beast becomes the target of a spell or ability, Phantom Beast’s ability triggers and goes on the stack on top of that spell or ability. Phantom Beast’s ability will resolve (causing it to be sacrificed) first. Unless the spell or ability has another target, it will then be countered when it tries to resolve for having no legal targets.

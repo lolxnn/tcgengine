@@ -1,0 +1,9 @@
+name: Sea's Claim
+oracle_id: ed11efb6-1423-4ce0-be1d-9e0320124758
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land (Target a land as you cast this. This card enters attached to that land.)
+  Enchanted land is an Island.
+keywords: Enchant

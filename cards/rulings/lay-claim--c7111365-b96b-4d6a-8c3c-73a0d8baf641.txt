@@ -1,0 +1,5 @@
+name: Lay Claim
+oracle_id: c7111365-b96b-4d6a-8c3c-73a0d8baf641
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Gaining control of a creature doesn’t cause you to gain control of any Auras or Equipment attached to it. They’ll remain attached, but an Aura’s effect that affects “you” still affects its controller rather than you, the controller of an Equipment can move it during their next main phase, and so on.

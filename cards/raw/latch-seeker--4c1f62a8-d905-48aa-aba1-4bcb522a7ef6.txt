@@ -1,0 +1,8 @@
+name: Latch Seeker
+oracle_id: 4c1f62a8-d905-48aa-aba1-4bcb522a7ef6
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Spirit
+power/toughness: 3/1
+oracle_text:
+  This creature can't be blocked.

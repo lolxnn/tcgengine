@@ -1,0 +1,5 @@
+name: Painted Bluffs
+oracle_id: b66deeb5-7371-4f06-b10e-d65165bc07b2
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Desert is a land subtype with no special meaning. It doesn't grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

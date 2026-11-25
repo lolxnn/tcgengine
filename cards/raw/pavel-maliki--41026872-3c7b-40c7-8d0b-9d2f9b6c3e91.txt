@@ -1,0 +1,8 @@
+name: Pavel Maliki
+oracle_id: 41026872-3c7b-40c7-8d0b-9d2f9b6c3e91
+layout: normal
+mana_cost: {4}{B}{R}
+type_line: Legendary Creature — Human
+power/toughness: 5/3
+oracle_text:
+  {B}{R}: Pavel Maliki gets +1/+0 until end of turn.

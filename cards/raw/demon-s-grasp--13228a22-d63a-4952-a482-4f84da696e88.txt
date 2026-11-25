@@ -1,0 +1,7 @@
+name: Demon's Grasp
+oracle_id: 13228a22-d63a-4952-a482-4f84da696e88
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  Target creature gets -5/-5 until end of turn.

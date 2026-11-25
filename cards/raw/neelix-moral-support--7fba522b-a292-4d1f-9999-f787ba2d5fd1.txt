@@ -1,0 +1,10 @@
+name: Neelix, Moral Support
+oracle_id: 7fba522b-a292-4d1f-9999-f787ba2d5fd1
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Talaxian Advisor
+power/toughness: 1/1
+oracle_text:
+  When Neelix enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Whenever you gain life, put a +1/+1 counter on Neelix.
+keywords: Food

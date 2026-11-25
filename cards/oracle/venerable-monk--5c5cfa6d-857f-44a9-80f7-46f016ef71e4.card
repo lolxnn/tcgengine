@@ -1,0 +1,8 @@
+(card "Venerable Monk"
+  (oracle-id "5c5cfa6d-857f-44a9-80f7-46f016ef71e4")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human monk cleric)
+  (pt 2 2)
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2)))

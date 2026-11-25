@@ -1,0 +1,10 @@
+(card "Jedit's Dragoons"
+  (oracle-id "3f6df152-a0b9-441a-a8aa-8bb77f70d491")
+  (cost {5}{W})
+  (types creature)
+  (subtypes cat soldier)
+  (pt 2 5)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, you gain 4 life.
+  (triggered (enters x (is this)) (gain-life you 4)))

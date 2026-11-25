@@ -1,0 +1,7 @@
+name: Sandstorm
+oracle_id: 7bb41690-f8ec-462a-ba29-be453eb86fca
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Sandstorm deals 1 damage to each attacking creature.

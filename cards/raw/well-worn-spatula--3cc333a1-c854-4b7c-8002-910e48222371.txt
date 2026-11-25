@@ -1,0 +1,10 @@
+name: Well-Worn Spatula
+oracle_id: 3cc333a1-c854-4b7c-8002-910e48222371
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, you gain 2 life.
+  Equipped creature gets +1/+1.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

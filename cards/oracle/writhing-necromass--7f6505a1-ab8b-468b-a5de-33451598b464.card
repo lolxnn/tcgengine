@@ -1,0 +1,10 @@
+(card "Writhing Necromass"
+  (oracle-id "7f6505a1-ab8b-468b-a5de-33451598b464")
+  (cost {6}{B})
+  (types creature)
+  (subtypes zombie giant)
+  (pt 5 5)
+  ; This spell costs {1} less to cast for each creature card in your graveyard.
+  (static :zone stack (cost-reduction (is this) (count (cards-in you graveyard creature))))
+  ; Deathtouch
+  (keyword deathtouch))

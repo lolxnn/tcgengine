@@ -1,0 +1,8 @@
+name: Coastal Tower
+oracle_id: f0367926-4380-4d22-8cb8-46c2076f102a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W} or {U}.

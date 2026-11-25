@@ -1,0 +1,9 @@
+(card "Gixian Infiltrator"
+  (oracle-id "2497926c-b253-4400-b540-776ee2cd807c")
+  (cost {1}{B})
+  (types creature)
+  (subtypes phyrexian human)
+  (pt 2 1)
+  ; Whenever you sacrifice another permanent, put a +1/+1 counter on this creature.
+  (triggered (sacrificed s (and other (controlled-by you)))
+    (put-counters this +1/+1 1)))

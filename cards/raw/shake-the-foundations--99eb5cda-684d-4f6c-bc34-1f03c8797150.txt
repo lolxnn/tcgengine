@@ -1,0 +1,8 @@
+name: Shake the Foundations
+oracle_id: 99eb5cda-684d-4f6c-bc34-1f03c8797150
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Shake the Foundations deals 1 damage to each creature without flying.
+  Draw a card.

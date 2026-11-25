@@ -1,0 +1,10 @@
+(card "Skyward Spider"
+  (oracle-id "d6ba76fa-441c-4a74-bfea-8ae2a2c9e391")
+  (cost {W/U}{W/U})
+  (types creature)
+  (subtypes spider human hero)
+  (pt 2 2)
+  ; Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  (keyword ward {2})
+  ; This creature has flying as long as it's modified. (Equipment, Auras you control, and counters are modifications.)
+  (static (affect (permanents (and (is this) modified)) (add-ability (keyword flying)))))

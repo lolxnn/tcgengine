@@ -1,0 +1,10 @@
+(card "Furnace Whelp"
+  (oracle-id "8422f1e0-00ca-4ffb-a6b2-e2c9f96d7f23")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

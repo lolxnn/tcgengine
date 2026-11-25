@@ -1,0 +1,10 @@
+(card "Cloud Pirates"
+  (oracle-id "d334aa85-3470-4f5d-9cbc-b88bf991a5af")
+  (cost {U})
+  (types creature)
+  (subtypes human pirate)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying)))))

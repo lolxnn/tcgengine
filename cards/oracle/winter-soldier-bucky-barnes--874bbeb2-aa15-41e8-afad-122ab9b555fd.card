@@ -1,0 +1,9 @@
+(card "Winter Soldier, Bucky Barnes"
+  (oracle-id "874bbeb2-aa15-41e8-afad-122ab9b555fd")
+  (cost {W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier hero)
+  (pt 2 2)
+  ; Winter Soldier enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

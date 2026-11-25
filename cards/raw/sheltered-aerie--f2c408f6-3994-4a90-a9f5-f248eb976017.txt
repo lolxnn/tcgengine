@@ -1,0 +1,9 @@
+name: Sheltered Aerie
+oracle_id: f2c408f6-3994-4a90-a9f5-f248eb976017
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  Enchanted land has "{T}: Add two mana of any one color."
+keywords: Enchant

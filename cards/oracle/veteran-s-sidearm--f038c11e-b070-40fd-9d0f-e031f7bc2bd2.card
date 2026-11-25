@@ -1,0 +1,9 @@
+(card "Veteran's Sidearm"
+  (oracle-id "f038c11e-b070-40fd-9d0f-e031f7bc2bd2")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

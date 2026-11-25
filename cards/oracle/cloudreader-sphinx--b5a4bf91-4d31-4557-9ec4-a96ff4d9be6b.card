@@ -1,0 +1,10 @@
+(card "Cloudreader Sphinx"
+  (oracle-id "b5a4bf91-4d31-4557-9ec4-a96ff4d9be6b")
+  (cost {4}{U})
+  (types creature)
+  (subtypes sphinx)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+  (triggered (enters x (is this)) (scry you 2)))

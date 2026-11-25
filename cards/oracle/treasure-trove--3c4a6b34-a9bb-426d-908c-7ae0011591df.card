@@ -1,0 +1,6 @@
+(card "Treasure Trove"
+  (oracle-id "3c4a6b34-a9bb-426d-908c-7ae0011591df")
+  (cost {2}{U}{U})
+  (types enchantment)
+  ; {2}{U}{U}: Draw a card.
+  (activated (cost {2}{U}{U}) (draw you 1)))

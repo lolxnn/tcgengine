@@ -1,0 +1,9 @@
+(card "Urborg Uprising"
+  (oracle-id "882d3be7-1c0f-4d2b-8f2e-32369488ef82")
+  (cost {4}{B})
+  (types sorcery)
+  ; Return up to two target creature cards from your graveyard to your hand.
+  ; Draw a card.
+  (spell
+    (target cs (cards-in you graveyard creature) :up-to 2) (move cs :to hand)
+    (draw you 1)))

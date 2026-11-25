@@ -1,0 +1,8 @@
+name: Killer Whale
+oracle_id: 5ace3817-5a98-4eee-b6b9-8c105cea302f
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Whale
+power/toughness: 3/5
+oracle_text:
+  {U}: This creature gains flying until end of turn.

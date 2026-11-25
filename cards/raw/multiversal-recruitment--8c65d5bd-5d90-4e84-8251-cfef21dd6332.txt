@@ -1,0 +1,9 @@
+name: Multiversal Recruitment
+oracle_id: 8c65d5bd-5d90-4e84-8251-cfef21dd6332
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Create a token that's a copy of target creature you control, except it isn't legendary.
+  Flashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

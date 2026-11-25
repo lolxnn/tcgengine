@@ -1,0 +1,13 @@
+(card "Lion Heart"
+  (oracle-id "bd4151cc-743a-40f0-9e51-1f67555d9ab3")
+  (cost {4})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, it deals 2 damage to any target.
+  (triggered (enters x (is this))
+    (target t any-target)
+    (damage this 2 t))
+  ; Equipped creature gets +2/+1.
+  (static (affect (enchanted) (modify-pt 2 1)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

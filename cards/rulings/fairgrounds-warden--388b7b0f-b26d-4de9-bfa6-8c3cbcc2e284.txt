@@ -1,0 +1,9 @@
+name: Fairgrounds Warden
+oracle_id: 388b7b0f-b26d-4de9-bfa6-8c3cbcc2e284
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): Auras attached to the exiled creature will be put into their owners' graveyards. Any Equipment will become unattached and remain on the battlefield. Any counters on the exiled permanent will cease to exist.
+- 2016-09-20 (wotc): If Fairgrounds Warden leaves the battlefield before its triggered ability resolves, the target creature won't be exiled.
+- 2016-09-20 (wotc): If a creature token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2016-09-20 (wotc): In a multiplayer game, if Fairgrounds Warden's owner leaves the game, the exiled card will return to the battlefield. Because the one-shot effect that returns the card isn't an ability that goes on the stack, it won't cease to exist along with the leaving player's spells and abilities on the stack.
+- 2016-09-20 (wotc): The exiled card returns to the battlefield immediately after Fairgrounds Warden leaves the battlefield. Nothing happens between the two events, including state-based actions.

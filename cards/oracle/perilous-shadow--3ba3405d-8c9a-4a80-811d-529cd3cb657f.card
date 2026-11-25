@@ -1,0 +1,8 @@
+(card "Perilous Shadow"
+  (oracle-id "3ba3405d-8c9a-4a80-811d-529cd3cb657f")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes insect shade)
+  (pt 0 4)
+  ; {1}{B}: This creature gets +2/+2 until end of turn.
+  (activated (cost {1}{B}) (effect :end-of-turn (affect this (modify-pt 2 2)))))

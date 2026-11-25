@@ -1,0 +1,11 @@
+name: Academy Drake
+oracle_id: 65f3ebeb-1ca5-4923-b681-032579991c8a
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Drake
+power/toughness: 2/2
+oracle_text:
+  Kicker {4} (You may pay an additional {4} as you cast this spell.)
+  Flying
+  If this creature was kicked, it enters with two +1/+1 counters on it.
+keywords: Kicker, Flying

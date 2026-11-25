@@ -1,0 +1,12 @@
+(card "Foriysian Interceptor"
+  (oracle-id "52989a30-773d-4daf-aea3-8dbee2a947fa")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 0 5)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Defender
+  (keyword defender)
+  ; This creature can block an additional creature each combat.
+  (static (affect this (block-additional 1))))

@@ -1,0 +1,10 @@
+(card "Dwarven Nomad"
+  (oracle-id "db130ff4-7525-421f-b7e7-200921ecbdec")
+  (cost {2}{R})
+  (types creature)
+  (subtypes dwarf nomad)
+  (pt 1 1)
+  ; {T}: Target creature with power 2 or less can't be blocked this turn.
+  (activated (cost (tap))
+    (target t (permanents (and creature (power <= 2))))
+    (effect :end-of-turn (affect t (unblockable)))))

@@ -1,0 +1,8 @@
+name: Paladin of the Bloodstained
+oracle_id: f340018d-8b68-45d5-a72e-a922be68365d
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Vampire Knight
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, create a 1/1 white Vampire creature token with lifelink.

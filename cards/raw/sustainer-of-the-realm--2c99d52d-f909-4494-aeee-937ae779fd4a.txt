@@ -1,0 +1,10 @@
+name: Sustainer of the Realm
+oracle_id: 2c99d52d-f909-4494-aeee-937ae779fd4a
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Angel
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Whenever this creature blocks, it gets +0/+2 until end of turn.
+keywords: Flying

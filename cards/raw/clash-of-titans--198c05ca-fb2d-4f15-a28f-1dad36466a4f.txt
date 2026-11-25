@@ -1,0 +1,8 @@
+name: Clash of Titans
+oracle_id: 198c05ca-fb2d-4f15-a28f-1dad36466a4f
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Instant
+oracle_text:
+  Target creature fights another target creature. (Each deals damage equal to its power to the other.)
+keywords: Fight

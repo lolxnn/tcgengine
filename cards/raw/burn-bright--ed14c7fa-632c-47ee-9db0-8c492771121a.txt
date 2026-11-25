@@ -1,0 +1,7 @@
+name: Burn Bright
+oracle_id: ed14c7fa-632c-47ee-9db0-8c492771121a
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Creatures you control get +2/+0 until end of turn.

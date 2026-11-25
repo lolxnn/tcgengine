@@ -1,0 +1,10 @@
+name: Slith Bloodletter
+oracle_id: fbad6038-93ed-4a28-b1f0-ada54608758b
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Slith
+power/toughness: 1/1
+oracle_text:
+  Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+  {1}{B}: Regenerate this creature.
+keywords: Regenerate

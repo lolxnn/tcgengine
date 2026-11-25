@@ -1,0 +1,8 @@
+name: Magus of the Coffers
+oracle_id: 23dd895c-92bd-4af0-8b1a-7d76ca49178f
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Human Wizard
+power/toughness: 4/4
+oracle_text:
+  {2}, {T}: Add {B} for each Swamp you control.

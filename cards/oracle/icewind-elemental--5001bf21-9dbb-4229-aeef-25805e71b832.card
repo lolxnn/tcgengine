@@ -1,0 +1,13 @@
+(card "Icewind Elemental"
+  (oracle-id "5001bf21-9dbb-4229-aeef-25805e71b832")
+  (cost {4}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, draw a card, then discard a card.
+  (triggered (enters e (is this))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

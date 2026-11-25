@@ -1,0 +1,9 @@
+name: Seal from Existence
+oracle_id: 72c4c682-df97-4408-997b-e849f54aba39
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Auras attached to the exiled permanent will be put into their owners’ graveyards. Equipment attached to an exiled creature will become unattached and remain on the battlefield. Any counters on the exiled permanent will cease to exist.
+- 2023-04-14 (wotc): If Seal from Existence leaves the battlefield before its last ability resolves, the target permanent won’t be exiled.
+- 2023-04-14 (wotc): If a token is exiled, it ceases to exist. It won’t be returned to the battlefield.
+- 2023-04-14 (wotc): In a multiplayer game, if Seal from Existence’s owner leaves the game, the exiled card will return to the battlefield. Because the one-shot effect that returns the card isn’t an ability that goes on the stack, it won’t cease to exist along with the leaving player’s spells and abilities on the stack.
+- 2023-04-14 (wotc): Seal from Existence’s last ability creates two one-shot effects: one that exiles the permanent when the ability resolves, and another that returns the exiled card to the battlefield immediately after Seal from Existence leaves the battlefield.

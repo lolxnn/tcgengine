@@ -1,0 +1,6 @@
+name: Deathbellow Raider
+oracle_id: 3b14e7ea-e01c-421d-acd2-0b70436ca6aa
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): If, during your declare attackers step, Deathbellow Raider is tapped, is affected by a spell or ability that says it can't attack, or hasn't been under your control continuously since the turn began (and doesn't have haste), then it doesn't attack. If there's a cost associated with having a creature attack, you're not forced to pay that cost, so it doesn't have to attack in that case either.
+- 2013-09-15 (wotc): You still choose which player or planeswalker Deathbellow Raider attacks.

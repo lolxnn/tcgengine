@@ -1,0 +1,6 @@
+name: Clash of Titans
+oracle_id: 198c05ca-fb2d-4f15-a28f-1dad36466a4f
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Clash of Titans can target two creatures controlled by the same player.
+- 2020-04-17 (wotc): If either target is an illegal target as Clash of Titans tries to resolve, neither creature will deal or be dealt damage.

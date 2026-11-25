@@ -1,0 +1,11 @@
+(card "Wee Dragonauts"
+  (oracle-id "e9e56b1d-5ad2-4807-8c4c-1a1a6a25ecbf")
+  (cost {1}{U}{R})
+  (types creature)
+  (subtypes faerie wizard)
+  (pt 1 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast an instant or sorcery spell, this creature gets +2/+0 until end of turn.
+  (triggered (casts s (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (modify-pt 2 0)))))

@@ -1,0 +1,12 @@
+(card "Eject"
+  (oracle-id "9a18fb98-796a-43b1-8157-e3afca53a1c0")
+  (cost {3}{U})
+  (types instant)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Return target nonland permanent to its owner's hand.
+  ; Draw a card.
+  (spell
+    (target t (permanents (not land)))
+    (move t :to hand)
+    (draw you 1)))

@@ -1,0 +1,8 @@
+name: Bellowing Crier
+oracle_id: f2f3be8a-5ea1-47c2-8104-747f4589f5e6
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Frog Advisor
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, draw a card, then discard a card.

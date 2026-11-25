@@ -1,0 +1,8 @@
+name: Flamekin Brawler
+oracle_id: 9e3dd85c-ba19-4d22-9f90-252676f3cffa
+layout: normal
+mana_cost: {R}
+type_line: Creature — Elemental Warrior
+power/toughness: 0/2
+oracle_text:
+  {R}: This creature gets +1/+0 until end of turn.

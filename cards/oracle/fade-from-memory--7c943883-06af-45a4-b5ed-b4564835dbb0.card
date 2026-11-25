@@ -1,0 +1,8 @@
+(card "Fade from Memory"
+  (oracle-id "7c943883-06af-45a4-b5ed-b4564835dbb0")
+  (cost {B})
+  (types instant)
+  ; Exile target card from a graveyard.
+  (spell (target t (objects graveyard any)) (exile t))
+  ; Cycling {B} ({B}, Discard this card: Draw a card.)
+  (keyword cycling {B}))

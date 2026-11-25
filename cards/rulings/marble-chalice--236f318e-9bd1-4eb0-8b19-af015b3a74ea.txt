@@ -1,0 +1,5 @@
+name: Marble Chalice
+oracle_id: 236f318e-9bd1-4eb0-8b19-af015b3a74ea
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): The only difference between a colored artifact and a colorless artifact is, obviously, its color. Unlike most artifacts, a colored artifact requires colored mana to cast. Also unlike most artifacts, a colored artifact has a color in all zones. It will interact with cards that care about color. Other than that, a colored artifact behaves just like any other artifact. It will interact as normal with any card that cares about artifacts, such as Shatter or Arcbound Ravager.

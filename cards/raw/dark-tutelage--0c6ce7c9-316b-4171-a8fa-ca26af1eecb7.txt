@@ -1,0 +1,7 @@
+name: Dark Tutelage
+oracle_id: 0c6ce7c9-316b-4171-a8fa-ca26af1eecb7
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, reveal the top card of your library and put that card into your hand. You lose life equal to its mana value.

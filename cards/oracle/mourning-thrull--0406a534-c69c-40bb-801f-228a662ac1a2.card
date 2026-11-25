@@ -1,0 +1,11 @@
+(card "Mourning Thrull"
+  (oracle-id "0406a534-c69c-40bb-801f-228a662ac1a2")
+  (cost {1}{W/B})
+  (types creature)
+  (subtypes thrull)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals damage, you gain that much life.
+  (triggered (dealt-damage :source (s (is this)) :amount n)
+    (gain-life you n)))

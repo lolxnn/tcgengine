@@ -1,0 +1,10 @@
+(card "Faithful Watchdog"
+  (oracle-id "139fb542-89fd-4b9e-87e6-ec925bcca93a")
+  (cost {G}{W})
+  (types creature)
+  (subtypes dog)
+  (pt 0 0)
+  ; Vigilance
+  (keyword vigilance)
+  ; This creature enters with three +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 3)))))

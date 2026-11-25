@@ -1,0 +1,10 @@
+name: Aeronaut Admiral
+oracle_id: dcde1a62-33a5-4454-a389-9bf7a3521a4c
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Pilot
+power/toughness: 3/1
+oracle_text:
+  Flying
+  Vehicles you control have flying.
+keywords: Flying

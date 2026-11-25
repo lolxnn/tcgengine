@@ -1,0 +1,10 @@
+(card "Expunge"
+  (oracle-id "4b1fee86-360d-41d8-9238-eff216376732")
+  (cost {2}{B})
+  (types instant)
+  ; Destroy target nonartifact, nonblack creature. It can't be regenerated.
+  (spell
+    (target t (permanents (and creature (not artifact) (not (color black)))))
+    (destroy t :no-regenerate))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

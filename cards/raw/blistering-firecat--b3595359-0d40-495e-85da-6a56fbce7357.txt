@@ -1,0 +1,11 @@
+name: Blistering Firecat
+oracle_id: b3595359-0d40-495e-85da-6a56fbce7357
+layout: normal
+mana_cost: {1}{R}{R}{R}
+type_line: Creature — Elemental Cat
+power/toughness: 7/1
+oracle_text:
+  Trample, haste
+  At the beginning of the end step, sacrifice this creature.
+  Morph {R}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph, Haste, Trample

@@ -1,0 +1,8 @@
+(card "Vithian Renegades"
+  (oracle-id "78fa248d-7f45-4d43-b3e3-c726db938b0f")
+  (cost {1}{R}{G})
+  (types creature)
+  (subtypes human shaman)
+  (pt 3 2)
+  ; When this creature enters, destroy target artifact.
+  (triggered (enters x (is this)) (target t (permanents artifact)) (destroy t)))

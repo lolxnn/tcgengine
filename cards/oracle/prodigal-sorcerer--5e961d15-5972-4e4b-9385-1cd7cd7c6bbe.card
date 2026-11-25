@@ -1,0 +1,8 @@
+(card "Prodigal Sorcerer"
+  (oracle-id "5e961d15-5972-4e4b-9385-1cd7cd7c6bbe")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard sorcerer)
+  (pt 1 1)
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap)) (target t any-target) (damage this 1 t)))

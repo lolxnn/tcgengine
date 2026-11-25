@@ -1,0 +1,10 @@
+name: Greater Sandwurm
+oracle_id: d1dfed64-6e88-44c2-b479-9a2d072e4be7
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 7/7
+oracle_text:
+  This creature can't be blocked by creatures with power 2 or less.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

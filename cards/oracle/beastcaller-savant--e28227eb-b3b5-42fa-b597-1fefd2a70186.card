@@ -1,0 +1,11 @@
+(card "Beastcaller Savant"
+  (oracle-id "e28227eb-b3b5-42fa-b597-1fefd2a70186")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf shaman ally)
+  (pt 1 1)
+  ; Haste
+  (keyword haste)
+  ; {T}: Add one mana of any color. Spend this mana only to cast a creature spell.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :only (and spell creature))))

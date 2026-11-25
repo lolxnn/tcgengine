@@ -1,0 +1,8 @@
+name: True Love's Kiss
+oracle_id: 9506aba2-5e1d-48c5-ace8-4beb824ad8af
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Instant
+oracle_text:
+  Exile target artifact or enchantment.
+  Draw a card.

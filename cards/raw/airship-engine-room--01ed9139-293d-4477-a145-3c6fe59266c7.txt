@@ -1,0 +1,9 @@
+name: Airship Engine Room
+oracle_id: 01ed9139-293d-4477-a145-3c6fe59266c7
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U} or {R}.
+  {4}, {T}, Sacrifice this land: Draw a card.

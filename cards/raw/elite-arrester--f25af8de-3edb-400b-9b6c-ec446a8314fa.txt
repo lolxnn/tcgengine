@@ -1,0 +1,8 @@
+name: Elite Arrester
+oracle_id: f25af8de-3edb-400b-9b6c-ec446a8314fa
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Soldier
+power/toughness: 0/3
+oracle_text:
+  {1}{U}, {T}: Tap target creature.

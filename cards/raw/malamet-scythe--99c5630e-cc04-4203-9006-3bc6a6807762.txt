@@ -1,0 +1,11 @@
+name: Malamet Scythe
+oracle_id: 99c5630e-cc04-4203-9006-3bc6a6807762
+layout: normal
+mana_cost: {2}{G}
+type_line: Artifact — Equipment
+oracle_text:
+  Flash
+  When this Equipment enters, attach it to target creature you control.
+  Equipped creature gets +2/+2.
+  Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip, Flash

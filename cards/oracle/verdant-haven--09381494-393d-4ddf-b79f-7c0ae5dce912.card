@@ -1,0 +1,12 @@
+(card "Verdant Haven"
+  (oracle-id "09381494-393d-4ddf-b79f-7c0ae5dce912")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; When this Aura enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2))
+  ; Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.
+  (triggered (becomes-tapped l (is (enchanted)) :for-mana)
+    (add-mana (controller-of l) (one-of W U B R G))))

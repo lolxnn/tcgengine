@@ -1,0 +1,8 @@
+name: Bog Rats
+oracle_id: 035d61a9-5ca2-4275-b8df-fcfa9f5c1b31
+layout: normal
+mana_cost: {B}
+type_line: Creature — Rat
+power/toughness: 1/1
+oracle_text:
+  This creature can't be blocked by Walls.

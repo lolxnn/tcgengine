@@ -1,0 +1,9 @@
+(card "Bouncing Beebles"
+  (oracle-id "4fa46972-d953-4328-9c31-96e134234133")
+  (cost {2}{U})
+  (types creature)
+  (subtypes beeble)
+  (pt 2 2)
+  ; This creature can't be blocked as long as defending player controls an artifact.
+  (static :if (exists (permanents (and artifact (controlled-by (defending-player)))))
+    (affect this (unblockable))))

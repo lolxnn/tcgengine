@@ -1,0 +1,10 @@
+(card "Ember Shot"
+  (oracle-id "1f300320-ad98-4812-b34b-54885a86aee9")
+  (cost {6}{R})
+  (types instant)
+  ; Ember Shot deals 3 damage to any target.
+  ; Draw a card.
+  (spell
+    (target t any-target)
+    (damage this 3 t)
+    (draw you 1)))

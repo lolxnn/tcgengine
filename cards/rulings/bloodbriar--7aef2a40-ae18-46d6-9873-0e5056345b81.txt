@@ -1,0 +1,7 @@
+name: Bloodbriar
+oracle_id: 7aef2a40-ae18-46d6-9873-0e5056345b81
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): A legendary permanent that is put into a graveyard because of the “legend rule” isn't sacrificed.
+- 2020-08-07 (wotc): Bloodbriar's ability is a triggered ability, not an activated ability. It doesn't allow you to sacrifice a permanent whenever you want; rather, you need some other way of sacrificing permanents.
+- 2020-08-07 (wotc): If you sacrifice a permanent as part of casting a spell or activating an ability, Bloodbriar's ability will resolve before that spell or ability.

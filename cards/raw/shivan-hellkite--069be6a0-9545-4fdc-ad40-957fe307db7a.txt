@@ -1,0 +1,10 @@
+name: Shivan Hellkite
+oracle_id: 069be6a0-9545-4fdc-ad40-957fe307db7a
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  {1}{R}: This creature deals 1 damage to any target.
+keywords: Flying

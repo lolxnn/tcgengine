@@ -1,0 +1,8 @@
+(card "Coordinated Charge"
+  (oracle-id "688a0b7d-bf00-45ab-ab3f-9d19f52f019a")
+  (cost {4}{W})
+  (types instant)
+  ; Creatures you control get +2/+1 until end of turn.
+  (spell (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 1))))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

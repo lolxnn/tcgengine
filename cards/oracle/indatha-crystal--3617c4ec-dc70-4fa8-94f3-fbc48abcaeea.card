@@ -1,0 +1,8 @@
+(card "Indatha Crystal"
+  (oracle-id "3617c4ec-dc70-4fa8-94f3-fbc48abcaeea")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {W}, {B}, or {G}.
+  (activated (cost (tap)) (add-mana you (one-of W B G)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

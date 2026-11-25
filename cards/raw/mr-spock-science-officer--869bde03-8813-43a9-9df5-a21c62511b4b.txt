@@ -1,0 +1,8 @@
+name: Mr. Spock, Science Officer
+oracle_id: 869bde03-8813-43a9-9df5-a21c62511b4b
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Creature — Vulcan Human Scientist
+power/toughness: 2/4
+oracle_text:
+  If you would draw a card, draw two cards instead.

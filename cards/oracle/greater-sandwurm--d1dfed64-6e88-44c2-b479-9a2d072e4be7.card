@@ -1,0 +1,10 @@
+(card "Greater Sandwurm"
+  (oracle-id "d1dfed64-6e88-44c2-b479-9a2d072e4be7")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 7 7)
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2)))))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

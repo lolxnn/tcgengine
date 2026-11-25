@@ -1,0 +1,8 @@
+name: Pyre Spawn
+oracle_id: 13b0a3f3-04a5-465f-898b-13a28f795a16
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 6/4
+oracle_text:
+  When this creature dies, it deals 3 damage to any target.

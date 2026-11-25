@@ -1,0 +1,5 @@
+name: Jaspera Sentinel
+oracle_id: e2f98813-4f39-4135-b05b-407e9eb797f6
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): You can tap any untapped creature you control, including one you haven’t controlled continuously since the beginning of your most recent turn, to pay the cost of Jaspera Sentinel’s activated ability. You must have controlled Jaspera Sentinel continuously since the beginning of your most recent turn, however.

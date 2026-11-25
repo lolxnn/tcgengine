@@ -1,0 +1,10 @@
+(card "Spectral Lynx"
+  (oracle-id "b5187725-9a39-433c-ae09-eccd6111574c")
+  (cost {1}{W})
+  (types creature)
+  (subtypes cat spirit)
+  (pt 2 1)
+  ; Protection from green
+  (static (affect this (protection (color green))))
+  ; {B}: Regenerate this creature.
+  (activated (cost {B}) (regenerate this)))

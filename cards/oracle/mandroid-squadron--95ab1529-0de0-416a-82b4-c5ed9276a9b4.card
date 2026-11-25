@@ -1,0 +1,8 @@
+(card "Mandroid Squadron"
+  (oracle-id "95ab1529-0de0-416a-82b4-c5ed9276a9b4")
+  (cost {1}{W})
+  (types artifact creature)
+  (subtypes human soldier)
+  (pt 0 4)
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2)))

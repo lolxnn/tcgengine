@@ -1,0 +1,7 @@
+name: Chronostutter
+oracle_id: a7c46e5f-6e3a-405b-86fa-404d3b6971db
+layout: normal
+mana_cost: {5}{U}
+type_line: Instant
+oracle_text:
+  Put target creature into its owner's library second from the top.

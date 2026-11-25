@@ -1,0 +1,5 @@
+name: Lush Oasis
+oracle_id: b6a965eb-cffb-41c1-925a-7cf3e8e2f248
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Desert is a land subtype with no special meaning. It doesn’t grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

@@ -1,0 +1,8 @@
+name: Gallant Citizen
+oracle_id: 2fcb1c1c-6157-4955-b899-e8a8b337d188
+layout: normal
+mana_cost: {G/W}{G/W}
+type_line: Creature — Human Citizen
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, draw a card.

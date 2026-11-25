@@ -1,0 +1,9 @@
+name: Dimension X
+oracle_id: 8683341a-e836-41e5-9034-4da09eb0ab42
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {R} or {W}.

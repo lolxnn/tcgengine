@@ -1,0 +1,7 @@
+(card "Blasted Landscape"
+  (oracle-id "9c8007ac-4b3d-4444-93e9-f583185e5d81")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

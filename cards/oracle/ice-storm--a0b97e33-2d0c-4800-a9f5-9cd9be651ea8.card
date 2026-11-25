@@ -1,0 +1,8 @@
+(card "Ice Storm"
+  (oracle-id "a0b97e33-2d0c-4800-a9f5-9cd9be651ea8")
+  (cost {2}{G})
+  (types sorcery)
+  ; Destroy target land.
+  (spell
+    (target t (permanents land))
+    (destroy t)))

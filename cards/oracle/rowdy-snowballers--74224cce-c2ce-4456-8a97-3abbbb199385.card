@@ -1,0 +1,11 @@
+(card "Rowdy Snowballers"
+  (oracle-id "74224cce-c2ce-4456-8a97-3abbbb199385")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human peasant ally)
+  (pt 2 2)
+  ; When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)
+    (put-counters t stun 1)))

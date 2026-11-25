@@ -1,0 +1,9 @@
+(card "Sea's Claim"
+  (oracle-id "ed11efb6-1423-4ce0-be1d-9e0320124758")
+  (cost {U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land (Target a land as you cast this. This card enters attached to that land.)
+  (enchant land)
+  ; Enchanted land is an Island.
+  (static (affect (enchanted) (set-subtypes island))))

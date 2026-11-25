@@ -1,0 +1,8 @@
+name: Simic Ragworm
+oracle_id: 5d8c4172-eb14-47a4-993a-6d68906a26c5
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Worm
+power/toughness: 3/3
+oracle_text:
+  {U}: Untap this creature.

@@ -1,0 +1,10 @@
+name: Gumato
+oracle_id: 67114cbb-cbf4-4250-a5e9-e1c4bc5841f6
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Ape Beast
+power/toughness: 4/5
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+  {T}: Add {G}{G}{G}.
+keywords: Vigilance

@@ -1,0 +1,10 @@
+(card "Moroii"
+  (oracle-id "418be12f-b40a-4018-86c1-98c9000a999a")
+  (cost {2}{U}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, you lose 1 life.
+  (triggered (step-begins upkeep :of you) (lose-life you 1)))

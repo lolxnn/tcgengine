@@ -1,0 +1,10 @@
+(card "Goblin Commando"
+  (oracle-id "76c02534-35e3-4950-b4b3-90c679cdf6a7")
+  (cost {4}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 2 2)
+  ; When this creature enters, it deals 2 damage to target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (damage this 2 t)))

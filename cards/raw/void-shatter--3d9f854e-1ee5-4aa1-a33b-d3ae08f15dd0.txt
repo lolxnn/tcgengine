@@ -1,0 +1,9 @@
+name: Void Shatter
+oracle_id: 3d9f854e-1ee5-4aa1-a33b-d3ae08f15dd0
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Devoid (This card has no color.)
+  Counter target spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.
+keywords: Devoid

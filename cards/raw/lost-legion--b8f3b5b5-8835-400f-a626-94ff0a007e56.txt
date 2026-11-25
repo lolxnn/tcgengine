@@ -1,0 +1,9 @@
+name: Lost Legion
+oracle_id: b8f3b5b5-8835-400f-a626-94ff0a007e56
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Spirit Knight
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+keywords: Scry

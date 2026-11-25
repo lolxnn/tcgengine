@@ -1,0 +1,8 @@
+name: Charismatic Vanguard
+oracle_id: f1861fac-e0e5-4b96-b6e4-6b6573bd02d1
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Dwarf Soldier
+power/toughness: 3/2
+oracle_text:
+  {4}{W}: Creatures you control get +1/+1 until end of turn.

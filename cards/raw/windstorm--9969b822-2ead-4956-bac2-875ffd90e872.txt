@@ -1,0 +1,7 @@
+name: Windstorm
+oracle_id: 9969b822-2ead-4956-bac2-875ffd90e872
+layout: normal
+mana_cost: {X}{G}
+type_line: Instant
+oracle_text:
+  Windstorm deals X damage to each creature with flying.

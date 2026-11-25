@@ -1,0 +1,10 @@
+(card "Silver Raven"
+  (oracle-id "4da64806-8a1d-4926-a168-695df43309cf")
+  (cost {U})
+  (types artifact creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  (triggered (enters x (is this)) (scry you 1)))

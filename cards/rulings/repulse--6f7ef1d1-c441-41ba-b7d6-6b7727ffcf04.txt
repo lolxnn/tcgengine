@@ -1,0 +1,5 @@
+name: Repulse
+oracle_id: 6f7ef1d1-c441-41ba-b7d6-6b7727ffcf04
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): If the target creature is an illegal target as Repulse tries to resolve, it won't resolve and none of its effects will happen. You won't draw a card.

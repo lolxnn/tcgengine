@@ -1,0 +1,8 @@
+(card "Parapet Watchers"
+  (oracle-id "c2ffce33-ab1a-40f1-959b-31583219ed1a")
+  (cost {2}{U})
+  (types creature)
+  (subtypes kithkin soldier)
+  (pt 2 2)
+  ; {W/U}: This creature gets +0/+1 until end of turn.
+  (activated (cost {W/U}) (effect :end-of-turn (affect this (modify-pt 0 1)))))

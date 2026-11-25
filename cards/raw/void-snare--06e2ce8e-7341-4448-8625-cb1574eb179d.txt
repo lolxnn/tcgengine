@@ -1,0 +1,7 @@
+name: Void Snare
+oracle_id: 06e2ce8e-7341-4448-8625-cb1574eb179d
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Return target nonland permanent to its owner's hand.

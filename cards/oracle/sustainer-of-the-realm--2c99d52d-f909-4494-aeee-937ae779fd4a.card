@@ -1,0 +1,10 @@
+(card "Sustainer of the Realm"
+  (oracle-id "2c99d52d-f909-4494-aeee-937ae779fd4a")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature blocks, it gets +0/+2 until end of turn.
+  (triggered (blocks b (is this)) (effect :end-of-turn (affect this (modify-pt 0 2)))))

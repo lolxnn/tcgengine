@@ -1,0 +1,10 @@
+(card "Meteorite"
+  (oracle-id "0c3c3bcc-d485-4a01-92fe-8bf29c0fc926")
+  (cost {5})
+  (types artifact)
+  ; When this artifact enters, it deals 2 damage to any target.
+  (triggered (enters x (is this))
+    (target t any-target)
+    (damage this 2 t))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

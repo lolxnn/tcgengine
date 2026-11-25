@@ -1,0 +1,15 @@
+(card "Spider-Bot"
+  (oracle-id "e4bb33b2-adde-4176-9274-7598b559aa6a")
+  (cost {2})
+  (types artifact creature)
+  (subtypes spider robot scout)
+  (pt 2 1)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (reveal c)
+      (shuffle you)
+      (move c :to library :position top))))

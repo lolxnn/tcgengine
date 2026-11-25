@@ -1,0 +1,10 @@
+(card "Wall of Faith"
+  (oracle-id "918d6cd4-76d5-4e21-b92b-1ecf35eb6cff")
+  (cost {3}{W})
+  (types creature)
+  (subtypes wall)
+  (pt 0 5)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; {W}: This creature gets +0/+1 until end of turn.
+  (activated (cost {W}) (effect :end-of-turn (affect this (modify-pt 0 1)))))

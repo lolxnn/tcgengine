@@ -1,0 +1,10 @@
+(card "Dauthi Mercenary"
+  (oracle-id "1b57c480-e2c5-44cd-820f-e208041bfd18")
+  (cost {2}{B})
+  (types creature)
+  (subtypes dauthi knight mercenary)
+  (pt 2 1)
+  ; Shadow (This creature can block or be blocked by only creatures with shadow.)
+  (keyword shadow)
+  ; {1}{B}: This creature gets +1/+0 until end of turn.
+  (activated (cost {1}{B}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

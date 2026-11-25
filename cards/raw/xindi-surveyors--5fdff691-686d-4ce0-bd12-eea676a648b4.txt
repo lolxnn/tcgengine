@@ -1,0 +1,9 @@
+name: Xindi Surveyors
+oracle_id: 5fdff691-686d-4ce0-bd12-eea676a648b4
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Xindi Scientist
+power/toughness: 3/2
+oracle_text:
+  Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.
+keywords: Landfall

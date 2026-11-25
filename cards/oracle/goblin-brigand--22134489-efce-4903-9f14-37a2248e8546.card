@@ -1,0 +1,8 @@
+(card "Goblin Brigand"
+  (oracle-id "22134489-efce-4903-9f14-37a2248e8546")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

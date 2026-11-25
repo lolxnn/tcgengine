@@ -1,0 +1,11 @@
+name: Westgate Regent
+oracle_id: 2df30a75-4957-4eab-8b0b-4c973f00642d
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Vampire
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Ward—Discard a card. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player discards a card.)
+  Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.
+keywords: Flying, Ward

@@ -1,0 +1,9 @@
+name: Compelling Argument
+oracle_id: 686e0b86-121c-45be-842d-c83d3b6547f6
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Target player mills five cards.
+  Cycling {U} ({U}, Discard this card: Draw a card.)
+keywords: Mill, Cycling

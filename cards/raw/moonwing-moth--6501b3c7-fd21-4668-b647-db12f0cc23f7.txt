@@ -1,0 +1,10 @@
+name: Moonwing Moth
+oracle_id: 6501b3c7-fd21-4668-b647-db12f0cc23f7
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Insect
+power/toughness: 2/1
+oracle_text:
+  Flying
+  {W}: This creature gets +0/+1 until end of turn.
+keywords: Flying

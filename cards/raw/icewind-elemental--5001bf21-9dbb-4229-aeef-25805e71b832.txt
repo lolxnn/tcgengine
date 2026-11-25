@@ -1,0 +1,10 @@
+name: Icewind Elemental
+oracle_id: 5001bf21-9dbb-4229-aeef-25805e71b832
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Elemental
+power/toughness: 3/4
+oracle_text:
+  Flying
+  When this creature enters, draw a card, then discard a card.
+keywords: Flying

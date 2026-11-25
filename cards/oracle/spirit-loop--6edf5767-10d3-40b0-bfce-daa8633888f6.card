@@ -1,0 +1,12 @@
+(card "Spirit Loop"
+  (oracle-id "6edf5767-10d3-40b0-bfce-daa8633888f6")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature you control
+  (enchant (and creature (controlled-by you)))
+  ; Whenever enchanted creature deals damage, you gain that much life.
+  (triggered (dealt-damage :source (s (is (enchanted))) :amount n)
+    (gain-life you n))
+  ; When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.
+  (triggered (moves x (is this) :from battlefield :to graveyard) (move (new-object x) :to hand)))

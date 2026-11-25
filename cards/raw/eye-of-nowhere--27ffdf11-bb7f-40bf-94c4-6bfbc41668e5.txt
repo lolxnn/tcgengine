@@ -1,0 +1,7 @@
+name: Eye of Nowhere
+oracle_id: 27ffdf11-bb7f-40bf-94c4-6bfbc41668e5
+layout: normal
+mana_cost: {U}{U}
+type_line: Sorcery — Arcane
+oracle_text:
+  Return target permanent to its owner's hand.

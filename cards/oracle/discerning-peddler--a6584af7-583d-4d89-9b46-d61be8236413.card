@@ -1,0 +1,10 @@
+(card "Discerning Peddler"
+  (oracle-id "a6584af7-583d-4d89-9b46-d61be8236413")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 2)
+  ; When this creature enters, you may discard a card. If you do, draw a card.
+  (triggered (enters x (is this))
+    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1))))

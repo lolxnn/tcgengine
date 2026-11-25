@@ -1,0 +1,10 @@
+(card "Tower Drake"
+  (oracle-id "4fee183e-973e-4be7-bb68-3e1c0c6bfb5b")
+  (cost {2}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; {W}: This creature gets +0/+1 until end of turn.
+  (activated (cost {W}) (effect :end-of-turn (affect this (modify-pt 0 1)))))

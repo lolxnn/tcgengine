@@ -1,0 +1,9 @@
+(card "Soulknife Spy"
+  (oracle-id "813c0654-7e3b-435b-b7a5-148f0c36a4be")
+  (cost {2}{U})
+  (types creature)
+  (subtypes elf rogue)
+  (pt 3 2)
+  ; Whenever this creature deals combat damage to a player, draw a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (draw you 1)))

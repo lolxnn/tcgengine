@@ -1,0 +1,10 @@
+name: Kor Firewalker
+oracle_id: fb37ff1c-7461-4a16-b27f-6eef0db937fe
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Kor Soldier
+power/toughness: 2/2
+oracle_text:
+  Protection from red
+  Whenever a player casts a red spell, you may gain 1 life.
+keywords: Protection

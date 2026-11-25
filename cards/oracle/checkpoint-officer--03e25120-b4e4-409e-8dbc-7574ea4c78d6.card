@@ -1,0 +1,8 @@
+(card "Checkpoint Officer"
+  (oracle-id "03e25120-b4e4-409e-8dbc-7574ea4c78d6")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 2)
+  ; {1}{W}, {T}: Tap target creature.
+  (activated (cost {1}{W} (tap)) (target t creature-permanent) (tap t)))

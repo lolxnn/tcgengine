@@ -1,0 +1,8 @@
+(card "Skyshroud Troll"
+  (oracle-id "2e6d3120-d41d-4e48-b33f-0f73c876fe69")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes troll giant)
+  (pt 3 3)
+  ; {1}{G}: Regenerate this creature.
+  (activated (cost {1}{G}) (regenerate this)))

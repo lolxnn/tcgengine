@@ -1,0 +1,8 @@
+(card "Shu Grain Caravan"
+  (oracle-id "587e9f15-1d79-458f-a073-229b828b2393")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2)))

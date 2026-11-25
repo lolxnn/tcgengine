@@ -1,0 +1,8 @@
+name: Rowdy Snowballers
+oracle_id: 74224cce-c2ce-4456-8a97-3abbbb199385
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Peasant Ally
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)

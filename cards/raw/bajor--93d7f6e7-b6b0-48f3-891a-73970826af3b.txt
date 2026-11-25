@@ -1,0 +1,9 @@
+name: Bajor
+oracle_id: 93d7f6e7-b6b0-48f3-891a-73970826af3b
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {R} or {W}.

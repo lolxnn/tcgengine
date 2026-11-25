@@ -1,0 +1,9 @@
+name: Lightshield Parry
+oracle_id: ecef9e3d-dce8-405f-bba3-14732444258f
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Target creature gets +2/+2 until end of turn.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

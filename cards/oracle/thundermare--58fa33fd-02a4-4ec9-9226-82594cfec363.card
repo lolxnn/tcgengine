@@ -1,0 +1,11 @@
+(card "Thundermare"
+  (oracle-id "58fa33fd-02a4-4ec9-9226-82594cfec363")
+  (cost {5}{R})
+  (types creature)
+  (subtypes elemental horse)
+  (pt 5 5)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste)
+  ; When this creature enters, tap all other creatures.
+  (triggered (enters x (is this))
+    (for-each c (permanents (and creature other)) (tap c))))

@@ -1,0 +1,6 @@
+name: Great Sable Stag
+oracle_id: d6dbb83d-3215-4446-8480-8f1bf8cf2938
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Although the reminder text doesn’t say so, Great Sable Stag also can’t be equipped by blue or black Equipment.
+- 2009-10-01 (wotc): Great Sable Stag can be targeted by spells that try to counter it (such as Cancel). Those spells will resolve, but the part of their effect that would counter Great Sable Stag won’t do anything. Any other effects those spells have will work as normal.

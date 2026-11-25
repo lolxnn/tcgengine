@@ -1,0 +1,5 @@
+name: Sprite Dragon
+oracle_id: a9d8ab76-70a4-475e-b87e-4737c090553a
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

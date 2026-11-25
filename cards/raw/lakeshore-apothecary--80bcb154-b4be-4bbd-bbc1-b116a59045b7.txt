@@ -1,0 +1,10 @@
+name: Lakeshore Apothecary
+oracle_id: 80bcb154-b4be-4bbd-bbc1-b116a59045b7
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Cleric
+power/toughness: 1/2
+oracle_text:
+  Vigilance
+  Whenever you draw your second card each turn, put a +1/+1 counter on this creature.
+keywords: Vigilance

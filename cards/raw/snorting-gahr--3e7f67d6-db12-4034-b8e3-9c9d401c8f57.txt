@@ -1,0 +1,8 @@
+name: Snorting Gahr
+oracle_id: 3e7f67d6-db12-4034-b8e3-9c9d401c8f57
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Rhino Beast
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature becomes blocked, it gets +2/+2 until end of turn.

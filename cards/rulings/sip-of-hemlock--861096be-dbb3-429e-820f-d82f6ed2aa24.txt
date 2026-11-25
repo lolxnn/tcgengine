@@ -1,0 +1,5 @@
+name: Sip of Hemlock
+oracle_id: 861096be-dbb3-429e-820f-d82f6ed2aa24
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): If the creature is an illegal target when Sip of Hemlock tries to resolve, it won't resolve and none of its effects will occur. The creature's controller won't lose 2 life. However, if Sip of Hemlock resolves and the creature isn't destroyed (perhaps because it regenerated or had indestructible), the creature's controller will still lose 2 life.

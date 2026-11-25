@@ -1,0 +1,8 @@
+(card "Towering Thunderfist"
+  (oracle-id "d68adf9b-57b1-4c14-97b1-c5906dc5d29b")
+  (cost {4}{R})
+  (types creature)
+  (subtypes giant soldier)
+  (pt 4 4)
+  ; {W}: This creature gains vigilance until end of turn.
+  (activated (cost {W}) (effect :end-of-turn (affect this (add-ability (keyword vigilance))))))

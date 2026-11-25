@@ -1,0 +1,10 @@
+name: Yuyan Archers
+oracle_id: 63e5180f-16d0-4524-94bf-ecbf3c417814
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Archer
+power/toughness: 3/1
+oracle_text:
+  Reach
+  When this creature enters, you may discard a card. If you do, draw a card.
+keywords: Reach

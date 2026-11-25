@@ -1,0 +1,7 @@
+name: Touch of Brilliance
+oracle_id: 6365aba1-78d3-416c-89cd-9449578eedbf
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Draw two cards.

@@ -1,0 +1,10 @@
+(card "Soldevi Simulacrum"
+  (oracle-id "227ed0b7-7a9a-41f1-a190-1d1b85a44720")
+  (cost {4})
+  (types artifact creature)
+  (subtypes soldier)
+  (pt 2 4)
+  ; Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  (keyword cumulative-upkeep {1})
+  ; {1}: This creature gets +1/+0 until end of turn.
+  (activated (cost {1}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

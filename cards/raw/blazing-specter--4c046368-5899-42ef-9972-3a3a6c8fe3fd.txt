@@ -1,0 +1,10 @@
+name: Blazing Specter
+oracle_id: 4c046368-5899-42ef-9972-3a3a6c8fe3fd
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Creature — Specter
+power/toughness: 2/2
+oracle_text:
+  Flying, haste
+  Whenever this creature deals combat damage to a player, that player discards a card.
+keywords: Flying, Haste

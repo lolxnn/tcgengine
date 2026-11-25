@@ -1,0 +1,7 @@
+name: Tarfire
+oracle_id: f07b821c-bbc1-4def-b009-6c03689478d0
+layout: normal
+mana_cost: {R}
+type_line: Kindred Instant — Goblin
+oracle_text:
+  Tarfire deals 2 damage to any target.

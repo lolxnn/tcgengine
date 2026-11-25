@@ -1,0 +1,8 @@
+name: Crazed Goblin
+oracle_id: fafe2d90-e5fc-401a-a971-829192bec6c0
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/1
+oracle_text:
+  This creature attacks each combat if able.

@@ -1,0 +1,10 @@
+name: Darkling Stalker
+oracle_id: 0103b2f2-05dd-40af-954d-303c144edb04
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Shade Spirit
+power/toughness: 1/1
+oracle_text:
+  {B}: Regenerate this creature.
+  {B}: This creature gets +1/+1 until end of turn.
+keywords: Regenerate

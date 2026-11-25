@@ -1,0 +1,10 @@
+name: Slimebind
+oracle_id: 87aa2cbe-841c-40ff-9b1c-b259b4cc631e
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Enchant creature
+  Enchanted creature gets -4/-0.
+keywords: Enchant, Flash

@@ -1,0 +1,9 @@
+name: Veteran's Sidearm
+oracle_id: f038c11e-b070-40fd-9d0f-e031f7bc2bd2
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

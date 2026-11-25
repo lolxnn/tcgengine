@@ -1,0 +1,7 @@
+name: Breath of Life
+oracle_id: 30d9e200-b944-43ff-89b8-a550a788ae03
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  Return target creature card from your graveyard to the battlefield.

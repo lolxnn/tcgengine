@@ -1,0 +1,11 @@
+(card "Unexpected Assistance"
+  (oracle-id "c452e748-8a2a-4f68-8869-e294925a8b0b")
+  (cost {3}{U}{U})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Draw three cards, then discard a card.
+  (spell
+    (draw you 3)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

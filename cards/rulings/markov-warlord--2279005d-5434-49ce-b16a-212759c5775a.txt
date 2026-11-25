@@ -1,0 +1,6 @@
+name: Markov Warlord
+oracle_id: 2279005d-5434-49ce-b16a-212759c5775a
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): The creatures can't block any creatures that turn, not just Markov Warlord.
+- 2011-01-22 (wotc): You may target zero, one, or two creatures with Markov Warlord's "enters" triggered ability.

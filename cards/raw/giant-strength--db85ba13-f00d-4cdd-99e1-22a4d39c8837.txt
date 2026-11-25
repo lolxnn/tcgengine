@@ -1,0 +1,9 @@
+name: Giant Strength
+oracle_id: db85ba13-f00d-4cdd-99e1-22a4d39c8837
+layout: normal
+mana_cost: {R}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2.
+keywords: Enchant

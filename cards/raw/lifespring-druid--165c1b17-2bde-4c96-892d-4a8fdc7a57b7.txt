@@ -1,0 +1,8 @@
+name: Lifespring Druid
+oracle_id: 165c1b17-2bde-4c96-892d-4a8fdc7a57b7
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Druid
+power/toughness: 2/1
+oracle_text:
+  {T}: Add one mana of any color.

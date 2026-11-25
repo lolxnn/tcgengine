@@ -1,0 +1,10 @@
+name: Pest Mascot
+oracle_id: b8ecddf7-ba89-40dd-9f63-5bad27dd850d
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Creature — Pest Ape
+power/toughness: 2/3
+oracle_text:
+  Trample
+  Whenever you gain life, put a +1/+1 counter on this creature.
+keywords: Trample

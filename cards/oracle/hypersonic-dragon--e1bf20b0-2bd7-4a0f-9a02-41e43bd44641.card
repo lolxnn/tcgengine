@@ -1,0 +1,11 @@
+(card "Hypersonic Dragon"
+  (oracle-id "e1bf20b0-2bd7-4a0f-9a02-41e43bd44641")
+  (cost {3}{U}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; You may cast sorcery spells as though they had flash. (You may cast them any time you could cast an instant.)
+  (static (affect you (flash-for sorcery))))

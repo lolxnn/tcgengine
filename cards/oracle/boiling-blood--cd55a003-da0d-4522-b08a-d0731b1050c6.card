@@ -1,0 +1,10 @@
+(card "Boiling Blood"
+  (oracle-id "cd55a003-da0d-4522-b08a-d0731b1050c6")
+  (cost {2}{R})
+  (types instant)
+  ; Target creature attacks this turn if able.
+  ; Draw a card.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (must-attack)))
+    (draw you 1)))

@@ -1,0 +1,10 @@
+name: Ember-Eye Wolf
+oracle_id: 0b21ab85-2405-4410-9624-fb3c7d11ba56
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Wolf
+power/toughness: 1/2
+oracle_text:
+  Haste
+  {1}{R}: This creature gets +2/+0 until end of turn.
+keywords: Haste

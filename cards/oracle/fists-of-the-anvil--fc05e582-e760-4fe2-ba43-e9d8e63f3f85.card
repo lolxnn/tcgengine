@@ -1,0 +1,8 @@
+(card "Fists of the Anvil"
+  (oracle-id "fc05e582-e760-4fe2-ba43-e9d8e63f3f85")
+  (cost {1}{R})
+  (types instant)
+  ; Target creature gets +4/+0 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 4 0)))))

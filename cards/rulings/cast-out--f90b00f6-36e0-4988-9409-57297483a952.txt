@@ -1,0 +1,9 @@
+name: Cast Out
+oracle_id: f90b00f6-36e0-4988-9409-57297483a952
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Auras attached to the exiled permanent will be put into their owners' graveyards. Any Equipment will become unattached and remain on the battlefield. Any counters on the exiled permanent will cease to exist.
+- 2017-04-18 (wotc): If Cast Out leaves the battlefield before its triggered ability resolves, the target permanent won't be exiled.
+- 2017-04-18 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2017-04-18 (wotc): In a multiplayer game, if Cast Out's owner leaves the game, the exiled card will return to the battlefield. Because the one-shot effect that returns the card isn't an ability that goes on the stack, it won't cease to exist along with the leaving player's spells and abilities on the stack.
+- 2017-04-18 (wotc): The exiled card returns to the battlefield immediately after Cast Out leaves the battlefield. Nothing happens between the two events, including state-based actions.

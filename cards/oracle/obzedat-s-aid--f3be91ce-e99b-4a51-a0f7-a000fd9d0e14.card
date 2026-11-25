@@ -1,0 +1,8 @@
+(card "Obzedat's Aid"
+  (oracle-id "f3be91ce-e99b-4a51-a0f7-a000fd9d0e14")
+  (cost {3}{W}{B})
+  (types sorcery)
+  ; Return target permanent card from your graveyard to the battlefield.
+  (spell
+    (target t (cards-in you graveyard (or creature artifact enchantment land planeswalker battle)))
+    (move t :to battlefield)))

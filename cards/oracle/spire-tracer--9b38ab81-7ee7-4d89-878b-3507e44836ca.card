@@ -1,0 +1,8 @@
+(card "Spire Tracer"
+  (oracle-id "9b38ab81-7ee7-4d89-878b-3507e44836ca")
+  (cost {G})
+  (types creature)
+  (subtypes elf scout)
+  (pt 1 1)
+  ; This creature can't be blocked except by creatures with flying or reach.
+  (static (affect this (block-restriction (or (has flying) (has reach))))))

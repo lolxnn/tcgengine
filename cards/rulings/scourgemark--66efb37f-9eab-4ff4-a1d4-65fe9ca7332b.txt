@@ -1,0 +1,5 @@
+name: Scourgemark
+oracle_id: 66efb37f-9eab-4ff4-a1d4-65fe9ca7332b
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): If the target of an Aura is illegal when it tries to resolve, the Aura won't resolve. The Aura doesn't enter the battlefield, so you won't get to draw a card.

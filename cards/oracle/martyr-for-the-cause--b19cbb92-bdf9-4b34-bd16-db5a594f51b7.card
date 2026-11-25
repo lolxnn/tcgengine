@@ -1,0 +1,8 @@
+(card "Martyr for the Cause"
+  (oracle-id "b19cbb92-bdf9-4b34-bd16-db5a594f51b7")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; When this creature dies, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (triggered (dies x (is this)) (proliferate you)))

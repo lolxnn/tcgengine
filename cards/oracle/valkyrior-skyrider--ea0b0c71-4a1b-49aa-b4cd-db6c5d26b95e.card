@@ -1,0 +1,10 @@
+(card "Valkyrior Skyrider"
+  (oracle-id "ea0b0c71-4a1b-49aa-b4cd-db6c5d26b95e")
+  (cost {4}{W})
+  (types creature)
+  (subtypes god warrior hero)
+  (pt 3 4)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; When this creature enters, you gain 4 life.
+  (triggered (enters x (is this)) (gain-life you 4)))

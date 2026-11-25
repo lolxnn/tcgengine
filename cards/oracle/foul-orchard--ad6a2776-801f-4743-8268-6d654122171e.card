@@ -1,0 +1,7 @@
+(card "Foul Orchard"
+  (oracle-id "ad6a2776-801f-4743-8268-6d654122171e")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {B} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of B G))))

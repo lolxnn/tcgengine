@@ -1,0 +1,11 @@
+(card "Slith Firewalker"
+  (oracle-id "ea1af948-686d-4b40-ad4e-cb48a0258269")
+  (cost {R}{R})
+  (types creature)
+  (subtypes slith)
+  (pt 1 1)
+  ; Haste
+  (keyword haste)
+  ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (put-counters this +1/+1 1)))

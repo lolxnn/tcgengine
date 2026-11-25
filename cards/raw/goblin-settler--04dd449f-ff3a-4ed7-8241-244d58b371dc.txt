@@ -1,0 +1,8 @@
+name: Goblin Settler
+oracle_id: 04dd449f-ff3a-4ed7-8241-244d58b371dc
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Goblin
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, destroy target land.

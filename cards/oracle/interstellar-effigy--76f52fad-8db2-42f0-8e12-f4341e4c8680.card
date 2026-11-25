@@ -1,0 +1,10 @@
+(card "Interstellar Effigy"
+  (oracle-id "76f52fad-8db2-42f0-8e12-f4341e4c8680")
+  (cost {4}{U})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 4 3)
+  ; When this creature enters, return target creature an opponent controls to its owner's hand.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (move t :to hand)))

@@ -1,0 +1,8 @@
+name: Mana Prism
+oracle_id: f4669822-716b-45c7-a7f2-040062509fe9
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.

@@ -1,0 +1,8 @@
+(card "Sailor of Means"
+  (oracle-id "c4efae03-99de-4439-925b-504602623bfd")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human pirate)
+  (pt 1 4)
+  ; When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters x (is this)) (create-treasures 1)))

@@ -1,0 +1,5 @@
+name: Gird for Battle
+oracle_id: bc72d463-8818-4c19-bd5a-f47841d1adb0
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): You can't target the same creature twice to give it two +1/+1 counters.

@@ -1,0 +1,7 @@
+name: Impale
+oracle_id: dcdf40a9-5a7e-45b1-aee4-36dda598baaf
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target creature.

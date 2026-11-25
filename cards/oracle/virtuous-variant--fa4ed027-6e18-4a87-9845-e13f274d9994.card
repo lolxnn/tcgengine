@@ -1,0 +1,12 @@
+(card "Virtuous Variant"
+  (oracle-id "fa4ed027-6e18-4a87-9845-e13f274d9994")
+  (cost {2}{W})
+  (types creature)
+  (subtypes spider human hero)
+  (pt 1 2)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; When this creature enters, put a +1/+1 counter on target creature you control.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)))

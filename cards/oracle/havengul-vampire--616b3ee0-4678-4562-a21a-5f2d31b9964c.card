@@ -1,0 +1,11 @@
+(card "Havengul Vampire"
+  (oracle-id "616b3ee0-4678-4562-a21a-5f2d31b9964c")
+  (cost {3}{R})
+  (types creature)
+  (subtypes vampire)
+  (pt 2 2)
+  ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (put-counters this +1/+1 1))
+  ; Whenever another creature dies, put a +1/+1 counter on this creature.
+  (triggered (dies x (and creature other)) (put-counters this +1/+1 1)))

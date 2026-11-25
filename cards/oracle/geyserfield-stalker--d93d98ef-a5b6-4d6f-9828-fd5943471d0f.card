@@ -1,0 +1,11 @@
+(card "Geyserfield Stalker"
+  (oracle-id "d93d98ef-a5b6-4d6f-9828-fd5943471d0f")
+  (cost {4}{B})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 2)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+  (triggered (enters x (and land (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

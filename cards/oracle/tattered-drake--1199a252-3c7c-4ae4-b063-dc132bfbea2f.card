@@ -1,0 +1,10 @@
+(card "Tattered Drake"
+  (oracle-id "1199a252-3c7c-4ae4-b063-dc132bfbea2f")
+  (cost {4}{U})
+  (types creature)
+  (subtypes zombie drake)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {B}: Regenerate this creature.
+  (activated (cost {B}) (regenerate this)))

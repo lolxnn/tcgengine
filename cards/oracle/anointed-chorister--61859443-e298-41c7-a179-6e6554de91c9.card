@@ -1,0 +1,10 @@
+(card "Anointed Chorister"
+  (oracle-id "61859443-e298-41c7-a179-6e6554de91c9")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink)
+  ; {4}{W}: This creature gets +3/+3 until end of turn.
+  (activated (cost {4}{W}) (effect :end-of-turn (affect this (modify-pt 3 3)))))

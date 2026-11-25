@@ -1,0 +1,10 @@
+(card "Lakeshore Apothecary"
+  (oracle-id "80bcb154-b4be-4bbd-bbc1-b116a59045b7")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever you draw your second card each turn, put a +1/+1 counter on this creature.
+  (triggered (draws you) :nth 2 (put-counters this +1/+1 1)))

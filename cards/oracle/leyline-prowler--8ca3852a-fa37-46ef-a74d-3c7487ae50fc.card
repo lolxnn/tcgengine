@@ -1,0 +1,11 @@
+(card "Leyline Prowler"
+  (oracle-id "8ca3852a-fa37-46ef-a74d-3c7487ae50fc")
+  (cost {1}{B}{G})
+  (types creature)
+  (subtypes nightmare beast)
+  (pt 2 3)
+  ; Deathtouch, lifelink
+  (keyword deathtouch)
+  (keyword lifelink)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

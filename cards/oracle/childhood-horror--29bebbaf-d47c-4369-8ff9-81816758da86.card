@@ -1,0 +1,11 @@
+(card "Childhood Horror"
+  (oracle-id "29bebbaf-d47c-4369-8ff9-81816758da86")
+  (cost {3}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Threshold — As long as there are seven or more cards in your graveyard, this creature gets +2/+2 and can't block.
+  (static :if (>= (count (cards-in you graveyard any)) 7)
+    (affect this (modify-pt 2 2) (cant-block))))

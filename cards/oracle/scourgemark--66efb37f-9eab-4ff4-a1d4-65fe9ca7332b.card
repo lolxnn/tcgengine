@@ -1,0 +1,11 @@
+(card "Scourgemark"
+  (oracle-id "66efb37f-9eab-4ff4-a1d4-65fe9ca7332b")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Enchanted creature gets +1/+0.
+  (static (affect (enchanted) (modify-pt 1 0))))

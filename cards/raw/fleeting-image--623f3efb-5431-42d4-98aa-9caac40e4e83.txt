@@ -1,0 +1,10 @@
+name: Fleeting Image
+oracle_id: 623f3efb-5431-42d4-98aa-9caac40e4e83
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Illusion
+power/toughness: 2/1
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  {1}{U}: Return this creature to its owner's hand.
+keywords: Flying

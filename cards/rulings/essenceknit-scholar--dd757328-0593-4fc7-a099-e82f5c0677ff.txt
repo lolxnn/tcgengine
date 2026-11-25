@@ -1,0 +1,5 @@
+name: Essenceknit Scholar
+oracle_id: dd757328-0593-4fc7-a099-e82f5c0677ff
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): Essenceknit Scholar's last ability will check as your end step starts to see if a creature died under your control this turn. If none did, the ability won't trigger at all. It's not possible to cause a creature to die during your end step in time to have the ability trigger.

@@ -1,0 +1,5 @@
+name: Frost Walker
+oracle_id: 54a22814-c0d5-4637-9aa9-a6bc96401914
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): If Frost Walker becomes the target of a spell or ability, its ability triggers and is put on the stack on top of that spell or ability. Frost Walker’s ability will resolve (causing it to be sacrificed) first. Unless the spell or ability has another target, it won’t resolve as it tries to resolve for having no legal targets.

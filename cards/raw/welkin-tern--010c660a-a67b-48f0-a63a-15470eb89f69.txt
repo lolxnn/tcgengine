@@ -1,0 +1,10 @@
+name: Welkin Tern
+oracle_id: 010c660a-a67b-48f0-a63a-15470eb89f69
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Bird
+power/toughness: 2/1
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  This creature can block only creatures with flying.
+keywords: Flying

@@ -1,0 +1,6 @@
+(card "Inspired Charge"
+  (oracle-id "d465a3d6-5830-456c-8e7a-908b464db846")
+  (cost {2}{W}{W})
+  (types instant)
+  ; Creatures you control get +2/+1 until end of turn.
+  (spell (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 1)))))

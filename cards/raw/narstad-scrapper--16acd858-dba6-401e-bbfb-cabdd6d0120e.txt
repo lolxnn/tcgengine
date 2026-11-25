@@ -1,0 +1,8 @@
+name: Narstad Scrapper
+oracle_id: 16acd858-dba6-401e-bbfb-cabdd6d0120e
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Construct
+power/toughness: 3/3
+oracle_text:
+  {2}: This creature gets +1/+0 until end of turn.

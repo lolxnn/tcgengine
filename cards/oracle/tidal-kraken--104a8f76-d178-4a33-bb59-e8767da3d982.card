@@ -1,0 +1,8 @@
+(card "Tidal Kraken"
+  (oracle-id "104a8f76-d178-4a33-bb59-e8767da3d982")
+  (cost {5}{U}{U}{U})
+  (types creature)
+  (subtypes kraken)
+  (pt 6 6)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable))))

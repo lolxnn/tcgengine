@@ -1,0 +1,9 @@
+(card "Thieving Otter"
+  (oracle-id "5dee663f-9e2e-4503-8086-fc51664fdf29")
+  (cost {2}{U})
+  (types creature)
+  (subtypes otter)
+  (pt 2 2)
+  ; Whenever this creature deals damage to an opponent, draw a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)))
+    (draw you 1)))

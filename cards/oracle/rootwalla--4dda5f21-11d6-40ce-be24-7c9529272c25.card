@@ -1,0 +1,9 @@
+(card "Rootwalla"
+  (oracle-id "4dda5f21-11d6-40ce-be24-7c9529272c25")
+  (cost {2}{G})
+  (types creature)
+  (subtypes lizard)
+  (pt 2 2)
+  ; {1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+  (activated (cost {1}{G}) :once-each-turn
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

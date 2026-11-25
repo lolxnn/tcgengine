@@ -1,0 +1,14 @@
+(card "Phantom Nantuko"
+  (oracle-id "0951b529-646c-4dfd-88ad-84ee117ce722")
+  (cost {2}{G})
+  (types creature)
+  (subtypes insect spirit)
+  (pt 0 0)
+  ; Trample
+  (keyword trample)
+  ; This creature enters with two +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 2))))
+  ; If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature.
+  (static (prevent (dealt-damage :to-object (o (is this))) :then (remove-counters this +1/+1 1)))
+  ; {T}: Put a +1/+1 counter on this creature.
+  (activated (cost (tap)) (put-counters this +1/+1 1)))

@@ -1,0 +1,11 @@
+name: Tigra, Feline Fury
+oracle_id: 39d993be-30ad-4756-a494-fd8808d474c9
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Cat Human Hero
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Trample
+  Whenever you gain life, put a +1/+1 counter on Tigra.
+keywords: Trample, Flash

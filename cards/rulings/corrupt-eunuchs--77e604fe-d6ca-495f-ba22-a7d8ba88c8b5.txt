@@ -1,0 +1,5 @@
+name: Corrupt Eunuchs
+oracle_id: 77e604fe-d6ca-495f-ba22-a7d8ba88c8b5
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If there are no other creatures on the battlefield when Corrupt Eunuchs enters, it will have to target itself.

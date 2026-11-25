@@ -1,0 +1,9 @@
+(card "Persuasion"
+  (oracle-id "a503d302-6b12-4d82-9ba6-73efbcb1b1a2")
+  (cost {3}{U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)
+  (enchant creature)
+  ; You control enchanted creature.
+  (static (affect (enchanted) (control you))))

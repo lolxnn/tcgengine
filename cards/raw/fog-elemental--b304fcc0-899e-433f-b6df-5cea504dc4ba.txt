@@ -1,0 +1,10 @@
+name: Fog Elemental
+oracle_id: b304fcc0-899e-433f-b6df-5cea504dc4ba
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Elemental
+power/toughness: 4/4
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  When this creature attacks or blocks, sacrifice it at end of combat.
+keywords: Flying

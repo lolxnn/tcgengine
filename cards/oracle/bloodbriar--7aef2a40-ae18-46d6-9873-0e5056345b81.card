@@ -1,0 +1,9 @@
+(card "Bloodbriar"
+  (oracle-id "7aef2a40-ae18-46d6-9873-0e5056345b81")
+  (cost {2}{G})
+  (types creature)
+  (subtypes plant elemental)
+  (pt 2 3)
+  ; Whenever you sacrifice another permanent, put a +1/+1 counter on this creature.
+  (triggered (sacrificed s (and other (controlled-by you)))
+    (put-counters this +1/+1 1)))

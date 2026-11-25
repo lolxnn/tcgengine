@@ -1,0 +1,8 @@
+name: Rampant Elephant
+oracle_id: aaaaf370-6486-4e17-9a93-92e05ebcf29f
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Elephant
+power/toughness: 2/2
+oracle_text:
+  {G}: Target creature blocks this creature this turn if able.

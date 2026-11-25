@@ -1,0 +1,10 @@
+(card "Oblivion Strike"
+  (oracle-id "ad3564f5-11f7-456b-8881-4db00a18a2ed")
+  (cost {3}{B})
+  (types sorcery)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Exile target creature.
+  (spell
+    (target t (permanents creature))
+    (exile t)))

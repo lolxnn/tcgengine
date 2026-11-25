@@ -1,0 +1,8 @@
+name: Phantom Warrior
+oracle_id: 23745133-e5e2-4ce3-b94a-73d0d3d8a013
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Illusion Warrior
+power/toughness: 2/2
+oracle_text:
+  This creature can't be blocked.

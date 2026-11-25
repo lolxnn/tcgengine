@@ -1,0 +1,12 @@
+(card "Pterafractyl"
+  (oracle-id "cca03b76-dd3c-4228-b97a-f7fa20819b2e")
+  (cost {X}{G}{U})
+  (types creature)
+  (subtypes dinosaur fractal)
+  (pt 1 0)
+  ; Flying
+  (keyword flying)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2)))

@@ -1,0 +1,7 @@
+name: Stormplain Detainment
+oracle_id: 4ad9c550-5605-4ffe-8e27-e9f2d9ada000
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.

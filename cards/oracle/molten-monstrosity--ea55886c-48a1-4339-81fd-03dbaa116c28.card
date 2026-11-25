@@ -1,0 +1,11 @@
+(card "Molten Monstrosity"
+  (oracle-id "ea55886c-48a1-4339-81fd-03dbaa116c28")
+  (cost {7}{R})
+  (types creature)
+  (subtypes hellion)
+  (pt 5 5)
+  ; This spell costs {X} less to cast, where X is the greatest power among creatures you control.
+  (static :zone stack
+    (cost-reduction (is this) (max-over c (permanents (and creature (power > 0) (controlled-by you))) (power c))))
+  ; Trample
+  (keyword trample))

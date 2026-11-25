@@ -1,0 +1,9 @@
+name: Novice Inspector
+oracle_id: c206bdcb-d2c4-4bda-a979-6c0627ef8f73
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Detective
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+keywords: Investigate

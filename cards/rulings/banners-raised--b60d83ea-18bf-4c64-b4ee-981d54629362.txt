@@ -1,0 +1,5 @@
+name: Banners Raised
+oracle_id: b60d83ea-18bf-4c64-b4ee-981d54629362
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): Only creatures you control when Banners Raised resolves will get the bonus. Creatures that enter or that you gain control of later in the turn will be unaffected.

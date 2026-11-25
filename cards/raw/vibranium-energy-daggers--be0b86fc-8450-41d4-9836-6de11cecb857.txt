@@ -1,0 +1,10 @@
+name: Vibranium Energy Daggers
+oracle_id: be0b86fc-8450-41d4-9836-6de11cecb857
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Indestructible (Effects that say "destroy" don't destroy this Equipment.)
+  Equipped creature gets +2/+2.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Indestructible, Equip

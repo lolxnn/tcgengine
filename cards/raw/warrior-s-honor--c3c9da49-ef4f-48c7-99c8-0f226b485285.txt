@@ -1,0 +1,7 @@
+name: Warrior's Honor
+oracle_id: c3c9da49-ef4f-48c7-99c8-0f226b485285
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Creatures you control get +1/+1 until end of turn.

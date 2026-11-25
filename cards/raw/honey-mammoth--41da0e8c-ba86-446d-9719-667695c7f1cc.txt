@@ -1,0 +1,8 @@
+name: Honey Mammoth
+oracle_id: 41da0e8c-ba86-446d-9719-667695c7f1cc
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Elephant
+power/toughness: 6/6
+oracle_text:
+  When this creature enters, you gain 4 life.

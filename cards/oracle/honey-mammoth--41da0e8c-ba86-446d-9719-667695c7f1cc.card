@@ -1,0 +1,8 @@
+(card "Honey Mammoth"
+  (oracle-id "41da0e8c-ba86-446d-9719-667695c7f1cc")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes elephant)
+  (pt 6 6)
+  ; When this creature enters, you gain 4 life.
+  (triggered (enters x (is this)) (gain-life you 4)))

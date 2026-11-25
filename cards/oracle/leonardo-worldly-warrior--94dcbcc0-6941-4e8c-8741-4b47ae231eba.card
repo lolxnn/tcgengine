@@ -1,0 +1,11 @@
+(card "Leonardo, Worldly Warrior"
+  (oracle-id "94dcbcc0-6941-4e8c-8741-4b47ae231eba")
+  (cost {7}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 5 5)
+  ; Affinity for creatures (This spell costs {1} less to cast for each creature you control.)
+  (keyword affinity creature)
+  ; Double strike (This creature deals both first-strike and regular combat damage.)
+  (keyword double-strike))

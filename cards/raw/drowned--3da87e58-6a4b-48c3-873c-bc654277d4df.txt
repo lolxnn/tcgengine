@@ -1,0 +1,9 @@
+name: Drowned
+oracle_id: 3da87e58-6a4b-48c3-873c-bc654277d4df
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  {B}: Regenerate this creature.
+keywords: Regenerate

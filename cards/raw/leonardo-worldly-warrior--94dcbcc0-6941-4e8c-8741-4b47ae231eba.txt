@@ -1,0 +1,10 @@
+name: Leonardo, Worldly Warrior
+oracle_id: 94dcbcc0-6941-4e8c-8741-4b47ae231eba
+layout: normal
+mana_cost: {7}{W}
+type_line: Legendary Creature — Mutant Ninja Turtle
+power/toughness: 5/5
+oracle_text:
+  Affinity for creatures (This spell costs {1} less to cast for each creature you control.)
+  Double strike (This creature deals both first-strike and regular combat damage.)
+keywords: Affinity, Double strike

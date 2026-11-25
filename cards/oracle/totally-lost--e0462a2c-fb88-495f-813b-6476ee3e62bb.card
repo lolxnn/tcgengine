@@ -1,0 +1,6 @@
+(card "Totally Lost"
+  (oracle-id "e0462a2c-fb88-495f-813b-6476ee3e62bb")
+  (cost {4}{U})
+  (types instant)
+  ; Put target nonland permanent on top of its owner's library.
+  (spell (target t (permanents (not land))) (move t :to library)))

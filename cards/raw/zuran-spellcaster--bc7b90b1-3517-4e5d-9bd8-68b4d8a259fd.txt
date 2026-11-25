@@ -1,0 +1,8 @@
+name: Zuran Spellcaster
+oracle_id: bc7b90b1-3517-4e5d-9bd8-68b4d8a259fd
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  {T}: This creature deals 1 damage to any target.

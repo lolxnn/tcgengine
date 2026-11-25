@@ -1,0 +1,11 @@
+name: Cold-Blooded Crew
+oracle_id: d5e9b04f-4a97-4da1-bf86-3715fc75ab23
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Gorn Warrior
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, put two +1/+1 counters on target creature.
+  This creature can't be blocked by creatures with power 2 or less.
+  Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Basic landcycling, Typecycling, Cycling

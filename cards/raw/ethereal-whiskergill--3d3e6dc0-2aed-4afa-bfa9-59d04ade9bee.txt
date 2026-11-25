@@ -1,0 +1,10 @@
+name: Ethereal Whiskergill
+oracle_id: 3d3e6dc0-2aed-4afa-bfa9-59d04ade9bee
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Elemental
+power/toughness: 4/3
+oracle_text:
+  Flying
+  This creature can't attack unless defending player controls an Island.
+keywords: Flying

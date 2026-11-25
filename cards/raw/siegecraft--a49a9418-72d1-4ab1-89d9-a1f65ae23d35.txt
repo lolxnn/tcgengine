@@ -1,0 +1,9 @@
+name: Siegecraft
+oracle_id: a49a9418-72d1-4ab1-89d9-a1f65ae23d35
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+4.
+keywords: Enchant

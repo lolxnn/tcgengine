@@ -1,0 +1,10 @@
+name: Scourgemark
+oracle_id: 66efb37f-9eab-4ff4-a1d4-65fe9ca7332b
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, draw a card.
+  Enchanted creature gets +1/+0.
+keywords: Enchant

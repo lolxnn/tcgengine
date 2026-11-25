@@ -1,0 +1,10 @@
+name: Spirit Away
+oracle_id: 15b618f0-281f-4745-8504-bd70e7b4a267
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  You control enchanted creature.
+  Enchanted creature gets +2/+2 and has flying.
+keywords: Enchant

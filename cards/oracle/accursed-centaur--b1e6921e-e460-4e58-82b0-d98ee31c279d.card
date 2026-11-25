@@ -1,0 +1,10 @@
+(card "Accursed Centaur"
+  (oracle-id "b1e6921e-e460-4e58-82b0-d98ee31c279d")
+  (cost {B})
+  (types creature)
+  (subtypes zombie centaur)
+  (pt 2 2)
+  ; When this creature enters, sacrifice a creature.
+  (triggered (enters x (is this))
+    (choose c (permanents (and creature (controlled-by you))) :by you)
+    (sacrifice c)))

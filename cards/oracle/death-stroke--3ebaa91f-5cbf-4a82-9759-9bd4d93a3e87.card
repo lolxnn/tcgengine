@@ -1,0 +1,6 @@
+(card "Death Stroke"
+  (oracle-id "3ebaa91f-5cbf-4a82-9759-9bd4d93a3e87")
+  (cost {B}{B})
+  (types sorcery)
+  ; Destroy target tapped creature.
+  (spell (target t (permanents (and creature tapped))) (destroy t)))

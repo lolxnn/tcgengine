@@ -1,0 +1,8 @@
+name: Interstellar Effigy
+oracle_id: 76f52fad-8db2-42f0-8e12-f4341e4c8680
+layout: normal
+mana_cost: {4}{U}
+type_line: Artifact Creature — Construct
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, return target creature an opponent controls to its owner's hand.

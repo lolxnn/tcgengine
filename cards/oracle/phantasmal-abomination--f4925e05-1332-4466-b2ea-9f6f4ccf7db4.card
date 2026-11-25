@@ -1,0 +1,10 @@
+(card "Phantasmal Abomination"
+  (oracle-id "f4925e05-1332-4466-b2ea-9f6f4ccf7db4")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes illusion)
+  (pt 5 5)
+  ; Defender
+  (keyword defender)
+  ; When this creature becomes the target of a spell or ability, sacrifice it.
+  (triggered (becomes-target t (is this)) (sacrifice this)))

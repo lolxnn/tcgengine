@@ -1,0 +1,16 @@
+(card "Saiba Cryptomancer"
+  (oracle-id "15f89b06-5025-4c9f-bf51-e25bc5c2dd6b")
+  (cost {1}{U})
+  (types creature)
+  (subtypes moonfolk ninja)
+  (pt 0 1)
+  ; Flash
+  (keyword flash)
+  ; Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (if (holds t (not (is this)))
+      (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))
+  ; Hexproof
+  (keyword hexproof))

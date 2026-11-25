@@ -1,0 +1,8 @@
+(card "Fyndhorn Elder"
+  (oracle-id "507bdb1a-90b4-4fd3-a1a3-e8be316e97f3")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; {T}: Add {G}{G}.
+  (activated (cost (tap)) (add-mana you {G}{G})))

@@ -1,0 +1,12 @@
+(card "Thunder Wall"
+  (oracle-id "904b9056-ad76-4805-b14f-c426e4a57bae")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes wall)
+  (pt 0 2)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; Flying
+  (keyword flying)
+  ; {U}: This creature gets +1/+1 until end of turn.
+  (activated (cost {U}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

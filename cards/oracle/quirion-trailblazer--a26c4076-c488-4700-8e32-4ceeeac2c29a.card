@@ -1,0 +1,12 @@
+(card "Quirion Trailblazer"
+  (oracle-id "a26c4076-c488-4700-8e32-4ceeeac2c29a")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf scout)
+  (pt 1 2)
+  ; When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

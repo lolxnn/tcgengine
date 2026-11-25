@@ -1,0 +1,11 @@
+name: Mystic Restraints
+oracle_id: efb91243-2617-495f-adb0-1c26a669fb80
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  When this Aura enters, tap enchanted creature.
+  Enchanted creature doesn't untap during its controller's untap step.
+keywords: Enchant, Flash

@@ -1,0 +1,7 @@
+name: Borrowed Time
+oracle_id: f1ac4e0e-5633-46e4-9a21-d3924e481d13
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.

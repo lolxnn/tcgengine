@@ -1,0 +1,7 @@
+(card "Eye of Nowhere"
+  (oracle-id "27ffdf11-bb7f-40bf-94c4-6bfbc41668e5")
+  (cost {U}{U})
+  (types sorcery)
+  (subtypes arcane)
+  ; Return target permanent to its owner's hand.
+  (spell (target t (permanents any)) (move t :to hand)))

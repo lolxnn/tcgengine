@@ -1,0 +1,11 @@
+name: Foriysian Interceptor
+oracle_id: 52989a30-773d-4daf-aea3-8dbee2a947fa
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Soldier
+power/toughness: 0/5
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Defender
+  This creature can block an additional creature each combat.
+keywords: Flash, Defender

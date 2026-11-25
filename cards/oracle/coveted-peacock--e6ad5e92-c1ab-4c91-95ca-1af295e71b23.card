@@ -1,0 +1,12 @@
+(card "Coveted Peacock"
+  (oracle-id "e6ad5e92-c1ab-4c91-95ca-1af295e71b23")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature attacks, you may goad target creature defending player controls. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)
+  (triggered (attacks x (is this) :defender (p (players)))
+    (target t (permanents (and creature (controlled-by p))))
+    (may :by you (goad t))))

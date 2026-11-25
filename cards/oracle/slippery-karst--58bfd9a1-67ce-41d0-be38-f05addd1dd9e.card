@@ -1,0 +1,9 @@
+(card "Slippery Karst"
+  (oracle-id "58bfd9a1-67ce-41d0-be38-f05addd1dd9e")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

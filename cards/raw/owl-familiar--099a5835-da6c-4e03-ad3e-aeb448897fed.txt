@@ -1,0 +1,10 @@
+name: Owl Familiar
+oracle_id: 099a5835-da6c-4e03-ad3e-aeb448897fed
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature enters, draw a card, then discard a card.
+keywords: Flying

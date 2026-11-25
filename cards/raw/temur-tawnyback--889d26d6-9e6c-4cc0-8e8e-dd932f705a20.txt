@@ -1,0 +1,8 @@
+name: Temur Tawnyback
+oracle_id: 889d26d6-9e6c-4cc0-8e8e-dd932f705a20
+layout: normal
+mana_cost: {2/G}{2/U}{2/R}
+type_line: Creature — Beast
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, draw a card, then discard a card.

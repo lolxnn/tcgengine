@@ -1,0 +1,9 @@
+name: Sigiled Starfish
+oracle_id: 94a4f70a-8aac-412a-99f0-933e3ff87fe0
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Starfish
+power/toughness: 0/3
+oracle_text:
+  {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+keywords: Scry

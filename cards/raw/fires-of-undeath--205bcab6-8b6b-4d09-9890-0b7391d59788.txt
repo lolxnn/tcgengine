@@ -1,0 +1,9 @@
+name: Fires of Undeath
+oracle_id: 205bcab6-8b6b-4d09-9890-0b7391d59788
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Fires of Undeath deals 2 damage to any target.
+  Flashback {5}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

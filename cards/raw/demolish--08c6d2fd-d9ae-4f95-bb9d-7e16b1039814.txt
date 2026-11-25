@@ -1,0 +1,7 @@
+name: Demolish
+oracle_id: 08c6d2fd-d9ae-4f95-bb9d-7e16b1039814
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target artifact or land.

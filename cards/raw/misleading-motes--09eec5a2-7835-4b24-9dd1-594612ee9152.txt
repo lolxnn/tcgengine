@@ -1,0 +1,7 @@
+name: Misleading Motes
+oracle_id: 09eec5a2-7835-4b24-9dd1-594612ee9152
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Target creature's owner puts it on their choice of the top or bottom of their library.

@@ -1,0 +1,9 @@
+name: Beneath the Sands
+oracle_id: 27547519-9474-49fa-80e7-e604d61cb3ca
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

@@ -1,0 +1,7 @@
+name: Unmake
+oracle_id: c551ba63-2a74-439d-8996-d566e2efbd5f
+layout: normal
+mana_cost: {W/B}{W/B}{W/B}
+type_line: Instant
+oracle_text:
+  Exile target creature.

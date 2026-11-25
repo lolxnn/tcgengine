@@ -1,0 +1,10 @@
+name: Kyoshi Battle Fan
+oracle_id: 849e54f9-7662-4186-859c-e4f52afbccac
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, create a 1/1 white Ally creature token, then attach this Equipment to it.
+  Equipped creature gets +1/+0.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

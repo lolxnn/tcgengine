@@ -1,0 +1,10 @@
+(card "Fierce Witchstalker"
+  (oracle-id "ad69f48e-c387-4376-a04f-37d3992c7946")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes wolf)
+  (pt 4 4)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample)
+  ; When this creature enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (enters x (is this)) (create-food 1)))

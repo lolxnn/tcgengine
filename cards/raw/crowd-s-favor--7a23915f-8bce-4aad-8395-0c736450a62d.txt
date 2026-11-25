@@ -1,0 +1,9 @@
+name: Crowd's Favor
+oracle_id: 7a23915f-8bce-4aad-8395-0c736450a62d
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Target creature gets +1/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)
+keywords: Convoke

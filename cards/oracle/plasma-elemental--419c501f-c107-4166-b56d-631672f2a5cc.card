@@ -1,0 +1,8 @@
+(card "Plasma Elemental"
+  (oracle-id "419c501f-c107-4166-b56d-631672f2a5cc")
+  (cost {5}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 1)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable))))

@@ -1,0 +1,8 @@
+name: Nim Lasher
+oracle_id: 0203e250-d60e-46c6-9c58-d620f0377be0
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  This creature gets +1/+0 for each artifact you control.

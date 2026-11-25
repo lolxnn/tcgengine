@@ -1,0 +1,8 @@
+name: Blinding Spray
+oracle_id: 88ce2017-83a6-4b55-afba-371875bf2172
+layout: normal
+mana_cost: {4}{U}
+type_line: Instant
+oracle_text:
+  Creatures your opponents control get -4/-0 until end of turn.
+  Draw a card.

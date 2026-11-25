@@ -1,0 +1,10 @@
+(card "Mawcor"
+  (oracle-id "4c0384d6-21cb-4645-b7a4-3af133e8a9a8")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes beast)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap)) (target t any-target) (damage this 1 t)))

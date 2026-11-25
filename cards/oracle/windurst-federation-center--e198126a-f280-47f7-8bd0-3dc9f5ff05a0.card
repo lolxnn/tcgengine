@@ -1,0 +1,8 @@
+(card "Windurst, Federation Center"
+  (oracle-id "e198126a-f280-47f7-8bd0-3dc9f5ff05a0")
+  (types land)
+  (subtypes town)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {G} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of G W))))

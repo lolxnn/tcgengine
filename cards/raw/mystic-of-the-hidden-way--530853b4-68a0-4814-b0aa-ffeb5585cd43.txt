@@ -1,0 +1,10 @@
+name: Mystic of the Hidden Way
+oracle_id: 530853b4-68a0-4814-b0aa-ffeb5585cd43
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Human Monk
+power/toughness: 3/2
+oracle_text:
+  This creature can't be blocked.
+  Morph {2}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

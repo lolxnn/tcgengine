@@ -1,0 +1,10 @@
+name: Furnace Spirit
+oracle_id: 86b33d25-6123-439c-9026-a4e835b48562
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  Haste
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Haste

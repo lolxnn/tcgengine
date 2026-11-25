@@ -1,0 +1,10 @@
+name: Whispering Shade
+oracle_id: 0036d062-10dc-4267-98b4-1d2f6b190a61
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Shade
+power/toughness: 1/1
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  {B}: This creature gets +1/+1 until end of turn.
+keywords: Landwalk, Swampwalk

@@ -1,0 +1,8 @@
+(card "Rot Shambler"
+  (oracle-id "88c187fd-b3d3-4218-8e63-380a9ca9f1b4")
+  (cost {1}{G})
+  (types creature)
+  (subtypes fungus)
+  (pt 1 1)
+  ; Whenever another creature you control dies, put a +1/+1 counter on this creature.
+  (triggered (dies x (and creature (controlled-by you) other)) (put-counters this +1/+1 1)))

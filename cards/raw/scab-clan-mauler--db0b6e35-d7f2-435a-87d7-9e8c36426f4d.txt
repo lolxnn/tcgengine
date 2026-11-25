@@ -1,0 +1,10 @@
+name: Scab-Clan Mauler
+oracle_id: db0b6e35-d7f2-435a-87d7-9e8c36426f4d
+layout: normal
+mana_cost: {R}{G}
+type_line: Creature — Human Berserker
+power/toughness: 1/1
+oracle_text:
+  Bloodthirst 2 (If an opponent was dealt damage this turn, this creature enters with two +1/+1 counters on it.)
+  Trample
+keywords: Bloodthirst, Trample

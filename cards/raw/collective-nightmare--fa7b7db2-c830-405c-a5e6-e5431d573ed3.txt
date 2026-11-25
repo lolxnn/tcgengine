@@ -1,0 +1,9 @@
+name: Collective Nightmare
+oracle_id: fa7b7db2-c830-405c-a5e6-e5431d573ed3
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Target creature gets -3/-3 until end of turn.
+keywords: Convoke

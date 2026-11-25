@@ -1,0 +1,9 @@
+name: Meditation Pools
+oracle_id: 66208129-20fb-4cb4-8f00-8d4574c9c653
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G} or {U}.
+  {4}, {T}, Sacrifice this land: Draw a card.

@@ -1,0 +1,5 @@
+name: Kor Firewalker
+oracle_id: fb37ff1c-7461-4a16-b27f-6eef0db937fe
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): Kor Firewalker's triggered ability resolves before the red spell that caused it to trigger.

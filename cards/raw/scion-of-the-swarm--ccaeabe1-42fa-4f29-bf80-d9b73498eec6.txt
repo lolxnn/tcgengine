@@ -1,0 +1,10 @@
+name: Scion of the Swarm
+oracle_id: ccaeabe1-42fa-4f29-bf80-d9b73498eec6
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Vampire Cleric
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Whenever you gain life, put a +1/+1 counter on this creature.
+keywords: Flying

@@ -1,0 +1,9 @@
+(card "Pine Barrens"
+  (oracle-id "603dc263-270c-4a16-9b75-41f36fd7dfde")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {B} or {G}. This land deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of B G)) (damage this 1 you)))

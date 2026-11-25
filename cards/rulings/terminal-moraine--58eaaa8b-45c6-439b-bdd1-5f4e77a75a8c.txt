@@ -1,0 +1,5 @@
+name: Terminal Moraine
+oracle_id: 58eaaa8b-45c6-439b-bdd1-5f4e77a75a8c
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the “search” requires you to find a card with certain characteristics, you don't have to find the card if you don't want to.

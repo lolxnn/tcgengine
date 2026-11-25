@@ -1,0 +1,7 @@
+name: Boulder Dash
+oracle_id: 30a9ad0e-1b23-41ce-bacc-3b27f78ef628
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Boulder Dash deals 2 damage to any target and 1 damage to any other target.

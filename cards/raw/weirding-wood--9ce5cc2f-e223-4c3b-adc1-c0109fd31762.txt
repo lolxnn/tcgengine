@@ -1,0 +1,10 @@
+name: Weirding Wood
+oracle_id: 9ce5cc2f-e223-4c3b-adc1-c0109fd31762
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  When this Aura enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  Enchanted land has "{T}: Add two mana of any one color."
+keywords: Investigate, Enchant

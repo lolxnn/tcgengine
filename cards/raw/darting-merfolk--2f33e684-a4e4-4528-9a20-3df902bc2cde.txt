@@ -1,0 +1,8 @@
+name: Darting Merfolk
+oracle_id: 2f33e684-a4e4-4528-9a20-3df902bc2cde
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk
+power/toughness: 1/1
+oracle_text:
+  {U}: Return this creature to its owner's hand.

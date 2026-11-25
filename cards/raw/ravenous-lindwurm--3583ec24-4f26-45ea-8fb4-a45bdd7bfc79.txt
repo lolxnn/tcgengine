@@ -1,0 +1,8 @@
+name: Ravenous Lindwurm
+oracle_id: 3583ec24-4f26-45ea-8fb4-a45bdd7bfc79
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 6/6
+oracle_text:
+  When this creature enters, you gain 4 life.

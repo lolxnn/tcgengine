@@ -1,0 +1,8 @@
+(card "Cyclops of Eternal Fury"
+  (oracle-id "f7875f87-d774-4811-a4a7-349ec01bf95b")
+  (cost {4}{R}{R})
+  (types enchantment creature)
+  (subtypes cyclops)
+  (pt 5 3)
+  ; Creatures you control have haste.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste)))))

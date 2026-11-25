@@ -1,0 +1,12 @@
+(card "Weirding Wood"
+  (oracle-id "9ce5cc2f-e223-4c3b-adc1-c0109fd31762")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; When this Aura enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (triggered (enters x (is this)) (investigate))
+  ; Enchanted land has "{T}: Add two mana of any one color."
+  (static (affect (enchanted)
+    (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G) :times 2))))))

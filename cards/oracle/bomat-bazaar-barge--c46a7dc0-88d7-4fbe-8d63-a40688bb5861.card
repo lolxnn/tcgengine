@@ -1,0 +1,10 @@
+(card "Bomat Bazaar Barge"
+  (oracle-id "c46a7dc0-88d7-4fbe-8d63-a40688bb5861")
+  (cost {4})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 5 5)
+  ; When this Vehicle enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 3))

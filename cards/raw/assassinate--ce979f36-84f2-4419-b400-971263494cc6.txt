@@ -1,0 +1,7 @@
+name: Assassinate
+oracle_id: ce979f36-84f2-4419-b400-971263494cc6
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target tapped creature.

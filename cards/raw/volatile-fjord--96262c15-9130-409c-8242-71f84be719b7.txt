@@ -1,0 +1,8 @@
+name: Volatile Fjord
+oracle_id: 96262c15-9130-409c-8242-71f84be719b7
+layout: normal
+mana_cost: 
+type_line: Snow Land — Island Mountain
+oracle_text:
+  ({T}: Add {U} or {R}.)
+  This land enters tapped.

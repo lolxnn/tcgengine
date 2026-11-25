@@ -1,0 +1,8 @@
+name: Metathran Soldier
+oracle_id: b723fcec-f208-4397-a178-e1e47b729cf1
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Metathran Soldier
+power/toughness: 1/1
+oracle_text:
+  This creature can't be blocked.

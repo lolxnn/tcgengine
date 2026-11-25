@@ -1,0 +1,10 @@
+(card "Dauntless Escort"
+  (oracle-id "c0516c2c-d7c9-4763-9180-980f60205a28")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes rhino soldier)
+  (pt 3 3)
+  ; Sacrifice this creature: Creatures you control gain indestructible until end of turn.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword indestructible))))))

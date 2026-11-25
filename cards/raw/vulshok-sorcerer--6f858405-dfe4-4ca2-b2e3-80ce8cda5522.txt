@@ -1,0 +1,10 @@
+name: Vulshok Sorcerer
+oracle_id: 6f858405-dfe4-4ca2-b2e3-80ce8cda5522
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Human Shaman Sorcerer
+power/toughness: 1/1
+oracle_text:
+  Haste
+  {T}: This creature deals 1 damage to any target.
+keywords: Haste

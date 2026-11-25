@@ -1,0 +1,7 @@
+name: Thousand Moons Infantry
+oracle_id: f064a39e-ebb3-47b5-bd06-f39b02b95eaf
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If an effect states that Thousand Moons Infantry doesn't untap during your untap step, that effect won't apply during another player's untap step.
+- 2023-11-10 (wotc): Thousand Moons Infantry still untaps during your untap step as normal.
+- 2023-11-10 (wotc): Thousand Moons Infantry untaps at the same time as the active player's permanents. You can't choose not to untap it at that time.

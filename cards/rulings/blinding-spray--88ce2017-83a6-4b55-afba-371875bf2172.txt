@@ -1,0 +1,6 @@
+name: Blinding Spray
+oracle_id: 88ce2017-83a6-4b55-afba-371875bf2172
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): Blinding Spray doesn’t affect creatures that enter the battlefield or come under the control of one of your opponents after it resolves.
+- 2014-09-20 (wotc): You can cast Blinding Spray even if your opponents control no creatures just to draw a card.

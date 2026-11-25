@@ -1,0 +1,8 @@
+name: Hammerhead Shark
+oracle_id: ce176172-6c7b-40b0-a6d0-68e9c32b3402
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Shark
+power/toughness: 2/3
+oracle_text:
+  This creature can't attack unless defending player controls an Island.

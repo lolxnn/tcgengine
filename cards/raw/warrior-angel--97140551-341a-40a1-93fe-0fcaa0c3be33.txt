@@ -1,0 +1,10 @@
+name: Warrior Angel
+oracle_id: 97140551-341a-40a1-93fe-0fcaa0c3be33
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Angel Warrior
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Whenever this creature deals damage, you gain that much life.
+keywords: Flying

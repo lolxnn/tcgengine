@@ -1,0 +1,8 @@
+(card "Spiritual Guardian"
+  (oracle-id "d03860b4-c663-4230-9200-6b89fa849ae7")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 4)
+  ; When this creature enters, you gain 4 life.
+  (triggered (enters x (is this)) (gain-life you 4)))

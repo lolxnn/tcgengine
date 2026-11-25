@@ -1,0 +1,10 @@
+(card "Jungle Barrier"
+  (oracle-id "dcf65293-14a0-46a5-a0b0-ca2b7fda8bef")
+  (cost {2}{G}{U})
+  (types creature)
+  (subtypes plant wall)
+  (pt 2 6)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

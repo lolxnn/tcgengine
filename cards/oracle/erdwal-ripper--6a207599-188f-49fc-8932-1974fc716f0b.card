@@ -1,0 +1,11 @@
+(card "Erdwal Ripper"
+  (oracle-id "6a207599-188f-49fc-8932-1974fc716f0b")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes vampire)
+  (pt 2 1)
+  ; Haste
+  (keyword haste)
+  ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (put-counters this +1/+1 1)))

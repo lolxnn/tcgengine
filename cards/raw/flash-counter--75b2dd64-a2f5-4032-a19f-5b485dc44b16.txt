@@ -1,0 +1,7 @@
+name: Flash Counter
+oracle_id: 75b2dd64-a2f5-4032-a19f-5b485dc44b16
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target instant spell.

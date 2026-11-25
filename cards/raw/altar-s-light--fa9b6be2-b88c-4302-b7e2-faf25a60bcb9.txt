@@ -1,0 +1,7 @@
+name: Altar's Light
+oracle_id: fa9b6be2-b88c-4302-b7e2-faf25a60bcb9
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Instant
+oracle_text:
+  Exile target artifact or enchantment.

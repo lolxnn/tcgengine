@@ -1,0 +1,8 @@
+(card "Flatten"
+  (oracle-id "bc5d5084-77de-4dc5-8769-300eafcbfee7")
+  (cost {3}{B})
+  (types instant)
+  ; Target creature gets -4/-4 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -4 -4)))))

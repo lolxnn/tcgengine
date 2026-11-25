@@ -1,0 +1,11 @@
+(card "Thallid"
+  (oracle-id "46abaabe-7015-4d82-a5aa-2706b1f51bed")
+  (cost {G})
+  (types creature)
+  (subtypes fungus)
+  (pt 1 1)
+  ; At the beginning of your upkeep, put a spore counter on this creature.
+  (triggered (step-begins upkeep :of you) (put-counters this spore 1))
+  ; Remove three spore counters from this creature: Create a 1/1 green Saproling creature token.
+  (activated (cost (remove-counters spore 3))
+    (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

@@ -1,0 +1,11 @@
+(card "Lingering Mirage"
+  (oracle-id "cce17310-585d-4738-8d5b-bbad65008c37")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; Enchanted land is an Island.
+  (static (affect (enchanted) (set-subtypes island)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

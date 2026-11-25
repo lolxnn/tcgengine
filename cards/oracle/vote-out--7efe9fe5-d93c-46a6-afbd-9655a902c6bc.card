@@ -1,0 +1,10 @@
+(card "Vote Out"
+  (oracle-id "7efe9fe5-d93c-46a6-afbd-9655a902c6bc")
+  (cost {3}{B})
+  (types sorcery)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Destroy target creature.
+  (spell
+    (target t (permanents creature))
+    (destroy t)))

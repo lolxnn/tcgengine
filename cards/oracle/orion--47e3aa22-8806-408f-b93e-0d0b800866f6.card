@@ -1,0 +1,10 @@
+(card "Orion"
+  (oracle-id "47e3aa22-8806-408f-b93e-0d0b800866f6")
+  (types land)
+  (subtypes planet)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {R} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of R G))))

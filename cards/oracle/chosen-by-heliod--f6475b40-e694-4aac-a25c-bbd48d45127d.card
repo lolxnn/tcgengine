@@ -1,0 +1,11 @@
+(card "Chosen by Heliod"
+  (oracle-id "f6475b40-e694-4aac-a25c-bbd48d45127d")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Enchanted creature gets +0/+2.
+  (static (affect (enchanted) (modify-pt 0 2))))

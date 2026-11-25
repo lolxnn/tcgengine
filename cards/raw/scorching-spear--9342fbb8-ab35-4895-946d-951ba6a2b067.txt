@@ -1,0 +1,7 @@
+name: Scorching Spear
+oracle_id: 9342fbb8-ab35-4895-946d-951ba6a2b067
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Scorching Spear deals 1 damage to any target.

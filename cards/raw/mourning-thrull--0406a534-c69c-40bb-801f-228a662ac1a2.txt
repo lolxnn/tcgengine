@@ -1,0 +1,11 @@
+name: Mourning Thrull
+oracle_id: 0406a534-c69c-40bb-801f-228a662ac1a2
+layout: normal
+mana_cost: {1}{W/B}
+type_line: Creature — Thrull
+power/toughness: 1/1
+oracle_text:
+  ({W/B} can be paid with either {W} or {B}.)
+  Flying
+  Whenever this creature deals damage, you gain that much life.
+keywords: Flying

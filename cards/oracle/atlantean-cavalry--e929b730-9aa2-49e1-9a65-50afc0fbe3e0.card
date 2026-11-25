@@ -1,0 +1,10 @@
+(card "Atlantean Cavalry"
+  (oracle-id "e929b730-9aa2-49e1-9a65-50afc0fbe3e0")
+  (cost {2}{U})
+  (types creature)
+  (subtypes merfolk soldier)
+  (pt 3 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever you draw your second card each turn, put a +1/+1 counter on this creature.
+  (triggered (draws you) :nth 2 (put-counters this +1/+1 1)))

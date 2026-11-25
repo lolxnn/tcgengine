@@ -1,0 +1,11 @@
+(card "Groundbreaker"
+  (oracle-id "a14dc46f-b790-458e-8821-0c5646188680")
+  (cost {G}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 6 1)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; At the beginning of the end step, sacrifice this creature.
+  (triggered (step-begins end) (sacrifice this)))

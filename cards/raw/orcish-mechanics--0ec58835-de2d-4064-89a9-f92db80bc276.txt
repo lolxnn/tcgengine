@@ -1,0 +1,8 @@
+name: Orcish Mechanics
+oracle_id: 0ec58835-de2d-4064-89a9-f92db80bc276
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Orc
+power/toughness: 1/1
+oracle_text:
+  {T}, Sacrifice an artifact: This creature deals 2 damage to any target.

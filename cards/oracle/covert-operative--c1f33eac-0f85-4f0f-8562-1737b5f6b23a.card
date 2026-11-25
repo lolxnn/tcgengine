@@ -1,0 +1,8 @@
+(card "Covert Operative"
+  (oracle-id "c1f33eac-0f85-4f0f-8562-1737b5f6b23a")
+  (cost {4}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 2)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable))))

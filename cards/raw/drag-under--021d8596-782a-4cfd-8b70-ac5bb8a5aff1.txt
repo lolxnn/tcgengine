@@ -1,0 +1,8 @@
+name: Drag Under
+oracle_id: 021d8596-782a-4cfd-8b70-ac5bb8a5aff1
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Return target creature to its owner's hand.
+  Draw a card.

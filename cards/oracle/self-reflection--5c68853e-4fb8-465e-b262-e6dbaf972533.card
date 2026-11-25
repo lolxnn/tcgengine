@@ -1,0 +1,10 @@
+(card "Self-Reflection"
+  (oracle-id "5c68853e-4fb8-465e-b262-e6dbaf972533")
+  (cost {4}{U}{U})
+  (types sorcery)
+  ; Create a token that's a copy of target creature you control.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (create-token-copy t))
+  ; Flashback {3}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {3}{U}))

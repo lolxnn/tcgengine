@@ -1,0 +1,10 @@
+(card "Pearl Dragon"
+  (oracle-id "f4e0e2e0-8d64-40a3-92da-3951a696b5f3")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; {1}{W}: This creature gets +0/+1 until end of turn.
+  (activated (cost {1}{W}) (effect :end-of-turn (affect this (modify-pt 0 1)))))

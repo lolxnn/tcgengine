@@ -1,0 +1,10 @@
+name: Shifting Wall
+oracle_id: 7c852dfe-8238-461e-814e-9667807f2cf5
+layout: normal
+mana_cost: {X}
+type_line: Artifact Creature — Wall
+power/toughness: 0/0
+oracle_text:
+  Defender (This creature can't attack.)
+  This creature enters with X +1/+1 counters on it.
+keywords: Defender

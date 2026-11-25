@@ -1,0 +1,10 @@
+name: Tormod's Cryptkeeper
+oracle_id: 8c846841-1b44-4bc5-b803-76baaa217548
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Golem
+power/toughness: 3/2
+oracle_text:
+  Vigilance
+  {T}, Sacrifice this creature: Exile target player's graveyard.
+keywords: Vigilance

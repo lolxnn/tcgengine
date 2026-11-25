@@ -1,0 +1,16 @@
+(card "Stockman, Mad Fly-entist"
+  (oracle-id "baa4cb1b-6fb5-46df-9cdd-54421ee0fc88")
+  (cost {4}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes insect mutant scientist)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; When Stockman enters, draw a card, then discard a card.
+  (triggered (enters e (is this))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; Islandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype island) {2}))

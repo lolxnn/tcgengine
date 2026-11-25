@@ -1,0 +1,9 @@
+name: Pheres-Band Brawler
+oracle_id: 01499544-6850-49f0-a66e-113df19c4340
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Centaur Warrior
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)
+keywords: Fight

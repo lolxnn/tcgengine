@@ -1,0 +1,6 @@
+name: Elvish Aberration
+oracle_id: 1d25b831-c1de-4f79-bbb3-1582eda96452
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Any ability that triggers whenever a card is cycled will trigger if you activate a forestcycling ability.
+- 2022-12-08 (wotc): Forestcycling is a variant of the cycling ability. Unlike cycling (which allows you to draw a card), forestcycling allows you to search your library for a Forest card. The card you find can be a basic Forest or any land card with the Forest land type.

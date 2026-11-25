@@ -1,0 +1,8 @@
+(card "Nebelgast Beguiler"
+  (oracle-id "b1e76ce9-6f39-419c-99e3-ede2dfa4858c")
+  (cost {4}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 5)
+  ; {W}, {T}: Tap target creature.
+  (activated (cost {W} (tap)) (target t creature-permanent) (tap t)))

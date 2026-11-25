@@ -1,0 +1,8 @@
+name: Rotting Legion
+oracle_id: 6e5fd8b4-d81a-4ed6-b389-21445351bb43
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Zombie
+power/toughness: 4/5
+oracle_text:
+  This creature enters tapped.

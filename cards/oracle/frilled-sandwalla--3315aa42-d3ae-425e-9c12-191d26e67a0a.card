@@ -1,0 +1,9 @@
+(card "Frilled Sandwalla"
+  (oracle-id "3315aa42-d3ae-425e-9c12-191d26e67a0a")
+  (cost {G})
+  (types creature)
+  (subtypes lizard)
+  (pt 1 1)
+  ; {1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+  (activated (cost {1}{G}) :once-each-turn
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

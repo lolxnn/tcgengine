@@ -1,0 +1,10 @@
+name: Territorial Scythecat
+oracle_id: 75d38954-6148-4d95-bf4b-cb82efcbe8df
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Cat
+power/toughness: 2/1
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.
+keywords: Trample, Landfall

@@ -1,0 +1,8 @@
+(card "Capsize"
+  (oracle-id "77637eff-2963-4402-88f3-ca346f762fc8")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {3}))
+  ; Return target permanent to its owner's hand.
+  (spell (target t (permanents any)) (move t :to hand)))

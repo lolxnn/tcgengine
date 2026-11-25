@@ -1,0 +1,7 @@
+(card "Seismic Rupture"
+  (oracle-id "3b1f1a57-d83a-443f-b190-03df63d2bfe6")
+  (cost {2}{R})
+  (types sorcery)
+  ; Seismic Rupture deals 2 damage to each creature without flying.
+  (spell
+    (together (for-each c (permanents (and creature (not (has flying)))) (damage this 2 c)))))

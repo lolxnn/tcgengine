@@ -1,0 +1,8 @@
+(card "Ostiary Thrull"
+  (oracle-id "1c99c9d9-3ea8-43bc-96d7-4dea12770b5c")
+  (cost {3}{B})
+  (types creature)
+  (subtypes thrull)
+  (pt 2 2)
+  ; {W}, {T}: Tap target creature.
+  (activated (cost {W} (tap)) (target t creature-permanent) (tap t)))

@@ -1,0 +1,11 @@
+(card "MJ, Rising Star"
+  (oracle-id "06f647a7-ee53-42bd-8c73-53a0c6ede34a")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human performer)
+  (pt 2 3)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; Whenever you gain life, put a +1/+1 counter on MJ.
+  (triggered (gains-life p you) (put-counters this +1/+1 1)))

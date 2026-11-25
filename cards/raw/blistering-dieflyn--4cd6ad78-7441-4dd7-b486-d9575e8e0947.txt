@@ -1,0 +1,10 @@
+name: Blistering Dieflyn
+oracle_id: 4cd6ad78-7441-4dd7-b486-d9575e8e0947
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Imp
+power/toughness: 0/1
+oracle_text:
+  Flying
+  {B/R}: This creature gets +1/+0 until end of turn.
+keywords: Flying

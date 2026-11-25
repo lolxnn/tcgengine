@@ -1,0 +1,10 @@
+(card "Salt Road Packbeast"
+  (oracle-id "50261b9d-48f2-4bad-a35b-14f13b3cdd32")
+  (cost {5}{W})
+  (types creature)
+  (subtypes beast)
+  (pt 4 3)
+  ; Affinity for creatures (This spell costs {1} less to cast for each creature you control.)
+  (keyword affinity creature)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

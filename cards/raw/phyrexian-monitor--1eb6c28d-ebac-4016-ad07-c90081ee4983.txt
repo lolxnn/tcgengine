@@ -1,0 +1,9 @@
+name: Phyrexian Monitor
+oracle_id: 1eb6c28d-ebac-4016-ad07-c90081ee4983
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Phyrexian Skeleton
+power/toughness: 2/2
+oracle_text:
+  {B}: Regenerate this creature.
+keywords: Regenerate

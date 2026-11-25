@@ -1,0 +1,10 @@
+name: Utility Knife
+oracle_id: b546c78c-5180-46c3-8594-b9d5ad9c3988
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, attach it to target creature you control.
+  Equipped creature gets +1/+1.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

@@ -1,0 +1,8 @@
+name: Scarwood Treefolk
+oracle_id: 874b944a-8d08-4143-b477-685087396a88
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Treefolk
+power/toughness: 3/5
+oracle_text:
+  This creature enters tapped.

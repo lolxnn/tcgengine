@@ -1,0 +1,10 @@
+name: Radioactive Man
+oracle_id: 6e901cab-fba9-4581-9f09-90473bbd8e30
+layout: normal
+mana_cost: {4}{B}
+type_line: Legendary Creature — Human Scientist Villain
+power/toughness: 3/5
+oracle_text:
+  Deathtouch
+  Whenever Radioactive Man deals combat damage to a player, that player loses half their life, rounded up.
+keywords: Deathtouch

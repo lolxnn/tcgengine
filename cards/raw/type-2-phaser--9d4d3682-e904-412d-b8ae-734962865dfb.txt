@@ -1,0 +1,10 @@
+name: Type-2 Phaser
+oracle_id: 9d4d3682-e904-412d-b8ae-734962865dfb
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  Equipped creature gets +3/+0.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

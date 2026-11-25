@@ -1,0 +1,8 @@
+name: Honor Guard
+oracle_id: 4ba82d8e-1857-40a9-8b42-5d8348c68859
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  {W}: This creature gets +0/+1 until end of turn.

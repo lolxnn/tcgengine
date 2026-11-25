@@ -1,0 +1,10 @@
+name: Slith Predator
+oracle_id: fd9c984e-daa2-414c-bb90-ecc41aaa896d
+layout: normal
+mana_cost: {G}{G}
+type_line: Creature — Slith
+power/toughness: 1/1
+oracle_text:
+  Trample
+  Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+keywords: Trample

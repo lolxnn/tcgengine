@@ -1,0 +1,5 @@
+name: Towering Thunderfist
+oracle_id: d68adf9b-57b1-4c14-97b1-c5906dc5d29b
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): You must activate Towering Thunderfist's ability before you declare attackers (at the latest, during the beginning of combat step) in order to have it attack without becoming tapped.

@@ -1,0 +1,8 @@
+(card "Narstad Scrapper"
+  (oracle-id "16acd858-dba6-401e-bbfb-cabdd6d0120e")
+  (cost {5})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 3 3)
+  ; {2}: This creature gets +1/+0 until end of turn.
+  (activated (cost {2}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

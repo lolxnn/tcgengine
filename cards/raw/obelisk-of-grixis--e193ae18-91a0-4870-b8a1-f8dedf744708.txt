@@ -1,0 +1,7 @@
+name: Obelisk of Grixis
+oracle_id: e193ae18-91a0-4870-b8a1-f8dedf744708
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {U}, {B}, or {R}.

@@ -1,0 +1,10 @@
+(card "Skarrgan Pit-Skulk"
+  (oracle-id "e2ce99b9-7098-4de1-95bf-609bd448848d")
+  (cost {G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 1 1)
+  ; Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)
+  (static (replace (enters h (is this)) :if (dealt-damage-this-turn (opponents)) (modify (with-counters +1/+1 1))))
+  ; Creatures with power less than this creature's power can't block it.
+  (static (affect this (block-restriction (not (power < (power this)))))))

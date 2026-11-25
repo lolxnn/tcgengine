@@ -1,0 +1,10 @@
+name: Shattered Acolyte
+oracle_id: 57f58d52-0014-4cac-94fc-668063cc147a
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Dwarf Warlock
+power/toughness: 2/2
+oracle_text:
+  Lifelink
+  {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+keywords: Lifelink

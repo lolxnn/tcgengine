@@ -1,0 +1,8 @@
+name: Rathi Trapper
+oracle_id: 0920d6aa-eab7-4116-b2f8-b13080d5d7e3
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Rebel Rogue
+power/toughness: 1/2
+oracle_text:
+  {B}, {T}: Tap target creature.

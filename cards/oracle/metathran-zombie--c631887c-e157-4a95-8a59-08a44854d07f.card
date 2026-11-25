@@ -1,0 +1,8 @@
+(card "Metathran Zombie"
+  (oracle-id "c631887c-e157-4a95-8a59-08a44854d07f")
+  (cost {1}{U})
+  (types creature)
+  (subtypes metathran zombie)
+  (pt 1 1)
+  ; {B}: Regenerate this creature.
+  (activated (cost {B}) (regenerate this)))

@@ -1,0 +1,6 @@
+name: Scavenged Blade
+oracle_id: 2e7b4df3-7c36-469f-8db8-b3081a2c5691
+source: Scryfall rulings API
+
+- 2020-09-25 (wotc): Attaching an Equipment with its enters-the-battlefield triggered ability isn't the same as using its equip ability. You don't pay mana for the attachment, and if the Equipment enters at a time you couldn't cast a sorcery, you can still attach it to a creature you control.
+- 2020-09-25 (wotc): If the target creature becomes an illegal target, the Equipment remains on the battlefield unattached.

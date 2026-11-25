@@ -1,0 +1,14 @@
+(card "Red Alert!"
+  (oracle-id "4636afb5-453a-4f27-8916-1cbc32459ba6")
+  (cost {2}{R})
+  (types instant)
+  ; This spell costs {2} less to cast if a creature is attacking you.
+  (static :zone stack
+    :if (> (sum-over a (permanents (and creature attacking))
+             (* (- 1 (count (except you (defending-player a))))
+                (- 1 (count (permanents (is (attack-target a)))))))
+           0)
+    (cost-reduction (is this) 2))
+  ; Creatures you control get +2/+0 until end of turn.
+  (spell
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 0)))))

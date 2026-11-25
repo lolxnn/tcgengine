@@ -1,0 +1,6 @@
+name: Beastcaller Savant
+oracle_id: e28227eb-b3b5-42fa-b597-1fefd2a70186
+source: Scryfall rulings API
+
+- 2015-08-25 (wotc): Mana produced by Beastcaller Savant can be spent on any part of a creature spell’s total cost, including additional costs (such as kicker costs) and alternative costs (such as dash costs). It can’t be spent to pay the costs of abilities of creatures you control.
+- 2015-08-25 (wotc): Mana produced by Beastcaller Savant can’t be used to activate an ability or cast an instant or sorcery spell that creates creature tokens.

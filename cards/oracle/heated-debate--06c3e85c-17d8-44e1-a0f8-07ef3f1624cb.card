@@ -1,0 +1,10 @@
+(card "Heated Debate"
+  (oracle-id "06c3e85c-17d8-44e1-a0f8-07ef3f1624cb")
+  (cost {2}{R})
+  (types instant)
+  ; This spell can't be countered. (This includes by the ward ability.)
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Heated Debate deals 4 damage to target creature or planeswalker.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (damage this 4 t)))

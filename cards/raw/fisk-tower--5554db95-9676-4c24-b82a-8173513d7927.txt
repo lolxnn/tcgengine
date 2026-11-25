@@ -1,0 +1,9 @@
+name: Fisk Tower
+oracle_id: 5554db95-9676-4c24-b82a-8173513d7927
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {W} or {B}.

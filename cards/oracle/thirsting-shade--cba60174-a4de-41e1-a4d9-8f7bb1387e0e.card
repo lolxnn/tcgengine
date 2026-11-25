@@ -1,0 +1,10 @@
+(card "Thirsting Shade"
+  (oracle-id "cba60174-a4de-41e1-a4d9-8f7bb1387e0e")
+  (cost {B})
+  (types creature)
+  (subtypes shade)
+  (pt 1 1)
+  ; Lifelink
+  (keyword lifelink)
+  ; {2}{B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {2}{B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

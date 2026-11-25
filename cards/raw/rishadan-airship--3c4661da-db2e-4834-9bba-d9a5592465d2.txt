@@ -1,0 +1,10 @@
+name: Rishadan Airship
+oracle_id: 3c4661da-db2e-4834-9bba-d9a5592465d2
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Pirate
+power/toughness: 3/1
+oracle_text:
+  Flying
+  This creature can block only creatures with flying.
+keywords: Flying

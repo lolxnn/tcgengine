@@ -1,0 +1,6 @@
+name: Slipstream Serpent
+oracle_id: aa1152cb-255f-43fa-81f5-430304ce4d98
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If a creature attacks a planeswalker, that planeswalker's controller is the defending player.
+- 2021-03-19 (wotc): Slipstream Serpent's first ability applies only while you're declaring attackers. If it attacks while face down and then is turned face up, it's still attacking even if the defending player controls no Islands.

@@ -1,0 +1,5 @@
+name: Risa
+oracle_id: 365a4644-74f4-4af9-81ab-0d328ca5edce
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Planet is a land subtype with no special meaning. It doesn't grant the land any intrinsic abilities.

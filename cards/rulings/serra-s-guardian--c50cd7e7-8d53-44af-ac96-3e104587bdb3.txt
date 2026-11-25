@@ -1,0 +1,5 @@
+name: Serra's Guardian
+oracle_id: c50cd7e7-8d53-44af-ac96-3e104587bdb3
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): A creature losing vigilance after it has attacked (most likely because Serra’s Guardian leaves the battlefield) won’t cause it to become tapped.

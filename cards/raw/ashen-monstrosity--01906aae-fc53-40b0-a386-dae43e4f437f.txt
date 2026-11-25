@@ -1,0 +1,10 @@
+name: Ashen Monstrosity
+oracle_id: 01906aae-fc53-40b0-a386-dae43e4f437f
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Spirit
+power/toughness: 7/4
+oracle_text:
+  Haste
+  This creature attacks each combat if able.
+keywords: Haste

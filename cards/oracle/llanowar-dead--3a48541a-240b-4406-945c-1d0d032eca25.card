@@ -1,0 +1,8 @@
+(card "Llanowar Dead"
+  (oracle-id "3a48541a-240b-4406-945c-1d0d032eca25")
+  (cost {B}{G})
+  (types creature)
+  (subtypes zombie elf)
+  (pt 2 2)
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B})))

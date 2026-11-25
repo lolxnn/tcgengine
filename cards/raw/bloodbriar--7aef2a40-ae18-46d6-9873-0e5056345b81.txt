@@ -1,0 +1,8 @@
+name: Bloodbriar
+oracle_id: 7aef2a40-ae18-46d6-9873-0e5056345b81
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Plant Elemental
+power/toughness: 2/3
+oracle_text:
+  Whenever you sacrifice another permanent, put a +1/+1 counter on this creature.

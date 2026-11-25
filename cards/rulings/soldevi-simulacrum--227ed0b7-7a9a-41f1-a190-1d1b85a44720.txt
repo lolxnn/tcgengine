@@ -1,0 +1,5 @@
+name: Soldevi Simulacrum
+oracle_id: 227ed0b7-7a9a-41f1-a190-1d1b85a44720
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Paying cumulative upkeep is always optional. If it's not paid, the permanent with cumulative upkeep is sacrificed. Partial payments of the total cumulative upkeep cost can't be made. For example, if a permanent with "cumulative upkeep {1}" has three age counters on it when its cumulative upkeep ability triggers, it gets another age counter and then its controller chooses to either pay {4} or sacrifice the permanent.

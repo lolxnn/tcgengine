@@ -1,0 +1,9 @@
+name: Skull Fracture
+oracle_id: 3384606b-7724-4584-89fa-fbe006d5de1f
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Target player discards a card.
+  Flashback {3}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

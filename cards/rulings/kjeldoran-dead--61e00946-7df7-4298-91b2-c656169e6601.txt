@@ -1,0 +1,6 @@
+name: Kjeldoran Dead
+oracle_id: 61e00946-7df7-4298-91b2-c656169e6601
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The sacrifice is a triggered ability and not a cost.
+- 2008-10-01 (wotc): When Kjeldoran Dead's "enters" ability resolves, if you don't control any other creatures, you must sacrifice Kjeldoran Dead itself.

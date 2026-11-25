@@ -1,0 +1,10 @@
+name: Redcap Heelslasher
+oracle_id: d2134b68-d73f-4090-aaec-b2ee5c9f9f04
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Goblin Rogue
+power/toughness: 2/3
+oracle_text:
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  First strike
+keywords: Backup, First strike

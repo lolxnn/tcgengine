@@ -1,0 +1,10 @@
+name: Buoyancy
+oracle_id: f4e4060d-bfff-4991-9ae5-8f848304cd1e
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  Enchanted creature has flying.
+keywords: Enchant, Flash

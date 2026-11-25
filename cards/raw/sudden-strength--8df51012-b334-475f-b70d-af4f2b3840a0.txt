@@ -1,0 +1,8 @@
+name: Sudden Strength
+oracle_id: 8df51012-b334-475f-b70d-af4f2b3840a0
+layout: normal
+mana_cost: {3}{G}
+type_line: Instant
+oracle_text:
+  Target creature gets +3/+3 until end of turn.
+  Draw a card.

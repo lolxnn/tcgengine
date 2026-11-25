@@ -1,0 +1,11 @@
+name: Goblin Fire Fiend
+oracle_id: 61f84dbb-e9bb-45b1-a30e-c631be6ad25c
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Goblin Berserker
+power/toughness: 1/1
+oracle_text:
+  Haste
+  This creature must be blocked if able.
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Haste

@@ -1,0 +1,7 @@
+(card "Tarfire"
+  (oracle-id "f07b821c-bbc1-4def-b009-6c03689478d0")
+  (cost {R})
+  (types kindred instant)
+  (subtypes goblin)
+  ; Tarfire deals 2 damage to any target.
+  (spell (target t any-target) (damage this 2 t)))

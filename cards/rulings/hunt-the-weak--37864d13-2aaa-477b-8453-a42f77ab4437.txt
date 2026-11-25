@@ -1,0 +1,7 @@
+name: Hunt the Weak
+oracle_id: 37864d13-2aaa-477b-8453-a42f77ab4437
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): If either target is an illegal target as Hunt the Weak resolves, neither creature will deal or be dealt damage.
+- 2018-01-19 (wotc): If the creature you control is an illegal target as Hunt the Weak tries to resolve, you won't put a +1/+1 counter on it. If that creature is a legal target but the other creature isn't, you'll still put the counter on the creature you control.
+- 2018-01-19 (wotc): You can't cast Hunt the Weak unless you choose both a creature you control and a creature you don't control as targets.

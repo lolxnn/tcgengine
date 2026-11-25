@@ -1,0 +1,8 @@
+(card "Horned Troll"
+  (oracle-id "6ecc61ff-719a-405d-b02a-01607729d05c")
+  (cost {2}{G})
+  (types creature)
+  (subtypes troll)
+  (pt 2 2)
+  ; {G}: Regenerate this creature.
+  (activated (cost {G}) (regenerate this)))

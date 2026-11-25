@@ -1,0 +1,8 @@
+name: Elfhame Palace
+oracle_id: cade8b94-2998-4d23-87bb-9fbdddd19dea
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G} or {W}.

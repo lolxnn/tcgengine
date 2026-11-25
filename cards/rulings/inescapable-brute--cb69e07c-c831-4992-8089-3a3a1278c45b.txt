@@ -1,0 +1,5 @@
+name: Inescapable Brute
+oracle_id: cb69e07c-c831-4992-8089-3a3a1278c45b
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): If Inescapable Brute is attacking, the defending player must assign at least one blocker to it during the declare blockers step if that player controls any creatures that could block Inescapable Brute.

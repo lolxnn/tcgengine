@@ -1,0 +1,8 @@
+(card "Dissenter's Deliverance"
+  (oracle-id "1b73639b-2b07-4e82-b990-ca7721074e43")
+  (cost {1}{G})
+  (types instant)
+  ; Destroy target artifact.
+  (spell (target t (permanents artifact)) (destroy t))
+  ; Cycling {G} ({G}, Discard this card: Draw a card.)
+  (keyword cycling {G}))

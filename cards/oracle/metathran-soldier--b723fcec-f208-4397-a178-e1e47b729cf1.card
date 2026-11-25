@@ -1,0 +1,8 @@
+(card "Metathran Soldier"
+  (oracle-id "b723fcec-f208-4397-a178-e1e47b729cf1")
+  (cost {1}{U})
+  (types creature)
+  (subtypes metathran soldier)
+  (pt 1 1)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable))))

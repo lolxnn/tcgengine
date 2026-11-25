@@ -1,0 +1,8 @@
+name: Skulking Fugitive
+oracle_id: 4178ae56-2449-4617-aff8-f59d8fb96c66
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Horror Mercenary
+power/toughness: 3/4
+oracle_text:
+  When this creature becomes the target of a spell or ability, sacrifice it.

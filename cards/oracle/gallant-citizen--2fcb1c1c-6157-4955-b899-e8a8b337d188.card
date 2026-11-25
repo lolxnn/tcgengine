@@ -1,0 +1,8 @@
+(card "Gallant Citizen"
+  (oracle-id "2fcb1c1c-6157-4955-b899-e8a8b337d188")
+  (cost {G/W}{G/W})
+  (types creature)
+  (subtypes human citizen)
+  (pt 1 1)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

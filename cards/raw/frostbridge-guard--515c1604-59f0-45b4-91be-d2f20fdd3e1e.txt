@@ -1,0 +1,8 @@
+name: Frostbridge Guard
+oracle_id: 515c1604-59f0-45b4-91be-d2f20fdd3e1e
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Elemental Soldier
+power/toughness: 2/2
+oracle_text:
+  {2}{W}, {T}: Tap target creature.

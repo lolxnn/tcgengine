@@ -1,0 +1,10 @@
+name: Arc Runner
+oracle_id: 9bbee1a5-2eb0-4fad-9524-4ad9cc5ca998
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Elemental Ox
+power/toughness: 5/1
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  At the beginning of the end step, sacrifice this creature.
+keywords: Haste

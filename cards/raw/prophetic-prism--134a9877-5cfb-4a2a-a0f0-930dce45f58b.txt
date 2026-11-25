@@ -1,0 +1,8 @@
+name: Prophetic Prism
+oracle_id: 134a9877-5cfb-4a2a-a0f0-930dce45f58b
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, draw a card.
+  {1}, {T}: Add one mana of any color.

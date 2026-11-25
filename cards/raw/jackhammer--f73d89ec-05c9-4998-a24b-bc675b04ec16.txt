@@ -1,0 +1,9 @@
+name: Jackhammer
+oracle_id: f73d89ec-05c9-4998-a24b-bc675b04ec16
+layout: normal
+mana_cost: {1}{R}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+0.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

@@ -1,0 +1,12 @@
+(card "Iron Bully"
+  (oracle-id "7d78155c-c63f-48a3-86e5-12b80400d8de")
+  (cost {3})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 1 1)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; When this creature enters, put a +1/+1 counter on target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)))

@@ -1,0 +1,8 @@
+name: Master Decoy
+oracle_id: 94a16609-8529-4301-8a3d-47ced194f7cd
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/2
+oracle_text:
+  {W}, {T}: Tap target creature.

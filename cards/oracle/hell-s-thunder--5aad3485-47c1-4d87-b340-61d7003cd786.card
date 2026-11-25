@@ -1,0 +1,13 @@
+(card "Hell's Thunder"
+  (oracle-id "5aad3485-47c1-4d87-b340-61d7003cd786")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 4)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; At the beginning of the end step, sacrifice this creature.
+  (triggered (step-begins end) (sacrifice this))
+  ; Unearth {4}{R} ({4}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+  (keyword unearth {4}{R}))

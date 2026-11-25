@@ -1,0 +1,9 @@
+(card "Warlord's Axe"
+  (oracle-id "ebe43cc6-42fe-44f6-b198-ef0212bf82cb")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +3/+1.
+  (static (affect (enchanted) (modify-pt 3 1)))
+  ; Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {4}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

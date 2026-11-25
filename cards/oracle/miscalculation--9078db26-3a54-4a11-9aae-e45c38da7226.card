@@ -1,0 +1,8 @@
+(card "Miscalculation"
+  (oracle-id "9078db26-3a54-4a11-9aae-e45c38da7226")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {2}.
+  (spell (target s (spells)) (unless-pays (controller-of s) (cost {2}) (counter s)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

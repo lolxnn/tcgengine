@@ -1,0 +1,10 @@
+name: Slippery Karst
+oracle_id: 58bfd9a1-67ce-41d0-be38-f05addd1dd9e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G}.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

@@ -1,0 +1,10 @@
+(card "Charging Troll"
+  (oracle-id "bbc1b96d-5a63-4091-a2c7-08bd289e0bf2")
+  (cost {2}{G}{W})
+  (types creature)
+  (subtypes troll)
+  (pt 3 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; {G}: Regenerate this creature.
+  (activated (cost {G}) (regenerate this)))

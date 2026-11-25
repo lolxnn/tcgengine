@@ -1,0 +1,10 @@
+name: Illusionary Servant
+oracle_id: 28e99c5f-a78a-4323-b5e9-1b43303acaf6
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Illusion
+power/toughness: 3/4
+oracle_text:
+  Flying
+  When this creature becomes the target of a spell or ability, sacrifice it.
+keywords: Flying

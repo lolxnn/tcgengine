@@ -1,0 +1,9 @@
+name: Terminal Agony
+oracle_id: b69e68e7-0612-40f8-a40a-9c4e77653442
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target creature.
+  Madness {B}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness

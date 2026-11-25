@@ -1,0 +1,12 @@
+(card "Tormod's Cryptkeeper"
+  (oracle-id "8c846841-1b44-4bc5-b803-76baaa217548")
+  (cost {3})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 3 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; {T}, Sacrifice this creature: Exile target player's graveyard.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (target p (players))
+    (exile (cards-in p graveyard))))

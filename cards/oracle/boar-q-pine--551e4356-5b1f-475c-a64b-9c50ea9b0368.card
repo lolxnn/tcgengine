@@ -1,0 +1,8 @@
+(card "Boar-q-pine"
+  (oracle-id "551e4356-5b1f-475c-a64b-9c50ea9b0368")
+  (cost {2}{R})
+  (types creature)
+  (subtypes boar porcupine)
+  (pt 2 2)
+  ; Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.
+  (triggered (casts s (not creature) :by you) (put-counters this +1/+1 1)))

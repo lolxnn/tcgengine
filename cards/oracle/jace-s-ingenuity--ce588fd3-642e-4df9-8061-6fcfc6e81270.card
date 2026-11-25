@@ -1,0 +1,6 @@
+(card "Jace's Ingenuity"
+  (oracle-id "ce588fd3-642e-4df9-8061-6fcfc6e81270")
+  (cost {3}{U}{U})
+  (types instant)
+  ; Draw three cards.
+  (spell (draw you 3)))

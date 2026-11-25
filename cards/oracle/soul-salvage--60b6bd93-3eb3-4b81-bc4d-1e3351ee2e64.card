@@ -1,0 +1,6 @@
+(card "Soul Salvage"
+  (oracle-id "60b6bd93-3eb3-4b81-bc4d-1e3351ee2e64")
+  (cost {2}{B})
+  (types sorcery)
+  ; Return up to two target creature cards from your graveyard to your hand.
+  (spell (target cs (cards-in you graveyard creature) :up-to 2) (move cs :to hand)))

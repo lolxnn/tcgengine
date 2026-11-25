@@ -1,0 +1,9 @@
+name: Cardassia Prime
+oracle_id: aff720b4-b8ef-46ea-9a3d-e101999e6526
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {W} or {B}.

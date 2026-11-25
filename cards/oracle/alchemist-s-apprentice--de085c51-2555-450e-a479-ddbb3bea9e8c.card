@@ -1,0 +1,9 @@
+(card "Alchemist's Apprentice"
+  (oracle-id "de085c51-2555-450e-a479-ddbb3bea9e8c")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; Sacrifice this creature: Draw a card.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (draw you 1)))

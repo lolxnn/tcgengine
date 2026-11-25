@@ -1,0 +1,10 @@
+name: Ritual of Steel
+oracle_id: 0af91b63-a874-4184-8f8f-3871429fd1ad
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, draw a card at the beginning of the next turn's upkeep.
+  Enchanted creature gets +0/+2.
+keywords: Enchant

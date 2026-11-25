@@ -1,0 +1,7 @@
+name: Raise Dead
+oracle_id: cbc9c731-181a-4f00-a7b0-eb7e56eac2ea
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Return target creature card from your graveyard to your hand.

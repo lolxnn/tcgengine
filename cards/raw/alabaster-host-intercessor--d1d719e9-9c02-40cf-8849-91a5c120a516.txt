@@ -1,0 +1,10 @@
+name: Alabaster Host Intercessor
+oracle_id: d1d719e9-9c02-40cf-8849-91a5c120a516
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Phyrexian Samurai
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, exile target creature an opponent controls until this creature leaves the battlefield.
+  Plainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)
+keywords: Plainscycling, Landcycling, Typecycling, Cycling

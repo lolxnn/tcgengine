@@ -1,0 +1,9 @@
+name: Confiscate
+oracle_id: d599a38c-7719-443e-bb59-55bd43a8fee6
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant permanent
+  You control enchanted permanent.
+keywords: Enchant

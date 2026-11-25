@@ -1,0 +1,10 @@
+name: Giant Ladybug
+oracle_id: abfe31f1-7c6d-4a7a-9f44-7f3e4166d9f1
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Insect
+power/toughness: 4/1
+oracle_text:
+  Reach
+  When this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.
+keywords: Reach

@@ -1,0 +1,10 @@
+(card "Cloudkin Seer"
+  (oracle-id "09bd4e1c-9861-481f-80dc-4de955c8d3af")
+  (cost {2}{U})
+  (types creature)
+  (subtypes elemental wizard)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

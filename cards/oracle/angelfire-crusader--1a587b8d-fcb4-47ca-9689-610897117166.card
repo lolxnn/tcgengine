@@ -1,0 +1,8 @@
+(card "Angelfire Crusader"
+  (oracle-id "1a587b8d-fcb4-47ca-9689-610897117166")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human soldier knight)
+  (pt 2 3)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

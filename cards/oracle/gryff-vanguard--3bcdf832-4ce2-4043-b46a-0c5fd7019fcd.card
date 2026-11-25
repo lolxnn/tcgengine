@@ -1,0 +1,10 @@
+(card "Gryff Vanguard"
+  (oracle-id "3bcdf832-4ce2-4043-b46a-0c5fd7019fcd")
+  (cost {4}{U})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

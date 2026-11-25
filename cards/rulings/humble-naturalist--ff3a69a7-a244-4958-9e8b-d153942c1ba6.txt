@@ -1,0 +1,5 @@
+name: Humble Naturalist
+oracle_id: ff3a69a7-a244-4958-9e8b-d153942c1ba6
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Mana produced by Humble Naturalist can be spent on any part of a creature spell’s total cost, including additional costs (such as kicker costs) and alternative costs (such as mutate costs). It can’t be spent to pay the costs of abilities of creatures you control.

@@ -1,0 +1,8 @@
+(card "Feral Ferocity"
+  (oracle-id "5e968bf3-8d83-480b-81a4-98883cafd04f")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature gets +4/+4 until end of turn.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 4 4)))))

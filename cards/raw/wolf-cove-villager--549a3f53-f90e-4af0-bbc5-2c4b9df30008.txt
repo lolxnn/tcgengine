@@ -1,0 +1,8 @@
+name: Wolf Cove Villager
+oracle_id: 549a3f53-f90e-4af0-bbc5-2c4b9df30008
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Peasant
+power/toughness: 2/2
+oracle_text:
+  This creature enters tapped.

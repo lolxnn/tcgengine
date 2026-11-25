@@ -1,0 +1,9 @@
+(card "Spirit Mascot"
+  (oracle-id "34c572b2-dccf-43d9-a9c4-846653ad22da")
+  (cost {R}{W})
+  (types creature)
+  (subtypes spirit ox)
+  (pt 2 2)
+  ; Whenever one or more cards leave your graveyard, put a +1/+1 counter on this creature.
+  (triggered (one-or-more (moves x (owned-by you) :from graveyard))
+    (put-counters this +1/+1 1)))

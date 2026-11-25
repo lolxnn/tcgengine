@@ -1,0 +1,10 @@
+(card "Vine Trellis"
+  (oracle-id "57de8fe7-3d1b-41cd-8354-38aff3d2d052")
+  (cost {1}{G})
+  (types creature)
+  (subtypes plant wall)
+  (pt 0 4)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G})))

@@ -1,0 +1,10 @@
+name: Skarrgan Pit-Skulk
+oracle_id: e2ce99b9-7098-4de1-95bf-609bd448848d
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Warrior
+power/toughness: 1/1
+oracle_text:
+  Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)
+  Creatures with power less than this creature's power can't block it.
+keywords: Bloodthirst

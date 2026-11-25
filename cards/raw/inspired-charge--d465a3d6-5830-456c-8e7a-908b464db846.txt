@@ -1,0 +1,7 @@
+name: Inspired Charge
+oracle_id: d465a3d6-5830-456c-8e7a-908b464db846
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Instant
+oracle_text:
+  Creatures you control get +2/+1 until end of turn.

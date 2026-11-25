@@ -1,0 +1,10 @@
+name: Anointed Chorister
+oracle_id: 61859443-e298-41c7-a179-6e6554de91c9
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  {4}{W}: This creature gets +3/+3 until end of turn.
+keywords: Lifelink

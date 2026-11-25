@@ -1,0 +1,11 @@
+(card "Merfolk Traders"
+  (oracle-id "8af6646a-10ba-448b-bd5e-48feb70de5e5")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk)
+  (pt 1 2)
+  ; When this creature enters, draw a card, then discard a card.
+  (triggered (enters e (is this))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

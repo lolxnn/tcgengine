@@ -1,0 +1,5 @@
+name: Romulus
+oracle_id: 14c4ad24-7f38-409b-8ef0-341f233982da
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Planet is a land subtype with no special meaning. It doesn't grant the land any intrinsic abilities.

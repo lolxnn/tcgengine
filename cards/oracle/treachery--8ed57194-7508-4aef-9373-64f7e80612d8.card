@@ -1,0 +1,13 @@
+(card "Treachery"
+  (oracle-id "8ed57194-7508-4aef-9373-64f7e80612d8")
+  (cost {3}{U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, untap up to five lands.
+  (triggered (enters x (is this))
+    (choose ls (permanents land) :by you :up-to 5)
+    (untap ls))
+  ; You control enchanted creature.
+  (static (affect (enchanted) (control you))))

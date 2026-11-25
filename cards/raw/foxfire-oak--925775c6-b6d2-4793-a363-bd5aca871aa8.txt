@@ -1,0 +1,8 @@
+name: Foxfire Oak
+oracle_id: 925775c6-b6d2-4793-a363-bd5aca871aa8
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Treefolk Shaman
+power/toughness: 3/6
+oracle_text:
+  {R/G}{R/G}{R/G}: This creature gets +3/+0 until end of turn.

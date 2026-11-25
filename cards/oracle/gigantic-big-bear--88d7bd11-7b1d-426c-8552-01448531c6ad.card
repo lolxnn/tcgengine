@@ -1,0 +1,11 @@
+(card "Gigantic Big Bear"
+  (oracle-id "88d7bd11-7b1d-426c-8552-01448531c6ad")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes bear)
+  (pt 10 7)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Hexproof, haste
+  (keyword hexproof)
+  (keyword haste))

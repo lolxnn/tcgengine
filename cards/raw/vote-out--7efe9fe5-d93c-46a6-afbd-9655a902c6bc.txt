@@ -1,0 +1,9 @@
+name: Vote Out
+oracle_id: 7efe9fe5-d93c-46a6-afbd-9655a902c6bc
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Destroy target creature.
+keywords: Convoke

@@ -1,0 +1,11 @@
+(card "Eternity Snare"
+  (oracle-id "b9bd1833-d4f9-46c0-bb94-331c456193fc")
+  (cost {5}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Enchanted creature doesn't untap during its controller's untap step.
+  (static (forbid (untaps u (is (enchanted)) :untap-step))))

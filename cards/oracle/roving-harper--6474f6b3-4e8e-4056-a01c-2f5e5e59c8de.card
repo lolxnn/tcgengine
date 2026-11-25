@@ -1,0 +1,8 @@
+(card "Roving Harper"
+  (oracle-id "6474f6b3-4e8e-4056-a01c-2f5e5e59c8de")
+  (cost {2}{W})
+  (types creature)
+  (subtypes elf scout)
+  (pt 2 2)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

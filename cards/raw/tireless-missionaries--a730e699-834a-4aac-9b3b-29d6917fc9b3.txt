@@ -1,0 +1,8 @@
+name: Tireless Missionaries
+oracle_id: a730e699-834a-4aac-9b3b-29d6917fc9b3
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Human Cleric
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, you gain 3 life.

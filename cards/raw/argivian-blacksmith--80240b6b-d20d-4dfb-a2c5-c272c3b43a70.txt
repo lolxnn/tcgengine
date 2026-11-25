@@ -1,0 +1,8 @@
+name: Argivian Blacksmith
+oracle_id: 80240b6b-d20d-4dfb-a2c5-c272c3b43a70
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Human Artificer
+power/toughness: 2/2
+oracle_text:
+  {T}: Prevent the next 2 damage that would be dealt to target artifact creature this turn.

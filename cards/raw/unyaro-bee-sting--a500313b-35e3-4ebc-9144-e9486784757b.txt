@@ -1,0 +1,7 @@
+name: Unyaro Bee Sting
+oracle_id: a500313b-35e3-4ebc-9144-e9486784757b
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Unyaro Bee Sting deals 2 damage to any target.

@@ -1,0 +1,10 @@
+name: Talonrend
+oracle_id: 85c6290e-2bf2-4666-a606-326a8209ace6
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Elemental
+power/toughness: 0/5
+oracle_text:
+  Flying
+  {U/R}: This creature gets +1/-1 until end of turn.
+keywords: Flying

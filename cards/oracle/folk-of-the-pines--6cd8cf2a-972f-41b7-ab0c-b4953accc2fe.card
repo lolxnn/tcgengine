@@ -1,0 +1,8 @@
+(card "Folk of the Pines"
+  (oracle-id "6cd8cf2a-972f-41b7-ab0c-b4953accc2fe")
+  (cost {4}{G})
+  (types creature)
+  (subtypes dryad)
+  (pt 2 5)
+  ; {1}{G}: This creature gets +1/+0 until end of turn.
+  (activated (cost {1}{G}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

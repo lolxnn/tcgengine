@@ -1,0 +1,9 @@
+name: Essenceknit Scholar
+oracle_id: dd757328-0593-4fc7-a099-e82f5c0677ff
+layout: normal
+mana_cost: {B}{B/G}{G}
+type_line: Creature — Dryad Warlock
+power/toughness: 3/1
+oracle_text:
+  When this creature enters, create a 1/1 black and green Pest creature token with "Whenever this token attacks, you gain 1 life."
+  At the beginning of your end step, if a creature died under your control this turn, draw a card.

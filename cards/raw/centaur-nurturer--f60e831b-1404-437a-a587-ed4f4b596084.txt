@@ -1,0 +1,9 @@
+name: Centaur Nurturer
+oracle_id: f60e831b-1404-437a-a587-ed4f4b596084
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Centaur Druid
+power/toughness: 2/4
+oracle_text:
+  When this creature enters, you gain 3 life.
+  {T}: Add one mana of any color.

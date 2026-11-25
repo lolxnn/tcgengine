@@ -1,0 +1,8 @@
+(card "Talas Warrior"
+  (oracle-id "12beabf3-a84b-49c2-9462-8876a4ac74d4")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes human pirate warrior)
+  (pt 2 2)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable))))

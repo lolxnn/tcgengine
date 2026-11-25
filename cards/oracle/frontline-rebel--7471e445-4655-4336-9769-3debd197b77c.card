@@ -1,0 +1,8 @@
+(card "Frontline Rebel"
+  (oracle-id "7471e445-4655-4336-9769-3debd197b77c")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 3)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

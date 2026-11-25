@@ -1,0 +1,10 @@
+(card "Somnomancer"
+  (oracle-id "c819ebc8-feb5-48fa-81d2-a4f5aaa4fdbb")
+  (cost {1}{W/U})
+  (types creature)
+  (subtypes kithkin wizard)
+  (pt 2 1)
+  ; When this creature enters, you may tap target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (may :by you (tap t))))

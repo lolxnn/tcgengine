@@ -1,0 +1,8 @@
+(card "Scavenging Scarab"
+  (oracle-id "3ce2f3ad-23b3-40fe-bb31-25dbe9d1150d")
+  (cost {3}{B})
+  (types creature)
+  (subtypes insect)
+  (pt 3 3)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

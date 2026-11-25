@@ -1,0 +1,12 @@
+(card "Faerie Vandal"
+  (oracle-id "b872f147-00eb-4cf8-af8c-4144356b2089")
+  (cost {1}{U})
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 1 2)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Whenever you draw your second card each turn, put a +1/+1 counter on this creature.
+  (triggered (draws you) :nth 2 (put-counters this +1/+1 1)))

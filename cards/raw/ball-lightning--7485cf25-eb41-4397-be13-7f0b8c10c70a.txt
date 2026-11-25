@@ -1,0 +1,11 @@
+name: Ball Lightning
+oracle_id: 7485cf25-eb41-4397-be13-7f0b8c10c70a
+layout: normal
+mana_cost: {R}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 6/1
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  At the beginning of the end step, sacrifice this creature.
+keywords: Haste, Trample

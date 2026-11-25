@@ -1,0 +1,10 @@
+name: Spectral Snatcher
+oracle_id: 371762f6-e07b-4c0e-a4ee-6c35a3809eb6
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Spirit
+power/toughness: 6/5
+oracle_text:
+  Ward—Discard a card. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player discards a card.)
+  Swampcycling {2} ({2}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Ward, Typecycling, Cycling, Swampcycling

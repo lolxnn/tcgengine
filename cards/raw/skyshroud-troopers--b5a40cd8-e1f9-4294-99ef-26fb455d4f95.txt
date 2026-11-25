@@ -1,0 +1,8 @@
+name: Skyshroud Troopers
+oracle_id: b5a40cd8-e1f9-4294-99ef-26fb455d4f95
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Druid Warrior
+power/toughness: 3/3
+oracle_text:
+  {T}: Add {G}.

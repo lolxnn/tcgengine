@@ -1,0 +1,12 @@
+(card "Furnace Hellkite"
+  (oracle-id "647980b2-088c-43a4-bdc4-5865f03a4fc4")
+  (cost {5}{R}{R})
+  (types artifact creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact)
+  ; Flying
+  (keyword flying)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

@@ -1,0 +1,9 @@
+(card "Subterranean Cavern"
+  (oracle-id "d49a7525-eca5-48e1-b94b-d618a706fd02")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {B} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of B G))))

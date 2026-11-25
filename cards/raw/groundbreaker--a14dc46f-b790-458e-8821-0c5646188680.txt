@@ -1,0 +1,10 @@
+name: Groundbreaker
+oracle_id: a14dc46f-b790-458e-8821-0c5646188680
+layout: normal
+mana_cost: {G}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 6/1
+oracle_text:
+  Trample, haste
+  At the beginning of the end step, sacrifice this creature.
+keywords: Haste, Trample

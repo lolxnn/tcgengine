@@ -1,0 +1,10 @@
+(card "Blinding Spray"
+  (oracle-id "88ce2017-83a6-4b55-afba-371875bf2172")
+  (cost {4}{U})
+  (types instant)
+  ; Creatures your opponents control get -4/-0 until end of turn.
+  ; Draw a card.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -4 0)))
+    (draw you 1)))

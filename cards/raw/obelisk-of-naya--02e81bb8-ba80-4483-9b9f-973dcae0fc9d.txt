@@ -1,0 +1,7 @@
+name: Obelisk of Naya
+oracle_id: 02e81bb8-ba80-4483-9b9f-973dcae0fc9d
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {R}, {G}, or {W}.

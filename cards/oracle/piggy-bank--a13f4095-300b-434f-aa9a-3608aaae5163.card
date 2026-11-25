@@ -1,0 +1,8 @@
+(card "Piggy Bank"
+  (oracle-id "a13f4095-300b-434f-aa9a-3608aaae5163")
+  (cost {1}{R})
+  (types artifact creature)
+  (subtypes boar toy)
+  (pt 3 2)
+  ; When this creature dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (dies x (is this)) (create-treasures 1)))

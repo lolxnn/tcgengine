@@ -1,0 +1,8 @@
+(card "Scorpion's Sting"
+  (oracle-id "7f5e5aa8-3f15-45c9-bfc8-1f4b98d2be38")
+  (cost {1}{B})
+  (types instant)
+  ; Target creature gets -3/-3 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -3 -3)))))

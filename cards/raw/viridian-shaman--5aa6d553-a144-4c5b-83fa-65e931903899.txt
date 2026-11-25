@@ -1,0 +1,8 @@
+name: Viridian Shaman
+oracle_id: 5aa6d553-a144-4c5b-83fa-65e931903899
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Shaman
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, destroy target artifact.

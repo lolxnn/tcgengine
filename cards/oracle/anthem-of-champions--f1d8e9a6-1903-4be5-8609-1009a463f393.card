@@ -1,0 +1,6 @@
+(card "Anthem of Champions"
+  (oracle-id "f1d8e9a6-1903-4be5-8609-1009a463f393")
+  (cost {G}{W})
+  (types enchantment)
+  ; Creatures you control get +1/+1.
+  (static (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1))))

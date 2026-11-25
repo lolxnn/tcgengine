@@ -1,0 +1,10 @@
+(card "Angelheart Protector"
+  (oracle-id "42aa599f-de2f-411a-8cf3-f5cfb40568b3")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 3 2)
+  ; When this creature enters, target creature you control gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword indestructible))))))

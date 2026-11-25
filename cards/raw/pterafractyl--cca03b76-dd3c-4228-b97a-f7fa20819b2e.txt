@@ -1,0 +1,11 @@
+name: Pterafractyl
+oracle_id: cca03b76-dd3c-4228-b97a-f7fa20819b2e
+layout: normal
+mana_cost: {X}{G}{U}
+type_line: Creature — Dinosaur Fractal
+power/toughness: 1/0
+oracle_text:
+  Flying
+  This creature enters with X +1/+1 counters on it.
+  When this creature enters, you gain 2 life.
+keywords: Flying

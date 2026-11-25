@@ -1,0 +1,11 @@
+(card "Mechanical Glider"
+  (oracle-id "d53d1805-c4ec-4b42-a226-3cd78cd2be84")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, attach it to target creature you control.
+  (triggered (enters x (is this)) (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  ; Equipped creature has flying. (It can't be blocked except by creatures with flying or reach.)
+  (static (affect (enchanted) (add-ability (keyword flying))))
+  ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

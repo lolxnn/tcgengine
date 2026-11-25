@@ -1,0 +1,8 @@
+(card "Pond Prophet"
+  (oracle-id "6eabebdf-c1a3-4789-a67f-859f0957c5df")
+  (cost {G/U}{G/U})
+  (types creature)
+  (subtypes frog advisor)
+  (pt 1 1)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

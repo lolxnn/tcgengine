@@ -1,0 +1,8 @@
+name: Thundering Wurm
+oracle_id: cdab50a8-1e02-4ba5-8c09-e2837e7652f7
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Wurm
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, sacrifice it unless you discard a land card.

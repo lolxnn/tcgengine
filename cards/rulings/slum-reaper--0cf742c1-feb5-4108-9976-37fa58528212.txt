@@ -1,0 +1,7 @@
+name: Slum Reaper
+oracle_id: 0cf742c1-feb5-4108-9976-37fa58528212
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): As Slum Reaper’s ability resolves, first the player whose turn it is chooses a creature they control, then each other player in turn order does the same, knowing the choices made before them. Then all the chosen creatures are sacrificed at the same time.
+- 2018-12-07 (wotc): If any player controls no creatures, that player simply doesn’t sacrifice anything. Each other player still sacrifices a creature.
+- 2018-12-07 (wotc): Slum Reaper may be the creature its controller sacrifices for its own ability.

@@ -1,0 +1,6 @@
+(card "Qilin's Blessing"
+  (oracle-id "31585036-cdc3-47f5-9fc7-913212826f2a")
+  (cost {W})
+  (types instant)
+  ; Target creature gets +2/+2 until end of turn.
+  (spell (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt 2 2)))))

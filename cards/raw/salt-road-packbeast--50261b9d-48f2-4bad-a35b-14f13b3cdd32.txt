@@ -1,0 +1,10 @@
+name: Salt Road Packbeast
+oracle_id: 50261b9d-48f2-4bad-a35b-14f13b3cdd32
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Beast
+power/toughness: 4/3
+oracle_text:
+  Affinity for creatures (This spell costs {1} less to cast for each creature you control.)
+  When this creature enters, draw a card.
+keywords: Affinity

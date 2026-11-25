@@ -1,0 +1,10 @@
+(card "Arc Runner"
+  (oracle-id "9bbee1a5-2eb0-4fad-9524-4ad9cc5ca998")
+  (cost {2}{R})
+  (types creature)
+  (subtypes elemental ox)
+  (pt 5 1)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste)
+  ; At the beginning of the end step, sacrifice this creature.
+  (triggered (step-begins end) (sacrifice this)))

@@ -1,0 +1,11 @@
+name: Ghalta the Unstoppable
+oracle_id: 8e5ea773-a60b-4502-9db5-ce93fa61cc89
+layout: normal
+mana_cost: {8}{G}
+type_line: Legendary Creature — Elder Dinosaur
+power/toughness: 8/8
+oracle_text:
+  This spell costs {X} less to cast, where X is the greatest power among creatures you control.
+  Trample
+  Other creatures you control have trample.
+keywords: Trample

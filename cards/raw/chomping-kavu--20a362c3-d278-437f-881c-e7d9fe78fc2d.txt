@@ -1,0 +1,10 @@
+name: Chomping Kavu
+oracle_id: 20a362c3-d278-437f-881c-e7d9fe78fc2d
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Kavu
+power/toughness: 3/3
+oracle_text:
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  This creature can't be blocked by creatures with power 2 or less.
+keywords: Backup

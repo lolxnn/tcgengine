@@ -1,0 +1,5 @@
+name: Festering Gulch
+oracle_id: 9d3b60af-3e38-4d36-95fc-11b31c38f955
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Desert is a land subtype with no special meaning. It doesn’t grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

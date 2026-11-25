@@ -1,0 +1,9 @@
+(card "Thundering Wurm"
+  (oracle-id "cdab50a8-1e02-4ba5-8c09-e2837e7652f7")
+  (cost {2}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 4 4)
+  ; When this creature enters, sacrifice it unless you discard a land card.
+  (triggered (enters x (is this))
+    (unless-pays you (cost (discard d (cards-in you hand land))) (sacrifice this))))

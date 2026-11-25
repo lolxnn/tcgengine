@@ -1,0 +1,11 @@
+(card "Heirs of Stromkirk"
+  (oracle-id "7149de06-d676-47bc-a50f-e1058d89c890")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes vampire)
+  (pt 2 2)
+  ; Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+  (keyword intimidate)
+  ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (put-counters this +1/+1 1)))

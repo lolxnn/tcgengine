@@ -1,0 +1,9 @@
+name: Frostveil Ambush
+oracle_id: 5cf069cf-3a10-4427-a02b-5405429b5652
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  Tap up to two target creatures. Those creatures don't untap during their controller's next untap step.
+  Cycling {1} ({1}, Discard this card: Draw a card.)
+keywords: Cycling

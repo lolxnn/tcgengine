@@ -1,0 +1,8 @@
+(card "Insomnia, Crown City"
+  (oracle-id "b7140f72-91b6-4be4-8d71-c019e64c2351")
+  (types land)
+  (subtypes town)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B))))

@@ -1,0 +1,6 @@
+(card "Tyrant's Machine"
+  (oracle-id "d9cb3d86-cb3a-4e2e-a24e-ed3cfe5233d0")
+  (cost {2})
+  (types artifact)
+  ; {4}, {T}: Tap target creature.
+  (activated (cost {4} (tap)) (target t creature-permanent) (tap t)))

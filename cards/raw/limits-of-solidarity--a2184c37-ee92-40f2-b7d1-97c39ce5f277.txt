@@ -1,0 +1,9 @@
+name: Limits of Solidarity
+oracle_id: a2184c37-ee92-40f2-b7d1-97c39ce5f277
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

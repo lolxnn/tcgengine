@@ -1,0 +1,8 @@
+name: Forgotten Sentinel
+oracle_id: 9bd4a0bd-d10c-434a-8254-89f38740aafd
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Golem
+power/toughness: 4/3
+oracle_text:
+  This creature enters tapped.

@@ -1,0 +1,11 @@
+(card "Improvised Armor"
+  (oracle-id "aca7c0a7-b365-421e-aeb0-49d3a9873e4f")
+  (cost {3}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+5.
+  (static (affect (enchanted) (modify-pt 2 5)))
+  ; Cycling {3} ({3}, Discard this card: Draw a card.)
+  (keyword cycling {3}))

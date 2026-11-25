@@ -1,0 +1,8 @@
+name: Stonewood Invoker
+oracle_id: 9d277206-9156-4dc9-bdd2-9d9219787735
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Mutant
+power/toughness: 2/2
+oracle_text:
+  {7}{G}: This creature gets +5/+5 until end of turn.

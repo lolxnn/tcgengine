@@ -1,0 +1,8 @@
+name: Pride of Lions
+oracle_id: 5b5e0df8-f8f0-40a1-9814-89d73a026ad0
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Cat
+power/toughness: 4/4
+oracle_text:
+  You may have this creature assign its combat damage as though it weren't blocked.

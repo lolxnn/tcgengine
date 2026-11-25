@@ -1,0 +1,5 @@
+name: Mist Raven
+oracle_id: 12654457-3aae-4046-a976-8e41c3f78927
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): Mist Raven’s ability is mandatory. If Mist Raven is the only creature on the battlefield when its ability triggers, you must choose it as the target.

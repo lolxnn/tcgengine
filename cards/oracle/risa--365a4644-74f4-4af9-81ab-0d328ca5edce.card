@@ -1,0 +1,10 @@
+(card "Risa"
+  (oracle-id "365a4644-74f4-4af9-81ab-0d328ca5edce")
+  (types land)
+  (subtypes planet)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {G} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of G W))))

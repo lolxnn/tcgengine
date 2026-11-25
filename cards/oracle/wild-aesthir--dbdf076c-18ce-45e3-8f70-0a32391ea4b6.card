@@ -1,0 +1,12 @@
+(card "Wild Aesthir"
+  (oracle-id "dbdf076c-18ce-45e3-8f70-0a32391ea4b6")
+  (cost {2}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike)
+  ; {W}{W}: This creature gets +2/+0 until end of turn. Activate only once each turn.
+  (activated (cost {W}{W}) :once-each-turn
+    (effect :end-of-turn (affect this (modify-pt 2 0)))))

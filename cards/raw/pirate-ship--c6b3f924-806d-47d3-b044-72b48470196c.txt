@@ -1,0 +1,10 @@
+name: Pirate Ship
+oracle_id: c6b3f924-806d-47d3-b044-72b48470196c
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Human Pirate
+power/toughness: 4/3
+oracle_text:
+  This creature can't attack unless defending player controls an Island.
+  {T}: This creature deals 1 damage to any target.
+  When you control no Islands, sacrifice this creature.

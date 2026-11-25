@@ -1,0 +1,5 @@
+name: Arlinn's Wolf
+oracle_id: fe4c0f02-c5fd-4cd5-9f80-0936e3875f1c
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Once a creature with power 3 or greater has blocked this creature, changing the power of the blocking creature won’t cause this creature to become unblocked.

@@ -1,0 +1,8 @@
+name: Ember Shot
+oracle_id: 1f300320-ad98-4812-b34b-54885a86aee9
+layout: normal
+mana_cost: {6}{R}
+type_line: Instant
+oracle_text:
+  Ember Shot deals 3 damage to any target.
+  Draw a card.

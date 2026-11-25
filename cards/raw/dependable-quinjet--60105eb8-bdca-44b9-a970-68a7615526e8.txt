@@ -1,0 +1,11 @@
+name: Dependable Quinjet
+oracle_id: 60105eb8-bdca-44b9-a970-68a7615526e8
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Vehicle
+power/toughness: 3/3
+oracle_text:
+  Flying
+  {T}: Add one mana of any color.
+  Crew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Flying, Crew

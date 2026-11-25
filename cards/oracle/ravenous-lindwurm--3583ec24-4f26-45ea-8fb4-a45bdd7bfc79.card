@@ -1,0 +1,8 @@
+(card "Ravenous Lindwurm"
+  (oracle-id "3583ec24-4f26-45ea-8fb4-a45bdd7bfc79")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 6 6)
+  ; When this creature enters, you gain 4 life.
+  (triggered (enters x (is this)) (gain-life you 4)))

@@ -1,0 +1,7 @@
+name: Dust to Dust
+oracle_id: b17eb586-0272-4d02-be75-de06ea044b6f
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Exile two target artifacts.

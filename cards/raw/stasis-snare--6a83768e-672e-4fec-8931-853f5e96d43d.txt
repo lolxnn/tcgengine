@@ -1,0 +1,9 @@
+name: Stasis Snare
+oracle_id: 6a83768e-672e-4fec-8931-853f5e96d43d
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  When this enchantment enters, exile target creature an opponent controls until this enchantment leaves the battlefield.
+keywords: Flash

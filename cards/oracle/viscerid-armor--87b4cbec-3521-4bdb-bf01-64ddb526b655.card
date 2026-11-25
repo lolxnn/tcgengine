@@ -1,0 +1,11 @@
+(card "Viscerid Armor"
+  (oracle-id "87b4cbec-3521-4bdb-bf01-64ddb526b655")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; {1}{U}: Return this Aura to its owner's hand.
+  (activated (cost {1}{U}) (move this :to hand)))

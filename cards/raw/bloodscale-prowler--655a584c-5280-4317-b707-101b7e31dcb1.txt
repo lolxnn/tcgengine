@@ -1,0 +1,9 @@
+name: Bloodscale Prowler
+oracle_id: 655a584c-5280-4317-b707-101b7e31dcb1
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Lizard Warrior
+power/toughness: 3/1
+oracle_text:
+  Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)
+keywords: Bloodthirst

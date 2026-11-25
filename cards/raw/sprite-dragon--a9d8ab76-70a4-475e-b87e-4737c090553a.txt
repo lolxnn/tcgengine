@@ -1,0 +1,10 @@
+name: Sprite Dragon
+oracle_id: a9d8ab76-70a4-475e-b87e-4737c090553a
+layout: normal
+mana_cost: {U}{R}
+type_line: Creature — Faerie Dragon
+power/toughness: 1/1
+oracle_text:
+  Flying, haste
+  Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.
+keywords: Flying, Haste

@@ -1,0 +1,15 @@
+(card "Hit-Monkey"
+  (oracle-id "e27d1993-8d83-449d-8a64-8b66086db995")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes monkey assassin)
+  (pt 3 3)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Reach, vigilance, deathtouch, hexproof, haste
+  (keyword reach)
+  (keyword vigilance)
+  (keyword deathtouch)
+  (keyword hexproof)
+  (keyword haste))

@@ -1,0 +1,10 @@
+(card "Rootrider Faun"
+  (oracle-id "87bedc9b-b4d2-41b6-b9f1-e1aeb8e75ec3")
+  (cost {1}{G})
+  (types creature)
+  (subtypes satyr scout)
+  (pt 1 3)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G))))

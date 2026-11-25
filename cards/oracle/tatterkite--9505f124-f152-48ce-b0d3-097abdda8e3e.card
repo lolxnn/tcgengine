@@ -1,0 +1,10 @@
+(card "Tatterkite"
+  (oracle-id "9505f124-f152-48ce-b0d3-097abdda8e3e")
+  (cost {3})
+  (types artifact creature)
+  (subtypes scarecrow)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; This creature can't have counters put on it.
+  (static (affect this (cant-have-counters))))

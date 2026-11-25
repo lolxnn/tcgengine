@@ -1,0 +1,8 @@
+(card "Hot Dog Cart"
+  (oracle-id "cf27f1f8-2d95-4a00-97f8-72a244837f08")
+  (cost {3})
+  (types artifact)
+  ; When this artifact enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (enters x (is this)) (create-food 1))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

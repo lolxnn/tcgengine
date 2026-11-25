@@ -1,0 +1,10 @@
+(card "Unflinching Hortimancer"
+  (oracle-id "7cd0bd74-2463-4e9d-9802-69ac4ef6d543")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 1)
+  ; Ward {1} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)
+  (keyword ward {1})
+  ; Whenever you gain life, put a +1/+1 counter on this creature.
+  (triggered (gains-life p you) (put-counters this +1/+1 1)))

@@ -1,0 +1,9 @@
+name: Lush Oasis
+oracle_id: b6a965eb-cffb-41c1-925a-7cf3e8e2f248
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  When this land enters, it deals 1 damage to target opponent.
+  {T}: Add {G} or {U}.

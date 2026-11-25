@@ -1,0 +1,9 @@
+(card "Demon's Due"
+  (oracle-id "bf65a5f5-5536-4616-a09e-2416439c7bc6")
+  (cost {3}{B})
+  (types instant)
+  ; Scry 2, then draw two cards. You lose 2 life.
+  (spell
+    (scry you 2)
+    (draw you 2)
+    (lose-life you 2)))

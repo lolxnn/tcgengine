@@ -1,0 +1,9 @@
+name: Tatterkite
+oracle_id: 9505f124-f152-48ce-b0d3-097abdda8e3e
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): A spell or ability whose effect would put a counter on Tatterkite simply doesn't affect it. The spell or ability isn't countered. If it would put counters on any other creatures, it continues to do so.
+- 2008-05-01 (wotc): If Tatterkite is dealt damage by a creature with wither, that damage has no effect. It's not prevented; it just doesn't do anything. Abilities that trigger on damage being dealt will still trigger.
+- 2008-05-01 (wotc): If Tatterkite would enter with counters on it, it enters but doesn't have those counters. For example, if an effect grants it persist and then it's destroyed, it returns to the battlefield without a -1/-1 counter on it.
+- 2008-05-01 (wotc): Tatterkite's ability prevents any kind of counter from being placed on it, not just -1/-1 counters.
+- 2008-05-01 (wotc): You can't pay a cost that includes putting a counter on Tatterkite. For example, if Tatterkite is the only creature you control, you can't cast Scarscale Ritual because you can't pay the additional cost.

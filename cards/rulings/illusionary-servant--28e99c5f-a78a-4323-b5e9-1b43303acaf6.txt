@@ -1,0 +1,5 @@
+name: Illusionary Servant
+oracle_id: 28e99c5f-a78a-4323-b5e9-1b43303acaf6
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If Illusionary Servant becomes the target of a spell or ability, Illusionary Servant’s ability triggers and is put on the stack on top of that spell or ability. Illusionary Servant’s ability will resolve (causing it to be sacrificed) first. Unless the spell or ability has another target, it will then be countered when it tries to resolve for having no legal targets.

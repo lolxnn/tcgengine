@@ -1,0 +1,5 @@
+name: Timberland Guide
+oracle_id: bd8ba76f-d9e1-4c4d-83e1-6782fa3d01ba
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): You may choose Timberland Guide as the target of its own ability.

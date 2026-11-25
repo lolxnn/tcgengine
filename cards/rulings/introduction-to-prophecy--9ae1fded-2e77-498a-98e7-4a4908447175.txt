@@ -1,0 +1,6 @@
+name: Introduction to Prophecy
+oracle_id: 9ae1fded-2e77-498a-98e7-4a4908447175
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Although you may want to include Lessons in your sideboard if you’re playing with cards that instruct you to learn, Lesson cards can be included in your main deck like other instant or sorcery cards.
+- 2021-04-16 (wotc): Lesson is a spell subtype found on some instant and sorcery cards in the Strixhaven set. The Lesson subtype has no special rules associated with it.

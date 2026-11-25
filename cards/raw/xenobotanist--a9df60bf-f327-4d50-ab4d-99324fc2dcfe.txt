@@ -1,0 +1,8 @@
+name: Xenobotanist
+oracle_id: a9df60bf-f327-4d50-ab4d-99324fc2dcfe
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Vulcan Scientist
+power/toughness: 1/3
+oracle_text:
+  {T}: Add one mana of any color.

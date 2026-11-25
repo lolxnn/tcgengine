@@ -1,0 +1,9 @@
+name: Tel-Jilad Exile
+oracle_id: 58987ca8-ee9b-412e-b08f-440588234e00
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Troll Warrior
+power/toughness: 2/3
+oracle_text:
+  {1}{G}: Regenerate this creature.
+keywords: Regenerate

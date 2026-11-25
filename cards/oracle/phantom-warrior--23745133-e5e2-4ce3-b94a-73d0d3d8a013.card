@@ -1,0 +1,8 @@
+(card "Phantom Warrior"
+  (oracle-id "23745133-e5e2-4ce3-b94a-73d0d3d8a013")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes illusion warrior)
+  (pt 2 2)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable))))

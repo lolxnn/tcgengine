@@ -1,0 +1,8 @@
+(card "Shaman of Spring"
+  (oracle-id "b1ee0250-83ea-45a9-b5e5-3fa74bc7f26b")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf shaman)
+  (pt 2 2)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

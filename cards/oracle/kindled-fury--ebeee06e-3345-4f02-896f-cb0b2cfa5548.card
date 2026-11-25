@@ -1,0 +1,8 @@
+(card "Kindled Fury"
+  (oracle-id "ebeee06e-3345-4f02-896f-cb0b2cfa5548")
+  (cost {R})
+  (types instant)
+  ; Target creature gets +1/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword first-strike))))))

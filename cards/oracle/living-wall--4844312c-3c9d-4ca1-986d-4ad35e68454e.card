@@ -1,0 +1,10 @@
+(card "Living Wall"
+  (oracle-id "4844312c-3c9d-4ca1-986d-4ad35e68454e")
+  (cost {4})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 0 6)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; {1}: Regenerate this creature.
+  (activated (cost {1}) (regenerate this)))

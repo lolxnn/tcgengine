@@ -1,0 +1,8 @@
+name: Mudbutton Torchrunner
+oracle_id: 045b2b84-96bd-46fb-8aae-a33968e741c7
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, it deals 3 damage to any target.

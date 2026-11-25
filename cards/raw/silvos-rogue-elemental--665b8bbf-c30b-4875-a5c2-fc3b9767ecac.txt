@@ -1,0 +1,10 @@
+name: Silvos, Rogue Elemental
+oracle_id: 665b8bbf-c30b-4875-a5c2-fc3b9767ecac
+layout: normal
+mana_cost: {3}{G}{G}{G}
+type_line: Legendary Creature — Elemental
+power/toughness: 8/5
+oracle_text:
+  Trample
+  {G}: Regenerate Silvos.
+keywords: Regenerate, Trample

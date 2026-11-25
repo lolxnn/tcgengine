@@ -1,0 +1,9 @@
+(card "Contradict"
+  (oracle-id "a48f259a-99a0-49c7-a11b-6e796f8a12f4")
+  (cost {3}{U}{U})
+  (types instant)
+  ; Counter target spell.
+  ; Draw a card.
+  (spell
+    (target s (spells)) (counter s)
+    (draw you 1)))

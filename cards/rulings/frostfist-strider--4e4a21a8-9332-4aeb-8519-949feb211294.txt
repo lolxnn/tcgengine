@@ -1,0 +1,10 @@
+name: Frostfist Strider
+oracle_id: 4e4a21a8-9332-4aeb-8519-949feb211294
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Abilities that trigger when a permanent “becomes untapped” won’t trigger if a stun counter is removed instead.
+- 2022-09-09 (wotc): If a permanent has more than one stun counter on it, only one will be removed each time it would become untapped.
+- 2022-09-09 (wotc): If a tapped permanent with a stun counter on it would become untapped, a stun counter will be removed from it instead. This is a replacement effect.
+- 2022-09-09 (wotc): If untapping a permanent is part of a cost (such as that of Halo Fountain’s first ability), you may pay that cost by “untapping” a tapped permanent with a stun counter on it. The stun counter will be removed and the creature will remain tapped. However, the cost will still be paid.
+- 2022-09-09 (wotc): Stun counters replace untapping for any reason, including players untapping tapped permanents during their untap steps.
+- 2022-09-09 (wotc): You may choose a creature that is already tapped as the target of Frostfist Strider’s last ability.

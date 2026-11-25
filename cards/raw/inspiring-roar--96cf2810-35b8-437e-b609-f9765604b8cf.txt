@@ -1,0 +1,7 @@
+name: Inspiring Roar
+oracle_id: 96cf2810-35b8-437e-b609-f9765604b8cf
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  Put a +1/+1 counter on each creature you control.

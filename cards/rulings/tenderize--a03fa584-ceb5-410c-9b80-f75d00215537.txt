@@ -1,0 +1,5 @@
+name: Tenderize
+oracle_id: a03fa584-ceb5-410c-9b80-f75d00215537
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): If either target is an illegal target as Tenderize resolves, the creature you control won't deal damage.

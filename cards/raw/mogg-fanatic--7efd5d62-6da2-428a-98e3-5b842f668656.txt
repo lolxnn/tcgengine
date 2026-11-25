@@ -1,0 +1,8 @@
+name: Mogg Fanatic
+oracle_id: 7efd5d62-6da2-428a-98e3-5b842f668656
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin
+power/toughness: 1/1
+oracle_text:
+  Sacrifice this creature: It deals 1 damage to any target.

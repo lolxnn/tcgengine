@@ -1,0 +1,9 @@
+name: Sea Scryer
+oracle_id: f17954dd-c8e0-4983-b81e-5440cca41afc
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add {U}.

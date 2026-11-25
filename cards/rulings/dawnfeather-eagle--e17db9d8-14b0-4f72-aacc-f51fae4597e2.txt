@@ -1,0 +1,6 @@
+name: Dawnfeather Eagle
+oracle_id: e17db9d8-14b0-4f72-aacc-f51fae4597e2
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): Dawnfeather Eagle’s triggered ability affects itself.
+- 2017-02-09 (wotc): The set of creatures affected by Dawnfeather Eagle’s triggered ability is determined as the ability resolves. Creatures you begin to control later in the turn and permanents you control that become creatures later in the turn won’t get +1/+1 or gain vigilance.

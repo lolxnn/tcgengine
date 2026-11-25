@@ -1,0 +1,10 @@
+(card "Sengir Bats"
+  (oracle-id "ade8f21a-a7bb-4bd9-a7f2-9fa3060ff1e8")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes bat)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.
+  (triggered (dies x (and creature (dealt-damage-by this))) (put-counters this +1/+1 1)))

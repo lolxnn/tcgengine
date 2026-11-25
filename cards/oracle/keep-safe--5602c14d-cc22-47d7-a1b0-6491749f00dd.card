@@ -1,0 +1,10 @@
+(card "Keep Safe"
+  (oracle-id "5602c14d-cc22-47d7-a1b0-6491749f00dd")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell that targets a permanent you control.
+  ; Draw a card.
+  (spell
+    (target t (spells (targets (and (in-zone battlefield) (controlled-by you)))))
+    (counter t)
+    (draw you 1)))

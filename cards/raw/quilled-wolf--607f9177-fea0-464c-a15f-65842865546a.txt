@@ -1,0 +1,8 @@
+name: Quilled Wolf
+oracle_id: 607f9177-fea0-464c-a15f-65842865546a
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Wolf
+power/toughness: 2/2
+oracle_text:
+  {5}{G}: This creature gets +4/+4 until end of turn.

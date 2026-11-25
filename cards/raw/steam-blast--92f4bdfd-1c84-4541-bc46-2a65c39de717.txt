@@ -1,0 +1,7 @@
+name: Steam Blast
+oracle_id: 92f4bdfd-1c84-4541-bc46-2a65c39de717
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Steam Blast deals 2 damage to each creature and each player.

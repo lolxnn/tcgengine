@@ -1,0 +1,10 @@
+(card "Battlefly Swarm"
+  (oracle-id "1396e7f1-ac91-4778-9f71-493c7a44bd51")
+  (cost {B})
+  (types creature)
+  (subtypes phyrexian insect)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {B}: This creature gains deathtouch until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (add-ability (keyword deathtouch))))))

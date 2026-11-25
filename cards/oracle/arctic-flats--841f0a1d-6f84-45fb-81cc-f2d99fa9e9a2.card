@@ -1,0 +1,8 @@
+(card "Arctic Flats"
+  (oracle-id "841f0a1d-6f84-45fb-81cc-f2d99fa9e9a2")
+  (supertypes snow)
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {G} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of G W))))

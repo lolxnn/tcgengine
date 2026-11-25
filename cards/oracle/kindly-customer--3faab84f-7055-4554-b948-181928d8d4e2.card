@@ -1,0 +1,8 @@
+(card "Kindly Customer"
+  (oracle-id "3faab84f-7055-4554-b948-181928d8d4e2")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human citizen)
+  (pt 1 1)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

@@ -1,0 +1,10 @@
+(card "Noggle Bridgebreaker"
+  (oracle-id "d7e127e4-56fd-4116-9c1a-421beab58e5c")
+  (cost {2}{U/R}{U/R})
+  (types creature)
+  (subtypes noggle rogue)
+  (pt 4 3)
+  ; When this creature enters, return a land you control to its owner's hand.
+  (triggered (enters x (is this))
+    (choose c (permanents (and land (controlled-by you))) :by you)
+    (move c :to hand)))

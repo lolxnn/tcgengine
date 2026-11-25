@@ -1,0 +1,5 @@
+name: Playful Shove
+oracle_id: 2094fb68-3859-401f-97f2-c8bae64a4822
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If the target is illegal as Playful Shove tries to resolve, it won’t resolve and none of its effects will happen. You won’t draw a card.

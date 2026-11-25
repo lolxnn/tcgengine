@@ -1,0 +1,10 @@
+name: Baleful Ammit
+oracle_id: 1cfa9f7d-ef1f-4907-aeb1-15c0df33fccc
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Crocodile Demon
+power/toughness: 4/3
+oracle_text:
+  Lifelink
+  When this creature enters, put a -1/-1 counter on target creature you control.
+keywords: Lifelink

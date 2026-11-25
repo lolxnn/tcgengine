@@ -1,0 +1,8 @@
+(card "Rampart Crawler"
+  (oracle-id "302c0400-043d-42fa-abbb-488e520116ba")
+  (cost {B})
+  (types creature)
+  (subtypes lizard mercenary)
+  (pt 1 1)
+  ; This creature can't be blocked by Walls.
+  (static (affect this (block-restriction (not (subtype wall))))))

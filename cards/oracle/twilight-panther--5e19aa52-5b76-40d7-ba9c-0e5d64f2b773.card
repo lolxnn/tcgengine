@@ -1,0 +1,8 @@
+(card "Twilight Panther"
+  (oracle-id "5e19aa52-5b76-40d7-ba9c-0e5d64f2b773")
+  (cost {W})
+  (types creature)
+  (subtypes cat spirit)
+  (pt 1 2)
+  ; {B}: This creature gains deathtouch until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (add-ability (keyword deathtouch))))))

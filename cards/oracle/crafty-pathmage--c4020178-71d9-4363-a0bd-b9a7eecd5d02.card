@@ -1,0 +1,10 @@
+(card "Crafty Pathmage"
+  (oracle-id "c4020178-71d9-4363-a0bd-b9a7eecd5d02")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; {T}: Target creature with power 2 or less can't be blocked this turn.
+  (activated (cost (tap))
+    (target t (permanents (and creature (power <= 2))))
+    (effect :end-of-turn (affect t (unblockable)))))

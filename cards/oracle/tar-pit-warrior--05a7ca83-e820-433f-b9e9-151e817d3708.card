@@ -1,0 +1,8 @@
+(card "Tar Pit Warrior"
+  (oracle-id "05a7ca83-e820-433f-b9e9-151e817d3708")
+  (cost {2}{B})
+  (types creature)
+  (subtypes cyclops warrior)
+  (pt 3 4)
+  ; When this creature becomes the target of a spell or ability, sacrifice it.
+  (triggered (becomes-target t (is this)) (sacrifice this)))

@@ -1,0 +1,8 @@
+name: Akoum Boulderfoot
+oracle_id: c16367eb-1c0a-4197-8e2f-2d74e4381024
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Giant Warrior
+power/toughness: 4/5
+oracle_text:
+  When this creature enters, it deals 1 damage to any target.

@@ -1,0 +1,6 @@
+(card "Altar's Light"
+  (oracle-id "fa9b6be2-b88c-4302-b7e2-faf25a60bcb9")
+  (cost {2}{W}{W})
+  (types instant)
+  ; Exile target artifact or enchantment.
+  (spell (target t (permanents (or artifact enchantment))) (exile t)))

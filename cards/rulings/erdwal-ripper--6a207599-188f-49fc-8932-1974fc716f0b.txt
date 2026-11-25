@@ -1,0 +1,6 @@
+name: Erdwal Ripper
+oracle_id: 6a207599-188f-49fc-8932-1974fc716f0b
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): If this creature deals combat damage to multiple players simultaneously, perhaps because some combat damage was redirected, its ability will trigger for each of those players.
+- 2011-01-22 (wotc): The +1/+1 counter isn’t put on the creature in time to increase the amount of combat damage dealt during that combat step.

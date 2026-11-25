@@ -1,0 +1,12 @@
+(card "Primal Druid"
+  (oracle-id "d031d7d2-1e41-4201-9073-c4c1be182ba4")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 0 3)
+  ; When this creature dies, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (triggered (dies x (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

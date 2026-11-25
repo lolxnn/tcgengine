@@ -1,0 +1,7 @@
+name: Wander Off
+oracle_id: b14d3226-adc2-4bdd-9e69-fefdc946ac04
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  Exile target creature.

@@ -1,0 +1,9 @@
+name: Slagwurm Armor
+oracle_id: 20b60c93-124b-42c8-93fb-63bbd1888658
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +0/+6.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

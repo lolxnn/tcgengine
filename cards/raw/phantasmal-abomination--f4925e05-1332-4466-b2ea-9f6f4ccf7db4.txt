@@ -1,0 +1,10 @@
+name: Phantasmal Abomination
+oracle_id: f4925e05-1332-4466-b2ea-9f6f4ccf7db4
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Illusion
+power/toughness: 5/5
+oracle_text:
+  Defender
+  When this creature becomes the target of a spell or ability, sacrifice it.
+keywords: Defender

@@ -1,0 +1,10 @@
+name: Appendage Amalgam
+oracle_id: 9fb95813-05e5-4aa0-bab9-53d8a071fe6a
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment Creature — Horror
+power/toughness: 3/2
+oracle_text:
+  Flash
+  Whenever this creature attacks, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Surveil, Flash

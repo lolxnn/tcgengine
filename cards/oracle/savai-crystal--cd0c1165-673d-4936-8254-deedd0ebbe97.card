@@ -1,0 +1,8 @@
+(card "Savai Crystal"
+  (oracle-id "cd0c1165-673d-4936-8254-deedd0ebbe97")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {R}, {W}, or {B}.
+  (activated (cost (tap)) (add-mana you (one-of R W B)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

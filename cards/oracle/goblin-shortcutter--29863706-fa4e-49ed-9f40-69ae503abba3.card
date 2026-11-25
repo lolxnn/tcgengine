@@ -1,0 +1,10 @@
+(card "Goblin Shortcutter"
+  (oracle-id "29863706-fa4e-49ed-9f40-69ae503abba3")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin scout)
+  (pt 2 1)
+  ; When this creature enters, target creature can't block this turn.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-block)))))

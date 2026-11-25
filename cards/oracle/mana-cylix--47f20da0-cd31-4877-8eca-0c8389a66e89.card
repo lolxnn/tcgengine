@@ -1,0 +1,6 @@
+(card "Mana Cylix"
+  (oracle-id "47f20da0-cd31-4877-8eca-0c8389a66e89")
+  (cost {1})
+  (types artifact)
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G))))

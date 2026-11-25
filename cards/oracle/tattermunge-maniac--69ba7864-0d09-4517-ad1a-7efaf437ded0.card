@@ -1,0 +1,8 @@
+(card "Tattermunge Maniac"
+  (oracle-id "69ba7864-0d09-4517-ad1a-7efaf437ded0")
+  (cost {R/G})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 1)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

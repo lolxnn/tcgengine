@@ -1,0 +1,11 @@
+(card "Crippling Chill"
+  (oracle-id "4459117a-d11c-44f4-9aac-caefc5b2d6f2")
+  (cost {2}{U})
+  (types instant)
+  ; Tap target creature. It doesn't untap during its controller's next untap step.
+  ; Draw a card.
+  (spell
+    (target t (permanents creature))
+    (tap t)
+    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step)))
+    (draw you 1)))

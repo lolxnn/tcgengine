@@ -1,0 +1,8 @@
+(card "Savannah Sage"
+  (oracle-id "7e6cfec7-3b54-43db-853a-27c164776a5f")
+  (cost {1}{W})
+  (types creature)
+  (subtypes cat cleric)
+  (pt 2 2)
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2)))

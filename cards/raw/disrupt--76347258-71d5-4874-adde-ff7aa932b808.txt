@@ -1,0 +1,8 @@
+name: Disrupt
+oracle_id: 76347258-71d5-4874-adde-ff7aa932b808
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Counter target instant or sorcery spell unless its controller pays {1}.
+  Draw a card.

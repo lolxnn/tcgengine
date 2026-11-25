@@ -1,0 +1,8 @@
+name: Phantom Ninja
+oracle_id: e7a13f43-1171-4808-9964-c5ad424027cb
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Illusion Ninja
+power/toughness: 2/2
+oracle_text:
+  This creature can't be blocked.

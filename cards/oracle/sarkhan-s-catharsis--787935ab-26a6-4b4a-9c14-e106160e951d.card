@@ -1,0 +1,6 @@
+(card "Sarkhan's Catharsis"
+  (oracle-id "787935ab-26a6-4b4a-9c14-e106160e951d")
+  (cost {4}{R})
+  (types instant)
+  ; Sarkhan's Catharsis deals 5 damage to target player or planeswalker.
+  (spell (target p (players-or (permanents planeswalker))) (damage this 5 p)))

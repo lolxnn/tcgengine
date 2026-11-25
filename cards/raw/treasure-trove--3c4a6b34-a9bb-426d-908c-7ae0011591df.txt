@@ -1,0 +1,7 @@
+name: Treasure Trove
+oracle_id: 3c4a6b34-a9bb-426d-908c-7ae0011591df
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment
+oracle_text:
+  {2}{U}{U}: Draw a card.

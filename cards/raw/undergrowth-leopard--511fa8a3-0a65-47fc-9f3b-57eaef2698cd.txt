@@ -1,0 +1,10 @@
+name: Undergrowth Leopard
+oracle_id: 511fa8a3-0a65-47fc-9f3b-57eaef2698cd
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Cat
+power/toughness: 2/2
+oracle_text:
+  Vigilance
+  {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+keywords: Vigilance

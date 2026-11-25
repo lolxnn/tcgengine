@@ -1,0 +1,10 @@
+(card "Utvara Scalper"
+  (oracle-id "58e754ad-88b4-47c5-b105-8b50e54143c8")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin scout)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

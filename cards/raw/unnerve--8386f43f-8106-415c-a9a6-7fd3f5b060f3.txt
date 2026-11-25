@@ -1,0 +1,7 @@
+name: Unnerve
+oracle_id: 8386f43f-8106-415c-a9a6-7fd3f5b060f3
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Each opponent discards two cards.

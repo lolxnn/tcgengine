@@ -1,0 +1,7 @@
+name: Scorching Shot
+oracle_id: e13113ba-1923-493c-a48d-ca320b7adbde
+layout: normal
+mana_cost: {R}{R}
+type_line: Sorcery
+oracle_text:
+  Scorching Shot deals 5 damage to target creature.

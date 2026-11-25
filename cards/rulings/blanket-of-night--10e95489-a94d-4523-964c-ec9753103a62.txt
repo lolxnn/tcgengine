@@ -1,0 +1,12 @@
+name: Blanket of Night
+oracle_id: 10e95489-a94d-4523-964c-ec9753103a62
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Anything which counts the number of Swamps on the battlefield will not double count an actual Swamp card while Blanket of Night is on the battlefield.
+- 2004-10-04 (wotc): It can affect lands which do not produce mana.
+- 2004-10-04 (wotc): More than one Blanket of Night has no meaningful additional effect.
+- 2004-10-04 (wotc): The ability is a land type change effect so it is ordered along with other land type change effects in the order they entered the battlefield.
+- 2004-10-04 (wotc): The land can now be tapped for black mana in addition to any other abilities it already has. This works just as if the text “{T}: Add {B}” was added to each mana-producing land. In other words, the land can be tapped for its own ability _or_ it can be tapped for black mana. Not both.
+- 2004-10-04 (wotc): The lands do not get the name “Swamp” in addition to their current name. This is a reversal of older rulings.
+- 2004-10-04 (wotc): Whether the land is a basic land or not is unchanged by this effect.
+- 2006-10-15 (wotc): If this effect is applied to a snow land, the land is now a snow Swamp and not just a regular Swamp.

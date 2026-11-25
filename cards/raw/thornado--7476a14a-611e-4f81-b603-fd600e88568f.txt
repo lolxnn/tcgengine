@@ -1,0 +1,9 @@
+name: Thornado
+oracle_id: 7476a14a-611e-4f81-b603-fd600e88568f
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Destroy target creature with flying.
+  Cycling {1}{G} ({1}{G}, Discard this card: Draw a card.)
+keywords: Cycling

@@ -1,0 +1,8 @@
+name: Staunch Defenders
+oracle_id: ec8bf245-4b2c-432b-9b2a-8d7b9224258c
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, you gain 4 life.

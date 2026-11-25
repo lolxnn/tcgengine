@@ -1,0 +1,14 @@
+(card "Slipstream Serpent"
+  (oracle-id "aa1152cb-255f-43fa-81f5-430304ce4d98")
+  (cost {7}{U})
+  (types creature)
+  (subtypes serpent)
+  (pt 6 6)
+  ; This creature can't attack unless defending player controls an Island.
+  (static (affect this
+    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d)))))))
+  ; When you control no Islands, sacrifice this creature.
+  (triggered (state (not (exists (permanents (and land (subtype island) (controlled-by you))))))
+    (sacrifice this))
+  ; Morph {5}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {5}{U}))

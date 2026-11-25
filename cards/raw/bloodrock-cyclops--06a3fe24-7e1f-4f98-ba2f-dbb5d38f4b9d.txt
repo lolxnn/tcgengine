@@ -1,0 +1,8 @@
+name: Bloodrock Cyclops
+oracle_id: 06a3fe24-7e1f-4f98-ba2f-dbb5d38f4b9d
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Cyclops
+power/toughness: 3/3
+oracle_text:
+  This creature attacks each combat if able.

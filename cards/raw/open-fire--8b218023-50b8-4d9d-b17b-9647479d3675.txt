@@ -1,0 +1,7 @@
+name: Open Fire
+oracle_id: 8b218023-50b8-4d9d-b17b-9647479d3675
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Open Fire deals 3 damage to any target.

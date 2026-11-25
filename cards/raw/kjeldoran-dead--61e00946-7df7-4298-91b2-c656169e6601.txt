@@ -1,0 +1,10 @@
+name: Kjeldoran Dead
+oracle_id: 61e00946-7df7-4298-91b2-c656169e6601
+layout: normal
+mana_cost: {B}
+type_line: Creature — Skeleton
+power/toughness: 3/1
+oracle_text:
+  When this creature enters, sacrifice a creature.
+  {B}: Regenerate this creature.
+keywords: Regenerate

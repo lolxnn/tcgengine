@@ -1,0 +1,8 @@
+name: Healer of the Glade
+oracle_id: 2701b912-b672-4764-97f7-51c444f754f2
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elemental
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, you gain 3 life.

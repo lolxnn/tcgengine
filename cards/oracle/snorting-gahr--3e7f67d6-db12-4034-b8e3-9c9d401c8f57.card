@@ -1,0 +1,9 @@
+(card "Snorting Gahr"
+  (oracle-id "3e7f67d6-db12-4034-b8e3-9c9d401c8f57")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes rhino beast)
+  (pt 3 3)
+  ; Whenever this creature becomes blocked, it gets +2/+2 until end of turn.
+  (triggered (becomes-blocked a (is this))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

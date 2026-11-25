@@ -1,0 +1,8 @@
+(card "Monk Realist"
+  (oracle-id "8df64d89-64ee-4388-826d-dd091db4510a")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human monk cleric)
+  (pt 1 1)
+  ; When this creature enters, destroy target enchantment.
+  (triggered (enters x (is this)) (target t (permanents enchantment)) (destroy t)))

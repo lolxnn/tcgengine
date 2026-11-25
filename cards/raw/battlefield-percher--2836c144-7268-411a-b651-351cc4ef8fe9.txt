@@ -1,0 +1,11 @@
+name: Battlefield Percher
+oracle_id: 2836c144-7268-411a-b651-351cc4ef8fe9
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Bird
+power/toughness: 2/2
+oracle_text:
+  Flying
+  This creature can block only creatures with flying.
+  {1}{B}: This creature gets +1/+1 until end of turn.
+keywords: Flying

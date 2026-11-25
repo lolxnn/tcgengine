@@ -1,0 +1,5 @@
+name: Miscalculation
+oracle_id: 9078db26-3a54-4a11-9aae-e45c38da7226
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.

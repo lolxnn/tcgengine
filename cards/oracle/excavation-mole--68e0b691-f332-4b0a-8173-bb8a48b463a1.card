@@ -1,0 +1,10 @@
+(card "Excavation Mole"
+  (oracle-id "68e0b691-f332-4b0a-8173-bb8a48b463a1")
+  (cost {2}{G})
+  (types creature)
+  (subtypes mole)
+  (pt 3 3)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, mill three cards.
+  (triggered (enters x (is this)) (mill you 3)))

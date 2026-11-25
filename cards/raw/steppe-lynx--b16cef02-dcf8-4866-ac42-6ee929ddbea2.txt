@@ -1,0 +1,9 @@
+name: Steppe Lynx
+oracle_id: b16cef02-dcf8-4866-ac42-6ee929ddbea2
+layout: normal
+mana_cost: {W}
+type_line: Creature — Cat
+power/toughness: 0/1
+oracle_text:
+  Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+keywords: Landfall

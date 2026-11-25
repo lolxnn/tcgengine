@@ -1,0 +1,10 @@
+name: Mechanical Glider
+oracle_id: d53d1805-c4ec-4b42-a226-3cd78cd2be84
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, attach it to target creature you control.
+  Equipped creature has flying. (It can't be blocked except by creatures with flying or reach.)
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

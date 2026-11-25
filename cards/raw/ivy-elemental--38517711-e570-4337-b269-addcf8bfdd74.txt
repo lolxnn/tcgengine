@@ -1,0 +1,8 @@
+name: Ivy Elemental
+oracle_id: 38517711-e570-4337-b269-addcf8bfdd74
+layout: normal
+mana_cost: {X}{G}
+type_line: Creature — Elemental
+power/toughness: 0/0
+oracle_text:
+  This creature enters with X +1/+1 counters on it.

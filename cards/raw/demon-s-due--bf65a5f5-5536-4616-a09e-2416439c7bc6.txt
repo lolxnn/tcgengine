@@ -1,0 +1,8 @@
+name: Demon's Due
+oracle_id: bf65a5f5-5536-4616-a09e-2416439c7bc6
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  Scry 2, then draw two cards. You lose 2 life.
+keywords: Scry

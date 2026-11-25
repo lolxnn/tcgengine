@@ -1,0 +1,10 @@
+name: Fire Drake
+oracle_id: fd3bcc9b-7d84-478e-aef5-2e44610107c7
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Drake
+power/toughness: 1/2
+oracle_text:
+  Flying
+  {R}: This creature gets +1/+0 until end of turn. Activate only once each turn.
+keywords: Flying

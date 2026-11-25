@@ -1,0 +1,7 @@
+name: Cruel Tutor
+oracle_id: d9353eb6-c7e7-4d85-a0c2-32b1d091881a
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Search your library for a card, then shuffle and put that card on top. You lose 2 life.

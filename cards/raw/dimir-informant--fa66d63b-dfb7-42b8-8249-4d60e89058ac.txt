@@ -1,0 +1,9 @@
+name: Dimir Informant
+oracle_id: fa66d63b-dfb7-42b8-8249-4d60e89058ac
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Rogue
+power/toughness: 1/4
+oracle_text:
+  When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Surveil

@@ -1,0 +1,8 @@
+name: Pouncing Lynx
+oracle_id: d8d92f97-d54c-4954-8324-b9c0a9b96ec2
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat
+power/toughness: 2/1
+oracle_text:
+  During your turn, this creature has first strike.

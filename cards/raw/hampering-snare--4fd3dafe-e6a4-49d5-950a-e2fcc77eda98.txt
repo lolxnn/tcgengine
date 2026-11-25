@@ -1,0 +1,9 @@
+name: Hampering Snare
+oracle_id: 4fd3dafe-e6a4-49d5-950a-e2fcc77eda98
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Creatures your opponents control get -2/-0 until end of turn.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

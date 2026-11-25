@@ -1,0 +1,12 @@
+(card "Pillardrop Rescuer"
+  (oracle-id "5cf9002d-6c04-420b-8c3b-0a17f674bb09")
+  (cost {4}{W})
+  (types creature)
+  (subtypes spirit cleric)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, return target creature card with mana value 3 or less from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard (and creature (mana-value <= 3))))
+    (move t :to hand)))

@@ -1,0 +1,9 @@
+(card "Loam Lion"
+  (oracle-id "18961e25-3feb-4dba-a77f-240a4d664ecb")
+  (cost {W})
+  (types creature)
+  (subtypes cat)
+  (pt 1 1)
+  ; This creature gets +1/+2 as long as you control a Forest.
+  (static :if (exists (permanents (and (subtype forest) (controlled-by you))))
+    (affect this (modify-pt 1 2))))

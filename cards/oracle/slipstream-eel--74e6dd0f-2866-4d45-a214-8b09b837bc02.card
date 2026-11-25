@@ -1,0 +1,11 @@
+(card "Slipstream Eel"
+  (oracle-id "74e6dd0f-2866-4d45-a214-8b09b837bc02")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes fish beast)
+  (pt 6 6)
+  ; This creature can't attack unless defending player controls an Island.
+  (static (affect this
+    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d)))))))
+  ; Cycling {1}{U} ({1}{U}, Discard this card: Draw a card.)
+  (keyword cycling {1}{U}))

@@ -1,0 +1,11 @@
+name: Hushwing Gryff
+oracle_id: a0d615b3-7ee3-43d7-ad37-5f7f1544a8db
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Hippogriff
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Flying
+  Creatures entering don't cause abilities to trigger.
+keywords: Flying, Flash

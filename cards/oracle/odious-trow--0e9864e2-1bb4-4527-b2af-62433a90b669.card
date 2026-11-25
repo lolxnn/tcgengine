@@ -1,0 +1,8 @@
+(card "Odious Trow"
+  (oracle-id "0e9864e2-1bb4-4527-b2af-62433a90b669")
+  (cost {B/G})
+  (types creature)
+  (subtypes troll)
+  (pt 1 1)
+  ; {1}{B/G}: Regenerate this creature.
+  (activated (cost {1}{B/G}) (regenerate this)))

@@ -1,0 +1,5 @@
+name: Isolation at Orthanc
+oracle_id: 6dc6536f-455a-4d7b-beed-a78ec63c0030
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If the target creature's controller has zero cards left in their library when Isolation at Orthanc resolves, that creature becomes the top card of their library.

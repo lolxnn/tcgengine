@@ -1,0 +1,9 @@
+name: Fanning the Flames
+oracle_id: 1d5f0a1c-88e0-4603-97af-8ed47766812e
+layout: normal
+mana_cost: {X}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Fanning the Flames deals X damage to any target.
+keywords: Buyback

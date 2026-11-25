@@ -1,0 +1,7 @@
+name: Fugue
+oracle_id: 724c8a20-bfb3-4c63-8cfa-5ad4c72ebe2f
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Target player discards three cards.

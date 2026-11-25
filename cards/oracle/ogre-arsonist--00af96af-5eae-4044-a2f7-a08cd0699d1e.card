@@ -1,0 +1,8 @@
+(card "Ogre Arsonist"
+  (oracle-id "00af96af-5eae-4044-a2f7-a08cd0699d1e")
+  (cost {4}{R})
+  (types creature)
+  (subtypes ogre)
+  (pt 3 3)
+  ; When this creature enters, destroy target land.
+  (triggered (enters x (is this)) (target t (permanents land)) (destroy t)))

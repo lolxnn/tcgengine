@@ -1,0 +1,10 @@
+(card "Shifting Wall"
+  (oracle-id "7c852dfe-8238-461e-814e-9667807f2cf5")
+  (cost {X})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 0 0)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x)))))

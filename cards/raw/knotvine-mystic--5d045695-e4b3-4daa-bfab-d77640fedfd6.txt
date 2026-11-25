@@ -1,0 +1,8 @@
+name: Knotvine Mystic
+oracle_id: 5d045695-e4b3-4daa-bfab-d77640fedfd6
+layout: normal
+mana_cost: {R}{G}{W}
+type_line: Creature — Elf Druid
+power/toughness: 2/2
+oracle_text:
+  {1}, {T}: Add {R}{G}{W}.

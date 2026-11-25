@@ -1,0 +1,11 @@
+(card "S.H.I.E.L.D. Deployment Drone"
+  (oracle-id "c1669020-8f81-471a-9083-7e9ce3e8f387")
+  (cost {2}{U})
+  (types artifact creature)
+  (subtypes robot)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, create a 1/1 white Soldier creature token.
+  (triggered (enters x (is this))
+    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))

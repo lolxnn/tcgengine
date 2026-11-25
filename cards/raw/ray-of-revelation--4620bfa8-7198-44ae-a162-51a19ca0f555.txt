@@ -1,0 +1,9 @@
+name: Ray of Revelation
+oracle_id: 4620bfa8-7198-44ae-a162-51a19ca0f555
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Destroy target enchantment.
+  Flashback {G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

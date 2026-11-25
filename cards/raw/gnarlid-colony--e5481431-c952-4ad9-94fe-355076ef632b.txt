@@ -1,0 +1,11 @@
+name: Gnarlid Colony
+oracle_id: e5481431-c952-4ad9-94fe-355076ef632b
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Beast
+power/toughness: 2/2
+oracle_text:
+  Kicker {2}{G} (You may pay an additional {2}{G} as you cast this spell.)
+  If this creature was kicked, it enters with two +1/+1 counters on it.
+  Each creature you control with a +1/+1 counter on it has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Kicker

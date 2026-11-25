@@ -1,0 +1,7 @@
+name: Obelisk of Bant
+oracle_id: 3f96dfd3-975a-4595-95c1-d2f04a86cb37
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {G}, {W}, or {U}.

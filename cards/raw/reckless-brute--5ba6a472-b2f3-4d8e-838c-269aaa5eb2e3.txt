@@ -1,0 +1,10 @@
+name: Reckless Brute
+oracle_id: 5ba6a472-b2f3-4d8e-838c-269aaa5eb2e3
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Ogre Warrior
+power/toughness: 3/1
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  This creature attacks each combat if able.
+keywords: Haste

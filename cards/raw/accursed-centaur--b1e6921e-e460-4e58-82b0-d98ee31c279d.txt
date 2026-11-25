@@ -1,0 +1,8 @@
+name: Accursed Centaur
+oracle_id: b1e6921e-e460-4e58-82b0-d98ee31c279d
+layout: normal
+mana_cost: {B}
+type_line: Creature — Zombie Centaur
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, sacrifice a creature.

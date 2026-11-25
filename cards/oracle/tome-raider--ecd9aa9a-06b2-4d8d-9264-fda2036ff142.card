@@ -1,0 +1,10 @@
+(card "Tome Raider"
+  (oracle-id "ecd9aa9a-06b2-4d8d-9264-fda2036ff142")
+  (cost {2}{U})
+  (types creature)
+  (subtypes faerie)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

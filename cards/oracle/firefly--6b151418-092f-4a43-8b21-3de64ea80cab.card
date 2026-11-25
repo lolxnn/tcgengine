@@ -1,0 +1,10 @@
+(card "Firefly"
+  (oracle-id "6b151418-092f-4a43-8b21-3de64ea80cab")
+  (cost {3}{R})
+  (types creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

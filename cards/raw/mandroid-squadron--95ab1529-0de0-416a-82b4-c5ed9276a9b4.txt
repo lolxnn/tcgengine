@@ -1,0 +1,8 @@
+name: Mandroid Squadron
+oracle_id: 95ab1529-0de0-416a-82b4-c5ed9276a9b4
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact Creature — Human Soldier
+power/toughness: 0/4
+oracle_text:
+  When this creature enters, you gain 2 life.

@@ -1,0 +1,10 @@
+name: Grasping Longneck
+oracle_id: bc509d30-ceca-47ef-a574-62c021812014
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment Creature — Horror
+power/toughness: 4/2
+oracle_text:
+  Reach
+  When this creature dies, you gain 2 life.
+keywords: Reach

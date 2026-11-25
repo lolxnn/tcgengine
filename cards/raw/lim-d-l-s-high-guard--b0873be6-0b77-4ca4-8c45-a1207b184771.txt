@@ -1,0 +1,10 @@
+name: Lim-Dûl's High Guard
+oracle_id: b0873be6-0b77-4ca4-8c45-a1207b184771
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Skeleton
+power/toughness: 2/1
+oracle_text:
+  First strike
+  {1}{B}: Regenerate this creature.
+keywords: First strike, Regenerate

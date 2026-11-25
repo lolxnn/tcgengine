@@ -1,0 +1,10 @@
+name: Starlight Snare
+oracle_id: f0691d46-5bf4-4617-8a0a-19d17afb7219
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, tap enchanted creature.
+  Enchanted creature doesn't untap during its controller's untap step.
+keywords: Enchant

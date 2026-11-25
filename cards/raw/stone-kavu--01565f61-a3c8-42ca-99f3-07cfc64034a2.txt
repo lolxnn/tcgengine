@@ -1,0 +1,9 @@
+name: Stone Kavu
+oracle_id: 01565f61-a3c8-42ca-99f3-07cfc64034a2
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Kavu
+power/toughness: 3/3
+oracle_text:
+  {R}: This creature gets +1/+0 until end of turn.
+  {W}: This creature gets +0/+1 until end of turn.

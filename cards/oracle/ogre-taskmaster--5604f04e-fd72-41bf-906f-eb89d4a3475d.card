@@ -1,0 +1,8 @@
+(card "Ogre Taskmaster"
+  (oracle-id "5604f04e-fd72-41bf-906f-eb89d4a3475d")
+  (cost {3}{R})
+  (types creature)
+  (subtypes ogre)
+  (pt 4 3)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

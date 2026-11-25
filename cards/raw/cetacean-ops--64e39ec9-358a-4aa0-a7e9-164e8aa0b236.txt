@@ -1,0 +1,10 @@
+name: Cetacean Ops
+oracle_id: 64e39ec9-358a-4aa0-a7e9-164e8aa0b236
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Whale Officer
+power/toughness: 3/3
+oracle_text:
+  Ward {1} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)
+  Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.
+keywords: Ward

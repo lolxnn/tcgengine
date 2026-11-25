@@ -1,0 +1,8 @@
+name: Jeong Jeong's Deserters
+oracle_id: 6a06d281-3ca2-498f-91d0-e13e7b0869f9
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Rebel Ally
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, put a +1/+1 counter on target creature.

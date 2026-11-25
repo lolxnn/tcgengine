@@ -1,0 +1,10 @@
+(card "Cloud Spirit"
+  (oracle-id "9e1a6481-f460-4551-96e8-30b289f2cb92")
+  (cost {2}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 1)
+  ; Flying
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying)))))

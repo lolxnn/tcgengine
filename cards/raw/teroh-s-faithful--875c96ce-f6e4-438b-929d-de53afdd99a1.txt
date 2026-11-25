@@ -1,0 +1,8 @@
+name: Teroh's Faithful
+oracle_id: 875c96ce-f6e4-438b-929d-de53afdd99a1
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Cleric
+power/toughness: 1/4
+oracle_text:
+  When this creature enters, you gain 4 life.

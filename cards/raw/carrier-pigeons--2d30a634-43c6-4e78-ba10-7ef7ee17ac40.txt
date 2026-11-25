@@ -1,0 +1,10 @@
+name: Carrier Pigeons
+oracle_id: 2d30a634-43c6-4e78-ba10-7ef7ee17ac40
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature enters, draw a card at the beginning of the next turn's upkeep.
+keywords: Flying

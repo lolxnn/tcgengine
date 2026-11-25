@@ -1,0 +1,10 @@
+name: Spined Fluke
+oracle_id: 3c880ac2-0b22-4f7e-a55a-381de235e971
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Worm Horror
+power/toughness: 5/1
+oracle_text:
+  When this creature enters, sacrifice a creature.
+  {B}: Regenerate this creature.
+keywords: Regenerate

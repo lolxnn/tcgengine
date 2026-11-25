@@ -1,0 +1,10 @@
+name: Bomat Bazaar Barge
+oracle_id: c46a7dc0-88d7-4fbe-8d63-a40688bb5861
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Vehicle
+power/toughness: 5/5
+oracle_text:
+  When this Vehicle enters, draw a card.
+  Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew

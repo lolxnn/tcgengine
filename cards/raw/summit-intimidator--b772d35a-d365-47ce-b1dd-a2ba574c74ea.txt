@@ -1,0 +1,10 @@
+name: Summit Intimidator
+oracle_id: b772d35a-d365-47ce-b1dd-a2ba574c74ea
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Yeti
+power/toughness: 4/3
+oracle_text:
+  Reach
+  When this creature enters, target creature can't block this turn.
+keywords: Reach

@@ -1,0 +1,8 @@
+(card "Unlikely Aid"
+  (oracle-id "795e0ffb-fcd9-4cb9-ad18-8a0217229bfe")
+  (cost {1}{B})
+  (types instant)
+  ; Target creature gets +2/+0 and gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 2 0) (add-ability (keyword indestructible))))))

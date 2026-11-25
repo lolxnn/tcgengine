@@ -1,0 +1,10 @@
+(card "Gaseous Form"
+  (oracle-id "896af9a9-12a2-4dd6-957c-e52150b5f3a2")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Prevent all combat damage that would be dealt to and dealt by enchanted creature.
+  (static (prevent (dealt-damage :source (s (is (enchanted))) :combat)))
+  (static (prevent (dealt-damage :to-object (o (is (enchanted))) :combat))))

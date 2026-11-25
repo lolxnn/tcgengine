@@ -1,0 +1,10 @@
+(card "Stasis Snare"
+  (oracle-id "6a83768e-672e-4fec-8931-853f5e96d43d")
+  (cost {1}{W}{W})
+  (types enchantment)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; When this enchantment enters, exile target creature an opponent controls until this enchantment leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (exile-until t)))

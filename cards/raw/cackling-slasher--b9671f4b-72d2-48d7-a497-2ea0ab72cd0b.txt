@@ -1,0 +1,10 @@
+name: Cackling Slasher
+oracle_id: b9671f4b-72d2-48d7-a497-2ea0ab72cd0b
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Assassin
+power/toughness: 3/3
+oracle_text:
+  Deathtouch
+  This creature enters with a +1/+1 counter on it if a creature died this turn.
+keywords: Deathtouch

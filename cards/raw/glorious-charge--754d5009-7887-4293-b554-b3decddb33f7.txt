@@ -1,0 +1,7 @@
+name: Glorious Charge
+oracle_id: 754d5009-7887-4293-b554-b3decddb33f7
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Creatures you control get +1/+1 until end of turn.

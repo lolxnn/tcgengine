@@ -1,0 +1,9 @@
+(card "Timid Shieldbearer"
+  (oracle-id "8bef3511-ceeb-4d57-972a-ab363ecacd5b")
+  (cost {1}{W})
+  (types creature)
+  (subtypes kithkin soldier)
+  (pt 2 2)
+  ; {4}{W}: Creatures you control get +1/+1 until end of turn.
+  (activated (cost {4}{W})
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

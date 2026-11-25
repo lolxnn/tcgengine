@@ -1,0 +1,10 @@
+name: Daggerclaw Imp
+oracle_id: 689c5a47-24ec-4cbf-bc93-ebb492732cad
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Imp
+power/toughness: 3/1
+oracle_text:
+  Flying
+  This creature can't block.
+keywords: Flying

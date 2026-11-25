@@ -1,0 +1,8 @@
+(card "Madrush Cyclops"
+  (oracle-id "f45a2a66-04cc-4622-9c70-f2dfc1391bb1")
+  (cost {1}{B}{R}{G})
+  (types creature)
+  (subtypes cyclops warrior)
+  (pt 3 4)
+  ; Creatures you control have haste.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste)))))

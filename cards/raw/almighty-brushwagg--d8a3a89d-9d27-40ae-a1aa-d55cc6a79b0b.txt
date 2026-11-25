@@ -1,0 +1,10 @@
+name: Almighty Brushwagg
+oracle_id: d8a3a89d-9d27-40ae-a1aa-d55cc6a79b0b
+layout: normal
+mana_cost: {G}
+type_line: Creature — Brushwagg
+power/toughness: 1/1
+oracle_text:
+  Trample
+  {3}{G}: This creature gets +3/+3 until end of turn.
+keywords: Trample

@@ -1,0 +1,8 @@
+(card "Ravaging Horde"
+  (oracle-id "b775b83c-0c3d-437d-9d3c-1d5c9cd418a8")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 3)
+  ; When this creature enters, destroy target land.
+  (triggered (enters x (is this)) (target t (permanents land)) (destroy t)))

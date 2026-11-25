@@ -1,0 +1,8 @@
+name: Deeproot Champion
+oracle_id: 507c2921-7070-482d-8754-dc667e3315bd
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Merfolk Shaman
+power/toughness: 1/1
+oracle_text:
+  Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.

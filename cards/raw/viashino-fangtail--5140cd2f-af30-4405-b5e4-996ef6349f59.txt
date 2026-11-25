@@ -1,0 +1,8 @@
+name: Viashino Fangtail
+oracle_id: 5140cd2f-af30-4405-b5e4-996ef6349f59
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Lizard Warrior
+power/toughness: 3/3
+oracle_text:
+  {T}: This creature deals 1 damage to any target.

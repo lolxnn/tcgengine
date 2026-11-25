@@ -1,0 +1,7 @@
+name: Grafted Wargear
+oracle_id: c48cf069-eb20-4a61-b58c-b031ec22a5f0
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): If your Grafted Wargear somehow ends up on an opponent's creature and it then becomes unattached from that creature, you won't be able to sacrifice that creature because you don't control it.
+- 2013-04-15 (wotc): You may activate this card's equip ability targeting the creature that it is currently attached to, even if it's the only creature you control. Since the equip ability costs zero, you can do this as many times as you like during your main phases, though it generally won't do anything.
+- 2020-11-10 (wotc): Grafted Wargear becomes unattached from the creature it's equipping if you equip it to a new creature, if Grafted Wargear leaves the battlefield, if the equipped creature ceases to be a creature, or if Grafted Wargear ceases to be an Equipment. (It also becomes unattached if the equipped creature leaves the battlefield, but the triggered ability won't do anything in that case.)

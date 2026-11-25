@@ -1,0 +1,10 @@
+name: Cooped Up
+oracle_id: 3e8bcb44-b875-4fe4-b96f-97a20cbfec93
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature can't attack or block.
+  {2}{W}: Exile enchanted creature.
+keywords: Enchant

@@ -1,0 +1,8 @@
+(card "Bastion Mastodon"
+  (oracle-id "48a01671-da1f-4875-bcd5-ca99566ff399")
+  (cost {5})
+  (types artifact creature)
+  (subtypes elephant)
+  (pt 4 5)
+  ; {W}: This creature gains vigilance until end of turn.
+  (activated (cost {W}) (effect :end-of-turn (affect this (add-ability (keyword vigilance))))))

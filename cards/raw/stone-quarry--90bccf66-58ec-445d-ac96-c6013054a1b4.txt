@@ -1,0 +1,8 @@
+name: Stone Quarry
+oracle_id: 90bccf66-58ec-445d-ac96-c6013054a1b4
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R} or {W}.

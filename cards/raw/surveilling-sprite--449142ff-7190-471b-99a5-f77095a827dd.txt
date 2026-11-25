@@ -1,0 +1,10 @@
+name: Surveilling Sprite
+oracle_id: 449142ff-7190-471b-99a5-f77095a827dd
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Faerie Rogue
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature dies, you may draw a card.
+keywords: Flying

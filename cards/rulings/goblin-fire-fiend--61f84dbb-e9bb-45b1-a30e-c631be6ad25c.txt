@@ -1,0 +1,5 @@
+name: Goblin Fire Fiend
+oracle_id: 61f84dbb-e9bb-45b1-a30e-c631be6ad25c
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): If Goblin Fire Fiend is attacking, the defending player must assign at least one blocker to it during the declare blockers step if that player controls any creatures that could block Goblin Fire Fiend.

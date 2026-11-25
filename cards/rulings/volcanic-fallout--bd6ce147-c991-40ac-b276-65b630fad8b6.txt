@@ -1,0 +1,5 @@
+name: Volcanic Fallout
+oracle_id: bd6ce147-c991-40ac-b276-65b630fad8b6
+source: Scryfall rulings API
+
+- 2009-02-01 (wotc): Volcanic Fallout can be targeted by spells that try to counter it (such as Countersquall). Those spells will still resolve, but the part of their effect that would counter Volcanic Fallout won't do anything. Any other effects those spells have will work as normal.

@@ -1,0 +1,7 @@
+name: Joyous Respite
+oracle_id: 8dbc1563-63b0-4a13-9fcc-bcd592015189
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery — Arcane
+oracle_text:
+  You gain 1 life for each land you control.

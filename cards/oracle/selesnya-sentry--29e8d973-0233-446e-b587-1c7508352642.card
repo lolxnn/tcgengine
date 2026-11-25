@@ -1,0 +1,8 @@
+(card "Selesnya Sentry"
+  (oracle-id "29e8d973-0233-446e-b587-1c7508352642")
+  (cost {2}{W})
+  (types creature)
+  (subtypes elephant soldier)
+  (pt 3 2)
+  ; {5}{G}: Regenerate this creature.
+  (activated (cost {5}{G}) (regenerate this)))

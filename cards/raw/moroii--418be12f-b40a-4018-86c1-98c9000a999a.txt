@@ -1,0 +1,10 @@
+name: Moroii
+oracle_id: 418be12f-b40a-4018-86c1-98c9000a999a
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Creature — Vampire
+power/toughness: 4/4
+oracle_text:
+  Flying
+  At the beginning of your upkeep, you lose 1 life.
+keywords: Flying

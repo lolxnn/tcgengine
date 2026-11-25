@@ -1,0 +1,10 @@
+name: Skyclave Geopede
+oracle_id: e00d601f-ac73-47a6-8920-779d71b482c9
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Insect
+power/toughness: 3/1
+oracle_text:
+  Trample
+  Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+keywords: Trample, Landfall

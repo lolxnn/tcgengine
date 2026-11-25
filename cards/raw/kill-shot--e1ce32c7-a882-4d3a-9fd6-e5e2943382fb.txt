@@ -1,0 +1,7 @@
+name: Kill Shot
+oracle_id: e1ce32c7-a882-4d3a-9fd6-e5e2943382fb
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Destroy target attacking creature.

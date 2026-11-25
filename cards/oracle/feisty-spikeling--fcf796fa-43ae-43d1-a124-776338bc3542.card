@@ -1,0 +1,10 @@
+(card "Feisty Spikeling"
+  (oracle-id "fcf796fa-43ae-43d1-a124-776338bc3542")
+  (cost {1}{R/W})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 2 1)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; During your turn, this creature has first strike.
+  (static :if (your-turn) (affect this (add-ability (keyword first-strike)))))

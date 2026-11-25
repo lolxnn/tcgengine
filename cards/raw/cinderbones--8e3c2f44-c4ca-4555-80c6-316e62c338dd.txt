@@ -1,0 +1,10 @@
+name: Cinderbones
+oracle_id: 8e3c2f44-c4ca-4555-80c6-316e62c338dd
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Elemental Skeleton
+power/toughness: 1/1
+oracle_text:
+  Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  {1}{B}: Regenerate this creature.
+keywords: Regenerate, Wither

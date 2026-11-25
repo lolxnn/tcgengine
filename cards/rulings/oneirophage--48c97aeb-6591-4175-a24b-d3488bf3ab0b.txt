@@ -1,0 +1,5 @@
+name: Oneirophage
+oracle_id: 48c97aeb-6591-4175-a24b-d3488bf3ab0b
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If a spell or ability causes you to put cards into your hand without specifically using the word "draw," Oneirophage's ability won't trigger.

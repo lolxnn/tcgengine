@@ -1,0 +1,9 @@
+name: Laboratory Brute
+oracle_id: dc92bbee-a445-4927-932b-15985bb93f19
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Zombie Horror
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, mill four cards.
+keywords: Mill

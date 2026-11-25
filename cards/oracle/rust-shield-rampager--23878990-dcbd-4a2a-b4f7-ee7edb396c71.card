@@ -1,0 +1,10 @@
+(card "Rust-Shield Rampager"
+  (oracle-id "23878990-dcbd-4a2a-b4f7-ee7edb396c71")
+  (cost {3}{G})
+  (types creature)
+  (subtypes raccoon warrior)
+  (pt 4 4)
+  ; Offspring {2} (You may pay an additional {2} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  (keyword offspring {2})
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2))))))

@@ -1,0 +1,8 @@
+(card "Jhessian Infiltrator"
+  (oracle-id "6ec8dc98-adc7-4fc3-94e5-31037235ceab")
+  (cost {G}{U})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 2)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable))))

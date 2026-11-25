@@ -1,0 +1,10 @@
+name: Geyserfield Stalker
+oracle_id: d93d98ef-a5b6-4d6f-9828-fd5943471d0f
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Elemental
+power/toughness: 3/2
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+keywords: Menace, Landfall

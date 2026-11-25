@@ -1,0 +1,11 @@
+(card "Daily Bugle Newspaper"
+  (oracle-id "d2a3f735-9523-4ddd-96a9-b0a5ecd39284")
+  (cost {2})
+  (types artifact)
+  ; {2}, {T}: Draw a card, then discard a card. Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (activated (cost {2} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)
+    ; 111.10a: a Treasure is a colorless Treasure artifact token with "{T}, Sacrifice this token: Add one mana of any color."
+    (create-treasures 1)))

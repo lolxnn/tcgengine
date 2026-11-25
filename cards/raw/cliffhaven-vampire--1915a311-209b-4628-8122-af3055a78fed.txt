@@ -1,0 +1,10 @@
+name: Cliffhaven Vampire
+oracle_id: 1915a311-209b-4628-8122-af3055a78fed
+layout: normal
+mana_cost: {2}{W}{B}
+type_line: Creature — Vampire Warrior Ally
+power/toughness: 2/4
+oracle_text:
+  Flying
+  Whenever you gain life, each opponent loses 1 life.
+keywords: Flying

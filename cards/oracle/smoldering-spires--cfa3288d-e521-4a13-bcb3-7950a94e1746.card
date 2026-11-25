@@ -1,0 +1,11 @@
+(card "Smoldering Spires"
+  (oracle-id "cfa3288d-e521-4a13-bcb3-7950a94e1746")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, target creature can't block this turn.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-block))))
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R})))

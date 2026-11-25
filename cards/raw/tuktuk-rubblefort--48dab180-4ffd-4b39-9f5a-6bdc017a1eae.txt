@@ -1,0 +1,10 @@
+name: Tuktuk Rubblefort
+oracle_id: 48dab180-4ffd-4b39-9f5a-6bdc017a1eae
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Wall
+power/toughness: 0/3
+oracle_text:
+  Defender, reach
+  Creatures you control have haste.
+keywords: Reach, Defender

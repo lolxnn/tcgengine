@@ -1,0 +1,9 @@
+(card "Salt Flats"
+  (oracle-id "7a951bd7-4f7d-44ea-9c2f-fe2f6b2f5289")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {W} or {B}. This land deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of W B)) (damage this 1 you)))

@@ -181,7 +181,13 @@ impl Game {
             .collect();
         for (src, obj, auto) in self.state.links().to_vec() {
             if auto && left.contains(&src) && self.state.object(obj).is_some_and(|o| o.zone == Zone::Exile) {
-                self.follow_up.push(move_to(obj, Zone::Battlefield, Position::Top));
+                // To its previous zone: a card exiled from a hand goes back there (Brain Maggot; found
+                // by XMage's test of it).
+                let was = self.state.log().iter().rev().find_map(|e| match e.env.event {
+                    Event::Move { from, new: Some(n), .. } if n == obj && !e.undone => Some(from),
+                    _ => None,
+                });
+                self.follow_up.push(move_to(obj, was.unwrap_or(Zone::Battlefield), Position::Top));
             }
         }
         // 111.1: tokens just created enter the battlefield now, by a move like any permanent, so

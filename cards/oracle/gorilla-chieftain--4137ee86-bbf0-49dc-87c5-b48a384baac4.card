@@ -1,0 +1,8 @@
+(card "Gorilla Chieftain"
+  (oracle-id "4137ee86-bbf0-49dc-87c5-b48a384baac4")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes ape)
+  (pt 3 3)
+  ; {1}{G}: Regenerate this creature.
+  (activated (cost {1}{G}) (regenerate this)))

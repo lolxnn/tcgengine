@@ -1,0 +1,8 @@
+name: Submerged Boneyard
+oracle_id: f27d52e6-aab9-4f95-ae46-33d1173bf4fe
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U} or {B}.

@@ -1,0 +1,11 @@
+name: Serpent Skin
+oracle_id: bc606d13-6c01-4f22-a514-1d0a16ec4cf6
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  Enchanted creature gets +1/+1.
+  {G}: Regenerate enchanted creature.
+keywords: Regenerate, Enchant, Flash

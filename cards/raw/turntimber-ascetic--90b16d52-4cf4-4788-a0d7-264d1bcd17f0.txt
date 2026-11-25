@@ -1,0 +1,8 @@
+name: Turntimber Ascetic
+oracle_id: 90b16d52-4cf4-4788-a0d7-264d1bcd17f0
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Giant Cleric
+power/toughness: 5/4
+oracle_text:
+  When this creature enters, you gain 3 life.

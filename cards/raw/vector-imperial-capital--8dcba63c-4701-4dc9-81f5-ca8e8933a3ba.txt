@@ -1,0 +1,8 @@
+name: Vector, Imperial Capital
+oracle_id: 8dcba63c-4701-4dc9-81f5-ca8e8933a3ba
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B} or {R}.

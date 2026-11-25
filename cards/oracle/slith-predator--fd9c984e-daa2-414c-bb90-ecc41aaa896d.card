@@ -1,0 +1,11 @@
+(card "Slith Predator"
+  (oracle-id "fd9c984e-daa2-414c-bb90-ecc41aaa896d")
+  (cost {G}{G})
+  (types creature)
+  (subtypes slith)
+  (pt 1 1)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (put-counters this +1/+1 1)))

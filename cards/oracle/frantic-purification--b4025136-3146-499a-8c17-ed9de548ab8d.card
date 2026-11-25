@@ -1,0 +1,8 @@
+(card "Frantic Purification"
+  (oracle-id "b4025136-3146-499a-8c17-ed9de548ab8d")
+  (cost {2}{W})
+  (types instant)
+  ; Destroy target enchantment.
+  (spell (target t (permanents enchantment)) (destroy t))
+  ; Madness {W} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+  (keyword madness {W}))

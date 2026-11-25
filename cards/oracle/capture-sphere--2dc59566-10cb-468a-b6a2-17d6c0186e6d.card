@@ -1,0 +1,13 @@
+(card "Capture Sphere"
+  (oracle-id "2dc59566-10cb-468a-b6a2-17d6c0186e6d")
+  (cost {3}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, tap enchanted creature.
+  (triggered (enters x (is this)) (tap (enchanted)))
+  ; Enchanted creature doesn't untap during its controller's untap step.
+  (static (forbid (untaps u (is (enchanted)) :untap-step))))

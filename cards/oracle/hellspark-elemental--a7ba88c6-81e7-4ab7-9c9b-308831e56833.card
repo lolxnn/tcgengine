@@ -1,0 +1,13 @@
+(card "Hellspark Elemental"
+  (oracle-id "a7ba88c6-81e7-4ab7-9c9b-308831e56833")
+  (cost {1}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 1)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; At the beginning of the end step, sacrifice this creature.
+  (triggered (step-begins end) (sacrifice this))
+  ; Unearth {1}{R} ({1}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+  (keyword unearth {1}{R}))

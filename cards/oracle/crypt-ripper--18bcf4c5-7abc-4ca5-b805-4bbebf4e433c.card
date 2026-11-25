@@ -1,0 +1,10 @@
+(card "Crypt Ripper"
+  (oracle-id "18bcf4c5-7abc-4ca5-b805-4bbebf4e433c")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes shade)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; {B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

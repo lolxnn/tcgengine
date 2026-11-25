@@ -1,0 +1,10 @@
+name: Ranger en-Vec
+oracle_id: 04bb6731-5662-48d5-9e48-99d378c4adaf
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Creature — Human Soldier Archer Ranger
+power/toughness: 2/2
+oracle_text:
+  First strike
+  {G}: Regenerate this creature.
+keywords: First strike, Regenerate

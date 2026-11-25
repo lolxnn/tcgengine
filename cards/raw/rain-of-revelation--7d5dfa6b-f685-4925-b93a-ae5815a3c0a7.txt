@@ -1,0 +1,7 @@
+name: Rain of Revelation
+oracle_id: 7d5dfa6b-f685-4925-b93a-ae5815a3c0a7
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Draw three cards, then discard a card.

@@ -1,0 +1,10 @@
+(card "Willow-Wind"
+  (oracle-id "ee3fd92c-48e0-4651-aeda-7eb2c75acbb0")
+  (cost {4}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, scry 2.
+  (triggered (enters x (is this)) (scry you 2)))

@@ -1,0 +1,9 @@
+name: Mental Journey
+oracle_id: 94e71162-7c9d-46f4-90e8-413a1b08a198
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Instant
+oracle_text:
+  Draw three cards.
+  Basic landcycling {1}{U} ({1}{U}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Basic landcycling, Typecycling, Cycling

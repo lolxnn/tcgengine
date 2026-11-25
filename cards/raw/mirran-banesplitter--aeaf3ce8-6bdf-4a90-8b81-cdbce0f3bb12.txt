@@ -1,0 +1,11 @@
+name: Mirran Banesplitter
+oracle_id: aeaf3ce8-6bdf-4a90-8b81-cdbce0f3bb12
+layout: normal
+mana_cost: {R}
+type_line: Artifact — Equipment
+oracle_text:
+  Flash
+  When this Equipment enters, attach it to target creature you control.
+  Equipped creature gets +2/+0.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip, Flash

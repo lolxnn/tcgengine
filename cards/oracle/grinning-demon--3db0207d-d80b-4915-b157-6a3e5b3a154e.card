@@ -1,0 +1,10 @@
+(card "Grinning Demon"
+  (oracle-id "3db0207d-d80b-4915-b157-6a3e5b3a154e")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 6 6)
+  ; At the beginning of your upkeep, you lose 2 life.
+  (triggered (step-begins upkeep :of you) (lose-life you 2))
+  ; Morph {2}{B}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {2}{B}{B}))

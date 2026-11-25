@@ -1,0 +1,7 @@
+name: Marble Chalice
+oracle_id: 236f318e-9bd1-4eb0-8b19-af015b3a74ea
+layout: normal
+mana_cost: {2}{W}
+type_line: Artifact
+oracle_text:
+  {T}: You gain 1 life.

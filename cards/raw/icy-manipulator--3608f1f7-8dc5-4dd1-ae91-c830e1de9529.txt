@@ -1,0 +1,7 @@
+name: Icy Manipulator
+oracle_id: 3608f1f7-8dc5-4dd1-ae91-c830e1de9529
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Tap target artifact, creature, or land.

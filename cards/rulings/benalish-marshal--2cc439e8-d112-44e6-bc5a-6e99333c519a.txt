@@ -1,0 +1,5 @@
+name: Benalish Marshal
+oracle_id: 2cc439e8-d112-44e6-bc5a-6e99333c519a
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): Because damage remains marked on a creature until it’s removed as the turn ends, nonlethal damage dealt to a creature you control may become lethal if Benalish Marshal leaves the battlefield during that turn.

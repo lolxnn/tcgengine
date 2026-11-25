@@ -1,0 +1,8 @@
+name: Giltgrove Stalker
+oracle_id: 2be3969b-a427-47be-a49c-47b98e3d6b5f
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Merfolk Warrior
+power/toughness: 2/1
+oracle_text:
+  This creature can't be blocked by creatures with power 2 or less.

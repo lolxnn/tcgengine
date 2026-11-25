@@ -1,0 +1,10 @@
+(card "Kinjalli's Dawnrunner"
+  (oracle-id "b6565da9-773c-49b1-85f5-e34f07ba84cb")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human scout)
+  (pt 1 1)
+  ; Double strike
+  (keyword double-strike)
+  ; When this creature enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
+  (triggered (enters x (is this)) (explore this)))

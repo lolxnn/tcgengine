@@ -1,0 +1,8 @@
+(card "Chronomaton"
+  (oracle-id "610f25b0-770f-457a-b0eb-6deb832f71d4")
+  (cost {1})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 1 1)
+  ; {1}, {T}: Put a +1/+1 counter on this creature.
+  (activated (cost {1} (tap)) (put-counters this +1/+1 1)))

@@ -1,0 +1,8 @@
+(card "Drowned"
+  (oracle-id "3da87e58-6a4b-48c3-873c-bc654277d4df")
+  (cost {1}{U})
+  (types creature)
+  (subtypes zombie)
+  (pt 1 1)
+  ; {B}: Regenerate this creature.
+  (activated (cost {B}) (regenerate this)))

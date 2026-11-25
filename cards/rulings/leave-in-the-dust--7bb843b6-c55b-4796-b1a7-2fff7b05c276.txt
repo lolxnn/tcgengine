@@ -1,0 +1,5 @@
+name: Leave in the Dust
+oracle_id: 7bb843b6-c55b-4796-b1a7-2fff7b05c276
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): If the target permanent becomes an illegal target, Leave in the Dust doesn’t resolve and none of its effects happen. You won’t draw a card.

@@ -1,0 +1,8 @@
+name: Celestial Unicorn
+oracle_id: be030639-cbc9-416b-b0ca-1a76439791d8
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Unicorn
+power/toughness: 3/2
+oracle_text:
+  Whenever you gain life, put a +1/+1 counter on this creature.

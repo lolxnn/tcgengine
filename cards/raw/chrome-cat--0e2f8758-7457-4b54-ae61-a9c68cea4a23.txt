@@ -1,0 +1,9 @@
+name: Chrome Cat
+oracle_id: 0e2f8758-7457-4b54-ae61-a9c68cea4a23
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Cat
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, scry 1.
+keywords: Scry

@@ -1,0 +1,10 @@
+(card "River Herald Guide"
+  (oracle-id "b9687fef-4cb2-4bf1-91ad-49dada07f4d6")
+  (cost {2}{G})
+  (types creature)
+  (subtypes merfolk scout)
+  (pt 3 1)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
+  (triggered (enters x (is this)) (explore this)))

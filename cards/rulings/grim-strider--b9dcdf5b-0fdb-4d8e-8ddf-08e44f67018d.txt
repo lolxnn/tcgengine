@@ -1,0 +1,6 @@
+name: Grim Strider
+oracle_id: b9dcdf5b-0fdb-4d8e-8ddf-08e44f67018d
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Because damage remains marked on a creature until it’s removed as the turn ends, the damage a Grim Strider takes during combat may become lethal if you draw cards later in the turn.
+- 2017-04-18 (wotc): If a spell or ability causes you to draw cards and then has you remove some from hand (such as by discarding them or putting them on top of your library), Grim Strider may briefly have 0 toughness or less. As long as its toughness is 1 or greater again after the spell or ability is finished resolving, it will remain on the battlefield.

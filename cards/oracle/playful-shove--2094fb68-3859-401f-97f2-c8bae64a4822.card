@@ -1,0 +1,9 @@
+(card "Playful Shove"
+  (oracle-id "2094fb68-3859-401f-97f2-c8bae64a4822")
+  (cost {1}{R})
+  (types sorcery)
+  ; Playful Shove deals 1 damage to any target.
+  ; Draw a card.
+  (spell
+    (target t any-target) (damage this 1 t)
+    (draw you 1)))

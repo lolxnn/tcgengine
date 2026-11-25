@@ -1,0 +1,10 @@
+(card "Mossbeard Ancient"
+  (oracle-id "26afc8c1-c23f-4212-a2aa-386c71c4a7f9")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes treefolk)
+  (pt 7 7)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, you gain 5 life.
+  (triggered (enters x (is this)) (gain-life you 5)))

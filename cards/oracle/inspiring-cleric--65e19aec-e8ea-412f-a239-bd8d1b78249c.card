@@ -1,0 +1,8 @@
+(card "Inspiring Cleric"
+  (oracle-id "65e19aec-e8ea-412f-a239-bd8d1b78249c")
+  (cost {2}{W})
+  (types creature)
+  (subtypes vampire cleric)
+  (pt 3 2)
+  ; When this creature enters, you gain 4 life.
+  (triggered (enters x (is this)) (gain-life you 4)))

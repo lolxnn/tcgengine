@@ -1,0 +1,5 @@
+name: Barrier of Bones
+oracle_id: 4f25b125-1ded-4a34-9ed1-e6ce087ec48d
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): You perform the actions stated on a card in sequence. For some spells and abilities, you'll surveil last. For others, you'll surveil and then perform other actions.

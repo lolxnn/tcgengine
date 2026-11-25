@@ -1,0 +1,10 @@
+name: Wall of Opposition
+oracle_id: 30254aa2-2307-4f42-926a-54a416f55f87
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Wall
+power/toughness: 0/6
+oracle_text:
+  Defender (This creature can't attack.)
+  {1}: This creature gets +1/+0 until end of turn.
+keywords: Defender

@@ -1,0 +1,9 @@
+name: Salt Flats
+oracle_id: 7a951bd7-4f7d-44ea-9c2f-fe2f6b2f5289
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {C}.
+  {T}: Add {W} or {B}. This land deals 1 damage to you.

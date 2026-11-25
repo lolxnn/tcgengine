@@ -1,0 +1,8 @@
+name: Night Market Guard
+oracle_id: 3a7a27fe-60f0-4a21-a1c1-5fef8a528391
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Construct
+power/toughness: 3/1
+oracle_text:
+  This creature can block an additional creature each combat.

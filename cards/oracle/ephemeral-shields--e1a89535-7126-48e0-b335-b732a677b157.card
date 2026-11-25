@@ -1,0 +1,10 @@
+(card "Ephemeral Shields"
+  (oracle-id "e1a89535-7126-48e0-b335-b732a677b157")
+  (cost {1}{W})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Target creature gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword indestructible))))))

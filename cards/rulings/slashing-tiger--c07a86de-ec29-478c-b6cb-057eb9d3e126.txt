@@ -1,0 +1,5 @@
+name: Slashing Tiger
+oracle_id: c07a86de-ec29-478c-b6cb-057eb9d3e126
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): When Slashing Tiger becomes blocked, the ability will trigger just once no matter how many creatures are blocking it.

@@ -1,0 +1,8 @@
+name: Skull of Ramos
+oracle_id: b5ae2532-e642-47d1-bb5f-53f408e2fdc2
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {B}.
+  Sacrifice this artifact: Add {B}.

@@ -1,0 +1,6 @@
+(card "Dutiful Return"
+  (oracle-id "c8f958da-3a31-4064-9a78-66e9b65b85ab")
+  (cost {3}{B})
+  (types sorcery)
+  ; Return up to two target creature cards from your graveyard to your hand.
+  (spell (target cs (cards-in you graveyard creature) :up-to 2) (move cs :to hand)))

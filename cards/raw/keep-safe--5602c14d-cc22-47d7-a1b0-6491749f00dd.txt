@@ -1,0 +1,8 @@
+name: Keep Safe
+oracle_id: 5602c14d-cc22-47d7-a1b0-6491749f00dd
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell that targets a permanent you control.
+  Draw a card.

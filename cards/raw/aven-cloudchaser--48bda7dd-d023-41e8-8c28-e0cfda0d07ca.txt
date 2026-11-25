@@ -1,0 +1,10 @@
+name: Aven Cloudchaser
+oracle_id: 48bda7dd-d023-41e8-8c28-e0cfda0d07ca
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Bird Soldier
+power/toughness: 2/2
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  When this creature enters, destroy target enchantment.
+keywords: Flying

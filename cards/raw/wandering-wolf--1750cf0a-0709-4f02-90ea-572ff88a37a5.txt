@@ -1,0 +1,8 @@
+name: Wandering Wolf
+oracle_id: 1750cf0a-0709-4f02-90ea-572ff88a37a5
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Wolf
+power/toughness: 2/1
+oracle_text:
+  Creatures with power less than this creature's power can't block it.

@@ -1,0 +1,8 @@
+name: Gaea's Protector
+oracle_id: d91d5d22-9f94-4a41-9970-0a8ddd2f7711
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elemental Warrior
+power/toughness: 4/2
+oracle_text:
+  This creature must be blocked if able.

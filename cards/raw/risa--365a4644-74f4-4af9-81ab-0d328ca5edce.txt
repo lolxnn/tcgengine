@@ -1,0 +1,9 @@
+name: Risa
+oracle_id: 365a4644-74f4-4af9-81ab-0d328ca5edce
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {G} or {W}.

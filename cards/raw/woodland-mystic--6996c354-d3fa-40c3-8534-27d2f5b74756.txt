@@ -1,0 +1,8 @@
+name: Woodland Mystic
+oracle_id: 6996c354-d3fa-40c3-8534-27d2f5b74756
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {G}.

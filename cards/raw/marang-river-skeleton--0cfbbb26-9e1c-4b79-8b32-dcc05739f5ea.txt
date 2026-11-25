@@ -1,0 +1,10 @@
+name: Marang River Skeleton
+oracle_id: 0cfbbb26-9e1c-4b79-8b32-dcc05739f5ea
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Skeleton
+power/toughness: 1/1
+oracle_text:
+  {B}: Regenerate this creature.
+  Megamorph {3}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)
+keywords: Regenerate, Megamorph

@@ -140,7 +140,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: Remove them from combat (506.4).
         "remove-from-combat" => Verb::RemoveFromCombat(objs(0, cx)?),
         //: (exile-until OBJECTS)
-        //: Exile them until this object leaves the battlefield; they return then (610.3).
+        //: Exile them until this object leaves the battlefield; they return then, each to the zone it was
+        //: exiled from (610.3).
         "exile-until" => Verb::ExileUntil(objs(0, cx)?),
         //: (phase-out OBJECTS)
         //: They phase out (702.26a).

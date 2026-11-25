@@ -1,0 +1,8 @@
+name: Conclave Naturalists
+oracle_id: cb5de977-d420-41cc-85f0-6ffee8bbeff1
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Dryad
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, you may destroy target artifact or enchantment.

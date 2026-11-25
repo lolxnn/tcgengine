@@ -1,0 +1,8 @@
+name: Frost Marsh
+oracle_id: 75a49bce-ab48-44d6-906d-6f51a30702ba
+layout: normal
+mana_cost: 
+type_line: Snow Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U} or {B}.

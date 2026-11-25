@@ -1,0 +1,11 @@
+(card "Shipwreck Patrol"
+  (oracle-id "9851f207-9f75-4ceb-8024-8f9bf21f90ad")
+  (cost {3}{U})
+  (types creature)
+  (subtypes merfolk warrior)
+  (pt 3 3)
+  ; When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)
+    (put-counters t stun 1)))

@@ -1,0 +1,10 @@
+name: Rhox Veteran
+oracle_id: a681c6ea-b10a-4061-abf4-7b45e06ccebd
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Rhino Soldier
+power/toughness: 2/4
+oracle_text:
+  Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  Whenever this creature attacks, tap target creature an opponent controls.
+keywords: Battle Cry

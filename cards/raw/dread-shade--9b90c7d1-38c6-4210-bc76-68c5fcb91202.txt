@@ -1,0 +1,8 @@
+name: Dread Shade
+oracle_id: 9b90c7d1-38c6-4210-bc76-68c5fcb91202
+layout: normal
+mana_cost: {B}{B}{B}
+type_line: Creature — Shade
+power/toughness: 3/3
+oracle_text:
+  {B}: This creature gets +1/+1 until end of turn.

@@ -1,0 +1,6 @@
+name: Argothian Elder
+oracle_id: b57f06e4-da97-4473-9fbf-f66e9129502a
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The ability can target an already untapped land.
+- 2004-10-04 (wotc): The ability must target two different lands. It can’t be activated if there is just one land to target.

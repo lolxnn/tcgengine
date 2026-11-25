@@ -1,0 +1,10 @@
+name: Lay Claim
+oracle_id: c7111365-b96b-4d6a-8c3c-73a0d8baf641
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant permanent
+  You control enchanted permanent.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Enchant, Cycling

@@ -1,0 +1,8 @@
+name: Phantom Whelp
+oracle_id: 9b020aeb-7b27-43f2-9767-d93dae3d102a
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Illusion Dog
+power/toughness: 2/2
+oracle_text:
+  When this creature attacks or blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)

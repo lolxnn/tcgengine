@@ -1,0 +1,8 @@
+(card "Craven Giant"
+  (oracle-id "3ebd9c8d-c840-4c2e-ace6-352a68d1c20f")
+  (cost {2}{R})
+  (types creature)
+  (subtypes giant)
+  (pt 4 1)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

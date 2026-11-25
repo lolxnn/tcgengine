@@ -1,0 +1,10 @@
+(card "Cunning Sparkmage"
+  (oracle-id "ab4a25d8-e1d0-454e-9d06-f7960a0352bc")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 0 1)
+  ; Haste
+  (keyword haste)
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap)) (target t any-target) (damage this 1 t)))

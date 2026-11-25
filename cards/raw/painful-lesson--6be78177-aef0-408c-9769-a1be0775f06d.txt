@@ -1,0 +1,7 @@
+name: Painful Lesson
+oracle_id: 6be78177-aef0-408c-9769-a1be0775f06d
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Target player draws two cards and loses 2 life.

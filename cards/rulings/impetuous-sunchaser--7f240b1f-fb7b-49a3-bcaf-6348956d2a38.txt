@@ -1,0 +1,6 @@
+name: Impetuous Sunchaser
+oracle_id: 7f240b1f-fb7b-49a3-bcaf-6348956d2a38
+source: Scryfall rulings API
+
+- 2014-02-01 (wotc): Impetuous Sunchaser attacks only if it's able to do so as the declare attackers step begins. If, at that time, it's tapped or affected by a spell or ability that says it can't attack, then it doesn't attack. If there's a cost associated with having it attack, you're not forced to pay that cost. If that cost isn't paid, Impetuous Sunchaser won't attack.
+- 2014-02-01 (wotc): You choose which player or planeswalker Impetuous Sunchaser attacks.

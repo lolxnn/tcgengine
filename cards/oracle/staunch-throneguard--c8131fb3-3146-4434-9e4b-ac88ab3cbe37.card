@@ -1,0 +1,11 @@
+(card "Staunch Throneguard"
+  (oracle-id "c8131fb3-3146-4434-9e4b-ac88ab3cbe37")
+  (cost {5})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 2 5)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, you become the monarch.
+  (triggered (enters x (is this))
+    (become-monarch you)))

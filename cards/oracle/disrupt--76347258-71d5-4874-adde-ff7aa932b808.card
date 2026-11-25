@@ -1,0 +1,11 @@
+(card "Disrupt"
+  (oracle-id "76347258-71d5-4874-adde-ff7aa932b808")
+  (cost {U})
+  (types instant)
+  ; Counter target instant or sorcery spell unless its controller pays {1}.
+  ; Draw a card.
+  (spell
+    (target s (spells (or instant sorcery)))
+    (let p (controller-of s))
+    (unless-pays p (cost {1}) (counter s))
+    (draw you 1)))

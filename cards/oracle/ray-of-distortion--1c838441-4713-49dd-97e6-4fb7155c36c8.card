@@ -1,0 +1,8 @@
+(card "Ray of Distortion"
+  (oracle-id "1c838441-4713-49dd-97e6-4fb7155c36c8")
+  (cost {3}{W})
+  (types instant)
+  ; Destroy target artifact or enchantment.
+  (spell (target t (permanents (or artifact enchantment))) (destroy t))
+  ; Flashback {4}{W}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {4}{W}{W}))

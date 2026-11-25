@@ -1,0 +1,12 @@
+(card "Cateran Brute"
+  (oracle-id "f60d03ae-f45f-45b2-a0f7-108acb0a45db")
+  (cost {2}{B})
+  (types creature)
+  (subtypes horror mercenary)
+  (pt 2 2)
+  ; {2}, {T}: Search your library for a Mercenary permanent card with mana value 2 or less, put it onto the battlefield, then shuffle.
+  (activated (cost {2} (tap))
+    (search f you library
+      (and (subtype mercenary) (or creature artifact enchantment land planeswalker battle) (mana-value <= 2)) 1)
+    (move f :to battlefield)
+    (shuffle you)))

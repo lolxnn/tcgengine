@@ -1,0 +1,8 @@
+name: Covert Operative
+oracle_id: c1f33eac-0f85-4f0f-8562-1737b5f6b23a
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Human Wizard
+power/toughness: 3/2
+oracle_text:
+  This creature can't be blocked.

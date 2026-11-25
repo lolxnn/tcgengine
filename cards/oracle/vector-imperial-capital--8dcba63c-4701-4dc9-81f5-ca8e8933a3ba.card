@@ -1,0 +1,8 @@
+(card "Vector, Imperial Capital"
+  (oracle-id "8dcba63c-4701-4dc9-81f5-ca8e8933a3ba")
+  (types land)
+  (subtypes town)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {B} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of B R))))

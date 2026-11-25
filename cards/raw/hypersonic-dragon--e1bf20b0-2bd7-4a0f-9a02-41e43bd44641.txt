@@ -1,0 +1,10 @@
+name: Hypersonic Dragon
+oracle_id: e1bf20b0-2bd7-4a0f-9a02-41e43bd44641
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying, haste
+  You may cast sorcery spells as though they had flash. (You may cast them any time you could cast an instant.)
+keywords: Flying, Haste

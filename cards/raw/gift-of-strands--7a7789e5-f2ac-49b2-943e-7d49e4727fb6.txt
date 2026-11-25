@@ -1,0 +1,11 @@
+name: Gift of Strands
+oracle_id: 7a7789e5-f2ac-49b2-943e-7d49e4727fb6
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  When this Aura enters, scry 2.
+  Enchanted creature gets +3/+3.
+keywords: Enchant, Flash, Scry

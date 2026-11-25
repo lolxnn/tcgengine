@@ -1,0 +1,5 @@
+name: Warrior's Honor
+oracle_id: c3c9da49-ef4f-48c7-99c8-0f226b485285
+source: Scryfall rulings API
+
+- 2007-07-15 (wotc): Warrior’s Honor affects creatures you control that are on the battlefield at the time it resolves. If you put a creature onto the battlefield later in the turn, that creature won’t get the bonus.

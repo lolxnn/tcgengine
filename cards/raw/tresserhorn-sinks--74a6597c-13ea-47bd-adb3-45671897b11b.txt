@@ -1,0 +1,8 @@
+name: Tresserhorn Sinks
+oracle_id: 74a6597c-13ea-47bd-adb3-45671897b11b
+layout: normal
+mana_cost: 
+type_line: Snow Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B} or {R}.

@@ -1,0 +1,6 @@
+(card "Marble Chalice"
+  (oracle-id "236f318e-9bd1-4eb0-8b19-af015b3a74ea")
+  (cost {2}{W})
+  (types artifact)
+  ; {T}: You gain 1 life.
+  (activated (cost (tap)) (gain-life you 1)))

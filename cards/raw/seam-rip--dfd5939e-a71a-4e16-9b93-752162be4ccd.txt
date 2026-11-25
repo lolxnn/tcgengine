@@ -1,0 +1,7 @@
+name: Seam Rip
+oracle_id: dfd5939e-a71a-4e16-9b93-752162be4ccd
+layout: normal
+mana_cost: {W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, exile target nonland permanent an opponent controls with mana value 2 or less until this enchantment leaves the battlefield.

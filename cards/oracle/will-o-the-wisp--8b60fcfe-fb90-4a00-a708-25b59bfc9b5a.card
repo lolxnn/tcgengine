@@ -1,0 +1,10 @@
+(card "Will-o'-the-Wisp"
+  (oracle-id "8b60fcfe-fb90-4a00-a708-25b59bfc9b5a")
+  (cost {B})
+  (types creature)
+  (subtypes spirit)
+  (pt 0 1)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; {B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)
+  (activated (cost {B}) (regenerate this)))

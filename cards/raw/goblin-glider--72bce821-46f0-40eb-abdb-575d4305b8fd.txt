@@ -1,0 +1,10 @@
+name: Goblin Glider
+oracle_id: 72bce821-46f0-40eb-abdb-575d4305b8fd
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin
+power/toughness: 1/1
+oracle_text:
+  Flying
+  This creature can't block.
+keywords: Flying

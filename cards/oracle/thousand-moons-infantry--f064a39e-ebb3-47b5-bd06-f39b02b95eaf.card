@@ -1,0 +1,8 @@
+(card "Thousand Moons Infantry"
+  (oracle-id "f064a39e-ebb3-47b5-bd06-f39b02b95eaf")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 4)
+  ; Untap this creature during each other player's untap step.
+  (static (affect this (untaps-during-others-untap-steps))))

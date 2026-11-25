@@ -1,0 +1,11 @@
+(card "Plated Geopede"
+  (oracle-id "d1efc4fd-2978-4434-8fdf-ddc05484ebb1")
+  (cost {1}{R})
+  (types creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; First strike
+  (keyword first-strike)
+  ; Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+  (triggered (enters x (and land (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

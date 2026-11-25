@@ -1,0 +1,8 @@
+(card "Wipe Away"
+  (oracle-id "ad9b6737-22c4-45cc-976b-32743ed48462")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+  (keyword split-second)
+  ; Return target permanent to its owner's hand.
+  (spell (target t (permanents any)) (move t :to hand)))

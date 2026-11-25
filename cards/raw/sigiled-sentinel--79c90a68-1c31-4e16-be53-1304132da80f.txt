@@ -1,0 +1,10 @@
+name: Sigiled Sentinel
+oracle_id: 79c90a68-1c31-4e16-be53-1304132da80f
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  Vigilance
+keywords: Vigilance, Backup

@@ -1,0 +1,13 @@
+(card "Blistering Firecat"
+  (oracle-id "b3595359-0d40-495e-85da-6a56fbce7357")
+  (cost {1}{R}{R}{R})
+  (types creature)
+  (subtypes elemental cat)
+  (pt 7 1)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; At the beginning of the end step, sacrifice this creature.
+  (triggered (step-begins end) (sacrifice this))
+  ; Morph {R}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {R}{R}))

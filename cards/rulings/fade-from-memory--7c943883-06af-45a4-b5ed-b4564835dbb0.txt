@@ -1,0 +1,5 @@
+name: Fade from Memory
+oracle_id: 7c943883-06af-45a4-b5ed-b4564835dbb0
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.

@@ -1,0 +1,8 @@
+name: Daysquad Marshal
+oracle_id: 42de2d46-c98d-4ae5-a53d-97531592529b
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, create a 1/1 white Human Soldier creature token.

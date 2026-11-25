@@ -1,0 +1,9 @@
+name: Ketria Crystal
+oracle_id: 3ee5d7b6-0263-4239-a5fb-de1e1a220c55
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {G}, {U}, or {R}.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

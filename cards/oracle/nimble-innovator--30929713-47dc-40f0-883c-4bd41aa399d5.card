@@ -1,0 +1,8 @@
+(card "Nimble Innovator"
+  (oracle-id "30929713-47dc-40f0-883c-4bd41aa399d5")
+  (cost {3}{U})
+  (types creature)
+  (subtypes vedalken artificer)
+  (pt 2 2)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

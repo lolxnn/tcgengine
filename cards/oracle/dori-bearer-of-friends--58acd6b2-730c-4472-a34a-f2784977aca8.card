@@ -1,0 +1,11 @@
+(card "Dori, Bearer of Friends"
+  (oracle-id "58acd6b2-730c-4472-a34a-f2784977aca8")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dwarf warrior)
+  (pt 3 2)
+  ; Trample
+  (keyword trample)
+  ; When Dori enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters x (is this)) (create-treasures 1)))

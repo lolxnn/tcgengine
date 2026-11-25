@@ -1,0 +1,8 @@
+name: Cultbrand Cinder
+oracle_id: cbb030aa-ba4f-4d9e-920d-001a40982f5e
+layout: normal
+mana_cost: {4}{B/R}
+type_line: Creature — Elemental Shaman
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, put a -1/-1 counter on target creature.

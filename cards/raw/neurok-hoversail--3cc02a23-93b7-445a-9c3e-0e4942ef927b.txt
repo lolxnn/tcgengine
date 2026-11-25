@@ -1,0 +1,9 @@
+name: Neurok Hoversail
+oracle_id: 3cc02a23-93b7-445a-9c3e-0e4942ef927b
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has flying.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

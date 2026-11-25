@@ -1,0 +1,8 @@
+(card "Hieromancer's Cage"
+  (oracle-id "207c7f93-3abf-44c5-ace6-3f86359c9745")
+  (cost {3}{W})
+  (types enchantment)
+  ; When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (exile-until t)))

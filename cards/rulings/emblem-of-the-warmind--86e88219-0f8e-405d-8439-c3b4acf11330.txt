@@ -1,0 +1,5 @@
+name: Emblem of the Warmind
+oracle_id: 86e88219-0f8e-405d-8439-c3b4acf11330
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): Although this is an Aura, Emblem of the Warmind has no ability that specifically references the enchanted creature.

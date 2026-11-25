@@ -1,0 +1,7 @@
+name: Hard-Hitting Question
+oracle_id: 05fdefb4-2be7-4d9a-9ab9-14bbbe72aef7
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.

@@ -1,0 +1,5 @@
+name: Spellgorger Weird
+oracle_id: 550811ca-0995-4886-aa8c-5cee118aa54f
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

@@ -1,0 +1,10 @@
+name: Cloistered Telepath
+oracle_id: 8656291d-8de7-4341-b1ee-0fcd65d629a4
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Talosian Advisor
+power/toughness: 2/1
+oracle_text:
+  Flash
+  When this creature enters, draw a card, then discard a card.
+keywords: Flash

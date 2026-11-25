@@ -1,0 +1,5 @@
+name: Cooped Up
+oracle_id: 3e8bcb44-b875-4fe4-b96f-97a20cbfec93
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): Only the controller of Cooped Up may activate its ability.

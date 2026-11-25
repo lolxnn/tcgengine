@@ -1,0 +1,8 @@
+(card "Craven Knight"
+  (oracle-id "27d138af-7c5d-4c7e-a310-63d5b03f039d")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

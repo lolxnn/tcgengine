@@ -1,0 +1,10 @@
+(card "Bajor"
+  (oracle-id "93d7f6e7-b6b0-48f3-891a-73970826af3b")
+  (types land)
+  (subtypes planet)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {R} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of R W))))

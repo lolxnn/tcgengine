@@ -1,0 +1,8 @@
+name: Festering Mummy
+oracle_id: bdf78365-5887-497e-af25-ca0cb731f35a
+layout: normal
+mana_cost: {B}
+type_line: Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, you may put a -1/-1 counter on target creature.

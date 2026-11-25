@@ -1,0 +1,6 @@
+(card "Bee Sting"
+  (oracle-id "f637d525-2f29-488a-9269-8e5aa377fbb7")
+  (cost {3}{G})
+  (types sorcery)
+  ; Bee Sting deals 2 damage to any target.
+  (spell (target t any-target) (damage this 2 t)))

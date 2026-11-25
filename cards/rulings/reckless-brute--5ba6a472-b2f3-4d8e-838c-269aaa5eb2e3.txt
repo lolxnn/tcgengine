@@ -1,0 +1,6 @@
+name: Reckless Brute
+oracle_id: 5ba6a472-b2f3-4d8e-838c-269aaa5eb2e3
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): Reckless Brute attacks only if it's able to do so as the declare attackers step begins. If, at that time, it's tapped, it's affected by a spell or ability that says it can't attack, then it doesn't attack. If there's a cost associated with having it attack, you're not forced to pay that cost, so it doesn't attack in that case either.
+- 2012-07-01 (wotc): You choose which player or planeswalker Reckless Brute attacks.

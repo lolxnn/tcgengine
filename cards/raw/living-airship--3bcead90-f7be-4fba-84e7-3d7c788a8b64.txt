@@ -1,0 +1,10 @@
+name: Living Airship
+oracle_id: 3bcead90-f7be-4fba-84e7-3d7c788a8b64
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Metathran
+power/toughness: 2/3
+oracle_text:
+  Flying
+  {2}{G}: Regenerate this creature.
+keywords: Flying, Regenerate

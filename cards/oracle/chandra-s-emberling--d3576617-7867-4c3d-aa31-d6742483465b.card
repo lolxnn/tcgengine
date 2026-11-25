@@ -1,0 +1,10 @@
+(card "Chandra's Emberling"
+  (oracle-id "d3576617-7867-4c3d-aa31-d6742483465b")
+  (cost {2}{R})
+  (types creature)
+  (subtypes gremlin elemental)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.
+  (triggered (casts s (not creature) :by you) (put-counters this +1/+1 1)))

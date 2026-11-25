@@ -1,0 +1,9 @@
+(card "Cloak of Mists"
+  (oracle-id "13358b1d-0a35-48ed-a7fb-70359fa3998f")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature can't be blocked.
+  (static (affect (enchanted) (unblockable))))

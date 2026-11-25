@@ -1,0 +1,10 @@
+(card "Clockwork Drawbridge"
+  (oracle-id "e49eb21c-2a0d-4fd0-9f69-1bff6e94f9e7")
+  (cost {W})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 0 3)
+  ; Defender
+  (keyword defender)
+  ; {2}{W}, {T}: Tap target creature.
+  (activated (cost {2}{W} (tap)) (target t creature-permanent) (tap t)))

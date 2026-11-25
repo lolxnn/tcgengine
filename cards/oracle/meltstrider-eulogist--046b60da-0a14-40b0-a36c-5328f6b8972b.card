@@ -1,0 +1,8 @@
+(card "Meltstrider Eulogist"
+  (oracle-id "046b60da-0a14-40b0-a36c-5328f6b8972b")
+  (cost {2}{G})
+  (types creature)
+  (subtypes insect soldier)
+  (pt 3 3)
+  ; Whenever a creature you control with a +1/+1 counter on it dies, draw a card.
+  (triggered (dies x (and creature (controlled-by you) (counters +1/+1 >= 1))) (draw you 1)))

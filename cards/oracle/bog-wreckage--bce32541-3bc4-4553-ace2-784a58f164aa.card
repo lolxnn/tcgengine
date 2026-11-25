@@ -1,0 +1,9 @@
+(card "Bog Wreckage"
+  (oracle-id "bce32541-3bc4-4553-ace2-784a58f164aa")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; {T}, Sacrifice this land: Add one mana of any color.
+  (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))

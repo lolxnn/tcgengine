@@ -1,0 +1,10 @@
+(card "Whipcorder"
+  (oracle-id "4a4c187e-e10b-4fd2-b70b-6401bb0595c5")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human soldier rebel)
+  (pt 2 2)
+  ; {W}, {T}: Tap target creature.
+  (activated (cost {W} (tap)) (target t creature-permanent) (tap t))
+  ; Morph {W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {W}))

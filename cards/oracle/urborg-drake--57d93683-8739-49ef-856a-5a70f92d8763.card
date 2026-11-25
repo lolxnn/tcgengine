@@ -1,0 +1,10 @@
+(card "Urborg Drake"
+  (oracle-id "57d93683-8739-49ef-856a-5a70f92d8763")
+  (cost {1}{U}{B})
+  (types creature)
+  (subtypes drake)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

@@ -1,0 +1,5 @@
+name: Unnerve
+oracle_id: 8386f43f-8106-415c-a9a6-7fd3f5b060f3
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Players with less than 2 cards discard all they have.

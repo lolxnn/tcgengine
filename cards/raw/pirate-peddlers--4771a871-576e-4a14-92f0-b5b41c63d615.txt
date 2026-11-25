@@ -1,0 +1,10 @@
+name: Pirate Peddlers
+oracle_id: 4771a871-576e-4a14-92f0-b5b41c63d615
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Pirate
+power/toughness: 2/2
+oracle_text:
+  Deathtouch
+  Whenever you sacrifice another permanent, put a +1/+1 counter on this creature.
+keywords: Deathtouch

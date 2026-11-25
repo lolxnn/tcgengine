@@ -1,0 +1,9 @@
+(card "Pounce"
+  (oracle-id "f4126dac-add4-4d5f-bf52-6f74c7c6aa67")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (fight a b)))

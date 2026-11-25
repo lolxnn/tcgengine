@@ -1,0 +1,10 @@
+name: Dungeon Shade
+oracle_id: 953a1a07-1bf2-480e-81a3-f2d5f19f6df5
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Shade Spirit
+power/toughness: 1/1
+oracle_text:
+  Flying
+  {B}: This creature gets +1/+1 until end of turn.
+keywords: Flying

@@ -1,0 +1,10 @@
+name: Rhox Bodyguard
+oracle_id: 34bd39ed-4058-4c65-ba5f-9ac5cf7c166a
+layout: normal
+mana_cost: {3}{G}{W}
+type_line: Creature — Rhino Monk Soldier
+power/toughness: 2/3
+oracle_text:
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  When this creature enters, you gain 3 life.
+keywords: Exalted

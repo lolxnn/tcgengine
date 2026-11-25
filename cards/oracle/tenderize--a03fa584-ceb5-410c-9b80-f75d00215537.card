@@ -1,0 +1,9 @@
+(card "Tenderize"
+  (oracle-id "a03fa584-ceb5-410c-9b80-f75d00215537")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature you control deals damage equal to its power to target creature an opponent controls.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (controlled-by (opponents)))))
+    (damage a (power a) b)))

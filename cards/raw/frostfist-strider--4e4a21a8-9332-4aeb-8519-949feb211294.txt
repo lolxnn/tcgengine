@@ -1,0 +1,10 @@
+name: Frostfist Strider
+oracle_id: 4e4a21a8-9332-4aeb-8519-949feb211294
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Elemental Giant
+power/toughness: 4/4
+oracle_text:
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+keywords: Ward

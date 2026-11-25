@@ -1,0 +1,10 @@
+(card "Carrion Crow"
+  (oracle-id "2f9de785-a80a-4356-a4b4-0e0243e8ea2d")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie bird)
+  (pt 2 2)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; This creature enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

@@ -1,0 +1,10 @@
+(card "Sun-Collared Raptor"
+  (oracle-id "9debaed0-b605-4778-9977-216d194ecdeb")
+  (cost {1}{R})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 1 2)
+  ; Trample
+  (keyword trample)
+  ; {2}{R}: This creature gets +3/+0 until end of turn.
+  (activated (cost {2}{R}) (effect :end-of-turn (affect this (modify-pt 3 0)))))

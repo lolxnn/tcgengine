@@ -1,0 +1,5 @@
+name: Castaway's Despair
+oracle_id: 9dc4b172-da33-40c0-ab29-d68807dbe93f
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Castaway's Despair can target a creature that's already tapped.

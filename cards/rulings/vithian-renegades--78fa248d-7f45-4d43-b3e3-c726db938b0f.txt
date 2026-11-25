@@ -1,0 +1,5 @@
+name: Vithian Renegades
+oracle_id: 78fa248d-7f45-4d43-b3e3-c726db938b0f
+source: Scryfall rulings API
+
+- 2009-05-01 (wotc): The "enters" ability is mandatory. If you're the only player who controls any artifacts, you must target one of them.

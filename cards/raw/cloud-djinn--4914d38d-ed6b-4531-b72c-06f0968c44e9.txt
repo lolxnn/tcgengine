@@ -1,0 +1,10 @@
+name: Cloud Djinn
+oracle_id: 4914d38d-ed6b-4531-b72c-06f0968c44e9
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Djinn
+power/toughness: 5/4
+oracle_text:
+  Flying
+  This creature can block only creatures with flying.
+keywords: Flying

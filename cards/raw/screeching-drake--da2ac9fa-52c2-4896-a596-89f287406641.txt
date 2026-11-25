@@ -1,0 +1,10 @@
+name: Screeching Drake
+oracle_id: da2ac9fa-52c2-4896-a596-89f287406641
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Drake
+power/toughness: 2/2
+oracle_text:
+  Flying
+  When this creature enters, draw a card, then discard a card.
+keywords: Flying

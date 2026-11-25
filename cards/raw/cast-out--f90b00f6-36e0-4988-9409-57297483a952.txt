@@ -1,0 +1,10 @@
+name: Cast Out
+oracle_id: f90b00f6-36e0-4988-9409-57297483a952
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  Flash
+  When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.
+  Cycling {W} ({W}, Discard this card: Draw a card.)
+keywords: Flash, Cycling

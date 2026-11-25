@@ -1,0 +1,8 @@
+name: Plasma Elemental
+oracle_id: 419c501f-c107-4166-b56d-631672f2a5cc
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Elemental
+power/toughness: 4/1
+oracle_text:
+  This creature can't be blocked.

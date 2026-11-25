@@ -1,0 +1,10 @@
+name: Voldaren Duelist
+oracle_id: a96d0496-babc-4774-9b72-bea9d2b22743
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Vampire Warrior
+power/toughness: 3/2
+oracle_text:
+  Haste
+  When this creature enters, target creature can't block this turn.
+keywords: Haste

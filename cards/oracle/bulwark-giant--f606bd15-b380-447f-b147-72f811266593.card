@@ -1,0 +1,8 @@
+(card "Bulwark Giant"
+  (oracle-id "f606bd15-b380-447f-b147-72f811266593")
+  (cost {5}{W})
+  (types creature)
+  (subtypes giant soldier)
+  (pt 3 6)
+  ; When this creature enters, you gain 5 life.
+  (triggered (enters x (is this)) (gain-life you 5)))

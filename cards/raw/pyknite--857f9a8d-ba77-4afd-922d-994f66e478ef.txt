@@ -1,0 +1,8 @@
+name: Pyknite
+oracle_id: 857f9a8d-ba77-4afd-922d-994f66e478ef
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Ouphe
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, draw a card at the beginning of the next turn's upkeep.

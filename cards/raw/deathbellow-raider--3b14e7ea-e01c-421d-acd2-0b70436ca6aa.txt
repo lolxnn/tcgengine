@@ -1,0 +1,10 @@
+name: Deathbellow Raider
+oracle_id: 3b14e7ea-e01c-421d-acd2-0b70436ca6aa
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Minotaur Berserker
+power/toughness: 2/3
+oracle_text:
+  This creature attacks each combat if able.
+  {2}{B}: Regenerate this creature.
+keywords: Regenerate

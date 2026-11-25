@@ -1,0 +1,8 @@
+(card "Hulking Cyclops"
+  (oracle-id "04936918-7ef3-42fa-b0cd-87d18cb69d2c")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes cyclops)
+  (pt 5 5)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

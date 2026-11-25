@@ -7,6 +7,7 @@ abilities/curses/CursesTest.java::testCurseOfDeathsHold
 abilities/curses/CursesTest.java::testCurseOfDeathsHold2
 abilities/curses/CursesTest.java::testCurseOfExhaustion1
 abilities/curses/CursesTest.java::testCurseOfExhaustion2
+abilities/curses/CursesTest.java::testCurseOfExhaustion4
 abilities/enters/AetherFigmentTest.java::testEnteringWithCounters
 abilities/enters/BanisherPriestTest.java::testBanisherPriestToken
 abilities/enters/SearchEntersBattlefieldTest.java::testLandAfterFetchUntapped
@@ -21,6 +22,7 @@ abilities/equipped/BatterskullTest.java::testEquippedToGerm
 abilities/equipped/ScytheOfTheWretchedTest.java::testEquipDied
 abilities/equipped/ScytheOfTheWretchedTest.java::testEquipDiedInCombat
 abilities/equipped/ScytheOfTheWretchedTest.java::testEquipDiedInCombat2
+abilities/flicker/CloudshiftTest.java::testCreatureCanBlockAgainAfterCloudshift
 abilities/flicker/CloudshiftTest.java::testEntersTriggerNotSuppressed
 abilities/flicker/CloudshiftTest.java::testReturnIfExiledByAnotherSpell
 abilities/flicker/CloudshiftTest.java::testReturnOfOwnerIsAnotherPlayer
@@ -78,16 +80,19 @@ abilities/keywords/DiscardTest.java::testRestInPeaceAndCycle
 abilities/keywords/ExaltedTest.java::test_OwnAndGainAbilities
 abilities/keywords/ExaltedTest.java::test_StackedAbilityCounters
 abilities/keywords/FadingTest.java::testFadesAway
+abilities/keywords/FightTest.java::testCounterFight
 abilities/keywords/FightTest.java::testFightTwoTargets
 abilities/keywords/FlashbackTest.java::testAltarsReap
 abilities/keywords/FlashbackTest.java::testFlashbackAncestralVision
 abilities/keywords/FlashbackTest.java::testFlashbackReturnToHandAndCastAgain
 abilities/keywords/FlashbackTest.java::testSnapcasterMageWithBlaze
+abilities/keywords/FlashbackTest.java::testSnapcasterMageWithBuyback
 abilities/keywords/FlashbackTest.java::testSnapcasterMageWithRepeal
 abilities/keywords/ForetellTest.java::testForetellKeyword
 abilities/keywords/ForetellTest.java::testForetoldCastSameTurnAsForetold
 abilities/keywords/InvestigateTest.java::testBriarbridgePatrol
 abilities/keywords/KickerTest.java::test_DontUse_Manual
+abilities/keywords/KickerTest.java::test_FreeCast_Normal
 abilities/keywords/KickerTest.java::test_Use_Manual
 abilities/keywords/KickerTest.java::test_ZCC_ReturnedPermanentMustNotBeKicked
 abilities/keywords/KickerWithAnyNumberModesAbilityTest.java::test_WithoutKicker
@@ -179,6 +184,7 @@ abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndyin
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndyingWrath
 abilities/keywords/UndyingTest.java::testUndyingCreatureReturnsUnderOwnersControl
 abilities/keywords/UndyingTest.java::testWithBoost
+abilities/keywords/UnearthTest.java::testUnearthAttackExile
 abilities/lose/LoseAbilityTest.java::testMultiGainTriggeredVsLoseAbility
 abilities/mana/SpendOnlyManaProducedByTest.java::castMyrSuperion
 abilities/mana/SpendOnlyManaProducedByTest.java::testImperiosaurPlayable
@@ -207,6 +213,7 @@ abilities/oneshot/damage/LightningBoltTest.java::testDamageBigCreatureTwice
 abilities/oneshot/damage/LightningBoltTest.java::testDamageOpponent
 abilities/oneshot/damage/LightningBoltTest.java::testDamageSelf
 abilities/oneshot/damage/LightningBoltTest.java::testDamageSmallCreature
+abilities/oneshot/damage/PsionicBlastTest.java::testDamageInPlayer
 abilities/oneshot/damage/SatyrFiredancerTest.java::testDamageFromAbility
 abilities/oneshot/damage/SatyrFiredancerTest.java::testDamageFromAttackWontTrigger
 abilities/oneshot/damage/SatyrFiredancerTest.java::testDamageFromInstantToPlayer
@@ -323,6 +330,7 @@ continuous/PsychicIntrusionTest.java::testCastFromExile
 continuous/SilenceTest.java::testSilence
 continuous/SubTypeChangingEffectsTest.java::testMaskwoodNexus3
 continuous/UnboundFlourishingTest.java::test_MultipleXInstances
+continuous/WonderTest.java::testDestroyIsland
 continuous/WonderTest.java::testNoIsland
 continuous/WonderTest.java::testOtherZones
 continuous/playereffects/PlayCardsFromGraveyardTest.java::testYawgmothsWill
@@ -338,6 +346,7 @@ control/GontiLordOfLuxuryEffectTest.java::testCanBeCastLaterWithFlashBack
 control/ItThatBetraysTest.java::testExileItThatBetraysEffect
 control/ItThatBetraysTest.java::testExileItThatBetraysEffectEnchantment
 control/ItThatBetraysTest.java::testPermanentControlEffect
+control/PutIntoPlayEffectsTest.java::testBribery
 control/TargetOpponentGainsControlTest.java::testPermanentControlEffect
 copy/AlteredEgoTest.java::testAddingTheCounters
 copy/AlteredEgoTest.java::testNoCreatureToCopyAvailable
@@ -359,6 +368,7 @@ copy/MirrorworksTest.java::TestCorrectCopy
 copy/PhantasmalImageTest.java::testCopiedFlyingWorks
 copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility
 copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility2
+copy/PhantasmalImageTest.java::testCopyBecomesTargetTriggeredAbility
 copy/PhantasmalImageTest.java::testCopyCreature
 copy/PhantasmalImageTest.java::testDiesTriggered2
 copy/PhyrexianMetamorphTest.java::testHarmonicSliver
@@ -442,6 +452,7 @@ flip/ReplayBeforeFlippedCardsTest.java::testHanweirMilitiaCaptain
 flip/ReplayBeforeFlippedCardsTest.java::testHanweirMilitiaCaptainReturned
 mana/ForbiddenOrchardTest.java::testSpiritCreation
 mana/HybridManaTest.java::testCastReaperKingMonoHybrid
+mana/ReflectingPoolTest.java::testTriggeredManaAbility
 mana/RosheenMeandererManaXTest.java::test_SimpleDragon
 mana/RosheenMeandererManaXTest.java::test_SimpleKicker
 mana/SpendManaAsThoughItWereManaOfAnyColorTest.java::testDaxosOfMeletis
@@ -481,6 +492,7 @@ replacement/RegenerateTest.java::test_Source_Normal
 replacement/RegenerateTest.java::test_Target_Blinked
 replacement/RegenerateTest.java::test_Target_Normal
 replacement/SanctifierEnVecTest.java::testEntersBattlefieldAbility
+replacement/TorporOrbTest.java::testPitDweller
 replacement/TorporOrbTest.java::testWallOfOmens
 replacement/ZoneChangeReplacementTest.java::testAnafenzaExileInCombat
 replacement/ZoneChangeReplacementTest.java::testCreatureGetsExiledByKumano
@@ -512,6 +524,7 @@ replacement/prevent/DolmenGateTest.java::testDontPreventForBlockingCreature
 replacement/prevent/DolmenGateTest.java::testPreventForAttackingCreature
 replacement/prevent/MalignusNoPreventDamageTest.java::testBlockAnotherWithProRed
 requirement/AttackRequirementTest.java::testSimpleAttackRequirement
+requirement/AttackRequirementTest.java::testSimpleAttackRequirementBerserkersofBloodRidge
 requirement/AttackRequirementTest.java::test_SpecificDefender
 restriction/CanBlockOnlyFlyingTest.java::testCanBlockCreatureWhichGainedFlying
 restriction/CanBlockOnlyFlyingTest.java::testCannotBlockCreatureWithoutFlying
@@ -566,6 +579,7 @@ single/blb/EarlyWinterTest.java::test_ExileEnchantment
 single/blb/EarlyWinterTest.java::test_ExileEnchantment_CheckControlled
 single/blb/SalvationSwanTest.java::test_Simple
 single/blb/StarseerMentorTest.java::test_LifeGain_Trigger
+single/blb/StarseerMentorTest.java::test_LifeLost_Trigger
 single/blb/StarseerMentorTest.java::test_NoTrigger
 single/blb/StarseerMentorTest.java::test_Trigger_CanSacrifice_AndDontSacrifice
 single/blb/StarseerMentorTest.java::test_Trigger_CanSacrifice_AndSacrifice
@@ -577,6 +591,7 @@ single/bro/MishraDominationTest.java::test_Boost
 single/bro/MishraDominationTest.java::test_CantBlock
 single/bro/ThranVigilTest.java::test_Panharmonicon_CardExiled_NoAdditionalTrigger
 single/c17/KindredDominanceTest.java::testDestroysCreaturesNotOfChosenType
+single/c17/TheUrDragonTest.java::test_basic
 single/c18/TurntimberSowerTest.java::test_LandCardsMilled_OneTrigger
 single/c18/TurntimberSowerTest.java::test_LandFromBattlefield
 single/c18/TurntimberSowerTest.java::test_NonLandCardsMilled_NoTrigger
@@ -635,10 +650,14 @@ single/dka/UnhallowedCatharTest.java::testCard
 single/dmc/ActivatedSleeperTest.java::test_CopyIsPhyrexian
 single/dmu/BriarHydraTest.java::test_Domain_2
 single/dmu/BriarHydraTest.java::test_NoDomain
+single/dmu/DanithaBenaliasHopeTest.java::testAuraFromGraveyard
 single/dmu/DanithaBenaliasHopeTest.java::testNothingToAttach
+single/dom/SimpleDominariaCards.java::benalishMarshall
 single/dom/SimpleDominariaCards.java::jhoiraCastHistoric
 single/dom/SimpleDominariaCards.java::jhoiraCastNonHistoric
+single/dom/SimpleDominariaCards.java::testCharge
 single/dtk/LivingLoreTest.java::testCastSpell
+single/dtk/LivingLoreTest.java::testCountersAdded
 single/ecl/TasterOfWaresTest.java::testBasic
 single/eld/BarteredCowTest.java::testDiesTrigger
 single/eld/BarteredCowTest.java::testDiscardTrigger
@@ -660,6 +679,7 @@ single/eoe/KavLandseekerTest.java::test_Simple
 single/eoe/KavLandseekerTest.java::test_TimeStop
 single/eoe/LashwhipPredatorTest.java::test_CostNotReduced
 single/eoe/LashwhipPredatorTest.java::test_CostReduced
+single/eoe/SeedshipImpactTest.java::test_Lander
 single/eoe/SeedshipImpactTest.java::test_NoLander
 single/eve/HotheadedGiantTest.java::testNoSpell
 single/eve/HotheadedGiantTest.java::testSpell
@@ -737,6 +757,7 @@ single/lea/BalanceTest.java::testBalance
 single/lea/CircleOfProtectionTest.java::test_DamageOnCreature_NoPrevent
 single/lea/CircleOfProtectionTest.java::test_DamageOnYou_Prevent
 single/lea/CircleOfProtectionTest.java::test_NoSourceOfCircleColor_NoPrevent
+single/lea/ManabarbsTest.java::testMultiTriggers
 single/leg/JuxtaposeTest.java::test_AI_ExchangeTiedCreatures
 single/lrw/AquitectsWillTest.java::testProduceBlueDuringCast
 single/lrw/AquitectsWillTest.java::testProduceBlueOutsideCast
@@ -761,6 +782,10 @@ single/m13/FaithsRewardTest.java::testCard
 single/m13/RingOfEvosIsleTest.java::test_Hexproof
 single/m21/AdherentOfHopeTest.java::test_no_basri_in_play_controllerturn
 single/m21/AlchemistsGiftTest.java::giveDeathTouch
+single/m21/AlpineHoundmasterTest.java::attack
+single/m21/AlpineHoundmasterTest.java::searchBoth_TestFramework_AddTargetsAsMultiple
+single/m21/AlpineHoundmasterTest.java::searchBoth_TestFramework_AddTargetsAsSingle
+single/m21/AlpineHoundmasterTest.java::searchDog
 single/m21/AngelicAscensionTest.java::exileCreatureOpponent
 single/m21/AngelicAscensionTest.java::exileOwnCreature
 single/m21/AnimalSanctuaryTest.java::boostBird
@@ -768,6 +793,7 @@ single/m21/AnimalSanctuaryTest.java::boostCat
 single/m21/AnimalSanctuaryTest.java::boostGoat
 single/m21/AnimalSanctuaryTest.java::boostOx
 single/m21/AnimalSanctuaryTest.java::boostSnake
+single/m21/AnointedChoristerTest.java::buff
 single/m21/AzusaLostButSeekingTest.java::playAdditionalLands
 single/m21/BarrinTolarianArchmageTest.java::returnOwnCreature
 single/m21/BasriDevotedPaladinTest.java::testAddCounter
@@ -780,7 +806,9 @@ single/m21/BasrisSolidarityTest.java::addCountersToControlledCreatures
 single/m21/BrashTaunterTest.java::test_FightAbility
 single/m21/BrashTaunterTest.java::test_TriggerDamageToOpponent_FromFight
 single/m21/BrashTaunterTest.java::test_TriggerDamageToOpponent_FromSpell
+single/m21/BurnBrightTest.java::boostControlledCreatures
 single/m21/CancelTest.java::counterTargetSpell
+single/m21/CaptureSphereTest.java::testDontUntap
 single/m21/CarrionGrubTest.java::boostPower
 single/m21/CarrionGrubTest.java::etbTrigger
 single/m21/ChandrasMagmuttTest.java::pingPlayer
@@ -788,11 +816,13 @@ single/m21/ChandrasPyrelingTest.java::boostAndGetDoubleStrike
 single/m21/ChromeReplicatorTest.java::controlTwoSameLands
 single/m21/ChromeReplicatorTest.java::controlTwoSameNonTokens
 single/m21/ChromeReplicatorTest.java::controlTwoSameTokens
+single/m21/DaybreakChargerTest.java::etbTrigger
 single/m21/ElderGargarothTest.java::createToken
 single/m21/ElderGargarothTest.java::drawCard
 single/m21/ElderGargarothTest.java::gainLife
 single/m21/EliminateTest.java::destroyCreature
 single/m21/FinishingBlowTest.java::destroyCreature
+single/m21/ForgottenSentinelTest.java::etbTapped
 single/m21/FrostBreathTest.java::tapTwoCreatures
 single/m3c/BarrowgoyfTest.java::test_Simple
 single/m3c/BarrowgoyfTest.java::test_Simple_NoMill
@@ -890,6 +920,7 @@ single/mom/GhaltaAndMavrenTest.java::test_vanguard_attack_alone_dinosaur
 single/mom/GhaltaAndMavrenTest.java::test_varied_attackers_dinosaur
 single/mrd/ChaliceOfTheVoidTest.java::testCantBeCounteredByMentalMisstep
 single/mrd/ChaliceOfTheVoidTest.java::testX1CountsFor2CMC
+single/mrd/KembaKhaRegentTest.java::testKembaRemovedInResponse
 single/msc/DaredevilFearlessFighterTest.java::test_AttackExilesDealsDamageAndPlayThisTurn
 single/msc/DaredevilFearlessFighterTest.java::test_CantPlayNextTurn
 single/msc/DaredevilFearlessFighterTest.java::test_ManaValueZeroDealsNoDamage
@@ -946,6 +977,7 @@ single/nph/TriumphOfTheHordesTest.java::triumphOfTheHordesNonCreatureTest
 single/ody/BalancingActTest.java::test_Normal
 single/ody/BalancingActTest.java::test_ZeroCardsInHand
 single/ogw/RealitySmasherTest.java::testSimpleKillSpellChooseNotToDiscard
+single/ogw/RealitySmasherTest.java::testSimpleKillSpellChooseToDiscard
 single/ogw/ThoughtKnotSeerTest.java::testThoughtKnotSeerBouncedReflectorMage
 single/ogw/ThoughtKnotSeerTest.java::testThoughtKnotSeerBouncedUnsummon
 single/ogw/ThoughtKnotSeerTest.java::testThoughtKnotSeerDestroyed
@@ -1067,6 +1099,7 @@ single/tmp/MongrelPackTest.java::testDuringCombatNotFromCombat
 single/tmp/MongrelPackTest.java::testNotDuringCombat
 single/tmp/SpiritMirrorTest.java::destroyChangelingTest
 single/tmp/SpiritMirrorTest.java::destroyCreatedTokenTest
+single/trc/DeliverFromChaosTest.java::test_OwnArtifact_ExileAndCreateBorg
 single/trc/DeliverFromChaosTest.java::test_TargetBlinks_SpellDoesNotResolve
 single/trc/DeliverFromChaosTest.java::test_ZeroManaValueArtifact_ExileWithoutBorg
 single/trc/TranswarpHubTest.java::test_Station3_AbilityOnlyAtThreshold
@@ -1151,6 +1184,8 @@ triggers/BonecladNecromancerTest.java::testBonecladNecromancerCantExileNonCreatu
 triggers/CardsLeaveGraveyardTriggeredAbilityTest.java::test_CastFromGraveyard
 triggers/CardsLeaveGraveyardTriggeredAbilityTest.java::test_OpponentGraveyard_NoTrigger
 triggers/CardsLeaveGraveyardTriggeredAbilityTest.java::test_TwoCardsReturnToHand_OneTrigger
+triggers/DayOfTheDragonsTest.java::TestTokensAreCreated
+triggers/DayOfTheDragonsTest.java::TestTokensAreCreatedAndExiled
 triggers/DelayedTriggerTest.java::testOtherworldlyJourney1
 triggers/DelayedTriggerTest.java::testOtherworldlyJourney2
 triggers/DrawTriggeredTest.java::DaysUndoingTriggeredDrewEventAreRemovedTest
@@ -1198,6 +1233,8 @@ triggers/dies/BloodCultistTest.java::testDiedByDirectDamageAfterCombatDamage
 triggers/dies/BloodCultistTest.java::testDiedByTwoDirectDamage
 triggers/dies/BloodCultistTest.java::testDiedFromCombatAfterDirectDamageDamage
 triggers/dies/BloodCultistTest.java::testDiedFromDirectDamage
+triggers/dies/BrainMaggotTest.java::testCardFromHandWillBeExiled
+triggers/dies/BrainMaggotTest.java::testCardFromHandWillBeExiledAndReturn
 triggers/dies/ElendaTheDuskRoseTest.java::testAddCounter
 triggers/dies/FootlightFiendTest.java::test_GrizzlyBearBlocksFootlightFiend_BothDie
 triggers/dies/GainedDiesTriggersTest.java::testInfernalScarring
@@ -1220,6 +1257,7 @@ triggers/dies/SelhoffOccultistTest.java::testDiesTriggeredAbilityInOtherZone
 triggers/dies/ShowstopperTest.java::test_OneTrigger
 triggers/dies/SidisiBroodTyrantTest.java::testDiesTriggeredAbility
 triggers/dies/SidisiBroodTyrantTest.java::testWithAnafenza
+triggers/dies/TidehollowScullerTest.java::test_CastOneCardFromHandWillBeExiled
 triggers/dies/VengefulTownsfolkTest.java::testControllerMatters
 triggers/dies/VengefulTownsfolkTest.java::testDoubleSacrifice
 triggers/dies/VengefulTownsfolkTest.java::testOnNonToken
@@ -1232,6 +1270,8 @@ triggers/step/EndStepTriggerTest.java::testTriggersForEachPlayer
 watchers/AzoriusHeraldTest.java::testBlueManaWasPaid
 watchers/AzoriusHeraldTest.java::testNoBlueManaWasPaid
 watchers/CardsPutIntoGraveyardWatcherTest.java::test_FromBattlefield_FaithsReward
+watchers/DiesExiledTest.java::testFrostwielder
+watchers/DiesExiledTest.java::testKumanoMasterYamabushi
 watchers/KiraGreatGlassSpinnerTest.java::counterCorrectlyMultipleOnStack
 watchers/KiraGreatGlassSpinnerTest.java::testKiraGreatGlassSpinnerFirstSpellTurn
 watchers/TunnelIgnusTest.java::testExtraLandsDamage

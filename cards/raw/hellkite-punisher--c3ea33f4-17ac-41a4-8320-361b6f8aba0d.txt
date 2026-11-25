@@ -1,0 +1,10 @@
+name: Hellkite Punisher
+oracle_id: c3ea33f4-17ac-41a4-8320-361b6f8aba0d
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Flying

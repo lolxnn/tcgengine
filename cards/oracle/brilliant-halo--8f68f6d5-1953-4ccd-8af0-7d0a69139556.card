@@ -1,0 +1,11 @@
+(card "Brilliant Halo"
+  (oracle-id "8f68f6d5-1953-4ccd-8af0-7d0a69139556")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+2.
+  (static (affect (enchanted) (modify-pt 1 2)))
+  ; When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.
+  (triggered (moves x (is this) :from battlefield :to graveyard) (move (new-object x) :to hand)))

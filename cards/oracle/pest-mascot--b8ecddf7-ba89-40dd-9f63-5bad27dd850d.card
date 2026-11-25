@@ -1,0 +1,10 @@
+(card "Pest Mascot"
+  (oracle-id "b8ecddf7-ba89-40dd-9f63-5bad27dd850d")
+  (cost {1}{B}{G})
+  (types creature)
+  (subtypes pest ape)
+  (pt 2 3)
+  ; Trample
+  (keyword trample)
+  ; Whenever you gain life, put a +1/+1 counter on this creature.
+  (triggered (gains-life p you) (put-counters this +1/+1 1)))

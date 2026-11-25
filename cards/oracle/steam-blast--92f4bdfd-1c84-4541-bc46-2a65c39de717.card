@@ -1,0 +1,9 @@
+(card "Steam Blast"
+  (oracle-id "92f4bdfd-1c84-4541-bc46-2a65c39de717")
+  (cost {2}{R})
+  (types sorcery)
+  ; Steam Blast deals 2 damage to each creature and each player.
+  (spell
+    (together
+      (for-each c (permanents creature) (damage this 2 c))
+      (for-each p (players) (damage this 2 p)))))

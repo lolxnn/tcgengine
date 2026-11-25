@@ -1,0 +1,9 @@
+(card "Snarling Wolf"
+  (oracle-id "2c181479-6df0-44ef-a7ce-d1d592735bc6")
+  (cost {G})
+  (types creature)
+  (subtypes wolf)
+  (pt 1 1)
+  ; {1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+  (activated (cost {1}{G}) :once-each-turn
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

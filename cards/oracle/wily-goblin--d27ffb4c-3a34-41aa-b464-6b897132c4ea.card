@@ -1,0 +1,8 @@
+(card "Wily Goblin"
+  (oracle-id "d27ffb4c-3a34-41aa-b464-6b897132c4ea")
+  (cost {R}{R})
+  (types creature)
+  (subtypes goblin pirate)
+  (pt 1 1)
+  ; When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters x (is this)) (create-treasures 1)))

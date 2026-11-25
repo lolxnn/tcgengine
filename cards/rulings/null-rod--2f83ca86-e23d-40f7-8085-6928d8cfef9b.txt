@@ -1,0 +1,8 @@
+name: Null Rod
+oracle_id: 2f83ca86-e23d-40f7-8085-6928d8cfef9b
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): This covers only artifacts that are on the battlefield.
+- 2013-07-01 (wotc): This effect applies to all activated abilities of artifacts, including mana abilities.
+- 2013-07-01 (wotc): This effect does not prevent triggered abilities from triggering and it doesn’t stop the effects of static abilities.
+- 2016-06-08 (wotc): Activated abilities contain a colon. They’re generally written “[Cost]: [Effect].” Some keywords are activated abilities and will have colons in their reminder text.

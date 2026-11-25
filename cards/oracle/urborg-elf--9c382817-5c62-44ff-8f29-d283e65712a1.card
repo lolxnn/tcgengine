@@ -1,0 +1,8 @@
+(card "Urborg Elf"
+  (oracle-id "9c382817-5c62-44ff-8f29-d283e65712a1")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; {T}: Add {B}, {G}, or {U}.
+  (activated (cost (tap)) (add-mana you (one-of B G U))))

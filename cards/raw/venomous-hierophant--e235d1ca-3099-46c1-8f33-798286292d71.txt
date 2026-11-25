@@ -1,0 +1,10 @@
+name: Venomous Hierophant
+oracle_id: e235d1ca-3099-46c1-8f33-798286292d71
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Gorgon Cleric
+power/toughness: 3/3
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  When this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)
+keywords: Mill, Deathtouch

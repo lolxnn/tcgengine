@@ -1,0 +1,10 @@
+(card "Kin-Tree Warden"
+  (oracle-id "1ea9517a-c2ed-4aec-8fd3-e603b0e7dec9")
+  (cost {G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 1 1)
+  ; {2}: Regenerate this creature.
+  (activated (cost {2}) (regenerate this))
+  ; Morph {G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {G}))

@@ -1,0 +1,9 @@
+name: Seafloor Debris
+oracle_id: eef64810-4187-40c1-8e59-1cb8773ebea3
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U}.
+  {T}, Sacrifice this land: Add one mana of any color.

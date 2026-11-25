@@ -1,0 +1,13 @@
+(card "Abyssal Horror"
+  (oracle-id "6b60422a-765b-4168-a37b-68109103385a")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, target player discards two cards.
+  (triggered (enters x (is this))
+    (target p (players))
+    (choose ds (cards-in p hand) :by p :count 2 :hidden)
+    (discard ds)))

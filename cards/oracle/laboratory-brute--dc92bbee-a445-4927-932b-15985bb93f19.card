@@ -1,0 +1,8 @@
+(card "Laboratory Brute"
+  (oracle-id "dc92bbee-a445-4927-932b-15985bb93f19")
+  (cost {3}{U})
+  (types creature)
+  (subtypes zombie horror)
+  (pt 3 3)
+  ; When this creature enters, mill four cards.
+  (triggered (enters x (is this)) (mill you 4)))

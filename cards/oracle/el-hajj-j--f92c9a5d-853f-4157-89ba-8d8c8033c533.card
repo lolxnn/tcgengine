@@ -1,0 +1,9 @@
+(card "El-Hajjâj"
+  (oracle-id "f92c9a5d-853f-4157-89ba-8d8c8033c533")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; Whenever this creature deals damage, you gain that much life.
+  (triggered (dealt-damage :source (s (is this)) :amount n)
+    (gain-life you n)))

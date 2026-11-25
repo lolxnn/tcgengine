@@ -1,0 +1,10 @@
+(card "Duty-Bound Dead"
+  (oracle-id "44ee7def-6de3-473a-a0ae-6cac1b00dab4")
+  (cost {B})
+  (types creature)
+  (subtypes skeleton)
+  (pt 0 2)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted)
+  ; {3}{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)
+  (activated (cost {3}{B}) (regenerate this)))

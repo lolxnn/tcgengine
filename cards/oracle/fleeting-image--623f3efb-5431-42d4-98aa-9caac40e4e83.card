@@ -1,0 +1,10 @@
+(card "Fleeting Image"
+  (oracle-id "623f3efb-5431-42d4-98aa-9caac40e4e83")
+  (cost {2}{U})
+  (types creature)
+  (subtypes illusion)
+  (pt 2 1)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; {1}{U}: Return this creature to its owner's hand.
+  (activated (cost {1}{U}) (move this :to hand)))

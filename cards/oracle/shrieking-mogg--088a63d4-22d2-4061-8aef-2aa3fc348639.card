@@ -1,0 +1,11 @@
+(card "Shrieking Mogg"
+  (oracle-id "088a63d4-22d2-4061-8aef-2aa3fc348639")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 1 1)
+  ; Haste
+  (keyword haste)
+  ; When this creature enters, tap all other creatures.
+  (triggered (enters x (is this))
+    (for-each c (permanents (and creature other)) (tap c))))

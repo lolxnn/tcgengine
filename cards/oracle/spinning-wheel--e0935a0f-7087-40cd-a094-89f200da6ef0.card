@@ -1,0 +1,8 @@
+(card "Spinning Wheel"
+  (oracle-id "e0935a0f-7087-40cd-a094-89f200da6ef0")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {5}, {T}: Tap target creature.
+  (activated (cost {5} (tap)) (target t creature-permanent) (tap t)))

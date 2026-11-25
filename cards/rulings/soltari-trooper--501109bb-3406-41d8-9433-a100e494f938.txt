@@ -1,0 +1,7 @@
+name: Soltari Trooper
+oracle_id: 501109bb-3406-41d8-9433-a100e494f938
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If an attacking creature has multiple evasion abilities, such as shadow and flying, a creature can block it only if that creature satisfies all of the appropriate evasion abilities.
+- 2021-03-19 (wotc): Multiple instances of shadow on the same creature are redundant.
+- 2021-03-19 (wotc): Once a creature has been blocked, that creature remains blocked and will deal and be dealt combat damage even if it gains or loses shadow or if the blocking creature gains or loses shadow.

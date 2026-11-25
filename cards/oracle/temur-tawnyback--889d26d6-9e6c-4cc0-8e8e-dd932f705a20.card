@@ -1,0 +1,11 @@
+(card "Temur Tawnyback"
+  (oracle-id "889d26d6-9e6c-4cc0-8e8e-dd932f705a20")
+  (cost {2/G}{2/U}{2/R})
+  (types creature)
+  (subtypes beast)
+  (pt 4 3)
+  ; When this creature enters, draw a card, then discard a card.
+  (triggered (enters e (is this))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

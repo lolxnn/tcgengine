@@ -1,0 +1,9 @@
+name: Deny Reality
+oracle_id: f9e31993-bfe1-46fb-8a32-418e97f9cfe1
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Sorcery
+oracle_text:
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  Return target permanent to its owner's hand.
+keywords: Cascade

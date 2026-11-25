@@ -1,0 +1,9 @@
+(card "Hell's Kitchen"
+  (oracle-id "1337d89e-a883-4568-a14f-9ca3305cc3df")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {B} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of B R))))

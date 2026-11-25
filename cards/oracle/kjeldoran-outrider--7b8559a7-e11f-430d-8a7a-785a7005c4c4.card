@@ -1,0 +1,8 @@
+(card "Kjeldoran Outrider"
+  (oracle-id "7b8559a7-e11f-430d-8a7a-785a7005c4c4")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; {W}: This creature gets +0/+1 until end of turn.
+  (activated (cost {W}) (effect :end-of-turn (affect this (modify-pt 0 1)))))

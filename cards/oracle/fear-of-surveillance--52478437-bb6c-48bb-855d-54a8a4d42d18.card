@@ -1,0 +1,10 @@
+(card "Fear of Surveillance"
+  (oracle-id "52478437-bb6c-48bb-855d-54a8a4d42d18")
+  (cost {1}{W})
+  (types enchantment creature)
+  (subtypes nightmare)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever this creature attacks, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  (triggered (attacks x (is this)) (surveil you 1)))

@@ -1,0 +1,8 @@
+name: Fire Imp
+oracle_id: 5bd806e7-3f9b-4bb4-9708-f87a578f531e
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Imp
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, it deals 2 damage to target creature.

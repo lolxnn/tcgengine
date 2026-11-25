@@ -1,0 +1,9 @@
+name: Blasted Landscape
+oracle_id: 9c8007ac-4b3d-4444-93e9-f583185e5d81
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

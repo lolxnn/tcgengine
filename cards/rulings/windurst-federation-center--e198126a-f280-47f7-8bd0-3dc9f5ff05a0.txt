@@ -1,0 +1,5 @@
+name: Windurst, Federation Center
+oracle_id: e198126a-f280-47f7-8bd0-3dc9f5ff05a0
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Town is a land type with no special meaning. It doesn't grant the land any intrinsic abilities. Other cards may care about which lands are Towns.

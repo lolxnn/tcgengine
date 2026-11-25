@@ -1,0 +1,7 @@
+name: False Defeat
+oracle_id: 8b119579-38e1-4509-9dcb-019d5a160ac2
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  Return target creature card from your graveyard to the battlefield.

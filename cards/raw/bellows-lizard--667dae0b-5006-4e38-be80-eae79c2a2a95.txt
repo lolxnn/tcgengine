@@ -1,0 +1,8 @@
+name: Bellows Lizard
+oracle_id: 667dae0b-5006-4e38-be80-eae79c2a2a95
+layout: normal
+mana_cost: {R}
+type_line: Creature — Lizard
+power/toughness: 1/1
+oracle_text:
+  {1}{R}: This creature gets +1/+0 until end of turn.

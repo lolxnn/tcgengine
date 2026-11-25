@@ -1,0 +1,10 @@
+(card "Mardu Roughrider"
+  (oracle-id "10177654-c342-4537-a141-887a3fef13e8")
+  (cost {2}{R}{W}{B})
+  (types creature)
+  (subtypes orc warrior)
+  (pt 5 4)
+  ; Whenever this creature attacks, target creature can't block this turn.
+  (triggered (attacks x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-block)))))

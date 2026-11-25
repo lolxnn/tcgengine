@@ -1,0 +1,8 @@
+(card "Stormplain Detainment"
+  (oracle-id "4ad9c550-5605-4ffe-8e27-e9f2d9ada000")
+  (cost {2}{W})
+  (types enchantment)
+  ; When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (exile-until t)))

@@ -1,0 +1,10 @@
+(card "Ornery Kudu"
+  (oracle-id "8abef87a-4a5c-412e-8137-827cee50bb8b")
+  (cost {2}{G})
+  (types creature)
+  (subtypes antelope)
+  (pt 3 4)
+  ; When this creature enters, put a -1/-1 counter on target creature you control.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t -1/-1 1)))

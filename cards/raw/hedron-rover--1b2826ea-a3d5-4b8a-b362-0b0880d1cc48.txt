@@ -1,0 +1,9 @@
+name: Hedron Rover
+oracle_id: 1b2826ea-a3d5-4b8a-b362-0b0880d1cc48
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Construct
+power/toughness: 2/2
+oracle_text:
+  Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+keywords: Landfall

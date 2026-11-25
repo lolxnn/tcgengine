@@ -1,0 +1,8 @@
+(card "Wandering Wolf"
+  (oracle-id "1750cf0a-0709-4f02-90ea-572ff88a37a5")
+  (cost {1}{G})
+  (types creature)
+  (subtypes wolf)
+  (pt 2 1)
+  ; Creatures with power less than this creature's power can't block it.
+  (static (affect this (block-restriction (not (power < (power this)))))))

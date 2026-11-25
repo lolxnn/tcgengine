@@ -1,0 +1,8 @@
+name: Bloodflow Connoisseur
+oracle_id: ddb2fb87-235a-4365-aa25-40c197425e43
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Vampire
+power/toughness: 1/1
+oracle_text:
+  Sacrifice a creature: Put a +1/+1 counter on this creature.

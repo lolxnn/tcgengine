@@ -1,0 +1,8 @@
+(card "Mardu Hateblade"
+  (oracle-id "acff2573-cf8a-4aee-96a3-28721a4128f6")
+  (cost {W})
+  (types creature)
+  (subtypes human warrior)
+  (pt 1 1)
+  ; {B}: This creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)
+  (activated (cost {B}) (effect :end-of-turn (affect this (add-ability (keyword deathtouch))))))

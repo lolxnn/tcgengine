@@ -1,0 +1,8 @@
+(card "Healer of the Glade"
+  (oracle-id "2701b912-b672-4764-97f7-51c444f754f2")
+  (cost {G})
+  (types creature)
+  (subtypes elemental)
+  (pt 1 2)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

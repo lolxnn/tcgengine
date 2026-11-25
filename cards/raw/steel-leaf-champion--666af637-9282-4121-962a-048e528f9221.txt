@@ -1,0 +1,8 @@
+name: Steel Leaf Champion
+oracle_id: 666af637-9282-4121-962a-048e528f9221
+layout: normal
+mana_cost: {G}{G}{G}
+type_line: Creature — Elf Knight
+power/toughness: 5/4
+oracle_text:
+  This creature can't be blocked by creatures with power 2 or less.

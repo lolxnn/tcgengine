@@ -1,0 +1,10 @@
+(card "Rhox Bodyguard"
+  (oracle-id "34bd39ed-4058-4c65-ba5f-9ac5cf7c166a")
+  (cost {3}{G}{W})
+  (types creature)
+  (subtypes rhino monk soldier)
+  (pt 2 3)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

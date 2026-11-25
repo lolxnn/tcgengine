@@ -1,0 +1,5 @@
+name: Pounce
+oracle_id: f4126dac-add4-4d5f-bf52-6f74c7c6aa67
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If either or both targets are illegal when Pounce tries to resolve, no creature will deal or be dealt damage.

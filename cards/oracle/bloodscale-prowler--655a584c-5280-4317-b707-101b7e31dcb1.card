@@ -1,0 +1,8 @@
+(card "Bloodscale Prowler"
+  (oracle-id "655a584c-5280-4317-b707-101b7e31dcb1")
+  (cost {2}{R})
+  (types creature)
+  (subtypes lizard warrior)
+  (pt 3 1)
+  ; Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)
+  (static (replace (enters h (is this)) :if (dealt-damage-this-turn (opponents)) (modify (with-counters +1/+1 1)))))

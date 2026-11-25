@@ -1,0 +1,10 @@
+name: New Horizons
+oracle_id: 8834d3c9-cdb5-423b-bc78-94a94add5e74
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  When this Aura enters, put a +1/+1 counter on target creature you control.
+  Enchanted land has "{T}: Add two mana of any one color."
+keywords: Enchant

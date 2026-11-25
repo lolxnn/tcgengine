@@ -1,0 +1,12 @@
+(card "Fervent Cathar"
+  (oracle-id "94bcae2f-86a6-4d38-b8e1-5ebf69dc7cbc")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 1)
+  ; Haste
+  (keyword haste)
+  ; When this creature enters, target creature can't block this turn.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-block)))))

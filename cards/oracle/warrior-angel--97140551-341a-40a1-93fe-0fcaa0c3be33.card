@@ -1,0 +1,11 @@
+(card "Warrior Angel"
+  (oracle-id "97140551-341a-40a1-93fe-0fcaa0c3be33")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes angel warrior)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals damage, you gain that much life.
+  (triggered (dealt-damage :source (s (is this)) :amount n)
+    (gain-life you n)))

@@ -1,0 +1,5 @@
+name: Vampiric Link
+oracle_id: 3f4521b4-1efd-4592-a50d-5ee9918df177
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): You gain life for all damage which is not prevented, regardless of what the creature damages (player or another creature) or the toughness of the blocking creature. If you put this on a 5/5 and it is blocked by a 1/1, you still gain 5 life.

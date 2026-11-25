@@ -1,0 +1,10 @@
+name: Shimmering Wings
+oracle_id: 7d892d61-5a69-4500-9fb2-7cf50728aedd
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)
+  Enchanted creature has flying. (It can't be blocked except by creatures with flying or reach.)
+  {U}: Return this Aura to its owner's hand.
+keywords: Enchant

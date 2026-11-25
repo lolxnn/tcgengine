@@ -1,0 +1,8 @@
+(card "Iridescent Blademaster"
+  (oracle-id "5e1fd76b-46c8-41b5-87b3-e078f7a47535")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 2 2)
+  ; {3}{G}: This creature gets +2/+2 until end of turn.
+  (activated (cost {3}{G}) (effect :end-of-turn (affect this (modify-pt 2 2)))))

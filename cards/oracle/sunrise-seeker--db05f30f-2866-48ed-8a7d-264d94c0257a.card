@@ -1,0 +1,10 @@
+(card "Sunrise Seeker"
+  (oracle-id "db05f30f-2866-48ed-8a7d-264d94c0257a")
+  (cost {4}{W})
+  (types creature)
+  (subtypes human scout)
+  (pt 3 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
+  (triggered (enters x (is this)) (explore this)))

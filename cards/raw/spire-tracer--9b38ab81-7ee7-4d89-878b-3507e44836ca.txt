@@ -1,0 +1,8 @@
+name: Spire Tracer
+oracle_id: 9b38ab81-7ee7-4d89-878b-3507e44836ca
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Scout
+power/toughness: 1/1
+oracle_text:
+  This creature can't be blocked except by creatures with flying or reach.

@@ -1,0 +1,12 @@
+(card "Voldaren Duelist"
+  (oracle-id "a96d0496-babc-4774-9b72-bea9d2b22743")
+  (cost {3}{R})
+  (types creature)
+  (subtypes vampire warrior)
+  (pt 3 2)
+  ; Haste
+  (keyword haste)
+  ; When this creature enters, target creature can't block this turn.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-block)))))

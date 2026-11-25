@@ -1,0 +1,8 @@
+(card "Firescreamer"
+  (oracle-id "b86c0c23-bb29-4af0-bbd4-50b3ae634375")
+  (cost {3}{B})
+  (types creature)
+  (subtypes kavu)
+  (pt 2 2)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

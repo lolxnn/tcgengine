@@ -1,0 +1,9 @@
+name: Illusory Wrappings
+oracle_id: bda363b6-4be1-4415-8b3e-92882df1f630
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has base power and toughness 0/2.
+keywords: Enchant

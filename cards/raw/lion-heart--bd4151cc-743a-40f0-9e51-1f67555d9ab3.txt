@@ -1,0 +1,10 @@
+name: Lion Heart
+oracle_id: bd4151cc-743a-40f0-9e51-1f67555d9ab3
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, it deals 2 damage to any target.
+  Equipped creature gets +2/+1.
+  Equip {2}
+keywords: Equip

@@ -1,0 +1,8 @@
+name: Volcanic Fallout
+oracle_id: bd6ce147-c991-40ac-b276-65b630fad8b6
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Instant
+oracle_text:
+  This spell can't be countered.
+  Volcanic Fallout deals 2 damage to each creature and each player.

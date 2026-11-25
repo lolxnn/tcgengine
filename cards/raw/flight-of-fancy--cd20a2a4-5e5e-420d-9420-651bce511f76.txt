@@ -1,0 +1,10 @@
+name: Flight of Fancy
+oracle_id: cd20a2a4-5e5e-420d-9420-651bce511f76
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, draw two cards.
+  Enchanted creature has flying.
+keywords: Enchant

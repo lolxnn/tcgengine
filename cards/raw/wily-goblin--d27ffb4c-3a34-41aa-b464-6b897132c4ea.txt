@@ -1,0 +1,9 @@
+name: Wily Goblin
+oracle_id: d27ffb4c-3a34-41aa-b464-6b897132c4ea
+layout: normal
+mana_cost: {R}{R}
+type_line: Creature — Goblin Pirate
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

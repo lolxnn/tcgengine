@@ -1,0 +1,10 @@
+name: Grey Havens Navigator
+oracle_id: 14291205-1ac2-4804-b365-4f65377d5803
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Elf Pilot
+power/toughness: 3/2
+oracle_text:
+  Flash
+  When this creature enters, scry 1.
+keywords: Flash, Scry

@@ -1,0 +1,8 @@
+(card "Dematerialize"
+  (oracle-id "d2fbad7d-d05a-4321-9aff-a93bd102a3f4")
+  (cost {3}{U})
+  (types sorcery)
+  ; Return target permanent to its owner's hand.
+  (spell (target t (permanents any)) (move t :to hand))
+  ; Flashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {5}{U}{U}))

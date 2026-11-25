@@ -1,0 +1,8 @@
+(card "Mental Journey"
+  (oracle-id "94e71162-7c9d-46f4-90e8-413a1b08a198")
+  (cost {4}{U}{U})
+  (types instant)
+  ; Draw three cards.
+  (spell (draw you 3))
+  ; Basic landcycling {1}{U} ({1}{U}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (and land (supertype basic)) {1}{U}))

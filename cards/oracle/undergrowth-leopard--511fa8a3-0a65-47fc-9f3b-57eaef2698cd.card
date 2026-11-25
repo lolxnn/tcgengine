@@ -1,0 +1,12 @@
+(card "Undergrowth Leopard"
+  (oracle-id "511fa8a3-0a65-47fc-9f3b-57eaef2698cd")
+  (cost {1}{G})
+  (types creature)
+  (subtypes cat)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+  (activated (cost {1} (sacrifice s (permanents (is this))))
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)))

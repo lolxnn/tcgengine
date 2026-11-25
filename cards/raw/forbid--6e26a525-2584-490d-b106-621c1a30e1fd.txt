@@ -1,0 +1,9 @@
+name: Forbid
+oracle_id: 6e26a525-2584-490d-b106-621c1a30e1fd
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Buyback—Discard two cards. (You may discard two cards in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Counter target spell.
+keywords: Buyback

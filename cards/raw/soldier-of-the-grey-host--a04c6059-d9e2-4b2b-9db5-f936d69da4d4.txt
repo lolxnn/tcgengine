@@ -1,0 +1,11 @@
+name: Soldier of the Grey Host
+oracle_id: a04c6059-d9e2-4b2b-9db5-f936d69da4d4
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Spirit Soldier
+power/toughness: 2/2
+oracle_text:
+  Flash
+  Flying
+  When this creature enters, target creature gets +2/+0 until end of turn.
+keywords: Flying, Flash

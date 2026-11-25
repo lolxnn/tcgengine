@@ -1,0 +1,5 @@
+name: Man-o'-War
+oracle_id: 67a3541c-8408-40c8-b44f-90035b860f57
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If there are no other creatures on the battlefield when Man-o'-War enters the battlefield, its ability must target itself.

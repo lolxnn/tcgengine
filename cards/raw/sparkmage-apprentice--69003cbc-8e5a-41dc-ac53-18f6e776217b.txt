@@ -1,0 +1,8 @@
+name: Sparkmage Apprentice
+oracle_id: 69003cbc-8e5a-41dc-ac53-18f6e776217b
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, it deals 1 damage to any target.

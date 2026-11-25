@@ -1,0 +1,12 @@
+(card "Screeching Griffin"
+  (oracle-id "beae83d2-20b8-47ef-83d9-25a7f90d1da2")
+  (cost {3}{W})
+  (types creature)
+  (subtypes griffin)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {R}: Target creature can't block this creature this turn.
+  (activated (cost {R})
+    (target t creature-permanent)
+    (effect :end-of-turn (affect this (block-restriction (not (is t)))))))

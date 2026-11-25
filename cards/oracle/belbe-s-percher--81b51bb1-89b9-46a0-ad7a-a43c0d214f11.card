@@ -1,0 +1,10 @@
+(card "Belbe's Percher"
+  (oracle-id "81b51bb1-89b9-46a0-ad7a-a43c0d214f11")
+  (cost {2}{B})
+  (types creature)
+  (subtypes bird)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying)))))

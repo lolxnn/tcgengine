@@ -1,0 +1,10 @@
+(card "Mothrider Patrol"
+  (oracle-id "c4073754-7d92-4976-8e7d-d6eb85b91608")
+  (cost {W})
+  (types creature)
+  (subtypes fox warrior)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {3}{W}, {T}: Tap target creature.
+  (activated (cost {3}{W} (tap)) (target t creature-permanent) (tap t)))

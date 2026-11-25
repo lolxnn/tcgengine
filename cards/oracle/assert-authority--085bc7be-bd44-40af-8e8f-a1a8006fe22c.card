@@ -1,0 +1,8 @@
+(card "Assert Authority"
+  (oracle-id "085bc7be-bd44-40af-8e8f-a1a8006fe22c")
+  (cost {5}{U}{U})
+  (types instant)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact)
+  ; Counter target spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.
+  (spell (target t (spells any)) (counter t :to exile)))

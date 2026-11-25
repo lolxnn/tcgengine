@@ -1,0 +1,7 @@
+name: Resurrection
+oracle_id: 837417d8-8260-486d-a3ed-3b5711eaf34a
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Return target creature card from your graveyard to the battlefield.

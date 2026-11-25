@@ -1,0 +1,10 @@
+name: Spirit Loop
+oracle_id: 6edf5767-10d3-40b0-bfce-daa8633888f6
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature you control
+  Whenever enchanted creature deals damage, you gain that much life.
+  When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.
+keywords: Enchant

@@ -1,0 +1,10 @@
+name: Consuming Aetherborn
+oracle_id: 4d472308-5bc7-4a3c-81b5-0a757f00d9e2
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Aetherborn Vampire
+power/toughness: 2/2
+oracle_text:
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  Lifelink
+keywords: Lifelink, Backup

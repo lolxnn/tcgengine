@@ -1,0 +1,5 @@
+name: Cateran Brute
+oracle_id: f60d03ae-f45f-45b2-a0f7-108acb0a45db
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the “search” requires you to find a card with certain characteristics, you don’t have to find the card if you don’t want to.

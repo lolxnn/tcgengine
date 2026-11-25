@@ -1,0 +1,13 @@
+(card "Kyoshi Battle Fan"
+  (oracle-id "849e54f9-7662-4186-859c-e4f52afbccac")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, create a 1/1 white Ally creature token, then attach this Equipment to it.
+  (triggered (enters x (is this))
+    (as a (create-tokens 1 (token "Ally" (types creature) (subtypes ally) (colors white) (pt 1 1))))
+    (for-each t a (attach this t)))
+  ; Equipped creature gets +1/+0.
+  (static (affect (enchanted) (modify-pt 1 0)))
+  ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

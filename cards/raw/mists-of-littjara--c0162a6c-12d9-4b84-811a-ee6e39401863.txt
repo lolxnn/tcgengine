@@ -1,0 +1,10 @@
+name: Mists of Littjara
+oracle_id: c0162a6c-12d9-4b84-811a-ee6e39401863
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature or Vehicle
+  Enchanted creature gets -3/-0.
+keywords: Enchant, Flash

@@ -1,0 +1,8 @@
+(card "Gyre Engineer"
+  (oracle-id "27eef5c1-259a-4d37-93af-7451f50905af")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes vedalken wizard)
+  (pt 1 1)
+  ; {T}: Add {G}{U}.
+  (activated (cost (tap)) (add-mana you {G}{U})))

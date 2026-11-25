@@ -1,0 +1,10 @@
+name: Gaea's Embrace
+oracle_id: b44e3f2e-3185-40d5-b50c-d3a1e473120c
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +3/+3 and has trample.
+  {G}: Regenerate enchanted creature.
+keywords: Regenerate, Enchant

@@ -1,0 +1,11 @@
+(card "Uncontrollable Anger"
+  (oracle-id "6e3befe3-38c1-42d1-8825-c40eb0c6adec")
+  (cost {2}{R}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2 and attacks each combat if able.
+  (static (affect (enchanted) (modify-pt 2 2) (must-attack))))

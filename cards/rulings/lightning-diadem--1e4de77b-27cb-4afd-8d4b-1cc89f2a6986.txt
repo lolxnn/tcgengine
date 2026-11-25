@@ -1,0 +1,5 @@
+name: Lightning Diadem
+oracle_id: 1e4de77b-27cb-4afd-8d4b-1cc89f2a6986
+source: Scryfall rulings API
+
+- 2014-04-26 (wotc): If Lightning Diadem's target is an illegal target when it tries to resolve, it won't resolve and won't enter the battlefield. Its triggered ability won't trigger.

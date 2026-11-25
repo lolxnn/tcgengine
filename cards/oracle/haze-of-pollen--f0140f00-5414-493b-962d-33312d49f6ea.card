@@ -1,0 +1,8 @@
+(card "Haze of Pollen"
+  (oracle-id "f0140f00-5414-493b-962d-33312d49f6ea")
+  (cost {1}{G})
+  (types instant)
+  ; Prevent all combat damage that would be dealt this turn.
+  (spell (effect :end-of-turn (prevent (dealt-damage :combat))))
+  ; Cycling {3} ({3}, Discard this card: Draw a card.)
+  (keyword cycling {3}))

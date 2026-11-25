@@ -1,0 +1,8 @@
+name: Craven Knight
+oracle_id: 27d138af-7c5d-4c7e-a310-63d5b03f039d
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  This creature can't block.

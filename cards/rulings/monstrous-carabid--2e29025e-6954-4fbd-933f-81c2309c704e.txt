@@ -1,0 +1,5 @@
+name: Monstrous Carabid
+oracle_id: 2e29025e-6954-4fbd-933f-81c2309c704e
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.

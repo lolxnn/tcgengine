@@ -1,0 +1,9 @@
+(card "Ritual of Rejuvenation"
+  (oracle-id "7c9d8065-9ab0-4468-a11c-383bd036029f")
+  (cost {2}{W})
+  (types instant)
+  ; You gain 4 life.
+  ; Draw a card.
+  (spell
+    (gain-life you 4)
+    (draw you 1)))

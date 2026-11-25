@@ -1,0 +1,10 @@
+name: Brilliant Halo
+oracle_id: 8f68f6d5-1953-4ccd-8af0-7d0a69139556
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+2.
+  When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.
+keywords: Enchant

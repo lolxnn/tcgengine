@@ -1,0 +1,10 @@
+(card "Aggressive Mammoth"
+  (oracle-id "032b5fc4-5aca-41b6-9bf6-2c1ed0018968")
+  (cost {3}{G}{G}{G})
+  (types creature)
+  (subtypes elephant)
+  (pt 8 8)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample)
+  ; Other creatures you control have trample.
+  (static (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword trample)))))

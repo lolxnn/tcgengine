@@ -1,0 +1,10 @@
+name: Carnage Tyrant
+oracle_id: 8c411f4e-a091-447c-9450-d895b10b4985
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 7/6
+oracle_text:
+  This spell can't be countered.
+  Trample, hexproof
+keywords: Hexproof, Trample

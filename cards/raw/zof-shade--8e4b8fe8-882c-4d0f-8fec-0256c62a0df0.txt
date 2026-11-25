@@ -1,0 +1,8 @@
+name: Zof Shade
+oracle_id: 8e4b8fe8-882c-4d0f-8fec-0256c62a0df0
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Shade
+power/toughness: 2/2
+oracle_text:
+  {2}{B}: This creature gets +2/+2 until end of turn.

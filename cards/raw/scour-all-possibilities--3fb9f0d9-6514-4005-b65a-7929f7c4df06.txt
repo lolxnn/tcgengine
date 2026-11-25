@@ -1,0 +1,9 @@
+name: Scour All Possibilities
+oracle_id: 3fb9f0d9-6514-4005-b65a-7929f7c4df06
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Scry 2, then draw a card.
+  Flashback {4}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback, Scry

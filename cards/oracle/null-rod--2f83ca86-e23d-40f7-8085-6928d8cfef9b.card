@@ -1,0 +1,6 @@
+(card "Null Rod"
+  (oracle-id "2f83ca86-e23d-40f7-8085-6928d8cfef9b")
+  (cost {2})
+  (types artifact)
+  ; Activated abilities of artifacts can't be activated.
+  (static (affect (permanents artifact) (cant-activate))))

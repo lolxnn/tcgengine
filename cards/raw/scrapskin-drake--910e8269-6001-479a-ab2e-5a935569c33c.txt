@@ -1,0 +1,10 @@
+name: Scrapskin Drake
+oracle_id: 910e8269-6001-479a-ab2e-5a935569c33c
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Zombie Drake
+power/toughness: 2/3
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  This creature can block only creatures with flying.
+keywords: Flying

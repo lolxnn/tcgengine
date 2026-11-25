@@ -1,0 +1,10 @@
+(card "Grasping Longneck"
+  (oracle-id "bc509d30-ceca-47ef-a574-62c021812014")
+  (cost {2}{G})
+  (types enchantment creature)
+  (subtypes horror)
+  (pt 4 2)
+  ; Reach
+  (keyword reach)
+  ; When this creature dies, you gain 2 life.
+  (triggered (dies x (is this)) (gain-life you 2)))

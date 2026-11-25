@@ -1,0 +1,7 @@
+name: Take Vengeance
+oracle_id: c60b8edd-aa3f-48ea-b202-d10599f91d9d
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy target tapped creature.

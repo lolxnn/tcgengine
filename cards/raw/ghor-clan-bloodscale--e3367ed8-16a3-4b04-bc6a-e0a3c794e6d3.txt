@@ -1,0 +1,10 @@
+name: Ghor-Clan Bloodscale
+oracle_id: e3367ed8-16a3-4b04-bc6a-e0a3c794e6d3
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Lizard Warrior
+power/toughness: 2/1
+oracle_text:
+  First strike
+  {3}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+keywords: First strike

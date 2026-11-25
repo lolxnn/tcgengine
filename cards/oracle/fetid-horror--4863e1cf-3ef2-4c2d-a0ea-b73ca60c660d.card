@@ -1,0 +1,8 @@
+(card "Fetid Horror"
+  (oracle-id "4863e1cf-3ef2-4c2d-a0ea-b73ca60c660d")
+  (cost {3}{B})
+  (types creature)
+  (subtypes shade horror)
+  (pt 1 2)
+  ; {B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

@@ -1,0 +1,8 @@
+name: Merfolk Traders
+oracle_id: 8af6646a-10ba-448b-bd5e-48feb70de5e5
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, draw a card, then discard a card.

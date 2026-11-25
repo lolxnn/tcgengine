@@ -1,0 +1,7 @@
+(card "Quiet Purity"
+  (oracle-id "3f16dc14-3d3f-4ffa-90bc-9abc67db75cf")
+  (cost {W})
+  (types instant)
+  (subtypes arcane)
+  ; Destroy target enchantment.
+  (spell (target t (permanents enchantment)) (destroy t)))

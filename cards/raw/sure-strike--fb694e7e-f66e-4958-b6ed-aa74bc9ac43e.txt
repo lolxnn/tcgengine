@@ -1,0 +1,7 @@
+name: Sure Strike
+oracle_id: fb694e7e-f66e-4958-b6ed-aa74bc9ac43e
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Target creature gets +3/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)

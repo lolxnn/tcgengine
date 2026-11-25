@@ -1,0 +1,5 @@
+name: Bloodflow Connoisseur
+oracle_id: ddb2fb87-235a-4365-aa25-40c197425e43
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): You can sacrifice Bloodflow Connoisseur to pay the cost for its own ability. In this case, nothing happens as the ability resolves.

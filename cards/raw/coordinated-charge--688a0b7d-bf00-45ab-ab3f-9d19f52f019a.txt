@@ -1,0 +1,9 @@
+name: Coordinated Charge
+oracle_id: 688a0b7d-bf00-45ab-ab3f-9d19f52f019a
+layout: normal
+mana_cost: {4}{W}
+type_line: Instant
+oracle_text:
+  Creatures you control get +2/+1 until end of turn.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

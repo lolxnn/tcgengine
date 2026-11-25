@@ -1,0 +1,13 @@
+(card "Blue Marvel, Adam Brashear"
+  (oracle-id "16f9368a-5da5-4397-a127-c96cdd115b7b")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human scientist hero)
+  (pt 3 5)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  (keyword ward {2})
+  ; Whenever you draw your second card each turn, put a +1/+1 counter on Blue Marvel.
+  (triggered (draws you) :nth 2 (put-counters this +1/+1 1)))

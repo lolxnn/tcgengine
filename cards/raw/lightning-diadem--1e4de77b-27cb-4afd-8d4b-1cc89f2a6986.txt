@@ -1,0 +1,10 @@
+name: Lightning Diadem
+oracle_id: 1e4de77b-27cb-4afd-8d4b-1cc89f2a6986
+layout: normal
+mana_cost: {5}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, it deals 2 damage to any target.
+  Enchanted creature gets +2/+2.
+keywords: Enchant

@@ -1,0 +1,8 @@
+name: Insomnia, Crown City
+oracle_id: b7140f72-91b6-4be4-8d71-c019e64c2351
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W} or {B}.

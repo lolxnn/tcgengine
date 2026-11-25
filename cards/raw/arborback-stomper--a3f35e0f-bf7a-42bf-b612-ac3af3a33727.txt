@@ -1,0 +1,10 @@
+name: Arborback Stomper
+oracle_id: a3f35e0f-bf7a-42bf-b612-ac3af3a33727
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Beast
+power/toughness: 5/4
+oracle_text:
+  Trample
+  When this creature enters, you gain 5 life.
+keywords: Trample

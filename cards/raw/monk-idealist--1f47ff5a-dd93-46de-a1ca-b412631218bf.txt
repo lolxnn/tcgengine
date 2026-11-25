@@ -1,0 +1,8 @@
+name: Monk Idealist
+oracle_id: 1f47ff5a-dd93-46de-a1ca-b412631218bf
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Monk Cleric
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, return target enchantment card from your graveyard to your hand.

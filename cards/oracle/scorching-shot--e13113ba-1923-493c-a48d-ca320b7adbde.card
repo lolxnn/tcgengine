@@ -1,0 +1,8 @@
+(card "Scorching Shot"
+  (oracle-id "e13113ba-1923-493c-a48d-ca320b7adbde")
+  (cost {R}{R})
+  (types sorcery)
+  ; Scorching Shot deals 5 damage to target creature.
+  (spell
+    (target t (permanents creature))
+    (damage this 5 t)))

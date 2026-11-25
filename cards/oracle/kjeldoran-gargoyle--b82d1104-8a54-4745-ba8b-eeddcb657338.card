@@ -1,0 +1,12 @@
+(card "Kjeldoran Gargoyle"
+  (oracle-id "b82d1104-8a54-4745-ba8b-eeddcb657338")
+  (cost {5}{W})
+  (types creature)
+  (subtypes gargoyle)
+  (pt 3 3)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike)
+  ; Whenever this creature deals damage, you gain that much life.
+  (triggered (dealt-damage :source (s (is this)) :amount n)
+    (gain-life you n)))

@@ -579,7 +579,7 @@ Exile them, linked to this object's other abilities, which read them with `(link
 
 `(exile-until OBJECTS)`
 
-Exile them until this object leaves the battlefield; they return then (610.3).
+Exile them until this object leaves the battlefield; they return then, each to the zone it was exiled from (610.3).
 
 ### `extra-turn`
 

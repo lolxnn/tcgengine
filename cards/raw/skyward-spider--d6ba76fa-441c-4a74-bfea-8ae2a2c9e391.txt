@@ -1,0 +1,10 @@
+name: Skyward Spider
+oracle_id: d6ba76fa-441c-4a74-bfea-8ae2a2c9e391
+layout: normal
+mana_cost: {W/U}{W/U}
+type_line: Creature — Spider Human Hero
+power/toughness: 2/2
+oracle_text:
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  This creature has flying as long as it's modified. (Equipment, Auras you control, and counters are modifications.)
+keywords: Ward

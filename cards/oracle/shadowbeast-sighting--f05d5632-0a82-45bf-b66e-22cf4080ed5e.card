@@ -1,0 +1,9 @@
+(card "Shadowbeast Sighting"
+  (oracle-id "f05d5632-0a82-45bf-b66e-22cf4080ed5e")
+  (cost {3}{G})
+  (types sorcery)
+  ; Create a 4/4 green Beast creature token.
+  (spell
+    (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 4 4))))
+  ; Flashback {6}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {6}{G}))

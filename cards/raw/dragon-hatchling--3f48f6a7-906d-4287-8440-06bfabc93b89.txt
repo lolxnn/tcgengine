@@ -1,0 +1,10 @@
+name: Dragon Hatchling
+oracle_id: 3f48f6a7-906d-4287-8440-06bfabc93b89
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Dragon
+power/toughness: 0/1
+oracle_text:
+  Flying
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Flying

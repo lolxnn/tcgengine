@@ -1,0 +1,9 @@
+name: Votary of the Conclave
+oracle_id: 83837ceb-7aae-4257-8545-a6cf34656e3b
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  {2}{G}: Regenerate this creature.
+keywords: Regenerate

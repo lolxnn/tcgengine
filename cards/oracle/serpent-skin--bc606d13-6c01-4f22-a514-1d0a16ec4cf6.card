@@ -1,0 +1,13 @@
+(card "Serpent Skin"
+  (oracle-id "bc606d13-6c01-4f22-a514-1d0a16ec4cf6")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; {G}: Regenerate enchanted creature.
+  (activated (cost {G}) (regenerate (enchanted))))

@@ -1,0 +1,9 @@
+name: Lay Waste
+oracle_id: 04cc9d99-69a9-499b-91bc-f2f30d217bdd
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target land.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

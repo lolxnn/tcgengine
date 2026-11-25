@@ -1,0 +1,8 @@
+name: Jousting Dummy
+oracle_id: 96eea161-8af0-452f-b992-576efdf58d88
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Scarecrow Knight
+power/toughness: 2/1
+oracle_text:
+  {3}: This creature gets +1/+0 until end of turn.

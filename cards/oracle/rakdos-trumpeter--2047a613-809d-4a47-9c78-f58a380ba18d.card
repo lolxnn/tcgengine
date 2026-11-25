@@ -1,0 +1,10 @@
+(card "Rakdos Trumpeter"
+  (oracle-id "2047a613-809d-4a47-9c78-f58a380ba18d")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human shaman)
+  (pt 1 3)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; {3}{R}: This creature gets +2/+0 until end of turn.
+  (activated (cost {3}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

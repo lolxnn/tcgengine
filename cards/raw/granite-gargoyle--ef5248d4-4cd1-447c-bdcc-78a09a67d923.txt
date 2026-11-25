@@ -1,0 +1,10 @@
+name: Granite Gargoyle
+oracle_id: ef5248d4-4cd1-447c-bdcc-78a09a67d923
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Gargoyle
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {R}: This creature gets +0/+1 until end of turn.
+keywords: Flying

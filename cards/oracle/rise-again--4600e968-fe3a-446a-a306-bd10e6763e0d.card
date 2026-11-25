@@ -1,0 +1,6 @@
+(card "Rise Again"
+  (oracle-id "4600e968-fe3a-446a-a306-bd10e6763e0d")
+  (cost {4}{B})
+  (types sorcery)
+  ; Return target creature card from your graveyard to the battlefield.
+  (spell (target t (cards-in you graveyard creature)) (move t :to battlefield)))

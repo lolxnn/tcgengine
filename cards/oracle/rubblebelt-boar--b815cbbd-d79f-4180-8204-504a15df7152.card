@@ -1,0 +1,8 @@
+(card "Rubblebelt Boar"
+  (oracle-id "b815cbbd-d79f-4180-8204-504a15df7152")
+  (cost {3}{R})
+  (types creature)
+  (subtypes boar)
+  (pt 3 3)
+  ; When this creature enters, target creature gets +2/+0 until end of turn.
+  (triggered (enters x (is this)) (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt 2 0)))))

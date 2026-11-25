@@ -1,0 +1,12 @@
+(card "Ball Lightning"
+  (oracle-id "7485cf25-eb41-4397-be13-7f0b8c10c70a")
+  (cost {R}{R}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 6 1)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste)
+  ; At the beginning of the end step, sacrifice this creature.
+  (triggered (step-begins end) (sacrifice this)))

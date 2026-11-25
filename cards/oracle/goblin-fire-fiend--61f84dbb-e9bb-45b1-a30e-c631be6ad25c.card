@@ -1,0 +1,12 @@
+(card "Goblin Fire Fiend"
+  (oracle-id "61f84dbb-e9bb-45b1-a30e-c631be6ad25c")
+  (cost {3}{R})
+  (types creature)
+  (subtypes goblin berserker)
+  (pt 1 1)
+  ; Haste
+  (keyword haste)
+  ; This creature must be blocked if able.
+  (static (affect this (must-be-blocked)))
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

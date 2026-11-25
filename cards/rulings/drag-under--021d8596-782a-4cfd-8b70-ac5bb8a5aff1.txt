@@ -1,0 +1,5 @@
+name: Drag Under
+oracle_id: 021d8596-782a-4cfd-8b70-ac5bb8a5aff1
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): If the targeted creature becomes an illegal target before Drag Under resolves, you won't draw a card.

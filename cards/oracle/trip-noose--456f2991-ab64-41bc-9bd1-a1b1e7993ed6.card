@@ -1,0 +1,6 @@
+(card "Trip Noose"
+  (oracle-id "456f2991-ab64-41bc-9bd1-a1b1e7993ed6")
+  (cost {2})
+  (types artifact)
+  ; {2}, {T}: Tap target creature.
+  (activated (cost {2} (tap)) (target t creature-permanent) (tap t)))

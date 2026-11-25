@@ -1,0 +1,10 @@
+name: Spyglass Siren
+oracle_id: 4ec9d9eb-14e2-47ea-88a2-d2394e363784
+layout: normal
+mana_cost: {U}
+type_line: Creature — Siren Pirate
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature enters, create a Map token. (It's an artifact with "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.")
+keywords: Flying, Explore

@@ -1,0 +1,10 @@
+(card "Malach of the Dawn"
+  (oracle-id "c351a325-42cb-43ad-8648-c204e2317b50")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 2 4)
+  ; Flying
+  (keyword flying)
+  ; {W}{W}{W}: Regenerate this creature.
+  (activated (cost {W}{W}{W}) (regenerate this)))

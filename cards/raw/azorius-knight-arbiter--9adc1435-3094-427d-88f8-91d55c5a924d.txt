@@ -1,0 +1,10 @@
+name: Azorius Knight-Arbiter
+oracle_id: 9adc1435-3094-427d-88f8-91d55c5a924d
+layout: normal
+mana_cost: {3}{W}{U}
+type_line: Creature — Human Knight
+power/toughness: 2/5
+oracle_text:
+  Vigilance
+  This creature can't be blocked.
+keywords: Vigilance

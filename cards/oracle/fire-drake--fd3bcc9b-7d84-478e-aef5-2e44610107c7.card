@@ -1,0 +1,11 @@
+(card "Fire Drake"
+  (oracle-id "fd3bcc9b-7d84-478e-aef5-2e44610107c7")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes drake)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; {R}: This creature gets +1/+0 until end of turn. Activate only once each turn.
+  (activated (cost {R}) :once-each-turn
+    (effect :end-of-turn (affect this (modify-pt 1 0)))))

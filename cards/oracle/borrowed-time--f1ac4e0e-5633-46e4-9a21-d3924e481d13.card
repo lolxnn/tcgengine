@@ -1,0 +1,8 @@
+(card "Borrowed Time"
+  (oracle-id "f1ac4e0e-5633-46e4-9a21-d3924e481d13")
+  (cost {2}{W})
+  (types enchantment)
+  ; When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (exile-until t)))

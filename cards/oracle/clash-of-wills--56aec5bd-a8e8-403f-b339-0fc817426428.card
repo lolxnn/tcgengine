@@ -1,0 +1,6 @@
+(card "Clash of Wills"
+  (oracle-id "56aec5bd-a8e8-403f-b339-0fc817426428")
+  (cost {X}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {X}.
+  (spell (target s (spells)) (unless-pays (controller-of s) (cost (mana-x x)) (counter s))))

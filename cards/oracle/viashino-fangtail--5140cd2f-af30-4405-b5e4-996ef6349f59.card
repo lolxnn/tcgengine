@@ -1,0 +1,8 @@
+(card "Viashino Fangtail"
+  (oracle-id "5140cd2f-af30-4405-b5e4-996ef6349f59")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes lizard warrior)
+  (pt 3 3)
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap)) (target t any-target) (damage this 1 t)))

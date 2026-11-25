@@ -1,0 +1,6 @@
+(card "Double Cleave"
+  (oracle-id "d86f3d5e-838c-4787-9417-85a6997c3bde")
+  (cost {1}{R/W})
+  (types instant)
+  ; Target creature gains double strike until end of turn. (It deals both first-strike and regular combat damage.)
+  (spell (target t creature-permanent) (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))

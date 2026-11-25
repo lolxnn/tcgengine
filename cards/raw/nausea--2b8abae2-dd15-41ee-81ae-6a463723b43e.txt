@@ -1,0 +1,7 @@
+name: Nausea
+oracle_id: 2b8abae2-dd15-41ee-81ae-6a463723b43e
+layout: normal
+mana_cost: {1}{B}
+type_line: Sorcery
+oracle_text:
+  All creatures get -1/-1 until end of turn.

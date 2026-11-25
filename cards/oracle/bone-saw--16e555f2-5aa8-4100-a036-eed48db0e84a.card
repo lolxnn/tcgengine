@@ -1,0 +1,9 @@
+(card "Bone Saw"
+  (oracle-id "16e555f2-5aa8-4100-a036-eed48db0e84a")
+  (cost {0})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+0.
+  (static (affect (enchanted) (modify-pt 1 0)))
+  ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

@@ -1,0 +1,9 @@
+name: Crumbling Vestige
+oracle_id: 3c1fe86a-3696-4634-bc26-cd45846529ec
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, add one mana of any color.
+  {T}: Add {C}. ({C} represents colorless mana.)

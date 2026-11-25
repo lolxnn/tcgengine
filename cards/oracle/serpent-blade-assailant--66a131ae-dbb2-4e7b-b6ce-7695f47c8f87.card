@@ -1,0 +1,14 @@
+(card "Serpent-Blade Assailant"
+  (oracle-id "66a131ae-dbb2-4e7b-b6ce-7695f47c8f87")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 2 1)
+  ; Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (if (holds t (not (is this)))
+      (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))
+  ; Deathtouch
+  (keyword deathtouch))

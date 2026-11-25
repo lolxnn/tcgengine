@@ -1,0 +1,7 @@
+name: Soul Salvage
+oracle_id: 60b6bd93-3eb3-4b81-bc4d-1e3351ee2e64
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Return up to two target creature cards from your graveyard to your hand.

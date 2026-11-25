@@ -1,0 +1,10 @@
+name: Spark Elemental
+oracle_id: 50608b7e-b6b2-40ca-91ec-db3e03dbb1af
+layout: normal
+mana_cost: {R}
+type_line: Creature — Elemental
+power/toughness: 3/1
+oracle_text:
+  Trample, haste (This creature can deal excess combat damage to the player or planeswalker it's attacking. This creature can attack and {T} as soon as it comes under your control.)
+  At the beginning of the end step, sacrifice this creature.
+keywords: Haste, Trample

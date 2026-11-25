@@ -1,0 +1,8 @@
+name: Snarling Wolf
+oracle_id: 2c181479-6df0-44ef-a7ce-d1d592735bc6
+layout: normal
+mana_cost: {G}
+type_line: Creature — Wolf
+power/toughness: 1/1
+oracle_text:
+  {1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.

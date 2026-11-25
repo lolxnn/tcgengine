@@ -1,0 +1,12 @@
+(card "Yuyan Archers"
+  (oracle-id "63e5180f-16d0-4524-94bf-ecbf3c417814")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human archer)
+  (pt 3 1)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, you may discard a card. If you do, draw a card.
+  (triggered (enters x (is this))
+    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1))))

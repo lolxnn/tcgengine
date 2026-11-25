@@ -1,0 +1,14 @@
+(card "Alabaster Wall"
+  (oracle-id "f9f52651-cc64-48c5-bc18-cd5f646dfb1f")
+  (cost {2}{W})
+  (types creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; {T}: Prevent the next 1 damage that would be dealt to any target this turn.
+  (activated (cost (tap))
+    (target t any-target)
+    (effect (:next-time :this-turn)
+      (prevent (dealt-damage :to-object (o (is t))) :amount 1)
+      (prevent (dealt-damage :to-player (p t)) :amount 1))))

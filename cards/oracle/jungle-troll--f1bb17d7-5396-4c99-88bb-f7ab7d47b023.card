@@ -1,0 +1,10 @@
+(card "Jungle Troll"
+  (oracle-id "f1bb17d7-5396-4c99-88bb-f7ab7d47b023")
+  (cost {1}{R}{G})
+  (types creature)
+  (subtypes troll)
+  (pt 2 1)
+  ; {R}: Regenerate this creature.
+  (activated (cost {R}) (regenerate this))
+  ; {G}: Regenerate this creature.
+  (activated (cost {G}) (regenerate this)))

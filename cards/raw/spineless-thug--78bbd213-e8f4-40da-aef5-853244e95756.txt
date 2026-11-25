@@ -1,0 +1,8 @@
+name: Spineless Thug
+oracle_id: 78bbd213-e8f4-40da-aef5-853244e95756
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Phyrexian Zombie Mercenary
+power/toughness: 2/2
+oracle_text:
+  This creature can't block.

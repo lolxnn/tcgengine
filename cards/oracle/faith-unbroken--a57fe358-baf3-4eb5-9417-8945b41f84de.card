@@ -1,0 +1,13 @@
+(card "Faith Unbroken"
+  (oracle-id "a57fe358-baf3-4eb5-9417-8945b41f84de")
+  (cost {3}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature you control
+  (enchant (and creature (controlled-by you)))
+  ; When this Aura enters, exile target creature an opponent controls until this Aura leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (exile-until t))
+  ; Enchanted creature gets +2/+2.
+  (static (affect (enchanted) (modify-pt 2 2))))

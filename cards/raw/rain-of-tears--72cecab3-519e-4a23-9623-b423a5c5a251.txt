@@ -1,0 +1,7 @@
+name: Rain of Tears
+oracle_id: 72cecab3-519e-4a23-9623-b423a5c5a251
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target land.

@@ -1,0 +1,8 @@
+(card "Highland Weald"
+  (oracle-id "66d845a2-be4c-41bb-a357-3650461c03ed")
+  (supertypes snow)
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {R} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of R G))))

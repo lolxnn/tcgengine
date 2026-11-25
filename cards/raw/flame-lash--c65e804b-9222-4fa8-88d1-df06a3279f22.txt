@@ -1,0 +1,7 @@
+name: Flame Lash
+oracle_id: c65e804b-9222-4fa8-88d1-df06a3279f22
+layout: normal
+mana_cost: {3}{R}
+type_line: Instant
+oracle_text:
+  Flame Lash deals 4 damage to any target.

@@ -1,0 +1,7 @@
+name: Pull Under
+oracle_id: b99ddb27-a59a-4cd3-88b1-97c759ddbd93
+layout: normal
+mana_cost: {5}{B}
+type_line: Instant — Arcane
+oracle_text:
+  Target creature gets -5/-5 until end of turn.

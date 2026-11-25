@@ -1,0 +1,10 @@
+(card "Zealous Lorecaster"
+  (oracle-id "f82265fd-e772-4347-a27f-37b00ccd416b")
+  (cost {5}{R})
+  (types creature)
+  (subtypes giant sorcerer)
+  (pt 4 4)
+  ; When this creature enters, return target instant or sorcery card from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard (or instant sorcery)))
+    (move t :to hand)))

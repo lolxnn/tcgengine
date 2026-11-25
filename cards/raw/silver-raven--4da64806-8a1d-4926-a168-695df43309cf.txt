@@ -1,0 +1,10 @@
+name: Silver Raven
+oracle_id: 4da64806-8a1d-4926-a168-695df43309cf
+layout: normal
+mana_cost: {U}
+type_line: Artifact Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+keywords: Scry, Flying

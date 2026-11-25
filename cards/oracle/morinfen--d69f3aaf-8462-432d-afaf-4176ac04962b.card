@@ -1,0 +1,14 @@
+(card "Morinfen"
+  (oracle-id "d69f3aaf-8462-432d-afaf-4176ac04962b")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 5 4)
+  ; Flying
+  (keyword flying)
+  ; Cumulative upkeep—Pay 1 life. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  (triggered (step-begins upkeep :of you)
+    (put-counters this age 1)
+    (as paid (pay (cost (pay-life (counters this age))) :by you :optional))
+    (if (not paid) (sacrifice this))))

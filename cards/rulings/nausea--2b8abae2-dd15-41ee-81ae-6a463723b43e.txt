@@ -1,0 +1,5 @@
+name: Nausea
+oracle_id: 2b8abae2-dd15-41ee-81ae-6a463723b43e
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): All creatures on the battlefield when Nausea resolves are affected. Ones that enter the battlefield or become creatures later in the turn are not.

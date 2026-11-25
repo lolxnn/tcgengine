@@ -1,0 +1,10 @@
+(card "Torch Drake"
+  (oracle-id "8408f99a-aa3c-40d0-9e26-dd527343e62b")
+  (cost {3}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {1}{R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

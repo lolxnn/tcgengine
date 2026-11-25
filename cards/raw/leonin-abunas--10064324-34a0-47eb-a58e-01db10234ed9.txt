@@ -1,0 +1,8 @@
+name: Leonin Abunas
+oracle_id: 10064324-34a0-47eb-a58e-01db10234ed9
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Cat Cleric
+power/toughness: 2/5
+oracle_text:
+  Artifacts you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)

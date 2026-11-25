@@ -1,0 +1,9 @@
+(card "Territorial Baloth"
+  (oracle-id "f772e767-a931-4891-94eb-d92a8ca7f8c1")
+  (cost {4}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 4)
+  ; Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+  (triggered (enters x (and land (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

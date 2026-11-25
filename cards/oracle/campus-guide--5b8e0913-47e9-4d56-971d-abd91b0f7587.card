@@ -1,0 +1,13 @@
+(card "Campus Guide"
+  (oracle-id "5b8e0913-47e9-4d56-971d-abd91b0f7587")
+  (cost {2})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 2 1)
+  ; When this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (reveal c)
+      (shuffle you)
+      (move c :to library :position top))))

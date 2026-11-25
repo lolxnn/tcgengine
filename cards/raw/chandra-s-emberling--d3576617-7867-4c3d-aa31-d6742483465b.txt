@@ -1,0 +1,10 @@
+name: Chandra's Emberling
+oracle_id: d3576617-7867-4c3d-aa31-d6742483465b
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Gremlin Elemental
+power/toughness: 2/2
+oracle_text:
+  Haste
+  Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.
+keywords: Haste

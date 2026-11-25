@@ -1,0 +1,10 @@
+name: Khenra Charioteer
+oracle_id: e75bc5df-f4a4-45af-a6fd-2711b98dd521
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Creature — Jackal Warrior
+power/toughness: 3/3
+oracle_text:
+  Trample
+  Other creatures you control have trample.
+keywords: Trample

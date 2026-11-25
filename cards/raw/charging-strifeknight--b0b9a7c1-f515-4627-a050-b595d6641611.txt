@@ -1,0 +1,10 @@
+name: Charging Strifeknight
+oracle_id: b0b9a7c1-f515-4627-a050-b595d6641611
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Spirit Knight
+power/toughness: 3/3
+oracle_text:
+  Haste
+  {T}, Discard a card: Draw a card.
+keywords: Haste

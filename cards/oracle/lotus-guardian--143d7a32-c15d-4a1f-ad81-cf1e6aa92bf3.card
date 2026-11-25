@@ -1,0 +1,10 @@
+(card "Lotus Guardian"
+  (oracle-id "143d7a32-c15d-4a1f-ad81-cf1e6aa92bf3")
+  (cost {7})
+  (types artifact creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

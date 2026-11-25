@@ -1,0 +1,7 @@
+name: Jace's Ingenuity
+oracle_id: ce588fd3-642e-4df9-8061-6fcfc6e81270
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  Draw three cards.

@@ -1,0 +1,8 @@
+name: Aura Blast
+oracle_id: 4e3c3bdc-667d-42ec-b960-159a39c53cb3
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Destroy target enchantment.
+  Draw a card.

@@ -1,0 +1,7 @@
+name: Gaea's Protector
+oracle_id: d91d5d22-9f94-4a41-9970-0a8ddd2f7711
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): If each creature the defending player controls can’t block for any reason (such as being tapped), then Gaea’s Protector isn’t blocked. If there’s a cost associated with blocking Gaea’s Protector, the defending player isn’t forced to pay that cost, so it doesn’t have to be blocked in that case either.
+- 2018-04-27 (wotc): Only one creature is required to block Gaea’s Protector. Other creatures may also block it, and are free to block other creatures or not block at all.
+- 2018-04-27 (wotc): The defending player, not you, chooses which creature blocks Gaea’s Protector.

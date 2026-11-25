@@ -1,0 +1,10 @@
+name: Sapphire Drake
+oracle_id: 1987bb61-a31b-4d5a-910f-88e9cbc6c8b3
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Drake
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Each creature you control with a +1/+1 counter on it has flying.
+keywords: Flying

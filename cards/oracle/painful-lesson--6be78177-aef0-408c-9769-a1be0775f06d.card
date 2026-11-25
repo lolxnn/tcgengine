@@ -1,0 +1,9 @@
+(card "Painful Lesson"
+  (oracle-id "6be78177-aef0-408c-9769-a1be0775f06d")
+  (cost {2}{B})
+  (types sorcery)
+  ; Target player draws two cards and loses 2 life.
+  (spell
+    (target p (players))
+    (draw p 2)
+    (lose-life p 2)))

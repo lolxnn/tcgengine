@@ -1,0 +1,12 @@
+(card "Frostwielder"
+  (oracle-id "f895ec2e-7481-4280-a5c0-38b58c440faf")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 1 2)
+  ; If a creature dealt damage by this creature this turn would die, exile it instead.
+  (static
+    (replace (moves h (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
+      (modify (to exile))))
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap)) (target t any-target) (damage this 1 t)))

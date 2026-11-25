@@ -1,0 +1,8 @@
+name: Unknown Shores
+oracle_id: 82c5ec8e-27be-475a-9921-ad61209fd022
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.

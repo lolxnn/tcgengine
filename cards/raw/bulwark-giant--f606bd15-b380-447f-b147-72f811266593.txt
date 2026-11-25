@@ -1,0 +1,8 @@
+name: Bulwark Giant
+oracle_id: f606bd15-b380-447f-b147-72f811266593
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Giant Soldier
+power/toughness: 3/6
+oracle_text:
+  When this creature enters, you gain 5 life.

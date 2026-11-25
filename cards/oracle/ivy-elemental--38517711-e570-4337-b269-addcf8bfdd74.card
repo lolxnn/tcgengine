@@ -1,0 +1,8 @@
+(card "Ivy Elemental"
+  (oracle-id "38517711-e570-4337-b269-addcf8bfdd74")
+  (cost {X}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 0 0)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x)))))

@@ -1,0 +1,9 @@
+(card "New Benalia"
+  (oracle-id "6e743fbf-b5b6-4176-a4f2-6933f521f2fe")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  (triggered (enters x (is this)) (scry you 1))
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W})))

@@ -1,0 +1,12 @@
+(card "Defiant Bloodlord"
+  (oracle-id "7bf5196d-a16c-418f-943c-2128e40c55da")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever you gain life, target opponent loses that much life.
+  (triggered (gains-life p you :amount n)
+    (target t (opponents))
+    (lose-life t n)))

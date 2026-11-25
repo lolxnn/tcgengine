@@ -1,0 +1,10 @@
+name: Hit-Monkey
+oracle_id: e27d1993-8d83-449d-8a64-8b66086db995
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Monkey Assassin
+power/toughness: 3/3
+oracle_text:
+  This spell can't be countered.
+  Reach, vigilance, deathtouch, hexproof, haste
+keywords: Reach, Vigilance, Hexproof, Haste, Deathtouch

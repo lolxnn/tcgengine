@@ -1,0 +1,12 @@
+(card "Wolfsbane, Highland Hero"
+  (oracle-id "23d3ff11-bf19-4315-b53b-3e4f20c6a89b")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant werewolf hero)
+  (pt 2 2)
+  ; Trample (This creature can deal excess combat damage to the player she's attacking.)
+  (keyword trample)
+  ; {2}{G}: Wolfsbane gets +2/+2 until end of turn. Activate only once each turn.
+  (activated (cost {2}{G}) :once-each-turn
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

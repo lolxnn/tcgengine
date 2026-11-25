@@ -1,0 +1,10 @@
+(card "Goblin Glider"
+  (oracle-id "72bce821-46f0-40eb-abdb-575d4305b8fd")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

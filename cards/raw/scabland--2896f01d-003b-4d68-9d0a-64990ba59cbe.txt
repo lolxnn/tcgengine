@@ -1,0 +1,9 @@
+name: Scabland
+oracle_id: 2896f01d-003b-4d68-9d0a-64990ba59cbe
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {C}.
+  {T}: Add {R} or {W}. This land deals 1 damage to you.

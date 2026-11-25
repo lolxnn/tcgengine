@@ -1,0 +1,9 @@
+name: Soured Springs
+oracle_id: e579edd7-4f6c-4f22-a72f-0a20d7a698a2
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  When this land enters, it deals 1 damage to target opponent.
+  {T}: Add {U} or {B}.

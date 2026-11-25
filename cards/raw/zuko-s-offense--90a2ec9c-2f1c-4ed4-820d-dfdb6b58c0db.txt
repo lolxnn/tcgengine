@@ -1,0 +1,7 @@
+name: Zuko's Offense
+oracle_id: 90a2ec9c-2f1c-4ed4-820d-dfdb6b58c0db
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Zuko's Offense deals 2 damage to any target.

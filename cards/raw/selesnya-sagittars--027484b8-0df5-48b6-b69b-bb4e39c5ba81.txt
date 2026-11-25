@@ -1,0 +1,10 @@
+name: Selesnya Sagittars
+oracle_id: 027484b8-0df5-48b6-b69b-bb4e39c5ba81
+layout: normal
+mana_cost: {3}{G}{W}
+type_line: Creature — Elf Archer
+power/toughness: 2/5
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  This creature can block an additional creature each combat.
+keywords: Reach

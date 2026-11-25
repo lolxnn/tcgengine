@@ -1,0 +1,8 @@
+(card "Quilled Wolf"
+  (oracle-id "607f9177-fea0-464c-a15f-65842865546a")
+  (cost {1}{G})
+  (types creature)
+  (subtypes wolf)
+  (pt 2 2)
+  ; {5}{G}: This creature gets +4/+4 until end of turn.
+  (activated (cost {5}{G}) (effect :end-of-turn (affect this (modify-pt 4 4)))))

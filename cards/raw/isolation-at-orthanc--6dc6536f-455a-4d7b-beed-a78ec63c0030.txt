@@ -1,0 +1,7 @@
+name: Isolation at Orthanc
+oracle_id: 6dc6536f-455a-4d7b-beed-a78ec63c0030
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Put target creature into its owner's library second from the top.

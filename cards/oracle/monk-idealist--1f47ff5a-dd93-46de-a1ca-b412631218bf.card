@@ -1,0 +1,10 @@
+(card "Monk Idealist"
+  (oracle-id "1f47ff5a-dd93-46de-a1ca-b412631218bf")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human monk cleric)
+  (pt 2 2)
+  ; When this creature enters, return target enchantment card from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard enchantment))
+    (move t :to hand)))

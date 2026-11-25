@@ -1,0 +1,8 @@
+name: Inspiring Cleric
+oracle_id: 65e19aec-e8ea-412f-a239-bd8d1b78249c
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Vampire Cleric
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, you gain 4 life.

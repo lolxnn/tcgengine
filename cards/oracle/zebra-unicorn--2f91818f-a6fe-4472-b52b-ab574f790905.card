@@ -1,0 +1,9 @@
+(card "Zebra Unicorn"
+  (oracle-id "2f91818f-a6fe-4472-b52b-ab574f790905")
+  (cost {2}{G}{W})
+  (types creature)
+  (subtypes unicorn)
+  (pt 2 2)
+  ; Whenever this creature deals damage, you gain that much life.
+  (triggered (dealt-damage :source (s (is this)) :amount n)
+    (gain-life you n)))

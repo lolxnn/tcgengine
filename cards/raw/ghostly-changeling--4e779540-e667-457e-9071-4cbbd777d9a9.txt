@@ -1,0 +1,10 @@
+name: Ghostly Changeling
+oracle_id: 4e779540-e667-457e-9071-4cbbd777d9a9
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Shapeshifter
+power/toughness: 2/2
+oracle_text:
+  Changeling (This card is every creature type.)
+  {1}{B}: This creature gets +1/+1 until end of turn.
+keywords: Changeling

@@ -1,0 +1,8 @@
+(card "Teroh's Faithful"
+  (oracle-id "875c96ce-f6e4-438b-929d-de53afdd99a1")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 4)
+  ; When this creature enters, you gain 4 life.
+  (triggered (enters x (is this)) (gain-life you 4)))

@@ -1,0 +1,11 @@
+name: Mongoose Lizard
+oracle_id: a9bae56c-9666-42e8-94ec-03b0a964b142
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Mongoose Lizard
+power/toughness: 5/6
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  When this creature enters, it deals 1 damage to any target.
+  Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+keywords: Mountaincycling, Landcycling, Menace, Typecycling, Cycling

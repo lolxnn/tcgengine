@@ -1,0 +1,10 @@
+(card "Cruel Tutor"
+  (oracle-id "d9353eb6-c7e7-4d85-a0c2-32b1d091881a")
+  (cost {2}{B})
+  (types sorcery)
+  ; Search your library for a card, then shuffle and put that card on top. You lose 2 life.
+  (spell
+    (search-any c you 1)
+    (shuffle you)
+    (move c :to library)
+    (lose-life you 2)))

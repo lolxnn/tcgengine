@@ -1,0 +1,10 @@
+(card "Gavony Silversmith"
+  (oracle-id "a0ee4faa-1ab0-4b4f-a564-ee2358500daf")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 3)
+  ; When this creature enters, put a +1/+1 counter on each of up to two target creatures.
+  (triggered (enters x (is this))
+    (target t creature-permanent :up-to 2)
+    (put-counters t +1/+1 1)))

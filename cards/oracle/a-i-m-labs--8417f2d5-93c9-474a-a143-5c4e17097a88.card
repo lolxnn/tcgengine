@@ -1,0 +1,9 @@
+(card "A.I.M. Labs"
+  (oracle-id "8417f2d5-93c9-474a-a143-5c4e17097a88")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {U} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of U B))))

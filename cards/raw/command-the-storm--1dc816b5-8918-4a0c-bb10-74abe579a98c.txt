@@ -1,0 +1,7 @@
+name: Command the Storm
+oracle_id: 1dc816b5-8918-4a0c-bb10-74abe579a98c
+layout: normal
+mana_cost: {4}{R}
+type_line: Instant
+oracle_text:
+  Command the Storm deals 5 damage to target creature.

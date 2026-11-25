@@ -1,0 +1,9 @@
+name: Zagoth Crystal
+oracle_id: 87edb566-8929-4961-9c03-d3657a8c6feb
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {B}, {G}, or {U}.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

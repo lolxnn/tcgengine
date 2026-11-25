@@ -1,0 +1,10 @@
+name: Cloudchaser Eagle
+oracle_id: add18787-2329-4355-a524-66fefda8d06e
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Bird
+power/toughness: 2/2
+oracle_text:
+  Flying
+  When this creature enters, destroy target enchantment.
+keywords: Flying

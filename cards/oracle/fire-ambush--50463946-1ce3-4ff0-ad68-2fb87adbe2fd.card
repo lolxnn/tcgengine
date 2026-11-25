@@ -1,0 +1,8 @@
+(card "Fire Ambush"
+  (oracle-id "50463946-1ce3-4ff0-ad68-2fb87adbe2fd")
+  (cost {1}{R})
+  (types sorcery)
+  ; Fire Ambush deals 3 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 3 t)))

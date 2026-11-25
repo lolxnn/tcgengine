@@ -1,0 +1,10 @@
+(card "Dawning Angel"
+  (oracle-id "a7d88510-d2ce-4dd6-938c-964cc74ff7d7")
+  (cost {4}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you gain 4 life.
+  (triggered (enters x (is this)) (gain-life you 4)))

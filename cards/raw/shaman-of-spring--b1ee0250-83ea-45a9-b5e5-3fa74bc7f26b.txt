@@ -1,0 +1,8 @@
+name: Shaman of Spring
+oracle_id: b1ee0250-83ea-45a9-b5e5-3fa74bc7f26b
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Shaman
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, draw a card.

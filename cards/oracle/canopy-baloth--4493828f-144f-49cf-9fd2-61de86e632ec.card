@@ -1,0 +1,9 @@
+(card "Canopy Baloth"
+  (oracle-id "4493828f-144f-49cf-9fd2-61de86e632ec")
+  (cost {3}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 3)
+  ; Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+  (triggered (enters x (and land (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

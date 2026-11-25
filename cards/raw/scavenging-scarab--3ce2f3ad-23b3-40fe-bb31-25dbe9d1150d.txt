@@ -1,0 +1,8 @@
+name: Scavenging Scarab
+oracle_id: 3ce2f3ad-23b3-40fe-bb31-25dbe9d1150d
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Insect
+power/toughness: 3/3
+oracle_text:
+  This creature can't block.

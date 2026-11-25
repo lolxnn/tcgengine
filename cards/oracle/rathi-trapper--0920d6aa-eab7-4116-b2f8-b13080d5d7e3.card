@@ -1,0 +1,8 @@
+(card "Rathi Trapper"
+  (oracle-id "0920d6aa-eab7-4116-b2f8-b13080d5d7e3")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human rebel rogue)
+  (pt 1 2)
+  ; {B}, {T}: Tap target creature.
+  (activated (cost {B} (tap)) (target t creature-permanent) (tap t)))

@@ -1,0 +1,10 @@
+(card "Guidelight Synergist"
+  (oracle-id "c0bc3704-9bf9-4039-b3f8-205c1e5eb6e9")
+  (cost {3}{W})
+  (types artifact creature)
+  (subtypes robot artificer)
+  (pt 0 4)
+  ; Flying
+  (keyword flying)
+  ; This creature gets +1/+0 for each artifact you control.
+  (static (affect this (modify-pt (count (permanents (and artifact (controlled-by you)))) 0))))

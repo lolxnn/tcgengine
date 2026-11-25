@@ -1,0 +1,10 @@
+(card "Nylea's Forerunner"
+  (oracle-id "bf0948b7-f7af-4d99-a8aa-ea7e6a69232d")
+  (cost {4}{G})
+  (types enchantment creature)
+  (subtypes beast)
+  (pt 5 3)
+  ; Trample
+  (keyword trample)
+  ; Other creatures you control have trample.
+  (static (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword trample)))))

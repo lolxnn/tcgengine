@@ -1,0 +1,10 @@
+name: Dirtwater Wraith
+oracle_id: 0126f620-1dbf-405c-b5cf-f48b7ef02d32
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Wraith
+power/toughness: 1/3
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  {B}: This creature gets +1/+0 until end of turn.
+keywords: Landwalk, Swampwalk

@@ -1,0 +1,5 @@
+name: Pheres-Band Brawler
+oracle_id: 01499544-6850-49f0-a66e-113df19c4340
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): If the target creature is an illegal target when Pheres-Band Brawler’s ability tries to resolve, the ability doesn’t resolve. If Pheres-Band Brawler is no longer on the battlefield, the target creature won’t deal or be dealt damage.

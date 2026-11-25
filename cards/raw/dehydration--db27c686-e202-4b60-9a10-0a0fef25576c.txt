@@ -1,0 +1,9 @@
+name: Dehydration
+oracle_id: db27c686-e202-4b60-9a10-0a0fef25576c
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)
+  Enchanted creature doesn't untap during its controller's untap step.
+keywords: Enchant

@@ -1,0 +1,11 @@
+name: Skylasher
+oracle_id: 153a4c11-e75f-46d7-b684-17d500ea13e6
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Insect
+power/toughness: 2/2
+oracle_text:
+  Flash
+  This spell can't be countered.
+  Reach, protection from blue
+keywords: Reach, Protection, Flash

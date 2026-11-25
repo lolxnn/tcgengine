@@ -1,0 +1,8 @@
+name: Symbol of Unsummoning
+oracle_id: c44f1a81-269b-4f05-8ff2-e7ce19a93937
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Return target creature to its owner's hand.
+  Draw a card.

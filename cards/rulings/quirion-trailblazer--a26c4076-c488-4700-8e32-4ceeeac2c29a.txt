@@ -1,0 +1,6 @@
+name: Quirion Trailblazer
+oracle_id: a26c4076-c488-4700-8e32-4ceeeac2c29a
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the “search” requires you to find a card with certain characteristics, you don’t have to find the card if you don’t want to.
+- 2004-10-04 (wotc): The land does not count toward your normal limit of playing one land per turn.

@@ -1,0 +1,5 @@
+name: Dauntless Survivor
+oracle_id: 8371dee1-5f4a-410a-8b7c-e4110cdbe9bd
+source: Scryfall rulings API
+
+- 2020-09-25 (wotc): Dauntless Survivor can be the target of its own ability.

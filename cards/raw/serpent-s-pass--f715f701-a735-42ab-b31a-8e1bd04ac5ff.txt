@@ -1,0 +1,9 @@
+name: Serpent's Pass
+oracle_id: f715f701-a735-42ab-b31a-8e1bd04ac5ff
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U} or {B}.
+  {4}, {T}, Sacrifice this land: Draw a card.

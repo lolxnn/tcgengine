@@ -1,0 +1,8 @@
+name: Daybreak Charger
+oracle_id: d3de6b36-c631-4b52-b16b-0749a347d73d
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Unicorn
+power/toughness: 3/1
+oracle_text:
+  When this creature enters, target creature gets +2/+0 until end of turn.

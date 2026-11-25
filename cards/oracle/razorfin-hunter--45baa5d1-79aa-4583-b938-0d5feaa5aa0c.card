@@ -1,0 +1,8 @@
+(card "Razorfin Hunter"
+  (oracle-id "45baa5d1-79aa-4583-b938-0d5feaa5aa0c")
+  (cost {U}{R})
+  (types creature)
+  (subtypes merfolk goblin)
+  (pt 1 1)
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap)) (target t any-target) (damage this 1 t)))

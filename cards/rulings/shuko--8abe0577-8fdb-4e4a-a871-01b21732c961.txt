@@ -1,0 +1,5 @@
+name: Shuko
+oracle_id: 8abe0577-8fdb-4e4a-a871-01b21732c961
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): You may activate this card’s equip ability targeting the creature that it is currently attached to, even if it’s the only creature you control. Since the equip ability costs zero, you can do this as many times as you like during your main phases, though it generally won’t do anything.

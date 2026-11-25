@@ -1,0 +1,5 @@
+name: Soured Springs
+oracle_id: e579edd7-4f6c-4f22-a72f-0a20d7a698a2
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Desert is a land subtype with no special meaning. It doesn’t grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

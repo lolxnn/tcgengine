@@ -1,0 +1,8 @@
+(card "Reality Hemorrhage"
+  (oracle-id "21465dcd-c93a-4a2c-ae10-e22ebd5cae2f")
+  (cost {1}{R})
+  (types instant)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Reality Hemorrhage deals 2 damage to any target.
+  (spell (target t any-target) (damage this 2 t)))

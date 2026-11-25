@@ -1,0 +1,8 @@
+name: Dukhara Peafowl
+oracle_id: abc5ac3e-f196-49df-8a9d-16df3114ffad
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Bird
+power/toughness: 2/4
+oracle_text:
+  {U}: This creature gains flying until end of turn.

@@ -1,0 +1,8 @@
+(card "Druid of the Anima"
+  (oracle-id "8d7933c4-4c74-492f-a9cd-50b339a4b29e")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; {T}: Add {R}, {G}, or {W}.
+  (activated (cost (tap)) (add-mana you (one-of R G W))))

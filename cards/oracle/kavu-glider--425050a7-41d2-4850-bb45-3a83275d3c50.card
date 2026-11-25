@@ -1,0 +1,10 @@
+(card "Kavu Glider"
+  (oracle-id "425050a7-41d2-4850-bb45-3a83275d3c50")
+  (cost {2}{R})
+  (types creature)
+  (subtypes kavu)
+  (pt 2 1)
+  ; {W}: This creature gets +0/+1 until end of turn.
+  (activated (cost {W}) (effect :end-of-turn (affect this (modify-pt 0 1))))
+  ; {U}: This creature gains flying until end of turn.
+  (activated (cost {U}) (effect :end-of-turn (affect this (add-ability (keyword flying))))))

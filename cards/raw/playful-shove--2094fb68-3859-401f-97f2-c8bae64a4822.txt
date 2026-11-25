@@ -1,0 +1,8 @@
+name: Playful Shove
+oracle_id: 2094fb68-3859-401f-97f2-c8bae64a4822
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Playful Shove deals 1 damage to any target.
+  Draw a card.

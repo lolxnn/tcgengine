@@ -1,0 +1,8 @@
+name: Urborg Volcano
+oracle_id: 018129dd-f578-4fc9-b6f8-b13ed0c75a8d
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B} or {R}.

@@ -1,0 +1,11 @@
+name: Shalai's Acolyte
+oracle_id: 53ec394a-5aaa-4d83-82ec-f00e99902c0d
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Angel
+power/toughness: 3/4
+oracle_text:
+  Kicker {1}{G} (You may pay an additional {1}{G} as you cast this spell.)
+  Flying
+  If this creature was kicked, it enters with two +1/+1 counters on it.
+keywords: Kicker, Flying

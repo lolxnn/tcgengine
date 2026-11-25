@@ -1,0 +1,6 @@
+(card "Rain of Blades"
+  (oracle-id "c7d398a4-0eb3-43cc-9952-35f3b791aa7a")
+  (cost {W})
+  (types instant)
+  ; Rain of Blades deals 1 damage to each attacking creature.
+  (spell (together (for-each c (permanents (and creature attacking)) (damage this 1 c)))))

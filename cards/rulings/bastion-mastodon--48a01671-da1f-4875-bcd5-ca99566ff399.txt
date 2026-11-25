@@ -1,0 +1,5 @@
+name: Bastion Mastodon
+oracle_id: 48a01671-da1f-4875-bcd5-ca99566ff399
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): Once Bastion Mastodon is tapped and attacking, gaining vigilance won't cause it to become untapped.

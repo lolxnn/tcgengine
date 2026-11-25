@@ -1,0 +1,9 @@
+name: Frostwielder
+oracle_id: f895ec2e-7481-4280-a5c0-38b58c440faf
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Human Shaman
+power/toughness: 1/2
+oracle_text:
+  If a creature dealt damage by this creature this turn would die, exile it instead.
+  {T}: This creature deals 1 damage to any target.

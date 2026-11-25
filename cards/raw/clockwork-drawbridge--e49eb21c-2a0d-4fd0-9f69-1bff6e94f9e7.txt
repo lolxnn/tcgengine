@@ -1,0 +1,10 @@
+name: Clockwork Drawbridge
+oracle_id: e49eb21c-2a0d-4fd0-9f69-1bff6e94f9e7
+layout: normal
+mana_cost: {W}
+type_line: Artifact Creature — Wall
+power/toughness: 0/3
+oracle_text:
+  Defender
+  {2}{W}, {T}: Tap target creature.
+keywords: Defender

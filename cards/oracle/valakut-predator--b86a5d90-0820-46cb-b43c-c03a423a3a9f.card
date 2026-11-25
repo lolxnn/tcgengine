@@ -1,0 +1,9 @@
+(card "Valakut Predator"
+  (oracle-id "b86a5d90-0820-46cb-b43c-c03a423a3a9f")
+  (cost {2}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 2)
+  ; Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+  (triggered (enters x (and land (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

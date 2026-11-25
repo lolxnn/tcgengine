@@ -1,0 +1,11 @@
+(card "Sprite Dragon"
+  (oracle-id "a9d8ab76-70a4-475e-b87e-4737c090553a")
+  (cost {U}{R})
+  (types creature)
+  (subtypes faerie dragon)
+  (pt 1 1)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.
+  (triggered (casts s (not creature) :by you) (put-counters this +1/+1 1)))

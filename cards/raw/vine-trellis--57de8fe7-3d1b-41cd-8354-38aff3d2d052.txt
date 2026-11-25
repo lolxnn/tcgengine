@@ -1,0 +1,10 @@
+name: Vine Trellis
+oracle_id: 57de8fe7-3d1b-41cd-8354-38aff3d2d052
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Plant Wall
+power/toughness: 0/4
+oracle_text:
+  Defender (This creature can't attack.)
+  {T}: Add {G}.
+keywords: Defender

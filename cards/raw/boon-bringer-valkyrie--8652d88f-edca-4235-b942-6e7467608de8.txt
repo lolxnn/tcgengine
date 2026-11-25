@@ -1,0 +1,10 @@
+name: Boon-Bringer Valkyrie
+oracle_id: 8652d88f-edca-4235-b942-6e7467608de8
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel Warrior
+power/toughness: 4/4
+oracle_text:
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn.)
+  Flying, first strike, lifelink
+keywords: Flying, Lifelink, Backup, First strike

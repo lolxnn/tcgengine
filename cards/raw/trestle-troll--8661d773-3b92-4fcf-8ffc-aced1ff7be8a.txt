@@ -1,0 +1,11 @@
+name: Trestle Troll
+oracle_id: 8661d773-3b92-4fcf-8ffc-aced1ff7be8a
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Creature — Troll
+power/toughness: 1/4
+oracle_text:
+  Defender
+  Reach (This creature can block creatures with flying.)
+  {1}{B}{G}: Regenerate this creature.
+keywords: Reach, Regenerate, Defender

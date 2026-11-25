@@ -1,0 +1,8 @@
+(card "Highland Game"
+  (oracle-id "0e0d40a6-e0a4-4fb2-be72-314f7d66b7eb")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elk)
+  (pt 2 1)
+  ; When this creature dies, you gain 2 life.
+  (triggered (dies x (is this)) (gain-life you 2)))

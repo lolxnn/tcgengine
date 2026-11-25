@@ -1,0 +1,11 @@
+(card "Silvos, Rogue Elemental"
+  (oracle-id "665b8bbf-c30b-4875-a5c2-fc3b9767ecac")
+  (cost {3}{G}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental)
+  (pt 8 5)
+  ; Trample
+  (keyword trample)
+  ; {G}: Regenerate Silvos.
+  (activated (cost {G}) (regenerate this)))

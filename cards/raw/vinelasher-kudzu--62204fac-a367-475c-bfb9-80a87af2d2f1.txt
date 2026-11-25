@@ -1,0 +1,9 @@
+name: Vinelasher Kudzu
+oracle_id: 62204fac-a367-475c-bfb9-80a87af2d2f1
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Plant
+power/toughness: 1/1
+oracle_text:
+  Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.
+keywords: Landfall

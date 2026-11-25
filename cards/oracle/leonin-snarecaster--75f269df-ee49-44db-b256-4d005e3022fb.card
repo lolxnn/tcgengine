@@ -1,0 +1,10 @@
+(card "Leonin Snarecaster"
+  (oracle-id "75f269df-ee49-44db-b256-4d005e3022fb")
+  (cost {1}{W})
+  (types creature)
+  (subtypes cat soldier)
+  (pt 2 1)
+  ; When this creature enters, you may tap target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (may :by you (tap t))))

@@ -1,0 +1,5 @@
+name: Madrush Cyclops
+oracle_id: f45a2a66-04cc-4622-9c70-f2dfc1391bb1
+source: Scryfall rulings API
+
+- 2009-05-01 (wotc): Madrush Cyclops gives itself haste.

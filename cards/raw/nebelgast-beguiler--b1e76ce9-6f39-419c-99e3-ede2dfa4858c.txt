@@ -1,0 +1,8 @@
+name: Nebelgast Beguiler
+oracle_id: b1e76ce9-6f39-419c-99e3-ede2dfa4858c
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Spirit
+power/toughness: 2/5
+oracle_text:
+  {W}, {T}: Tap target creature.

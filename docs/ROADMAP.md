@@ -109,8 +109,9 @@ the engine can express far more cards than are written.
    **The top 5,000** (adopted 2026-11-25, before the whole corpus): first what `template-cards.py --reuse` can write
    from the lines of converted cards, word for word or with numbers, mana and colors as slots. Its `--selftest` writes
    1,703 converted cards again from the other cards' lines: 1,700 compile the same, 3 differ harmlessly (an ability
-   order, `:hidden` on a discard, an empty spell). 212 cards of the top 5,000 written; over the corpus it would write
-   1,833. Then batches in rank order, as for the top 1,000.
+   order, `:hidden` on a discard, an empty spell). 1,832 cards written, 212 of them of the top 5,000; run it again after
+   batches, which teach it lines. The tests it made runnable found that a card exiled from a hand "until" something
+   returned to the battlefield (610.3). Then batches in rank order, as for the top 1,000.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

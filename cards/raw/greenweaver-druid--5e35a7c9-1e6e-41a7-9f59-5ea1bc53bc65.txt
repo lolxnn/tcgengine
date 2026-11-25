@@ -1,0 +1,8 @@
+name: Greenweaver Druid
+oracle_id: 5e35a7c9-1e6e-41a7-9f59-5ea1bc53bc65
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {G}{G}.

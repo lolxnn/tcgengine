@@ -1,0 +1,8 @@
+(card "Painted Bluffs"
+  (oracle-id "b66deeb5-7371-4f06-b10e-d65165bc07b2")
+  (types land)
+  (subtypes desert)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G))))

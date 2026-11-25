@@ -1,0 +1,10 @@
+name: Utvara Scalper
+oracle_id: 58e754ad-88b4-47c5-b105-8b50e54143c8
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Scout
+power/toughness: 1/2
+oracle_text:
+  Flying
+  This creature attacks each combat if able.
+keywords: Flying

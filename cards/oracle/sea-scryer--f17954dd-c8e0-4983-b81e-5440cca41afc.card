@@ -1,0 +1,10 @@
+(card "Sea Scryer"
+  (oracle-id "f17954dd-c8e0-4983-b81e-5440cca41afc")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 1 1)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add {U}.
+  (activated (cost {1} (tap)) (add-mana you {U})))

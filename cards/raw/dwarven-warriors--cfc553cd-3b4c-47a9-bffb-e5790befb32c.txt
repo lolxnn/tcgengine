@@ -1,0 +1,8 @@
+name: Dwarven Warriors
+oracle_id: cfc553cd-3b4c-47a9-bffb-e5790befb32c
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dwarf Warrior
+power/toughness: 1/1
+oracle_text:
+  {T}: Target creature with power 2 or less can't be blocked this turn.

@@ -1,0 +1,9 @@
+(card "Oakenform"
+  (oracle-id "b254fefb-11d2-4369-ae5c-0c3bd48ae580")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +3/+3.
+  (static (affect (enchanted) (modify-pt 3 3))))

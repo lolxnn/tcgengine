@@ -1,0 +1,10 @@
+name: Steam Spitter
+oracle_id: 76ed34d2-e09e-4b53-98bd-d96b367fd315
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Spider
+power/toughness: 1/5
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Reach

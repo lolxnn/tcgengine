@@ -1,0 +1,8 @@
+(card "Skull of Ramos"
+  (oracle-id "b5ae2532-e642-47d1-bb5f-53f408e2fdc2")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; Sacrifice this artifact: Add {B}.
+  (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {B})))

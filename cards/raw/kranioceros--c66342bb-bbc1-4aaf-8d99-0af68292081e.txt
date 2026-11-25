@@ -1,0 +1,8 @@
+name: Kranioceros
+oracle_id: c66342bb-bbc1-4aaf-8d99-0af68292081e
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Beast
+power/toughness: 5/2
+oracle_text:
+  {1}{W}: This creature gets +0/+3 until end of turn.

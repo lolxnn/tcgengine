@@ -1,0 +1,9 @@
+(card "Violent Outburst"
+  (oracle-id "c0f69063-9079-4e7a-98dc-c29da8171d33")
+  (cost {1}{R}{G})
+  (types instant)
+  ; Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  (keyword cascade)
+  ; Creatures you control get +1/+0 until end of turn.
+  (spell
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0)))))

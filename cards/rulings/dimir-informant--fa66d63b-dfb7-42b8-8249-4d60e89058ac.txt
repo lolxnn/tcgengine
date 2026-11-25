@@ -1,0 +1,6 @@
+name: Dimir Informant
+oracle_id: fa66d63b-dfb7-42b8-8249-4d60e89058ac
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): When you surveil, you may put all the cards you look at back on top of your library, you may put all of those cards into your graveyard, or you may put some of those cards on top and the rest of them into your graveyard.
+- 2024-01-12 (wotc): You perform the actions stated on a card in sequence. For some spells and abilities, you'll surveil last. For others, you'll surveil and then perform other actions.

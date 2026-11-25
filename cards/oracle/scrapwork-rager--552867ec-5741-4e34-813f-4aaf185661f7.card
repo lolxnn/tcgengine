@@ -1,0 +1,10 @@
+(card "Scrapwork Rager"
+  (oracle-id "552867ec-5741-4e34-813f-4aaf185661f7")
+  (cost {4})
+  (types artifact creature)
+  (subtypes phyrexian horror)
+  (pt 2 2)
+  ; When this creature enters, you draw a card and you lose 1 life.
+  (triggered (enters x (is this)) (draw you 1) (lose-life you 1))
+  ; Unearth {3}{B} ({3}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+  (keyword unearth {3}{B}))

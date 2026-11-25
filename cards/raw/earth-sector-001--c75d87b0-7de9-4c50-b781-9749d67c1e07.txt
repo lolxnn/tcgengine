@@ -1,0 +1,9 @@
+name: Earth, Sector 001
+oracle_id: c75d87b0-7de9-4c50-b781-9749d67c1e07
+layout: normal
+mana_cost: 
+type_line: Land — Planet
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {G} or {U}.

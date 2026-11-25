@@ -1,0 +1,15 @@
+(card "Phantom Nishoba"
+  (oracle-id "e43e06fb-52b7-4f38-8fac-f31973b043f7")
+  (cost {5}{G}{W})
+  (types creature)
+  (subtypes cat beast spirit)
+  (pt 0 0)
+  ; Trample
+  (keyword trample)
+  ; This creature enters with seven +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 7))))
+  ; Whenever this creature deals damage, you gain that much life.
+  (triggered (dealt-damage :source (s (is this)) :amount n)
+    (gain-life you n))
+  ; If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature.
+  (static (prevent (dealt-damage :to-object (o (is this))) :then (remove-counters this +1/+1 1))))

@@ -1,0 +1,11 @@
+(card "Limits of Solidarity"
+  (oracle-id "a2184c37-ee92-40f2-b7d1-97c39ce5f277")
+  (cost {3}{R})
+  (types sorcery)
+  ; Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (control you) (add-ability (keyword haste))))
+    (untap t))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

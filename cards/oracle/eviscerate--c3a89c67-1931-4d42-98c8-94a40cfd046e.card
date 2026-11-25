@@ -1,0 +1,8 @@
+(card "Eviscerate"
+  (oracle-id "c3a89c67-1931-4d42-98c8-94a40cfd046e")
+  (cost {3}{B})
+  (types sorcery)
+  ; Destroy target creature.
+  (spell
+    (target t (permanents creature))
+    (destroy t)))

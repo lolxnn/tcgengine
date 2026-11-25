@@ -1,0 +1,8 @@
+(card "Memory Trap"
+  (oracle-id "70616a8c-9b6c-408e-8f3e-2c348ec136d8")
+  (cost {2}{W})
+  (types enchantment)
+  ; When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (exile-until t)))

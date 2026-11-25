@@ -1,0 +1,10 @@
+name: Senseless Rage
+oracle_id: 5036fe35-43c6-45af-99d5-7b79ebcfc406
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2.
+  Madness {1}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness, Enchant

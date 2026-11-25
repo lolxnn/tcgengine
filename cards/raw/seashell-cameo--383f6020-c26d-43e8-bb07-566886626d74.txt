@@ -1,0 +1,7 @@
+name: Seashell Cameo
+oracle_id: 383f6020-c26d-43e8-bb07-566886626d74
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {W} or {U}.

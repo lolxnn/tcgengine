@@ -1,0 +1,7 @@
+name: Mana Cylix
+oracle_id: 47f20da0-cd31-4877-8eca-0c8389a66e89
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Add one mana of any color.

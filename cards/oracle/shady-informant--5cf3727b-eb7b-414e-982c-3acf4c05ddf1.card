@@ -1,0 +1,12 @@
+(card "Shady Informant"
+  (oracle-id "5cf3727b-eb7b-414e-982c-3acf4c05ddf1")
+  (cost {3}{B}{R})
+  (types creature)
+  (subtypes ogre rogue)
+  (pt 4 2)
+  ; When this creature dies, it deals 2 damage to any target.
+  (triggered (dies x (is this))
+    (target t any-target)
+    (damage this 2 t))
+  ; Disguise {2}{B/R}{B/R} (You may cast this card face down for {3} as a 2/2 creature with ward {2}. Turn it face up any time for its disguise cost.)
+  (keyword disguise {2}{B/R}{B/R}))

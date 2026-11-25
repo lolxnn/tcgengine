@@ -1,0 +1,9 @@
+name: Firebolt
+oracle_id: 7aa31280-12c3-479d-a6dd-f1c669043083
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Firebolt deals 2 damage to any target.
+  Flashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

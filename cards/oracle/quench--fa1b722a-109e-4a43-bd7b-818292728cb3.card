@@ -1,0 +1,6 @@
+(card "Quench"
+  (oracle-id "fa1b722a-109e-4a43-bd7b-818292728cb3")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {2}.
+  (spell (target s (spells)) (unless-pays (controller-of s) (cost {2}) (counter s))))

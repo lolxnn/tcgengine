@@ -1,0 +1,8 @@
+name: Cremate
+oracle_id: c6a2e410-b182-48d1-aeb2-bc8de27e9cd2
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Exile target card from a graveyard.
+  Draw a card.

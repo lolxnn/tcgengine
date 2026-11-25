@@ -1,0 +1,8 @@
+name: Quirion Trailblazer
+oracle_id: a26c4076-c488-4700-8e32-4ceeeac2c29a
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Scout
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.

@@ -1,0 +1,8 @@
+(card "Raugrin Crystal"
+  (oracle-id "ae4a8470-4517-42c7-a7f6-ef7635e10fe5")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {U}, {R}, or {W}.
+  (activated (cost (tap)) (add-mana you (one-of U R W)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

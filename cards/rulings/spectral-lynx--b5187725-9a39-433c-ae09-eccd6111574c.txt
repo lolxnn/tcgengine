@@ -1,0 +1,7 @@
+name: Spectral Lynx
+oracle_id: b5187725-9a39-433c-ae09-eccd6111574c
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Activating the ability creates a replacement effect that acts like a shield, replacing the next time Spectral Lynx would be destroyed that turn. This shield works against effects that try to destroy Spectral Lynx or lethal damage that would be dealt to Spectral Lynx.
+- 2022-12-08 (wotc): Spectral Lynx can regenerate even if it isn’t in combat, it’s already tapped, or it’s undamaged.
+- 2022-12-08 (wotc): You can activate the regeneration ability even if Spectral Lynx isn’t at risk of being destroyed.

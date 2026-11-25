@@ -1,0 +1,9 @@
+name: Sterling Hound
+oracle_id: 3178c1f9-f644-4926-ac9a-d40e4db79955
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Dog
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Surveil

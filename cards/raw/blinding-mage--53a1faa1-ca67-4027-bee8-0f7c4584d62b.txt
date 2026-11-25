@@ -1,0 +1,8 @@
+name: Blinding Mage
+oracle_id: 53a1faa1-ca67-4027-bee8-0f7c4584d62b
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Wizard
+power/toughness: 1/2
+oracle_text:
+  {W}, {T}: Tap target creature.

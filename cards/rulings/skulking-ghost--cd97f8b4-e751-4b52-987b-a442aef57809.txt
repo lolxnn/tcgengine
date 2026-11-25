@@ -1,0 +1,6 @@
+name: Skulking Ghost
+oracle_id: cd97f8b4-e751-4b52-987b-a442aef57809
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If the spell that targets Skulking Ghost has no other targets, it won't resolve (because it no longer has a legal target after Gossamer Phantasm has been sacrificed).
+- 2021-03-19 (wotc): Skulking Ghost's triggered ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

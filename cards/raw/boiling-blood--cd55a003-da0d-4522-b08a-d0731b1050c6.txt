@@ -1,0 +1,8 @@
+name: Boiling Blood
+oracle_id: cd55a003-da0d-4522-b08a-d0731b1050c6
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Target creature attacks this turn if able.
+  Draw a card.

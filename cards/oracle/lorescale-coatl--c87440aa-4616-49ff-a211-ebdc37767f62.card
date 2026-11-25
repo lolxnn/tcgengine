@@ -1,0 +1,8 @@
+(card "Lorescale Coatl"
+  (oracle-id "c87440aa-4616-49ff-a211-ebdc37767f62")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes snake)
+  (pt 2 2)
+  ; Whenever you draw a card, put a +1/+1 counter on this creature.
+  (triggered (draws you) (put-counters this +1/+1 1)))

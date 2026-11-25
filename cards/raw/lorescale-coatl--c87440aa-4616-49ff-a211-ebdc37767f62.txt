@@ -1,0 +1,8 @@
+name: Lorescale Coatl
+oracle_id: c87440aa-4616-49ff-a211-ebdc37767f62
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Snake
+power/toughness: 2/2
+oracle_text:
+  Whenever you draw a card, put a +1/+1 counter on this creature.

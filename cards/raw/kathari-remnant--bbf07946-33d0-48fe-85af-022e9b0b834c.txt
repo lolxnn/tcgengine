@@ -1,0 +1,11 @@
+name: Kathari Remnant
+oracle_id: bbf07946-33d0-48fe-85af-022e9b0b834c
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Creature — Bird Skeleton
+power/toughness: 0/1
+oracle_text:
+  Flying
+  {B}: Regenerate this creature.
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+keywords: Cascade, Flying, Regenerate

@@ -1,0 +1,10 @@
+name: Shore Lurker
+oracle_id: 4288ba56-ddd0-4bd9-ba61-daf03e9f2d7f
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Merfolk Scout
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Flying, Surveil

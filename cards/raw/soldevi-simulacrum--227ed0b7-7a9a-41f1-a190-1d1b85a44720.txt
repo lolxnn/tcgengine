@@ -1,0 +1,10 @@
+name: Soldevi Simulacrum
+oracle_id: 227ed0b7-7a9a-41f1-a190-1d1b85a44720
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Soldier
+power/toughness: 2/4
+oracle_text:
+  Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  {1}: This creature gets +1/+0 until end of turn.
+keywords: Cumulative upkeep

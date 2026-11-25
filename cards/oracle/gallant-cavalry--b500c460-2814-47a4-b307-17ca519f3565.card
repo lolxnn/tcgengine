@@ -1,0 +1,11 @@
+(card "Gallant Cavalry"
+  (oracle-id "b500c460-2814-47a4-b307-17ca519f3565")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; When this creature enters, create a 2/2 white Knight creature token with vigilance.
+  (triggered (enters x (is this))
+    (create-tokens 1 (token "Knight" (types creature) (subtypes knight) (colors white) (pt 2 2) (keyword vigilance)))))

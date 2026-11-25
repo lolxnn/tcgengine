@@ -1,0 +1,10 @@
+(card "Surveilling Sprite"
+  (oracle-id "449142ff-7190-471b-99a5-f77095a827dd")
+  (cost {1}{U})
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature dies, you may draw a card.
+  (triggered (dies x (is this)) (may :by you (draw you 1))))

@@ -1,0 +1,8 @@
+name: Bastion Mastodon
+oracle_id: 48a01671-da1f-4875-bcd5-ca99566ff399
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Elephant
+power/toughness: 4/5
+oracle_text:
+  {W}: This creature gains vigilance until end of turn.

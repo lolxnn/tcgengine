@@ -1,0 +1,9 @@
+name: Go for Blood
+oracle_id: 11cf103c-f8a3-4892-942d-2c4472dd5716
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)
+  Cycling {1} ({1}, Discard this card: Draw a card.)
+keywords: Fight, Cycling

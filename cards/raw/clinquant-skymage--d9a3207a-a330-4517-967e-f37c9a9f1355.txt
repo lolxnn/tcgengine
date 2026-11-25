@@ -1,0 +1,10 @@
+name: Clinquant Skymage
+oracle_id: d9a3207a-a330-4517-967e-f37c9a9f1355
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Bird Wizard
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Whenever you draw a card, put a +1/+1 counter on this creature.
+keywords: Flying

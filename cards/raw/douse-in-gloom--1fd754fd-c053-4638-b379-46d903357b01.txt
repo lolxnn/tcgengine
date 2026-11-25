@@ -1,0 +1,7 @@
+name: Douse in Gloom
+oracle_id: 1fd754fd-c053-4638-b379-46d903357b01
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Douse in Gloom deals 2 damage to target creature and you gain 2 life.

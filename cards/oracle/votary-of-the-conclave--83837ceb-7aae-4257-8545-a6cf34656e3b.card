@@ -1,0 +1,8 @@
+(card "Votary of the Conclave"
+  (oracle-id "83837ceb-7aae-4257-8545-a6cf34656e3b")
+  (cost {W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; {2}{G}: Regenerate this creature.
+  (activated (cost {2}{G}) (regenerate this)))

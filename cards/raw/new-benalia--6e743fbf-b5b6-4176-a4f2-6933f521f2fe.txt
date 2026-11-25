@@ -1,0 +1,10 @@
+name: New Benalia
+oracle_id: 6e743fbf-b5b6-4176-a4f2-6933f521f2fe
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  {T}: Add {W}.
+keywords: Scry

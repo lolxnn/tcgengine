@@ -1,0 +1,10 @@
+name: Gryff Vanguard
+oracle_id: 3bcdf832-4ce2-4043-b46a-0c5fd7019fcd
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Human Knight
+power/toughness: 3/2
+oracle_text:
+  Flying
+  When this creature enters, draw a card.
+keywords: Flying

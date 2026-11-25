@@ -1,0 +1,8 @@
+(card "Hampering Snare"
+  (oracle-id "4fd3dafe-e6a4-49d5-950a-e2fcc77eda98")
+  (cost {1}{U})
+  (types instant)
+  ; Creatures your opponents control get -2/-0 until end of turn.
+  (spell (effect :end-of-turn (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -2 0))))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

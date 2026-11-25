@@ -1,0 +1,10 @@
+name: Wild Aesthir
+oracle_id: dbdf076c-18ce-45e3-8f70-0a32391ea4b6
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying, first strike
+  {W}{W}: This creature gets +2/+0 until end of turn. Activate only once each turn.
+keywords: Flying, First strike

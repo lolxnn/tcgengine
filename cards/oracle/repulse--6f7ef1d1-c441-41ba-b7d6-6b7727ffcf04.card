@@ -1,0 +1,9 @@
+(card "Repulse"
+  (oracle-id "6f7ef1d1-c441-41ba-b7d6-6b7727ffcf04")
+  (cost {2}{U})
+  (types instant)
+  ; Return target creature to its owner's hand.
+  ; Draw a card.
+  (spell
+    (target t creature-permanent) (move t :to hand)
+    (draw you 1)))

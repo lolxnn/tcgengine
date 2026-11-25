@@ -1,0 +1,9 @@
+name: Abandoned Outpost
+oracle_id: 5a70ccfa-d12d-4e62-a1a4-f05cda2fd442
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W}.
+  {T}, Sacrifice this land: Add one mana of any color.

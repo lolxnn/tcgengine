@@ -1,0 +1,6 @@
+(card "Planar Gate"
+  (oracle-id "632f1034-d2ad-432a-a79a-4bd1307be24a")
+  (cost {6})
+  (types artifact)
+  ; Creature spells you cast cost {2} less to cast.
+  (static (cost-reduction (and spell creature (controlled-by you)) 2)))

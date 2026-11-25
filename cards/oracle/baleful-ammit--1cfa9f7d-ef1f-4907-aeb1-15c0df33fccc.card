@@ -1,0 +1,12 @@
+(card "Baleful Ammit"
+  (oracle-id "1cfa9f7d-ef1f-4907-aeb1-15c0df33fccc")
+  (cost {2}{B})
+  (types creature)
+  (subtypes crocodile demon)
+  (pt 4 3)
+  ; Lifelink
+  (keyword lifelink)
+  ; When this creature enters, put a -1/-1 counter on target creature you control.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t -1/-1 1)))

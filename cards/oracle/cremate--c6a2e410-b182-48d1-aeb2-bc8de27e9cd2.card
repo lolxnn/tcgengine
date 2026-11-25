@@ -1,0 +1,9 @@
+(card "Cremate"
+  (oracle-id "c6a2e410-b182-48d1-aeb2-bc8de27e9cd2")
+  (cost {B})
+  (types instant)
+  ; Exile target card from a graveyard.
+  ; Draw a card.
+  (spell
+    (target t (objects graveyard any)) (exile t)
+    (draw you 1)))

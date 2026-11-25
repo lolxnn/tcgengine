@@ -1,0 +1,11 @@
+(card "Bellowing Crier"
+  (oracle-id "f2f3be8a-5ea1-47c2-8104-747f4589f5e6")
+  (cost {1}{U})
+  (types creature)
+  (subtypes frog advisor)
+  (pt 2 1)
+  ; When this creature enters, draw a card, then discard a card.
+  (triggered (enters e (is this))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

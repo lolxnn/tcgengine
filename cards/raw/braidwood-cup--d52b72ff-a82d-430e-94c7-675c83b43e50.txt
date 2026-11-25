@@ -1,0 +1,7 @@
+name: Braidwood Cup
+oracle_id: d52b72ff-a82d-430e-94c7-675c83b43e50
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: You gain 1 life.

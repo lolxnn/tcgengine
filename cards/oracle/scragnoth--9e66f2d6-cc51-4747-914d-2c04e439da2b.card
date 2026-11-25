@@ -1,0 +1,10 @@
+(card "Scragnoth"
+  (oracle-id "9e66f2d6-cc51-4747-914d-2c04e439da2b")
+  (cost {4}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 3 4)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Protection from blue
+  (static (affect this (protection (color blue)))))

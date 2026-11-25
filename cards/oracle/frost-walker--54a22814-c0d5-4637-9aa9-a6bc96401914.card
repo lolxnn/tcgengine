@@ -1,0 +1,8 @@
+(card "Frost Walker"
+  (oracle-id "54a22814-c0d5-4637-9aa9-a6bc96401914")
+  (cost {1}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 1)
+  ; When this creature becomes the target of a spell or ability, sacrifice it.
+  (triggered (becomes-target t (is this)) (sacrifice this)))

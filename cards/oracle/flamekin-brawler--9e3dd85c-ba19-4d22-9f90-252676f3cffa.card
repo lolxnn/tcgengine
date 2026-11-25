@@ -1,0 +1,8 @@
+(card "Flamekin Brawler"
+  (oracle-id "9e3dd85c-ba19-4d22-9f90-252676f3cffa")
+  (cost {R})
+  (types creature)
+  (subtypes elemental warrior)
+  (pt 0 2)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

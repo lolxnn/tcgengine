@@ -1,0 +1,8 @@
+(card "Necromancer's Assistant"
+  (oracle-id "2f72f111-450a-4da2-81fd-cbc4f9c1ef9d")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 1)
+  ; When this creature enters, mill three cards.
+  (triggered (enters x (is this)) (mill you 3)))

@@ -1,0 +1,11 @@
+(card "Alchemax Slayer-Bots"
+  (oracle-id "cdc7356c-9621-4420-9fda-c8b91df0ec7c")
+  (cost {2}{U})
+  (types artifact creature)
+  (subtypes robot villain)
+  (pt 2 2)
+  ; When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)
+    (put-counters t stun 1)))

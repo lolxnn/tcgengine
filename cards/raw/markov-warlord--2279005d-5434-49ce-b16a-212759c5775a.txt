@@ -1,0 +1,10 @@
+name: Markov Warlord
+oracle_id: 2279005d-5434-49ce-b16a-212759c5775a
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Vampire Warrior
+power/toughness: 4/4
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  When this creature enters, up to two target creatures can't block this turn.
+keywords: Haste

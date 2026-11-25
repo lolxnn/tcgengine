@@ -1,0 +1,10 @@
+name: Jedit's Dragoons
+oracle_id: 3f6df152-a0b9-441a-a8aa-8bb77f70d491
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Cat Soldier
+power/toughness: 2/5
+oracle_text:
+  Vigilance
+  When this creature enters, you gain 4 life.
+keywords: Vigilance

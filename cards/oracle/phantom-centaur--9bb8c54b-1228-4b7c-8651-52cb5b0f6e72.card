@@ -1,0 +1,12 @@
+(card "Phantom Centaur"
+  (oracle-id "9bb8c54b-1228-4b7c-8651-52cb5b0f6e72")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes centaur spirit)
+  (pt 2 0)
+  ; Protection from black
+  (static (affect this (protection (color black))))
+  ; This creature enters with three +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 3))))
+  ; If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature.
+  (static (prevent (dealt-damage :to-object (o (is this))) :then (remove-counters this +1/+1 1))))

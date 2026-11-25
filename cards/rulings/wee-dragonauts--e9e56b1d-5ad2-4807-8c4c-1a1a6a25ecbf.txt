@@ -1,0 +1,5 @@
+name: Wee Dragonauts
+oracle_id: e9e56b1d-5ad2-4807-8c4c-1a1a6a25ecbf
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): Wee Dragonauts's triggered ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

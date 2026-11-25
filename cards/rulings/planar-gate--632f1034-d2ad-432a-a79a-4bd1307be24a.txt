@@ -1,0 +1,8 @@
+name: Planar Gate
+oracle_id: 632f1034-d2ad-432a-a79a-4bd1307be24a
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Multiple Gates are cumulative. Two will reduce the cost by up to {4}, and so on.
+- 2004-10-04 (wotc): Only reduces the generic mana portion of a spell's cost. If the cost does not include generic mana or includes less than {2}, you get a reduced or null effect from this card.
+- 2004-10-04 (wotc): Only works for its controller, not all players.
+- 2008-04-01 (wotc): Works on all spells with the type Creature, even if the spell has another type like Artifact or Enchantment.

@@ -1,0 +1,11 @@
+(card "Spock, Logical Choice"
+  (oracle-id "a877820f-8999-4dfe-a50d-09f63c885ce3")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vulcan human scientist)
+  (pt 3 5)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; {T}: Draw a card.
+  (activated (cost (tap)) (draw you 1)))

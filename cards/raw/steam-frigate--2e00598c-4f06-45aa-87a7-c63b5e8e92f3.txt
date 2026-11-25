@@ -1,0 +1,8 @@
+name: Steam Frigate
+oracle_id: 2e00598c-4f06-45aa-87a7-c63b5e8e92f3
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Pirate
+power/toughness: 3/3
+oracle_text:
+  This creature can't attack unless defending player controls an Island.

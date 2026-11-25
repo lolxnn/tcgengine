@@ -1,0 +1,8 @@
+name: Resupply
+oracle_id: 129ec223-e76d-491d-b299-07ac91168d31
+layout: normal
+mana_cost: {5}{W}
+type_line: Instant
+oracle_text:
+  You gain 6 life.
+  Draw a card.

@@ -1,0 +1,8 @@
+(card "Molten Ravager"
+  (oracle-id "697c851d-8475-479e-8783-cebdbe9a892d")
+  (cost {2}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 0 4)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

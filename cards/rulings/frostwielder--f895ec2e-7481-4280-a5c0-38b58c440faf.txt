@@ -1,0 +1,5 @@
+name: Frostwielder
+oracle_id: f895ec2e-7481-4280-a5c0-38b58c440faf
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Frostwielder must be on the battlefield when the creature would be put into a graveyard in order to exile it.

@@ -1,0 +1,6 @@
+name: Urborg Uprising
+oracle_id: 882d3be7-1c0f-4d2b-8f2e-32369488ef82
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): If you chose at least one target and all targets are illegal as Urborg Uprising tries to resolve, the spell won’t resolve and you won’t draw a card.
+- 2022-12-08 (wotc): You can cast Urborg Uprising with no targets if you want to only draw a card.

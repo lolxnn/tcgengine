@@ -1,0 +1,10 @@
+(card "Ravenhill Flock"
+  (oracle-id "7f961374-00b0-40df-83eb-9ced2bb519aa")
+  (cost {3}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever you draw a card, put a +1/+1 counter on this creature.
+  (triggered (draws you) (put-counters this +1/+1 1)))

@@ -1,0 +1,8 @@
+(card "Wander in Death"
+  (oracle-id "f25c5451-58fa-4916-8342-ae88c5e406cc")
+  (cost {2}{B})
+  (types sorcery)
+  ; Return up to two target creature cards from your graveyard to your hand.
+  (spell (target cs (cards-in you graveyard creature) :up-to 2) (move cs :to hand))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

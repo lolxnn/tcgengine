@@ -1,0 +1,8 @@
+name: Leonin Snarecaster
+oracle_id: 75f269df-ee49-44db-b256-4d005e3022fb
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat Soldier
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, you may tap target creature.

@@ -1,0 +1,5 @@
+name: Pathmaker Initiate
+oracle_id: c0247a19-9c8f-422c-88cf-9f298c3a8c96
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): If the creature's power is greater than 2 as the activated ability tries to resolve, the ability won't resolve and none of its effects will happen. However, if instead the creature's power is raised above 2 after the ability resolves, it still can't be blocked that turn.

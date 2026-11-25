@@ -1,0 +1,10 @@
+name: Mawcor
+oracle_id: 4c0384d6-21cb-4645-b7a4-3af133e8a9a8
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Beast
+power/toughness: 3/3
+oracle_text:
+  Flying
+  {T}: This creature deals 1 damage to any target.
+keywords: Flying

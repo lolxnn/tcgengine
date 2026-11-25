@@ -1,0 +1,10 @@
+name: Riot Piker
+oracle_id: 864c81e4-d612-4939-b4df-4b125cb8cdf2
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Berserker
+power/toughness: 2/1
+oracle_text:
+  First strike
+  This creature attacks each combat if able.
+keywords: First strike

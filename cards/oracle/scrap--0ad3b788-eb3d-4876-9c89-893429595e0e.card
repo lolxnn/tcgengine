@@ -1,0 +1,8 @@
+(card "Scrap"
+  (oracle-id "0ad3b788-eb3d-4876-9c89-893429595e0e")
+  (cost {2}{R})
+  (types instant)
+  ; Destroy target artifact.
+  (spell (target t (permanents artifact)) (destroy t))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

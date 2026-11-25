@@ -1,0 +1,7 @@
+name: Enhanced Awareness
+oracle_id: 397964db-465a-407d-9dc7-d0a4944473ac
+layout: normal
+mana_cost: {4}{U}
+type_line: Instant
+oracle_text:
+  Draw three cards, then discard a card.

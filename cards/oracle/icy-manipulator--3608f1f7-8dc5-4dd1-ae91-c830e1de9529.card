@@ -1,0 +1,8 @@
+(card "Icy Manipulator"
+  (oracle-id "3608f1f7-8dc5-4dd1-ae91-c830e1de9529")
+  (cost {4})
+  (types artifact)
+  ; {1}, {T}: Tap target artifact, creature, or land.
+  (activated (cost {1} (tap))
+    (target t (permanents (or artifact creature land)))
+    (tap t)))

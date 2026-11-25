@@ -1,0 +1,10 @@
+name: Primordial Pachyderm
+oracle_id: 5ebdc1a5-e678-444b-abb8-8753558a39de
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elephant Avatar
+power/toughness: 4/4
+oracle_text:
+  Reach, trample
+  When this creature enters, you gain 2 life.
+keywords: Reach, Trample

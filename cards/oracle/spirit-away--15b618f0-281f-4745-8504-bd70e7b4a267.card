@@ -1,0 +1,11 @@
+(card "Spirit Away"
+  (oracle-id "15b618f0-281f-4745-8504-bd70e7b4a267")
+  (cost {5}{U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; You control enchanted creature.
+  (static (affect (enchanted) (control you)))
+  ; Enchanted creature gets +2/+2 and has flying.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword flying)))))

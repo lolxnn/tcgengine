@@ -1,0 +1,5 @@
+name: Bottle Golems
+oracle_id: 46334ae3-e496-4f15-8033-0f42ee0ae375
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Use Bottle Golems' power when it was on the battlefield to determine the amount of life you gain. This may be different than its power in the graveyard.

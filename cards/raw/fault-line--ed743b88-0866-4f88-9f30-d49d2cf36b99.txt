@@ -1,0 +1,7 @@
+name: Fault Line
+oracle_id: ed743b88-0866-4f88-9f30-d49d2cf36b99
+layout: normal
+mana_cost: {X}{R}{R}
+type_line: Instant
+oracle_text:
+  Fault Line deals X damage to each creature without flying and each player.

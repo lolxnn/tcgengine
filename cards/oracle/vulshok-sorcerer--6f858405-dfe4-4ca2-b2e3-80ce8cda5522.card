@@ -1,0 +1,10 @@
+(card "Vulshok Sorcerer"
+  (oracle-id "6f858405-dfe4-4ca2-b2e3-80ce8cda5522")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes human shaman sorcerer)
+  (pt 1 1)
+  ; Haste
+  (keyword haste)
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap)) (target t any-target) (damage this 1 t)))

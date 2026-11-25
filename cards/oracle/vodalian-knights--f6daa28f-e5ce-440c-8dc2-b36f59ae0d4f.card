@@ -1,0 +1,16 @@
+(card "Vodalian Knights"
+  (oracle-id "f6daa28f-e5ce-440c-8dc2-b36f59ae0d4f")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes merfolk knight)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; This creature can't attack unless defending player controls an Island.
+  (static (affect this
+    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d)))))))
+  ; When you control no Islands, sacrifice this creature.
+  (triggered (state (not (exists (permanents (and land (subtype island) (controlled-by you))))))
+    (sacrifice this))
+  ; {U}: This creature gains flying until end of turn.
+  (activated (cost {U}) (effect :end-of-turn (affect this (add-ability (keyword flying))))))

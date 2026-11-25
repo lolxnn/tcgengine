@@ -1,0 +1,6 @@
+(card "Nausea"
+  (oracle-id "2b8abae2-dd15-41ee-81ae-6a463723b43e")
+  (cost {1}{B})
+  (types sorcery)
+  ; All creatures get -1/-1 until end of turn.
+  (spell (effect :end-of-turn (affect (permanents creature) (modify-pt -1 -1)))))

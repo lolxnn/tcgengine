@@ -1,0 +1,8 @@
+name: Manta Riders
+oracle_id: d04f1f62-5363-4bf2-bef2-fb3387fc5f48
+layout: normal
+mana_cost: {U}
+type_line: Creature — Merfolk
+power/toughness: 1/1
+oracle_text:
+  {U}: This creature gains flying until end of turn.

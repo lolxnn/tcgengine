@@ -1,0 +1,8 @@
+name: Talas Warrior
+oracle_id: 12beabf3-a84b-49c2-9462-8876a4ac74d4
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Human Pirate Warrior
+power/toughness: 2/2
+oracle_text:
+  This creature can't be blocked.

@@ -1,0 +1,6 @@
+(card "Take Vengeance"
+  (oracle-id "c60b8edd-aa3f-48ea-b202-d10599f91d9d")
+  (cost {1}{W})
+  (types sorcery)
+  ; Destroy target tapped creature.
+  (spell (target t (permanents (and creature tapped))) (destroy t)))

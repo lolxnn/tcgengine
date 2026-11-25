@@ -1,0 +1,6 @@
+name: Misfortune's Gain
+oracle_id: 01b778d7-0965-48ab-a81f-e29f8a233d07
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): The creature's *owner* gains the life, regardless of who happens to control it.
+- 2009-10-01 (wotc): A token's owner is the player who created it.

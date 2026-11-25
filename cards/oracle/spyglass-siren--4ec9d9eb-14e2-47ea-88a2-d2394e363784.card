@@ -1,0 +1,15 @@
+(card "Spyglass Siren"
+  (oracle-id "4ec9d9eb-14e2-47ea-88a2-d2394e363784")
+  (cost {U})
+  (types creature)
+  (subtypes siren pirate)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, create a Map token. (It's an artifact with "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.")
+  (triggered (enters x (is this))
+    (create-tokens 1
+      (token "Map" (types artifact) (subtypes map)
+        (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) :sorcery
+          (target t (permanents (and creature (controlled-by you))))
+          (explore t))))))

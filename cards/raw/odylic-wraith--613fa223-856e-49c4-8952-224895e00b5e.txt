@@ -1,0 +1,10 @@
+name: Odylic Wraith
+oracle_id: 613fa223-856e-49c4-8952-224895e00b5e
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Wraith
+power/toughness: 2/2
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  Whenever this creature deals damage to a player, that player discards a card.
+keywords: Landwalk, Swampwalk

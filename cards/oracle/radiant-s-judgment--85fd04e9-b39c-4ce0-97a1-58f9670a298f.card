@@ -1,0 +1,8 @@
+(card "Radiant's Judgment"
+  (oracle-id "85fd04e9-b39c-4ce0-97a1-58f9670a298f")
+  (cost {2}{W})
+  (types instant)
+  ; Destroy target creature with power 4 or greater.
+  (spell (target t (permanents (and creature (power >= 4)))) (destroy t))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

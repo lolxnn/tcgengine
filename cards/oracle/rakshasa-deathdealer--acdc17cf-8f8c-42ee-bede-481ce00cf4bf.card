@@ -1,0 +1,10 @@
+(card "Rakshasa Deathdealer"
+  (oracle-id "acdc17cf-8f8c-42ee-bede-481ce00cf4bf")
+  (cost {B}{G})
+  (types creature)
+  (subtypes demon)
+  (pt 2 2)
+  ; {B}{G}: This creature gets +2/+2 until end of turn.
+  (activated (cost {B}{G}) (effect :end-of-turn (affect this (modify-pt 2 2))))
+  ; {B}{G}: Regenerate this creature.
+  (activated (cost {B}{G}) (regenerate this)))

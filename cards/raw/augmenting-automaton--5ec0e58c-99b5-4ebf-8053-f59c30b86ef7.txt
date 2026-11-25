@@ -1,0 +1,8 @@
+name: Augmenting Automaton
+oracle_id: 5ec0e58c-99b5-4ebf-8053-f59c30b86ef7
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Construct
+power/toughness: 1/1
+oracle_text:
+  {1}{B}: This creature gets +1/+1 until end of turn.

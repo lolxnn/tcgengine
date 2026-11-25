@@ -1,0 +1,9 @@
+name: Sundering Vitae
+oracle_id: 132c8a62-00bc-4b89-b775-099d8909f200
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Destroy target artifact or enchantment.
+keywords: Convoke

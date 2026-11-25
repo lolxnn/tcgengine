@@ -1,0 +1,10 @@
+(card "Pardic Collaborator"
+  (oracle-id "9b06cfae-1655-4b0e-a160-9b32f27c7c9a")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human barbarian)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; {B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

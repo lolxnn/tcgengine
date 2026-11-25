@@ -1,0 +1,10 @@
+(card "Hoverguard Observer"
+  (oracle-id "5ca8d756-a55a-4b36-b0a6-562a39484952")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes drone)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying)))))

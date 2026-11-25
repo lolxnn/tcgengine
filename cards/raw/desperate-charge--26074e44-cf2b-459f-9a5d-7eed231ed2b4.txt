@@ -1,0 +1,7 @@
+name: Desperate Charge
+oracle_id: 26074e44-cf2b-459f-9a5d-7eed231ed2b4
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Creatures you control get +2/+0 until end of turn.

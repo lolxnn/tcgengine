@@ -1,0 +1,10 @@
+(card "Glider Kids"
+  (oracle-id "ff5ce28b-25be-4136-a7b2-8f25c08a6455")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human pilot ally)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, scry 1. (Look at the top card of your library. You may put it on the bottom.)
+  (triggered (enters x (is this)) (scry you 1)))

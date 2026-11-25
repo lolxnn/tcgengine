@@ -1,0 +1,9 @@
+(card "Hard-Won Jitte"
+  (oracle-id "ab433d41-e801-405c-81f7-06fa6640797d")
+  (cost {1}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has double strike.
+  (static (affect (enchanted) (add-ability (keyword double-strike))))
+  ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

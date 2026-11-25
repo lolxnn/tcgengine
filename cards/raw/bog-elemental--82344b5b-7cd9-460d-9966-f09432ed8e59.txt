@@ -1,0 +1,10 @@
+name: Bog Elemental
+oracle_id: 82344b5b-7cd9-460d-9966-f09432ed8e59
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Elemental
+power/toughness: 5/4
+oracle_text:
+  Protection from white
+  At the beginning of your upkeep, sacrifice this creature unless you sacrifice a land.
+keywords: Protection

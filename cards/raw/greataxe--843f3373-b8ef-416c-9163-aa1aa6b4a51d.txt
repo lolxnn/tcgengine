@@ -1,0 +1,9 @@
+name: Greataxe
+oracle_id: 843f3373-b8ef-416c-9163-aa1aa6b4a51d
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +4/+0.
+  Equip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

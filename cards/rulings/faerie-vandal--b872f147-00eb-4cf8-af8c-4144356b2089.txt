@@ -1,0 +1,7 @@
+name: Faerie Vandal
+oracle_id: b872f147-00eb-4cf8-af8c-4144356b2089
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): If a spell or ability causes you to put cards into your hand without specifically using the word "draw," it's not a card drawn.
+- 2019-10-04 (wotc): If an effect instructs you to draw multiple cards, the ability triggers after you draw whichever is the second one for the turn. You choose a target (if any) for the ability after you've drawn and looked at all of the cards and finished resolving the spell or ability that caused you to draw them.
+- 2019-10-04 (wotc): The triggered ability can trigger only once each turn. It doesn't matter whether the permanent with that ability was on the battlefield when the first card was drawn. If it's not on the battlefield when the second card is drawn, the ability can't trigger at all that turn. It won't trigger when the third or fourth card is drawn.

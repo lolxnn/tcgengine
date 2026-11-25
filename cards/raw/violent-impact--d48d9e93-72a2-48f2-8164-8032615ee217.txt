@@ -1,0 +1,9 @@
+name: Violent Impact
+oracle_id: d48d9e93-72a2-48f2-8164-8032615ee217
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target artifact or land.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

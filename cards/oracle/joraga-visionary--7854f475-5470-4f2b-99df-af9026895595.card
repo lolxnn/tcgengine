@@ -1,0 +1,8 @@
+(card "Joraga Visionary"
+  (oracle-id "7854f475-5470-4f2b-99df-af9026895595")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf wizard)
+  (pt 3 2)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

@@ -1,0 +1,14 @@
+(card "Gallowbraid"
+  (oracle-id "4a4418fa-7574-4027-aa09-4ca789be15ba")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 5 5)
+  ; Trample
+  (keyword trample)
+  ; Cumulative upkeep—Pay 1 life. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  (triggered (step-begins upkeep :of you)
+    (put-counters this age 1)
+    (as paid (pay (cost (pay-life (counters this age))) :by you :optional))
+    (if (not paid) (sacrifice this))))

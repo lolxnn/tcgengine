@@ -1,0 +1,9 @@
+name: Fiery Fall
+oracle_id: f014b1a1-20ef-475c-bf83-f1a82e68ab97
+layout: normal
+mana_cost: {5}{R}
+type_line: Instant
+oracle_text:
+  Fiery Fall deals 5 damage to target creature.
+  Basic landcycling {1}{R} ({1}{R}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Basic landcycling, Typecycling, Cycling

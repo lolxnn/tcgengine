@@ -1,0 +1,8 @@
+name: Angelheart Protector
+oracle_id: 42aa599f-de2f-411a-8cf3-f5cfb40568b3
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Cleric
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, target creature you control gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)

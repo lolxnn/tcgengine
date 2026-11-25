@@ -1,0 +1,8 @@
+name: Spike-Tailed Ceratops
+oracle_id: 399ea8a4-55f5-4f14-ad7a-7af306959496
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Dinosaur
+power/toughness: 4/4
+oracle_text:
+  This creature can block an additional creature each combat.

@@ -1,0 +1,9 @@
+name: Wipe Away
+oracle_id: ad9b6737-22c4-45cc-976b-32743ed48462
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+  Return target permanent to its owner's hand.
+keywords: Split second

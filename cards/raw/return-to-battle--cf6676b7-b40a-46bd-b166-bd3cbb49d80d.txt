@@ -1,0 +1,7 @@
+name: Return to Battle
+oracle_id: cf6676b7-b40a-46bd-b166-bd3cbb49d80d
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Return target creature card from your graveyard to your hand.

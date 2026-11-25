@@ -1,0 +1,6 @@
+name: Cremate
+oracle_id: c6a2e410-b182-48d1-aeb2-bc8de27e9cd2
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): If the target card is no longer in the graveyard when Cremate tries to resolve, it won't resolve and none of its effects will happen. You won't draw a card.
+- 2012-10-01 (wotc): You must be able to target a card in a graveyard to cast Cremate.

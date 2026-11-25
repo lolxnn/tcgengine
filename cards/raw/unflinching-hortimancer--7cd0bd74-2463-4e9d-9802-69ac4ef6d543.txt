@@ -1,0 +1,10 @@
+name: Unflinching Hortimancer
+oracle_id: 7cd0bd74-2463-4e9d-9802-69ac4ef6d543
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Cleric
+power/toughness: 2/1
+oracle_text:
+  Ward {1} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)
+  Whenever you gain life, put a +1/+1 counter on this creature.
+keywords: Ward

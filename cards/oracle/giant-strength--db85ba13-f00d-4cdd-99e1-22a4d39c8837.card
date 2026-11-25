@@ -1,0 +1,9 @@
+(card "Giant Strength"
+  (oracle-id "db85ba13-f00d-4cdd-99e1-22a4d39c8837")
+  (cost {R}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2.
+  (static (affect (enchanted) (modify-pt 2 2))))

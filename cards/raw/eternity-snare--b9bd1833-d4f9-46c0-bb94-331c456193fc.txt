@@ -1,0 +1,10 @@
+name: Eternity Snare
+oracle_id: b9bd1833-d4f9-46c0-bb94-331c456193fc
+layout: normal
+mana_cost: {5}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, draw a card.
+  Enchanted creature doesn't untap during its controller's untap step.
+keywords: Enchant

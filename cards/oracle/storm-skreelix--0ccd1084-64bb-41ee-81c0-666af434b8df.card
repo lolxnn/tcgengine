@@ -1,0 +1,13 @@
+(card "Storm Skreelix"
+  (oracle-id "0ccd1084-64bb-41ee-81c0-666af434b8df")
+  (cost {3}{U}{R})
+  (types creature)
+  (subtypes drake horror)
+  (pt 2 4)
+  ; Flying
+  (keyword flying)
+  ; Instant and sorcery spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (or instant sorcery) (controlled-by you)) 1))
+  ; Whenever you cast an instant or sorcery spell, this creature gets +2/+0 until end of turn.
+  (triggered (casts s (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (modify-pt 2 0)))))

@@ -1,0 +1,9 @@
+name: Teetering Peaks
+oracle_id: 4a9437a6-4e61-48b6-8194-1c6ba6432250
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, target creature gets +2/+0 until end of turn.
+  {T}: Add {R}.

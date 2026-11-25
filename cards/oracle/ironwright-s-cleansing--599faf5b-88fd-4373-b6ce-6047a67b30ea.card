@@ -1,0 +1,6 @@
+(card "Ironwright's Cleansing"
+  (oracle-id "599faf5b-88fd-4373-b6ce-6047a67b30ea")
+  (cost {2}{W})
+  (types sorcery)
+  ; Exile target artifact or enchantment.
+  (spell (target t (permanents (or artifact enchantment))) (exile t)))

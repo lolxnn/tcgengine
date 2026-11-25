@@ -1,0 +1,11 @@
+(card "Setessan Griffin"
+  (oracle-id "fbab033e-3a8f-4c08-a445-46ae34c283eb")
+  (cost {4}{W})
+  (types creature)
+  (subtypes griffin)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; {2}{G}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+  (activated (cost {2}{G}{G}) :once-each-turn
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

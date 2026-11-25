@@ -1,0 +1,10 @@
+name: Chartooth Cougar
+oracle_id: 717152c3-2082-49aa-9274-a1a6abe54b65
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Cat Beast
+power/toughness: 4/4
+oracle_text:
+  {R}: This creature gets +1/+0 until end of turn.
+  Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+keywords: Mountaincycling, Landcycling, Typecycling, Cycling

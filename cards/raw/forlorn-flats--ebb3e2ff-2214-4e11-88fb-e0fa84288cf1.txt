@@ -1,0 +1,9 @@
+name: Forlorn Flats
+oracle_id: ebb3e2ff-2214-4e11-88fb-e0fa84288cf1
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  When this land enters, it deals 1 damage to target opponent.
+  {T}: Add {W} or {B}.

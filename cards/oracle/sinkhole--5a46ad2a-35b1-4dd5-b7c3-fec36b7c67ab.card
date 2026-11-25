@@ -1,0 +1,8 @@
+(card "Sinkhole"
+  (oracle-id "5a46ad2a-35b1-4dd5-b7c3-fec36b7c67ab")
+  (cost {B}{B})
+  (types sorcery)
+  ; Destroy target land.
+  (spell
+    (target t (permanents land))
+    (destroy t)))

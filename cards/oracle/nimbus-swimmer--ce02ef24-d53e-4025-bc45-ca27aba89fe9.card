@@ -1,0 +1,10 @@
+(card "Nimbus Swimmer"
+  (oracle-id "ce02ef24-d53e-4025-bc45-ca27aba89fe9")
+  (cost {X}{G}{U})
+  (types creature)
+  (subtypes leviathan)
+  (pt 0 0)
+  ; Flying
+  (keyword flying)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x)))))

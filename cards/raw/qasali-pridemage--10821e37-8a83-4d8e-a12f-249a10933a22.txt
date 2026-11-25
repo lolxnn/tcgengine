@@ -1,0 +1,10 @@
+name: Qasali Pridemage
+oracle_id: 10821e37-8a83-4d8e-a12f-249a10933a22
+layout: normal
+mana_cost: {G}{W}
+type_line: Creature — Cat Wizard
+power/toughness: 2/2
+oracle_text:
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+keywords: Exalted

@@ -1,0 +1,11 @@
+(card "Squall Drifter"
+  (oracle-id "63ec5617-0da6-4534-b502-34304b1ea02b")
+  (cost {1}{W})
+  (supertypes snow)
+  (types creature)
+  (subtypes elemental)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {W}, {T}: Tap target creature.
+  (activated (cost {W} (tap)) (target t creature-permanent) (tap t)))

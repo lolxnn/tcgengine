@@ -1,0 +1,10 @@
+name: Abyssal Horror
+oracle_id: 6b60422a-765b-4168-a37b-68109103385a
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Horror
+power/toughness: 2/2
+oracle_text:
+  Flying
+  When this creature enters, target player discards two cards.
+keywords: Flying

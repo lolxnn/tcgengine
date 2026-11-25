@@ -1,0 +1,9 @@
+name: Raugrin Crystal
+oracle_id: ae4a8470-4517-42c7-a7f6-ef7635e10fe5
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {U}, {R}, or {W}.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

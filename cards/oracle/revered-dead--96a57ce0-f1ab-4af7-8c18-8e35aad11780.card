@@ -1,0 +1,8 @@
+(card "Revered Dead"
+  (oracle-id "96a57ce0-f1ab-4af7-8c18-8e35aad11780")
+  (cost {1}{W})
+  (types creature)
+  (subtypes spirit soldier)
+  (pt 1 1)
+  ; {W}: Regenerate this creature.
+  (activated (cost {W}) (regenerate this)))

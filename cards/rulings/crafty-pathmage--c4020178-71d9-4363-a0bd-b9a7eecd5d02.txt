@@ -1,0 +1,5 @@
+name: Crafty Pathmage
+oracle_id: c4020178-71d9-4363-a0bd-b9a7eecd5d02
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If you increase the power of the targeted creature after the ability resolves, it still can't be blocked that turn.

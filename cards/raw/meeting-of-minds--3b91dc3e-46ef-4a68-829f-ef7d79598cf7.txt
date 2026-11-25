@@ -1,0 +1,9 @@
+name: Meeting of Minds
+oracle_id: 3b91dc3e-46ef-4a68-829f-ef7d79598cf7
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Draw two cards.
+keywords: Convoke

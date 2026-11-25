@@ -1,0 +1,11 @@
+(card "Indomitable Will"
+  (oracle-id "cca60afe-b044-4401-8322-170aa015873c")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+2.
+  (static (affect (enchanted) (modify-pt 1 2))))

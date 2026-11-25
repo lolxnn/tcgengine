@@ -1,0 +1,9 @@
+name: Diabolic Machine
+oracle_id: afd9b232-3f46-40c5-b1cf-2a7e8c955eba
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Construct
+power/toughness: 4/4
+oracle_text:
+  {3}: Regenerate this creature.
+keywords: Regenerate

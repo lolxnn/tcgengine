@@ -1,0 +1,8 @@
+(card "Bellows Lizard"
+  (oracle-id "667dae0b-5006-4e38-be80-eae79c2a2a95")
+  (cost {R})
+  (types creature)
+  (subtypes lizard)
+  (pt 1 1)
+  ; {1}{R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

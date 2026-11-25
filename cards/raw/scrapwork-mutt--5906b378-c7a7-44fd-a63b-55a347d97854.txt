@@ -1,0 +1,10 @@
+name: Scrapwork Mutt
+oracle_id: 5906b378-c7a7-44fd-a63b-55a347d97854
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Dog
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, you may discard a card. If you do, draw a card.
+  Unearth {1}{R} ({1}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+keywords: Unearth

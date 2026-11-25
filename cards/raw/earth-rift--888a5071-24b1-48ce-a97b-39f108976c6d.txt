@@ -1,0 +1,9 @@
+name: Earth Rift
+oracle_id: 888a5071-24b1-48ce-a97b-39f108976c6d
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target land.
+  Flashback {5}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

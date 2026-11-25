@@ -1,0 +1,5 @@
+name: Chosen by Heliod
+oracle_id: f6475b40-e694-4aac-a25c-bbd48d45127d
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): If the target of an Aura is illegal when it tries to resolve, the Aura won't resolve. The Aura doesn't enter the battlefield, so you won't get to draw a card.

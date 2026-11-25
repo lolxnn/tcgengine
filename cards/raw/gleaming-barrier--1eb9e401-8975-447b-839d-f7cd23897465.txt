@@ -1,0 +1,10 @@
+name: Gleaming Barrier
+oracle_id: 1eb9e401-8975-447b-839d-f7cd23897465
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Wall
+power/toughness: 0/4
+oracle_text:
+  Defender
+  When this creature dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure, Defender

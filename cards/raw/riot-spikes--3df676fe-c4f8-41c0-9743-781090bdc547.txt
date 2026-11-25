@@ -1,0 +1,10 @@
+name: Riot Spikes
+oracle_id: 3df676fe-c4f8-41c0-9743-781090bdc547
+layout: normal
+mana_cost: {B/R}
+type_line: Enchantment — Aura
+oracle_text:
+  ({B/R} can be paid with either {B} or {R}.)
+  Enchant creature
+  Enchanted creature gets +2/-1.
+keywords: Enchant

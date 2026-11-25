@@ -1,0 +1,6 @@
+(card "Fade into Antiquity"
+  (oracle-id "3bd3156f-dbc7-48f7-9e50-1f2b8b227f97")
+  (cost {2}{G})
+  (types sorcery)
+  ; Exile target artifact or enchantment.
+  (spell (target t (permanents (or artifact enchantment))) (exile t)))

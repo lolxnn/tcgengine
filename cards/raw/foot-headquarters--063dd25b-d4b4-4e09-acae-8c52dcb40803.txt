@@ -1,0 +1,9 @@
+name: Foot Headquarters
+oracle_id: 063dd25b-d4b4-4e09-acae-8c52dcb40803
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {W} or {B}.

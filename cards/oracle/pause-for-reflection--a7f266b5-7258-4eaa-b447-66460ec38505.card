@@ -1,0 +1,8 @@
+(card "Pause for Reflection"
+  (oracle-id "a7f266b5-7258-4eaa-b447-66460ec38505")
+  (cost {2}{G})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Prevent all combat damage that would be dealt this turn.
+  (spell (effect :end-of-turn (prevent (dealt-damage :combat)))))

@@ -1,0 +1,9 @@
+name: Phantom Tiger
+oracle_id: 1755b3d4-0e40-40c4-b913-0960d55d411b
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Cat Spirit
+power/toughness: 1/0
+oracle_text:
+  This creature enters with two +1/+1 counters on it.
+  If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature.

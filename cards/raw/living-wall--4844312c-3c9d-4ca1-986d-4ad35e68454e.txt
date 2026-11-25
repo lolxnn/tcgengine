@@ -1,0 +1,10 @@
+name: Living Wall
+oracle_id: 4844312c-3c9d-4ca1-986d-4ad35e68454e
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Wall
+power/toughness: 0/6
+oracle_text:
+  Defender (This creature can't attack.)
+  {1}: Regenerate this creature.
+keywords: Regenerate, Defender

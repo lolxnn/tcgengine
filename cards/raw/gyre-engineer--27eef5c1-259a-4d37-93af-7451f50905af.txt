@@ -1,0 +1,8 @@
+name: Gyre Engineer
+oracle_id: 27eef5c1-259a-4d37-93af-7451f50905af
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Vedalken Wizard
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {G}{U}.

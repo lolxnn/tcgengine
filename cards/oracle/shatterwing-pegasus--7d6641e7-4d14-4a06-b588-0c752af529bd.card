@@ -1,0 +1,11 @@
+(card "Shatterwing Pegasus"
+  (oracle-id "7d6641e7-4d14-4a06-b588-0c752af529bd")
+  (cost {2}{W})
+  (types creature)
+  (subtypes pegasus)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; {4}{W}: Creatures you control get +1/+1 until end of turn.
+  (activated (cost {4}{W})
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

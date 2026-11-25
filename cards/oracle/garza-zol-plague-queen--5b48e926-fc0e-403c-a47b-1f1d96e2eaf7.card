@@ -1,0 +1,15 @@
+(card "Garza Zol, Plague Queen"
+  (oracle-id "5b48e926-fc0e-403c-a47b-1f1d96e2eaf7")
+  (cost {4}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire noble)
+  (pt 5 5)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Whenever a creature dealt damage by Garza Zol this turn dies, put a +1/+1 counter on Garza Zol.
+  (triggered (dies x (and creature (dealt-damage-by this))) (put-counters this +1/+1 1))
+  ; Whenever Garza Zol deals combat damage to a player, you may draw a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (may :by you (draw you 1))))

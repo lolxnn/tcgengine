@@ -1,0 +1,7 @@
+name: Direct Hit
+oracle_id: f6b0adcb-4676-4d9f-83ae-a2ff3cdfd84b
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Direct Hit deals 5 damage to target creature.

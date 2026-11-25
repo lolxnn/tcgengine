@@ -1,0 +1,10 @@
+(card "Compelling Argument"
+  (oracle-id "686e0b86-121c-45be-842d-c83d3b6547f6")
+  (cost {1}{U})
+  (types sorcery)
+  ; Target player mills five cards.
+  (spell
+    (target p (players))
+    (mill p 5))
+  ; Cycling {U} ({U}, Discard this card: Draw a card.)
+  (keyword cycling {U}))

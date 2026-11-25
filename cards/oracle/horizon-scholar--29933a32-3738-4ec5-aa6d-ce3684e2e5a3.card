@@ -1,0 +1,10 @@
+(card "Horizon Scholar"
+  (oracle-id "29933a32-3738-4ec5-aa6d-ce3684e2e5a3")
+  (cost {5}{U})
+  (types creature)
+  (subtypes sphinx)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+  (triggered (enters x (is this)) (scry you 2)))

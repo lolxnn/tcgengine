@@ -1,0 +1,11 @@
+name: Lofty Dreams
+oracle_id: f75568a0-33ed-45a0-a885-48a19a5bb58b
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Enchant creature
+  When this Aura enters, draw a card.
+  Enchanted creature gets +2/+2 and has flying.
+keywords: Enchant, Convoke

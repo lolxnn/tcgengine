@@ -1,0 +1,10 @@
+name: Wakandan Drone Flock
+oracle_id: 282d6e61-3240-4f1e-9c2d-8ddb59b03af4
+layout: normal
+mana_cost: {3}{W}
+type_line: Artifact Creature — Robot
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+keywords: Scry, Flying

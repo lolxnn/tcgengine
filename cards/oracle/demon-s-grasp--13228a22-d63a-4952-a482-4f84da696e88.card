@@ -1,0 +1,6 @@
+(card "Demon's Grasp"
+  (oracle-id "13228a22-d63a-4952-a482-4f84da696e88")
+  (cost {4}{B})
+  (types sorcery)
+  ; Target creature gets -5/-5 until end of turn.
+  (spell (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt -5 -5)))))

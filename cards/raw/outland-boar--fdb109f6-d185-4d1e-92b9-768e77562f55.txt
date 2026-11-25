@@ -1,0 +1,8 @@
+name: Outland Boar
+oracle_id: fdb109f6-d185-4d1e-92b9-768e77562f55
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Creature — Boar
+power/toughness: 4/4
+oracle_text:
+  This creature can't be blocked by creatures with power 2 or less.

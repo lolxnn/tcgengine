@@ -1,0 +1,10 @@
+name: Cartouche of Knowledge
+oracle_id: 488696c2-b0c7-49be-a5a1-e833b6fd8751
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura Cartouche
+oracle_text:
+  Enchant creature you control
+  When this Aura enters, draw a card.
+  Enchanted creature gets +1/+1 and has flying.
+keywords: Enchant

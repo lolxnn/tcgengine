@@ -1,0 +1,10 @@
+(card "Wall of Pine Needles"
+  (oracle-id "1d5bc31c-f4a1-4a59-b466-0347ddbbc7fb")
+  (cost {3}{G})
+  (types creature)
+  (subtypes plant wall)
+  (pt 3 3)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; {G}: Regenerate this creature.
+  (activated (cost {G}) (regenerate this)))

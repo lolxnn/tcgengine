@@ -1,0 +1,8 @@
+(card "Impale"
+  (oracle-id "dcdf40a9-5a7e-45b1-aee4-36dda598baaf")
+  (cost {2}{B}{B})
+  (types sorcery)
+  ; Destroy target creature.
+  (spell
+    (target t (permanents creature))
+    (destroy t)))

@@ -1,0 +1,8 @@
+name: Three Tree Rootweaver
+oracle_id: d17d4003-e1c9-42be-ac76-3b5500fad485
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Mole Druid
+power/toughness: 1/3
+oracle_text:
+  {T}: Add one mana of any color.

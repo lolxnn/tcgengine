@@ -1,0 +1,10 @@
+name: Ghost Ship
+oracle_id: 09de1136-8a8f-4539-92a2-611dcdd0790b
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Spirit
+power/toughness: 2/4
+oracle_text:
+  Flying
+  {U}{U}{U}: Regenerate this creature.
+keywords: Flying, Regenerate

@@ -1,0 +1,10 @@
+name: Chosen by Heliod
+oracle_id: f6475b40-e694-4aac-a25c-bbd48d45127d
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, draw a card.
+  Enchanted creature gets +0/+2.
+keywords: Enchant

@@ -1,0 +1,9 @@
+name: Enfeeblement
+oracle_id: 42b2db4c-4a1d-436f-9eeb-53a04db46c58
+layout: normal
+mana_cost: {B}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)
+  Enchanted creature gets -2/-2.
+keywords: Enchant

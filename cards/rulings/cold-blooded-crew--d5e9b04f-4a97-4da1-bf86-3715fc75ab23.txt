@@ -1,0 +1,5 @@
+name: Cold-Blooded Crew
+oracle_id: d5e9b04f-4a97-4da1-bf86-3715fc75ab23
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Once Cold-Blooded Crew has been blocked, reducing the blocking creature's power to 2 or less won't cause Cold-Blooded Crew to become unblocked.

@@ -1,0 +1,10 @@
+(card "Shore Lurker"
+  (oracle-id "4288ba56-ddd0-4bd9-ba61-daf03e9f2d7f")
+  (cost {3}{W})
+  (types creature)
+  (subtypes merfolk scout)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  (triggered (enters x (is this)) (surveil you 1)))

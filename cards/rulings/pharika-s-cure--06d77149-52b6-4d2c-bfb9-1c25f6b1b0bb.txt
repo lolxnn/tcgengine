@@ -1,0 +1,5 @@
+name: Pharika's Cure
+oracle_id: 06d77149-52b6-4d2c-bfb9-1c25f6b1b0bb
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): If the creature is an illegal target as Pharika's Cure tries to resolve, it won't resolve and none of its effects will happen. You won't gain life. If, on the other hand, Pharika's Cure does resolve but the damage is prevented, you'll still gain life.

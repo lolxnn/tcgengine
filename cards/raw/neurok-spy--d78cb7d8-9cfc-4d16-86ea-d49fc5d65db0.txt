@@ -1,0 +1,8 @@
+name: Neurok Spy
+oracle_id: d78cb7d8-9cfc-4d16-86ea-d49fc5d65db0
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Rogue
+power/toughness: 2/2
+oracle_text:
+  This creature can't be blocked as long as defending player controls an artifact.

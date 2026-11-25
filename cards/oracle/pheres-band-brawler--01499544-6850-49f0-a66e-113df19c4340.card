@@ -1,0 +1,10 @@
+(card "Pheres-Band Brawler"
+  (oracle-id "01499544-6850-49f0-a66e-113df19c4340")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes centaur warrior)
+  (pt 4 4)
+  ; When this creature enters, it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (for-each u t (fight this u))))

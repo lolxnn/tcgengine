@@ -1,0 +1,5 @@
+name: Kindled Fury
+oracle_id: ebeee06e-3345-4f02-896f-cb0b2cfa5548
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): Giving a creature first strike after creatures with first strike deal combat damage doesn't prevent that creature from dealing combat damage.

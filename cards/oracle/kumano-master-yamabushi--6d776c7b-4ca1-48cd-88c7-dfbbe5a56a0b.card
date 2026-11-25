@@ -1,0 +1,15 @@
+(card "Kumano, Master Yamabushi"
+  (oracle-id "6d776c7b-4ca1-48cd-88c7-dfbbe5a56a0b")
+  (cost {3}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human shaman)
+  (pt 4 4)
+  ; {1}{R}: Kumano deals 1 damage to any target.
+  (activated (cost {1}{R})
+    (target t any-target)
+    (damage this 1 t))
+  ; If a creature dealt damage by Kumano this turn would die, exile it instead.
+  (static
+    (replace (moves h (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
+      (modify (to exile)))))

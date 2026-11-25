@@ -1,0 +1,11 @@
+name: Blue Marvel, Adam Brashear
+oracle_id: 16f9368a-5da5-4397-a127-c96cdd115b7b
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Legendary Creature — Human Scientist Hero
+power/toughness: 3/5
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  Whenever you draw your second card each turn, put a +1/+1 counter on Blue Marvel.
+keywords: Flying, Ward

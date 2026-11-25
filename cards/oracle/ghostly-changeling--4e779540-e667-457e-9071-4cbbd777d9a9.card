@@ -1,0 +1,10 @@
+(card "Ghostly Changeling"
+  (oracle-id "4e779540-e667-457e-9071-4cbbd777d9a9")
+  (cost {2}{B})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 2 2)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; {1}{B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {1}{B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

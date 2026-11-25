@@ -1,0 +1,10 @@
+name: Nightwing Shade
+oracle_id: e679ef01-8d12-4246-850a-efed7f4316b2
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Shade
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {1}{B}: This creature gets +1/+1 until end of turn.
+keywords: Flying

@@ -1,0 +1,8 @@
+(card "Ashenmoor Gouger"
+  (oracle-id "eaedc09f-43b8-42db-a645-0ac3baf1de12")
+  (cost {B/R}{B/R}{B/R})
+  (types creature)
+  (subtypes elemental warrior)
+  (pt 4 4)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

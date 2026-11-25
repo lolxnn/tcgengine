@@ -1,0 +1,10 @@
+name: Charging Griffin
+oracle_id: 1c99a5cc-d974-4a4b-a03b-a78bfe738ed7
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Griffin
+power/toughness: 2/2
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  Whenever this creature attacks, it gets +1/+1 until end of turn.
+keywords: Flying

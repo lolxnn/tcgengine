@@ -1,0 +1,10 @@
+(card "Gumato"
+  (oracle-id "67114cbb-cbf4-4250-a5e9-e1c4bc5841f6")
+  (cost {4}{G})
+  (types creature)
+  (subtypes ape beast)
+  (pt 4 5)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; {T}: Add {G}{G}{G}.
+  (activated (cost (tap)) (add-mana you {G}{G}{G})))

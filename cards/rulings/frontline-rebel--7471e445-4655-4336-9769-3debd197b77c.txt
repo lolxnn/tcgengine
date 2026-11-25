@@ -1,0 +1,5 @@
+name: Frontline Rebel
+oracle_id: 7471e445-4655-4336-9769-3debd197b77c
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): If, during your declare attackers step, Frontline Rebel is tapped or is affected by a spell or ability that says it can’t attack, then it doesn’t attack. If there’s a cost associated with having it attack, you aren’t forced to pay that cost, so it doesn’t have to attack in that case either.

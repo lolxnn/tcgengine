@@ -1,0 +1,7 @@
+name: Sunder from Within
+oracle_id: 09f75f28-09b9-4a6e-a1b0-671208d274d3
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Sorcery — Arcane
+oracle_text:
+  Destroy target artifact or land.

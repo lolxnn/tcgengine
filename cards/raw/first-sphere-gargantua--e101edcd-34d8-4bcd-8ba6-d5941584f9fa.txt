@@ -1,0 +1,10 @@
+name: First-Sphere Gargantua
+oracle_id: e101edcd-34d8-4bcd-8ba6-d5941584f9fa
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Phyrexian Horror
+power/toughness: 5/4
+oracle_text:
+  When this creature enters, you draw a card and you lose 1 life.
+  Unearth {2}{B} ({2}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+keywords: Unearth

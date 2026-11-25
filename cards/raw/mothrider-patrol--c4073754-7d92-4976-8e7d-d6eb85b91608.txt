@@ -1,0 +1,10 @@
+name: Mothrider Patrol
+oracle_id: c4073754-7d92-4976-8e7d-d6eb85b91608
+layout: normal
+mana_cost: {W}
+type_line: Creature — Fox Warrior
+power/toughness: 1/1
+oracle_text:
+  Flying
+  {3}{W}, {T}: Tap target creature.
+keywords: Flying

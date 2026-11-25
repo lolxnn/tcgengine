@@ -1,0 +1,10 @@
+name: Nim Shrieker
+oracle_id: 1dff7c82-e49f-45e8-8f66-d5801f420fa6
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie
+power/toughness: 0/1
+oracle_text:
+  Flying
+  This creature gets +1/+0 for each artifact you control.
+keywords: Flying

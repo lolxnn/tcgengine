@@ -1,0 +1,12 @@
+name: Phantom Nishoba
+oracle_id: e43e06fb-52b7-4f38-8fac-f31973b043f7
+layout: normal
+mana_cost: {5}{G}{W}
+type_line: Creature — Cat Beast Spirit
+power/toughness: 0/0
+oracle_text:
+  Trample
+  This creature enters with seven +1/+1 counters on it.
+  Whenever this creature deals damage, you gain that much life.
+  If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature.
+keywords: Trample

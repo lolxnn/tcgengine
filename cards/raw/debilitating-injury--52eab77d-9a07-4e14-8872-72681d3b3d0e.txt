@@ -1,0 +1,9 @@
+name: Debilitating Injury
+oracle_id: 52eab77d-9a07-4e14-8872-72681d3b3d0e
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets -2/-2.
+keywords: Enchant

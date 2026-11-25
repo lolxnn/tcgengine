@@ -1,0 +1,8 @@
+name: Grim Strider
+oracle_id: b9dcdf5b-0fdb-4d8e-8ddf-08e44f67018d
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Horror
+power/toughness: 6/6
+oracle_text:
+  This creature gets -1/-1 for each card in your hand.

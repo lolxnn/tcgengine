@@ -1,0 +1,10 @@
+name: Soltari Trooper
+oracle_id: 501109bb-3406-41d8-9433-a100e494f938
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Soltari Soldier
+power/toughness: 1/1
+oracle_text:
+  Shadow (This creature can block or be blocked by only creatures with shadow.)
+  Whenever this creature attacks, it gets +1/+1 until end of turn.
+keywords: Shadow

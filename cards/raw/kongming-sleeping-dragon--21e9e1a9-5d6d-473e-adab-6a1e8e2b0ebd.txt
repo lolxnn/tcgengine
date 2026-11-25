@@ -1,0 +1,8 @@
+name: Kongming, "Sleeping Dragon"
+oracle_id: 21e9e1a9-5d6d-473e-adab-6a1e8e2b0ebd
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 2/2
+oracle_text:
+  Other creatures you control get +1/+1.

@@ -1,0 +1,8 @@
+name: Cliffside Lookout
+oracle_id: 97671aac-7322-44ae-8908-d573734db3af
+layout: normal
+mana_cost: {W}
+type_line: Creature — Kor Scout Ally
+power/toughness: 1/1
+oracle_text:
+  {4}{W}: Creatures you control get +1/+1 until end of turn.

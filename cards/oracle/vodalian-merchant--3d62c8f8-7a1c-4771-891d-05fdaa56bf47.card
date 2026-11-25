@@ -1,0 +1,11 @@
+(card "Vodalian Merchant"
+  (oracle-id "3d62c8f8-7a1c-4771-891d-05fdaa56bf47")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk)
+  (pt 1 2)
+  ; When this creature enters, draw a card, then discard a card.
+  (triggered (enters e (is this))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

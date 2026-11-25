@@ -1,0 +1,10 @@
+name: Kjeldoran Gargoyle
+oracle_id: b82d1104-8a54-4745-ba8b-eeddcb657338
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Gargoyle
+power/toughness: 3/3
+oracle_text:
+  Flying, first strike
+  Whenever this creature deals damage, you gain that much life.
+keywords: Flying, First strike

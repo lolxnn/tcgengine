@@ -1,0 +1,8 @@
+(card "Nantuko Shade"
+  (oracle-id "40d02b8c-fb0e-4607-855f-49fbcec2e209")
+  (cost {B}{B})
+  (types creature)
+  (subtypes insect shade)
+  (pt 2 1)
+  ; {B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

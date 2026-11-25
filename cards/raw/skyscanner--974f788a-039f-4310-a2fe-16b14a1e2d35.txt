@@ -1,0 +1,10 @@
+name: Skyscanner
+oracle_id: 974f788a-039f-4310-a2fe-16b14a1e2d35
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Thopter
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature enters, draw a card.
+keywords: Flying

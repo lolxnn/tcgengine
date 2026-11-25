@@ -1,0 +1,5 @@
+name: Disrupt
+oracle_id: 76347258-71d5-4874-adde-ff7aa932b808
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): You draw a card regardless of whether the targeted spell was countered or {1} was paid.

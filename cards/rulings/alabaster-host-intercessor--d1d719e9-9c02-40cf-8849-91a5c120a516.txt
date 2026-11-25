@@ -1,0 +1,5 @@
+name: Alabaster Host Intercessor
+oracle_id: d1d719e9-9c02-40cf-8849-91a5c120a516
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): If Alabaster Host Intercessor leaves the battlefield before its enters-the-battlefield ability resolves, the target creature won’t be exiled at all.

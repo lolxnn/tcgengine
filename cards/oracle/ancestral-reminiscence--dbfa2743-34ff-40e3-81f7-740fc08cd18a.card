@@ -1,0 +1,9 @@
+(card "Ancestral Reminiscence"
+  (oracle-id "dbfa2743-34ff-40e3-81f7-740fc08cd18a")
+  (cost {3}{U})
+  (types sorcery)
+  ; Draw three cards, then discard a card.
+  (spell
+    (draw you 3)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

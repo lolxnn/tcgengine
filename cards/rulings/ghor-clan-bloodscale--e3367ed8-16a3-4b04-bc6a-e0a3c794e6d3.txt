@@ -1,0 +1,5 @@
+name: Ghor-Clan Bloodscale
+oracle_id: e3367ed8-16a3-4b04-bc6a-e0a3c794e6d3
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): If this card's ability is activated by one player, then another player takes control of it on the same turn, the second player can't activate its ability that turn.

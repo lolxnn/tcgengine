@@ -1,0 +1,11 @@
+(card "Slith Ascendant"
+  (oracle-id "72f5095f-b4ba-45ba-82e5-9a22bddd544b")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes slith)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (put-counters this +1/+1 1)))

@@ -1,0 +1,9 @@
+name: Metathran Zombie
+oracle_id: c631887c-e157-4a95-8a59-08a44854d07f
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Metathran Zombie
+power/toughness: 1/1
+oracle_text:
+  {B}: Regenerate this creature.
+keywords: Regenerate

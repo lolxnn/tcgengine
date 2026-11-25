@@ -1,0 +1,8 @@
+(card "Daybreak Charger"
+  (oracle-id "d3de6b36-c631-4b52-b16b-0749a347d73d")
+  (cost {1}{W})
+  (types creature)
+  (subtypes unicorn)
+  (pt 3 1)
+  ; When this creature enters, target creature gets +2/+0 until end of turn.
+  (triggered (enters x (is this)) (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt 2 0)))))

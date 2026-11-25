@@ -1,0 +1,11 @@
+name: Fledgling Mawcor
+oracle_id: 195f4bda-a5b9-4ac7-aa32-9ae5e5b0d374
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Beast
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {T}: This creature deals 1 damage to any target.
+  Morph {U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Flying, Morph

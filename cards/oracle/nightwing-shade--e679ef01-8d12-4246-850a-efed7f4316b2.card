@@ -1,0 +1,10 @@
+(card "Nightwing Shade"
+  (oracle-id "e679ef01-8d12-4246-850a-efed7f4316b2")
+  (cost {4}{B})
+  (types creature)
+  (subtypes shade)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {1}{B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {1}{B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

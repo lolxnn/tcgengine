@@ -1,0 +1,10 @@
+name: Pardic Collaborator
+oracle_id: 9b06cfae-1655-4b0e-a160-9b32f27c7c9a
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Barbarian
+power/toughness: 2/2
+oracle_text:
+  First strike
+  {B}: This creature gets +1/+1 until end of turn.
+keywords: First strike

@@ -1,0 +1,8 @@
+(card "Pulse Tracker"
+  (oracle-id "f916f689-a314-4952-8107-41c4c2f2e811")
+  (cost {B})
+  (types creature)
+  (subtypes vampire rogue)
+  (pt 1 1)
+  ; Whenever this creature attacks, each opponent loses 1 life.
+  (triggered (attacks x (is this)) (together (for-each p (opponents) (lose-life p 1)))))

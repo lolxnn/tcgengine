@@ -1,0 +1,7 @@
+(card "Tranquil Expanse"
+  (oracle-id "a5478263-47c9-447f-9c7a-c77ce0752947")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {G} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of G W))))

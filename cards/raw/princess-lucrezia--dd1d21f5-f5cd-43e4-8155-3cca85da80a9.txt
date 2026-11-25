@@ -1,0 +1,8 @@
+name: Princess Lucrezia
+oracle_id: dd1d21f5-f5cd-43e4-8155-3cca85da80a9
+layout: normal
+mana_cost: {3}{U}{U}{B}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 5/4
+oracle_text:
+  {T}: Add {U}.

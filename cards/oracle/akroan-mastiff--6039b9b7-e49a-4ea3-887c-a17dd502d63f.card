@@ -1,0 +1,8 @@
+(card "Akroan Mastiff"
+  (oracle-id "6039b9b7-e49a-4ea3-887c-a17dd502d63f")
+  (cost {3}{W})
+  (types creature)
+  (subtypes dog)
+  (pt 2 2)
+  ; {W}, {T}: Tap target creature.
+  (activated (cost {W} (tap)) (target t creature-permanent) (tap t)))

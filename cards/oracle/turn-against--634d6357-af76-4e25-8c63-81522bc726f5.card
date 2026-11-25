@@ -1,0 +1,11 @@
+(card "Turn Against"
+  (oracle-id "634d6357-af76-4e25-8c63-81522bc726f5")
+  (cost {4}{R})
+  (types instant)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (control you) (add-ability (keyword haste))))
+    (untap t)))

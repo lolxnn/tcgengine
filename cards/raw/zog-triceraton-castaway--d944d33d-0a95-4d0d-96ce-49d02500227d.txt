@@ -1,0 +1,11 @@
+name: Zog, Triceraton Castaway
+oracle_id: d944d33d-0a95-4d0d-96ce-49d02500227d
+layout: normal
+mana_cost: {4}{R}
+type_line: Legendary Creature — Dinosaur Soldier
+power/toughness: 5/4
+oracle_text:
+  Reach, trample
+  When Zog enters, target creature can't block this turn.
+  Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+keywords: Mountaincycling, Reach, Landcycling, Trample, Typecycling, Cycling

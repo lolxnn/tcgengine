@@ -1,0 +1,8 @@
+name: Loam Lion
+oracle_id: 18961e25-3feb-4dba-a77f-240a4d664ecb
+layout: normal
+mana_cost: {W}
+type_line: Creature — Cat
+power/toughness: 1/1
+oracle_text:
+  This creature gets +1/+2 as long as you control a Forest.

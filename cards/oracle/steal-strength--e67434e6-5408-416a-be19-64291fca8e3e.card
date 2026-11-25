@@ -1,0 +1,10 @@
+(card "Steal Strength"
+  (oracle-id "e67434e6-5408-416a-be19-64291fca8e3e")
+  (cost {1}{B})
+  (types instant)
+  ; Target creature gets +1/+1 until end of turn. Another target creature gets -1/-1 until end of turn.
+  (spell
+    (target a creature-permanent)
+    (target b (permanents (and creature (not (is a)))))
+    (effect :end-of-turn (affect a (modify-pt 1 1)))
+    (effect :end-of-turn (affect b (modify-pt -1 -1)))))

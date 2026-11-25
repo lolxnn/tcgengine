@@ -1,0 +1,10 @@
+name: Knightly Valor
+oracle_id: 9ba6cec6-97bf-4a83-9ffa-77e187d0945b
+layout: normal
+mana_cost: {4}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, create a 2/2 white Knight creature token with vigilance. (Attacking doesn't cause it to tap.)
+  Enchanted creature gets +2/+2 and has vigilance.
+keywords: Enchant

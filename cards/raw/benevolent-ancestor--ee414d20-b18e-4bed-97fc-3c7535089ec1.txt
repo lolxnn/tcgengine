@@ -1,0 +1,10 @@
+name: Benevolent Ancestor
+oracle_id: ee414d20-b18e-4bed-97fc-3c7535089ec1
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Spirit
+power/toughness: 0/4
+oracle_text:
+  Defender (This creature can't attack.)
+  {T}: Prevent the next 1 damage that would be dealt to any target this turn.
+keywords: Defender

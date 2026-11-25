@@ -1,0 +1,7 @@
+name: Quarrel
+oracle_id: db05b114-2eb5-46bc-81e7-7e036d8eaab3
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Target creature you control deals damage equal to its power to target creature an opponent controls.

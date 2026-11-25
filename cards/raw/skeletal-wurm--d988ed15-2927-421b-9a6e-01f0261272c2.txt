@@ -1,0 +1,9 @@
+name: Skeletal Wurm
+oracle_id: d988ed15-2927-421b-9a6e-01f0261272c2
+layout: normal
+mana_cost: {7}{B}
+type_line: Creature — Skeleton Wurm
+power/toughness: 7/6
+oracle_text:
+  {B}: Regenerate this creature.
+keywords: Regenerate

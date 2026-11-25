@@ -1,0 +1,9 @@
+(card "Wakandan Shield Guard"
+  (oracle-id "a9268e61-2697-46ff-b219-4f2be646cbe4")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; When this creature enters, create a 1/1 white Soldier creature token.
+  (triggered (enters x (is this))
+    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))

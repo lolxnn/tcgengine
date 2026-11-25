@@ -1,0 +1,10 @@
+name: Wall of Water
+oracle_id: 608cc65c-f99a-4ca3-be24-190d2556b411
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Wall
+power/toughness: 0/5
+oracle_text:
+  Defender (This creature can't attack.)
+  {U}: This creature gets +1/+0 until end of turn.
+keywords: Defender

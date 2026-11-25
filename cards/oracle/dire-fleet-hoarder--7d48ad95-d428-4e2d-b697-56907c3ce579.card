@@ -1,0 +1,8 @@
+(card "Dire Fleet Hoarder"
+  (oracle-id "7d48ad95-d428-4e2d-b697-56907c3ce579")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human pirate)
+  (pt 2 1)
+  ; When this creature dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (dies x (is this)) (create-treasures 1)))

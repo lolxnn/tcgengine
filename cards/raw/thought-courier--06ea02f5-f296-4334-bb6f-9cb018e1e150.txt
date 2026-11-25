@@ -1,0 +1,8 @@
+name: Thought Courier
+oracle_id: 06ea02f5-f296-4334-bb6f-9cb018e1e150
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  {T}: Draw a card, then discard a card.

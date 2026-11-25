@@ -1,0 +1,8 @@
+name: Generous Stray
+oracle_id: 5722a13f-7d70-438c-94ba-97a3f53fbc5c
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Cat
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, draw a card.

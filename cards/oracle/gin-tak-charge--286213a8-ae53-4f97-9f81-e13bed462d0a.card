@@ -1,0 +1,6 @@
+(card "Gin'tak Charge"
+  (oracle-id "286213a8-ae53-4f97-9f81-e13bed462d0a")
+  (cost {R})
+  (types sorcery)
+  ; Gin'tak Charge deals 2 damage to any target.
+  (spell (target t any-target) (damage this 2 t)))

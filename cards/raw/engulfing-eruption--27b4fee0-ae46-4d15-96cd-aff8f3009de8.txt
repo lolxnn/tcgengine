@@ -1,0 +1,7 @@
+name: Engulfing Eruption
+oracle_id: 27b4fee0-ae46-4d15-96cd-aff8f3009de8
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Engulfing Eruption deals 5 damage to target creature.

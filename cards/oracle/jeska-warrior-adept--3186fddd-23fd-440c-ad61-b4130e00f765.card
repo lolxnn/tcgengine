@@ -1,0 +1,12 @@
+(card "Jeska, Warrior Adept"
+  (oracle-id "3186fddd-23fd-440c-ad61-b4130e00f765")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human barbarian warrior)
+  (pt 3 1)
+  ; First strike, haste
+  (keyword first-strike)
+  (keyword haste)
+  ; {T}: Jeska deals 1 damage to any target.
+  (activated (cost (tap)) (target t any-target) (damage this 1 t)))

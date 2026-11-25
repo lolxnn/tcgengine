@@ -1,0 +1,8 @@
+(card "Forgotten Sentinel"
+  (oracle-id "9bd4a0bd-d10c-434a-8254-89f38740aafd")
+  (cost {4})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 4 3)
+  ; This creature enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

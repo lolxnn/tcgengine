@@ -1,0 +1,8 @@
+(card "Ancient Silverback"
+  (oracle-id "5f12134c-d626-4a5e-8653-700681a491fc")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes ape)
+  (pt 6 5)
+  ; {G}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)
+  (activated (cost {G}) (regenerate this)))

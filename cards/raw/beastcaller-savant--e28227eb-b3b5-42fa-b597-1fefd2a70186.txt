@@ -1,0 +1,10 @@
+name: Beastcaller Savant
+oracle_id: e28227eb-b3b5-42fa-b597-1fefd2a70186
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Shaman Ally
+power/toughness: 1/1
+oracle_text:
+  Haste
+  {T}: Add one mana of any color. Spend this mana only to cast a creature spell.
+keywords: Haste

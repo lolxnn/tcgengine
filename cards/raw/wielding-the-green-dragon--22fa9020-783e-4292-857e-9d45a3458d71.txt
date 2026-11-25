@@ -1,0 +1,7 @@
+name: Wielding the Green Dragon
+oracle_id: 22fa9020-783e-4292-857e-9d45a3458d71
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Target creature gets +4/+4 until end of turn.

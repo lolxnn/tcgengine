@@ -1,0 +1,8 @@
+(card "Goblin Settler"
+  (oracle-id "04dd449f-ff3a-4ed7-8241-244d58b371dc")
+  (cost {3}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 1 1)
+  ; When this creature enters, destroy target land.
+  (triggered (enters x (is this)) (target t (permanents land)) (destroy t)))

@@ -1,0 +1,10 @@
+(card "Pyre Charger"
+  (oracle-id "50bc464e-1c8d-455c-a870-ddbbc4618343")
+  (cost {R}{R})
+  (types creature)
+  (subtypes elemental warrior)
+  (pt 1 1)
+  ; Haste
+  (keyword haste)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

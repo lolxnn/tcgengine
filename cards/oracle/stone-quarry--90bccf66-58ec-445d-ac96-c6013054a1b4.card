@@ -1,0 +1,7 @@
+(card "Stone Quarry"
+  (oracle-id "90bccf66-58ec-445d-ac96-c6013054a1b4")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {R} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of R W))))

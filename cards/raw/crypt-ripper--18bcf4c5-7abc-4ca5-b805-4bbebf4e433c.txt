@@ -1,0 +1,10 @@
+name: Crypt Ripper
+oracle_id: 18bcf4c5-7abc-4ca5-b805-4bbebf4e433c
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Shade
+power/toughness: 2/2
+oracle_text:
+  Haste
+  {B}: This creature gets +1/+1 until end of turn.
+keywords: Haste

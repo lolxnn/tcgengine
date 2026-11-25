@@ -1,0 +1,14 @@
+(card "Two-Headed Dragon"
+  (oracle-id "a4fa3052-d1ec-4442-a832-15ba36c500ee")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; This creature can block an additional creature each combat.
+  (static (affect this (block-additional 1)))
+  ; {1}{R}: This creature gets +2/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

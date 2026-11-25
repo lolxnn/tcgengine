@@ -1,0 +1,10 @@
+name: Worldsoul Colossus
+oracle_id: 6970f285-dc2b-437b-b099-ca1d3ef106ab
+layout: normal
+mana_cost: {X}{G}{W}
+type_line: Creature — Elemental
+power/toughness: 0/0
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  This creature enters with X +1/+1 counters on it.
+keywords: Convoke

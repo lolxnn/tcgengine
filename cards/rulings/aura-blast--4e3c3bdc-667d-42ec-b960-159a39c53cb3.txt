@@ -1,0 +1,6 @@
+name: Aura Blast
+oracle_id: 4e3c3bdc-667d-42ec-b960-159a39c53cb3
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You don’t draw a card if this spell is countered or if the target is illegal on resolution.
+- 2004-10-04 (wotc): You still draw a card if the enchantment regenerates.

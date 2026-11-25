@@ -1,0 +1,8 @@
+name: Firescreamer
+oracle_id: b86c0c23-bb29-4af0-bbd4-50b3ae634375
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Kavu
+power/toughness: 2/2
+oracle_text:
+  {R}: This creature gets +1/+0 until end of turn.

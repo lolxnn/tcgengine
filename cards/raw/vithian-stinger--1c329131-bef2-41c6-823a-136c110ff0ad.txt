@@ -1,0 +1,10 @@
+name: Vithian Stinger
+oracle_id: 1c329131-bef2-41c6-823a-136c110ff0ad
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Shaman
+power/toughness: 0/1
+oracle_text:
+  {T}: This creature deals 1 damage to any target.
+  Unearth {1}{R} ({1}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+keywords: Unearth

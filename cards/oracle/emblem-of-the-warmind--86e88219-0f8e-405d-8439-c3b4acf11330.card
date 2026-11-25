@@ -1,0 +1,9 @@
+(card "Emblem of the Warmind"
+  (oracle-id "86e88219-0f8e-405d-8439-c3b4acf11330")
+  (cost {1}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature you control
+  (enchant (and creature (controlled-by you)))
+  ; Creatures you control have haste.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste)))))

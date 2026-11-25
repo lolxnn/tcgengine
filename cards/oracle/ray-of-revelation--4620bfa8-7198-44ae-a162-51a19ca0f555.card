@@ -1,0 +1,8 @@
+(card "Ray of Revelation"
+  (oracle-id "4620bfa8-7198-44ae-a162-51a19ca0f555")
+  (cost {1}{W})
+  (types instant)
+  ; Destroy target enchantment.
+  (spell (target t (permanents enchantment)) (destroy t))
+  ; Flashback {G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {G}))

@@ -1,0 +1,8 @@
+name: Contradict
+oracle_id: a48f259a-99a0-49c7-a11b-6e796f8a12f4
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell.
+  Draw a card.

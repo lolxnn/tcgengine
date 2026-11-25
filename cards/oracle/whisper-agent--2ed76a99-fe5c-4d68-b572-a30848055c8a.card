@@ -1,0 +1,10 @@
+(card "Whisper Agent"
+  (oracle-id "2ed76a99-fe5c-4d68-b572-a30848055c8a")
+  (cost {1}{U/B}{U/B})
+  (types creature)
+  (subtypes human rogue)
+  (pt 3 2)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  (triggered (enters x (is this)) (surveil you 1)))

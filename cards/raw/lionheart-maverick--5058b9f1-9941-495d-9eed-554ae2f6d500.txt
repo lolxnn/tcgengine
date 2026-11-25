@@ -1,0 +1,10 @@
+name: Lionheart Maverick
+oracle_id: 5058b9f1-9941-495d-9eed-554ae2f6d500
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Knight
+power/toughness: 1/1
+oracle_text:
+  Vigilance
+  {4}{W}: This creature gets +1/+2 until end of turn.
+keywords: Vigilance

@@ -1,0 +1,10 @@
+name: Torch Drake
+oracle_id: 8408f99a-aa3c-40d0-9e26-dd527343e62b
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Drake
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {1}{R}: This creature gets +1/+0 until end of turn.
+keywords: Flying

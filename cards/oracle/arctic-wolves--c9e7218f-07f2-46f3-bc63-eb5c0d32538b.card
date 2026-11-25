@@ -1,0 +1,10 @@
+(card "Arctic Wolves"
+  (oracle-id "c9e7218f-07f2-46f3-bc63-eb5c0d32538b")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes wolf)
+  (pt 4 5)
+  ; Cumulative upkeep {2} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  (keyword cumulative-upkeep {2})
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

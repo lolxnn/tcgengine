@@ -1,0 +1,10 @@
+(card "Fiery Fall"
+  (oracle-id "f014b1a1-20ef-475c-bf83-f1a82e68ab97")
+  (cost {5}{R})
+  (types instant)
+  ; Fiery Fall deals 5 damage to target creature.
+  (spell
+    (target t (permanents creature))
+    (damage this 5 t))
+  ; Basic landcycling {1}{R} ({1}{R}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (and land (supertype basic)) {1}{R}))

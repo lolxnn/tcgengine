@@ -1,0 +1,10 @@
+name: Tome Raider
+oracle_id: ecd9aa9a-06b2-4d8d-9264-fda2036ff142
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Faerie
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature enters, draw a card.
+keywords: Flying

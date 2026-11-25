@@ -1,0 +1,10 @@
+name: Lotus Guardian
+oracle_id: 143d7a32-c15d-4a1f-ad81-cf1e6aa92bf3
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  {T}: Add one mana of any color.
+keywords: Flying

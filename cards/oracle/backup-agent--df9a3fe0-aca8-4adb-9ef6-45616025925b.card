@@ -1,0 +1,10 @@
+(card "Backup Agent"
+  (oracle-id "df9a3fe0-aca8-4adb-9ef6-45616025925b")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human citizen)
+  (pt 1 1)
+  ; When this creature enters, put a +1/+1 counter on target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)))

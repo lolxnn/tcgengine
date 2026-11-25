@@ -1,0 +1,6 @@
+name: Gossamer Phantasm
+oracle_id: 5ed23ed2-be2f-4958-affe-429f58e9dca5
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Gossamer Phantasm's triggered ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2021-03-19 (wotc): If the spell that targets Gossamer Phantasm has no other targets, it won't resolve (because it no longer has a legal target after Gossamer Phantasm has been sacrificed).

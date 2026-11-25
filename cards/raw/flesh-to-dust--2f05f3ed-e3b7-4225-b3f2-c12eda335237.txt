@@ -1,0 +1,7 @@
+name: Flesh to Dust
+oracle_id: 2f05f3ed-e3b7-4225-b3f2-c12eda335237
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Instant
+oracle_text:
+  Destroy target creature. It can't be regenerated.

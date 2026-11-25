@@ -1,0 +1,9 @@
+name: Festering Gulch
+oracle_id: 9d3b60af-3e38-4d36-95fc-11b31c38f955
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  When this land enters, it deals 1 damage to target opponent.
+  {T}: Add {B} or {G}.

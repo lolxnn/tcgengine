@@ -1,0 +1,9 @@
+name: Restless Dead
+oracle_id: 5315ba59-ca80-498e-b21a-ed87e6a4c955
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Skeleton
+power/toughness: 1/1
+oracle_text:
+  {B}: Regenerate this creature.
+keywords: Regenerate

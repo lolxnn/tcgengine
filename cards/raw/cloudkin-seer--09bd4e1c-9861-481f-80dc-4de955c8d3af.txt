@@ -1,0 +1,10 @@
+name: Cloudkin Seer
+oracle_id: 09bd4e1c-9861-481f-80dc-4de955c8d3af
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Elemental Wizard
+power/toughness: 2/1
+oracle_text:
+  Flying
+  When this creature enters, draw a card.
+keywords: Flying

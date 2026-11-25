@@ -1,0 +1,10 @@
+name: Stratozeppelid
+oracle_id: f20640db-c5d4-4e00-9903-a33ff4f7820d
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Beast
+power/toughness: 4/4
+oracle_text:
+  Flying
+  This creature can block only creatures with flying.
+keywords: Flying

@@ -1,0 +1,10 @@
+name: Fear of Surveillance
+oracle_id: 52478437-bb6c-48bb-855d-54a8a4d42d18
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment Creature — Nightmare
+power/toughness: 2/2
+oracle_text:
+  Vigilance
+  Whenever this creature attacks, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Surveil, Vigilance

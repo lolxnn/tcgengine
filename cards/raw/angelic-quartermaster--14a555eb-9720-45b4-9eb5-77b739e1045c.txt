@@ -1,0 +1,10 @@
+name: Angelic Quartermaster
+oracle_id: 14a555eb-9720-45b4-9eb5-77b739e1045c
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel Soldier
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature enters, put a +1/+1 counter on each of up to two other target creatures.
+keywords: Flying

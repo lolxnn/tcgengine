@@ -1,0 +1,8 @@
+name: Weaver of Currents
+oracle_id: 9aabb520-7e97-47b2-975c-11f457d0b870
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Snake Druid
+power/toughness: 2/2
+oracle_text:
+  {T}: Add {C}{C}.

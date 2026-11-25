@@ -1,0 +1,6 @@
+(card "Ur-Golem's Eye"
+  (oracle-id "fb34fc00-e60d-41fc-9393-ca4248ec0a1c")
+  (cost {4})
+  (types artifact)
+  ; {T}: Add {C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C})))

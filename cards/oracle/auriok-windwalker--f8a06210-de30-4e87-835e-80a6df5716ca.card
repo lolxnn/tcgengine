@@ -1,0 +1,13 @@
+(card "Auriok Windwalker"
+  (oracle-id "f8a06210-de30-4e87-835e-80a6df5716ca")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; {T}: Attach target Equipment you control to target creature you control.
+  (activated (cost (tap))
+    (target e (permanents (and (subtype equipment) (controlled-by you))))
+    (target t (permanents (and creature (controlled-by you))))
+    (attach e t)))

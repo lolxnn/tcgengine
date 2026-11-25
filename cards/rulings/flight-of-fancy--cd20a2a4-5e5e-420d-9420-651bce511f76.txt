@@ -1,0 +1,5 @@
+name: Flight of Fancy
+oracle_id: cd20a2a4-5e5e-420d-9420-651bce511f76
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): If the target creature is an illegal target by the time Flight of Fancy tries to resolve, the Aura spell doesn't resolve. It won't enter the battlefield, so its enters-the-battlefield ability won't trigger.

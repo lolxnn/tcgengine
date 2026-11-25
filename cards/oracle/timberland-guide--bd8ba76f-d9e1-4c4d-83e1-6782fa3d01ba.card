@@ -1,0 +1,10 @@
+(card "Timberland Guide"
+  (oracle-id "bd8ba76f-d9e1-4c4d-83e1-6782fa3d01ba")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human scout)
+  (pt 1 1)
+  ; When this creature enters, put a +1/+1 counter on target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)))

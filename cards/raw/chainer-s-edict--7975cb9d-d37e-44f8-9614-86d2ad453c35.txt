@@ -1,0 +1,9 @@
+name: Chainer's Edict
+oracle_id: 7975cb9d-d37e-44f8-9614-86d2ad453c35
+layout: normal
+mana_cost: {1}{B}
+type_line: Sorcery
+oracle_text:
+  Target player sacrifices a creature of their choice.
+  Flashback {5}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

@@ -1,0 +1,9 @@
+name: Selesnya Sentry
+oracle_id: 29e8d973-0233-446e-b587-1c7508352642
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Elephant Soldier
+power/toughness: 3/2
+oracle_text:
+  {5}{G}: Regenerate this creature.
+keywords: Regenerate

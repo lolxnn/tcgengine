@@ -1,0 +1,10 @@
+(card "Aerial Boost"
+  (oracle-id "d7fa5c42-7cd5-42e7-a42e-724c1a3df96a")
+  (cost {1}{W})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Target creature gets +2/+2 and gains flying until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 2) (add-ability (keyword flying))))))

@@ -1,0 +1,6 @@
+name: Kjeldoran Gargoyle
+oracle_id: b82d1104-8a54-4745-ba8b-eeddcb657338
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Kjeldoran Gargoyle’s triggered ability triggers when it deals any damage, not only combat damage.
+- 2022-12-08 (wotc): Unlike lifelink, Kjeldoran Gargoyle’s last ability is a triggered ability that goes on the stack and may be responded to. Notably, if Kjeldoran Gargoyle deals damage at the same time you’re dealt enough damage to reduce your life total to 0 or less, you’ll lose the game before you can gain any life.

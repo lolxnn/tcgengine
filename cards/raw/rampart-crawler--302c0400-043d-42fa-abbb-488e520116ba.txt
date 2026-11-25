@@ -1,0 +1,8 @@
+name: Rampart Crawler
+oracle_id: 302c0400-043d-42fa-abbb-488e520116ba
+layout: normal
+mana_cost: {B}
+type_line: Creature — Lizard Mercenary
+power/toughness: 1/1
+oracle_text:
+  This creature can't be blocked by Walls.

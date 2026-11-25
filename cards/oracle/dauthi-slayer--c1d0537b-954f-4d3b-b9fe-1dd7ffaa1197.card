@@ -1,0 +1,10 @@
+(card "Dauthi Slayer"
+  (oracle-id "c1d0537b-954f-4d3b-b9fe-1dd7ffaa1197")
+  (cost {B}{B})
+  (types creature)
+  (subtypes dauthi soldier)
+  (pt 2 2)
+  ; Shadow (This creature can block or be blocked by only creatures with shadow.)
+  (keyword shadow)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

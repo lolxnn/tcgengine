@@ -1,0 +1,12 @@
+(card "Grafted Wargear"
+  (oracle-id "c48cf069-eb20-4a61-b58c-b031ec22a5f0")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +3/+2.
+  (static (affect (enchanted) (modify-pt 3 2)))
+  ; Whenever this Equipment becomes unattached from a permanent, sacrifice that permanent.
+  (triggered (unattached x (is this) :host (h any))
+    (sacrifice h))
+  ; Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {0}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

@@ -1,0 +1,8 @@
+(card "Generous Stray"
+  (oracle-id "5722a13f-7d70-438c-94ba-97a3f53fbc5c")
+  (cost {2}{G})
+  (types creature)
+  (subtypes cat)
+  (pt 1 2)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

@@ -1,0 +1,8 @@
+(card "Dread Shade"
+  (oracle-id "9b90c7d1-38c6-4210-bc76-68c5fcb91202")
+  (cost {B}{B}{B})
+  (types creature)
+  (subtypes shade)
+  (pt 3 3)
+  ; {B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

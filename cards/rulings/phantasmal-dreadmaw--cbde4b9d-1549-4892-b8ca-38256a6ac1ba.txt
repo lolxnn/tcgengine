@@ -1,0 +1,6 @@
+name: Phantasmal Dreadmaw
+oracle_id: cbde4b9d-1549-4892-b8ca-38256a6ac1ba
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Countering the spell or ability will not save Phantasmal Dreadmaw from being sacrificed.
+- 2021-06-18 (wotc): If Phantasmal Dreadmaw becomes the target of a spell or ability, its ability triggers and goes on the stack on top of that spell or ability. Phantasmal Dreadmaw will be sacrificed before that spell or ability tries to resolve. Unless the spell or ability has another target, it will then be removed from the stack as it tries to resolve for having no legal targets.

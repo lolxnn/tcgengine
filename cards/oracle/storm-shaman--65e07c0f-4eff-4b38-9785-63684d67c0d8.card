@@ -1,0 +1,8 @@
+(card "Storm Shaman"
+  (oracle-id "65e07c0f-4eff-4b38-9785-63684d67c0d8")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human cleric shaman)
+  (pt 0 4)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

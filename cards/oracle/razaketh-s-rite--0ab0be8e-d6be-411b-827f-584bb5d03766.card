@@ -1,0 +1,8 @@
+(card "Razaketh's Rite"
+  (oracle-id "0ab0be8e-d6be-411b-827f-584bb5d03766")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Search your library for a card, put that card into your hand, then shuffle.
+  (spell (search-any c you 1) (move c :to hand) (shuffle you))
+  ; Cycling {B} ({B}, Discard this card: Draw a card.)
+  (keyword cycling {B}))

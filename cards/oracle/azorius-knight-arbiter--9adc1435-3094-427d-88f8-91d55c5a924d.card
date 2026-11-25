@@ -1,0 +1,10 @@
+(card "Azorius Knight-Arbiter"
+  (oracle-id "9adc1435-3094-427d-88f8-91d55c5a924d")
+  (cost {3}{W}{U})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 5)
+  ; Vigilance
+  (keyword vigilance)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable))))

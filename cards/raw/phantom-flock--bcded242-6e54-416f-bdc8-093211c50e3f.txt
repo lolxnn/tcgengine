@@ -1,0 +1,11 @@
+name: Phantom Flock
+oracle_id: bcded242-6e54-416f-bdc8-093211c50e3f
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Bird Soldier Spirit
+power/toughness: 0/0
+oracle_text:
+  Flying
+  This creature enters with three +1/+1 counters on it.
+  If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature.
+keywords: Flying

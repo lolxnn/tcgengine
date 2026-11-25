@@ -1,0 +1,11 @@
+(card "Mindful Biomancer"
+  (oracle-id "03af9d24-2df6-4318-82f2-8abdd22206f1")
+  (cost {1}{G})
+  (types creature)
+  (subtypes dryad druid)
+  (pt 2 2)
+  ; When this creature enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {2}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+  (activated (cost {2}{G}) :once-each-turn
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

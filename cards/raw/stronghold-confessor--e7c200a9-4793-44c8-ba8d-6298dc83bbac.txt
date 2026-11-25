@@ -1,0 +1,11 @@
+name: Stronghold Confessor
+oracle_id: e7c200a9-4793-44c8-ba8d-6298dc83bbac
+layout: normal
+mana_cost: {B}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  Kicker {3} (You may pay an additional {3} as you cast this spell.)
+  Menace (This creature can't be blocked except by two or more creatures.)
+  If this creature was kicked, it enters with two +1/+1 counters on it.
+keywords: Menace, Kicker

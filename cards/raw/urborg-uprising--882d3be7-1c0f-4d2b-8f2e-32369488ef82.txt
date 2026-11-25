@@ -1,0 +1,8 @@
+name: Urborg Uprising
+oracle_id: 882d3be7-1c0f-4d2b-8f2e-32369488ef82
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  Return up to two target creature cards from your graveyard to your hand.
+  Draw a card.

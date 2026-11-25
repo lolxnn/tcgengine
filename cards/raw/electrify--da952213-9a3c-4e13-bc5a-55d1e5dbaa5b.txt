@@ -1,0 +1,7 @@
+name: Electrify
+oracle_id: da952213-9a3c-4e13-bc5a-55d1e5dbaa5b
+layout: normal
+mana_cost: {3}{R}
+type_line: Instant
+oracle_text:
+  Electrify deals 4 damage to target creature.

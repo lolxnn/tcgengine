@@ -1,0 +1,10 @@
+name: Wall of Fire
+oracle_id: f38c8b47-e8e0-4d2f-b1da-d8d986805a48
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Wall
+power/toughness: 0/5
+oracle_text:
+  Defender (This creature can't attack.)
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Defender

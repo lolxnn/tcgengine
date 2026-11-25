@@ -1,0 +1,8 @@
+name: Spinning Wheel
+oracle_id: e0935a0f-7087-40cd-a094-89f200da6ef0
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add one mana of any color.
+  {5}, {T}: Tap target creature.

@@ -1,0 +1,10 @@
+name: Inescapable Brute
+oracle_id: cb69e07c-c831-4992-8089-3a3a1278c45b
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Giant Warrior
+power/toughness: 3/3
+oracle_text:
+  Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  This creature must be blocked if able.
+keywords: Wither

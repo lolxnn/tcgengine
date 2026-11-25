@@ -1,0 +1,7 @@
+name: Seismic Rupture
+oracle_id: 3b1f1a57-d83a-443f-b190-03df63d2bfe6
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Seismic Rupture deals 2 damage to each creature without flying.

@@ -1,0 +1,8 @@
+(card "Inkfathom Infiltrator"
+  (oracle-id "2b43c7de-8c21-4137-b6b8-45965e4bb558")
+  (cost {U/B}{U/B})
+  (types creature)
+  (subtypes merfolk rogue)
+  (pt 2 1)
+  ; This creature can't block and can't be blocked.
+  (static (affect this (cant-block) (unblockable))))

@@ -1,0 +1,9 @@
+(card "Marked by Honor"
+  (oracle-id "aa5a7940-976d-4d96-9ddf-1c3891885c7e")
+  (cost {3}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2 and has vigilance. (Attacking doesn't cause it to tap.)
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword vigilance)))))

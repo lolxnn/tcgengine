@@ -1,0 +1,8 @@
+(card "Crazed Goblin"
+  (oracle-id "fafe2d90-e5fc-401a-a971-829192bec6c0")
+  (cost {R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 1 1)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

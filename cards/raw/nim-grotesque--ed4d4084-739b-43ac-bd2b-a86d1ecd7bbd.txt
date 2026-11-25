@@ -1,0 +1,8 @@
+name: Nim Grotesque
+oracle_id: ed4d4084-739b-43ac-bd2b-a86d1ecd7bbd
+layout: normal
+mana_cost: {6}{B}
+type_line: Creature — Zombie
+power/toughness: 3/6
+oracle_text:
+  This creature gets +1/+0 for each artifact you control.

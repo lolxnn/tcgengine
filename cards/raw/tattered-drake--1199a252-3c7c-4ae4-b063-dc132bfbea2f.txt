@@ -1,0 +1,10 @@
+name: Tattered Drake
+oracle_id: 1199a252-3c7c-4ae4-b063-dc132bfbea2f
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Zombie Drake
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {B}: Regenerate this creature.
+keywords: Flying, Regenerate

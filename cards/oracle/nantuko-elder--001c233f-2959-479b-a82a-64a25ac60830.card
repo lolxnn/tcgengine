@@ -1,0 +1,8 @@
+(card "Nantuko Elder"
+  (oracle-id "001c233f-2959-479b-a82a-64a25ac60830")
+  (cost {2}{G})
+  (types creature)
+  (subtypes insect druid)
+  (pt 1 2)
+  ; {T}: Add {C}{G}.
+  (activated (cost (tap)) (add-mana you {C}{G})))

@@ -1,0 +1,10 @@
+(card "Lim-Dûl's High Guard"
+  (oracle-id "b0873be6-0b77-4ca4-8c45-a1207b184771")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes skeleton)
+  (pt 2 1)
+  ; First strike
+  (keyword first-strike)
+  ; {1}{B}: Regenerate this creature.
+  (activated (cost {1}{B}) (regenerate this)))

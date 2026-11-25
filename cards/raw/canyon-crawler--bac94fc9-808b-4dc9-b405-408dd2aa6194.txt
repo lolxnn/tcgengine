@@ -1,0 +1,11 @@
+name: Canyon Crawler
+oracle_id: bac94fc9-808b-4dc9-b405-408dd2aa6194
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Spider Beast
+power/toughness: 6/6
+oracle_text:
+  Deathtouch
+  When this creature enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Swampcycling {2} ({2}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Food, Typecycling, Cycling, Swampcycling, Deathtouch

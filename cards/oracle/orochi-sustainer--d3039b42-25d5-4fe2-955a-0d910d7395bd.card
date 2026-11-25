@@ -1,0 +1,8 @@
+(card "Orochi Sustainer"
+  (oracle-id "d3039b42-25d5-4fe2-955a-0d910d7395bd")
+  (cost {1}{G})
+  (types creature)
+  (subtypes snake shaman)
+  (pt 1 2)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G})))
