@@ -683,7 +683,7 @@ impl Game {
         let land = |&o: &ObjectId| {
             st.object(o).is_some_and(|x| self.db.def(x.card).has_type(CardType::Land) || self.land_back(x.card))
         };
-        let top = st.player(p).library.last();
+        let top = st.player(p).library.last().filter(|_| self.lands_from_top(p));
         st.exile()
             .iter()
             .chain(graveyards)

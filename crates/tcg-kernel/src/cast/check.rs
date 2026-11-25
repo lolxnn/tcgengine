@@ -334,9 +334,7 @@ impl Game {
     /// from the zone it's in.
     pub(crate) fn may_play_land(&self, p: PlayerId, o: ObjectId) -> bool {
         // 401.5: the top card of their library.
-        if self.state.player(p).library.last() == Some(&o)
-            && self.legal_mods(Subject::Player(p)).iter().any(|(m, _)| *m == Mod::LandsFromTop)
-        {
+        if self.state.player(p).library.last() == Some(&o) && self.lands_from_top(p) {
             return true;
         }
         self.legal_mods_env(Subject::Object(o))

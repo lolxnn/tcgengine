@@ -1544,6 +1544,27 @@ impl Game {
         self.with_projection(|p| p.legal.iter().filter(|l| l.subject == s).map(|l| (l.rule.clone(), l.ctx)).collect())
     }
 
+    /// The players' rules about their library's top card and ascend (401.5, 702.131b), each once.
+    pub(crate) fn top_and_ascend(&self) -> Vec<(PlayerId, Mod)> {
+        self.with_projection(|p| {
+            let mut out: Vec<(PlayerId, Mod)> = Vec::new();
+            for l in &p.legal {
+                let Subject::Player(q) = l.subject else { continue };
+                if matches!(l.rule, Mod::Ascends | Mod::LookAtTop | Mod::RevealTop | Mod::PlayFromTop(_))
+                    && !out.iter().any(|(x, m)| *x == q && *m == l.rule)
+                {
+                    out.push((q, l.rule.clone()));
+                }
+            }
+            out
+        })
+    }
+
+    /// 401.5: whether `p` may play lands from the top of their library.
+    pub(crate) fn lands_from_top(&self, p: PlayerId) -> bool {
+        self.with_projection(|x| x.legal.iter().any(|l| l.subject == Subject::Player(p) && l.rule == Mod::LandsFromTop))
+    }
+
     /// `legal_mods`, with each rule's bindings.
     pub(crate) fn legal_mods_env(&self, s: Subject) -> Vec<(Mod, Ctx, Vec<crate::value::Value>)> {
         self.with_projection(|p| {
