@@ -1,0 +1,9 @@
+name: Crystacean
+oracle_id: baddf7ee-f6b9-41e3-b930-57129952cc1d
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Crab
+power/toughness: 1/6
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+keywords: Flash

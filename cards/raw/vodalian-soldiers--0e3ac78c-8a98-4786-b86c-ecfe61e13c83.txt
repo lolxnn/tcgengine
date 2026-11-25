@@ -1,0 +1,7 @@
+name: Vodalian Soldiers
+oracle_id: 0e3ac78c-8a98-4786-b86c-ecfe61e13c83
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Soldier
+power/toughness: 1/2
+oracle_text: (none)

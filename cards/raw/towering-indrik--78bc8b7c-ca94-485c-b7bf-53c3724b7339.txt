@@ -1,0 +1,9 @@
+name: Towering Indrik
+oracle_id: 78bc8b7c-ca94-485c-b7bf-53c3724b7339
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Beast
+power/toughness: 2/4
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

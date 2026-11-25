@@ -1,0 +1,11 @@
+(card "Oona's Gatewarden"
+  (oracle-id "439f7ac8-19f0-4227-82a7-48294adc2114")
+  (cost {U/B})
+  (types creature)
+  (subtypes faerie soldier)
+  (pt 2 1)
+  ; Defender, flying
+  (keyword defender)
+  (keyword flying)
+  ; Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  (keyword wither))

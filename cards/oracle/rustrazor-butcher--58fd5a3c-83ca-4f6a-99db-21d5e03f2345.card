@@ -1,0 +1,10 @@
+(card "Rustrazor Butcher"
+  (oracle-id "58fd5a3c-83ca-4f6a-99db-21d5e03f2345")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 1 2)
+  ; First strike
+  (keyword first-strike)
+  ; Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  (keyword wither))

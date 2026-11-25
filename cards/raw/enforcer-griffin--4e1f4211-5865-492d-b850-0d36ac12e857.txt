@@ -1,0 +1,9 @@
+name: Enforcer Griffin
+oracle_id: 4e1f4211-5865-492d-b850-0d36ac12e857
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Griffin
+power/toughness: 3/4
+oracle_text:
+  Flying
+keywords: Flying

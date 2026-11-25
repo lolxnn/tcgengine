@@ -1,0 +1,8 @@
+name: Dirgur Nemesis
+oracle_id: c08b444b-6617-4199-b9da-5d4e81cd7597
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): If a face-down creature with megamorph is turned face up some other way (for example, if you manifest a card with megamorph and then pay its mana cost to turn it face up), you won’t put a +1/+1 counter on it.
+- 2015-02-25 (wotc): If an attacking face-down Dirgur Nemesis is turned face up, it will continue to be attacking even though it will have defender.
+- 2015-02-25 (wotc): Megamorph is a variant of the morph ability. You can find more information on morph on cards with morph from the Khans of Tarkir set.
+- 2015-02-25 (wotc): Turning a face-down creature with megamorph face up and putting a +1/+1 counter on it is a special action. It doesn’t use the stack and can’t be responded to.

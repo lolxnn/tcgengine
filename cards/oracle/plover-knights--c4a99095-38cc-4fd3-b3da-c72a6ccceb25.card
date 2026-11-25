@@ -1,0 +1,9 @@
+(card "Plover Knights"
+  (oracle-id "c4a99095-38cc-4fd3-b3da-c72a6ccceb25")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes kithkin knight)
+  (pt 3 3)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike))

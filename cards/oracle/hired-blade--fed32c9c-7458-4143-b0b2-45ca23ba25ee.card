@@ -1,0 +1,8 @@
+(card "Hired Blade"
+  (oracle-id "fed32c9c-7458-4143-b0b2-45ca23ba25ee")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human assassin)
+  (pt 3 2)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash))

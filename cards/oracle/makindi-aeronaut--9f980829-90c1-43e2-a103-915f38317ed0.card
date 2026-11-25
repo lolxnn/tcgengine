@@ -1,0 +1,8 @@
+(card "Makindi Aeronaut"
+  (oracle-id "9f980829-90c1-43e2-a103-915f38317ed0")
+  (cost {1}{W})
+  (types creature)
+  (subtypes kor scout ally)
+  (pt 1 3)
+  ; Flying
+  (keyword flying))

@@ -1,0 +1,9 @@
+name: Wilt-Leaf Cavaliers
+oracle_id: 69ae765d-03c9-46d9-bdad-8e5936df9616
+layout: normal
+mana_cost: {G/W}{G/W}{G/W}
+type_line: Creature — Elf Knight
+power/toughness: 3/4
+oracle_text:
+  Vigilance
+keywords: Vigilance

@@ -1,0 +1,8 @@
+(card "Boros Swiftblade"
+  (oracle-id "377e4dad-866b-4e02-8c10-072bf7f000be")
+  (cost {R}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 2)
+  ; Double strike
+  (keyword double-strike))

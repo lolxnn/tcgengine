@@ -1,0 +1,8 @@
+(card "Hearthfire Hobgoblin"
+  (oracle-id "bc940eda-efa8-4227-9b56-0c6fbf1398d2")
+  (cost {R/W}{R/W}{R/W})
+  (types creature)
+  (subtypes goblin soldier)
+  (pt 2 2)
+  ; Double strike
+  (keyword double-strike))

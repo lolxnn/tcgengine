@@ -1,0 +1,9 @@
+name: Shanodin Dryads
+oracle_id: 998484cc-fefc-4da5-9987-5d6e89599c34
+layout: normal
+mana_cost: {G}
+type_line: Creature — Nymph Dryad
+power/toughness: 1/1
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+keywords: Landwalk, Forestwalk

@@ -1,0 +1,9 @@
+name: Mist Leopard
+oracle_id: 49cade2f-92ab-48c8-aed3-d52ab3263506
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Cat
+power/toughness: 3/2
+oracle_text:
+  Shroud (This creature can't be the target of spells or abilities.)
+keywords: Shroud

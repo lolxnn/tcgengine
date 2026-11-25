@@ -1,0 +1,9 @@
+name: Fighting Drake
+oracle_id: b13cc6be-ee35-491e-a437-f7fc191f24c7
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Drake
+power/toughness: 2/4
+oracle_text:
+  Flying
+keywords: Flying

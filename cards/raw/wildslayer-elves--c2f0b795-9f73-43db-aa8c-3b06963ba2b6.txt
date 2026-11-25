@@ -1,0 +1,9 @@
+name: Wildslayer Elves
+oracle_id: c2f0b795-9f73-43db-aa8c-3b06963ba2b6
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 3/3
+oracle_text:
+  Wither (This deals damage to creatures in the form of -1/-1 counters.)
+keywords: Wither

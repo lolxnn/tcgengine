@@ -1,0 +1,7 @@
+name: Coral Eel
+oracle_id: 10706fd1-7847-4316-be8d-59b56143ce45
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Fish
+power/toughness: 2/1
+oracle_text: (none)

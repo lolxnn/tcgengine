@@ -1,0 +1,8 @@
+(card "Pitiless Gorgon"
+  (oracle-id "4704ce78-b287-4038-abdd-ddb20116874d")
+  (cost {1}{B/G}{B/G})
+  (types creature)
+  (subtypes gorgon)
+  (pt 2 2)
+  ; Deathtouch
+  (keyword deathtouch))

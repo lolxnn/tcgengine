@@ -1,0 +1,8 @@
+(card "Sporecap Spider"
+  (oracle-id "e9b5d4f3-b98a-463a-b628-289c2df81204")
+  (cost {2}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 1 5)
+  ; Reach
+  (keyword reach))

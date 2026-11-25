@@ -1,0 +1,8 @@
+(card "Lightning Hounds"
+  (oracle-id "b50c2f63-750c-4cfc-8a74-5a7a3d9b46c4")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes dog)
+  (pt 3 2)
+  ; First strike
+  (keyword first-strike))

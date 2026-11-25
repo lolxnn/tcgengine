@@ -1,0 +1,10 @@
+name: Wall of Razors
+oracle_id: 19ed5429-5631-4a36-a69c-ab35860160b6
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Wall
+power/toughness: 4/1
+oracle_text:
+  Defender (This creature can't attack.)
+  First strike
+keywords: First strike, Defender

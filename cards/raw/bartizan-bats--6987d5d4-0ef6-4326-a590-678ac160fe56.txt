@@ -1,0 +1,9 @@
+name: Bartizan Bats
+oracle_id: 6987d5d4-0ef6-4326-a590-678ac160fe56
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Bat
+power/toughness: 3/1
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+keywords: Flying

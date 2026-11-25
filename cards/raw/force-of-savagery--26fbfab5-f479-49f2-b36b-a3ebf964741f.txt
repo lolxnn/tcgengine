@@ -1,0 +1,9 @@
+name: Force of Savagery
+oracle_id: 26fbfab5-f479-49f2-b36b-a3ebf964741f
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elemental
+power/toughness: 8/0
+oracle_text:
+  Trample
+keywords: Trample

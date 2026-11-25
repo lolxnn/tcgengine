@@ -1,0 +1,9 @@
+(card "Valley Rannet"
+  (oracle-id "d0a3b261-3daf-4082-8bc5-e66326a6c382")
+  (cost {4}{R}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 6 3)
+  ; Mountaincycling {2}, forestcycling {2} ({2}, Discard this card: Search your library for a Mountain or Forest card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype mountain) {2})
+  (keyword typecycling (subtype forest) {2}))

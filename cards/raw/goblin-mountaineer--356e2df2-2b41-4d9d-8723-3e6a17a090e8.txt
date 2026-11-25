@@ -1,0 +1,9 @@
+name: Goblin Mountaineer
+oracle_id: 356e2df2-2b41-4d9d-8723-3e6a17a090e8
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Scout
+power/toughness: 1/1
+oracle_text:
+  Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+keywords: Landwalk, Mountainwalk

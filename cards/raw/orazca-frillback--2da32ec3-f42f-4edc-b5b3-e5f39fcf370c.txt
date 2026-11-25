@@ -1,0 +1,7 @@
+name: Orazca Frillback
+oracle_id: 2da32ec3-f42f-4edc-b5b3-e5f39fcf370c
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Dinosaur
+power/toughness: 4/2
+oracle_text: (none)

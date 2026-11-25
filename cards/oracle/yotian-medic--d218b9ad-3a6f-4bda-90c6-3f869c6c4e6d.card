@@ -1,0 +1,8 @@
+(card "Yotian Medic"
+  (oracle-id "d218b9ad-3a6f-4bda-90c6-3f869c6c4e6d")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human cleric soldier)
+  (pt 1 4)
+  ; Lifelink
+  (keyword lifelink))

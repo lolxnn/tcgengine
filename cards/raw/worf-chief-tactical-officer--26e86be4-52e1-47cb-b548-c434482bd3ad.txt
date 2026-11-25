@@ -1,0 +1,9 @@
+name: Worf, Chief Tactical Officer
+oracle_id: 26e86be4-52e1-47cb-b548-c434482bd3ad
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Klingon Warrior Officer
+power/toughness: 2/3
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Vigilance

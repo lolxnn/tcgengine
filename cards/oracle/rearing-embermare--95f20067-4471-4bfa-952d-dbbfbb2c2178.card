@@ -1,0 +1,9 @@
+(card "Rearing Embermare"
+  (oracle-id "95f20067-4471-4bfa-952d-dbbfbb2c2178")
+  (cost {4}{R})
+  (types creature)
+  (subtypes horse beast)
+  (pt 4 5)
+  ; Reach, haste
+  (keyword reach)
+  (keyword haste))

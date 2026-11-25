@@ -1,0 +1,9 @@
+name: Benthic Behemoth
+oracle_id: aea98950-536e-451d-bd25-ae6e3e459ffb
+layout: normal
+mana_cost: {5}{U}{U}{U}
+type_line: Creature — Serpent
+power/toughness: 7/6
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+keywords: Landwalk, Islandwalk

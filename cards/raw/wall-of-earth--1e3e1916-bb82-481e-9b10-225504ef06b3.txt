@@ -1,0 +1,9 @@
+name: Wall of Earth
+oracle_id: 1e3e1916-bb82-481e-9b10-225504ef06b3
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Wall
+power/toughness: 0/6
+oracle_text:
+  Defender (This creature can't attack.)
+keywords: Defender

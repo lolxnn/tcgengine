@@ -1,0 +1,9 @@
+name: Melesse Spirit
+oracle_id: 1c4bd85b-03c2-4235-aea1-76c48520adf3
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel Spirit
+power/toughness: 3/3
+oracle_text:
+  Flying, protection from black
+keywords: Flying, Protection

@@ -1,0 +1,5 @@
+name: Canopy Spider
+oracle_id: 37f3733e-cc4e-4d84-b29b-d474f6e254a2
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): This card now uses the Reach keyword ability to enable the blocking of flying creatures. This works because a creature with flying can only be blocked by creatures with flying or reach.

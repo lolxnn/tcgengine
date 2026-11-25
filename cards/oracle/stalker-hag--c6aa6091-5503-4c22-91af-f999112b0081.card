@@ -1,0 +1,9 @@
+(card "Stalker Hag"
+  (oracle-id "c6aa6091-5503-4c22-91af-f999112b0081")
+  (cost {B/G}{B/G}{B/G})
+  (types creature)
+  (subtypes hag)
+  (pt 3 2)
+  ; Swampwalk, forestwalk (This creature can't be blocked as long as defending player controls a Swamp or a Forest.)
+  (keyword swampwalk)
+  (keyword forestwalk))

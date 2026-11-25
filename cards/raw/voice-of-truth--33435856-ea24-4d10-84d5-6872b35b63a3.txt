@@ -1,0 +1,9 @@
+name: Voice of Truth
+oracle_id: 33435856-ea24-4d10-84d5-6872b35b63a3
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Angel
+power/toughness: 2/2
+oracle_text:
+  Flying, protection from white
+keywords: Flying, Protection

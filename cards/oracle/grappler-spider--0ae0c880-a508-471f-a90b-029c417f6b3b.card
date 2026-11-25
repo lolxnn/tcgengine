@@ -1,0 +1,8 @@
+(card "Grappler Spider"
+  (oracle-id "0ae0c880-a508-471f-a90b-029c417f6b3b")
+  (cost {1}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 2 1)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

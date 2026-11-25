@@ -1,0 +1,8 @@
+(card "Scrounger of Souls"
+  (oracle-id "23dd6d4a-d933-4328-8d09-75f7908ae347")
+  (cost {4}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 3 4)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

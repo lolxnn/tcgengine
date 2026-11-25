@@ -1,0 +1,9 @@
+name: Gurmag Swiftwing
+oracle_id: fc1256e9-eb92-43b6-abfc-ce19d910a929
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Bat
+power/toughness: 1/2
+oracle_text:
+  Flying, first strike, haste
+keywords: Flying, First strike, Haste

@@ -1,0 +1,7 @@
+name: Tobias Andrion
+oracle_id: 55dfe722-7487-4d25-b90c-e6ad2c82a671
+layout: normal
+mana_cost: {3}{W}{U}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 4/4
+oracle_text: (none)

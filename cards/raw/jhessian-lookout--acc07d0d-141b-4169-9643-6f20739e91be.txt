@@ -1,0 +1,7 @@
+name: Jhessian Lookout
+oracle_id: acc07d0d-141b-4169-9643-6f20739e91be
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Scout
+power/toughness: 2/1
+oracle_text: (none)

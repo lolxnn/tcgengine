@@ -1,0 +1,10 @@
+name: Aven Reedstalker
+oracle_id: d9f43942-4296-417d-a180-5b4f64e4b12d
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Bird Warrior
+power/toughness: 2/3
+oracle_text:
+  Flash
+  Flying
+keywords: Flying, Flash

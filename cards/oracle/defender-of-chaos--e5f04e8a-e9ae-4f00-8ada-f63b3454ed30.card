@@ -1,0 +1,10 @@
+(card "Defender of Chaos"
+  (oracle-id "e5f04e8a-e9ae-4f00-8ada-f63b3454ed30")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; Protection from white
+  (static (affect this (protection (color white)))))

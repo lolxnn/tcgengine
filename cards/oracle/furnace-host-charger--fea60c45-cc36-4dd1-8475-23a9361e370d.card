@@ -1,0 +1,10 @@
+(card "Furnace Host Charger"
+  (oracle-id "fea60c45-cc36-4dd1-8475-23a9361e370d")
+  (cost {5}{R})
+  (types creature)
+  (subtypes phyrexian giant)
+  (pt 5 5)
+  ; Haste
+  (keyword haste)
+  ; Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype mountain) {2}))

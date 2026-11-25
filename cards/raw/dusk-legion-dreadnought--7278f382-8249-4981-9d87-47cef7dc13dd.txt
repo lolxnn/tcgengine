@@ -1,0 +1,10 @@
+name: Dusk Legion Dreadnought
+oracle_id: 7278f382-8249-4981-9d87-47cef7dc13dd
+layout: normal
+mana_cost: {5}
+type_line: Artifact — Vehicle
+power/toughness: 4/6
+oracle_text:
+  Vigilance
+  Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Vigilance, Crew

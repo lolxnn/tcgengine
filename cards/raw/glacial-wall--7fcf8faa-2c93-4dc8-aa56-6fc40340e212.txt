@@ -1,0 +1,9 @@
+name: Glacial Wall
+oracle_id: 7fcf8faa-2c93-4dc8-aa56-6fc40340e212
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Wall
+power/toughness: 0/7
+oracle_text:
+  Defender (This creature can't attack.)
+keywords: Defender

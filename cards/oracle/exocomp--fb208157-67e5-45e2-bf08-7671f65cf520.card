@@ -1,0 +1,8 @@
+(card "Exocomp"
+  (oracle-id "fb208157-67e5-45e2-bf08-7671f65cf520")
+  (cost {2}{U})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 3 1)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying))

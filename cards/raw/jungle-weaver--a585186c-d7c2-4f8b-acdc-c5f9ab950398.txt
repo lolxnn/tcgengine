@@ -1,0 +1,10 @@
+name: Jungle Weaver
+oracle_id: a585186c-d7c2-4f8b-acdc-c5f9ab950398
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Spider
+power/toughness: 5/6
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Reach, Cycling

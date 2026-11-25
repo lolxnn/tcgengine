@@ -1,0 +1,9 @@
+name: Two-Headed Zombie
+oracle_id: 7e280770-9a8f-4445-84d2-3b9cac659136
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie
+power/toughness: 4/2
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Menace

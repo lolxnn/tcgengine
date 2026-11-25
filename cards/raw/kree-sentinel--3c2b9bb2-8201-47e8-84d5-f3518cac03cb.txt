@@ -1,0 +1,10 @@
+name: Kree Sentinel
+oracle_id: 3c2b9bb2-8201-47e8-84d5-f3518cac03cb
+layout: normal
+mana_cost: {4}{R}
+type_line: Artifact Creature — Kree Robot Villain
+power/toughness: 5/5
+oracle_text:
+  Reach
+  Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+keywords: Reach, Landcycling, Basic landcycling, Typecycling, Cycling

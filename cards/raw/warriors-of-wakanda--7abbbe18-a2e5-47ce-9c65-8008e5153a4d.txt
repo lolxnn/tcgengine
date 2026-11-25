@@ -1,0 +1,9 @@
+name: Warriors of Wakanda
+oracle_id: 7abbbe18-a2e5-47ce-9c65-8008e5153a4d
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Warrior
+power/toughness: 4/4
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player it's attacking.)
+keywords: Trample

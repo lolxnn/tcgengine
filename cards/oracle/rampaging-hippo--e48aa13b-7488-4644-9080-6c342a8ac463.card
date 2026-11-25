@@ -1,0 +1,10 @@
+(card "Rampaging Hippo"
+  (oracle-id "e48aa13b-7488-4644-9080-6c342a8ac463")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes hippo)
+  (pt 5 6)
+  ; Trample
+  (keyword trample)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

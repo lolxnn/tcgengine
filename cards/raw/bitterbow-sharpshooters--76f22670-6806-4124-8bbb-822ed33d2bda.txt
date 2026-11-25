@@ -1,0 +1,9 @@
+name: Bitterbow Sharpshooters
+oracle_id: 76f22670-6806-4124-8bbb-822ed33d2bda
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Jackal Archer
+power/toughness: 4/4
+oracle_text:
+  Reach, vigilance
+keywords: Reach, Vigilance

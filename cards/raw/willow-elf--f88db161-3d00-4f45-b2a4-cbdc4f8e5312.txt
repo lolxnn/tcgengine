@@ -1,0 +1,7 @@
+name: Willow Elf
+oracle_id: f88db161-3d00-4f45-b2a4-cbdc4f8e5312
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf
+power/toughness: 1/1
+oracle_text: (none)

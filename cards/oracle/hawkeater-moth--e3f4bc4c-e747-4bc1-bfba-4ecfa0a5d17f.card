@@ -1,0 +1,10 @@
+(card "Hawkeater Moth"
+  (oracle-id "e3f4bc4c-e747-4bc1-bfba-4ecfa0a5d17f")
+  (cost {3}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud))

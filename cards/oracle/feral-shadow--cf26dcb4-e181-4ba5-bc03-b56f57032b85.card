@@ -1,0 +1,8 @@
+(card "Feral Shadow"
+  (oracle-id "cf26dcb4-e181-4ba5-bc03-b56f57032b85")
+  (cost {2}{B})
+  (types creature)
+  (subtypes nightstalker)
+  (pt 2 1)
+  ; Flying
+  (keyword flying))

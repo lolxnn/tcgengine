@@ -1,0 +1,9 @@
+name: Wild Griffin
+oracle_id: c643cfe1-5844-4eb1-b1f5-028382411773
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Griffin
+power/toughness: 2/2
+oracle_text:
+  Flying
+keywords: Flying

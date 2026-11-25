@@ -1,0 +1,9 @@
+name: Coast Watcher
+oracle_id: 02eef375-5166-4b6b-bb17-b38074a6ba53
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Bird Soldier
+power/toughness: 1/1
+oracle_text:
+  Flying, protection from green
+keywords: Flying, Protection

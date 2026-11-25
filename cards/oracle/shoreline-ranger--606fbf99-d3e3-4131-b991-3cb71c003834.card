@@ -1,0 +1,10 @@
+(card "Shoreline Ranger"
+  (oracle-id "606fbf99-d3e3-4131-b991-3cb71c003834")
+  (cost {5}{U})
+  (types creature)
+  (subtypes bird soldier ranger)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; Islandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype island) {2}))

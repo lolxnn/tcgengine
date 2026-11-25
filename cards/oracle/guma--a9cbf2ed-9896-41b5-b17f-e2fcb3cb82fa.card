@@ -1,0 +1,8 @@
+(card "Guma"
+  (oracle-id "a9cbf2ed-9896-41b5-b17f-e2fcb3cb82fa")
+  (cost {2}{R})
+  (types creature)
+  (subtypes cat)
+  (pt 2 2)
+  ; Protection from blue
+  (static (affect this (protection (color blue)))))

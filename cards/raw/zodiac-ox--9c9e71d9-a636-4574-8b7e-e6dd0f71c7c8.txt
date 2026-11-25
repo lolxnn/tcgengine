@@ -1,0 +1,9 @@
+name: Zodiac Ox
+oracle_id: 9c9e71d9-a636-4574-8b7e-e6dd0f71c7c8
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Ox
+power/toughness: 3/3
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

@@ -1,0 +1,7 @@
+name: Great-Horn Krushok
+oracle_id: b193a6df-da22-4e3c-a086-5b02c604089e
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Beast
+power/toughness: 3/5
+oracle_text: (none)

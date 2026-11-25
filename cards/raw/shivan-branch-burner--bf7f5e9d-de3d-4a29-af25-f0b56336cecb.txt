@@ -1,0 +1,10 @@
+name: Shivan Branch-Burner
+oracle_id: bf7f5e9d-de3d-4a29-af25-f0b56336cecb
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Flying, haste
+keywords: Flying, Haste, Convoke

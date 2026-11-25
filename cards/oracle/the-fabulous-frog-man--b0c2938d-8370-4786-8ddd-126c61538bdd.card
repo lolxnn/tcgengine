@@ -1,0 +1,9 @@
+(card "The Fabulous Frog-Man"
+  (oracle-id "b0c2938d-8370-4786-8ddd-126c61538bdd")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human hero)
+  (pt 3 3)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

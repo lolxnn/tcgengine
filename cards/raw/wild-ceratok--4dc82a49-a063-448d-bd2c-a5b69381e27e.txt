@@ -1,0 +1,7 @@
+name: Wild Ceratok
+oracle_id: 4dc82a49-a063-448d-bd2c-a5b69381e27e
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Rhino
+power/toughness: 4/3
+oracle_text: (none)

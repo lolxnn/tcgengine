@@ -1,0 +1,10 @@
+(card "Iron Giant"
+  (oracle-id "325b4288-fe1b-4e29-ae13-72924b4db3dd")
+  (cost {7})
+  (types artifact creature)
+  (subtypes demon)
+  (pt 6 6)
+  ; Reach, vigilance, trample
+  (keyword reach)
+  (keyword vigilance)
+  (keyword trample))

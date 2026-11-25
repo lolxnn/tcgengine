@@ -1,0 +1,9 @@
+name: Shatterskull Recruit
+oracle_id: e2bc1600-eeec-443b-99e4-dd61497edd5b
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Giant Warrior Ally
+power/toughness: 4/4
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Menace

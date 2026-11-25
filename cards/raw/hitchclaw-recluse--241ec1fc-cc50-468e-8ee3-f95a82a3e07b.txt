@@ -1,0 +1,9 @@
+name: Hitchclaw Recluse
+oracle_id: 241ec1fc-cc50-468e-8ee3-f95a82a3e07b
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Spider
+power/toughness: 1/4
+oracle_text:
+  Reach
+keywords: Reach

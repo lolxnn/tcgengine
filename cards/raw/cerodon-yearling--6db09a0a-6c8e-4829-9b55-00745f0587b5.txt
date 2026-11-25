@@ -1,0 +1,9 @@
+name: Cerodon Yearling
+oracle_id: 6db09a0a-6c8e-4829-9b55-00745f0587b5
+layout: normal
+mana_cost: {R}{W}
+type_line: Creature — Beast
+power/toughness: 2/2
+oracle_text:
+  Vigilance, haste
+keywords: Vigilance, Haste

@@ -1,0 +1,5 @@
+name: Horizon Drake
+oracle_id: 9c724912-5afd-4813-affb-4dbda64fd4ee
+source: Scryfall rulings API
+
+- 2010-03-01 (wotc): Protection from lands works like any other protection ability. Horizon Drake can’t be blocked by land creatures, all damage that would be dealt to it by lands (including combat damage from land creatures) is prevented, and it can’t be the target of activated or triggered abilities from lands (including your own Teetering Peaks, for example).

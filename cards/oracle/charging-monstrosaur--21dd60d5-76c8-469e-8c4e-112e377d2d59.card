@@ -1,0 +1,9 @@
+(card "Charging Monstrosaur"
+  (oracle-id "21dd60d5-76c8-469e-8c4e-112e377d2d59")
+  (cost {4}{R})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 5 5)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste))

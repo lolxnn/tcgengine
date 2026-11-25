@@ -1,0 +1,9 @@
+name: Jukai Messenger
+oracle_id: a8ba7a21-b2fe-42fd-87dd-6611c3105096
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Monk
+power/toughness: 1/1
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+keywords: Landwalk, Forestwalk

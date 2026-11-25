@@ -1,0 +1,10 @@
+name: Hussar Patrol
+oracle_id: bd73581c-c4bd-46cb-8004-75aeafa24288
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Creature — Human Knight
+power/toughness: 2/4
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Vigilance
+keywords: Vigilance, Flash

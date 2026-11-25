@@ -1,0 +1,8 @@
+(card "Brazen Scourge"
+  (oracle-id "422ef4ec-863a-450e-9577-a0707bc16532")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes gremlin)
+  (pt 3 3)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste))

@@ -1,0 +1,8 @@
+(card "Iron Tusk Elephant"
+  (oracle-id "a299470a-72ea-4848-833b-dc894db7be15")
+  (cost {4}{W})
+  (types creature)
+  (subtypes elephant)
+  (pt 3 3)
+  ; Trample
+  (keyword trample))

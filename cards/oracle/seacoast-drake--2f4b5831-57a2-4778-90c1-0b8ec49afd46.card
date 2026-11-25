@@ -1,0 +1,8 @@
+(card "Seacoast Drake"
+  (oracle-id "2f4b5831-57a2-4778-90c1-0b8ec49afd46")
+  (cost {1}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 1 3)
+  ; Flying
+  (keyword flying))

@@ -1,0 +1,9 @@
+name: Maned Serval
+oracle_id: ac230f29-6d3b-4fe1-bcb0-6ffab95a1bd7
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat
+power/toughness: 1/4
+oracle_text:
+  Vigilance
+keywords: Vigilance

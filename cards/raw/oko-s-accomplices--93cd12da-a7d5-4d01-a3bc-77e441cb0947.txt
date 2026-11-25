@@ -1,0 +1,9 @@
+name: Oko's Accomplices
+oracle_id: 93cd12da-a7d5-4d01-a3bc-77e441cb0947
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Faerie
+power/toughness: 2/3
+oracle_text:
+  Flying
+keywords: Flying

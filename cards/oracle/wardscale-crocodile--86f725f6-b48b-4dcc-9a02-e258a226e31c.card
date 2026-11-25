@@ -1,0 +1,8 @@
+(card "Wardscale Crocodile"
+  (oracle-id "86f725f6-b48b-4dcc-9a02-e258a226e31c")
+  (cost {4}{G})
+  (types creature)
+  (subtypes crocodile)
+  (pt 5 3)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

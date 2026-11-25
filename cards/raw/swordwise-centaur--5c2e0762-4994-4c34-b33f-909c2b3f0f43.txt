@@ -1,0 +1,7 @@
+name: Swordwise Centaur
+oracle_id: 5c2e0762-4994-4c34-b33f-909c2b3f0f43
+layout: normal
+mana_cost: {G}{G}
+type_line: Creature — Centaur Warrior
+power/toughness: 3/2
+oracle_text: (none)

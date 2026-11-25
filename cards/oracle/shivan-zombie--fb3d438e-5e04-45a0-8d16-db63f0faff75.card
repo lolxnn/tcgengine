@@ -1,0 +1,8 @@
+(card "Shivan Zombie"
+  (oracle-id "fb3d438e-5e04-45a0-8d16-db63f0faff75")
+  (cost {B}{R})
+  (types creature)
+  (subtypes phyrexian barbarian zombie)
+  (pt 2 2)
+  ; Protection from white
+  (static (affect this (protection (color white)))))

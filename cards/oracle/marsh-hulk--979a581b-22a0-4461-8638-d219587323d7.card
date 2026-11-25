@@ -1,0 +1,8 @@
+(card "Marsh Hulk"
+  (oracle-id "979a581b-22a0-4461-8638-d219587323d7")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes zombie ogre)
+  (pt 4 6)
+  ; Megamorph {6}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)
+  (keyword megamorph {6}{B}))

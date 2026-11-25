@@ -1,0 +1,9 @@
+name: Willow Faerie
+oracle_id: 5390bb44-985e-473b-883e-c9562c06f210
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Faerie
+power/toughness: 1/2
+oracle_text:
+  Flying
+keywords: Flying

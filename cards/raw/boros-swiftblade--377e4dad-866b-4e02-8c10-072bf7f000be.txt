@@ -1,0 +1,9 @@
+name: Boros Swiftblade
+oracle_id: 377e4dad-866b-4e02-8c10-072bf7f000be
+layout: normal
+mana_cost: {R}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/2
+oracle_text:
+  Double strike
+keywords: Double strike

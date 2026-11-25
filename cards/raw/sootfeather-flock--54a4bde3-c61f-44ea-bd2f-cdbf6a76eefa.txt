@@ -1,0 +1,10 @@
+name: Sootfeather Flock
+oracle_id: 54a4bde3-c61f-44ea-bd2f-cdbf6a76eefa
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Bird
+power/toughness: 3/2
+oracle_text:
+  Flying
+  Morph {3}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Flying, Morph

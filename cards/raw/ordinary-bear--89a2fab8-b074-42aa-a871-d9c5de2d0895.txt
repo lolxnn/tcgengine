@@ -1,0 +1,7 @@
+name: Ordinary Bear
+oracle_id: 89a2fab8-b074-42aa-a871-d9c5de2d0895
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Bear
+power/toughness: 4/5
+oracle_text: (none)

@@ -1,0 +1,9 @@
+name: Bloodfire Expert
+oracle_id: 341cf654-faf7-4db9-bd9a-70783f1ccff0
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Efreet Monk
+power/toughness: 3/1
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+keywords: Prowess

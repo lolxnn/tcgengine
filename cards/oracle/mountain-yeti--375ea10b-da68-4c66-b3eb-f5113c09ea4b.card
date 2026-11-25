@@ -1,0 +1,10 @@
+(card "Mountain Yeti"
+  (oracle-id "375ea10b-da68-4c66-b3eb-f5113c09ea4b")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes yeti)
+  (pt 3 3)
+  ; Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+  (keyword mountainwalk)
+  ; Protection from white
+  (static (affect this (protection (color white)))))

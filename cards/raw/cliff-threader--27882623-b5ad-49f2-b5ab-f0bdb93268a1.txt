@@ -1,0 +1,9 @@
+name: Cliff Threader
+oracle_id: 27882623-b5ad-49f2-b5ab-f0bdb93268a1
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Kor Scout
+power/toughness: 2/1
+oracle_text:
+  Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+keywords: Landwalk, Mountainwalk

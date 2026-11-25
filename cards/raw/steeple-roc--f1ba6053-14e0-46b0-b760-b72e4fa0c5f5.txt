@@ -1,0 +1,9 @@
+name: Steeple Roc
+oracle_id: f1ba6053-14e0-46b0-b760-b72e4fa0c5f5
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Bird
+power/toughness: 3/1
+oracle_text:
+  Flying, first strike
+keywords: Flying, First strike

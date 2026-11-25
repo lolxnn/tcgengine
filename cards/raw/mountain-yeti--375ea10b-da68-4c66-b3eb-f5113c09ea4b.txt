@@ -1,0 +1,10 @@
+name: Mountain Yeti
+oracle_id: 375ea10b-da68-4c66-b3eb-f5113c09ea4b
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Yeti
+power/toughness: 3/3
+oracle_text:
+  Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+  Protection from white
+keywords: Landwalk, Protection, Mountainwalk

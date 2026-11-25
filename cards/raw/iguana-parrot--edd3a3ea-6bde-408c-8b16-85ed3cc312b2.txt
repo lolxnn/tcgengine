@@ -1,0 +1,10 @@
+name: Iguana Parrot
+oracle_id: edd3a3ea-6bde-408c-8b16-85ed3cc312b2
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Lizard Bird Pirate
+power/toughness: 2/2
+oracle_text:
+  Flying, vigilance
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+keywords: Flying, Prowess, Vigilance

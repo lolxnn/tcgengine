@@ -1,0 +1,7 @@
+name: Tusked Colossodon
+oracle_id: bba11c0e-01a3-45ad-8de4-2148cf660ba8
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Beast
+power/toughness: 6/5
+oracle_text: (none)

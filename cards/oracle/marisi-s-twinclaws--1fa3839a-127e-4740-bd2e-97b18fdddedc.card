@@ -1,0 +1,8 @@
+(card "Marisi's Twinclaws"
+  (oracle-id "1fa3839a-127e-4740-bd2e-97b18fdddedc")
+  (cost {2}{R/W}{G})
+  (types creature)
+  (subtypes cat warrior)
+  (pt 2 4)
+  ; Double strike
+  (keyword double-strike))

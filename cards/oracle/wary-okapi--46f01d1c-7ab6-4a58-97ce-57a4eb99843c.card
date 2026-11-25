@@ -1,0 +1,8 @@
+(card "Wary Okapi"
+  (oracle-id "46f01d1c-7ab6-4a58-97ce-57a4eb99843c")
+  (cost {2}{G})
+  (types creature)
+  (subtypes antelope)
+  (pt 3 2)
+  ; Vigilance
+  (keyword vigilance))

@@ -1,0 +1,7 @@
+name: Bogstomper
+oracle_id: 7c2f1915-8d91-47c6-bab4-be325348673a
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Beast
+power/toughness: 6/5
+oracle_text: (none)

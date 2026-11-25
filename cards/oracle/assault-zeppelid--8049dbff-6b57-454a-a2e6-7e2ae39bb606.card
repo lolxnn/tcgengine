@@ -1,0 +1,9 @@
+(card "Assault Zeppelid"
+  (oracle-id "8049dbff-6b57-454a-a2e6-7e2ae39bb606")
+  (cost {2}{G}{U})
+  (types creature)
+  (subtypes beast)
+  (pt 3 3)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample))

@@ -1,0 +1,5 @@
+name: King Cheetah
+oracle_id: f9ca35e1-24c5-46f4-a666-0dfe2c920e8b
+source: Scryfall rulings API
+
+- 2005-08-01 (wotc): King Cheetah is always a Creature spell, never an instant, regardless of when you cast it.

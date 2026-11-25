@@ -1,0 +1,8 @@
+(card "Wilt-Leaf Cavaliers"
+  (oracle-id "69ae765d-03c9-46d9-bdad-8e5936df9616")
+  (cost {G/W}{G/W}{G/W})
+  (types creature)
+  (subtypes elf knight)
+  (pt 3 4)
+  ; Vigilance
+  (keyword vigilance))

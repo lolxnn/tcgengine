@@ -1,0 +1,7 @@
+name: Looming Altisaur
+oracle_id: af5302d3-782b-4d92-bc97-dccbfc76ac95
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Dinosaur
+power/toughness: 1/7
+oracle_text: (none)

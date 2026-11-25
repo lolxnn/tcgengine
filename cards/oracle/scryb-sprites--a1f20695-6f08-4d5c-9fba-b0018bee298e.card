@@ -1,0 +1,8 @@
+(card "Scryb Sprites"
+  (oracle-id "a1f20695-6f08-4d5c-9fba-b0018bee298e")
+  (cost {G})
+  (types creature)
+  (subtypes faerie)
+  (pt 1 1)
+  ; Flying
+  (keyword flying))

@@ -1,0 +1,7 @@
+name: Headless Horseman
+oracle_id: 5bb4961f-0a24-40f8-bfba-8618a9375c93
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Knight
+power/toughness: 2/2
+oracle_text: (none)

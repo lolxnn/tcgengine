@@ -1,0 +1,10 @@
+name: Horta
+oracle_id: e8ac0742-15f5-4cf0-888f-f1c2c97fc144
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 7/6
+oracle_text:
+  Trample
+  Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Trample, Basic landcycling, Typecycling, Cycling

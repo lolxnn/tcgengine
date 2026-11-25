@@ -1,0 +1,9 @@
+name: Gerrard's Irregulars
+oracle_id: 595cbe23-4969-4fc2-8386-e5f3e6adfd5f
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Human Soldier
+power/toughness: 4/2
+oracle_text:
+  Trample, haste
+keywords: Haste, Trample

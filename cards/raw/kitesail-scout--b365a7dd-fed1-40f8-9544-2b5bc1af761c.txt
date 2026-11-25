@@ -1,0 +1,9 @@
+name: Kitesail Scout
+oracle_id: b365a7dd-fed1-40f8-9544-2b5bc1af761c
+layout: normal
+mana_cost: {W}
+type_line: Creature — Kor Scout
+power/toughness: 1/1
+oracle_text:
+  Flying
+keywords: Flying

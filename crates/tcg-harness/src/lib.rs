@@ -60,6 +60,9 @@ pub fn parse_raw(text: &str) -> Result<CardDef, Skip> {
         }
     }
     let subtypes: Vec<String> = right.split_whitespace().map(str::to_lowercase).collect();
+    // 204: a color indicator (Kobolds of Kher Keep is red).
+    let colors =
+        field("color_indicator:").unwrap_or("").chars().filter_map(|c| "WUBRG".find(c)).map(|i| i as u8).collect();
     let (power, toughness) = match field("power/toughness:").and_then(|pt| pt.split_once('/')) {
         Some((p, t)) => {
             (Some(p.parse().map_err(|_| Skip::UnparsableTypes)?), Some(t.parse().map_err(|_| Skip::UnparsableTypes)?))
@@ -89,7 +92,7 @@ pub fn parse_raw(text: &str) -> Result<CardDef, Skip> {
         subtypes,
         power,
         toughness,
-        colors: Vec::new(),
+        colors,
         loyalty: None,
         abilities: Vec::new(),
         back: None,

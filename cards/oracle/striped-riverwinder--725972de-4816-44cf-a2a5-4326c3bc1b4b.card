@@ -1,0 +1,10 @@
+(card "Striped Riverwinder"
+  (oracle-id "725972de-4816-44cf-a2a5-4326c3bc1b4b")
+  (cost {6}{U})
+  (types creature)
+  (subtypes serpent)
+  (pt 5 5)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof)
+  ; Cycling {U} ({U}, Discard this card: Draw a card.)
+  (keyword cycling {U}))

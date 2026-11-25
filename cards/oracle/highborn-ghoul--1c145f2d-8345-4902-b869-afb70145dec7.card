@@ -1,0 +1,8 @@
+(card "Highborn Ghoul"
+  (oracle-id "1c145f2d-8345-4902-b869-afb70145dec7")
+  (cost {B}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 1)
+  ; Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+  (keyword intimidate))

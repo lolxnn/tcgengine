@@ -1,0 +1,10 @@
+(card "Riverwheel Aerialists"
+  (oracle-id "f9221367-24a5-41a3-8943-c6a3cb5d605d")
+  (cost {5}{U})
+  (types creature)
+  (subtypes djinn monk)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

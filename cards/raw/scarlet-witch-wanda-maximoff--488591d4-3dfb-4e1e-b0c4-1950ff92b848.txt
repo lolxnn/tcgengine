@@ -1,0 +1,9 @@
+name: Scarlet Witch, Wanda Maximoff
+oracle_id: 488591d4-3dfb-4e1e-b0c4-1950ff92b848
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Mutant Warlock Hero
+power/toughness: 2/3
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Menace

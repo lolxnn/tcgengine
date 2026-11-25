@@ -1,0 +1,9 @@
+name: Scaled Behemoth
+oracle_id: abb39d0e-bf11-4982-b06a-ca7be16bce2c
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Crocodile
+power/toughness: 6/7
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof

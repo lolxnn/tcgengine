@@ -1,0 +1,7 @@
+name: Ironroot Treefolk
+oracle_id: b7c0bb85-fb87-4c73-bc1b-7b4dc763c7e8
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Treefolk
+power/toughness: 3/5
+oracle_text: (none)

@@ -1,0 +1,10 @@
+(card "Whirlwind Adept"
+  (oracle-id "0c7e261f-45d5-4c86-8cba-9b6edce8ef49")
+  (cost {4}{U})
+  (types creature)
+  (subtypes djinn monk)
+  (pt 4 2)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

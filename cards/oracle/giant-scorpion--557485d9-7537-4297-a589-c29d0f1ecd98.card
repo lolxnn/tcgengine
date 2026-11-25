@@ -1,0 +1,8 @@
+(card "Giant Scorpion"
+  (oracle-id "557485d9-7537-4297-a589-c29d0f1ecd98")
+  (cost {2}{B})
+  (types creature)
+  (subtypes scorpion)
+  (pt 1 3)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

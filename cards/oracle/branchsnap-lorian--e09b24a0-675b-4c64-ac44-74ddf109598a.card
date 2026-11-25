@@ -1,0 +1,10 @@
+(card "Branchsnap Lorian"
+  (oracle-id "e09b24a0-675b-4c64-ac44-74ddf109598a")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 1)
+  ; Trample
+  (keyword trample)
+  ; Morph {G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {G}))

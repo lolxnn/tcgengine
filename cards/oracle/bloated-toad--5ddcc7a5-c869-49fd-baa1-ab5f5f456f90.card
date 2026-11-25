@@ -1,0 +1,10 @@
+(card "Bloated Toad"
+  (oracle-id "5ddcc7a5-c869-49fd-baa1-ab5f5f456f90")
+  (cost {2}{G})
+  (types creature)
+  (subtypes frog)
+  (pt 2 2)
+  ; Protection from blue
+  (static (affect this (protection (color blue))))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

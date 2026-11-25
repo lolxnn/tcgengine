@@ -1,0 +1,10 @@
+(card "Game-Trail Changeling"
+  (oracle-id "384611fb-aca2-4e2d-9125-44ea034de08b")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 4 4)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; Trample
+  (keyword trample))

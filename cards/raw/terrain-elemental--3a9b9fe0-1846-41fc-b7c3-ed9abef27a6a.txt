@@ -1,0 +1,7 @@
+name: Terrain Elemental
+oracle_id: 3a9b9fe0-1846-41fc-b7c3-ed9abef27a6a
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elemental
+power/toughness: 3/2
+oracle_text: (none)

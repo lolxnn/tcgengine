@@ -1,0 +1,9 @@
+name: Valley Rannet
+oracle_id: d0a3b261-3daf-4082-8bc5-e66326a6c382
+layout: normal
+mana_cost: {4}{R}{G}
+type_line: Creature — Beast
+power/toughness: 6/3
+oracle_text:
+  Mountaincycling {2}, forestcycling {2} ({2}, Discard this card: Search your library for a Mountain or Forest card, reveal it, put it into your hand, then shuffle.)
+keywords: Mountaincycling, Landcycling, Forestcycling, Typecycling, Cycling

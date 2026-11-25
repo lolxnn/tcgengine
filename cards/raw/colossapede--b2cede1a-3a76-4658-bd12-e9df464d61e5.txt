@@ -1,0 +1,7 @@
+name: Colossapede
+oracle_id: b2cede1a-3a76-4658-bd12-e9df464d61e5
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Insect
+power/toughness: 5/5
+oracle_text: (none)

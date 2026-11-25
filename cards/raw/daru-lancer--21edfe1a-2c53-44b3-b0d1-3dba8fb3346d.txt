@@ -1,0 +1,10 @@
+name: Daru Lancer
+oracle_id: 21edfe1a-2c53-44b3-b0d1-3dba8fb3346d
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/4
+oracle_text:
+  First strike
+  Morph {2}{W}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph, First strike

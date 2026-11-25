@@ -1,0 +1,9 @@
+(card "Skyshroud Falcon"
+  (oracle-id "877ab494-da90-4c26-a184-c6ba64ec30b5")
+  (cost {1}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

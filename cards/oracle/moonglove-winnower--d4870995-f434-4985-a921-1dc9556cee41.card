@@ -1,0 +1,8 @@
+(card "Moonglove Winnower"
+  (oracle-id "d4870995-f434-4985-a921-1dc9556cee41")
+  (cost {3}{B})
+  (types creature)
+  (subtypes elf rogue)
+  (pt 2 3)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

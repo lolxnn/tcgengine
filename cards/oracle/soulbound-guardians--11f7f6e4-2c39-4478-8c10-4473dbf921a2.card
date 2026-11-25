@@ -1,0 +1,9 @@
+(card "Soulbound Guardians"
+  (oracle-id "11f7f6e4-2c39-4478-8c10-4473dbf921a2")
+  (cost {4}{W})
+  (types creature)
+  (subtypes kor spirit)
+  (pt 4 5)
+  ; Defender, flying
+  (keyword defender)
+  (keyword flying))

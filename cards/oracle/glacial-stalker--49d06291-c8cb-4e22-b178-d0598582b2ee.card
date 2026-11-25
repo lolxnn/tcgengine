@@ -1,0 +1,8 @@
+(card "Glacial Stalker"
+  (oracle-id "49d06291-c8cb-4e22-b178-d0598582b2ee")
+  (cost {5}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 5)
+  ; Morph {4}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {4}{U}))

@@ -1,0 +1,10 @@
+(card "Jungle Weaver"
+  (oracle-id "a585186c-d7c2-4f8b-acdc-c5f9ab950398")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 5 6)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

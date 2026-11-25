@@ -1,0 +1,9 @@
+name: Alpine Watchdog
+oracle_id: 6a0419c3-4bfa-46c1-932b-fe10f2fa2ad7
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Dog
+power/toughness: 2/2
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Vigilance

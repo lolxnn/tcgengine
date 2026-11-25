@@ -1,0 +1,10 @@
+(card "Deft Duelist"
+  (oracle-id "2b6aaa8b-b90d-459f-95d4-9e00ee134f8e")
+  (cost {W}{U})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 1)
+  ; First strike
+  (keyword first-strike)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud))

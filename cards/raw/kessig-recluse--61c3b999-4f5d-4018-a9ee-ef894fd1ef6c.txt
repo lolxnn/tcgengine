@@ -1,0 +1,10 @@
+name: Kessig Recluse
+oracle_id: 61c3b999-4f5d-4018-a9ee-ef894fd1ef6c
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Spider
+power/toughness: 2/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Reach, Deathtouch

@@ -1,0 +1,9 @@
+name: Rhox War Monk
+oracle_id: 5c05c350-1b11-4dda-9de6-01c7e0f07ffc
+layout: normal
+mana_cost: {G}{W}{U}
+type_line: Creature — Rhino Monk
+power/toughness: 3/4
+oracle_text:
+  Lifelink
+keywords: Lifelink

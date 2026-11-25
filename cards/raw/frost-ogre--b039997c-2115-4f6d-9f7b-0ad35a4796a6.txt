@@ -1,0 +1,7 @@
+name: Frost Ogre
+oracle_id: b039997c-2115-4f6d-9f7b-0ad35a4796a6
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Ogre Warrior
+power/toughness: 5/3
+oracle_text: (none)

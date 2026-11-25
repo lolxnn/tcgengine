@@ -1,0 +1,7 @@
+name: Sundial, Dawn Tyrant
+oracle_id: 9ca808c5-9338-4199-a45b-df1a1a20625e
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Artifact Creature — Construct
+power/toughness: 3/3
+oracle_text: (none)

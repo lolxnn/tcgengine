@@ -1,0 +1,10 @@
+name: Grendel, Spawn of Knull
+oracle_id: a93f0735-9854-487d-b646-d55e2bee00c0
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Creature — Symbiote Dragon Villain
+power/toughness: 3/3
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Deathtouch, Flying

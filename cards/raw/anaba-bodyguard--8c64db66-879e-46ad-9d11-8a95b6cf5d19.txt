@@ -1,0 +1,9 @@
+name: Anaba Bodyguard
+oracle_id: 8c64db66-879e-46ad-9d11-8a95b6cf5d19
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Minotaur
+power/toughness: 2/3
+oracle_text:
+  First strike (This creature deals combat damage before creatures without first strike.)
+keywords: First strike

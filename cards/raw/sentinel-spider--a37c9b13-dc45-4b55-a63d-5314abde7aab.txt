@@ -1,0 +1,9 @@
+name: Sentinel Spider
+oracle_id: a37c9b13-dc45-4b55-a63d-5314abde7aab
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Spider
+power/toughness: 4/4
+oracle_text:
+  Reach, vigilance
+keywords: Reach, Vigilance

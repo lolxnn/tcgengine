@@ -1,0 +1,8 @@
+(card "Nimbus of the Isles"
+  (oracle-id "3d529824-8e82-4c44-8e28-ed3419740c11")
+  (cost {4}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 3)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying))

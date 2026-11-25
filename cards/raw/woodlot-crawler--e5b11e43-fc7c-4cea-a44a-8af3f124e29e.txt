@@ -1,0 +1,10 @@
+name: Woodlot Crawler
+oracle_id: e5b11e43-fc7c-4cea-a44a-8af3f124e29e
+layout: normal
+mana_cost: {U}{B}
+type_line: Creature — Insect
+power/toughness: 2/1
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  Protection from green
+keywords: Landwalk, Protection, Forestwalk

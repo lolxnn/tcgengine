@@ -1,0 +1,8 @@
+(card "Rootbreaker Wurm"
+  (oracle-id "d3edbb47-6892-4853-badc-cc01499d4e55")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 6 6)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample))

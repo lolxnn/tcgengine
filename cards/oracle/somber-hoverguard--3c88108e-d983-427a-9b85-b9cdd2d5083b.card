@@ -1,0 +1,10 @@
+(card "Somber Hoverguard"
+  (oracle-id "3c88108e-d983-427a-9b85-b9cdd2d5083b")
+  (cost {5}{U})
+  (types creature)
+  (subtypes drone)
+  (pt 3 2)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact)
+  ; Flying
+  (keyword flying))

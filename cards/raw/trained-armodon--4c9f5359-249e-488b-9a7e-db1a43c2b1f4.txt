@@ -1,0 +1,7 @@
+name: Trained Armodon
+oracle_id: 4c9f5359-249e-488b-9a7e-db1a43c2b1f4
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Elephant
+power/toughness: 3/3
+oracle_text: (none)

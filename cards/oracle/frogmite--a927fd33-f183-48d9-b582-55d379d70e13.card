@@ -1,0 +1,8 @@
+(card "Frogmite"
+  (oracle-id "a927fd33-f183-48d9-b582-55d379d70e13")
+  (cost {4})
+  (types artifact creature)
+  (subtypes frog)
+  (pt 2 2)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact))

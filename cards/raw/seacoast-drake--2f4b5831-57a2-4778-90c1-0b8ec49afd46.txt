@@ -1,0 +1,9 @@
+name: Seacoast Drake
+oracle_id: 2f4b5831-57a2-4778-90c1-0b8ec49afd46
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Drake
+power/toughness: 1/3
+oracle_text:
+  Flying
+keywords: Flying

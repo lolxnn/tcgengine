@@ -1,0 +1,8 @@
+(card "Humble Budoka"
+  (oracle-id "9508efe6-0528-4a13-9961-c2a1b05085a6")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human monk)
+  (pt 2 2)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud))

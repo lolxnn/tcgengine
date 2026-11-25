@@ -1,0 +1,8 @@
+(card "Komodo Rhino"
+  (oracle-id "7fe5cad0-8db8-4cb3-9d61-bda84477654d")
+  (cost {3}{R})
+  (types creature)
+  (subtypes lizard rhino)
+  (pt 5 2)
+  ; Trample (This creature can deal excess combat damage to the player it's attacking.)
+  (keyword trample))

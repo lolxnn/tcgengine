@@ -1,0 +1,9 @@
+name: Aven Sentry
+oracle_id: 36a600fe-91b4-46a0-97ee-0cea2b63ec8e
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Bird Soldier
+power/toughness: 3/2
+oracle_text:
+  Flying
+keywords: Flying

@@ -1,0 +1,8 @@
+(card "Elite Cat Warrior"
+  (oracle-id "9297e50f-f8a5-4793-b64d-a119404f94ce")
+  (cost {2}{G})
+  (types creature)
+  (subtypes cat warrior)
+  (pt 2 3)
+  ; Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  (keyword forestwalk))

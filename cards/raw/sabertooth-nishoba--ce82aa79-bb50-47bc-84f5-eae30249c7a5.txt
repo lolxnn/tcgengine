@@ -1,0 +1,9 @@
+name: Sabertooth Nishoba
+oracle_id: ce82aa79-bb50-47bc-84f5-eae30249c7a5
+layout: normal
+mana_cost: {4}{G}{W}
+type_line: Creature — Cat Beast Warrior
+power/toughness: 5/5
+oracle_text:
+  Trample, protection from blue and from red
+keywords: Protection, Trample

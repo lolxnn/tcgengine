@@ -1,0 +1,10 @@
+name: Archers of Qarsi
+oracle_id: ad6bdd24-5a32-4046-83ee-2fe51bf8bb7a
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Snake Archer
+power/toughness: 5/2
+oracle_text:
+  Defender
+  Reach (This creature can block creatures with flying.)
+keywords: Reach, Defender

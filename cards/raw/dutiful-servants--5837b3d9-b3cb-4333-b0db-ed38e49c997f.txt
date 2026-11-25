@@ -1,0 +1,7 @@
+name: Dutiful Servants
+oracle_id: 5837b3d9-b3cb-4333-b0db-ed38e49c997f
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Zombie
+power/toughness: 2/5
+oracle_text: (none)

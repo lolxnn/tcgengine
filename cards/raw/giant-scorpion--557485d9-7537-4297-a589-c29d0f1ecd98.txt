@@ -1,0 +1,9 @@
+name: Giant Scorpion
+oracle_id: 557485d9-7537-4297-a589-c29d0f1ecd98
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Scorpion
+power/toughness: 1/3
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Deathtouch

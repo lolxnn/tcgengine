@@ -1,0 +1,8 @@
+(card "Slinking Serpent"
+  (oracle-id "23875679-5c08-44ff-90b3-13a1a758e5f7")
+  (cost {2}{U}{B})
+  (types creature)
+  (subtypes serpent)
+  (pt 2 3)
+  ; Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  (keyword forestwalk))

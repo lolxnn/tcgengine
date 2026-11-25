@@ -1,0 +1,9 @@
+name: Angel of Retribution
+oracle_id: 248dcf69-b99e-4a71-b9b3-7fd865f873ab
+layout: normal
+mana_cost: {6}{W}
+type_line: Creature — Angel
+power/toughness: 5/5
+oracle_text:
+  Flying, first strike
+keywords: Flying, First strike

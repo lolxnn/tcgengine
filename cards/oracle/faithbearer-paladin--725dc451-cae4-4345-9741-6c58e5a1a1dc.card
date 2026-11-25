@@ -1,0 +1,8 @@
+(card "Faithbearer Paladin"
+  (oracle-id "725dc451-cae4-4345-9741-6c58e5a1a1dc")
+  (cost {4}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 4)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

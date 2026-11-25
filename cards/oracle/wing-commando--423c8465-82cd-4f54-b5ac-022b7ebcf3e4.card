@@ -1,0 +1,10 @@
+(card "Wing Commando"
+  (oracle-id "423c8465-82cd-4f54-b5ac-022b7ebcf3e4")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

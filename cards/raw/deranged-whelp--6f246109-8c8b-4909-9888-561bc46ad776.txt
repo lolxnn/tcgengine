@@ -1,0 +1,9 @@
+name: Deranged Whelp
+oracle_id: 6f246109-8c8b-4909-9888-561bc46ad776
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Wolf
+power/toughness: 2/1
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Menace

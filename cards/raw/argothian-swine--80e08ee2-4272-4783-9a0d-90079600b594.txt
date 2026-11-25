@@ -1,0 +1,9 @@
+name: Argothian Swine
+oracle_id: 80e08ee2-4272-4783-9a0d-90079600b594
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Boar
+power/toughness: 3/3
+oracle_text:
+  Trample
+keywords: Trample

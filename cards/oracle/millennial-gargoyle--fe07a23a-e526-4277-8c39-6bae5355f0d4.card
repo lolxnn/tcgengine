@@ -1,0 +1,8 @@
+(card "Millennial Gargoyle"
+  (oracle-id "fe07a23a-e526-4277-8c39-6bae5355f0d4")
+  (cost {4})
+  (types artifact creature)
+  (subtypes gargoyle)
+  (pt 2 2)
+  ; Flying
+  (keyword flying))

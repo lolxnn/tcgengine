@@ -1,0 +1,7 @@
+name: Nettle Swine
+oracle_id: fe412468-b506-4ed8-8fff-3987ef3dc2ee
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Boar
+power/toughness: 4/3
+oracle_text: (none)

@@ -1,0 +1,8 @@
+(card "Moss Kami"
+  (oracle-id "3ddd58a3-85f6-40ba-812f-057c0c4417a7")
+  (cost {5}{G})
+  (types creature)
+  (subtypes spirit)
+  (pt 5 5)
+  ; Trample
+  (keyword trample))

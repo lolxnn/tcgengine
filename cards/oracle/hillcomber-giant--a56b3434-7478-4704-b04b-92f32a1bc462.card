@@ -1,0 +1,8 @@
+(card "Hillcomber Giant"
+  (oracle-id "a56b3434-7478-4704-b04b-92f32a1bc462")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes giant scout)
+  (pt 3 3)
+  ; Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+  (keyword mountainwalk))

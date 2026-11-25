@@ -1,0 +1,8 @@
+(card "Cliff Threader"
+  (oracle-id "27882623-b5ad-49f2-b5ab-f0bdb93268a1")
+  (cost {1}{W})
+  (types creature)
+  (subtypes kor scout)
+  (pt 2 1)
+  ; Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+  (keyword mountainwalk))

@@ -1,0 +1,7 @@
+name: Nyxborn Colossus
+oracle_id: 4a74cccb-5d75-4362-9c9e-2622096544fe
+layout: normal
+mana_cost: {3}{G}{G}{G}
+type_line: Enchantment Creature — Giant
+power/toughness: 6/7
+oracle_text: (none)

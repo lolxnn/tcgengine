@@ -1,0 +1,7 @@
+name: Elvish Ranger
+oracle_id: 092f2c34-1f75-4998-b219-2cf1ca73656d
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Ranger
+power/toughness: 4/1
+oracle_text: (none)

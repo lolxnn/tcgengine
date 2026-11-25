@@ -1,0 +1,7 @@
+name: Queen's Bay Soldier
+oracle_id: b288c863-5377-473d-a628-bb199993a29c
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Vampire Soldier
+power/toughness: 2/2
+oracle_text: (none)

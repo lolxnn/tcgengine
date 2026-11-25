@@ -1,0 +1,8 @@
+(card "Gold-Forged Sentinel"
+  (oracle-id "c338fb29-2dd2-4f76-ba3d-fa6770adcce8")
+  (cost {6})
+  (types artifact creature)
+  (subtypes chimera)
+  (pt 4 4)
+  ; Flying
+  (keyword flying))

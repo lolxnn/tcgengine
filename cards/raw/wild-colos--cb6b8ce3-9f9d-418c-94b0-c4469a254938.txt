@@ -1,0 +1,9 @@
+name: Wild Colos
+oracle_id: cb6b8ce3-9f9d-418c-94b0-c4469a254938
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goat Beast
+power/toughness: 2/2
+oracle_text:
+  Haste
+keywords: Haste

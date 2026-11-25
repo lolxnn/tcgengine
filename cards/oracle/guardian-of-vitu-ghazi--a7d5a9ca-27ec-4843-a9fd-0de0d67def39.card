@@ -1,0 +1,10 @@
+(card "Guardian of Vitu-Ghazi"
+  (oracle-id "a7d5a9ca-27ec-4843-a9fd-0de0d67def39")
+  (cost {6}{G}{W})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 7)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Vigilance
+  (keyword vigilance))

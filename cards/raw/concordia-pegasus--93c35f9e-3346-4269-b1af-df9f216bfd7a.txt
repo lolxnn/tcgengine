@@ -1,0 +1,9 @@
+name: Concordia Pegasus
+oracle_id: 93c35f9e-3346-4269-b1af-df9f216bfd7a
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Pegasus
+power/toughness: 1/3
+oracle_text:
+  Flying
+keywords: Flying

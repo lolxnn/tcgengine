@@ -1,0 +1,10 @@
+name: Battering Craghorn
+oracle_id: a084bca4-fe72-443e-adf4-ab5456c7e699
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Goat Beast
+power/toughness: 3/1
+oracle_text:
+  First strike
+  Morph {1}{R}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph, First strike

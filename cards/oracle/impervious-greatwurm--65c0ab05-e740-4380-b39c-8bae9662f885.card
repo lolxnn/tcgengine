@@ -1,0 +1,10 @@
+(card "Impervious Greatwurm"
+  (oracle-id "65c0ab05-e740-4380-b39c-8bae9662f885")
+  (cost {7}{G}{G}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 16 16)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Indestructible
+  (keyword indestructible))

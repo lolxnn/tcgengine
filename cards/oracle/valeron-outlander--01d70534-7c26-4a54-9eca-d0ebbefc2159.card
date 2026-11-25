@@ -1,0 +1,8 @@
+(card "Valeron Outlander"
+  (oracle-id "01d70534-7c26-4a54-9eca-d0ebbefc2159")
+  (cost {G}{W})
+  (types creature)
+  (subtypes human scout)
+  (pt 2 2)
+  ; Protection from black
+  (static (affect this (protection (color black)))))

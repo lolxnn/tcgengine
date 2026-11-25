@@ -1,0 +1,9 @@
+(card "Crazed Skirge"
+  (oracle-id "72a53d9e-0645-4024-a90f-73b05c2284c6")
+  (cost {3}{B})
+  (types creature)
+  (subtypes phyrexian imp)
+  (pt 2 2)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste))

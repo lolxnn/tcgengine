@@ -1,0 +1,9 @@
+name: Viashino Spearhunter
+oracle_id: bf302113-7f2e-4ceb-a26f-1fd6e010be8a
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Lizard Warrior
+power/toughness: 2/1
+oracle_text:
+  First strike (This creature deals combat damage before creatures without first strike.)
+keywords: First strike

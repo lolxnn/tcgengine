@@ -1,0 +1,9 @@
+name: Guma
+oracle_id: a9cbf2ed-9896-41b5-b17f-e2fcb3cb82fa
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Cat
+power/toughness: 2/2
+oracle_text:
+  Protection from blue
+keywords: Protection

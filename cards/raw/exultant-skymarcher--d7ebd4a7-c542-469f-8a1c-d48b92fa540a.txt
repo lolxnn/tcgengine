@@ -1,0 +1,9 @@
+name: Exultant Skymarcher
+oracle_id: d7ebd4a7-c542-469f-8a1c-d48b92fa540a
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Vampire Soldier
+power/toughness: 2/3
+oracle_text:
+  Flying
+keywords: Flying

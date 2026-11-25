@@ -1,0 +1,7 @@
+name: Rumbling Baloth
+oracle_id: 3191c6ca-4d25-4ba3-bfe1-4aeab1295573
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Beast
+power/toughness: 4/4
+oracle_text: (none)

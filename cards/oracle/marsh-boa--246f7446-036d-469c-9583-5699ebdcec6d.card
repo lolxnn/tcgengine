@@ -1,0 +1,8 @@
+(card "Marsh Boa"
+  (oracle-id "246f7446-036d-469c-9583-5699ebdcec6d")
+  (cost {G})
+  (types creature)
+  (subtypes snake)
+  (pt 1 1)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk))

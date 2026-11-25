@@ -1,0 +1,9 @@
+name: Bog Raiders
+oracle_id: 60824fae-20ed-4122-82c9-e99a1b679c54
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie
+power/toughness: 2/2
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

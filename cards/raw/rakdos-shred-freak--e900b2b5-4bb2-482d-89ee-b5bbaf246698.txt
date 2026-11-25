@@ -1,0 +1,9 @@
+name: Rakdos Shred-Freak
+oracle_id: e900b2b5-4bb2-482d-89ee-b5bbaf246698
+layout: normal
+mana_cost: {B/R}{B/R}
+type_line: Creature — Human Berserker
+power/toughness: 2/1
+oracle_text:
+  Haste
+keywords: Haste

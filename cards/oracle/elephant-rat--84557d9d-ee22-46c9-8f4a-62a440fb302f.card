@@ -1,0 +1,8 @@
+(card "Elephant-Rat"
+  (oracle-id "84557d9d-ee22-46c9-8f4a-62a440fb302f")
+  (cost {1}{B})
+  (types creature)
+  (subtypes elephant rat)
+  (pt 1 3)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace))

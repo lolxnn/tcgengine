@@ -1,0 +1,9 @@
+name: Anaconda
+oracle_id: 3eff03f1-2c5f-4c59-b465-a8c4cd05e1ba
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Snake
+power/toughness: 3/3
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

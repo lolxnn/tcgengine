@@ -1,0 +1,10 @@
+(card "Ringwarden Owl"
+  (oracle-id "4a8b3316-a01a-4206-bbed-d7aac6c834bd")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 3 3)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

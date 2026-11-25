@@ -1,0 +1,12 @@
+(card "Winged Coatl"
+  (oracle-id "11369d8b-6443-43c3-a60f-dd920a4e8c08")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes snake)
+  (pt 1 1)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

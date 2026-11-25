@@ -1,0 +1,5 @@
+name: Whip-Spine Drake
+oracle_id: 70e165a1-494a-4728-8d7e-1a9f306414db
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If Whip-Spine Drake is face down and blocked by a creature without flying, turning it face up won't cause it to become unblocked or stop the blocking creature from dealing combat damage to it.

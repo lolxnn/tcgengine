@@ -1,0 +1,9 @@
+name: Desert Drake
+oracle_id: ce8f4eb4-08b8-404b-9147-1e28c1b14a65
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Drake
+power/toughness: 2/2
+oracle_text:
+  Flying
+keywords: Flying

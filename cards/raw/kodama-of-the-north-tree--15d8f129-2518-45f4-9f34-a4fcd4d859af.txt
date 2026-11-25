@@ -1,0 +1,10 @@
+name: Kodama of the North Tree
+oracle_id: 15d8f129-2518-45f4-9f34-a4fcd4d859af
+layout: normal
+mana_cost: {2}{G}{G}{G}
+type_line: Legendary Creature — Spirit
+power/toughness: 6/4
+oracle_text:
+  Trample
+  Shroud (This creature can't be the target of spells or abilities.)
+keywords: Shroud, Trample

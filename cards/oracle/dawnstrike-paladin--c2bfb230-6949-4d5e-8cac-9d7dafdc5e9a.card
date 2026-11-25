@@ -1,0 +1,10 @@
+(card "Dawnstrike Paladin"
+  (oracle-id "c2bfb230-6949-4d5e-8cac-9d7dafdc5e9a")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 4)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

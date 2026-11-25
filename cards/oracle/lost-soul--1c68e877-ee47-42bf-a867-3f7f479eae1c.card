@@ -1,0 +1,8 @@
+(card "Lost Soul"
+  (oracle-id "1c68e877-ee47-42bf-a867-3f7f479eae1c")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes spirit minion)
+  (pt 2 1)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk))

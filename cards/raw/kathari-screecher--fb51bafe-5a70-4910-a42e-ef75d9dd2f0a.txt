@@ -1,0 +1,10 @@
+name: Kathari Screecher
+oracle_id: fb51bafe-5a70-4910-a42e-ef75d9dd2f0a
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Bird Soldier
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Unearth {2}{U} ({2}{U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+keywords: Flying, Unearth

@@ -1,0 +1,7 @@
+name: Silverback Ape
+oracle_id: a72f9437-d652-4a64-99df-a307a6dd9a0d
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Ape
+power/toughness: 5/5
+oracle_text: (none)

@@ -1,0 +1,9 @@
+name: Sokka, Wolf Cove's Protector
+oracle_id: 7dd518f9-1ddd-4950-add3-fc21f675f4dc
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Warrior Ally
+power/toughness: 3/3
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Vigilance

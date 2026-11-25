@@ -1,0 +1,9 @@
+(card "Voice of Reason"
+  (oracle-id "372e2d6e-427c-4152-b936-27dcf536ca84")
+  (cost {3}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 2 2)
+  ; Flying, protection from blue
+  (keyword flying)
+  (static (affect this (protection (color blue)))))

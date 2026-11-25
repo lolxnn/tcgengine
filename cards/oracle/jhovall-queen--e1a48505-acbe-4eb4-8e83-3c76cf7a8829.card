@@ -1,0 +1,8 @@
+(card "Jhovall Queen"
+  (oracle-id "e1a48505-acbe-4eb4-8e83-3c76cf7a8829")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes cat rebel)
+  (pt 4 7)
+  ; Vigilance
+  (keyword vigilance))

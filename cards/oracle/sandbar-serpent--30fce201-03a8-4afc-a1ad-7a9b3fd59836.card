@@ -1,0 +1,8 @@
+(card "Sandbar Serpent"
+  (oracle-id "30fce201-03a8-4afc-a1ad-7a9b3fd59836")
+  (cost {4}{U})
+  (types creature)
+  (subtypes serpent)
+  (pt 3 4)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

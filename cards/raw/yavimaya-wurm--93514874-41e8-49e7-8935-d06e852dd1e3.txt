@@ -1,0 +1,9 @@
+name: Yavimaya Wurm
+oracle_id: 93514874-41e8-49e7-8935-d06e852dd1e3
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 6/4
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Trample

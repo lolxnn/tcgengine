@@ -1,0 +1,8 @@
+(card "Fire Nation Soldier"
+  (oracle-id "6a15fad7-8171-4bce-bb39-fe3a8175f8fa")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 2)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste))

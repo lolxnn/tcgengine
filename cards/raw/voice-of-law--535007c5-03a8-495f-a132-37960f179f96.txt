@@ -1,0 +1,9 @@
+name: Voice of Law
+oracle_id: 535007c5-03a8-495f-a132-37960f179f96
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Angel
+power/toughness: 2/2
+oracle_text:
+  Flying, protection from red
+keywords: Flying, Protection

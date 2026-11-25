@@ -1,0 +1,7 @@
+name: Vampire Noble
+oracle_id: e85d957b-35a8-48a9-8d63-90e3c680e0dd
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Vampire Noble
+power/toughness: 3/2
+oracle_text: (none)

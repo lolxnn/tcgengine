@@ -1,0 +1,9 @@
+name: Haunted Guardian
+oracle_id: 20b9bc53-7f6d-4616-a2df-5783ab577707
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Construct
+power/toughness: 2/1
+oracle_text:
+  Defender, first strike
+keywords: First strike, Defender

@@ -1,0 +1,9 @@
+name: Huatli's Snubhorn
+oracle_id: 8516d8ba-b3f9-4c45-8d70-5dab476e478f
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Dinosaur
+power/toughness: 2/2
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Vigilance

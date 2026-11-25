@@ -1,0 +1,9 @@
+name: Wild Ox
+oracle_id: a6aa245c-b620-486c-864b-0ea4e9bc4048
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Ox
+power/toughness: 3/3
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

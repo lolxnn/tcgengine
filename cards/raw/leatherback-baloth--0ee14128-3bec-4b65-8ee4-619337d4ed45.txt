@@ -1,0 +1,7 @@
+name: Leatherback Baloth
+oracle_id: 0ee14128-3bec-4b65-8ee4-619337d4ed45
+layout: normal
+mana_cost: {G}{G}{G}
+type_line: Creature — Beast
+power/toughness: 4/5
+oracle_text: (none)

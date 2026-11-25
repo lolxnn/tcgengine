@@ -1,0 +1,9 @@
+(card "Highspire Mantis"
+  (oracle-id "6adff11d-5126-4a4b-b182-e2700d406995")
+  (cost {2}{R}{W})
+  (types creature)
+  (subtypes insect)
+  (pt 3 3)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample))

@@ -1,0 +1,9 @@
+name: Voice of Grace
+oracle_id: 7338f964-b7d8-4491-b933-7d8b7d1b56ed
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Angel
+power/toughness: 2/2
+oracle_text:
+  Flying, protection from black
+keywords: Flying, Protection

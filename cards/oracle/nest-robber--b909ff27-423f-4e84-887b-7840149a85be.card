@@ -1,0 +1,8 @@
+(card "Nest Robber"
+  (oracle-id "b909ff27-423f-4e84-887b-7840149a85be")
+  (cost {1}{R})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 2 1)
+  ; Haste
+  (keyword haste))

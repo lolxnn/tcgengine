@@ -75,7 +75,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-harness
 
-- **`src/lib.rs`** (641 lines): Runs games: the card pool (vanilla cards from `cards/raw/`, everything else compiled from `cards/oracle/` with the prelude), a deterministic random agent, random setups, and a …
+- **`src/lib.rs`** (644 lines): Runs games: the card pool (vanilla cards from `cards/raw/`, everything else compiled from `cards/oracle/` with the prelude), a deterministic random agent, random setups, and a …
   - types: `Skip`, `Driver`, `Spec`, `SetCard`
   - fns: `repo_root`, `parse_raw`, `vanilla_pool`, `oracle_pool`, `oracle_pool_skipping`, `pool`, `keywords`, `db_skipping`, `db`, `random_setup`, `random_setup_n`, `random_commander_setup`, `pool_of`, `random_setup_among`, `random_response`, `par_seeds`, `par_seeds_on`, `play_out`, `start`, `pending`, `decider`, `answer`, `pass_until`, `find`, `pay`, `owed`, `cast`, `activate`, `tap_for_mana`, `scenario_start`, `scenario_start_n`, `scenario_with`, `scenario_with_n`, `scenario_start_db`, `scenario`, `scenario_n`, `set_status`
 - **`src/xmage.rs`** (1559 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
@@ -111,7 +111,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `finish_pay`, `bind_paid`, `convokable`, `delvable`, `flexible_takes`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `tap_power`, `finish_tap_power`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
 - **`src/cast/resolve.rs`** (207 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`
-- **`src/chars.rs`** (1886 lines): Characteristics and the projection (P5; v0.5 §5.4).
+- **`src/chars.rs`** (1891 lines): Characteristics and the projection (P5; v0.5 §5.4).
   - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `RuleKey`, `EventRule`, `Layer`, `Pass`, `Inst`, `Find`, `Partial`, `Hyp`
   - fns: `printed`, `ident`, `is`, `intrinsic_mana`, `has`, `effect`, `layer_of`, `colors_of`, `gains_subtypes`, `own_subtypes`, `reads_pt`, `face_card`, `room_chars`, `base_chars`, `card_chars`, `mana_source`, `chars`, `chars_as_cast`, `creatures`, `with_projection`, `projection_now`, `statics_of`, `instantiate`, `subjects_env`, `recorded`, `project_hypothetical`, `project`, `project_with`, `project_now`, `depends`, `pt_reader`, `pt_amounts`, `apply_keyword_counters`, `apply_counters`, `apply_layer`, `legal_mods`, `legal_mods_env`, `cost_change`, `cost_change_of`, `ability_cost`, `event_rules`, `cant_lose`, `chars_or_lki`, `unbestowed`, `recorded_copy`, `apply_exceptions`, `copy_effects`, `last_copy_effect`, `copiable_values`, `copy_source`, `source_chars`, `cant_win`, `grant_values`, `ability_instances`, `card_abilities`, `zones_in`
 - **`src/combat.rs`** (212 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).

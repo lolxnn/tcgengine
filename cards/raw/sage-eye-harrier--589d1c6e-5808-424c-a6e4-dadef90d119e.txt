@@ -1,0 +1,10 @@
+name: Sage-Eye Harrier
+oracle_id: 589d1c6e-5808-424c-a6e4-dadef90d119e
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Bird Warrior
+power/toughness: 1/5
+oracle_text:
+  Flying
+  Morph {3}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Flying, Morph

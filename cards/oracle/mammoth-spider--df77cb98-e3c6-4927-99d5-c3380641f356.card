@@ -1,0 +1,8 @@
+(card "Mammoth Spider"
+  (oracle-id "df77cb98-e3c6-4927-99d5-c3380641f356")
+  (cost {4}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 3 5)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

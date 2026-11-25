@@ -1,0 +1,8 @@
+(card "Sunspire Griffin"
+  (oracle-id "0f51ab3d-aae9-4d8d-a881-e8835dcd7866")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes griffin)
+  (pt 2 3)
+  ; Flying
+  (keyword flying))

@@ -1,0 +1,8 @@
+(card "Umara Entangler"
+  (oracle-id "d32cf19d-a974-4161-851d-dcbf37069e26")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk rogue ally)
+  (pt 2 1)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

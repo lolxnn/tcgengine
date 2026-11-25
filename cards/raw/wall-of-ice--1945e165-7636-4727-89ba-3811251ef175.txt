@@ -1,0 +1,9 @@
+name: Wall of Ice
+oracle_id: 1945e165-7636-4727-89ba-3811251ef175
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Wall
+power/toughness: 0/7
+oracle_text:
+  Defender (This creature can't attack.)
+keywords: Defender

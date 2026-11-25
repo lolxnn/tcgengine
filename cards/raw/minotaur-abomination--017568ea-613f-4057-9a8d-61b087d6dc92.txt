@@ -1,0 +1,7 @@
+name: Minotaur Abomination
+oracle_id: 017568ea-613f-4057-9a8d-61b087d6dc92
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Zombie Minotaur
+power/toughness: 4/6
+oracle_text: (none)

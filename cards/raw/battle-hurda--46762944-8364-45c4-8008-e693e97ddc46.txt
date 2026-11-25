@@ -1,0 +1,9 @@
+name: Battle Hurda
+oracle_id: 46762944-8364-45c4-8008-e693e97ddc46
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Giant
+power/toughness: 3/3
+oracle_text:
+  First strike
+keywords: First strike

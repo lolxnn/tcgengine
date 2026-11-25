@@ -1,0 +1,9 @@
+name: Thunder Spirit
+oracle_id: 6efad3d6-4886-4b62-a4ff-bc0622f9672a
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Elemental Spirit
+power/toughness: 2/2
+oracle_text:
+  Flying, first strike
+keywords: Flying, First strike

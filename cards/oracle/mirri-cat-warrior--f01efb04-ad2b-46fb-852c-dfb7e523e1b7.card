@@ -1,0 +1,11 @@
+(card "Mirri, Cat Warrior"
+  (oracle-id "f01efb04-ad2b-46fb-852c-dfb7e523e1b7")
+  (cost {1}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes cat warrior)
+  (pt 2 3)
+  ; First strike, forestwalk, vigilance (This creature deals combat damage before creatures without first strike, it can't be blocked as long as defending player controls a Forest, and attacking doesn't cause this creature to tap.)
+  (keyword first-strike)
+  (keyword forestwalk)
+  (keyword vigilance))

@@ -1,0 +1,8 @@
+(card "Standing Troops"
+  (oracle-id "9e9d5242-424d-4f61-b625-806295dbb0c7")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 4)
+  ; Vigilance
+  (keyword vigilance))

@@ -1,0 +1,7 @@
+name: Cyclops of One-Eyed Pass
+oracle_id: 78922912-d7b9-47cc-8908-f44d7cc3fc4b
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Cyclops
+power/toughness: 5/2
+oracle_text: (none)

@@ -1,0 +1,10 @@
+name: Plumeveil
+oracle_id: 14fa0771-cf2b-4563-98b2-ff4ee24bce21
+layout: normal
+mana_cost: {W/U}{W/U}{W/U}
+type_line: Creature — Elemental
+power/toughness: 4/4
+oracle_text:
+  Flash
+  Defender, flying
+keywords: Flying, Flash, Defender

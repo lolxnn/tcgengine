@@ -1,0 +1,9 @@
+name: Ramirez DePietro
+oracle_id: 48b9c510-03ed-41cb-8c17-16110d447490
+layout: normal
+mana_cost: {3}{U}{B}{B}
+type_line: Legendary Creature — Human Pirate
+power/toughness: 4/3
+oracle_text:
+  First strike
+keywords: First strike

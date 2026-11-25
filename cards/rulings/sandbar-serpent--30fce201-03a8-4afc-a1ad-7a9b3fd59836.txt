@@ -1,0 +1,5 @@
+name: Sandbar Serpent
+oracle_id: 30fce201-03a8-4afc-a1ad-7a9b3fd59836
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.

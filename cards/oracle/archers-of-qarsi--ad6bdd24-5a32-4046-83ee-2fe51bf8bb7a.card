@@ -1,0 +1,10 @@
+(card "Archers of Qarsi"
+  (oracle-id "ad6bdd24-5a32-4046-83ee-2fe51bf8bb7a")
+  (cost {3}{G})
+  (types creature)
+  (subtypes snake archer)
+  (pt 5 2)
+  ; Defender
+  (keyword defender)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

@@ -1,0 +1,9 @@
+name: Esper Cormorants
+oracle_id: aeb6cb00-e8bd-4610-aa39-29663d9c9160
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Artifact Creature — Bird
+power/toughness: 3/3
+oracle_text:
+  Flying
+keywords: Flying

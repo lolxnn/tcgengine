@@ -1,0 +1,8 @@
+(card "Knight of the Tusk"
+  (oracle-id "524d81fb-33f5-4e77-ae41-477b91e67be4")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 7)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance))

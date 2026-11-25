@@ -1,0 +1,10 @@
+name: Sidisi's Pet
+oracle_id: 9b183d76-1dee-4ecf-9226-e1aa600b1247
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Ape
+power/toughness: 1/4
+oracle_text:
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  Morph {1}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Lifelink, Morph

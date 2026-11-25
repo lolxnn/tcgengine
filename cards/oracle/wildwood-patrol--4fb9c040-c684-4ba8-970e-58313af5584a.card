@@ -1,0 +1,8 @@
+(card "Wildwood Patrol"
+  (oracle-id "4fb9c040-c684-4ba8-970e-58313af5584a")
+  (cost {2}{G})
+  (types creature)
+  (subtypes centaur scout)
+  (pt 4 2)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample))

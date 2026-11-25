@@ -1,0 +1,9 @@
+(card "Angel of Retribution"
+  (oracle-id "248dcf69-b99e-4a71-b9b3-7fd865f873ab")
+  (cost {6}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 5 5)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike))

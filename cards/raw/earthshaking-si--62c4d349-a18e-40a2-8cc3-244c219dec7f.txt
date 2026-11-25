@@ -1,0 +1,9 @@
+name: Earthshaking Si
+oracle_id: 62c4d349-a18e-40a2-8cc3-244c219dec7f
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Beast
+power/toughness: 5/5
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Trample

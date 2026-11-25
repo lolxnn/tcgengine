@@ -1,0 +1,9 @@
+(card "Cerodon Yearling"
+  (oracle-id "6db09a0a-6c8e-4829-9b55-00745f0587b5")
+  (cost {R}{W})
+  (types creature)
+  (subtypes beast)
+  (pt 2 2)
+  ; Vigilance, haste
+  (keyword vigilance)
+  (keyword haste))

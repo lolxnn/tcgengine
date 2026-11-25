@@ -1,0 +1,8 @@
+(card "Gorn Captain"
+  (oracle-id "60ff591d-170d-410a-9710-510e811f9827")
+  (cost {3}{G})
+  (types creature)
+  (subtypes gorn soldier)
+  (pt 4 3)
+  ; Trample (This creature can deal excess combat damage to the player it's attacking.)
+  (keyword trample))

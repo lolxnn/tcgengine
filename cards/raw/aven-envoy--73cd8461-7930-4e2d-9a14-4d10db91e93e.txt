@@ -1,0 +1,9 @@
+name: Aven Envoy
+oracle_id: 73cd8461-7930-4e2d-9a14-4d10db91e93e
+layout: normal
+mana_cost: {U}
+type_line: Creature — Bird Soldier
+power/toughness: 0/2
+oracle_text:
+  Flying
+keywords: Flying

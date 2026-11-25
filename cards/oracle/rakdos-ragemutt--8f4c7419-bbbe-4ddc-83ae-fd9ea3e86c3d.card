@@ -1,0 +1,9 @@
+(card "Rakdos Ragemutt"
+  (oracle-id "8f4c7419-bbbe-4ddc-83ae-fd9ea3e86c3d")
+  (cost {3}{B}{R})
+  (types creature)
+  (subtypes elemental dog)
+  (pt 3 3)
+  ; Lifelink, haste
+  (keyword lifelink)
+  (keyword haste))

@@ -1,0 +1,7 @@
+name: Undead Minotaur
+oracle_id: 19b25d09-563f-4159-9ce0-c0343564bd3b
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Minotaur
+power/toughness: 2/3
+oracle_text: (none)

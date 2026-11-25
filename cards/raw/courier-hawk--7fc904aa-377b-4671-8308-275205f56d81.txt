@@ -1,0 +1,9 @@
+name: Courier Hawk
+oracle_id: 7fc904aa-377b-4671-8308-275205f56d81
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Bird
+power/toughness: 1/2
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

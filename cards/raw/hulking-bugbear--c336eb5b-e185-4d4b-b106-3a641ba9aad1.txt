@@ -1,0 +1,9 @@
+name: Hulking Bugbear
+oracle_id: c336eb5b-e185-4d4b-b106-3a641ba9aad1
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Goblin
+power/toughness: 3/3
+oracle_text:
+  Haste
+keywords: Haste

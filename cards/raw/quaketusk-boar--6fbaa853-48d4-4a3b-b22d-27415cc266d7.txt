@@ -1,0 +1,9 @@
+name: Quaketusk Boar
+oracle_id: 6fbaa853-48d4-4a3b-b22d-27415cc266d7
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Elemental Boar
+power/toughness: 5/5
+oracle_text:
+  Reach, trample, haste
+keywords: Reach, Haste, Trample

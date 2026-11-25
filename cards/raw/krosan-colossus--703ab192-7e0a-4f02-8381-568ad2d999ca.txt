@@ -1,0 +1,9 @@
+name: Krosan Colossus
+oracle_id: 703ab192-7e0a-4f02-8381-568ad2d999ca
+layout: normal
+mana_cost: {6}{G}{G}{G}
+type_line: Creature — Beast
+power/toughness: 9/9
+oracle_text:
+  Morph {6}{G}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

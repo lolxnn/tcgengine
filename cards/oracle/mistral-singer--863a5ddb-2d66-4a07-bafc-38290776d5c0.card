@@ -1,0 +1,10 @@
+(card "Mistral Singer"
+  (oracle-id "863a5ddb-2d66-4a07-bafc-38290776d5c0")
+  (cost {2}{U})
+  (types creature)
+  (subtypes siren)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

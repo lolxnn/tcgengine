@@ -1,0 +1,9 @@
+name: Pale Recluse
+oracle_id: 488ca652-653b-4bb3-891c-874efdd418ff
+source: Scryfall rulings API
+
+- 2009-05-01 (wotc): A landcycling ability lets you search for any card in your library with the stated land type. It doesn’t have to be a basic land.
+- 2009-05-01 (wotc): Landcycling is a form of cycling. Any ability that triggers on a card being cycled also triggers on a card being landcycled. Any ability that stops a cycling ability from being activated also stops a landcycling ability from being activated.
+- 2009-05-01 (wotc): Unlike the normal cycling ability, landcycling doesn’t allow you to draw a card. Instead, it lets you search your library for a land card of the specified land type, reveal it, put it into your hand, then shuffle your library.
+- 2009-05-01 (wotc): You can choose to find any card with the appropriate land type, including nonbasic lands. You can also choose not to find a card, even if there is a land card with the appropriate type in your library.
+- 2009-05-01 (wotc): You may only activate one landcycling ability at a time. You must specify which landcycling ability you are activating as you cycle this card, not as the ability resolves.

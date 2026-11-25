@@ -1,0 +1,8 @@
+(card "Zombie Outlander"
+  (oracle-id "857524d5-9b5c-42ac-a6cf-2d9bfebd7015")
+  (cost {U}{B})
+  (types creature)
+  (subtypes zombie scout)
+  (pt 2 2)
+  ; Protection from green
+  (static (affect this (protection (color green)))))

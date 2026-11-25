@@ -1,0 +1,8 @@
+(card "Wall of Granite"
+  (oracle-id "8445094f-008b-491a-977c-e8582d5ab72c")
+  (cost {2}{R})
+  (types creature)
+  (subtypes wall)
+  (pt 0 7)
+  ; Defender (This creature can't attack.)
+  (keyword defender))

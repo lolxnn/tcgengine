@@ -1,0 +1,9 @@
+name: Aerial Responder
+oracle_id: 69b1b0ec-9db0-48d1-a7b5-71281aca16fe
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Dwarf Soldier
+power/toughness: 2/3
+oracle_text:
+  Flying, vigilance, lifelink
+keywords: Flying, Lifelink, Vigilance

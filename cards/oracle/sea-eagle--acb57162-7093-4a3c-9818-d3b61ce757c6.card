@@ -1,0 +1,8 @@
+(card "Sea Eagle"
+  (oracle-id "acb57162-7093-4a3c-9818-d3b61ce757c6")
+  (cost {1}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying
+  (keyword flying))

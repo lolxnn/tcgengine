@@ -1,0 +1,8 @@
+(card "Moor Fiend"
+  (oracle-id "ff1fd718-ee97-425c-b8bf-97fea192c631")
+  (cost {3}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 3 3)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk))

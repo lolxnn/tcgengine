@@ -1,0 +1,10 @@
+name: Air Response Unit
+oracle_id: 18a22d9f-81bc-4ed5-bd83-e3f8ec5e38c8
+layout: normal
+mana_cost: {2}{W}
+type_line: Artifact — Vehicle
+power/toughness: 3/3
+oracle_text:
+  Flying, vigilance
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Flying, Vigilance, Crew

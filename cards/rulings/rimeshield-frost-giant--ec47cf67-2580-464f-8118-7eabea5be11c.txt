@@ -1,0 +1,5 @@
+name: Rimeshield Frost Giant
+oracle_id: ec47cf67-2580-464f-8118-7eabea5be11c
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): If a player casts a spell that targets multiple permanents their opponent controls with ward, each of those ward abilities will trigger. If that player doesn't pay for all of them, the spell will be countered.

@@ -1,0 +1,11 @@
+(card "Hill Gigas"
+  (oracle-id "137594f7-2422-461b-a3ae-7ce3c135e0c7")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes giant)
+  (pt 5 4)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype mountain) {2}))

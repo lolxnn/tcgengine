@@ -1,0 +1,8 @@
+(card "Zealous Guardian"
+  (oracle-id "508fdfb1-87d6-4342-a05a-01158f253896")
+  (cost {W/U})
+  (types creature)
+  (subtypes kithkin soldier)
+  (pt 1 1)
+  ; Flash
+  (keyword flash))

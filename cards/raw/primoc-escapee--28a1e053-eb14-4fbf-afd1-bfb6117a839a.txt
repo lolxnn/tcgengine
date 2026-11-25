@@ -1,0 +1,10 @@
+name: Primoc Escapee
+oracle_id: 28a1e053-eb14-4fbf-afd1-bfb6117a839a
+layout: normal
+mana_cost: {6}{U}
+type_line: Creature — Bird Beast
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Flying, Cycling

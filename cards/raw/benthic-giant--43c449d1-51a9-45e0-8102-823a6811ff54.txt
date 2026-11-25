@@ -1,0 +1,9 @@
+name: Benthic Giant
+oracle_id: 43c449d1-51a9-45e0-8102-823a6811ff54
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Giant
+power/toughness: 4/5
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof

@@ -1,0 +1,8 @@
+(card "Halberdier"
+  (oracle-id "1c3c23b5-b771-4117-83b5-febf7e96281a")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human barbarian)
+  (pt 3 1)
+  ; First strike
+  (keyword first-strike))

@@ -1,0 +1,9 @@
+name: Tempest Drake
+oracle_id: ff0086e0-706f-4474-9b5e-a1591235bf9b
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Creature — Drake
+power/toughness: 2/2
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

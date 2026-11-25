@@ -1,0 +1,9 @@
+name: Plated Spider
+oracle_id: 15163c99-9388-4225-b707-4e057b2adfbc
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Spider
+power/toughness: 4/4
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

@@ -1,0 +1,8 @@
+(card "Soltari Foot Soldier"
+  (oracle-id "6ccb3ac8-0509-431b-a196-d3cbf4fa80ae")
+  (cost {W})
+  (types creature)
+  (subtypes soltari soldier)
+  (pt 1 1)
+  ; Shadow (This creature can block or be blocked by only creatures with shadow.)
+  (keyword shadow))

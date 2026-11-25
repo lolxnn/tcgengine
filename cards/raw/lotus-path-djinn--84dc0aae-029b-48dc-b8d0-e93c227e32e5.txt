@@ -1,0 +1,10 @@
+name: Lotus Path Djinn
+oracle_id: 84dc0aae-029b-48dc-b8d0-e93c227e32e5
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Djinn Monk
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+keywords: Flying, Prowess

@@ -1,0 +1,10 @@
+name: Arboretum Elemental
+oracle_id: 1708d60d-30af-4184-bc95-2f7a7aed4a6e
+layout: normal
+mana_cost: {7}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 7/5
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof, Convoke

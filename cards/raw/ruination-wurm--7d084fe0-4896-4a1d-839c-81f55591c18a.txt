@@ -1,0 +1,7 @@
+name: Ruination Wurm
+oracle_id: 7d084fe0-4896-4a1d-839c-81f55591c18a
+layout: normal
+mana_cost: {4}{R}{G}
+type_line: Creature — Wurm
+power/toughness: 7/6
+oracle_text: (none)

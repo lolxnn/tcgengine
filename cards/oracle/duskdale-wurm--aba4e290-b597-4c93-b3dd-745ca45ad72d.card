@@ -1,0 +1,8 @@
+(card "Duskdale Wurm"
+  (oracle-id "aba4e290-b597-4c93-b3dd-745ca45ad72d")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 7 7)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample))

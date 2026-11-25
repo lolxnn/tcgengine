@@ -1,0 +1,9 @@
+(card "Goblin Striker"
+  (oracle-id "c991d1b8-3adb-4854-9fd3-83f06aeb3941")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin berserker)
+  (pt 1 1)
+  ; First strike, haste
+  (keyword first-strike)
+  (keyword haste))

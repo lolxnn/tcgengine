@@ -1,0 +1,9 @@
+name: The Whizzer, Classic Speedster
+oracle_id: aa86bce1-9cde-44d8-9455-24502221f31d
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Human Hero
+power/toughness: 3/3
+oracle_text:
+  First strike, haste
+keywords: First strike, Haste

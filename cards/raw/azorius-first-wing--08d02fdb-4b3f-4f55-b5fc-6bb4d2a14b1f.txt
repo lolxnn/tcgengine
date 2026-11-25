@@ -1,0 +1,9 @@
+name: Azorius First-Wing
+oracle_id: 08d02fdb-4b3f-4f55-b5fc-6bb4d2a14b1f
+layout: normal
+mana_cost: {W}{U}
+type_line: Creature — Griffin
+power/toughness: 2/2
+oracle_text:
+  Flying, protection from enchantments
+keywords: Flying, Protection

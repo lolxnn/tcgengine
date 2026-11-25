@@ -1,0 +1,9 @@
+name: Lucent Liminid
+oracle_id: cf02b774-2b3a-4459-bf59-e5d291691e77
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Enchantment Creature — Elemental
+power/toughness: 3/3
+oracle_text:
+  Flying
+keywords: Flying

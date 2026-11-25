@@ -1,0 +1,9 @@
+name: Nightwind Glider
+oracle_id: 9a642db9-c337-481c-b260-11e01f64e68e
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Rebel
+power/toughness: 2/1
+oracle_text:
+  Flying, protection from black
+keywords: Flying, Protection

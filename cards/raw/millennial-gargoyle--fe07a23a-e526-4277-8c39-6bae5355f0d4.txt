@@ -1,0 +1,9 @@
+name: Millennial Gargoyle
+oracle_id: fe07a23a-e526-4277-8c39-6bae5355f0d4
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Gargoyle
+power/toughness: 2/2
+oracle_text:
+  Flying
+keywords: Flying

@@ -1,0 +1,8 @@
+(card "Zodiac Snake"
+  (oracle-id "b97c4d9a-8ea0-40d0-839a-afcd785e807e")
+  (cost {2}{B})
+  (types creature)
+  (subtypes snake)
+  (pt 2 2)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk))

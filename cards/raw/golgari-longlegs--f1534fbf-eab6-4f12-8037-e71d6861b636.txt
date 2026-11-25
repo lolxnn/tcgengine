@@ -1,0 +1,7 @@
+name: Golgari Longlegs
+oracle_id: f1534fbf-eab6-4f12-8037-e71d6861b636
+layout: normal
+mana_cost: {3}{B/G}{B/G}
+type_line: Creature — Insect
+power/toughness: 5/4
+oracle_text: (none)

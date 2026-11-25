@@ -1,0 +1,8 @@
+(card "Zodiac Ox"
+  (oracle-id "9c9e71d9-a636-4574-8b7e-e6dd0f71c7c8")
+  (cost {3}{G})
+  (types creature)
+  (subtypes ox)
+  (pt 3 3)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk))

@@ -1,0 +1,10 @@
+(card "Sidisi's Pet"
+  (oracle-id "9b183d76-1dee-4ecf-9226-e1aa600b1247")
+  (cost {3}{B})
+  (types creature)
+  (subtypes zombie ape)
+  (pt 1 4)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink)
+  ; Morph {1}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {1}{B}))

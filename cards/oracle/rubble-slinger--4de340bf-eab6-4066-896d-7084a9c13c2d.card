@@ -1,0 +1,8 @@
+(card "Rubble Slinger"
+  (oracle-id "4de340bf-eab6-4066-896d-7084a9c13c2d")
+  (cost {2}{R/G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 3)
+  ; Reach
+  (keyword reach))

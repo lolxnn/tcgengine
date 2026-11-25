@@ -1,0 +1,9 @@
+name: Zodiac Snake
+oracle_id: b97c4d9a-8ea0-40d0-839a-afcd785e807e
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Snake
+power/toughness: 2/2
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

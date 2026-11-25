@@ -1,0 +1,8 @@
+(card "Ogre Sentry"
+  (oracle-id "263b3472-b437-4889-af5e-c7537abb6cb6")
+  (cost {1}{R})
+  (types creature)
+  (subtypes ogre warrior)
+  (pt 3 3)
+  ; Defender
+  (keyword defender))

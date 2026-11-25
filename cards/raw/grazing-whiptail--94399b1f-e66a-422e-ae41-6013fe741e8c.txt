@@ -1,0 +1,9 @@
+name: Grazing Whiptail
+oracle_id: 94399b1f-e66a-422e-ae41-6013fe741e8c
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 3/4
+oracle_text:
+  Reach
+keywords: Reach

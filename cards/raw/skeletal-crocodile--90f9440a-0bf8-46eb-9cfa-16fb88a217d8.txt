@@ -1,0 +1,7 @@
+name: Skeletal Crocodile
+oracle_id: 90f9440a-0bf8-46eb-9cfa-16fb88a217d8
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Crocodile Skeleton
+power/toughness: 5/1
+oracle_text: (none)

@@ -1,0 +1,10 @@
+name: Aerie Bowmasters
+oracle_id: 43ace4d5-9006-4bad-bd17-3d368c20564d
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Dog Archer
+power/toughness: 3/4
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Megamorph {5}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)
+keywords: Reach, Megamorph

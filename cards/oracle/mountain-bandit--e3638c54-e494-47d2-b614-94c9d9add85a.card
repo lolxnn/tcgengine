@@ -1,0 +1,8 @@
+(card "Mountain Bandit"
+  (oracle-id "e3638c54-e494-47d2-b614-94c9d9add85a")
+  (cost {R})
+  (types creature)
+  (subtypes human soldier rogue)
+  (pt 1 1)
+  ; Haste
+  (keyword haste))

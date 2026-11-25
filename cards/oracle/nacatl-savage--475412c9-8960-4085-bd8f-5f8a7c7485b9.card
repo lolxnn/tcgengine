@@ -1,0 +1,8 @@
+(card "Nacatl Savage"
+  (oracle-id "475412c9-8960-4085-bd8f-5f8a7c7485b9")
+  (cost {1}{G})
+  (types creature)
+  (subtypes cat warrior)
+  (pt 2 1)
+  ; Protection from artifacts
+  (static (affect this (protection artifact))))

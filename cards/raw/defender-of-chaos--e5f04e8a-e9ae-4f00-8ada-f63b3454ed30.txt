@@ -1,0 +1,10 @@
+name: Defender of Chaos
+oracle_id: e5f04e8a-e9ae-4f00-8ada-f63b3454ed30
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Knight
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Protection from white
+keywords: Protection, Flash

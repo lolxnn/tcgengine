@@ -1,0 +1,8 @@
+(card "Ankle Biter"
+  (oracle-id "ee8f16ba-cbf0-4286-b26c-d78dd35bee17")
+  (cost {G})
+  (types creature)
+  (subtypes snake)
+  (pt 1 1)
+  ; Deathtouch
+  (keyword deathtouch))

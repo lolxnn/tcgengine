@@ -1,0 +1,7 @@
+name: Lowland Giant
+oracle_id: 041cc2d0-eb67-484e-8da1-e91ddb2b3f70
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Giant
+power/toughness: 4/3
+oracle_text: (none)

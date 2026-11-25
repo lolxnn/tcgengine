@@ -1,0 +1,10 @@
+name: Nephalia Seakite
+oracle_id: 379ef166-a29f-4715-8ce4-9d7d567e4e91
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Bird
+power/toughness: 2/3
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying
+keywords: Flying, Flash

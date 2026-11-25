@@ -1,0 +1,9 @@
+name: Scalebane's Elite
+oracle_id: c04dc6fe-06fc-4e5b-87da-6b8b262a214f
+layout: normal
+mana_cost: {3}{G}{W}
+type_line: Creature — Human Soldier
+power/toughness: 4/4
+oracle_text:
+  Protection from black
+keywords: Protection

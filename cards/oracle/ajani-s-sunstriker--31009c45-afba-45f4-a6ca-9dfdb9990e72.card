@@ -1,0 +1,8 @@
+(card "Ajani's Sunstriker"
+  (oracle-id "31009c45-afba-45f4-a6ca-9dfdb9990e72")
+  (cost {W}{W})
+  (types creature)
+  (subtypes cat cleric)
+  (pt 2 2)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

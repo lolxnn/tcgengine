@@ -1,0 +1,9 @@
+name: Assault Zeppelid
+oracle_id: 8049dbff-6b57-454a-a2e6-7e2ae39bb606
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Creature — Beast
+power/toughness: 3/3
+oracle_text:
+  Flying, trample
+keywords: Flying, Trample

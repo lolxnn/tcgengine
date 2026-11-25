@@ -1,0 +1,7 @@
+name: Yargle and Multani
+oracle_id: 980e1721-3717-4425-95a4-938dbf2ac661
+layout: normal
+mana_cost: {3}{B}{B}{G}
+type_line: Legendary Creature — Frog Spirit Elemental
+power/toughness: 18/6
+oracle_text: (none)

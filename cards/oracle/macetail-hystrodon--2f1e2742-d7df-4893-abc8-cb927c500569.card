@@ -1,0 +1,11 @@
+(card "Macetail Hystrodon"
+  (oracle-id "2f1e2742-d7df-4893-abc8-cb927c500569")
+  (cost {6}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 4 4)
+  ; First strike, haste
+  (keyword first-strike)
+  (keyword haste)
+  ; Cycling {3} ({3}, Discard this card: Draw a card.)
+  (keyword cycling {3}))

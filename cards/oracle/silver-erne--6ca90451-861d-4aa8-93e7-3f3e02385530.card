@@ -1,0 +1,9 @@
+(card "Silver Erne"
+  (oracle-id "6ca90451-861d-4aa8-93e7-3f3e02385530")
+  (cost {3}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 2 2)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample))

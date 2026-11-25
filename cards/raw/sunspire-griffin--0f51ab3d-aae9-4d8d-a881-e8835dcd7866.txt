@@ -1,0 +1,9 @@
+name: Sunspire Griffin
+oracle_id: 0f51ab3d-aae9-4d8d-a881-e8835dcd7866
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Griffin
+power/toughness: 2/3
+oracle_text:
+  Flying
+keywords: Flying

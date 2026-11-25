@@ -1,0 +1,7 @@
+name: Nema Siltlurker
+oracle_id: f4542dff-1ba1-4b15-beaf-51a7a42782cf
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Lizard
+power/toughness: 3/5
+oracle_text: (none)

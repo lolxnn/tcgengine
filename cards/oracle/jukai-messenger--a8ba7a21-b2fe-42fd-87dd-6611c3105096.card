@@ -1,0 +1,8 @@
+(card "Jukai Messenger"
+  (oracle-id "a8ba7a21-b2fe-42fd-87dd-6611c3105096")
+  (cost {G})
+  (types creature)
+  (subtypes human monk)
+  (pt 1 1)
+  ; Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  (keyword forestwalk))

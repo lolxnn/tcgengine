@@ -1,0 +1,9 @@
+name: Spiked Baloth
+oracle_id: e873b9c2-1346-4f36-aa48-da58112792db
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Beast
+power/toughness: 4/2
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Trample

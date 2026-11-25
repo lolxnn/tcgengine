@@ -1,0 +1,8 @@
+(card "Zodiac Pig"
+  (oracle-id "eb0a0515-7fa4-4319-9fc3-7a31c608ce9b")
+  (cost {3}{B})
+  (types creature)
+  (subtypes boar)
+  (pt 3 3)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk))

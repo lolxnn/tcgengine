@@ -1,0 +1,9 @@
+name: Skyshroud Falcon
+oracle_id: 877ab494-da90-4c26-a184-c6ba64ec30b5
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

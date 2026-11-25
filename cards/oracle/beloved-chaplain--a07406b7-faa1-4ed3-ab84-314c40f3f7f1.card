@@ -1,0 +1,8 @@
+(card "Beloved Chaplain"
+  (oracle-id "a07406b7-faa1-4ed3-ab84-314c40f3f7f1")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; Protection from creatures
+  (static (affect this (protection creature))))

@@ -1,0 +1,10 @@
+name: Faerie Invaders
+oracle_id: df7580fb-4c37-4c09-8785-e320cb124621
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Faerie Rogue
+power/toughness: 3/3
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying
+keywords: Flying, Flash

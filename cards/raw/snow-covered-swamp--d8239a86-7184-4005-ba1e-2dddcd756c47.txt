@@ -1,0 +1,7 @@
+name: Snow-Covered Swamp
+oracle_id: d8239a86-7184-4005-ba1e-2dddcd756c47
+layout: normal
+mana_cost: 
+type_line: Basic Snow Land — Swamp
+oracle_text:
+  ({T}: Add {B}.)

@@ -1,0 +1,10 @@
+name: Moaning Wall
+oracle_id: 7bf22390-a6c0-4da6-9f05-e66628f72079
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Wall
+power/toughness: 0/5
+oracle_text:
+  Defender
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Defender, Cycling

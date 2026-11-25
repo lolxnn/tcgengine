@@ -1,0 +1,8 @@
+(card "Djinn of the Lamp"
+  (oracle-id "72b42c63-fe4d-4823-9692-30fb5bab384a")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes djinn)
+  (pt 5 6)
+  ; Flying
+  (keyword flying))

@@ -1,0 +1,9 @@
+name: Lightning Visionary
+oracle_id: 3ad5af12-1741-427d-92c4-6a730cd4faa2
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Minotaur Shaman
+power/toughness: 2/1
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+keywords: Prowess

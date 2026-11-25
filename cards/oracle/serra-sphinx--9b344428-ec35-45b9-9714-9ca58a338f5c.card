@@ -1,0 +1,9 @@
+(card "Serra Sphinx"
+  (oracle-id "9b344428-ec35-45b9-9714-9ca58a338f5c")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes sphinx)
+  (pt 4 4)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

@@ -1,0 +1,8 @@
+(card "Roc Hunter"
+  (oracle-id "0ed811b7-6ead-4906-9e40-9096b735e271")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 1)
+  ; Reach
+  (keyword reach))

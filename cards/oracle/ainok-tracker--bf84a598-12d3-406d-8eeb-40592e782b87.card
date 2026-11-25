@@ -1,0 +1,10 @@
+(card "Ainok Tracker"
+  (oracle-id "bf84a598-12d3-406d-8eeb-40592e782b87")
+  (cost {5}{R})
+  (types creature)
+  (subtypes dog scout)
+  (pt 3 3)
+  ; First strike
+  (keyword first-strike)
+  ; Morph {4}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {4}{R}))

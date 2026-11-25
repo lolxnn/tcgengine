@@ -1,0 +1,9 @@
+name: Vulshok Berserker
+oracle_id: 694f7e51-7b8b-4f00-bd77-a52eded4aaa1
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Berserker
+power/toughness: 3/2
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+keywords: Haste

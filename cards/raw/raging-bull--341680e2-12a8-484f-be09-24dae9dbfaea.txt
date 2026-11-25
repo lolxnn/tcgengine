@@ -1,0 +1,7 @@
+name: Raging Bull
+oracle_id: 341680e2-12a8-484f-be09-24dae9dbfaea
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Ox
+power/toughness: 2/2
+oracle_text: (none)

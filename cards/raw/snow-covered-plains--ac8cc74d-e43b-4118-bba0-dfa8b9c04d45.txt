@@ -1,0 +1,7 @@
+name: Snow-Covered Plains
+oracle_id: ac8cc74d-e43b-4118-bba0-dfa8b9c04d45
+layout: normal
+mana_cost: 
+type_line: Basic Snow Land — Plains
+oracle_text:
+  ({T}: Add {W}.)

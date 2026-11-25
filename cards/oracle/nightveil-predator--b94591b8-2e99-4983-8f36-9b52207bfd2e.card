@@ -1,0 +1,11 @@
+(card "Nightveil Predator"
+  (oracle-id "b94591b8-2e99-4983-8f36-9b52207bfd2e")
+  (cost {U}{U}{B}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 3 3)
+  ; Flying, deathtouch
+  (keyword flying)
+  (keyword deathtouch)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

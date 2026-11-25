@@ -1,0 +1,7 @@
+name: Dromoka Warrior
+oracle_id: f62998a7-898f-494f-89a1-624f6236033b
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Warrior
+power/toughness: 3/1
+oracle_text: (none)

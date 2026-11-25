@@ -1,0 +1,9 @@
+name: Mountain Bandit
+oracle_id: e3638c54-e494-47d2-b614-94c9d9add85a
+layout: normal
+mana_cost: {R}
+type_line: Creature — Human Soldier Rogue
+power/toughness: 1/1
+oracle_text:
+  Haste
+keywords: Haste

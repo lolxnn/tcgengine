@@ -1,0 +1,9 @@
+name: Cerulean Wyvern
+oracle_id: 7a7f37a3-9e99-4d3d-b705-b074fb3e9b3e
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Drake
+power/toughness: 3/3
+oracle_text:
+  Flying, protection from green
+keywords: Flying, Protection

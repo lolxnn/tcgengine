@@ -1,0 +1,9 @@
+name: Havoc Devils
+oracle_id: be1c2607-091a-41e7-ae4c-73c7e5689739
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Devil
+power/toughness: 4/3
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Trample

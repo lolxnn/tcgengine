@@ -1,0 +1,9 @@
+name: Guardian Lions
+oracle_id: 9291f31d-6953-4fe1-9a88-b8dd09fde89c
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Cat
+power/toughness: 1/6
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Vigilance

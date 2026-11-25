@@ -1,0 +1,9 @@
+name: Deadly Insect
+oracle_id: 98273b0d-2b41-486b-9498-30a692c03982
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Insect
+power/toughness: 6/1
+oracle_text:
+  Shroud (This creature can't be the target of spells or abilities.)
+keywords: Shroud

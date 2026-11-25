@@ -1,0 +1,9 @@
+name: Charging Monstrosaur
+oracle_id: 21dd60d5-76c8-469e-8c4e-112e377d2d59
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Dinosaur
+power/toughness: 5/5
+oracle_text:
+  Trample, haste
+keywords: Haste, Trample

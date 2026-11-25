@@ -1,0 +1,10 @@
+name: Striped Riverwinder
+oracle_id: 725972de-4816-44cf-a2a5-4326c3bc1b4b
+layout: normal
+mana_cost: {6}{U}
+type_line: Creature — Serpent
+power/toughness: 5/5
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  Cycling {U} ({U}, Discard this card: Draw a card.)
+keywords: Hexproof, Cycling

@@ -1,0 +1,8 @@
+(card "Tenement Crasher"
+  (oracle-id "ee11cecc-4772-4bb2-9af8-a2a99eb037f9")
+  (cost {5}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 5 4)
+  ; Haste
+  (keyword haste))

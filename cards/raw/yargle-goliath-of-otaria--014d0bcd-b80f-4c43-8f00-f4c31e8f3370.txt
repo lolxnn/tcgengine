@@ -1,0 +1,7 @@
+name: Yargle, Goliath of Otaria
+oracle_id: 014d0bcd-b80f-4c43-8f00-f4c31e8f3370
+layout: normal
+mana_cost: {4}{U}
+type_line: Legendary Creature — Frog Spirit
+power/toughness: 3/9
+oracle_text: (none)

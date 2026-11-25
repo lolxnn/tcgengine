@@ -1,0 +1,8 @@
+(card "Tel-Jilad Chosen"
+  (oracle-id "de6854d1-bdb0-4b9a-b442-08d4d90a538d")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 2 1)
+  ; Protection from artifacts
+  (static (affect this (protection artifact))))

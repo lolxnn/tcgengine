@@ -1,0 +1,10 @@
+(card "Living Tempest"
+  (oracle-id "d684553a-f225-49af-90eb-399f55ef65df")
+  (cost {4}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 3)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying))

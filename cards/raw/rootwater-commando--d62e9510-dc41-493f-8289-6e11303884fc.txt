@@ -1,0 +1,9 @@
+name: Rootwater Commando
+oracle_id: d62e9510-dc41-493f-8289-6e11303884fc
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Merfolk
+power/toughness: 2/2
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+keywords: Landwalk, Islandwalk

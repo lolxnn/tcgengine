@@ -1,0 +1,8 @@
+(card "Goliath Spider"
+  (oracle-id "17415789-159e-43cf-93f8-9926405ee8f1")
+  (cost {6}{G}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 7 6)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

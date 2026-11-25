@@ -1,0 +1,7 @@
+name: Lizard Warrior
+oracle_id: 123337af-f976-4956-949f-c650da812113
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Lizard Warrior
+power/toughness: 4/2
+oracle_text: (none)

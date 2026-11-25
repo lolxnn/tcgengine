@@ -1,0 +1,8 @@
+(card "Fighting Drake"
+  (oracle-id "b13cc6be-ee35-491e-a437-f7fc191f24c7")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 4)
+  ; Flying
+  (keyword flying))

@@ -1,0 +1,9 @@
+(card "Sewn-Eye Drake"
+  (oracle-id "994cf8bb-c900-448f-b055-ecc2ee6cf9e2")
+  (cost {2}{U/R}{B})
+  (types creature)
+  (subtypes zombie drake)
+  (pt 3 1)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste))

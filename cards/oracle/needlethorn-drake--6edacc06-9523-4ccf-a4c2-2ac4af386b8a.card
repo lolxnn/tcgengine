@@ -1,0 +1,9 @@
+(card "Needlethorn Drake"
+  (oracle-id "6edacc06-9523-4ccf-a4c2-2ac4af386b8a")
+  (cost {G}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 1 1)
+  ; Flying, deathtouch
+  (keyword flying)
+  (keyword deathtouch))

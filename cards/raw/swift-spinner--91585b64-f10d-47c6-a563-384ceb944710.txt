@@ -1,0 +1,10 @@
+name: Swift Spinner
+oracle_id: 91585b64-f10d-47c6-a563-384ceb944710
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Spider
+power/toughness: 2/3
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Reach (This creature can block creatures with flying.)
+keywords: Reach, Flash

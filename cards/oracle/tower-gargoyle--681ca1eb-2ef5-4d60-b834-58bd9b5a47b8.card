@@ -1,0 +1,8 @@
+(card "Tower Gargoyle"
+  (oracle-id "681ca1eb-2ef5-4d60-b834-58bd9b5a47b8")
+  (cost {1}{W}{U}{B})
+  (types artifact creature)
+  (subtypes gargoyle)
+  (pt 4 4)
+  ; Flying
+  (keyword flying))

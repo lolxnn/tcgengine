@@ -1,0 +1,9 @@
+name: Taoist Hermit
+oracle_id: 960b1251-12af-4766-8df1-bb98e7e967f5
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Mystic
+power/toughness: 2/2
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof

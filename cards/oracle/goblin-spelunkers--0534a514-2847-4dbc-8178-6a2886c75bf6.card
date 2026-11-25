@@ -1,0 +1,8 @@
+(card "Goblin Spelunkers"
+  (oracle-id "0534a514-2847-4dbc-8178-6a2886c75bf6")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+  (keyword mountainwalk))

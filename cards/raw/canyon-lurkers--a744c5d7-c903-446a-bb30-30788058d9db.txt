@@ -1,0 +1,9 @@
+name: Canyon Lurkers
+oracle_id: a744c5d7-c903-446a-bb30-30788058d9db
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Human Rogue
+power/toughness: 5/2
+oracle_text:
+  Morph {3}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

@@ -1,0 +1,9 @@
+name: Talas Air Ship
+oracle_id: 8cb3f047-bd8b-4a34-8a2b-ced2cc0487eb
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Pirate
+power/toughness: 3/2
+oracle_text:
+  Flying
+keywords: Flying

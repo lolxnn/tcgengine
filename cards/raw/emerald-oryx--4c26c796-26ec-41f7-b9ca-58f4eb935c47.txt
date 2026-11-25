@@ -1,0 +1,9 @@
+name: Emerald Oryx
+oracle_id: 4c26c796-26ec-41f7-b9ca-58f4eb935c47
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Antelope
+power/toughness: 2/3
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+keywords: Landwalk, Forestwalk

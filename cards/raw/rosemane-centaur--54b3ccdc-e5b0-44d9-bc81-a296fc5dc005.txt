@@ -1,0 +1,10 @@
+name: Rosemane Centaur
+oracle_id: 54b3ccdc-e5b0-44d9-bc81-a296fc5dc005
+layout: normal
+mana_cost: {3}{G}{W}
+type_line: Creature — Centaur Soldier
+power/toughness: 4/4
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Vigilance
+keywords: Vigilance, Convoke

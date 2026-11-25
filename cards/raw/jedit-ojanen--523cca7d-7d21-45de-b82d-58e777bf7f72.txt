@@ -1,0 +1,7 @@
+name: Jedit Ojanen
+oracle_id: 523cca7d-7d21-45de-b82d-58e777bf7f72
+layout: normal
+mana_cost: {4}{W}{W}{U}
+type_line: Legendary Creature — Cat Warrior
+power/toughness: 5/5
+oracle_text: (none)

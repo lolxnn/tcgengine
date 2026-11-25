@@ -1,0 +1,8 @@
+(card "Woodland Changeling"
+  (oracle-id "338f0ab6-f744-4e5a-a358-05e71b93758d")
+  (cost {1}{G})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 2 2)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling))

@@ -1,0 +1,10 @@
+(card "Wall of Light"
+  (oracle-id "d0c05cad-6e14-4726-b7fc-8f2fc7df7267")
+  (cost {2}{W})
+  (types creature)
+  (subtypes wall)
+  (pt 1 5)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; Protection from black
+  (static (affect this (protection (color black)))))

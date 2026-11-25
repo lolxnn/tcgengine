@@ -1,0 +1,7 @@
+name: Nyxborn Courser
+oracle_id: a9b345ea-3e34-48cf-8ab8-887c2b67df9c
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Enchantment Creature — Centaur Scout
+power/toughness: 2/4
+oracle_text: (none)

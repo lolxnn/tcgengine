@@ -1,0 +1,10 @@
+name: Furnace Host Charger
+oracle_id: fea60c45-cc36-4dd1-8475-23a9361e370d
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Phyrexian Giant
+power/toughness: 5/5
+oracle_text:
+  Haste
+  Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+keywords: Mountaincycling, Landcycling, Haste, Typecycling, Cycling

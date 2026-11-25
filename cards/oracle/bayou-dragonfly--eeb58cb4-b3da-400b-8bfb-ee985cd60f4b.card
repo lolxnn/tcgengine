@@ -1,0 +1,9 @@
+(card "Bayou Dragonfly"
+  (oracle-id "eeb58cb4-b3da-400b-8bfb-ee985cd60f4b")
+  (cost {1}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; Flying; swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword flying)
+  (keyword swampwalk))

@@ -1,0 +1,10 @@
+(card "Faerie Invaders"
+  (oracle-id "df7580fb-4c37-4c09-8785-e320cb124621")
+  (cost {4}{U})
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 3 3)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Flying
+  (keyword flying))

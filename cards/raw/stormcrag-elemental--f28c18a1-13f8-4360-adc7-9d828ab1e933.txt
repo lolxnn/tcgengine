@@ -1,0 +1,10 @@
+name: Stormcrag Elemental
+oracle_id: f28c18a1-13f8-4360-adc7-9d828ab1e933
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Elemental
+power/toughness: 5/5
+oracle_text:
+  Trample
+  Megamorph {4}{R}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)
+keywords: Trample, Megamorph

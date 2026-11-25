@@ -1,0 +1,9 @@
+name: Geist of the Moors
+oracle_id: 5c9d814b-4257-47bc-a1df-c3480bc038ba
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Spirit
+power/toughness: 3/1
+oracle_text:
+  Flying
+keywords: Flying

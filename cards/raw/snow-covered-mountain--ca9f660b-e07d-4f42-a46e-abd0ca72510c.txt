@@ -1,0 +1,7 @@
+name: Snow-Covered Mountain
+oracle_id: ca9f660b-e07d-4f42-a46e-abd0ca72510c
+layout: normal
+mana_cost: 
+type_line: Basic Snow Land — Mountain
+oracle_text:
+  ({T}: Add {R}.)

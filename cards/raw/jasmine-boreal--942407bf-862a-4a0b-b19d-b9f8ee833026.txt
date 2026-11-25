@@ -1,0 +1,7 @@
+name: Jasmine Boreal
+oracle_id: 942407bf-862a-4a0b-b19d-b9f8ee833026
+layout: normal
+mana_cost: {3}{G}{W}
+type_line: Legendary Creature — Human
+power/toughness: 4/5
+oracle_text: (none)

@@ -1,0 +1,8 @@
+(card "Kelinore Bat"
+  (oracle-id "552dcf9f-ff4a-4057-a93e-62f5527050c9")
+  (cost {2}{B})
+  (types creature)
+  (subtypes bat)
+  (pt 2 1)
+  ; Flying
+  (keyword flying))

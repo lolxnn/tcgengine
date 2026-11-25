@@ -1,0 +1,10 @@
+name: Whip-Spine Drake
+oracle_id: 70e165a1-494a-4728-8d7e-1a9f306414db
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Drake
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Morph {2}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Flying, Morph

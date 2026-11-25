@@ -1,0 +1,8 @@
+(card "Affa Protector"
+  (oracle-id "5b38a1e4-a6af-4094-9392-70a87759e20d")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier ally)
+  (pt 1 4)
+  ; Vigilance
+  (keyword vigilance))

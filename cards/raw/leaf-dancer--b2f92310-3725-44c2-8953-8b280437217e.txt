@@ -1,0 +1,9 @@
+name: Leaf Dancer
+oracle_id: b2f92310-3725-44c2-8953-8b280437217e
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Centaur
+power/toughness: 2/2
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+keywords: Landwalk, Forestwalk

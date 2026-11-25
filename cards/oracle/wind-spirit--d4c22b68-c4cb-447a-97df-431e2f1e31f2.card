@@ -1,0 +1,10 @@
+(card "Wind Spirit"
+  (oracle-id "d4c22b68-c4cb-447a-97df-431e2f1e31f2")
+  (cost {4}{U})
+  (types creature)
+  (subtypes elemental spirit)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace))

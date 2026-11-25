@@ -1,0 +1,8 @@
+(card "Karoo Meerkat"
+  (oracle-id "871549e6-24c0-4fbd-8b71-ba8639b0ee47")
+  (cost {1}{G})
+  (types creature)
+  (subtypes mongoose)
+  (pt 2 1)
+  ; Protection from blue
+  (static (affect this (protection (color blue)))))

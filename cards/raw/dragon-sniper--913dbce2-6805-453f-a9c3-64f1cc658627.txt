@@ -1,0 +1,9 @@
+name: Dragon Sniper
+oracle_id: 913dbce2-6805-453f-a9c3-64f1cc658627
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Archer
+power/toughness: 1/1
+oracle_text:
+  Reach, vigilance, deathtouch
+keywords: Reach, Vigilance, Deathtouch

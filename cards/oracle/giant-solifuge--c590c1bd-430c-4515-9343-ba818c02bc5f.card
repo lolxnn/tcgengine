@@ -1,0 +1,10 @@
+(card "Giant Solifuge"
+  (oracle-id "c590c1bd-430c-4515-9343-ba818c02bc5f")
+  (cost {2}{R/G}{R/G})
+  (types creature)
+  (subtypes insect)
+  (pt 4 1)
+  ; Trample; haste; shroud (This creature can't be the target of spells or abilities.)
+  (keyword trample)
+  (keyword haste)
+  (keyword shroud))

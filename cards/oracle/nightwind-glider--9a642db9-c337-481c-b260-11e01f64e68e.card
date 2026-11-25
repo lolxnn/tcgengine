@@ -1,0 +1,9 @@
+(card "Nightwind Glider"
+  (oracle-id "9a642db9-c337-481c-b260-11e01f64e68e")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human rebel)
+  (pt 2 1)
+  ; Flying, protection from black
+  (keyword flying)
+  (static (affect this (protection (color black)))))

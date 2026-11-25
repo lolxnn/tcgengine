@@ -1,0 +1,9 @@
+name: Suntail Hawk
+oracle_id: a8d31e2f-7b2e-4135-8074-9e6ef778bd80
+layout: normal
+mana_cost: {W}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying
+keywords: Flying

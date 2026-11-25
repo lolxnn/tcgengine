@@ -1,0 +1,9 @@
+(card "Silver Knight"
+  (oracle-id "aa7cd6e6-35a6-4c18-9d66-dc2a95206401")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; First strike, protection from red
+  (keyword first-strike)
+  (static (affect this (protection (color red)))))

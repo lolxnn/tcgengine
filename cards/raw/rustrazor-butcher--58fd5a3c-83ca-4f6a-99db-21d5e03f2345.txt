@@ -1,0 +1,10 @@
+name: Rustrazor Butcher
+oracle_id: 58fd5a3c-83ca-4f6a-99db-21d5e03f2345
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/2
+oracle_text:
+  First strike
+  Wither (This deals damage to creatures in the form of -1/-1 counters.)
+keywords: First strike, Wither

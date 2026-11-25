@@ -1,0 +1,9 @@
+name: Quicksilver, Pietro Maximoff
+oracle_id: c5c1fb0f-b9cf-48a0-a4ea-e995e222e4b4
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Mutant Hero
+power/toughness: 3/2
+oracle_text:
+  Haste (This creature can attack and {T} as soon as he comes under your control.)
+keywords: Haste

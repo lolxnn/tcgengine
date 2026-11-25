@@ -1,0 +1,10 @@
+(card "Sun-Dappled Celebrant"
+  (oracle-id "27c87371-697e-4ca6-a7f4-d99215d908bc")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes treefolk cleric)
+  (pt 5 6)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Vigilance
+  (keyword vigilance))

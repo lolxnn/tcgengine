@@ -1,0 +1,9 @@
+name: Silver Knight
+oracle_id: aa7cd6e6-35a6-4c18-9d66-dc2a95206401
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  First strike, protection from red
+keywords: First strike, Protection

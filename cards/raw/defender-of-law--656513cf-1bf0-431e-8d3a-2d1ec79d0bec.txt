@@ -1,0 +1,10 @@
+name: Defender of Law
+oracle_id: 656513cf-1bf0-431e-8d3a-2d1ec79d0bec
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Protection from red
+keywords: Protection, Flash

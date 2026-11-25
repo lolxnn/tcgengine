@@ -1,0 +1,8 @@
+(card "Concordia Pegasus"
+  (oracle-id "93c35f9e-3346-4269-b1af-df9f216bfd7a")
+  (cost {1}{W})
+  (types creature)
+  (subtypes pegasus)
+  (pt 1 3)
+  ; Flying
+  (keyword flying))

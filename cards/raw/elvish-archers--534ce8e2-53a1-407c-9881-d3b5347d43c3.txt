@@ -1,0 +1,9 @@
+name: Elvish Archers
+oracle_id: 534ce8e2-53a1-407c-9881-d3b5347d43c3
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Archer
+power/toughness: 2/1
+oracle_text:
+  First strike
+keywords: First strike

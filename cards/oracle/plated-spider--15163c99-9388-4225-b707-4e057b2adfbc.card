@@ -1,0 +1,8 @@
+(card "Plated Spider"
+  (oracle-id "15163c99-9388-4225-b707-4e057b2adfbc")
+  (cost {4}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 4 4)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

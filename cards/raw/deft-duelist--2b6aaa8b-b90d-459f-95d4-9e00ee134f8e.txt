@@ -1,0 +1,10 @@
+name: Deft Duelist
+oracle_id: 2b6aaa8b-b90d-459f-95d4-9e00ee134f8e
+layout: normal
+mana_cost: {W}{U}
+type_line: Creature — Human Rogue
+power/toughness: 2/1
+oracle_text:
+  First strike
+  Shroud (This creature can't be the target of spells or abilities.)
+keywords: Shroud, First strike

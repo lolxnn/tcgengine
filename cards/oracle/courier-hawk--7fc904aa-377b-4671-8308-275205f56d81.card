@@ -1,0 +1,9 @@
+(card "Courier Hawk"
+  (oracle-id "7fc904aa-377b-4671-8308-275205f56d81")
+  (cost {1}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 1 2)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

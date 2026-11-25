@@ -1,0 +1,9 @@
+name: Nimble Birdsticker
+oracle_id: 2f047fcb-c198-44ac-aa1e-31447f6c6aba
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin
+power/toughness: 2/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

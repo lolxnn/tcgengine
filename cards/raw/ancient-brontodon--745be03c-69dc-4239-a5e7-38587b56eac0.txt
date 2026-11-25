@@ -1,0 +1,7 @@
+name: Ancient Brontodon
+oracle_id: 745be03c-69dc-4239-a5e7-38587b56eac0
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 9/9
+oracle_text: (none)

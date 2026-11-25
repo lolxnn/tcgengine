@@ -1,0 +1,8 @@
+(card "Defiant Elf"
+  (oracle-id "6faa29c4-582a-42d5-b80c-4dc0bd738493")
+  (cost {G})
+  (types creature)
+  (subtypes elf)
+  (pt 1 1)
+  ; Trample
+  (keyword trample))

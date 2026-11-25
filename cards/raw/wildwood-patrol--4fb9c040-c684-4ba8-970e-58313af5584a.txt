@@ -1,0 +1,9 @@
+name: Wildwood Patrol
+oracle_id: 4fb9c040-c684-4ba8-970e-58313af5584a
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Centaur Scout
+power/toughness: 4/2
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Trample

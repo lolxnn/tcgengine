@@ -1,0 +1,10 @@
+name: Spider-Rex, Daring Dino
+oracle_id: 58b771d4-dfaf-4189-a5f6-4bc0fb4c0fa3
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Legendary Creature — Spider Dinosaur Hero
+power/toughness: 6/6
+oracle_text:
+  Reach, trample
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+keywords: Reach, Trample, Ward

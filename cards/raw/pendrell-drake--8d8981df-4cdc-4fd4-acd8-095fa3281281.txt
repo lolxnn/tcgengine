@@ -1,0 +1,10 @@
+name: Pendrell Drake
+oracle_id: 8d8981df-4cdc-4fd4-acd8-095fa3281281
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Drake
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Flying, Cycling

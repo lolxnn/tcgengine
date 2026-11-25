@@ -1,0 +1,7 @@
+name: Brine Giant
+oracle_id: 4ecbaf6a-aa03-45c8-a09e-6c7fc598ab9e
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): Once you announce that you're casting a spell, no player may take actions until the spell has been paid for. Notably, opponents can't try to change by how much Brine Giant's cost is reduced.
+- 2020-01-24 (wotc): The cost reduction ability reduces only the generic mana in Brine Giant's cost. The colored mana must still be paid.
+- 2020-01-24 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions (such as that of Brine Giant). The mana value of the spell remains unchanged, no matter what the total cost to cast it was.

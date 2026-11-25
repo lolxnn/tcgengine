@@ -1,0 +1,8 @@
+(card "Krenko's Enforcer"
+  (oracle-id "0d9787e3-f482-4a98-95af-0438ed09c96c")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+  (keyword intimidate))

@@ -1,0 +1,10 @@
+name: Ovalchase Dragster
+oracle_id: 345de988-4d26-4400-8202-225968db370f
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Vehicle
+power/toughness: 6/1
+oracle_text:
+  Trample, haste
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Haste, Crew, Trample

@@ -1,0 +1,8 @@
+(card "Daybreak Chaplain"
+  (oracle-id "ebd33f4c-2cc8-46e3-b367-ce5b37c2719b")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 3)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

@@ -1,0 +1,9 @@
+(card "Coast Watcher"
+  (oracle-id "02eef375-5166-4b6b-bb17-b38074a6ba53")
+  (cost {1}{U})
+  (types creature)
+  (subtypes bird soldier)
+  (pt 1 1)
+  ; Flying, protection from green
+  (keyword flying)
+  (static (affect this (protection (color green)))))

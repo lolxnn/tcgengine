@@ -1,0 +1,9 @@
+name: Canyon Wildcat
+oracle_id: dbf7b3ef-1ca4-4b0d-bec2-f5e60b150013
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Cat
+power/toughness: 2/1
+oracle_text:
+  Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+keywords: Landwalk, Mountainwalk

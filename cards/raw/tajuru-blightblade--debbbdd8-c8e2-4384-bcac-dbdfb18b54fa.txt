@@ -1,0 +1,9 @@
+name: Tajuru Blightblade
+oracle_id: debbbdd8-c8e2-4384-bcac-dbdfb18b54fa
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Rogue
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+keywords: Deathtouch

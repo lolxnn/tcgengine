@@ -1,0 +1,9 @@
+(card "Thunder Spirit"
+  (oracle-id "6efad3d6-4886-4b62-a4ff-bc0622f9672a")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes elemental spirit)
+  (pt 2 2)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike))

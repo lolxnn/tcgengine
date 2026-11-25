@@ -1,0 +1,8 @@
+(card "Mahamoti Djinn"
+  (oracle-id "c39ea5f9-6ec0-4697-897b-779e326754a7")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes djinn)
+  (pt 5 6)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying))

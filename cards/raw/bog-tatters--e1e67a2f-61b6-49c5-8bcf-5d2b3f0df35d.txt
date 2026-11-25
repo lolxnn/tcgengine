@@ -1,0 +1,9 @@
+name: Bog Tatters
+oracle_id: e1e67a2f-61b6-49c5-8bcf-5d2b3f0df35d
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Wraith
+power/toughness: 4/2
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

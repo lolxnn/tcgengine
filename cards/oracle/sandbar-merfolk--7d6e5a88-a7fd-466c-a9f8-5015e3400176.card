@@ -1,0 +1,8 @@
+(card "Sandbar Merfolk"
+  (oracle-id "7d6e5a88-a7fd-466c-a9f8-5015e3400176")
+  (cost {U})
+  (types creature)
+  (subtypes merfolk)
+  (pt 1 1)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

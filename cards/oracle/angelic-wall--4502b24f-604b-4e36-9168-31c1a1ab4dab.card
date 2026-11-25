@@ -1,0 +1,10 @@
+(card "Angelic Wall"
+  (oracle-id "4502b24f-604b-4e36-9168-31c1a1ab4dab")
+  (cost {1}{W})
+  (types creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; Flying
+  (keyword flying))

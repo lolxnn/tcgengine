@@ -1,0 +1,10 @@
+name: Angel of the God-Pharaoh
+oracle_id: 701912d5-9995-4ac7-9858-188f78b2b8a3
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Flying, Cycling

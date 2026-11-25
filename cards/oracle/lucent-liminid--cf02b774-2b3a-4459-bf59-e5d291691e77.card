@@ -1,0 +1,8 @@
+(card "Lucent Liminid"
+  (oracle-id "cf02b774-2b3a-4459-bf59-e5d291691e77")
+  (cost {3}{W}{W})
+  (types enchantment creature)
+  (subtypes elemental)
+  (pt 3 3)
+  ; Flying
+  (keyword flying))

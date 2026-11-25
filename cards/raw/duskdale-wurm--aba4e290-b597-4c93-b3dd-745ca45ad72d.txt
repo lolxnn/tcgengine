@@ -1,0 +1,9 @@
+name: Duskdale Wurm
+oracle_id: aba4e290-b597-4c93-b3dd-745ca45ad72d
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 7/7
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Trample

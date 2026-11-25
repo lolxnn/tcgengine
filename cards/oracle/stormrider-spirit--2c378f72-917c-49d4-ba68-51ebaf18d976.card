@@ -1,0 +1,10 @@
+(card "Stormrider Spirit"
+  (oracle-id "2c378f72-917c-49d4-ba68-51ebaf18d976")
+  (cost {4}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 3)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying))

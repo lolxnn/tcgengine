@@ -1,0 +1,10 @@
+(card "Sky-Blessed Samurai"
+  (oracle-id "dad767d4-e7d4-4fe0-8a18-bb434c5268eb")
+  (cost {6}{W})
+  (types enchantment creature)
+  (subtypes human samurai)
+  (pt 4 4)
+  ; Affinity for enchantments (This spell costs {1} less to cast for each enchantment you control.)
+  (keyword affinity enchantment)
+  ; Flying
+  (keyword flying))

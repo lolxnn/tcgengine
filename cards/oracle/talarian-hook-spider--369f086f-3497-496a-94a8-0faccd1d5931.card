@@ -1,0 +1,8 @@
+(card "Talarian Hook Spider"
+  (oracle-id "369f086f-3497-496a-94a8-0faccd1d5931")
+  (cost {1}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 2 2)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

@@ -1,0 +1,10 @@
+(card "Keeneye Aven"
+  (oracle-id "86b7ff68-0bd9-4fc9-9803-fde2d4a2f59b")
+  (cost {3}{U})
+  (types creature)
+  (subtypes bird soldier)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

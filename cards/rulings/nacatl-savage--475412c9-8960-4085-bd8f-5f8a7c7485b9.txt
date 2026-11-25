@@ -1,0 +1,5 @@
+name: Nacatl Savage
+oracle_id: 475412c9-8960-4085-bd8f-5f8a7c7485b9
+source: Scryfall rulings API
+
+- 2009-02-01 (wotc): “Protection from artifacts” means the following: -- Nacatl Savage can't be blocked by artifact creatures. -- Nacatl Savage can't be equipped. It also can't be enchanted by Auras that have somehow become artifacts in addition to enchantments. -- Nacatl Savage can't be targeted by abilities from artifact sources. -- All damage that would be dealt to Nacatl Savage by artifact sources is prevented.

@@ -1,0 +1,10 @@
+name: Soltari Priest
+oracle_id: f8c9cb9f-3a37-4004-9cde-f51ca5579e1a
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Soltari Cleric
+power/toughness: 2/1
+oracle_text:
+  Protection from red
+  Shadow (This creature can block or be blocked by only creatures with shadow.)
+keywords: Shadow, Protection

@@ -1,0 +1,9 @@
+name: Pincher Beetles
+oracle_id: 0fae1c73-fd34-433e-8989-fbd80e3b1c70
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Insect
+power/toughness: 3/1
+oracle_text:
+  Shroud (This creature can't be the target of spells or abilities.)
+keywords: Shroud

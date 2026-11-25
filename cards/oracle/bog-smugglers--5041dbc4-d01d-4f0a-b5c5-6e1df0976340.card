@@ -1,0 +1,8 @@
+(card "Bog Smugglers"
+  (oracle-id "5041dbc4-d01d-4f0a-b5c5-6e1df0976340")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes human mercenary)
+  (pt 2 2)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk))

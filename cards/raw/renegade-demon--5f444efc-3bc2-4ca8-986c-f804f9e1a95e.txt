@@ -1,0 +1,7 @@
+name: Renegade Demon
+oracle_id: 5f444efc-3bc2-4ca8-986c-f804f9e1a95e
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Demon
+power/toughness: 5/3
+oracle_text: (none)

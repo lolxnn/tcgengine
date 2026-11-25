@@ -1,0 +1,9 @@
+name: Bay Falcon
+oracle_id: 709e99f1-288b-49e0-80a1-f817b457a2cf
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

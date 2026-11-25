@@ -1,0 +1,10 @@
+(card "Utrom Monitor"
+  (oracle-id "976e1fe6-ac32-4ea9-9828-acd3c4791e01")
+  (cost {4}{U})
+  (types artifact creature)
+  (subtypes utrom scientist)
+  (pt 3 3)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying))

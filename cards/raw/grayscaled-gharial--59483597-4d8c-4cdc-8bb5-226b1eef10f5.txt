@@ -1,0 +1,9 @@
+name: Grayscaled Gharial
+oracle_id: 59483597-4d8c-4cdc-8bb5-226b1eef10f5
+layout: normal
+mana_cost: {U}
+type_line: Creature — Crocodile
+power/toughness: 1/1
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+keywords: Landwalk, Islandwalk

@@ -1,0 +1,9 @@
+name: Bird Maiden
+oracle_id: bddd6b93-7c69-427a-97ee-0c1f9f950f09
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Bird
+power/toughness: 1/2
+oracle_text:
+  Flying
+keywords: Flying

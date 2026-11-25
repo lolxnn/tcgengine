@@ -1,0 +1,9 @@
+name: Archweaver
+oracle_id: 2ceb76e2-1692-48fc-ab20-9587d1374172
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Spider
+power/toughness: 5/5
+oracle_text:
+  Reach, trample
+keywords: Reach, Trample

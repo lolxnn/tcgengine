@@ -1,0 +1,8 @@
+(card "Underdark Basilisk"
+  (oracle-id "3b61b6da-44ed-4766-8134-fca37afd3f2a")
+  (cost {1}{G})
+  (types creature)
+  (subtypes basilisk)
+  (pt 1 2)
+  ; Deathtouch
+  (keyword deathtouch))

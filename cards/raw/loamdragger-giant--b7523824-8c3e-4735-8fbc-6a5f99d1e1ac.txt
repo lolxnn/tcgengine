@@ -1,0 +1,7 @@
+name: Loamdragger Giant
+oracle_id: b7523824-8c3e-4735-8fbc-6a5f99d1e1ac
+layout: normal
+mana_cost: {4}{R/G}{R/G}{R/G}
+type_line: Creature — Giant Warrior
+power/toughness: 7/6
+oracle_text: (none)

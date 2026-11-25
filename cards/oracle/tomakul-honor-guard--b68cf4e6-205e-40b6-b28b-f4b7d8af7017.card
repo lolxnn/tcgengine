@@ -1,0 +1,8 @@
+(card "Tomakul Honor Guard"
+  (oracle-id "b68cf4e6-205e-40b6-b28b-f4b7d8af7017")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 1)
+  ; Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  (keyword ward {2}))

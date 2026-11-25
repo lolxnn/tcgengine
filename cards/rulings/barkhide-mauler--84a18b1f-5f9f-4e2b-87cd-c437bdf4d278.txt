@@ -1,0 +1,5 @@
+name: Barkhide Mauler
+oracle_id: 84a18b1f-5f9f-4e2b-87cd-c437bdf4d278
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.

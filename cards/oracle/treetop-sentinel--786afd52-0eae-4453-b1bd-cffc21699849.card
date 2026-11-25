@@ -1,0 +1,9 @@
+(card "Treetop Sentinel"
+  (oracle-id "786afd52-0eae-4453-b1bd-cffc21699849")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes bird soldier)
+  (pt 2 3)
+  ; Flying, protection from green
+  (keyword flying)
+  (static (affect this (protection (color green)))))

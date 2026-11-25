@@ -1,0 +1,10 @@
+(card "Knight of Meadowgrain"
+  (oracle-id "4e6c71e8-aeaf-404e-84c2-c79f2a1cbe4b")
+  (cost {W}{W})
+  (types creature)
+  (subtypes kithkin knight)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

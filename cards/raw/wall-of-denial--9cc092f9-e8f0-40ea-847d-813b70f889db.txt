@@ -1,0 +1,10 @@
+name: Wall of Denial
+oracle_id: 9cc092f9-e8f0-40ea-847d-813b70f889db
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Creature — Wall
+power/toughness: 0/8
+oracle_text:
+  Defender, flying
+  Shroud (This creature can't be the target of spells or abilities.)
+keywords: Flying, Shroud, Defender

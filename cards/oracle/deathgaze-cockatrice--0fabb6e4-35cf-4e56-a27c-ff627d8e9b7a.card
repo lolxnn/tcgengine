@@ -1,0 +1,10 @@
+(card "Deathgaze Cockatrice"
+  (oracle-id "0fabb6e4-35cf-4e56-a27c-ff627d8e9b7a")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes cockatrice)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

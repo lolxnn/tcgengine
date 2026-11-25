@@ -1,0 +1,9 @@
+(card "Brimstone Dragon"
+  (oracle-id "b20302d9-eb45-4895-9597-cf3af1abce56")
+  (cost {6}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 6 6)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste))

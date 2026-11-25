@@ -1,0 +1,10 @@
+(card "Funeral Longboat"
+  (oracle-id "a994de7b-0128-4f03-922f-c8cd80cb5852")
+  (cost {2})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 3 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 1))

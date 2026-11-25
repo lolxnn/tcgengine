@@ -1,0 +1,5 @@
+name: Skyshroud Falcon
+oracle_id: 877ab494-da90-4c26-a184-c6ba64ec30b5
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): No it is not a Falcon creature type. It is a Bird.

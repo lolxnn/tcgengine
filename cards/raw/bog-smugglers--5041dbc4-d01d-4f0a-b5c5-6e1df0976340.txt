@@ -1,0 +1,9 @@
+name: Bog Smugglers
+oracle_id: 5041dbc4-d01d-4f0a-b5c5-6e1df0976340
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Human Mercenary
+power/toughness: 2/2
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

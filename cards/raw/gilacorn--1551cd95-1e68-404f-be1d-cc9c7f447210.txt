@@ -1,0 +1,9 @@
+name: Gilacorn
+oracle_id: 1551cd95-1e68-404f-be1d-cc9c7f447210
+layout: normal
+mana_cost: {B}
+type_line: Creature — Lizard
+power/toughness: 1/1
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Deathtouch

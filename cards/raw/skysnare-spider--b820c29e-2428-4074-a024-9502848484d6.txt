@@ -1,0 +1,10 @@
+name: Skysnare Spider
+oracle_id: b820c29e-2428-4074-a024-9502848484d6
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Spider
+power/toughness: 6/6
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+  Reach (This creature can block creatures with flying.)
+keywords: Reach, Vigilance

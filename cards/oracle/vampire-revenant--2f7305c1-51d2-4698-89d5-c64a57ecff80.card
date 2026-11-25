@@ -1,0 +1,8 @@
+(card "Vampire Revenant"
+  (oracle-id "2f7305c1-51d2-4698-89d5-c64a57ecff80")
+  (cost {3}{B})
+  (types creature)
+  (subtypes vampire spirit)
+  (pt 3 1)
+  ; Flying
+  (keyword flying))

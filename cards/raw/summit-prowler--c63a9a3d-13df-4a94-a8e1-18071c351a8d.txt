@@ -1,0 +1,7 @@
+name: Summit Prowler
+oracle_id: c63a9a3d-13df-4a94-a8e1-18071c351a8d
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Yeti
+power/toughness: 4/3
+oracle_text: (none)

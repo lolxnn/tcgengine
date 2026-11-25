@@ -1,0 +1,9 @@
+name: Segovian Angel
+oracle_id: 50372c54-359c-4ee6-9e21-1e40ba53652d
+layout: normal
+mana_cost: {W}
+type_line: Creature — Angel
+power/toughness: 1/1
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

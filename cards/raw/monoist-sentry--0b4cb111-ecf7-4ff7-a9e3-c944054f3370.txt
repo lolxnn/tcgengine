@@ -1,0 +1,9 @@
+name: Monoist Sentry
+oracle_id: 0b4cb111-ecf7-4ff7-a9e3-c944054f3370
+layout: normal
+mana_cost: {B}
+type_line: Artifact Creature — Robot
+power/toughness: 4/1
+oracle_text:
+  Defender
+keywords: Defender

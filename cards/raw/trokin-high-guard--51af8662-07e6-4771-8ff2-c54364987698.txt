@@ -1,0 +1,7 @@
+name: Trokin High Guard
+oracle_id: 51af8662-07e6-4771-8ff2-c54364987698
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Knight
+power/toughness: 3/3
+oracle_text: (none)

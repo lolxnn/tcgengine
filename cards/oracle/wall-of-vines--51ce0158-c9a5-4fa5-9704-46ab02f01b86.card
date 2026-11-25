@@ -1,0 +1,10 @@
+(card "Wall of Vines"
+  (oracle-id "51ce0158-c9a5-4fa5-9704-46ab02f01b86")
+  (cost {G})
+  (types creature)
+  (subtypes plant wall)
+  (pt 0 3)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

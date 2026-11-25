@@ -1,0 +1,9 @@
+name: Humble Budoka
+oracle_id: 9508efe6-0528-4a13-9961-c2a1b05085a6
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Monk
+power/toughness: 2/2
+oracle_text:
+  Shroud (This creature can't be the target of spells or abilities.)
+keywords: Shroud

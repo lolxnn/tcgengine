@@ -1,0 +1,9 @@
+name: Viashino Runner
+oracle_id: ac7e317b-387c-403f-bcf1-403f96302f21
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Lizard
+power/toughness: 3/2
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Menace

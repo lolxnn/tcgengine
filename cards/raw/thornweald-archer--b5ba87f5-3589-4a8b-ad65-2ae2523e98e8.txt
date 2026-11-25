@@ -1,0 +1,10 @@
+name: Thornweald Archer
+oracle_id: b5ba87f5-3589-4a8b-ad65-2ae2523e98e8
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Archer
+power/toughness: 2/1
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Reach, Deathtouch

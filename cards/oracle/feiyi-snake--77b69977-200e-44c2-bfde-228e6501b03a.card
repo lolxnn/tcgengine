@@ -1,0 +1,8 @@
+(card "Feiyi Snake"
+  (oracle-id "77b69977-200e-44c2-bfde-228e6501b03a")
+  (cost {1}{G})
+  (types creature)
+  (subtypes snake)
+  (pt 2 1)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

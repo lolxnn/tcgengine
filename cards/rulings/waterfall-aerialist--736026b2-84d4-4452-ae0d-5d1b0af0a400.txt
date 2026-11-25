@@ -1,0 +1,5 @@
+name: Waterfall Aerialist
+oracle_id: 736026b2-84d4-4452-ae0d-5d1b0af0a400
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If a player casts a spell that targets multiple permanents their opponent controls with ward, each of those ward abilities will trigger. If that player doesn’t pay for all of them, the spell will be countered.

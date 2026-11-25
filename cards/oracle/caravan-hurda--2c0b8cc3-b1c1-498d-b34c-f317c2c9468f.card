@@ -1,0 +1,8 @@
+(card "Caravan Hurda"
+  (oracle-id "2c0b8cc3-b1c1-498d-b34c-f317c2c9468f")
+  (cost {4}{W})
+  (types creature)
+  (subtypes giant)
+  (pt 1 5)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

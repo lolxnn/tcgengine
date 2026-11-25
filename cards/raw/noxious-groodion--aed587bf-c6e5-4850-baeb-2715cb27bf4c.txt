@@ -1,0 +1,9 @@
+name: Noxious Groodion
+oracle_id: aed587bf-c6e5-4850-baeb-2715cb27bf4c
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Beast
+power/toughness: 2/2
+oracle_text:
+  Deathtouch
+keywords: Deathtouch

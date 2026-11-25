@@ -1,0 +1,8 @@
+(card "Hand of Silumgar"
+  (oracle-id "e2714e1f-c883-41e0-bc2f-60e15462ef98")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 1)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

@@ -1,0 +1,9 @@
+(card "Nightguard Patrol"
+  (oracle-id "bb482f90-5624-4e2c-9916-85fb09a3639a")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 1)
+  ; First strike, vigilance
+  (keyword first-strike)
+  (keyword vigilance))

@@ -1,0 +1,10 @@
+(card "Raging Kavu"
+  (oracle-id "d126bb08-be60-4046-91f1-65672ef42c63")
+  (cost {1}{R}{G})
+  (types creature)
+  (subtypes kavu)
+  (pt 3 1)
+  ; Flash
+  (keyword flash)
+  ; Haste
+  (keyword haste))

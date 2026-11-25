@@ -1,0 +1,10 @@
+(card "Venomthrope"
+  (oracle-id "efd70846-2226-43c6-80fe-6acdd15d4246")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes tyranid)
+  (pt 2 2)
+  ; Flying, deathtouch, hexproof
+  (keyword flying)
+  (keyword deathtouch)
+  (keyword hexproof))

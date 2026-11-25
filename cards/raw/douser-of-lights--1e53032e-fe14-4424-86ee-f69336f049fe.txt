@@ -1,0 +1,7 @@
+name: Douser of Lights
+oracle_id: 1e53032e-fe14-4424-86ee-f69336f049fe
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Horror
+power/toughness: 4/5
+oracle_text: (none)

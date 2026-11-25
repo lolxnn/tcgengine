@@ -1,0 +1,8 @@
+(card "Grayscaled Gharial"
+  (oracle-id "59483597-4d8c-4cdc-8bb5-226b1eef10f5")
+  (cost {U})
+  (types creature)
+  (subtypes crocodile)
+  (pt 1 1)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (keyword islandwalk))

@@ -1,0 +1,10 @@
+name: Reckless Wurm
+oracle_id: c9159396-81d3-4f81-88b4-dda163ff4b74
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Wurm
+power/toughness: 4/4
+oracle_text:
+  Trample
+  Madness {2}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness, Trample

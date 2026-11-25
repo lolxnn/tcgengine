@@ -1,0 +1,7 @@
+name: Nyxborn Marauder
+oracle_id: 1552c6d1-f20a-4303-acf2-2fdd432a98e4
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Enchantment Creature — Minotaur
+power/toughness: 4/3
+oracle_text: (none)

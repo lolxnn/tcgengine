@@ -1,0 +1,10 @@
+name: Tajuru Pathwarden
+oracle_id: d8c7cd66-d8bf-4a99-add5-1d5651d4e025
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Elf Warrior Ally
+power/toughness: 5/4
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Vigilance, Trample

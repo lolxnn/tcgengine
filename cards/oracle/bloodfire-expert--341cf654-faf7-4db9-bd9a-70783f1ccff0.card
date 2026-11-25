@@ -1,0 +1,8 @@
+(card "Bloodfire Expert"
+  (oracle-id "341cf654-faf7-4db9-bd9a-70783f1ccff0")
+  (cost {2}{R})
+  (types creature)
+  (subtypes efreet monk)
+  (pt 3 1)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

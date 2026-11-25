@@ -1,0 +1,9 @@
+name: Hippo-Cows
+oracle_id: f66fca2b-6c44-4079-b29e-4d18ef030a0c
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Hippo Ox
+power/toughness: 5/4
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player it's attacking.)
+keywords: Trample

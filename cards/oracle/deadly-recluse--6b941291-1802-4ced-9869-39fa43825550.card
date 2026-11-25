@@ -1,0 +1,10 @@
+(card "Deadly Recluse"
+  (oracle-id "6b941291-1802-4ced-9869-39fa43825550")
+  (cost {1}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 1 2)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

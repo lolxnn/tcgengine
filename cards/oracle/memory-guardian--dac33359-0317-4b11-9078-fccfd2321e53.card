@@ -1,0 +1,10 @@
+(card "Memory Guardian"
+  (oracle-id "dac33359-0317-4b11-9078-fccfd2321e53")
+  (cost {4}{U})
+  (types artifact creature)
+  (subtypes robot artificer)
+  (pt 3 4)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact)
+  ; Flying
+  (keyword flying))

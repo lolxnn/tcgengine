@@ -1,0 +1,10 @@
+name: Ojutai Interceptor
+oracle_id: ecc42076-5cce-4e00-a21b-34846ea41df2
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Bird Soldier
+power/toughness: 3/1
+oracle_text:
+  Flying
+  Megamorph {3}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)
+keywords: Flying, Megamorph

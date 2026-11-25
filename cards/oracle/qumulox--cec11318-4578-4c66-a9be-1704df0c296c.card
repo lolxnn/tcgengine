@@ -1,0 +1,10 @@
+(card "Qumulox"
+  (oracle-id "cec11318-4578-4c66-a9be-1704df0c296c")
+  (cost {6}{U}{U})
+  (types creature)
+  (subtypes beast)
+  (pt 5 4)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact)
+  ; Flying
+  (keyword flying))

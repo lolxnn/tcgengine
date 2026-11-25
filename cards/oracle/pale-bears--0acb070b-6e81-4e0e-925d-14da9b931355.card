@@ -1,0 +1,8 @@
+(card "Pale Bears"
+  (oracle-id "0acb070b-6e81-4e0e-925d-14da9b931355")
+  (cost {2}{G})
+  (types creature)
+  (subtypes bear)
+  (pt 2 2)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (keyword islandwalk))

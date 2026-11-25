@@ -1,0 +1,9 @@
+name: Dragon Moose
+oracle_id: 4a678c6f-5a93-4a3b-80fd-4c0d0f9040c9
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Dragon Elk
+power/toughness: 3/3
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+keywords: Haste

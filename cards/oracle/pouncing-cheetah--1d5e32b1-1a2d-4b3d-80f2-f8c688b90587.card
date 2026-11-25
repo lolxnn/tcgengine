@@ -1,0 +1,8 @@
+(card "Pouncing Cheetah"
+  (oracle-id "1d5e32b1-1a2d-4b3d-80f2-f8c688b90587")
+  (cost {2}{G})
+  (types creature)
+  (subtypes cat)
+  (pt 3 2)
+  ; Flash
+  (keyword flash))

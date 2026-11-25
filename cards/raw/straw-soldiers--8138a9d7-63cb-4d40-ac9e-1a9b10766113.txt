@@ -1,0 +1,7 @@
+name: Straw Soldiers
+oracle_id: 8138a9d7-63cb-4d40-ac9e-1a9b10766113
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Scarecrow Soldier
+power/toughness: 1/3
+oracle_text: (none)

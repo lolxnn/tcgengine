@@ -1,0 +1,10 @@
+(card "Illusionary Forces"
+  (oracle-id "e17e3bda-75cb-47a1-9f60-f50705a46a1e")
+  (cost {3}{U})
+  (types creature)
+  (subtypes illusion)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Cumulative upkeep {U} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  (keyword cumulative-upkeep {U}))

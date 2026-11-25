@@ -1,0 +1,7 @@
+name: Azorius First-Wing
+oracle_id: 08d02fdb-4b3f-4f55-b5fc-6bb4d2a14b1f
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): Azorius First-Wing doesn’t have protection from creatures that are enchanted.
+- 2006-05-01 (wotc): If an effect tries to move an Aura onto this creature, the effect will fail and the Aura will stay where it was.
+- 2006-05-01 (wotc): “Protection from enchantments” means that Azorius First-Wing can’t be enchanted, it can’t be targeted by Aura spells or by abilities of enchantments, all damage that would be dealt to it by enchantments is prevented, and it can’t be blocked by creatures that are also enchantments.

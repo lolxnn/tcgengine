@@ -1,0 +1,9 @@
+name: Venomthrope
+oracle_id: efd70846-2226-43c6-80fe-6acdd15d4246
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Tyranid
+power/toughness: 2/2
+oracle_text:
+  Flying, deathtouch, hexproof
+keywords: Deathtouch, Flying, Hexproof

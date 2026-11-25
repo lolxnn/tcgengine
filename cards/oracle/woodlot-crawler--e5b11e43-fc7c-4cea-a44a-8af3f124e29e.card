@@ -1,0 +1,10 @@
+(card "Woodlot Crawler"
+  (oracle-id "e5b11e43-fc7c-4cea-a44a-8af3f124e29e")
+  (cost {U}{B})
+  (types creature)
+  (subtypes insect)
+  (pt 2 1)
+  ; Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  (keyword forestwalk)
+  ; Protection from green
+  (static (affect this (protection (color green)))))

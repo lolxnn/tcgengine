@@ -1,0 +1,9 @@
+name: Veteran Cavalier
+oracle_id: 2d02cfce-a142-4b3b-a01f-4e156e75164e
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Vigilance

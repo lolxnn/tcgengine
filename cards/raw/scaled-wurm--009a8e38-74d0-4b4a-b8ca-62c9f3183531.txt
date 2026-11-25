@@ -1,0 +1,7 @@
+name: Scaled Wurm
+oracle_id: 009a8e38-74d0-4b4a-b8ca-62c9f3183531
+layout: normal
+mana_cost: {7}{G}
+type_line: Creature — Wurm
+power/toughness: 7/6
+oracle_text: (none)

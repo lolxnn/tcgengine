@@ -1,0 +1,9 @@
+name: Ebony Rhino
+oracle_id: 3d2b5201-c2bf-4753-89ad-543795740216
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Rhino
+power/toughness: 4/5
+oracle_text:
+  Trample
+keywords: Trample

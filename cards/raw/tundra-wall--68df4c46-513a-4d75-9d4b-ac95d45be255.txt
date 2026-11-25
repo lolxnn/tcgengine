@@ -1,0 +1,9 @@
+name: Tundra Wall
+oracle_id: 68df4c46-513a-4d75-9d4b-ac95d45be255
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Wall
+power/toughness: 0/4
+oracle_text:
+  Defender (This creature can't attack.)
+keywords: Defender

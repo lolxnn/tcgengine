@@ -1,0 +1,7 @@
+name: Black Widow, Natasha Romanoff
+oracle_id: f3882587-7aff-451f-a990-e25039e5ef85
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Human Assassin Hero
+power/toughness: 2/2
+oracle_text: (none)

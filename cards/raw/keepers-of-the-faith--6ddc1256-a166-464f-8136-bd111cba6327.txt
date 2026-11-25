@@ -1,0 +1,7 @@
+name: Keepers of the Faith
+oracle_id: 6ddc1256-a166-464f-8136-bd111cba6327
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Human Cleric
+power/toughness: 2/3
+oracle_text: (none)

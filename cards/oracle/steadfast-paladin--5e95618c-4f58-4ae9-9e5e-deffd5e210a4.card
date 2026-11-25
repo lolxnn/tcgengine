@@ -1,0 +1,8 @@
+(card "Steadfast Paladin"
+  (oracle-id "5e95618c-4f58-4ae9-9e5e-deffd5e210a4")
+  (cost {1}{W})
+  (types creature)
+  (subtypes dwarf knight)
+  (pt 2 2)
+  ; Lifelink
+  (keyword lifelink))

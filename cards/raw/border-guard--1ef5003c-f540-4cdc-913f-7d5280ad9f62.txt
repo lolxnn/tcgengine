@@ -1,0 +1,7 @@
+name: Border Guard
+oracle_id: 1ef5003c-f540-4cdc-913f-7d5280ad9f62
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/4
+oracle_text: (none)

@@ -1,0 +1,8 @@
+(card "Maned Serval"
+  (oracle-id "ac230f29-6d3b-4fe1-bcb0-6ffab95a1bd7")
+  (cost {1}{W})
+  (types creature)
+  (subtypes cat)
+  (pt 1 4)
+  ; Vigilance
+  (keyword vigilance))

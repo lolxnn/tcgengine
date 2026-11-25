@@ -1,0 +1,8 @@
+(card "Havoc Devils"
+  (oracle-id "be1c2607-091a-41e7-ae4c-73c7e5689739")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes devil)
+  (pt 4 3)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample))

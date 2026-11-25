@@ -1,0 +1,9 @@
+name: Renegade Troops
+oracle_id: 83a81308-4a15-49cd-b2f6-51431cca79e9
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Human Soldier
+power/toughness: 4/2
+oracle_text:
+  Haste
+keywords: Haste

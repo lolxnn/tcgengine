@@ -1,0 +1,9 @@
+name: Silent Observer
+oracle_id: c377c3e0-2b91-43c6-9f49-5dd6fbf94308
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Spirit
+power/toughness: 1/5
+oracle_text:
+  Flying
+keywords: Flying

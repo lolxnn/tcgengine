@@ -1,0 +1,10 @@
+(card "Guardians of Akrasa"
+  (oracle-id "7ef8df9f-3fab-44fd-b5a9-f57e54dbc38e")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 0 4)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted))

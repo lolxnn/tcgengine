@@ -1,0 +1,8 @@
+(card "Fangren Hunter"
+  (oracle-id "c5dc5546-e9e5-4b5b-b812-5716d4bdee0e")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 4)
+  ; Trample
+  (keyword trample))

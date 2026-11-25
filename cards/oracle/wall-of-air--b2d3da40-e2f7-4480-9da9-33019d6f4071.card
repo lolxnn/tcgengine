@@ -1,0 +1,9 @@
+(card "Wall of Air"
+  (oracle-id "b2d3da40-e2f7-4480-9da9-33019d6f4071")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes wall)
+  (pt 1 5)
+  ; Defender, flying (This creature can't attack, and it can block creatures with flying.)
+  (keyword defender)
+  (keyword flying))

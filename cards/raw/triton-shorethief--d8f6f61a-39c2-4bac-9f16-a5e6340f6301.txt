@@ -1,0 +1,7 @@
+name: Triton Shorethief
+oracle_id: d8f6f61a-39c2-4bac-9f16-a5e6340f6301
+layout: normal
+mana_cost: {U}
+type_line: Creature — Merfolk Rogue
+power/toughness: 1/2
+oracle_text: (none)

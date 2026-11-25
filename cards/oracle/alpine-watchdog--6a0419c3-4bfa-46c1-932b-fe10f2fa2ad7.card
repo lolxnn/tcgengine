@@ -1,0 +1,8 @@
+(card "Alpine Watchdog"
+  (oracle-id "6a0419c3-4bfa-46c1-932b-fe10f2fa2ad7")
+  (cost {1}{W})
+  (types creature)
+  (subtypes dog)
+  (pt 2 2)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance))

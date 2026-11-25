@@ -1,0 +1,7 @@
+name: Harrier Naga
+oracle_id: 4a1cbac1-ee22-44cf-a37f-a58055f5c9bc
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Snake Warrior
+power/toughness: 3/3
+oracle_text: (none)

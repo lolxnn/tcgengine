@@ -1,0 +1,8 @@
+(card "Tormented Angel"
+  (oracle-id "176eeafd-0482-4fa4-9174-10f8b9494d9b")
+  (cost {3}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 1 5)
+  ; Flying
+  (keyword flying))

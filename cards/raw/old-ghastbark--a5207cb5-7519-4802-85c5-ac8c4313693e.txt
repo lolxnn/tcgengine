@@ -1,0 +1,7 @@
+name: Old Ghastbark
+oracle_id: a5207cb5-7519-4802-85c5-ac8c4313693e
+layout: normal
+mana_cost: {3}{G/W}{G/W}
+type_line: Creature — Treefolk Warrior
+power/toughness: 3/6
+oracle_text: (none)

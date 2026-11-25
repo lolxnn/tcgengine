@@ -1,0 +1,10 @@
+name: Game-Trail Changeling
+oracle_id: 384611fb-aca2-4e2d-9125-44ea034de08b
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Shapeshifter
+power/toughness: 4/4
+oracle_text:
+  Changeling (This card is every creature type.)
+  Trample
+keywords: Trample, Changeling

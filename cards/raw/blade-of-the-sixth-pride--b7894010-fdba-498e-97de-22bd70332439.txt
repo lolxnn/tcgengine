@@ -1,0 +1,7 @@
+name: Blade of the Sixth Pride
+oracle_id: b7894010-fdba-498e-97de-22bd70332439
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat Rebel
+power/toughness: 3/1
+oracle_text: (none)

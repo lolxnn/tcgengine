@@ -1,0 +1,10 @@
+(card "Jeskai Windscout"
+  (oracle-id "c35f4b80-90b6-467a-a666-1cc3437d49ab")
+  (cost {2}{U})
+  (types creature)
+  (subtypes bird scout)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

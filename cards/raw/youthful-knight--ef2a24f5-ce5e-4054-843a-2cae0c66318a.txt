@@ -1,0 +1,9 @@
+name: Youthful Knight
+oracle_id: ef2a24f5-ce5e-4054-843a-2cae0c66318a
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/1
+oracle_text:
+  First strike
+keywords: First strike

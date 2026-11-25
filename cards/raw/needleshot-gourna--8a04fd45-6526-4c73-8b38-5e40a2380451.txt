@@ -1,0 +1,9 @@
+name: Needleshot Gourna
+oracle_id: 8a04fd45-6526-4c73-8b38-5e40a2380451
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Beast
+power/toughness: 3/6
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

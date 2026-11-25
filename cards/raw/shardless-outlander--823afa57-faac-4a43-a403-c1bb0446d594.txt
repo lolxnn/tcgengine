@@ -1,0 +1,10 @@
+name: Shardless Outlander
+oracle_id: 823afa57-faac-4a43-a403-c1bb0446d594
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Construct Scout
+power/toughness: 6/5
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Trample, Basic landcycling, Typecycling, Cycling

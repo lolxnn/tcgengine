@@ -1,0 +1,9 @@
+name: Rip-Clan Crasher
+oracle_id: 5d45fa1f-110c-4bc8-a0fc-ed04556cf639
+layout: normal
+mana_cost: {R}{G}
+type_line: Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  Haste
+keywords: Haste

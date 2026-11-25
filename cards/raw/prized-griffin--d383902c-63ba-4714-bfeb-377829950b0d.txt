@@ -1,0 +1,9 @@
+name: Prized Griffin
+oracle_id: d383902c-63ba-4714-bfeb-377829950b0d
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Griffin
+power/toughness: 3/4
+oracle_text:
+  Flying
+keywords: Flying

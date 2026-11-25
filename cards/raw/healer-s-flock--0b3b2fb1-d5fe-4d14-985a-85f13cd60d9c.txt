@@ -1,0 +1,9 @@
+name: Healer's Flock
+oracle_id: 0b3b2fb1-d5fe-4d14-985a-85f13cd60d9c
+layout: normal
+mana_cost: {W}{W}{W}
+type_line: Creature — Bird
+power/toughness: 3/3
+oracle_text:
+  Flying, lifelink
+keywords: Flying, Lifelink

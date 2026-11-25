@@ -1,0 +1,7 @@
+name: Tor Giant
+oracle_id: 2457a9f7-8a46-4c7a-b35e-bcbf4a79c365
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Giant
+power/toughness: 3/3
+oracle_text: (none)

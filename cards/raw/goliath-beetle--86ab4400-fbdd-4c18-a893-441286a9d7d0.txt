@@ -1,0 +1,9 @@
+name: Goliath Beetle
+oracle_id: 86ab4400-fbdd-4c18-a893-441286a9d7d0
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Insect
+power/toughness: 3/1
+oracle_text:
+  Trample
+keywords: Trample

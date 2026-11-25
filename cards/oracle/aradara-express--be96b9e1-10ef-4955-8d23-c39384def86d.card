@@ -1,0 +1,10 @@
+(card "Aradara Express"
+  (oracle-id "be96b9e1-10ef-4955-8d23-c39384def86d")
+  (cost {5})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 8 6)
+  ; Menace
+  (keyword menace)
+  ; Crew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 4))

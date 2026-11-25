@@ -1,0 +1,9 @@
+name: Vedalken Outlander
+oracle_id: 814a30dc-14e4-45cb-9320-b043e686b8ba
+layout: normal
+mana_cost: {W}{U}
+type_line: Artifact Creature — Vedalken Scout
+power/toughness: 2/2
+oracle_text:
+  Protection from red
+keywords: Protection

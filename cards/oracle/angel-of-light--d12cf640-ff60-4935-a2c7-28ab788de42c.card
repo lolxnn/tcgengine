@@ -1,0 +1,9 @@
+(card "Angel of Light"
+  (oracle-id "d12cf640-ff60-4935-a2c7-28ab788de42c")
+  (cost {4}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 3)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

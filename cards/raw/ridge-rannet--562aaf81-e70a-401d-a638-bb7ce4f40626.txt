@@ -1,0 +1,9 @@
+name: Ridge Rannet
+oracle_id: 562aaf81-e70a-401d-a638-bb7ce4f40626
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Beast
+power/toughness: 6/4
+oracle_text:
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

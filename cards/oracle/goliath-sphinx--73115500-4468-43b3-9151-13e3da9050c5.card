@@ -1,0 +1,8 @@
+(card "Goliath Sphinx"
+  (oracle-id "73115500-4468-43b3-9151-13e3da9050c5")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes sphinx)
+  (pt 8 7)
+  ; Flying
+  (keyword flying))

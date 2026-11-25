@@ -1,0 +1,8 @@
+(card "Force of Savagery"
+  (oracle-id "26fbfab5-f479-49f2-b36b-a3ebf964741f")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 8 0)
+  ; Trample
+  (keyword trample))

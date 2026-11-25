@@ -1,0 +1,8 @@
+(card "Kolinahr Priest"
+  (oracle-id "b03c6720-b899-4eba-b28d-54ded03e086d")
+  (cost {2}{U})
+  (types creature)
+  (subtypes vulcan monk)
+  (pt 3 2)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash))

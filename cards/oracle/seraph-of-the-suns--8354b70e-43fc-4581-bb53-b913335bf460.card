@@ -1,0 +1,10 @@
+(card "Seraph of the Suns"
+  (oracle-id "8354b70e-43fc-4581-bb53-b913335bf460")
+  (cost {5}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Indestructible (Damage and effects that say "destroy" don't destroy this creature. If its toughness is 0 or less, it still dies.)
+  (keyword indestructible))

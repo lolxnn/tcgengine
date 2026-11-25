@@ -1,0 +1,8 @@
+(card "Alley Strangler"
+  (oracle-id "fb9af562-7384-4575-93bb-34f1ada23735")
+  (cost {2}{B})
+  (types creature)
+  (subtypes aetherborn rogue)
+  (pt 2 3)
+  ; Menace
+  (keyword menace))

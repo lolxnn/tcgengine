@@ -1,0 +1,8 @@
+(card "Weirded Vampire"
+  (oracle-id "3af07cd3-36c3-4792-bc93-3ec82e1606bb")
+  (cost {3}{B})
+  (types creature)
+  (subtypes vampire horror)
+  (pt 3 3)
+  ; Madness {2}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+  (keyword madness {2}{B}))

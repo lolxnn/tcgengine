@@ -1,0 +1,9 @@
+name: Archangel
+oracle_id: 9971697b-2acc-4bc2-a44e-074d03a51df7
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Creature — Angel
+power/toughness: 5/5
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

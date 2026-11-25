@@ -1,0 +1,9 @@
+name: Hobgoblin Dragoon
+oracle_id: 3bbfceba-9f3a-4988-a009-13c9472138b1
+layout: normal
+mana_cost: {2}{R/W}
+type_line: Creature — Goblin Knight
+power/toughness: 1/2
+oracle_text:
+  Flying, first strike
+keywords: Flying, First strike

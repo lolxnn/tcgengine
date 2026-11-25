@@ -1,0 +1,9 @@
+name: Vedalken Blademaster
+oracle_id: 7a8405f5-ef37-460e-8e0b-55378f3b407b
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Vedalken Soldier
+power/toughness: 2/3
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+keywords: Prowess

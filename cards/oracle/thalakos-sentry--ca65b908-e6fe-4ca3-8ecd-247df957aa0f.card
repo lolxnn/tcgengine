@@ -1,0 +1,8 @@
+(card "Thalakos Sentry"
+  (oracle-id "ca65b908-e6fe-4ca3-8ecd-247df957aa0f")
+  (cost {1}{U})
+  (types creature)
+  (subtypes thalakos soldier)
+  (pt 1 2)
+  ; Shadow (This creature can block or be blocked by only creatures with shadow.)
+  (keyword shadow))

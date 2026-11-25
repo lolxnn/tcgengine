@@ -1,0 +1,10 @@
+(card "Dawn's Light Archer"
+  (oracle-id "1f2d1de6-42e0-4f45-b43d-ce4980146469")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf archer)
+  (pt 4 2)
+  ; Flash
+  (keyword flash)
+  ; Reach
+  (keyword reach))

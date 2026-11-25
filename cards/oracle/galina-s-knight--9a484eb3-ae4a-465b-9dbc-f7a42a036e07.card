@@ -1,0 +1,8 @@
+(card "Galina's Knight"
+  (oracle-id "9a484eb3-ae4a-465b-9dbc-f7a42a036e07")
+  (cost {W}{U})
+  (types creature)
+  (subtypes merfolk knight)
+  (pt 2 2)
+  ; Protection from red
+  (static (affect this (protection (color red)))))

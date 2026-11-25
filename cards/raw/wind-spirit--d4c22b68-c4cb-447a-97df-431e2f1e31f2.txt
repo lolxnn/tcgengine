@@ -1,0 +1,10 @@
+name: Wind Spirit
+oracle_id: d4c22b68-c4cb-447a-97df-431e2f1e31f2
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Elemental Spirit
+power/toughness: 3/2
+oracle_text:
+  Flying
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Flying, Menace

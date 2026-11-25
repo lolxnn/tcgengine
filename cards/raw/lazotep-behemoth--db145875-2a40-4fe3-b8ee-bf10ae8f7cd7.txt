@@ -1,0 +1,7 @@
+name: Lazotep Behemoth
+oracle_id: db145875-2a40-4fe3-b8ee-bf10ae8f7cd7
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Zombie Hippo
+power/toughness: 5/4
+oracle_text: (none)

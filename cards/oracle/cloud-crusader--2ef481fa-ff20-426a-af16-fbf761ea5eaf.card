@@ -1,0 +1,10 @@
+(card "Cloud Crusader"
+  (oracle-id "2ef481fa-ff20-426a-af16-fbf761ea5eaf")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike))

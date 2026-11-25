@@ -1,0 +1,10 @@
+name: Tidehollow Strix
+oracle_id: 19a39cc5-2134-4dee-932c-81389806c57b
+layout: normal
+mana_cost: {U}{B}
+type_line: Artifact Creature — Bird
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Deathtouch, Flying

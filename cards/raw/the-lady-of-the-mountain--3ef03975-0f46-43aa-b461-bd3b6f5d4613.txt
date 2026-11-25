@@ -1,0 +1,7 @@
+name: The Lady of the Mountain
+oracle_id: 3ef03975-0f46-43aa-b461-bd3b6f5d4613
+layout: normal
+mana_cost: {4}{R}{G}
+type_line: Legendary Creature — Giant
+power/toughness: 5/5
+oracle_text: (none)

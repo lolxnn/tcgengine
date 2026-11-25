@@ -1,0 +1,7 @@
+name: Russet Wolves
+oracle_id: e788e9dd-449d-495b-adad-6d49e408b003
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Wolf
+power/toughness: 3/3
+oracle_text: (none)

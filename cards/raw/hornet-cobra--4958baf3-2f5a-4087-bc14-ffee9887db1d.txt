@@ -1,0 +1,9 @@
+name: Hornet Cobra
+oracle_id: 4958baf3-2f5a-4087-bc14-ffee9887db1d
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Snake
+power/toughness: 2/1
+oracle_text:
+  First strike
+keywords: First strike

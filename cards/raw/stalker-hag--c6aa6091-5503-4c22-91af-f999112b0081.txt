@@ -1,0 +1,9 @@
+name: Stalker Hag
+oracle_id: c6aa6091-5503-4c22-91af-f999112b0081
+layout: normal
+mana_cost: {B/G}{B/G}{B/G}
+type_line: Creature — Hag
+power/toughness: 3/2
+oracle_text:
+  Swampwalk, forestwalk (This creature can't be blocked as long as defending player controls a Swamp or a Forest.)
+keywords: Landwalk, Swampwalk, Forestwalk

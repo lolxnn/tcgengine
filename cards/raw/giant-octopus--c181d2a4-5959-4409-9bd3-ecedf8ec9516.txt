@@ -1,0 +1,7 @@
+name: Giant Octopus
+oracle_id: c181d2a4-5959-4409-9bd3-ecedf8ec9516
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Octopus
+power/toughness: 3/3
+oracle_text: (none)

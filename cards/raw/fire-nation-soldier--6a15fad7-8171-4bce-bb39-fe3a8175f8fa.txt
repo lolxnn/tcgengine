@@ -1,0 +1,9 @@
+name: Fire Nation Soldier
+oracle_id: 6a15fad7-8171-4bce-bb39-fe3a8175f8fa
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Soldier
+power/toughness: 3/2
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+keywords: Haste

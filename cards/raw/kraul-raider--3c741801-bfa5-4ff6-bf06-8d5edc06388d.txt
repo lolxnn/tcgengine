@@ -1,0 +1,9 @@
+name: Kraul Raider
+oracle_id: 3c741801-bfa5-4ff6-bf06-8d5edc06388d
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Insect Warrior
+power/toughness: 2/3
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Menace

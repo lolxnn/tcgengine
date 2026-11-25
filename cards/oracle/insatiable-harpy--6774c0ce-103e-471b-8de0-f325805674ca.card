@@ -1,0 +1,9 @@
+(card "Insatiable Harpy"
+  (oracle-id "6774c0ce-103e-471b-8de0-f325805674ca")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes harpy)
+  (pt 2 2)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink))

@@ -1,0 +1,9 @@
+name: The Terror of Serpent's Pass
+oracle_id: 771bf51d-cb32-4240-936c-f9d1e0c90cf0
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Legendary Creature — Serpent
+power/toughness: 8/8
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof

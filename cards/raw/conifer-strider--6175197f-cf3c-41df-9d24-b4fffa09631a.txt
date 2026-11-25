@@ -1,0 +1,9 @@
+name: Conifer Strider
+oracle_id: 6175197f-cf3c-41df-9d24-b4fffa09631a
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elemental
+power/toughness: 5/1
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof

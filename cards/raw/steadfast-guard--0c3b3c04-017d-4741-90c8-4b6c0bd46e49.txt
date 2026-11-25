@@ -1,0 +1,9 @@
+name: Steadfast Guard
+oracle_id: 0c3b3c04-017d-4741-90c8-4b6c0bd46e49
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Human Rebel
+power/toughness: 2/2
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Vigilance

@@ -1,0 +1,8 @@
+(card "Wayward Giant"
+  (oracle-id "124cf15a-587a-4f1f-a943-f462072f2098")
+  (cost {4}{R})
+  (types creature)
+  (subtypes giant)
+  (pt 4 5)
+  ; Menace
+  (keyword menace))

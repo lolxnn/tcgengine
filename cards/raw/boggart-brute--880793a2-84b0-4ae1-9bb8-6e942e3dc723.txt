@@ -1,0 +1,9 @@
+name: Boggart Brute
+oracle_id: 880793a2-84b0-4ae1-9bb8-6e942e3dc723
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 3/2
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Menace

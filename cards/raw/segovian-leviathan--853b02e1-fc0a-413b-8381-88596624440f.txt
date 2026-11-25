@@ -1,0 +1,9 @@
+name: Segovian Leviathan
+oracle_id: 853b02e1-fc0a-413b-8381-88596624440f
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Leviathan
+power/toughness: 3/3
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+keywords: Landwalk, Islandwalk

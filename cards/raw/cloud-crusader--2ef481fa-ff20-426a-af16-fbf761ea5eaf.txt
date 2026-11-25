@@ -1,0 +1,10 @@
+name: Cloud Crusader
+oracle_id: 2ef481fa-ff20-426a-af16-fbf761ea5eaf
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/3
+oracle_text:
+  Flying
+  First strike (This creature deals combat damage before creatures without first strike.)
+keywords: Flying, First strike

@@ -1,0 +1,10 @@
+name: Bedhead Beastie
+oracle_id: 7143d82a-931a-4918-bb14-37bc5b9a4d99
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Beast
+power/toughness: 5/6
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+keywords: Mountaincycling, Landcycling, Menace, Typecycling, Cycling

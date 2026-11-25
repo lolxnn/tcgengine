@@ -1,0 +1,8 @@
+(card "Tundra Wolves"
+  (oracle-id "2155864e-5788-4e72-a800-e2cf25cf59a7")
+  (cost {W})
+  (types creature)
+  (subtypes wolf)
+  (pt 1 1)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike))

@@ -1,0 +1,7 @@
+name: Incurable Ogre
+oracle_id: 94190aaf-db91-4a3c-a2a7-e90868e856ff
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Ogre Mutant
+power/toughness: 5/1
+oracle_text: (none)

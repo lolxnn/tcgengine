@@ -1,0 +1,7 @@
+name: Rhox Brute
+oracle_id: c497c4f2-62c5-44fc-b485-f8d40868d8dc
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Creature — Rhino Warrior
+power/toughness: 4/4
+oracle_text: (none)

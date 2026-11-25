@@ -1,0 +1,10 @@
+name: Soltari Monk
+oracle_id: 5fed5377-07cf-4ad9-86fd-1efe1f182088
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Soltari Monk Cleric
+power/toughness: 2/1
+oracle_text:
+  Protection from black
+  Shadow (This creature can block or be blocked by only creatures with shadow.)
+keywords: Shadow, Protection

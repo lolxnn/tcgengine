@@ -1,0 +1,10 @@
+name: Tel-Jilad Archers
+oracle_id: 939203ec-3de4-44d8-932e-63a32e5f2d47
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Elf Archer
+power/toughness: 2/4
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Protection from artifacts
+keywords: Reach, Protection

@@ -1,0 +1,7 @@
+name: Nether Horror
+oracle_id: d4647f16-b287-46a2-9c38-93881c290f76
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Horror
+power/toughness: 4/2
+oracle_text: (none)

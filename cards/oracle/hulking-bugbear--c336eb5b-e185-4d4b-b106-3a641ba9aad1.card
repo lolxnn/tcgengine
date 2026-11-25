@@ -1,0 +1,8 @@
+(card "Hulking Bugbear"
+  (oracle-id "c336eb5b-e185-4d4b-b106-3a641ba9aad1")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 3 3)
+  ; Haste
+  (keyword haste))

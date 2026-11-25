@@ -1,0 +1,11 @@
+(card "Kree Commandos"
+  (oracle-id "09eb988a-e2eb-42e1-a786-01be63d2263f")
+  (cost {2}{W})
+  (types creature)
+  (subtypes kree soldier villain)
+  (pt 2 1)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

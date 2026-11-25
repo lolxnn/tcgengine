@@ -1,0 +1,10 @@
+(card "Soul of the Rapids"
+  (oracle-id "011b2243-b8be-471f-9d8f-824a40e599df")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

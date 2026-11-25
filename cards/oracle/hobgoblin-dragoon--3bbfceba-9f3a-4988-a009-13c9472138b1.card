@@ -1,0 +1,9 @@
+(card "Hobgoblin Dragoon"
+  (oracle-id "3bbfceba-9f3a-4988-a009-13c9472138b1")
+  (cost {2}{R/W})
+  (types creature)
+  (subtypes goblin knight)
+  (pt 1 2)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike))

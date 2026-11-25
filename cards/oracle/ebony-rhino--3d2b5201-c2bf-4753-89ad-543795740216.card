@@ -1,0 +1,8 @@
+(card "Ebony Rhino"
+  (oracle-id "3d2b5201-c2bf-4753-89ad-543795740216")
+  (cost {7})
+  (types artifact creature)
+  (subtypes rhino)
+  (pt 4 5)
+  ; Trample
+  (keyword trample))

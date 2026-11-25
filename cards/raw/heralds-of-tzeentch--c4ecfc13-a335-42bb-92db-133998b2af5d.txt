@@ -1,0 +1,10 @@
+name: Heralds of Tzeentch
+oracle_id: c4ecfc13-a335-42bb-92db-133998b2af5d
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Demon
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+keywords: Cascade, Flying

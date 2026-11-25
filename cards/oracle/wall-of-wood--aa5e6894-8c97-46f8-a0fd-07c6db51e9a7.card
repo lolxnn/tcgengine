@@ -1,0 +1,8 @@
+(card "Wall of Wood"
+  (oracle-id "aa5e6894-8c97-46f8-a0fd-07c6db51e9a7")
+  (cost {G})
+  (types creature)
+  (subtypes wall)
+  (pt 0 3)
+  ; Defender (This creature can't attack.)
+  (keyword defender))

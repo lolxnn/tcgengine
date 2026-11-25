@@ -1,0 +1,8 @@
+(card "Smoldering Butcher"
+  (oracle-id "b0f56eef-1abc-437e-8e2e-c079731fe783")
+  (cost {3}{B})
+  (types creature)
+  (subtypes elemental warrior)
+  (pt 4 2)
+  ; Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  (keyword wither))

@@ -1,0 +1,9 @@
+name: Exocomp
+oracle_id: fb208157-67e5-45e2-bf08-7671f65cf520
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact Creature — Construct
+power/toughness: 3/1
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+keywords: Flying

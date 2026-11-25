@@ -1,0 +1,10 @@
+name: Savage Land Dinosaur
+oracle_id: 6e21ebdf-b97c-494e-a1d5-19db1b7d3016
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 7/6
+oracle_text:
+  Trample
+  Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Trample, Basic landcycling, Typecycling, Cycling

@@ -1,0 +1,9 @@
+name: Rootbreaker Wurm
+oracle_id: d3edbb47-6892-4853-badc-cc01499d4e55
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 6/6
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Trample

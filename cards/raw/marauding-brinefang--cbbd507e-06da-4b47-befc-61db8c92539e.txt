@@ -1,0 +1,10 @@
+name: Marauding Brinefang
+oracle_id: cbbd507e-06da-4b47-befc-61db8c92539e
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Dinosaur
+power/toughness: 6/7
+oracle_text:
+  Ward {3} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)
+  Islandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)
+keywords: Islandcycling, Landcycling, Ward, Typecycling, Cycling

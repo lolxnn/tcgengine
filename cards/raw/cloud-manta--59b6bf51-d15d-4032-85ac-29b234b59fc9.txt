@@ -1,0 +1,9 @@
+name: Cloud Manta
+oracle_id: 59b6bf51-d15d-4032-85ac-29b234b59fc9
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Fish
+power/toughness: 3/2
+oracle_text:
+  Flying
+keywords: Flying

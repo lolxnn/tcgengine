@@ -1,0 +1,9 @@
+name: Llanowar Knight
+oracle_id: 6b26951f-57be-4524-ae0e-a102e84e81ef
+layout: normal
+mana_cost: {G}{W}
+type_line: Creature — Elf Knight
+power/toughness: 2/2
+oracle_text:
+  Protection from black
+keywords: Protection

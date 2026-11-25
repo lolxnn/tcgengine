@@ -1,0 +1,9 @@
+name: Lost Soul
+oracle_id: 1c68e877-ee47-42bf-a867-3f7f479eae1c
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Spirit Minion
+power/toughness: 2/1
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

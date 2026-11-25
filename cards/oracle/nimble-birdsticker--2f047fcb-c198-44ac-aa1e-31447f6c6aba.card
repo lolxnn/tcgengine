@@ -1,0 +1,8 @@
+(card "Nimble Birdsticker"
+  (oracle-id "2f047fcb-c198-44ac-aa1e-31447f6c6aba")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 2 3)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

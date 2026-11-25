@@ -1,0 +1,11 @@
+(card "Winged Shepherd"
+  (oracle-id "e18c93bc-2073-4bb6-83b4-c5c70f2d8a82")
+  (cost {5}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 3)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Cycling {W} ({W}, Discard this card: Draw a card.)
+  (keyword cycling {W}))

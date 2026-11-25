@@ -1,0 +1,10 @@
+name: Dirgur Nemesis
+oracle_id: c08b444b-6617-4199-b9da-5d4e81cd7597
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Serpent
+power/toughness: 6/5
+oracle_text:
+  Defender
+  Megamorph {6}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)
+keywords: Defender, Megamorph

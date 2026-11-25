@@ -1,0 +1,8 @@
+(card "Scalebane's Elite"
+  (oracle-id "c04dc6fe-06fc-4e5b-87da-6b8b262a214f")
+  (cost {3}{G}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 4 4)
+  ; Protection from black
+  (static (affect this (protection (color black)))))

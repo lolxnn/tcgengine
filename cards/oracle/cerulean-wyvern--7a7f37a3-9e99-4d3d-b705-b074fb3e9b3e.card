@@ -1,0 +1,9 @@
+(card "Cerulean Wyvern"
+  (oracle-id "7a7f37a3-9e99-4d3d-b705-b074fb3e9b3e")
+  (cost {4}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 3 3)
+  ; Flying, protection from green
+  (keyword flying)
+  (static (affect this (protection (color green)))))

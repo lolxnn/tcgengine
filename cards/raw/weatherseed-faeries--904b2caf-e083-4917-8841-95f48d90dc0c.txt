@@ -1,0 +1,9 @@
+name: Weatherseed Faeries
+oracle_id: 904b2caf-e083-4917-8841-95f48d90dc0c
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Faerie
+power/toughness: 2/1
+oracle_text:
+  Flying, protection from red
+keywords: Flying, Protection

@@ -1,0 +1,7 @@
+name: Vorstclaw
+oracle_id: aa944cbe-fdba-4001-97d5-c722fe744dcc
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Elemental Horror
+power/toughness: 7/7
+oracle_text: (none)

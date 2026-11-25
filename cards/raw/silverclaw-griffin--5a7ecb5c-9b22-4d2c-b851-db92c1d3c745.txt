@@ -1,0 +1,9 @@
+name: Silverclaw Griffin
+oracle_id: 5a7ecb5c-9b22-4d2c-b851-db92c1d3c745
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Griffin
+power/toughness: 3/2
+oracle_text:
+  Flying, first strike
+keywords: Flying, First strike

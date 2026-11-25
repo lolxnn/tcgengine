@@ -1,0 +1,8 @@
+(card "Bog Wraith"
+  (oracle-id "508248d1-09a4-4e41-a4c9-286618e5061e")
+  (cost {3}{B})
+  (types creature)
+  (subtypes wraith)
+  (pt 3 3)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk))

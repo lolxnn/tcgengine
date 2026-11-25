@@ -1,0 +1,8 @@
+(card "Monoist Sentry"
+  (oracle-id "0b4cb111-ecf7-4ff7-a9e3-c944054f3370")
+  (cost {B})
+  (types artifact creature)
+  (subtypes robot)
+  (pt 4 1)
+  ; Defender
+  (keyword defender))

@@ -1,0 +1,7 @@
+name: Highborn Vampire
+oracle_id: 1adcf587-9035-4299-a2bd-62f805fdd897
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Vampire Warrior
+power/toughness: 4/3
+oracle_text: (none)

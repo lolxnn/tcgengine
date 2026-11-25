@@ -1,0 +1,7 @@
+name: Giant Cockroach
+oracle_id: c8b49b28-d364-4cf0-a2a5-56f6f7dc1b22
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Insect
+power/toughness: 4/2
+oracle_text: (none)

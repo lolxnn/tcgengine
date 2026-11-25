@@ -1,0 +1,8 @@
+(card "Vulpine Goliath"
+  (oracle-id "e4c96980-31ed-494e-89db-c0a0f1fd23fd")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes fox)
+  (pt 6 5)
+  ; Trample
+  (keyword trample))

@@ -1,0 +1,10 @@
+name: Dragon-Style Twins
+oracle_id: d150f456-c33a-4b19-ac73-b1d818d5db8f
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Human Monk
+power/toughness: 3/3
+oracle_text:
+  Double strike
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+keywords: Prowess, Double strike

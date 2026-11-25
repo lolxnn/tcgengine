@@ -1,0 +1,9 @@
+name: Sky Terror
+oracle_id: 5fe2ed67-55a6-4816-910f-0e3c38ea06a6
+layout: normal
+mana_cost: {R}{W}
+type_line: Creature — Dinosaur
+power/toughness: 2/2
+oracle_text:
+  Flying, menace
+keywords: Flying, Menace

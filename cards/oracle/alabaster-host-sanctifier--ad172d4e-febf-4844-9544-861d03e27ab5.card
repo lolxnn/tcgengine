@@ -1,0 +1,8 @@
+(card "Alabaster Host Sanctifier"
+  (oracle-id "ad172d4e-febf-4844-9544-861d03e27ab5")
+  (cost {1}{W})
+  (types creature)
+  (subtypes phyrexian cleric)
+  (pt 2 2)
+  ; Lifelink
+  (keyword lifelink))

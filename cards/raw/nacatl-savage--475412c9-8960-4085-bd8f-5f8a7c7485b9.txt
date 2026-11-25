@@ -1,0 +1,9 @@
+name: Nacatl Savage
+oracle_id: 475412c9-8960-4085-bd8f-5f8a7c7485b9
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Cat Warrior
+power/toughness: 2/1
+oracle_text:
+  Protection from artifacts
+keywords: Protection

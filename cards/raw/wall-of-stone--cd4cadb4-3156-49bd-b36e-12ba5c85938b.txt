@@ -1,0 +1,9 @@
+name: Wall of Stone
+oracle_id: cd4cadb4-3156-49bd-b36e-12ba5c85938b
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Wall
+power/toughness: 0/8
+oracle_text:
+  Defender (This creature can't attack.)
+keywords: Defender

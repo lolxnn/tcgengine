@@ -1,0 +1,9 @@
+name: Enemy of the Guildpact
+oracle_id: e5cf7b75-b59b-4cac-bfd2-13e452457d74
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Spirit
+power/toughness: 4/2
+oracle_text:
+  Protection from multicolored
+keywords: Protection

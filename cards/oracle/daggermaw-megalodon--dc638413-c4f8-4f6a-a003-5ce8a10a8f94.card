@@ -1,0 +1,10 @@
+(card "Daggermaw Megalodon"
+  (oracle-id "dc638413-c4f8-4f6a-a003-5ce8a10a8f94")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes shark)
+  (pt 5 7)
+  ; Vigilance
+  (keyword vigilance)
+  ; Islandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype island) {2}))

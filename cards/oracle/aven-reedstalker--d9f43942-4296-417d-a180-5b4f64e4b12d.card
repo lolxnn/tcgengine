@@ -1,0 +1,10 @@
+(card "Aven Reedstalker"
+  (oracle-id "d9f43942-4296-417d-a180-5b4f64e4b12d")
+  (cost {3}{U})
+  (types creature)
+  (subtypes bird warrior)
+  (pt 2 3)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying))

@@ -1,0 +1,8 @@
+(card "Wall of Mist"
+  (oracle-id "b2ca8824-6bd8-4aa3-b156-618118eb98a4")
+  (cost {1}{U})
+  (types creature)
+  (subtypes wall)
+  (pt 0 5)
+  ; Defender
+  (keyword defender))

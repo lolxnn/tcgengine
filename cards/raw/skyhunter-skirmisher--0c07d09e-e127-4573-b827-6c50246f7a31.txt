@@ -1,0 +1,9 @@
+name: Skyhunter Skirmisher
+oracle_id: 0c07d09e-e127-4573-b827-6c50246f7a31
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Cat Knight
+power/toughness: 1/1
+oracle_text:
+  Flying, double strike
+keywords: Flying, Double strike

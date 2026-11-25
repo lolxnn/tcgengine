@@ -1,0 +1,9 @@
+name: Righteous Avengers
+oracle_id: e7c07e41-3654-47da-afe3-88aae4c034b6
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/1
+oracle_text:
+  Plainswalk (This creature can't be blocked as long as defending player controls a Plains.)
+keywords: Landwalk, Plainswalk

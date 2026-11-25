@@ -1,0 +1,9 @@
+name: Goblin Chariot
+oracle_id: 6ef0dd51-31df-4fd3-8153-49a427a7fdcf
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/2
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+keywords: Haste

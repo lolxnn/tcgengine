@@ -1,0 +1,10 @@
+(card "Cloaked Siren"
+  (oracle-id "d38a33ae-59d1-4d08-8e14-5fa5a8c3762d")
+  (cost {3}{U})
+  (types creature)
+  (subtypes siren)
+  (pt 3 2)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Flying
+  (keyword flying))

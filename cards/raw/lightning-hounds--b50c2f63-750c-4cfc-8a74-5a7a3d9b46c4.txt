@@ -1,0 +1,9 @@
+name: Lightning Hounds
+oracle_id: b50c2f63-750c-4cfc-8a74-5a7a3d9b46c4
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Dog
+power/toughness: 3/2
+oracle_text:
+  First strike
+keywords: First strike

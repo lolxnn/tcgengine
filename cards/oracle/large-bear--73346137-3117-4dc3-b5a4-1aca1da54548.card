@@ -1,0 +1,10 @@
+(card "Large Bear"
+  (oracle-id "73346137-3117-4dc3-b5a4-1aca1da54548")
+  (cost {3}{B/G}{B/G})
+  (types creature)
+  (subtypes bear)
+  (pt 5 5)
+  ; Reach, trample, haste
+  (keyword reach)
+  (keyword trample)
+  (keyword haste))

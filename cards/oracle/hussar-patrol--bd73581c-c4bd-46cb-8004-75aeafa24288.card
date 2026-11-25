@@ -1,0 +1,10 @@
+(card "Hussar Patrol"
+  (oracle-id "bd73581c-c4bd-46cb-8004-75aeafa24288")
+  (cost {2}{W}{U})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 4)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Vigilance
+  (keyword vigilance))

@@ -1,0 +1,8 @@
+(card "Moaning Spirit"
+  (oracle-id "78962897-e2e3-4cb2-ae97-eca5dbe74e49")
+  (cost {2}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 1)
+  ; Flying
+  (keyword flying))

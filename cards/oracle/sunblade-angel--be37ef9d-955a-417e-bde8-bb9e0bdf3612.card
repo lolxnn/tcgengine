@@ -1,0 +1,11 @@
+(card "Sunblade Angel"
+  (oracle-id "be37ef9d-955a-417e-bde8-bb9e0bdf3612")
+  (cost {5}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 3)
+  ; Flying, first strike, vigilance, lifelink
+  (keyword flying)
+  (keyword first-strike)
+  (keyword vigilance)
+  (keyword lifelink))

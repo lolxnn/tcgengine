@@ -1,0 +1,9 @@
+name: Wayward Giant
+oracle_id: 124cf15a-587a-4f1f-a943-f462072f2098
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Giant
+power/toughness: 4/5
+oracle_text:
+  Menace
+keywords: Menace

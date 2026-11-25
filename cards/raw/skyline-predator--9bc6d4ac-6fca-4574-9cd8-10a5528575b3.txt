@@ -1,0 +1,10 @@
+name: Skyline Predator
+oracle_id: 9bc6d4ac-6fca-4574-9cd8-10a5528575b3
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Drake
+power/toughness: 3/4
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying
+keywords: Flying, Flash

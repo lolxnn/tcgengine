@@ -1,0 +1,10 @@
+(card "Spitting Gourna"
+  (oracle-id "413e8f01-4ee0-48df-8647-c614db38681e")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 3 4)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Morph {4}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {4}{G}))

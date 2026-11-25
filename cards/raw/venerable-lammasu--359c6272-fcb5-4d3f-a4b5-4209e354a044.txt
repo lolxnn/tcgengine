@@ -1,0 +1,9 @@
+name: Venerable Lammasu
+oracle_id: 359c6272-fcb5-4d3f-a4b5-4209e354a044
+layout: normal
+mana_cost: {6}{W}
+type_line: Creature — Lammasu
+power/toughness: 5/4
+oracle_text:
+  Flying
+keywords: Flying

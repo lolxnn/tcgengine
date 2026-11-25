@@ -1,0 +1,7 @@
+name: Goblin Cavaliers
+oracle_id: be77e3f8-76a3-4d03-a8be-ad4b0b72f929
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin
+power/toughness: 3/2
+oracle_text: (none)

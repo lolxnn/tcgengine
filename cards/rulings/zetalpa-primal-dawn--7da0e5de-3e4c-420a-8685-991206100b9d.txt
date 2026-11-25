@@ -1,0 +1,5 @@
+name: Zetalpa, Primal Dawn
+oracle_id: 7da0e5de-3e4c-420a-8685-991206100b9d
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If an attacking creature with double strike and trample destroys all of its blocking creatures with first-strike combat damage, all of its normal combat damage is assigned to the player, planeswalker, or battle that creature's attacking.

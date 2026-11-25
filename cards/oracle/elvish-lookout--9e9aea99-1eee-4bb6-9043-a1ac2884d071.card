@@ -1,0 +1,8 @@
+(card "Elvish Lookout"
+  (oracle-id "9e9aea99-1eee-4bb6-9043-a1ac2884d071")
+  (cost {G})
+  (types creature)
+  (subtypes elf)
+  (pt 1 1)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud))

@@ -1,0 +1,11 @@
+(card "Simic Sky Swallower"
+  (oracle-id "e5c48c6d-a7bf-45b3-b48c-dc884d49c5f7")
+  (cost {5}{G}{U})
+  (types creature)
+  (subtypes leviathan)
+  (pt 6 6)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud))

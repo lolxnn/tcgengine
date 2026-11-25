@@ -1,0 +1,9 @@
+(card "Swooping Lookout"
+  (oracle-id "0594f19c-c4c2-4812-8f4d-5630fc24c47a")
+  (cost {W})
+  (types artifact creature)
+  (subtypes phyrexian construct)
+  (pt 1 2)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

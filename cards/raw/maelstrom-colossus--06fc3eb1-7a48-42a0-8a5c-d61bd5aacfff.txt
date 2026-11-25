@@ -1,0 +1,9 @@
+name: Maelstrom Colossus
+oracle_id: 06fc3eb1-7a48-42a0-8a5c-d61bd5aacfff
+layout: normal
+mana_cost: {8}
+type_line: Artifact Creature — Golem
+power/toughness: 7/7
+oracle_text:
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+keywords: Cascade

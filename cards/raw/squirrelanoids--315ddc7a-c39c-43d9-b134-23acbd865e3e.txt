@@ -1,0 +1,9 @@
+name: Squirrelanoids
+oracle_id: 315ddc7a-c39c-43d9-b134-23acbd865e3e
+layout: normal
+mana_cost: {B}
+type_line: Creature — Squirrel Mutant
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+keywords: Deathtouch

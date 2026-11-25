@@ -1,0 +1,9 @@
+name: Will-Forged Golem
+oracle_id: 25fb0396-7355-4ff1-8ad3-d5a82adf6cc1
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Golem
+power/toughness: 4/4
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+keywords: Convoke

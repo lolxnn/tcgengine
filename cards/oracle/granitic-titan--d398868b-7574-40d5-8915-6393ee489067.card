@@ -1,0 +1,10 @@
+(card "Granitic Titan"
+  (oracle-id "d398868b-7574-40d5-8915-6393ee489067")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 5 4)
+  ; Menace
+  (keyword menace)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

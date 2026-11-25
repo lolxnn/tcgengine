@@ -1,0 +1,9 @@
+name: Blood Knight
+oracle_id: 67fba605-9cfa-499c-83e0-4fbd023bcfa0
+layout: normal
+mana_cost: {R}{R}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  First strike, protection from white
+keywords: First strike, Protection

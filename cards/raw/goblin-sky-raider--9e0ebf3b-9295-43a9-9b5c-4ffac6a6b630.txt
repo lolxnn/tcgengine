@@ -1,0 +1,9 @@
+name: Goblin Sky Raider
+oracle_id: 9e0ebf3b-9295-43a9-9b5c-4ffac6a6b630
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/2
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+keywords: Flying

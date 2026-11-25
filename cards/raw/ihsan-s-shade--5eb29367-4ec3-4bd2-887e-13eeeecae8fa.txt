@@ -1,0 +1,9 @@
+name: Ihsan's Shade
+oracle_id: 5eb29367-4ec3-4bd2-887e-13eeeecae8fa
+layout: normal
+mana_cost: {3}{B}{B}{B}
+type_line: Legendary Creature — Shade Knight
+power/toughness: 5/5
+oracle_text:
+  Protection from white
+keywords: Protection

@@ -1,0 +1,8 @@
+(card "Earthshaking Si"
+  (oracle-id "62c4d349-a18e-40a2-8cc3-244c219dec7f")
+  (cost {5}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 5 5)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample))

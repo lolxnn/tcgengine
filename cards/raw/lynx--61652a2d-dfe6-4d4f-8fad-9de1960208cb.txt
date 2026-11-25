@@ -1,0 +1,9 @@
+name: Lynx
+oracle_id: 61652a2d-dfe6-4d4f-8fad-9de1960208cb
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Cat
+power/toughness: 2/1
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+keywords: Landwalk, Forestwalk

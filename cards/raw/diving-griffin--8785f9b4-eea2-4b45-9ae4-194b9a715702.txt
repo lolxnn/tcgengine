@@ -1,0 +1,9 @@
+name: Diving Griffin
+oracle_id: 8785f9b4-eea2-4b45-9ae4-194b9a715702
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Griffin
+power/toughness: 2/2
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

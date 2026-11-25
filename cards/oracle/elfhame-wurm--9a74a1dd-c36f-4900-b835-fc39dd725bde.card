@@ -1,0 +1,9 @@
+(card "Elfhame Wurm"
+  (oracle-id "9a74a1dd-c36f-4900-b835-fc39dd725bde")
+  (cost {4}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 5 4)
+  ; Vigilance, trample
+  (keyword vigilance)
+  (keyword trample))

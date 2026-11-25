@@ -1,0 +1,8 @@
+(card "Talruum Minotaur"
+  (oracle-id "c5661500-c48f-4f6d-bbe7-c8bd7118d862")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes minotaur berserker)
+  (pt 3 3)
+  ; Haste
+  (keyword haste))

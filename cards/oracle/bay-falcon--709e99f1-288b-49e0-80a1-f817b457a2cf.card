@@ -1,0 +1,9 @@
+(card "Bay Falcon"
+  (oracle-id "709e99f1-288b-49e0-80a1-f817b457a2cf")
+  (cost {1}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

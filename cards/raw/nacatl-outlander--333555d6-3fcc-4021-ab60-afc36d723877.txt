@@ -1,0 +1,9 @@
+name: Nacatl Outlander
+oracle_id: 333555d6-3fcc-4021-ab60-afc36d723877
+layout: normal
+mana_cost: {R}{G}
+type_line: Creature — Cat Scout
+power/toughness: 2/2
+oracle_text:
+  Protection from blue
+keywords: Protection

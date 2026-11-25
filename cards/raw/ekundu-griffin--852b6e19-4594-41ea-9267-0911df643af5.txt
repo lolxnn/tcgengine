@@ -1,0 +1,9 @@
+name: Ekundu Griffin
+oracle_id: 852b6e19-4594-41ea-9267-0911df643af5
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Griffin
+power/toughness: 2/2
+oracle_text:
+  Flying, first strike
+keywords: Flying, First strike

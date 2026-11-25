@@ -1,0 +1,5 @@
+name: Force of Savagery
+oracle_id: 26fbfab5-f479-49f2-b36b-a3ebf964741f
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): Yes, Force of Savagery has 0 toughness. It will be put into its owner's graveyard as a state-based action immediately upon entering unless an effect puts it onto the battlefield with a counter on it (such as Chorus of the Conclave would) or a static ability boosts its toughness (such as Glorious Anthem would). A triggered or activated ability that boosts toughness won't have its effect fast enough to save it.

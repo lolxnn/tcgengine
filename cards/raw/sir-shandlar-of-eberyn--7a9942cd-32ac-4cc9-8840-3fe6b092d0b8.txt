@@ -1,0 +1,7 @@
+name: Sir Shandlar of Eberyn
+oracle_id: 7a9942cd-32ac-4cc9-8840-3fe6b092d0b8
+layout: normal
+mana_cost: {4}{G}{W}
+type_line: Legendary Creature — Human Knight
+power/toughness: 4/7
+oracle_text: (none)

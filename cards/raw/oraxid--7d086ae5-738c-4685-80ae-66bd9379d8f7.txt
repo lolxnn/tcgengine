@@ -1,0 +1,9 @@
+name: Oraxid
+oracle_id: 7d086ae5-738c-4685-80ae-66bd9379d8f7
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Crab Beast
+power/toughness: 2/3
+oracle_text:
+  Protection from red
+keywords: Protection

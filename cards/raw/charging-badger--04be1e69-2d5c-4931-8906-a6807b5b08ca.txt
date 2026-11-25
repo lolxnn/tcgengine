@@ -1,0 +1,9 @@
+name: Charging Badger
+oracle_id: 04be1e69-2d5c-4931-8906-a6807b5b08ca
+layout: normal
+mana_cost: {G}
+type_line: Creature — Badger
+power/toughness: 1/1
+oracle_text:
+  Trample
+keywords: Trample

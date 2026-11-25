@@ -1,0 +1,9 @@
+name: Tajuru Snarecaster
+oracle_id: 2061fe08-0c7c-4d79-a144-996c3012952c
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Rogue
+power/toughness: 1/4
+oracle_text:
+  Reach
+keywords: Reach

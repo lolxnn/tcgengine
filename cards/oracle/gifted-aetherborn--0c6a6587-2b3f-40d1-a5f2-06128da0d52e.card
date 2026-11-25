@@ -1,0 +1,9 @@
+(card "Gifted Aetherborn"
+  (oracle-id "0c6a6587-2b3f-40d1-a5f2-06128da0d52e")
+  (cost {B}{B})
+  (types creature)
+  (subtypes aetherborn vampire)
+  (pt 2 3)
+  ; Deathtouch, lifelink
+  (keyword deathtouch)
+  (keyword lifelink))

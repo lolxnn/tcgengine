@@ -1,0 +1,10 @@
+(card "Daru Lancer"
+  (oracle-id "21edfe1a-2c53-44b3-b0d1-3dba8fb3346d")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 4)
+  ; First strike
+  (keyword first-strike)
+  ; Morph {2}{W}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {2}{W}{W}))

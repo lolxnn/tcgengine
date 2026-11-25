@@ -1,0 +1,8 @@
+(card "Keen-Eyed Archers"
+  (oracle-id "0ace32d6-7261-447c-9ee2-e03febaab91b")
+  (cost {2}{W})
+  (types creature)
+  (subtypes elf archer)
+  (pt 2 2)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

@@ -1,0 +1,10 @@
+name: Kederekt Creeper
+oracle_id: 0f8e0b2c-f1a5-40ad-b8d8-7c06a012e909
+layout: normal
+mana_cost: {U}{B}{R}
+type_line: Creature — Horror
+power/toughness: 2/3
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Menace, Deathtouch

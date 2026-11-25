@@ -1,0 +1,7 @@
+name: Wetland Sambar
+oracle_id: 8a50b8f7-1af8-4e00-9734-66a87e05cc6f
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Elk
+power/toughness: 2/1
+oracle_text: (none)

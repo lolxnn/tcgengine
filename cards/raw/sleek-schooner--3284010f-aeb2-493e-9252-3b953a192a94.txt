@@ -1,0 +1,9 @@
+name: Sleek Schooner
+oracle_id: 3284010f-aeb2-493e-9252-3b953a192a94
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Vehicle
+power/toughness: 4/3
+oracle_text:
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew

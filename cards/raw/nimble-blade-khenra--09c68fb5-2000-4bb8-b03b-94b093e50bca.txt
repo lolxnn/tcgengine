@@ -1,0 +1,9 @@
+name: Nimble-Blade Khenra
+oracle_id: 09c68fb5-2000-4bb8-b03b-94b093e50bca
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Jackal Warrior
+power/toughness: 1/3
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+keywords: Prowess

@@ -1,0 +1,9 @@
+name: Skyknight Legionnaire
+oracle_id: 61178a6c-70b7-447d-87ee-a8d9369c3d15
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Flying, haste
+keywords: Flying, Haste

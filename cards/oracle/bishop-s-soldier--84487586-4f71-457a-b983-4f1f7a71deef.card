@@ -1,0 +1,8 @@
+(card "Bishop's Soldier"
+  (oracle-id "84487586-4f71-457a-b983-4f1f7a71deef")
+  (cost {1}{W})
+  (types creature)
+  (subtypes vampire soldier)
+  (pt 2 2)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

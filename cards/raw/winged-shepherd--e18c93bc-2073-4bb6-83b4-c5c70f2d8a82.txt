@@ -1,0 +1,10 @@
+name: Winged Shepherd
+oracle_id: e18c93bc-2073-4bb6-83b4-c5c70f2d8a82
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Angel
+power/toughness: 3/3
+oracle_text:
+  Flying, vigilance
+  Cycling {W} ({W}, Discard this card: Draw a card.)
+keywords: Flying, Vigilance, Cycling

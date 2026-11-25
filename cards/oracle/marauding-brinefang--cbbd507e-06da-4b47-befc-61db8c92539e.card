@@ -1,0 +1,10 @@
+(card "Marauding Brinefang"
+  (oracle-id "cbbd507e-06da-4b47-befc-61db8c92539e")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 6 7)
+  ; Ward {3} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)
+  (keyword ward {3})
+  ; Islandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype island) {2}))

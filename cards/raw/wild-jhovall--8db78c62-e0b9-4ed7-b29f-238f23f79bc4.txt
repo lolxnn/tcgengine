@@ -1,0 +1,7 @@
+name: Wild Jhovall
+oracle_id: 8db78c62-e0b9-4ed7-b29f-238f23f79bc4
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Cat
+power/toughness: 3/3
+oracle_text: (none)

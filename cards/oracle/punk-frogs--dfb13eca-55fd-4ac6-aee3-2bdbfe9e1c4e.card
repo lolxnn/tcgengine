@@ -1,0 +1,8 @@
+(card "Punk Frogs"
+  (oracle-id "dfb13eca-55fd-4ac6-aee3-2bdbfe9e1c4e")
+  (cost {3}{G/U}{G/U})
+  (types creature)
+  (subtypes frog mutant rebel)
+  (pt 4 5)
+  ; Ward {3} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)
+  (keyword ward {3}))

@@ -1,0 +1,9 @@
+name: Silverbeak Griffin
+oracle_id: e9f410c1-d93d-4291-95fc-513832fb36e0
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Griffin
+power/toughness: 2/2
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+keywords: Flying

@@ -1,0 +1,10 @@
+(card "Kree Sentinel"
+  (oracle-id "3c2b9bb2-8201-47e8-84d5-f3518cac03cb")
+  (cost {4}{R})
+  (types artifact creature)
+  (subtypes kree robot villain)
+  (pt 5 5)
+  ; Reach
+  (keyword reach)
+  ; Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (and land (supertype basic)) {2}))

@@ -1,0 +1,7 @@
+name: Gnarled Mass
+oracle_id: 18202185-f9d4-446a-b34e-fae9800240f9
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Spirit
+power/toughness: 3/3
+oracle_text: (none)

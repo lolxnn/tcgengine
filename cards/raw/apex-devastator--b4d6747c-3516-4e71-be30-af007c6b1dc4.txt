@@ -1,0 +1,9 @@
+name: Apex Devastator
+oracle_id: b4d6747c-3516-4e71-be30-af007c6b1dc4
+layout: normal
+mana_cost: {8}{G}{G}
+type_line: Creature — Chimera Hydra
+power/toughness: 10/10
+oracle_text:
+  Cascade, cascade, cascade, cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Multiple instances of cascade each trigger separately.)
+keywords: Cascade

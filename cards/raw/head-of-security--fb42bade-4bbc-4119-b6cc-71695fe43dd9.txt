@@ -1,0 +1,9 @@
+name: Head of Security
+oracle_id: fb42bade-4bbc-4119-b6cc-71695fe43dd9
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Andorian Soldier
+power/toughness: 2/2
+oracle_text:
+  First strike (This creature deals combat damage before creatures without first strike.)
+keywords: First strike

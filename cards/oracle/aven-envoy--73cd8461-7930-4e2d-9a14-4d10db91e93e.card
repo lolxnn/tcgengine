@@ -1,0 +1,8 @@
+(card "Aven Envoy"
+  (oracle-id "73cd8461-7930-4e2d-9a14-4d10db91e93e")
+  (cost {U})
+  (types creature)
+  (subtypes bird soldier)
+  (pt 0 2)
+  ; Flying
+  (keyword flying))

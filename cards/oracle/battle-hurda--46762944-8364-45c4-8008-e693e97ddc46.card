@@ -1,0 +1,8 @@
+(card "Battle Hurda"
+  (oracle-id "46762944-8364-45c4-8008-e693e97ddc46")
+  (cost {4}{W})
+  (types creature)
+  (subtypes giant)
+  (pt 3 3)
+  ; First strike
+  (keyword first-strike))

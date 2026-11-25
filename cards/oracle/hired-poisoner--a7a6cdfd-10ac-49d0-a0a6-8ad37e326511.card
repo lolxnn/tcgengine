@@ -1,0 +1,8 @@
+(card "Hired Poisoner"
+  (oracle-id "a7a6cdfd-10ac-49d0-a0a6-8ad37e326511")
+  (cost {B})
+  (types creature)
+  (subtypes human assassin)
+  (pt 1 1)
+  ; Deathtouch
+  (keyword deathtouch))

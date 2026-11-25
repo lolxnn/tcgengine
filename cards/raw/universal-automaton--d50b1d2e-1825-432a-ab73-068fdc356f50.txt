@@ -1,0 +1,9 @@
+name: Universal Automaton
+oracle_id: d50b1d2e-1825-432a-ab73-068fdc356f50
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Shapeshifter
+power/toughness: 1/1
+oracle_text:
+  Changeling (This card is every creature type.)
+keywords: Changeling

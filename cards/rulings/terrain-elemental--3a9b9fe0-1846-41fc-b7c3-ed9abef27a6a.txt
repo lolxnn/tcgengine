@@ -1,0 +1,5 @@
+name: Terrain Elemental
+oracle_id: 3a9b9fe0-1846-41fc-b7c3-ed9abef27a6a
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): This card's printing in Nissa's Kaladesh Planeswalker Deck has an incorrect artist credit. The correct artist is Magali Villeneuve.

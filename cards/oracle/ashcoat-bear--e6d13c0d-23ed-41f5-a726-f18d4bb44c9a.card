@@ -1,0 +1,8 @@
+(card "Ashcoat Bear"
+  (oracle-id "e6d13c0d-23ed-41f5-a726-f18d4bb44c9a")
+  (cost {1}{G})
+  (types creature)
+  (subtypes bear)
+  (pt 2 2)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash))

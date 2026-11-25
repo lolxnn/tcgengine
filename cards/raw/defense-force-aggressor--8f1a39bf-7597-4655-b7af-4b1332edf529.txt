@@ -1,0 +1,7 @@
+name: Defense Force Aggressor
+oracle_id: 8f1a39bf-7597-4655-b7af-4b1332edf529
+layout: normal
+mana_cost: {R}
+type_line: Creature — Klingon Warrior
+power/toughness: 2/1
+oracle_text: (none)

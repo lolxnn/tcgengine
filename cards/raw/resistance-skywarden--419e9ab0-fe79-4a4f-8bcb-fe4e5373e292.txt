@@ -1,0 +1,10 @@
+name: Resistance Skywarden
+oracle_id: 419e9ab0-fe79-4a4f-8bcb-fe4e5373e292
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Ogre Rebel
+power/toughness: 5/5
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Reach, Menace

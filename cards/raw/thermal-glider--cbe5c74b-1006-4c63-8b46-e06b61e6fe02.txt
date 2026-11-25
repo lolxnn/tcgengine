@@ -1,0 +1,9 @@
+name: Thermal Glider
+oracle_id: cbe5c74b-1006-4c63-8b46-e06b61e6fe02
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Rebel
+power/toughness: 2/1
+oracle_text:
+  Flying, protection from red
+keywords: Flying, Protection

@@ -1,0 +1,9 @@
+name: Talruum Minotaur
+oracle_id: c5661500-c48f-4f6d-bbe7-c8bd7118d862
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Minotaur Berserker
+power/toughness: 3/3
+oracle_text:
+  Haste
+keywords: Haste

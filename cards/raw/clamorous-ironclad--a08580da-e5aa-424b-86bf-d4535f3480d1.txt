@@ -1,0 +1,11 @@
+name: Clamorous Ironclad
+oracle_id: a08580da-e5aa-424b-86bf-d4535f3480d1
+layout: normal
+mana_cost: {3}{R}
+type_line: Artifact — Vehicle
+power/toughness: 6/3
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
+  Cycling {R} ({R}, Discard this card: Draw a card.)
+keywords: Crew, Menace, Cycling

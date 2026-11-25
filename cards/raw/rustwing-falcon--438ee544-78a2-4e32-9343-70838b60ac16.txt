@@ -1,0 +1,9 @@
+name: Rustwing Falcon
+oracle_id: 438ee544-78a2-4e32-9343-70838b60ac16
+layout: normal
+mana_cost: {W}
+type_line: Creature — Bird
+power/toughness: 1/2
+oracle_text:
+  Flying
+keywords: Flying

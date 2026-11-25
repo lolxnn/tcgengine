@@ -1,0 +1,8 @@
+(card "Feral Abomination"
+  (oracle-id "1bf06342-0d76-433b-9912-8af03b7e3bc3")
+  (cost {5}{B})
+  (types creature)
+  (subtypes thrull)
+  (pt 5 5)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

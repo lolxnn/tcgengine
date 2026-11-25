@@ -1,0 +1,5 @@
+name: Boggart Brute
+oracle_id: 880793a2-84b0-4ae1-9bb8-6e942e3dc723
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): Once an attacking creature with menace is legally blocked by two or more creatures, removing one or more of those blockers from combat won't change or undo that block.

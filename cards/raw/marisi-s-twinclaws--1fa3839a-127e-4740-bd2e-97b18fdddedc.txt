@@ -1,0 +1,9 @@
+name: Marisi's Twinclaws
+oracle_id: 1fa3839a-127e-4740-bd2e-97b18fdddedc
+layout: normal
+mana_cost: {2}{R/W}{G}
+type_line: Creature — Cat Warrior
+power/toughness: 2/4
+oracle_text:
+  Double strike
+keywords: Double strike

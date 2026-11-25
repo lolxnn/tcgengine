@@ -1,0 +1,8 @@
+(card "Pharika's Chosen"
+  (oracle-id "b5a26a1b-d2be-406e-a6a9-1993045313b5")
+  (cost {B})
+  (types creature)
+  (subtypes snake)
+  (pt 1 1)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

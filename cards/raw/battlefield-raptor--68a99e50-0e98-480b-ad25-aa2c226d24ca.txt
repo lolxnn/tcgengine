@@ -1,0 +1,9 @@
+name: Battlefield Raptor
+oracle_id: 68a99e50-0e98-480b-ad25-aa2c226d24ca
+layout: normal
+mana_cost: {W}
+type_line: Creature — Bird
+power/toughness: 1/2
+oracle_text:
+  Flying, first strike
+keywords: Flying, First strike

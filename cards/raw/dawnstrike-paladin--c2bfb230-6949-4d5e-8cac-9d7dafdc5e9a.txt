@@ -1,0 +1,10 @@
+name: Dawnstrike Paladin
+oracle_id: c2bfb230-6949-4d5e-8cac-9d7dafdc5e9a
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/4
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Lifelink, Vigilance

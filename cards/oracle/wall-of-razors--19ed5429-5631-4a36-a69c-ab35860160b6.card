@@ -1,0 +1,10 @@
+(card "Wall of Razors"
+  (oracle-id "19ed5429-5631-4a36-a69c-ab35860160b6")
+  (cost {1}{R})
+  (types creature)
+  (subtypes wall)
+  (pt 4 1)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; First strike
+  (keyword first-strike))

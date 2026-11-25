@@ -1,0 +1,8 @@
+(card "Rakdos Shred-Freak"
+  (oracle-id "e900b2b5-4bb2-482d-89ee-b5bbaf246698")
+  (cost {B/R}{B/R})
+  (types creature)
+  (subtypes human berserker)
+  (pt 2 1)
+  ; Haste
+  (keyword haste))

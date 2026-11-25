@@ -1,0 +1,10 @@
+(card "Razorfoot Griffin"
+  (oracle-id "c7ecb785-2bfc-4953-b356-db7c27406dbb")
+  (cost {3}{W})
+  (types creature)
+  (subtypes griffin)
+  (pt 2 2)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike))

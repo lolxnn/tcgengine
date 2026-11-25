@@ -1,0 +1,12 @@
+(card "Galewind Moose"
+  (oracle-id "b0747a4f-d041-4750-aef5-a5d101696f65")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes elemental elk)
+  (pt 6 6)
+  ; Flash
+  (keyword flash)
+  ; Reach, vigilance, trample
+  (keyword reach)
+  (keyword vigilance)
+  (keyword trample))

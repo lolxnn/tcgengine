@@ -1,0 +1,10 @@
+name: Aradara Express
+oracle_id: be96b9e1-10ef-4955-8d23-c39384def86d
+layout: normal
+mana_cost: {5}
+type_line: Artifact — Vehicle
+power/toughness: 8/6
+oracle_text:
+  Menace
+  Crew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew, Menace

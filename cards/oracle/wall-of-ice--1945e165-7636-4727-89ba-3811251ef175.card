@@ -1,0 +1,8 @@
+(card "Wall of Ice"
+  (oracle-id "1945e165-7636-4727-89ba-3811251ef175")
+  (cost {2}{G})
+  (types creature)
+  (subtypes wall)
+  (pt 0 7)
+  ; Defender (This creature can't attack.)
+  (keyword defender))

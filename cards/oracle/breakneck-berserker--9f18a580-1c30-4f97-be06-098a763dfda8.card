@@ -1,0 +1,8 @@
+(card "Breakneck Berserker"
+  (oracle-id "9f18a580-1c30-4f97-be06-098a763dfda8")
+  (cost {2}{R})
+  (types creature)
+  (subtypes dwarf berserker)
+  (pt 3 2)
+  ; Haste
+  (keyword haste))

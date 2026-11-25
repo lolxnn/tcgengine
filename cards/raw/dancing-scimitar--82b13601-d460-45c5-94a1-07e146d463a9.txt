@@ -1,0 +1,9 @@
+name: Dancing Scimitar
+oracle_id: 82b13601-d460-45c5-94a1-07e146d463a9
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Spirit
+power/toughness: 1/5
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+keywords: Flying

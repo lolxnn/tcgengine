@@ -1,0 +1,9 @@
+name: Plover Knights
+oracle_id: c4a99095-38cc-4fd3-b3da-c72a6ccceb25
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Kithkin Knight
+power/toughness: 3/3
+oracle_text:
+  Flying, first strike
+keywords: Flying, First strike

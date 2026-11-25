@@ -1,0 +1,8 @@
+(card "Bog Raiders"
+  (oracle-id "60824fae-20ed-4122-82c9-e99a1b679c54")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 2)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk))

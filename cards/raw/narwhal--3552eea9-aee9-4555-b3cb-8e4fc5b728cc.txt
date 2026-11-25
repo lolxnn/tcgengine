@@ -1,0 +1,9 @@
+name: Narwhal
+oracle_id: 3552eea9-aee9-4555-b3cb-8e4fc5b728cc
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Whale
+power/toughness: 2/2
+oracle_text:
+  First strike, protection from red
+keywords: First strike, Protection

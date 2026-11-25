@@ -1,0 +1,8 @@
+(card "Guardians of Meletis"
+  (oracle-id "7604aac7-82ae-4f5b-888d-a008754f716a")
+  (cost {3})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 0 6)
+  ; Defender (This creature can't attack.)
+  (keyword defender))

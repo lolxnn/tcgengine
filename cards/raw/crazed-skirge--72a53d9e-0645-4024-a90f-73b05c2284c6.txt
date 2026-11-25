@@ -1,0 +1,9 @@
+name: Crazed Skirge
+oracle_id: 72a53d9e-0645-4024-a90f-73b05c2284c6
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Phyrexian Imp
+power/toughness: 2/2
+oracle_text:
+  Flying, haste
+keywords: Flying, Haste

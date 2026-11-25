@@ -1,0 +1,9 @@
+(card "Haunted Guardian"
+  (oracle-id "20b9bc53-7f6d-4616-a2df-5783ab577707")
+  (cost {2})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 2 1)
+  ; Defender, first strike
+  (keyword defender)
+  (keyword first-strike))

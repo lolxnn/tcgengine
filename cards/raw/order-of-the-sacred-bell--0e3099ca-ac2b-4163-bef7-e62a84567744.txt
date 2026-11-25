@@ -1,0 +1,7 @@
+name: Order of the Sacred Bell
+oracle_id: 0e3099ca-ac2b-4163-bef7-e62a84567744
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Monk
+power/toughness: 4/3
+oracle_text: (none)

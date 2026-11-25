@@ -1,0 +1,10 @@
+name: Macetail Hystrodon
+oracle_id: 2f1e2742-d7df-4893-abc8-cb927c500569
+layout: normal
+mana_cost: {6}{R}
+type_line: Creature — Beast
+power/toughness: 4/4
+oracle_text:
+  First strike, haste
+  Cycling {3} ({3}, Discard this card: Draw a card.)
+keywords: First strike, Haste, Cycling

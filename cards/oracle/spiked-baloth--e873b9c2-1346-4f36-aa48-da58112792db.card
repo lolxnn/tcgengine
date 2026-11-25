@@ -1,0 +1,8 @@
+(card "Spiked Baloth"
+  (oracle-id "e873b9c2-1346-4f36-aa48-da58112792db")
+  (cost {3}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 2)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample))

@@ -1,0 +1,9 @@
+name: Mammoth Spider
+oracle_id: df77cb98-e3c6-4927-99d5-c3380641f356
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Spider
+power/toughness: 3/5
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

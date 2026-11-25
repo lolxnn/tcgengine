@@ -1,0 +1,11 @@
+(card "Wall of Denial"
+  (oracle-id "9cc092f9-e8f0-40ea-847d-813b70f889db")
+  (cost {1}{W}{U})
+  (types creature)
+  (subtypes wall)
+  (pt 0 8)
+  ; Defender, flying
+  (keyword defender)
+  (keyword flying)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud))

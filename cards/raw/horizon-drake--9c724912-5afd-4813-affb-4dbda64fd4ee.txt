@@ -1,0 +1,9 @@
+name: Horizon Drake
+oracle_id: 9c724912-5afd-4813-affb-4dbda64fd4ee
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Drake
+power/toughness: 3/1
+oracle_text:
+  Flying, protection from lands
+keywords: Flying, Protection

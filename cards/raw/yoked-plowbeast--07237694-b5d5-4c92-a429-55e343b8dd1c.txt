@@ -1,0 +1,9 @@
+name: Yoked Plowbeast
+oracle_id: 07237694-b5d5-4c92-a429-55e343b8dd1c
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Creature — Beast
+power/toughness: 5/5
+oracle_text:
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

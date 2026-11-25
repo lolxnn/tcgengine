@@ -1,0 +1,7 @@
+name: Sworn Guardian
+oracle_id: 9f63ab29-b86e-4337-b9dd-2b35c8415f90
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Warrior
+power/toughness: 1/3
+oracle_text: (none)

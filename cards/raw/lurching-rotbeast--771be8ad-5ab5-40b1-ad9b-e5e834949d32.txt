@@ -1,0 +1,9 @@
+name: Lurching Rotbeast
+oracle_id: 771be8ad-5ab5-40b1-ad9b-e5e834949d32
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Beast
+power/toughness: 4/2
+oracle_text:
+  Cycling {B} ({B}, Discard this card: Draw a card.)
+keywords: Cycling

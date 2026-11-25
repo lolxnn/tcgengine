@@ -1,0 +1,10 @@
+(card "Bedhead Beastie"
+  (oracle-id "7143d82a-931a-4918-bb14-37bc5b9a4d99")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 5 6)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype mountain) {2}))

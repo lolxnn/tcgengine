@@ -1,0 +1,7 @@
+name: Dreg Reaver
+oracle_id: ecc5467d-d327-4a9c-b935-09afbea111dc
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Zombie Beast
+power/toughness: 4/3
+oracle_text: (none)

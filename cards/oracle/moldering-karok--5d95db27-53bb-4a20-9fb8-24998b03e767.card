@@ -1,0 +1,9 @@
+(card "Moldering Karok"
+  (oracle-id "5d95db27-53bb-4a20-9fb8-24998b03e767")
+  (cost {2}{B}{G})
+  (types creature)
+  (subtypes zombie crocodile)
+  (pt 3 3)
+  ; Trample, lifelink
+  (keyword trample)
+  (keyword lifelink))

@@ -1,0 +1,7 @@
+name: Swab Goblin
+oracle_id: 343ecf2f-0bbc-4840-8fb3-f5f61b26e76f
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Pirate
+power/toughness: 2/2
+oracle_text: (none)

@@ -1,0 +1,9 @@
+name: Valeron Outlander
+oracle_id: 01d70534-7c26-4a54-9eca-d0ebbefc2159
+layout: normal
+mana_cost: {G}{W}
+type_line: Creature — Human Scout
+power/toughness: 2/2
+oracle_text:
+  Protection from black
+keywords: Protection

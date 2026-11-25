@@ -1,0 +1,7 @@
+name: Broodhunter Wurm
+oracle_id: 02d50c11-51e3-4b3f-bf3d-3b1775d514f6
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Wurm
+power/toughness: 4/3
+oracle_text: (none)

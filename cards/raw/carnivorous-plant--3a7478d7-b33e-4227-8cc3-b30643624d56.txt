@@ -1,0 +1,9 @@
+name: Carnivorous Plant
+oracle_id: 3a7478d7-b33e-4227-8cc3-b30643624d56
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Plant Wall
+power/toughness: 4/5
+oracle_text:
+  Defender
+keywords: Defender

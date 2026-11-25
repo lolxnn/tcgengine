@@ -1,0 +1,7 @@
+name: Nyxborn Brute
+oracle_id: 986ba716-3921-4f64-9acf-703200d666f6
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Enchantment Creature — Cyclops
+power/toughness: 7/3
+oracle_text: (none)

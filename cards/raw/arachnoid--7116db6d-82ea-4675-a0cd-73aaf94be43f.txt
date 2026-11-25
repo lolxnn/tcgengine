@@ -1,0 +1,9 @@
+name: Arachnoid
+oracle_id: 7116db6d-82ea-4675-a0cd-73aaf94be43f
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Spider
+power/toughness: 2/6
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

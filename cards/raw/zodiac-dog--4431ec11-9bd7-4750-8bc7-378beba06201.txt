@@ -1,0 +1,9 @@
+name: Zodiac Dog
+oracle_id: 4431ec11-9bd7-4750-8bc7-378beba06201
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dog
+power/toughness: 2/2
+oracle_text:
+  Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+keywords: Landwalk, Mountainwalk

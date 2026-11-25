@@ -1,0 +1,10 @@
+name: Oona's Gatewarden
+oracle_id: 439f7ac8-19f0-4227-82a7-48294adc2114
+layout: normal
+mana_cost: {U/B}
+type_line: Creature — Faerie Soldier
+power/toughness: 2/1
+oracle_text:
+  Defender, flying
+  Wither (This deals damage to creatures in the form of -1/-1 counters.)
+keywords: Flying, Defender, Wither

@@ -1,0 +1,9 @@
+(card "Ramirez DePietro"
+  (oracle-id "48b9c510-03ed-41cb-8c17-16110d447490")
+  (cost {3}{U}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human pirate)
+  (pt 4 3)
+  ; First strike
+  (keyword first-strike))

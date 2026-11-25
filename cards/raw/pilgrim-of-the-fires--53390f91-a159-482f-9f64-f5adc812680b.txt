@@ -1,0 +1,9 @@
+name: Pilgrim of the Fires
+oracle_id: 53390f91-a159-482f-9f64-f5adc812680b
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Golem
+power/toughness: 6/4
+oracle_text:
+  First strike, trample
+keywords: First strike, Trample

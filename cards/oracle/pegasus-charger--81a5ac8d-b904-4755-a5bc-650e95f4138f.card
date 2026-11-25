@@ -1,0 +1,10 @@
+(card "Pegasus Charger"
+  (oracle-id "81a5ac8d-b904-4755-a5bc-650e95f4138f")
+  (cost {2}{W})
+  (types creature)
+  (subtypes pegasus)
+  (pt 2 1)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike))

@@ -1,0 +1,10 @@
+(card "Horta"
+  (oracle-id "e8ac0742-15f5-4cf0-888f-f1c2c97fc144")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 7 6)
+  ; Trample
+  (keyword trample)
+  ; Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (and land (supertype basic)) {2}))

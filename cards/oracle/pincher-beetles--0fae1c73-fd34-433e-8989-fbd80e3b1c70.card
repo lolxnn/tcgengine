@@ -1,0 +1,8 @@
+(card "Pincher Beetles"
+  (oracle-id "0fae1c73-fd34-433e-8989-fbd80e3b1c70")
+  (cost {2}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 3 1)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud))

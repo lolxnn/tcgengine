@@ -1,0 +1,9 @@
+name: Fleetfoot Dancer
+oracle_id: 8f606acf-db16-42cd-8907-dad88c4a1d54
+layout: normal
+mana_cost: {1}{R}{G}{W}
+type_line: Creature — Elf Druid
+power/toughness: 4/4
+oracle_text:
+  Trample, lifelink, haste
+keywords: Lifelink, Haste, Trample

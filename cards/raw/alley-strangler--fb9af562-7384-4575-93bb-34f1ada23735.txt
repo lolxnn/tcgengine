@@ -1,0 +1,9 @@
+name: Alley Strangler
+oracle_id: fb9af562-7384-4575-93bb-34f1ada23735
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Aetherborn Rogue
+power/toughness: 2/3
+oracle_text:
+  Menace
+keywords: Menace

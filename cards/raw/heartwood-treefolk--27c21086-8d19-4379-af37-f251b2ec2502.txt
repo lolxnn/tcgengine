@@ -1,0 +1,9 @@
+name: Heartwood Treefolk
+oracle_id: 27c21086-8d19-4379-af37-f251b2ec2502
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Treefolk
+power/toughness: 3/4
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+keywords: Landwalk, Forestwalk

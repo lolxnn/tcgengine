@@ -1,0 +1,9 @@
+(card "Blood Knight"
+  (oracle-id "67fba605-9cfa-499c-83e0-4fbd023bcfa0")
+  (cost {R}{R})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; First strike, protection from white
+  (keyword first-strike)
+  (static (affect this (protection (color white)))))

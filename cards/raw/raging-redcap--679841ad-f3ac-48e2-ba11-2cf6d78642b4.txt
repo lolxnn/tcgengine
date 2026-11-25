@@ -1,0 +1,9 @@
+name: Raging Redcap
+oracle_id: 679841ad-f3ac-48e2-ba11-2cf6d78642b4
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Knight
+power/toughness: 1/2
+oracle_text:
+  Double strike (This creature deals both first-strike and regular combat damage.)
+keywords: Double strike

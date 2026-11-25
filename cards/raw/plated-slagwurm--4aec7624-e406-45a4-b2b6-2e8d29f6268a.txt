@@ -1,0 +1,9 @@
+name: Plated Slagwurm
+oracle_id: 4aec7624-e406-45a4-b2b6-2e8d29f6268a
+layout: normal
+mana_cost: {4}{G}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 8/8
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof

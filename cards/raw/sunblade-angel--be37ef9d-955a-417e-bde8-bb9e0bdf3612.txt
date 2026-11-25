@@ -1,0 +1,9 @@
+name: Sunblade Angel
+oracle_id: be37ef9d-955a-417e-bde8-bb9e0bdf3612
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Angel
+power/toughness: 3/3
+oracle_text:
+  Flying, first strike, vigilance, lifelink
+keywords: Flying, Lifelink, Vigilance, First strike

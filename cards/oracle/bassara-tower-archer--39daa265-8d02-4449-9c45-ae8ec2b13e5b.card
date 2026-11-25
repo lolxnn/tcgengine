@@ -1,0 +1,9 @@
+(card "Bassara Tower Archer"
+  (oracle-id "39daa265-8d02-4449-9c45-ae8ec2b13e5b")
+  (cost {G}{G})
+  (types creature)
+  (subtypes human archer)
+  (pt 2 1)
+  ; Reach, hexproof
+  (keyword reach)
+  (keyword hexproof))

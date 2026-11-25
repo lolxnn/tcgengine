@@ -1,0 +1,7 @@
+name: Shatterskull Giant
+oracle_id: aa241f75-ce34-49a8-8ffd-785172249bcf
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Giant Warrior
+power/toughness: 4/3
+oracle_text: (none)

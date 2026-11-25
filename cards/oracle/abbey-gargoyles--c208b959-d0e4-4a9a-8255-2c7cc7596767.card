@@ -1,0 +1,9 @@
+(card "Abbey Gargoyles"
+  (oracle-id "c208b959-d0e4-4a9a-8255-2c7cc7596767")
+  (cost {2}{W}{W}{W})
+  (types creature)
+  (subtypes gargoyle)
+  (pt 3 4)
+  ; Flying, protection from red
+  (keyword flying)
+  (static (affect this (protection (color red)))))

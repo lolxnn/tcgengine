@@ -1,0 +1,10 @@
+name: Nightveil Predator
+oracle_id: b94591b8-2e99-4983-8f36-9b52207bfd2e
+layout: normal
+mana_cost: {U}{U}{B}{B}
+type_line: Creature — Vampire
+power/toughness: 3/3
+oracle_text:
+  Flying, deathtouch
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Deathtouch, Flying, Hexproof

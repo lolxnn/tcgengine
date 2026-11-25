@@ -1,0 +1,12 @@
+(card "Inkwell Leviathan"
+  (oracle-id "dbdd0963-b395-4cb8-ad9a-ed85a3e9f2e5")
+  (cost {7}{U}{U})
+  (types artifact creature)
+  (subtypes leviathan)
+  (pt 7 11)
+  ; Trample
+  (keyword trample)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (keyword islandwalk)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud))

@@ -1,0 +1,9 @@
+(card "Battlefield Raptor"
+  (oracle-id "68a99e50-0e98-480b-ad25-aa2c226d24ca")
+  (cost {W})
+  (types creature)
+  (subtypes bird)
+  (pt 1 2)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike))

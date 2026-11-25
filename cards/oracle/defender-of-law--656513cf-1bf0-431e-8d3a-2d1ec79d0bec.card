@@ -1,0 +1,10 @@
+(card "Defender of Law"
+  (oracle-id "656513cf-1bf0-431e-8d3a-2d1ec79d0bec")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; Protection from red
+  (static (affect this (protection (color red)))))

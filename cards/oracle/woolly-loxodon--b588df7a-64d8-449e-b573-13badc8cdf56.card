@@ -1,0 +1,8 @@
+(card "Woolly Loxodon"
+  (oracle-id "b588df7a-64d8-449e-b573-13badc8cdf56")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes elephant warrior)
+  (pt 6 7)
+  ; Morph {5}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {5}{G}))

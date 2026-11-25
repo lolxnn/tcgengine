@@ -1,0 +1,10 @@
+name: Hill Gigas
+oracle_id: 137594f7-2422-461b-a3ae-7ce3c135e0c7
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Giant
+power/toughness: 5/4
+oracle_text:
+  Trample, haste
+  Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+keywords: Mountaincycling, Landcycling, Haste, Trample, Typecycling, Cycling

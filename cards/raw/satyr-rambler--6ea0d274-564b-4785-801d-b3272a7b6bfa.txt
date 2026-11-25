@@ -1,0 +1,9 @@
+name: Satyr Rambler
+oracle_id: 6ea0d274-564b-4785-801d-b3272a7b6bfa
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Satyr
+power/toughness: 2/1
+oracle_text:
+  Trample
+keywords: Trample

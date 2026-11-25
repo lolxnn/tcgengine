@@ -1,0 +1,7 @@
+name: Trained Orgg
+oracle_id: da67de0f-6b0d-4100-9260-334f8c235c59
+layout: normal
+mana_cost: {6}{R}
+type_line: Creature — Orgg
+power/toughness: 6/6
+oracle_text: (none)

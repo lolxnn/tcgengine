@@ -1,0 +1,5 @@
+name: Hundroog
+oracle_id: ade82acb-80c0-4033-aa02-4fa3d69aad69
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.

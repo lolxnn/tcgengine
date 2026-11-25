@@ -1,0 +1,8 @@
+(card "Brushstrider"
+  (oracle-id "6dfcc4bb-7cd5-4b3e-ad79-3c246a3af2a8")
+  (cost {1}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 3 1)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance))

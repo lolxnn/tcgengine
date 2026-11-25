@@ -1,0 +1,10 @@
+(card "Mugato"
+  (oracle-id "eb9a3b52-62ad-467f-b62a-0273ceee48e5")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes ape beast)
+  (pt 6 6)
+  ; Reach, vigilance, deathtouch
+  (keyword reach)
+  (keyword vigilance)
+  (keyword deathtouch))

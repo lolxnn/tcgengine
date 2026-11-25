@@ -1,0 +1,8 @@
+(card "Cloudcrown Oak"
+  (oracle-id "63c52071-e3a7-4236-9dcb-e5ea68240dc2")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes treefolk warrior)
+  (pt 3 4)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

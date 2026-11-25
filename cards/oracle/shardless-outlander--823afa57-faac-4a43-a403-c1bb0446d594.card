@@ -1,0 +1,10 @@
+(card "Shardless Outlander"
+  (oracle-id "823afa57-faac-4a43-a403-c1bb0446d594")
+  (cost {7})
+  (types artifact creature)
+  (subtypes construct scout)
+  (pt 6 5)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample)
+  ; Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (and land (supertype basic)) {2}))

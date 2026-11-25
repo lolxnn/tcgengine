@@ -1,0 +1,9 @@
+name: Moss Kami
+oracle_id: 3ddd58a3-85f6-40ba-812f-057c0c4417a7
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Spirit
+power/toughness: 5/5
+oracle_text:
+  Trample
+keywords: Trample

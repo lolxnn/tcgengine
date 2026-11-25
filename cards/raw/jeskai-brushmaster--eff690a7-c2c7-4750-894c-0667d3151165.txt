@@ -1,0 +1,10 @@
+name: Jeskai Brushmaster
+oracle_id: eff690a7-c2c7-4750-894c-0667d3151165
+layout: normal
+mana_cost: {1}{U}{R}{W}
+type_line: Creature — Orc Monk
+power/toughness: 2/4
+oracle_text:
+  Double strike
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+keywords: Prowess, Double strike

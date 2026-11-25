@@ -1,0 +1,9 @@
+name: A.I.M. Bot
+oracle_id: bd269d87-5f72-4559-bf2b-270e2ebe6154
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact Creature — Robot Villain
+power/toughness: 2/3
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+keywords: Flying

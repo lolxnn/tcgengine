@@ -1,0 +1,9 @@
+name: Sabretooth Tiger
+oracle_id: 8ea35158-1c1a-46da-b466-0eafb376e464
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Cat
+power/toughness: 2/1
+oracle_text:
+  First strike
+keywords: First strike

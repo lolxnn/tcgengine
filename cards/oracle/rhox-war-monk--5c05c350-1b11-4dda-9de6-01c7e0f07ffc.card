@@ -1,0 +1,8 @@
+(card "Rhox War Monk"
+  (oracle-id "5c05c350-1b11-4dda-9de6-01c7e0f07ffc")
+  (cost {G}{W}{U})
+  (types creature)
+  (subtypes rhino monk)
+  (pt 3 4)
+  ; Lifelink
+  (keyword lifelink))

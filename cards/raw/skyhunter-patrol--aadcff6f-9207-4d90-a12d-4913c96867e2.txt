@@ -1,0 +1,9 @@
+name: Skyhunter Patrol
+oracle_id: aadcff6f-9207-4d90-a12d-4913c96867e2
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Cat Knight
+power/toughness: 2/3
+oracle_text:
+  Flying, first strike (This creature can't be blocked except by creatures with flying or reach, and it deals combat damage before creatures without first strike.)
+keywords: Flying, First strike

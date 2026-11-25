@@ -1,0 +1,9 @@
+name: Towering Baloth
+oracle_id: 3607d700-5a05-4e68-8863-3514c68566ef
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Creature — Beast
+power/toughness: 7/6
+oracle_text:
+  Morph {6}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

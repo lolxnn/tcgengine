@@ -1,0 +1,7 @@
+name: Glass Golem
+oracle_id: 24e48968-bfeb-4965-9e06-8b04397fcb53
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Golem
+power/toughness: 6/2
+oracle_text: (none)

@@ -1,0 +1,8 @@
+(card "Moon Sprite"
+  (oracle-id "1e41136b-afa7-45ee-8d04-d0c7514b5387")
+  (cost {1}{G})
+  (types creature)
+  (subtypes faerie)
+  (pt 1 1)
+  ; Flying
+  (keyword flying))

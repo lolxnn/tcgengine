@@ -1,0 +1,7 @@
+name: Fomori Nomad
+oracle_id: bfcaa0a4-2fc5-4e27-8b79-802e365c71f2
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Nomad Giant
+power/toughness: 4/4
+oracle_text: (none)

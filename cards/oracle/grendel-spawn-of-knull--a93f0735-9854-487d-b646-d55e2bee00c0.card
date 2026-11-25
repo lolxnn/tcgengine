@@ -1,0 +1,11 @@
+(card "Grendel, Spawn of Knull"
+  (oracle-id "a93f0735-9854-487d-b646-d55e2bee00c0")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes symbiote dragon villain)
+  (pt 3 3)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

@@ -1,0 +1,8 @@
+(card "Humongulus"
+  (oracle-id "395922cc-d524-4241-a7d8-9c7959f0b9db")
+  (cost {4}{U})
+  (types creature)
+  (subtypes homunculus)
+  (pt 2 5)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

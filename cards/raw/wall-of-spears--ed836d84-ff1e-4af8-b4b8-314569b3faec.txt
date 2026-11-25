@@ -1,0 +1,10 @@
+name: Wall of Spears
+oracle_id: ed836d84-ff1e-4af8-b4b8-314569b3faec
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Wall
+power/toughness: 2/3
+oracle_text:
+  Defender (This creature can't attack.)
+  First strike
+keywords: First strike, Defender

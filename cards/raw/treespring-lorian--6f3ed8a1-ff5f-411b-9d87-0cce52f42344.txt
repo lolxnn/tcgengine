@@ -1,0 +1,9 @@
+name: Treespring Lorian
+oracle_id: 6f3ed8a1-ff5f-411b-9d87-0cce52f42344
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Beast
+power/toughness: 5/4
+oracle_text:
+  Morph {5}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

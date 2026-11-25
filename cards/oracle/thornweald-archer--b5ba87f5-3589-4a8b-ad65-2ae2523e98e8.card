@@ -1,0 +1,10 @@
+(card "Thornweald Archer"
+  (oracle-id "b5ba87f5-3589-4a8b-ad65-2ae2523e98e8")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf archer)
+  (pt 2 1)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

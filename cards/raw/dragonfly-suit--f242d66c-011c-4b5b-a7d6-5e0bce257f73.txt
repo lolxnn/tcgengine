@@ -1,0 +1,10 @@
+name: Dragonfly Suit
+oracle_id: f242d66c-011c-4b5b-a7d6-5e0bce257f73
+layout: normal
+mana_cost: {2}{W}
+type_line: Artifact — Vehicle
+power/toughness: 3/2
+oracle_text:
+  Flying
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Flying, Crew

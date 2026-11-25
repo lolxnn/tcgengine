@@ -1,0 +1,10 @@
+(card "Sagu Archer"
+  (oracle-id "cf8a8482-e243-4155-bc21-a1e474c6f1e7")
+  (cost {4}{G})
+  (types creature)
+  (subtypes snake archer)
+  (pt 2 5)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Morph {4}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {4}{G}))

@@ -1,0 +1,10 @@
+name: Timberland Ancient
+oracle_id: e71eca6f-388c-4750-b70e-3ee1832931f0
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Treefolk
+power/toughness: 6/5
+oracle_text:
+  Reach, trample
+  Forestcycling {2} ({2}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)
+keywords: Reach, Landcycling, Trample, Forestcycling, Typecycling, Cycling

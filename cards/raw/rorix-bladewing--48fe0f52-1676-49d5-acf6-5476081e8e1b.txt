@@ -1,0 +1,9 @@
+name: Rorix Bladewing
+oracle_id: 48fe0f52-1676-49d5-acf6-5476081e8e1b
+layout: normal
+mana_cost: {3}{R}{R}{R}
+type_line: Legendary Creature — Dragon
+power/toughness: 6/5
+oracle_text:
+  Flying, haste
+keywords: Flying, Haste

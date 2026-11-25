@@ -1,0 +1,8 @@
+(card "Frog-Squirrels"
+  (oracle-id "b8563788-debc-4f97-adf4-b186bf3960e2")
+  (cost {1}{G})
+  (types creature)
+  (subtypes frog squirrel)
+  (pt 2 2)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

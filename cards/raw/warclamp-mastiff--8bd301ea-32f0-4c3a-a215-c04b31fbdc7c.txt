@@ -1,0 +1,9 @@
+name: Warclamp Mastiff
+oracle_id: 8bd301ea-32f0-4c3a-a215-c04b31fbdc7c
+layout: normal
+mana_cost: {W}
+type_line: Creature — Dog
+power/toughness: 1/1
+oracle_text:
+  First strike (This creature deals combat damage before creatures without first strike.)
+keywords: First strike

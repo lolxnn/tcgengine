@@ -1,0 +1,9 @@
+name: Alabaster Host Sanctifier
+oracle_id: ad172d4e-febf-4844-9544-861d03e27ab5
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Phyrexian Cleric
+power/toughness: 2/2
+oracle_text:
+  Lifelink
+keywords: Lifelink

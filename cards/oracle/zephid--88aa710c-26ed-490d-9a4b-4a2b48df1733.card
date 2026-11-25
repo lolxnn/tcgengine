@@ -1,0 +1,10 @@
+(card "Zephid"
+  (oracle-id "88aa710c-26ed-490d-9a4b-4a2b48df1733")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes illusion)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud))

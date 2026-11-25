@@ -1,0 +1,9 @@
+name: Bull Cerodon
+oracle_id: 363f5ed8-a7a0-4cde-b09d-9baa26bad347
+layout: normal
+mana_cost: {4}{R}{W}
+type_line: Creature — Beast
+power/toughness: 5/5
+oracle_text:
+  Vigilance, haste
+keywords: Vigilance, Haste

@@ -1,0 +1,9 @@
+(card "Sabertooth Nishoba"
+  (oracle-id "ce82aa79-bb50-47bc-84f5-eae30249c7a5")
+  (cost {4}{G}{W})
+  (types creature)
+  (subtypes cat beast warrior)
+  (pt 5 5)
+  ; Trample, protection from blue and from red
+  (keyword trample)
+  (static (affect this (protection (color blue)) (protection (color red)))))

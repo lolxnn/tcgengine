@@ -1,0 +1,8 @@
+(card "Etherium Abomination"
+  (oracle-id "e1135564-ca93-4c5b-8686-cafdbaf0205e")
+  (cost {3}{U}{B})
+  (types artifact creature)
+  (subtypes horror)
+  (pt 4 3)
+  ; Unearth {1}{U}{B} ({1}{U}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+  (keyword unearth {1}{U}{B}))

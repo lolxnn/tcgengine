@@ -1,0 +1,9 @@
+name: Etherium Abomination
+oracle_id: e1135564-ca93-4c5b-8686-cafdbaf0205e
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Artifact Creature — Horror
+power/toughness: 4/3
+oracle_text:
+  Unearth {1}{U}{B} ({1}{U}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+keywords: Unearth

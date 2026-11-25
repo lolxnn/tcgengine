@@ -1,0 +1,9 @@
+name: Aardvark Sloth
+oracle_id: 1c385880-3eea-45c8-8e89-330ad8ad92b1
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Sloth Beast
+power/toughness: 3/3
+oracle_text:
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Lifelink

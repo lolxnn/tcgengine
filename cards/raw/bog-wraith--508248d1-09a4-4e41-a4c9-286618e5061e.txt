@@ -1,0 +1,9 @@
+name: Bog Wraith
+oracle_id: 508248d1-09a4-4e41-a4c9-286618e5061e
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Wraith
+power/toughness: 3/3
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

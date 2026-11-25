@@ -1,0 +1,7 @@
+name: Armored Wolf-Rider
+oracle_id: e0965cd1-18fa-4ccc-8c5f-1414c6567d67
+layout: normal
+mana_cost: {3}{G}{W}
+type_line: Creature — Elf Knight
+power/toughness: 4/6
+oracle_text: (none)

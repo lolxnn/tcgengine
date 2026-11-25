@@ -1,0 +1,8 @@
+(card "Stormcloud Spirit"
+  (oracle-id "0dc8bdbb-996b-47d7-a5e5-7bdb6d9280fe")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 4)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying))

@@ -1,0 +1,5 @@
+name: Kraul Stinger
+oracle_id: 8481d91e-0242-4edc-8f4a-ffa47cf2e097
+source: Scryfall rulings API
+
+- 2019-04-18 (scryfall): This free card preview was provided to Scryfall by Wizards of the Coast. Thank you!

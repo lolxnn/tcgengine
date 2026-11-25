@@ -1,0 +1,8 @@
+(card "Lightning Visionary"
+  (oracle-id "3ad5af12-1741-427d-92c4-6a730cd4faa2")
+  (cost {1}{R})
+  (types creature)
+  (subtypes minotaur shaman)
+  (pt 2 1)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

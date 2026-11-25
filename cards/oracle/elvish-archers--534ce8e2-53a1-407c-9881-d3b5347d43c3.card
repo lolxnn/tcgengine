@@ -1,0 +1,8 @@
+(card "Elvish Archers"
+  (oracle-id "534ce8e2-53a1-407c-9881-d3b5347d43c3")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf archer)
+  (pt 2 1)
+  ; First strike
+  (keyword first-strike))

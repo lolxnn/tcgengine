@@ -1,0 +1,9 @@
+name: Kraul Stinger
+oracle_id: 8481d91e-0242-4edc-8f4a-ffa47cf2e097
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Insect Assassin
+power/toughness: 2/2
+oracle_text:
+  Deathtouch
+keywords: Deathtouch

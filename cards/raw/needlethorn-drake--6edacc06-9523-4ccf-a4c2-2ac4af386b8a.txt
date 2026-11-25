@@ -1,0 +1,9 @@
+name: Needlethorn Drake
+oracle_id: 6edacc06-9523-4ccf-a4c2-2ac4af386b8a
+layout: normal
+mana_cost: {G}{U}
+type_line: Creature — Drake
+power/toughness: 1/1
+oracle_text:
+  Flying, deathtouch
+keywords: Deathtouch, Flying

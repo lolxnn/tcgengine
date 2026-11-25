@@ -1,0 +1,9 @@
+(card "Eagle of the Watch"
+  (oracle-id "954836f8-c225-450a-bb51-f2adb6923ef5")
+  (cost {2}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 2 1)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

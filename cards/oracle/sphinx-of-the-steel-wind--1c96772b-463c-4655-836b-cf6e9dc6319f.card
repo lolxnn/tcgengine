@@ -1,0 +1,12 @@
+(card "Sphinx of the Steel Wind"
+  (oracle-id "1c96772b-463c-4655-836b-cf6e9dc6319f")
+  (cost {5}{W}{U}{B})
+  (types artifact creature)
+  (subtypes sphinx)
+  (pt 6 6)
+  ; Flying, first strike, vigilance, lifelink, protection from red and from green
+  (keyword flying)
+  (keyword first-strike)
+  (keyword vigilance)
+  (keyword lifelink)
+  (static (affect this (protection (color red)) (protection (color green)))))

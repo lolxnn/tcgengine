@@ -1,0 +1,9 @@
+name: Glamorous Grapplers
+oracle_id: 9f2e03fb-45c0-442d-a716-a472373c72d0
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Performer Villain
+power/toughness: 3/3
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Menace

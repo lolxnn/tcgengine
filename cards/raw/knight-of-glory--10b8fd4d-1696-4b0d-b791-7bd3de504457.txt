@@ -1,0 +1,10 @@
+name: Knight of Glory
+oracle_id: 10b8fd4d-1696-4b0d-b791-7bd3de504457
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/1
+oracle_text:
+  Protection from black (This creature can't be blocked, targeted, dealt damage, or enchanted by anything black.)
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+keywords: Exalted, Protection

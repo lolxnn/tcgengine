@@ -1,0 +1,10 @@
+(card "Riptide Turtle"
+  (oracle-id "cb7e076c-a695-4c79-9f20-498370c81380")
+  (cost {1}{U})
+  (types creature)
+  (subtypes turtle)
+  (pt 0 5)
+  ; Flash
+  (keyword flash)
+  ; Defender
+  (keyword defender))

@@ -1,0 +1,9 @@
+name: Galina's Knight
+oracle_id: 9a484eb3-ae4a-465b-9dbc-f7a42a036e07
+layout: normal
+mana_cost: {W}{U}
+type_line: Creature — Merfolk Knight
+power/toughness: 2/2
+oracle_text:
+  Protection from red
+keywords: Protection

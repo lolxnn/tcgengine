@@ -1,0 +1,10 @@
+name: Slavering Branchsnapper
+oracle_id: 29326487-6d95-40a8-9bcc-f94ada4e27c3
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Lizard
+power/toughness: 7/6
+oracle_text:
+  Trample
+  Forestcycling {2} ({2}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Trample, Forestcycling, Typecycling, Cycling

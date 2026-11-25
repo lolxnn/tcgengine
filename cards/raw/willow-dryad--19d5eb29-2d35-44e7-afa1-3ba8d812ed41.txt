@@ -1,0 +1,9 @@
+name: Willow Dryad
+oracle_id: 19d5eb29-2d35-44e7-afa1-3ba8d812ed41
+layout: normal
+mana_cost: {G}
+type_line: Creature — Dryad
+power/toughness: 1/1
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+keywords: Landwalk, Forestwalk

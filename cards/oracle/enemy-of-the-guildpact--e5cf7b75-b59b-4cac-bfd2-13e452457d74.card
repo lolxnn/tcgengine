@@ -1,0 +1,8 @@
+(card "Enemy of the Guildpact"
+  (oracle-id "e5cf7b75-b59b-4cac-bfd2-13e452457d74")
+  (cost {4}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 2)
+  ; Protection from multicolored
+  (static (affect this (protection multicolored))))

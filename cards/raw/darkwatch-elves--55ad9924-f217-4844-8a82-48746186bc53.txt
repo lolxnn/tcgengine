@@ -1,0 +1,10 @@
+name: Darkwatch Elves
+oracle_id: 55ad9924-f217-4844-8a82-48746186bc53
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf
+power/toughness: 2/2
+oracle_text:
+  Protection from black
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Protection, Cycling

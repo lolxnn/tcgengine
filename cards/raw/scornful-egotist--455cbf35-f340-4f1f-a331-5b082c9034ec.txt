@@ -1,0 +1,9 @@
+name: Scornful Egotist
+oracle_id: 455cbf35-f340-4f1f-a331-5b082c9034ec
+layout: normal
+mana_cost: {7}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  Morph {U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

@@ -1,0 +1,9 @@
+name: Sea Sprite
+oracle_id: b318d94e-314f-4df8-a178-b5ddd756e1c4
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Faerie
+power/toughness: 1/1
+oracle_text:
+  Flying, protection from red
+keywords: Flying, Protection

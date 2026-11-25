@@ -1,0 +1,9 @@
+name: Merfolk of the Depths
+oracle_id: 263df914-aea1-48dc-b517-7d515307789e
+layout: normal
+mana_cost: {4}{G/U}{G/U}
+type_line: Creature — Merfolk Soldier
+power/toughness: 4/2
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+keywords: Flash

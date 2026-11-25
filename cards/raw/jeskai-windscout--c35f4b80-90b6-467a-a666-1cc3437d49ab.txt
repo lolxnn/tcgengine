@@ -1,0 +1,10 @@
+name: Jeskai Windscout
+oracle_id: c35f4b80-90b6-467a-a666-1cc3437d49ab
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Bird Scout
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+keywords: Flying, Prowess

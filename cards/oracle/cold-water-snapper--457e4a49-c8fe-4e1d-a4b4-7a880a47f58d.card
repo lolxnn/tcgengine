@@ -1,0 +1,8 @@
+(card "Cold-Water Snapper"
+  (oracle-id "457e4a49-c8fe-4e1d-a4b4-7a880a47f58d")
+  (cost {5}{U})
+  (types creature)
+  (subtypes turtle)
+  (pt 4 5)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

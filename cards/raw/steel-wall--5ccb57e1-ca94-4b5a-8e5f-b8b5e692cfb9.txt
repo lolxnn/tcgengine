@@ -1,0 +1,9 @@
+name: Steel Wall
+oracle_id: 5ccb57e1-ca94-4b5a-8e5f-b8b5e692cfb9
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Wall
+power/toughness: 0/4
+oracle_text:
+  Defender (This creature can't attack.)
+keywords: Defender

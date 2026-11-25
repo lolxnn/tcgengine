@@ -1,0 +1,8 @@
+(card "King Cheetah"
+  (oracle-id "f9ca35e1-24c5-46f4-a666-0dfe2c920e8b")
+  (cost {3}{G})
+  (types creature)
+  (subtypes cat)
+  (pt 3 2)
+  ; Flash
+  (keyword flash))

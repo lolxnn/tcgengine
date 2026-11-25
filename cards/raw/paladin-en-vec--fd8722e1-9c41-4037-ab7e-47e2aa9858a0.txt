@@ -1,0 +1,9 @@
+name: Paladin en-Vec
+oracle_id: fd8722e1-9c41-4037-ab7e-47e2aa9858a0
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  First strike, protection from black and from red (This creature deals combat damage before creatures without first strike. It can't be blocked, targeted, dealt damage, or enchanted by anything black or red.)
+keywords: First strike, Protection

@@ -1,0 +1,10 @@
+name: Memory Guardian
+oracle_id: dac33359-0317-4b11-9078-fccfd2321e53
+layout: normal
+mana_cost: {4}{U}
+type_line: Artifact Creature — Robot Artificer
+power/toughness: 3/4
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  Flying
+keywords: Flying, Affinity

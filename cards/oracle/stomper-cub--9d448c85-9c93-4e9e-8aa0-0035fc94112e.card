@@ -1,0 +1,8 @@
+(card "Stomper Cub"
+  (oracle-id "9d448c85-9c93-4e9e-8aa0-0035fc94112e")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 5 3)
+  ; Trample
+  (keyword trample))

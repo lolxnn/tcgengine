@@ -1,0 +1,9 @@
+name: Risen Sanctuary
+oracle_id: a2198d36-4e8c-4d64-bda5-a95d85398155
+layout: normal
+mana_cost: {5}{G}{W}
+type_line: Creature — Elemental
+power/toughness: 8/8
+oracle_text:
+  Vigilance
+keywords: Vigilance

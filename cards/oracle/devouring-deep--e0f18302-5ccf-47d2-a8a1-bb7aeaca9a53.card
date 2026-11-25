@@ -1,0 +1,8 @@
+(card "Devouring Deep"
+  (oracle-id "e0f18302-5ccf-47d2-a8a1-bb7aeaca9a53")
+  (cost {2}{U})
+  (types creature)
+  (subtypes fish)
+  (pt 1 2)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (keyword islandwalk))

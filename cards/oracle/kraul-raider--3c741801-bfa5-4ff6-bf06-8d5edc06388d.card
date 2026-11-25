@@ -1,0 +1,8 @@
+(card "Kraul Raider"
+  (oracle-id "3c741801-bfa5-4ff6-bf06-8d5edc06388d")
+  (cost {2}{B})
+  (types creature)
+  (subtypes insect warrior)
+  (pt 2 3)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace))

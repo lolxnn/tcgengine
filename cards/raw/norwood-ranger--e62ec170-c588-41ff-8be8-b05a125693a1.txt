@@ -1,0 +1,7 @@
+name: Norwood Ranger
+oracle_id: e62ec170-c588-41ff-8be8-b05a125693a1
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Scout Ranger
+power/toughness: 1/2
+oracle_text: (none)

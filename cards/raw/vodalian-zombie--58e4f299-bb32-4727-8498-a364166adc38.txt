@@ -1,0 +1,9 @@
+name: Vodalian Zombie
+oracle_id: 58e4f299-bb32-4727-8498-a364166adc38
+layout: normal
+mana_cost: {U}{B}
+type_line: Creature — Merfolk Zombie
+power/toughness: 2/2
+oracle_text:
+  Protection from green
+keywords: Protection

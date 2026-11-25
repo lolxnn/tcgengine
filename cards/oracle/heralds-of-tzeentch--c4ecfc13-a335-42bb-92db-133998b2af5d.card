@@ -1,0 +1,10 @@
+(card "Heralds of Tzeentch"
+  (oracle-id "c4ecfc13-a335-42bb-92db-133998b2af5d")
+  (cost {4}{U})
+  (types creature)
+  (subtypes demon)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  (keyword cascade))

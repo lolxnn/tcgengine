@@ -1,0 +1,9 @@
+name: Makindi Aeronaut
+oracle_id: 9f980829-90c1-43e2-a103-915f38317ed0
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Kor Scout Ally
+power/toughness: 1/3
+oracle_text:
+  Flying
+keywords: Flying

@@ -1,0 +1,9 @@
+name: Mugato
+oracle_id: eb9a3b52-62ad-467f-b62a-0273ceee48e5
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Ape Beast
+power/toughness: 6/6
+oracle_text:
+  Reach, vigilance, deathtouch
+keywords: Reach, Vigilance, Deathtouch

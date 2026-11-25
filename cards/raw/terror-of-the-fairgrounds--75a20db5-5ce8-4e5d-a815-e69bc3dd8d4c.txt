@@ -1,0 +1,7 @@
+name: Terror of the Fairgrounds
+oracle_id: 75a20db5-5ce8-4e5d-a815-e69bc3dd8d4c
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Gremlin
+power/toughness: 5/2
+oracle_text: (none)

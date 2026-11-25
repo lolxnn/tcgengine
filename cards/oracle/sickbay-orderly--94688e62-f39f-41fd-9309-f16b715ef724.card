@@ -1,0 +1,8 @@
+(card "Sickbay Orderly"
+  (oracle-id "94688e62-f39f-41fd-9309-f16b715ef724")
+  (cost {2}{W})
+  (types creature)
+  (subtypes caitian doctor)
+  (pt 3 2)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

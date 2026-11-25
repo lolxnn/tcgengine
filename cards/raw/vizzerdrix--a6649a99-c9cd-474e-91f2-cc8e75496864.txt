@@ -1,0 +1,7 @@
+name: Vizzerdrix
+oracle_id: a6649a99-c9cd-474e-91f2-cc8e75496864
+layout: normal
+mana_cost: {6}{U}
+type_line: Creature — Rabbit Beast
+power/toughness: 6/6
+oracle_text: (none)

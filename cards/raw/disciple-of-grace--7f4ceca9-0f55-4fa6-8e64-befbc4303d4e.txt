@@ -1,0 +1,10 @@
+name: Disciple of Grace
+oracle_id: 7f4ceca9-0f55-4fa6-8e64-befbc4303d4e
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Cleric
+power/toughness: 1/2
+oracle_text:
+  Protection from black
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Protection, Cycling

@@ -1,0 +1,9 @@
+name: Minotaur Aggressor
+oracle_id: 7576bfba-eb4f-4d3e-aec5-52daee84d1d6
+layout: normal
+mana_cost: {6}{R}
+type_line: Creature — Minotaur Berserker
+power/toughness: 6/2
+oracle_text:
+  First strike, haste
+keywords: First strike, Haste

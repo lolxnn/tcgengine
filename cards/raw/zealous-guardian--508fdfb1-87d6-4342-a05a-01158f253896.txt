@@ -1,0 +1,9 @@
+name: Zealous Guardian
+oracle_id: 508fdfb1-87d6-4342-a05a-01158f253896
+layout: normal
+mana_cost: {W/U}
+type_line: Creature — Kithkin Soldier
+power/toughness: 1/1
+oracle_text:
+  Flash
+keywords: Flash

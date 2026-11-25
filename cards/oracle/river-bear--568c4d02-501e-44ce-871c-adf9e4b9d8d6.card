@@ -1,0 +1,8 @@
+(card "River Bear"
+  (oracle-id "568c4d02-501e-44ce-871c-adf9e4b9d8d6")
+  (cost {3}{G})
+  (types creature)
+  (subtypes bear)
+  (pt 3 3)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (keyword islandwalk))

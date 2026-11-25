@@ -1,0 +1,9 @@
+name: Highspire Mantis
+oracle_id: 6adff11d-5126-4a4b-b182-e2700d406995
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Creature — Insect
+power/toughness: 3/3
+oracle_text:
+  Flying, trample
+keywords: Flying, Trample

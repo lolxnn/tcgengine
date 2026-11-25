@@ -1,0 +1,10 @@
+(card "Dragon Sniper"
+  (oracle-id "913dbce2-6805-453f-a9c3-64f1cc658627")
+  (cost {G})
+  (types creature)
+  (subtypes human archer)
+  (pt 1 1)
+  ; Reach, vigilance, deathtouch
+  (keyword reach)
+  (keyword vigilance)
+  (keyword deathtouch))

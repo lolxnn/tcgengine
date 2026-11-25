@@ -1,0 +1,9 @@
+name: Roc of Kher Ridges
+oracle_id: 01f07ab9-3c3e-4fea-9cd6-543a5b7056b8
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Bird
+power/toughness: 3/3
+oracle_text:
+  Flying
+keywords: Flying

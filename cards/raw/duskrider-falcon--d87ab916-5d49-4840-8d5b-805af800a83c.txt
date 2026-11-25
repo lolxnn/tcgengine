@@ -1,0 +1,9 @@
+name: Duskrider Falcon
+oracle_id: d87ab916-5d49-4840-8d5b-805af800a83c
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying, protection from black
+keywords: Flying, Protection

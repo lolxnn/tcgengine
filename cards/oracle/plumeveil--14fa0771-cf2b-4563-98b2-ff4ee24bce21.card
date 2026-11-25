@@ -1,0 +1,11 @@
+(card "Plumeveil"
+  (oracle-id "14fa0771-cf2b-4563-98b2-ff4ee24bce21")
+  (cost {W/U}{W/U}{W/U})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 4)
+  ; Flash
+  (keyword flash)
+  ; Defender, flying
+  (keyword defender)
+  (keyword flying))

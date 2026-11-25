@@ -1,0 +1,7 @@
+name: Minotaur Warrior
+oracle_id: 53fb9a9b-1f5d-48c9-88c0-0864c187f15e
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Minotaur Warrior
+power/toughness: 2/3
+oracle_text: (none)

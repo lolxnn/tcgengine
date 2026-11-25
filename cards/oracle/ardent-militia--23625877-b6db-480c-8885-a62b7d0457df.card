@@ -1,0 +1,8 @@
+(card "Ardent Militia"
+  (oracle-id "23625877-b6db-480c-8885-a62b7d0457df")
+  (cost {4}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 5)
+  ; Vigilance
+  (keyword vigilance))

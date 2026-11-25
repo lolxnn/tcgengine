@@ -1,0 +1,9 @@
+name: Tree Monkey
+oracle_id: d7318464-e400-424f-ae6d-a9070c64df04
+layout: normal
+mana_cost: {G}
+type_line: Creature — Monkey
+power/toughness: 1/1
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

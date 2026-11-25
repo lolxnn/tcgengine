@@ -1,0 +1,9 @@
+name: Ankle Biter
+oracle_id: ee8f16ba-cbf0-4286-b26c-d78dd35bee17
+layout: normal
+mana_cost: {G}
+type_line: Creature — Snake
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+keywords: Deathtouch

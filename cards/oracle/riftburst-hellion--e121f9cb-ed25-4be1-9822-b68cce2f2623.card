@@ -1,0 +1,10 @@
+(card "Riftburst Hellion"
+  (oracle-id "e121f9cb-ed25-4be1-9822-b68cce2f2623")
+  (cost {5}{R}{G})
+  (types creature)
+  (subtypes hellion)
+  (pt 6 7)
+  ; Reach
+  (keyword reach)
+  ; Disguise {4}{R/G}{R/G} (You may cast this card face down for {3} as a 2/2 creature with ward {2}. Turn it face up any time for its disguise cost.)
+  (keyword disguise {4}{R/G}{R/G}))

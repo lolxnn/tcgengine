@@ -1,0 +1,9 @@
+name: Slippery Bogle
+oracle_id: f64878c1-1fba-44f7-a24f-d24bef2e03ae
+layout: normal
+mana_cost: {G/U}
+type_line: Creature — Beast
+power/toughness: 1/1
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof

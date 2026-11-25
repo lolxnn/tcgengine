@@ -1,0 +1,10 @@
+name: Daggermaw Megalodon
+oracle_id: dc638413-c4f8-4f6a-a003-5ce8a10a8f94
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Shark
+power/toughness: 5/7
+oracle_text:
+  Vigilance
+  Islandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)
+keywords: Islandcycling, Vigilance, Landcycling, Typecycling, Cycling

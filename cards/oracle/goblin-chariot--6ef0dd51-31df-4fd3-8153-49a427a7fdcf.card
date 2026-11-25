@@ -1,0 +1,8 @@
+(card "Goblin Chariot"
+  (oracle-id "6ef0dd51-31df-4fd3-8153-49a427a7fdcf")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste))

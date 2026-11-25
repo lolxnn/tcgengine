@@ -1,0 +1,9 @@
+name: Zephyr Sprite
+oracle_id: 11f77158-0240-4882-94a4-6bd6b3d94bcc
+layout: normal
+mana_cost: {U}
+type_line: Creature — Faerie
+power/toughness: 1/1
+oracle_text:
+  Flying
+keywords: Flying

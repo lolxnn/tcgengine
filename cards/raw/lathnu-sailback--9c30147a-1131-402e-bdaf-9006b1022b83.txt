@@ -1,0 +1,7 @@
+name: Lathnu Sailback
+oracle_id: 9c30147a-1131-402e-bdaf-9006b1022b83
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Lizard
+power/toughness: 5/4
+oracle_text: (none)

@@ -1,0 +1,9 @@
+name: Voice of Duty
+oracle_id: b5d5b9c9-accc-4dbe-aaf4-c806f3e1c61c
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Angel
+power/toughness: 2/2
+oracle_text:
+  Flying, protection from green
+keywords: Flying, Protection

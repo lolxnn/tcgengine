@@ -1,0 +1,8 @@
+(card "Arachnoid"
+  (oracle-id "7116db6d-82ea-4675-a0cd-73aaf94be43f")
+  (cost {6})
+  (types artifact creature)
+  (subtypes spider)
+  (pt 2 6)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

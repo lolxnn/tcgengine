@@ -1,0 +1,9 @@
+name: Silver Erne
+oracle_id: 6ca90451-861d-4aa8-93e7-3f3e02385530
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Bird
+power/toughness: 2/2
+oracle_text:
+  Flying, trample
+keywords: Flying, Trample

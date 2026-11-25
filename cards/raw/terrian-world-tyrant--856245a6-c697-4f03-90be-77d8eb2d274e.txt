@@ -1,0 +1,7 @@
+name: Terrian, World Tyrant
+oracle_id: 856245a6-c697-4f03-90be-77d8eb2d274e
+layout: normal
+mana_cost: {2}{G}{G}{G}
+type_line: Legendary Creature — Dinosaur Ooze
+power/toughness: 9/7
+oracle_text: (none)

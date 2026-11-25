@@ -1,0 +1,8 @@
+(card "Tree Monkey"
+  (oracle-id "d7318464-e400-424f-ae6d-a9070c64df04")
+  (cost {G})
+  (types creature)
+  (subtypes monkey)
+  (pt 1 1)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

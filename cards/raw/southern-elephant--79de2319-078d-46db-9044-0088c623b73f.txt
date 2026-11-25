@@ -1,0 +1,7 @@
+name: Southern Elephant
+oracle_id: 79de2319-078d-46db-9044-0088c623b73f
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elephant
+power/toughness: 3/4
+oracle_text: (none)

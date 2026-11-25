@@ -1,0 +1,10 @@
+(card "Jeskai Brushmaster"
+  (oracle-id "eff690a7-c2c7-4750-894c-0667d3151165")
+  (cost {1}{U}{R}{W})
+  (types creature)
+  (subtypes orc monk)
+  (pt 2 4)
+  ; Double strike
+  (keyword double-strike)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

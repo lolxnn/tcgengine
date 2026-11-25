@@ -1,0 +1,8 @@
+(card "Death Speakers"
+  (oracle-id "4a1db129-cc7c-410a-a41e-d633e30cfdad")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; Protection from black
+  (static (affect this (protection (color black)))))

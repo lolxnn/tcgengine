@@ -1,0 +1,10 @@
+name: Imposing Vantasaur
+oracle_id: a0d5fce0-a439-496a-9fcf-9271503f3ce8
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Dinosaur
+power/toughness: 3/6
+oracle_text:
+  Vigilance
+  Cycling {1} ({1}, Discard this card: Draw a card.)
+keywords: Vigilance, Cycling

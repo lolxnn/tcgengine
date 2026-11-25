@@ -1,0 +1,10 @@
+(card "Angel of the God-Pharaoh"
+  (oracle-id "701912d5-9995-4ac7-9858-188f78b2b8a3")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

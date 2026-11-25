@@ -1,0 +1,8 @@
+(card "Brambleweft Behemoth"
+  (oracle-id "f5070528-cc4c-4910-8047-1ed17efd6496")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 6 6)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample))

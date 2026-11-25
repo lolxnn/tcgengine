@@ -1,0 +1,7 @@
+name: Staunch Shieldmate
+oracle_id: 0a1a0911-dcd5-4a2f-8deb-abb5b273b0fb
+layout: normal
+mana_cost: {W}
+type_line: Creature — Dwarf Soldier
+power/toughness: 1/3
+oracle_text: (none)

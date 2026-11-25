@@ -1,0 +1,9 @@
+(card "Alabaster Kirin"
+  (oracle-id "640fa591-ba79-4148-86a6-9de994a9e67c")
+  (cost {3}{W})
+  (types creature)
+  (subtypes kirin)
+  (pt 2 3)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

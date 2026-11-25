@@ -1,0 +1,10 @@
+name: Topiary Panther
+oracle_id: efddf972-94c4-49d1-a844-b4aba70c93aa
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Plant Cat
+power/toughness: 6/5
+oracle_text:
+  Trample
+  Basic landcycling {1}{G} ({1}{G}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Trample, Basic landcycling, Typecycling, Cycling

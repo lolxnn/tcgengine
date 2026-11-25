@@ -1,0 +1,8 @@
+(card "Segovian Leviathan"
+  (oracle-id "853b02e1-fc0a-413b-8381-88596624440f")
+  (cost {4}{U})
+  (types creature)
+  (subtypes leviathan)
+  (pt 3 3)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (keyword islandwalk))

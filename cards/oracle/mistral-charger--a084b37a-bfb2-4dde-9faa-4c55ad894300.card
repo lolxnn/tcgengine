@@ -1,0 +1,8 @@
+(card "Mistral Charger"
+  (oracle-id "a084b37a-bfb2-4dde-9faa-4c55ad894300")
+  (cost {1}{W})
+  (types creature)
+  (subtypes pegasus)
+  (pt 2 1)
+  ; Flying
+  (keyword flying))

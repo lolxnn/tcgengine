@@ -1,0 +1,10 @@
+name: Wasteland Scorpion
+oracle_id: 0bc418c3-ebde-4e52-9284-65d7e3433f27
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Scorpion
+power/toughness: 2/2
+oracle_text:
+  Deathtouch
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling, Deathtouch

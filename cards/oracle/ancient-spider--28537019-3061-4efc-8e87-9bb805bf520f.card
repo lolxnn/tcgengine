@@ -1,0 +1,10 @@
+(card "Ancient Spider"
+  (oracle-id "28537019-3061-4efc-8e87-9bb805bf520f")
+  (cost {2}{G}{W})
+  (types creature)
+  (subtypes spider)
+  (pt 2 5)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; First strike
+  (keyword first-strike))

@@ -1,0 +1,10 @@
+name: Vestige of Emrakul
+oracle_id: 55187899-c445-48e9-80b9-235eaf42f803
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Eldrazi Drone
+power/toughness: 3/4
+oracle_text:
+  Devoid (This card has no color.)
+  Trample
+keywords: Devoid, Trample

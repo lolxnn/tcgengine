@@ -1,0 +1,5 @@
+name: Plated Spider
+oracle_id: 15163c99-9388-4225-b707-4e057b2adfbc
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): This card now uses the Reach keyword ability to enable the blocking of flying creatures. This works because a creature with flying can only be blocked by creatures with flying or reach.

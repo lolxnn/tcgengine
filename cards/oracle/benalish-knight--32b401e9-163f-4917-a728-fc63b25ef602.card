@@ -1,0 +1,10 @@
+(card "Benalish Knight"
+  (oracle-id "32b401e9-163f-4917-a728-fc63b25ef602")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike))

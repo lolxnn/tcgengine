@@ -1,0 +1,8 @@
+(card "Sokenzan Bruiser"
+  (oracle-id "934d42b2-5dca-4a29-82d3-6778796178d9")
+  (cost {4}{R})
+  (types creature)
+  (subtypes ogre warrior)
+  (pt 3 3)
+  ; Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+  (keyword mountainwalk))

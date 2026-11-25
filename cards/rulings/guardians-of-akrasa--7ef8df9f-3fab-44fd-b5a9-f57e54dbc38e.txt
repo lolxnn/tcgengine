@@ -1,0 +1,10 @@
+name: Guardians of Akrasa
+oracle_id: 7ef8df9f-3fab-44fd-b5a9-f57e54dbc38e
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Exalted abilities will resolve before blockers are declared.
+- 2008-10-01 (wotc): Exalted bonuses last until end of turn. If an effect creates an additional combat phase during your turn, a creature that attacked alone during the first combat phase will still have its exalted bonuses in that new phase. If a creature attacks alone during the second combat phase, all your exalted abilities will trigger again.
+- 2008-10-01 (wotc): If you attack with multiple creatures, but then all but one are removed from combat, your exalted abilities won’t trigger.
+- 2008-10-01 (wotc): If you declare exactly one creature as an attacker, each exalted ability on each permanent you control (including, perhaps, the attacking creature itself) will trigger. The bonuses are given to the attacking creature, not to the permanent with exalted. Ultimately, the attacking creature will wind up with +1/+1 for each of your exalted abilities.
+- 2008-10-01 (wotc): In a Two-Headed Giant game, a creature “attacks alone” if it’s the only creature declared as an attacker by your entire team. If you control that attacking creature, your exalted abilities will trigger but your teammate’s exalted abilities won’t.
+- 2008-10-01 (wotc): Some effects put creatures onto the battlefield attacking. Since those creatures were never declared as attackers, they’re ignored by exalted abilities. They won’t cause exalted abilities to trigger. If any exalted abilities have already triggered (because exactly one creature was declared as an attacker), those abilities will resolve as normal even though there may now be multiple attackers.

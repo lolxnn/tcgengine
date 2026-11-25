@@ -1,0 +1,10 @@
+name: Monastery Swiftspear
+oracle_id: dafd2713-d1bc-474b-b390-d2ff20b5375e
+layout: normal
+mana_cost: {R}
+type_line: Creature — Human Monk
+power/toughness: 1/2
+oracle_text:
+  Haste
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+keywords: Prowess, Haste

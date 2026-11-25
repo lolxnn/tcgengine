@@ -1,0 +1,9 @@
+name: Goblin Deathraiders
+oracle_id: d5142292-446a-413b-85a0-be8a59cec1f8
+layout: normal
+mana_cost: {B}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 3/1
+oracle_text:
+  Trample
+keywords: Trample

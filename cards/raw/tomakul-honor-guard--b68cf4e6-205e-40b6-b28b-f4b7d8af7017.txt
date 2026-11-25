@@ -1,0 +1,9 @@
+name: Tomakul Honor Guard
+oracle_id: b68cf4e6-205e-40b6-b28b-f4b7d8af7017
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Soldier
+power/toughness: 3/1
+oracle_text:
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+keywords: Ward

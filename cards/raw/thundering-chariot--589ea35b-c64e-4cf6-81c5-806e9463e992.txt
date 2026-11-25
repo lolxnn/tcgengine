@@ -1,0 +1,10 @@
+name: Thundering Chariot
+oracle_id: 589ea35b-c64e-4cf6-81c5-806e9463e992
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Vehicle
+power/toughness: 3/3
+oracle_text:
+  First strike, trample, haste
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: First strike, Haste, Crew, Trample

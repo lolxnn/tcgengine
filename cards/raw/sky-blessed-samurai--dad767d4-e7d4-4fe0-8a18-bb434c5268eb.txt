@@ -1,0 +1,10 @@
+name: Sky-Blessed Samurai
+oracle_id: dad767d4-e7d4-4fe0-8a18-bb434c5268eb
+layout: normal
+mana_cost: {6}{W}
+type_line: Enchantment Creature — Human Samurai
+power/toughness: 4/4
+oracle_text:
+  Affinity for enchantments (This spell costs {1} less to cast for each enchantment you control.)
+  Flying
+keywords: Flying, Affinity

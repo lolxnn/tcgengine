@@ -1,0 +1,9 @@
+name: Woodland Patrol
+oracle_id: ce31cfc4-a109-4cf5-b8f9-210267a98114
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Scout
+power/toughness: 3/2
+oracle_text:
+  Vigilance
+keywords: Vigilance

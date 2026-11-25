@@ -1,0 +1,8 @@
+(card "Scaled Behemoth"
+  (oracle-id "abb39d0e-bf11-4982-b06a-ca7be16bce2c")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes crocodile)
+  (pt 6 7)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

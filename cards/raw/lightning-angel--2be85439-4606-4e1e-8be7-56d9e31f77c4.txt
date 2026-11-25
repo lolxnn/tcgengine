@@ -1,0 +1,9 @@
+name: Lightning Angel
+oracle_id: 2be85439-4606-4e1e-8be7-56d9e31f77c4
+layout: normal
+mana_cost: {1}{U}{R}{W}
+type_line: Creature — Angel
+power/toughness: 3/4
+oracle_text:
+  Flying, vigilance, haste
+keywords: Flying, Vigilance, Haste

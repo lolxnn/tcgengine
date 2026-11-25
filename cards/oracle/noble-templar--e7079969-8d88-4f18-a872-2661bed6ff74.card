@@ -1,0 +1,10 @@
+(card "Noble Templar"
+  (oracle-id "e7079969-8d88-4f18-a872-2661bed6ff74")
+  (cost {5}{W})
+  (types creature)
+  (subtypes human cleric soldier)
+  (pt 3 6)
+  ; Vigilance
+  (keyword vigilance)
+  ; Plainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype plains) {2}))

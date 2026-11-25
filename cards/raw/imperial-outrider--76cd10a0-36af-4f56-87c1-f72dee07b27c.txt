@@ -1,0 +1,7 @@
+name: Imperial Outrider
+oracle_id: 76cd10a0-36af-4f56-87c1-f72dee07b27c
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Knight
+power/toughness: 1/5
+oracle_text: (none)

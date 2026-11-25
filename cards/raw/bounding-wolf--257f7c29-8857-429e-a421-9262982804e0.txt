@@ -1,0 +1,10 @@
+name: Bounding Wolf
+oracle_id: 257f7c29-8857-429e-a421-9262982804e0
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Wolf
+power/toughness: 3/2
+oracle_text:
+  Flash
+  Reach
+keywords: Reach, Flash

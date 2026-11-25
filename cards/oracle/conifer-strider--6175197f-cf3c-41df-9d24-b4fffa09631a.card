@@ -1,0 +1,8 @@
+(card "Conifer Strider"
+  (oracle-id "6175197f-cf3c-41df-9d24-b4fffa09631a")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 5 1)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

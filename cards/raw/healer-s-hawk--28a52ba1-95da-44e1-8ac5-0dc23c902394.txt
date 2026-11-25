@@ -1,0 +1,10 @@
+name: Healer's Hawk
+oracle_id: 28a52ba1-95da-44e1-8ac5-0dc23c902394
+layout: normal
+mana_cost: {W}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Flying, Lifelink

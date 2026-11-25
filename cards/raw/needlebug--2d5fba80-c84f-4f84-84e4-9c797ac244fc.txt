@@ -1,0 +1,10 @@
+name: Needlebug
+oracle_id: 2d5fba80-c84f-4f84-84e4-9c797ac244fc
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Insect
+power/toughness: 2/2
+oracle_text:
+  Flash
+  Protection from artifacts
+keywords: Protection, Flash

@@ -1,0 +1,9 @@
+name: Sokenzan Bruiser
+oracle_id: 934d42b2-5dca-4a29-82d3-6778796178d9
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Ogre Warrior
+power/toughness: 3/3
+oracle_text:
+  Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+keywords: Landwalk, Mountainwalk

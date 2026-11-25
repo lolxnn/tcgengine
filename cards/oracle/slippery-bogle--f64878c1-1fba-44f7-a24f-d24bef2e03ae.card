@@ -1,0 +1,8 @@
+(card "Slippery Bogle"
+  (oracle-id "f64878c1-1fba-44f7-a24f-d24bef2e03ae")
+  (cost {G/U})
+  (types creature)
+  (subtypes beast)
+  (pt 1 1)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

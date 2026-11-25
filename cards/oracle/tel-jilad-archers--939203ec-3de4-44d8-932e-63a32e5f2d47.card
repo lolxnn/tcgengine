@@ -1,0 +1,10 @@
+(card "Tel-Jilad Archers"
+  (oracle-id "939203ec-3de4-44d8-932e-63a32e5f2d47")
+  (cost {4}{G})
+  (types creature)
+  (subtypes elf archer)
+  (pt 2 4)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Protection from artifacts
+  (static (affect this (protection artifact))))

@@ -1,0 +1,8 @@
+(card "Willow Dryad"
+  (oracle-id "19d5eb29-2d35-44e7-afa1-3ba8d812ed41")
+  (cost {G})
+  (types creature)
+  (subtypes dryad)
+  (pt 1 1)
+  ; Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  (keyword forestwalk))

@@ -1,0 +1,10 @@
+name: Hawkeater Moth
+oracle_id: e3f4bc4c-e747-4bc1-bfba-4ecfa0a5d17f
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Insect
+power/toughness: 1/2
+oracle_text:
+  Flying
+  Shroud (This creature can't be the target of spells or abilities.)
+keywords: Flying, Shroud

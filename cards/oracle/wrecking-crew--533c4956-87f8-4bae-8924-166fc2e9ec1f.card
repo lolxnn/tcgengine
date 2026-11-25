@@ -1,0 +1,10 @@
+(card "Wrecking Crew"
+  (oracle-id "533c4956-87f8-4bae-8924-166fc2e9ec1f")
+  (cost {4}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 5)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample))

@@ -1,0 +1,8 @@
+(card "Spotted Griffin"
+  (oracle-id "4916773d-5ccb-48ff-8aa3-09771ae88e81")
+  (cost {3}{W})
+  (types creature)
+  (subtypes griffin)
+  (pt 2 3)
+  ; Flying
+  (keyword flying))

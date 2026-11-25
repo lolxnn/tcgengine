@@ -1,0 +1,8 @@
+(card "Moorish Cavalry"
+  (oracle-id "bccdc42f-9e55-4f8e-a29e-ef39f38add6a")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 3)
+  ; Trample
+  (keyword trample))

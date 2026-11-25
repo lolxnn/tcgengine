@@ -1,0 +1,10 @@
+name: Lava Serpent
+oracle_id: 4d94d807-97d9-4cdf-a63c-d8b82c2acc6e
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Elemental Serpent
+power/toughness: 5/5
+oracle_text:
+  Haste
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Haste, Cycling

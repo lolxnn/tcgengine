@@ -1,0 +1,8 @@
+(card "Windseeker Centaur"
+  (oracle-id "b3d40cf7-a529-4bd0-8df7-231630a49bb8")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes centaur)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance))

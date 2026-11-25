@@ -1,0 +1,9 @@
+name: Needlepeak Spider
+oracle_id: 169429d8-aa98-46a8-8681-521c65dafbb4
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Spider
+power/toughness: 4/2
+oracle_text:
+  Reach
+keywords: Reach

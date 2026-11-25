@@ -1,0 +1,9 @@
+(card "Silverclaw Griffin"
+  (oracle-id "5a7ecb5c-9b22-4d2c-b851-db92c1d3c745")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes griffin)
+  (pt 3 2)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike))

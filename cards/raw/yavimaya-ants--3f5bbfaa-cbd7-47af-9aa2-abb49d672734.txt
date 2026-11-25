@@ -1,0 +1,10 @@
+name: Yavimaya Ants
+oracle_id: 3f5bbfaa-cbd7-47af-9aa2-abb49d672734
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Insect
+power/toughness: 5/1
+oracle_text:
+  Trample, haste
+  Cumulative upkeep {G}{G} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+keywords: Haste, Trample, Cumulative upkeep

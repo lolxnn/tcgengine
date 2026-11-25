@@ -1,0 +1,10 @@
+(card "Wall of Spears"
+  (oracle-id "ed836d84-ff1e-4af8-b4b8-314569b3faec")
+  (cost {3})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 2 3)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; First strike
+  (keyword first-strike))

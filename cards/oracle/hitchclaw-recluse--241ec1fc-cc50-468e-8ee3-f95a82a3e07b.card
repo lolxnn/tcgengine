@@ -1,0 +1,8 @@
+(card "Hitchclaw Recluse"
+  (oracle-id "241ec1fc-cc50-468e-8ee3-f95a82a3e07b")
+  (cost {2}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 1 4)
+  ; Reach
+  (keyword reach))

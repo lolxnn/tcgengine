@@ -1,0 +1,7 @@
+name: Streetbreaker Wurm
+oracle_id: 38bdb4f8-012e-460c-ad20-e51bec1e6745
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Creature — Wurm
+power/toughness: 6/4
+oracle_text: (none)

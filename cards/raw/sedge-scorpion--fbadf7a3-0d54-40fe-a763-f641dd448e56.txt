@@ -1,0 +1,9 @@
+name: Sedge Scorpion
+oracle_id: fbadf7a3-0d54-40fe-a763-f641dd448e56
+layout: normal
+mana_cost: {G}
+type_line: Creature — Scorpion
+power/toughness: 1/1
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Deathtouch

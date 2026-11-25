@@ -1,0 +1,9 @@
+name: Vulpine Goliath
+oracle_id: e4c96980-31ed-494e-89db-c0a0f1fd23fd
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Fox
+power/toughness: 6/5
+oracle_text:
+  Trample
+keywords: Trample

@@ -1,0 +1,7 @@
+name: Mass of Ghouls
+oracle_id: 29646827-7b69-48c5-8273-4e66076e2384
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Zombie Warrior
+power/toughness: 5/3
+oracle_text: (none)

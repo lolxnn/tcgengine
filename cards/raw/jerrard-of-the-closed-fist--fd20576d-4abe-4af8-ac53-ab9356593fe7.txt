@@ -1,0 +1,7 @@
+name: Jerrard of the Closed Fist
+oracle_id: fd20576d-4abe-4af8-ac53-ab9356593fe7
+layout: normal
+mana_cost: {3}{R}{G}{G}
+type_line: Legendary Creature — Human Knight
+power/toughness: 6/5
+oracle_text: (none)

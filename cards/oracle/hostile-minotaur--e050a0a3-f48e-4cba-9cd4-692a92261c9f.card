@@ -1,0 +1,8 @@
+(card "Hostile Minotaur"
+  (oracle-id "e050a0a3-f48e-4cba-9cd4-692a92261c9f")
+  (cost {3}{R})
+  (types creature)
+  (subtypes minotaur)
+  (pt 3 3)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste))

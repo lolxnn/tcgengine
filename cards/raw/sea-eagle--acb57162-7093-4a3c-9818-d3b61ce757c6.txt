@@ -1,0 +1,9 @@
+name: Sea Eagle
+oracle_id: acb57162-7093-4a3c-9818-d3b61ce757c6
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying
+keywords: Flying

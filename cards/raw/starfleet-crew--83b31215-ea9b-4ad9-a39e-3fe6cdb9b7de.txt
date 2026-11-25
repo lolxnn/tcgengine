@@ -1,0 +1,7 @@
+name: Starfleet Crew
+oracle_id: 83b31215-ea9b-4ad9-a39e-3fe6cdb9b7de
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Officer
+power/toughness: 2/3
+oracle_text: (none)

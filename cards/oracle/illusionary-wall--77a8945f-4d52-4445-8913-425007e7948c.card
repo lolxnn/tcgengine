@@ -1,0 +1,12 @@
+(card "Illusionary Wall"
+  (oracle-id "77a8945f-4d52-4445-8913-425007e7948c")
+  (cost {4}{U})
+  (types creature)
+  (subtypes illusion wall)
+  (pt 7 4)
+  ; Defender, flying, first strike
+  (keyword defender)
+  (keyword flying)
+  (keyword first-strike)
+  ; Cumulative upkeep {U} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  (keyword cumulative-upkeep {U}))

@@ -1,0 +1,9 @@
+name: Land Leeches
+oracle_id: 228f0afa-146b-4564-a380-71595cdf1ef4
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Leech
+power/toughness: 2/2
+oracle_text:
+  First strike
+keywords: First strike

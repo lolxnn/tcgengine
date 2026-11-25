@@ -1,0 +1,9 @@
+(card "Brightblade Stoat"
+  (oracle-id "f1d2f437-d474-4617-aea6-102daa5e5a15")
+  (cost {1}{W})
+  (types creature)
+  (subtypes weasel soldier)
+  (pt 2 2)
+  ; First strike, lifelink
+  (keyword first-strike)
+  (keyword lifelink))

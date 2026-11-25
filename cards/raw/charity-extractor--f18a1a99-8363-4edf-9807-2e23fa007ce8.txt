@@ -1,0 +1,9 @@
+name: Charity Extractor
+oracle_id: f18a1a99-8363-4edf-9807-2e23fa007ce8
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Knight
+power/toughness: 1/5
+oracle_text:
+  Lifelink
+keywords: Lifelink

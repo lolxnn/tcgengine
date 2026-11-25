@@ -1,0 +1,9 @@
+(card "Angelic Curator"
+  (oracle-id "cca29a9b-794f-4712-8e6c-36ce3da9cb8b")
+  (cost {1}{W})
+  (types creature)
+  (subtypes angel spirit)
+  (pt 1 1)
+  ; Flying, protection from artifacts
+  (keyword flying)
+  (static (affect this (protection artifact))))

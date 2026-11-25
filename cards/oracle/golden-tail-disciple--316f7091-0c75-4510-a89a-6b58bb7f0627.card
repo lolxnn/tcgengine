@@ -1,0 +1,8 @@
+(card "Golden-Tail Disciple"
+  (oracle-id "316f7091-0c75-4510-a89a-6b58bb7f0627")
+  (cost {2}{W})
+  (types enchantment creature)
+  (subtypes fox monk)
+  (pt 2 3)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

@@ -1,0 +1,9 @@
+name: Ukud Cobra
+oracle_id: d38cbb37-0ddd-4768-bb05-f35b38730e44
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Snake
+power/toughness: 2/5
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Deathtouch

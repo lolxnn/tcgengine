@@ -1,0 +1,10 @@
+(card "Moaning Wall"
+  (oracle-id "7bf22390-a6c0-4da6-9f05-e66628f72079")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie wall)
+  (pt 0 5)
+  ; Defender
+  (keyword defender)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

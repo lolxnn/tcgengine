@@ -1,0 +1,8 @@
+(card "Vizkopa Vampire"
+  (oracle-id "fcedc288-5e27-45a2-a07b-06c7aa7a9230")
+  (cost {2}{W/B})
+  (types creature)
+  (subtypes vampire)
+  (pt 3 1)
+  ; Lifelink
+  (keyword lifelink))

@@ -1,0 +1,10 @@
+name: Siege Wurm
+oracle_id: 8a802eae-abfb-47fd-8458-1689055531ef
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 5/5
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Trample
+keywords: Trample, Convoke

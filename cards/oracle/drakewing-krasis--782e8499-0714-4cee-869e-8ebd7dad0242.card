@@ -1,0 +1,9 @@
+(card "Drakewing Krasis"
+  (oracle-id "782e8499-0714-4cee-869e-8ebd7dad0242")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes lizard drake)
+  (pt 3 1)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample))

@@ -1,0 +1,9 @@
+(card "Bitterbow Sharpshooters"
+  (oracle-id "76f22670-6806-4124-8bbb-822ed33d2bda")
+  (cost {4}{G})
+  (types creature)
+  (subtypes jackal archer)
+  (pt 4 4)
+  ; Reach, vigilance
+  (keyword reach)
+  (keyword vigilance))

@@ -1,0 +1,7 @@
+name: Kyoshi Warrior Guard
+oracle_id: 18fe834f-4417-4df8-a49c-98e9bf2f87d2
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Warrior Ally
+power/toughness: 2/3
+oracle_text: (none)

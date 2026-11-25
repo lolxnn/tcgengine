@@ -1,0 +1,9 @@
+(card "Zephyr Falcon"
+  (oracle-id "b5e44bd6-0b67-4770-868d-c46af5b6a42f")
+  (cost {1}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

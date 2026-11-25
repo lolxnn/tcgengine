@@ -1,0 +1,9 @@
+name: Ridgetop Raptor
+oracle_id: 600a8c9e-e158-4fff-8c4d-c3a1bfd006e8
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Dinosaur Beast
+power/toughness: 2/1
+oracle_text:
+  Double strike (This creature deals both first-strike and regular combat damage.)
+keywords: Double strike

@@ -1,0 +1,9 @@
+name: Yavimaya Scion
+oracle_id: 6e06b5cc-444c-49c9-b08a-81ef8d97c9ab
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Treefolk
+power/toughness: 4/4
+oracle_text:
+  Protection from artifacts
+keywords: Protection

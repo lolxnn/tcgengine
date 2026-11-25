@@ -1,0 +1,9 @@
+name: Fencing Ace
+oracle_id: 2f810936-2ba6-4c2b-84a0-ff4c1deb026b
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  Double strike (This creature deals both first-strike and regular combat damage.)
+keywords: Double strike

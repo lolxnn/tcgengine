@@ -1,0 +1,7 @@
+name: Coral Commando
+oracle_id: 03ce2235-50d9-4f67-b588-166b9b37c664
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Merfolk Warrior
+power/toughness: 3/2
+oracle_text: (none)

@@ -1,0 +1,10 @@
+(card "Kederekt Creeper"
+  (oracle-id "0f8e0b2c-f1a5-40ad-b8d8-7c06a012e909")
+  (cost {U}{B}{R})
+  (types creature)
+  (subtypes horror)
+  (pt 2 3)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

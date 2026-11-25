@@ -1,0 +1,10 @@
+(card "Thunderhead Squadron"
+  (oracle-id "d74d6f6a-aff0-4a36-9a99-8b2281f5e29d")
+  (cost {5}{U})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 4)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Flying
+  (keyword flying))

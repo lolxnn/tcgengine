@@ -1,0 +1,9 @@
+name: Thor Odinson
+oracle_id: ec9b74d0-e4fe-4764-b628-992a62f2a1cf
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Legendary Creature — God Warrior Hero
+power/toughness: 4/4
+oracle_text:
+  Flying, vigilance, prowess, prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn twice.)
+keywords: Flying, Prowess, Vigilance

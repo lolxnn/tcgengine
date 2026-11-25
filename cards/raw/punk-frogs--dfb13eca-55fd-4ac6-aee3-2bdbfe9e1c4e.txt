@@ -1,0 +1,9 @@
+name: Punk Frogs
+oracle_id: dfb13eca-55fd-4ac6-aee3-2bdbfe9e1c4e
+layout: normal
+mana_cost: {3}{G/U}{G/U}
+type_line: Creature — Frog Mutant Rebel
+power/toughness: 4/5
+oracle_text:
+  Ward {3} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)
+keywords: Ward

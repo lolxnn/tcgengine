@@ -1,0 +1,9 @@
+(card "Freewind Falcon"
+  (oracle-id "8cdda36f-5e82-4c2f-8eaa-75b9bbc93a02")
+  (cost {1}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying, protection from red
+  (keyword flying)
+  (static (affect this (protection (color red)))))

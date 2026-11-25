@@ -1,0 +1,8 @@
+(card "Benthic Giant"
+  (oracle-id "43c449d1-51a9-45e0-8102-823a6811ff54")
+  (cost {5}{U})
+  (types creature)
+  (subtypes giant)
+  (pt 4 5)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

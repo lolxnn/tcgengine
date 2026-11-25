@@ -1,0 +1,7 @@
+name: Fresh Volunteers
+oracle_id: bd0031c3-ff88-4bc5-82a0-2187c60a7d33
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Rebel
+power/toughness: 2/2
+oracle_text: (none)

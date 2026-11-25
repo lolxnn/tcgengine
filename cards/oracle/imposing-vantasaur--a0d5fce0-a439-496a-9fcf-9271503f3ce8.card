@@ -1,0 +1,10 @@
+(card "Imposing Vantasaur"
+  (oracle-id "a0d5fce0-a439-496a-9fcf-9271503f3ce8")
+  (cost {5}{W})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 3 6)
+  ; Vigilance
+  (keyword vigilance)
+  ; Cycling {1} ({1}, Discard this card: Draw a card.)
+  (keyword cycling {1}))

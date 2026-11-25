@@ -1,0 +1,10 @@
+(card "Slavering Branchsnapper"
+  (oracle-id "29326487-6d95-40a8-9bcc-f94ada4e27c3")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes lizard)
+  (pt 7 6)
+  ; Trample
+  (keyword trample)
+  ; Forestcycling {2} ({2}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype forest) {2}))

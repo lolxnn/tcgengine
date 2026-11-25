@@ -1,0 +1,10 @@
+name: Plated Crusher
+oracle_id: 411f3ea6-36ad-4bbc-8cde-e79662a08ee9
+layout: normal
+mana_cost: {4}{G}{G}{G}
+type_line: Creature — Beast
+power/toughness: 7/6
+oracle_text:
+  Trample
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof, Trample

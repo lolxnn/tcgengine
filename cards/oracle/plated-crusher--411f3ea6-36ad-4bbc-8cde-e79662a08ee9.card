@@ -1,0 +1,10 @@
+(card "Plated Crusher"
+  (oracle-id "411f3ea6-36ad-4bbc-8cde-e79662a08ee9")
+  (cost {4}{G}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 7 6)
+  ; Trample
+  (keyword trample)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

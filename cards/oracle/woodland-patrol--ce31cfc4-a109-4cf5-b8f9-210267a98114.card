@@ -1,0 +1,8 @@
+(card "Woodland Patrol"
+  (oracle-id "ce31cfc4-a109-4cf5-b8f9-210267a98114")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human scout)
+  (pt 3 2)
+  ; Vigilance
+  (keyword vigilance))

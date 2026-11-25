@@ -1,0 +1,9 @@
+name: Fire Nation Ambushers
+oracle_id: 8ed27504-f86b-4ce5-9395-7029825176ab
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Soldier
+power/toughness: 3/2
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+keywords: Flash

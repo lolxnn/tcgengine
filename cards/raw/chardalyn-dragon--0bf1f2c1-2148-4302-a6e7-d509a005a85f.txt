@@ -1,0 +1,9 @@
+name: Chardalyn Dragon
+oracle_id: 0bf1f2c1-2148-4302-a6e7-d509a005a85f
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying
+keywords: Flying

@@ -1,0 +1,10 @@
+(card "Soltari Priest"
+  (oracle-id "f8c9cb9f-3a37-4004-9cde-f51ca5579e1a")
+  (cost {W}{W})
+  (types creature)
+  (subtypes soltari cleric)
+  (pt 2 1)
+  ; Protection from red
+  (static (affect this (protection (color red))))
+  ; Shadow (This creature can block or be blocked by only creatures with shadow.)
+  (keyword shadow))

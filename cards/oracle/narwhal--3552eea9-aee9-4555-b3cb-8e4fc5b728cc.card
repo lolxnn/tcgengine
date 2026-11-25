@@ -1,0 +1,9 @@
+(card "Narwhal"
+  (oracle-id "3552eea9-aee9-4555-b3cb-8e4fc5b728cc")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes whale)
+  (pt 2 2)
+  ; First strike, protection from red
+  (keyword first-strike)
+  (static (affect this (protection (color red)))))

@@ -1,0 +1,10 @@
+name: Impervious Greatwurm
+oracle_id: 65c0ab05-e740-4380-b39c-8bae9662f885
+layout: normal
+mana_cost: {7}{G}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 16/16
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Indestructible
+keywords: Indestructible, Convoke

@@ -1,0 +1,8 @@
+(card "Zodiac Rat"
+  (oracle-id "5ea4d1d7-219b-4842-99ea-291842baca0d")
+  (cost {B})
+  (types creature)
+  (subtypes rat)
+  (pt 1 1)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk))

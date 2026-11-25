@@ -1,0 +1,7 @@
+name: Primordial Wurm
+oracle_id: ab9778da-f5e3-4c17-a3da-ffef6ed7a7a1
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 7/6
+oracle_text: (none)

@@ -1,0 +1,8 @@
+(card "Pygmy Razorback"
+  (oracle-id "2bdd82e7-cbbf-4f12-bcb7-b276df021351")
+  (cost {1}{G})
+  (types creature)
+  (subtypes boar)
+  (pt 2 1)
+  ; Trample
+  (keyword trample))

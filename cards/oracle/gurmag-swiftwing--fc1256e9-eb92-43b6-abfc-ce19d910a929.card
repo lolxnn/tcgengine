@@ -1,0 +1,10 @@
+(card "Gurmag Swiftwing"
+  (oracle-id "fc1256e9-eb92-43b6-abfc-ce19d910a929")
+  (cost {1}{B})
+  (types creature)
+  (subtypes bat)
+  (pt 1 2)
+  ; Flying, first strike, haste
+  (keyword flying)
+  (keyword first-strike)
+  (keyword haste))

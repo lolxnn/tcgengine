@@ -1,0 +1,8 @@
+(card "Two-Headed Cerberus"
+  (oracle-id "7b2bbd87-f288-44bd-a15c-1432a3e90cb3")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes dog)
+  (pt 1 2)
+  ; Double strike (This creature deals both first-strike and regular combat damage.)
+  (keyword double-strike))

@@ -1,0 +1,9 @@
+name: Pharika's Chosen
+oracle_id: b5a26a1b-d2be-406e-a6a9-1993045313b5
+layout: normal
+mana_cost: {B}
+type_line: Creature — Snake
+power/toughness: 1/1
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Deathtouch

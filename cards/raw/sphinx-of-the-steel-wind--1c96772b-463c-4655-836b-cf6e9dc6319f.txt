@@ -1,0 +1,9 @@
+name: Sphinx of the Steel Wind
+oracle_id: 1c96772b-463c-4655-836b-cf6e9dc6319f
+layout: normal
+mana_cost: {5}{W}{U}{B}
+type_line: Artifact Creature — Sphinx
+power/toughness: 6/6
+oracle_text:
+  Flying, first strike, vigilance, lifelink, protection from red and from green
+keywords: Flying, Lifelink, Vigilance, First strike, Protection

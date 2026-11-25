@@ -1,0 +1,7 @@
+name: Wandering Tombshell
+oracle_id: 768c78f3-f09c-4b77-974d-514925e8df5e
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Turtle
+power/toughness: 1/6
+oracle_text: (none)

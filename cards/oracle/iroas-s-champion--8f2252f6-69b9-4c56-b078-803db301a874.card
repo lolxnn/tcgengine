@@ -1,0 +1,8 @@
+(card "Iroas's Champion"
+  (oracle-id "8f2252f6-69b9-4c56-b078-803db301a874")
+  (cost {1}{R}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Double strike (This creature deals both first-strike and regular combat damage.)
+  (keyword double-strike))

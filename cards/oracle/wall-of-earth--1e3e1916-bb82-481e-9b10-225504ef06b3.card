@@ -1,0 +1,8 @@
+(card "Wall of Earth"
+  (oracle-id "1e3e1916-bb82-481e-9b10-225504ef06b3")
+  (cost {1}{R})
+  (types creature)
+  (subtypes wall)
+  (pt 0 6)
+  ; Defender (This creature can't attack.)
+  (keyword defender))

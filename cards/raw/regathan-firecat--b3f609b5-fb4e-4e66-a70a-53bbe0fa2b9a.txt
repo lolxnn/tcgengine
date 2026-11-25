@@ -1,0 +1,7 @@
+name: Regathan Firecat
+oracle_id: b3f609b5-fb4e-4e66-a70a-53bbe0fa2b9a
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Elemental Cat
+power/toughness: 4/1
+oracle_text: (none)

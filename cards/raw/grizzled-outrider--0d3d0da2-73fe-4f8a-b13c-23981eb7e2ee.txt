@@ -1,0 +1,7 @@
+name: Grizzled Outrider
+oracle_id: 0d3d0da2-73fe-4f8a-b13c-23981eb7e2ee
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 5/5
+oracle_text: (none)

@@ -1177,12 +1177,17 @@ impl Game {
                 if *n == 0 || !KEYWORDS.contains(&k.as_str()) {
                     continue;
                 }
-                if !c.abilities.iter().any(|x| matches!(&x.def, AbilityRef::Keyword(y) if y == k) && x.args.is_empty())
-                {
+                // Each counter of a keyword made of triggered abilities is an instance that
+                // triggers (exalted, 702.83; Emissary of Soulfire's ruling); of another, one is
+                // enough.
+                let triggers = self.db.keyword(k).iter().any(|a| matches!(a, Ability::Triggered { .. }));
+                let has =
+                    c.abilities.iter().any(|x| matches!(&x.def, AbilityRef::Keyword(y) if y == k) && x.args.is_empty());
+                for i in 0..if triggers { *n } else { u32::from(!has) } {
                     c.abilities.push(AbilityInst {
                         def: AbilityRef::Keyword(k.clone()),
                         args: Vec::new(),
-                        provenance: Provenance::Granted { source: *id, key: (3, 0, 0, 0) },
+                        provenance: Provenance::Granted { source: *id, key: (3, 0, 0, i) },
                     });
                 }
             }

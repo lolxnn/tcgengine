@@ -1,0 +1,11 @@
+(card "Pale Recluse"
+  (oracle-id "488ca652-653b-4bb3-891c-874efdd418ff")
+  (cost {4}{G}{W})
+  (types creature)
+  (subtypes spider)
+  (pt 4 5)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Forestcycling {2}, plainscycling {2} ({2}, Discard this card: Search your library for a Forest or Plains card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype forest) {2})
+  (keyword typecycling (subtype plains) {2}))

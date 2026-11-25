@@ -1,0 +1,9 @@
+name: Hawkeye, Clint Barton
+oracle_id: c9efec35-823f-4c78-be36-d1a57d8b6f44
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Human Archer Hero
+power/toughness: 3/5
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Vigilance

@@ -1,0 +1,9 @@
+name: Ogre Berserker
+oracle_id: 9e6f76dc-b7db-49b6-a61e-3495b81e61d7
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Ogre Berserker
+power/toughness: 4/2
+oracle_text:
+  Haste
+keywords: Haste

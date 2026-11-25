@@ -1,0 +1,7 @@
+name: Gloom Pangolin
+oracle_id: bcbdeccc-2baa-4158-bf87-8b88e7a19248
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Nightmare Pangolin
+power/toughness: 1/5
+oracle_text: (none)

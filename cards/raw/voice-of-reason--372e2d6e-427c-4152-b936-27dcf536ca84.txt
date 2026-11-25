@@ -1,0 +1,9 @@
+name: Voice of Reason
+oracle_id: 372e2d6e-427c-4152-b936-27dcf536ca84
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Angel
+power/toughness: 2/2
+oracle_text:
+  Flying, protection from blue
+keywords: Flying, Protection

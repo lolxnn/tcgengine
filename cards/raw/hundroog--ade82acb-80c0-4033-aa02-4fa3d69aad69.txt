@@ -1,0 +1,9 @@
+name: Hundroog
+oracle_id: ade82acb-80c0-4033-aa02-4fa3d69aad69
+layout: normal
+mana_cost: {6}{G}
+type_line: Creature — Beast
+power/toughness: 4/7
+oracle_text:
+  Cycling {3} ({3}, Discard this card: Draw a card.)
+keywords: Cycling

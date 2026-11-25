@@ -1,0 +1,9 @@
+name: Soaring Drake
+oracle_id: 6bc14f1e-1df8-4e72-b05a-a848faa3b080
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Drake
+power/toughness: 2/3
+oracle_text:
+  Flying
+keywords: Flying

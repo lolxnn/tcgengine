@@ -1,0 +1,8 @@
+(card "Righteous Avengers"
+  (oracle-id "e7c07e41-3654-47da-afe3-88aae4c034b6")
+  (cost {4}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 1)
+  ; Plainswalk (This creature can't be blocked as long as defending player controls a Plains.)
+  (keyword plainswalk))

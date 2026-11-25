@@ -1,0 +1,9 @@
+name: Abbey Gargoyles
+oracle_id: c208b959-d0e4-4a9a-8255-2c7cc7596767
+layout: normal
+mana_cost: {2}{W}{W}{W}
+type_line: Creature — Gargoyle
+power/toughness: 3/4
+oracle_text:
+  Flying, protection from red
+keywords: Flying, Protection

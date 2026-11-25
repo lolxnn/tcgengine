@@ -1,0 +1,9 @@
+name: Talas Scout
+oracle_id: 71b7d5c4-c16c-4c6b-8e2e-e9b5cc128e1f
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Pirate Scout
+power/toughness: 1/2
+oracle_text:
+  Flying
+keywords: Flying

@@ -1,0 +1,8 @@
+(card "Head of Security"
+  (oracle-id "fb42bade-4bbc-4119-b6cc-71695fe43dd9")
+  (cost {1}{W})
+  (types creature)
+  (subtypes andorian soldier)
+  (pt 2 2)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike))

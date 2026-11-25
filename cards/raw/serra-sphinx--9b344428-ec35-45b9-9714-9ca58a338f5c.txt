@@ -1,0 +1,9 @@
+name: Serra Sphinx
+oracle_id: 9b344428-ec35-45b9-9714-9ca58a338f5c
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Sphinx
+power/toughness: 4/4
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

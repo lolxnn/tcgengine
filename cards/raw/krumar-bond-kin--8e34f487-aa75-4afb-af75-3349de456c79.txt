@@ -1,0 +1,9 @@
+name: Krumar Bond-Kin
+oracle_id: 8e34f487-aa75-4afb-af75-3349de456c79
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Orc Warrior
+power/toughness: 5/3
+oracle_text:
+  Morph {4}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

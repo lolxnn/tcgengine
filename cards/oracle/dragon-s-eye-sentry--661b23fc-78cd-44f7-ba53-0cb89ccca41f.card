@@ -1,0 +1,9 @@
+(card "Dragon's Eye Sentry"
+  (oracle-id "661b23fc-78cd-44f7-ba53-0cb89ccca41f")
+  (cost {W})
+  (types creature)
+  (subtypes human monk)
+  (pt 1 3)
+  ; Defender, first strike
+  (keyword defender)
+  (keyword first-strike))

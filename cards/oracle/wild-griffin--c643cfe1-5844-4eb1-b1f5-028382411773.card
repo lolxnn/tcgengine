@@ -1,0 +1,8 @@
+(card "Wild Griffin"
+  (oracle-id "c643cfe1-5844-4eb1-b1f5-028382411773")
+  (cost {2}{W})
+  (types creature)
+  (subtypes griffin)
+  (pt 2 2)
+  ; Flying
+  (keyword flying))

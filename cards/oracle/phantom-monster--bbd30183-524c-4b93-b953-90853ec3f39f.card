@@ -1,0 +1,8 @@
+(card "Phantom Monster"
+  (oracle-id "bbd30183-524c-4b93-b953-90853ec3f39f")
+  (cost {3}{U})
+  (types creature)
+  (subtypes illusion)
+  (pt 3 3)
+  ; Flying
+  (keyword flying))

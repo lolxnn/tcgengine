@@ -1,0 +1,7 @@
+name: Lumengrid Warden
+oracle_id: ee16a8f3-2522-4c36-b4de-65484dfb7455
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/3
+oracle_text: (none)

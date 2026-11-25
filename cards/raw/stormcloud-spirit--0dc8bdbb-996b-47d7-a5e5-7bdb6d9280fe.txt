@@ -1,0 +1,9 @@
+name: Stormcloud Spirit
+oracle_id: 0dc8bdbb-996b-47d7-a5e5-7bdb6d9280fe
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Spirit
+power/toughness: 4/4
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+keywords: Flying

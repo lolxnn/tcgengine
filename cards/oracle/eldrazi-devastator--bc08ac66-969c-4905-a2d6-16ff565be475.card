@@ -1,0 +1,8 @@
+(card "Eldrazi Devastator"
+  (oracle-id "bc08ac66-969c-4905-a2d6-16ff565be475")
+  (cost {8})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 8 9)
+  ; Trample
+  (keyword trample))

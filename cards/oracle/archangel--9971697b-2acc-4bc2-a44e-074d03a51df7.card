@@ -1,0 +1,9 @@
+(card "Archangel"
+  (oracle-id "9971697b-2acc-4bc2-a44e-074d03a51df7")
+  (cost {5}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 5 5)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

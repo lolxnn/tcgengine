@@ -1,0 +1,10 @@
+(card "Vexing Gull"
+  (oracle-id "1a36d2a8-6117-4828-bbe2-bc63212d29d8")
+  (cost {2}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying))

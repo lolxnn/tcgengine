@@ -1,0 +1,9 @@
+name: Zodiac Rabbit
+oracle_id: 048cc868-1657-448d-9f2c-97973e73f477
+layout: normal
+mana_cost: {G}
+type_line: Creature — Rabbit
+power/toughness: 1/1
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+keywords: Landwalk, Forestwalk

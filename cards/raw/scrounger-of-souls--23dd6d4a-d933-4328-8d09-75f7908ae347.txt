@@ -1,0 +1,9 @@
+name: Scrounger of Souls
+oracle_id: 23dd6d4a-d933-4328-8d09-75f7908ae347
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Horror
+power/toughness: 3/4
+oracle_text:
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Lifelink

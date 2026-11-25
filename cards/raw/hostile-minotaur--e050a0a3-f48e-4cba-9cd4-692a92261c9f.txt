@@ -1,0 +1,9 @@
+name: Hostile Minotaur
+oracle_id: e050a0a3-f48e-4cba-9cd4-692a92261c9f
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Minotaur
+power/toughness: 3/3
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+keywords: Haste

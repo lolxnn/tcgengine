@@ -1,0 +1,10 @@
+name: Wrecking Crew
+oracle_id: 533c4956-87f8-4bae-8924-166fc2e9ec1f
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Human Warrior
+power/toughness: 4/5
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Reach, Trample

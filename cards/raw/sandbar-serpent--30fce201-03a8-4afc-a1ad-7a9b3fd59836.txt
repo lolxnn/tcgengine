@@ -1,0 +1,9 @@
+name: Sandbar Serpent
+oracle_id: 30fce201-03a8-4afc-a1ad-7a9b3fd59836
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Serpent
+power/toughness: 3/4
+oracle_text:
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

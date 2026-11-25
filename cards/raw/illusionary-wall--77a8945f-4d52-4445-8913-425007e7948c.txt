@@ -1,0 +1,10 @@
+name: Illusionary Wall
+oracle_id: 77a8945f-4d52-4445-8913-425007e7948c
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Illusion Wall
+power/toughness: 7/4
+oracle_text:
+  Defender, flying, first strike
+  Cumulative upkeep {U} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+keywords: Cumulative upkeep, Flying, First strike, Defender

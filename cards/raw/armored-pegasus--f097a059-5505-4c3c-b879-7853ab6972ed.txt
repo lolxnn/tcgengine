@@ -1,0 +1,9 @@
+name: Armored Pegasus
+oracle_id: f097a059-5505-4c3c-b879-7853ab6972ed
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Pegasus
+power/toughness: 1/2
+oracle_text:
+  Flying
+keywords: Flying

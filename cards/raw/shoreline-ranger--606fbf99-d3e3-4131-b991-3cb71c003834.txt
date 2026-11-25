@@ -1,0 +1,10 @@
+name: Shoreline Ranger
+oracle_id: 606fbf99-d3e3-4131-b991-3cb71c003834
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Bird Soldier Ranger
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Islandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)
+keywords: Flying, Islandcycling, Landcycling, Typecycling, Cycling

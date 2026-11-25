@@ -1,0 +1,8 @@
+(card "Royal Falcon"
+  (oracle-id "a247a7e7-83bb-46f8-9a31-85b0d8ede919")
+  (cost {1}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying
+  (keyword flying))

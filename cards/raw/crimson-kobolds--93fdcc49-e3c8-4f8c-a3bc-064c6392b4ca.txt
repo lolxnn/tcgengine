@@ -1,0 +1,8 @@
+name: Crimson Kobolds
+oracle_id: 93fdcc49-e3c8-4f8c-a3bc-064c6392b4ca
+layout: normal
+mana_cost: {0}
+type_line: Creature — Kobold
+power/toughness: 0/1
+color_indicator: R
+oracle_text: (none)

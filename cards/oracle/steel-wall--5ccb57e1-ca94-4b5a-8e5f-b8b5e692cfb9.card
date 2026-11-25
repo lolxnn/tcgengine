@@ -1,0 +1,8 @@
+(card "Steel Wall"
+  (oracle-id "5ccb57e1-ca94-4b5a-8e5f-b8b5e692cfb9")
+  (cost {1})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender (This creature can't attack.)
+  (keyword defender))

@@ -1,0 +1,8 @@
+(card "Aven Sentry"
+  (oracle-id "36a600fe-91b4-46a0-97ee-0cea2b63ec8e")
+  (cost {3}{W})
+  (types creature)
+  (subtypes bird soldier)
+  (pt 3 2)
+  ; Flying
+  (keyword flying))

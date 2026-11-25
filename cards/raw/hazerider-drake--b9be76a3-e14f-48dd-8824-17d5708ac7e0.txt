@@ -1,0 +1,9 @@
+name: Hazerider Drake
+oracle_id: b9be76a3-e14f-48dd-8824-17d5708ac7e0
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Creature — Drake
+power/toughness: 2/3
+oracle_text:
+  Flying, protection from red
+keywords: Flying, Protection

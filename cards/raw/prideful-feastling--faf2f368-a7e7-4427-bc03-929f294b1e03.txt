@@ -1,0 +1,10 @@
+name: Prideful Feastling
+oracle_id: faf2f368-a7e7-4427-bc03-929f294b1e03
+layout: normal
+mana_cost: {2}{W/B}
+type_line: Creature — Shapeshifter
+power/toughness: 2/3
+oracle_text:
+  Changeling (This card is every creature type.)
+  Lifelink
+keywords: Lifelink, Changeling

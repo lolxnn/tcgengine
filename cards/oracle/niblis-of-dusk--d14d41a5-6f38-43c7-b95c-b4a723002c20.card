@@ -1,0 +1,10 @@
+(card "Niblis of Dusk"
+  (oracle-id "d14d41a5-6f38-43c7-b95c-b4a723002c20")
+  (cost {2}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

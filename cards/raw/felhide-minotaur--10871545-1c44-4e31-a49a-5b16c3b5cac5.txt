@@ -1,0 +1,7 @@
+name: Felhide Minotaur
+oracle_id: 10871545-1c44-4e31-a49a-5b16c3b5cac5
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Minotaur
+power/toughness: 2/3
+oracle_text: (none)

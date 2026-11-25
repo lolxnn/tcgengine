@@ -1,0 +1,9 @@
+(card "Colossadactyl"
+  (oracle-id "34ff281a-f294-4351-9665-863a5b2e882b")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 4 5)
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample))

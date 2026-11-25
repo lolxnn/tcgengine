@@ -1,0 +1,10 @@
+(card "Darkwatch Elves"
+  (oracle-id "55ad9924-f217-4844-8a82-48746186bc53")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf)
+  (pt 2 2)
+  ; Protection from black
+  (static (affect this (protection (color black))))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

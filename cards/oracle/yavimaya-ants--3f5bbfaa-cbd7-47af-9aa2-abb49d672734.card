@@ -1,0 +1,11 @@
+(card "Yavimaya Ants"
+  (oracle-id "3f5bbfaa-cbd7-47af-9aa2-abb49d672734")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 5 1)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; Cumulative upkeep {G}{G} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  (keyword cumulative-upkeep {G}{G}))

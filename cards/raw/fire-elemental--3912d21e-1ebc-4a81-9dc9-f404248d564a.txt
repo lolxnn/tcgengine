@@ -1,0 +1,7 @@
+name: Fire Elemental
+oracle_id: 3912d21e-1ebc-4a81-9dc9-f404248d564a
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 5/4
+oracle_text: (none)

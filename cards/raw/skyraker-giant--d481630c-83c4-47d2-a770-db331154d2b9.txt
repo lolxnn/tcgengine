@@ -1,0 +1,9 @@
+name: Skyraker Giant
+oracle_id: d481630c-83c4-47d2-a770-db331154d2b9
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Giant
+power/toughness: 4/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

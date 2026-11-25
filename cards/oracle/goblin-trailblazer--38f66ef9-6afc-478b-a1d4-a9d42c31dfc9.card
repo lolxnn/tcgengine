@@ -1,0 +1,8 @@
+(card "Goblin Trailblazer"
+  (oracle-id "38f66ef9-6afc-478b-a1d4-a9d42c31dfc9")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin pirate)
+  (pt 2 1)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace))

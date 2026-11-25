@@ -1,0 +1,8 @@
+(card "Deadly Insect"
+  (oracle-id "98273b0d-2b41-486b-9498-30a692c03982")
+  (cost {4}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 6 1)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud))

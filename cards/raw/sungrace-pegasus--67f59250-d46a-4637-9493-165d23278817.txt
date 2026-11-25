@@ -1,0 +1,10 @@
+name: Sungrace Pegasus
+oracle_id: 67f59250-d46a-4637-9493-165d23278817
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Pegasus
+power/toughness: 1/2
+oracle_text:
+  Flying
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Flying, Lifelink

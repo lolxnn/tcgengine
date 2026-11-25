@@ -1,0 +1,8 @@
+(card "Rib Cage Spider"
+  (oracle-id "906cba93-3dac-4720-a482-987cf1b4e786")
+  (cost {2}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 1 4)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

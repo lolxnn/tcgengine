@@ -1,0 +1,10 @@
+name: Black Knight
+oracle_id: 9456c5b6-946d-403a-8ed0-dff9f921d98c
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  First strike (This creature deals combat damage before creatures without first strike.)
+  Protection from white (This creature can't be blocked, targeted, dealt damage, or enchanted by anything white.)
+keywords: First strike, Protection

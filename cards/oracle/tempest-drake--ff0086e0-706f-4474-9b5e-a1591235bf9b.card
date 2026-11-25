@@ -1,0 +1,9 @@
+(card "Tempest Drake"
+  (oracle-id "ff0086e0-706f-4474-9b5e-a1591235bf9b")
+  (cost {1}{W}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 2)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

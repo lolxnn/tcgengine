@@ -1,0 +1,8 @@
+(card "Farbog Explorer"
+  (oracle-id "f474c1f8-43bb-4e56-8131-27c71b3193d2")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human scout)
+  (pt 2 3)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk))

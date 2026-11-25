@@ -1,0 +1,10 @@
+name: Granitic Titan
+oracle_id: d398868b-7574-40d5-8915-6393ee489067
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 5/4
+oracle_text:
+  Menace
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Menace, Cycling

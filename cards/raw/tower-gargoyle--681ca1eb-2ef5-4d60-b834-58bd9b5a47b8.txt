@@ -1,0 +1,9 @@
+name: Tower Gargoyle
+oracle_id: 681ca1eb-2ef5-4d60-b834-58bd9b5a47b8
+layout: normal
+mana_cost: {1}{W}{U}{B}
+type_line: Artifact Creature — Gargoyle
+power/toughness: 4/4
+oracle_text:
+  Flying
+keywords: Flying

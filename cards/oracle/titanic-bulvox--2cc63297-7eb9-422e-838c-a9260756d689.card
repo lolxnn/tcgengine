@@ -1,0 +1,10 @@
+(card "Titanic Bulvox"
+  (oracle-id "2cc63297-7eb9-422e-838c-a9260756d689")
+  (cost {6}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 7 4)
+  ; Trample
+  (keyword trample)
+  ; Morph {4}{G}{G}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {4}{G}{G}{G}))

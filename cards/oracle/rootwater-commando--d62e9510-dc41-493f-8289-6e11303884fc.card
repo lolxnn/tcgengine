@@ -1,0 +1,8 @@
+(card "Rootwater Commando"
+  (oracle-id "d62e9510-dc41-493f-8289-6e11303884fc")
+  (cost {2}{U})
+  (types creature)
+  (subtypes merfolk)
+  (pt 2 2)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (keyword islandwalk))

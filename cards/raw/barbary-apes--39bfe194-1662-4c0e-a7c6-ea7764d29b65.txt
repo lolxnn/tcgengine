@@ -1,0 +1,7 @@
+name: Barbary Apes
+oracle_id: 39bfe194-1662-4c0e-a7c6-ea7764d29b65
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Ape
+power/toughness: 2/2
+oracle_text: (none)

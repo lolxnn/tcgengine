@@ -1,0 +1,9 @@
+name: Shardless Agent
+oracle_id: 2afbaa9a-c171-4a8b-90f3-5250d8498356
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Artifact Creature — Human Rogue
+power/toughness: 2/2
+oracle_text:
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+keywords: Cascade

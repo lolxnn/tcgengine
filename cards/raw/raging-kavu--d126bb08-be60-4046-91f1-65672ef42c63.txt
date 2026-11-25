@@ -1,0 +1,10 @@
+name: Raging Kavu
+oracle_id: d126bb08-be60-4046-91f1-65672ef42c63
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Creature — Kavu
+power/toughness: 3/1
+oracle_text:
+  Flash
+  Haste
+keywords: Haste, Flash

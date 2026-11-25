@@ -1,0 +1,7 @@
+name: Seagraf Skaab
+oracle_id: 1c7dd66f-a062-49ac-aa7c-1bf5ec069d73
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Zombie
+power/toughness: 1/3
+oracle_text: (none)

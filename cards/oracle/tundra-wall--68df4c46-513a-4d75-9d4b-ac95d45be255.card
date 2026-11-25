@@ -1,0 +1,8 @@
+(card "Tundra Wall"
+  (oracle-id "68df4c46-513a-4d75-9d4b-ac95d45be255")
+  (cost {1}{W})
+  (types creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender (This creature can't attack.)
+  (keyword defender))

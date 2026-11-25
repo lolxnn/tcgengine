@@ -1,0 +1,9 @@
+name: Shivan Zombie
+oracle_id: fb3d438e-5e04-45a0-8d16-db63f0faff75
+layout: normal
+mana_cost: {B}{R}
+type_line: Creature — Phyrexian Barbarian Zombie
+power/toughness: 2/2
+oracle_text:
+  Protection from white
+keywords: Protection

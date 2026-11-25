@@ -1,0 +1,8 @@
+(card "Rimeshield Frost Giant"
+  (oracle-id "ec47cf67-2580-464f-8118-7eabea5be11c")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes giant warrior)
+  (pt 4 5)
+  ; Ward {3} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)
+  (keyword ward {3}))

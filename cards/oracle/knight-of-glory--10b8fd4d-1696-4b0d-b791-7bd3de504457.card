@@ -1,0 +1,10 @@
+(card "Knight of Glory"
+  (oracle-id "10b8fd4d-1696-4b0d-b791-7bd3de504457")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 1)
+  ; Protection from black (This creature can't be blocked, targeted, dealt damage, or enchanted by anything black.)
+  (static (affect this (protection (color black))))
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted))

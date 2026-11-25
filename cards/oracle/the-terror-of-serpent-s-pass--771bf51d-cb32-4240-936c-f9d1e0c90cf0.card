@@ -1,0 +1,9 @@
+(card "The Terror of Serpent's Pass"
+  (oracle-id "771bf51d-cb32-4240-936c-f9d1e0c90cf0")
+  (cost {5}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes serpent)
+  (pt 8 8)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

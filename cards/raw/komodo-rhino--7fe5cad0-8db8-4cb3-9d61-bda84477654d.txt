@@ -1,0 +1,9 @@
+name: Komodo Rhino
+oracle_id: 7fe5cad0-8db8-4cb3-9d61-bda84477654d
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Lizard Rhino
+power/toughness: 5/2
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player it's attacking.)
+keywords: Trample

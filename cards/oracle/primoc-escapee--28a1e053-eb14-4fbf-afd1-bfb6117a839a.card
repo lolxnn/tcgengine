@@ -1,0 +1,10 @@
+(card "Primoc Escapee"
+  (oracle-id "28a1e053-eb14-4fbf-afd1-bfb6117a839a")
+  (cost {6}{U})
+  (types creature)
+  (subtypes bird beast)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

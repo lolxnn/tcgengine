@@ -1,0 +1,7 @@
+name: Naga Eternal
+oracle_id: 9d6a10c6-5d39-49c6-b50d-8fc5b8ddcd77
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Zombie Snake
+power/toughness: 3/2
+oracle_text: (none)

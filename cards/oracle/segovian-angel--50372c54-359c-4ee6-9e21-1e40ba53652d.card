@@ -1,0 +1,9 @@
+(card "Segovian Angel"
+  (oracle-id "50372c54-359c-4ee6-9e21-1e40ba53652d")
+  (cost {W})
+  (types creature)
+  (subtypes angel)
+  (pt 1 1)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

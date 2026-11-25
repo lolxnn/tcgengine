@@ -1,0 +1,7 @@
+name: Gore Swine
+oracle_id: af4b5853-ae60-48c9-9be1-bf121fa2e03d
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Boar
+power/toughness: 4/1
+oracle_text: (none)

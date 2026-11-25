@@ -1,0 +1,7 @@
+name: Grizzled Leotau
+oracle_id: 59edd0e7-37c2-45f9-9f9d-8002be459662
+layout: normal
+mana_cost: {G}{W}
+type_line: Creature — Cat
+power/toughness: 1/5
+oracle_text: (none)

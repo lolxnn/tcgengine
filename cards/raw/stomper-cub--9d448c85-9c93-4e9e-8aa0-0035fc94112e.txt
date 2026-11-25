@@ -1,0 +1,9 @@
+name: Stomper Cub
+oracle_id: 9d448c85-9c93-4e9e-8aa0-0035fc94112e
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Beast
+power/toughness: 5/3
+oracle_text:
+  Trample
+keywords: Trample

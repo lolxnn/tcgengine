@@ -1,0 +1,9 @@
+name: Zodiac Horse
+oracle_id: f778bf66-e823-4b4c-8586-97e1d519efd8
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Horse
+power/toughness: 3/3
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+keywords: Landwalk, Islandwalk

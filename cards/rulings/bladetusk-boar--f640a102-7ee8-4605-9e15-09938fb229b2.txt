@@ -1,0 +1,6 @@
+name: Bladetusk Boar
+oracle_id: f640a102-7ee8-4605-9e15-09938fb229b2
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If an attacking creature has intimidate, what colors it is matters only as the defending player declares blockers. Once it's blocked, changing its colors won't change that.
+- 2009-10-01 (wotc): Intimidate looks at the current colors of a creature that has it. Normally, Bladetusk Boar can't be blocked except by artifact creatures and/or red creatures. If it's turned blue, then it can't be blocked except by artifact creatures and/or blue creatures.

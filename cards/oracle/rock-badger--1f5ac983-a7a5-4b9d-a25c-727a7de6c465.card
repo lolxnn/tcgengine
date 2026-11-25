@@ -1,0 +1,8 @@
+(card "Rock Badger"
+  (oracle-id "1f5ac983-a7a5-4b9d-a25c-727a7de6c465")
+  (cost {4}{R})
+  (types creature)
+  (subtypes badger beast)
+  (pt 3 3)
+  ; Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+  (keyword mountainwalk))

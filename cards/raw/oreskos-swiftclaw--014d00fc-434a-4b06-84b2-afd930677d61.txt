@@ -1,0 +1,7 @@
+name: Oreskos Swiftclaw
+oracle_id: 014d00fc-434a-4b06-84b2-afd930677d61
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat Warrior
+power/toughness: 3/1
+oracle_text: (none)

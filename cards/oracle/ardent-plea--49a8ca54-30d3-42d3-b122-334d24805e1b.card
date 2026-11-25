@@ -1,0 +1,8 @@
+(card "Ardent Plea"
+  (oracle-id "49a8ca54-30d3-42d3-b122-334d24805e1b")
+  (cost {1}{W}{U})
+  (types enchantment)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted)
+  ; Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  (keyword cascade))

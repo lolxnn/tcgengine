@@ -1,0 +1,7 @@
+name: Murasa Brute
+oracle_id: 5f84a140-577f-4a1e-a900-793664332fd6
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Troll Warrior
+power/toughness: 3/3
+oracle_text: (none)

@@ -1,0 +1,9 @@
+name: Wirewood Guardian
+oracle_id: 61ade140-5b11-4882-82e5-a075fc80b260
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Elf Mutant
+power/toughness: 6/6
+oracle_text:
+  Forestcycling {2} ({2}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Forestcycling, Typecycling, Cycling

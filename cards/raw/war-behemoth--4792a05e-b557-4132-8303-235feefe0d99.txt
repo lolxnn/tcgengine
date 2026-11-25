@@ -1,0 +1,9 @@
+name: War Behemoth
+oracle_id: 4792a05e-b557-4132-8303-235feefe0d99
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Beast
+power/toughness: 3/6
+oracle_text:
+  Morph {4}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

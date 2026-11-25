@@ -1,0 +1,9 @@
+(card "Hazerider Drake"
+  (oracle-id "b9be76a3-e14f-48dd-8824-17d5708ac7e0")
+  (cost {2}{W}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 3)
+  ; Flying, protection from red
+  (keyword flying)
+  (static (affect this (protection (color red)))))

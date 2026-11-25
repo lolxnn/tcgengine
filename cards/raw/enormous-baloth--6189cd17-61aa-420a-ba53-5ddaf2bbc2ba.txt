@@ -1,0 +1,7 @@
+name: Enormous Baloth
+oracle_id: 6189cd17-61aa-420a-ba53-5ddaf2bbc2ba
+layout: normal
+mana_cost: {6}{G}
+type_line: Creature — Beast
+power/toughness: 7/7
+oracle_text: (none)

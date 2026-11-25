@@ -9,12 +9,12 @@ use tcg_kernel::{
 /// The pool's vanilla cards, read from data: the 5 basic lands, the 11 vanilla creatures of M12,
 /// the 7 of Scars of Mirrodin, the 6 of Innistrad, the 3 of Mirrodin Besieged and the 4 of New
 /// Phyrexia, 2 drawn by the K8 probe (Expedition Envoy, Horned Turtle), 1 by census r2 (Cylian
-/// Elf), 2 by census r3 (Fearless Halberdier, Meng Huo's Horde) and 75 imported for the XMage
-/// card tests that use them.
+/// Elf), 2 by census r3 (Fearless Halberdier, Meng Huo's Horde), 75 imported for the XMage
+/// card tests that use them and 237 by scripts/template-cards.py.
 #[test]
 fn vanilla_pool_is_read_from_oracle_data() {
     let names: Vec<String> = vanilla_pool(&repo_root()).into_iter().map(|c| c.name).collect();
-    assert_eq!(names.len(), 116, "{names:?}");
+    assert_eq!(names.len(), 353, "{names:?}");
     for n in [
         "Forest",
         "Island",
@@ -28,6 +28,15 @@ fn vanilla_pool_is_read_from_oracle_data() {
     ] {
         assert!(names.iter().any(|x| x == n), "{n} missing");
     }
+}
+
+/// A vanilla card's color indicator is read: Kobolds of Kher Keep, with no mana symbol, is red.
+/// CR: 204.1, 105.2
+#[test]
+fn vanilla_color_indicator() {
+    let pool = vanilla_pool(&repo_root());
+    let k = pool.iter().find(|c| c.name == "Kobolds of Kher Keep").unwrap();
+    assert_eq!(k.colors, vec![3]);
 }
 
 /// Random games terminate with an outcome; at default limits none ends on a limit; card

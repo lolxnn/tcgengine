@@ -1,0 +1,9 @@
+(card "Voice of Law"
+  (oracle-id "535007c5-03a8-495f-a132-37960f179f96")
+  (cost {3}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 2 2)
+  ; Flying, protection from red
+  (keyword flying)
+  (static (affect this (protection (color red)))))

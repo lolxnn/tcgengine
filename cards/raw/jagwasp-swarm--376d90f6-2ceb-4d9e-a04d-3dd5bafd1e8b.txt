@@ -1,0 +1,9 @@
+name: Jagwasp Swarm
+oracle_id: 376d90f6-2ceb-4d9e-a04d-3dd5bafd1e8b
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Insect
+power/toughness: 3/2
+oracle_text:
+  Flying
+keywords: Flying

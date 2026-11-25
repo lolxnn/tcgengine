@@ -1,0 +1,8 @@
+(card "Ghirapur Osprey"
+  (oracle-id "b4de9edd-4a5b-4858-8454-38381df8b9a2")
+  (cost {2}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 2 2)
+  ; Flying
+  (keyword flying))

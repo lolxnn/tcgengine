@@ -1,0 +1,10 @@
+(card "Dragon Bell Monk"
+  (oracle-id "83f7e8e5-d485-4571-9fa6-47b5e962d221")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human monk)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

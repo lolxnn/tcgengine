@@ -1,0 +1,10 @@
+name: Riptide Turtle
+oracle_id: cb7e076c-a695-4c79-9f20-498370c81380
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Turtle
+power/toughness: 0/5
+oracle_text:
+  Flash
+  Defender
+keywords: Flash, Defender

@@ -1,0 +1,9 @@
+name: Moaning Spirit
+oracle_id: 78962897-e2e3-4cb2-ae97-eca5dbe74e49
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Spirit
+power/toughness: 2/1
+oracle_text:
+  Flying
+keywords: Flying

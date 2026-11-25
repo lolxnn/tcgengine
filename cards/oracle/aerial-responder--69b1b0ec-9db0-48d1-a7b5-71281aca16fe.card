@@ -1,0 +1,10 @@
+(card "Aerial Responder"
+  (oracle-id "69b1b0ec-9db0-48d1-a7b5-71281aca16fe")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes dwarf soldier)
+  (pt 2 3)
+  ; Flying, vigilance, lifelink
+  (keyword flying)
+  (keyword vigilance)
+  (keyword lifelink))

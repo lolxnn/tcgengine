@@ -1,0 +1,10 @@
+(card "Shepherding Spirits"
+  (oracle-id "e8ff3e99-eca9-44a5-baac-99ee34df3c36")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Plainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype plains) {2}))

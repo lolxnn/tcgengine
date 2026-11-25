@@ -1,0 +1,9 @@
+name: Vigilant Baloth
+oracle_id: caf1bc69-a8d7-454b-9cc6-2e4d003776a8
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Beast
+power/toughness: 5/5
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Vigilance

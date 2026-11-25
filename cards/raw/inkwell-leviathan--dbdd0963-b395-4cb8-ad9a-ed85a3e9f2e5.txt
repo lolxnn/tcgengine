@@ -1,0 +1,11 @@
+name: Inkwell Leviathan
+oracle_id: dbdd0963-b395-4cb8-ad9a-ed85a3e9f2e5
+layout: normal
+mana_cost: {7}{U}{U}
+type_line: Artifact Creature — Leviathan
+power/toughness: 7/11
+oracle_text:
+  Trample
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  Shroud (This creature can't be the target of spells or abilities.)
+keywords: Landwalk, Shroud, Trample, Islandwalk

@@ -1,0 +1,9 @@
+name: Kalonian Behemoth
+oracle_id: 68d0b5c0-df6a-4eea-8dea-20358270f916
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Beast
+power/toughness: 9/9
+oracle_text:
+  Shroud (This creature can't be the target of spells or abilities.)
+keywords: Shroud

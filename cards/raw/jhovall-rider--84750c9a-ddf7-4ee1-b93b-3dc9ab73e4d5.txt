@@ -1,0 +1,9 @@
+name: Jhovall Rider
+oracle_id: 84750c9a-ddf7-4ee1-b93b-3dc9ab73e4d5
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Human Rebel
+power/toughness: 3/3
+oracle_text:
+  Trample
+keywords: Trample

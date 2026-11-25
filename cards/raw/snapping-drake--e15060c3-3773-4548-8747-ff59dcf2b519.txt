@@ -1,0 +1,9 @@
+name: Snapping Drake
+oracle_id: e15060c3-3773-4548-8747-ff59dcf2b519
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Drake
+power/toughness: 3/2
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+keywords: Flying

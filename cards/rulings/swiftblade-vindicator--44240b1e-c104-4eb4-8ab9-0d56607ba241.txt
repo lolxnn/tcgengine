@@ -1,0 +1,5 @@
+name: Swiftblade Vindicator
+oracle_id: 44240b1e-c104-4eb4-8ab9-0d56607ba241
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If an attacking creature with double strike and trample destroys all of its blocking creatures with first-strike combat damage, all of its normal combat damage is assigned to the player or planeswalker that creature's attacking.

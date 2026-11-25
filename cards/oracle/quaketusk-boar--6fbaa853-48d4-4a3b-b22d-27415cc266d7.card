@@ -1,0 +1,10 @@
+(card "Quaketusk Boar"
+  (oracle-id "6fbaa853-48d4-4a3b-b22d-27415cc266d7")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes elemental boar)
+  (pt 5 5)
+  ; Reach, trample, haste
+  (keyword reach)
+  (keyword trample)
+  (keyword haste))

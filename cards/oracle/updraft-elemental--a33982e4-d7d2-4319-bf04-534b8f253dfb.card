@@ -1,0 +1,8 @@
+(card "Updraft Elemental"
+  (oracle-id "a33982e4-d7d2-4319-bf04-534b8f253dfb")
+  (cost {2}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 1 4)
+  ; Flying
+  (keyword flying))

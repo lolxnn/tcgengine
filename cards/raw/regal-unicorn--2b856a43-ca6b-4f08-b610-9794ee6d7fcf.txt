@@ -1,0 +1,7 @@
+name: Regal Unicorn
+oracle_id: 2b856a43-ca6b-4f08-b610-9794ee6d7fcf
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Unicorn
+power/toughness: 2/3
+oracle_text: (none)

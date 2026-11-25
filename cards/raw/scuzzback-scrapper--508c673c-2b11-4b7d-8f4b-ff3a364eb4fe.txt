@@ -1,0 +1,9 @@
+name: Scuzzback Scrapper
+oracle_id: 508c673c-2b11-4b7d-8f4b-ff3a364eb4fe
+layout: normal
+mana_cost: {R/G}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/1
+oracle_text:
+  Wither (This deals damage to creatures in the form of -1/-1 counters.)
+keywords: Wither

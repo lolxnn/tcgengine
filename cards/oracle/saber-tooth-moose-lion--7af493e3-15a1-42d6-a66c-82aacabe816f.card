@@ -1,0 +1,10 @@
+(card "Saber-Tooth Moose-Lion"
+  (oracle-id "7af493e3-15a1-42d6-a66c-82aacabe816f")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes elk cat)
+  (pt 7 7)
+  ; Reach
+  (keyword reach)
+  ; Forestcycling {2} ({2}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype forest) {2}))

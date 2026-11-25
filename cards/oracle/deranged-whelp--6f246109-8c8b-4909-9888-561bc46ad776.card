@@ -1,0 +1,8 @@
+(card "Deranged Whelp"
+  (oracle-id "6f246109-8c8b-4909-9888-561bc46ad776")
+  (cost {1}{R})
+  (types creature)
+  (subtypes wolf)
+  (pt 2 1)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace))

@@ -1,0 +1,9 @@
+name: Insatiable Harpy
+oracle_id: 6774c0ce-103e-471b-8de0-f325805674ca
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Harpy
+power/toughness: 2/2
+oracle_text:
+  Flying, lifelink
+keywords: Flying, Lifelink

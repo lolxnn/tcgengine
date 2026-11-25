@@ -1,0 +1,9 @@
+name: Gorn Captain
+oracle_id: 60ff591d-170d-410a-9710-510e811f9827
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Gorn Soldier
+power/toughness: 4/3
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player it's attacking.)
+keywords: Trample

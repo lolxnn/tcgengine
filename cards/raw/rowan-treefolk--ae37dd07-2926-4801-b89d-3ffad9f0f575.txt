@@ -1,0 +1,7 @@
+name: Rowan Treefolk
+oracle_id: ae37dd07-2926-4801-b89d-3ffad9f0f575
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Treefolk
+power/toughness: 3/4
+oracle_text: (none)

@@ -1,0 +1,8 @@
+(card "Alert Shu Infantry"
+  (oracle-id "0f019387-4684-493f-80c4-de6023096306")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance))

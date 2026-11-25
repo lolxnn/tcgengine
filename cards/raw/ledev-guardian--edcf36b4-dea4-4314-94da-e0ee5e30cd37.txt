@@ -1,0 +1,9 @@
+name: Ledev Guardian
+oracle_id: edcf36b4-dea4-4314-94da-e0ee5e30cd37
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/4
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+keywords: Convoke

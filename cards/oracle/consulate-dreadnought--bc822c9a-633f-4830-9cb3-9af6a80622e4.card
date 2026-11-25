@@ -1,0 +1,8 @@
+(card "Consulate Dreadnought"
+  (oracle-id "bc822c9a-633f-4830-9cb3-9af6a80622e4")
+  (cost {1})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 7 11)
+  ; Crew 6 (Tap any number of creatures you control with total power 6 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 6))

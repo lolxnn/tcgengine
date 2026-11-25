@@ -1,0 +1,8 @@
+(card "Border Patrol"
+  (oracle-id "fa5e2575-51bb-448e-9aaf-0e0f5956ac98")
+  (cost {4}{W})
+  (types creature)
+  (subtypes human nomad)
+  (pt 1 6)
+  ; Vigilance
+  (keyword vigilance))

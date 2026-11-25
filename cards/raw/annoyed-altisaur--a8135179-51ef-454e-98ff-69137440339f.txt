@@ -1,0 +1,10 @@
+name: Annoyed Altisaur
+oracle_id: a8135179-51ef-454e-98ff-69137440339f
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 6/5
+oracle_text:
+  Reach, trample
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+keywords: Reach, Trample, Cascade

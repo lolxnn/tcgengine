@@ -1,0 +1,10 @@
+name: Soul of the Rapids
+oracle_id: 011b2243-b8be-471f-9d8f-824a40e599df
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Elemental
+power/toughness: 3/2
+oracle_text:
+  Flying
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Flying, Hexproof

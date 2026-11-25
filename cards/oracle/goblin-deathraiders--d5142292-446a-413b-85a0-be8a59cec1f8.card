@@ -1,0 +1,8 @@
+(card "Goblin Deathraiders"
+  (oracle-id "d5142292-446a-413b-85a0-be8a59cec1f8")
+  (cost {B}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 3 1)
+  ; Trample
+  (keyword trample))

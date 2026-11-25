@@ -1,0 +1,10 @@
+name: Boggart Ram-Gang
+oracle_id: 30d2437a-87c9-4f88-8fb8-b686d6522677
+layout: normal
+mana_cost: {R/G}{R/G}{R/G}
+type_line: Creature — Goblin Warrior
+power/toughness: 3/3
+oracle_text:
+  Haste
+  Wither (This deals damage to creatures in the form of -1/-1 counters.)
+keywords: Haste, Wither

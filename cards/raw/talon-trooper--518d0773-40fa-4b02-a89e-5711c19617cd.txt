@@ -1,0 +1,9 @@
+name: Talon Trooper
+oracle_id: 518d0773-40fa-4b02-a89e-5711c19617cd
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Creature — Bird Scout
+power/toughness: 2/3
+oracle_text:
+  Flying
+keywords: Flying

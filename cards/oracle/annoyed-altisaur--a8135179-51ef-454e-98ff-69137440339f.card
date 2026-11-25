@@ -1,0 +1,11 @@
+(card "Annoyed Altisaur"
+  (oracle-id "a8135179-51ef-454e-98ff-69137440339f")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 6 5)
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample)
+  ; Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  (keyword cascade))

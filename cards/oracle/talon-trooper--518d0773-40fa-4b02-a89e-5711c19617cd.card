@@ -1,0 +1,8 @@
+(card "Talon Trooper"
+  (oracle-id "518d0773-40fa-4b02-a89e-5711c19617cd")
+  (cost {1}{W}{U})
+  (types creature)
+  (subtypes bird scout)
+  (pt 2 3)
+  ; Flying
+  (keyword flying))

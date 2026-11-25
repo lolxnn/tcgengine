@@ -1,0 +1,9 @@
+name: Uktabi Efreet
+oracle_id: 2fd9a37f-151a-4501-9d8e-bc67cc902592
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Efreet
+power/toughness: 5/4
+oracle_text:
+  Cumulative upkeep {G} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+keywords: Cumulative upkeep

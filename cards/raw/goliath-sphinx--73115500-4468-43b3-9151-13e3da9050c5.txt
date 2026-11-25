@@ -1,0 +1,9 @@
+name: Goliath Sphinx
+oracle_id: 73115500-4468-43b3-9151-13e3da9050c5
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Sphinx
+power/toughness: 8/7
+oracle_text:
+  Flying
+keywords: Flying

@@ -1,0 +1,10 @@
+(card "Monster Mashup"
+  (oracle-id "485e1d84-2867-4c66-a399-cdc2a22f6fc9")
+  (cost {3}{R})
+  (types creature)
+  (subtypes werewolf fish zombie vampire)
+  (pt 4 3)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace))

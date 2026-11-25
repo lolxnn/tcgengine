@@ -1,0 +1,10 @@
+name: Niblis of Dusk
+oracle_id: d14d41a5-6f38-43c7-b95c-b4a723002c20
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Spirit
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+keywords: Flying, Prowess

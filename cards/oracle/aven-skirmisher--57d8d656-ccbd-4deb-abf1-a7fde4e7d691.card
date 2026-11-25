@@ -1,0 +1,8 @@
+(card "Aven Skirmisher"
+  (oracle-id "57d8d656-ccbd-4deb-abf1-a7fde4e7d691")
+  (cost {W})
+  (types creature)
+  (subtypes bird warrior)
+  (pt 1 1)
+  ; Flying
+  (keyword flying))

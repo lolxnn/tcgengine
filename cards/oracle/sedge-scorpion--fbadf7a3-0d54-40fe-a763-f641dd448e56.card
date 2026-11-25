@@ -1,0 +1,8 @@
+(card "Sedge Scorpion"
+  (oracle-id "fbadf7a3-0d54-40fe-a763-f641dd448e56")
+  (cost {G})
+  (types creature)
+  (subtypes scorpion)
+  (pt 1 1)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

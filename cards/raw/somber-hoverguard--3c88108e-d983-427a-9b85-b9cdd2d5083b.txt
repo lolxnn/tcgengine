@@ -1,0 +1,10 @@
+name: Somber Hoverguard
+oracle_id: 3c88108e-d983-427a-9b85-b9cdd2d5083b
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Drone
+power/toughness: 3/2
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  Flying
+keywords: Flying, Affinity

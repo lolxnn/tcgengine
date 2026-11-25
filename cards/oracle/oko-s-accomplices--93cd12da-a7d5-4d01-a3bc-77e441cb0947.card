@@ -1,0 +1,8 @@
+(card "Oko's Accomplices"
+  (oracle-id "93cd12da-a7d5-4d01-a3bc-77e441cb0947")
+  (cost {2}{U})
+  (types creature)
+  (subtypes faerie)
+  (pt 2 3)
+  ; Flying
+  (keyword flying))

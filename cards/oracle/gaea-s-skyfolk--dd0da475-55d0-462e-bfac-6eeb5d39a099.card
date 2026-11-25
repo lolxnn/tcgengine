@@ -1,0 +1,8 @@
+(card "Gaea's Skyfolk"
+  (oracle-id "dd0da475-55d0-462e-bfac-6eeb5d39a099")
+  (cost {G}{U})
+  (types creature)
+  (subtypes elf merfolk)
+  (pt 2 2)
+  ; Flying
+  (keyword flying))

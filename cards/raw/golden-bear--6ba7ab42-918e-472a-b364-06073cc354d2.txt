@@ -1,0 +1,7 @@
+name: Golden Bear
+oracle_id: 6ba7ab42-918e-472a-b364-06073cc354d2
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Bear
+power/toughness: 4/3
+oracle_text: (none)

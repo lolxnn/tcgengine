@@ -1,0 +1,9 @@
+name: Plague Beetle
+oracle_id: 96415c51-2d44-4a96-9caa-9c4fbde59fca
+layout: normal
+mana_cost: {B}
+type_line: Creature — Insect
+power/toughness: 1/1
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

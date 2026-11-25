@@ -1,0 +1,10 @@
+(card "Needlebug"
+  (oracle-id "2d5fba80-c84f-4f84-84e4-9c797ac244fc")
+  (cost {4})
+  (types artifact creature)
+  (subtypes insect)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; Protection from artifacts
+  (static (affect this (protection artifact))))

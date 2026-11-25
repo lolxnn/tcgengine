@@ -1,0 +1,9 @@
+name: Pyromantic Pilgrim
+oracle_id: 24d52cf1-d4f1-4b4c-a50b-87d3ba0aeebb
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Wizard
+power/toughness: 3/1
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+keywords: Haste

@@ -1,0 +1,8 @@
+(card "Pyromantic Pilgrim"
+  (oracle-id "24d52cf1-d4f1-4b4c-a50b-87d3ba0aeebb")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 1)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste))

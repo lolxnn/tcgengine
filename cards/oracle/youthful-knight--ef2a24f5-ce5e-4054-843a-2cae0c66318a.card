@@ -1,0 +1,8 @@
+(card "Youthful Knight"
+  (oracle-id "ef2a24f5-ce5e-4054-843a-2cae0c66318a")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 1)
+  ; First strike
+  (keyword first-strike))

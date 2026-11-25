@@ -1,0 +1,8 @@
+(card "Suntail Hawk"
+  (oracle-id "a8d31e2f-7b2e-4135-8074-9e6ef778bd80")
+  (cost {W})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying
+  (keyword flying))

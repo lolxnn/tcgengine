@@ -1,0 +1,8 @@
+(card "Sun Sentinel"
+  (oracle-id "4db00a5e-7dbe-4387-90e9-c21ec1daa448")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance))

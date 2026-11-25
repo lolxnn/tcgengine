@@ -1,0 +1,9 @@
+name: Scryb Sprites
+oracle_id: a1f20695-6f08-4d5c-9fba-b0018bee298e
+layout: normal
+mana_cost: {G}
+type_line: Creature — Faerie
+power/toughness: 1/1
+oracle_text:
+  Flying
+keywords: Flying

@@ -1,0 +1,9 @@
+name: Zephyr Falcon
+oracle_id: b5e44bd6-0b67-4770-868d-c46af5b6a42f
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

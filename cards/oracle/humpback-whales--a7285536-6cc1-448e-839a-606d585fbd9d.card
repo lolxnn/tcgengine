@@ -1,0 +1,11 @@
+(card "Humpback Whales"
+  (oracle-id "a7285536-6cc1-448e-839a-606d585fbd9d")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes whale)
+  (pt 5 6)
+  ; Vigilance, ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  (keyword vigilance)
+  (keyword ward {2})
+  ; Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (and land (supertype basic)) {2}))

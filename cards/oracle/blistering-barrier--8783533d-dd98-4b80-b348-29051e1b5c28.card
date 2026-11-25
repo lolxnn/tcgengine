@@ -1,0 +1,8 @@
+(card "Blistering Barrier"
+  (oracle-id "8783533d-dd98-4b80-b348-29051e1b5c28")
+  (cost {2}{R})
+  (types creature)
+  (subtypes wall)
+  (pt 5 2)
+  ; Defender (This creature can't attack.)
+  (keyword defender))

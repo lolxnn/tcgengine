@@ -1,0 +1,9 @@
+name: Rock Badger
+oracle_id: 1f5ac983-a7a5-4b9d-a25c-727a7de6c465
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Badger Beast
+power/toughness: 3/3
+oracle_text:
+  Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+keywords: Landwalk, Mountainwalk

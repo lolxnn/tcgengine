@@ -1,0 +1,7 @@
+name: Leopard-Spotted Jiao
+oracle_id: 0056e07b-416b-487e-9e6c-3697db402dd4
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Beast
+power/toughness: 3/1
+oracle_text: (none)

@@ -1,0 +1,9 @@
+name: Knight of the Tusk
+oracle_id: 524d81fb-33f5-4e77-ae41-477b91e67be4
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Human Knight
+power/toughness: 3/7
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Vigilance

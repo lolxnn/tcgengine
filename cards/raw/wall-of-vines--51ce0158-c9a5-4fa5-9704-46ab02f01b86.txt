@@ -1,0 +1,10 @@
+name: Wall of Vines
+oracle_id: 51ce0158-c9a5-4fa5-9704-46ab02f01b86
+layout: normal
+mana_cost: {G}
+type_line: Creature — Plant Wall
+power/toughness: 0/3
+oracle_text:
+  Defender (This creature can't attack.)
+  Reach (This creature can block creatures with flying.)
+keywords: Reach, Defender

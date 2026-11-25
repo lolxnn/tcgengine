@@ -1,0 +1,8 @@
+(card "Vampire Champion"
+  (oracle-id "a48d2be2-395a-4377-a2ad-51dbbc5b4e17")
+  (cost {3}{B})
+  (types creature)
+  (subtypes vampire soldier)
+  (pt 3 3)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

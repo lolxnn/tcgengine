@@ -1,0 +1,10 @@
+name: Ascended Lawmage
+oracle_id: 4317f4f1-d339-4940-b46e-659641035595
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Creature — Vedalken Wizard
+power/toughness: 3/2
+oracle_text:
+  Flying
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Flying, Hexproof

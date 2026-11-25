@@ -1,0 +1,9 @@
+name: The Fabulous Frog-Man
+oracle_id: b0c2938d-8370-4786-8ddd-126c61538bdd
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Human Hero
+power/toughness: 3/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

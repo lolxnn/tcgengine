@@ -1,0 +1,8 @@
+(card "Yavimaya Wurm"
+  (oracle-id "93514874-41e8-49e7-8935-d06e852dd1e3")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 6 4)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample))

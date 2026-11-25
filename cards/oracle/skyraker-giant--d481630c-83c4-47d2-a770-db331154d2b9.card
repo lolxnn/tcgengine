@@ -1,0 +1,8 @@
+(card "Skyraker Giant"
+  (oracle-id "d481630c-83c4-47d2-a770-db331154d2b9")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes giant)
+  (pt 4 3)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

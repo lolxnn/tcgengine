@@ -1,0 +1,10 @@
+name: Relic Sloth
+oracle_id: eb9b0655-3ca3-4d12-8665-54ef0c2c4de2
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Creature — Sloth Beast
+power/toughness: 4/4
+oracle_text:
+  Vigilance
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Vigilance, Menace

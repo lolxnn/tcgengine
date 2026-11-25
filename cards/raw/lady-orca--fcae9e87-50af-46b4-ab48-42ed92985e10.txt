@@ -1,0 +1,7 @@
+name: Lady Orca
+oracle_id: fcae9e87-50af-46b4-ab48-42ed92985e10
+layout: normal
+mana_cost: {5}{B}{R}
+type_line: Legendary Creature — Demon
+power/toughness: 7/4
+oracle_text: (none)

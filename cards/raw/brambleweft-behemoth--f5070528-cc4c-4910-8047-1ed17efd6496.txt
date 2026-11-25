@@ -1,0 +1,9 @@
+name: Brambleweft Behemoth
+oracle_id: f5070528-cc4c-4910-8047-1ed17efd6496
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 6/6
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Trample

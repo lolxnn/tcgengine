@@ -1,0 +1,10 @@
+name: Blade-Blizzard Kitsune
+oracle_id: 84fb1c2f-cf1b-4166-834f-a887aa182d09
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Fox Ninja
+power/toughness: 2/2
+oracle_text:
+  Ninjutsu {3}{W} ({3}{W}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  Double strike
+keywords: Ninjutsu, Double strike

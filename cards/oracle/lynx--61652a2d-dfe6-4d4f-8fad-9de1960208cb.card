@@ -1,0 +1,8 @@
+(card "Lynx"
+  (oracle-id "61652a2d-dfe6-4d4f-8fad-9de1960208cb")
+  (cost {1}{G})
+  (types creature)
+  (subtypes cat)
+  (pt 2 1)
+  ; Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  (keyword forestwalk))

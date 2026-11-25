@@ -1,0 +1,7 @@
+name: Torsten Von Ursus
+oracle_id: 633b8f22-0384-4f60-ba78-b52c2d82dfde
+layout: normal
+mana_cost: {3}{G}{G}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 5/5
+oracle_text: (none)

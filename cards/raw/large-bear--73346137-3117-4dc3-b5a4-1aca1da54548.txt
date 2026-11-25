@@ -1,0 +1,9 @@
+name: Large Bear
+oracle_id: 73346137-3117-4dc3-b5a4-1aca1da54548
+layout: normal
+mana_cost: {3}{B/G}{B/G}
+type_line: Creature — Bear
+power/toughness: 5/5
+oracle_text:
+  Reach, trample, haste
+keywords: Reach, Haste, Trample

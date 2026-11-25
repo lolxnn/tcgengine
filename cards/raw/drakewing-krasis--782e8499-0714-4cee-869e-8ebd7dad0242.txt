@@ -1,0 +1,9 @@
+name: Drakewing Krasis
+oracle_id: 782e8499-0714-4cee-869e-8ebd7dad0242
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Lizard Drake
+power/toughness: 3/1
+oracle_text:
+  Flying, trample
+keywords: Flying, Trample

@@ -1,0 +1,10 @@
+name: Bloated Toad
+oracle_id: 5ddcc7a5-c869-49fd-baa1-ab5f5f456f90
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Frog
+power/toughness: 2/2
+oracle_text:
+  Protection from blue
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Protection, Cycling

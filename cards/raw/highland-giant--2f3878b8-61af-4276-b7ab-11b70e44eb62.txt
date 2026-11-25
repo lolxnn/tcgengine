@@ -1,0 +1,7 @@
+name: Highland Giant
+oracle_id: 2f3878b8-61af-4276-b7ab-11b70e44eb62
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Giant
+power/toughness: 3/4
+oracle_text: (none)

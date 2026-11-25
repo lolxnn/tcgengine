@@ -1,0 +1,9 @@
+name: Starlit Angel
+oracle_id: e66e3450-bddb-46ac-bc7e-c7732e258374
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel
+power/toughness: 3/4
+oracle_text:
+  Flying
+keywords: Flying

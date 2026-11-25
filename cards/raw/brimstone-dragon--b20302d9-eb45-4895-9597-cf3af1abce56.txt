@@ -1,0 +1,9 @@
+name: Brimstone Dragon
+oracle_id: b20302d9-eb45-4895-9597-cf3af1abce56
+layout: normal
+mana_cost: {6}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 6/6
+oracle_text:
+  Flying, haste
+keywords: Flying, Haste

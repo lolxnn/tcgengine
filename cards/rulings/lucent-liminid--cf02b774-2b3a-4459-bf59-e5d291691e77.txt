@@ -1,0 +1,5 @@
+name: Lucent Liminid
+oracle_id: cf02b774-2b3a-4459-bf59-e5d291691e77
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): Lucent Liminid is an enchantment creature, in much the same way that Ornithopter is an artifact creature. It’s affected by anything that affects creatures and anything that affects enchantments.

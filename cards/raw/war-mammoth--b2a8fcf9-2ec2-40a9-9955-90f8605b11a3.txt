@@ -1,0 +1,9 @@
+name: War Mammoth
+oracle_id: b2a8fcf9-2ec2-40a9-9955-90f8605b11a3
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elephant
+power/toughness: 3/3
+oracle_text:
+  Trample
+keywords: Trample

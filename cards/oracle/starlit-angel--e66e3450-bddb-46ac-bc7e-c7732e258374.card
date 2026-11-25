@@ -1,0 +1,8 @@
+(card "Starlit Angel"
+  (oracle-id "e66e3450-bddb-46ac-bc7e-c7732e258374")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 4)
+  ; Flying
+  (keyword flying))

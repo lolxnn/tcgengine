@@ -1,0 +1,8 @@
+(card "Zodiac Rooster"
+  (oracle-id "7280b7c5-e4d0-4a20-8634-5e240e6b3ca0")
+  (cost {1}{G})
+  (types creature)
+  (subtypes bird)
+  (pt 2 1)
+  ; Plainswalk (This creature can't be blocked as long as defending player controls a Plains.)
+  (keyword plainswalk))

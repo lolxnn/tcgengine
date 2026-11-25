@@ -1,0 +1,7 @@
+name: Warship Scout
+oracle_id: f07e6ba7-42e8-4b4d-9831-00a856059060
+layout: normal
+mana_cost: {R}
+type_line: Creature — Human Scout
+power/toughness: 2/1
+oracle_text: (none)

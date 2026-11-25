@@ -1,0 +1,10 @@
+name: Ancient Spider
+oracle_id: 28537019-3061-4efc-8e87-9bb805bf520f
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Creature — Spider
+power/toughness: 2/5
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  First strike
+keywords: Reach, First strike

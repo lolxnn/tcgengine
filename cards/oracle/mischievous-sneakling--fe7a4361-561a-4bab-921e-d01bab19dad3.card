@@ -1,0 +1,10 @@
+(card "Mischievous Sneakling"
+  (oracle-id "fe7a4361-561a-4bab-921e-d01bab19dad3")
+  (cost {1}{U/B})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 2 2)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; Flash
+  (keyword flash))

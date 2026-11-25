@@ -1,0 +1,9 @@
+name: Ogre Sentry
+oracle_id: 263b3472-b437-4889-af5e-c7537abb6cb6
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Ogre Warrior
+power/toughness: 3/3
+oracle_text:
+  Defender
+keywords: Defender

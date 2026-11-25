@@ -72,8 +72,10 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 
 **Adopted 2026-11-25: an endpoint and an order by use.** Measured in the recap (2026-11-24):
 the engine can express far more cards than are written.
-1. Write by script the unattempted cards whose every line is an exact known template, refusing the rest; start with
-   the 789 that have no text or only common keywords.
+1. Write by script the unattempted cards whose every line is an exact known template, refusing the rest. Done
+   2026-11-25 for cards with no text or only keywords (`scripts/template-cards.py`, 1,052 cards,
+   `cards/sets/templates-keywords.tsv`; not blind-checked beyond Scryfall's keyword list). Open: whole-line templates
+   beyond keywords; snow costs ({S}, Icehide Golem).
 2. Convert the unattempted cards of the EDHREC top 5,000 (3,412), most played first; one 50-card batch first, to
    measure its token cost. Blind-check about 5% of each batch, more if the error rate is high.
 3. Headline numbers: how many of the top 1,000 (201 now) and the top 5,000 (805 now) are playable. A missing piece

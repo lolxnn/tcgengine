@@ -1,0 +1,9 @@
+name: Turtle-Seals
+oracle_id: e0172cad-8b93-4d1a-b442-5eced3212b17
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Turtle Seal
+power/toughness: 2/4
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Vigilance

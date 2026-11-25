@@ -1,0 +1,10 @@
+name: Rampaging Hippo
+oracle_id: e48aa13b-7488-4644-9080-6c342a8ac463
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Hippo
+power/toughness: 5/6
+oracle_text:
+  Trample
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Trample, Cycling

@@ -1,0 +1,9 @@
+name: Pygmy Razorback
+oracle_id: 2bdd82e7-cbbf-4f12-bcb7-b276df021351
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Boar
+power/toughness: 2/1
+oracle_text:
+  Trample
+keywords: Trample

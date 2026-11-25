@@ -1,0 +1,8 @@
+(card "Shadow Glider"
+  (oracle-id "b92e0156-ea0f-4b13-b3bc-7e84a31445fc")
+  (cost {2}{W})
+  (types creature)
+  (subtypes kor soldier)
+  (pt 2 2)
+  ; Flying
+  (keyword flying))

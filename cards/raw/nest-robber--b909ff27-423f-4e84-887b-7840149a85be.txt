@@ -1,0 +1,9 @@
+name: Nest Robber
+oracle_id: b909ff27-423f-4e84-887b-7840149a85be
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Dinosaur
+power/toughness: 2/1
+oracle_text:
+  Haste
+keywords: Haste

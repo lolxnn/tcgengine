@@ -1,0 +1,12 @@
+(card "Skybox Ferry"
+  (oracle-id "09726c3d-f700-4bf4-a9e7-326fe41b0a4a")
+  (cost {5})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 2)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

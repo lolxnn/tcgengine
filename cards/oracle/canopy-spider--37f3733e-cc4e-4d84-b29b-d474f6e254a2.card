@@ -1,0 +1,8 @@
+(card "Canopy Spider"
+  (oracle-id "37f3733e-cc4e-4d84-b29b-d474f6e254a2")
+  (cost {1}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 1 3)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

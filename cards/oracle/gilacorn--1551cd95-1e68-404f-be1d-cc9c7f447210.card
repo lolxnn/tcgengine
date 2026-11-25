@@ -1,0 +1,8 @@
+(card "Gilacorn"
+  (oracle-id "1551cd95-1e68-404f-be1d-cc9c7f447210")
+  (cost {B})
+  (types creature)
+  (subtypes lizard)
+  (pt 1 1)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch))

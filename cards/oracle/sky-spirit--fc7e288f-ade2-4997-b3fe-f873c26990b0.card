@@ -1,0 +1,9 @@
+(card "Sky Spirit"
+  (oracle-id "fc7e288f-ade2-4997-b3fe-f873c26990b0")
+  (cost {1}{W}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 2)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike))

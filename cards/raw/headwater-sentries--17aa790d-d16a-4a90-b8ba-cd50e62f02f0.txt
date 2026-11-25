@@ -1,0 +1,7 @@
+name: Headwater Sentries
+oracle_id: 17aa790d-d16a-4a90-b8ba-cd50e62f02f0
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Merfolk Warrior
+power/toughness: 2/5
+oracle_text: (none)

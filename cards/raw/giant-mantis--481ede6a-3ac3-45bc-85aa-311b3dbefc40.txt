@@ -1,0 +1,9 @@
+name: Giant Mantis
+oracle_id: 481ede6a-3ac3-45bc-85aa-311b3dbefc40
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Insect
+power/toughness: 2/4
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

@@ -1,0 +1,9 @@
+name: Hulk, Bruce Banner
+oracle_id: 1f14d336-71ef-4e3f-b8e0-42585af8db40
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Legendary Creature — Gamma Berserker Hero
+power/toughness: 7/4
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player he's attacking.)
+keywords: Trample

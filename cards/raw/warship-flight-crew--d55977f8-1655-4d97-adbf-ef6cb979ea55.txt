@@ -1,0 +1,7 @@
+name: Warship Flight Crew
+oracle_id: d55977f8-1655-4d97-adbf-ef6cb979ea55
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Klingon Pilot
+power/toughness: 2/2
+oracle_text: (none)

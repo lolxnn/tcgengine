@@ -1,0 +1,9 @@
+name: Alabaster Kirin
+oracle_id: 640fa591-ba79-4148-86a6-9de994a9e67c
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Kirin
+power/toughness: 2/3
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

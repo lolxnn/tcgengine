@@ -1,0 +1,10 @@
+(card "Siege Wurm"
+  (oracle-id "8a802eae-abfb-47fd-8458-1689055531ef")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 5 5)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Trample
+  (keyword trample))

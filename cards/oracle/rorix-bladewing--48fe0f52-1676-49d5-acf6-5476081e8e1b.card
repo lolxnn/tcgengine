@@ -1,0 +1,10 @@
+(card "Rorix Bladewing"
+  (oracle-id "48fe0f52-1676-49d5-acf6-5476081e8e1b")
+  (cost {3}{R}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon)
+  (pt 6 5)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste))

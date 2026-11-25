@@ -1,0 +1,10 @@
+name: Tangle Spider
+oracle_id: 597bd341-c5a0-47a3-9864-1fccab8a2a00
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Spider
+power/toughness: 3/4
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Reach (This creature can block creatures with flying.)
+keywords: Reach, Flash

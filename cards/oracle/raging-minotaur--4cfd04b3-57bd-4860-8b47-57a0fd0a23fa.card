@@ -1,0 +1,8 @@
+(card "Raging Minotaur"
+  (oracle-id "4cfd04b3-57bd-4860-8b47-57a0fd0a23fa")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes minotaur berserker)
+  (pt 3 3)
+  ; Haste
+  (keyword haste))

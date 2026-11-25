@@ -1,0 +1,10 @@
+(card "Duskmantle Prowler"
+  (oracle-id "9784ccf1-2238-417a-b6d1-cfc2e3dcae5f")
+  (cost {3}{B})
+  (types creature)
+  (subtypes vampire rogue)
+  (pt 2 2)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted))

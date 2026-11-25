@@ -1,0 +1,9 @@
+name: Marsh Threader
+oracle_id: 7b2eb6f2-bd13-4eb6-b91a-c0fa8f3d96af
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Kor Scout
+power/toughness: 2/1
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

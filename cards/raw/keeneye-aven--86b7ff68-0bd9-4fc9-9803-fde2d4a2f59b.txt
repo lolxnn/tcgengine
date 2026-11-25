@@ -1,0 +1,10 @@
+name: Keeneye Aven
+oracle_id: 86b7ff68-0bd9-4fc9-9803-fde2d4a2f59b
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Bird Soldier
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Flying, Cycling

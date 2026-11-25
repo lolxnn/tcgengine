@@ -1,0 +1,8 @@
+(card "Blood Glutton"
+  (oracle-id "065b8e5e-874e-4de3-9f12-41e4b1604561")
+  (cost {4}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 4 3)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

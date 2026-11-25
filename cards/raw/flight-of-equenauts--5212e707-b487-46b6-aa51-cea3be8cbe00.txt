@@ -1,0 +1,10 @@
+name: Flight of Equenauts
+oracle_id: 5212e707-b487-46b6-aa51-cea3be8cbe00
+layout: normal
+mana_cost: {7}{W}
+type_line: Creature — Human Knight
+power/toughness: 4/5
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Flying
+keywords: Flying, Convoke

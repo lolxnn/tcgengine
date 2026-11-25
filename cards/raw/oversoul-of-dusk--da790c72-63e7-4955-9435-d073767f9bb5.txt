@@ -1,0 +1,9 @@
+name: Oversoul of Dusk
+oracle_id: da790c72-63e7-4955-9435-d073767f9bb5
+layout: normal
+mana_cost: {G/W}{G/W}{G/W}{G/W}{G/W}
+type_line: Creature — Spirit Avatar
+power/toughness: 5/5
+oracle_text:
+  Protection from blue, from black, and from red
+keywords: Protection

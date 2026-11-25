@@ -1,0 +1,10 @@
+name: Wind Strider
+oracle_id: 9d57cda6-9042-44bd-9785-38de9487ff85
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 3/3
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying
+keywords: Flying, Flash

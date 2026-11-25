@@ -1,0 +1,9 @@
+name: Wary Okapi
+oracle_id: 46f01d1c-7ab6-4a58-97ce-57a4eb99843c
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Antelope
+power/toughness: 3/2
+oracle_text:
+  Vigilance
+keywords: Vigilance

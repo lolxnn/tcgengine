@@ -1,0 +1,8 @@
+(card "Steadfast Guard"
+  (oracle-id "0c3b3c04-017d-4741-90c8-4b6c0bd46e49")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human rebel)
+  (pt 2 2)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance))

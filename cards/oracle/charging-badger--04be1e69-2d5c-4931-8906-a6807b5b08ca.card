@@ -1,0 +1,8 @@
+(card "Charging Badger"
+  (oracle-id "04be1e69-2d5c-4931-8906-a6807b5b08ca")
+  (cost {G})
+  (types creature)
+  (subtypes badger)
+  (pt 1 1)
+  ; Trample
+  (keyword trample))

@@ -1,0 +1,9 @@
+name: Murmuring Phantasm
+oracle_id: 35e684fd-69e3-4137-bf15-94f705191f5e
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Spirit
+power/toughness: 0/5
+oracle_text:
+  Defender
+keywords: Defender

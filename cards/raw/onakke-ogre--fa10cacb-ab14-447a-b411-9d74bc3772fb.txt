@@ -1,0 +1,7 @@
+name: Onakke Ogre
+oracle_id: fa10cacb-ab14-447a-b411-9d74bc3772fb
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Ogre Warrior
+power/toughness: 4/2
+oracle_text: (none)

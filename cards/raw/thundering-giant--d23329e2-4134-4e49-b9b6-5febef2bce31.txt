@@ -1,0 +1,9 @@
+name: Thundering Giant
+oracle_id: d23329e2-4134-4e49-b9b6-5febef2bce31
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Giant
+power/toughness: 4/3
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+keywords: Haste

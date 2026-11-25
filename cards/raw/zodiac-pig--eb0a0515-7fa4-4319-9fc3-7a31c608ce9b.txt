@@ -1,0 +1,9 @@
+name: Zodiac Pig
+oracle_id: eb0a0515-7fa4-4319-9fc3-7a31c608ce9b
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Boar
+power/toughness: 3/3
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

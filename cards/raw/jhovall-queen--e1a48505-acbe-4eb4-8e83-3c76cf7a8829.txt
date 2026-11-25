@@ -1,0 +1,9 @@
+name: Jhovall Queen
+oracle_id: e1a48505-acbe-4eb4-8e83-3c76cf7a8829
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Cat Rebel
+power/toughness: 4/7
+oracle_text:
+  Vigilance
+keywords: Vigilance

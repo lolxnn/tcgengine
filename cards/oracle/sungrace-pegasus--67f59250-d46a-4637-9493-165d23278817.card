@@ -1,0 +1,10 @@
+(card "Sungrace Pegasus"
+  (oracle-id "67f59250-d46a-4637-9493-165d23278817")
+  (cost {1}{W})
+  (types creature)
+  (subtypes pegasus)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

@@ -1,0 +1,9 @@
+(card "Windreaper Falcon"
+  (oracle-id "aa17782b-d8e7-423b-9f03-01ccb600f69a")
+  (cost {1}{R}{G})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying, protection from blue
+  (keyword flying)
+  (static (affect this (protection (color blue)))))

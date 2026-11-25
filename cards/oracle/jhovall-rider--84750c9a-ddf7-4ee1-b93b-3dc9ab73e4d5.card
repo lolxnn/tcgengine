@@ -1,0 +1,8 @@
+(card "Jhovall Rider"
+  (oracle-id "84750c9a-ddf7-4ee1-b93b-3dc9ab73e4d5")
+  (cost {4}{W})
+  (types creature)
+  (subtypes human rebel)
+  (pt 3 3)
+  ; Trample
+  (keyword trample))

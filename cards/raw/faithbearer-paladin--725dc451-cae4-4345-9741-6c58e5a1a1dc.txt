@@ -1,0 +1,9 @@
+name: Faithbearer Paladin
+oracle_id: 725dc451-cae4-4345-9741-6c58e5a1a1dc
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Human Knight
+power/toughness: 3/4
+oracle_text:
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Lifelink

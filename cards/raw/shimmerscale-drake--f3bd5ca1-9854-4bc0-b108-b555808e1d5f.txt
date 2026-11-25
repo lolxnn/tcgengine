@@ -1,0 +1,10 @@
+name: Shimmerscale Drake
+oracle_id: f3bd5ca1-9854-4bc0-b108-b555808e1d5f
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Drake
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Flying, Cycling

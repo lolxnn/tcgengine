@@ -1,0 +1,12 @@
+(card "Swiftblade Vindicator"
+  (oracle-id "44240b1e-c104-4eb4-8ab9-0d56607ba241")
+  (cost {R}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; Double strike (This creature deals both first-strike and regular combat damage.)
+  (keyword double-strike)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample))

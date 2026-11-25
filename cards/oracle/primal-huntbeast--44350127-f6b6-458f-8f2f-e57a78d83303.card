@@ -1,0 +1,8 @@
+(card "Primal Huntbeast"
+  (oracle-id "44350127-f6b6-458f-8f2f-e57a78d83303")
+  (cost {3}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 3 3)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

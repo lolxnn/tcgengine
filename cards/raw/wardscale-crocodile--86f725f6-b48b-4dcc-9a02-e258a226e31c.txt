@@ -1,0 +1,9 @@
+name: Wardscale Crocodile
+oracle_id: 86f725f6-b48b-4dcc-9a02-e258a226e31c
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Crocodile
+power/toughness: 5/3
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof

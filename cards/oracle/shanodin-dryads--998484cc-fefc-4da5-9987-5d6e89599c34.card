@@ -1,0 +1,8 @@
+(card "Shanodin Dryads"
+  (oracle-id "998484cc-fefc-4da5-9987-5d6e89599c34")
+  (cost {G})
+  (types creature)
+  (subtypes nymph dryad)
+  (pt 1 1)
+  ; Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  (keyword forestwalk))

@@ -1,0 +1,10 @@
+(card "Blade-Blizzard Kitsune"
+  (oracle-id "84fb1c2f-cf1b-4166-834f-a887aa182d09")
+  (cost {2}{W})
+  (types creature)
+  (subtypes fox ninja)
+  (pt 2 2)
+  ; Ninjutsu {3}{W} ({3}{W}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  (keyword ninjutsu {3}{W})
+  ; Double strike
+  (keyword double-strike))

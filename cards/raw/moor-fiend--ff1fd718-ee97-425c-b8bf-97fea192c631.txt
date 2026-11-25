@@ -1,0 +1,9 @@
+name: Moor Fiend
+oracle_id: ff1fd718-ee97-425c-b8bf-97fea192c631
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Horror
+power/toughness: 3/3
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

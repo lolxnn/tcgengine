@@ -1,0 +1,8 @@
+(card "Raiding Nightstalker"
+  (oracle-id "5c4cb33d-2a79-4934-839f-d34e9ca284f8")
+  (cost {2}{B})
+  (types creature)
+  (subtypes nightstalker)
+  (pt 2 2)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk))

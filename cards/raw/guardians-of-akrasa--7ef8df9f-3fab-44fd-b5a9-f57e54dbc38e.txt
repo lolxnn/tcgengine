@@ -1,0 +1,10 @@
+name: Guardians of Akrasa
+oracle_id: 7ef8df9f-3fab-44fd-b5a9-f57e54dbc38e
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Soldier
+power/toughness: 0/4
+oracle_text:
+  Defender (This creature can't attack.)
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+keywords: Exalted, Defender

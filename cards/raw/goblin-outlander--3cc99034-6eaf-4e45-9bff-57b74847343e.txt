@@ -1,0 +1,9 @@
+name: Goblin Outlander
+oracle_id: 3cc99034-6eaf-4e45-9bff-57b74847343e
+layout: normal
+mana_cost: {B}{R}
+type_line: Creature — Goblin Scout
+power/toughness: 2/2
+oracle_text:
+  Protection from white
+keywords: Protection

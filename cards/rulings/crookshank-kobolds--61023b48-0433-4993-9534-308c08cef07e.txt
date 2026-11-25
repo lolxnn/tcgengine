@@ -1,0 +1,5 @@
+name: Crookshank Kobolds
+oracle_id: 61023b48-0433-4993-9534-308c08cef07e
+source: Scryfall rulings API
+
+- 2013-06-07 (wotc): Although originally printed with a characteristic-defining ability that defined its color, this card now has a color indicator. This color indicator can’t be affected by text-changing effects (such as the one created by Crystal Spray), although color-changing effects can still overwrite it.

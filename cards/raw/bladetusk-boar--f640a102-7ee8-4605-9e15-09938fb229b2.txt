@@ -1,0 +1,9 @@
+name: Bladetusk Boar
+oracle_id: f640a102-7ee8-4605-9e15-09938fb229b2
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Boar
+power/toughness: 3/2
+oracle_text:
+  Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+keywords: Intimidate

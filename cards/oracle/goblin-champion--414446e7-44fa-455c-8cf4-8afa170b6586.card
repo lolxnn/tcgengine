@@ -1,0 +1,10 @@
+(card "Goblin Champion"
+  (oracle-id "414446e7-44fa-455c-8cf4-8afa170b6586")
+  (cost {R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 0 1)
+  ; Haste
+  (keyword haste)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted))

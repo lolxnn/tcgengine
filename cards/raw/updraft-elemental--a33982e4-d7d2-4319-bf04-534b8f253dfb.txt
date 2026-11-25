@@ -1,0 +1,9 @@
+name: Updraft Elemental
+oracle_id: a33982e4-d7d2-4319-bf04-534b8f253dfb
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Elemental
+power/toughness: 1/4
+oracle_text:
+  Flying
+keywords: Flying

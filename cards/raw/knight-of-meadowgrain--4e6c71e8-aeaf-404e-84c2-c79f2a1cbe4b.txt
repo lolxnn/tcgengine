@@ -1,0 +1,10 @@
+name: Knight of Meadowgrain
+oracle_id: 4e6c71e8-aeaf-404e-84c2-c79f2a1cbe4b
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Kithkin Knight
+power/toughness: 2/2
+oracle_text:
+  First strike
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Lifelink, First strike

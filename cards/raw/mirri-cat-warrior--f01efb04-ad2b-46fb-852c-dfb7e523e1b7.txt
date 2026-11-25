@@ -1,0 +1,9 @@
+name: Mirri, Cat Warrior
+oracle_id: f01efb04-ad2b-46fb-852c-dfb7e523e1b7
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Legendary Creature — Cat Warrior
+power/toughness: 2/3
+oracle_text:
+  First strike, forestwalk, vigilance (This creature deals combat damage before creatures without first strike, it can't be blocked as long as defending player controls a Forest, and attacking doesn't cause this creature to tap.)
+keywords: Landwalk, Vigilance, First strike, Forestwalk

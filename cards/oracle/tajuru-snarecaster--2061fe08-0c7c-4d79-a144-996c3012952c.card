@@ -1,0 +1,8 @@
+(card "Tajuru Snarecaster"
+  (oracle-id "2061fe08-0c7c-4d79-a144-996c3012952c")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf rogue)
+  (pt 1 4)
+  ; Reach
+  (keyword reach))

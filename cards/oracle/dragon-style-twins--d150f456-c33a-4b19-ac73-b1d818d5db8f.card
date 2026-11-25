@@ -1,0 +1,10 @@
+(card "Dragon-Style Twins"
+  (oracle-id "d150f456-c33a-4b19-ac73-b1d818d5db8f")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes human monk)
+  (pt 3 3)
+  ; Double strike
+  (keyword double-strike)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

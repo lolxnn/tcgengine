@@ -1,0 +1,10 @@
+name: Vexing Gull
+oracle_id: 1a36d2a8-6117-4828-bbe2-bc63212d29d8
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Bird
+power/toughness: 2/2
+oracle_text:
+  Flash
+  Flying
+keywords: Flying, Flash

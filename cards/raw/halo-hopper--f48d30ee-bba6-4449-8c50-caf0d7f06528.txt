@@ -1,0 +1,9 @@
+name: Halo Hopper
+oracle_id: f48d30ee-bba6-4449-8c50-caf0d7f06528
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Frog
+power/toughness: 3/2
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+keywords: Convoke

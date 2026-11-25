@@ -1,0 +1,7 @@
+name: Blind Phantasm
+oracle_id: 3b91be0e-0683-48df-91b0-25e90b492796
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Illusion
+power/toughness: 2/3
+oracle_text: (none)

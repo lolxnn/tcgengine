@@ -1,0 +1,10 @@
+name: Razorfoot Griffin
+oracle_id: c7ecb785-2bfc-4953-b356-db7c27406dbb
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Griffin
+power/toughness: 2/2
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  First strike (This creature deals combat damage before creatures without first strike.)
+keywords: Flying, First strike

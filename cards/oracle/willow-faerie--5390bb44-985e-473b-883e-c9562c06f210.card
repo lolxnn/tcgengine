@@ -1,0 +1,8 @@
+(card "Willow Faerie"
+  (oracle-id "5390bb44-985e-473b-883e-c9562c06f210")
+  (cost {1}{G})
+  (types creature)
+  (subtypes faerie)
+  (pt 1 2)
+  ; Flying
+  (keyword flying))

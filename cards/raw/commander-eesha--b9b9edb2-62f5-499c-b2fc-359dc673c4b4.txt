@@ -1,0 +1,9 @@
+name: Commander Eesha
+oracle_id: b9b9edb2-62f5-499c-b2fc-359dc673c4b4
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Creature — Bird Soldier
+power/toughness: 2/4
+oracle_text:
+  Flying, protection from creatures
+keywords: Flying, Protection

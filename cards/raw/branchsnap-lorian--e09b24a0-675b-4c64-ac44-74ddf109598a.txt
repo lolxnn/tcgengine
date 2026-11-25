@@ -1,0 +1,10 @@
+name: Branchsnap Lorian
+oracle_id: e09b24a0-675b-4c64-ac44-74ddf109598a
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Beast
+power/toughness: 4/1
+oracle_text:
+  Trample
+  Morph {G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph, Trample

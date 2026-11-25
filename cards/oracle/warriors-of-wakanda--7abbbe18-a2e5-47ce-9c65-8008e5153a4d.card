@@ -1,0 +1,8 @@
+(card "Warriors of Wakanda"
+  (oracle-id "7abbbe18-a2e5-47ce-9c65-8008e5153a4d")
+  (cost {3}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 4)
+  ; Trample (This creature can deal excess combat damage to the player it's attacking.)
+  (keyword trample))

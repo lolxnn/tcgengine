@@ -1,0 +1,9 @@
+name: Woolly Loxodon
+oracle_id: b588df7a-64d8-449e-b573-13badc8cdf56
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Elephant Warrior
+power/toughness: 6/7
+oracle_text:
+  Morph {5}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

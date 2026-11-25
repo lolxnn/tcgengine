@@ -1,0 +1,8 @@
+(card "Rushwood Dryad"
+  (oracle-id "bb1963f9-261c-4d3f-a401-90aaced77e7f")
+  (cost {1}{G})
+  (types creature)
+  (subtypes dryad)
+  (pt 2 1)
+  ; Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  (keyword forestwalk))

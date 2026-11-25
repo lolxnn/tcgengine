@@ -1,0 +1,9 @@
+name: Gold-Forged Sentinel
+oracle_id: c338fb29-2dd2-4f76-ba3d-fa6770adcce8
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Chimera
+power/toughness: 4/4
+oracle_text:
+  Flying
+keywords: Flying

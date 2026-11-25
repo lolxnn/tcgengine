@@ -1,0 +1,8 @@
+(card "Barkhide Mauler"
+  (oracle-id "84a18b1f-5f9f-4e2b-87cd-c437bdf4d278")
+  (cost {4}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 4)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

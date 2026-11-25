@@ -1,0 +1,8 @@
+(card "Vedalken Blademaster"
+  (oracle-id "7a8405f5-ef37-460e-8e0b-55378f3b407b")
+  (cost {2}{U})
+  (types creature)
+  (subtypes vedalken soldier)
+  (pt 2 3)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess))

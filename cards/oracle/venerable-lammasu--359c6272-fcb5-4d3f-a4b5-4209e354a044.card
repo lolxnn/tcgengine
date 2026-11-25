@@ -1,0 +1,8 @@
+(card "Venerable Lammasu"
+  (oracle-id "359c6272-fcb5-4d3f-a4b5-4209e354a044")
+  (cost {6}{W})
+  (types creature)
+  (subtypes lammasu)
+  (pt 5 4)
+  ; Flying
+  (keyword flying))

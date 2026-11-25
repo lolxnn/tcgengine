@@ -1,0 +1,9 @@
+name: Gaea's Skyfolk
+oracle_id: dd0da475-55d0-462e-bfac-6eeb5d39a099
+layout: normal
+mana_cost: {G}{U}
+type_line: Creature — Elf Merfolk
+power/toughness: 2/2
+oracle_text:
+  Flying
+keywords: Flying

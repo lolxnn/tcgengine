@@ -1,0 +1,9 @@
+name: Gnottvold Recluse
+oracle_id: e7e65cc5-9ceb-43b6-acde-ae492b71daf6
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Spider
+power/toughness: 4/2
+oracle_text:
+  Reach
+keywords: Reach

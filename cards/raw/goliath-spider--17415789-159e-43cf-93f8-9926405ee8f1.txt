@@ -1,0 +1,9 @@
+name: Goliath Spider
+oracle_id: 17415789-159e-43cf-93f8-9926405ee8f1
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Creature — Spider
+power/toughness: 7/6
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

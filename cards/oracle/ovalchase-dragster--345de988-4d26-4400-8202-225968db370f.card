@@ -1,0 +1,11 @@
+(card "Ovalchase Dragster"
+  (oracle-id "345de988-4d26-4400-8202-225968db370f")
+  (cost {4})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 6 1)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 1))

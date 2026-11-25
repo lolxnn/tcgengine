@@ -1,0 +1,9 @@
+name: Futurist Sentinel
+oracle_id: 78d9faff-2ad9-4cf9-a239-27c50435d007
+layout: normal
+mana_cost: {3}{U}
+type_line: Artifact — Vehicle
+power/toughness: 6/6
+oracle_text:
+  Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew

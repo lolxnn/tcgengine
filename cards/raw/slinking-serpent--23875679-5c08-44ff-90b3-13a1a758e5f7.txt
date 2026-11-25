@@ -1,0 +1,9 @@
+name: Slinking Serpent
+oracle_id: 23875679-5c08-44ff-90b3-13a1a758e5f7
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Creature — Serpent
+power/toughness: 2/3
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+keywords: Landwalk, Forestwalk

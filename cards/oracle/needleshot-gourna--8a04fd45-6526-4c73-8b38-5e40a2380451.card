@@ -1,0 +1,8 @@
+(card "Needleshot Gourna"
+  (oracle-id "8a04fd45-6526-4c73-8b38-5e40a2380451")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 3 6)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach))

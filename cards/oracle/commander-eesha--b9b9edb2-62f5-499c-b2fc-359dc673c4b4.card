@@ -1,0 +1,10 @@
+(card "Commander Eesha"
+  (oracle-id "b9b9edb2-62f5-499c-b2fc-359dc673c4b4")
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird soldier)
+  (pt 2 4)
+  ; Flying, protection from creatures
+  (keyword flying)
+  (static (affect this (protection creature))))

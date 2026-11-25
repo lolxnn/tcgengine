@@ -1,0 +1,8 @@
+(card "Impostor of the Sixth Pride"
+  (oracle-id "a2b8185a-9ff2-4d65-9bdd-b060b7ce69bb")
+  (cost {1}{W})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 3 1)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling))

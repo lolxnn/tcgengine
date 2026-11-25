@@ -1,0 +1,8 @@
+(card "Satyr Rambler"
+  (oracle-id "6ea0d274-564b-4785-801d-b3272a7b6bfa")
+  (cost {1}{R})
+  (types creature)
+  (subtypes satyr)
+  (pt 2 1)
+  ; Trample
+  (keyword trample))

@@ -1,0 +1,9 @@
+name: Warthog
+oracle_id: ae1f22a5-89cf-440c-b90d-fed194b2dee5
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Boar
+power/toughness: 3/2
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

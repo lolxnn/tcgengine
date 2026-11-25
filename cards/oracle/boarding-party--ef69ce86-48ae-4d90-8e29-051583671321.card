@@ -1,0 +1,10 @@
+(card "Boarding Party"
+  (oracle-id "ef69ce86-48ae-4d90-8e29-051583671321")
+  (cost {5}{R})
+  (types creature)
+  (subtypes human pirate)
+  (pt 6 3)
+  ; Haste
+  (keyword haste)
+  ; Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  (keyword cascade))

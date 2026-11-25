@@ -1,0 +1,9 @@
+name: Cold-Water Snapper
+oracle_id: 457e4a49-c8fe-4e1d-a4b4-7a880a47f58d
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Turtle
+power/toughness: 4/5
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof

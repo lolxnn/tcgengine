@@ -1,0 +1,8 @@
+(card "Zodiac Tiger"
+  (oracle-id "79aba9a7-b957-4139-8d50-f1c91fa17793")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes cat)
+  (pt 3 4)
+  ; Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  (keyword forestwalk))

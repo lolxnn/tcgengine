@@ -1,0 +1,8 @@
+(card "Talas Air Ship"
+  (oracle-id "8cb3f047-bd8b-4a34-8a2b-ced2cc0487eb")
+  (cost {3}{U})
+  (types creature)
+  (subtypes human pirate)
+  (pt 3 2)
+  ; Flying
+  (keyword flying))

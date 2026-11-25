@@ -1,0 +1,8 @@
+name: Crookshank Kobolds
+oracle_id: 61023b48-0433-4993-9534-308c08cef07e
+layout: normal
+mana_cost: {0}
+type_line: Creature — Kobold
+power/toughness: 0/1
+color_indicator: R
+oracle_text: (none)

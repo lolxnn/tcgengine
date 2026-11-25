@@ -1,0 +1,8 @@
+(card "Guardian Lions"
+  (oracle-id "9291f31d-6953-4fe1-9a88-b8dd09fde89c")
+  (cost {4}{W})
+  (types creature)
+  (subtypes cat)
+  (pt 1 6)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance))

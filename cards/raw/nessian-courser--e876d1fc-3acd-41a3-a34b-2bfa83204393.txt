@@ -1,0 +1,7 @@
+name: Nessian Courser
+oracle_id: e876d1fc-3acd-41a3-a34b-2bfa83204393
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Centaur Warrior
+power/toughness: 3/3
+oracle_text: (none)

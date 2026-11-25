@@ -1,0 +1,9 @@
+name: Bull Hippo
+oracle_id: 4d62a448-b6a5-43b1-a281-9e9361a5524a
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Hippo
+power/toughness: 3/3
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+keywords: Landwalk, Islandwalk

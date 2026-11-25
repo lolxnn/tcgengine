@@ -1,0 +1,7 @@
+name: Canopy Gorger
+oracle_id: 1d614b37-d578-4f35-8fd8-3c7800d5f742
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 6/5
+oracle_text: (none)

@@ -1,0 +1,9 @@
+name: Repentant Blacksmith
+oracle_id: a83073a2-e63d-4105-8bad-9612e411fc85
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human
+power/toughness: 1/2
+oracle_text:
+  Protection from red
+keywords: Protection

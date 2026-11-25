@@ -1,0 +1,5 @@
+name: Defender of Chaos
+oracle_id: e5f04e8a-e9ae-4f00-8ada-f63b3454ed30
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This card is always a creature spell and is never an instant spell, no matter when you cast it.

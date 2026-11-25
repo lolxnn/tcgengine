@@ -1,0 +1,7 @@
+name: Phyrexian Walker
+oracle_id: 7af75024-6c9b-4844-aeb6-81de25464822
+layout: normal
+mana_cost: {0}
+type_line: Artifact Creature — Phyrexian Construct
+power/toughness: 0/3
+oracle_text: (none)

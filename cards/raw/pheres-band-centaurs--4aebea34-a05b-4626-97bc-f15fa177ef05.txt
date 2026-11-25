@@ -1,0 +1,7 @@
+name: Pheres-Band Centaurs
+oracle_id: 4aebea34-a05b-4626-97bc-f15fa177ef05
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Centaur Warrior
+power/toughness: 3/7
+oracle_text: (none)

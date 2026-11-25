@@ -1,0 +1,10 @@
+(card "Skyline Predator"
+  (oracle-id "9bc6d4ac-6fca-4574-9cd8-10a5528575b3")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 3 4)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Flying
+  (keyword flying))

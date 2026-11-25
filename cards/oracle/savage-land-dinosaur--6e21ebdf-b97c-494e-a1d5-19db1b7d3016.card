@@ -1,0 +1,10 @@
+(card "Savage Land Dinosaur"
+  (oracle-id "6e21ebdf-b97c-494e-a1d5-19db1b7d3016")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 7 6)
+  ; Trample
+  (keyword trample)
+  ; Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (and land (supertype basic)) {2}))

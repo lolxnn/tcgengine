@@ -1,0 +1,7 @@
+name: Woodland Druid
+oracle_id: 96b3c4ff-b5f7-4315-9b39-2e2146ef10d1
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Druid
+power/toughness: 1/2
+oracle_text: (none)

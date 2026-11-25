@@ -1,0 +1,9 @@
+(card "Voice of Truth"
+  (oracle-id "33435856-ea24-4d10-84d5-6872b35b63a3")
+  (cost {3}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 2 2)
+  ; Flying, protection from white
+  (keyword flying)
+  (static (affect this (protection (color white)))))

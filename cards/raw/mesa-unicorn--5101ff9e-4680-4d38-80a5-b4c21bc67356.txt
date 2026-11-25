@@ -1,0 +1,9 @@
+name: Mesa Unicorn
+oracle_id: 5101ff9e-4680-4d38-80a5-b4c21bc67356
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Unicorn
+power/toughness: 2/2
+oracle_text:
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Lifelink

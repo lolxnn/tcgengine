@@ -1,0 +1,9 @@
+name: Marsh Boa
+oracle_id: 246f7446-036d-469c-9583-5699ebdcec6d
+layout: normal
+mana_cost: {G}
+type_line: Creature — Snake
+power/toughness: 1/1
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

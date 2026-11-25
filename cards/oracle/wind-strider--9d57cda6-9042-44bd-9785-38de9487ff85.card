@@ -1,0 +1,10 @@
+(card "Wind Strider"
+  (oracle-id "9d57cda6-9042-44bd-9785-38de9487ff85")
+  (cost {4}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 3 3)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Flying
+  (keyword flying))

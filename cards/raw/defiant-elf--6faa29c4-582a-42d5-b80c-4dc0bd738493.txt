@@ -1,0 +1,9 @@
+name: Defiant Elf
+oracle_id: 6faa29c4-582a-42d5-b80c-4dc0bd738493
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf
+power/toughness: 1/1
+oracle_text:
+  Trample
+keywords: Trample

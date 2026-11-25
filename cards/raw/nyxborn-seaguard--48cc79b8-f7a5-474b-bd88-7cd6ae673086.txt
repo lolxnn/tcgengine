@@ -1,0 +1,7 @@
+name: Nyxborn Seaguard
+oracle_id: 48cc79b8-f7a5-474b-bd88-7cd6ae673086
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment Creature — Merfolk Soldier
+power/toughness: 2/5
+oracle_text: (none)

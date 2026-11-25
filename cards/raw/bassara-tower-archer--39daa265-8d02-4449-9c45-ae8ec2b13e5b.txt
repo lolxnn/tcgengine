@@ -1,0 +1,9 @@
+name: Bassara Tower Archer
+oracle_id: 39daa265-8d02-4449-9c45-ae8ec2b13e5b
+layout: normal
+mana_cost: {G}{G}
+type_line: Creature — Human Archer
+power/toughness: 2/1
+oracle_text:
+  Reach, hexproof
+keywords: Reach, Hexproof

@@ -1,0 +1,9 @@
+name: Guardian of the Guildpact
+oracle_id: 20822aa7-5f84-442d-add3-b56167e6eb38
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Spirit
+power/toughness: 2/3
+oracle_text:
+  Protection from monocolored
+keywords: Protection

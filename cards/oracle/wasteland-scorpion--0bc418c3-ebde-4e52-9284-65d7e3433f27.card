@@ -1,0 +1,10 @@
+(card "Wasteland Scorpion"
+  (oracle-id "0bc418c3-ebde-4e52-9284-65d7e3433f27")
+  (cost {2}{B})
+  (types creature)
+  (subtypes scorpion)
+  (pt 2 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

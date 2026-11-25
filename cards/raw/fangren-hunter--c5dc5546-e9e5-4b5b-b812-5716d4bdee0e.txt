@@ -1,0 +1,9 @@
+name: Fangren Hunter
+oracle_id: c5dc5546-e9e5-4b5b-b812-5716d4bdee0e
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Beast
+power/toughness: 4/4
+oracle_text:
+  Trample
+keywords: Trample

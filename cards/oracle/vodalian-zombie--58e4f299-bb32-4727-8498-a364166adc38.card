@@ -1,0 +1,8 @@
+(card "Vodalian Zombie"
+  (oracle-id "58e4f299-bb32-4727-8498-a364166adc38")
+  (cost {U}{B})
+  (types creature)
+  (subtypes merfolk zombie)
+  (pt 2 2)
+  ; Protection from green
+  (static (affect this (protection (color green)))))

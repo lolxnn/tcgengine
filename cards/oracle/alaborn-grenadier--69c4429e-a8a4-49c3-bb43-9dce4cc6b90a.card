@@ -1,0 +1,8 @@
+(card "Alaborn Grenadier"
+  (oracle-id "69c4429e-a8a4-49c3-bb43-9dce4cc6b90a")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance))

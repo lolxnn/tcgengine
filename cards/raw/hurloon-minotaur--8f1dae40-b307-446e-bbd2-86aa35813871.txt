@@ -1,0 +1,7 @@
+name: Hurloon Minotaur
+oracle_id: 8f1dae40-b307-446e-bbd2-86aa35813871
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Minotaur
+power/toughness: 2/3
+oracle_text: (none)

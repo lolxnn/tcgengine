@@ -1,0 +1,9 @@
+(card "Azorius First-Wing"
+  (oracle-id "08d02fdb-4b3f-4f55-b5fc-6bb4d2a14b1f")
+  (cost {W}{U})
+  (types creature)
+  (subtypes griffin)
+  (pt 2 2)
+  ; Flying, protection from enchantments
+  (keyword flying)
+  (static (affect this (protection enchantment))))

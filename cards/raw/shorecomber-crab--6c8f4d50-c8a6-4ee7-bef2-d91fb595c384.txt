@@ -1,0 +1,7 @@
+name: Shorecomber Crab
+oracle_id: 6c8f4d50-c8a6-4ee7-bef2-d91fb595c384
+layout: normal
+mana_cost: {U}
+type_line: Creature — Crab
+power/toughness: 0/4
+oracle_text: (none)

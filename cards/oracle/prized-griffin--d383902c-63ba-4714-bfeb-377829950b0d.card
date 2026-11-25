@@ -1,0 +1,8 @@
+(card "Prized Griffin"
+  (oracle-id "d383902c-63ba-4714-bfeb-377829950b0d")
+  (cost {4}{W})
+  (types creature)
+  (subtypes griffin)
+  (pt 3 4)
+  ; Flying
+  (keyword flying))

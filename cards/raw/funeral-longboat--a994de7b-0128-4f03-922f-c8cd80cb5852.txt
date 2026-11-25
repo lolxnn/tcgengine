@@ -1,0 +1,10 @@
+name: Funeral Longboat
+oracle_id: a994de7b-0128-4f03-922f-c8cd80cb5852
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Vehicle
+power/toughness: 3/3
+oracle_text:
+  Vigilance
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Vigilance, Crew

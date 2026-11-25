@@ -1,0 +1,10 @@
+(card "Longbow Archer"
+  (oracle-id "51531db1-ba59-4ccc-9a91-54de2887fc8b")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human soldier archer)
+  (pt 2 2)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; First strike
+  (keyword first-strike))

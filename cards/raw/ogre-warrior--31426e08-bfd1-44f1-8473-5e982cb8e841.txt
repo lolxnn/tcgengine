@@ -1,0 +1,7 @@
+name: Ogre Warrior
+oracle_id: 31426e08-bfd1-44f1-8473-5e982cb8e841
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Ogre Warrior
+power/toughness: 3/3
+oracle_text: (none)

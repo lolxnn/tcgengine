@@ -1,0 +1,8 @@
+(card "Yoked Plowbeast"
+  (oracle-id "07237694-b5d5-4c92-a429-55e343b8dd1c")
+  (cost {5}{W}{W})
+  (types creature)
+  (subtypes beast)
+  (pt 5 5)
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

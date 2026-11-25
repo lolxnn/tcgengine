@@ -1,0 +1,8 @@
+(card "Segmented Krotiq"
+  (oracle-id "05221ba6-53fd-4f45-b8b4-493724f75963")
+  (cost {5}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 6 5)
+  ; Megamorph {6}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)
+  (keyword megamorph {6}{G}))

@@ -1,0 +1,8 @@
+(card "Risen Sanctuary"
+  (oracle-id "a2198d36-4e8c-4d64-bda5-a95d85398155")
+  (cost {5}{G}{W})
+  (types creature)
+  (subtypes elemental)
+  (pt 8 8)
+  ; Vigilance
+  (keyword vigilance))

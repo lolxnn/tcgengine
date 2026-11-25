@@ -1,0 +1,9 @@
+name: Vampire Champion
+oracle_id: a48d2be2-395a-4377-a2ad-51dbbc5b4e17
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Vampire Soldier
+power/toughness: 3/3
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Deathtouch

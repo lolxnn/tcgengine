@@ -1,0 +1,9 @@
+name: Freewind Falcon
+oracle_id: 8cdda36f-5e82-4c2f-8eaa-75b9bbc93a02
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying, protection from red
+keywords: Flying, Protection

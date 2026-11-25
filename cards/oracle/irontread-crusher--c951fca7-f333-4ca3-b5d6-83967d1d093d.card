@@ -1,0 +1,8 @@
+(card "Irontread Crusher"
+  (oracle-id "c951fca7-f333-4ca3-b5d6-83967d1d093d")
+  (cost {4})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 6 6)
+  ; Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 3))

@@ -1,0 +1,7 @@
+name: Fusion Elemental
+oracle_id: a152674f-be29-40ab-8dd9-376fd4eb3bb8
+layout: normal
+mana_cost: {W}{U}{B}{R}{G}
+type_line: Creature — Elemental
+power/toughness: 8/8
+oracle_text: (none)

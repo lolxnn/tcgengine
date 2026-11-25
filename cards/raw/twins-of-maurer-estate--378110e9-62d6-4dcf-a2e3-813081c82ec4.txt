@@ -1,0 +1,9 @@
+name: Twins of Maurer Estate
+oracle_id: 378110e9-62d6-4dcf-a2e3-813081c82ec4
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Vampire
+power/toughness: 3/5
+oracle_text:
+  Madness {2}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness

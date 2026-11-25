@@ -1,0 +1,8 @@
+(card "Silverbeak Griffin"
+  (oracle-id "e9f410c1-d93d-4291-95fc-513832fb36e0")
+  (cost {W}{W})
+  (types creature)
+  (subtypes griffin)
+  (pt 2 2)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying))

@@ -1357,6 +1357,24 @@ fn keyword_counters() {
     assert!(d.game.chars(bear).unwrap().has("flying"), "the flying counter gives flying");
 }
 
+/// Three exalted counters are three instances of exalted: each triggers.
+/// CR: 122.1b, 702.83a
+#[test]
+fn exalted_counters_each_trigger() {
+    let src = r#"(card "Give Exalted" (cost {0}) (types sorcery)
+  (spell (target t (permanents creature)) (put-counters t exalted 3)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Runeclaw Bear"], hand: vec!["Give Exalted"], ..Spec::default() },
+        Spec::default(),
+    );
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    d.cast(P0, "Give Exalted", &[TargetChoice::Object(bear)], vec![]);
+    idle(&mut d);
+    let n = d.game.chars(bear).unwrap().abilities.iter().filter(|a| format!("{:?}", a.def).contains("exalted")).count();
+    assert_eq!(n, 3);
+}
+
 /// 706.1: rolling a die gives a number from 1 to N, bound for the effect ("roll a d6, gain that
 /// much life"); the roll is logged.
 /// CR: 706.1, 706.2

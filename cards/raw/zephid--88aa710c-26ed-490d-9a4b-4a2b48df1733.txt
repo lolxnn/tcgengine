@@ -1,0 +1,10 @@
+name: Zephid
+oracle_id: 88aa710c-26ed-490d-9a4b-4a2b48df1733
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Illusion
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Shroud (This creature can't be the target of spells or abilities.)
+keywords: Flying, Shroud

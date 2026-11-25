@@ -1,0 +1,7 @@
+name: Wishcoin Crab
+oracle_id: abc519b8-82de-4559-be03-ddb1ddaab993
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Crab
+power/toughness: 2/5
+oracle_text: (none)

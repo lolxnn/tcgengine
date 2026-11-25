@@ -1,0 +1,10 @@
+name: Galewind Moose
+oracle_id: b0747a4f-d041-4750-aef5-a5d101696f65
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Elemental Elk
+power/toughness: 6/6
+oracle_text:
+  Flash
+  Reach, vigilance, trample
+keywords: Reach, Vigilance, Trample, Flash

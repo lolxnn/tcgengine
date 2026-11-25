@@ -1,0 +1,9 @@
+name: Elite Cat Warrior
+oracle_id: 9297e50f-f8a5-4793-b64d-a119404f94ce
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Cat Warrior
+power/toughness: 2/3
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+keywords: Landwalk, Forestwalk

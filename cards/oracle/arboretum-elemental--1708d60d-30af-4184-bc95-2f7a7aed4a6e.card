@@ -1,0 +1,10 @@
+(card "Arboretum Elemental"
+  (oracle-id "1708d60d-30af-4184-bc95-2f7a7aed4a6e")
+  (cost {7}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 7 5)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof))

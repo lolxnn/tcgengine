@@ -1,0 +1,11 @@
+name: Ethersworn Sphinx
+oracle_id: 71366469-04ea-4526-bf24-7abc02fdc5ab
+layout: normal
+mana_cost: {7}{W}{U}
+type_line: Artifact Creature — Sphinx
+power/toughness: 4/4
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  Flying
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card with lesser mana value. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+keywords: Cascade, Flying, Affinity

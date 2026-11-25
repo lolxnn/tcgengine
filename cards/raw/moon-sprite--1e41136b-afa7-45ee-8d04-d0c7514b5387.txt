@@ -1,0 +1,9 @@
+name: Moon Sprite
+oracle_id: 1e41136b-afa7-45ee-8d04-d0c7514b5387
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Faerie
+power/toughness: 1/1
+oracle_text:
+  Flying
+keywords: Flying

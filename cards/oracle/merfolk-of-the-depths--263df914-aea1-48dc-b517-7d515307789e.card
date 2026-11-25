@@ -1,0 +1,8 @@
+(card "Merfolk of the Depths"
+  (oracle-id "263df914-aea1-48dc-b517-7d515307789e")
+  (cost {4}{G/U}{G/U})
+  (types creature)
+  (subtypes merfolk soldier)
+  (pt 4 2)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash))

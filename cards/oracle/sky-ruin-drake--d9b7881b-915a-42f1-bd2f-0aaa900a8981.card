@@ -1,0 +1,8 @@
+(card "Sky Ruin Drake"
+  (oracle-id "d9b7881b-915a-42f1-bd2f-0aaa900a8981")
+  (cost {4}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 5)
+  ; Flying
+  (keyword flying))

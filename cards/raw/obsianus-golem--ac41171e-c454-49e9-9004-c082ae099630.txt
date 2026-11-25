@@ -1,0 +1,7 @@
+name: Obsianus Golem
+oracle_id: ac41171e-c454-49e9-9004-c082ae099630
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Golem
+power/toughness: 4/6
+oracle_text: (none)

@@ -1,0 +1,9 @@
+name: Guardians of Meletis
+oracle_id: 7604aac7-82ae-4f5b-888d-a008754f716a
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Golem
+power/toughness: 0/6
+oracle_text:
+  Defender (This creature can't attack.)
+keywords: Defender

@@ -1,0 +1,8 @@
+(card "Oraxid"
+  (oracle-id "7d086ae5-738c-4685-80ae-66bd9379d8f7")
+  (cost {3}{U})
+  (types creature)
+  (subtypes crab beast)
+  (pt 2 3)
+  ; Protection from red
+  (static (affect this (protection (color red)))))

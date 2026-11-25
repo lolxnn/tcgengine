@@ -1,0 +1,8 @@
+(card "Vernadi Shieldmate"
+  (oracle-id "03e04034-48b5-4f1f-9859-2b46dedf4d8b")
+  (cost {1}{G/W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance))

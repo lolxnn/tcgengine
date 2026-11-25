@@ -1,0 +1,11 @@
+(card "Kodama of the North Tree"
+  (oracle-id "15d8f129-2518-45f4-9f34-a4fcd4d859af")
+  (cost {2}{G}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit)
+  (pt 6 4)
+  ; Trample
+  (keyword trample)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud))

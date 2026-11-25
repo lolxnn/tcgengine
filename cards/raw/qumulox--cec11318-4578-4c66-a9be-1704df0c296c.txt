@@ -1,0 +1,10 @@
+name: Qumulox
+oracle_id: cec11318-4578-4c66-a9be-1704df0c296c
+layout: normal
+mana_cost: {6}{U}{U}
+type_line: Creature — Beast
+power/toughness: 5/4
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  Flying
+keywords: Flying, Affinity

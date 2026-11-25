@@ -1,0 +1,9 @@
+name: Cursed Minotaur
+oracle_id: 88b50194-bc39-47a6-968b-983553d89cf9
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Minotaur
+power/toughness: 3/2
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Menace

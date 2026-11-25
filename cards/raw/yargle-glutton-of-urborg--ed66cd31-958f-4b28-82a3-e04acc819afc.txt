@@ -1,0 +1,7 @@
+name: Yargle, Glutton of Urborg
+oracle_id: ed66cd31-958f-4b28-82a3-e04acc819afc
+layout: normal
+mana_cost: {4}{B}
+type_line: Legendary Creature — Frog Spirit
+power/toughness: 9/3
+oracle_text: (none)

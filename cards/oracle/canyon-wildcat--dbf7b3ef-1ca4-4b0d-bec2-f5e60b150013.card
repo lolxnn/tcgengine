@@ -1,0 +1,8 @@
+(card "Canyon Wildcat"
+  (oracle-id "dbf7b3ef-1ca4-4b0d-bec2-f5e60b150013")
+  (cost {1}{R})
+  (types creature)
+  (subtypes cat)
+  (pt 2 1)
+  ; Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+  (keyword mountainwalk))

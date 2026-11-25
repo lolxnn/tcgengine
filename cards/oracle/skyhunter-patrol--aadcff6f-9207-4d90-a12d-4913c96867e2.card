@@ -1,0 +1,9 @@
+(card "Skyhunter Patrol"
+  (oracle-id "aadcff6f-9207-4d90-a12d-4913c96867e2")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes cat knight)
+  (pt 2 3)
+  ; Flying, first strike (This creature can't be blocked except by creatures with flying or reach, and it deals combat damage before creatures without first strike.)
+  (keyword flying)
+  (keyword first-strike))

@@ -1,0 +1,7 @@
+name: Durkwood Boars
+oracle_id: 8bb2ac6c-20aa-46dd-883f-b629855cabb0
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Boar
+power/toughness: 4/4
+oracle_text: (none)

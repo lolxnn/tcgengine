@@ -1,0 +1,7 @@
+name: Wing Commando
+oracle_id: 423c8465-82cd-4f54-b5ac-022b7ebcf3e4
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): Any spell you cast that doesn't have the type creature will cause prowess to trigger. If a spell has multiple types, and one of those types is creature (such as an artifact creature), casting it won't cause prowess to trigger. Playing a land also won't cause prowess to trigger.
+- 2022-10-14 (wotc): Once it triggers, prowess isn't connected to the spell that caused it to trigger. If that spell is countered, prowess will still resolve.
+- 2022-10-14 (wotc): Prowess goes on the stack on top of the spell that caused it to trigger. It will resolve before that spell.

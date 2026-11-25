@@ -1,0 +1,10 @@
+name: Daggerdrome Imp
+oracle_id: 894979ba-e4c7-4914-b0d3-133cbaed38c2
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Imp
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Flying, Lifelink

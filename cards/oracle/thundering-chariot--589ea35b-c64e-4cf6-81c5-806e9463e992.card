@@ -1,0 +1,12 @@
+(card "Thundering Chariot"
+  (oracle-id "589ea35b-c64e-4cf6-81c5-806e9463e992")
+  (cost {4})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 3 3)
+  ; First strike, trample, haste
+  (keyword first-strike)
+  (keyword trample)
+  (keyword haste)
+  ; Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 1))

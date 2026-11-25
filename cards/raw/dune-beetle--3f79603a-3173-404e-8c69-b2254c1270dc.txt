@@ -1,0 +1,7 @@
+name: Dune Beetle
+oracle_id: 3f79603a-3173-404e-8c69-b2254c1270dc
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Insect
+power/toughness: 1/4
+oracle_text: (none)

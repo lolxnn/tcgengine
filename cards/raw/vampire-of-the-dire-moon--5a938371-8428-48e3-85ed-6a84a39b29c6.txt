@@ -1,0 +1,10 @@
+name: Vampire of the Dire Moon
+oracle_id: 5a938371-8428-48e3-85ed-6a84a39b29c6
+layout: normal
+mana_cost: {B}
+type_line: Creature — Vampire
+power/toughness: 1/1
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Lifelink, Deathtouch

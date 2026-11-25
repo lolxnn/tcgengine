@@ -1,0 +1,7 @@
+name: Spined Karok
+oracle_id: 7341a04a-b6d6-4106-b1c3-3483f9d37663
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Crocodile
+power/toughness: 2/4
+oracle_text: (none)

@@ -1,0 +1,9 @@
+(card "Snare Thopter"
+  (oracle-id "a3be0e16-6063-4cd0-87cb-606591a958c2")
+  (cost {4})
+  (types artifact creature)
+  (subtypes thopter)
+  (pt 3 2)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste))

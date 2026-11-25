@@ -1,0 +1,8 @@
+(card "Noxious Groodion"
+  (oracle-id "aed587bf-c6e5-4850-baeb-2715cb27bf4c")
+  (cost {2}{B})
+  (types creature)
+  (subtypes beast)
+  (pt 2 2)
+  ; Deathtouch
+  (keyword deathtouch))

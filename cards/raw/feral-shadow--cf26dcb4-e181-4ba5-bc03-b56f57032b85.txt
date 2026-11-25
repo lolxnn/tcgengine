@@ -1,0 +1,9 @@
+name: Feral Shadow
+oracle_id: cf26dcb4-e181-4ba5-bc03-b56f57032b85
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Nightstalker
+power/toughness: 2/1
+oracle_text:
+  Flying
+keywords: Flying

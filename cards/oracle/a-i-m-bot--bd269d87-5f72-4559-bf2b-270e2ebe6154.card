@@ -1,0 +1,8 @@
+(card "A.I.M. Bot"
+  (oracle-id "bd269d87-5f72-4559-bf2b-270e2ebe6154")
+  (cost {2}{U})
+  (types artifact creature)
+  (subtypes robot villain)
+  (pt 2 3)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying))

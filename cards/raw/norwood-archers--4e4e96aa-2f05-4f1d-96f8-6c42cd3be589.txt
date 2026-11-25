@@ -1,0 +1,9 @@
+name: Norwood Archers
+oracle_id: 4e4e96aa-2f05-4f1d-96f8-6c42cd3be589
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Archer
+power/toughness: 3/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

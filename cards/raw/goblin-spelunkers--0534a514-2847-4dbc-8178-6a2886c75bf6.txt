@@ -1,0 +1,9 @@
+name: Goblin Spelunkers
+oracle_id: 0534a514-2847-4dbc-8178-6a2886c75bf6
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/2
+oracle_text:
+  Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+keywords: Landwalk, Mountainwalk

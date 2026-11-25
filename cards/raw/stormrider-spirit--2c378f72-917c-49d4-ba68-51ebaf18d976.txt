@@ -1,0 +1,10 @@
+name: Stormrider Spirit
+oracle_id: 2c378f72-917c-49d4-ba68-51ebaf18d976
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Spirit
+power/toughness: 3/3
+oracle_text:
+  Flash
+  Flying
+keywords: Flying, Flash

@@ -1,0 +1,10 @@
+name: Incorrigible Youths
+oracle_id: 9c239027-c5cb-43c6-b4f3-93c269a1d853
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Vampire
+power/toughness: 4/3
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  Madness {2}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness, Haste

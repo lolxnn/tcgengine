@@ -1,0 +1,7 @@
+name: Venser's Sliver
+oracle_id: 54d65915-3833-4e4d-a066-37ae9507846f
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Sliver
+power/toughness: 3/3
+oracle_text: (none)

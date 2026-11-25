@@ -1,0 +1,7 @@
+name: Hulking Devil
+oracle_id: b6578a36-c43c-4474-81bd-5711cc4f626e
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Devil
+power/toughness: 5/2
+oracle_text: (none)

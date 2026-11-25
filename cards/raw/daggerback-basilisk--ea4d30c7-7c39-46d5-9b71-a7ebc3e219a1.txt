@@ -1,0 +1,9 @@
+name: Daggerback Basilisk
+oracle_id: ea4d30c7-7c39-46d5-9b71-a7ebc3e219a1
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Basilisk
+power/toughness: 2/2
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Deathtouch

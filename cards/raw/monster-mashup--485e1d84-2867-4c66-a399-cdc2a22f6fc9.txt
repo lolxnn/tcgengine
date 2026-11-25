@@ -1,0 +1,10 @@
+name: Monster Mashup
+oracle_id: 485e1d84-2867-4c66-a399-cdc2a22f6fc9
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Werewolf Fish Zombie Vampire
+power/toughness: 4/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Reach, Menace

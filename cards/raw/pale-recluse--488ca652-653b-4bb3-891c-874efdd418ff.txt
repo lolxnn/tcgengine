@@ -1,0 +1,10 @@
+name: Pale Recluse
+oracle_id: 488ca652-653b-4bb3-891c-874efdd418ff
+layout: normal
+mana_cost: {4}{G}{W}
+type_line: Creature — Spider
+power/toughness: 4/5
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Forestcycling {2}, plainscycling {2} ({2}, Discard this card: Search your library for a Forest or Plains card, reveal it, put it into your hand, then shuffle.)
+keywords: Reach, Plainscycling, Landcycling, Forestcycling, Typecycling, Cycling

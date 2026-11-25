@@ -1,0 +1,10 @@
+(card "Black Knight"
+  (oracle-id "9456c5b6-946d-403a-8ed0-dff9f921d98c")
+  (cost {B}{B})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike)
+  ; Protection from white (This creature can't be blocked, targeted, dealt damage, or enchanted by anything white.)
+  (static (affect this (protection (color white)))))

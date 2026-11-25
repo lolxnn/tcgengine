@@ -1,0 +1,10 @@
+(card "Cemetery Gate"
+  (oracle-id "443f8dd1-333d-42c4-a286-302a9496209a")
+  (cost {2}{B})
+  (types creature)
+  (subtypes wall)
+  (pt 0 5)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; Protection from black
+  (static (affect this (protection (color black)))))

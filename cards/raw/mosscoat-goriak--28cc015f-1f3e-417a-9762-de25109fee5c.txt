@@ -1,0 +1,9 @@
+name: Mosscoat Goriak
+oracle_id: 28cc015f-1f3e-417a-9762-de25109fee5c
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Beast
+power/toughness: 2/4
+oracle_text:
+  Vigilance
+keywords: Vigilance

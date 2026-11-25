@@ -1,0 +1,8 @@
+(card "Thraben Valiant"
+  (oracle-id "dee0b358-b9da-49b9-a47f-7907cde6d8ee")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 1)
+  ; Vigilance
+  (keyword vigilance))

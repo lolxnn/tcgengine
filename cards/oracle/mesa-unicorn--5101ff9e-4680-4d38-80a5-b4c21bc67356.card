@@ -1,0 +1,8 @@
+(card "Mesa Unicorn"
+  (oracle-id "5101ff9e-4680-4d38-80a5-b4c21bc67356")
+  (cost {1}{W})
+  (types creature)
+  (subtypes unicorn)
+  (pt 2 2)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

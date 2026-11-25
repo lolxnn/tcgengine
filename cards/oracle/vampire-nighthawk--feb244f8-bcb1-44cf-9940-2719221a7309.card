@@ -1,0 +1,12 @@
+(card "Vampire Nighthawk"
+  (oracle-id "feb244f8-bcb1-44cf-9940-2719221a7309")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes vampire shaman)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

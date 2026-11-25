@@ -1,0 +1,8 @@
+(card "Kitesail Scout"
+  (oracle-id "b365a7dd-fed1-40f8-9544-2b5bc1af761c")
+  (cost {W})
+  (types creature)
+  (subtypes kor scout)
+  (pt 1 1)
+  ; Flying
+  (keyword flying))

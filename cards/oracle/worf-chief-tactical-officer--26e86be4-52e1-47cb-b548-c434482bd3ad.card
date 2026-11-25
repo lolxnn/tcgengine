@@ -1,0 +1,9 @@
+(card "Worf, Chief Tactical Officer"
+  (oracle-id "26e86be4-52e1-47cb-b548-c434482bd3ad")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes klingon warrior officer)
+  (pt 2 3)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance))

@@ -1,0 +1,8 @@
+(card "Gloomhunter"
+  (oracle-id "637b1a19-2925-422e-b867-f87537803071")
+  (cost {2}{B})
+  (types creature)
+  (subtypes bat)
+  (pt 2 1)
+  ; Flying
+  (keyword flying))

@@ -1,0 +1,11 @@
+name: Vampire Nighthawk
+oracle_id: feb244f8-bcb1-44cf-9940-2719221a7309
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Vampire Shaman
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Deathtouch, Flying, Lifelink

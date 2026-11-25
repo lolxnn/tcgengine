@@ -1,0 +1,7 @@
+name: Tolarian Scholar
+oracle_id: 8a268636-75d5-4631-8272-8b001f569db5
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/3
+oracle_text: (none)

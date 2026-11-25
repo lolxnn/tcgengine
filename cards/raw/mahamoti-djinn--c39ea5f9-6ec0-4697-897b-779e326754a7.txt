@@ -1,0 +1,9 @@
+name: Mahamoti Djinn
+oracle_id: c39ea5f9-6ec0-4697-897b-779e326754a7
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Djinn
+power/toughness: 5/6
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+keywords: Flying

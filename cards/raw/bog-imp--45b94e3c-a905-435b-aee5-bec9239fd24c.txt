@@ -1,0 +1,9 @@
+name: Bog Imp
+oracle_id: 45b94e3c-a905-435b-aee5-bec9239fd24c
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Imp
+power/toughness: 1/1
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+keywords: Flying

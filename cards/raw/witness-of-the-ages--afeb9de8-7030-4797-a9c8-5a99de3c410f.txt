@@ -1,0 +1,9 @@
+name: Witness of the Ages
+oracle_id: afeb9de8-7030-4797-a9c8-5a99de3c410f
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Golem
+power/toughness: 4/4
+oracle_text:
+  Morph {5} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

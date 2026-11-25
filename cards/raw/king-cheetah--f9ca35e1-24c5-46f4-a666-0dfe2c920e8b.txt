@@ -1,0 +1,9 @@
+name: King Cheetah
+oracle_id: f9ca35e1-24c5-46f4-a666-0dfe2c920e8b
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Cat
+power/toughness: 3/2
+oracle_text:
+  Flash
+keywords: Flash

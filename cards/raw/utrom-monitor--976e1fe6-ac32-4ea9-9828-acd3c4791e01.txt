@@ -1,0 +1,10 @@
+name: Utrom Monitor
+oracle_id: 976e1fe6-ac32-4ea9-9828-acd3c4791e01
+layout: normal
+mana_cost: {4}{U}
+type_line: Artifact Creature — Utrom Scientist
+power/toughness: 3/3
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+keywords: Flying, Affinity

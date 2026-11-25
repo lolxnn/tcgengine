@@ -1,0 +1,9 @@
+(card "Oakgnarl Warrior"
+  (oracle-id "5cafdf77-5500-4471-a848-89863eea2a35")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes treefolk warrior)
+  (pt 5 7)
+  ; Vigilance, trample
+  (keyword vigilance)
+  (keyword trample))

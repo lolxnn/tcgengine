@@ -1,0 +1,9 @@
+name: Vampire Revenant
+oracle_id: 2f7305c1-51d2-4698-89d5-c64a57ecff80
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Vampire Spirit
+power/toughness: 3/1
+oracle_text:
+  Flying
+keywords: Flying

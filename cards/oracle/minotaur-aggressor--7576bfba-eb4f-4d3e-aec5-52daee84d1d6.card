@@ -1,0 +1,9 @@
+(card "Minotaur Aggressor"
+  (oracle-id "7576bfba-eb4f-4d3e-aec5-52daee84d1d6")
+  (cost {6}{R})
+  (types creature)
+  (subtypes minotaur berserker)
+  (pt 6 2)
+  ; First strike, haste
+  (keyword first-strike)
+  (keyword haste))

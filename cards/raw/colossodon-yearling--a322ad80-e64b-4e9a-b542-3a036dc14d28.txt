@@ -1,0 +1,7 @@
+name: Colossodon Yearling
+oracle_id: a322ad80-e64b-4e9a-b542-3a036dc14d28
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Beast
+power/toughness: 2/4
+oracle_text: (none)

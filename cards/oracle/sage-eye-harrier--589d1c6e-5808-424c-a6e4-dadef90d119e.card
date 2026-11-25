@@ -1,0 +1,10 @@
+(card "Sage-Eye Harrier"
+  (oracle-id "589d1c6e-5808-424c-a6e4-dadef90d119e")
+  (cost {4}{W})
+  (types creature)
+  (subtypes bird warrior)
+  (pt 1 5)
+  ; Flying
+  (keyword flying)
+  ; Morph {3}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {3}{W}))

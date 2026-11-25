@@ -1,0 +1,9 @@
+name: Zodiac Rat
+oracle_id: 5ea4d1d7-219b-4842-99ea-291842baca0d
+layout: normal
+mana_cost: {B}
+type_line: Creature — Rat
+power/toughness: 1/1
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+keywords: Landwalk, Swampwalk

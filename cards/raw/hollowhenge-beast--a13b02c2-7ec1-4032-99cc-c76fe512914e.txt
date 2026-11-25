@@ -1,0 +1,7 @@
+name: Hollowhenge Beast
+oracle_id: a13b02c2-7ec1-4032-99cc-c76fe512914e
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Beast
+power/toughness: 5/5
+oracle_text: (none)

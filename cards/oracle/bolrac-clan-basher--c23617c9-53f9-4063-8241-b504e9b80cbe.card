@@ -1,0 +1,11 @@
+(card "Bolrac-Clan Basher"
+  (oracle-id "c23617c9-53f9-4063-8241-b504e9b80cbe")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes cyclops warrior)
+  (pt 3 2)
+  ; Double strike, trample
+  (keyword double-strike)
+  (keyword trample)
+  ; Disguise {3}{R}{R} (You may cast this card face down for {3} as a 2/2 creature with ward {2}. Turn it face up any time for its disguise cost.)
+  (keyword disguise {3}{R}{R}))

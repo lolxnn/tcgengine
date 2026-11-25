@@ -1,0 +1,9 @@
+name: Frogmite
+oracle_id: a927fd33-f183-48d9-b582-55d379d70e13
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Frog
+power/toughness: 2/2
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+keywords: Affinity

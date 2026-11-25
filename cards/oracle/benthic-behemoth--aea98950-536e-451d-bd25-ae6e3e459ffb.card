@@ -1,0 +1,8 @@
+(card "Benthic Behemoth"
+  (oracle-id "aea98950-536e-451d-bd25-ae6e3e459ffb")
+  (cost {5}{U}{U}{U})
+  (types creature)
+  (subtypes serpent)
+  (pt 7 6)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (keyword islandwalk))

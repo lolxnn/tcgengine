@@ -1,0 +1,9 @@
+name: Aven Skirmisher
+oracle_id: 57d8d656-ccbd-4deb-abf1-a7fde4e7d691
+layout: normal
+mana_cost: {W}
+type_line: Creature — Bird Warrior
+power/toughness: 1/1
+oracle_text:
+  Flying
+keywords: Flying

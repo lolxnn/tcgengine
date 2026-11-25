@@ -1,0 +1,9 @@
+name: Hearthfire Hobgoblin
+oracle_id: bc940eda-efa8-4227-9b56-0c6fbf1398d2
+layout: normal
+mana_cost: {R/W}{R/W}{R/W}
+type_line: Creature — Goblin Soldier
+power/toughness: 2/2
+oracle_text:
+  Double strike
+keywords: Double strike

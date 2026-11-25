@@ -1,0 +1,7 @@
+name: Viashino Warrior
+oracle_id: f46e06e2-1658-4bec-b94e-91935cc667fb
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Lizard Warrior
+power/toughness: 4/2
+oracle_text: (none)

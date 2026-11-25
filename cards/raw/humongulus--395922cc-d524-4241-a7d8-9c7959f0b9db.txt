@@ -1,0 +1,9 @@
+name: Humongulus
+oracle_id: 395922cc-d524-4241-a7d8-9c7959f0b9db
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Homunculus
+power/toughness: 2/5
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof

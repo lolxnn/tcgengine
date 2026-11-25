@@ -1,0 +1,8 @@
+(card "Vulshok Berserker"
+  (oracle-id "694f7e51-7b8b-4f00-bd77-a52eded4aaa1")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human berserker)
+  (pt 3 2)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste))

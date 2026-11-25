@@ -1,0 +1,10 @@
+name: Noble Templar
+oracle_id: e7079969-8d88-4f18-a872-2661bed6ff74
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Human Cleric Soldier
+power/toughness: 3/6
+oracle_text:
+  Vigilance
+  Plainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)
+keywords: Plainscycling, Vigilance, Landcycling, Typecycling, Cycling

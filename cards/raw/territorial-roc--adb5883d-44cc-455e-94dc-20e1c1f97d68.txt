@@ -1,0 +1,9 @@
+name: Territorial Roc
+oracle_id: adb5883d-44cc-455e-94dc-20e1c1f97d68
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Bird
+power/toughness: 1/3
+oracle_text:
+  Flying
+keywords: Flying

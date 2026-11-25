@@ -1,0 +1,9 @@
+name: Zodiac Tiger
+oracle_id: 79aba9a7-b957-4139-8d50-f1c91fa17793
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Cat
+power/toughness: 3/4
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+keywords: Landwalk, Forestwalk

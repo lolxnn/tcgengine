@@ -1,0 +1,8 @@
+(card "Nip Gwyllion"
+  (oracle-id "cd53f7cf-e4da-4e93-8550-60556300b56c")
+  (cost {W/B})
+  (types creature)
+  (subtypes hag)
+  (pt 1 1)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

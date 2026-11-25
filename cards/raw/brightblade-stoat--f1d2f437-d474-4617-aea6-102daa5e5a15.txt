@@ -1,0 +1,9 @@
+name: Brightblade Stoat
+oracle_id: f1d2f437-d474-4617-aea6-102daa5e5a15
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Weasel Soldier
+power/toughness: 2/2
+oracle_text:
+  First strike, lifelink
+keywords: Lifelink, First strike

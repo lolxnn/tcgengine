@@ -1,0 +1,8 @@
+(card "Lurching Rotbeast"
+  (oracle-id "771be8ad-5ab5-40b1-ad9b-e5e834949d32")
+  (cost {3}{B})
+  (types creature)
+  (subtypes zombie beast)
+  (pt 4 2)
+  ; Cycling {B} ({B}, Discard this card: Draw a card.)
+  (keyword cycling {B}))

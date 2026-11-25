@@ -1,0 +1,7 @@
+name: Prakhata Club Security
+oracle_id: 9c5f130d-5972-449e-83db-41fb8cf76004
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Aetherborn Warrior
+power/toughness: 3/4
+oracle_text: (none)

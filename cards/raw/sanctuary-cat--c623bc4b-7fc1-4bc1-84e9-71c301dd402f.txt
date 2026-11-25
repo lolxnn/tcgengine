@@ -1,0 +1,7 @@
+name: Sanctuary Cat
+oracle_id: c623bc4b-7fc1-4bc1-84e9-71c301dd402f
+layout: normal
+mana_cost: {W}
+type_line: Creature — Cat
+power/toughness: 1/2
+oracle_text: (none)

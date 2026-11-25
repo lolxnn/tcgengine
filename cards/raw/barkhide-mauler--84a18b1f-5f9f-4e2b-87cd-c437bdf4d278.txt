@@ -1,0 +1,9 @@
+name: Barkhide Mauler
+oracle_id: 84a18b1f-5f9f-4e2b-87cd-c437bdf4d278
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Beast
+power/toughness: 4/4
+oracle_text:
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

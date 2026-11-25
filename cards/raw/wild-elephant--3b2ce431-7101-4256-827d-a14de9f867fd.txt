@@ -1,0 +1,9 @@
+name: Wild Elephant
+oracle_id: 3b2ce431-7101-4256-827d-a14de9f867fd
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elephant
+power/toughness: 3/3
+oracle_text:
+  Trample
+keywords: Trample

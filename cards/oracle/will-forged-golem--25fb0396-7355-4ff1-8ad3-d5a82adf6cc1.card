@@ -1,0 +1,8 @@
+(card "Will-Forged Golem"
+  (oracle-id "25fb0396-7355-4ff1-8ad3-d5a82adf6cc1")
+  (cost {6})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 4 4)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke))

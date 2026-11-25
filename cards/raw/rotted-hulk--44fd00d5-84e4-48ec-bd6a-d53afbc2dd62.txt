@@ -1,0 +1,7 @@
+name: Rotted Hulk
+oracle_id: 44fd00d5-84e4-48ec-bd6a-d53afbc2dd62
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Elemental
+power/toughness: 2/5
+oracle_text: (none)

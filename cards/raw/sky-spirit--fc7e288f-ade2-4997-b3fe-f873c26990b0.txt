@@ -1,0 +1,9 @@
+name: Sky Spirit
+oracle_id: fc7e288f-ade2-4997-b3fe-f873c26990b0
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Creature — Spirit
+power/toughness: 2/2
+oracle_text:
+  Flying, first strike
+keywords: Flying, First strike

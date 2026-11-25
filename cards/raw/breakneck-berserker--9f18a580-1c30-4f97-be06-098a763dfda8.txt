@@ -1,0 +1,9 @@
+name: Breakneck Berserker
+oracle_id: 9f18a580-1c30-4f97-be06-098a763dfda8
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dwarf Berserker
+power/toughness: 3/2
+oracle_text:
+  Haste
+keywords: Haste

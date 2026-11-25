@@ -1,0 +1,9 @@
+name: Moldering Karok
+oracle_id: 5d95db27-53bb-4a20-9fb8-24998b03e767
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Creature — Zombie Crocodile
+power/toughness: 3/3
+oracle_text:
+  Trample, lifelink
+keywords: Lifelink, Trample

@@ -1,0 +1,9 @@
+name: Rearing Embermare
+oracle_id: 95f20067-4471-4bfa-952d-dbbfbb2c2178
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Horse Beast
+power/toughness: 4/5
+oracle_text:
+  Reach, haste
+keywords: Reach, Haste

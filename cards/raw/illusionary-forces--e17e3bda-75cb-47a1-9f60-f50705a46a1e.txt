@@ -1,0 +1,10 @@
+name: Illusionary Forces
+oracle_id: e17e3bda-75cb-47a1-9f60-f50705a46a1e
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Illusion
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Cumulative upkeep {U} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+keywords: Cumulative upkeep, Flying

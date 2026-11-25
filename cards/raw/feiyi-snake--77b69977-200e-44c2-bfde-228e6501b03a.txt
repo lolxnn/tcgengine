@@ -1,0 +1,9 @@
+name: Feiyi Snake
+oracle_id: 77b69977-200e-44c2-bfde-228e6501b03a
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Snake
+power/toughness: 2/1
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+keywords: Reach

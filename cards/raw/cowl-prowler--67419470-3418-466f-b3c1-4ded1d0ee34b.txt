@@ -1,0 +1,7 @@
+name: Cowl Prowler
+oracle_id: 67419470-3418-466f-b3c1-4ded1d0ee34b
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 6/6
+oracle_text: (none)

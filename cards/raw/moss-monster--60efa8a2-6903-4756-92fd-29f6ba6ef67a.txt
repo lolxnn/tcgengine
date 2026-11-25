@@ -1,0 +1,7 @@
+name: Moss Monster
+oracle_id: 60efa8a2-6903-4756-92fd-29f6ba6ef67a
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 3/6
+oracle_text: (none)

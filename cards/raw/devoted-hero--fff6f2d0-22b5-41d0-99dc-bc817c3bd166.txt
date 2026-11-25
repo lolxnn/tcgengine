@@ -1,0 +1,7 @@
+name: Devoted Hero
+oracle_id: fff6f2d0-22b5-41d0-99dc-bc817c3bd166
+layout: normal
+mana_cost: {W}
+type_line: Creature — Elf Soldier
+power/toughness: 1/2
+oracle_text: (none)

@@ -1,0 +1,8 @@
+(card "Yavimaya Barbarian"
+  (oracle-id "04576b4d-2977-4cdf-b4a5-b0b47995e962")
+  (cost {R}{G})
+  (types creature)
+  (subtypes elf barbarian)
+  (pt 2 2)
+  ; Protection from blue
+  (static (affect this (protection (color blue)))))

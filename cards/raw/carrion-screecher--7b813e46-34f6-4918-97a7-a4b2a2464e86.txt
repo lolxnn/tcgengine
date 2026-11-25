@@ -1,0 +1,9 @@
+name: Carrion Screecher
+oracle_id: 7b813e46-34f6-4918-97a7-a4b2a2464e86
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Bird
+power/toughness: 3/1
+oracle_text:
+  Flying
+keywords: Flying

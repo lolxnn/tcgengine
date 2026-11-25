@@ -1,0 +1,9 @@
+name: Blistering Barrier
+oracle_id: 8783533d-dd98-4b80-b348-29051e1b5c28
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Wall
+power/toughness: 5/2
+oracle_text:
+  Defender (This creature can't attack.)
+keywords: Defender

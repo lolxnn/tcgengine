@@ -1,0 +1,9 @@
+name: Colossadactyl
+oracle_id: 34ff281a-f294-4351-9665-863a5b2e882b
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 4/5
+oracle_text:
+  Reach, trample
+keywords: Reach, Trample

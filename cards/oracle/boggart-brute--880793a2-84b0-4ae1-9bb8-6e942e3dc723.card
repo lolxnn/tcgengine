@@ -1,0 +1,8 @@
+(card "Boggart Brute"
+  (oracle-id "880793a2-84b0-4ae1-9bb8-6e942e3dc723")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 3 2)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace))
