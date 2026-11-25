@@ -6,6 +6,24 @@ Status: design, 2026-11-25; nothing is built yet. The order of work is in `docs/
 browser has every deck, the seed and the whole history. Play against untrusted opponents is a later,
 separate step, with the engine on a server (section 9).
 
+## The guarantee
+
+**The shared game survives whatever happens**: a disconnection, a reload, a desync, an engine panic, a
+lost peer, a bad build. Everything below serves this, and a choice that trades it away is wrong.
+
+1. **The history is the game.** An engine's state is derived from it and can be thrown away and rebuilt
+   at any time. Nothing is recorded only in an engine.
+2. **The history lives outside the engine.** A panic traps the engine's wasm instance and its memory
+   isn't trusted after that. `tcg-net` runs in its own instance, and entries are in IndexedDB.
+3. **Tried, saved, sent, shown.** The writer's engine applies an answer first. Only one that worked is
+   saved, then sent. An answer that panics is never sent: the engine is rebuilt from the history, and
+   the player chooses again.
+4. **Every peer has everything.** The game exists while one browser has its history. Any peer, or an
+   exported file, can reopen the room. The page shows how many peers hold the latest entry, and warns
+   a player who is alone with it.
+5. **Nothing is deleted.** Losing branches and rewound entries stay (section 4).
+6. **Every failure has a way back to play.** A pause is a step of a recovery, never its end (section 7).
+
 ## 1. Shape
 
 - Every browser runs the engine (wasm) and applies the same ordered history of commands.
@@ -56,7 +74,7 @@ Bodies:
 
 | Body | Written by |
 |---|---|
-| `respond {decision, option}` | the decider of the pending decision |
+| `respond {decision, option, answer}` | the decider of the pending decision |
 | `concede {seat}` | anyone |
 | `rewind {to}` | anyone |
 
@@ -96,7 +114,7 @@ current everywhere, the page says so, and the other is kept.
    others give their chain hash at their own `n`.
 3. Compare the chains, replay, compare `state_hash`.
 4. All agree: rejoin. A peer only behind agrees, since its chain is a prefix.
-5. Otherwise freeze, show who differs and from where, and offer a rewind to the last common entry.
+5. Otherwise pause, show who differs and from where, and climb the recovery ladder (section 7).
 
 The peer's own saved history means that usually only its tail is sent. Measured 2026-11-25, natively,
 in random games: 4,000 answers of a two-seat game are about 14 KB; replaying 3,500–6,000 answers of a
@@ -115,21 +133,39 @@ drop a player, clocks) are added there, and nowhere else.
 
 | Failure | Net |
 |---|---|
-| **Desync** (a state hash differs) | Freeze; save the history; rebuild from it. If it still differs, show the first entry that does, and offer a rewind |
-| **Double writer** (two tabs, or a reload that answers again) | A tab lock; an entry is saved before it is sent; a peer synchronizes before answering. If it still happens, peers freeze, and a rewind (a new epoch) settles it |
+| **Desync** (a state hash differs) | The recovery ladder below |
+| **Engine panic, own answer** | It was never sent: rebuild the engine, choose again; a report is saved |
+| **Engine panic, another's answer** (it worked for its writer) | The recovery ladder below |
+| **Double writer** (two tabs, or a reload that answers again) | A tab lock; an entry is saved before it is sent; a peer synchronizes before answering. If it still happens, both answers are kept as branches, and any player's rewind (a new epoch) settles it |
 | **Reload, crash** | The history in IndexedDB after each entry; rejoin by replay |
-| **Engine panic** | Reload the engine and replay. If the same entry panics again, rewind before it; save a report with the history |
+| **Storage lost or refused** (a private window, eviction) | The other peers' copies; the page asks for persistent storage and says when it has none |
+| **Everyone leaves** | Any one of them reopens the room from its saved history; the link stays the same |
+| **A build that can't go on** | Entries keep the answer itself besides its index, so a history can be replayed on a fixed build, as far as each answer is still legal; what can't follow stays as a branch |
 | **Lost, repeated, reordered messages** | Entries are identified by `(epoch, author, n, chain)`; repeats are ignored, gaps are asked for |
 | **A player gone** | The game waits for them; anyone may concede for them |
 | **Automation** | Auto-pass and auto-pay run in the decider's browser and travel as ordinary answers. No peer runs them for another seat |
+
+**The recovery ladder**, each step only if the one before failed, the history untouched throughout:
+
+1. Rebuild this engine from its own history, and compare again.
+2. Get the history again from another peer (the others check its chain), rebuild, compare.
+3. The peers agree on the last entry whose state hash is the same for all. Everyone is taken there
+   by a rewind, and play goes on from it; the entries after it stay as a branch.
+4. If one engine keeps differing, that player's page shows the game from another peer's engine, which
+   sends them views and takes their answers (the `GameSource` of section 9, between peers). They go
+   on playing; a report is saved.
+
+Step 4 also serves a browser that can't run the engine at all. It is built last; until then, a peer
+whose engine keeps failing can only be rewound with the others or wait.
 
 Known limits: anyone can read hidden cards with developer tools; peers see each other's IP addresses,
 and the STUN server's operator sees theirs.
 
 ## 8. Where it lives
 
-- `tcg-net` (a crate, no I/O): entries, the branch rule, synchronization, `allowed`. Compiled into the
-  same wasm as the engine, so the gate tests the code the browsers run, over a simulated network.
+- `tcg-net` (a crate, no I/O): entries, the branch rule, synchronization, `allowed`. Compiled to
+  its own wasm module, apart from the engine's instance, so the gate tests the code the browsers run,
+  over a simulated network, and an engine panic can't reach the history.
 - `tcg-play`: the n-seat session.
 - `web/`: WebRTC, the relay's client, the lobby, the board.
 - The relay: a small program apart from the engine.
