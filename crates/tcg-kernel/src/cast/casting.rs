@@ -429,6 +429,9 @@ impl Game {
                     let (player, slot) = (c.player, c.slot);
                     // 601.2c: a computed number of targets, from the bindings so far (X announced).
                     let mut t = t.clone();
+                    // A slot of exactly one target is answered by it alone (`handle_cast`); one whose
+                    // computed number is one is a slot of several (Heliod's Intervention for X = 1).
+                    let single = t.min == 1 && t.max == 1 && t.count.is_none();
                     if let Some((n, exact)) = &t.count {
                         let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
                         let n = self.eval(ctx, &env, n).int().clamp(0, 255) as u32;
@@ -449,7 +452,7 @@ impl Game {
                         }
                         t.max = t.max.min(amount);
                     }
-                    if t.max == 1 && t.min == 1 {
+                    if single {
                         if among.is_empty() {
                             return self.abandon_cast();
                         }
@@ -694,7 +697,10 @@ impl Game {
         match r {
             // A multi-target slot: one more target (bound when the slot ends).
             Response::Target(t)
-                if self.frame_targets(&c).get(c.slot as usize).is_some_and(|x| !(x.min == 1 && x.max == 1)) =>
+                if self
+                    .frame_targets(&c)
+                    .get(c.slot as usize)
+                    .is_some_and(|x| !(x.min == 1 && x.max == 1 && x.count.is_none())) =>
             {
                 let object = c.object.expect("on the stack");
                 c.picked.push(t);

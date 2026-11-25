@@ -1,0 +1,17 @@
+(card "Kazuul's Fury"
+  (oracle-id "f8410804-632b-4f18-9a73-6dccc7e4582d")
+  (layout modal-dfc)
+  (cost {2}{R})
+  (types instant)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; Kazuul's Fury deals damage equal to the sacrificed creature's power to any target.
+  (spell
+    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (target t any-target)
+    (damage this (power c) t))
+  (back-face "Kazuul's Cliffs"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {R}.
+    (activated (cost (tap)) (add-mana you {R}))))

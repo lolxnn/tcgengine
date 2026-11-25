@@ -1,0 +1,11 @@
+name: Alesha, Who Laughs at Fate
+oracle_id: 17ce2c17-b69b-4ebf-9c3c-c64e771af101
+layout: normal
+mana_cost: {1}{B}{R}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  First strike
+  Whenever Alesha attacks, put a +1/+1 counter on it.
+  Raid — At the beginning of your end step, if you attacked this turn, return target creature card with mana value less than or equal to Alesha's power from your graveyard to the battlefield.
+keywords: First strike, Raid

@@ -1,0 +1,5 @@
+name: Tortured Existence
+oracle_id: fa9dfcf7-069c-4441-9ea0-133de47ecada
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You can’t return the same card you are discarding. This is because you pick the target before paying the costs.

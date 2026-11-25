@@ -1,0 +1,12 @@
+(card "Masterwork of Ingenuity"
+  (oracle-id "35d458fb-dfdb-41e4-92e3-f0fd392e1c69")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; You may have this Equipment enter as a copy of any Equipment on the battlefield.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (subtype equipment)) :by you)
+          (effect :forever (affect this (copy-of c))))))))

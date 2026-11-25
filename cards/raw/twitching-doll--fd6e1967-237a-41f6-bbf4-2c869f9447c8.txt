@@ -1,0 +1,9 @@
+name: Twitching Doll
+oracle_id: fd6e1967-237a-41f6-bbf4-2c869f9447c8
+layout: normal
+mana_cost: {1}{G}
+type_line: Artifact Creature — Spider Toy
+power/toughness: 2/2
+oracle_text:
+  {T}: Add one mana of any color. Put a nest counter on this creature.
+  {T}, Sacrifice this creature: Create a 2/2 green Spider creature token with reach for each counter on this creature. Activate only as a sorcery.

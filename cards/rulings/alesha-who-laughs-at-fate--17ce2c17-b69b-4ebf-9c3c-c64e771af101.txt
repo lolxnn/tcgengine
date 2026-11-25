@@ -1,0 +1,9 @@
+name: Alesha, Who Laughs at Fate
+oracle_id: 17ce2c17-b69b-4ebf-9c3c-c64e771af101
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If another effect causes Alesha's power to be less than the mana value of the target card as its last ability tries to resolve, it won't resolve and none of its effects will happen.
+- 2024-11-08 (wotc): If the mana cost of a creature card in your graveyard includes {X}, X is 0 for the purpose of determining its mana value.
+- 2024-11-08 (wotc): Raid abilities care only that you attacked with a creature. It doesn't matter how many creatures you attacked with or which player, planeswalker, or battle those creatures attacked.
+- 2024-11-08 (wotc): Raid abilities evaluate the entire turn to see if you attacked with a creature. That creature doesn't have to still be on the battlefield. Similarly, the player, planeswalker, or battle it attacked doesn't have to still be in the game or on the battlefield.
+- 2024-11-08 (wotc): Some raid abilities trigger at the beginning of your end step. These abilities trigger if you attacked with a creature that turn, even if the permanent with that raid ability wasn't on the battlefield when you attacked.

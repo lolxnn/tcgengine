@@ -1,0 +1,6 @@
+name: Frostcliff Siege
+oracle_id: e7af31ff-fa1b-4225-b3bc-fde80ac72d0a
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If you chose Jeskai and creatures you control deal combat damage to multiple players at the same time, Frostcliff Siege’s ability will trigger once for each player dealt combat damage this way.
+- 2025-04-04 (wotc): If you somehow control Frostcliff Siege and no choice was made for it (perhaps because another permanent on the battlefield became a copy of it), it has neither of the two abilities.

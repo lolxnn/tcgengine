@@ -1,0 +1,5 @@
+name: Izzet Charm
+oracle_id: a07698f6-5ad5-49a3-9da2-f82d407f5cd7
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If you choose the last mode, you draw two cards and discard two cards all while Izzet Charm is resolving. Nothing can happen between the two, and no player may choose to take actions.

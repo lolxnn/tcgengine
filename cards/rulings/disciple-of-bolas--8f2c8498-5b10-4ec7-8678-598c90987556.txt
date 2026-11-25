@@ -1,0 +1,6 @@
+name: Disciple of Bolas
+oracle_id: 8f2c8498-5b10-4ec7-8678-598c90987556
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If you control at least one other creature when the ability resolves, you must sacrifice one. If you don't control any other creatures at that time, the ability won't do anything.
+- 2020-08-07 (wotc): The creature's power as it last existed on the battlefield is the amount of life you gain and the number of cards you draw.

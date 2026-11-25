@@ -1,0 +1,17 @@
+(card "Aether Channeler"
+  (oracle-id "fb220f46-f8b8-4804-baa4-e7d50b4871f7")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; When this creature enters, choose one —
+  ; • Create a 1/1 white Bird creature token with flying.
+  ; • Return another target nonland permanent to its owner's hand.
+  ; • Draw a card.
+  (triggered (enters x (is this))
+    (choose-one
+      (mode
+        (create-tokens 1
+          (token "Bird" (types creature) (subtypes bird) (colors white) (pt 1 1) (keyword flying))))
+      (mode (target t (permanents (and other (not land)))) (move t :to hand))
+      (mode (draw you 1)))))

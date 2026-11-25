@@ -1,0 +1,11 @@
+name: Hydroid Krasis
+oracle_id: 6bd872b2-5c40-4e11-9a7f-0136a51b0642
+layout: normal
+mana_cost: {X}{G}{U}
+type_line: Creature — Jellyfish Hydra Beast
+power/toughness: 0/0
+oracle_text:
+  When you cast this spell, you gain half X life and draw half X cards. Round down each time.
+  Flying, trample
+  This creature enters with X +1/+1 counters on it.
+keywords: Flying, Trample

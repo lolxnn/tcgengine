@@ -1,0 +1,6 @@
+name: Dour Port-Mage
+oracle_id: cf58e309-00e8-438e-813e-2e1c1002db23
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Dour Port-Mage’s first ability triggers whenever one or more creatures you control go to any zone other than the graveyard from the battlefield. They could be returned to your hand, your library, or exiled, for example.
+- 2024-07-26 (wotc): If Dour-Port Mage leaves the battlefield at the same time one or more other creatures you control leave the battlefield without dying, its first ability will still trigger.

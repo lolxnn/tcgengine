@@ -1,0 +1,9 @@
+name: Renewed Solidarity
+oracle_id: bea3ff6e-7649-4e51-b2ad-763f9ac2d4b8
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose a creature type.
+  Creatures you control of the chosen type get +1/+0.
+  At the beginning of your end step, for each token you control of the chosen type that entered this turn, create a token that's a copy of it.

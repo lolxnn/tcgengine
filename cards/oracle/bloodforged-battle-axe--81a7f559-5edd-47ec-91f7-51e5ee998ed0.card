@@ -1,0 +1,12 @@
+(card "Bloodforged Battle-Axe"
+  (oracle-id "81a7f559-5edd-47ec-91f7-51e5ee998ed0")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+0.
+  (static (affect (enchanted) (modify-pt 2 0)))
+  ; Whenever equipped creature deals combat damage to a player, create a token that's a copy of this Equipment.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+    (create-token-copy this))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

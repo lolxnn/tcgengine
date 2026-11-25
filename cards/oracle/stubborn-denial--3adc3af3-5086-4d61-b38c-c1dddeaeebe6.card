@@ -1,0 +1,12 @@
+(card "Stubborn Denial"
+  (oracle-id "3adc3af3-5086-4d61-b38c-c1dddeaeebe6")
+  (cost {U})
+  (types instant)
+  ; Counter target noncreature spell unless its controller pays {1}.
+  ; Ferocious — If you control a creature with power 4 or greater, counter that spell instead.
+  (spell
+    (target s (spells (not creature)))
+    (if (exists (permanents (and creature (controlled-by you) (power >= 4))))
+      (counter s)
+      :else
+      (unless-pays (controller-of s) (cost {1}) (counter s)))))

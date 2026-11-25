@@ -1,0 +1,23 @@
+(card "Westvale Abbey"
+  (oracle-id "04eeb9ad-5c59-411b-8809-db8349838588")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {5}, {T}, Pay 1 life: Create a 1/1 white and black Human Cleric creature token.
+  (activated (cost {5} (tap) (pay-life 1))
+    (create-tokens 1 (token "Human Cleric" (types creature) (subtypes human cleric) (colors white black) (pt 1 1))))
+  ; {5}, {T}, Sacrifice five creatures: Transform this land, then untap it.
+  (activated (cost {5} (tap) (sacrifice s (permanents (and creature (controlled-by you))) :count 5))
+    (transform this)
+    (untap this))
+  (back-face "Ormendahl, Profane Prince"
+    (supertypes legendary)
+    (types creature)
+    (subtypes demon)
+    (colors black)
+    (pt 9 7)
+    ; Flying, lifelink, indestructible, haste
+    (keyword flying)
+    (keyword lifelink)
+    (keyword indestructible)
+    (keyword haste)))

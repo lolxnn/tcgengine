@@ -1,0 +1,20 @@
+(card "Izzet Charm"
+  (oracle-id "a07698f6-5ad5-49a3-9da2-f82d407f5cd7")
+  (cost {U}{R})
+  (types instant)
+  ; Choose one —
+  (spell
+    (choose-one
+      ; • Counter target noncreature spell unless its controller pays {2}.
+      (mode
+        (target t (spells (not creature)))
+        (unless-pays (controller-of t) (cost {2}) (counter t)))
+      ; • Izzet Charm deals 2 damage to target creature.
+      (mode
+        (target t creature-permanent)
+        (damage this 2 t))
+      ; • Draw two cards, then discard two cards.
+      (mode
+        (draw you 2)
+        (choose c (cards-in you hand) :by you :count 2)
+        (discard c)))))

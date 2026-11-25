@@ -1,0 +1,15 @@
+(card "Valakut Exploration"
+  (oracle-id "d6861319-ae16-4e6c-af87-a264f667d694")
+  (cost {2}{R})
+  (types enchantment)
+  ; Landfall — Whenever a land you control enters, exile the top card of your library. You may play that card for as long as it remains exiled.
+  (triggered (enters x (and land (controlled-by you)))
+    (as e (exile-linked (top-of-library you 1)))
+    (effect :forever (affect e (may-play))))
+  ; At the beginning of your end step, if there are cards exiled with this enchantment, put them into their owner's graveyard, then this enchantment deals that much damage to each opponent.
+  ; ("That much" is the number of cards put into a graveyard: ruling.)
+  (triggered (step-begins end :of you)
+    :if (exists (objects exile (is (linked))))
+    (as m (move (objects exile (is (linked))) :to graveyard))
+    (let n (count (objects graveyard (is m))))
+    (together (for-each p (opponents) (damage this n p)))))

@@ -1,0 +1,12 @@
+(card "Sunscorch Regent"
+  (oracle-id "c8ff464f-0059-4055-a2f2-556fe6db8fbf")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever an opponent casts a spell, put a +1/+1 counter on this creature and you gain 1 life.
+  (triggered (casts s any :by (opponents))
+    (put-counters this +1/+1 1)
+    (gain-life you 1)))

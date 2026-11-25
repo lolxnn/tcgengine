@@ -1,0 +1,5 @@
+name: Goblin Welder
+oracle_id: 9fc28e1f-f4ea-4bf8-9442-a36dba3b3b29
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): As the new wording makes clear, both targets must still be legal as the ability resolves in order for it to do anything. If either one or both has become illegal, nothing gets sacrificed and nothing gets returned to the battlefield.

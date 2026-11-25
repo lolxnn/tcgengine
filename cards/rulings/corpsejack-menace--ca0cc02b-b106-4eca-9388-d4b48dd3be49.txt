@@ -1,0 +1,6 @@
+name: Corpsejack Menace
+oracle_id: ca0cc02b-b106-4eca-9388-d4b48dd3be49
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If a creature you control would enter the battlefield with a number of +1/+1 counters on it, it enters with twice that many instead.
+- 2017-11-17 (wotc): If you control two Corpsejack Menaces, the number of +1/+1 counters put on a creature is four times the original number. Three Corpsejack Menaces multiplies the original number by eight, and so on.

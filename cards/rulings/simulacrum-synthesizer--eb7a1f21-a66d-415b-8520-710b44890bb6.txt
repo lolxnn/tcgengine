@@ -1,0 +1,6 @@
+name: Simulacrum Synthesizer
+oracle_id: eb7a1f21-a66d-415b-8520-710b44890bb6
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): If the mana cost of an artifact on the battlefield includes {X}, X is 0 for the purpose of determining its mana value.
+- 2024-04-12 (wotc): The ability of the Construct token created by Simulacrum Synthesizer's last ability does count the Construct itself, so it'll be at least 1/1.

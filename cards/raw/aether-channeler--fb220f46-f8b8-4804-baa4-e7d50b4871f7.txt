@@ -1,0 +1,11 @@
+name: Aether Channeler
+oracle_id: fb220f46-f8b8-4804-baa4-e7d50b4871f7
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, choose one —
+  • Create a 1/1 white Bird creature token with flying.
+  • Return another target nonland permanent to its owner's hand.
+  • Draw a card.

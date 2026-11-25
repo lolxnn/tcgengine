@@ -1,0 +1,15 @@
+(card "Sword of Vengeance"
+  (oracle-id "e366afb3-c447-4bde-b358-41c8568142d5")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+0 and has first strike, vigilance, trample, and haste.
+  (static
+    (affect (enchanted)
+      (modify-pt 2 0)
+      (add-ability (keyword first-strike))
+      (add-ability (keyword vigilance))
+      (add-ability (keyword trample))
+      (add-ability (keyword haste))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

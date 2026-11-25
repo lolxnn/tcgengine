@@ -1,0 +1,10 @@
+name: Utvara Hellkite
+oracle_id: 05a6a571-643e-429e-8e5c-1c3f8b0dc746
+layout: normal
+mana_cost: {6}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  Whenever a Dragon you control attacks, create a 6/6 red Dragon creature token with flying.
+keywords: Flying

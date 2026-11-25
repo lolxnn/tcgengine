@@ -1,0 +1,16 @@
+name: Kazuul's Fury // Kazuul's Cliffs
+oracle_id: f8410804-632b-4f18-9a73-6dccc7e4582d
+layout: modal_dfc
+faces: 2
+face 1: Kazuul's Fury
+  mana_cost: {2}{R}
+  type_line: Instant
+  oracle_text:
+    As an additional cost to cast this spell, sacrifice a creature.
+    Kazuul's Fury deals damage equal to the sacrificed creature's power to any target.
+face 2: Kazuul's Cliffs
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {R}.

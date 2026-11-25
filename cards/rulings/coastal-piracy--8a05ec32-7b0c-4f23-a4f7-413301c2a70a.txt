@@ -1,0 +1,5 @@
+name: Coastal Piracy
+oracle_id: 8a05ec32-7b0c-4f23-a4f7-413301c2a70a
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You draw one card per creature, not one per point of damage.

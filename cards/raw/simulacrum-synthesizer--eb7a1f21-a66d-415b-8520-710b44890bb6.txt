@@ -1,0 +1,9 @@
+name: Simulacrum Synthesizer
+oracle_id: eb7a1f21-a66d-415b-8520-710b44890bb6
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, scry 2.
+  Whenever another artifact you control with mana value 3 or greater enters, create a 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."
+keywords: Scry

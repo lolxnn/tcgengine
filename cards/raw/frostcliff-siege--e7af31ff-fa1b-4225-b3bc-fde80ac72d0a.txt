@@ -1,0 +1,9 @@
+name: Frostcliff Siege
+oracle_id: e7af31ff-fa1b-4225-b3bc-fde80ac72d0a
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose Jeskai or Temur.
+  • Jeskai — Whenever one or more creatures you control deal combat damage to a player, draw a card.
+  • Temur — Creatures you control get +1/+0 and have trample and haste.

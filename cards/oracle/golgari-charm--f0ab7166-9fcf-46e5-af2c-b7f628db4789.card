@@ -1,0 +1,13 @@
+(card "Golgari Charm"
+  (oracle-id "f0ab7166-9fcf-46e5-af2c-b7f628db4789")
+  (cost {B}{G})
+  (types instant)
+  ; Choose one —
+  ; • All creatures get -1/-1 until end of turn.
+  ; • Destroy target enchantment.
+  ; • Regenerate each creature you control.
+  (spell
+    (choose-one
+      (mode (effect :end-of-turn (affect (permanents creature) (modify-pt -1 -1))))
+      (mode (target t (permanents enchantment)) (destroy t))
+      (mode (for-each c (permanents (and creature (controlled-by you))) (regenerate c))))))

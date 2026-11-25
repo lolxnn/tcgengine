@@ -411,6 +411,7 @@ cost/kicker/GatekeeperOfMalakirTest.java::testCard
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ETB_OnlyActualSideCardCanRaiseTriggers
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ExileAndReturnToBattlefield_AsLand
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ExileAsSecondSideAndReturnAsMainSide
+cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_FindMovedPermanentByCard
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ManaValue_MDFC_TargetingWithManaValueFilter_FrontSide
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_PlayFromNonHand_GraveyardByFlashback
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Playable_AsLand
@@ -446,6 +447,7 @@ enchantments/CircleOfAfflictionTest.java::testTwoAttackersDamageDifferentColors
 enchantments/MindsDilationTest.java::testExileNonLandCardAndCastIt
 enchantments/MindsDilationTest.java::testExileNonLandCardDontCastIt
 enchantments/SagaTest.java::testLoreCounterCount
+enchantments/SpreadingSeasTest.java::testSpreadingRemovesOtherAbilities
 enchantments/SpreadingSeasTest.java::testSpreadingSeasWithUrzaLand
 enchantments/SpreadingSeasTest.java::testUtopiaSprawlWithSpreadingSeas
 filters/IvoryGuardiansTest.java::testOneGuardian
@@ -668,6 +670,7 @@ single/dtk/LivingLoreTest.java::testCountersAdded
 single/ecl/TasterOfWaresTest.java::testBasic
 single/eld/BarteredCowTest.java::testDiesTrigger
 single/eld/BarteredCowTest.java::testDiscardTrigger
+single/eld/BarteredCowTest.java::testDiscardTriggerWithTorturedExistence
 single/eld/DoomForetoldTest.java::test_Simple_OpponentCantSacrifice
 single/eld/DoomForetoldTest.java::test_Simple_Sac_It
 single/eld/RobberOfTheRichTest.java::testRobber
@@ -1174,6 +1177,7 @@ single/wwk/TerastodonTest.java::testAmountTokens
 single/xln/DeadeyeTormentorTest.java::testConditionFalse
 single/xln/DeadeyeTormentorTest.java::testConditionTrue
 single/zen/BlazingTorchTest.java::testCard
+single/zen/BlazingTorchTest.java::testCardCopied
 single/znr/AshayaSoulOfTheWildTest.java::testAshaya
 single/znr/AshayaSoulOfTheWildTest.java::testAshayaNoAbilities
 single/znr/YasharnImplacableEarthTest.java::canSacrificeLandToActivate
@@ -1224,6 +1228,8 @@ triggers/OblivionRingTest.java::testWithOblivionRingExile
 triggers/PollutedBondsTest.java::PollutedBondsOwnLand
 triggers/PollutedBondsTest.java::PollutedBondsSimple
 triggers/SoulWardenTest.java::testDisabledEffectOnChangeZone
+triggers/SpellCastTriggerTest.java::testMonasteryMentor
+triggers/SpellCastTriggerTest.java::testSunscorchRegent
 triggers/SpellskiteTest.java::testRedirectBolt
 triggers/UlamogTheInfiniteGyreTest.java::testDisabledEffectOnChangeZone
 triggers/damage/ChandrasPhoenixTest.java::testReturnByInstantSpell

@@ -1,0 +1,18 @@
+(card "Hydroid Krasis"
+  (oracle-id "6bd872b2-5c40-4e11-9a7f-0136a51b0642")
+  (cost {X}{G}{U})
+  (types creature)
+  (subtypes jellyfish hydra beast)
+  (pt 0 0)
+  ; When you cast this spell, you gain half X life and draw half X cards. Round down each time.
+  ; (X is the spell's mana value less the {G}{U} (202.3e): the ability resolves even if the spell was
+  ; countered (ruling), when the spell is read as it last existed on the stack, 608.2h.)
+  (triggered (casts s (is this)) :zone stack
+    (let n (/ (- (mana-value s) 2) 2))
+    (gain-life you n)
+    (draw you n))
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x)))))

@@ -1,0 +1,26 @@
+(card "Cultivator Colossus"
+  (oracle-id "4d8505d3-c8a1-4850-95d4-5ddb8ad49770")
+  (cost {4}{G}{G}{G})
+  (types creature)
+  (subtypes plant beast)
+  ; Trample
+  (keyword trample)
+  ; Cultivator Colossus's power and toughness are each equal to the number of lands you control.
+  (static
+    (affect this
+      (cda-pt (count (permanents (and land (controlled-by you))))
+        (count (permanents (and land (controlled-by you)))))))
+  ; When this creature enters, you may put a land card from your hand onto the battlefield tapped. If you do, draw a card and repeat this process.
+  ; (The process takes a land out of the hand each time, so it's done at most once for each card of
+  ; yours. It goes on while each repetition so far has put one: the cards of yours that left a hand
+  ; during it without being discarded, wherever a replacement effect sent them, 118.12.)
+  (triggered (enters x (is this))
+    (let left (- (this-turn (moves c (owned-by you) :from hand)) (this-turn (discarded d (owned-by you)))))
+    (for-each i (+ (count (cards-in you hand)) (+ (count (cards-in you library)) (count (cards-in you graveyard))))
+      (if (= (- (this-turn (moves c (owned-by you) :from hand)) (this-turn (discarded d (owned-by you))))
+             (+ left (- i 1)))
+        (choose l (cards-in you hand land) :by you :up-to 1)
+        (move l :to battlefield :tapped)
+        (if (= (- (this-turn (moves c (owned-by you) :from hand)) (this-turn (discarded d (owned-by you))))
+               (+ left i))
+          (draw you 1))))))

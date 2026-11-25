@@ -1,0 +1,8 @@
+name: Kher Keep
+oracle_id: 79638767-fbc7-451a-b29f-d93f2ac6f102
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {C}.
+  {1}{R}, {T}: Create a 0/1 red Kobold creature token named Kobolds of Kher Keep.

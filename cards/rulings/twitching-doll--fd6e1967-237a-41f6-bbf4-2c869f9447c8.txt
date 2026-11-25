@@ -1,0 +1,5 @@
+name: Twitching Doll
+oracle_id: fd6e1967-237a-41f6-bbf4-2c869f9447c8
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Twitching Doll's first ability is a mana ability. It doesn't use the stack and can't be responded to.

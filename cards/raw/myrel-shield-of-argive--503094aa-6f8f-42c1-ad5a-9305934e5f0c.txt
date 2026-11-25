@@ -1,0 +1,9 @@
+name: Myrel, Shield of Argive
+oracle_id: 503094aa-6f8f-42c1-ad5a-9305934e5f0c
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/4
+oracle_text:
+  During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments.
+  Whenever Myrel attacks, create X 1/1 colorless Soldier artifact creature tokens, where X is the number of Soldiers you control.

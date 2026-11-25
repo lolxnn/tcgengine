@@ -15,5 +15,5 @@
     ; (Everyone mills first; a card that a replacement put elsewhere was still milled, 701.17.)
     (as milled (together (for-each p (players) (mill p n))))
     (for-each p (players)
-      (choose c (objects any (and (is milled) (owned-by p) (not land))) :by you :up-to 1)
-      (for-each o c (play-free o)))))
+      (choose c (objects any (and (is milled) (owned-by p) (as-spell any))) :by you :up-to 1)
+      (for-each o c (play-free o :as-spell any)))))

@@ -1,0 +1,15 @@
+(card "Fomori Vault"
+  (oracle-id "622a53bd-d894-422c-a606-7126041afa02")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {3}, {T}, Discard a card: Look at the top X cards of your library, where X is the number of artifacts you control. Put one of those cards into your hand and the rest on the bottom of your library in a random order.
+  (activated (cost {3} (tap) (discard d (cards-in you hand)))
+    (let n (count (permanents (and artifact (controlled-by you)))))
+    (let top (top-of-library you n))
+    (look-at you top)
+    (choose c top :by you :hidden)
+    (move c :to hand)
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

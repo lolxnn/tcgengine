@@ -1,0 +1,13 @@
+(card "Erode"
+  (oracle-id "2e467fab-e808-44d3-99bf-e3621baeb7cb")
+  (cost {W})
+  (types instant)
+  ; Destroy target creature or planeswalker. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (let q (controller-of t))
+    (destroy t)
+    (may :by q
+      (search c q library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle q))))

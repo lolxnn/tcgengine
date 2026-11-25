@@ -1,0 +1,5 @@
+name: Stitch Together
+oracle_id: bc3d5911-3580-4132-9daf-2826495b5739
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Checks the number of cards in your graveyard when it starts resolving. You may drop below seven cards during resolution, but that won't stop it from resolving.

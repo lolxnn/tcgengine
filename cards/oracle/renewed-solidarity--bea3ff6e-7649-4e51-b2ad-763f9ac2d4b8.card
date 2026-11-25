@@ -1,0 +1,14 @@
+(card "Renewed Solidarity"
+  (oracle-id "bea3ff6e-7649-4e51-b2ad-763f9ac2d4b8")
+  (cost {2}{W})
+  (types enchantment)
+  ; As this enchantment enters, choose a creature type.
+  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; Creatures you control of the chosen type get +1/+0.
+  (static
+    (affect (permanents (and creature (controlled-by you) (subtype-value (chosen)))) (modify-pt 1 0)))
+  ; At the beginning of your end step, for each token you control of the chosen type that entered this turn, create a token that's a copy of it.
+  (triggered (step-begins end :of you)
+    (together
+      (for-each t (permanents (and token (controlled-by you) (subtype-value (chosen)) (arrived-this-turn)))
+        (create-token-copy t)))))

@@ -1,0 +1,15 @@
+(card "Disciple of Bolas"
+  (oracle-id "8f2c8498-5b10-4ec7-8678-598c90987556")
+  (cost {3}{B})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; When this creature enters, sacrifice another creature. You gain X life and draw X cards, where X is that creature's power.
+  ; (Rulings: its power as it last existed; with no other creature, nothing happens.)
+  (triggered (enters x (is this))
+    (choose s (permanents (and creature other (controlled-by you))) :by you)
+    (as k (sacrifice s))
+    (if (exists k)
+      (let n (power s))
+      (gain-life you n)
+      (draw you n))))

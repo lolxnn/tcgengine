@@ -1,0 +1,11 @@
+(card "Freed from the Real"
+  (oracle-id "03d32ace-dd99-48c6-bcae-9b915d041aef")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; {U}: Tap enchanted creature.
+  (activated (cost {U}) (tap (enchanted)))
+  ; {U}: Untap enchanted creature.
+  (activated (cost {U}) (untap (enchanted))))

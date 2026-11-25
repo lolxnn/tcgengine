@@ -1,0 +1,5 @@
+name: Erode
+oracle_id: 2e467fab-e808-44d3-99bf-e3621baeb7cb
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If the target is illegal as Erode tries to resolve, it won't resolve and none of its effects will happen. No player will search their library.

@@ -1,0 +1,13 @@
+(card "Drana, Liberator of Malakir"
+  (oracle-id "89b24b5f-d837-4274-8877-8ff7dc2708ba")
+  (cost {1}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire ally)
+  (pt 2 3)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike)
+  ; Whenever Drana deals combat damage to a player, put a +1/+1 counter on each attacking creature you control.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (put-counters (permanents (and creature attacking (controlled-by you))) +1/+1 1)))

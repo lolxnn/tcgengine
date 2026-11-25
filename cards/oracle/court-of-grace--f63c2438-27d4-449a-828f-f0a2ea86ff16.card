@@ -1,0 +1,13 @@
+(card "Court of Grace"
+  (oracle-id "f63c2438-27d4-449a-828f-f0a2ea86ff16")
+  (cost {2}{W}{W})
+  (types enchantment)
+  ; When this enchantment enters, you become the monarch.
+  (triggered (enters x (is this))
+    (become-monarch you))
+  ; At the beginning of your upkeep, create a 1/1 white Spirit creature token with flying. If you're the monarch, create a 4/4 white Angel creature token with flying instead.
+  (triggered (step-begins upkeep :of you)
+    (if (is-monarch you)
+      (create-tokens 1 (token "Angel" (types creature) (subtypes angel) (colors white) (pt 4 4) (keyword flying)))
+      :else
+      (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))))))

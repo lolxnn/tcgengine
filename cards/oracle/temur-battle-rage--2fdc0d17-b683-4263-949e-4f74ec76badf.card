@@ -1,0 +1,11 @@
+(card "Temur Battle Rage"
+  (oracle-id "2fdc0d17-b683-4263-949e-4f74ec76badf")
+  (cost {1}{R})
+  (types instant)
+  ; Target creature gains double strike until end of turn.
+  ; Ferocious — That creature also gains trample until end of turn if you control a creature with power 4 or greater.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword double-strike))))
+    (if (exists (permanents (and creature (controlled-by you) (power >= 4))))
+      (effect :end-of-turn (affect t (add-ability (keyword trample)))))))

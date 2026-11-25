@@ -319,7 +319,7 @@
 (test "Windcrag Siege: Mardu doubles Drakuseth's attack trigger, with separate targets"
   (player A (hand "Windcrag Siege") (battlefield "Drakuseth, Maw of Flames" "Mountain" "Mountain" "Plains"))
   (player B (battlefield "Grizzly Bears" "Hill Giant" "Colossal Dreadmaw"))
-  (choice A "mode=1")
+  (choice A "X=0")
   (action 1 precombat-main A cast "Windcrag Siege" ())
   (action 1 declare-attackers A attack "Drakuseth, Maw of Flames")
   (target A (player B) "Grizzly Bears" "Colossal Dreadmaw" (player B) "Hill Giant" "Colossal Dreadmaw")

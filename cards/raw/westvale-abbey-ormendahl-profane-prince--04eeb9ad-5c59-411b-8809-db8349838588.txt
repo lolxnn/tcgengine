@@ -1,0 +1,19 @@
+name: Westvale Abbey // Ormendahl, Profane Prince
+oracle_id: 04eeb9ad-5c59-411b-8809-db8349838588
+layout: transform
+faces: 2
+face 1: Westvale Abbey
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    {T}: Add {C}.
+    {5}, {T}, Pay 1 life: Create a 1/1 white and black Human Cleric creature token.
+    {5}, {T}, Sacrifice five creatures: Transform this land, then untap it.
+face 2: Ormendahl, Profane Prince
+  mana_cost: 
+  type_line: Legendary Creature — Demon
+  power/toughness: 9/7
+  color_indicator: B
+  oracle_text:
+    Flying, lifelink, indestructible, haste
+keywords: Flying, Lifelink, Indestructible, Transform, Haste

@@ -16,7 +16,7 @@
     (put-counters e page 1))
   ; −3: You may cast a spell from among cards in exile with page counters on them without paying its mana cost.
   (loyalty-ability -3
-    (choose c (objects exile (and (not land) (counters page >= 1))) :by you :up-to 1)
-    (for-each o c (play-free o)))
+    (choose c (objects exile (and (as-spell any) (counters page >= 1))) :by you :up-to 1)
+    (for-each o c (play-free o :as-spell any)))
   ; Tasha, the Witch Queen can be your commander.
   (keyword can-be-your-commander))

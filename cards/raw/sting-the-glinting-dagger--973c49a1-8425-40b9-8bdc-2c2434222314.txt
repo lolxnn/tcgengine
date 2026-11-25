@@ -1,0 +1,11 @@
+name: Sting, the Glinting Dagger
+oracle_id: 973c49a1-8425-40b9-8bdc-2c2434222314
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1 and has haste.
+  At the beginning of each combat, untap equipped creature.
+  Equipped creature has first strike as long as it's blocking or blocked by a Goblin or Orc.
+  Equip {2}
+keywords: Equip

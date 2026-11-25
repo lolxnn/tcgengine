@@ -1,0 +1,7 @@
+name: Planar Genesis
+oracle_id: b368121b-9984-4a01-8d35-d1e4a8a87539
+layout: normal
+mana_cost: {G}{U}
+type_line: Instant
+oracle_text:
+  Look at the top four cards of your library. You may put a land card from among them onto the battlefield tapped. If you don't, put a card from among them into your hand. Put the rest on the bottom of your library in a random order.

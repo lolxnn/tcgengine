@@ -1,0 +1,9 @@
+name: Lavaspur Boots
+oracle_id: 63bfb9ca-d9d5-4c17-be39-82eb115bc20c
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+0 and has haste and ward {1}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)
+  Equip {1}
+keywords: Equip

@@ -1,0 +1,9 @@
+(card "Lavaspur Boots"
+  (oracle-id "63bfb9ca-d9d5-4c17-be39-82eb115bc20c")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+0 and has haste and ward {1}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)
+  (static (affect (enchanted) (modify-pt 1 0) (add-ability (keyword haste)) (add-ability (keyword ward {1}))))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

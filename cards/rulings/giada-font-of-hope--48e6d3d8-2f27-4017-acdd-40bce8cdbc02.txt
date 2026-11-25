@@ -1,0 +1,5 @@
+name: Giada, Font of Hope
+oracle_id: 48e6d3d8-2f27-4017-acdd-40bce8cdbc02
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): "Each Angel you already control" means each Angel you control other than the Angel entering, including Giada. It doesn't matter if some or all of the Angels on the battlefield entered after Giada did.

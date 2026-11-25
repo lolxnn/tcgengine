@@ -1,0 +1,13 @@
+(card "Siege-Gang Commander"
+  (oracle-id "ddc7f59a-bbb1-4ba1-82c8-6813fd191940")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 2 2)
+  ; When this creature enters, create three 1/1 red Goblin creature tokens.
+  (triggered (enters x (is this))
+    (create-tokens 3 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))))
+  ; {1}{R}, Sacrifice a Goblin: This creature deals 2 damage to any target.
+  (activated (cost {1}{R} (sacrifice g (permanents (and (subtype goblin) (controlled-by you)))))
+    (target t any-target)
+    (damage this 2 t)))

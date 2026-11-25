@@ -1,0 +1,9 @@
+name: Rumor Gatherer
+oracle_id: 3ceca713-38de-4428-a4f1-2146f6e98393
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Elf Wizard
+power/toughness: 2/1
+oracle_text:
+  Alliance — Whenever another creature you control enters, scry 1. If this is the second time this ability has resolved this turn, draw a card instead.
+keywords: Alliance, Scry

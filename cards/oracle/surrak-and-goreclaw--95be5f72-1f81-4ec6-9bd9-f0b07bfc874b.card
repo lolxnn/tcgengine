@@ -1,0 +1,15 @@
+(card "Surrak and Goreclaw"
+  (oracle-id "95be5f72-1f81-4ec6-9bd9-f0b07bfc874b")
+  (cost {4}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human bear)
+  (pt 6 5)
+  ; Trample
+  (keyword trample)
+  ; Other creatures you control have trample.
+  (static (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword trample))))
+  ; Whenever another nontoken creature you control enters, put a +1/+1 counter on it. It gains haste until end of turn.
+  (triggered (enters x (and creature other (not token) (controlled-by you)))
+    (put-counters x +1/+1 1)
+    (effect :end-of-turn (affect x (add-ability (keyword haste))))))

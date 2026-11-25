@@ -1,0 +1,6 @@
+name: Stubborn Denial
+oracle_id: 3adc3af3-5086-4d61-b38c-c1dddeaeebe6
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): Ferocious abilities of instants and sorceries that don’t use the word “instead” will provide an additional effect if you control a creature with power 4 or greater as they resolve.
+- 2014-09-20 (wotc): Some ferocious abilities that appear on instants and sorceries use the word “instead.” These spells have an upgraded effect if you control a creature with power 4 or greater as they resolve. For these, you only get the upgraded effect, not both effects.

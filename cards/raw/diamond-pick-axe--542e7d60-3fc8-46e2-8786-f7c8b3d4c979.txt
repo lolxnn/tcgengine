@@ -1,0 +1,10 @@
+name: Diamond Pick-Axe
+oracle_id: 542e7d60-3fc8-46e2-8786-f7c8b3d4c979
+layout: normal
+mana_cost: {R}
+type_line: Artifact — Equipment
+oracle_text:
+  Indestructible (Effects that say "destroy" don't destroy this Equipment.)
+  Equipped creature gets +1/+1 and has "Whenever this creature attacks, create a Treasure token." (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Equip {2}
+keywords: Indestructible, Treasure, Equip

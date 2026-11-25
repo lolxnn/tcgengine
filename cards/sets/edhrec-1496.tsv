@@ -1,0 +1,101 @@
+# n	oracle_id	name
+1	542e7d60-3fc8-46e2-8786-f7c8b3d4c979	Diamond Pick-Axe
+2	a37387f0-9d57-49ff-aa38-2c6b359e8916	Grab the Prize
+3	967cf377-ae26-464d-85ac-8448b5a911f7	Underworld Dreams
+4	3be3d7e6-7860-438a-b8c8-ef154c18c163	Arid Archway
+5	8f2c8498-5b10-4ec7-8678-598c90987556	Disciple of Bolas
+6	f97fd068-b83a-4621-bf8c-cc96e880ce90	Sunbaked Canyon
+7	fc467fe5-85ab-4c95-8d21-49096778b107	Apex Altisaur
+8	2fdc0d17-b683-4263-949e-4f74ec76badf	Temur Battle Rage
+9	9bcaf141-1f1f-491f-aced-13dc093b9e2c	Pawn of Ulamog
+10	e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d	Sneak Attack
+11	04eeb9ad-5c59-411b-8809-db8349838588	Westvale Abbey // Ormendahl, Profane Prince
+12	fd6e1967-237a-41f6-bbf4-2c869f9447c8	Twitching Doll
+13	0a27bd77-ec13-4e8d-acad-9aa9c66b3b73	Metastatic Evangel
+14	0310dfdb-0498-488d-9f1a-279f8239e024	Meren of Clan Nel Toth
+15	a6899b94-427d-4851-a474-4087e0a0918a	In Garruk's Wake
+16	05a6a571-643e-429e-8e5c-1c3f8b0dc746	Utvara Hellkite
+17	e7564d66-767c-4cd9-a5f0-0f2488a4a74b	Heliod's Intervention
+18	8a05ec32-7b0c-4f23-a4f7-413301c2a70a	Coastal Piracy
+19	1fbb2a7c-8093-4729-b8fe-cf032d99470f	Fell the Mighty
+20	8c1fe337-375a-4add-93b6-0ac39ed72b4f	Natural Order
+21	83e78565-e61f-4bbc-b834-f47941f7e3ec	Resourceful Defense
+22	fa9dfcf7-069c-4441-9ea0-133de47ecada	Tortured Existence
+23	3adc3af3-5086-4d61-b38c-c1dddeaeebe6	Stubborn Denial
+24	b368121b-9984-4a01-8d35-d1e4a8a87539	Planar Genesis
+25	503094aa-6f8f-42c1-ad5a-9305934e5f0c	Myrel, Shield of Argive
+26	25fc3bc2-d852-4f52-9adb-c7e35c06f3af	Patriarch's Bidding
+27	b6fb79c3-cd32-4045-8177-e52841eea65b	Dragonmaster Outcast
+28	95be5f72-1f81-4ec6-9bd9-f0b07bfc874b	Surrak and Goreclaw
+29	e0420f2c-d578-421e-ae75-e7dc5f70661a	Mazirek, Kraul Death Priest
+30	4ce2357f-93e6-40ca-beca-8f4e15adc464	Farhaven Elf
+31	34edbf1b-0826-49f1-a04d-15cc8c543b22	Witty Roastmaster
+32	9f12bf9a-6e1a-4377-b4af-e8cabd3ee58a	Deserted Temple
+33	e7af31ff-fa1b-4225-b3bc-fde80ac72d0a	Frostcliff Siege
+34	3c075bb6-1831-4521-bd8d-4ed2825ae796	World Shaper
+35	cf58e309-00e8-438e-813e-2e1c1002db23	Dour Port-Mage
+36	3ceca713-38de-4428-a4f1-2146f6e98393	Rumor Gatherer
+37	05d1e797-bda2-4411-a546-919493768650	Unnatural Restoration
+38	3979067a-9c68-443d-a85f-d9f07be880b9	Monastery Mentor
+39	6bd872b2-5c40-4e11-9a7f-0136a51b0642	Hydroid Krasis
+40	fb220f46-f8b8-4804-baa4-e7d50b4871f7	Aether Channeler
+41	0bdddaf9-579a-4588-b5b3-faa189d4bdcc	Creeping Bloodsucker
+42	a07698f6-5ad5-49a3-9da2-f82d407f5cd7	Izzet Charm
+43	89b24b5f-d837-4274-8877-8ff7dc2708ba	Drana, Liberator of Malakir
+44	a1a9695e-073b-4a65-b3ec-2cfddc23202a	The Grey Havens
+45	4c1c1537-e519-4e2f-9bc2-d34b289d4487	Kozilek, the Great Distortion
+46	03d32ace-dd99-48c6-bcae-9b915d041aef	Freed from the Real
+47	eecb3047-a563-441a-9175-200421981ac3	Ugin, the Spirit Dragon
+48	ca0cc02b-b106-4eca-9388-d4b48dd3be49	Corpsejack Menace
+49	af247e2f-b271-4f5b-ab98-4579d2c17c21	Archfiend of Depravity
+50	6662968e-ca9e-454c-be44-24ad10e43d3e	Unstoppable Slasher
+51	79638767-fbc7-451a-b29f-d93f2ac6f102	Kher Keep
+52	63bfb9ca-d9d5-4c17-be39-82eb115bc20c	Lavaspur Boots
+53	81a7f559-5edd-47ec-91f7-51e5ee998ed0	Bloodforged Battle-Axe
+54	c01aeaa5-1d3b-4493-9575-30175dcd780d	Gleaming Splendor
+55	2e467fab-e808-44d3-99bf-e3621baeb7cb	Erode
+56	f2000fb8-39c6-4ad6-a020-5245faaa1eba	Fire Nation Palace
+57	3bba3b36-f8d7-4fd6-892a-797226210b6e	Malcolm, Alluring Scoundrel
+58	52a0dae4-2a95-487e-acd4-eabdb2d031e2	Crux of Fate
+59	bc3d5911-3580-4132-9daf-2826495b5739	Stitch Together
+60	d6861319-ae16-4e6c-af87-a264f667d694	Valakut Exploration
+61	3635e4e5-e655-45f4-a444-39756f55129a	Eldrazi Conscription
+62	622a53bd-d894-422c-a606-7126041afa02	Fomori Vault
+63	48e6d3d8-2f27-4017-acdd-40bce8cdbc02	Giada, Font of Hope
+64	f955bc96-d602-4142-a9a2-87009cc7028c	Awakening Zone
+65	1ff25f67-36a7-4cfa-a2b1-2135b5b6fb67	Scavenging Ooze
+66	f8c2a972-e38f-47e5-a355-6f30ad09b1ae	Losheel, Clockwork Scholar
+67	bf418a2f-e639-4e52-9cad-5a0713a1829b	Morophon, the Boundless
+68	4d8505d3-c8a1-4850-95d4-5ddb8ad49770	Cultivator Colossus
+69	eb7a1f21-a66d-415b-8520-710b44890bb6	Simulacrum Synthesizer
+70	dab64d0f-1246-4a4d-9a79-6db2ca0c8882	Desynchronization
+71	c8ff464f-0059-4055-a2f2-556fe6db8fbf	Sunscorch Regent
+72	9fc28e1f-f4ea-4bf8-9442-a36dba3b3b29	Goblin Welder
+73	a177295e-3b58-4e46-a1cb-fc003a7a0848	The Gaffer
+74	5ae3cbb9-9f0c-4077-ae7c-fba660d7fb4b	Felidar Sovereign
+75	9b55fb72-237d-4935-b645-8ebc6eb4140e	Consuming Aberration
+76	22c044ad-77d7-4c93-953d-e2daa9686ff7	Kiora's Follower
+77	ddc7f59a-bbb1-4ba1-82c8-6813fd191940	Siege-Gang Commander
+78	c8c3a293-ae6d-4c52-be2d-2d4b6a8edb66	Overprotect
+79	fd45063f-c83c-431c-9104-f139c497ec0d	Silent Clearing
+80	7a2e866b-9642-495e-b47f-5b13a24373cc	Pirate's Pillage
+81	f63c2438-27d4-449a-828f-f0a2ea86ff16	Court of Grace
+82	debc69ea-372a-4720-838a-16856cd50b07	March of Swirling Mist
+83	e46d0b57-5eec-4ab6-b9a7-a5c5cc01cc34	Galadriel's Dismissal
+84	bda83ef4-e345-495d-878c-4da171f997ba	Elvish Warmaster
+85	35d458fb-dfdb-41e4-92e3-f0fd392e1c69	Masterwork of Ingenuity
+86	8ed932ff-986c-4592-ad70-53b3fac80d69	Nurturing Peatland
+87	f8410804-632b-4f18-9a73-6dccc7e4582d	Kazuul's Fury // Kazuul's Cliffs
+88	f0ab7166-9fcf-46e5-af2c-b7f628db4789	Golgari Charm
+89	d646e42b-5635-4798-b633-29c093b66a55	Inspiring Overseer
+90	e366afb3-c447-4bde-b358-41c8568142d5	Sword of Vengeance
+91	5c58353a-fd60-4528-bf0d-669626cda0b2	Ugin, Eye of the Storms
+92	bea3ff6e-7649-4e51-b2ad-763f9ac2d4b8	Renewed Solidarity
+93	69b52907-8aff-4f2a-a391-7d1ab2669b5c	End-Raze Forerunners
+94	134dfb35-0c32-4143-aa63-7701f406b59e	Unmarked Grave
+95	e0f0f290-c83f-4d97-9f5d-786c7136b0d1	Maddening Cacophony
+96	973c49a1-8425-40b9-8bdc-2c2434222314	Sting, the Glinting Dagger
+97	17ce2c17-b69b-4ebf-9c3c-c64e771af101	Alesha, Who Laughs at Fate
+98	17b29350-4f37-4552-8192-4856b15345f9	Smuggler's Share
+99	1ff00f5b-4bf9-4724-8bb5-6b9a9eb0ec7f	Replicating Ring
+100	a450ef56-8511-43e0-bdca-0c25f54ba338	Wild-Magic Sorcerer

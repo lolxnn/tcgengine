@@ -1,0 +1,9 @@
+name: Eldrazi Conscription
+oracle_id: 3635e4e5-e655-45f4-a444-39756f55129a
+layout: normal
+mana_cost: {8}
+type_line: Kindred Enchantment — Eldrazi Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +10/+10 and has trample and annihilator 2. (Whenever it attacks, defending player sacrifices two permanents of their choice.)
+keywords: Enchant

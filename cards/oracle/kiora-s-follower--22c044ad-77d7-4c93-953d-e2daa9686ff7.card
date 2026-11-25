@@ -1,0 +1,8 @@
+(card "Kiora's Follower"
+  (oracle-id "22c044ad-77d7-4c93-953d-e2daa9686ff7")
+  (cost {G}{U})
+  (types creature)
+  (subtypes merfolk)
+  (pt 2 2)
+  ; {T}: Untap another target permanent.
+  (activated (cost (tap)) (target t (permanents other)) (untap t)))

@@ -1,0 +1,8 @@
+name: Smuggler's Share
+oracle_id: 17b29350-4f37-4552-8192-4856b15345f9
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each end step, draw a card for each opponent who drew two or more cards this turn, then create a Treasure token for each opponent who had two or more lands enter the battlefield under their control this turn.
+keywords: Treasure

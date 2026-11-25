@@ -1,0 +1,8 @@
+name: Wild-Magic Sorcerer
+oracle_id: a450ef56-8511-43e0-bdca-0c25f54ba338
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Orc Shaman Sorcerer
+power/toughness: 4/3
+oracle_text:
+  The first spell you cast from exile each turn has cascade. (When you cast your first spell from exile, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)

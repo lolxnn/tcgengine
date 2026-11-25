@@ -1,0 +1,8 @@
+name: The Gaffer
+oracle_id: a177295e-3b58-4e46-a1cb-fc003a7a0848
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Halfling Peasant
+power/toughness: 2/3
+oracle_text:
+  At the beginning of each end step, if you gained 3 or more life this turn, draw a card.

@@ -1,0 +1,12 @@
+name: Ugin, Eye of the Storms
+oracle_id: 5c58353a-fd60-4528-bf0d-669626cda0b2
+layout: normal
+mana_cost: {7}
+type_line: Legendary Planeswalker — Ugin
+loyalty: 7
+oracle_text:
+  When you cast this spell, exile up to one target permanent that's one or more colors.
+  Whenever you cast a colorless spell, exile up to one target permanent that's one or more colors.
+  +2: You gain 3 life and draw a card.
+  0: Add {C}{C}{C}.
+  −11: Search your library for any number of colorless nonland cards, exile them, then shuffle. Until end of turn, you may cast those cards without paying their mana costs.

@@ -655,6 +655,8 @@ impl Game {
                         .objects()
                         .into_iter()
                         .filter(|&o| !(sacrifice && self.sac_forbidden(p, o)))
+                        // 601.2a: the card being cast is on the stack when its costs are paid.
+                        .filter(|&o| self.casting_probe.get() != Some(o))
                         .collect();
                     if (c.len() as u32) < *count {
                         return Afford::Unpayable;

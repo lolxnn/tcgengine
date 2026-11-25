@@ -1,0 +1,9 @@
+name: Maddening Cacophony
+oracle_id: e0f0f290-c83f-4d97-9f5d-786c7136b0d1
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Kicker {3}{U}
+  Each opponent mills eight cards. If this spell was kicked, instead each opponent mills half their library, rounded up.
+keywords: Mill, Kicker

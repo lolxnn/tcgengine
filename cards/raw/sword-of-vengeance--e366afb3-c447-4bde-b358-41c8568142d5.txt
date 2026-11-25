@@ -1,0 +1,9 @@
+name: Sword of Vengeance
+oracle_id: e366afb3-c447-4bde-b358-41c8568142d5
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+0 and has first strike, vigilance, trample, and haste.
+  Equip {3}
+keywords: Equip

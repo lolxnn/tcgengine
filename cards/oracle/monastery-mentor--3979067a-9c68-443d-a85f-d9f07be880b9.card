@@ -1,0 +1,12 @@
+(card "Monastery Mentor"
+  (oracle-id "3979067a-9c68-443d-a85f-d9f07be880b9")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human monk)
+  (pt 2 2)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess)
+  ; Whenever you cast a noncreature spell, create a 1/1 white Monk creature token with prowess.
+  (triggered (casts s (not creature) :by you)
+    (create-tokens 1
+      (token "Monk" (types creature) (subtypes monk) (colors white) (pt 1 1) (keyword prowess)))))

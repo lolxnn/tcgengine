@@ -1,0 +1,13 @@
+(card "Scavenging Ooze"
+  (oracle-id "1ff25f67-36a7-4cfa-a2b1-2135b5b6fb67")
+  (cost {1}{G})
+  (types creature)
+  (subtypes ooze)
+  (pt 2 2)
+  ; {G}: Exile target card from a graveyard. If it was a creature card, put a +1/+1 counter on this creature and you gain 1 life.
+  (activated (cost {G})
+    (target t (cards-in (players) graveyard any))
+    (exile t)
+    (if (was t creature)
+      (put-counters this +1/+1 1)
+      (gain-life you 1))))

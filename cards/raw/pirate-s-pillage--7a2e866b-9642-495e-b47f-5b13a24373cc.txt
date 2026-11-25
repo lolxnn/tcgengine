@@ -1,0 +1,9 @@
+name: Pirate's Pillage
+oracle_id: 7a2e866b-9642-495e-b47f-5b13a24373cc
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, discard a card.
+  Draw two cards and create two Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

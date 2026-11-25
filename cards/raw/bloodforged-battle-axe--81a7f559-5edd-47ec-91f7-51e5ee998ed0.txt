@@ -1,0 +1,10 @@
+name: Bloodforged Battle-Axe
+oracle_id: 81a7f559-5edd-47ec-91f7-51e5ee998ed0
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+0.
+  Whenever equipped creature deals combat damage to a player, create a token that's a copy of this Equipment.
+  Equip {2}
+keywords: Equip

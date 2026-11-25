@@ -1,0 +1,7 @@
+name: Awakening Zone
+oracle_id: f955bc96-d602-4142-a9a2-87009cc7028c
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, you may create a 0/1 colorless Eldrazi Spawn creature token. It has "Sacrifice this token: Add {C}."

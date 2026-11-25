@@ -242,13 +242,38 @@ impl Game {
 
     /// 601.2c, 115.1: whether each target slot that needs a target has a candidate. A slot
     /// that may take none ("up to three") needs nothing; one whose candidates depend on an
-    /// earlier choice (cards in the targeted player's graveyard) is checked when it's chosen.
+    /// earlier choice (cards in the targeted player's graveyard) needs one for some choice of that
+    /// target; with more it depends on, it is checked when it's chosen.
     pub(super) fn targets_possible(&self, ctx: Ctx, env: &[Value], slots: &[tcg_ir::Target]) -> bool {
-        slots.iter().all(|t| {
-            t.min == 0
-                || t.mode.is_some()
-                || alloc::format!("{:?}", t.from).contains("Var(")
-                || !target_candidates(self, ctx, env, &t.from).is_empty()
+        slots.iter().enumerate().all(|(i, t)| {
+            if t.min == 0 || t.mode.is_some() {
+                return true;
+            }
+            let from = alloc::format!("{:?}", t.from);
+            if !from.contains("Var(") {
+                return !target_candidates(self, ctx, env, &t.from).is_empty();
+            }
+            // Goblin Welder: an artifact whose controller has an artifact card in their graveyard.
+            let earlier = slots[..i].iter().find(|e| {
+                let var = alloc::format!("Var({:?})", e.bind);
+                e.min == 1
+                    && e.max == 1
+                    && e.count.is_none()
+                    && e.mode.is_none()
+                    && from.contains(&var)
+                    && !from.replace(&var, "").contains("Var(")
+            });
+            let Some(e) = earlier else { return true };
+            let bind = usize::from(e.bind.0);
+            target_candidates(self, ctx, env, &e.from).into_iter().any(|c| {
+                let mut env = env.to_vec();
+                env.resize(env.len().max(bind + 1), Value::None);
+                env[bind] = match c {
+                    TargetChoice::Object(o) => Value::Object(o),
+                    TargetChoice::Player(p) => Value::Player(p),
+                };
+                target_candidates(self, ctx, &env, &t.from).iter().any(|x| *x != c || !t.other_than.contains(&e.bind))
+            })
         })
     }
 

@@ -1,0 +1,7 @@
+name: Elvish Warmaster
+oracle_id: bda83ef4-e345-495d-878c-4da171f997ba
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): It doesn't matter how many Elves enter the battlefield under your control. The ability creates only one Elf Warrior creature token.
+- 2021-02-05 (wotc): Once the triggered ability has triggered once during a turn, it can't trigger again, even if the triggered ability is still on the stack, has been countered, or has otherwise left the stack.
+- 2021-02-05 (wotc): The activated ability affects only Elves you control as the ability resolves. Elves you begin to control later in the turn won't get the bonuses. Creatures you control that become Elves later in the turn won't get the bonuses, and Elves you control that got the bonuses that stop being Elves later in the turn won't lose them.

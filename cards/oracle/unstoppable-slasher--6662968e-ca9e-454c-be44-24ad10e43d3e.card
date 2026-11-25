@@ -1,0 +1,16 @@
+(card "Unstoppable Slasher"
+  (oracle-id "6662968e-ca9e-454c-be44-24ad10e43d3e")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie assassin)
+  (pt 2 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever this creature deals combat damage to a player, they lose half their life, rounded up.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (lose-life p (/ (+ (life p) 1) 2)))
+  ; When this creature dies, if it had no counters on it, return it to the battlefield tapped under its owner's control with two stun counters on it.
+  (triggered (dies x (is this)) :if (= (counters x any) 0)
+    (let card (new-object x))
+    (if (holds card (in-zone graveyard))
+      (move card :to battlefield :tapped :under (owner-of card) :with-counters stun 2))))

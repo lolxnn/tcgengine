@@ -1,0 +1,10 @@
+(card "Pirate's Pillage"
+  (oracle-id "7a2e866b-9642-495e-b47f-5b13a24373cc")
+  (cost {3}{R})
+  (types sorcery)
+  ; As an additional cost to cast this spell, discard a card.
+  ; Draw two cards and create two Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")
+  (spell
+    (additional-cost (cost (discard d (cards-in you hand))))
+    (draw you 2)
+    (create-treasures 2)))

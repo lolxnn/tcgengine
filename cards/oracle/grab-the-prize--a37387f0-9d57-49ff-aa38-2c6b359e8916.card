@@ -1,0 +1,12 @@
+(card "Grab the Prize"
+  (oracle-id "a37387f0-9d57-49ff-aa38-2c6b359e8916")
+  (cost {1}{R})
+  (types sorcery)
+  ; As an additional cost to cast this spell, discard a card.
+  ; Draw two cards. If the discarded card wasn't a land card, Grab the Prize deals 2 damage to each opponent.
+  ; (The discard is looked back on: the card may have left the graveyard since, 608.2h.)
+  (spell
+    (additional-cost (cost (discard d (cards-in you hand))))
+    (draw you 2)
+    (if (= (this-turn (discarded x (and land (is d)))) 0)
+      (together (for-each p (opponents) (damage this 2 p))))))

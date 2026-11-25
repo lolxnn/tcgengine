@@ -1,0 +1,9 @@
+name: Fire Nation Palace
+oracle_id: f2000fb8-39c6-4ad6-a020-5245faaa1eba
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a basic land.
+  {T}: Add {R}.
+  {1}{R}, {T}: Target creature you control gains firebending 4 until end of turn. (Whenever it attacks, add {R}{R}{R}{R}. This mana lasts until end of combat.)

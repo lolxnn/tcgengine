@@ -1,0 +1,16 @@
+(card "Meren of Clan Nel Toth"
+  (oracle-id "0310dfdb-0498-488d-9f1a-279f8239e024")
+  (cost {2}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human shaman)
+  (pt 3 4)
+  ; Whenever another creature you control dies, you get an experience counter.
+  (triggered (dies x (and creature other (controlled-by you)))
+    (put-counters you experience 1))
+  ; At the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand.
+  (triggered (step-begins end :of you)
+    (target t (cards-in you graveyard creature))
+    (if (<= (mana-value t) (counters you experience))
+      (move t :to battlefield)
+      :else (move t :to hand))))

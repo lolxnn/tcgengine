@@ -1,0 +1,8 @@
+name: Kiora's Follower
+oracle_id: 22c044ad-77d7-4c93-953d-e2daa9686ff7
+layout: normal
+mana_cost: {G}{U}
+type_line: Creature — Merfolk
+power/toughness: 2/2
+oracle_text:
+  {T}: Untap another target permanent.

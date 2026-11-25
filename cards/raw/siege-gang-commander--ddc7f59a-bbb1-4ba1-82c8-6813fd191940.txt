@@ -1,0 +1,9 @@
+name: Siege-Gang Commander
+oracle_id: ddc7f59a-bbb1-4ba1-82c8-6813fd191940
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Goblin
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, create three 1/1 red Goblin creature tokens.
+  {1}{R}, Sacrifice a Goblin: This creature deals 2 damage to any target.

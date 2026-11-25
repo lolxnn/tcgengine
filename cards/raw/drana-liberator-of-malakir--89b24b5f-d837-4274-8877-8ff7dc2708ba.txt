@@ -1,0 +1,10 @@
+name: Drana, Liberator of Malakir
+oracle_id: 89b24b5f-d837-4274-8877-8ff7dc2708ba
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Legendary Creature — Vampire Ally
+power/toughness: 2/3
+oracle_text:
+  Flying, first strike
+  Whenever Drana deals combat damage to a player, put a +1/+1 counter on each attacking creature you control.
+keywords: Flying, First strike

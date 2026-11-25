@@ -1,0 +1,7 @@
+(card "Deserted Temple"
+  (oracle-id "9f12bf9a-6e1a-4377-b4af-e8cabd3ee58a")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Untap target land.
+  (activated (cost {1} (tap)) (target t (permanents land)) (untap t)))

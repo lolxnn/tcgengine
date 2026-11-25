@@ -1,0 +1,12 @@
+(card "Losheel, Clockwork Scholar"
+  (oracle-id "f8c2a972-e38f-47e5-a355-6f30ad09b1ae")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elephant artificer)
+  (pt 2 4)
+  ; Prevent all combat damage that would be dealt to attacking artifact creatures you control.
+  (static (prevent (dealt-damage :to-object (o (and artifact creature attacking (controlled-by you))) :combat)))
+  ; Whenever one or more artifact creatures you control enter, draw a card. This ability triggers only once each turn.
+  (triggered (one-or-more (enters x (and artifact creature (controlled-by you)))) :once-each-turn
+    (draw you 1)))

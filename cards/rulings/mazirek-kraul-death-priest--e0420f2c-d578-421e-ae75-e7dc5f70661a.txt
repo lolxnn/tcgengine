@@ -1,0 +1,8 @@
+name: Mazirek, Kraul Death Priest
+oracle_id: e0420f2c-d578-421e-ae75-e7dc5f70661a
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): A legendary permanent that is put into a graveyard because of the "legend rule" isn't sacrificed.
+- 2020-08-07 (wotc): If you sacrifice Mazirek and other permanents at the same time, Mazirek's last ability triggers for the other permanents.
+- 2020-08-07 (wotc): If you sacrifice a permanent as part of casting a spell or activating an ability, Mazirek's last ability will resolve before that spell or ability.
+- 2020-08-07 (wotc): Mazirek's last ability is a triggered ability, not an activated ability. It doesn't allow you to sacrifice a permanent whenever you want; rather, you need some other way of sacrificing permanents.

@@ -1,0 +1,8 @@
+name: Disciple of Bolas
+oracle_id: 8f2c8498-5b10-4ec7-8678-598c90987556
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Wizard
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, sacrifice another creature. You gain X life and draw X cards, where X is that creature's power.

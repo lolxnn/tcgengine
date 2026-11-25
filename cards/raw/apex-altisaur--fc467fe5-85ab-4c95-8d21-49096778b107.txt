@@ -1,0 +1,10 @@
+name: Apex Altisaur
+oracle_id: fc467fe5-85ab-4c95-8d21-49096778b107
+layout: normal
+mana_cost: {7}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 10/10
+oracle_text:
+  When this creature enters, it fights up to one target creature you don't control.
+  Enrage — Whenever this creature is dealt damage, it fights up to one target creature you don't control.
+keywords: Enrage, Fight

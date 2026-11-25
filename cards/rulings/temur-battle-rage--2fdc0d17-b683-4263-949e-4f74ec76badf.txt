@@ -1,0 +1,6 @@
+name: Temur Battle Rage
+oracle_id: 2fdc0d17-b683-4263-949e-4f74ec76badf
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Temur Battle Rage checks whether you control a creature with power 4 or greater as it resolves. If you do, the target creature has trample until end of turn even if you no longer control a creature with power 4 or greater later in the turn.
+- 2023-07-28 (wotc): If an attacking creature with double strike and trample destroys all of its blocking creatures with first-strike combat damage, all of its normal combat damage is assigned to the player, planeswalker, or battle that creature's attacking.

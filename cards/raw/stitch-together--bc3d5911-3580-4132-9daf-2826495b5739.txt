@@ -1,0 +1,9 @@
+name: Stitch Together
+oracle_id: bc3d5911-3580-4132-9daf-2826495b5739
+layout: normal
+mana_cost: {B}{B}
+type_line: Sorcery
+oracle_text:
+  Return target creature card from your graveyard to your hand.
+  Threshold — Return that card from your graveyard to the battlefield instead if there are seven or more cards in your graveyard.
+keywords: Threshold

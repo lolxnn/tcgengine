@@ -1,0 +1,14 @@
+(card "Twitching Doll"
+  (oracle-id "fd6e1967-237a-41f6-bbf4-2c869f9447c8")
+  (cost {1}{G})
+  (types artifact creature)
+  (subtypes spider toy)
+  (pt 2 2)
+  ; {T}: Add one mana of any color. Put a nest counter on this creature.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G))
+    (put-counters this nest 1))
+  ; {T}, Sacrifice this creature: Create a 2/2 green Spider creature token with reach for each counter on this creature. Activate only as a sorcery.
+  (activated (cost (tap) (sacrifice s (permanents (is this)))) :sorcery
+    (create-tokens (counters this any)
+      (token "Spider" (types creature) (subtypes spider) (colors green) (pt 2 2) (keyword reach)))))

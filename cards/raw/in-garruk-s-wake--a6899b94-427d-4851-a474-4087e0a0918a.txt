@@ -1,0 +1,7 @@
+name: In Garruk's Wake
+oracle_id: a6899b94-427d-4851-a474-4087e0a0918a
+layout: normal
+mana_cost: {7}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures you don't control and all planeswalkers you don't control.

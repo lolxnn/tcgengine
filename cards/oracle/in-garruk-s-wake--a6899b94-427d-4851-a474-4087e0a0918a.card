@@ -1,0 +1,6 @@
+(card "In Garruk's Wake"
+  (oracle-id "a6899b94-427d-4851-a474-4087e0a0918a")
+  (cost {7}{B}{B})
+  (types sorcery)
+  ; Destroy all creatures you don't control and all planeswalkers you don't control.
+  (spell (destroy (permanents (and (or creature planeswalker) (not (controlled-by you)))))))

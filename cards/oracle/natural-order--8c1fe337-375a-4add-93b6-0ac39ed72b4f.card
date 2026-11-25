@@ -1,0 +1,11 @@
+(card "Natural Order"
+  (oracle-id "8c1fe337-375a-4add-93b6-0ac39ed72b4f")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a green creature.
+  ; Search your library for a green creature card, put it onto the battlefield, then shuffle.
+  (spell
+    (additional-cost (cost (sacrifice s (permanents (and creature (color green) (controlled-by you))))))
+    (search c you library (and creature (color green)) 1)
+    (move c :to battlefield)
+    (shuffle you)))

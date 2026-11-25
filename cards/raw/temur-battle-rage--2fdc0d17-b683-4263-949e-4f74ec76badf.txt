@@ -1,0 +1,9 @@
+name: Temur Battle Rage
+oracle_id: 2fdc0d17-b683-4263-949e-4f74ec76badf
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Target creature gains double strike until end of turn.
+  Ferocious — That creature also gains trample until end of turn if you control a creature with power 4 or greater.
+keywords: Ferocious

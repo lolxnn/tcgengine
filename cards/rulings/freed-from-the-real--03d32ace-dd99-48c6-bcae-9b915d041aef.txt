@@ -1,0 +1,5 @@
+name: Freed from the Real
+oracle_id: 03d32ace-dd99-48c6-bcae-9b915d041aef
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): Only the player who controls Freed from the Real can activate its abilities. This might not be the controller of the enchanted creature.

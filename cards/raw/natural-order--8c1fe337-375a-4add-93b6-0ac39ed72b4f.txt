@@ -1,0 +1,8 @@
+name: Natural Order
+oracle_id: 8c1fe337-375a-4add-93b6-0ac39ed72b4f
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a green creature.
+  Search your library for a green creature card, put it onto the battlefield, then shuffle.

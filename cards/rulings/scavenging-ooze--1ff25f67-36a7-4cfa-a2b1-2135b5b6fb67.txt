@@ -1,0 +1,5 @@
+name: Scavenging Ooze
+oracle_id: 1ff25f67-36a7-4cfa-a2b1-2135b5b6fb67
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If the target card is an illegal target when the ability tries to resolve, it won't resolve and none of its effects will happen. No +1/+1 counter will be put on Scavenging Ooze and you won't gain life. Notably, this means that if you activate Scavenging Ooze's ability multiple times targeting the same creature card, only the first instance of the ability to resolve will have any effect.

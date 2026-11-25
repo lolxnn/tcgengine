@@ -257,7 +257,7 @@
 (test "Big Score: it can't discard itself; with no other card it can't be cast"
   (player A (hand "Big Score") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
-  (action 1 precombat-main A cast "Big Score" ())
+  (action 1 precombat-main A check "Cast Big Score" no)
   (assert hand A "Big Score" 1)
   (assert permanents A "Treasure" 0)
   (assert tapped-count "Mountain" yes 0)

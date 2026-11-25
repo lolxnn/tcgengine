@@ -1,0 +1,10 @@
+(card "Gleaming Splendor"
+  (oracle-id "c01aeaa5-1d3b-4493-9575-30175dcd780d")
+  (cost {1}{W})
+  (types enchantment)
+  ; Whenever an opponent draws their second card each turn, you create a Treasure token.
+  (triggered (draws p (opponents)) :nth 2 (create-treasures 1))
+  ; {2}{W}: Two target players each draw a card.
+  (activated (cost {2}{W})
+    (target ps (players) :count 2)
+    (together (for-each p ps (draw p 1)))))

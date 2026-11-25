@@ -1,0 +1,8 @@
+(card "Fell the Mighty"
+  (oracle-id "1fbb2a7c-8093-4729-b8fe-cf032d99470f")
+  (cost {4}{W})
+  (types sorcery)
+  ; Destroy all creatures with power greater than target creature's power.
+  (spell
+    (target t creature-permanent)
+    (destroy (permanents (and creature (power > (power t)))))))

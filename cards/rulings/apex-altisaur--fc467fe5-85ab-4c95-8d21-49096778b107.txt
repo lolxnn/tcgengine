@@ -1,0 +1,6 @@
+name: Apex Altisaur
+oracle_id: fc467fe5-85ab-4c95-8d21-49096778b107
+source: Scryfall rulings API
+
+- 2019-08-23 (wotc): If Apex Altisaur fights a creature while either of its abilities is resolving, being dealt damage this way causes its second ability to trigger. It may fight several times in a row this way.
+- 2019-08-23 (wotc): If the target creature is an illegal target when Apex Altisaur's last ability tries to resolve, the ability doesn't resolve. If it's a legal target but Apex Altisaur is no longer on the battlefield when the ability resolves (perhaps because it has already died from picking too many fights) the target creature won't deal or be dealt damage.

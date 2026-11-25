@@ -1,0 +1,9 @@
+name: Gleaming Splendor
+oracle_id: c01aeaa5-1d3b-4493-9575-30175dcd780d
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent draws their second card each turn, you create a Treasure token.
+  {2}{W}: Two target players each draw a card.
+keywords: Treasure

@@ -1,0 +1,10 @@
+name: Archfiend of Depravity
+oracle_id: af247e2f-b271-4f5b-ab98-4579d2c17c21
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Demon
+power/toughness: 5/4
+oracle_text:
+  Flying
+  At the beginning of each opponent's end step, that player chooses up to two creatures they control, then sacrifices the rest.
+keywords: Flying

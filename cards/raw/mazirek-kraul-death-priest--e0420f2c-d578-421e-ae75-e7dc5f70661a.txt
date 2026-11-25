@@ -1,0 +1,10 @@
+name: Mazirek, Kraul Death Priest
+oracle_id: e0420f2c-d578-421e-ae75-e7dc5f70661a
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Legendary Creature — Insect Shaman
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Whenever a player sacrifices another permanent, put a +1/+1 counter on each creature you control.
+keywords: Flying

@@ -1,0 +1,5 @@
+name: Siege-Gang Commander
+oracle_id: ddc7f59a-bbb1-4ba1-82c8-6813fd191940
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): You can sacrifice any Goblin you control to activate Siege-Gang Commander's activated ability, including Siege-Gang Commander itself.

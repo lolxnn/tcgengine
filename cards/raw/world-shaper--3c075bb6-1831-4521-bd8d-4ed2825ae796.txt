@@ -1,0 +1,10 @@
+name: World Shaper
+oracle_id: 3c075bb6-1831-4521-bd8d-4ed2825ae796
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Merfolk Shaman
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature attacks, you may mill three cards.
+  When this creature dies, return all land cards from your graveyard to the battlefield tapped.
+keywords: Mill

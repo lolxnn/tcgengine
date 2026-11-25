@@ -1,0 +1,10 @@
+(card "The Gaffer"
+  (oracle-id "a177295e-3b58-4e46-a1cb-fc003a7a0848")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling peasant)
+  (pt 2 3)
+  ; At the beginning of each end step, if you gained 3 or more life this turn, draw a card.
+  (triggered (step-begins end) :if (>= (life-gained-this-turn you) 3)
+    (draw you 1)))

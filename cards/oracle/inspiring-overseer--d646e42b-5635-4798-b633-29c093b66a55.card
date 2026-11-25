@@ -1,0 +1,12 @@
+(card "Inspiring Overseer"
+  (oracle-id "d646e42b-5635-4798-b633-29c093b66a55")
+  (cost {2}{W})
+  (types creature)
+  (subtypes angel cleric)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you gain 1 life and draw a card.
+  (triggered (enters x (is this))
+    (gain-life you 1)
+    (draw you 1)))

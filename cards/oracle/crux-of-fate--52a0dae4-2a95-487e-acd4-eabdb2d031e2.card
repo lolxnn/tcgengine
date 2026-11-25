@@ -1,0 +1,11 @@
+(card "Crux of Fate"
+  (oracle-id "52a0dae4-2a95-487e-acd4-eabdb2d031e2")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Choose one —
+  (spell
+    (choose-one
+      ; • Destroy all Dragon creatures.
+      (mode (destroy (permanents (and creature (subtype dragon)))))
+      ; • Destroy all non-Dragon creatures.
+      (mode (destroy (permanents (and creature (not (subtype dragon)))))))))

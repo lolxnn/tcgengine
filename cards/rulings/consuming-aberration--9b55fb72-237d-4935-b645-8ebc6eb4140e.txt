@@ -1,0 +1,7 @@
+name: Consuming Aberration
+oracle_id: 9b55fb72-237d-4935-b645-8ebc6eb4140e
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack without resolving.
+- 2024-11-08 (wotc): If an opponent has no land cards in their library, all the cards from that library will be revealed and put into their graveyard.
+- 2024-11-08 (wotc): The ability that defines Consuming Aberration's power and toughness works in all zones, not just the battlefield.

@@ -588,7 +588,7 @@
 (test "Thrill of Possibility: can't be cast with no other card to discard (ruling)"
   (player A (hand "Thrill of Possibility") (battlefield "Mountain" "Mountain"))
   (player B)
-  (action 1 precombat-main A cast "Thrill of Possibility" ())
+  (action 1 precombat-main A check "Cast Thrill of Possibility" no)
   (assert hand A - 1)
   (assert graveyard A - 0)
   (stop 1 end))

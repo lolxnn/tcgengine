@@ -1,0 +1,9 @@
+name: Morophon, the Boundless
+oracle_id: bf418a2f-e639-4e52-9cad-5a0713a1829b
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to other creatures you control of the chosen type may become lethal if Morophon leaves the battlefield during that turn.
+- 2019-06-14 (wotc): Cost reduction effects are applied after other cost modifiers, so Morophon can reduce additional costs or alternative costs of spells of the chosen type.
+- 2019-06-14 (wotc): If a spell has hybrid mana symbols in its mana cost, you choose which half you will be paying before determining the total cost. For example, if a spell of the chosen type costs {2}{W/U}{W/U}, you may choose for the cost to be {2}{W}{U} and then reduce it to {2}.
+- 2019-06-14 (wotc): Morophon's effect reduces the total cost by up to one mana of each color. For example, if a spell of the chosen type costs {4}{R}{W}{W}, it will cost {4}{W} after applying Morophon's effect.
+- 2019-06-14 (wotc): You must choose an existing creature type, such as Sliver or Warrior. Card types such as artifact, and supertypes such as legendary or snow, can't be chosen.

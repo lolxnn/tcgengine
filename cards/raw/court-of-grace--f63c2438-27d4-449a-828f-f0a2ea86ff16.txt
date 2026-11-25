@@ -1,0 +1,8 @@
+name: Court of Grace
+oracle_id: f63c2438-27d4-449a-828f-f0a2ea86ff16
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, you become the monarch.
+  At the beginning of your upkeep, create a 1/1 white Spirit creature token with flying. If you're the monarch, create a 4/4 white Angel creature token with flying instead.

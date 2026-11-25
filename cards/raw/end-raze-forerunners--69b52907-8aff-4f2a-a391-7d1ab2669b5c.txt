@@ -1,0 +1,10 @@
+name: End-Raze Forerunners
+oracle_id: 69b52907-8aff-4f2a-a391-7d1ab2669b5c
+layout: normal
+mana_cost: {5}{G}{G}{G}
+type_line: Creature — Boar
+power/toughness: 7/7
+oracle_text:
+  Vigilance, trample, haste
+  When this creature enters, other creatures you control get +2/+2 and gain vigilance and trample until end of turn.
+keywords: Vigilance, Haste, Trample

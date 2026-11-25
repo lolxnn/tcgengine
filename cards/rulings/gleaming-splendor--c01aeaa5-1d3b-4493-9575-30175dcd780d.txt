@@ -1,0 +1,6 @@
+name: Gleaming Splendor
+oracle_id: c01aeaa5-1d3b-4493-9575-30175dcd780d
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): Gleaming Splendor doesn't need to have been under your control when the first card is drawn for its ability to trigger. As long as you control it when an opponent draws their second card in a turn, that ability will trigger. The ability can trigger only once each turn for each opponent.
+- 2026-06-29 (wotc): Gleaming Splendor's activated ability requires two different target players. You cannot target the same player twice with a single activation of the ability.

@@ -1,0 +1,11 @@
+(card "Dragonmaster Outcast"
+  (oracle-id "b6fb79c3-cd32-4045-8177-e52841eea65b")
+  (cost {R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 1 1)
+  ; At the beginning of your upkeep, if you control six or more lands, create a 5/5 red Dragon creature token with flying.
+  (triggered (step-begins upkeep :of you)
+    :if (>= (count (permanents (and land (controlled-by you)))) 6)
+    (create-tokens 1
+      (token "Dragon" (types creature) (subtypes dragon) (colors red) (pt 5 5) (keyword flying)))))

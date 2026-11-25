@@ -1,0 +1,8 @@
+name: Deserted Temple
+oracle_id: 9f12bf9a-6e1a-4377-b4af-e8cabd3ee58a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Untap target land.

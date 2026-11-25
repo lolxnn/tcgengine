@@ -1,0 +1,9 @@
+name: Elvish Warmaster
+oracle_id: bda83ef4-e345-495d-878c-4da171f997ba
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 2/2
+oracle_text:
+  Whenever one or more other Elves you control enter, create a 1/1 green Elf Warrior creature token. This ability triggers only once each turn.
+  {5}{G}{G}: Elves you control get +2/+2 and gain deathtouch until end of turn.

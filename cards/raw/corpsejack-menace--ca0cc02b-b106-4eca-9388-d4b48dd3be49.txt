@@ -1,0 +1,8 @@
+name: Corpsejack Menace
+oracle_id: ca0cc02b-b106-4eca-9388-d4b48dd3be49
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Creature — Fungus
+power/toughness: 4/4
+oracle_text:
+  If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on it instead.

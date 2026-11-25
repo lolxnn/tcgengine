@@ -1,0 +1,8 @@
+name: Patriarch's Bidding
+oracle_id: 25fc3bc2-d852-4f52-9adb-c7e35c06f3af
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Any player may choose a creature type that's already been chosen. Doing so won't affect which creature cards are returned to the battlefield.
+- 2021-06-18 (wotc): Each player may choose any creature type, even if they don't have any creature cards of that type in their graveyard.
+- 2021-06-18 (wotc): The player whose turn it is chooses a creature type first, followed by each other player in turn order. Then, all creature cards that have one or more of the chosen types are returned to the battlefield at the same time.
+- 2021-06-18 (wotc): You must choose a creature type, such as Elf or Shaman. You can't choose other card types such as artifact or supertypes such as legendary.

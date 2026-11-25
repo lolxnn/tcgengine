@@ -1,0 +1,9 @@
+name: Witty Roastmaster
+oracle_id: 34edbf1b-0826-49f1-a04d-15cc8c543b22
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Devil Citizen
+power/toughness: 3/2
+oracle_text:
+  Alliance — Whenever another creature you control enters, this creature deals 1 damage to each opponent.
+keywords: Alliance

@@ -1,0 +1,11 @@
+name: Malcolm, Alluring Scoundrel
+oracle_id: 3bba3b36-f8d7-4fd6-892a-797226210b6e
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Siren Pirate
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Flying
+  Whenever Malcolm deals combat damage to a player, put a chorus counter on it. Draw a card, then discard a card. If there are four or more chorus counters on Malcolm, you may cast the discarded card without paying its mana cost.
+keywords: Flying, Flash

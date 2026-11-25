@@ -1,0 +1,10 @@
+name: The Grey Havens
+oracle_id: a1a9695e-073b-4a65-b3ec-2cfddc23202a
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  When The Grey Havens enters, scry 1.
+  {T}: Add {C}.
+  {T}: Add one mana of any color among legendary creature cards in your graveyard.
+keywords: Scry

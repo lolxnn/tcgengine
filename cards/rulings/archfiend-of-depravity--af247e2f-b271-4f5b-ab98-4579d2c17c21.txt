@@ -1,0 +1,6 @@
+name: Archfiend of Depravity
+oracle_id: af247e2f-b271-4f5b-ab98-4579d2c17c21
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): The opponent chooses which creatures to spare, if any, as the ability resolves. This choice doesn't target the creatures.
+- 2014-11-24 (wotc): The opponent may choose to spare one or no creatures. If the player doesn't choose any creatures, they will sacrifice all creatures they control.

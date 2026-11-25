@@ -1,0 +1,8 @@
+name: Goblin Welder
+oracle_id: 9fc28e1f-f4ea-4bf8-9442-a36dba3b3b29
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Artificer
+power/toughness: 1/1
+oracle_text:
+  {T}: Choose target artifact a player controls and target artifact card in that player's graveyard. If both targets are still legal as this ability resolves, that player simultaneously sacrifices the artifact and returns the artifact card to the battlefield.

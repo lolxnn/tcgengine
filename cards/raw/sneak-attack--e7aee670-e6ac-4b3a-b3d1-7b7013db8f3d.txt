@@ -1,0 +1,7 @@
+name: Sneak Attack
+oracle_id: e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d
+layout: normal
+mana_cost: {3}{R}
+type_line: Enchantment
+oracle_text:
+  {R}: You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice the creature at the beginning of the next end step.

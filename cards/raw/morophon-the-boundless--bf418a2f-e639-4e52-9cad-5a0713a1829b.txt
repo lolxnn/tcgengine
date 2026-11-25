@@ -1,0 +1,12 @@
+name: Morophon, the Boundless
+oracle_id: bf418a2f-e639-4e52-9cad-5a0713a1829b
+layout: normal
+mana_cost: {7}
+type_line: Legendary Creature — Shapeshifter
+power/toughness: 6/6
+oracle_text:
+  Changeling (This card is every creature type.)
+  As Morophon enters, choose a creature type.
+  Spells of the chosen type you cast cost {W}{U}{B}{R}{G} less to cast. This effect reduces only the amount of colored mana you pay.
+  Other creatures you control of the chosen type get +1/+1.
+keywords: Changeling

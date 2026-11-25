@@ -1,0 +1,14 @@
+(card "Maddening Cacophony"
+  (oracle-id "e0f0f290-c83f-4d97-9f5d-786c7136b0d1")
+  (cost {1}{U})
+  (types sorcery)
+  ; Kicker {3}{U}
+  (keyword kicker {3}{U})
+  ; Each opponent mills eight cards. If this spell was kicked, instead each opponent mills half their library, rounded up.
+  (spell
+    (together
+      (for-each p (opponents)
+        (if (kicked)
+          (mill p (/ (+ (count (cards-in p library)) 1) 2))
+          :else
+          (mill p 8))))))

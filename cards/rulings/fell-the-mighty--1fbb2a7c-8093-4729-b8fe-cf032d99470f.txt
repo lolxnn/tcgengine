@@ -1,0 +1,7 @@
+name: Fell the Mighty
+oracle_id: 1fbb2a7c-8093-4729-b8fe-cf032d99470f
+source: Scryfall rulings API
+
+- 2014-11-07 (wotc): Fell the Mighty won't destroy the target creature.
+- 2014-11-07 (wotc): If the target creature is an illegal target when Fell the Mighty tries to resolve, Fell the Mighty won't resolve and none of its effects will happen. No creatures will be destroyed.
+- 2014-11-07 (wotc): Use the power of the target creature as Fell the Mighty resolves to determine which creatures are destroyed. Fell the Mighty doesn't target any of those creatures, so a creature with hexproof or protection from white will be destroyed if its power is high enough.

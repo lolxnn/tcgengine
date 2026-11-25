@@ -1,0 +1,9 @@
+name: Consuming Aberration
+oracle_id: 9b55fb72-237d-4935-b645-8ebc6eb4140e
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Creature — Horror
+power/toughness: */*
+oracle_text:
+  Consuming Aberration's power and toughness are each equal to the number of cards in your opponents' graveyards.
+  Whenever you cast a spell, each opponent reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.

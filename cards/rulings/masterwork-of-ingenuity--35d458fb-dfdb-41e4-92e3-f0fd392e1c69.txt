@@ -1,0 +1,5 @@
+name: Masterwork of Ingenuity
+oracle_id: 35d458fb-dfdb-41e4-92e3-f0fd392e1c69
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Masterwork of Ingenuity enters the battlefield unattached. It doesn't enter attached to the same creature as the Equipment it copies.

@@ -1,0 +1,8 @@
+name: March of Swirling Mist
+oracle_id: debc69ea-372a-4720-838a-16856cd50b07
+layout: normal
+mana_cost: {X}{U}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, you may exile any number of blue cards from your hand. This spell costs {2} less to cast for each card exiled this way.
+  Up to X target creatures phase out. (While they're phased out, they're treated as though they don't exist. Each one phases in before its controller untaps during their next untap step.)

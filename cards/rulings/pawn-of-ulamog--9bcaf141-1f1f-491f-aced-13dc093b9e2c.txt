@@ -1,0 +1,6 @@
+name: Pawn of Ulamog
+oracle_id: 9bcaf141-1f1f-491f-aced-13dc093b9e2c
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): If multiple nontoken creatures you control (possibly including Pawn of Ulamog itself) are put into their owners' graveyards at the same time, Pawn of Ulamog's triggered ability will trigger that many times.
+- 2010-06-15 (wotc): If you control more than one Pawn of Ulamog and a nontoken creature you control is put into a graveyard, each of those Pawns' abilities will trigger. You may put up to that many Eldrazi Spawn tokens onto the battlefield.

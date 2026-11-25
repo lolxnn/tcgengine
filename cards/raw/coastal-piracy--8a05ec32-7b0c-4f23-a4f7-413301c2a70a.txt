@@ -1,0 +1,7 @@
+name: Coastal Piracy
+oracle_id: 8a05ec32-7b0c-4f23-a4f7-413301c2a70a
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control deals combat damage to an opponent, you may draw a card.

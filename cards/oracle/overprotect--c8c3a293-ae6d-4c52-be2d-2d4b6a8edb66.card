@@ -1,0 +1,13 @@
+(card "Overprotect"
+  (oracle-id "c8c3a293-ae6d-4c52-be2d-2d4b6a8edb66")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature you control gets +3/+3 and gains trample, hexproof, and indestructible until end of turn.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn
+      (affect t
+        (modify-pt 3 3)
+        (add-ability (keyword trample))
+        (add-ability (keyword hexproof))
+        (add-ability (keyword indestructible))))))

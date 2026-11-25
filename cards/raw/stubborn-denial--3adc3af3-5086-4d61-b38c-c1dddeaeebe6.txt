@@ -1,0 +1,9 @@
+name: Stubborn Denial
+oracle_id: 3adc3af3-5086-4d61-b38c-c1dddeaeebe6
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Counter target noncreature spell unless its controller pays {1}.
+  Ferocious — If you control a creature with power 4 or greater, counter that spell instead.
+keywords: Ferocious

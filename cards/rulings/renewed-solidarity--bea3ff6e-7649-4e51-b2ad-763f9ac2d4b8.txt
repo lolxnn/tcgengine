@@ -1,0 +1,7 @@
+name: Renewed Solidarity
+oracle_id: bea3ff6e-7649-4e51-b2ad-763f9ac2d4b8
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): Any abilities of the copied token that trigger when that permanent enters will trigger. Any “as [this permanent] enters” or “[this permanent] enters with” abilities of the copied token will also work.
+- 2025-02-07 (wotc): If the last ability creates a copy of a token that is copying something else, then the new token enters as a copy of whatever the original token copied.
+- 2025-02-07 (wotc): When this enchantment’s last ability resolves, for each applicable token you control that entered this turn, create a token that copies the original characteristics of that first token as stated by the effect that created it (unless that first token is copying something else; see below). It doesn’t copy whether that token is tapped or untapped, whether it has any counters on it or Auras or Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.

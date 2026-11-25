@@ -122,7 +122,11 @@ the engine can express far more cards than are written.
    85 of 100; conversion 629,000, blind check of 14 185,000 (targeted players acted in the order they were targeted,
    not in turn order, 101.4: fixed), 60 scenarios 340,000 (with Teysa Karlov "whenever you sacrifice" triggered twice:
    fixed). Also fixed: a "one or more" trigger was doubled by its batch's first event only (603.2d). Skulk is in the
-   prelude: the cards waiting for it are unattempted again.
+   prelude: the cards waiting for it are unattempted again. Ranks 1,497–1,651 (`edhrec-1496`): 89 of 100; conversion
+   678,000, blind check of 14 209,000 (one card moved to the second form), 60 scenarios 356,000 and one more. Fixed: a
+   computed number of targets that came out as one couldn't be answered (601.2c); a second target that depends on the
+   first, and a discard cost, were offered with nothing to choose. Galadriel's Dismissal composes targets that depend
+   on kicker: the other cards of `prose/kicker-dependent-target` may too.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

@@ -1,0 +1,10 @@
+name: Sunscorch Regent
+oracle_id: c8ff464f-0059-4055-a2f2-556fe6db8fbf
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Dragon
+power/toughness: 4/3
+oracle_text:
+  Flying
+  Whenever an opponent casts a spell, put a +1/+1 counter on this creature and you gain 1 life.
+keywords: Flying

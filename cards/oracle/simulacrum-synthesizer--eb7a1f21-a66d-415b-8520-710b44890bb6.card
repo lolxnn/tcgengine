@@ -1,0 +1,12 @@
+(card "Simulacrum Synthesizer"
+  (oracle-id "eb7a1f21-a66d-415b-8520-710b44890bb6")
+  (cost {2}{U})
+  (types artifact)
+  ; When this artifact enters, scry 2.
+  (triggered (enters x (is this)) (scry you 2))
+  ; Whenever another artifact you control with mana value 3 or greater enters, create a 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."
+  (triggered (enters x (and artifact other (controlled-by you) (mana-value >= 3)))
+    (create-tokens 1
+      (token "Construct" (types artifact creature) (subtypes construct) (pt 0 0)
+        (static (affect this (modify-pt (count (permanents (and artifact (controlled-by you))))
+                                        (count (permanents (and artifact (controlled-by you)))))))))))

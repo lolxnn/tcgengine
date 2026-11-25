@@ -1,0 +1,9 @@
+name: Crux of Fate
+oracle_id: 52a0dae4-2a95-487e-acd4-eabdb2d031e2
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Destroy all Dragon creatures.
+  • Destroy all non-Dragon creatures.

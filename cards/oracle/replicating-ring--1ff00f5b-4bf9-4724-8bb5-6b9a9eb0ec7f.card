@@ -1,0 +1,15 @@
+(card "Replicating Ring"
+  (oracle-id "1ff00f5b-4bf9-4724-8bb5-6b9a9eb0ec7f")
+  (cost {3})
+  (supertypes snow)
+  (types artifact)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; At the beginning of your upkeep, put a night counter on this artifact. Then if it has eight or more night counters on it, remove all of them and create eight colorless snow artifact tokens named Replicated Ring with "{T}: Add one mana of any color."
+  (triggered (step-begins upkeep :of you)
+    (put-counters this night 1)
+    (if (>= (counters this night) 8)
+      (remove-counters this night (counters this night))
+      (create-tokens 8
+        (token "Replicated Ring" (supertypes snow) (types artifact)
+          (activated (cost (tap)) (add-mana you (one-of W U B R G))))))))

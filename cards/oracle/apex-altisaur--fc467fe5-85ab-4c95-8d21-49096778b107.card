@@ -1,0 +1,14 @@
+(card "Apex Altisaur"
+  (oracle-id "fc467fe5-85ab-4c95-8d21-49096778b107")
+  (cost {7}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 10 10)
+  ; When this creature enters, it fights up to one target creature you don't control.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (for-each u t (fight this u)))
+  ; Enrage — Whenever this creature is dealt damage, it fights up to one target creature you don't control.
+  (triggered (one-or-more (dealt-damage :to-object (x (is this))))
+    (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (for-each u t (fight this u))))

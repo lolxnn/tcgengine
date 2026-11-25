@@ -1,0 +1,8 @@
+name: Replicating Ring
+oracle_id: 1ff00f5b-4bf9-4724-8bb5-6b9a9eb0ec7f
+layout: normal
+mana_cost: {3}
+type_line: Snow Artifact
+oracle_text:
+  {T}: Add one mana of any color.
+  At the beginning of your upkeep, put a night counter on this artifact. Then if it has eight or more night counters on it, remove all of them and create eight colorless snow artifact tokens named Replicated Ring with "{T}: Add one mana of any color."

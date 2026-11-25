@@ -1,0 +1,14 @@
+(card "Consuming Aberration"
+  (oracle-id "9b55fb72-237d-4935-b645-8ebc6eb4140e")
+  (cost {3}{U}{B})
+  (types creature)
+  (subtypes horror)
+  ; Consuming Aberration's power and toughness are each equal to the number of cards in your opponents' graveyards.
+  (static (affect this (cda-pt (count (cards-in (opponents) graveyard)) (count (cards-in (opponents) graveyard)))))
+  ; Whenever you cast a spell, each opponent reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.
+  (triggered (casts s any :by you)
+    (together
+      (for-each p (opponents)
+        (let cs (library-until p land))
+        (reveal cs)
+        (move cs :to graveyard)))))

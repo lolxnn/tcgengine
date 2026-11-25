@@ -1,0 +1,17 @@
+(card "Planar Genesis"
+  (oracle-id "b368121b-9984-4a01-8d35-d1e4a8a87539")
+  (cost {G}{U})
+  (types instant)
+  ; Look at the top four cards of your library. You may put a land card from among them onto the battlefield tapped. If you don't, put a card from among them into your hand. Put the rest on the bottom of your library in a random order.
+  (spell
+    (let top (top-of-library you 4))
+    (look-at you top)
+    (choose c (objects library (and (is top) land)) :by you :up-to 1)
+    (if (> (count c) 0)
+      (move c :to battlefield :tapped)
+      :else
+      (choose d top :by you)
+      (move d :to hand))
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

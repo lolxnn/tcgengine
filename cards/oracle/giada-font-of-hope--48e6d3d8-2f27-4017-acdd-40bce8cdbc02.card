@@ -1,0 +1,16 @@
+(card "Giada, Font of Hope"
+  (oracle-id "48e6d3d8-2f27-4017-acdd-40bce8cdbc02")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes angel)
+  (pt 2 2)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Each other Angel you control enters with an additional +1/+1 counter on it for each Angel you already control.
+  (static
+    (replace (enters h (and (subtype angel) other (controlled-by you)))
+      (modify (with-counters +1/+1 (count (permanents (and (subtype angel) (controlled-by you) (not (is h)))))))))
+  ; {T}: Add {W}. Spend this mana only to cast an Angel spell.
+  (activated (cost (tap)) (add-mana you {W} :only (and spell (subtype angel)))))

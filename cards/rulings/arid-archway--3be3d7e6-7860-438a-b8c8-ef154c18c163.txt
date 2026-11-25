@@ -1,0 +1,6 @@
+name: Arid Archway
+oracle_id: 3be3d7e6-7860-438a-b8c8-ef154c18c163
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Arid Archway will return itself to its owner’s hand if you control no other lands when its enters-the-battlefield ability resolves (or if you choose to return it to its owner’s hand despite controlling other lands). It’s almost never a good idea to play it on your first turn.
+- 2024-04-12 (wotc): Desert is a land subtype with no special meaning. It doesn’t grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

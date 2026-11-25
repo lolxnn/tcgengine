@@ -1,0 +1,15 @@
+(card "Myrel, Shield of Argive"
+  (oracle-id "503094aa-6f8f-42c1-ad5a-9305934e5f0c")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 4)
+  ; During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments.
+  (static :if (your-turn)
+    (affect (opponents) (cant-cast any))
+    (affect (permanents (and (controlled-by (opponents)) (or artifact creature enchantment))) (cant-activate)))
+  ; Whenever Myrel attacks, create X 1/1 colorless Soldier artifact creature tokens, where X is the number of Soldiers you control.
+  (triggered (attacks x (is this))
+    (create-tokens (count (permanents (and (subtype soldier) (controlled-by you))))
+      (token "Soldier" (types artifact creature) (subtypes soldier) (pt 1 1)))))

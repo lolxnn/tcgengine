@@ -1,0 +1,10 @@
+name: Izzet Charm
+oracle_id: a07698f6-5ad5-49a3-9da2-f82d407f5cd7
+layout: normal
+mana_cost: {U}{R}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Counter target noncreature spell unless its controller pays {2}.
+  • Izzet Charm deals 2 damage to target creature.
+  • Draw two cards, then discard two cards.

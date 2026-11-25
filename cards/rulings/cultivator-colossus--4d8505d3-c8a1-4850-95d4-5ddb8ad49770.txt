@@ -1,0 +1,6 @@
+name: Cultivator Colossus
+oracle_id: 4d8505d3-c8a1-4850-95d4-5ddb8ad49770
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): The process is repeated until you decline to put a land card onto the battlefield.
+- 2021-11-19 (wotc): You repeat the process as part of Cultivator Colossus's triggered ability's resolution. If the land you put onto the battlefield caused any abilities to trigger, those abilities won't go on the stack until after the ability has finished resolving.

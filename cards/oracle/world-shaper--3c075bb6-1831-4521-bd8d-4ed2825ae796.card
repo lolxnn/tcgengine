@@ -1,0 +1,11 @@
+(card "World Shaper"
+  (oracle-id "3c075bb6-1831-4521-bd8d-4ed2825ae796")
+  (cost {3}{G})
+  (types creature)
+  (subtypes merfolk shaman)
+  (pt 3 3)
+  ; Whenever this creature attacks, you may mill three cards.
+  (triggered (attacks x (is this)) (may :by you (mill you 3)))
+  ; When this creature dies, return all land cards from your graveyard to the battlefield tapped.
+  (triggered (dies x (is this))
+    (move (cards-in you graveyard land) :to battlefield :tapped)))

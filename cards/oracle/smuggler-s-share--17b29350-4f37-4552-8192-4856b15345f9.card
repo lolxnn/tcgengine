@@ -1,0 +1,13 @@
+(card "Smuggler's Share"
+  (oracle-id "17b29350-4f37-4552-8192-4856b15345f9")
+  (cost {2}{W})
+  (types enchantment)
+  ; At the beginning of each end step, draw a card for each opponent who drew two or more cards this turn, then create a Treasure token for each opponent who had two or more lands enter the battlefield under their control this turn.
+  (triggered (step-begins end)
+    (draw you
+      (sum-over p (opponents)
+        (count (when (>= (this-turn (draws p)) 2) (except (players) (except (players) p))))))
+    (create-treasures
+      (sum-over p (opponents)
+        (count
+          (when (>= (this-turn (enters l land :under (q p))) 2) (except (players) (except (players) p))))))))

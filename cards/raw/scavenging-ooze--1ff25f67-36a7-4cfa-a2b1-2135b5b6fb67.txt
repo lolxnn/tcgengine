@@ -1,0 +1,8 @@
+name: Scavenging Ooze
+oracle_id: 1ff25f67-36a7-4cfa-a2b1-2135b5b6fb67
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Ooze
+power/toughness: 2/2
+oracle_text:
+  {G}: Exile target card from a graveyard. If it was a creature card, put a +1/+1 counter on this creature and you gain 1 life.

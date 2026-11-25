@@ -1,0 +1,6 @@
+name: Myrel, Shield of Argive
+oracle_id: 503094aa-6f8f-42c1-ad5a-9305934e5f0c
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keyword abilities (such as equip and unearth) are activated abilities and will have colons in their reminder text.
+- 2022-10-14 (wotc): Myrel, Shield of Argive's first ability prevents opponents from activating abilities of permanents on the battlefield that are artifacts, creatures, and/or enchantments. It doesn't prevent activated abilities from cards in any zone other than the battlefield. Notably, this means that your opponents may still activate abilities of cards in their graveyard (such as unearth).

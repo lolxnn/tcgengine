@@ -1,0 +1,9 @@
+(card "Witty Roastmaster"
+  (oracle-id "34edbf1b-0826-49f1-a04d-15cc8c543b22")
+  (cost {2}{R})
+  (types creature)
+  (subtypes devil citizen)
+  (pt 3 2)
+  ; Alliance — Whenever another creature you control enters, this creature deals 1 damage to each opponent.
+  (triggered (enters x (and creature other (controlled-by you)))
+    (together (for-each p (opponents) (damage this 1 p)))))

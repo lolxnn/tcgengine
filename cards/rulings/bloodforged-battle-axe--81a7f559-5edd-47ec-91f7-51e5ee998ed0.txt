@@ -1,0 +1,6 @@
+name: Bloodforged Battle-Axe
+oracle_id: 81a7f559-5edd-47ec-91f7-51e5ee998ed0
+source: Scryfall rulings API
+
+- 2017-08-25 (wotc): The token enters the battlefield unattached.
+- 2017-08-25 (wotc): The token has all three of Bloodforged Battle-Axe's abilities, including the one that creates more tokens.

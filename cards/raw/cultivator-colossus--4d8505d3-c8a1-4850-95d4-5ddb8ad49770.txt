@@ -1,0 +1,11 @@
+name: Cultivator Colossus
+oracle_id: 4d8505d3-c8a1-4850-95d4-5ddb8ad49770
+layout: normal
+mana_cost: {4}{G}{G}{G}
+type_line: Creature — Plant Beast
+power/toughness: */*
+oracle_text:
+  Trample
+  Cultivator Colossus's power and toughness are each equal to the number of lands you control.
+  When this creature enters, you may put a land card from your hand onto the battlefield tapped. If you do, draw a card and repeat this process.
+keywords: Trample

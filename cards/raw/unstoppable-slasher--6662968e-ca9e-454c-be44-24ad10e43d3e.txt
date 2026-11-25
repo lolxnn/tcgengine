@@ -1,0 +1,11 @@
+name: Unstoppable Slasher
+oracle_id: 6662968e-ca9e-454c-be44-24ad10e43d3e
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Assassin
+power/toughness: 2/3
+oracle_text:
+  Deathtouch
+  Whenever this creature deals combat damage to a player, they lose half their life, rounded up.
+  When this creature dies, if it had no counters on it, return it to the battlefield tapped under its owner's control with two stun counters on it.
+keywords: Deathtouch

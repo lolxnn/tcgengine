@@ -1,0 +1,15 @@
+(card "Heliod's Intervention"
+  (oracle-id "e7564d66-767c-4cd9-a5f0-0f2488a4a74b")
+  (cost {X}{W}{W})
+  (types instant)
+  ; Choose one —
+  ; • Destroy X target artifacts and/or enchantments.
+  ; • Target player gains twice X life.
+  (spell
+    (choose-one
+      (mode
+        (target ts (permanents (or artifact enchantment)) :count x)
+        (destroy ts))
+      (mode
+        (target p (players))
+        (gain-life p (* 2 x))))))
