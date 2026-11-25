@@ -14,7 +14,7 @@ lost peer, a bad build. Everything below serves this, and a choice that trades i
 1. **The history is the game.** An engine's state is derived from it and can be thrown away and rebuilt
    at any time. Nothing is recorded only in an engine.
 2. **The history lives outside the engine.** A panic traps the engine's wasm instance and its memory
-   isn't trusted after that. `tcg-net` runs in its own instance, and entries are in IndexedDB.
+   isn't trusted after that. The history is a JavaScript document (Yjs), saved in IndexedDB.
 3. **Tried, saved, sent, shown.** The writer's engine applies an answer first. Only one that worked is
    saved, then sent. An answer that panics is never sent: the engine is rebuilt from the history, and
    the player chooses again.
@@ -24,6 +24,34 @@ lost peer, a bad build. Everything below serves this, and a choice that trades i
 5. **Nothing is deleted.** Losing branches and rewound entries stay (section 4).
 6. **Every failure has a way back to play.** A pause is a step of a recovery, never its end (section 7).
 
+## What we don't write
+
+Netcode isn't ours. Checked 2026-11-25 (npm registry and the libraries' documentation):
+
+| Piece | Who does it |
+|---|---|
+| Rooms, signalling, WebRTC mesh, requests, chunking, TURN | **Trystero** 0.27.0 (2026-11-11, MIT), about 46 KB compressed |
+| Identity (a verified user id, kept over reloads, one for two tabs), the lobby's state, presence | Trystero (`userId`, `makeState`, `makeUserState`) |
+| Merging the history in any order, with gaps and repeats, and catching up from a peer | **Yjs** 13.6.33 (2026-09-23, MIT) |
+| Saving it in the browser | **y-indexeddb** 9.0.12 (2023: small and stable; replaceable) |
+
+Ours: what an entry is, which branch is current (section 4), `allowed` (section 6), the recovery ladder
+(section 7), and about a page that carries Yjs updates over Trystero's actions.
+
+- **No relay of ours.** Trystero's default signalling uses public Nostr relays, which see encrypted
+  connection messages. `@trystero-p2p/ws-relay` is the self-hosted alternative, one import away.
+- **To verify in phase C:** how Trystero re-establishes a link that dropped. Its `roles()` isn't used: an
+  admin there is one key, and the leader's role passes on.
+- **Not `y-webrtc`:** its last release is of 2023 and it stands on `simple-peer` (2022).
+- **Not Trystero's shared state for the history:** it keeps the last write of a slot, with quotas.
+- **Each entry is written to Yjs under a client id of its own**, 53 random bits. Yjs applies one
+  client's updates in order, so with one id per player a lost entry holds back every later one of that
+  player, even those received. Tested (4 simulated peers, 200 runs, 20% loss, repeats, reordering, lost
+  storage, 41,853 entries): one id per player lost 2,629 entries that a peer had received; one id per
+  entry lost none. Peers never diverged either way. This test goes in the gate with phase B.
+- Exact versions are pinned in `package.json`; Trystero is young (0.x, breaking changes) and is reached
+  through one small module.
+
 ## 1. Shape
 
 - Every browser runs the engine (wasm) and applies the same ordered history of commands.
@@ -32,21 +60,20 @@ lost peer, a bad build. Everything below serves this, and a choice that trades i
 - **The room leader** is the player who made the room. They arrange seats, set options and press
   Start; after that they are an ordinary player. If they leave the lobby, the next to have joined
   takes over.
-- **WebRTC data channels, full mesh** (6 connections for four players), STUN first, TURN later: one
-  `iceServers` list in configuration.
-- **Gossip.** A peer forwards what a neighbour lacks, so two players who can't connect directly
-  still play together through a third.
-- **The relay** introduces the browsers of a room to each other. It holds no game data, no accounts
-  and no history; a room is only a name while someone is in it.
+- **WebRTC data channels, full mesh** (6 connections for four players), STUN first, TURN later
+  (Trystero's `turnConfig`).
+- **Anyone passes anything on.** Yjs updates are the same whoever brings them, so two players who
+  can't connect directly still play together through a third.
+- A room is only a name while someone is in it; signalling holds no game data.
 - Four seats on the board first, up to six in the protocol, seats as data everywhere (the engine is
   n-player).
 
 ## 2. Identity and rooms
 
-- A secret UUID and a username in local storage. The others see a public id derived from the UUID:
-  publishing the UUID itself would let anyone take the seat.
+- Trystero's `userId`: a key pair in the browser, verified by every peer. No scheme of ours, and a seat
+  belongs to a `userId`. The username is presence data.
 - A room is a random id in the link's fragment: `/b/<build>/#room=<id>`.
-- Reclaiming a seat proves the UUID to one peer. That trusts the peer. There are no signatures.
+- A player who lost their storage has a new `userId`: anyone may give them the seat (section 6).
 
 ## 3. The same client
 
@@ -116,7 +143,8 @@ current everywhere, the page says so, and the other is kept.
 4. All agree: rejoin. A peer only behind agrees, since its chain is a prefix.
 5. Otherwise pause, show who differs and from where, and climb the recovery ladder (section 7).
 
-The peer's own saved history means that usually only its tail is sent. Measured 2026-11-25, natively,
+Steps 1–3 are Yjs's state vector and update, plus our hashes: the peer's own saved history means that
+usually only its tail is sent. Measured 2026-11-25, natively,
 in random games: 4,000 answers of a two-seat game are about 14 KB; replaying 3,500–6,000 answers of a
 four-seat game took 0.4–1.5 s; the state hash takes 0.04 ms, so it goes with every entry.
 
@@ -137,7 +165,7 @@ drop a player, clocks) are added there, and nowhere else.
 | **Engine panic, own answer** | It was never sent: rebuild the engine, choose again; a report is saved |
 | **Engine panic, another's answer** (it worked for its writer) | The recovery ladder below |
 | **Double writer** (two tabs, or a reload that answers again) | A tab lock; an entry is saved before it is sent; a peer synchronizes before answering. If it still happens, both answers are kept as branches, and any player's rewind (a new epoch) settles it |
-| **Reload, crash** | The history in IndexedDB after each entry; rejoin by replay |
+| **Reload, crash** | The history in IndexedDB (y-indexeddb) after each entry; rejoin by replay |
 | **Storage lost or refused** (a private window, eviction) | The other peers' copies; the page asks for persistent storage and says when it has none |
 | **Everyone leaves** | Any one of them reopens the room from its saved history; the link stays the same |
 | **A build that can't go on** | Entries keep the answer itself besides its index, so a history can be replayed on a fixed build, as far as each answer is still legal; what can't follow stays as a branch |
@@ -163,12 +191,11 @@ and the STUN server's operator sees theirs.
 
 ## 8. Where it lives
 
-- `tcg-net` (a crate, no I/O): entries, the branch rule, synchronization, `allowed`. Compiled to
-  its own wasm module, apart from the engine's instance, so the gate tests the code the browsers run,
-  over a simulated network, and an engine panic can't reach the history.
+- `web/src/net/`: the history's rules (pure functions from the set of entries to the current branch, and
+  `allowed`), the recovery ladder, and the module that reaches Trystero and Yjs. The rules have no I/O
+  and are tested in Node over simulated peers.
 - `tcg-play`: the n-seat session.
-- `web/`: WebRTC, the relay's client, the lobby, the board.
-- The relay: a small program apart from the engine.
+- `web/`: the lobby, the board.
 
 ## 9. Toward a server
 
