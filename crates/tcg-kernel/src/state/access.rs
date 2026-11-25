@@ -38,7 +38,9 @@ impl State {
                 delayed: Vec::new(),
                 next_delayed: 0,
                 skip_combat: Vec::new(),
-                skipping_combat: false,
+                added_phases: Vec::new(),
+                phases_added: 0,
+                added_phase: 0,
                 player_control: Vec::new(),
                 lki: Vec::new(),
                 effects: Vec::new(),
@@ -139,8 +141,29 @@ impl State {
         &self.core.delayed
     }
 
-    pub fn skipping_combat(&self) -> bool {
-        self.core.skipping_combat
+    /// 500.11: whether the player skips the combat phase about to begin (which uses it up).
+    pub(crate) fn take_combat_skip(&mut self, p: PlayerId) -> bool {
+        match self.core.skip_combat.iter().position(|q| *q == p) {
+            Some(i) => {
+                self.core.skip_combat.remove(i);
+                true
+            }
+            None => false,
+        }
+    }
+
+    /// 500.8: the phases added after the phase that ended, in the order they were created.
+    pub(crate) fn take_added_phases(&mut self) -> Vec<Vec<(tcg_ir::PhaseName, u32)>> {
+        core::mem::take(&mut self.core.added_phases)
+    }
+
+    /// Which added phase is the current one (0: none).
+    pub(crate) fn added_phase(&self) -> u32 {
+        self.core.added_phase
+    }
+
+    pub(crate) fn set_added_phase(&mut self, id: u32) {
+        self.core.added_phase = id;
     }
 
     pub fn ending_turn(&self) -> bool {

@@ -1,0 +1,15 @@
+(card "Aurelia, the Warleader"
+  (oracle-id "0f5a3a09-2f07-4774-9e0f-e99d9a444166")
+  (cost {2}{R}{R}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes angel)
+  (pt 3 4)
+  ; Flying, vigilance, haste
+  (keyword flying)
+  (keyword vigilance)
+  (keyword haste)
+  ; Whenever Aurelia attacks for the first time each turn, untap all creatures you control. After this phase, there is an additional combat phase.
+  (triggered (attacks x (is this)) :nth 1
+    (untap (permanents (and creature (controlled-by you))))
+    (additional-phases combat)))

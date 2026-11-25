@@ -1,0 +1,12 @@
+(card "Seize the Day"
+  (oracle-id "2a6abd59-e448-46f1-9af8-bb9040645971")
+  (cost {3}{R})
+  (types sorcery)
+  ; Untap target creature. After this main phase, there is an additional combat phase followed by an additional main phase.
+  ; (The phases are added only if it resolves during a main phase: ruling.)
+  (spell
+    (target t (permanents creature))
+    (untap t)
+    (if (or (during precombat-main) (during postcombat-main)) (additional-phases combat main)))
+  ; Flashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {2}{R}))

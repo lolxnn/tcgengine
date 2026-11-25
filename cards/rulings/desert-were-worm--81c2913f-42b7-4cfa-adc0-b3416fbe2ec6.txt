@@ -1,0 +1,5 @@
+name: Desert Were-Worm
+oracle_id: 81c2913f-42b7-4cfa-adc0-b3416fbe2ec6
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): Desert Were-Worm's second ability will only trigger if creatures you attacked with had power 12 or greater at the time you attacked. Increases to the power of attacking creatures after they attack, such as from attack triggers, will not contribute to the 12 power needed for this ability to trigger.

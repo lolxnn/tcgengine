@@ -1,0 +1,9 @@
+name: Moraug, Fury of Akoum
+oracle_id: 6288c0cb-cf32-4ae9-abf0-104ec71654fa
+source: Scryfall rulings API
+
+- 2020-09-25 (wotc): A creature that enters the battlefield attacking hasn't attacked that combat. Moraug's ability won't count that combat. Unless that creature has haste, it won't be able to attack in additional combats this turn.
+- 2020-09-25 (wotc): If the landfall ability resolves during your precombat main phase, the additional combat phase will happen before your regular combat phase. You'll untap creatures you control at the beginning of the additional combat but not at the beginning of your regular combat.
+- 2020-09-25 (wotc): Moraug's first ability checks each turn how many times each creature has attacked. It counts times that creature attacked before Moraug was on the battlefield, and it stops applying if Moraug leaves the battlefield.
+- 2020-09-25 (wotc): Moraug's first ability counts how many times a creature has attacked, not how many times it has dealt damage. The first time a creature attacks in a turn, the +1/+0 bonus will apply to the combat damage it deals during that combat.
+- 2020-09-25 (wotc): There won't be an additional main phase after the additional combat phase. For example, if the landfall ability resolves twice during your postcombat main phase, you'll get two consecutive additional combat phases after your main phase (untapping your creatures at the beginning of each), followed by your ending phase.

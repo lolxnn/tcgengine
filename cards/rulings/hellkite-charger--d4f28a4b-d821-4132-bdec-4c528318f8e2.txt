@@ -1,0 +1,8 @@
+name: Hellkite Charger
+oracle_id: d4f28a4b-d821-4132-bdec-4c528318f8e2
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Hellkite Charger’s ability may trigger multiple times in the same turn, since its own ability gives it multiple chances to attack. Each time it resolves, you may create an additional combat phase.
+- 2009-10-01 (wotc): If two Hellkite Chargers attack at the same time, both of their abilities trigger. If you pay {5}{R}{R} for each, two new combat phases will be created. However, all attacking creatures untap as those abilities resolve, not as the combat phases start. Any creature that attacks in the second combat phase will remain tapped during the third combat phase.
+- 2009-10-01 (wotc): If you pay {5}{R}{R}, the new combat phase immediately follows the current combat phase. There is no main phase in between.
+- 2009-10-01 (wotc): You decide whether to pay {5}{R}{R} as Hellkite Charger’s ability resolves.

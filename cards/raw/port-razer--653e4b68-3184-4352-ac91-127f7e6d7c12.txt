@@ -1,0 +1,9 @@
+name: Port Razer
+oracle_id: 653e4b68-3184-4352-ac91-127f7e6d7c12
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Orc Pirate
+power/toughness: 4/4
+oracle_text:
+  Whenever this creature deals combat damage to a player, untap each creature you control. After this phase, there is an additional combat phase.
+  This creature can't attack a player it has already attacked this turn.

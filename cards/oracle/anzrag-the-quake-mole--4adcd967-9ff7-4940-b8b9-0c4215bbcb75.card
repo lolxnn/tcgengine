@@ -1,0 +1,14 @@
+(card "Anzrag, the Quake-Mole"
+  (oracle-id "4adcd967-9ff7-4940-b8b9-0c4215bbcb75")
+  (cost {2}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mole god)
+  (pt 8 4)
+  ; Whenever Anzrag becomes blocked, untap each creature you control. After this phase, there is an additional combat phase.
+  (triggered (becomes-blocked x (is this))
+    (untap (permanents (and creature (controlled-by you))))
+    (additional-phases combat))
+  ; {3}{R}{R}{G}{G}: Anzrag must be blocked each combat this turn if able.
+  (activated (cost {3}{R}{R}{G}{G})
+    (effect :end-of-turn (affect this (must-be-blocked)))))

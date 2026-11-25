@@ -1,0 +1,6 @@
+name: Aggravated Assault
+oracle_id: 20129459-a386-41eb-899d-1aede3427300
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If you have enough mana, the ability may be activated more than once in a turn.
+- 2023-09-01 (wotc): You will normally activate this ability during your postcombat main phase so you can untap any creatures that attacked.

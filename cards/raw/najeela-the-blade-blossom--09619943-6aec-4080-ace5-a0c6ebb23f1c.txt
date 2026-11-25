@@ -1,0 +1,9 @@
+name: Najeela, the Blade-Blossom
+oracle_id: 09619943-6aec-4080-ace5-a0c6ebb23f1c
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 3/2
+oracle_text:
+  Whenever a Warrior attacks, you may have its controller create a 1/1 white Warrior creature token that's tapped and attacking.
+  {W}{U}{B}{R}{G}: Untap all attacking creatures. They gain trample, lifelink, and haste until end of turn. After this phase, there is an additional combat phase. Activate only during combat.

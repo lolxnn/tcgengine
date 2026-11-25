@@ -1,0 +1,18 @@
+(card "Grim Reaper's Sprint"
+  (oracle-id "99a6d7fe-40a1-4f2f-a3f6-6777884d5d1a")
+  (cost {4}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Morbid — This spell costs {3} less to cast if a creature died this turn.
+  (static :zone stack :if (> (this-turn (dies x creature)) 0)
+    (cost-reduction (is this) 3))
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, untap each creature you control. If it's your main phase, there is an additional combat phase after this phase.
+  (triggered (enters x (is this))
+    (untap (permanents (and creature (controlled-by you))))
+    (if (and (your-turn) (or (during precombat-main) (during postcombat-main))) (additional-phases combat)))
+  ; Enchanted creature gets +2/+2 and has haste.
+  (static (affect (enchanted)
+    (modify-pt 2 2)
+    (add-ability (keyword haste)))))

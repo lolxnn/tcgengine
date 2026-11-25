@@ -226,10 +226,11 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p.state = Some(e);
             p
         }
-        //: (step-begins STEP [:of PLAYERS])
+        //: (step-begins STEP [:of PLAYERS] [:in PHASE])
         //: The step or phase STEP begins ("at the beginning of", 603.2b; see Step names). `:of PLAYERS`: only in
         //: the turn of a player among PLAYERS ("your upkeep" is `upkeep :of you`); left out, in each player's
-        //: turn. Triggers only.
+        //: turn. `:in PHASE`: only in that added phase ("at the beginning of that combat"), bound by `as` from
+        //: `additional-phases` (500.8). Triggers only.
         "step-begins" => {
             let mut p = EventPattern::new(EventKind::StepBegan);
             let st =
@@ -239,6 +240,11 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 let (e, t) = expr(of, cx)?;
                 expect(of, t, &[Ty::Player, Ty::Players], "players")?;
                 p.players = Some(e);
+            }
+            if let Some(ph) = named.get("in").copied().flatten() {
+                let (e, t) = expr(ph, cx)?;
+                expect(ph, t, &[Ty::Int], "an added phase")?;
+                p.phase = Some(Box::new(e));
             }
             p
         }

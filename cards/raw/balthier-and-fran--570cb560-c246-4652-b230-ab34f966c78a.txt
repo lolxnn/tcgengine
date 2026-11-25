@@ -1,0 +1,11 @@
+name: Balthier and Fran
+oracle_id: 570cb560-c246-4652-b230-ab34f966c78a
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Legendary Creature — Human Rabbit
+power/toughness: 4/3
+oracle_text:
+  Reach
+  Vehicles you control get +1/+1 and have reach and vigilance.
+  Whenever a Vehicle crewed by Balthier and Fran this turn attacks, if it's the first combat phase of the turn, you may pay {1}{R}{G}. If you do, after this phase, there is an additional combat phase.
+keywords: Reach

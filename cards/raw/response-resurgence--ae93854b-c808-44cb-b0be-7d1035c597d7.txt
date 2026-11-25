@@ -1,0 +1,14 @@
+name: Response // Resurgence
+oracle_id: ae93854b-c808-44cb-b0be-7d1035c597d7
+layout: split
+faces: 2
+face 1: Response
+  mana_cost: {R/W}{R/W}
+  type_line: Instant
+  oracle_text:
+    Response deals 5 damage to target attacking or blocking creature.
+face 2: Resurgence
+  mana_cost: {3}{R}{W}
+  type_line: Sorcery
+  oracle_text:
+    Creatures you control gain first strike and vigilance until end of turn. After this main phase, there is an additional combat phase followed by an additional main phase.

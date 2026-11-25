@@ -1,0 +1,6 @@
+name: Fear of Missing Out
+oracle_id: 236ce592-1321-4a7c-b695-fd84496f8924
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Fear of Missing Out's last ability doesn't give you any additional main phases. This means that you will move directly from the end of combat step of one combat phase to the beginning of combat step of the next one.
+- 2024-09-20 (wotc): If the target creature is an illegal target as Fear of Missing Out's last ability tries to resolve, it won't resolve and none of its effects will happen. There won't be an additional combat phase.

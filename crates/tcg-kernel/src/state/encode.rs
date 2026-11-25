@@ -113,7 +113,8 @@ impl State {
         alloc::format!("{:?}", c.delayed).canon(s);
         s.u32(c.next_delayed);
         c.skip_combat.canon(s);
-        s.bool(c.skipping_combat);
+        // (Was: whether this turn's combat is skipped; kept so that earlier encodings are unchanged.)
+        s.bool(false);
         s.len(c.player_control.len());
         for (p, ctl, t) in &c.player_control {
             p.canon(s);
@@ -301,6 +302,20 @@ impl State {
                 s.u32(*n);
             }
             c.commander_stays.canon(s);
+        }
+        // 500.8: written only once an effect added a phase (earlier encodings unchanged).
+        if c.phases_added > 0 {
+            s.u8(0x59);
+            s.u32(c.phases_added);
+            s.u32(c.added_phase);
+            s.len(c.added_phases.len());
+            for group in &c.added_phases {
+                s.len(group.len());
+                for (p, id) in group {
+                    s.bool(*p == tcg_ir::PhaseName::Combat);
+                    s.u32(*id);
+                }
+            }
         }
         // 500.7: written only when there are extra turns (earlier encodings unchanged).
         if !c.extra_turns.is_empty() || c.regular.is_some_and(|r| r != c.active) {

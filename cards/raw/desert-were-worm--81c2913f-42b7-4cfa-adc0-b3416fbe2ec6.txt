@@ -1,0 +1,9 @@
+name: Desert Were-Worm
+oracle_id: 81c2913f-42b7-4cfa-adc0-b3416fbe2ec6
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dragon Wurm
+power/toughness: 0/5
+oracle_text:
+  This creature gets +2/+0 for each Mountain you control.
+  Whenever you attack with creatures with total power 12 or greater for the first time each turn, untap all attacking creatures. After this phase, there is an additional combat phase.

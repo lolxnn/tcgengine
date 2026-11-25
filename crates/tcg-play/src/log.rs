@@ -420,6 +420,16 @@ impl Session {
                     "701.20",
                     objects.iter().map(|o| oid(*o)).collect(),
                 )),
+                Event::AddPhases { phases, .. } => {
+                    let names: Vec<&str> = phases
+                        .iter()
+                        .map(|p| match p {
+                            tcg_ir::PhaseName::Combat => "combat",
+                            tcg_ir::PhaseName::Main => "main",
+                        })
+                        .collect();
+                    Some(("detail", format!("Additional phases after this one: {}", names.join(", ")), "500.8", vec![]))
+                }
                 Event::SkipCombat { player: p } => {
                     Some(("detail", format!("{} skips their next combat phase", player(p)), "500.11", vec![]))
                 }

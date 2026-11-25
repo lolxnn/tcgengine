@@ -333,6 +333,12 @@ pub enum Event {
         among: Vec<PlayerId>,
         chosen: Option<PlayerId>,
     },
+    /// 500.8: phases added after the current one; `first` identifies the first (filled in when
+    /// applied), the next ones follow it.
+    AddPhases {
+        phases: Vec<tcg_ir::PhaseName>,
+        first: Option<u32>,
+    },
     /// 500.11: the player skips their next combat phase.
     SkipCombat {
         player: PlayerId,

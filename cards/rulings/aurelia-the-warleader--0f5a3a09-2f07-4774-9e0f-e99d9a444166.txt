@@ -1,0 +1,5 @@
+name: Aurelia, the Warleader
+oracle_id: 0f5a3a09-2f07-4774-9e0f-e99d9a444166
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Aurelia's last ability doesn't give you any additional main phases. This means that you will move directly from the end of combat step of one combat phase to the beginning of combat step of the next one.

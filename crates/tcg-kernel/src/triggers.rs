@@ -1116,7 +1116,13 @@ impl Game {
             }
             (EventKind::StepBegan, Event::StepBegan { step }) => {
                 let active = self.state.active();
-                p.step.is_none_or(|s| s == step_name(*step)) && player_ok(env, active)
+                p.step.is_none_or(|s| s == step_name(*step))
+                    && player_ok(env, active)
+                    // 500.8: "at the beginning of that combat".
+                    && p.phase.as_ref().is_none_or(|e| {
+                        let id = self.state.added_phase();
+                        id != 0 && self.eval(ctx, env, e).int() == i64::from(id)
+                    })
             }
             (EventKind::Move, Event::Move { object, from, to, new: Some(new), .. }) => {
                 if p.from.is_some_and(|z| zone_of(z) != *from) || p.to.is_some_and(|z| zone_of(z) != *to) {

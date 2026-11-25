@@ -1057,6 +1057,8 @@ impl Game {
                         }
                     });
                     return p.kind == tcg_ir::EventKind::StepBegan
+                        // (Which added phase it was in isn't kept.)
+                        && p.phase.is_none()
                         && p.step.is_none_or(|s| s == crate::triggers::step_name(step))
                         && match (&p.players, of) {
                             (Some(x), Some(of)) => self.eval(ctx, &env2, x).players().contains(&of),

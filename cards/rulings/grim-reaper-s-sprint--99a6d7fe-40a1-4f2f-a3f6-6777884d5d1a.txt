@@ -1,0 +1,5 @@
+name: Grim Reaper's Sprint
+oracle_id: 99a6d7fe-40a1-4f2f-a3f6-6777884d5d1a
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): If the creature Grim Reaper's Sprint would enchant is an illegal target by the time Grim Reaper's Sprint would resolve, the entire spell doesn't resolve. It's put into the graveyard from the stack, so its triggered ability won't trigger, and you won't untap your creatures or get an additional combat phase.

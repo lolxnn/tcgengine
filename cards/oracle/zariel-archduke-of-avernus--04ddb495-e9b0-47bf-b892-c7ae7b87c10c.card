@@ -1,0 +1,29 @@
+(card "Zariel, Archduke of Avernus"
+  (oracle-id "04ddb495-e9b0-47bf-b892-c7ae7b87c10c")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes zariel)
+  (loyalty 4)
+  ; +1: Creatures you control get +1/+0 and gain haste until end of turn.
+  (loyalty-ability +1
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 1 0)
+        (add-ability (keyword haste)))))
+  ; 0: Create a 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."
+  (loyalty-ability 0
+    (create-tokens 1
+      (token "Devil" (types creature) (subtypes devil) (colors red) (pt 1 1)
+        (triggered (dies x (is this))
+          (target t any-target)
+          (damage this 1 t)))))
+  ; −6: You get an emblem with "At the end of the first combat phase on your turn, untap target creature you control. After this phase, there is an additional combat phase."
+  (loyalty-ability -6
+    (create-emblem
+      (emblem "Zariel Emblem"
+        (triggered (step-begins end-of-combat :of you)
+          :if (= (this-turn (step-begins beginning-of-combat)) 1)
+          (target t (permanents (and creature (controlled-by you))))
+          (untap t)
+          (additional-phases combat))))))

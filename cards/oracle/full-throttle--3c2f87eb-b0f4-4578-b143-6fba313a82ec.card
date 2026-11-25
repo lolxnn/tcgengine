@@ -1,0 +1,13 @@
+(card "Full Throttle"
+  (oracle-id "3c2f87eb-b0f4-4578-b143-6fba313a82ec")
+  (cost {4}{R}{R})
+  (types sorcery)
+  ; After this main phase, there are two additional combat phases.
+  ; At the beginning of each combat this turn, untap all creatures that attacked this turn.
+  ; (The phases are added only if it resolves during a main phase: ruling.)
+  (spell
+    (if (or (during precombat-main) (during postcombat-main)) (additional-phases combat combat))
+    (delayed (step-begins beginning-of-combat) :this-turn
+      (together
+        (for-each c (permanents creature)
+          (if (> (this-turn (attacks a (is c))) 0) (untap c)))))))

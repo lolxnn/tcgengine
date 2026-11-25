@@ -1,0 +1,6 @@
+name: Port Razer
+oracle_id: 653e4b68-3184-4352-ac91-127f7e6d7c12
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Port Razer doesn't have to attack in any additional combat it creates (or any other time for that matter).
+- 2024-04-12 (wotc): Port Razer's last ability doesn't stop it from attacking a planeswalker or battle during any combat.

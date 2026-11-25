@@ -1,0 +1,8 @@
+(card "Aggravated Assault"
+  (oracle-id "20129459-a386-41eb-899d-1aede3427300")
+  (cost {2}{R})
+  (types enchantment)
+  ; {3}{R}{R}: Untap all creatures you control. After this main phase, there is an additional combat phase followed by an additional main phase. Activate only as a sorcery.
+  (activated (cost {3}{R}{R}) :sorcery
+    (untap (permanents (and creature (controlled-by you))))
+    (if (or (during precombat-main) (during postcombat-main)) (additional-phases combat main))))

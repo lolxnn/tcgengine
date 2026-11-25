@@ -1,0 +1,17 @@
+(card "Godo, Bandit Warlord"
+  (oracle-id "f890d51a-dc90-4179-8423-4738a72a527c")
+  (cost {5}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human barbarian)
+  (pt 3 3)
+  ; When Godo enters, you may search your library for an Equipment card, put it onto the battlefield, then shuffle.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (subtype equipment) 1)
+      (move c :to battlefield)
+      (shuffle you)))
+  ; Whenever Godo attacks for the first time each turn, untap it and all Samurai you control. After this phase, there is an additional combat phase.
+  (triggered (attacks x (is this)) :nth 1
+    (untap (permanents (or (is this) (and (subtype samurai) (controlled-by you)))))
+    (additional-phases combat)))

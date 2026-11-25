@@ -1,0 +1,7 @@
+name: Aggravated Assault
+oracle_id: 20129459-a386-41eb-899d-1aede3427300
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  {3}{R}{R}: Untap all creatures you control. After this main phase, there is an additional combat phase followed by an additional main phase. Activate only as a sorcery.

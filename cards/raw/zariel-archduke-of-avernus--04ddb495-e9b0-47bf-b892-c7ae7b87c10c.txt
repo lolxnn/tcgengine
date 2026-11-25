@@ -1,0 +1,10 @@
+name: Zariel, Archduke of Avernus
+oracle_id: 04ddb495-e9b0-47bf-b892-c7ae7b87c10c
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Planeswalker — Zariel
+loyalty: 4
+oracle_text:
+  +1: Creatures you control get +1/+0 and gain haste until end of turn.
+  0: Create a 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."
+  −6: You get an emblem with "At the end of the first combat phase on your turn, untap target creature you control. After this phase, there is an additional combat phase."

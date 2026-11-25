@@ -920,6 +920,10 @@ impl Game {
                 }
                 (Cause::Effect, e, Capture::Moved)
             }
+            // 500.8
+            Verb::AddPhases(phases) => {
+                (Cause::Effect, vec![Event::AddPhases { phases: phases.clone(), first: None }], Capture::Phase)
+            }
             // 500.11
             Verb::SkipNextCombat(who) => (
                 Cause::Effect,

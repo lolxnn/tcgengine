@@ -1,0 +1,6 @@
+name: Full Throttle
+oracle_id: 3c2f87eb-b0f4-4578-b143-6fba313a82ec
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): If you somehow cast this spell when it’s not a main phase, the second ability still takes effect, but there are no additional combat phases this turn. If you cast it during an opponent’s main phase, there are two additional combat phases, but that opponent gets to attack during those combat phases, not you.
+- 2025-02-07 (wotc): There is no main phase between the two additional combat phases. If you cast this during your second main phase, you will go directly to the end step after the two additional combat phases are complete.

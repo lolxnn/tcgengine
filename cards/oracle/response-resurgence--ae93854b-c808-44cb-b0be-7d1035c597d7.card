@@ -1,0 +1,20 @@
+(card "Response // Resurgence"
+  (oracle-id "ae93854b-c808-44cb-b0be-7d1035c597d7")
+  (half "Response"
+    (cost {R/W}{R/W})
+    (types instant)
+    ; Response deals 5 damage to target attacking or blocking creature.
+    (spell
+      (target t (permanents (and creature (or attacking blocking))))
+      (damage this 5 t)))
+  (half "Resurgence"
+    (cost {3}{R}{W})
+    (types sorcery)
+    ; Creatures you control gain first strike and vigilance until end of turn. After this main phase, there is an additional combat phase followed by an additional main phase.
+    ; (The phases are added only if it resolves during a main phase: ruling.)
+    (spell
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you)))
+          (add-ability (keyword first-strike))
+          (add-ability (keyword vigilance))))
+      (if (or (during precombat-main) (during postcombat-main)) (additional-phases combat main)))))

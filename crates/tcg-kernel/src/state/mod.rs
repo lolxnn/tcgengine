@@ -79,6 +79,15 @@ impl Step {
         Step::Cleanup,
     ];
 
+    /// 506.1
+    pub const COMBAT: [Step; 5] =
+        [Step::BeginningOfCombat, Step::DeclareAttackers, Step::DeclareBlockers, Step::CombatDamage, Step::EndOfCombat];
+
+    /// 500.1: the first step of a phase (a main phase has none: it stands for itself).
+    pub(crate) fn starts_phase(self) -> bool {
+        matches!(self, Step::Untap | Step::PrecombatMain | Step::BeginningOfCombat | Step::PostcombatMain | Step::End)
+    }
+
     pub fn is_main(self) -> bool {
         matches!(self, Step::PrecombatMain | Step::PostcombatMain)
     }
@@ -422,9 +431,13 @@ pub(crate) struct Core {
     /// 603.7: delayed triggered abilities.
     delayed: Vec<DelayedTrigger>,
     next_delayed: u32,
-    /// 500.11: players who skip their next combat phase; whether this turn's is skipped.
+    /// 500.11: players who skip their next combat phase.
     skip_combat: Vec<PlayerId>,
-    skipping_combat: bool,
+    /// 500.8: phases to add after the current one, each group as it was created.
+    added_phases: Vec<Vec<(tcg_ir::PhaseName, u32)>>,
+    /// How many phases effects have added; which of them is the current phase (0: none of them).
+    phases_added: u32,
+    added_phase: u32,
     /// 724.1: (player, controller, the turn it applies to once it began).
     player_control: Vec<(PlayerId, PlayerId, Option<u32>)>,
     /// 702.26: phased-out permanents (zone battlefield, not in `battlefield`).

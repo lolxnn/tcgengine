@@ -1,0 +1,9 @@
+name: Breath of Fury
+oracle_id: fdaa0faf-e7ee-48b3-9330-de0fc3792ad3
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature you control
+  When enchanted creature deals combat damage to a player, sacrifice it and attach this Aura to a creature you control. If you do, untap all creatures you control and after this phase, there is an additional combat phase.
+keywords: Enchant

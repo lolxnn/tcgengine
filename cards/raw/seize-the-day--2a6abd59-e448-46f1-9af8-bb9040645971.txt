@@ -1,0 +1,9 @@
+name: Seize the Day
+oracle_id: 2a6abd59-e448-46f1-9af8-bb9040645971
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Untap target creature. After this main phase, there is an additional combat phase followed by an additional main phase.
+  Flashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

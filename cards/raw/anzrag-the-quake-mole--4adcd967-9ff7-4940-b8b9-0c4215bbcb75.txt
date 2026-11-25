@@ -1,0 +1,9 @@
+name: Anzrag, the Quake-Mole
+oracle_id: 4adcd967-9ff7-4940-b8b9-0c4215bbcb75
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Legendary Creature — Mole God
+power/toughness: 8/4
+oracle_text:
+  Whenever Anzrag becomes blocked, untap each creature you control. After this phase, there is an additional combat phase.
+  {3}{R}{R}{G}{G}: Anzrag must be blocked each combat this turn if able.

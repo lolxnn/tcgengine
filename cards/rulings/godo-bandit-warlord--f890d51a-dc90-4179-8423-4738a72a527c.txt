@@ -1,0 +1,5 @@
+name: Godo, Bandit Warlord
+oracle_id: f890d51a-dc90-4179-8423-4738a72a527c
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Unlike many effects that grant additional combat phases, you don't get an additional main phase with Godo, Bandit Warlord's ability. The additional combat phase happens immediately after the first combat phase.

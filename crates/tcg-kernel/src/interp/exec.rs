@@ -715,6 +715,18 @@ impl Game {
                     })
                     .unwrap_or(0),
             )),
+            Capture::Phase => Value::Int(
+                self.state.log()[log_from..]
+                    .iter()
+                    .find_map(|e| match &e.env.event {
+                        Event::AddPhases { phases, first: Some(first) } => {
+                            let i = phases.iter().position(|p| *p == tcg_ir::PhaseName::Combat)?;
+                            Some(i64::from(*first) + i as i64)
+                        }
+                        _ => None,
+                    })
+                    .unwrap_or(0),
+            ),
             Capture::Flip => Value::Bool(
                 self.state.log()[log_from..]
                     .iter()

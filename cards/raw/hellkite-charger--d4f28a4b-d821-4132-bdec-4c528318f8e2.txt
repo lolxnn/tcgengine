@@ -1,0 +1,10 @@
+name: Hellkite Charger
+oracle_id: d4f28a4b-d821-4132-bdec-4c528318f8e2
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying, haste
+  Whenever this creature attacks, you may pay {5}{R}{R}. If you do, untap all attacking creatures and after this phase, there is an additional combat phase.
+keywords: Flying, Haste

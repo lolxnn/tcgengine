@@ -167,6 +167,7 @@ abilities/keywords/StormTest.java::testStorm3x
 abilities/keywords/StormTest.java::testStorm4x
 abilities/keywords/StormTest.java::testStormAndFlashback
 abilities/keywords/StormTest.java::testStormSpellCountered
+abilities/keywords/SurvivalTest.java::testExtraMainPhase
 abilities/keywords/SurvivalTest.java::testRegularAttack
 abilities/keywords/SurvivalTest.java::testRegularNoAttack
 abilities/keywords/SuspendTest.java::test_Single_AncestralVisionCantBeCastDirectly

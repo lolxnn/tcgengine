@@ -1,0 +1,11 @@
+name: Grim Reaper's Sprint
+oracle_id: 99a6d7fe-40a1-4f2f-a3f6-6777884d5d1a
+layout: normal
+mana_cost: {4}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Morbid — This spell costs {3} less to cast if a creature died this turn.
+  Enchant creature
+  When this Aura enters, untap each creature you control. If it's your main phase, there is an additional combat phase after this phase.
+  Enchanted creature gets +2/+2 and has haste.
+keywords: Enchant, Morbid

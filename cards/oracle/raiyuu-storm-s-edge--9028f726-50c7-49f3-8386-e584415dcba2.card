@@ -1,0 +1,13 @@
+(card "Raiyuu, Storm's Edge"
+  (oracle-id "9028f726-50c7-49f3-8386-e584415dcba2")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human samurai)
+  (pt 3 3)
+  ; First strike
+  (keyword first-strike)
+  ; Whenever a Samurai or Warrior you control attacks alone, untap it. If it's the first combat phase of the turn, there is an additional combat phase after this phase.
+  (triggered (attacks x (and (or (subtype samurai) (subtype warrior)) (controlled-by you)) :alone)
+    (untap x)
+    (if (= (this-turn (step-begins beginning-of-combat)) 1) (additional-phases combat))))

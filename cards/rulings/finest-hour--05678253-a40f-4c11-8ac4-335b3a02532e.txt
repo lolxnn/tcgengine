@@ -1,0 +1,6 @@
+name: Finest Hour
+oracle_id: 05678253-a40f-4c11-8ac4-335b3a02532e
+source: Scryfall rulings API
+
+- 2009-05-01 (wotc): Finest Hour’s second ability has an “intervening ‘if’ clause.” The ability won’t trigger at all unless it’s the first combat phase of the turn.
+- 2009-05-01 (wotc): Unlike other similar cards, Finest Hour doesn’t create a main phase in between the two combat phases. The second combat phase will begin immediately after the current one ends.

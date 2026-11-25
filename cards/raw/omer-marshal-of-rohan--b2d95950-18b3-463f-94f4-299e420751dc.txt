@@ -1,0 +1,10 @@
+name: Éomer, Marshal of Rohan
+oracle_id: b2d95950-18b3-463f-94f4-299e420751dc
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Creature — Human Knight
+power/toughness: 4/4
+oracle_text:
+  Haste
+  Whenever one or more other attacking legendary creatures you control die, untap all creatures you control. After this phase, there is an additional combat phase. This ability triggers only once each turn.
+keywords: Haste

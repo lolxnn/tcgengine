@@ -1,0 +1,8 @@
+name: Illusionist's Gambit
+oracle_id: 333745d9-e930-439b-94d6-3aeea2877f69
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Instant
+oracle_text:
+  Cast this spell only during the declare blockers step on an opponent's turn.
+  Remove all attacking creatures from combat and untap them. After this phase, there is an additional combat phase. Each of those creatures attacks that combat if able. They can't attack you or planeswalkers you control that combat.

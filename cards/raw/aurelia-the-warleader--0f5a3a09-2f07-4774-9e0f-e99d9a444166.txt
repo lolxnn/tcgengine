@@ -1,0 +1,10 @@
+name: Aurelia, the Warleader
+oracle_id: 0f5a3a09-2f07-4774-9e0f-e99d9a444166
+layout: normal
+mana_cost: {2}{R}{R}{W}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 3/4
+oracle_text:
+  Flying, vigilance, haste
+  Whenever Aurelia attacks for the first time each turn, untap all creatures you control. After this phase, there is an additional combat phase.
+keywords: Flying, Vigilance, Haste

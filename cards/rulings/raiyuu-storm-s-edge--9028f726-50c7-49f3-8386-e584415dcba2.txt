@@ -1,0 +1,6 @@
+name: Raiyuu, Storm's Edge
+oracle_id: 9028f726-50c7-49f3-8386-e584415dcba2
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): A creature attacks alone if it's the only creature declared as an attacker during the declare attackers step. For example, Raiyuu's triggered ability won't trigger if you attack with multiple creatures and all but one of them are removed from combat.
+- 2022-02-18 (wotc): Notably, the triggered ability doesn't give you any additional main phases. This means that you will move directly from the end of combat step of one combat phase to the beginning of combat step of the next one.

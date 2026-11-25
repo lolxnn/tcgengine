@@ -1,0 +1,9 @@
+name: Godo, Bandit Warlord
+oracle_id: f890d51a-dc90-4179-8423-4738a72a527c
+layout: normal
+mana_cost: {5}{R}
+type_line: Legendary Creature — Human Barbarian
+power/toughness: 3/3
+oracle_text:
+  When Godo enters, you may search your library for an Equipment card, put it onto the battlefield, then shuffle.
+  Whenever Godo attacks for the first time each turn, untap it and all Samurai you control. After this phase, there is an additional combat phase.

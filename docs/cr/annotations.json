@@ -1413,9 +1413,19 @@
       "text_hash": "a5549d0d072b3ef4"
     },
     {
+      "rule": "500.8",
+      "status": "implemented",
+      "reasoning": "(additional-phases …): Event::AddPhases records the phases; step_turn inserts them at the next phase boundary, the most recent group first; added main phases are postcombat (505.1a). Not after a named later phase (World at War).",
+      "code": [
+        "crates/tcg-kernel/src/frames/turn.rs",
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "text_hash": "1c5fa8da70ecb5b9"
+    },
+    {
       "rule": "500.11",
       "status": "implemented",
-      "reasoning": "Skipping the next combat phase: the turn's combat steps are skipped once.",
+      "reasoning": "Each skipped combat phase uses up one entry of skip_combat as the phase would begin (step_turn).",
       "code": [
         "crates/tcg-kernel/src/frames/turn.rs"
       ],

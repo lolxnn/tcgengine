@@ -246,14 +246,7 @@ impl State {
             Event::TurnBegan { player, number } => {
                 self.core.turn_number = *number;
                 self.core.active = *player;
-                // 500.11: a skipped combat phase is used up by this turn.
-                self.core.skipping_combat = match self.core.skip_combat.iter().position(|p| p == player) {
-                    Some(i) => {
-                        self.core.skip_combat.remove(i);
-                        true
-                    }
-                    None => false,
-                };
+                self.core.added_phases.clear();
                 // 724.1: control of a player starts with their next turn and ends with it.
                 let n = *number;
                 let p = *player;
@@ -580,6 +573,15 @@ impl State {
                     *chosen = Some(among[self.core.rng.below(among.len() as u64) as usize]);
                 }
             }
+            Event::AddPhases { phases, first } => {
+                *first = Some(self.core.phases_added + 1);
+                let group = phases.iter().map(|p| {
+                    self.core.phases_added += 1;
+                    (*p, self.core.phases_added)
+                });
+                let group: Vec<_> = group.collect();
+                self.core.added_phases.push(group);
+            }
             Event::SkipCombat { player } => self.core.skip_combat.push(*player),
             Event::Reveal { objects, to } => {
                 for o in objects {
@@ -594,6 +596,8 @@ impl State {
             // cease to exist (those its own events trigger are found after this batch, 725.1f).
             Event::EndTurn => {
                 self.core.triggers.clear();
+                // 500.8: the phases added after this one don't happen either (725.1c).
+                self.core.added_phases.clear();
                 self.core.ending = true;
             }
             Event::CoinFlip { won, .. } => *won = Some(self.core.rng.below(2) == 0),

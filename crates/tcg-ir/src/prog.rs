@@ -538,6 +538,9 @@ pub enum Verb {
     FlipCoin(Expr),
     /// 706.1: the player rolls an N-sided die; the result is the number rolled.
     RollDie(Expr, Expr),
+    /// 500.8: phases added to the turn after the current phase, in this order; the result
+    /// identifies the first combat phase among them.
+    AddPhases(Vec<PhaseName>),
     /// 500.11: the player skips their next combat phase.
     SkipNextCombat(Expr),
     /// 701.20a: reveal objects to every player.
@@ -1363,6 +1366,13 @@ pub enum EventKind {
     BecomesTarget,
 }
 
+/// A phase an effect adds to a turn (500.8).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum PhaseName {
+    Combat,
+    Main,
+}
+
 /// Steps (500.1), for `step-begins` patterns.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum StepName {
@@ -1494,6 +1504,8 @@ pub struct EventPattern {
     pub to: Option<ZoneName>,
     pub cause: Option<PatCause>,
     pub step: Option<StepName>,
+    /// `StepBegan`: only in this added phase (500.8).
+    pub phase: Option<alloc::boxed::Box<Expr>>,
     /// Damage: only combat damage (510.2).
     pub combat: bool,
     /// Damage: only noncombat damage (120.2b: any damage not dealt as combat damage).
@@ -1521,6 +1533,7 @@ impl EventPattern {
             to: None,
             cause: None,
             step: None,
+            phase: None,
             counter: None,
             combat: false,
             noncombat: false,

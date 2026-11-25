@@ -1,0 +1,11 @@
+(card "Relentless Assault"
+  (oracle-id "dc1c0e8c-d0c1-445c-968f-7dec91e5d5fc")
+  (cost {2}{R}{R})
+  (types sorcery)
+  ; Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.
+  ; (Only if it resolves during a main phase: ruling.)
+  (spell
+    (together
+      (for-each c (permanents creature)
+        (if (> (this-turn (attacks a (is c))) 0) (untap c))))
+    (if (or (during precombat-main) (during postcombat-main)) (additional-phases combat main))))

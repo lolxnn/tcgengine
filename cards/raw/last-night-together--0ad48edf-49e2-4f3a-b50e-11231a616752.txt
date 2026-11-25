@@ -1,0 +1,7 @@
+name: Last Night Together
+oracle_id: 0ad48edf-49e2-4f3a-b50e-11231a616752
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Sorcery
+oracle_text:
+  Choose two target creatures. Untap them. Put two +1/+1 counters on each of them. They gain vigilance, indestructible, and haste until end of turn. After this main phase, there is an additional combat phase. Only the chosen creatures can attack during that combat phase.

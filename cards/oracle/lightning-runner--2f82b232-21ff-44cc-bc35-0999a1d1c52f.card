@@ -1,0 +1,16 @@
+(card "Lightning Runner"
+  (oracle-id "2f82b232-21ff-44cc-bc35-0999a1d1c52f")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; Double strike, haste
+  (keyword double-strike)
+  (keyword haste)
+  ; Whenever this creature attacks, you get {E}{E} (two energy counters), then you may pay eight {E}. If you pay, untap all creatures you control, and after this phase, there is an additional combat phase.
+  (triggered (attacks x (is this))
+    (put-counters you energy 2)
+    (as paid (pay (cost (pay-energy 8)) :by you :optional))
+    (if paid
+      (untap (permanents (and creature (controlled-by you))))
+      (additional-phases combat))))

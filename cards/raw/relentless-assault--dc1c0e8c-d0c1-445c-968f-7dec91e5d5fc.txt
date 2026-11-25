@@ -1,0 +1,7 @@
+name: Relentless Assault
+oracle_id: dc1c0e8c-d0c1-445c-968f-7dec91e5d5fc
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.

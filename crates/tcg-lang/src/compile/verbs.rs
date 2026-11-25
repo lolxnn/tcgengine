@@ -369,6 +369,24 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (extra-turn P)
         //: The player takes an extra turn after this one (500.7).
         "extra-turn" => Verb::ExtraTurn(typed(0, &[Ty::Player], cx)?),
+        //: (additional-phases combat|main…)
+        //: After this phase, there are these additional phases, in this order ("an additional combat phase
+        //: followed by an additional main phase", 500.8); the most recently added come first. `as` binds the
+        //: first combat phase among them, for `(step-begins STEP :in PHASE)`.
+        "additional-phases" => {
+            let mut phases = Vec::new();
+            for p in pos {
+                phases.push(match p.atom() {
+                    Some("combat") => PhaseName::Combat,
+                    Some("main") => PhaseName::Main,
+                    _ => return err(p, "a phase to add is `combat` or `main` (500.8)"),
+                });
+            }
+            if phases.is_empty() {
+                return err(x, "(additional-phases combat|main…)");
+            }
+            Verb::AddPhases(phases)
+        }
         //: (remove-counters OBJECTS KIND N)
         //: Remove N counters of that kind from each (122.1).
         "remove-counters" => Verb::RemoveCounters {

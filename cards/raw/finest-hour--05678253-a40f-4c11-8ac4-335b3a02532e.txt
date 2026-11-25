@@ -1,0 +1,9 @@
+name: Finest Hour
+oracle_id: 05678253-a40f-4c11-8ac4-335b3a02532e
+layout: normal
+mana_cost: {2}{G}{W}{U}
+type_line: Enchantment
+oracle_text:
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  Whenever a creature you control attacks alone, if it's the first combat phase of the turn, untap that creature. After this phase, there is an additional combat phase.
+keywords: Exalted

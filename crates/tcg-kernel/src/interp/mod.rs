@@ -150,6 +150,8 @@ enum Capture {
     Flip,
     /// The number a die roll came up (0 if there was none).
     Roll,
+    /// 500.8: the first combat phase added.
+    Phase,
     /// The player chosen at random.
     RandomPlayer,
     RandomObjects,

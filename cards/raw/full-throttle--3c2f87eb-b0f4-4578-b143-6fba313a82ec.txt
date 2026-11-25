@@ -1,0 +1,8 @@
+name: Full Throttle
+oracle_id: 3c2f87eb-b0f4-4578-b143-6fba313a82ec
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Sorcery
+oracle_text:
+  After this main phase, there are two additional combat phases.
+  At the beginning of each combat this turn, untap all creatures that attacked this turn.

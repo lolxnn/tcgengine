@@ -1,0 +1,13 @@
+(card "Éomer, Marshal of Rohan"
+  (oracle-id "b2d95950-18b3-463f-94f4-299e420751dc")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 4 4)
+  ; Haste
+  (keyword haste)
+  ; Whenever one or more other attacking legendary creatures you control die, untap all creatures you control. After this phase, there is an additional combat phase. This ability triggers only once each turn.
+  (triggered (one-or-more (dies x (and creature other attacking (supertype legendary) (controlled-by you)))) :once-each-turn
+    (untap (permanents (and creature (controlled-by you))))
+    (additional-phases combat)))

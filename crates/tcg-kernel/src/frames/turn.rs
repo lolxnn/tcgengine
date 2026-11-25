@@ -37,16 +37,16 @@ impl Game {
             self.state.end_on_limit(crate::setup::Limit::Turns);
             return Next::Pop;
         }
-        let mut plan: Vec<Step> = Step::TURN.to_vec();
+        let mut plan: Vec<(Step, u32)> = Step::TURN.iter().map(|&s| (s, 0)).collect();
         // 103.8a: in a two-player game the starting player skips the draw step of the first turn.
         if number == 1 && self.state.players() == 2 {
-            plan.retain(|&s| s != Step::Draw);
+            plan.retain(|&(s, _)| s != Step::Draw);
         }
         plan.reverse();
         Next::Call(Frame::Turns, Frame::Turn { player: next, number, plan, began: false })
     }
 
-    pub(super) fn step_turn(&mut self, player: PlayerId, number: u32, mut plan: Vec<Step>, began: bool) -> Next {
+    pub(super) fn step_turn(&mut self, player: PlayerId, number: u32, mut plan: Vec<(Step, u32)>, began: bool) -> Next {
         if !began {
             let event = Event::TurnBegan { player, number };
             return Next::Call(
@@ -54,16 +54,28 @@ impl Game {
                 propose(Cause::Procedure, vec![event]),
             );
         }
+        // 500.8: between two phases, the phases added after the one that ended: the most recently
+        // created first. Any main phase they add is a postcombat main phase (505.1a).
+        if plan.last().is_none_or(|(s, _)| s.starts_phase()) {
+            for group in self.state.take_added_phases() {
+                for (phase, id) in group.into_iter().rev() {
+                    match phase {
+                        tcg_ir::PhaseName::Main => plan.push((Step::PostcombatMain, id)),
+                        tcg_ir::PhaseName::Combat => plan.extend(Step::COMBAT.iter().rev().map(|&s| (s, id))),
+                    }
+                }
+            }
+        }
         match plan.pop() {
             // 500.11: a skipped combat phase.
-            Some(
-                Step::BeginningOfCombat
-                | Step::DeclareAttackers
-                | Step::DeclareBlockers
-                | Step::CombatDamage
-                | Step::EndOfCombat,
-            ) if self.state.skipping_combat() => Next::Keep(Frame::Turn { player, number, plan, began }),
-            Some(step) => Next::Call(Frame::Turn { player, number, plan, began }, Frame::Step { step, stage: 0 }),
+            Some((Step::BeginningOfCombat, _)) if self.state.take_combat_skip(player) => {
+                plan.truncate(plan.len() + 1 - Step::COMBAT.len());
+                Next::Keep(Frame::Turn { player, number, plan, began })
+            }
+            Some((step, added)) => {
+                self.state.set_added_phase(added);
+                Next::Call(Frame::Turn { player, number, plan, began }, Frame::Step { step, stage: 0 })
+            }
             None => Next::Pop,
         }
     }

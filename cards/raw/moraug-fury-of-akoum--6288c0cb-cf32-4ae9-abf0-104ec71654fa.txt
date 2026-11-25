@@ -1,0 +1,10 @@
+name: Moraug, Fury of Akoum
+oracle_id: 6288c0cb-cf32-4ae9-abf0-104ec71654fa
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Legendary Creature — Minotaur Warrior
+power/toughness: 6/6
+oracle_text:
+  Each creature you control gets +1/+0 for each time it has attacked this turn.
+  Landfall — Whenever a land you control enters, if it's your main phase, there's an additional combat phase after this phase. At the beginning of that combat, untap all creatures you control.
+keywords: Landfall

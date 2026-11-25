@@ -1,0 +1,5 @@
+name: Breath of Fury
+oracle_id: fdaa0faf-e7ee-48b3-9330-de0fc3792ad3
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): If there isn’t a legal creature to attach Breath of Fury to after the enchanted creature is sacrificed, you don’t untap your creatures or get an additional combat phase, and Breath of Fury is put into its owner’s graveyard as a state-based action.

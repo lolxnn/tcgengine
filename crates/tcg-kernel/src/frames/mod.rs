@@ -51,7 +51,8 @@ pub(crate) enum Frame {
     Turn {
         player: PlayerId,
         number: u32,
-        plan: Vec<Step>,
+        /// Its steps to come, the next one last, with the added phase each is of (500.8; 0: none).
+        plan: Vec<(Step, u32)>,
         began: bool,
     },
     Step {
@@ -184,7 +185,8 @@ impl Game {
                 }
                 Frame::Step { step, .. } if *step != Step::Cleanup => return Next::Pop,
                 Frame::Turn { player, number, plan, began } => {
-                    let plan: Vec<Step> = plan.iter().copied().filter(|s| *s == Step::Cleanup).collect();
+                    let mut plan = plan.clone();
+                    plan.retain(|(s, _)| *s == Step::Cleanup);
                     return self.step_turn(*player, *number, plan, *began);
                 }
                 _ => {}

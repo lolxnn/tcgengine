@@ -1,0 +1,19 @@
+name: Bruce Banner // The Incredible Hulk
+oracle_id: b6c0ee14-2028-4e8b-9acd-ff78821bca9b
+layout: modal_dfc
+faces: 2
+face 1: Bruce Banner
+  mana_cost: {U}
+  type_line: Legendary Creature — Human Scientist Hero
+  power/toughness: 1/1
+  oracle_text:
+    {X}{X}, {T}: Draw X cards. Activate only as a sorcery.
+    {2}{R}{R}{G}{G}: Transform Bruce Banner. Activate only as a sorcery.
+face 2: The Incredible Hulk
+  mana_cost: {2}{R}{R}{G}{G}
+  type_line: Legendary Creature — Gamma Berserker Hero
+  power/toughness: 8/8
+  oracle_text:
+    Reach, trample
+    Enrage — Whenever The Incredible Hulk is dealt damage, put a +1/+1 counter on him. If he's attacking, untap him and there is an additional combat phase after this phase.
+keywords: Reach, Enrage, Transform, Trample

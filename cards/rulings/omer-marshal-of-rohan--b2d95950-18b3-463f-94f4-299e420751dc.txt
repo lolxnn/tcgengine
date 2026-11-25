@@ -1,0 +1,6 @@
+name: Éomer, Marshal of Rohan
+oracle_id: b2d95950-18b3-463f-94f4-299e420751dc
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If Éomer, Marshal of Rohan and one or more other attacking legendary creatures you control die at the same time (probably due to combat damage), Éomer, Marshal of Rohan's last ability will trigger.
+- 2023-06-16 (wotc): Notably, Éomer, Marshal of Rohan's triggered ability doesn't give you any additional main phases. This means that you will move directly from the end of combat step of one combat phase to the beginning of combat step of the next one.

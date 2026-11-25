@@ -1,0 +1,24 @@
+(card "Najeela, the Blade-Blossom"
+  (oracle-id "09619943-6aec-4080-ace5-a0c6ebb23f1c")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 2)
+  ; Whenever a Warrior attacks, you may have its controller create a 1/1 white Warrior creature token that's tapped and attacking.
+  (triggered (attacks x (subtype warrior))
+    (may :by you
+      (create-tokens 1 (token "Warrior" (types creature) (subtypes warrior) (colors white) (pt 1 1))
+        :under (controller-of x) :tapped :attacking)))
+  ; {W}{U}{B}{R}{G}: Untap all attacking creatures. They gain trample, lifelink, and haste until end of turn. After this phase, there is an additional combat phase. Activate only during combat.
+  (activated (cost {W}{U}{B}{R}{G})
+    :if (or (during beginning-of-combat) (during declare-attackers) (during declare-blockers)
+            (during combat-damage) (during end-of-combat))
+    (let ats (permanents (and creature attacking)))
+    (untap ats)
+    (effect :end-of-turn
+      (affect ats
+        (add-ability (keyword trample))
+        (add-ability (keyword lifelink))
+        (add-ability (keyword haste))))
+    (additional-phases combat)))

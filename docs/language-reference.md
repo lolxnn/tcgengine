@@ -14,7 +14,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Abilities | 6 | 0 |
 | Rules of a static ability or an effect | 11 | 0 |
 | Statements: targets, choices, control flow | 23 | 0 |
-| Verbs: statements that change the game | 56 | 0 |
+| Verbs: statements that change the game | 57 | 0 |
 | Cost parts | 13 | 0 |
 | Expressions | 78 | 0 |
 | Predicates | 68 | 0 |
@@ -448,6 +448,12 @@ One more counter of each kind each already has: what proliferate does to what wa
 `(add-mana P MANA [:times N] [:only PRED])`
 
 Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, or `(one-of-identity PLAYERS)`. `:times` adds it N times; `:only` restricts what it may be spent on (106.6).
+
+### `additional-phases`
+
+`(additional-phases combat|main…)`
+
+After this phase, there are these additional phases, in this order ("an additional combat phase followed by an additional main phase", 500.8); the most recently added come first. `as` binds the first combat phase among them, for `(step-begins STEP :in PHASE)`.
 
 ### `attach`
 
@@ -2361,9 +2367,9 @@ A state trigger: the ability triggers as soon as the condition COND is true, and
 
 ### `step-begins`
 
-`(step-begins STEP [:of PLAYERS])`
+`(step-begins STEP [:of PLAYERS] [:in PHASE])`
 
-The step or phase STEP begins ("at the beginning of", 603.2b; see Step names). `:of PLAYERS`: only in the turn of a player among PLAYERS ("your upkeep" is `upkeep :of you`); left out, in each player's turn. Triggers only.
+The step or phase STEP begins ("at the beginning of", 603.2b; see Step names). `:of PLAYERS`: only in the turn of a player among PLAYERS ("your upkeep" is `upkeep :of you`); left out, in each player's turn. `:in PHASE`: only in that added phase ("at the beginning of that combat"), bound by `as` from `additional-phases` (500.8). Triggers only.
 
 ### `tokens-created`
 

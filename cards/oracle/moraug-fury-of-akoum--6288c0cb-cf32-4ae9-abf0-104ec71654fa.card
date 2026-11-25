@@ -1,0 +1,16 @@
+(card "Moraug, Fury of Akoum"
+  (oracle-id "6288c0cb-cf32-4ae9-abf0-104ec71654fa")
+  (cost {4}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes minotaur warrior)
+  (pt 6 6)
+  ; Each creature you control gets +1/+0 for each time it has attacked this turn.
+  (static (affect (permanents (and creature (controlled-by you)))
+    (modify-pt (this-turn (attacks a (is it))) 0)))
+  ; Landfall — Whenever a land you control enters, if it's your main phase, there's an additional combat phase after this phase. At the beginning of that combat, untap all creatures you control.
+  (triggered (enters x (and land (controlled-by you)))
+    :if (and (your-turn) (or (during precombat-main) (during postcombat-main)))
+    (as c (additional-phases combat))
+    (delayed (step-begins beginning-of-combat :in c) :once :this-turn
+      (untap (permanents (and creature (controlled-by you)))))))

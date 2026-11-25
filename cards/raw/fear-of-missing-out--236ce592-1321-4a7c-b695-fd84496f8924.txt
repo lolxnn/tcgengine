@@ -1,0 +1,10 @@
+name: Fear of Missing Out
+oracle_id: 236ce592-1321-4a7c-b695-fd84496f8924
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment Creature — Nightmare
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, discard a card, then draw a card.
+  Delirium — Whenever this creature attacks for the first time each turn, if there are four or more card types among cards in your graveyard, untap target creature. After this phase, there is an additional combat phase.
+keywords: Delirium
