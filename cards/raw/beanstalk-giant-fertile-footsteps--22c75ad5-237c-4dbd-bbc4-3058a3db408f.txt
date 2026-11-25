@@ -1,0 +1,15 @@
+name: Beanstalk Giant // Fertile Footsteps
+oracle_id: 22c75ad5-237c-4dbd-bbc4-3058a3db408f
+layout: adventure
+faces: 2
+face 1: Beanstalk Giant
+  mana_cost: {6}{G}
+  type_line: Creature — Giant
+  power/toughness: */*
+  oracle_text:
+    Beanstalk Giant's power and toughness are each equal to the number of lands you control.
+face 2: Fertile Footsteps
+  mana_cost: {2}{G}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Search your library for a basic land card, put it onto the battlefield, then shuffle. (Then exile this card. You may cast the creature later from exile.)

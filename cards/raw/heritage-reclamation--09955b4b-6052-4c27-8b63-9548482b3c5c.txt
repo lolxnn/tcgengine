@@ -1,0 +1,10 @@
+name: Heritage Reclamation
+oracle_id: 09955b4b-6052-4c27-8b63-9548482b3c5c
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Destroy target artifact.
+  • Destroy target enchantment.
+  • Exile up to one target card from a graveyard. Draw a card.

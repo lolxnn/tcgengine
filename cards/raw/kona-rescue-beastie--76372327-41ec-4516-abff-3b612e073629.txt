@@ -1,0 +1,9 @@
+name: Kona, Rescue Beastie
+oracle_id: 76372327-41ec-4516-abff-3b612e073629
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Beast Survivor
+power/toughness: 4/3
+oracle_text:
+  Survival — At the beginning of your second main phase, if Kona is tapped, you may put a permanent card from your hand onto the battlefield.
+keywords: Survival

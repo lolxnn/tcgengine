@@ -1,0 +1,19 @@
+(card "Beanstalk Giant"
+  (oracle-id "22c75ad5-237c-4dbd-bbc4-3058a3db408f")
+  (cost {6}{G})
+  (types creature)
+  (subtypes giant)
+  ; Beanstalk Giant's power and toughness are each equal to the number of lands you control.
+  (static
+    (affect this
+      (cda-pt (count (permanents (and land (controlled-by you))))
+        (count (permanents (and land (controlled-by you)))))))
+  (adventure "Fertile Footsteps"
+    (cost {2}{G})
+    (types sorcery)
+    (subtypes adventure)
+    ; Search your library for a basic land card, put it onto the battlefield, then shuffle. (Then exile this card. You may cast the creature later from exile.)
+    (spell
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield)
+      (shuffle you))))

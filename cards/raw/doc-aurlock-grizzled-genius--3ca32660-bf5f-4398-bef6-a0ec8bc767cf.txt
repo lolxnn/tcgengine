@@ -1,0 +1,9 @@
+name: Doc Aurlock, Grizzled Genius
+oracle_id: 3ca32660-bf5f-4398-bef6-a0ec8bc767cf
+layout: normal
+mana_cost: {G}{U}
+type_line: Legendary Creature — Bear Druid
+power/toughness: 2/3
+oracle_text:
+  Spells you cast from your graveyard or from exile cost {2} less to cast.
+  Plotting cards from your hand costs {2} less.

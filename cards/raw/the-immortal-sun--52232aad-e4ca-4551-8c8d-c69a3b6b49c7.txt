@@ -1,0 +1,10 @@
+name: The Immortal Sun
+oracle_id: 52232aad-e4ca-4551-8c8d-c69a3b6b49c7
+layout: normal
+mana_cost: {6}
+type_line: Legendary Artifact
+oracle_text:
+  Players can't activate planeswalkers' loyalty abilities.
+  At the beginning of your draw step, draw an additional card.
+  Spells you cast cost {1} less to cast.
+  Creatures you control get +1/+1.

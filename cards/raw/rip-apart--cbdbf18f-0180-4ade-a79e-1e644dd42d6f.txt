@@ -1,0 +1,9 @@
+name: Rip Apart
+oracle_id: cbdbf18f-0180-4ade-a79e-1e644dd42d6f
+layout: normal
+mana_cost: {R}{W}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Rip Apart deals 3 damage to target creature or planeswalker.
+  • Destroy target artifact or enchantment.

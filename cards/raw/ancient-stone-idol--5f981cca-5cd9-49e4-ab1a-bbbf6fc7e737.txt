@@ -1,0 +1,12 @@
+name: Ancient Stone Idol
+oracle_id: 5f981cca-5cd9-49e4-ab1a-bbbf6fc7e737
+layout: normal
+mana_cost: {10}
+type_line: Artifact Creature — Golem
+power/toughness: 12/12
+oracle_text:
+  Flash
+  This spell costs {1} less to cast for each attacking creature.
+  Trample
+  When this creature dies, create a 6/12 colorless Construct artifact creature token with trample.
+keywords: Trample, Flash

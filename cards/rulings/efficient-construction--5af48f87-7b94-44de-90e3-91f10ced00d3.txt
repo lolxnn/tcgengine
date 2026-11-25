@@ -1,0 +1,5 @@
+name: Efficient Construction
+oracle_id: 5af48f87-7b94-44de-90e3-91f10ced00d3
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): Efficient Construction’s triggered ability resolves before the spell that caused it to trigger. The ability will resolve even if that spell is countered.

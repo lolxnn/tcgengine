@@ -1,0 +1,5 @@
+name: Erebor Flamesmith
+oracle_id: 6eb93545-a1a6-4447-82c5-421d8e9f023d
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Erebor Flamesmith's triggered ability will resolve before the spell that caused the ability to trigger.

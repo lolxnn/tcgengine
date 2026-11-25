@@ -1,0 +1,9 @@
+name: Manor Gate
+oracle_id: dd6e67c0-66a1-49b7-8a86-3cf4b209fd07
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  This land enters tapped.
+  As this land enters, choose a color other than green.
+  {T}: Add {G} or one mana of the chosen color.

@@ -1,0 +1,5 @@
+name: Titan of Industry
+oracle_id: 5d8acafe-c13e-43ca-a89e-0cfd12d95662
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): Only the first and second modes of Titan of Industry's triggered ability have a target. If one of those modes is chosen with either the third or fourth mode and the only target is an illegal target when the ability would resolve, the ability does not resolve and the other chosen mode has no effect.

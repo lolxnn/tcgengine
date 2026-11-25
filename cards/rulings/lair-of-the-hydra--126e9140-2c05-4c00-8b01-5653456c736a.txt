@@ -1,0 +1,6 @@
+name: Lair of the Hydra
+oracle_id: 126e9140-2c05-4c00-8b01-5653456c736a
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): If Lair of the Hydra enters the battlefield at the same time as one or more other lands, it doesn't take those lands into consideration when determining how many other lands you control.
+- 2021-07-23 (wotc): If you turn Lair of the Hydra into a creature but haven't controlled it continuously since your most recent turn began, you won't be able to activate its mana ability or attack with it.

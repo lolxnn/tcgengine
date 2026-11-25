@@ -1,0 +1,7 @@
+(card "Hordeling Outburst"
+  (oracle-id "a6450b8e-eb18-431c-9eb7-7daf107978b2")
+  (cost {1}{R}{R})
+  (types sorcery)
+  ; Create three 1/1 red Goblin creature tokens.
+  (spell
+    (create-tokens 3 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

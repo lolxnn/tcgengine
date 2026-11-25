@@ -1067,6 +1067,7 @@ targets/TargetActivatedOrTriggeredAbilityTest.java::test_CounterAbilityNotSpell_
 targets/TargetActivatedOrTriggeredAbilityTest.java::test_CounterAbility_NimbleObstructionist
 targets/TargetsPermanentConditionTest.java::testThisTownAintBigEnoughNoReduce
 targets/attacking/CondemnTest.java::testIllegalTarget
+triggers/AlandraSkyDreamerTest.java::testDraw2
 triggers/BatwingBrumeTest.java::testOnlyBlackManaWasPaidCard
 triggers/BatwingBrumeTest.java::testWhiteAndBlackManaWasPaidCard
 triggers/BecomesTargetTriggerTest.java::testBattleMammothSameTarget

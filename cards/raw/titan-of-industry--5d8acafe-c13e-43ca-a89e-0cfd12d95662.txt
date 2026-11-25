@@ -1,0 +1,14 @@
+name: Titan of Industry
+oracle_id: 5d8acafe-c13e-43ca-a89e-0cfd12d95662
+layout: normal
+mana_cost: {4}{G}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 7/7
+oracle_text:
+  Reach, trample
+  When this creature enters, choose two —
+  • Destroy target artifact or enchantment.
+  • Target player gains 5 life.
+  • Create a 4/4 green Rhino Warrior creature token.
+  • Put a shield counter on a creature you control.
+keywords: Reach, Trample

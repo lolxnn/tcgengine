@@ -1,0 +1,8 @@
+name: Shivan Gorge
+oracle_id: e90a1381-c9c1-4f57-928c-5d19dc065274
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {C}.
+  {2}{R}, {T}: Shivan Gorge deals 1 damage to each opponent.

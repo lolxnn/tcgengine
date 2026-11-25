@@ -1,0 +1,9 @@
+name: Oath of Teferi
+oracle_id: ee00a42d-6ee4-4e46-92d6-62e8e5910880
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): For Oath of Teferi’s second ability, you may activate the same ability of a planeswalker twice, or you may activate two different abilities of that planeswalker.
+- 2018-04-27 (wotc): If a token is exiled this way, it ceases to exist and won’t return to the battlefield.
+- 2018-04-27 (wotc): If the exiled card is an Aura, that card’s owner chooses what it will enchant as it returns to the battlefield. An Aura put onto the battlefield this way doesn’t target anything (so it could be attached to an opponent’s permanent with hexproof, for example), but the Aura’s enchant ability restricts what it can be attached to. If the Aura can’t legally be attached to anything, it remains exiled.
+- 2018-04-27 (wotc): If you somehow control more than one Oath of Teferi, you won’t be able to activate abilities of planeswalkers you control more than twice in one turn.
+- 2018-04-27 (wotc): The exiled card will return to the battlefield at the beginning of the next end step even if Oath of Teferi is no longer on the battlefield at that time.

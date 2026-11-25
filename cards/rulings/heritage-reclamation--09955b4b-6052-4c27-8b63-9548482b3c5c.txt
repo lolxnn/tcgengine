@@ -1,0 +1,5 @@
+name: Heritage Reclamation
+oracle_id: 09955b4b-6052-4c27-8b63-9548482b3c5c
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): You don’t have to choose a target for Heritage Reclamation if you choose its third mode. However, if you do, and that target is illegal at the time Heritage Reclamation tries to resolve, it won’t resolve and none of its effects will happen. You won’t draw a card.

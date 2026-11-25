@@ -1,0 +1,7 @@
+name: Echoing Deeps
+oracle_id: 2ef88214-f46d-473e-a55b-795a647e2f03
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Any enters-the-battlefield abilities of the copied land card will trigger when Echoing Deeps enters the battlefield. Any "as [this land] enters the battlefield" or "[this land] enters the battlefield with" abilities of the chosen land card will also work.
+- 2023-11-10 (wotc): Echoing Deeps copies exactly what was printed on the original land card, with the noted exception.
+- 2023-11-10 (wotc): If you choose to have Echoing Deeps not copy anything, it enters the battlefield untapped.

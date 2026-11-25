@@ -1,0 +1,11 @@
+name: Selfless Squire
+oracle_id: 7d079c78-b2a9-444f-ab54-c61c041baa6d
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  Flash
+  When this creature enters, prevent all damage that would be dealt to you this turn.
+  Whenever damage that would be dealt to you is prevented, put that many +1/+1 counters on this creature.
+keywords: Flash

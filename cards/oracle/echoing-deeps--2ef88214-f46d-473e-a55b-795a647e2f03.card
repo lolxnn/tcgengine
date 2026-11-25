@@ -1,0 +1,18 @@
+(card "Echoing Deeps"
+  (oracle-id "2ef88214-f46d-473e-a55b-795a647e2f03")
+  (types land)
+  (subtypes cave)
+  ; You may have this land enter tapped as a copy of any land card in a graveyard, except it's a Cave in addition to its other types.
+  ; (It enters untapped if nothing is copied: ruling. Entering tapped is as Vesuva's.)
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (may :by you
+          (choose c (cards-in (players) graveyard (and land (not token))) :by you)
+          (if (exists c)
+            (effect :forever (affect this (copy-of c :except (add-subtypes cave))))
+            (effect :forever (affect this (grant-own enters-tapped))))))))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  (hidden enters-tapped
+    (static (replace (enters h (is this)) (modify tapped)))))

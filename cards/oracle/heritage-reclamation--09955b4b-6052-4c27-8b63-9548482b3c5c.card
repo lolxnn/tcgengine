@@ -1,0 +1,13 @@
+(card "Heritage Reclamation"
+  (oracle-id "09955b4b-6052-4c27-8b63-9548482b3c5c")
+  (cost {1}{G})
+  (types instant)
+  ; Choose one —
+  ; • Destroy target artifact.
+  ; • Destroy target enchantment.
+  ; • Exile up to one target card from a graveyard. Draw a card.
+  (spell
+    (choose-one
+      (mode (target t (permanents artifact)) (destroy t))
+      (mode (target t (permanents enchantment)) (destroy t))
+      (mode (target t (objects graveyard any) :up-to 1) (exile t) (draw you 1)))))

@@ -1,0 +1,9 @@
+name: Witch of the Moors
+oracle_id: 7ad97dd9-1342-4ed4-bea9-1bb21d748e04
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): As the triggered ability resolves, first the next opponent in turn order chooses a creature they control, then each other opponent in turn order does the same knowing the choices made before them. Then all the chosen creatures are sacrificed at the same time.
+- 2020-06-23 (wotc): If you haven't gained life by the time your end step begins, the triggered ability won't trigger at all.
+- 2020-06-23 (wotc): The triggered ability looks at whether you've gained life in the turn, even if Witch of the Moors wasn't on the battlefield when you gained life. It doesn't care if you also lost life, even if you lost more life than you gained.
+- 2020-06-23 (wotc): The triggered ability triggers just once, no matter how much life you've gained.
+- 2020-06-23 (wotc): You don't have to choose a target creature card at all. If you do and the target card is an illegal target by the time the ability tries to resolve, the ability won't resolve. Your opponents won't sacrifice creatures.

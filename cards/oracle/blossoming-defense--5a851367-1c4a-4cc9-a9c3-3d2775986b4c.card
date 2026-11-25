@@ -1,0 +1,8 @@
+(card "Blossoming Defense"
+  (oracle-id "5a851367-1c4a-4cc9-a9c3-3d2775986b4c")
+  (cost {G})
+  (types instant)
+  ; Target creature you control gets +2/+2 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 2 2) (add-ability (keyword hexproof))))))

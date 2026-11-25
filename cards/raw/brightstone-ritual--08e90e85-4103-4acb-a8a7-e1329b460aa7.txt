@@ -1,0 +1,7 @@
+name: Brightstone Ritual
+oracle_id: 08e90e85-4103-4acb-a8a7-e1329b460aa7
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Add {R} for each Goblin on the battlefield.

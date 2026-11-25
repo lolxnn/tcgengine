@@ -347,6 +347,13 @@ impl Game {
                 if let Some(t) = self.aura_targets(card).first() {
                     let you = controller.unwrap_or(o.owner);
                     let ctx = crate::interp::Ctx { this: object, you, it: None };
+                    // 303.4d: an Aura that would also be a creature can't enchant anything (Astral
+                    // Dragon's copies of an Aura; found by a conversion agent).
+                    let creature = self
+                        .project_hypothetical(object, you)
+                        .chars
+                        .get(&object)
+                        .is_some_and(|c| c.is(tcg_ir::CardType::Creature));
                     let cands: Vec<crate::protocol::TargetChoice> = {
                         use crate::protocol::TargetChoice;
                         let mut v = Vec::new();
@@ -375,6 +382,9 @@ impl Game {
                                 .any(|(m, mctx, menv)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*mctx, menv, object, p))),
                             TargetChoice::Player(_) => true,
                         });
+                        if creature {
+                            v.clear();
+                        }
                         v
                     };
                     let objs: Vec<ObjectId> = cands

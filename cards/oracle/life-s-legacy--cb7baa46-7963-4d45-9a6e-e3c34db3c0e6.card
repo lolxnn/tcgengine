@@ -1,0 +1,9 @@
+(card "Life's Legacy"
+  (oracle-id "cb7baa46-7963-4d45-9a6e-e3c34db3c0e6")
+  (cost {1}{G})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; Draw cards equal to the sacrificed creature's power.
+  (spell
+    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (draw you (power c))))

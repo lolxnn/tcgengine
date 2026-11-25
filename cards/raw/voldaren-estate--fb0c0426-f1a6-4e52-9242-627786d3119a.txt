@@ -1,0 +1,9 @@
+name: Voldaren Estate
+oracle_id: fb0c0426-f1a6-4e52-9242-627786d3119a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Pay 1 life: Add one mana of any color. Spend this mana only to cast a Vampire spell.
+  {5}, {T}: Create a Blood token. This ability costs {1} less to activate for each Vampire you control. (It's an artifact with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")

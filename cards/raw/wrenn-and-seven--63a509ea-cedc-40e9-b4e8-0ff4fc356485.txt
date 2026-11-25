@@ -1,0 +1,11 @@
+name: Wrenn and Seven
+oracle_id: 63a509ea-cedc-40e9-b4e8-0ff4fc356485
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Legendary Planeswalker — Wrenn
+loyalty: 5
+oracle_text:
+  +1: Reveal the top four cards of your library. Put all land cards revealed this way into your hand and the rest into your graveyard.
+  0: Put any number of land cards from your hand onto the battlefield tapped.
+  −3: Create a green Treefolk creature token with reach and "This token's power and toughness are each equal to the number of lands you control."
+  −8: Return all permanent cards from your graveyard to your hand. You get an emblem with "You have no maximum hand size."

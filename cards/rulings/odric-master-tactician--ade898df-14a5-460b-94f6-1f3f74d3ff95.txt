@@ -1,0 +1,7 @@
+name: Odric, Master Tactician
+oracle_id: ade898df-14a5-460b-94f6-1f3f74d3ff95
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): All blocking declarations must still be legal.
+- 2012-07-01 (wotc): If there's a cost associated with having a creature block and you choose for that creature to block, its controller can choose to pay that cost or not. If that player decides to not pay that cost, you must propose a new set of blocking creatures.
+- 2012-07-01 (wotc): You can decide that a creature won't block.

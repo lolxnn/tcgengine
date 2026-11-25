@@ -1,0 +1,9 @@
+name: Alandra, Sky Dreamer
+oracle_id: 97bb1589-2941-4a75-a5f6-916871e51e9e
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Creature — Merfolk Wizard
+power/toughness: 2/4
+oracle_text:
+  Whenever you draw your second card each turn, create a 2/2 blue Drake creature token with flying.
+  Whenever you draw your fifth card each turn, Alandra and Drakes you control each get +X/+X until end of turn, where X is the number of cards in your hand.

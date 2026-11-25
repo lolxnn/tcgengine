@@ -1,0 +1,13 @@
+(card "Astral Dragon"
+  (oracle-id "a20e2e1a-90d8-4073-96e9-efce86f0178e")
+  (cost {6}{U}{U})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Project Image — When this creature enters, create two tokens that are copies of target noncreature permanent, except they're 3/3 Dragon creatures in addition to their other types, and they have flying.
+  (triggered (enters x (is this))
+    (target t (permanents (not creature)))
+    (create-token-copy t :count 2
+      :except ((set-base-pt 3 3) (add-types creature) (add-subtypes dragon) (add-ability (keyword flying))))))

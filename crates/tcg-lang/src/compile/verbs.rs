@@ -37,8 +37,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
     Ok(match head {
         //: (move OBJECTS :to ZONE [:position top|bottom] [:under P] [:tapped] [:attacking] [:attacks TARGET]
         //:   [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile|mill])
-        //: Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4), back face up
-        //: (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too
+        //: Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4; `:attacking` and
+        //: `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too
         //: (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). `as` binds the
         //: objects they became.
         "move" => {

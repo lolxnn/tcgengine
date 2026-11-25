@@ -1,0 +1,14 @@
+(card "Glóin, Dwarf Emissary"
+  (oracle-id "29375a7a-af4e-46aa-8d1c-e8d22d3c0ea7")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dwarf advisor)
+  (pt 3 3)
+  ; Whenever you cast a historic spell, create a Treasure token. This ability triggers only once each turn. (Artifacts, legendaries, and Sagas are historic.)
+  (triggered (casts s (or artifact (supertype legendary) (subtype saga)) :by you) :once-each-turn
+    (create-treasures 1))
+  ; {T}, Sacrifice a Treasure: Goad target creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)
+  (activated (cost (tap) (sacrifice s (permanents (and (subtype treasure) (controlled-by you)))))
+    (target t (permanents creature))
+    (goad t)))

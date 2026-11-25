@@ -1,0 +1,9 @@
+name: Abundant Countryside
+oracle_id: e3eb6f90-ccfc-41e7-bff6-0b378226bc7e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast a creature spell.
+  {6}, {T}: Create a 1/1 colorless Shapeshifter creature token with changeling. (It's every creature type.)

@@ -1,0 +1,7 @@
+name: Urabrask's Forge
+oracle_id: 7c4b2203-a937-4d91-8e39-2283fe686b45
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact
+oracle_text:
+  At the beginning of combat on your turn, put an oil counter on this artifact, then create an X/1 red Phyrexian Horror creature token with trample and haste, where X is the number of oil counters on this artifact. Sacrifice that token at the beginning of the next end step.

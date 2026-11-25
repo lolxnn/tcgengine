@@ -1,0 +1,12 @@
+(card "Ancient Cellarspawn"
+  (oracle-id "b8510b34-0e5f-4639-9db1-1ba40d84b800")
+  (cost {1}{B}{B})
+  (types enchantment creature)
+  (subtypes horror)
+  (pt 3 3)
+  ; Each spell you cast that's a Demon, Horror, or Nightmare costs {1} less to cast.
+  (static (cost-reduction (and spell (or (subtype demon) (subtype horror) (subtype nightmare)) (controlled-by you)) 1))
+  ; Whenever you cast a spell, if the amount of mana spent to cast it was less than its mana value, target opponent loses life equal to the difference.
+  (triggered (casts s any :by you) :if (< (mana-spent s) (mana-value s))
+    (target p (opponents))
+    (lose-life p (- (mana-value s) (mana-spent s)))))

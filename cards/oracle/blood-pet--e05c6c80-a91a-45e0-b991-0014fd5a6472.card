@@ -1,0 +1,8 @@
+(card "Blood Pet"
+  (oracle-id "e05c6c80-a91a-45e0-b991-0014fd5a6472")
+  (cost {B})
+  (types creature)
+  (subtypes thrull)
+  (pt 1 1)
+  ; Sacrifice this creature: Add {B}.
+  (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {B})))

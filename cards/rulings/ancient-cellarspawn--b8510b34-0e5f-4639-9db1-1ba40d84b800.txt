@@ -1,0 +1,8 @@
+name: Ancient Cellarspawn
+oracle_id: b8510b34-0e5f-4639-9db1-1ba40d84b800
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Ancient Cellarspawn's last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2024-09-20 (wotc): For spells with {X} in their mana costs, use the value chosen for X to determine the spell's mana value.
+- 2024-09-20 (wotc): If the spell is no longer on the stack when Ancient Cellarspawn's last ability resolves, use its mana value as it last existed on the stack.
+- 2024-09-20 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions. The mana value of the spell remains unchanged, no matter what the total cost to cast it was.

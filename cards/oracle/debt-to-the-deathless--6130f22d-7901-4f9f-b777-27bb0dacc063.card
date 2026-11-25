@@ -1,0 +1,9 @@
+(card "Debt to the Deathless"
+  (oracle-id "6130f22d-7901-4f9f-b777-27bb0dacc063")
+  (cost {X}{W}{W}{B}{B})
+  (types sorcery)
+  ; Each opponent loses two times X life. You gain life equal to the life lost this way.
+  (spell
+    (let before (sum-over p (opponents) (life p)))
+    (together (for-each p (opponents) (lose-life p (* 2 x))))
+    (gain-life you (- before (sum-over p (opponents) (life p))))))

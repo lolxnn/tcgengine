@@ -1,0 +1,9 @@
+(card "Erebor Flamesmith"
+  (oracle-id "6eb93545-a1a6-4447-82c5-421d8e9f023d")
+  (cost {1}{R})
+  (types creature)
+  (subtypes dwarf artificer)
+  (pt 2 1)
+  ; Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent.
+  (triggered (casts s (or instant sorcery) :by you)
+    (together (for-each o (opponents) (damage this 1 o)))))

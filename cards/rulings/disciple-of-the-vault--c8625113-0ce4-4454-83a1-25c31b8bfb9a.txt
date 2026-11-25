@@ -1,0 +1,5 @@
+name: Disciple of the Vault
+oracle_id: c8625113-0ce4-4454-83a1-25c31b8bfb9a
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If an artifact is put into a graveyard at the same time as Disciple of the Vault, its ability triggers for that artifact.

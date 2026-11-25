@@ -1,0 +1,10 @@
+name: Odric, Master Tactician
+oracle_id: ade898df-14a5-460b-94f6-1f3f74d3ff95
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/4
+oracle_text:
+  First strike (This creature deals combat damage before creatures without first strike.)
+  Whenever Odric and at least three other creatures attack, you choose which creatures block this combat and how those creatures block.
+keywords: First strike

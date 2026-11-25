@@ -1,0 +1,6 @@
+(card "Brightstone Ritual"
+  (oracle-id "08e90e85-4103-4acb-a8a7-e1329b460aa7")
+  (cost {R})
+  (types instant)
+  ; Add {R} for each Goblin on the battlefield.
+  (spell (add-mana you {R} :times (count (permanents (subtype goblin))))))

@@ -1,0 +1,8 @@
+name: Echoing Deeps
+oracle_id: 2ef88214-f46d-473e-a55b-795a647e2f03
+layout: normal
+mana_cost: 
+type_line: Land — Cave
+oracle_text:
+  You may have this land enter tapped as a copy of any land card in a graveyard, except it's a Cave in addition to its other types.
+  {T}: Add {C}.

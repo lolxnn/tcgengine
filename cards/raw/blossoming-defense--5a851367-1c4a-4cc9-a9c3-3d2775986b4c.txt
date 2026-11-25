@@ -1,0 +1,7 @@
+name: Blossoming Defense
+oracle_id: 5a851367-1c4a-4cc9-a9c3-3d2775986b4c
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Target creature you control gets +2/+2 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)

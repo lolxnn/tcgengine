@@ -1,0 +1,10 @@
+(card "Disciple of the Vault"
+  (oracle-id "c8625113-0ce4-4454-83a1-25c31b8bfb9a")
+  (cost {B})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; Whenever an artifact is put into a graveyard from the battlefield, you may have target opponent lose 1 life.
+  (triggered (moves x artifact :from battlefield :to graveyard)
+    (target p (opponents))
+    (may :by you (lose-life p 1))))

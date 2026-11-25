@@ -1,0 +1,12 @@
+(card "Regisaur Alpha"
+  (oracle-id "0673f4e0-66ff-458c-b4ba-eb067e560cce")
+  (cost {3}{R}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 4 4)
+  ; Other Dinosaurs you control have haste.
+  (static (affect (permanents (and (subtype dinosaur) (controlled-by you) other)) (add-ability (keyword haste))))
+  ; When this creature enters, create a 3/3 green Dinosaur creature token with trample.
+  (triggered (enters x (is this))
+    (create-tokens 1
+      (token "Dinosaur" (types creature) (subtypes dinosaur) (colors green) (pt 3 3) (keyword trample)))))

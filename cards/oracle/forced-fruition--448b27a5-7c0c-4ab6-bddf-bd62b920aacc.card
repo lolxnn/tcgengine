@@ -1,0 +1,6 @@
+(card "Forced Fruition"
+  (oracle-id "448b27a5-7c0c-4ab6-bddf-bd62b920aacc")
+  (cost {4}{U}{U})
+  (types enchantment)
+  ; Whenever an opponent casts a spell, that player draws seven cards.
+  (triggered (casts s any :by (opponents) :caster p) (draw p 7)))

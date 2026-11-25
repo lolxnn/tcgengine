@@ -1,0 +1,7 @@
+name: Alandra, Sky Dreamer
+oracle_id: 97bb1589-2941-4a75-a5f6-916871e51e9e
+source: Scryfall rulings API
+
+- 2022-12-02 (wotc): The first triggered ability can trigger only once each turn. It doesn't matter whether Alandra, Sky Dreamer was on the battlefield when the first card was drawn. If it's not on the battlefield when the second card is drawn, the ability can't trigger at all that turn. It won't trigger when the third or fourth card is drawn.
+- 2022-12-02 (wotc): The same is true for the last ability and the fifth card drawn.
+- 2022-12-02 (wotc): The value of X is locked in as the last ability resolves. The bonus it grants won't change after that point, even if the number of cards in your hand does.

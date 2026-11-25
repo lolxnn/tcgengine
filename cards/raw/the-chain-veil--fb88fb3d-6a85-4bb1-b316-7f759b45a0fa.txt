@@ -1,0 +1,8 @@
+name: The Chain Veil
+oracle_id: fb88fb3d-6a85-4bb1-b316-7f759b45a0fa
+layout: normal
+mana_cost: {4}
+type_line: Legendary Artifact
+oracle_text:
+  At the beginning of your end step, if you didn't activate a loyalty ability of a planeswalker this turn, you lose 2 life.
+  {4}, {T}: For each planeswalker you control, you may activate one of its loyalty abilities once this turn as though none of its loyalty abilities have been activated this turn.

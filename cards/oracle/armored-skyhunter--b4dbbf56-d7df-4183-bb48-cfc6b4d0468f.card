@@ -1,0 +1,23 @@
+(card "Armored Skyhunter"
+  (oracle-id "b4dbbf56-d7df-4183-bb48-cfc6b4d0468f")
+  (cost {3}{W})
+  (types creature)
+  (subtypes cat knight)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature attacks, look at the top six cards of your library. You may put an Aura or Equipment card from among them onto the battlefield. If an Equipment is put onto the battlefield this way, you may attach it to a creature you control. Put the rest of those cards on the bottom of your library in a random order.
+  ; (303.4g: an Aura that can't be attached to anything stays in the library, and goes to the
+  ; bottom with the rest. It's not targeted: ruling.)
+  (triggered (attacks x (is this))
+    (let top (top-of-library you 6))
+    (look-at you top)
+    (choose c (objects library (and (is top) (or (subtype aura) (subtype equipment)))) :by you :up-to 1)
+    (as m (move c :to battlefield))
+    (for-each e m
+      (if (holds e (subtype equipment))
+        (choose h (permanents (and creature (controlled-by you))) :by you :up-to 1)
+        (for-each g h (attach e g))))
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

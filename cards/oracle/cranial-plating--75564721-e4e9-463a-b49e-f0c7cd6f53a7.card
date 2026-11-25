@@ -1,0 +1,11 @@
+(card "Cranial Plating"
+  (oracle-id "75564721-e4e9-463a-b49e-f0c7cd6f53a7")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+0 for each artifact you control.
+  (static (affect (enchanted) (modify-pt (count (permanents (and artifact (controlled-by you)))) 0)))
+  ; {B}{B}: Attach this Equipment to target creature you control.
+  (activated (cost {B}{B}) (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

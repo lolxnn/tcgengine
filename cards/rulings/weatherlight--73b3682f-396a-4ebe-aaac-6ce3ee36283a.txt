@@ -1,0 +1,5 @@
+name: Weatherlight
+oracle_id: 73b3682f-396a-4ebe-aaac-6ce3ee36283a
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): A card, spell, or permanent is historic if it has the legendary supertype, the artifact card type, or the Saga subtype. Having two of those qualities doesn't make an object more historic than another or provide an additional bonus—an object either is historic or it isn't.

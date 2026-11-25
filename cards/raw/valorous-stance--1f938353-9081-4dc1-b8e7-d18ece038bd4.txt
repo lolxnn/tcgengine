@@ -1,0 +1,9 @@
+name: Valorous Stance
+oracle_id: 1f938353-9081-4dc1-b8e7-d18ece038bd4
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Target creature gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
+  • Destroy target creature with toughness 4 or greater.

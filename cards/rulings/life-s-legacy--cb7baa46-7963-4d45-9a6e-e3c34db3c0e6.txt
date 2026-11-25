@@ -1,0 +1,6 @@
+name: Life's Legacy
+oracle_id: cb7baa46-7963-4d45-9a6e-e3c34db3c0e6
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Players can only respond once this spell has been cast and all its costs have been paid. No one can try to destroy the creature you sacrificed to prevent you from casting this spell.
+- 2014-07-18 (wotc): You must sacrifice exactly one creature to cast this spell; you can't cast it without sacrificing a creature, and you can't sacrifice additional creatures.

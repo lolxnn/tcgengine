@@ -1,0 +1,5 @@
+name: Blood Pet
+oracle_id: e05c6c80-a91a-45e0-b991-0014fd5a6472
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Because combat damage resolves immediately after it is assigned, you cannot sacrifice Blood Pet in between assigning and dealing combat damage. The last chance you have to sacrifice it before combat damage is dealt is during the Declare Blockers step.

@@ -1,0 +1,6 @@
+name: Selfless Squire
+oracle_id: 7d079c78-b2a9-444f-ab54-c61c041baa6d
+source: Scryfall rulings API
+
+- 2016-11-08 (wotc): Selfless Squire's first triggered ability prevents all damage that would be dealt to you this turn after the triggered ability resolves, even if Selfless Squire leaves the battlefield.
+- 2016-11-08 (wotc): Selfless Squire's second triggered ability doesn't trigger only when damage is prevented by its first triggered ability's effect. Any effect that uses the word "prevent" will cause it to trigger.

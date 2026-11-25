@@ -1,0 +1,5 @@
+name: Merchant Scroll
+oracle_id: 86cebe2a-95e7-4f22-99cc-e805aeaf347e
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the "search" requires you to find a card with certain characteristics, you don't have to find the card if you don't want to.

@@ -79,7 +79,10 @@ the engine can express far more cards than are written.
 2. Convert the unattempted cards of the EDHREC top 5,000 (3,412), most played first; one 50-card batch first, to
    measure its token cost. Blind-check about 5% of each batch, more if the error rate is high. First batch done
    2026-11-25 (`cards/sets/edhrec-top-1.tsv`): 50 of 50 written, about 264,000 tokens (5,300 a card), 10 blind-checked
-   without a difference. It is the most-played end, with many lands: later batches will cost more and be blocked more.
+   without a difference. It is the most-played end, with many lands. Second, from rank 2,500
+   (`cards/sets/edhrec-2500.tsv`): 41 of 50 written, 9 blocked, about 301,000 tokens (6,000 a card attempted, 7,300 a
+   card written), 12 of the complex ones blind-checked for 125,000 more: 6 the same, 6 different only in writing.
+   (`lang-ref.py`'s examples come from cards/oracle, so a blind agent using it can see a first conversion.)
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

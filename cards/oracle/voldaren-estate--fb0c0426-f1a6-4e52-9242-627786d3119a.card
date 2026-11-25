@@ -1,0 +1,11 @@
+(card "Voldaren Estate"
+  (oracle-id "fb0c0426-f1a6-4e52-9242-627786d3119a")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Pay 1 life: Add one mana of any color. Spend this mana only to cast a Vampire spell.
+  (activated (cost (tap) (pay-life 1))
+    (add-mana you (one-of W U B R G) :only (and spell (subtype vampire))))
+  ; {5}, {T}: Create a Blood token. This ability costs {1} less to activate for each Vampire you control. (It's an artifact with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")
+  (activated (cost (mana-x (- 5 (count (permanents (and (subtype vampire) (controlled-by you)))))) (tap))
+    (create-blood 1)))

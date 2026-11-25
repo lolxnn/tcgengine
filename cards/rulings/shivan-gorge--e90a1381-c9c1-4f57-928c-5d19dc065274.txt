@@ -1,0 +1,5 @@
+name: Shivan Gorge
+oracle_id: e90a1381-c9c1-4f57-928c-5d19dc065274
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The damage has no color. It is not red.

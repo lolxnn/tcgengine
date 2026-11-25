@@ -1,0 +1,9 @@
+name: Regisaur Alpha
+oracle_id: 0673f4e0-66ff-458c-b4ba-eb067e560cce
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Creature — Dinosaur
+power/toughness: 4/4
+oracle_text:
+  Other Dinosaurs you control have haste.
+  When this creature enters, create a 3/3 green Dinosaur creature token with trample.

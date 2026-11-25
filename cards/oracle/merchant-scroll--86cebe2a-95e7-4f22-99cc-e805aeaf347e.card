@@ -1,0 +1,10 @@
+(card "Merchant Scroll"
+  (oracle-id "86cebe2a-95e7-4f22-99cc-e805aeaf347e")
+  (cost {1}{U})
+  (types sorcery)
+  ; Search your library for a blue instant card, reveal that card, put it into your hand, then shuffle.
+  (spell
+    (search c you library (and (color blue) instant) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

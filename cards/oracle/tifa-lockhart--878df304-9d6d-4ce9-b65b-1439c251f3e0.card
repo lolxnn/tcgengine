@@ -1,0 +1,14 @@
+(card "Tifa Lockhart"
+  (oracle-id "878df304-9d6d-4ce9-b65b-1439c251f3e0")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human monk)
+  (pt 1 2)
+  ; Trample
+  (keyword trample)
+  ; Landfall — Whenever a land you control enters, double Tifa Lockhart's power until end of turn.
+  ; (701.10b: +X/+0, X its power as the ability resolves.)
+  (triggered (enters x (and land (controlled-by you)))
+    (let n (power this))
+    (effect :end-of-turn (affect this (modify-pt n 0)))))

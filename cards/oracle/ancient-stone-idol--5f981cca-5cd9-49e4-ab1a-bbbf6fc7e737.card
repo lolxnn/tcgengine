@@ -1,0 +1,16 @@
+(card "Ancient Stone Idol"
+  (oracle-id "5f981cca-5cd9-49e4-ab1a-bbbf6fc7e737")
+  (cost {10})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 12 12)
+  ; Flash
+  (keyword flash)
+  ; This spell costs {1} less to cast for each attacking creature.
+  (static :zone stack (cost-reduction (is this) (count (permanents (and creature attacking)))))
+  ; Trample
+  (keyword trample)
+  ; When this creature dies, create a 6/12 colorless Construct artifact creature token with trample.
+  (triggered (dies x (is this))
+    (create-tokens 1
+      (token "Construct" (types artifact creature) (subtypes construct) (pt 6 12) (keyword trample)))))

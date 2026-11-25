@@ -1,0 +1,11 @@
+(card "Unquestioned Authority"
+  (oracle-id "3d50266f-5a2f-4a48-ab15-87e733624fd4")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Enchanted creature has protection from creatures.
+  (static (affect (enchanted) (protection creature))))

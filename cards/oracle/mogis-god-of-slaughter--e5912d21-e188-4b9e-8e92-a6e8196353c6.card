@@ -1,0 +1,16 @@
+(card "Mogis, God of Slaughter"
+  (oracle-id "e5912d21-e188-4b9e-8e92-a6e8196353c6")
+  (cost {2}{B}{R})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 7 5)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to black and red is less than seven, Mogis isn't a creature.
+  (static :if (< (devotion you black red) 7) (affect this (remove-types creature)))
+  ; At the beginning of each opponent's upkeep, Mogis deals 2 damage to that player unless they sacrifice a creature of their choice.
+  (triggered (step-begins upkeep :of (opponents))
+    (let p (active-player))
+    (unless-pays p (cost (sacrifice s (permanents (and creature (controlled-by p)))))
+      (damage this 2 p))))

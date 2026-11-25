@@ -1,0 +1,8 @@
+name: Disciple of the Vault
+oracle_id: c8625113-0ce4-4454-83a1-25c31b8bfb9a
+layout: normal
+mana_cost: {B}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  Whenever an artifact is put into a graveyard from the battlefield, you may have target opponent lose 1 life.

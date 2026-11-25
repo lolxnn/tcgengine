@@ -1,0 +1,7 @@
+name: Merchant Scroll
+oracle_id: 86cebe2a-95e7-4f22-99cc-e805aeaf347e
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Search your library for a blue instant card, reveal that card, put it into your hand, then shuffle.

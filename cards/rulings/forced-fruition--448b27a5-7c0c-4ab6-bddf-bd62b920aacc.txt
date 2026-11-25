@@ -1,0 +1,5 @@
+name: Forced Fruition
+oracle_id: 448b27a5-7c0c-4ab6-bddf-bd62b920aacc
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): Yes, the opponent draws seven cards. It’s not optional.

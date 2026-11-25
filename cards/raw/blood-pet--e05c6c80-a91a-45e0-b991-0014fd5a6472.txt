@@ -1,0 +1,8 @@
+name: Blood Pet
+oracle_id: e05c6c80-a91a-45e0-b991-0014fd5a6472
+layout: normal
+mana_cost: {B}
+type_line: Creature — Thrull
+power/toughness: 1/1
+oracle_text:
+  Sacrifice this creature: Add {B}.

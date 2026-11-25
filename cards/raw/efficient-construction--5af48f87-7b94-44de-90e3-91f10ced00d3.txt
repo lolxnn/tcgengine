@@ -1,0 +1,7 @@
+name: Efficient Construction
+oracle_id: 5af48f87-7b94-44de-90e3-91f10ced00d3
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast an artifact spell, create a 1/1 colorless Thopter artifact creature token with flying.

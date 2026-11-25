@@ -1,0 +1,13 @@
+(card "Valorous Stance"
+  (oracle-id "1f938353-9081-4dc1-b8e7-d18ece038bd4")
+  (cost {1}{W})
+  (types instant)
+  ; Choose one —
+  ; • Target creature gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
+  ; • Destroy target creature with toughness 4 or greater.
+  (spell
+    (choose-one
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (add-ability (keyword indestructible)))))
+      (mode (target t (permanents (and creature (toughness >= 4)))) (destroy t)))))

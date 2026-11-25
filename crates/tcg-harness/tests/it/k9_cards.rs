@@ -259,6 +259,36 @@ fn caster_is_fixed_as_the_spell_is_cast() {
     assert_eq!(d.game.life(P0), 17, "P0 cast it, and it was countered");
 }
 
+/// A token copy of an Aura that would also be a creature can't enchant anything: it isn't created.
+/// CR: 303.4d, 303.4g
+#[test]
+fn a_creature_aura_token_isnt_created() {
+    let src = r#"(card "Test Aura" (cost {0}) (types enchantment) (subtypes aura) (enchant creature)
+          (triggered (enters x (is this)) (gain-life you 5)))
+        (card "Test Image" (cost {0}) (types sorcery)
+          (spell (target t (permanents (not creature)))
+            (create-token-copy t :count 2 :except ((set-base-pt 3 3) (add-types creature)))))
+        (card "Test Copy" (cost {0}) (types sorcery)
+          (spell (target t (permanents (not creature))) (create-token-copy t)))"#;
+    for (name, tokens) in [("Test Image", 0), ("Test Copy", 1)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Runeclaw Bear"], hand: vec!["Test Aura", name], ..Spec::default() },
+            Spec::default(),
+        );
+        let bear = d.find(P0, "Runeclaw Bear", true);
+        d.cast(P0, "Test Aura", &[TargetChoice::Object(bear)], vec![]);
+        settle(&mut d, None);
+        let aura = named(&d, "Test Aura").expect("it entered");
+        d.cast(P0, name, &[TargetChoice::Object(aura)], vec![]);
+        settle(&mut d, None);
+        let auras =
+            d.game.battlefield().iter().filter(|&&o| d.game.chars(o).is_some_and(|c| c.name == "Test Aura")).count();
+        assert_eq!(auras, 1 + tokens, "{name}");
+        assert_eq!(d.game.life(P0), 25 + 5 * tokens as i64, "{name}: its enters trigger");
+    }
+}
+
 /// A search simply for "a card" must find one; one for a quality may find nothing.
 /// CR: 701.23b, 701.23d
 #[test]

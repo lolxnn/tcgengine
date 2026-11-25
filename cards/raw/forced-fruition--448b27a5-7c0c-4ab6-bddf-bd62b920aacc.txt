@@ -1,0 +1,7 @@
+name: Forced Fruition
+oracle_id: 448b27a5-7c0c-4ab6-bddf-bd62b920aacc
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent casts a spell, that player draws seven cards.
