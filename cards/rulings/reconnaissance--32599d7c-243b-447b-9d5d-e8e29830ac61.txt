@@ -1,0 +1,5 @@
+name: Reconnaissance
+oracle_id: 32599d7c-243b-447b-9d5d-e8e29830ac61
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Does not undo any effects which triggered on declaration of attackers or blockers.

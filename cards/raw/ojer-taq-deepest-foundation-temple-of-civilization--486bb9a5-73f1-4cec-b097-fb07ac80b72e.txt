@@ -1,0 +1,20 @@
+name: Ojer Taq, Deepest Foundation // Temple of Civilization
+oracle_id: 486bb9a5-73f1-4cec-b097-fb07ac80b72e
+layout: transform
+faces: 2
+face 1: Ojer Taq, Deepest Foundation
+  mana_cost: {4}{W}{W}
+  type_line: Legendary Creature — God
+  power/toughness: 6/6
+  oracle_text:
+    Vigilance
+    If one or more creature tokens would be created under your control, three times that many of those tokens are created instead.
+    When Ojer Taq dies, return it to the battlefield tapped and transformed under its owner's control.
+face 2: Temple of Civilization
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    (Transforms from Ojer Taq, Deepest Foundation.)
+    {T}: Add {W}.
+    {2}{W}, {T}: Transform this land. Activate only if you attacked with three or more creatures this turn and only as a sorcery.
+keywords: Vigilance, Transform

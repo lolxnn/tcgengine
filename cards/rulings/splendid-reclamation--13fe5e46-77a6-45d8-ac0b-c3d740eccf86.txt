@@ -1,0 +1,5 @@
+name: Splendid Reclamation
+oracle_id: 13fe5e46-77a6-45d8-ac0b-c3d740eccf86
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): If an effect states that a land enters the battlefield tapped unless a condition is met, Splendid Reclamation's effect puts that land onto the battlefield tapped even if that condition is true. For example, you may reveal a Plains as Port Town (from the Shadows over Innistrad set) is returned to the battlefield, but Port Town will still enter tapped.

@@ -1,0 +1,9 @@
+(card "Pull from Tomorrow"
+  (oracle-id "b1a23235-3076-475c-a68a-db29cf2a9dba")
+  (cost {X}{U}{U})
+  (types instant)
+  ; Draw X cards, then discard a card.
+  (spell
+    (draw you x)
+    (choose d (cards-in you hand) :by you :hidden)
+    (discard d)))

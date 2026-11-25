@@ -1,0 +1,7 @@
+name: Cruel Celebrant
+oracle_id: 3ee78cfc-0e9e-4737-a7e2-b42f94228040
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): If Cruel Celebrant dies at the same time as one or more other creatures and/or planeswalkers you control, its ability triggers for each of them.
+- 2019-05-03 (wotc): If a planeswalker that's also a creature dies, Cruel Celebrant's ability triggers only once.
+- 2019-05-03 (wotc): In a Two-Headed Giant game, Cruel Celebrant's ability causes the opposing team to lose 2 life and you gain 1 life.

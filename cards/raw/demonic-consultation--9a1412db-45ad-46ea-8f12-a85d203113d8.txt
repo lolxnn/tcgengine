@@ -1,0 +1,7 @@
+name: Demonic Consultation
+oracle_id: 9a1412db-45ad-46ea-8f12-a85d203113d8
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal a card with the chosen name. Put that card into your hand and exile all other cards revealed this way.

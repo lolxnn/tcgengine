@@ -1,0 +1,7 @@
+name: Dragon Tempest
+oracle_id: b9bacb46-fd1d-459b-81c2-d7d08fe73848
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If a Dragon entering the battlefield causes Dragon Tempest’s second ability to trigger but leaves the battlefield before that ability resolves, that Dragon still deals damage.
+- 2017-11-17 (wotc): The amount of damage dealt by the Dragon that entered the battlefield is based on the number of Dragons you control when the ability resolves.
+- 2017-11-17 (wotc): The two abilities aren’t mutually exclusive. If a Dragon with flying (which is most of them) enters the battlefield under your control, both abilities will trigger.

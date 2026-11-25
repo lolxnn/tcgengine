@@ -1,0 +1,10 @@
+(card "Essence Flux"
+  (oracle-id "64824ae5-efab-4b55-9d3c-b9c690bad857")
+  (cost {U})
+  (types instant)
+  ; Exile target creature you control, then return that card to the battlefield under its owner's control. If it's a Spirit, put a +1/+1 counter on it.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (as e (exile t))
+    (as b (move e :to battlefield))
+    (put-counters (permanents (and (is b) (subtype spirit))) +1/+1 1)))

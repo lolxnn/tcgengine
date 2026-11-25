@@ -1,0 +1,10 @@
+(card "Cruel Celebrant"
+  (oracle-id "3ee78cfc-0e9e-4737-a7e2-b42f94228040")
+  (cost {W}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 1 2)
+  ; Whenever this creature or another creature or planeswalker you control dies, each opponent loses 1 life and you gain 1 life.
+  (triggered (dies x (or (is this) (and (or creature planeswalker) (controlled-by you))))
+    (together (for-each p (opponents) (lose-life p 1)))
+    (gain-life you 1)))

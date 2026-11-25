@@ -1,0 +1,11 @@
+name: Monument to Endurance
+oracle_id: e69e8de4-b521-4888-8074-17f1efe2f345
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Whenever you discard a card, choose one that hasn't been chosen this turn —
+  • Draw a card.
+  • Create a Treasure token.
+  • Each opponent loses 3 life.
+keywords: Treasure

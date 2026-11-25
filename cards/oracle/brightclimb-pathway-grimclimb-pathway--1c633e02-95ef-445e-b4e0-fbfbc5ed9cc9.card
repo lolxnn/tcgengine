@@ -1,0 +1,10 @@
+(card "Brightclimb Pathway"
+  (oracle-id "1c633e02-95ef-445e-b4e0-fbfbc5ed9cc9")
+  (layout modal-dfc)
+  (types land)
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  (back-face "Grimclimb Pathway"
+    (types land)
+    ; {T}: Add {B}.
+    (activated (cost (tap)) (add-mana you {B}))))

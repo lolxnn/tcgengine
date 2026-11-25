@@ -1,0 +1,17 @@
+; A scenario of edhrec-818 that failed on a kernel bug, as its author wrote it (fixed 2026-11-25).
+; 616.1g: regeneration replaces the destruction, Rest in Peace the move it contains: regeneration is first.
+(test "Fumigate: counts tokens, everyone's creatures and those exiled instead, not an indestructible or regenerated one (rulings, 701.19a)"
+  (player A (hand "Fumigate") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (hand "Raise the Alarm") (battlefield "Rest in Peace" "Serra Angel" "Darksteel Myr" "Drudge Skeletons" "Swamp" "Plains" "Plains" "Plains" "Plains"))
+  (action 1 upkeep B cast "Raise the Alarm" ())
+  (action 1 precombat-main A cast "Fumigate" ())
+  (action 1 precombat-main B activate "{B}: Regenerate" ())
+  (action 1 precombat-main A wait)
+  (assert life A 24)
+  (assert life B 20)
+  (assert permanents B "Drudge Skeletons" 1)
+  (assert permanents B "Darksteel Myr" 1)
+  (assert permanents B "Soldier" 0)
+  (assert exile - "Serra Angel" 1)
+  (assert tapped - "Drudge Skeletons" yes)
+  (stop 1 beginning-of-combat))

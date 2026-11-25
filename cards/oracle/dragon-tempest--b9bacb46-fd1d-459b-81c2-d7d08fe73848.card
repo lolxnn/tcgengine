@@ -1,0 +1,11 @@
+(card "Dragon Tempest"
+  (oracle-id "b9bacb46-fd1d-459b-81c2-d7d08fe73848")
+  (cost {1}{R})
+  (types enchantment)
+  ; Whenever a creature you control with flying enters, it gains haste until end of turn.
+  (triggered (enters x (and creature (has flying) (controlled-by you)))
+    (effect :end-of-turn (affect x (add-ability (keyword haste)))))
+  ; Whenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.
+  (triggered (enters x (and (subtype dragon) (controlled-by you)))
+    (target t any-target)
+    (damage x (count (permanents (and (subtype dragon) (controlled-by you)))) t)))

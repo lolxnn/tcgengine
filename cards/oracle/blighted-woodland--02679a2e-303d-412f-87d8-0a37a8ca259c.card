@@ -1,0 +1,10 @@
+(card "Blighted Woodland"
+  (oracle-id "02679a2e-303d-412f-87d8-0a37a8ca259c")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {3}{G}, {T}, Sacrifice this land: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+  (activated (cost {3}{G} (tap) (sacrifice s (permanents (is this))))
+    (search cs you library (and land (supertype basic)) 2)
+    (move cs :to battlefield :tapped)
+    (shuffle you)))

@@ -1,0 +1,6 @@
+name: Teleportation Circle
+oracle_id: c786a0aa-d86f-42c3-a7ea-5cb6ab72b5ec
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2026-01-27 (wotc): Once a permanent exiled this way returns, it's considered a new object with no relation to the object that it was. Auras attached to the exiled permanent will be put into their owners' graveyards. Equipment attached to the exiled permanent will become unattached and remain on the battlefield. Any counters on the exiled permanent will cease to exist.

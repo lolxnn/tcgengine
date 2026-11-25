@@ -1,0 +1,5 @@
+name: Monument to Endurance
+oracle_id: e69e8de4-b521-4888-8074-17f1efe2f345
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): If you discard a card after all three have been chosen in a turn, that instance of the ability is removed from the stack with no effect.

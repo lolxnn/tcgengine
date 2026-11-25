@@ -1,0 +1,9 @@
+name: Sokenzan, Crucible of Defiance
+oracle_id: c5ee72d5-3a9e-4fe5-8802-3286ee612055
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {R}.
+  Channel — {3}{R}, Discard this card: Create two 1/1 colorless Spirit creature tokens. They gain haste until end of turn. This ability costs {1} less to activate for each legendary creature you control.
+keywords: Channel

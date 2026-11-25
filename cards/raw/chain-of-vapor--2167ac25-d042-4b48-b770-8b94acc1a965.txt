@@ -1,0 +1,7 @@
+name: Chain of Vapor
+oracle_id: 2167ac25-d042-4b48-b770-8b94acc1a965
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land of their choice. If the player does, they may copy this spell and may choose a new target for that copy.

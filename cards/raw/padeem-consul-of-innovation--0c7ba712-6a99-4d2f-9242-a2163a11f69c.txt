@@ -1,0 +1,9 @@
+name: Padeem, Consul of Innovation
+oracle_id: 0c7ba712-6a99-4d2f-9242-a2163a11f69c
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Vedalken Artificer
+power/toughness: 1/4
+oracle_text:
+  Artifacts you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)
+  At the beginning of your upkeep, if you control the artifact with the greatest mana value or tied for the greatest mana value, draw a card.

@@ -1,0 +1,11 @@
+name: Enduring Curiosity
+oracle_id: 9d2460c3-8eeb-4f35-b6f6-748c478664c7
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment Creature — Cat Glimmer
+power/toughness: 4/3
+oracle_text:
+  Flash
+  Whenever a creature you control deals combat damage to a player, draw a card.
+  When Enduring Curiosity dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment. (It's not a creature.)
+keywords: Flash

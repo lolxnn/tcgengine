@@ -1,0 +1,6 @@
+name: Stormcatch Mentor
+oracle_id: b2252471-01ca-4d58-aa99-4ab0aa5eae12
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): The cost reduction applies only to generic mana in the total cost of instant and sorcery spells you cast.
+- 2024-07-26 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying (such as a flashback cost), add any cost increases (such as kicker costs), then apply any cost reductions (such as that of this ability). The mana value of the spell is determined by only its mana cost, no matter what the total cost to cast that spell was.

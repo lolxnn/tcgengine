@@ -1,0 +1,15 @@
+(card "Descent into Avernus"
+  (oracle-id "1313da2f-92bb-4862-9153-373972cc1520")
+  (cost {2}{R})
+  (types enchantment)
+  ; At the beginning of your upkeep, put two descent counters on this enchantment. Then each player creates X Treasure tokens and this enchantment deals X damage to each player, where X is the number of descent counters on this enchantment.
+  (triggered (step-begins upkeep :of you)
+    (put-counters this descent 2)
+    (let n (counters this descent))
+    (together
+      (for-each p (players)
+        (create-tokens n
+          (token "Treasure" (types artifact) (subtypes treasure)
+            (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+          :under p)))
+    (together (for-each p (players) (damage this n p)))))

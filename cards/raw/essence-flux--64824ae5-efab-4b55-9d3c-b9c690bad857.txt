@@ -1,0 +1,7 @@
+name: Essence Flux
+oracle_id: 64824ae5-efab-4b55-9d3c-b9c690bad857
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Exile target creature you control, then return that card to the battlefield under its owner's control. If it's a Spirit, put a +1/+1 counter on it.

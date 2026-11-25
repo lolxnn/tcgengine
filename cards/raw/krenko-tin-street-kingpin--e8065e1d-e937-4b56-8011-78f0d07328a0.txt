@@ -1,0 +1,8 @@
+name: Krenko, Tin Street Kingpin
+oracle_id: e8065e1d-e937-4b56-8011-78f0d07328a0
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Goblin
+power/toughness: 1/2
+oracle_text:
+  Whenever Krenko attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal to Krenko's power.

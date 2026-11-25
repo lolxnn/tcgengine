@@ -1,0 +1,14 @@
+(card "Padeem, Consul of Innovation"
+  (oracle-id "0c7ba712-6a99-4d2f-9242-a2163a11f69c")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vedalken artificer)
+  (pt 1 4)
+  ; Artifacts you control have hexproof.
+  (static (affect (permanents (and artifact (controlled-by you))) (add-ability (keyword hexproof))))
+  ; At the beginning of your upkeep, if you control the artifact with the greatest mana value or tied for the greatest mana value, draw a card.
+  (triggered (step-begins upkeep :of you)
+    :if (exists (permanents (and artifact (controlled-by you)
+      (mana-value >= (max-over a (permanents artifact) (mana-value a))))))
+    (draw you 1)))

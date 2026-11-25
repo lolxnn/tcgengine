@@ -1,0 +1,8 @@
+name: Young Pyromancer
+oracle_id: 5fac139a-07d3-4e6c-98e3-d98b199f7a6f
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Shaman
+power/toughness: 2/1
+oracle_text:
+  Whenever you cast an instant or sorcery spell, create a 1/1 red Elemental creature token.

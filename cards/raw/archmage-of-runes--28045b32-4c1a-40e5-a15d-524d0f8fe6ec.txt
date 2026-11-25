@@ -1,0 +1,9 @@
+name: Archmage of Runes
+oracle_id: 28045b32-4c1a-40e5-a15d-524d0f8fe6ec
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Giant Wizard
+power/toughness: 3/6
+oracle_text:
+  Instant and sorcery spells you cast cost {1} less to cast.
+  Whenever you cast an instant or sorcery spell, draw a card.

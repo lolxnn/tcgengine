@@ -1,0 +1,8 @@
+name: Cruel Celebrant
+oracle_id: 3ee78cfc-0e9e-4737-a7e2-b42f94228040
+layout: normal
+mana_cost: {W}{B}
+type_line: Creature — Vampire
+power/toughness: 1/2
+oracle_text:
+  Whenever this creature or another creature or planeswalker you control dies, each opponent loses 1 life and you gain 1 life.

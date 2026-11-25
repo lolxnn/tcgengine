@@ -1,0 +1,7 @@
+name: Promise of Loyalty
+oracle_id: e1d294e8-67b1-4a4a-86b8-f98f28a327d9
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Each player, including you, must put a vow counter on a creature they control if able. They can't choose to opt out and sacrifice all of their creatures. The creature you put a vow counter on will remember its promise if another player gains control of it.
+- 2021-04-16 (wotc): If the vow counter is moved to another creature, it won't prevent the second creature from attacking normally.
+- 2021-04-16 (wotc): If the vow counter is removed from the creature, it can attack as normal.

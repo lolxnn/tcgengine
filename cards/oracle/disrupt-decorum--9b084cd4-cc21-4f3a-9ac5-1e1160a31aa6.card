@@ -1,0 +1,7 @@
+(card "Disrupt Decorum"
+  (oracle-id "9b084cd4-cc21-4f3a-9ac5-1e1160a31aa6")
+  (cost {2}{R}{R})
+  (types sorcery)
+  ; Goad all creatures you don't control. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)
+  ; (Each of them, as it resolves: a creature that enters later isn't goaded, ruling.)
+  (spell (for-each c (permanents (and creature (not (controlled-by you)))) (goad c))))

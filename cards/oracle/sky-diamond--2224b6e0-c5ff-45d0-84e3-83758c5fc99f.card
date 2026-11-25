@@ -1,0 +1,8 @@
+(card "Sky Diamond"
+  (oracle-id "2224b6e0-c5ff-45d0-84e3-83758c5fc99f")
+  (cost {2})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U})))

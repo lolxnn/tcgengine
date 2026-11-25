@@ -1,0 +1,10 @@
+name: Omnath, Locus of Rage
+oracle_id: 1816eede-c5bd-49df-958f-a3af64cb2932
+layout: normal
+mana_cost: {3}{R}{R}{G}{G}
+type_line: Legendary Creature — Elemental
+power/toughness: 5/5
+oracle_text:
+  Landfall — Whenever a land you control enters, create a 5/5 red and green Elemental creature token.
+  Whenever Omnath or another Elemental you control dies, Omnath deals 3 damage to any target.
+keywords: Landfall

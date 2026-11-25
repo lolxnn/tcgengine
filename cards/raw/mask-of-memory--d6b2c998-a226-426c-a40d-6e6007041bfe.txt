@@ -1,0 +1,9 @@
+name: Mask of Memory
+oracle_id: d6b2c998-a226-426c-a40d-6e6007041bfe
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Whenever equipped creature deals combat damage to a player, you may draw two cards. If you do, discard a card.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

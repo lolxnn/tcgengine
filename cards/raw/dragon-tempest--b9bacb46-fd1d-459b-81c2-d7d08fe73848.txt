@@ -1,0 +1,8 @@
+name: Dragon Tempest
+oracle_id: b9bacb46-fd1d-459b-81c2-d7d08fe73848
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control with flying enters, it gains haste until end of turn.
+  Whenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.

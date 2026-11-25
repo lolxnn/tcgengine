@@ -1,0 +1,8 @@
+name: Demonic Consultation
+oracle_id: 9a1412db-45ad-46ea-8f12-a85d203113d8
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): There is no way to make this card affect your opponent. It affects "you", and "you" means the controller of the spell. It has no targets.
+- 2004-10-04 (wotc): You must name a card that actually exists in the game of Magic.
+- 2008-10-01 (wotc): If you don't reveal the named card (perhaps because it was in the top six cards of your library), you'll end up exiling your entire library. You don't lose the game at that point, but will lose the next time you're instructed to draw a card.
+- 2008-10-01 (wotc): You don't name a card until Demonic Consultation resolves.

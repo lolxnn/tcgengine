@@ -1,0 +1,5 @@
+name: Archaeomancer
+oracle_id: a91a3266-cadd-47a0-9b20-160307f14c07
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): If an instant or sorcery spell puts Archaeomancer onto the battlefield, its ability can target that card in your graveyard.

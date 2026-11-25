@@ -1,0 +1,8 @@
+(card "Spell Pierce"
+  (oracle-id "d64b0848-0193-4025-ba62-63ecd8fb9f50")
+  (cost {U})
+  (types instant)
+  ; Counter target noncreature spell unless its controller pays {2}.
+  (spell
+    (target t (spells (not creature)))
+    (unless-pays (controller-of t) (cost {2}) (counter t))))

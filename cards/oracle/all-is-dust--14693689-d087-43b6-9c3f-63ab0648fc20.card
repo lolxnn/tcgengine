@@ -1,0 +1,7 @@
+(card "All Is Dust"
+  (oracle-id "14693689-d087-43b6-9c3f-63ab0648fc20")
+  (cost {7})
+  (types kindred sorcery)
+  (subtypes eldrazi)
+  ; Each player sacrifices all permanents they control that are one or more colors.
+  (spell (sacrifice (permanents (not colorless)))))

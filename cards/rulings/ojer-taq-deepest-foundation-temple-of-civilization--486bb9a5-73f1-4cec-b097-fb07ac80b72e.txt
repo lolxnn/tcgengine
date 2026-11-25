@@ -1,0 +1,6 @@
+name: Ojer Taq, Deepest Foundation // Temple of Civilization
+oracle_id: 486bb9a5-73f1-4cec-b097-fb07ac80b72e
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Everything that is specified by the effect creating the original token or tokens will also be true about the additional tokens created by Ojer Taq, Deepest Foundation's replacement effect. For example, if an effect tells you to create a token "tapped and attacking," the additional tokens will also be tapped and attacking. Similarly, if an effect creates a token and puts counters on it, the additional tokens will also get those counters.
+- 2023-11-10 (wotc): If a card that isn't a transforming double-faced card is a copy of Ojer Taq, Deepest Foundation, it won't return to the battlefield when it dies.

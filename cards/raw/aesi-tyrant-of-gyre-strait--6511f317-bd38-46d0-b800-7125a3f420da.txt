@@ -1,0 +1,10 @@
+name: Aesi, Tyrant of Gyre Strait
+oracle_id: 6511f317-bd38-46d0-b800-7125a3f420da
+layout: normal
+mana_cost: {4}{G}{U}
+type_line: Legendary Creature — Serpent
+power/toughness: 5/5
+oracle_text:
+  You may play an additional land on each of your turns.
+  Landfall — Whenever a land you control enters, you may draw a card.
+keywords: Landfall

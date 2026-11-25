@@ -1,0 +1,6 @@
+name: Krenko, Tin Street Kingpin
+oracle_id: e8065e1d-e937-4b56-8011-78f0d07328a0
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): If Krenko leaves the battlefield after its ability has triggered but before it resolves, you don't put a +1/+1 counter on it, but you do use its power as it last existed before it left the battlefield to determine how many Goblin tokens to create.
+- 2019-05-03 (wotc): The tokens created by Krenko's triggered ability aren't attacking. Because all attackers are chosen at once, a token created this way can't attack, even if it gains haste.

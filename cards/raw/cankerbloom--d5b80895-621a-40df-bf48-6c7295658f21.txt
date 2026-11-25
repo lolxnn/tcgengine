@@ -1,0 +1,12 @@
+name: Cankerbloom
+oracle_id: d5b80895-621a-40df-bf48-6c7295658f21
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Phyrexian Fungus
+power/toughness: 3/2
+oracle_text:
+  {1}, Sacrifice this creature: Choose one —
+  • Destroy target artifact.
+  • Destroy target enchantment.
+  • Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate

@@ -1,0 +1,5 @@
+name: Emeria, the Sky Ruin
+oracle_id: cc999cf2-c99b-4911-8c52-6cc4a99fcc7b
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Emeria, the Sky Ruin's triggered ability has an "intervening 'if' clause." That means (1) the ability won't trigger at all unless you control seven or more Plains as your upkeep starts, and (2) the ability will do nothing if you control fewer than seven Plains by the time it resolves.

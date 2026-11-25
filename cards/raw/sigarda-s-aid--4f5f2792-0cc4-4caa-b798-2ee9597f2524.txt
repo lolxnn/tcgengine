@@ -1,0 +1,8 @@
+name: Sigarda's Aid
+oracle_id: 4f5f2792-0cc4-4caa-b798-2ee9597f2524
+layout: normal
+mana_cost: {W}
+type_line: Enchantment
+oracle_text:
+  You may cast Aura and Equipment spells as though they had flash.
+  Whenever an Equipment you control enters, you may attach it to target creature you control.

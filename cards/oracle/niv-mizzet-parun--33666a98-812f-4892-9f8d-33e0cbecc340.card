@@ -1,0 +1,18 @@
+(card "Niv-Mizzet, Parun"
+  (oracle-id "33666a98-812f-4892-9f8d-33e0cbecc340")
+  (cost {U}{U}{U}{R}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon wizard)
+  (pt 5 5)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Flying
+  (keyword flying)
+  ; Whenever you draw a card, Niv-Mizzet deals 1 damage to any target.
+  (triggered (draws you)
+    (target t any-target)
+    (damage this 1 t))
+  ; Whenever a player casts an instant or sorcery spell, you draw a card.
+  (triggered (casts s (or instant sorcery))
+    (draw you 1)))

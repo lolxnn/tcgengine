@@ -1,0 +1,16 @@
+(card "Tainted Pact"
+  (oracle-id "1a85ba2b-ae10-4917-954a-7709b75a9740")
+  (cost {1}{B})
+  (types instant)
+  ; Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first.
+  ; (The process can repeat at most once for each card of the library. It goes on while every card
+  ; exiled this way so far is still exiled and no two of them have the same name.)
+  (spell
+    (let cards (count (cards-in you library)))
+    (for-each i cards
+      (let before (objects exile (is (linked))))
+      (if (and (= (count before) (- i 1))
+               (= (sum-over a before (count (objects exile (and (is before) (not (is a)) (same-name-as a))))) 0))
+        (as e (exile-linked (top-of-library you 1)))
+        (if (= (count (objects exile (and (is before) (same-name-as e)))) 0)
+          (may :by you (move e :to hand)))))))

@@ -1,0 +1,5 @@
+name: Irenicus's Vile Duplication
+oracle_id: a3faf698-1dac-45ef-9c43-c8cead489ffc
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): Irenicus's Vile Duplication has received an update to its Oracle text to clarify that the token still has flying even if the creature it's copying isn't legendary.

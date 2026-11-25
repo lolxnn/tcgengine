@@ -1,0 +1,17 @@
+(card "Cyberdrive Awakener"
+  (oracle-id "126a5d0b-e7d6-458e-87af-47d845678014")
+  (cost {5}{U})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Other artifact creatures you control have flying.
+  (static (affect (permanents (and artifact creature other (controlled-by you))) (add-ability (keyword flying))))
+  ; When this creature enters, each noncreature artifact you control becomes a 4/4 artifact creature until end of turn.
+  ; (205.1b: "becomes an artifact creature" keeps its other types.)
+  (triggered (enters x (is this))
+    (effect :end-of-turn
+      (affect (permanents (and artifact (not creature) (controlled-by you)))
+        (add-types artifact creature)
+        (set-base-pt 4 4)))))

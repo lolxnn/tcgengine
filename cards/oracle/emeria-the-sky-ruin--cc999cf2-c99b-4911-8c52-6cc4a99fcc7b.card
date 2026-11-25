@@ -1,0 +1,12 @@
+(card "Emeria, the Sky Ruin"
+  (oracle-id "cc999cf2-c99b-4911-8c52-6cc4a99fcc7b")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; At the beginning of your upkeep, if you control seven or more Plains, you may return target creature card from your graveyard to the battlefield.
+  (triggered (step-begins upkeep :of you)
+    :if (>= (count (permanents (and (subtype plains) (controlled-by you)))) 7)
+    (target t (cards-in you graveyard creature))
+    (may :by you (move t :to battlefield)))
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W})))

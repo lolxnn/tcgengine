@@ -1,0 +1,7 @@
+name: All Is Dust
+oracle_id: 14693689-d087-43b6-9c3f-63ab0648fc20
+layout: normal
+mana_cost: {7}
+type_line: Kindred Sorcery — Eldrazi
+oracle_text:
+  Each player sacrifices all permanents they control that are one or more colors.

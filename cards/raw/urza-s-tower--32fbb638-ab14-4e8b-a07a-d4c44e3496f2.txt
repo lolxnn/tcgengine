@@ -1,0 +1,7 @@
+name: Urza's Tower
+oracle_id: 32fbb638-ab14-4e8b-a07a-d4c44e3496f2
+layout: normal
+mana_cost: 
+type_line: Land — Urza's Tower
+oracle_text:
+  {T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead.

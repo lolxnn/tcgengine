@@ -1,0 +1,7 @@
+name: Rishkar, Peema Renegade
+oracle_id: 761021ce-4559-464e-aa03-85c2fe78e267
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): Each creature you control has Rishkar's mana ability as long as that creature has any kind of counter on it. The effect isn't limited to those with +1/+1 counters.
+- 2017-02-09 (wotc): Rishkar can be a target of its own triggered ability.
+- 2017-02-09 (wotc): You can't target the same creature twice to have one recipient get two +1/+1 counters.

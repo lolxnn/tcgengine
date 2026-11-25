@@ -1,0 +1,7 @@
+name: Wilderness Reclamation
+oracle_id: 6f856f99-4cb4-479d-958d-964220965ed6
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your end step, untap all lands you control.

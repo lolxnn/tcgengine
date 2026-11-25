@@ -1,0 +1,10 @@
+name: Forgotten Cave
+oracle_id: 394c6de5-7957-4a0b-a6b9-ee0c707cd022
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R}.
+  Cycling {R} ({R}, Discard this card: Draw a card.)
+keywords: Cycling

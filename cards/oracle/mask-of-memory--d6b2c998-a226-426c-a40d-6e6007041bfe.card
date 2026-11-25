@@ -1,0 +1,13 @@
+(card "Mask of Memory"
+  (oracle-id "d6b2c998-a226-426c-a40d-6e6007041bfe")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature deals combat damage to a player, you may draw two cards. If you do, discard a card.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+    (as drew (may :by you (draw you 2)))
+    (if drew
+      (choose c (cards-in you hand) :by you :hidden)
+      (discard c)))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

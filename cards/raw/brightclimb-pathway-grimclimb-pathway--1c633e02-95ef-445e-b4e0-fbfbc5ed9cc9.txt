@@ -1,0 +1,14 @@
+name: Brightclimb Pathway // Grimclimb Pathway
+oracle_id: 1c633e02-95ef-445e-b4e0-fbfbc5ed9cc9
+layout: modal_dfc
+faces: 2
+face 1: Brightclimb Pathway
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    {T}: Add {W}.
+face 2: Grimclimb Pathway
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    {T}: Add {B}.

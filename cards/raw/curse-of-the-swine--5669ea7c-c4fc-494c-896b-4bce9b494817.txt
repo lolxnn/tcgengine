@@ -1,0 +1,7 @@
+name: Curse of the Swine
+oracle_id: 5669ea7c-c4fc-494c-896b-4bce9b494817
+layout: normal
+mana_cost: {X}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 green Boar creature token.

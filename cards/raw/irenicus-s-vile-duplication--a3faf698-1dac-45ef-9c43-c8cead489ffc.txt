@@ -1,0 +1,7 @@
+name: Irenicus's Vile Duplication
+oracle_id: a3faf698-1dac-45ef-9c43-c8cead489ffc
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Create a token that's a copy of target creature you control, except the token has flying and it isn't legendary.

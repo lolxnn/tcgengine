@@ -1,0 +1,5 @@
+name: Myr Retriever
+oracle_id: d07d3be3-f69d-4484-8467-cffd43871788
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If Myr Retriever dies at the same time as another artifact you own, its ability can target that other artifact card.

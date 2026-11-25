@@ -44,6 +44,7 @@ abilities/keywords/BattleCryTest.java::testBoostDurationNotNextTurn
 abilities/keywords/BestowTest.java::bestowEnchantmentBecomesCreature
 abilities/keywords/BestowTest.java::bestowMogissWarhound
 abilities/keywords/BestowTest.java::bestowStaysEnchantment
+abilities/keywords/BestowTest.java::testCastBestowFlash
 abilities/keywords/BloodthirstTest.java::testNormal
 abilities/keywords/BolsterTest.java::Basic1Test
 abilities/keywords/BolsterTest.java::Basic2Test
@@ -282,6 +283,7 @@ continuous/GideonJuraAndRowanKenrithNextTurnTest.java::test_SingleOpponentMustAt
 continuous/GoblinBushwhackerTest.java::testDoesntWorkFromHand
 continuous/GoblinBushwhackerTest.java::testKicker
 continuous/GoblinGoliathTest.java::test_DoubleDamage
+continuous/ImprisonedInTheMoonTest.java::testEnchantUrzaLand
 continuous/LayerTests.java::testBloodMoon_UrborgTombOfYawgmothInteraction
 continuous/LayerTests.java::testMultipleLayeredDependency
 continuous/LoosingAbilitiesTest.java::GivingSwampwalkFromGraveyard
@@ -330,6 +332,7 @@ copy/CantBeCopiedTest.java::test_NormalSpell_CanBeCopied
 copy/CloneTest.java::testCard3
 copy/CopyOfDoubleFacedCardTest.java::test_CreaturesBecomeCopiesOfRevealedCard_DeceiverOfForm
 copy/CopyOfDoubleFacedCardTest.java::test_EntersAsCopyOfCardPutIntoGraveyard_ActivatedSleeper
+copy/CopySpellTest.java::copyChainOfVapor
 copy/CopySpellTest.java::testSevinnesReclamation
 copy/CostTagCopyCloneTests.java::ETBXClone
 copy/CostTagCopyCloneTests.java::KickerETBCountersClone
@@ -412,6 +415,7 @@ enchantments/CircleOfAfflictionTest.java::testTwoAttackersDamageDifferentColors
 enchantments/MindsDilationTest.java::testExileNonLandCardAndCastIt
 enchantments/MindsDilationTest.java::testExileNonLandCardDontCastIt
 enchantments/SagaTest.java::testLoreCounterCount
+enchantments/SpreadingSeasTest.java::testSpreadingSeasWithUrzaLand
 enchantments/SpreadingSeasTest.java::testUtopiaSprawlWithSpreadingSeas
 filters/IvoryGuardiansTest.java::testOneGuardian
 filters/IvoryGuardiansTest.java::testOneGuardianAndRedPermanent
@@ -1167,6 +1171,8 @@ triggers/dies/BloodCultistTest.java::testDiedFromDirectDamage
 triggers/dies/ElendaTheDuskRoseTest.java::testAddCounter
 triggers/dies/FootlightFiendTest.java::test_GrizzlyBearBlocksFootlightFiend_BothDie
 triggers/dies/GainedDiesTriggersTest.java::testInfernalScarring
+triggers/dies/OmnathLocusOfRageTest.java::testDiesTriggeredAbility
+triggers/dies/OmnathLocusOfRageTest.java::testDiesTriggeredAbilityOnlyIfPresent
 triggers/dies/PutIntoGraveTest.java::testDiesTriggeredAbility
 triggers/dies/RotcrownGhoulTest.java::testDiesTriggeredAbility
 triggers/dies/RotcrownGhoulTest.java::testDiesTriggeredAbilityForTwoCopies

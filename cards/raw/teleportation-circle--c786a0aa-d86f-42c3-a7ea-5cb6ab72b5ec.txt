@@ -1,0 +1,7 @@
+name: Teleportation Circle
+oracle_id: c786a0aa-d86f-42c3-a7ea-5cb6ab72b5ec
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your end step, exile up to one target artifact or creature you control, then return that card to the battlefield under its owner's control.

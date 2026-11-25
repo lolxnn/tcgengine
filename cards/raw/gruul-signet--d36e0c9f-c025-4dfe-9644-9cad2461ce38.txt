@@ -1,0 +1,7 @@
+name: Gruul Signet
+oracle_id: d36e0c9f-c025-4dfe-9644-9cad2461ce38
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Add {R}{G}.

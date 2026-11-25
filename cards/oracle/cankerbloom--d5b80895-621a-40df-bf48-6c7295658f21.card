@@ -1,0 +1,15 @@
+(card "Cankerbloom"
+  (oracle-id "d5b80895-621a-40df-bf48-6c7295658f21")
+  (cost {1}{G})
+  (types creature)
+  (subtypes phyrexian fungus)
+  (pt 3 2)
+  ; {1}, Sacrifice this creature: Choose one —
+  ; • Destroy target artifact.
+  ; • Destroy target enchantment.
+  ; • Proliferate.
+  (activated (cost {1} (sacrifice s (permanents (is this))))
+    (choose-one
+      (mode (target t (permanents artifact)) (destroy t))
+      (mode (target t (permanents enchantment)) (destroy t))
+      (mode (proliferate you)))))

@@ -1,0 +1,9 @@
+(card "Young Pyromancer"
+  (oracle-id "5fac139a-07d3-4e6c-98e3-d98b199f7a6f")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 1)
+  ; Whenever you cast an instant or sorcery spell, create a 1/1 red Elemental creature token.
+  (triggered (casts s (or instant sorcery) :by you)
+    (create-tokens 1 (token "Elemental" (types creature) (subtypes elemental) (colors red) (pt 1 1)))))

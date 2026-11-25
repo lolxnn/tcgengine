@@ -1,0 +1,8 @@
+name: Flowering of the White Tree
+oracle_id: 3cda958a-f777-433d-850e-a6c8f581db4e
+layout: normal
+mana_cost: {W}{W}
+type_line: Legendary Enchantment
+oracle_text:
+  Legendary creatures you control get +2/+1 and have ward {1}.
+  Nonlegendary creatures you control get +1/+1.

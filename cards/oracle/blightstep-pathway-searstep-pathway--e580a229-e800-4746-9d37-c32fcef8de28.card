@@ -1,0 +1,10 @@
+(card "Blightstep Pathway"
+  (oracle-id "e580a229-e800-4746-9d37-c32fcef8de28")
+  (layout modal-dfc)
+  (types land)
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  (back-face "Searstep Pathway"
+    (types land)
+    ; {T}: Add {R}.
+    (activated (cost (tap)) (add-mana you {R}))))

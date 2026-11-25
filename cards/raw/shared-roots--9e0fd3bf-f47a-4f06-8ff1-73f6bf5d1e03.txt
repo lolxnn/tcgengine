@@ -1,0 +1,7 @@
+name: Shared Roots
+oracle_id: 9e0fd3bf-f47a-4f06-8ff1-73f6bf5d1e03
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery — Lesson
+oracle_text:
+  Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.

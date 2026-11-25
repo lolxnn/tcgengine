@@ -1,0 +1,8 @@
+(card "Cabal Stronghold"
+  (oracle-id "066cd584-773c-4623-be53-8f6feda5a26a")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {3}, {T}: Add {B} for each basic Swamp you control.
+  (activated (cost {3} (tap))
+    (add-mana you {B} :times (count (permanents (and (supertype basic) (subtype swamp) (controlled-by you)))))))

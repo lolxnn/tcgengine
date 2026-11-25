@@ -1,0 +1,9 @@
+(card "Eerie Interlude"
+  (oracle-id "0634091a-a74c-4cea-b6d1-7324a725554a")
+  (cost {2}{W})
+  (types instant)
+  ; Exile any number of target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.
+  (spell
+    (target t (permanents (and creature (controlled-by you))) :any-number)
+    (as e (exile t))
+    (delayed (step-begins end) :once (move e :to battlefield))))

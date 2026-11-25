@@ -1,0 +1,10 @@
+name: Taurean Mauler
+oracle_id: fd5ee26c-cc54-4dc0-b611-5cda14354a5e
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Shapeshifter
+power/toughness: 2/2
+oracle_text:
+  Changeling (This card is every creature type.)
+  Whenever an opponent casts a spell, you may put a +1/+1 counter on this creature.
+keywords: Changeling

@@ -1,0 +1,7 @@
+name: Eerie Interlude
+oracle_id: 0634091a-a74c-4cea-b6d1-7324a725554a
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): Auras attached to the exiled creatures will be put into their owners’ graveyards. Equipment attached to the exiled creatures will become unattached and remain on the battlefield. Any counters on the exiled creatures will cease to exist.
+- 2016-04-08 (wotc): If a creature token is exiled, it ceases to exist. It won’t be returned to the battlefield.
+- 2016-04-08 (wotc): If a double-faced card is exiled, it will return with its front face up.

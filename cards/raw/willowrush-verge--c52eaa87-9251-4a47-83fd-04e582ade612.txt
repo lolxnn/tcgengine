@@ -1,0 +1,8 @@
+name: Willowrush Verge
+oracle_id: c52eaa87-9251-4a47-83fd-04e582ade612
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {U}.
+  {T}: Add {G}. Activate only if you control a Forest or an Island.

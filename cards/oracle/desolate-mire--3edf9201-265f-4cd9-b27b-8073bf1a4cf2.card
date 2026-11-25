@@ -1,0 +1,5 @@
+(card "Desolate Mire"
+  (oracle-id "3edf9201-265f-4cd9-b27b-8073bf1a4cf2")
+  (types land)
+  ; {1}, {T}: Add {W}{B}.
+  (activated (cost {1} (tap)) (add-mana you {W}{B})))

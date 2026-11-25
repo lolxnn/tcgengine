@@ -1,0 +1,5 @@
+name: Young Pyromancer
+oracle_id: 5fac139a-07d3-4e6c-98e3-d98b199f7a6f
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger, but after targets have been chosen for that spell. It resolves even if that spell is countered.

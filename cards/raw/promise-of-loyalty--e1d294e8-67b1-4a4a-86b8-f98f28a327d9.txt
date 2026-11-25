@@ -1,0 +1,7 @@
+name: Promise of Loyalty
+oracle_id: e1d294e8-67b1-4a4a-86b8-f98f28a327d9
+layout: normal
+mana_cost: {4}{W}
+type_line: Sorcery
+oracle_text:
+  Each player puts a vow counter on a creature they control and sacrifices the rest. Each of those creatures can't attack you or planeswalkers you control for as long as it has a vow counter on it.

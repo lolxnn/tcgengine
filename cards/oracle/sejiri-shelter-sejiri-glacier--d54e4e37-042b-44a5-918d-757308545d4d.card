@@ -1,0 +1,16 @@
+(card "Sejiri Shelter"
+  (oracle-id "d54e4e37-042b-44a5-918d-757308545d4d")
+  (layout modal-dfc)
+  (cost {1}{W})
+  (types instant)
+  ; Target creature you control gains protection from the color of your choice until end of turn.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (choose-color c :by you)
+    (effect :end-of-turn (affect t (protection (color-is c)))))
+  (back-face "Sejiri Glacier"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {W}.
+    (activated (cost (tap)) (add-mana you {W}))))

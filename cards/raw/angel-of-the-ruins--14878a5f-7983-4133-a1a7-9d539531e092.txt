@@ -1,0 +1,11 @@
+name: Angel of the Ruins
+oracle_id: 14878a5f-7983-4133-a1a7-9d539531e092
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Artifact Creature — Angel
+power/toughness: 5/7
+oracle_text:
+  Flying
+  When this creature enters, exile up to two target artifacts and/or enchantments.
+  Plainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)
+keywords: Flying, Plainscycling, Landcycling, Typecycling, Cycling

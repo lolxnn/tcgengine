@@ -1,0 +1,11 @@
+name: High Fae Trickster
+oracle_id: 28c1a4a0-f58c-4d07-a918-51ff8a74f050
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Faerie Wizard
+power/toughness: 4/2
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying
+  You may cast spells as though they had flash.
+keywords: Flying, Flash

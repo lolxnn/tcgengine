@@ -1,0 +1,7 @@
+name: Temur Ascendancy
+oracle_id: e68dc47c-692f-4420-9799-eee104017273
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If Temur Ascendancy leaves the battlefield, creatures you control lose haste. If they haven't been under your control since the turn began and don't otherwise have haste, they can't attack this turn. If they've already attacked, they remain attacking creatures.
+- 2021-03-19 (wotc): If a creature is entering the battlefield under your control, consider static abilities to determine whether its power is 4 or greater. Spells, activated abilities, and triggered abilities can't be used to raise the creature's power in time to have Temur Ascendancy's last ability trigger or to lower it in time to stop it from triggering.
+- 2021-03-19 (wotc): Once the last ability of Temur Ascendancy has triggered, lowering the power of the creature won't stop you from drawing a card.

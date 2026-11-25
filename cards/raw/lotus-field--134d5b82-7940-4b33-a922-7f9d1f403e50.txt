@@ -1,0 +1,11 @@
+name: Lotus Field
+oracle_id: 134d5b82-7940-4b33-a922-7f9d1f403e50
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  Hexproof
+  This land enters tapped.
+  When this land enters, sacrifice two lands.
+  {T}: Add three mana of any one color.
+keywords: Hexproof

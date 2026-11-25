@@ -1,0 +1,7 @@
+name: Cut a Deal
+oracle_id: 8b5cffd5-5db3-4151-9275-d91387554412
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  Each opponent draws a card, then you draw a card for each opponent who drew a card this way.

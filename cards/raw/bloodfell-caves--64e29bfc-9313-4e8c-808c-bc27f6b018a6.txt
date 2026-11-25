@@ -1,0 +1,9 @@
+name: Bloodfell Caves
+oracle_id: 64e29bfc-9313-4e8c-808c-bc27f6b018a6
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {B} or {R}.

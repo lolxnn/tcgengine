@@ -1,0 +1,10 @@
+name: Excalibur, Sword of Eden
+oracle_id: 9fb6bd72-031b-40a1-83c5-8a1c82f84e12
+layout: normal
+mana_cost: {12}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  This spell costs {X} less to cast, where X is the total mana value of historic permanents you control. (Artifacts, legendaries, and Sagas are historic.)
+  Equipped creature gets +10/+0 and has vigilance.
+  Equip legendary creature {2}
+keywords: Equip

@@ -1,0 +1,7 @@
+name: Desolate Mire
+oracle_id: 3edf9201-265f-4cd9-b27b-8073bf1a4cf2
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {1}, {T}: Add {W}{B}.

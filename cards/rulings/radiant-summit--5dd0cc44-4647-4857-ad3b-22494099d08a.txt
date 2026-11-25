@@ -1,0 +1,5 @@
+name: Radiant Summit
+oracle_id: 5dd0cc44-4647-4857-ad3b-22494099d08a
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): Unlike some other dual lands, Radiant Summit has two basic land types. It’s not basic, so effects that search for basic lands (such as the ability of a Lander token) can’t find it, but it does have the appropriate land types for effects such as that of Sunbillow Verge (from the Aetherdrift release).

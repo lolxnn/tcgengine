@@ -1,0 +1,5 @@
+name: Tataru Taru
+oracle_id: 70dd5013-f18f-4501-882f-70590c424e20
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): If the target opponent is an illegal target as Tataru Taru's first ability tries to resolve, it won't resolve and none of its effects will happen. You won't draw a card.

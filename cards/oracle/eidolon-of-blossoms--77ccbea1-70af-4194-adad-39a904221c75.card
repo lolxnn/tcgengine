@@ -1,0 +1,8 @@
+(card "Eidolon of Blossoms"
+  (oracle-id "77ccbea1-70af-4194-adad-39a904221c75")
+  (cost {2}{G}{G})
+  (types enchantment creature)
+  (subtypes spirit)
+  (pt 2 2)
+  ; Constellation — Whenever this creature or another enchantment you control enters, draw a card.
+  (triggered (enters x (or (is this) (and enchantment (controlled-by you)))) (draw you 1)))

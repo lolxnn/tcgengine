@@ -1,0 +1,8 @@
+name: Warleader's Call
+oracle_id: a751c07b-fc21-4854-96e7-f71abf4e86c9
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Enchantment
+oracle_text:
+  Creatures you control get +1/+1.
+  Whenever a creature you control enters, this enchantment deals 1 damage to each opponent.

@@ -1,0 +1,11 @@
+name: Excalibur, Sword of Eden
+oracle_id: 9fb6bd72-031b-40a1-83c5-8a1c82f84e12
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): A card, spell, or permanent is historic if it has the legendary supertype, the artifact card type, or the Saga subtype. Having two of those qualities doesn’t make an object more historic than another or provide an additional bonus—an object either is historic or it isn’t.
+- 2024-07-05 (wotc): An ability that triggers “whenever you cast a historic spell” doesn’t trigger if a historic card is put onto the battlefield without being cast.
+- 2024-07-05 (wotc): Excalibur’s mana value doesn’t change no matter what the total mana value of historic permanents you control is.
+- 2024-07-05 (wotc): Lands are never cast, so abilities that trigger “whenever you cast a historic spell” won’t trigger if you play a legendary land. They also won’t trigger if a card on the battlefield transforms into a card with the legendary supertype, the artifact card type, or the Saga subtype.
+- 2024-07-05 (wotc): Once you announce you’re casting a spell, no player may take actions until the spell has been paid for. Notably, opponents can’t try to remove historic permanents you control from the battlefield at that time.
+- 2024-07-05 (wotc): Once you determine the cost to cast Excalibur, you may activate mana abilities to pay that cost. If the total mana value of historic permanents you control changes while activating mana abilities (probably because you sacrificed one or more historic permanents), the cost to cast Excalibur remains what you previously determined.
+- 2024-07-05 (wotc): Some abilities trigger “whenever you cast a historic spell.” Such an ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

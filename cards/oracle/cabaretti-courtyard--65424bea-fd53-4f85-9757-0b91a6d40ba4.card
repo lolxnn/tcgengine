@@ -1,0 +1,12 @@
+(card "Cabaretti Courtyard"
+  (oracle-id "65424bea-fd53-4f85-9757-0b91a6d40ba4")
+  (types land)
+  ; When this land enters, sacrifice it. When you do, search your library for a basic Mountain, Forest, or Plains card, put it onto the battlefield tapped, then shuffle and you gain 1 life.
+  (triggered (enters x (is this))
+    (as s (sacrifice this))
+    (if (exists s)
+      (reflexive
+        (search c you library (and (supertype basic) (or (subtype mountain) (subtype forest) (subtype plains))) 1)
+        (move c :to battlefield :tapped)
+        (shuffle you)
+        (gain-life you 1)))))

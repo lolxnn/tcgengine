@@ -1,0 +1,8 @@
+name: Radiant Summit
+oracle_id: 5dd0cc44-4647-4857-ad3b-22494099d08a
+layout: normal
+mana_cost: 
+type_line: Land — Mountain Plains
+oracle_text:
+  ({T}: Add {R} or {W}.)
+  This land enters tapped unless you control two or more basic lands.

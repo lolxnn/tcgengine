@@ -1,0 +1,6 @@
+name: Cut a Deal
+oracle_id: 8b5cffd5-5db3-4151-9275-d91387554412
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): Although the draws are not optional, if an opponent doesn't draw a card, perhaps because a replacement effect replaced the draw with another effect, that player is not counted when determining how many cards you draw.
+- 2022-06-10 (wotc): If an opponent drew more than one card this way due to a replacement effect, you still draw only one card for that player.

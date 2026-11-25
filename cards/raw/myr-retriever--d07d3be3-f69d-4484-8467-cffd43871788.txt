@@ -1,0 +1,8 @@
+name: Myr Retriever
+oracle_id: d07d3be3-f69d-4484-8467-cffd43871788
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Myr
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, return another target artifact card from your graveyard to your hand.

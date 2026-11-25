@@ -1,0 +1,9 @@
+(card "Reconnaissance"
+  (oracle-id "32599d7c-243b-447b-9d5d-e8e29830ac61")
+  (cost {W})
+  (types enchantment)
+  ; {0}: Remove target attacking creature you control from combat and untap it. (If you activate during end of combat, the creature will untap after it deals combat damage.)
+  (activated (cost {0})
+    (target t (permanents (and creature attacking (controlled-by you))))
+    (remove-from-combat t)
+    (untap t)))

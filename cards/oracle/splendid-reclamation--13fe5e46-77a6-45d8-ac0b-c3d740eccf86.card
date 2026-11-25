@@ -1,0 +1,6 @@
+(card "Splendid Reclamation"
+  (oracle-id "13fe5e46-77a6-45d8-ac0b-c3d740eccf86")
+  (cost {3}{G})
+  (types sorcery)
+  ; Return all land cards from your graveyard to the battlefield tapped.
+  (spell (move (cards-in you graveyard land) :to battlefield :tapped)))

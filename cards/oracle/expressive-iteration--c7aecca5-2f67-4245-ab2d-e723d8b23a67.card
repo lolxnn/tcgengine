@@ -1,0 +1,16 @@
+(card "Expressive Iteration"
+  (oracle-id "c7aecca5-2f67-4245-ab2d-e723d8b23a67")
+  (cost {U}{R})
+  (types sorcery)
+  ; Look at the top three cards of your library. Put one of them into your hand, put one of them on the bottom of your library, and exile one of them. You may play the exiled card this turn.
+  ; (Ruling: with fewer than three cards, the instructions are followed in the order given.)
+  (spell
+    (let cs (top-of-library you 3))
+    (look-at you cs)
+    (choose h cs :by you :hidden)
+    (choose b (objects library (and (is cs) (not (is h)))) :by you :hidden)
+    (let r (objects library (and (is cs) (not (is h)) (not (is b)))))
+    (move h :to hand)
+    (move b :to library :position bottom)
+    (as e (exile r))
+    (effect :end-of-turn (affect e (may-play)))))

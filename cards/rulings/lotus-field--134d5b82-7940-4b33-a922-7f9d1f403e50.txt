@@ -1,0 +1,5 @@
+name: Lotus Field
+oracle_id: 134d5b82-7940-4b33-a922-7f9d1f403e50
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): If Lotus Field enters the battlefield while you control fewer than two other lands, you must sacrifice each land you control, including Lotus Field.

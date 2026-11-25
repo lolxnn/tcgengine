@@ -1,0 +1,10 @@
+(card "Clearwater Pathway"
+  (oracle-id "144119bc-7fd1-45c5-9e29-f742e7c255ac")
+  (layout modal-dfc)
+  (types land)
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  (back-face "Murkwater Pathway"
+    (types land)
+    ; {T}: Add {B}.
+    (activated (cost (tap)) (add-mana you {B}))))

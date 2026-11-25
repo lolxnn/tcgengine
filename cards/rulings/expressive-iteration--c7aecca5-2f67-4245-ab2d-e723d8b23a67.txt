@@ -1,0 +1,7 @@
+name: Expressive Iteration
+oracle_id: c7aecca5-2f67-4245-ab2d-e723d8b23a67
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If there are fewer than three cards in your library, follow the instructions in the order given for any cards that are there. For example, if there are two cards in your library, you'll put one of them into your hand and one of them on the bottom of your library. You won't have the option to exile either of them.
+- 2026-03-20 (wotc): If you choose to play the exiled card this turn, you must still pay all costs and follow all timing restrictions required by that card. If it's a land, you can't play it unless you have a land play available.
+- 2026-03-20 (wotc): If you don't play the exiled card, it remains exiled. It won't be available to be played on future turns.

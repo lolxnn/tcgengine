@@ -1,0 +1,10 @@
+name: Crashing Drawbridge
+oracle_id: 328d5ef0-b25e-4f2a-80fe-35c6ae419e8a
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Wall
+power/toughness: 0/4
+oracle_text:
+  Defender
+  {T}: Creatures you control gain haste until end of turn.
+keywords: Defender

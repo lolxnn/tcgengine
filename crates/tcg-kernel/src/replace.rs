@@ -176,6 +176,11 @@ fn only_this(p: &tcg_ir::Pred) -> bool {
     }
 }
 
+/// 701.19a: whether a replacement replaces a destruction (which contains its move, 701.8a).
+fn replaces_destruction(r: &Rule) -> bool {
+    matches!(r, Rule::Replace { pattern, .. } if pattern.cause == Some(PatCause::Destroy))
+}
+
 /// 616.1c: whether a replacement makes an object enter as a copy of another.
 fn enters_as_copy(r: &Rule) -> bool {
     use tcg_ir::Stmt;
@@ -532,6 +537,11 @@ impl Game {
             // 616.1c: an effect that makes it enter as a copy is chosen before the others.
             if cands.len() > 1 && cands.iter().any(|(r, _)| enters_as_copy(&r.rule)) {
                 cands.retain(|(r, _)| enters_as_copy(&r.rule));
+            }
+            // 616.1g: what replaces the destruction is chosen before what replaces the move it
+            // contains (regeneration, then Rest in Peace).
+            if cands.len() > 1 && cands.iter().any(|(r, _)| replaces_destruction(&r.rule)) {
+                cands.retain(|(r, _)| replaces_destruction(&r.rule));
             }
             match cands.len() {
                 0 => {

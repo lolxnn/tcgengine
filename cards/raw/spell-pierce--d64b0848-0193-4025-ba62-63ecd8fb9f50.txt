@@ -1,0 +1,7 @@
+name: Spell Pierce
+oracle_id: d64b0848-0193-4025-ba62-63ecd8fb9f50
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Counter target noncreature spell unless its controller pays {2}.

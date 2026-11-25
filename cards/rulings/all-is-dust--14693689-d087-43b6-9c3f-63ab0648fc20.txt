@@ -1,0 +1,12 @@
+name: All Is Dust
+oracle_id: 14693689-d087-43b6-9c3f-63ab0648fc20
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): All permanents with one or more colors are sacrificed at the same time.
+- 2010-06-15 (wotc): Lands have no mana cost, so they are colorless unless an effect states otherwise.
+- 2010-06-15 (wotc): Tokens may have one or more colors. The effect that creates a token states what color it is or whether it's colorless.
+- 2013-07-01 (wotc): All Is Dust doesn't destroy permanents. Rather, it causes them to be sacrificed. Regeneration, umbra armor, and indestructible can't save permanents from All Is Dust.
+- 2018-12-07 (wotc): A land card that produces colored mana, even a land with a basic land type, normally has no color.
+- 2024-06-07 (wotc): Kindred is a card type that allows noncreature cards to have creature types. For example, Echoes of Eternity is an Eldrazi (although not a creature) while on the battlefield and an Eldrazi card (although not a creature card) in zones other than the battlefield.
+- 2024-06-07 (wotc): This cards was originally printed with the "tribal" card type. That card type has been replaced with "kindred". This change does not affect the gameplay function of this card.
+- 2024-06-07 (wotc): While it appears only on cards that already have other card types, kindred is a card type and will be counted by effects that refer to the number of card types among cards in a zone.

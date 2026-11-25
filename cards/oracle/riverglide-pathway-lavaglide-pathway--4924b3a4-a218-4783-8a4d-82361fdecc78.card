@@ -1,0 +1,10 @@
+(card "Riverglide Pathway"
+  (oracle-id "4924b3a4-a218-4783-8a4d-82361fdecc78")
+  (layout modal-dfc)
+  (types land)
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  (back-face "Lavaglide Pathway"
+    (types land)
+    ; {T}: Add {R}.
+    (activated (cost (tap)) (add-mana you {R}))))

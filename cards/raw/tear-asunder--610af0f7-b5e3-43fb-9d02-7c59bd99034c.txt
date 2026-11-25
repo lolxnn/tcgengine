@@ -1,0 +1,9 @@
+name: Tear Asunder
+oracle_id: 610af0f7-b5e3-43fb-9d02-7c59bd99034c
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Kicker {1}{B} (You may pay an additional {1}{B} as you cast this spell.)
+  Exile target artifact or enchantment. If this spell was kicked, exile target nonland permanent instead.
+keywords: Kicker

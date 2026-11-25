@@ -1,0 +1,9 @@
+(card "Fetid Pools"
+  (oracle-id "32b03b48-06da-4a74-a7ac-e5ae39a4f428")
+  (types land)
+  (subtypes island swamp)
+  ; ({T}: Add {U} or {B}.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

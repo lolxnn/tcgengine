@@ -1,0 +1,8 @@
+name: Breach the Multiverse
+oracle_id: ebbd5b9c-07ff-4b42-81c2-ba09539f3a42
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Each player mills ten cards. For each player, choose a creature or planeswalker card in that player's graveyard. Put those cards onto the battlefield under your control. Then each creature you control becomes a Phyrexian in addition to its other types.
+keywords: Mill

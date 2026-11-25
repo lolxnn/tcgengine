@@ -1,0 +1,7 @@
+name: Coat of Arms
+oracle_id: 5f7f133e-58ea-41ab-b1be-be4b400fac4c
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If a creature has more than one creature type, and one of those types matches the creature you are calculating for, then count that creature. Only one type needs to match in order to get counted.
+- 2004-10-04 (wotc): If you have a creature with more than one creature type, count all creatures which have either creature type.
+- 2009-10-01 (wotc): Sharing multiple creature types doesn't give an additional bonus. Coat of Arms counts creatures, not creature types.

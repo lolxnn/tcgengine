@@ -1,0 +1,8 @@
+name: Field of Ruin
+oracle_id: f825c98f-a327-440b-8c0d-ebe02e23bfb7
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. Each player searches their library for a basic land card, puts it onto the battlefield, then shuffles.

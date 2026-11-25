@@ -1,0 +1,15 @@
+(card "Curse of the Swine"
+  (oracle-id "5669ea7c-c4fc-494c-896b-4bce9b494817")
+  (cost {X}{U}{U})
+  (types sorcery)
+  ; Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 green Boar creature token.
+  ; (Its controller: as it last existed on the battlefield, 608.2h.)
+  (spell
+    (target t (permanents creature) :count x)
+    (as e (exile t))
+    (together
+      (for-each k t
+        (if (exists (objects any (and (is e) (is (new-object k)))))
+          (create-tokens 1
+            (token "Boar" (types creature) (subtypes boar) (colors green) (pt 2 2))
+            :under (controller-of k)))))))

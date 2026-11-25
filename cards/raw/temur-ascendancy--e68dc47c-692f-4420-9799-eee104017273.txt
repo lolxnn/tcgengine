@@ -1,0 +1,8 @@
+name: Temur Ascendancy
+oracle_id: e68dc47c-692f-4420-9799-eee104017273
+layout: normal
+mana_cost: {G}{U}{R}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have haste.
+  Whenever a creature you control with power 4 or greater enters, you may draw a card.

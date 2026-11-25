@@ -1,0 +1,10 @@
+name: Archon of Cruelty
+oracle_id: aa1a6646-c1e6-4bff-9092-43ee3e137914
+layout: normal
+mana_cost: {6}{B}{B}
+type_line: Creature — Archon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  Whenever this creature enters or attacks, target opponent sacrifices a creature or planeswalker of their choice, discards a card, and loses 3 life. You draw a card and gain 3 life.
+keywords: Flying

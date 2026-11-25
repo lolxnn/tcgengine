@@ -1,0 +1,8 @@
+(card "Thoughtcast"
+  (oracle-id "cce9bbff-82dc-4b2f-addd-d6715588de20")
+  (cost {4}{U})
+  (types sorcery)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact)
+  ; Draw two cards.
+  (spell (draw you 2)))

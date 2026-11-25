@@ -1,0 +1,9 @@
+name: Reconnaissance Mission
+oracle_id: 11bf211c-95a3-4e7f-bd08-13f979d54e73
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control deals combat damage to a player, you may draw a card.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

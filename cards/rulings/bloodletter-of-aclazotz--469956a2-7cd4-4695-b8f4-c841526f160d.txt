@@ -1,0 +1,5 @@
+name: Bloodletter of Aclazotz
+oracle_id: 469956a2-7cd4-4695-b8f4-c841526f160d
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Bloodletter of Aclazotz's last ability doesn't change the amount of damage dealt to opponents. For example, if a 1/1 creature with lifelink deals combat damage to an opponent on your turn, they would lose 2 life, but you'd still gain only 1 life.

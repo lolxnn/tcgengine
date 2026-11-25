@@ -1,0 +1,10 @@
+name: Buster Sword
+oracle_id: 5e060d58-4d6e-425c-b7d4-727669fcce5b
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +3/+2.
+  Whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.
+  Equip {2}
+keywords: Equip

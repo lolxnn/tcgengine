@@ -1,0 +1,7 @@
+name: Zuran Orb
+oracle_id: 08cb8a30-9cb4-4517-bee5-8848aa60d1a2
+layout: normal
+mana_cost: {0}
+type_line: Artifact
+oracle_text:
+  Sacrifice a land: You gain 2 life.

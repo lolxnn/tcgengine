@@ -1,0 +1,11 @@
+(card "Urza's Tower"
+  (oracle-id "32fbb638-ab14-4e8b-a07a-d4c44e3496f2")
+  (types land)
+  (subtypes urzas tower)
+  ; {T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead.
+  ; (Ruling: land types, not names.)
+  (activated (cost (tap))
+    (if (and (exists (permanents (and (subtype urzas) (subtype mine) (controlled-by you))))
+             (exists (permanents (and (subtype urzas) (subtype power-plant) (controlled-by you)))))
+      (add-mana you {C}{C}{C})
+      :else (add-mana you {C}))))

@@ -1,0 +1,9 @@
+name: Emeria, the Sky Ruin
+oracle_id: cc999cf2-c99b-4911-8c52-6cc4a99fcc7b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  At the beginning of your upkeep, if you control seven or more Plains, you may return target creature card from your graveyard to the battlefield.
+  {T}: Add {W}.

@@ -1,0 +1,7 @@
+name: Defile
+oracle_id: 49dddec0-d958-4810-8c6e-225fc8118c8f
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Target creature gets -1/-1 until end of turn for each Swamp you control.

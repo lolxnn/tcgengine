@@ -1,0 +1,9 @@
+(card "Temur Ascendancy"
+  (oracle-id "e68dc47c-692f-4420-9799-eee104017273")
+  (cost {G}{U}{R})
+  (types enchantment)
+  ; Creatures you control have haste.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste))))
+  ; Whenever a creature you control with power 4 or greater enters, you may draw a card.
+  (triggered (enters x (and creature (controlled-by you) (power >= 4)))
+    (may :by you (draw you 1))))

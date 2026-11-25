@@ -1,0 +1,14 @@
+(card "Angel of the Ruins"
+  (oracle-id "14878a5f-7983-4133-a1a7-9d539531e092")
+  (cost {5}{W}{W})
+  (types artifact creature)
+  (subtypes angel)
+  (pt 5 7)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, exile up to two target artifacts and/or enchantments.
+  (triggered (enters x (is this))
+    (target ts (permanents (or artifact enchantment)) :up-to 2)
+    (exile ts))
+  ; Plainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype plains) {2}))

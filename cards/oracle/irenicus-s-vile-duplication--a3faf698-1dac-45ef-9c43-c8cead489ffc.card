@@ -1,0 +1,8 @@
+(card "Irenicus's Vile Duplication"
+  (oracle-id "a3faf698-1dac-45ef-9c43-c8cead489ffc")
+  (cost {3}{U})
+  (types sorcery)
+  ; Create a token that's a copy of target creature you control, except the token has flying and it isn't legendary.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (create-token-copy t :except ((add-ability (keyword flying)) (remove-supertypes legendary)))))

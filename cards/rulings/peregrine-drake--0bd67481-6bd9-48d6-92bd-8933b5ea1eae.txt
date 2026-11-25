@@ -1,0 +1,5 @@
+name: Peregrine Drake
+oracle_id: 0bd67481-6bd9-48d6-92bd-8933b5ea1eae
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): You choose which lands to untap as the triggered ability resolves. They aren't targeted, and they don't have to be lands that you control.

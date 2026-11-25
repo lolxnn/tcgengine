@@ -1,0 +1,9 @@
+name: Heraldic Banner
+oracle_id: 3525e263-e29a-49bf-a29f-fb3ce43bbd33
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  As this artifact enters, choose a color.
+  Creatures you control of the chosen color get +1/+0.
+  {T}: Add one mana of the chosen color.

@@ -1,0 +1,10 @@
+(card "Archmage of Runes"
+  (oracle-id "28045b32-4c1a-40e5-a15d-524d0f8fe6ec")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes giant wizard)
+  (pt 3 6)
+  ; Instant and sorcery spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (or instant sorcery) (controlled-by you)) 1))
+  ; Whenever you cast an instant or sorcery spell, draw a card.
+  (triggered (casts s (or instant sorcery) :by you) (draw you 1)))

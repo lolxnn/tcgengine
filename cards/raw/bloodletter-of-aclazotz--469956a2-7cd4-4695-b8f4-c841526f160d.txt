@@ -1,0 +1,10 @@
+name: Bloodletter of Aclazotz
+oracle_id: 469956a2-7cd4-4695-b8f4-c841526f160d
+layout: normal
+mana_cost: {1}{B}{B}{B}
+type_line: Creature — Vampire Demon
+power/toughness: 2/4
+oracle_text:
+  Flying
+  If an opponent would lose life during your turn, they lose twice that much life instead. (Damage causes loss of life.)
+keywords: Flying

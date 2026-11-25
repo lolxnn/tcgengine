@@ -1,0 +1,11 @@
+name: Stormcatch Mentor
+oracle_id: b2252471-01ca-4d58-aa99-4ab0aa5eae12
+layout: normal
+mana_cost: {U}{R}
+type_line: Creature — Otter Wizard
+power/toughness: 1/1
+oracle_text:
+  Haste
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  Instant and sorcery spells you cast cost {1} less to cast.
+keywords: Prowess, Haste

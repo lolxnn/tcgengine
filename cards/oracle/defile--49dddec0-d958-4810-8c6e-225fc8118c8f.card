@@ -1,0 +1,9 @@
+(card "Defile"
+  (oracle-id "49dddec0-d958-4810-8c6e-225fc8118c8f")
+  (cost {B})
+  (types instant)
+  ; Target creature gets -1/-1 until end of turn for each Swamp you control.
+  (spell
+    (target t creature-permanent)
+    (let n (count (permanents (and (subtype swamp) (controlled-by you)))))
+    (effect :end-of-turn (affect t (modify-pt (- 0 n) (- 0 n))))))

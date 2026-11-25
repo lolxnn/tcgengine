@@ -1,0 +1,9 @@
+(card "Bloodfell Caves"
+  (oracle-id "64e29bfc-9313-4e8c-808c-bc27f6b018a6")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {B} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of B R))))

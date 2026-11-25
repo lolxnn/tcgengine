@@ -1,0 +1,16 @@
+(card "Promise of Loyalty"
+  (oracle-id "e1d294e8-67b1-4a4a-86b8-f98f28a327d9")
+  (cost {4}{W})
+  (types sorcery)
+  ; Each player puts a vow counter on a creature they control and sacrifices the rest. Each of those creatures can't attack you or planeswalkers you control for as long as it has a vow counter on it.
+  ; (A defending player d is forbidden unless d is a player other than you.)
+  (spell
+    (as kept
+      (for-each q (players)
+        (choose k (permanents (and creature (controlled-by q))) :by q)
+        (yield k)))
+    (put-counters kept vow 1)
+    (sacrifice (permanents (and creature (not (is kept)))))
+    (for-each k kept
+      (effect (:while (holds k (counters vow >= 1)))
+        (affect k (cant-attack :unless d (exists (except d you))))))))

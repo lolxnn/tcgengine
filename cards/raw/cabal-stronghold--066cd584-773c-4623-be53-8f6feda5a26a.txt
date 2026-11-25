@@ -1,0 +1,8 @@
+name: Cabal Stronghold
+oracle_id: 066cd584-773c-4623-be53-8f6feda5a26a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {3}, {T}: Add {B} for each basic Swamp you control.

@@ -1,0 +1,12 @@
+(card "Old Gnawbone"
+  (oracle-id "dff3f4c7-f792-4ca3-9b0a-0738e70664d9")
+  (cost {5}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon)
+  (pt 7 7)
+  ; Flying
+  (keyword flying)
+  ; Whenever a creature you control deals combat damage to a player, create that many Treasure tokens.
+  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat :amount n)
+    (create-treasures n)))

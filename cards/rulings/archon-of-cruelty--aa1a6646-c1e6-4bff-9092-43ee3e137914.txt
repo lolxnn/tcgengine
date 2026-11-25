@@ -1,0 +1,5 @@
+name: Archon of Cruelty
+oracle_id: aa1a6646-c1e6-4bff-9092-43ee3e137914
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): You and the opponent you target take all the actions in the order listed. Notably, the creature or planeswalker they sacrifice won't be on the battlefield as they discard a card or lose life. If any abilities trigger, they will wait to be put on the stack until after the spell resolves. If any abilities controlled by that opponent trigger but losing 3 life causes them to lose the game, none of those abilities will be put on the stack.

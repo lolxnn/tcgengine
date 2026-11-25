@@ -1,0 +1,9 @@
+name: Forsaken Monument
+oracle_id: 7777fab1-df3f-467f-b9e2-46dd2bd2166e
+layout: normal
+mana_cost: {5}
+type_line: Legendary Artifact
+oracle_text:
+  Colorless creatures you control get +2/+2.
+  Whenever you tap a permanent for {C}, add an additional {C}.
+  Whenever you cast a colorless spell, you gain 2 life.

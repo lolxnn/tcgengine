@@ -1,0 +1,21 @@
+name: Etali, Primal Conqueror // Etali, Primal Sickness
+oracle_id: 7514e401-7aa1-405d-9f7a-312b4e630cc2
+layout: transform
+faces: 2
+face 1: Etali, Primal Conqueror
+  mana_cost: {5}{R}{R}
+  type_line: Legendary Creature — Elder Dinosaur
+  power/toughness: 7/7
+  oracle_text:
+    Trample
+    When Etali enters, each player exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among the nonland cards exiled this way without paying their mana costs.
+    {9}{G/P}: Transform Etali. Activate only as a sorcery.
+face 2: Etali, Primal Sickness
+  mana_cost: 
+  type_line: Legendary Creature — Phyrexian Elder Dinosaur
+  power/toughness: 11/11
+  color_indicator: GR
+  oracle_text:
+    Trample, indestructible
+    Whenever Etali deals combat damage to a player, they get that many poison counters. (A player with ten or more poison counters loses the game.)
+keywords: Indestructible, Transform, Trample

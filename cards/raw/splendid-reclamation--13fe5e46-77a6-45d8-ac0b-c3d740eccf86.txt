@@ -1,0 +1,7 @@
+name: Splendid Reclamation
+oracle_id: 13fe5e46-77a6-45d8-ac0b-c3d740eccf86
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Return all land cards from your graveyard to the battlefield tapped.

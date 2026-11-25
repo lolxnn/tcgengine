@@ -1,0 +1,9 @@
+name: Thoughtcast
+oracle_id: cce9bbff-82dc-4b2f-addd-d6715588de20
+layout: normal
+mana_cost: {4}{U}
+type_line: Sorcery
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  Draw two cards.
+keywords: Affinity

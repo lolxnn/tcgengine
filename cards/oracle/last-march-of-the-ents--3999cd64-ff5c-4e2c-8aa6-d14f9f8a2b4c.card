@@ -1,0 +1,12 @@
+(card "Last March of the Ents"
+  (oracle-id "3999cd64-ff5c-4e2c-8aa6-d14f9f8a2b4c")
+  (cost {6}{G}{G})
+  (types sorcery)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Draw cards equal to the greatest toughness among creatures you control, then put any number of creature cards from your hand onto the battlefield.
+  ; (The greatest toughness may be 0 or less, or there may be no creature: no card is drawn, 107.1b.)
+  (spell
+    (draw you (max-over c (permanents (and creature (controlled-by you))) (toughness c)))
+    (choose cs (cards-in you hand creature) :by you :up-to (count (cards-in you hand creature)))
+    (move cs :to battlefield)))

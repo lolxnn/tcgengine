@@ -1,0 +1,6 @@
+name: Sokenzan, Crucible of Defiance
+oracle_id: c5ee72d5-3a9e-4fe5-8802-3286ee612055
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): Discarding the card is part of the cost to activate a channel ability.
+- 2022-02-18 (wotc): If a channel ability requires a target, you may not activate it without a target just to discard the card.

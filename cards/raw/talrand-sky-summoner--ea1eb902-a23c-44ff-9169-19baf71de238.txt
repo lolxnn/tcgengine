@@ -1,0 +1,8 @@
+name: Talrand, Sky Summoner
+oracle_id: ea1eb902-a23c-44ff-9169-19baf71de238
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Creature — Merfolk Wizard
+power/toughness: 2/2
+oracle_text:
+  Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying.

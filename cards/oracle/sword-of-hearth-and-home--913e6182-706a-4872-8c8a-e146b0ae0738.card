@@ -1,0 +1,16 @@
+(card "Sword of Hearth and Home"
+  (oracle-id "913e6182-706a-4872-8c8a-e146b0ae0738")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and has protection from green and from white.
+  (static (affect (enchanted) (modify-pt 2 2) (protection (color green)) (protection (color white))))
+  ; Whenever equipped creature deals combat damage to a player, exile up to one target creature you own, then search your library for a basic land card. Put both cards onto the battlefield under your control, then shuffle.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+    (target t (permanents (and creature (owned-by you))) :up-to 1)
+    (as e (exile t))
+    (search c you library (and land (supertype basic)) 1)
+    (move (union e c) :to battlefield :under you)
+    (shuffle you))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

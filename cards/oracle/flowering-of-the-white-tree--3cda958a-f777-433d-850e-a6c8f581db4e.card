@@ -1,0 +1,12 @@
+(card "Flowering of the White Tree"
+  (oracle-id "3cda958a-f777-433d-850e-a6c8f581db4e")
+  (cost {W}{W})
+  (supertypes legendary)
+  (types enchantment)
+  ; Legendary creatures you control get +2/+1 and have ward {1}.
+  (static (affect (permanents (and (supertype legendary) creature (controlled-by you)))
+    (modify-pt 2 1)
+    (add-ability (keyword ward {1}))))
+  ; Nonlegendary creatures you control get +1/+1.
+  (static (affect (permanents (and (not (supertype legendary)) creature (controlled-by you)))
+    (modify-pt 1 1))))

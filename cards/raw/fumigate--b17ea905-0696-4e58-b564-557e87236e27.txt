@@ -1,0 +1,7 @@
+name: Fumigate
+oracle_id: b17ea905-0696-4e58-b564-557e87236e27
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures. You gain 1 life for each creature destroyed this way.

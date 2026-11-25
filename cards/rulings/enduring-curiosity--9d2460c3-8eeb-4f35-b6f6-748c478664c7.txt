@@ -1,0 +1,7 @@
+name: Enduring Curiosity
+oracle_id: 9d2460c3-8eeb-4f35-b6f6-748c478664c7
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): A token that's a copy of Enduring Curiosity won't return to the battlefield when its last ability resolves.
+- 2024-09-20 (wotc): Cat and Glimmer are both creature types. Enduring Curiosity won't have those creature types when its last ability returns it to the battlefield because it won't be a creature.
+- 2024-09-20 (wotc): If a nontoken permanent that's a copy of Enduring Curiosity dies while it's a creature, it will return to the battlefield as an enchantment when its last ability resolves. It won't have any card types other than enchantment.

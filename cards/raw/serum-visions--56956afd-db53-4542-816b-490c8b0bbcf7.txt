@@ -1,0 +1,8 @@
+name: Serum Visions
+oracle_id: 56956afd-db53-4542-816b-490c8b0bbcf7
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Draw a card. Scry 2.
+keywords: Scry

@@ -1,0 +1,10 @@
+(card "Sigarda's Aid"
+  (oracle-id "4f5f2792-0cc4-4caa-b798-2ee9597f2524")
+  (cost {W})
+  (types enchantment)
+  ; You may cast Aura and Equipment spells as though they had flash.
+  (static (affect you (flash-for (or (subtype aura) (subtype equipment)))))
+  ; Whenever an Equipment you control enters, you may attach it to target creature you control.
+  (triggered (enters x (and (subtype equipment) (controlled-by you)))
+    (target t (permanents (and creature (controlled-by you))))
+    (may :by you (attach x t))))

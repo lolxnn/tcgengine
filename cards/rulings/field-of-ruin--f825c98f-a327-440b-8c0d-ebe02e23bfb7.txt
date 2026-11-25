@@ -1,0 +1,5 @@
+name: Field of Ruin
+oracle_id: f825c98f-a327-440b-8c0d-ebe02e23bfb7
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If the target land is an illegal target by the time Field of Ruin's ability tries to resolve, the ability doesn't resolve. No players search for a basic land card or shuffles. If the target is legal but not destroyed (most likely because it has indestructible), each player does search and shuffle.

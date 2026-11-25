@@ -1,0 +1,7 @@
+name: Pull from Tomorrow
+oracle_id: b1a23235-3076-475c-a68a-db29cf2a9dba
+layout: normal
+mana_cost: {X}{U}{U}
+type_line: Instant
+oracle_text:
+  Draw X cards, then discard a card.

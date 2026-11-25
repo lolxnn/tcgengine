@@ -1,0 +1,12 @@
+name: Niv-Mizzet, Parun
+oracle_id: 33666a98-812f-4892-9f8d-33e0cbecc340
+layout: normal
+mana_cost: {U}{U}{U}{R}{R}{R}
+type_line: Legendary Creature — Dragon Wizard
+power/toughness: 5/5
+oracle_text:
+  This spell can't be countered.
+  Flying
+  Whenever you draw a card, Niv-Mizzet deals 1 damage to any target.
+  Whenever a player casts an instant or sorcery spell, you draw a card.
+keywords: Flying

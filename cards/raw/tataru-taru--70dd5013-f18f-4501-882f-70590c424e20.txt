@@ -1,0 +1,10 @@
+name: Tataru Taru
+oracle_id: 70dd5013-f18f-4501-882f-70590c424e20
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Dwarf Advisor
+power/toughness: 0/3
+oracle_text:
+  When Tataru Taru enters, you draw a card and target opponent may draw a card.
+  Scions' Secretary — Whenever an opponent draws a card, if it isn't that player's turn, create a tapped Treasure token. This ability triggers only once each turn.
+keywords: Scions' Secretary, Treasure

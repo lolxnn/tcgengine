@@ -1,0 +1,9 @@
+name: The Wind Crystal
+oracle_id: 240f0835-36af-4ad8-9336-d6d3d816d293
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Artifact
+oracle_text:
+  White spells you cast cost {1} less to cast.
+  If you would gain life, you gain twice that much life instead.
+  {4}{W}{W}, {T}: Creatures you control gain flying and lifelink until end of turn.

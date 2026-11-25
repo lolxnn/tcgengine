@@ -1,0 +1,6 @@
+name: Urza's Power Plant
+oracle_id: e11966cd-2ee3-4df4-b099-abf42dcdf0db
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If you have at least one of each of the three Urza's lands on the battlefield, you must take the 2 mana instead of just one.
+- 2024-06-07 (wotc): The ability checks for land types, not the names of other permanents you control.

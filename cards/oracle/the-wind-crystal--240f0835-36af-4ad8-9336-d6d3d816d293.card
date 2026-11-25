@@ -1,0 +1,13 @@
+(card "The Wind Crystal"
+  (oracle-id "240f0835-36af-4ad8-9336-d6d3d816d293")
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types artifact)
+  ; White spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (color white) (controlled-by you)) 1))
+  ; If you would gain life, you gain twice that much life instead.
+  (static (replace (gains-life p you :amount n) (modify (amount (* 2 n)))))
+  ; {4}{W}{W}, {T}: Creatures you control gain flying and lifelink until end of turn.
+  (activated (cost {4}{W}{W} (tap))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword flying)) (add-ability (keyword lifelink))))))

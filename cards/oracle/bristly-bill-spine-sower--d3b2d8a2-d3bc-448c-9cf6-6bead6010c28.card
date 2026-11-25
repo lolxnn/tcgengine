@@ -1,0 +1,15 @@
+(card "Bristly Bill, Spine Sower"
+  (oracle-id "d3b2d8a2-d3bc-448c-9cf6-6bead6010c28")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes plant druid)
+  (pt 2 2)
+  ; Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature.
+  (triggered (enters x (and land (controlled-by you)))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1))
+  ; {3}{G}{G}: Double the number of +1/+1 counters on each creature you control.
+  (activated (cost {3}{G}{G})
+    (together
+      (for-each c (permanents (and creature (controlled-by you))) (double-counters c +1/+1)))))

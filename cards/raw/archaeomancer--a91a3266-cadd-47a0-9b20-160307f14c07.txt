@@ -1,0 +1,8 @@
+name: Archaeomancer
+oracle_id: a91a3266-cadd-47a0-9b20-160307f14c07
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, return target instant or sorcery card from your graveyard to your hand.

@@ -1,0 +1,12 @@
+(card "High Fae Trickster"
+  (oracle-id "28c1a4a0-f58c-4d07-a918-51ff8a74f050")
+  (cost {3}{U})
+  (types creature)
+  (subtypes faerie wizard)
+  (pt 4 2)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; You may cast spells as though they had flash.
+  (static (affect you (flash-for any))))

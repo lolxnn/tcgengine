@@ -1,0 +1,8 @@
+name: Niv-Mizzet, Parun
+oracle_id: 33666a98-812f-4892-9f8d-33e0cbecc340
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): If a spell or ability causes you to put cards into your hand without specifically using the word "draw," Niv-Mizzet's first triggered ability won't trigger.
+- 2018-10-05 (wotc): If an effect instructs you to draw multiple cards, Niv-Mizzet's first triggered ability triggers that many times. You choose targets for those abilities after you've drawn all of the cards.
+- 2018-10-05 (wotc): Niv-Mizzet's second triggered ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered. This causes its first triggered ability to trigger, and that also resolves before the spell.
+- 2018-10-05 (wotc): Players can cast spells and activate abilities after Niv-Mizzet's second triggered ability resolves but before the spell that caused it to trigger does. Notably, the card you draw may be able to counter that spell.

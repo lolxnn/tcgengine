@@ -1,0 +1,14 @@
+name: Clearwater Pathway // Murkwater Pathway
+oracle_id: 144119bc-7fd1-45c5-9e29-f742e7c255ac
+layout: modal_dfc
+faces: 2
+face 1: Clearwater Pathway
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    {T}: Add {U}.
+face 2: Murkwater Pathway
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    {T}: Add {B}.

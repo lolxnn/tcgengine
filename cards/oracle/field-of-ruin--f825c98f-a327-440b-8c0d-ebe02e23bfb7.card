@@ -1,0 +1,16 @@
+(card "Field of Ruin"
+  (oracle-id "f825c98f-a327-440b-8c0d-ebe02e23bfb7")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. Each player searches their library for a basic land card, puts it onto the battlefield, then shuffles.
+  ; (Each player searches and shuffles even if the land wasn't destroyed, ruling. The choices are
+  ; made in turn order, then the lands enter at the same time, 101.4.)
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+    (target t (permanents (and land (not (supertype basic)) (controlled-by (opponents)))))
+    (destroy t)
+    (together
+      (for-each p (players)
+        (search c p library (and land (supertype basic)) 1)
+        (move c :to battlefield :under p)))
+    (together (for-each p (players) (shuffle p)))))

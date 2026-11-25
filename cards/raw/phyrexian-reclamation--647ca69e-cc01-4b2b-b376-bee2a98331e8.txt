@@ -1,0 +1,7 @@
+name: Phyrexian Reclamation
+oracle_id: 647ca69e-cc01-4b2b-b376-bee2a98331e8
+layout: normal
+mana_cost: {B}
+type_line: Enchantment
+oracle_text:
+  {1}{B}, Pay 2 life: Return target creature card from your graveyard to your hand.

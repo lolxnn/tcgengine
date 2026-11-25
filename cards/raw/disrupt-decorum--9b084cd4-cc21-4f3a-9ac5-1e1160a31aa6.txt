@@ -1,0 +1,8 @@
+name: Disrupt Decorum
+oracle_id: 9b084cd4-cc21-4f3a-9ac5-1e1160a31aa6
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Goad all creatures you don't control. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)
+keywords: Goad

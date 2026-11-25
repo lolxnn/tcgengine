@@ -1,0 +1,11 @@
+(card "Taurean Mauler"
+  (oracle-id "fd5ee26c-cc54-4dc0-b611-5cda14354a5e")
+  (cost {2}{R})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 2 2)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; Whenever an opponent casts a spell, you may put a +1/+1 counter on this creature.
+  (triggered (casts s any :by (opponents))
+    (may :by you (put-counters this +1/+1 1))))

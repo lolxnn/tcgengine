@@ -1,0 +1,6 @@
+name: Breach the Multiverse
+oracle_id: ebbd5b9c-07ff-4b42-81c2-ba09539f3a42
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): The cards you choose can be ones that were just milled or ones that were already in the graveyard.
+- 2023-04-14 (wotc): The creatures you control will be Phyrexians until they leave the battlefield. Any of them that stops being a creature will also stop being a Phyrexian until it becomes a creature again, if applicable.

@@ -1,0 +1,10 @@
+(card "Needleverge Pathway"
+  (oracle-id "a9b8d020-4d72-4934-8942-df29ef19fc1d")
+  (layout modal-dfc)
+  (types land)
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  (back-face "Pillarverge Pathway"
+    (types land)
+    ; {T}: Add {W}.
+    (activated (cost (tap)) (add-mana you {W}))))

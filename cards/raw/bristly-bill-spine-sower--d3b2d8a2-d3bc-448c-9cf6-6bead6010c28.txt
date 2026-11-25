@@ -1,0 +1,10 @@
+name: Bristly Bill, Spine Sower
+oracle_id: d3b2d8a2-d3bc-448c-9cf6-6bead6010c28
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Plant Druid
+power/toughness: 2/2
+oracle_text:
+  Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature.
+  {3}{G}{G}: Double the number of +1/+1 counters on each creature you control.
+keywords: Double, Landfall

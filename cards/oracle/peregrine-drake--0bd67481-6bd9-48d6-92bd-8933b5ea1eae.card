@@ -1,0 +1,12 @@
+(card "Peregrine Drake"
+  (oracle-id "0bd67481-6bd9-48d6-92bd-8933b5ea1eae")
+  (cost {4}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, untap up to five lands.
+  (triggered (enters x (is this))
+    (choose ls (permanents land) :by you :up-to 5)
+    (untap ls)))

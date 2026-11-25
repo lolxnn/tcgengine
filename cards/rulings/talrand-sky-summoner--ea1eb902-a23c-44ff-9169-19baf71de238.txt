@@ -1,0 +1,5 @@
+name: Talrand, Sky Summoner
+oracle_id: ea1eb902-a23c-44ff-9169-19baf71de238
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger, but after targets have been chosen for that spell. It resolves even if that spell is countered.

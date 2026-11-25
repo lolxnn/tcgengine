@@ -1,0 +1,5 @@
+name: Ayara, First of Locthwain
+oracle_id: 388168b3-ec68-4af2-b88c-6a5ec88c15f6
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): In a Two-Headed Giant game, Ayara's first ability causes the opposing team to lose 1 life twice, and you gain 1 life once.

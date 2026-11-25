@@ -1,0 +1,6 @@
+name: Fumigate
+oracle_id: b17ea905-0696-4e58-b564-557e87236e27
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Creatures destroyed this way count toward the life gained even if they're put into a zone other than a graveyard.
+- 2024-11-08 (wotc): You won't gain 1 life for a creature that isn't actually destroyed, such as a creature with indestructible.

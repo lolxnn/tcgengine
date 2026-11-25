@@ -1,0 +1,6 @@
+(card "Zuran Orb"
+  (oracle-id "08cb8a30-9cb4-4517-bee5-8848aa60d1a2")
+  (cost {0})
+  (types artifact)
+  ; Sacrifice a land: You gain 2 life.
+  (activated (cost (sacrifice l (permanents (and land (controlled-by you))))) (gain-life you 2)))

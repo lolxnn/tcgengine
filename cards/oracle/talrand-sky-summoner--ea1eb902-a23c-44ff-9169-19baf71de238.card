@@ -1,0 +1,11 @@
+(card "Talrand, Sky Summoner"
+  (oracle-id "ea1eb902-a23c-44ff-9169-19baf71de238")
+  (cost {2}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 2 2)
+  ; Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying.
+  (triggered (casts s (or instant sorcery) :by you)
+    (create-tokens 1
+      (token "Drake" (types creature) (subtypes drake) (colors blue) (pt 2 2) (keyword flying)))))

@@ -1,0 +1,6 @@
+name: Heraldic Banner
+oracle_id: 3525e263-e29a-49bf-a29f-fb3ce43bbd33
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): If there is somehow no chosen color, Heraldic Banner's static ability has no effect, and its mana ability produces no mana if you activate it. Colorless creatures won't get +1/+0, and you won't add {C}.
+- 2019-10-04 (wotc): You must choose white, blue, black, red, or green for Heraldic Banner's ability. You can't choose "multicolor," "gold," or "colorless."

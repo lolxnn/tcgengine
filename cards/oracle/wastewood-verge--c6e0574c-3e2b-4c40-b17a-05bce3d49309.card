@@ -1,0 +1,9 @@
+(card "Wastewood Verge"
+  (oracle-id "c6e0574c-3e2b-4c40-b17a-05bce3d49309")
+  (types land)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {T}: Add {B}. Activate only if you control a Swamp or a Forest.
+  (activated (cost (tap))
+    :if (exists (permanents (and (or (subtype swamp) (subtype forest)) (controlled-by you))))
+    (add-mana you {B})))

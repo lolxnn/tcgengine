@@ -1,0 +1,13 @@
+(card "Lotus Field"
+  (oracle-id "134d5b82-7940-4b33-a922-7f9d1f403e50")
+  (types land)
+  ; Hexproof
+  (keyword hexproof)
+  ; This land enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; When this land enters, sacrifice two lands.
+  (triggered (enters x (is this))
+    (choose ls (permanents (and land (controlled-by you))) :by you :count 2)
+    (sacrifice ls))
+  ; {T}: Add three mana of any one color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :times 3)))

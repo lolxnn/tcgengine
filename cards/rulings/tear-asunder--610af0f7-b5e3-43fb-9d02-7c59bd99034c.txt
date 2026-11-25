@@ -1,0 +1,5 @@
+name: Tear Asunder
+oracle_id: 610af0f7-b5e3-43fb-9d02-7c59bd99034c
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): If Tear Asunder is kicked, it can target any nonland permanent, not just an artifact or enchantment.

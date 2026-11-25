@@ -1,0 +1,11 @@
+name: Cyberdrive Awakener
+oracle_id: 126a5d0b-e7d6-458e-87af-47d845678014
+layout: normal
+mana_cost: {5}{U}
+type_line: Artifact Creature — Construct
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Other artifact creatures you control have flying.
+  When this creature enters, each noncreature artifact you control becomes a 4/4 artifact creature until end of turn.
+keywords: Flying

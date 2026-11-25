@@ -76,8 +76,32 @@ fn auto_pay_pays_colors() {
                 owed.contains(&format!("{{{c}}}"))
                     && mana_labels.iter().any(|l| l.contains(&format!("{{{c}}}")) || l.contains("any color"))
             });
+            // Nor when all that's left can't make the total owed (the sources' own costs taken off):
+            // it doesn't sacrifice a creature to Phyrexian Tower unasked.
+            let symbols = |s: &str| -> u32 {
+                s.split('{').skip(1).map(|x| x.split('}').next().unwrap_or("").parse().unwrap_or(1)).sum()
+            };
+            let left: u32 = mana_labels
+                .iter()
+                .map(|l| {
+                    let label = l.split("\"label\":\"").nth(1).and_then(|x| x.split('"').next()).unwrap_or("");
+                    let (cost, add) = label.split_once(": Add ").unwrap_or(("", "any color"));
+                    let made = if add.contains("{") && !add.contains(" for each") { symbols(add) } else { 99 };
+                    // ({T} counts one in `symbols`.)
+                    made.saturating_sub(symbols(cost).saturating_sub(u32::from(cost.contains("{T}"))))
+                })
+                .sum();
+            let decider: usize =
+                r.split("\"decider\":").nth(1).and_then(|x| x.split(',').next()?.parse().ok()).unwrap_or(0);
+            let pool: u32 = r
+                .split("\"pool\":[")
+                .nth(decider + 1)
+                .and_then(|x| x.split(']').next())
+                .map_or(0, |x| x.split(',').filter_map(|n| n.parse::<u32>().ok()).sum());
+            let short = pool + left < symbols(owed);
             if r.contains("\"paying\":true")
                 && !r.contains("Pay 2 life for")
+                && !short
                 && (helps || !owed.contains(['W', 'U', 'B', 'R', 'G']))
             {
                 assert!(!r.contains("\"cat\":\"mana\""), "auto-pay stopped with mana available (seed {seed}): {r}");

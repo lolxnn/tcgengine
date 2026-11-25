@@ -1,0 +1,9 @@
+(card "Warleader's Call"
+  (oracle-id "a751c07b-fc21-4854-96e7-f71abf4e86c9")
+  (cost {1}{R}{W})
+  (types enchantment)
+  ; Creatures you control get +1/+1.
+  (static (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))
+  ; Whenever a creature you control enters, this enchantment deals 1 damage to each opponent.
+  (triggered (enters x (and creature (controlled-by you)))
+    (together (for-each o (opponents) (damage this 1 o)))))

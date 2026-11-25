@@ -1,0 +1,12 @@
+(card "Crashing Drawbridge"
+  (oracle-id "328d5ef0-b25e-4f2a-80fe-35c6ae419e8a")
+  (cost {2})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; {T}: Creatures you control gain haste until end of turn.
+  (activated (cost (tap))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste))))))

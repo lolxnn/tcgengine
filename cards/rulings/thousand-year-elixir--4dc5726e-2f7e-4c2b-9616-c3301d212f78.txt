@@ -1,0 +1,5 @@
+name: Thousand-Year Elixir
+oracle_id: 4dc5726e-2f7e-4c2b-9616-c3301d212f78
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): Thousand-Year Elixir doesn’t actually grant haste to creatures you control, nor does it let you attack with them as though they had haste.

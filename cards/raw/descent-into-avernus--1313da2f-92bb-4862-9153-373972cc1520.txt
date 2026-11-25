@@ -1,0 +1,8 @@
+name: Descent into Avernus
+oracle_id: 1313da2f-92bb-4862-9153-373972cc1520
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, put two descent counters on this enchantment. Then each player creates X Treasure tokens and this enchantment deals X damage to each player, where X is the number of descent counters on this enchantment.
+keywords: Treasure

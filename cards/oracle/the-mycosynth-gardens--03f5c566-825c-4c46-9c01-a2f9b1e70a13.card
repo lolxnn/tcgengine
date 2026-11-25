@@ -1,0 +1,12 @@
+(card "The Mycosynth Gardens"
+  (oracle-id "03f5c566-825c-4c46-9c01-a2f9b1e70a13")
+  (types land)
+  (subtypes sphere)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G)))
+  ; {X}, {T}: This land becomes a copy of target nontoken artifact you control with mana value X.
+  (activated (cost {X} (tap))
+    (target t (permanents (and artifact (not token) (controlled-by you) (mana-value = x))))
+    (effect :forever (affect this (copy-of t)))))

@@ -1,0 +1,5 @@
+name: Reconnaissance Mission
+oracle_id: 11bf211c-95a3-4e7f-bd08-13f979d54e73
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Reconnaissance Mission's triggered ability triggers for each creature you control that deals combat damage to a player. You may draw one card each time the ability resolves, no matter how much damage was dealt.

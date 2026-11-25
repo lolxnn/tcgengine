@@ -1,0 +1,7 @@
+name: Resculpt
+oracle_id: 814e321d-16fd-4f7b-a8d8-2b089be76f2c
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Exile target artifact or creature. Its controller creates a 4/4 blue and red Elemental creature token.

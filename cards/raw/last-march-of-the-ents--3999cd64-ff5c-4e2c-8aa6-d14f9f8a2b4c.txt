@@ -1,0 +1,8 @@
+name: Last March of the Ents
+oracle_id: 3999cd64-ff5c-4e2c-8aa6-d14f9f8a2b4c
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Sorcery
+oracle_text:
+  This spell can't be countered.
+  Draw cards equal to the greatest toughness among creatures you control, then put any number of creature cards from your hand onto the battlefield.

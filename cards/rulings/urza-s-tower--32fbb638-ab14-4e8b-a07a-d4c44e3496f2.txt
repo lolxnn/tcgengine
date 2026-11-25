@@ -1,0 +1,5 @@
+name: Urza's Tower
+oracle_id: 32fbb638-ab14-4e8b-a07a-d4c44e3496f2
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): The ability checks for land types, not the names of other permanents you control.

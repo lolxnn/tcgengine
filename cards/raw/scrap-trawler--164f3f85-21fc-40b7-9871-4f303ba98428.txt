@@ -1,0 +1,8 @@
+name: Scrap Trawler
+oracle_id: 164f3f85-21fc-40b7-9871-4f303ba98428
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Construct
+power/toughness: 3/2
+oracle_text:
+  Whenever this creature dies or another artifact you control is put into a graveyard from the battlefield, return to your hand target artifact card in your graveyard with lesser mana value.
