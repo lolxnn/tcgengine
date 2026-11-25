@@ -1,8 +1,7 @@
 # The simulator, for play (docs/architectures/multiplayer.md): the engine as wasm, the page, and a
 # small Node server with the relay. No gate, no tests.
 #
-#   docker build -t tcg .
-#   docker run -d --name tcg --restart unless-stopped -p 127.0.0.1:8080:8080 tcg
+#   docker compose up -d --build      (compose.yaml)
 #
 # A proxy in front does TLS (the page needs https) and must pass WebSockets on (/relay).
 
@@ -10,6 +9,7 @@ FROM rust:1.100.0-slim AS engine
 # The image's compiler (rust-toolchain.toml names the same one, with parts not needed here).
 ENV RUSTUP_TOOLCHAIN=1.100.0 CARGO_INCREMENTAL=0
 RUN rustup target add wasm32-unknown-unknown
+ARG CARGO_BUILD_JOBS
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY crates crates

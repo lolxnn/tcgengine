@@ -1,0 +1,23 @@
+# git pull && docker compose up -d --build
+# Caddy reaches it on the `proxy` network: reverse_proxy tcg_container:8080
+services:
+    tcg:
+        container_name: tcg_container   # Caddy upstream name
+        build:
+            context: .
+            args:
+                # Fewer compilers at once on a small machine: CARGO_BUILD_JOBS=1 docker compose build
+                - CARGO_BUILD_JOBS
+        image: tcg
+        restart: always
+        read_only: true
+        cap_drop:
+            - ALL
+        security_opt:
+            - no-new-privileges:true
+        networks:
+            - proxy
+
+networks:
+    proxy:
+        external: true
