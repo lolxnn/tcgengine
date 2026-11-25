@@ -1461,7 +1461,7 @@ fn retarget_chooses_which_target() {
 }
 
 const OFFER: &str = r#"
-(card "Test Costly" (cost {9}) (types sorcery) (additional-cost (cost (pay-life 2))) (spell (gain-life you 10)))
+(card "Test Costly" (cost {9}) (types sorcery) (spell (additional-cost (cost (pay-life 2))) (gain-life you 10)))
 (card "Test Dear" (cost {9}) (types sorcery) (spell (gain-life you 10)))
 (card "Test Tax" (cost {0}) (types enchantment) (static (cost-increase (mana-value = 9) 1)))
 (card "Test Offer" (cost {0}) (types sorcery)

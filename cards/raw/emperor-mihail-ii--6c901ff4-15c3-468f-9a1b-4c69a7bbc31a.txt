@@ -1,0 +1,10 @@
+name: Emperor Mihail II
+oracle_id: 6c901ff4-15c3-468f-9a1b-4c69a7bbc31a
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Creature — Merfolk Noble
+power/toughness: 3/3
+oracle_text:
+  You may look at the top card of your library any time.
+  You may cast Merfolk spells from the top of your library.
+  Whenever you cast a Merfolk spell, you may pay {1}. If you do, create a 1/1 blue Merfolk creature token.

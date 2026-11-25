@@ -1,0 +1,12 @@
+name: Hakoda, Selfless Commander
+oracle_id: de3a469a-e38b-456b-994d-abec1b010e42
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Human Warrior Ally
+power/toughness: 3/5
+oracle_text:
+  Vigilance
+  You may look at the top card of your library any time.
+  You may cast Ally spells from the top of your library.
+  Sacrifice Hakoda: Creatures you control get +0/+5 and gain indestructible until end of turn.
+keywords: Vigilance

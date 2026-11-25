@@ -1,0 +1,20 @@
+(card "Paladin Class"
+  (oracle-id "ac9d52b2-78a5-4b17-8aaf-1c1cb936a508")
+  (cost {W})
+  (types enchantment)
+  (subtypes class)
+  ; Spells your opponents cast during your turn cost {1} more to cast.
+  (static :if (your-turn)
+    (cost-increase (and spell (controlled-by (opponents))) 1))
+  ; {2}{W}: Level 2
+  ; Creatures you control get +1/+1.
+  (class-level 2 (cost {2}{W})
+    (static (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1))))
+  ; {4}{W}: Level 3
+  ; Whenever you attack, until end of turn, target attacking creature gets +1/+1 for each other attacking creature and gains double strike.
+  ; (The bonus is fixed as the ability resolves, 608.2h.)
+  (class-level 3 (cost {4}{W})
+    (triggered (one-or-more (attacks x (controlled-by you)))
+      (target t (permanents (and creature attacking)))
+      (let n (count (permanents (and creature attacking (not (is t))))))
+      (effect :end-of-turn (affect t (modify-pt n n) (add-ability (keyword double-strike)))))))

@@ -459,6 +459,13 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     let r = compile_card_inner(form, prelude);
     let hoisted = HOIST.with(|h| h.borrow_mut().pop()).map(|x| x.1).unwrap_or_default();
     let mut card = r?;
+    // Its cost's bindings would be numbered with the spell's own, over its targets (found by a
+    // scenario: Sazacap's Brew's discard took its target player's place).
+    if card.abilities.iter().any(|a| matches!(a, Ability::AdditionalCost(_)))
+        && card.abilities.iter().any(|a| matches!(a, Ability::Spell(_)))
+    {
+        return err(form, "an instant or sorcery writes (additional-cost …) in its (spell …)");
+    }
     if card.abilities.len() != own as usize {
         return err(form, "internal: ability count mismatch while hoisting");
     }

@@ -307,10 +307,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: (spend-only-from PRED)
         //: Objects (spells): only mana whose source (106.3) is a permanent matching PRED can be spent to cast
         //: them.
-        "spend-only-from" => Mod::SpendOnlyFrom(pred(
-            l.get(1).ok_or_else(|| Error { message: "(spend-only-from PRED)".into(), span: x.span() })?,
-            cx,
-        )?),
+        "spend-only-from" => {
+            let p = l.get(1).ok_or_else(|| Error { message: "(spend-only-from PRED)".into(), span: x.span() })?;
+            Mod::SpendOnlyFrom(super::exprs::source_pred(p, pred(p, cx)?)?)
+        }
         //: (spend-mana-as any-color|any-type [PRED])
         //: Players: they may spend mana as though it were mana of any color (of any type: {C} too) to pay
         //: for what matches PRED: a spell they cast, or an ability whose source it is (tell them apart

@@ -1,0 +1,14 @@
+(card "Illustrious Wanderglyph"
+  (oracle-id "72adf091-4491-4afe-b893-b8d20ad38a86")
+  (cost {4}{W})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 2 2)
+  ; Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  (keyword ascend)
+  ; Other artifact creatures you control get +2/+2 as long as you have the city's blessing.
+  (static :if (has-city-blessing you)
+    (affect (permanents (and artifact creature other (controlled-by you))) (modify-pt 2 2)))
+  ; At the beginning of each upkeep, create a 1/1 colorless Gnome artifact creature token.
+  (triggered (step-begins upkeep)
+    (create-tokens 1 (token "Gnome" (types artifact creature) (subtypes gnome) (pt 1 1)))))

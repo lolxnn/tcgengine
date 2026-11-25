@@ -482,3 +482,61 @@ fn targeted_players_choose_in_turn_order() {
     }
     assert_eq!(choosers, vec![P1, P2]);
 }
+
+/// Plays to the second main phase answering yes; choices of objects take the first option when `pick` says so,
+/// none otherwise. Returns the most permanents P0 had.
+fn run_myriad(d: &mut Driver, pick: bool) -> usize {
+    let mut most = 0;
+    for _ in 0..80 {
+        if d.game.step() == Some(Step::PostcombatMain) {
+            break;
+        }
+        let v = d.game.view(Audience::Omniscient);
+        most = most.max(v.battlefield.iter().filter(|o| o.controller == P0).count());
+        let l = legal(d);
+        let r = if l.contains(&Response::Bool(true)) {
+            Response::Bool(true)
+        } else if l.contains(&Response::Pass) && !(pick && matches!(d.pending(), DecisionKind::ChooseObject { .. })) {
+            Response::Pass
+        } else {
+            l[0].clone()
+        };
+        d.answer(r);
+    }
+    most
+}
+
+/// Two instances of myriad trigger separately: two copies for the other opponent.
+/// CR: 702.116b
+#[test]
+fn myriad_twice_makes_two_copies() {
+    let mut d =
+        sides(Spec { battlefield: vec!["Scurry of Squirrels"], ..Spec::default() }, Spec::default(), Spec::default());
+    let a = d.find(P0, "Scurry of Squirrels", true);
+    to_attackers(&mut d);
+    d.answer(Response::Attack { attacker: a, defender: P1 });
+    done(&mut d);
+    assert_eq!(run_myriad(&mut d, false), 3);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.battlefield.iter().filter(|o| o.controller == P0).count(), 1, "both copies were exiled");
+}
+
+/// A copy may attack a planeswalker that opponent controls instead of the player.
+/// CR: 702.116a
+#[test]
+fn myriad_copy_attacks_a_planeswalker() {
+    let mut d = sides(
+        Spec { battlefield: vec!["Goldlust Triad"], ..Spec::default() },
+        Spec::default(),
+        Spec { battlefield: vec!["Liliana of the Veil"], ..Spec::default() },
+    );
+    let a = d.find(P0, "Goldlust Triad", true);
+    to_attackers(&mut d);
+    d.answer(Response::Attack { attacker: a, defender: P1 });
+    done(&mut d);
+    let before = life(&d, P2);
+    assert_eq!(run_myriad(&mut d, true), 3, "the Triad, its copy and the Treasure for the player it hit");
+    assert_eq!(life(&d, P2), before, "the copy attacked the planeswalker");
+    let v = d.game.view(Audience::Omniscient);
+    assert!(!v.battlefield.iter().any(|o| o.controller == P2), "3 loyalty, 4 damage");
+}

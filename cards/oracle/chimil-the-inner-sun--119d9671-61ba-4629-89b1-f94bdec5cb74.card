@@ -1,0 +1,9 @@
+(card "Chimil, the Inner Sun"
+  (oracle-id "119d9671-61ba-4629-89b1-f94bdec5cb74")
+  (cost {6})
+  (supertypes legendary)
+  (types artifact)
+  ; Spells you control can't be countered.
+  (static (affect (spells (controlled-by you)) (cant-be-countered)))
+  ; At the beginning of your end step, discover 5. (Exile cards from the top of your library until you exile a nonland card with mana value 5 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
+  (triggered (step-begins end :of you) (discover 5)))

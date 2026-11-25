@@ -1,0 +1,10 @@
+name: Andúril, Narsil Reforged
+oracle_id: b7d7c131-b628-4b35-b40b-1087589ebdd0
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  Whenever equipped creature attacks, put a +1/+1 counter on each creature you control. If you have the city's blessing, put two +1/+1 counters on each creature you control instead.
+  Equip {3}
+keywords: Ascend, Equip

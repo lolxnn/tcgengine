@@ -1,0 +1,20 @@
+(card "Artist's Talent"
+  (oracle-id "ea734863-5793-49d6-b10e-109432aec0a3")
+  (cost {1}{R})
+  (types enchantment)
+  (subtypes class)
+  ; Whenever you cast a noncreature spell, you may discard a card. If you do, draw a card.
+  (triggered (casts s (not creature) :by you)
+    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1)))
+  ; {2}{R}: Level 2
+  ; Noncreature spells you cast cost {1} less to cast.
+  (class-level 2 (cost {2}{R})
+    (static (cost-reduction (and spell (not creature) (controlled-by you)) 1)))
+  ; {2}{R}: Level 3
+  ; If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.
+  (class-level 3 (cost {2}{R})
+    (static (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat :amount n)
+      (modify (amount (+ n 2)))))
+    (static (replace (dealt-damage :source (s (controlled-by you)) :to-object (o (controlled-by (opponents))) :noncombat :amount n)
+      (modify (amount (+ n 2)))))))

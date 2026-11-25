@@ -1,0 +1,14 @@
+(card "Scurry of Squirrels"
+  (oracle-id "3beed054-a099-4887-b1bd-39cf9e514e94")
+  (cost {2}{G})
+  (types creature)
+  (subtypes squirrel scout)
+  (pt 2 2)
+  ; Myriad, myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token that's a copy of this creature that's tapped and attacking that player or a planeswalker they control. Then do it again. Exile the tokens at end of combat.)
+  ; (Each instance triggers separately, 702.116b.)
+  (keyword myriad)
+  (keyword myriad)
+  ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on target creature you control.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)))

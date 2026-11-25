@@ -1,0 +1,13 @@
+(card "Peerless Recycling"
+  (oracle-id "938c03fc-8adf-4c7a-8ae1-eca8401f7a83")
+  (cost {1}{G})
+  (types instant)
+  ; Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)
+  (keyword gift)
+  ; Return target permanent card from your graveyard to your hand. If the gift was promised, instead return two target permanent cards from your graveyard to your hand.
+  ; (The promise is announced before the targets are chosen, 601.2b-c: one target, or two if it was made.)
+  (spell
+    (target t (cards-in you graveyard (or artifact battle creature enchantment land planeswalker))
+      :count (+ 1 (count (when (holds this (cast-via gift)) (except (players) (except (players) you))))))
+    (if (holds this (cast-via gift)) (draw (cost-opponent this gift) 1))
+    (move t :to hand)))

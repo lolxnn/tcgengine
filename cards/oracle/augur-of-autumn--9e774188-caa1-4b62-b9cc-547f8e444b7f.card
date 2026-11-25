@@ -1,0 +1,17 @@
+(card "Augur of Autumn"
+  (oracle-id "9e774188-caa1-4b62-b9cc-547f8e444b7f")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 2 3)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may play lands from the top of your library.
+  (static (affect you (lands-from-top)))
+  ; Coven — As long as you control three or more creatures with different powers, you may cast creature spells from the top of your library.
+  ; (Three different powers among them: some creature's power is neither the least nor the greatest.)
+  (static
+    :if (exists (permanents (and creature (controlled-by you)
+          (power < (max-over q (permanents (and creature (controlled-by you))) (power q)))
+          (power > (- 0 (max-over q (permanents (and creature (controlled-by you))) (- 0 (power q))))))))
+    (affect you (cast-from-top creature))))

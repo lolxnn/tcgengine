@@ -1,0 +1,9 @@
+name: Tannuk, Steadfast Second
+oracle_id: b5ae8016-92ed-4ae8-83a8-65068defc616
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Creature — Kavu Pilot
+power/toughness: 3/5
+oracle_text:
+  Other creatures you control have haste.
+  Artifact cards and red creature cards in your hand have warp {2}{R}. (You may cast a card from your hand for its warp cost. Exile that permanent at the beginning of the next end step, then you may cast it from exile on a later turn.)

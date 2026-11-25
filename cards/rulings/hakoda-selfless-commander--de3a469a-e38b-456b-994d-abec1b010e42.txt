@@ -1,0 +1,7 @@
+name: Hakoda, Selfless Commander
+oracle_id: de3a469a-e38b-456b-994d-abec1b010e42
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): If the top card of your library changes while you're casting a spell, playing a land, activating an ability, or taking a special action, you can't look at the new top card until you finish doing so. This means that if you cast a spell from the top of your library, you can't look at the next one until you're done paying for that spell.
+- 2025-10-02 (wotc): You can look at the top card of your library whenever you want (with one restriction; see below), even if you don't have priority. This action doesn't use the stack. Knowing what that card is becomes part of the information you have access to, just like you can look at the cards in your hand.
+- 2025-10-02 (wotc): You must pay all costs and follow all timing rules for spells cast from the top of your library this way.

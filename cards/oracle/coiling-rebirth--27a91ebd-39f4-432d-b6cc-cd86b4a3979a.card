@@ -1,0 +1,14 @@
+(card "Coiling Rebirth"
+  (oracle-id "27a91ebd-39f4-432d-b6cc-cd86b4a3979a")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)
+  (keyword gift)
+  ; Return target creature card from your graveyard to the battlefield. Then if the gift was promised and that creature isn't legendary, create a token that's a copy of that creature, except it's 1/1.
+  (spell
+    (target t (cards-in you graveyard creature))
+    (if (holds this (cast-via gift)) (draw (cost-opponent this gift) 1))
+    (as r (move t :to battlefield))
+    (for-each o r
+      (if (and (holds this (cast-via gift)) (not (holds o (supertype legendary))))
+        (create-token-copy o :except ((set-base-pt 1 1)))))))

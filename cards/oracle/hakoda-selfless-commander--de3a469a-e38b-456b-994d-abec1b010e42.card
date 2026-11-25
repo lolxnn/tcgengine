@@ -1,0 +1,19 @@
+(card "Hakoda, Selfless Commander"
+  (oracle-id "de3a469a-e38b-456b-994d-abec1b010e42")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior ally)
+  (pt 3 5)
+  ; Vigilance
+  (keyword vigilance)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may cast Ally spells from the top of your library.
+  (static (affect you (cast-from-top (subtype ally))))
+  ; Sacrifice Hakoda: Creatures you control get +0/+5 and gain indestructible until end of turn.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 0 5)
+        (add-ability (keyword indestructible))))))

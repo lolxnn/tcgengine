@@ -1,0 +1,14 @@
+(card "Tendershoot Dryad"
+  (oracle-id "a336c10a-b5bd-47ff-ba2d-31e27af1e15a")
+  (cost {4}{G})
+  (types creature)
+  (subtypes dryad)
+  (pt 2 2)
+  ; Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  (keyword ascend)
+  ; At the beginning of each upkeep, create a 1/1 green Saproling creature token.
+  (triggered (step-begins upkeep)
+    (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1))))
+  ; Saprolings you control get +2/+2 as long as you have the city's blessing.
+  (static :if (has-city-blessing you)
+    (affect (permanents (and (subtype saproling) (controlled-by you))) (modify-pt 2 2))))

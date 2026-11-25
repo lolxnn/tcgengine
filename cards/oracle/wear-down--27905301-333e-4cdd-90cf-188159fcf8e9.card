@@ -1,0 +1,13 @@
+(card "Wear Down"
+  (oracle-id "27905301-333e-4cdd-90cf-188159fcf8e9")
+  (cost {1}{G})
+  (types sorcery)
+  ; Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)
+  (keyword gift)
+  ; Destroy target artifact or enchantment. If the gift was promised, instead destroy two target artifacts and/or enchantments.
+  ; (Promised or not is announced before the targets are chosen, 601.2b-c.)
+  (spell
+    (target ts (permanents (or artifact enchantment))
+      :count (+ 1 (count (when (holds this (cast-via gift)) (except (players) (except (players) you))))))
+    (if (holds this (cast-via gift)) (draw (cost-opponent this gift) 1))
+    (destroy ts)))

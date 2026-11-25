@@ -1,0 +1,14 @@
+(card "Realmwalker"
+  (oracle-id "b81eaa2f-0554-41c6-bdf6-d1cb73b8f56f")
+  (cost {2}{G})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 2 3)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; As this creature enters, choose a creature type.
+  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may cast creature spells of the chosen type from the top of your library.
+  (static (affect you (cast-from-top (and creature (subtype-value (chosen)))))))

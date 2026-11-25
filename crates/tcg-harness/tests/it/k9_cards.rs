@@ -183,8 +183,7 @@ fn library_of_leng() {
     let src = r#"(card "Test Pitch" (cost {0}) (types instant)
           (spell (choose c (cards-in you hand creature) :by you) (discard c)))
         (card "Test Toll" (cost {0}) (types instant)
-          (additional-cost (cost (discard x (cards-in you hand creature))))
-          (spell (gain-life you 1)))"#;
+          (spell (additional-cost (cost (discard x (cards-in you hand creature)))) (gain-life you 1)))"#;
     for (name, graveyard) in [("Test Pitch", 1), ("Test Toll", 2)] {
         let mut d = tcg_harness::scenario_with(
             cards(src),

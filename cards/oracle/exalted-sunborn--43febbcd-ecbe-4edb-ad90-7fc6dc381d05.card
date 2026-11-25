@@ -1,0 +1,13 @@
+(card "Exalted Sunborn"
+  (oracle-id "43febbcd-ecbe-4edb-ad90-7fc6dc381d05")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes angel wizard)
+  (pt 4 5)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; If one or more tokens would be created under your control, twice that many of those tokens are created instead.
+  (static (replace (tokens-created you :amount n) (modify (amount (* 2 n)))))
+  ; Warp {1}{W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+  (keyword warp (cost {1}{W})))

@@ -183,7 +183,7 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             let (from, rest) = match l.iter().position(|a| a.atom() == Some(":from")) {
                 Some(i) => {
                     let p = l.get(i + 1).ok_or_else(|| Error { message: ":from PRED".into(), span: x.span() })?;
-                    (Some(pred(p, cx)?), &l[..i])
+                    (Some(source_pred(p, pred(p, cx)?)?), &l[..i])
                 }
                 None => (None, l),
             };
@@ -969,4 +969,17 @@ pub(super) fn step_named(st: &Sx) -> Result<StepName, Error> {
         "cleanup" => StepName::Cleanup,
         s => return err(st, format!("unknown step {s}")),
     })
+}
+
+/// 106.3: what mana's source is remembered by: only its types, supertypes and subtypes can be asked.
+pub(super) fn source_pred(x: &Sx, p: Pred) -> Result<Pred, Error> {
+    fn ok(p: &Pred) -> bool {
+        match p {
+            Pred::Any | Pred::Type(_) | Pred::Supertype(_) | Pred::Subtype(_) => true,
+            Pred::Not(q) => ok(q),
+            Pred::And(ps) | Pred::Or(ps) => ps.iter().all(ok),
+            _ => false,
+        }
+    }
+    if ok(&p) { Ok(p) } else { err(x, "a mana source's types, supertypes and subtypes (nothing else is kept)") }
 }

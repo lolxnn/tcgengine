@@ -1,0 +1,17 @@
+(card "Parting Gust"
+  (oracle-id "367bb252-41e1-4f98-9d22-442dd332cccf")
+  (cost {W}{W})
+  (types instant)
+  ; Gift a tapped Fish (You may promise an opponent a gift as you cast this spell. If you do, they create a tapped 1/1 blue Fish creature token before its other effects.)
+  (keyword gift)
+  ; Exile target nontoken creature. If the gift wasn't promised, return that card to the battlefield under its owner's control with a +1/+1 counter on it at the beginning of the next end step.
+  (spell
+    (target t (permanents (and creature (not token))))
+    (if (holds this (cast-via gift))
+      (create-tokens 1 (token "Fish" (types creature) (subtypes fish) (colors blue) (pt 1 1))
+        :under (cost-opponent this gift) :tapped))
+    (as e (exile t))
+    (if (not (holds this (cast-via gift)))
+      (delayed (step-begins end) :once
+        (for-each k e
+          (move k :to battlefield :under (owner-of k) :with-counters +1/+1 1))))))

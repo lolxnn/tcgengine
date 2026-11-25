@@ -1,0 +1,19 @@
+(card "Mm'menon, the Right Hand"
+  (oracle-id "de58fa4b-eeeb-4dc8-aab9-6521b15678cc")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes jellyfish advisor)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may cast artifact spells from the top of your library.
+  (static (affect you (cast-from-top artifact)))
+  ; Artifacts you control have "{T}: Add {U}. Spend this mana only to cast a spell from anywhere other than your hand."
+  (static
+    (affect (permanents (and artifact (controlled-by you)))
+      (add-ability
+        (activated (cost (tap))
+          (add-mana you {U} :only (and spell (not (and (cast-from hand) (owned-by you))))))))))

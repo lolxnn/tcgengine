@@ -1,0 +1,20 @@
+(card "Sazacap's Brew"
+  (oracle-id "ac7d1986-8388-4e4c-973e-d90382b12acf")
+  (cost {1}{R})
+  (types instant)
+  ; Gift a tapped Fish (You may promise an opponent a gift as you cast this spell. If you do, they create a tapped 1/1 blue Fish creature token before its other effects.)
+  (keyword gift)
+  ; As an additional cost to cast this spell, discard a card.
+  ; Target player draws two cards. If the gift was promised, target creature you control gets +2/+0 until end of turn.
+  ; (Promised or not is announced before the targets are chosen, 601.2b-c.)
+  (spell
+    (additional-cost (cost (discard d (cards-in you hand))))
+    (target p (players))
+    (target t (permanents (and creature (controlled-by you)))
+      :count (count (when (holds this (cast-via gift)) (except (players) (except (players) you)))))
+    (if (holds this (cast-via gift))
+      (create-tokens 1 (token "Fish" (types creature) (subtypes fish) (colors blue) (pt 1 1))
+        :under (cost-opponent this gift) :tapped))
+    (draw p 2)
+    (if (holds this (cast-via gift))
+      (effect :end-of-turn (affect t (modify-pt 2 0))))))

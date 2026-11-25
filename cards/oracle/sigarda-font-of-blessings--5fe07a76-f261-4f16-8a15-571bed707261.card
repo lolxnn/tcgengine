@@ -1,0 +1,15 @@
+(card "Sigarda, Font of Blessings"
+  (oracle-id "5fe07a76-f261-4f16-8a15-571bed707261")
+  (cost {2}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes angel)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Other permanents you control have hexproof.
+  (static (affect (permanents (and other (controlled-by you))) (add-ability (keyword hexproof))))
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may cast Angel spells and Human spells from the top of your library.
+  (static (affect you (cast-from-top (or (subtype angel) (subtype human))))))

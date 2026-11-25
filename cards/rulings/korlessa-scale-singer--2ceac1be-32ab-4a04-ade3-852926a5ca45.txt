@@ -1,0 +1,9 @@
+name: Korlessa, Scale Singer
+oracle_id: 2ceac1be-32ab-4a04-ade3-852926a5ca45
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): If the top card of your library changes while you're casting a spell, playing a land, or activating an ability, you can't look at the new top card until you finish doing so. This means that if you cast a spell from the top of your library, you can't look at the next one until you're done paying for that spell.
+- 2022-06-10 (wotc): Korlessa doesn't change when you can cast Dragon spells. Normally, this means during your main phase when the stack is empty, although flash may change this.
+- 2022-06-10 (wotc): The top card of your library isn't in your hand, so you can't take other actions that would normally be allowed from your hand, such as discarding it due to an effect or activating a cycling ability.
+- 2022-06-10 (wotc): You can look at the top card of your library whenever you want (with one restriction; see below), even if you don't have priority. This action doesn't use the stack. Knowing what that card is becomes part of the information you have access to, just like you can look at the cards in your hand.
+- 2022-06-10 (wotc): You'll still pay all costs for the spell, including additional costs. You may also pay alternative costs if any are available.

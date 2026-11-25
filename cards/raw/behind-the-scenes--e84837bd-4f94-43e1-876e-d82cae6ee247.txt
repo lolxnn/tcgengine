@@ -1,0 +1,8 @@
+name: Behind the Scenes
+oracle_id: e84837bd-4f94-43e1-876e-d82cae6ee247
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have skulk. (They can't be blocked by creatures with greater power.)
+  {4}{W}: Creatures you control get +1/+1 until end of turn.

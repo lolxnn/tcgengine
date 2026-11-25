@@ -1,0 +1,14 @@
+(card "Mightform Harmonizer"
+  (oracle-id "8e025cda-71c5-4d06-8436-decd408667af")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes insect druid)
+  (pt 4 4)
+  ; Landfall — Whenever a land you control enters, double the power of target creature you control until end of turn.
+  ; (701.10b: +X/+0, X its power as the ability resolves; a negative X takes it away, 701.10c.)
+  (triggered (enters x (and land (controlled-by you)))
+    (target t (permanents (and creature (controlled-by you))))
+    (let n (power t))
+    (effect :end-of-turn (affect t (modify-pt n 0))))
+  ; Warp {2}{G} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+  (keyword warp (cost {2}{G})))

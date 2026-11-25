@@ -1,0 +1,9 @@
+(card "Behind the Scenes"
+  (oracle-id "e84837bd-4f94-43e1-876e-d82cae6ee247")
+  (cost {2}{B})
+  (types enchantment)
+  ; Creatures you control have skulk. (They can't be blocked by creatures with greater power.)
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword skulk))))
+  ; {4}{W}: Creatures you control get +1/+1 until end of turn.
+  (activated (cost {4}{W})
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

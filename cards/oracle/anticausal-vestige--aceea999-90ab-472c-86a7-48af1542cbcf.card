@@ -1,0 +1,14 @@
+(card "Anticausal Vestige"
+  (oracle-id "aceea999-90ab-472c-86a7-48af1542cbcf")
+  (cost {6})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 7 5)
+  ; When this creature leaves the battlefield, draw a card, then you may put a permanent card with mana value less than or equal to the number of lands you control from your hand onto the battlefield tapped.
+  (triggered (moves x (is this) :from battlefield)
+    (draw you 1)
+    (let n (count (permanents (and land (controlled-by you)))))
+    (choose c (cards-in you hand (and (or creature artifact enchantment land planeswalker battle) (mana-value <= n))) :by you :up-to 1)
+    (move c :to battlefield :tapped))
+  ; Warp {4} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+  (keyword warp (cost {4})))

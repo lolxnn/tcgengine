@@ -1,0 +1,12 @@
+name: Mm'menon, the Right Hand
+oracle_id: de58fa4b-eeeb-4dc8-aab9-6521b15678cc
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Legendary Creature — Jellyfish Advisor
+power/toughness: 3/4
+oracle_text:
+  Flying
+  You may look at the top card of your library any time.
+  You may cast artifact spells from the top of your library.
+  Artifacts you control have "{T}: Add {U}. Spend this mana only to cast a spell from anywhere other than your hand."
+keywords: Flying

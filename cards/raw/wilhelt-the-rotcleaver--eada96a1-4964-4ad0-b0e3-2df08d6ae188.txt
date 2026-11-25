@@ -1,0 +1,9 @@
+name: Wilhelt, the Rotcleaver
+oracle_id: eada96a1-4964-4ad0-b0e3-2df08d6ae188
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Creature — Zombie Warrior
+power/toughness: 3/3
+oracle_text:
+  Whenever another Zombie you control dies, if it didn't have decayed, create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)
+  At the beginning of your end step, you may sacrifice a Zombie. If you do, draw a card.

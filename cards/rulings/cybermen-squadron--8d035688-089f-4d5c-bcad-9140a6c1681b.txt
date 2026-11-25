@@ -1,0 +1,14 @@
+name: Cybermen Squadron
+oracle_id: 8d035688-089f-4d5c-bcad-9140a6c1681b
+source: Scryfall rulings API
+
+- 2023-10-13 (wotc): Although the tokens enter the battlefield attacking, they were never declared as attackers. Abilities that trigger whenever a creature attacks won't trigger, including the myriad ability of the tokens. If there any costs to have a creature attack, those costs won't apply to the tokens.
+- 2023-10-13 (wotc): Any enters-the-battlefield abilities of the copied creature will trigger when the token enters the battlefield. Any "as [this permanent] enters the battlefield" or "[this permanent] enters the battlefield with" abilities of the copied creature will also work.
+- 2023-10-13 (wotc): Cybermen Squadron will itself have myriad as long as it remains a nonlegendary artifact creature.
+- 2023-10-13 (wotc): Each token copies exactly what was printed on the original creature and nothing else. It doesn't copy whether that creature is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.
+- 2023-10-13 (wotc): If myriad creates more than one token for any given player (due to an effect such as the one Doubling Season creates), you may choose separately for each token whether it's attacking the player or a planeswalker they control.
+- 2023-10-13 (wotc): If the defending player is your only opponent, no tokens are put onto the battlefield.
+- 2023-10-13 (wotc): Multiple instances of myriad trigger separately.
+- 2023-10-13 (wotc): The term "defending player" in the myriad rules (or any other ability of an attacking creature) refers to the player the creature with myriad was attacking at the time it became an attacking creature this combat, or the controller of the planeswalker or the protector of the battle the creature was attacking at the time it became an attacking creature this combat.
+- 2023-10-13 (wotc): The token creatures all enter the battlefield at the same time.
+- 2023-10-13 (wotc): You choose whether each token is attacking the player or a planeswalker they control as the token is created.

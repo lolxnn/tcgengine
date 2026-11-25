@@ -1,0 +1,20 @@
+(card "Into the Flood Maw"
+  (oracle-id "8cb36a67-9206-4665-a03f-64f52ba559c4")
+  (cost {U})
+  (types instant)
+  ; Gift a tapped Fish (You may promise an opponent a gift as you cast this spell. If you do, they create a tapped 1/1 blue Fish creature token before its other effects.)
+  (keyword gift)
+  ; Return target creature an opponent controls to its owner's hand. If the gift was promised, instead return target nonland permanent an opponent controls to its owner's hand.
+  ; (Promised or not is announced before the targets are chosen, 601.2b-c: exactly one slot takes a target.)
+  (spell
+    (target t (permanents (and creature (controlled-by (opponents))))
+      :count (count (when (not (holds this (cast-via gift))) (except (players) (except (players) you)))))
+    (target u (permanents (and (not land) (controlled-by (opponents))))
+      :count (count (when (holds this (cast-via gift)) (except (players) (except (players) you)))))
+    (if (holds this (cast-via gift))
+      (create-tokens 1 (token "Fish" (types creature) (subtypes fish) (colors blue) (pt 1 1))
+        :under (cost-opponent this gift) :tapped))
+    (if (holds this (cast-via gift))
+      (move u :to hand)
+      :else
+      (move t :to hand))))

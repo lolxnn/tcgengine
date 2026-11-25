@@ -1,0 +1,11 @@
+(card "Korlessa, Scale Singer"
+  (oracle-id "2ceac1be-32ab-4a04-ade3-852926a5ca45")
+  (cost {G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon bard)
+  (pt 1 4)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may cast Dragon spells from the top of your library.
+  (static (affect you (cast-from-top (subtype dragon)))))

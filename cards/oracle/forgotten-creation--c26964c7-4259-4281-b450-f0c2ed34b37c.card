@@ -1,0 +1,14 @@
+(card "Forgotten Creation"
+  (oracle-id "c26964c7-4259-4281-b450-f0c2ed34b37c")
+  (cost {3}{U})
+  (types creature)
+  (subtypes zombie horror)
+  (pt 3 3)
+  ; Skulk (This creature can't be blocked by creatures with greater power.)
+  (keyword skulk)
+  ; At the beginning of your upkeep, you may discard all the cards in your hand. If you do, draw that many cards.
+  (triggered (step-begins upkeep :of you)
+    (may :by you
+      (let n (count (cards-in you hand)))
+      (discard (cards-in you hand))
+      (draw you n))))

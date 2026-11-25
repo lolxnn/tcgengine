@@ -139,7 +139,12 @@ the engine can express far more cards than are written.
    unchanged one illegal (115.7d). Then (2026-11-25) 49 more cards with `template-cards.py --reuse`, all read, and seven
    gaps built: Class levels, myriad, discover and gift's keyword in the prelude or the compiler; warp, the city's
    blessing, an optional cost that chooses an opponent, and the top of the library (looked at, revealed, cast from,
-   lands from) in the kernel. The cards waiting for them are unattempted again.
+   lands from) in the kernel. The cards waiting for them (`gaps-1`): 78 of 87; conversion 684,000, blind check of 14
+   149,000, 68 scenarios 369,000. Fixed: a top card's faces are judged as the spells they would become (601.3e:
+   Realmwalker's chosen type, Mystic Forge's colorless, changeling); a card-level `additional-cost` next to a `spell`
+   took its first target's place (Sazacap's Brew; now refused); `mana-spent :from` and `spend-only-from` refuse what a
+   mana source isn't remembered by; XMage's "with Warp" is read. Not built: an ability granted to a card in hand that
+   follows the spell (400.7g), X chosen before a top-card permission is judged (601.3e; both gap rows).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 
@@ -194,7 +199,8 @@ each failing test and its reason):
   already cast; Cryptek's `dies` binding; Felix Five-Boots' `trigger-mod` on batch triggers;
   Cranial Extraction and Memoricide read 701.23b differently (graveyard cards optional or not).
 - A cast is offered that can only be cancelled (2026-11-25): Big Score or Thrill of Possibility as the only card in
-  hand (the discard), Victimize with one target in the graveyard. So a scenario's `check "Cast X" no` isn't reliable.
+  hand (the discard), Victimize with one target in the graveyard, a spell whose number of targets depends on the gift
+  (Into the Flood Maw with nothing to target). So a scenario's `check "Cast X" no` isn't reliable.
 - Drannith Magistrate's restriction allows an opponent to cast from another opponent's hand (2026-11-25; no card in the
   pool lets them): a predicate inside a modification on players can't name the affected player. `(owned-by it)` there
   compiles and would be wrong: refuse it or make it work.

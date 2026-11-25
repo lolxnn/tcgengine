@@ -1,0 +1,22 @@
+(card "Hunter's Talent"
+  (oracle-id "a8a9b103-0cb8-4810-a2d7-42f6a10f80bd")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes class)
+  ; When this Class enters, target creature you control deals damage equal to its power to target creature you don't control.
+  (triggered (enters x (is this))
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (damage a (power a) b))
+  ; {1}{G}: Level 2
+  (class-level 2 (cost {1}{G})
+    ; Whenever you attack, target attacking creature gets +1/+0 and gains trample until end of turn.
+    (triggered (one-or-more (attacks x (controlled-by you)))
+      (target t (permanents (and creature attacking)))
+      (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword trample))))))
+  ; {3}{G}: Level 3
+  (class-level 3 (cost {3}{G})
+    ; At the beginning of your end step, if you control a creature with power 4 or greater, draw a card.
+    (triggered (step-begins end :of you)
+      :if (exists (permanents (and creature (controlled-by you) (power >= 4))))
+      (draw you 1))))

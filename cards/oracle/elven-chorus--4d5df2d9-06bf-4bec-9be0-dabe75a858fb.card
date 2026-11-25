@@ -1,0 +1,12 @@
+(card "Elven Chorus"
+  (oracle-id "4d5df2d9-06bf-4bec-9be0-dabe75a858fb")
+  (cost {3}{G})
+  (types enchantment)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may cast creature spells from the top of your library.
+  (static (affect you (cast-from-top creature)))
+  ; Creatures you control have "{T}: Add one mana of any color."
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G)))))))

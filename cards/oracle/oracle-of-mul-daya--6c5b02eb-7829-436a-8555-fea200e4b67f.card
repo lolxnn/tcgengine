@@ -1,0 +1,12 @@
+(card "Oracle of Mul Daya"
+  (oracle-id "6c5b02eb-7829-436a-8555-fea200e4b67f")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf shaman)
+  (pt 2 2)
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1)))
+  ; Play with the top card of your library revealed.
+  (static (affect you (reveal-top)))
+  ; You may play lands from the top of your library.
+  (static (affect you (lands-from-top))))

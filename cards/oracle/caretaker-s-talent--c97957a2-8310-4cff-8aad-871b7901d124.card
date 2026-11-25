@@ -1,0 +1,18 @@
+(card "Caretaker's Talent"
+  (oracle-id "c97957a2-8310-4cff-8aad-871b7901d124")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes class)
+  ; Whenever one or more tokens you control enter, draw a card. This ability triggers only once each turn.
+  (triggered (one-or-more (enters x (and token (controlled-by you)))) :once-each-turn
+    (draw you 1))
+  ; {W}: Level 2
+  ; When this Class becomes level 2, create a token that's a copy of target token you control.
+  (class-level 2 (cost {W})
+    (triggered (performs c (is this) :action class-level-2)
+      (target t (permanents (and token (controlled-by you))))
+      (create-token-copy t)))
+  ; {3}{W}: Level 3
+  ; Creature tokens you control get +2/+2.
+  (class-level 3 (cost {3}{W})
+    (static (affect (permanents (and creature token (controlled-by you))) (modify-pt 2 2)))))

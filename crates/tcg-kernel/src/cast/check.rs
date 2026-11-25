@@ -53,20 +53,32 @@ impl Game {
             .copied()
             .filter(|&o| {
                 // 601.3e: the card, or a face it can be cast as (an Adventure, a back face).
-                let faces = [
-                    self.db.adventure_of(self.state.object(o).expect("top card").card),
-                    self.db.bestow_of(self.state.object(o).expect("top card").card),
-                    self.db.back_of(self.state.object(o).expect("top card").card),
-                ];
-                self.legal_mods_env(Subject::Player(p)).iter().any(|(m, ctx, env)| {
-                    matches!(m, Mod::PlayFromTop(pr) | Mod::CastFromTop(pr) if self.matches(*ctx, env, o, pr)
-                        || faces.iter().flatten().any(|&f| crate::interp::def_matches(self.db.def(f), pr)))
-                })
+                [CastFace::Front, CastFace::Adventure, CastFace::Back, CastFace::Bestow, CastFace::Prototype]
+                    .into_iter()
+                    .any(|f| self.castable_from_top(p, o, f))
             })
             .into_iter()
             .collect();
         let from_graveyard = from_graveyard.chain(top);
         st.player(p).hand.iter().copied().chain(from_graveyard).filter(|&o| self.cast_check(p, o).is_ok()).collect()
+    }
+
+    /// 601.3e: whether a rule lets `p` cast the top card of their library as this face, judged as the spell it
+    /// would become (its colors, its chosen type, changeling, not only its printed types).
+    fn castable_from_top(&self, p: PlayerId, o: ObjectId, face: CastFace) -> bool {
+        let Some(card) = self.state.object(o).map(|x| x.card) else { return false };
+        let has = match face {
+            CastFace::Front => true,
+            CastFace::Adventure => self.db.adventure_of(card).is_some(),
+            CastFace::Back => self.db.def(card).modal && self.db.back_of(card).is_some(),
+            CastFace::Bestow => self.db.bestow_of(card).is_some(),
+            CastFace::Prototype => self.db.prototype_of(card).is_some(),
+            _ => false,
+        };
+        has && self.legal_mods_env(Subject::Player(p)).iter().any(|(m, ctx, env)| {
+            matches!(m, Mod::PlayFromTop(pr) | Mod::CastFromTop(pr)
+                if self.judged_as(p, o, face, || self.matches(*ctx, env, o, pr)))
+        })
     }
 
     /// Why `p` can't begin to cast `o` now (the first rule that stops it), or `Ok` if they can:
@@ -682,37 +694,21 @@ impl Game {
             // 601.3e: a permission to cast spells matching PRED from the top of the library is
             // judged by the face each way casts: Melek casts Treats to Share (an instant), not
             // Curious Pair (a creature). Both were offered or refused together; found by XMage.
-            let preds: Vec<(tcg_ir::Pred, crate::interp::Ctx, Vec<Value>)> = self
-                .legal_mods_env(Subject::Player(p))
-                .into_iter()
-                .filter_map(|(m, ctx, env)| match m {
-                    Mod::PlayFromTop(pr) | Mod::CastFromTop(pr) => Some((pr, ctx, env)),
-                    _ => None,
-                })
-                .collect();
-            // The front by its own characteristics: a card with other faces is judged per face
-            // (`matches` reads an adventurer card as either).
-            let multi = self.db.adventure_of(obj.card).is_some()
-                || self.db.bestow_of(obj.card).is_some()
-                || self.db.back_of(obj.card).is_some();
-            let card_ok = preds.iter().any(|(pr, ctx, env)| {
-                self.matches(*ctx, env, o, pr) && (!multi || crate::interp::def_matches(self.db.def(obj.card), pr))
-            });
-            let face_ok = |face: Option<crate::db::CardId>| {
-                face.is_some_and(|f| preds.iter().any(|(pr, _, _)| crate::interp::def_matches(self.db.def(f), pr)))
-            };
-            if card_ok {
+            let ok = |f: CastFace| self.castable_from_top(p, o, f);
+            if ok(CastFace::Front) {
                 out.extend(normal(false));
+            }
+            if ok(CastFace::Prototype) {
                 out.extend(proto.clone());
             }
-            if face_ok(self.db.adventure_of(obj.card)) {
+            if ok(CastFace::Adventure) {
                 out.extend(adventure.clone());
             }
             // 702.103d: judged by the characteristics it would have bestowed.
-            if face_ok(self.db.bestow_of(obj.card)) {
+            if ok(CastFace::Bestow) {
                 out.extend(bestow.clone());
             }
-            if face_ok(self.db.back_of(obj.card)) {
+            if ok(CastFace::Back) {
                 out.extend(back.clone());
             }
         }

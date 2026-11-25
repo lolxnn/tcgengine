@@ -1,0 +1,12 @@
+name: Sigarda, Font of Blessings
+oracle_id: 5fe07a76-f261-4f16-8a15-571bed707261
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Other permanents you control have hexproof.
+  You may look at the top card of your library any time.
+  You may cast Angel spells and Human spells from the top of your library.
+keywords: Flying

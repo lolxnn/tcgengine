@@ -1,0 +1,16 @@
+(card "Starfield Shepherd"
+  (oracle-id "42fa99ab-d35f-4439-ab00-fe99bad626ac")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, search your library for a basic Plains card or a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.
+  (triggered (enters x (is this))
+    (search c you library (or (and (supertype basic) (subtype plains)) (and creature (mana-value <= 1))) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; Warp {1}{W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+  (keyword warp (cost {1}{W})))

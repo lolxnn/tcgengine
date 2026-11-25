@@ -1,0 +1,15 @@
+(card "Emperor Mihail II"
+  (oracle-id "6c901ff4-15c3-468f-9a1b-4c69a7bbc31a")
+  (cost {1}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk noble)
+  (pt 3 3)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may cast Merfolk spells from the top of your library.
+  (static (affect you (cast-from-top (subtype merfolk))))
+  ; Whenever you cast a Merfolk spell, you may pay {1}. If you do, create a 1/1 blue Merfolk creature token.
+  (triggered (casts s (subtype merfolk) :by you)
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid (create-tokens 1 (token "Merfolk" (types creature) (subtypes merfolk) (colors blue) (pt 1 1))))))

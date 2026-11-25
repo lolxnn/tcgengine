@@ -1,0 +1,15 @@
+(card "Gisa, Glorious Resurrector"
+  (oracle-id "f1354b1b-896c-4492-b0c0-3dd07c6d3917")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 4 4)
+  ; If a creature an opponent controls would die, exile it instead.
+  (static
+    (replace (moves h (and creature (controlled-by (opponents))) :from battlefield :to graveyard)
+      (instead (exile-linked h))))
+  ; At the beginning of your upkeep, put all creature cards exiled with Gisa onto the battlefield under your control. They gain decayed. (A creature with decayed can't block. When it attacks, sacrifice it at end of combat.)
+  (triggered (step-begins upkeep :of you)
+    (as e (move (objects exile (and (is (linked)) creature)) :to battlefield :under you))
+    (effect :forever (affect e (add-ability (keyword decayed))))))

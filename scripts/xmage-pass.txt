@@ -28,6 +28,8 @@ abilities/flicker/CloudshiftTest.java::testReturnIfExiledByAnotherSpell
 abilities/flicker/CloudshiftTest.java::testReturnOfOwnerIsAnotherPlayer
 abilities/flicker/CloudshiftTest.java::testReturnOfOwnerIsAnotherPlayerConjurersCloset
 abilities/flicker/CloudshiftTest.java::testSpellFizzle
+abilities/flicker/GisaGloriousResurrectorBlinkedTest.java::testBlinkedGisa
+abilities/flicker/GisaGloriousResurrectorBlinkedTest.java::testNormalCastAndRetrieve
 abilities/flicker/TokenCopyFlickerTest.java::testCopyTokenFlicker
 abilities/keywords/AffinityForArtifactsTest.java::testCastForCheaperCost
 abilities/keywords/AffinityForArtifactsTest.java::testCorrectCostReduction
@@ -77,6 +79,7 @@ abilities/keywords/DashTest.java::testDashedCreatureDiesInCombat
 abilities/keywords/DashTest.java::testDashedCreatureDiesInCombatAndIsLaterRecast
 abilities/keywords/DashTest.java::testRegularCostReduction
 abilities/keywords/DeathtouchTest.java::simpleDeathtouchDuringCombat
+abilities/keywords/DecayedTest.java::decayedPermanent
 abilities/keywords/DiscardTest.java::testRestInPeaceAndCycle
 abilities/keywords/ExaltedTest.java::test_OwnAndGainAbilities
 abilities/keywords/ExaltedTest.java::test_StackedAbilityCounters
@@ -190,6 +193,11 @@ abilities/keywords/UndyingTest.java::testUndyingMikaeusAndTatterkiteSacrifice
 abilities/keywords/UndyingTest.java::testUndyingMikaeusTheUnhallowed
 abilities/keywords/UndyingTest.java::testWithBoost
 abilities/keywords/UnearthTest.java::testUnearthAttackExile
+abilities/keywords/WarpTest.java::testRegular
+abilities/keywords/WarpTest.java::testTimelineCuller
+abilities/keywords/WarpTest.java::testWarpExile
+abilities/keywords/WarpTest.java::testWarpExileCast
+abilities/keywords/WarpTest.java::testWarpExileWhilePhasedOut
 abilities/lose/LoseAbilityTest.java::testMultiGainTriggeredVsLoseAbility
 abilities/mana/SpendOnlyManaProducedByTest.java::castMyrSuperion
 abilities/mana/SpendOnlyManaProducedByTest.java::testImperiosaurPlayable
@@ -621,6 +629,8 @@ single/c18/VarchildBetrayerOfKjeldorTest.java::testGetControlEffect
 single/c18/VarchildBetrayerOfKjeldorTest.java::testOpponentGetsSurvivorTokens
 single/c21/LivingLoreTest.java::testLivingLoreNotSharingExile
 single/c21/LivingLoreTest.java::testZCC
+single/clb/BattleAngelsOfTyrTest.java::test_MoreLands_CreatesTreasure
+single/clb/BattleAngelsOfTyrTest.java::test_TiedLands_NoTreasure
 single/clb/CloakwoodSwarmkeeperTest.java::test_OpponentTokensEnter_NoTrigger
 single/clb/CloakwoodSwarmkeeperTest.java::test_TwoTokensEnter_OneCounter
 single/clb/IngeniousArtilleristTest.java::test_CurseOfOpulence_OpponentAttacks
@@ -873,6 +883,10 @@ single/mh3/BirthingRitualTest.java::test_NoCreature_NoTrigger
 single/mh3/BirthingRitualTest.java::test_Trigger_Sacrifice_Choice
 single/mh3/DrownerOfTruthTest.java::test_Cast_Colorless
 single/mh3/DrownerOfTruthTest.java::test_Cast_NoColorless
+single/mh3/EladamriKorvecdalTest.java::test_Activation_FromHand_Creature
+single/mh3/EladamriKorvecdalTest.java::test_Activation_FromHand_NonCreature
+single/mh3/EladamriKorvecdalTest.java::test_Activation_FromTop_Creature
+single/mh3/EladamriKorvecdalTest.java::test_Activation_FromTop_NonCreature
 single/mh3/EmrakulTheWorldAnewTest.java::test_CanBeBlockedByTokens
 single/mh3/EmrakulTheWorldAnewTest.java::test_Madness_And_Triggers
 single/mh3/EmrakulTheWorldAnewTest.java::test_NoProtection_IfNotCast
@@ -887,6 +901,9 @@ single/mh3/GristVoraciousLarvaTest.java::test_Unearth_Trigger_NoMana
 single/mh3/GristVoraciousLarvaTest.java::test_Unearth_Trigger_NoPay
 single/mh3/GristVoraciousLarvaTest.java::test_Unearth_Trigger_Pay
 single/mh3/ItThatHeraldsTheEndTest.java::test_Simple
+single/mh3/OcelotPrideTest.java::test_No_Trigger
+single/mh3/OcelotPrideTest.java::test_Trigger_CitysBlessing
+single/mh3/OcelotPrideTest.java::test_Trigger_NoCitysBlessing
 single/mh3/PheliaExuberantShepherdTest.java::test_Blink_AfterTrigger
 single/mh3/PheliaExuberantShepherdTest.java::test_Blink_OnTrigger
 single/mh3/PheliaExuberantShepherdTest.java::test_Killed_AfterTrigger

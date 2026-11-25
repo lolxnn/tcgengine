@@ -1,0 +1,10 @@
+name: Gwenom, Remorseless
+oracle_id: c48cf135-b280-4e9f-a9d9-225104870741
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Creature — Symbiote Spider Hero
+power/toughness: 4/4
+oracle_text:
+  Deathtouch, lifelink
+  Whenever Gwenom attacks, until end of turn, you may look at the top card of your library any time and you may play cards from the top of your library. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost.
+keywords: Lifelink, Deathtouch

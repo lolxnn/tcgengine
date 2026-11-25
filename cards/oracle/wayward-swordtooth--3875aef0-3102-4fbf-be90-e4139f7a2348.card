@@ -1,0 +1,13 @@
+(card "Wayward Swordtooth"
+  (oracle-id "3875aef0-3102-4fbf-be90-e4139f7a2348")
+  (cost {2}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 5 5)
+  ; Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  (keyword ascend)
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1)))
+  ; This creature can't attack or block unless you have the city's blessing.
+  (static :if (not (has-city-blessing you))
+    (affect this (cant-attack) (cant-block))))

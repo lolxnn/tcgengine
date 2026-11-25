@@ -1,0 +1,17 @@
+(card "Bilbo's Gambit"
+  (oracle-id "ef71ef07-8a35-41ec-a851-d95e9e3a221b")
+  (cost {1}{W})
+  (types instant)
+  ; Gift a Treasure (You may promise an opponent a gift as you cast this spell. If you do, they create a Treasure token before its other effects. It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (keyword gift)
+  ; Return target spell to its owner's hand. If the gift was promised, players can't cast spells this turn.
+  (spell
+    (target t (spells any))
+    (if (holds this (cast-via gift))
+      (create-tokens 1
+        (token "Treasure" (types artifact) (subtypes treasure)
+          (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+        :under (cost-opponent this gift)))
+    (move t :to hand)
+    (if (holds this (cast-via gift))
+      (effect :end-of-turn (affect (players) (cant-cast any))))))

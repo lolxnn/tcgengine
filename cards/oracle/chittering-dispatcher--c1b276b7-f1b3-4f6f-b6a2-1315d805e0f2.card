@@ -1,0 +1,15 @@
+(card "Chittering Dispatcher"
+  (oracle-id "c1b276b7-f1b3-4f6f-b6a2-1315d805e0f2")
+  (cost {2}{G})
+  (types creature)
+  (subtypes eldrazi drone)
+  (pt 2 3)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Myriad
+  (keyword myriad)
+  ; When this creature leaves the battlefield, create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
+  (triggered (moves x (is this) :from battlefield)
+    (create-tokens 1
+      (token "Eldrazi Spawn" (types creature) (subtypes eldrazi spawn) (pt 0 1)
+        (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {C}))))))

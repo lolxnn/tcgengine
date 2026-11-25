@@ -1,0 +1,20 @@
+(card "Battle Angels of Tyr"
+  (oracle-id "c2bd0c24-3973-48bc-a591-3779e3640c5d")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes angel knight)
+  (pt 4 4)
+  ; Flying, myriad
+  (keyword flying)
+  (keyword myriad)
+  ; Whenever this creature deals combat damage to a player, draw a card if that player has more cards in hand than each other player. Then you create a Treasure token if that player controls more lands than each other player. Then you gain 3 life if that player has more life than each other player.
+  ; (Each condition is checked as the ability resolves, ruling.)
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (if (not (some-player r (except (players) p)
+               (>= (count (cards-in r hand)) (count (cards-in p hand)))))
+      (draw you 1))
+    (if (not (some-player r (except (players) p)
+               (>= (count (permanents (and land (controlled-by r)))) (count (permanents (and land (controlled-by p)))))))
+      (create-treasures 1))
+    (if (not (some-player r (except (players) p) (>= (life r) (life p))))
+      (gain-life you 3))))

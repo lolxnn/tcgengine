@@ -1,0 +1,12 @@
+(card "Vizier of the Menagerie"
+  (oracle-id "4f890d42-e4f1-4eed-aa6c-718865de8927")
+  (cost {3}{G})
+  (types creature)
+  (subtypes snake cleric)
+  (pt 3 4)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may cast creature spells from the top of your library.
+  (static (affect you (cast-from-top creature)))
+  ; You can spend mana of any type to cast creature spells.
+  (static (affect you (spend-mana-as any-type (and spell creature)))))

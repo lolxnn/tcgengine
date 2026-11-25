@@ -1,0 +1,12 @@
+(card "Timeline Culler"
+  (oracle-id "3c307122-bc18-41f1-87d5-ae6b3ca9b8b9")
+  (cost {B}{B})
+  (types creature)
+  (subtypes drix warlock)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; You may cast this card from your graveyard using its warp ability.
+  (static :zone graveyard (affect this (may-cast :from graveyard :cost (cost {B} (pay-life 2)) :as warp)))
+  ; Warp—{B}, Pay 2 life. (You may cast this card from your hand or graveyard for its warp cost. If you do, exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+  (keyword warp (cost {B} (pay-life 2))))

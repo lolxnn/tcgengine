@@ -1,0 +1,10 @@
+name: Forgotten Creation
+oracle_id: c26964c7-4259-4281-b450-f0c2ed34b37c
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Zombie Horror
+power/toughness: 3/3
+oracle_text:
+  Skulk (This creature can't be blocked by creatures with greater power.)
+  At the beginning of your upkeep, you may discard all the cards in your hand. If you do, draw that many cards.
+keywords: Skulk

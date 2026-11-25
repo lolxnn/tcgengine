@@ -1,0 +1,10 @@
+(card "Cybermen Squadron"
+  (oracle-id "8d035688-089f-4d5c-bcad-9140a6c1681b")
+  (cost {7})
+  (types artifact creature)
+  (subtypes cyberman)
+  (pt 5 5)
+  ; Nonlegendary artifact creatures you control have myriad. (Whenever a creature with myriad attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+  (static
+    (affect (permanents (and creature artifact (not (supertype legendary)) (controlled-by you)))
+      (add-ability (keyword myriad)))))

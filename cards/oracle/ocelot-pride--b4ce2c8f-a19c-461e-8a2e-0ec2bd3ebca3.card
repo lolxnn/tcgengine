@@ -1,0 +1,19 @@
+(card "Ocelot Pride"
+  (oracle-id "b4ce2c8f-a19c-461e-8a2e-0ec2bd3ebca3")
+  (cost {W})
+  (types creature)
+  (subtypes cat)
+  (pt 1 1)
+  ; First strike, lifelink
+  (keyword first-strike)
+  (keyword lifelink)
+  ; Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  (keyword ascend)
+  ; At the beginning of your end step, if you gained life this turn, create a 1/1 white Cat creature token. Then if you have the city's blessing, for each token you control that entered this turn, create a token that's a copy of it.
+  ; (Ruling: if the Cat is the tenth permanent, the blessing comes before the check.)
+  (triggered (step-begins end :of you) :if (> (life-gained-this-turn you) 0)
+    (create-tokens 1 (token "Cat" (types creature) (subtypes cat) (colors white) (pt 1 1)))
+    (if (has-city-blessing you)
+      (together
+        (for-each k (permanents (and token (controlled-by you) (arrived-this-turn)))
+          (create-token-copy k))))))

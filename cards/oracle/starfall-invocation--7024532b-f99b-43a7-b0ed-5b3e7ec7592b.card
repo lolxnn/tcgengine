@@ -1,0 +1,13 @@
+(card "Starfall Invocation"
+  (oracle-id "7024532b-f99b-43a7-b0ed-5b3e7ec7592b")
+  (cost {3}{W}{W})
+  (types sorcery)
+  ; Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)
+  (keyword gift)
+  ; Destroy all creatures. If the gift was promised, return a creature card put into your graveyard this way to the battlefield under your control.
+  (spell
+    (if (holds this (cast-via gift)) (draw (cost-opponent this gift) 1))
+    (as d (destroy (permanents creature)))
+    (if (holds this (cast-via gift))
+      (choose c (cards-in you graveyard (and (is d) creature (not token))) :by you)
+      (move c :to battlefield :under you))))

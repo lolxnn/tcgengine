@@ -1,0 +1,19 @@
+(card "Twilight Prophet"
+  (oracle-id "a3afd8b9-d499-40f7-be41-f8fee6636a1d")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes vampire cleric)
+  (pt 2 4)
+  ; Flying
+  (keyword flying)
+  ; Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  (keyword ascend)
+  ; At the beginning of your upkeep, if you have the city's blessing, reveal the top card of your library and put it into your hand. Each opponent loses X life and you gain X life, where X is that card's mana value.
+  (triggered (step-begins upkeep :of you) :if (has-city-blessing you)
+    (let top (top-of-library you 1))
+    (reveal top)
+    (for-each c top
+      (let v (mana-value c))
+      (move c :to hand)
+      (together (for-each o (opponents) (lose-life o v)))
+      (gain-life you v))))

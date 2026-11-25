@@ -1,0 +1,9 @@
+name: Korlessa, Scale Singer
+oracle_id: 2ceac1be-32ab-4a04-ade3-852926a5ca45
+layout: normal
+mana_cost: {G}{U}
+type_line: Legendary Creature — Dragon Bard
+power/toughness: 1/4
+oracle_text:
+  You may look at the top card of your library any time.
+  You may cast Dragon spells from the top of your library.
