@@ -1,0 +1,7 @@
+(card "Yavimaya Coast"
+  (oracle-id "40b36bc6-c185-4bda-99e7-0118953c2c97")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {G} or {U}. This land deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of G U)) (damage this 1 you)))

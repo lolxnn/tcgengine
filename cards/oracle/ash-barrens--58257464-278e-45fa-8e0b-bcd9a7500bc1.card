@@ -1,0 +1,7 @@
+(card "Ash Barrens"
+  (oracle-id "58257464-278e-45fa-8e0b-bcd9a7500bc1")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; Basic landcycling {1} ({1}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (and land (supertype basic)) {1}))

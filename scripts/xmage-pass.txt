@@ -294,6 +294,7 @@ continuous/MetallicMiminTest.java::testMetallicMimic
 continuous/MightOfOldKrosaTest.java::testTwiceMightOfOldKrosa
 continuous/MightOfOldKrosaTest.java::testTwiceMightOfOldKrosaBeginCombat
 continuous/PlatinumEmperionTest.java::testLifeGain
+continuous/PlatinumEmperionTest.java::testLifeLoose
 continuous/PlatinumEmperionTest.java::testSwordsToPlowshares
 continuous/PraetorsGraspTest.java::test_SimpleCast
 continuous/SubTypeChangingEffectsTest.java::testMaskwoodNexus3
@@ -367,6 +368,7 @@ cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ExileAndReturnToBattl
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ExileAsSecondSideAndReturnAsMainSide
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ManaValue_MDFC_TargetingWithManaValueFilter_FrontSide
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Playable_AsLand
+cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Single_MalakirRebirth
 cost/modification/CostModificationTest.java::AnimarSoulOfElementsTest
 cost/modification/CostModificationTest.java::testCostReductionWithManaSourceRestrictionWorking
 cost/modification/CostReductionConditionPlayableTest.java::test_AnotherInstantOrSorceryThisTurn_MageDuel
@@ -1002,6 +1004,7 @@ single/tmp/MongrelPackTest.java::testNotDuringCombat
 single/tmp/SpiritMirrorTest.java::destroyChangelingTest
 single/tmp/SpiritMirrorTest.java::destroyCreatedTokenTest
 single/trc/DeliverFromChaosTest.java::test_TargetBlinks_SpellDoesNotResolve
+single/trc/DeliverFromChaosTest.java::test_ZeroManaValueArtifact_ExileWithoutBorg
 single/trc/TranswarpHubTest.java::test_Station3_AbilityOnlyAtThreshold
 single/trc/TranswarpHubTest.java::test_Station3_TargetCreatureCantBeBlocked
 single/trc/TranswarpHubTest.java::test_Station_PutChargeCountersEqualToPower
@@ -1062,6 +1065,8 @@ single/zen/BlazingTorchTest.java::testCard
 single/znr/AshayaSoulOfTheWildTest.java::testAshaya
 single/znr/AshayaSoulOfTheWildTest.java::testAshayaNoAbilities
 single/znr/YasharnImplacableEarthTest.java::canSacrificeLandToActivate
+single/znr/YasharnImplacableEarthTest.java::canSacrificeLandToCast
+single/znr/YasharnImplacableEarthTest.java::cantSacrificeNonlandToCast
 split/CastSplitCardsWithFlashbackTest.java::test_Flashback_Simple
 targets/TargetActivatedOrTriggeredAbilityTest.java::test_CounterAbilityNotSpell_NimbleObstructionist
 targets/TargetActivatedOrTriggeredAbilityTest.java::test_CounterAbility_NimbleObstructionist
@@ -1148,6 +1153,7 @@ triggers/dies/VengefulTownsfolkTest.java::testDoubleSacrifice
 triggers/dies/VengefulTownsfolkTest.java::testOnNonToken
 triggers/dies/VengefulTownsfolkTest.java::testOnTokens
 triggers/dies/VengefulTownsfolkTest.java::testTwoSeparateDestroy
+triggers/dies/ZulaportCutthroatTest.java::testDiesAndControllerDamage
 triggers/state/SynodCenturionTest.java::testAlone
 triggers/state/SynodCenturionTest.java::testWithFlicker
 watchers/AzoriusHeraldTest.java::testBlueManaWasPaid

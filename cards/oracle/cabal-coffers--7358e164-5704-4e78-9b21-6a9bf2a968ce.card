@@ -1,0 +1,6 @@
+(card "Cabal Coffers"
+  (oracle-id "7358e164-5704-4e78-9b21-6a9bf2a968ce")
+  (types land)
+  ; {2}, {T}: Add {B} for each Swamp you control.
+  (activated (cost {2} (tap))
+    (add-mana you {B} :times (count (permanents (and (subtype swamp) (controlled-by you)))))))

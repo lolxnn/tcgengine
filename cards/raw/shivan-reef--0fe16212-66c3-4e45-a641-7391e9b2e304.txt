@@ -1,0 +1,8 @@
+name: Shivan Reef
+oracle_id: 0fe16212-66c3-4e45-a641-7391e9b2e304
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {U} or {R}. This land deals 1 damage to you.

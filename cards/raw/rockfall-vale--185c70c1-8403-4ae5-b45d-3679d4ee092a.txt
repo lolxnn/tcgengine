@@ -1,0 +1,8 @@
+name: Rockfall Vale
+oracle_id: 185c70c1-8403-4ae5-b45d-3679d4ee092a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or more other lands.
+  {T}: Add {R} or {G}.

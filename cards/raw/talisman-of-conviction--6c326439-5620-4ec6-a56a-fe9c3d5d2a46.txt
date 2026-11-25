@@ -1,0 +1,8 @@
+name: Talisman of Conviction
+oracle_id: 6c326439-5620-4ec6-a56a-fe9c3d5d2a46
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {R} or {W}. This artifact deals 1 damage to you.

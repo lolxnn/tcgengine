@@ -206,7 +206,13 @@ impl Game {
                 let _departed = self.with_departed();
                 Value::Bool(ev(ps).players().iter().any(|p| self.state.damaged_this_turn(*p)))
             }
-            Expr::Chosen => self.state.memory(ctx.this).cloned().unwrap_or_default(),
+            // 608.2h: of a permanent that left, what it last remembered.
+            Expr::Chosen => self
+                .state
+                .memory(ctx.this)
+                .or_else(|| self.state.lki(ctx.this).and_then(|l| l.memory.as_ref()))
+                .cloned()
+                .unwrap_or_default(),
             // 107.3: the announced X of this spell; for an ability (whose `this` is its source),
             // of the ability resolving now, else of its topmost ability on the stack (the one
             // being activated, 601.2a: its targets may depend on X).

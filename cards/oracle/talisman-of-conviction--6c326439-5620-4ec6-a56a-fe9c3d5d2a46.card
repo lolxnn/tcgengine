@@ -1,0 +1,8 @@
+(card "Talisman of Conviction"
+  (oracle-id "6c326439-5620-4ec6-a56a-fe9c3d5d2a46")
+  (cost {2})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {R} or {W}. This artifact deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of R W)) (damage this 1 you)))

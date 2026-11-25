@@ -1,0 +1,7 @@
+name: Victimize
+oracle_id: 240e85d3-e495-4877-8609-4b4056c402f7
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the chosen cards to the battlefield tapped.

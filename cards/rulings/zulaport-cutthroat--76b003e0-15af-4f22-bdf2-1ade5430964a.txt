@@ -1,0 +1,5 @@
+name: Zulaport Cutthroat
+oracle_id: 76b003e0-15af-4f22-bdf2-1ade5430964a
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If another creature you control dies at the same time as Zulaport Cutthroat, its ability triggers for that creature.

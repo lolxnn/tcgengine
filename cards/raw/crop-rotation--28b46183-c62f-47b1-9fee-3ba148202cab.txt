@@ -1,0 +1,8 @@
+name: Crop Rotation
+oracle_id: 28b46183-c62f-47b1-9fee-3ba148202cab
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a land.
+  Search your library for a land card, put that card onto the battlefield, then shuffle.

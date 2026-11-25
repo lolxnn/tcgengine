@@ -1,0 +1,8 @@
+(card "Phyrexian Arena"
+  (oracle-id "ee579a32-a048-4335-b966-231ba731cdea")
+  (cost {1}{B}{B})
+  (types enchantment)
+  ; At the beginning of your upkeep, you draw a card and lose 1 life.
+  (triggered (step-begins upkeep :of you)
+    (draw you 1)
+    (lose-life you 1)))

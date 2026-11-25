@@ -1,0 +1,9 @@
+name: Karn's Bastion
+oracle_id: 9fb8cd81-403a-4988-8f1c-b8eccf8abd9c
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {4}, {T}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate

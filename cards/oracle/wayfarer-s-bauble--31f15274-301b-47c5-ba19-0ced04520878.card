@@ -1,0 +1,9 @@
+(card "Wayfarer's Bauble"
+  (oracle-id "31f15274-301b-47c5-ba19-0ced04520878")
+  (cost {1})
+  (types artifact)
+  ; {2}, {T}, Sacrifice this artifact: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+    (search c you library (and land (supertype basic)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

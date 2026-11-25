@@ -1,0 +1,7 @@
+(card "Battlefield Forge"
+  (oracle-id "6b75b94e-83b7-457e-ac41-7ca90b5a59aa")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {R} or {W}. This land deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of R W)) (damage this 1 you)))

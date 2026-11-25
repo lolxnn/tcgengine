@@ -1,0 +1,6 @@
+name: Yavimaya Coast
+oracle_id: 40b36bc6-c185-4bda-99e7-0118953c2c97
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): Like most lands, each land in this cycle is colorless. The damage dealt to you is dealt by a colorless source.
+- 2015-06-22 (wotc): The damage dealt to you is part of the second mana ability. It doesn't use the stack and can't be responded to.

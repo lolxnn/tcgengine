@@ -1,0 +1,6 @@
+name: Mystic Sanctuary
+oracle_id: 17b60106-a4c7-410a-8ac3-ec8e74e29a7c
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): As these lands are entering the battlefield, they check for lands that are already on the battlefield. They won't see lands that are entering the battlefield at the same time (due to Scapeshift, for example).
+- 2019-10-04 (wotc): If another effect puts these lands onto the battlefield tapped, they enter tapped, even if you control enough lands with the appropriate basic land type.

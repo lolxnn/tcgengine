@@ -1,0 +1,8 @@
+(card "Talisman of Creativity"
+  (oracle-id "14d2979d-5728-42d7-a027-0eb1f754655d")
+  (cost {2})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {U} or {R}. This artifact deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of U R)) (damage this 1 you)))

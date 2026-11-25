@@ -1,0 +1,6 @@
+(card "Lotus Petal"
+  (oracle-id "32e5339e-9e4f-46f8-b305-f9d6d3ba8bb5")
+  (cost {0})
+  (types artifact)
+  ; {T}, Sacrifice this artifact: Add one mana of any color.
+  (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))

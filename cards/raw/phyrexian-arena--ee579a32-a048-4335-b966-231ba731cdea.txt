@@ -1,0 +1,7 @@
+name: Phyrexian Arena
+oracle_id: ee579a32-a048-4335-b966-231ba731cdea
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, you draw a card and lose 1 life.

@@ -1,0 +1,11 @@
+(card "Crop Rotation"
+  (oracle-id "28b46183-c62f-47b1-9fee-3ba148202cab")
+  (cost {G})
+  (types instant)
+  ; As an additional cost to cast this spell, sacrifice a land.
+  ; Search your library for a land card, put that card onto the battlefield, then shuffle.
+  (spell
+    (additional-cost (cost (sacrifice s (permanents (and land (controlled-by you))))))
+    (search c you library land 1)
+    (move c :to battlefield)
+    (shuffle you)))

@@ -1,0 +1,8 @@
+name: Caves of Koilos
+oracle_id: 33de01e9-ce5a-42d4-afcb-343cd54a6d80
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {W} or {B}. This land deals 1 damage to you.

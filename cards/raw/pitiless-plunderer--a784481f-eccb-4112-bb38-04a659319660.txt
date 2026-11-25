@@ -1,0 +1,9 @@
+name: Pitiless Plunderer
+oracle_id: a784481f-eccb-4112-bb38-04a659319660
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Pirate
+power/toughness: 1/4
+oracle_text:
+  Whenever another creature you control dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

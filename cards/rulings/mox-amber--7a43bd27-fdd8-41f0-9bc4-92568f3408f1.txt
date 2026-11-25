@@ -1,0 +1,7 @@
+name: Mox Amber
+oracle_id: 7a43bd27-fdd8-41f0-9bc4-92568f3408f1
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): If you control no legendary creatures or legendary planeswalkers, you can activate Mox Amber's ability, but you won't add any mana.
+- 2018-04-27 (wotc): If your legendary creatures and legendary planeswalkers are all colorless, you can activate Mox Amber's ability, but you won't add any mana. Colorless is not a color.
+- 2018-04-27 (wotc): Mox Amber's ability adds one mana of the color of your choice from among the colors of legendary creatures and legendary planeswalkers you control. It doesn't add one mana of each of those colors.

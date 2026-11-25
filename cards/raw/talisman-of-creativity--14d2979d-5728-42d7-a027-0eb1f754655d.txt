@@ -1,0 +1,8 @@
+name: Talisman of Creativity
+oracle_id: 14d2979d-5728-42d7-a027-0eb1f754655d
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {U} or {R}. This artifact deals 1 damage to you.

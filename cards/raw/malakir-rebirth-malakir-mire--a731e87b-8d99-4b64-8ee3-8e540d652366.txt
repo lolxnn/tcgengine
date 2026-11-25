@@ -1,0 +1,15 @@
+name: Malakir Rebirth // Malakir Mire
+oracle_id: a731e87b-8d99-4b64-8ee3-8e540d652366
+layout: modal_dfc
+faces: 2
+face 1: Malakir Rebirth
+  mana_cost: {B}
+  type_line: Instant
+  oracle_text:
+    Choose target creature. You lose 2 life. Until end of turn, that creature gains "When this creature dies, return it to the battlefield tapped under its owner's control."
+face 2: Malakir Mire
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {B}.

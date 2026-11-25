@@ -1,0 +1,8 @@
+(card "Dovin's Veto"
+  (oracle-id "1b388371-f9ef-45b4-82a3-ca20a8cd7807")
+  (cost {W}{U})
+  (types instant)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Counter target noncreature spell.
+  (spell (target t (spells (not creature))) (counter t)))

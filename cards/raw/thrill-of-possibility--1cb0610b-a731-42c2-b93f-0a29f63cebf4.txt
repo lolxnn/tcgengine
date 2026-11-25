@@ -1,0 +1,8 @@
+name: Thrill of Possibility
+oracle_id: 1cb0610b-a731-42c2-b93f-0a29f63cebf4
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, discard a card.
+  Draw two cards.

@@ -1,0 +1,6 @@
+name: Delighted Halfling
+oracle_id: f9d3b046-0b95-4103-a630-4b3fb88bb60b
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If the legendary spell you cast this way is copied, the copy can be countered.
+- 2023-06-16 (wotc): The legendary spell can't be countered if the mana produced by Delighted Halfling is spent to pay any portion of the spell's cost, even an additional cost or an alternative cost. This is true even if you pay an additional cost while casting a spell "without paying its mana cost."

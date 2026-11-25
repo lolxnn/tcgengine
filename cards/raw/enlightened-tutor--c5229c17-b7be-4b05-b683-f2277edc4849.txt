@@ -1,0 +1,7 @@
+name: Enlightened Tutor
+oracle_id: c5229c17-b7be-4b05-b683-f2277edc4849
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Search your library for an artifact or enchantment card, reveal it, then shuffle and put that card on top.

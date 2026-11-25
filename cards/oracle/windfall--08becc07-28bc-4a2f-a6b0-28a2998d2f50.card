@@ -1,0 +1,9 @@
+(card "Windfall"
+  (oracle-id "08becc07-28bc-4a2f-a6b0-28a2998d2f50")
+  (cost {2}{U})
+  (types sorcery)
+  ; Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way.
+  (spell
+    (let n (max-over p (players) (count (cards-in p hand))))
+    (each-player p (discard (cards-in p hand)))
+    (for-each p (players) (draw p n))))

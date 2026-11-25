@@ -1,0 +1,5 @@
+name: Worldly Tutor
+oracle_id: e8863518-0bfa-49c3-8c6e-6c9116a81051
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the "search" requires you to find a card with certain characteristics, you don't have to find the card if you don't want to.

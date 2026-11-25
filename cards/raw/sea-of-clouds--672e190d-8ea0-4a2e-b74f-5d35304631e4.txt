@@ -1,0 +1,8 @@
+name: Sea of Clouds
+oracle_id: 672e190d-8ea0-4a2e-b74f-5d35304631e4
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you have two or more opponents.
+  {T}: Add {W} or {U}.

@@ -1,0 +1,101 @@
+# n	oracle_id	name
+1	8a52f3c0-2552-4425-b2e3-5496eb2232a7	Mystic Remora
+2	ee579a32-a048-4335-b966-231ba731cdea	Phyrexian Arena
+3	0fe16212-66c3-4e45-a641-7391e9b2e304	Shivan Reef
+4	d0ee5bdc-2b69-4b73-9a20-ffcc18783b29	Mana Confluence
+5	6b75b94e-83b7-457e-ac41-7ca90b5a59aa	Battlefield Forge
+6	ededbdae-d9dc-4206-9335-d7158f2d7700	Vampiric Tutor
+7	e3afc704-220f-498f-9eaa-0821b17dc24c	Sakura-Tribe Elder
+8	32e5339e-9e4f-46f8-b305-f9d6d3ba8bb5	Lotus Petal
+9	74d3277a-38e5-4732-afed-084a56148f20	Mana Drain
+10	ac10d218-f9a6-4058-9cda-a15ca1b0b7b5	Assassin's Trophy
+11	30b24e8e-3b0e-4d8e-90f3-f66eb7c1858c	Eternal Witness
+12	33de01e9-ce5a-42d4-afcb-343cd54a6d80	Caves of Koilos
+13	14d2979d-5728-42d7-a027-0eb1f754655d	Talisman of Creativity
+14	c5229c17-b7be-4b05-b683-f2277edc4849	Enlightened Tutor
+15	31f15274-301b-47c5-ba19-0ced04520878	Wayfarer's Bauble
+16	1d9aeaaa-66f6-41cb-9bac-162d6fd8662c	Talisman of Indulgence
+17	d2664f28-49e1-46f8-a863-b217e961a57c	Black Market Connections
+18	240e85d3-e495-4877-8609-4b4056c402f7	Victimize
+19	457af74a-02b3-4659-846d-63e482667f34	Deadly Dispute
+20	b693c3de-2eaf-4850-b405-e79d00adefda	Talisman of Hierarchy
+21	4d18bcba-a346-445e-a182-6cc30b7e066d	Ashnod's Altar
+22	a5cbd257-c836-493e-bb1a-76242619dea2	Big Score
+23	40b36bc6-c185-4bda-99e7-0118953c2c97	Yavimaya Coast
+24	857febd9-cdd7-4f8e-a852-d88084b0cfbc	Underground River
+25	32116127-cf96-4a1b-8896-a1ebc087b597	Llanowar Wastes
+26	f5c38c01-4a40-469f-91a0-7479daf4e8e7	Sulfurous Springs
+27	d5ad26cc-2bdb-46b7-b8bf-dd099d5fa09b	Adarkar Wastes
+28	f9db72dc-9a5b-48a4-a86e-7464d9a2166a	Abrade
+29	f9d3b046-0b95-4103-a630-4b3fb88bb60b	Delighted Halfling
+30	bd004c9d-771e-4e63-a97d-a2259c096af8	Morphic Pool
+31	d1620449-930a-4895-a143-fd2a0a3c8b17	Rejuvenating Springs
+32	ad09b3c3-c8e7-481c-8c45-e7f234935117	Anguished Unmaking
+33	6c326439-5620-4ec6-a56a-fe9c3d5d2a46	Talisman of Conviction
+34	736892cb-a34b-4bb9-b56c-e26e3db207a2	Mana Vault
+35	05849bd6-8f38-4031-be2b-e2aa03beb8cc	Pongify
+36	c02c5547-b9c9-4b2d-9d12-e87bfba8f2d2	Herald's Horn
+37	e3570ac7-c593-40e3-bbd6-ec3da6d8158d	Training Center
+38	7d881c57-0bd9-4c57-aa4a-b10808b86143	Dimir Signet
+39	e828b189-0e8f-43b8-b909-4c23e742e028	Ghostly Prison
+40	819e1765-8325-4e6f-89c1-63ea86de369f	Luxury Suite
+41	08becc07-28bc-4a2f-a6b0-28a2998d2f50	Windfall
+42	84dc18f0-8225-4b40-a165-b10321e41769	Nykthos, Shrine to Nyx
+43	672e190d-8ea0-4a2e-b74f-5d35304631e4	Sea of Clouds
+44	cf6d10ed-85c3-48f2-8ba0-2960e03b408b	Spectator Seating
+45	ebc5ac83-08d4-4d6b-b840-0c4ba71a38ab	Vault of Champions
+46	3adb7681-977f-4a32-9ec8-51481b958268	Rakdos Signet
+47	dd8538e6-cd5f-4a88-aff5-eb5e76ce8ddb	Dreamroot Cascade
+48	2fda4fe7-8b0c-489c-a000-6d358e614e34	Izzet Signet
+49	e8863518-0bfa-49c3-8c6e-6c9116a81051	Worldly Tutor
+50	7ffae8f8-3006-4969-a339-6d30678f87ea	Night's Whisper
+51	17b60106-a4c7-410a-8ac3-ec8e74e29a7c	Mystic Sanctuary
+52	7c69f718-acc8-4851-8e5d-0cbaaa86192c	Undergrowth Stadium
+53	c0adbddc-b070-4c5f-afe0-0474c72a9251	Gemstone Caverns
+54	2b76f9e9-cd28-4eaf-8674-215c34263f96	Return of the Wildspeaker
+55	da3b17a2-e1e1-44e9-b9b1-ae54a92037db	Three Tree City
+56	2679d0dd-ba30-4a1c-b6a0-b3ac6c790496	Boros Charm
+57	4eb813fd-2d5a-4b02-8193-662681ef4e7d	Farewell
+58	4722105b-0085-4bb8-bca1-9de0d3eb5600	Stormcarved Coast
+59	45fe016e-1a09-410c-bbe3-4663ba06c5b7	Spire Garden
+60	ab8d5f5c-1976-4f77-8ed2-8d28ee666741	Tireless Provisioner
+61	c232d974-9c65-4bce-b045-e5a7cc0c62e0	Idol of Oblivion
+62	032b8a0d-491a-4a12-ab9f-689010054d5b	Prismatic Vista
+63	a699c663-8131-4045-9265-a83e86609374	Thran Dynamo
+64	1861e642-21d5-4232-89f3-b5557f2946c1	Phyrexian Tower
+65	7a43bd27-fdd8-41f0-9bc4-92568f3408f1	Mox Amber
+66	365548fb-5acc-4a8a-b20b-26d28b7d029f	Village Rites
+67	7358e164-5704-4e78-9b21-6a9bf2a968ce	Cabal Coffers
+68	4fb00dbe-1f82-4ba6-b18c-97e816d10d3a	Patchwork Banner
+69	9242cd3e-1a71-4700-8182-9c1005616033	Impact Tremors
+70	04152e7a-969c-4858-841b-0a569a9fc1bf	Professional Face-Breaker
+71	761cb262-f83b-4a99-9345-b773182a7671	Bountiful Promenade
+72	9fb8cd81-403a-4988-8f1c-b8eccf8abd9c	Karn's Bastion
+73	06692cd9-ac2f-4a32-8fd1-043ba3c0fe71	Rapid Hybridization
+74	e018773f-95b3-49a3-9674-6f04ddef2092	Azorius Signet
+75	58257464-278e-45fa-8e0b-bcd9a7500bc1	Ash Barrens
+76	ac641490-ca14-48d7-8cc4-b69ce984befa	Preordain
+77	bd912666-f37f-4767-af6f-9e6d0fcccacf	Karplusan Forest
+78	5da7eea8-bb9e-47ce-a554-8a1ee058bd7a	Beast Whisperer
+79	df317532-7d36-40fd-938f-e972749c8792	Fyndhorn Elves
+80	1cb0610b-a731-42c2-b93f-0a29f63cebf4	Thrill of Possibility
+81	3a940dfa-a026-4969-8981-ef90cdfbe9ef	Ornithopter of Paradise
+82	5f42b67f-87fd-4f98-a0e8-0c8313f4bbc8	Shipwreck Marsh
+83	28b46183-c62f-47b1-9fee-3ba148202cab	Crop Rotation
+84	79ba18fd-f184-43c1-86df-56ee18ce806c	Secluded Courtyard
+85	185c70c1-8403-4ae5-b45d-3679d4ee092a	Rockfall Vale
+86	a784481f-eccb-4112-bb38-04a659319660	Pitiless Plunderer
+87	1b388371-f9ef-45b4-82a3-ca20a8cd7807	Dovin's Veto
+88	5eb8b497-ec9a-4a89-ad29-1ec3ca82da7c	Brushland
+89	78427103-9543-41fb-b6d4-72963fe87275	The Great Henge
+90	13575cf9-65c1-4861-b21e-eb2155e07766	Sensei's Divining Top
+91	0636b6c3-0662-420a-b30d-f0a14e7c512d	Mirkwood Bats
+92	a731e87b-8d99-4b64-8ee3-8e540d652366	Malakir Rebirth // Malakir Mire
+93	c6207f6a-a624-4754-88f5-dbe700c841ff	Sign in Blood
+94	76b003e0-15af-4f22-bdf2-1ade5430964a	Zulaport Cutthroat
+95	d79cbc61-6c15-48ea-bbba-3cffb819ccba	Sword of the Animist
+96	3dc364f3-3094-4660-80ca-9418588c7fde	Mithril Coat
+97	b8f566ea-8283-4afa-9ac8-737e26419283	Explore
+98	97407cd0-2bd2-4074-94d3-4ec3d243fa78	Rishkar's Expertise
+99	38f3b157-0df4-409b-89cc-086e1531cd5b	Gray Merchant of Asphodel
+100	34bcc217-dd91-45a0-90d7-a94d02f1f317	Growth Spiral

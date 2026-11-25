@@ -1,0 +1,9 @@
+(card "Mystic Remora"
+  (oracle-id "8a52f3c0-2552-4425-b2e3-5496eb2232a7")
+  (cost {U})
+  (types enchantment)
+  ; Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  (keyword cumulative-upkeep {1})
+  ; Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}.
+  (triggered (casts s (not creature) :by (opponents) :caster p)
+    (unless-pays p (cost {4}) (may :by you (draw you 1)))))

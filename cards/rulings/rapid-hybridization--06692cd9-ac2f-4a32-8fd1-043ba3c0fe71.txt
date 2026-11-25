@@ -1,0 +1,6 @@
+name: Rapid Hybridization
+oracle_id: 06692cd9-ac2f-4a32-8fd1-043ba3c0fe71
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): If the creature is an illegal target when Rapid Hybridization tries to resolve, it won't resolve and none of its effects will happen. No Frog Lizard token will be created.
+- 2013-07-01 (wotc): If Rapid Hybridization resolves and the creature isn't destroyed (perhaps because it has indestructible), its controller will still get the Frog Lizard token.

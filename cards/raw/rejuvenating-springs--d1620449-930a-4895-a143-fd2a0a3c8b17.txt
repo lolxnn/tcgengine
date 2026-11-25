@@ -1,0 +1,8 @@
+name: Rejuvenating Springs
+oracle_id: d1620449-930a-4895-a143-fd2a0a3c8b17
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you have two or more opponents.
+  {T}: Add {G} or {U}.

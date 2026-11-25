@@ -1,0 +1,5 @@
+name: Vampiric Tutor
+oracle_id: ededbdae-d9dc-4206-9335-d7158f2d7700
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): The "shuffle and put the card on top" is a single action. If an effect causes the top card of the library to be face up, the second card down is not revealed.

@@ -1,0 +1,8 @@
+name: Idol of Oblivion
+oracle_id: c232d974-9c65-4bce-b045-e5a7cc0c62e0
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Draw a card. Activate only if you created a token this turn.
+  {8}, {T}, Sacrifice this artifact: Create a 10/10 colorless Eldrazi creature token.

@@ -1,0 +1,5 @@
+name: Sea of Clouds
+oracle_id: 672e190d-8ea0-4a2e-b74f-5d35304631e4
+source: Scryfall rulings API
+
+- 2018-06-08 (wotc): If you began the game with two or more opponents but now only have one opponent left, these lands enter the battlefield tapped.

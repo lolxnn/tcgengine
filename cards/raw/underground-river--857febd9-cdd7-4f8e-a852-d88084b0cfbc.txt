@@ -1,0 +1,8 @@
+name: Underground River
+oracle_id: 857febd9-cdd7-4f8e-a852-d88084b0cfbc
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {U} or {B}. This land deals 1 damage to you.

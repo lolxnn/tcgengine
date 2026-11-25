@@ -1,0 +1,8 @@
+name: Llanowar Wastes
+oracle_id: 32116127-cf96-4a1b-8896-a1ebc087b597
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {B} or {G}. This land deals 1 damage to you.

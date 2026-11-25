@@ -1,0 +1,7 @@
+name: Windfall
+oracle_id: 08becc07-28bc-4a2f-a6b0-28a2998d2f50
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way.

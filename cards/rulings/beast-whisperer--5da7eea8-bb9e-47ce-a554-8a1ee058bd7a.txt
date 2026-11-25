@@ -1,0 +1,5 @@
+name: Beast Whisperer
+oracle_id: 5da7eea8-bb9e-47ce-a554-8a1ee058bd7a
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

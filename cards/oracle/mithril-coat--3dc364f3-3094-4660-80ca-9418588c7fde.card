@@ -1,0 +1,18 @@
+(card "Mithril Coat"
+  (oracle-id "3dc364f3-3094-4660-80ca-9418588c7fde")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Flash
+  (keyword flash)
+  ; Indestructible
+  (keyword indestructible)
+  ; When Mithril Coat enters, attach it to target legendary creature you control.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (supertype legendary) (controlled-by you))))
+    (attach this t))
+  ; Equipped creature has indestructible.
+  (static (affect (enchanted) (add-ability (keyword indestructible))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

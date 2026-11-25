@@ -1,0 +1,7 @@
+(card "Karplusan Forest"
+  (oracle-id "bd912666-f37f-4767-af6f-9e6d0fcccacf")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {R} or {G}. This land deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of R G)) (damage this 1 you)))

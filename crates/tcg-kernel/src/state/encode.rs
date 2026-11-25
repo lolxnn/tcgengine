@@ -225,6 +225,10 @@ impl State {
                     s.u64(*v as u64);
                 }
             }
+            if let Some(v) = &l.memory {
+                s.u8(0x61);
+                v.canon(s);
+            }
             // 113.7a: a spell's last stack state (only for spells).
             if let Some(sp) = &l.spell {
                 s.u8(0x53);

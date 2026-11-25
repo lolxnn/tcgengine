@@ -1,0 +1,7 @@
+(card "Karn's Bastion"
+  (oracle-id "9fb8cd81-403a-4988-8f1c-b8eccf8abd9c")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {4}, {T}: Proliferate.
+  (activated (cost {4} (tap)) (proliferate you)))

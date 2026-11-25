@@ -1,0 +1,6 @@
+name: Mystic Remora
+oracle_id: 8a52f3c0-2552-4425-b2e3-5496eb2232a7
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): Cumulative upkeep is a triggered ability that imposes an increasing cost on a permanent. "Cumulative upkeep [cost]" means "At the beginning of your upkeep, if this permanent is on the battlefield, put an age counter on this permanent. Then you may pay [cost] for each age counter on it. If you don't, sacrifice it."
+- 2025-10-02 (wotc): Paying cumulative upkeep is always optional. If it's not paid, the permanent with cumulative upkeep is sacrificed. Partial payments of the total cumulative upkeep cost can't be made. For example, if Mystic Remora has three age counters on it when its cumulative upkeep ability triggers, it gets another age counter and then its controller chooses to either pay {4} or sacrifice it.

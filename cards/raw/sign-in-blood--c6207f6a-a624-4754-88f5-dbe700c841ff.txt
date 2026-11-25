@@ -1,0 +1,7 @@
+name: Sign in Blood
+oracle_id: c6207f6a-a624-4754-88f5-dbe700c841ff
+layout: normal
+mana_cost: {B}{B}
+type_line: Sorcery
+oracle_text:
+  Target player draws two cards and loses 2 life.

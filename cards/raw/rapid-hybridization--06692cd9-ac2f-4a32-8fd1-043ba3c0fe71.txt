@@ -1,0 +1,7 @@
+name: Rapid Hybridization
+oracle_id: 06692cd9-ac2f-4a32-8fd1-043ba3c0fe71
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Destroy target creature. It can't be regenerated. That creature's controller creates a 3/3 green Frog Lizard creature token.

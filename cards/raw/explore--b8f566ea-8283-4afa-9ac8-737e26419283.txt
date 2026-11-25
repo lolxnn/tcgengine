@@ -1,0 +1,8 @@
+name: Explore
+oracle_id: b8f566ea-8283-4afa-9ac8-737e26419283
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  You may play an additional land this turn.
+  Draw a card.

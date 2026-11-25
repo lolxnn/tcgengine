@@ -1,0 +1,10 @@
+(card "Dreamroot Cascade"
+  (oracle-id "dd8538e6-cd5f-4a88-aff5-eb5e76ce8ddb")
+  (types land)
+  ; This land enters tapped unless you control two or more other lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (controlled-by you) other))) 2)
+      (modify tapped)))
+  ; {T}: Add {G} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of G U))))

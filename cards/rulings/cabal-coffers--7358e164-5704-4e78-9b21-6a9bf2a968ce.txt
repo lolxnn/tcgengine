@@ -1,0 +1,5 @@
+name: Cabal Coffers
+oracle_id: 7358e164-5704-4e78-9b21-6a9bf2a968ce
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): The mana ability of Cabal Coffers counts each land you control with the subtype Swamp, not just ones named Swamp.

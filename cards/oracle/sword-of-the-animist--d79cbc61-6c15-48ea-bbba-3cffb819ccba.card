@@ -1,0 +1,16 @@
+(card "Sword of the Animist"
+  (oracle-id "d79cbc61-6c15-48ea-bbba-3cffb819ccba")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; Whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (triggered (attacks x (is (enchanted)))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

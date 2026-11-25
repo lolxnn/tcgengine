@@ -1,0 +1,7 @@
+(card "Llanowar Wastes"
+  (oracle-id "32116127-cf96-4a1b-8896-a1ebc087b597")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {B} or {G}. This land deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of B G)) (damage this 1 you)))

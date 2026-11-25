@@ -1,0 +1,10 @@
+(card "Worldly Tutor"
+  (oracle-id "e8863518-0bfa-49c3-8c6e-6c9116a81051")
+  (cost {G})
+  (types instant)
+  ; Search your library for a creature card, reveal it, then shuffle and put the card on top.
+  (spell
+    (search c you library creature 1)
+    (reveal c)
+    (shuffle you)
+    (move c :to library)))

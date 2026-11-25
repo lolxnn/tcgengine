@@ -1,0 +1,9 @@
+name: The Great Henge
+oracle_id: 78427103-9543-41fb-b6d4-72963fe87275
+layout: normal
+mana_cost: {7}{G}{G}
+type_line: Legendary Artifact
+oracle_text:
+  This spell costs {X} less to cast, where X is the greatest power among creatures you control.
+  {T}: Add {G}{G}. You gain 2 life.
+  Whenever a nontoken creature you control enters, put a +1/+1 counter on it and draw a card.

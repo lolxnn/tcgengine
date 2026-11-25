@@ -1,0 +1,9 @@
+(card "Sign in Blood"
+  (oracle-id "c6207f6a-a624-4754-88f5-dbe700c841ff")
+  (cost {B}{B})
+  (types sorcery)
+  ; Target player draws two cards and loses 2 life.
+  (spell
+    (target p (players))
+    (draw p 2)
+    (lose-life p 2)))

@@ -1,0 +1,10 @@
+(card "Sea of Clouds"
+  (oracle-id "672e190d-8ea0-4a2e-b74f-5d35304631e4")
+  (types land)
+  ; This land enters tapped unless you have two or more opponents.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (opponents)) 2)
+      (modify tapped)))
+  ; {T}: Add {W} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of W U))))

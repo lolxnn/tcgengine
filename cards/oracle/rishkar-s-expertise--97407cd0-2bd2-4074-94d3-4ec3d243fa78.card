@@ -1,0 +1,10 @@
+(card "Rishkar's Expertise"
+  (oracle-id "97407cd0-2bd2-4074-94d3-4ec3d243fa78")
+  (cost {4}{G}{G})
+  (types sorcery)
+  ; Draw cards equal to the greatest power among creatures you control.
+  ; You may cast a spell with mana value 5 or less from your hand without paying its mana cost.
+  (spell
+    (draw you (max-over c (permanents (and creature (controlled-by you))) (power c)))
+    (choose c (objects hand (and (owned-by you) (as-spell (mana-value <= 5)))) :by you :up-to 1)
+    (for-each o c (may :by you (play-free o :as-spell (mana-value <= 5))))))

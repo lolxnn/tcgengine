@@ -1,0 +1,7 @@
+name: Ghostly Prison
+oracle_id: e828b189-0e8f-43b8-b909-4c23e742e028
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.

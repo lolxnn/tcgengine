@@ -1,0 +1,8 @@
+(card "Luxury Suite"
+  (oracle-id "819e1765-8325-4e6f-89c1-63ea86de369f")
+  (types land)
+  ; This land enters tapped unless you have two or more opponents.
+  ; (The opponents you have now, not at the start of the game, ruling.)
+  (static (replace (enters x (is this)) :if (< (count (opponents)) 2) (modify tapped)))
+  ; {T}: Add {B} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of B R))))

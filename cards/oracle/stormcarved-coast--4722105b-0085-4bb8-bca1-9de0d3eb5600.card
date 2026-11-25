@@ -1,0 +1,10 @@
+(card "Stormcarved Coast"
+  (oracle-id "4722105b-0085-4bb8-bca1-9de0d3eb5600")
+  (types land)
+  ; This land enters tapped unless you control two or more other lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (controlled-by you) other))) 2)
+      (modify tapped)))
+  ; {T}: Add {U} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of U R))))

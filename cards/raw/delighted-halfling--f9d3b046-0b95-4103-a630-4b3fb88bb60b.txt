@@ -1,0 +1,9 @@
+name: Delighted Halfling
+oracle_id: f9d3b046-0b95-4103-a630-4b3fb88bb60b
+layout: normal
+mana_cost: {G}
+type_line: Creature — Halfling Citizen
+power/toughness: 1/2
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered.

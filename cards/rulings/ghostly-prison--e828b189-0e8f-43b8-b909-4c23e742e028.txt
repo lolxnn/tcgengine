@@ -1,0 +1,6 @@
+name: Ghostly Prison
+oracle_id: e828b189-0e8f-43b8-b909-4c23e742e028
+source: Scryfall rulings API
+
+- 2007-02-01 (wotc): In the Two-Headed Giant format, you still only have to pay once per creature.
+- 2014-02-01 (wotc): Unless some effect explicitly says otherwise, a creature that can't attack you can still attack a planeswalker you control.

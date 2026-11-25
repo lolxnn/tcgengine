@@ -1,0 +1,13 @@
+(card "Assassin's Trophy"
+  (oracle-id "ac10d218-f9a6-4058-9cda-a15ca1b0b7b5")
+  (cost {B}{G})
+  (types instant)
+  ; Destroy target permanent an opponent controls. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle.
+  (spell
+    (target t (permanents (controlled-by (opponents))))
+    (let q (controller-of t))
+    (destroy t)
+    (may :by q
+      (search c q library (and land (supertype basic)) 1)
+      (move c :to battlefield)
+      (shuffle q))))

@@ -1,0 +1,8 @@
+name: Vault of Champions
+oracle_id: ebc5ac83-08d4-4d6b-b840-0c4ba71a38ab
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you have two or more opponents.
+  {T}: Add {W} or {B}.

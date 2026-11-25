@@ -1,0 +1,8 @@
+name: Battlefield Forge
+oracle_id: 6b75b94e-83b7-457e-ac41-7ca90b5a59aa
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {R} or {W}. This land deals 1 damage to you.

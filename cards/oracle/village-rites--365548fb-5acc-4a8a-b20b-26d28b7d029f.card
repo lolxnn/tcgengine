@@ -1,0 +1,9 @@
+(card "Village Rites"
+  (oracle-id "365548fb-5acc-4a8a-b20b-26d28b7d029f")
+  (cost {B})
+  (types instant)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; Draw two cards.
+  (spell
+    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (draw you 2)))

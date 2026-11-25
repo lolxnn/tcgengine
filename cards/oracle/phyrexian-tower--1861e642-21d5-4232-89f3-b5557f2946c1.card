@@ -1,0 +1,8 @@
+(card "Phyrexian Tower"
+  (oracle-id "1861e642-21d5-4232-89f3-b5557f2946c1")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Sacrifice a creature: Add {B}{B}.
+  (activated (cost (tap) (sacrifice s (permanents (and creature (controlled-by you))))) (add-mana you {B}{B})))

@@ -1,0 +1,8 @@
+name: Training Center
+oracle_id: e3570ac7-c593-40e3-bbd6-ec3da6d8158d
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you have two or more opponents.
+  {T}: Add {U} or {R}.

@@ -1,0 +1,8 @@
+name: Victimize
+oracle_id: 240e85d3-e495-4877-8609-4b4056c402f7
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): As Victimize resolves, you must sacrifice a creature if able. You can't change your mind and choose not to sacrifice anything.
+- 2020-11-10 (wotc): If one of the targeted creature cards is an illegal target (for instance, because it has left your graveyard before Victimize resolves), you'll still sacrifice a creature and put the other card onto the battlefield. If both are illegal targets, Victimize won't resolve. You won't sacrifice a creature.
+- 2020-11-10 (wotc): The creature you sacrifice isn't chosen until Victimize resolves. You can't return the creature you sacrifice because it will still be on the battlefield at the time targets are chosen.
+- 2020-11-10 (wotc): You must choose two targets. You can't cast Victimize targeting only one creature card.

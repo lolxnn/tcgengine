@@ -1,0 +1,9 @@
+name: Big Score
+oracle_id: a5cbd257-c836-493e-bb1a-76242619dea2
+layout: normal
+mana_cost: {3}{R}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, discard a card.
+  Draw two cards and create two Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

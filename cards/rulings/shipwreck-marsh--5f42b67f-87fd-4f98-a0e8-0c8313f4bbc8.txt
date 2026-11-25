@@ -1,0 +1,5 @@
+name: Shipwreck Marsh
+oracle_id: 5f42b67f-87fd-4f98-a0e8-0c8313f4bbc8
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): If this land enters the battlefield at the same time as any number of other lands, those other lands are not counted when determining if this land enters the battlefield tapped or untapped.

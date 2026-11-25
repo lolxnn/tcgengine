@@ -1,0 +1,5 @@
+name: Idol of Oblivion
+oracle_id: c232d974-9c65-4bce-b045-e5a7cc0c62e0
+source: Scryfall rulings API
+
+- 2019-08-23 (wotc): You can activate Idol of Oblivion's first ability even if the token you've created was created before Idol of Oblivion entered the battlefield or if the token has left the battlefield.

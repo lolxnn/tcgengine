@@ -1,0 +1,16 @@
+(card "Mana Vault"
+  (oracle-id "736892cb-a34b-4bb9-b56c-e26e3db207a2")
+  (cost {1})
+  (types artifact)
+  ; This artifact doesn't untap during your untap step.
+  (static (forbid (untaps u (is this) :untap-step)))
+  ; At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.
+  (triggered (step-begins upkeep :of you)
+    (as paid (pay (cost {4}) :by you :optional))
+    (if paid (untap this)))
+  ; At the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.
+  ; (On resolution, as it last existed if it has left, 608.2h.)
+  (triggered (step-begins draw :of you) :if (was this tapped)
+    (damage this 1 you))
+  ; {T}: Add {C}{C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C}{C})))

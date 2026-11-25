@@ -1,0 +1,15 @@
+(card "Professional Face-Breaker"
+  (oracle-id "04152e7a-969c-4858-841b-0a569a9fc1bf")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 3)
+  ; Menace
+  (keyword menace)
+  ; Whenever one or more creatures you control deal combat damage to a player, create a Treasure token.
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat) :each-player)
+    (create-treasures 1))
+  ; Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn.
+  (activated (cost (sacrifice t (permanents (and (subtype treasure) (controlled-by you)))))
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play)))))

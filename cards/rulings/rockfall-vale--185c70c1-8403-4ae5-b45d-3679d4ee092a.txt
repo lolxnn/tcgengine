@@ -1,0 +1,5 @@
+name: Rockfall Vale
+oracle_id: 185c70c1-8403-4ae5-b45d-3679d4ee092a
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): If this land enters the battlefield at the same time as any number of other lands, those other lands are not counted when determining if this land enters the battlefield tapped or untapped.

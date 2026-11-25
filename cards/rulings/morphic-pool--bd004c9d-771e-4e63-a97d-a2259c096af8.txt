@@ -1,0 +1,5 @@
+name: Morphic Pool
+oracle_id: bd004c9d-771e-4e63-a97d-a2259c096af8
+source: Scryfall rulings API
+
+- 2018-06-08 (wotc): If you began the game with two or more opponents but now only have one opponent left, these lands enter the battlefield tapped.

@@ -1,0 +1,10 @@
+(card "Rockfall Vale"
+  (oracle-id "185c70c1-8403-4ae5-b45d-3679d4ee092a")
+  (types land)
+  ; This land enters tapped unless you control two or more other lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (controlled-by you) other))) 2)
+      (modify tapped)))
+  ; {T}: Add {R} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of R G))))

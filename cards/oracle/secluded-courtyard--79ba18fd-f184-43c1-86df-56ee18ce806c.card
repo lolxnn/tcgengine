@@ -1,0 +1,10 @@
+(card "Secluded Courtyard"
+  (oracle-id "79ba18fd-f184-43c1-86df-56ee18ce806c")
+  (types land)
+  ; As this land enters, choose a creature type.
+  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type or activate an ability of a creature source of the chosen type.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :only (and creature (subtype-value (chosen))))))

@@ -1236,6 +1236,64 @@ fn subtype_value_of_a_choice() {
     assert_eq!(d.game.life(P0) - 20, 12, "a changeling in the graveyard too (604.3)");
 }
 
+/// The type chosen by a permanent that has left is its last known one: for its ability still on the
+/// stack, and for what its mana may be spent on.
+/// CR: 608.2h, 106.6
+#[test]
+fn chosen_value_of_a_permanent_that_left() {
+    let src = format!(
+        "{HERALDS}\n{}",
+        r#"(card "Test Recruit" (cost {G}) (types creature) (subtypes advisor) (pt 1 1))
+(card "Test Cub" (cost {G}) (types creature) (subtypes bear) (pt 1 1))
+(card "Test Herald" (cost {0}) (types enchantment)
+  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (activated (cost {0} (sacrifice s (permanents (is this))))
+    (gain-life you (count (permanents (and creature (subtype-value (chosen))))))))
+(card "Test Court" (cost {0}) (types enchantment)
+  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (activated (cost (sacrifice s (permanents (is this))))
+    (add-mana you {G} :only (and creature (subtype-value (chosen))))))"#
+    );
+    let enter = |name: &'static str| {
+        let p0 = Spec {
+            battlefield: vec!["Test Advisor", "Test Shifter", "Runeclaw Bear"],
+            hand: vec![name, "Test Recruit", "Test Cub"],
+            ..Spec::default()
+        };
+        let mut d = start(&src, vec![p0, Spec::default()]);
+        d.cast(P0, name, &[], vec![]);
+        d.pass_until(|g| !matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority)));
+        let l = legal(&d);
+        d.answer(l[0].clone());
+        idle(&mut d);
+        d
+    };
+    let mut d = enter("Test Herald");
+    let herald = named(&d, "Test Herald");
+    d.activate(herald);
+    d.pay(vec![Response::Object(herald)]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 22, "the Advisor and the changeling");
+
+    let mut d = enter("Test Court");
+    let court = named(&d, "Test Court");
+    let mana = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == court))
+        .expect("its mana ability");
+    d.answer(mana);
+    while !matches!(d.pending(), DecisionKind::Priority) {
+        let l = legal(&d);
+        d.answer(l[0].clone());
+    }
+    let castable = |d: &Driver, n: &str| {
+        let o = d.find(P0, n, false);
+        legal(d).iter().any(|r| matches!(r, Response::Cast(x) if *x == o))
+    };
+    assert!(castable(&d, "Test Recruit"), "a creature spell of the chosen type");
+    assert!(!castable(&d, "Test Cub"), "another type");
+}
+
 /// A spell that targets one creature twice targets only that creature; with a player or another
 /// creature among its targets it doesn't.
 /// CR: 115.9b, 115.9c

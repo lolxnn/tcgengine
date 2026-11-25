@@ -1,0 +1,14 @@
+(card "Mystic Sanctuary"
+  (oracle-id "17b60106-a4c7-410a-8ac3-ec8e74e29a7c")
+  (types land)
+  (subtypes island)
+  ; ({T}: Add {U}.)
+  ; This land enters tapped unless you control three or more other Islands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and (subtype island) (controlled-by you) other))) 3)
+      (modify tapped)))
+  ; When this land enters untapped, you may put target instant or sorcery card from your graveyard on top of your library.
+  (triggered (enters x (and (is this) (not tapped)))
+    (target t (cards-in you graveyard (or instant sorcery)))
+    (may :by you (move t :to library :position top))))

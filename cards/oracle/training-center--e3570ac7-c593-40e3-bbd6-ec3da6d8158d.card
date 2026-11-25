@@ -1,0 +1,10 @@
+(card "Training Center"
+  (oracle-id "e3570ac7-c593-40e3-bbd6-ec3da6d8158d")
+  (types land)
+  ; This land enters tapped unless you have two or more opponents.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (opponents)) 2)
+      (modify tapped)))
+  ; {T}: Add {U} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of U R))))

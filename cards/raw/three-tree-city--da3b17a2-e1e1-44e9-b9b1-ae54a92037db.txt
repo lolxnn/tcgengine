@@ -1,0 +1,9 @@
+name: Three Tree City
+oracle_id: da3b17a2-e1e1-44e9-b9b1-ae54a92037db
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  As Three Tree City enters, choose a creature type.
+  {T}: Add {C}.
+  {2}, {T}: Choose a color. Add an amount of mana of that color equal to the number of creatures you control of the chosen type.

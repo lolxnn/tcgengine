@@ -1,0 +1,12 @@
+name: Mithril Coat
+oracle_id: 3dc364f3-3094-4660-80ca-9418588c7fde
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Flash
+  Indestructible
+  When Mithril Coat enters, attach it to target legendary creature you control.
+  Equipped creature has indestructible.
+  Equip {3}
+keywords: Indestructible, Equip, Flash

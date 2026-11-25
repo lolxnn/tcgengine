@@ -1,0 +1,5 @@
+name: Crop Rotation
+oracle_id: 28b46183-c62f-47b1-9fee-3ba148202cab
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): You can’t cast Crop Rotation without sacrificing a land, and you can’t sacrifice additional lands.

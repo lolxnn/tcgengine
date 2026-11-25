@@ -523,7 +523,8 @@ The coordinator then:
   (`cards/scenarios/README.md` has the format and how a failure is judged). The gate runs them.
 - **Blind check:** before a batch is accepted, another agent converts 10 to 20% of its cards again from
   a copy without them (`scripts/census-blind.py`; the list leaves out every card of the batch, and the
-  agent looks forms up with `lang-ref.py --cards COPY NAME`, whose examples come from that copy); compare with `tcg ir` and judge each difference by
+  agent looks forms up with `lang-ref.py --cards COPY NAME`, whose examples come from that copy; it may
+  read the compiler and `docs/language-reference.md`, which hold no card); compare with `tcg ir` and judge each difference by
   the rules. Search the pool for the pattern of each mistake found, and make it a rule of
   `scripts/card-lint.py` when it can be seen mechanically.
 - `scripts/check.sh commit` (the test-loop skill): random games over the whole pool exercise

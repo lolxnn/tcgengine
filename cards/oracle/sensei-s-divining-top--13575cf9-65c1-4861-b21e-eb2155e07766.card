@@ -1,0 +1,13 @@
+(card "Sensei's Divining Top"
+  (oracle-id "13575cf9-65c1-4861-b21e-eb2155e07766")
+  (cost {1})
+  (types artifact)
+  ; {1}: Look at the top three cards of your library, then put them back in any order.
+  (activated (cost {1})
+    (look-at you (top-of-library you 3))
+    (choose cs (top-of-library you 3) :by you :count 3 :hidden :in-order)
+    (move cs :to library))
+  ; {T}: Draw a card, then put this artifact on top of its owner's library.
+  (activated (cost (tap))
+    (draw you 1)
+    (move this :to library)))

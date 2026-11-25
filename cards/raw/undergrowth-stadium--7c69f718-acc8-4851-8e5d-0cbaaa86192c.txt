@@ -1,0 +1,8 @@
+name: Undergrowth Stadium
+oracle_id: 7c69f718-acc8-4851-8e5d-0cbaaa86192c
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you have two or more opponents.
+  {T}: Add {B} or {G}.

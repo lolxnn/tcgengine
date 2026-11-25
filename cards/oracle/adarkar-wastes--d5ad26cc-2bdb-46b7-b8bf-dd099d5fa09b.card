@@ -1,0 +1,7 @@
+(card "Adarkar Wastes"
+  (oracle-id "d5ad26cc-2bdb-46b7-b8bf-dd099d5fa09b")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {W} or {U}. This land deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of W U)) (damage this 1 you)))

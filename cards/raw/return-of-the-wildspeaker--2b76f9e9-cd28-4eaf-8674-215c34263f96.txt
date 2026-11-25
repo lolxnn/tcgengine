@@ -1,0 +1,9 @@
+name: Return of the Wildspeaker
+oracle_id: 2b76f9e9-cd28-4eaf-8674-215c34263f96
+layout: normal
+mana_cost: {4}{G}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Draw cards equal to the greatest power among non-Human creatures you control.
+  • Non-Human creatures you control get +3/+3 until end of turn.

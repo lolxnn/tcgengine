@@ -1,0 +1,6 @@
+name: Battlefield Forge
+oracle_id: 6b75b94e-83b7-457e-ac41-7ca90b5a59aa
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): Like most lands, each land in this cycle is colorless. The damage dealt to you is dealt by a colorless source.
+- 2015-06-22 (wotc): The damage dealt to you is part of the second mana ability. It doesn't use the stack and can't be responded to.

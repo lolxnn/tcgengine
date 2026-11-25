@@ -1,0 +1,9 @@
+(card "Idol of Oblivion"
+  (oracle-id "c232d974-9c65-4bce-b045-e5a7cc0c62e0")
+  (cost {2})
+  (types artifact)
+  ; {T}: Draw a card. Activate only if you created a token this turn.
+  (activated (cost (tap)) :if (> (this-turn (tokens-created you)) 0) (draw you 1))
+  ; {8}, {T}, Sacrifice this artifact: Create a 10/10 colorless Eldrazi creature token.
+  (activated (cost {8} (tap) (sacrifice s (permanents (is this))))
+    (create-tokens 1 (token "Eldrazi" (types creature) (subtypes eldrazi) (pt 10 10)))))

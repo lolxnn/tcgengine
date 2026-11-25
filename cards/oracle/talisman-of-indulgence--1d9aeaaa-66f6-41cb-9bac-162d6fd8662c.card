@@ -1,0 +1,8 @@
+(card "Talisman of Indulgence"
+  (oracle-id "1d9aeaaa-66f6-41cb-9bac-162d6fd8662c")
+  (cost {2})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {B} or {R}. This artifact deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of B R)) (damage this 1 you)))

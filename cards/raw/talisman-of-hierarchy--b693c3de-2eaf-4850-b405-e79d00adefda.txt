@@ -1,0 +1,8 @@
+name: Talisman of Hierarchy
+oracle_id: b693c3de-2eaf-4850-b405-e79d00adefda
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {W} or {B}. This artifact deals 1 damage to you.

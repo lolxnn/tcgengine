@@ -1,0 +1,10 @@
+name: Ornithopter of Paradise
+oracle_id: 3a940dfa-a026-4969-8981-ef90cdfbe9ef
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Thopter
+power/toughness: 0/2
+oracle_text:
+  Flying
+  {T}: Add one mana of any color.
+keywords: Flying

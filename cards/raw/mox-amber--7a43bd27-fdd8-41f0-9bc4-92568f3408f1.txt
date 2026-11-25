@@ -1,0 +1,7 @@
+name: Mox Amber
+oracle_id: 7a43bd27-fdd8-41f0-9bc4-92568f3408f1
+layout: normal
+mana_cost: {0}
+type_line: Legendary Artifact
+oracle_text:
+  {T}: Add one mana of any color among legendary creatures and planeswalkers you control.

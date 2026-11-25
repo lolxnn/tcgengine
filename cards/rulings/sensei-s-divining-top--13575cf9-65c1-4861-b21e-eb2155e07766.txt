@@ -1,0 +1,6 @@
+name: Sensei's Divining Top
+oracle_id: 13575cf9-65c1-4861-b21e-eb2155e07766
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): If Sensei's Divining Top leaves the battlefield while its second ability is on the stack, you'll draw a card and leave Sensei's Divining Top in the zone it's moved to.
+- 2016-06-08 (wotc): Sensei's Divining Top's second ability may be activated in response to its first ability. If so, you'll draw a card, put Sensei's Divining Top on top of your library, and then look at the top three cards and rearrange them.

@@ -1,0 +1,9 @@
+(card "Anguished Unmaking"
+  (oracle-id "ad09b3c3-c8e7-481c-8c45-e7f234935117")
+  (cost {1}{W}{B})
+  (types instant)
+  ; Exile target nonland permanent. You lose 3 life.
+  (spell
+    (target t (permanents (not land)))
+    (exile t)
+    (lose-life you 3)))

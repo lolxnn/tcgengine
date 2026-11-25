@@ -1,0 +1,10 @@
+name: Boros Charm
+oracle_id: 2679d0dd-ba30-4a1c-b6a0-b3ac6c790496
+layout: normal
+mana_cost: {R}{W}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Boros Charm deals 4 damage to target player or planeswalker.
+  • Permanents you control gain indestructible until end of turn.
+  • Target creature gains double strike until end of turn.

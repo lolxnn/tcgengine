@@ -1,0 +1,8 @@
+name: Bountiful Promenade
+oracle_id: 761cb262-f83b-4a99-9345-b773182a7671
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you have two or more opponents.
+  {T}: Add {G} or {W}.

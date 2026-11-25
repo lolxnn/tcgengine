@@ -1,0 +1,8 @@
+name: Nykthos, Shrine to Nyx
+oracle_id: 84dc18f0-8225-4b40-a165-b10321e41769
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color. (Your devotion to a color is the number of mana symbols of that color in the mana costs of permanents you control.)

@@ -1,0 +1,11 @@
+name: Farewell
+oracle_id: 4eb813fd-2d5a-4b02-8193-662681ef4e7d
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Choose one or more —
+  • Exile all artifacts.
+  • Exile all creatures.
+  • Exile all enchantments.
+  • Exile all graveyards.

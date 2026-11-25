@@ -1,0 +1,16 @@
+(card "Gemstone Caverns"
+  (oracle-id "c0adbddc-b070-4c5f-afe0-0474c72a9251")
+  (supertypes legendary)
+  (types land)
+  ; If this card is in your opening hand and you're not the starting player, you may begin the game with Gemstone Caverns on the battlefield with a luck counter on it. If you do, exile a card from your hand.
+  ; (Before the first turn the active player is the starting player, 103.1.)
+  (opening-hand
+    (if (not (your-turn))
+      (move this :to battlefield :with-counters luck 1)
+      (choose c (cards-in you hand) :by you)
+      (exile c)))
+  ; {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+  (activated (cost (tap))
+    (if (> (counters this luck) 0)
+      (add-mana you (one-of W U B R G))
+      :else (add-mana you {C}))))

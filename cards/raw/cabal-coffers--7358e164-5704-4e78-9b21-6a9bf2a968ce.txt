@@ -1,0 +1,7 @@
+name: Cabal Coffers
+oracle_id: 7358e164-5704-4e78-9b21-6a9bf2a968ce
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {2}, {T}: Add {B} for each Swamp you control.

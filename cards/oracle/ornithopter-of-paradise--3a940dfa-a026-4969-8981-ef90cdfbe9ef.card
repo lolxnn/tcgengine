@@ -1,0 +1,10 @@
+(card "Ornithopter of Paradise"
+  (oracle-id "3a940dfa-a026-4969-8981-ef90cdfbe9ef")
+  (cost {2})
+  (types artifact creature)
+  (subtypes thopter)
+  (pt 0 2)
+  ; Flying
+  (keyword flying)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

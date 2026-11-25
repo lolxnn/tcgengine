@@ -1,0 +1,7 @@
+name: Thran Dynamo
+oracle_id: a699c663-8131-4045-9265-a83e86609374
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}{C}{C}.

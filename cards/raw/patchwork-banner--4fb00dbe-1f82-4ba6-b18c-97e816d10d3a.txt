@@ -1,0 +1,9 @@
+name: Patchwork Banner
+oracle_id: 4fb00dbe-1f82-4ba6-b18c-97e816d10d3a
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  As this artifact enters, choose a creature type.
+  Creatures you control of the chosen type get +1/+1.
+  {T}: Add one mana of any color.

@@ -1,0 +1,10 @@
+name: Sword of the Animist
+oracle_id: d79cbc61-6c15-48ea-bbba-3cffb819ccba
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1.
+  Whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  Equip {2}
+keywords: Equip

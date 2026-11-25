@@ -1,0 +1,7 @@
+(card "Caves of Koilos"
+  (oracle-id "33de01e9-ce5a-42d4-afcb-343cd54a6d80")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {W} or {B}. This land deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of W B)) (damage this 1 you)))

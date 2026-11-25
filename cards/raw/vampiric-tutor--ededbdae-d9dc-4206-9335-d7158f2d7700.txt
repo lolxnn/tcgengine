@@ -1,0 +1,7 @@
+name: Vampiric Tutor
+oracle_id: ededbdae-d9dc-4206-9335-d7158f2d7700
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Search your library for a card, then shuffle and put that card on top. You lose 2 life.

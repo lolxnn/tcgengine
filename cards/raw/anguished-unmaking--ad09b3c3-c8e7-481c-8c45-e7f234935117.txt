@@ -1,0 +1,7 @@
+name: Anguished Unmaking
+oracle_id: ad09b3c3-c8e7-481c-8c45-e7f234935117
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Instant
+oracle_text:
+  Exile target nonland permanent. You lose 3 life.

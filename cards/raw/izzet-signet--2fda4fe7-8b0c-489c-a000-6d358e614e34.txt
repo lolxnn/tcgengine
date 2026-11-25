@@ -1,0 +1,7 @@
+name: Izzet Signet
+oracle_id: 2fda4fe7-8b0c-489c-a000-6d358e614e34
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Add {U}{R}.

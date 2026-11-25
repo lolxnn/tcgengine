@@ -1,0 +1,10 @@
+(card "Enlightened Tutor"
+  (oracle-id "c5229c17-b7be-4b05-b683-f2277edc4849")
+  (cost {W})
+  (types instant)
+  ; Search your library for an artifact or enchantment card, reveal it, then shuffle and put that card on top.
+  (spell
+    (search c you library (or artifact enchantment) 1)
+    (reveal c)
+    (shuffle you)
+    (move c :to library)))

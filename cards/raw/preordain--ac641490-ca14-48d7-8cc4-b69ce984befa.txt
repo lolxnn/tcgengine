@@ -1,0 +1,8 @@
+name: Preordain
+oracle_id: ac641490-ca14-48d7-8cc4-b69ce984befa
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Scry 2, then draw a card. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+keywords: Scry

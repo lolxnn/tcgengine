@@ -1,0 +1,8 @@
+name: Eternal Witness
+oracle_id: 30b24e8e-3b0e-4d8e-90f3-f66eb7c1858c
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Human Shaman
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, you may return target card from your graveyard to your hand.

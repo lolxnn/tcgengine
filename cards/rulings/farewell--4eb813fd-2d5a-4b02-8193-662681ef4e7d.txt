@@ -1,0 +1,5 @@
+name: Farewell
+oracle_id: 4eb813fd-2d5a-4b02-8193-662681ef4e7d
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If you choose more than one mode for Farewell, you perform the actions in the order written.

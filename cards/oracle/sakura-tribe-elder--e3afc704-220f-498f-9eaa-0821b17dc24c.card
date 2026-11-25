@@ -1,0 +1,11 @@
+(card "Sakura-Tribe Elder"
+  (oracle-id "e3afc704-220f-498f-9eaa-0821b17dc24c")
+  (cost {1}{G})
+  (types creature)
+  (subtypes snake shaman)
+  (pt 1 1)
+  ; Sacrifice this creature: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (search c you library (and land (supertype basic)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

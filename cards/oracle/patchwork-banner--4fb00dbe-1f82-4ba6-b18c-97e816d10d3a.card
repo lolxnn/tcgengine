@@ -1,0 +1,10 @@
+(card "Patchwork Banner"
+  (oracle-id "4fb00dbe-1f82-4ba6-b18c-97e816d10d3a")
+  (cost {3})
+  (types artifact)
+  ; As this artifact enters, choose a creature type.
+  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; Creatures you control of the chosen type get +1/+1.
+  (static (affect (permanents (and creature (controlled-by you) (subtype-value (chosen)))) (modify-pt 1 1)))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

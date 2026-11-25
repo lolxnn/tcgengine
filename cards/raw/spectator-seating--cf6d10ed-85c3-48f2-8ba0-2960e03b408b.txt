@@ -1,0 +1,8 @@
+name: Spectator Seating
+oracle_id: cf6d10ed-85c3-48f2-8ba0-2960e03b408b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you have two or more opponents.
+  {T}: Add {R} or {W}.

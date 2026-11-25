@@ -1,0 +1,8 @@
+(card "Undergrowth Stadium"
+  (oracle-id "7c69f718-acc8-4851-8e5d-0cbaaa86192c")
+  (types land)
+  ; This land enters tapped unless you have two or more opponents.
+  ; (The opponents you have now, not at the start of the game, ruling.)
+  (static (replace (enters x (is this)) :if (< (count (opponents)) 2) (modify tapped)))
+  ; {T}: Add {B} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of B G))))

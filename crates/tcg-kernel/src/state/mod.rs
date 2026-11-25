@@ -347,6 +347,9 @@ pub(crate) struct Lki {
     pub spell: Option<alloc::boxed::Box<(Object, StackData)>>,
     /// 608.2h, 707.2: what a copy of it is made from, when its definition alone doesn't say.
     pub copy: Option<alloc::boxed::Box<CopySource>>,
+    /// 608.2h: the value it remembered ("the chosen type" of a permanent that left with its
+    /// trigger on the stack or its restricted mana unspent).
+    pub memory: Option<Value>,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]

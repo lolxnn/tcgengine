@@ -1,0 +1,6 @@
+name: Gemstone Caverns
+oracle_id: c0adbddc-b070-4c5f-afe0-0474c72a9251
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): A player's "opening hand" is the hand of cards the player has after all players have taken mulligans. If players have any cards in hand that allow actions to be taken with them from a player's opening hand, the starting player takes all such actions first in any order, followed by each other player in turn order. Then the first turn begins.
+- 2021-03-19 (wotc): If multiple Gemstone Caverns are put onto the battlefield under a single player's control before the game begins, the "legend rule" won't put the extras into that player's graveyard until just before the starting player gets priority during the game's first upkeep step. There's no opportunity to tap the extras for mana.

@@ -1,0 +1,6 @@
+(card "Preordain"
+  (oracle-id "ac641490-ca14-48d7-8cc4-b69ce984befa")
+  (cost {U})
+  (types sorcery)
+  ; Scry 2, then draw a card.
+  (spell (scry you 2) (draw you 1)))

@@ -1,0 +1,5 @@
+name: Secluded Courtyard
+oracle_id: 79ba18fd-f184-43c1-86df-56ee18ce806c
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If Secluded Courtyard is somehow on the battlefield without a chosen type, mana from its second mana ability can't be spent on anything.

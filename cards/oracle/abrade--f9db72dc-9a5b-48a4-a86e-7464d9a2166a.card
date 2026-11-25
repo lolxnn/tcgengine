@@ -1,0 +1,11 @@
+(card "Abrade"
+  (oracle-id "f9db72dc-9a5b-48a4-a86e-7464d9a2166a")
+  (cost {1}{R})
+  (types instant)
+  ; Choose one —
+  ; • Abrade deals 3 damage to target creature.
+  ; • Destroy target artifact.
+  (spell
+    (choose-one
+      (mode (target t creature-permanent) (damage this 3 t))
+      (mode (target a (permanents artifact)) (destroy a)))))

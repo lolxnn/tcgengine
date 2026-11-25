@@ -1,0 +1,11 @@
+(card "Rapid Hybridization"
+  (oracle-id "06692cd9-ac2f-4a32-8fd1-043ba3c0fe71")
+  (cost {U})
+  (types instant)
+  ; Destroy target creature. It can't be regenerated. That creature's controller creates a 3/3 green Frog Lizard creature token.
+  (spell
+    (target t (permanents creature))
+    (let p (controller-of t))
+    (destroy t :no-regenerate)
+    (create-tokens 1
+      (token "Frog Lizard" (types creature) (subtypes frog lizard) (colors green) (pt 3 3)) :under p)))

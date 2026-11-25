@@ -1,0 +1,5 @@
+name: Patchwork Banner
+oracle_id: 4fb00dbe-1f82-4ba6-b18c-97e816d10d3a
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): You must choose an existing creature type, such as Bird or Wizard. Card types such as artifact can't be chosen.

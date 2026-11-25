@@ -1,0 +1,8 @@
+name: Karplusan Forest
+oracle_id: bd912666-f37f-4767-af6f-9e6d0fcccacf
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {R} or {G}. This land deals 1 damage to you.

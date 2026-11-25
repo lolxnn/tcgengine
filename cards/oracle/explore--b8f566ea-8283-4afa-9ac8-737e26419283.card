@@ -1,0 +1,9 @@
+(card "Explore"
+  (oracle-id "b8f566ea-8283-4afa-9ac8-737e26419283")
+  (cost {1}{G})
+  (types sorcery)
+  ; You may play an additional land this turn.
+  ; Draw a card.
+  (spell
+    (effect :end-of-turn (affect you (extra-land-drops 1)))
+    (draw you 1)))

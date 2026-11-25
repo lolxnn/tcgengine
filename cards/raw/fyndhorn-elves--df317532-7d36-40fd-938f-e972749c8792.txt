@@ -1,0 +1,8 @@
+name: Fyndhorn Elves
+oracle_id: df317532-7d36-40fd-938f-e972749c8792
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {G}.

@@ -1,0 +1,6 @@
+name: Undergrowth Stadium
+oracle_id: 7c69f718-acc8-4851-8e5d-0cbaaa86192c
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Count the number of opponents you currently have, not how many you started with. If your four-player game is down to you and a single opponent, the land enters the battlefield tapped.
+- 2020-11-10 (wotc): If an effect puts the land onto the battlefield tapped, having two or more opponents won't untap it.

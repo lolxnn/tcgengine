@@ -1,0 +1,8 @@
+name: Spire Garden
+oracle_id: 45fe016e-1a09-410c-bbe3-4663ba06c5b7
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you have two or more opponents.
+  {T}: Add {R} or {G}.

@@ -1,0 +1,10 @@
+(card "Shipwreck Marsh"
+  (oracle-id "5f42b67f-87fd-4f98-a0e8-0c8313f4bbc8")
+  (types land)
+  ; This land enters tapped unless you control two or more other lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (controlled-by you) other))) 2)
+      (modify tapped)))
+  ; {T}: Add {U} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of U B))))

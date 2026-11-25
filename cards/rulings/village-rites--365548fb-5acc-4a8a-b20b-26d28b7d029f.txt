@@ -1,0 +1,5 @@
+name: Village Rites
+oracle_id: 365548fb-5acc-4a8a-b20b-26d28b7d029f
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): You must sacrifice exactly one creature to cast this spell; you can't cast it without sacrificing a creature, and you can't sacrifice additional creatures.

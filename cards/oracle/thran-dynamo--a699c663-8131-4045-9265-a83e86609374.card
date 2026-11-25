@@ -1,0 +1,6 @@
+(card "Thran Dynamo"
+  (oracle-id "a699c663-8131-4045-9265-a83e86609374")
+  (cost {4})
+  (types artifact)
+  ; {T}: Add {C}{C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C}{C})))

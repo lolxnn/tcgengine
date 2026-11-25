@@ -1,0 +1,10 @@
+name: Mana Vault
+oracle_id: 736892cb-a34b-4bb9-b56c-e26e3db207a2
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  This artifact doesn't untap during your untap step.
+  At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.
+  At the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.
+  {T}: Add {C}{C}{C}.

@@ -1,0 +1,7 @@
+name: Prismatic Vista
+oracle_id: 032b8a0d-491a-4a12-ab9f-689010054d5b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}, Pay 1 life, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield, then shuffle.

@@ -1,0 +1,5 @@
+name: Pitiless Plunderer
+oracle_id: a784481f-eccb-4112-bb38-04a659319660
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): If Pitiless Plunderer dies at the same time as one or more other creatures you control, its ability will still trigger for each of those other creatures.

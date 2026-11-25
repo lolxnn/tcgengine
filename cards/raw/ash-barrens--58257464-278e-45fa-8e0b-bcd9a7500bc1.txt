@@ -1,0 +1,9 @@
+name: Ash Barrens
+oracle_id: 58257464-278e-45fa-8e0b-bcd9a7500bc1
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  Basic landcycling {1} ({1}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Basic landcycling, Typecycling, Cycling

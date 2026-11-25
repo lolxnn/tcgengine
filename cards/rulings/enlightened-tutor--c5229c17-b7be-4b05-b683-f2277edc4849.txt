@@ -1,0 +1,5 @@
+name: Enlightened Tutor
+oracle_id: c5229c17-b7be-4b05-b683-f2277edc4849
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): The "shuffle and put the card on top" is a single action. If an effect causes the top card of the library to be face up, the second card down is not revealed.

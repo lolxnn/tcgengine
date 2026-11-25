@@ -1,0 +1,7 @@
+(card "Sulfurous Springs"
+  (oracle-id "f5c38c01-4a40-469f-91a0-7479daf4e8e7")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {B} or {R}. This land deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of B R)) (damage this 1 you)))

@@ -1,0 +1,11 @@
+name: Professional Face-Breaker
+oracle_id: 04152e7a-969c-4858-841b-0a569a9fc1bf
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Warrior
+power/toughness: 2/3
+oracle_text:
+  Menace
+  Whenever one or more creatures you control deal combat damage to a player, create a Treasure token.
+  Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn.
+keywords: Treasure, Menace

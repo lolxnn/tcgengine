@@ -1,0 +1,15 @@
+(card "Farewell"
+  (oracle-id "4eb813fd-2d5a-4b02-8193-662681ef4e7d")
+  (cost {4}{W}{W})
+  (types sorcery)
+  ; Choose one or more —
+  ; • Exile all artifacts.
+  ; • Exile all creatures.
+  ; • Exile all enchantments.
+  ; • Exile all graveyards.
+  (spell
+    (choose-one :one-or-more
+      (mode (exile (permanents artifact)))
+      (mode (exile (permanents creature)))
+      (mode (exile (permanents enchantment)))
+      (mode (exile (objects graveyard any))))))

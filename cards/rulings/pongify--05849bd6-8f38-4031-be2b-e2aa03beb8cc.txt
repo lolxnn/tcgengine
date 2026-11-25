@@ -1,0 +1,5 @@
+name: Pongify
+oracle_id: 05849bd6-8f38-4031-be2b-e2aa03beb8cc
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If the target creature is an illegal target by the time Pongify tries to resolve, the spell won't resolve. No player creates an Ape token. If the target is legal but not destroyed (most likely because it has indestructible), its controller does create an Ape token.

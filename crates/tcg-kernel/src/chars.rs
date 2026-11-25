@@ -1557,7 +1557,7 @@ impl Game {
         n: &tcg_ir::Expr,
     ) -> i32 {
         if self.matches(ctx, env, card, pred) {
-            return self.eval(ctx, env, n).int() as i32;
+            return self.cost_delta(ctx, env, n);
         }
         if self.target_pricing.get().is_none() {
             return 0;
@@ -1565,7 +1565,18 @@ impl Game {
         self.target_probe.set(true);
         let could = self.matches(ctx, env, card, pred);
         self.target_probe.set(false);
-        if could { (self.eval(ctx, env, n).int() as i32).min(0) } else { 0 }
+        if could { self.cost_delta(ctx, env, n).min(0) } else { 0 }
+    }
+
+    /// The amount of a cost change: a reduction is compiled as `0 - N`. A negative N is zero
+    /// (107.1b: "costs {X} less, where X is this creature's power" of a creature with power -1).
+    fn cost_delta(&self, ctx: Ctx, env: &[crate::value::Value], n: &tcg_ir::Expr) -> i32 {
+        match n {
+            tcg_ir::Expr::Sub(zero, less) if **zero == tcg_ir::Expr::Int(0) => {
+                -(self.eval(ctx, env, less).int().max(0) as i32)
+            }
+            _ => self.eval(ctx, env, n).int().max(0) as i32,
+        }
     }
 
     /// 602.2b, 601.2f: an activated ability's cost with the changes to its source's abilities
@@ -1576,7 +1587,7 @@ impl Game {
         let mut min_one = false;
         for (pred, e, one, ctx, env) in &changes {
             if self.matches(*ctx, env, source, pred) {
-                n += self.eval(*ctx, env, e).int() as i32;
+                n += self.cost_delta(*ctx, env, e);
                 min_one |= *one;
             }
         }

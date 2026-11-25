@@ -1,0 +1,8 @@
+name: Village Rites
+oracle_id: 365548fb-5acc-4a8a-b20b-26d28b7d029f
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  Draw two cards.

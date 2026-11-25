@@ -1,0 +1,12 @@
+(card "Three Tree City"
+  (oracle-id "da3b17a2-e1e1-44e9-b9b1-ae54a92037db")
+  (supertypes legendary)
+  (types land)
+  ; As Three Tree City enters, choose a creature type.
+  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Choose a color. Add an amount of mana of that color equal to the number of creatures you control of the chosen type.
+  (activated (cost {2} (tap))
+    (add-mana you (one-of W U B R G)
+      :times (count (permanents (and creature (controlled-by you) (subtype-value (chosen))))))))

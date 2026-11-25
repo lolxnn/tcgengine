@@ -1,0 +1,11 @@
+(card "Victimize"
+  (oracle-id "240e85d3-e495-4877-8609-4b4056c402f7")
+  (cost {2}{B})
+  (types sorcery)
+  ; Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the chosen cards to the battlefield tapped.
+  (spell
+    (target ts (cards-in you graveyard creature) :count 2)
+    (choose c (permanents (and creature (controlled-by you))) :by you)
+    (as s (sacrifice c))
+    (if (exists s)
+      (move ts :to battlefield :tapped))))

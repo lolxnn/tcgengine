@@ -1,0 +1,7 @@
+name: Pongify
+oracle_id: 05849bd6-8f38-4031-be2b-e2aa03beb8cc
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Destroy target creature. It can't be regenerated. Its controller creates a 3/3 green Ape creature token.

@@ -1,0 +1,8 @@
+name: Shipwreck Marsh
+oracle_id: 5f42b67f-87fd-4f98-a0e8-0c8313f4bbc8
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or more other lands.
+  {T}: Add {U} or {B}.

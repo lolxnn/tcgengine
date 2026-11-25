@@ -1,0 +1,9 @@
+name: Abrade
+oracle_id: f9db72dc-9a5b-48a4-a86e-7464d9a2166a
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Abrade deals 3 damage to target creature.
+  • Destroy target artifact.

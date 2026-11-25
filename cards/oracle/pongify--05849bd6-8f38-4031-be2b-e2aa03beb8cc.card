@@ -1,0 +1,10 @@
+(card "Pongify"
+  (oracle-id "05849bd6-8f38-4031-be2b-e2aa03beb8cc")
+  (cost {U})
+  (types instant)
+  ; Destroy target creature. It can't be regenerated. Its controller creates a 3/3 green Ape creature token.
+  (spell
+    (target t (permanents creature))
+    (let p (controller-of t))
+    (destroy t :no-regenerate)
+    (create-tokens 1 (token "Ape" (types creature) (subtypes ape) (colors green) (pt 3 3)) :under p)))

@@ -1,0 +1,5 @@
+name: Luxury Suite
+oracle_id: 819e1765-8325-4e6f-89c1-63ea86de369f
+source: Scryfall rulings API
+
+- 2018-06-08 (wotc): If you began the game with two or more opponents but now only have one opponent left, these lands enter the battlefield tapped.

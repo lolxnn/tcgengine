@@ -1,0 +1,8 @@
+name: Luxury Suite
+oracle_id: 819e1765-8325-4e6f-89c1-63ea86de369f
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you have two or more opponents.
+  {T}: Add {B} or {R}.

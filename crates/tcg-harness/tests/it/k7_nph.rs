@@ -79,6 +79,43 @@ fn a_card_revealed_from_the_opening_hand() {
     assert_eq!(goblins, 1, "one Goblin at the first upkeep");
 }
 
+/// Gemstone Caverns in an opening hand: the player who isn't the starting player may begin with it on
+/// the battlefield with a luck counter, exiling a card from their hand; the starting player gets nothing.
+/// CR: 103.6, 103.6a, 103.1
+#[test]
+fn gemstone_caverns_isnt_for_the_starting_player() {
+    let hand = || Spec { hand: vec!["Gemstone Caverns", "Runeclaw Bear"], ..Spec::default() };
+    let mut d = tcg_harness::scenario_start(hand(), hand());
+    let mut yes = 0;
+    for _ in 0..60 {
+        if d.game.step() == Some(Step::PrecombatMain) && matches!(d.pending(), DecisionKind::Priority) {
+            break;
+        }
+        match d.pending() {
+            DecisionKind::YesNo { reason: Reason::OpeningHand(_) } => {
+                yes += 1;
+                d.answer(Response::Bool(true));
+            }
+            DecisionKind::ChoosePlayer { reason: Reason::StartingPlayer, .. } => d.answer(Response::Player(P0)),
+            _ => {
+                let mut l = Vec::new();
+                d.game.legal(&mut l);
+                let r = l.iter().find(|r| matches!(r, Response::Pass)).unwrap_or(&l[0]).clone();
+                d.answer(r);
+            }
+        }
+    }
+    assert!(yes > 0, "the opening-hand action is offered");
+    let v = d.game.view(Audience::Omniscient);
+    let caverns: Vec<_> =
+        v.battlefield.iter().filter(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Gemstone Caverns")).collect();
+    assert_eq!(caverns.len(), 1, "only one player's");
+    let start = d.game.active_player();
+    assert_ne!(d.game.chars(caverns[0].id).unwrap().controller, start);
+    assert!(caverns[0].counters.iter().any(|(k, n)| k == "luck" && *n == 1));
+    assert_eq!(v.exile.len(), 1, "a card exiled from that player's hand");
+}
+
 /// Melira: you can't get poison counters, your creatures can't have -1/-1 counters put on them.
 /// CR: 122.1
 #[test]

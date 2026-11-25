@@ -1683,6 +1683,22 @@ fn cost_changes_by_caster() {
     }
 }
 
+/// A reduction by a negative number is a reduction by zero, not an increase.
+/// CR: 107.1b, 601.2f
+#[test]
+fn a_negative_reduction_is_zero() {
+    let src = r#"(card "Test Weak" (cost {0}) (types creature) (pt -1 2)
+  (static (cost-reduction (and spell (controlled-by you)) (power this))))
+(card "Test Beast" (cost {1}{G}) (types creature) (pt 1 1) (keyword flash))"#;
+    for (forests, castable) in [(1, false), (2, true)] {
+        let mut b0 = vec!["Forest"; forests];
+        b0.push("Test Weak");
+        let d = two(src, side(b0, vec!["Test Beast"]), side(vec![], vec![]));
+        let can = legal(&d).contains(&Response::Cast(d.find(P0, "Test Beast", false)));
+        assert_eq!(can, castable, "{forests} Forests");
+    }
+}
+
 /// `ability-cost-reduction … :min-one`: the mana in the cost isn't reduced to less than one mana,
 /// a cost of {0} isn't raised to one, colored mana counts as the one; without it, to nothing. Only
 /// the sources it names.

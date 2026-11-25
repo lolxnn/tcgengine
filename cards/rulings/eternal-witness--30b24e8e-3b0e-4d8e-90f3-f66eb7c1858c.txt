@@ -1,0 +1,5 @@
+name: Eternal Witness
+oracle_id: 30b24e8e-3b0e-4d8e-90f3-f66eb7c1858c
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If a resolving spell puts Eternal Witness onto the battlefield, Eternal Witness's ability can target that card if it's put into your graveyard as it resolves.

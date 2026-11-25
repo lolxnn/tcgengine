@@ -92,6 +92,7 @@ impl Game {
                     designations: self.state.designations_of(id),
                     token: o.token,
                     tapped: o.tapped,
+                    memory: self.state.memory(id).cloned(),
                     copy: self
                         .copy_source(id)
                         .filter(|s| *s != crate::state::CopySource { card: o.card, ..Default::default() })

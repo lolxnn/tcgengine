@@ -1,0 +1,5 @@
+name: Impact Tremors
+oracle_id: 9242cd3e-1a71-4700-8182-9c1005616033
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If multiple creatures you control enter at the same time, Impact Tremors will trigger once for each of those creatures. This is true even if Impact Tremors enters at the same time as those creatures.

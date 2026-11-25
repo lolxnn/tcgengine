@@ -1,0 +1,7 @@
+name: Dimir Signet
+oracle_id: 7d881c57-0bd9-4c57-aa4a-b10808b86143
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Add {U}{B}.

@@ -84,7 +84,8 @@ the engine can express far more cards than are written.
    card written), 12 of the complex ones blind-checked for 125,000 more: 6 the same, 6 different only in writing.
    From 2026-11-25 (owner): 100-card batches in rank order, four agents each; each batch gets scenarios written
    without reading its cards (`cards/scenarios/`, in the gate; two-player only, as the runner is) and a blind check
-   with `lang-ref.py --cards`.
+   with `lang-ref.py --cards`. Ranks 103–241 (`edhrec-101`): 95 of 100 written; conversion 556,000 tokens, blind check
+   of 14 126,000 (a negative cost reduction raised costs: fixed), 206 scenarios of 69 cards (no bug found).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 
@@ -123,6 +124,10 @@ each failing test and its reason):
   Jitte left (does `(enchanted)` read the last attachment?); Psychic Theft's move of a card
   already cast; Cryptek's `dies` binding; Felix Five-Boots' `trigger-mod` on batch triggers;
   Cranial Extraction and Memoricide read 701.23b differently (graveyard cards optional or not).
+- A cast is offered that can only be cancelled (2026-11-25): Big Score or Thrill of Possibility as the only card in
+  hand (the discard), Victimize with one target in the graveyard. So a scenario's `check "Cast X" no` isn't reliable.
+- The scenario runner (2026-11-25): two abilities with the same cost can't be told apart, so a painland's or Talisman's
+  colored ability is never chosen; landcycling is named "Typecycling" only; two players; no opening hands.
 - Madness's trigger is `(discarded x (is this)) :zone exile`, not tied to its own replacement: a discard
   another effect exiled would trigger it too, where 702.35a says "exiled this way" (2026-11-25, untested).
 - Circle of Protection: Red and Auriok Replica choose a source among permanents and spells only;

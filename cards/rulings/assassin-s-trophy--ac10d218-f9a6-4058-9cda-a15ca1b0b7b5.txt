@@ -1,0 +1,10 @@
+name: Assassin's Trophy
+oracle_id: ac10d218-f9a6-4058-9cda-a15ca1b0b7b5
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): If the permanent's controller doesn't search their library, they don't shuffle their library.
+- 2018-10-05 (wotc): If the target permanent is a legal target but isn't destroyed, most likely because it has indestructible, its controller may search their library.
+- 2018-10-05 (wotc): If the target permanent is an illegal target by the time Assassin's Trophy tries to resolve, the spell doesn't resolve. No player searches their library.
+- 2024-02-02 (wotc): If the permanent's controller doesn't search their library, they don't shuffle their library.
+- 2024-02-02 (wotc): If the target permanent is a legal target but isn't destroyed, most likely because it has indestructible, its controller may search their library.
+- 2024-02-02 (wotc): If the target permanent is an illegal target by the time Assassin's Trophy tries to resolve, the spell doesn't resolve. No player searches their library.

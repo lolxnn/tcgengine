@@ -1233,7 +1233,10 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             }
             // Modes by number ("mode=1"); several queued ones make a "one or more" bitmask when
             // this decision takes one (else only the first is used).
-            DecisionKind::ChooseNumber { reason: Reason::Mode, .. } => {
+            DecisionKind::ChooseNumber { reason: Reason::Mode, max, .. } => {
+                // A bitmask of three or more modes goes up to 7, 15, …; no card offers seven modes
+                // to choose one of. (Of two modes, both readings of 1 and 2 are the same.)
+                let takes_mask = *max >= 7 && (*max + 1).is_power_of_two();
                 let ns: Vec<u32> = choices[pl.0 as usize]
                     .iter()
                     .map_while(|c| match c {
@@ -1244,7 +1247,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     })
                     .collect();
                 let mask: u32 = ns.iter().map(|n| 1u32 << (n - 1)).sum();
-                if ns.len() > 1 && legal.contains(&Response::Number(mask)) {
+                if (ns.len() > 1 || (takes_mask && !ns.is_empty())) && legal.contains(&Response::Number(mask)) {
                     for _ in 0..ns.len() {
                         choices[pl.0 as usize].pop_front();
                     }

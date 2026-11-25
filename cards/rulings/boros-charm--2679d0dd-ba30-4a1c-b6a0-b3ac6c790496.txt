@@ -1,0 +1,6 @@
+name: Boros Charm
+oracle_id: 2679d0dd-ba30-4a1c-b6a0-b3ac6c790496
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Boros Charm's second mode affects only permanents you control at the time it resolves. It won't affect permanents that come under your control later in the turn.
+- 2024-11-08 (wotc): Planeswalkers with indestructible will still have loyalty counters removed from them as they are dealt damage. If a planeswalker with indestructible has no loyalty counters, it will still be put into its owner's graveyard, as the rule that does this doesn't destroy the planeswalker.

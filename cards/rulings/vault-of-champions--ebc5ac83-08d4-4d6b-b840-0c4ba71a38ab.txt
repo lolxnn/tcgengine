@@ -1,0 +1,6 @@
+name: Vault of Champions
+oracle_id: ebc5ac83-08d4-4d6b-b840-0c4ba71a38ab
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Count the number of opponents you currently have, not how many you started with. If your four-player game is down to you and a single opponent, the land enters the battlefield tapped.
+- 2020-11-10 (wotc): If an effect puts the land onto the battlefield tapped, having two or more opponents won't untap it.

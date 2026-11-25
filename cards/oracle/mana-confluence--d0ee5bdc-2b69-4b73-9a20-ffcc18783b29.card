@@ -1,0 +1,5 @@
+(card "Mana Confluence"
+  (oracle-id "d0ee5bdc-2b69-4b73-9a20-ffcc18783b29")
+  (types land)
+  ; {T}, Pay 1 life: Add one mana of any color.
+  (activated (cost (tap) (pay-life 1)) (add-mana you (one-of W U B R G))))

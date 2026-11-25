@@ -1,0 +1,5 @@
+name: Spire Garden
+oracle_id: 45fe016e-1a09-410c-bbe3-4663ba06c5b7
+source: Scryfall rulings API
+
+- 2018-06-08 (wotc): If you began the game with two or more opponents but now only have one opponent left, these lands enter the battlefield tapped.

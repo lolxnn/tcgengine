@@ -1,0 +1,9 @@
+name: Secluded Courtyard
+oracle_id: 79ba18fd-f184-43c1-86df-56ee18ce806c
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, choose a creature type.
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type or activate an ability of a creature source of the chosen type.

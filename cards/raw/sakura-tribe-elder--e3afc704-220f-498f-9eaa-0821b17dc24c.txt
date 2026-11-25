@@ -1,0 +1,8 @@
+name: Sakura-Tribe Elder
+oracle_id: e3afc704-220f-498f-9eaa-0821b17dc24c
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Snake Shaman
+power/toughness: 1/1
+oracle_text:
+  Sacrifice this creature: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.

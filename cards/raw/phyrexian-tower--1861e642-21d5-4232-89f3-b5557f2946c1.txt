@@ -1,0 +1,8 @@
+name: Phyrexian Tower
+oracle_id: 1861e642-21d5-4232-89f3-b5557f2946c1
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Sacrifice a creature: Add {B}{B}.

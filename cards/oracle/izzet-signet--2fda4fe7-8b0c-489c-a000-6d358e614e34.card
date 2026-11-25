@@ -1,0 +1,6 @@
+(card "Izzet Signet"
+  (oracle-id "2fda4fe7-8b0c-489c-a000-6d358e614e34")
+  (cost {2})
+  (types artifact)
+  ; {1}, {T}: Add {U}{R}.
+  (activated (cost {1} (tap)) (add-mana you {U}{R})))

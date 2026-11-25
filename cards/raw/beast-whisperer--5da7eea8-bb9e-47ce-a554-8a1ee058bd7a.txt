@@ -1,0 +1,8 @@
+name: Beast Whisperer
+oracle_id: 5da7eea8-bb9e-47ce-a554-8a1ee058bd7a
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Elf Druid
+power/toughness: 2/3
+oracle_text:
+  Whenever you cast a creature spell, draw a card.

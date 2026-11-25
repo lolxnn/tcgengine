@@ -1,0 +1,8 @@
+name: Stormcarved Coast
+oracle_id: 4722105b-0085-4bb8-bca1-9de0d3eb5600
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or more other lands.
+  {T}: Add {U} or {R}.
