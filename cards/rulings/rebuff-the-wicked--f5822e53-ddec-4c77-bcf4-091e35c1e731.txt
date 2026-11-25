@@ -1,0 +1,6 @@
+name: Rebuff the Wicked
+oracle_id: f5822e53-ddec-4c77-bcf4-091e35c1e731
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If the permanent you control targeted by the target spell leaves the battlefield, that spell is no longer a legal target for Rebuff the Wicked. On the other hand, if that targeted permanent becomes an illegal target for the target spell but remains on the battlefield under your control, the target spell is still a legal target for Rebuff the Wicked.
+- 2021-03-19 (wotc): Rebuff the Wicked can target a spell that has multiple targets, as long as at least one of those targets is a permanent you control.

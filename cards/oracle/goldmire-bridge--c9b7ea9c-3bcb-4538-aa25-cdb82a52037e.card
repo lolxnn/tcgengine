@@ -1,0 +1,9 @@
+(card "Goldmire Bridge"
+  (oracle-id "c9b7ea9c-3bcb-4538-aa25-cdb82a52037e")
+  (types artifact land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Indestructible
+  (keyword indestructible)
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B))))

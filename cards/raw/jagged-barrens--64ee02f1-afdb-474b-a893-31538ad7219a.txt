@@ -1,0 +1,9 @@
+name: Jagged Barrens
+oracle_id: 64ee02f1-afdb-474b-a893-31538ad7219a
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  When this land enters, it deals 1 damage to target opponent.
+  {T}: Add {B} or {R}.

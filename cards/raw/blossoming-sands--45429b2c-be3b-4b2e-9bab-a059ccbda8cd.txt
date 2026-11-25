@@ -1,0 +1,9 @@
+name: Blossoming Sands
+oracle_id: 45429b2c-be3b-4b2e-9bab-a059ccbda8cd
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {G} or {W}.

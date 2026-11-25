@@ -1,0 +1,5 @@
+name: Spellbook
+oracle_id: 83133f51-bfbd-4db5-9be0-f660e3b66435
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If multiple effects modify your hand size, apply them in timestamp order. For example, if you put Null Profusion (an enchantment that says your maximum hand size is two) onto the battlefield and then put Spellbook onto the battlefield, you'll have no maximum hand size. However, if those permanents entered in the opposite order, your maximum hand size would be two.

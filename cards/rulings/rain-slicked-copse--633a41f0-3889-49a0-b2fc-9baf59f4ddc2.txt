@@ -1,0 +1,5 @@
+name: Rain-Slicked Copse
+oracle_id: 633a41f0-3889-49a0-b2fc-9baf59f4ddc2
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): This land has two basic land types. It's not basic, so cards such as Tend the Sprigs can't find it, but it does have the appropriate land types for effects such as that of Kishla Village (from the Tarkir: Dragonstorm release).

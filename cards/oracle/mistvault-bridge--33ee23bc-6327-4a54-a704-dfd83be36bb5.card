@@ -1,0 +1,9 @@
+(card "Mistvault Bridge"
+  (oracle-id "33ee23bc-6327-4a54-a704-dfd83be36bb5")
+  (types artifact land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Indestructible
+  (keyword indestructible)
+  ; {T}: Add {U} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of U B))))

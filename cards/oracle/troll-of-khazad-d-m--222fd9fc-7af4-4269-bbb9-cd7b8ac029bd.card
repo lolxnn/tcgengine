@@ -1,0 +1,10 @@
+(card "Troll of Khazad-dûm"
+  (oracle-id "222fd9fc-7af4-4269-bbb9-cd7b8ac029bd")
+  (cost {5}{B})
+  (types creature)
+  (subtypes troll)
+  (pt 6 5)
+  ; This creature can't be blocked except by three or more creatures.
+  (static (affect this (min-blockers 3)))
+  ; Swampcycling {1} ({1}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype swamp) {1}))

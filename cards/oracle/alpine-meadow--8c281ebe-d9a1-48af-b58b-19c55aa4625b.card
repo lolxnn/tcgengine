@@ -1,0 +1,7 @@
+(card "Alpine Meadow"
+  (oracle-id "8c281ebe-d9a1-48af-b58b-19c55aa4625b")
+  (supertypes snow)
+  (types land)
+  (subtypes mountain plains)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

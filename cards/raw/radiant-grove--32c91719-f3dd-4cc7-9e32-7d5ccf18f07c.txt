@@ -1,0 +1,8 @@
+name: Radiant Grove
+oracle_id: 32c91719-f3dd-4cc7-9e32-7d5ccf18f07c
+layout: normal
+mana_cost: 
+type_line: Land — Forest Plains
+oracle_text:
+  ({T}: Add {G} or {W}.)
+  This land enters tapped.

@@ -1,0 +1,11 @@
+(card "Molten Gatekeeper"
+  (oracle-id "90fdfba8-f29e-44f9-91d2-7bf3c458a9c1")
+  (cost {2}{R})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 2 3)
+  ; Whenever another creature you control enters, this creature deals 1 damage to each opponent.
+  (triggered (enters x (and creature (controlled-by you) other))
+    (together (for-each p (opponents) (damage this 1 p))))
+  ; Unearth {R} ({R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+  (keyword unearth {R}))

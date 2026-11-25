@@ -1,0 +1,11 @@
+name: Nightshade Dryad
+oracle_id: f8263274-8cb4-4eab-b541-c7655b555830
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Dryad
+power/toughness: 1/2
+oracle_text:
+  Deathtouch
+  {T}: Add {C}.
+  {T}: Add one mana of any color.
+keywords: Deathtouch

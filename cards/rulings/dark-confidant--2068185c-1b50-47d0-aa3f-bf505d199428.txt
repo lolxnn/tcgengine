@@ -1,0 +1,6 @@
+name: Dark Confidant
+oracle_id: 2068185c-1b50-47d0-aa3f-bf505d199428
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If a card in a player's library has {X} in its mana cost, X is considered to be 0.
+- 2025-06-06 (wotc): If a card in a player's library has {X} in its mana cost, X is 0 for the purpose of determining its mana value.

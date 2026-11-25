@@ -1,0 +1,7 @@
+(card "Ice Tunnel"
+  (oracle-id "40c5d6fe-854a-436d-9f80-13eb5f1f8f68")
+  (supertypes snow)
+  (types land)
+  (subtypes island swamp)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

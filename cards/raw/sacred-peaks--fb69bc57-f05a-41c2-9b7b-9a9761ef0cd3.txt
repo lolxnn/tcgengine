@@ -1,0 +1,8 @@
+name: Sacred Peaks
+oracle_id: fb69bc57-f05a-41c2-9b7b-9a9761ef0cd3
+layout: normal
+mana_cost: 
+type_line: Land — Mountain Plains
+oracle_text:
+  ({T}: Add {R} or {W}.)
+  This land enters tapped.

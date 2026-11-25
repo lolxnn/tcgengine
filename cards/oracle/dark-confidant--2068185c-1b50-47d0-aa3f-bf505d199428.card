@@ -1,0 +1,14 @@
+(card "Dark Confidant"
+  (oracle-id "2068185c-1b50-47d0-aa3f-bf505d199428")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; At the beginning of your upkeep, reveal the top card of your library and put that card into your hand. You lose life equal to its mana value.
+  (triggered (step-begins upkeep :of you)
+    (let top (top-of-library you 1))
+    (reveal top)
+    (for-each c top
+      (let v (mana-value c))
+      (move c :to hand)
+      (lose-life you v))))

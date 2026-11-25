@@ -1,0 +1,7 @@
+name: Rebuff the Wicked
+oracle_id: f5822e53-ddec-4c77-bcf4-091e35c1e731
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Counter target spell that targets a permanent you control.

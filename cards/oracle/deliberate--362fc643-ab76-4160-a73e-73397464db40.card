@@ -1,0 +1,6 @@
+(card "Deliberate"
+  (oracle-id "362fc643-ab76-4160-a73e-73397464db40")
+  (cost {1}{U})
+  (types instant)
+  ; Scry 2, then draw a card.
+  (spell (scry you 2) (draw you 1)))

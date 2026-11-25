@@ -1,0 +1,5 @@
+name: Kinjalli's Sunwing
+oracle_id: b9243163-b726-432e-830f-86132aa7f34a
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If a creature an opponent controls enters the battlefield at the same time that Kinjalli's Sunwing enters the battlefield under your control, Kinjalli's Sunwing's effect doesn't apply to your opponent's creature.

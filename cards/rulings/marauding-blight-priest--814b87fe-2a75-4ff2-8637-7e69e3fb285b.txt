@@ -1,0 +1,8 @@
+name: Marauding Blight-Priest
+oracle_id: 814b87fe-2a75-4ff2-8637-7e69e3fb285b
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Each creature with lifelink dealing combat damage causes a separate life-gaining event. For example, if two creatures you control with lifelink deal combat damage at the same time, Marauding Blight-Priest's ability will trigger twice. However, if a single creature you control with lifelink deals combat damage to multiple creatures, players, planeswalkers, and/or battles at the same time (perhaps because it has trample or was blocked by more than one creature), the ability will trigger only once.
+- 2024-11-08 (wotc): If you gain an amount of life "for each" of something or "equal to the number" of something, that life is gained as one event and Marauding Blight-Priest's ability will trigger only once.
+- 2024-11-08 (wotc): In a Two-Headed Giant game, life gained by your teammate won't cause Marauding Blight-Priest's ability to trigger, even though it caused your team's life total to increase.
+- 2024-11-08 (wotc): Marauding Blight-Priest's ability triggers just once for each life-gaining event, whether it's 1 life from Dazzling Angel or 4 life from Apothecary Stomper.

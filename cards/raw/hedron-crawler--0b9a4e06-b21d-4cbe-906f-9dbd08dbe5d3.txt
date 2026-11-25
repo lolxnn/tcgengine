@@ -1,0 +1,8 @@
+name: Hedron Crawler
+oracle_id: 0b9a4e06-b21d-4cbe-906f-9dbd08dbe5d3
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Construct
+power/toughness: 0/1
+oracle_text:
+  {T}: Add {C}. ({C} represents colorless mana.)

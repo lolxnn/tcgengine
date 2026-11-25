@@ -1,0 +1,8 @@
+(card "Mist-Cloaked Herald"
+  (oracle-id "74255add-2894-4c31-81c1-d38873fa325f")
+  (cost {U})
+  (types creature)
+  (subtypes merfolk warrior)
+  (pt 1 1)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable))))

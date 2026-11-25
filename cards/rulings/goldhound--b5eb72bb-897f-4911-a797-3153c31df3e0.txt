@@ -1,0 +1,7 @@
+name: Goldhound
+oracle_id: b5eb72bb-897f-4911-a797-3153c31df3e0
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): Even when it is on a creature, Treasure is an artifact type and not a creature type. Similarly, Dog is always a creature type and not an artifact type.
+- 2022-04-29 (wotc): If an effect refers to a Treasure, it means any Treasure artifact, not just a Treasure artifact token.
+- 2022-04-29 (wotc): Since Goldhound is a creature, its {T} ability can't be activated the turn that it enters the battlefield or the turn a player gains control of it unless it has haste.

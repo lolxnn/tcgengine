@@ -1,0 +1,9 @@
+name: Sejiri Refuge
+oracle_id: 73b3e242-075d-4c4d-9b09-6fef1633c348
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {W} or {U}.

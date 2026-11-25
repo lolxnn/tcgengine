@@ -1,0 +1,6 @@
+name: Electrostatic Field
+oracle_id: 2fa94a07-c932-4f85-b6e0-a97d2b29eb52
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): Electrostatic Field's triggered ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2018-10-05 (wotc): In a Two-Headed Giant game, Electrostatic Field's triggered ability causes the opposing team to lose 2 life.

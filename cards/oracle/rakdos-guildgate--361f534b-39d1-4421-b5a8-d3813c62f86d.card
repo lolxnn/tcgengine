@@ -1,0 +1,8 @@
+(card "Rakdos Guildgate"
+  (oracle-id "361f534b-39d1-4421-b5a8-d3813c62f86d")
+  (types land)
+  (subtypes gate)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {B} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of B R))))

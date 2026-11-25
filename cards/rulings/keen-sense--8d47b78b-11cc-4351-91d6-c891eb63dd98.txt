@@ -1,0 +1,6 @@
+name: Keen Sense
+oracle_id: 8d47b78b-11cc-4351-91d6-c891eb63dd98
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): If this Aura enchants an opponent's creature, you won't draw a card when that creature damages you. The creature has to deal damage to one of your opponents for the ability to trigger.
+- 2018-03-16 (wotc): You draw one card each time the enchanted creature deals damage to an opponent, no matter how much damage it deals or whether it was dealt in combat.

@@ -1,0 +1,5 @@
+name: Merciless Executioner
+oracle_id: c3c45d50-9038-41df-bb2f-9bc40071845b
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): If you control no other creatures as Merciless Executioner's ability resolves, you'll have to sacrifice Merciless Executioner.

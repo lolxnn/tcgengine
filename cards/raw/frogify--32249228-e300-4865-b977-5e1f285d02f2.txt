@@ -1,0 +1,9 @@
+name: Frogify
+oracle_id: 32249228-e300-4865-b977-5e1f285d02f2
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1. (It loses all other card types and creature types.)
+keywords: Enchant

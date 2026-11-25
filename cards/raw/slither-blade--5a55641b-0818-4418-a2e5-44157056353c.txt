@@ -1,0 +1,8 @@
+name: Slither Blade
+oracle_id: 5a55641b-0818-4418-a2e5-44157056353c
+layout: normal
+mana_cost: {U}
+type_line: Creature — Snake Rogue
+power/toughness: 1/2
+oracle_text:
+  This creature can't be blocked.

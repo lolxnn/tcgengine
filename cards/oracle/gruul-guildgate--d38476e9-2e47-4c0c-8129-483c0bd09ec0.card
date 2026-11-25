@@ -1,0 +1,8 @@
+(card "Gruul Guildgate"
+  (oracle-id "d38476e9-2e47-4c0c-8129-483c0bd09ec0")
+  (types land)
+  (subtypes gate)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {R} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of R G))))

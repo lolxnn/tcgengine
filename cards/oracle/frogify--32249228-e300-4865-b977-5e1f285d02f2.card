@@ -1,0 +1,10 @@
+(card "Frogify"
+  (oracle-id "32249228-e300-4865-b977-5e1f285d02f2")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1. (It loses all other card types and creature types.)
+  (static (affect (enchanted)
+    (lose-all-abilities) (set-types creature) (set-colors blue) (set-subtypes frog) (set-base-pt 1 1))))

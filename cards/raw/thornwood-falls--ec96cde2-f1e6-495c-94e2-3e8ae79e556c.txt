@@ -1,0 +1,9 @@
+name: Thornwood Falls
+oracle_id: ec96cde2-f1e6-495c-94e2-3e8ae79e556c
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {G} or {U}.

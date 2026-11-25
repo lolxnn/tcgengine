@@ -1,0 +1,8 @@
+(card "Hinterland Sanctifier"
+  (oracle-id "d812fc6d-b96d-4986-b171-9f3feee603dc")
+  (cost {W})
+  (types creature)
+  (subtypes rabbit cleric)
+  (pt 1 2)
+  ; Whenever another creature you control enters, you gain 1 life.
+  (triggered (enters x (and creature other (controlled-by you))) (gain-life you 1)))

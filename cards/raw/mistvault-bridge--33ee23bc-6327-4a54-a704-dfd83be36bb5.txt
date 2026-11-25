@@ -1,0 +1,10 @@
+name: Mistvault Bridge
+oracle_id: 33ee23bc-6327-4a54-a704-dfd83be36bb5
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  This land enters tapped.
+  Indestructible
+  {T}: Add {U} or {B}.
+keywords: Indestructible

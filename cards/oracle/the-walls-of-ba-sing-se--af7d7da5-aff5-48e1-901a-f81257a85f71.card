@@ -1,0 +1,11 @@
+(card "The Walls of Ba Sing Se"
+  (oracle-id "af7d7da5-aff5-48e1-901a-f81257a85f71")
+  (cost {8})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes wall)
+  (pt 0 30)
+  ; Defender
+  (keyword defender)
+  ; Other permanents you control have indestructible.
+  (static (affect (permanents (and other (controlled-by you))) (add-ability (keyword indestructible)))))

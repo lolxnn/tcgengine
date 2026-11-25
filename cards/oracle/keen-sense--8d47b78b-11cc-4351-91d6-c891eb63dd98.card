@@ -1,0 +1,10 @@
+(card "Keen Sense"
+  (oracle-id "8d47b78b-11cc-4351-91d6-c891eb63dd98")
+  (cost {G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Whenever enchanted creature deals damage to an opponent, you may draw a card.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (opponents)))
+    (may :by you (draw you 1))))

@@ -1,0 +1,9 @@
+(card "Timeless Lotus"
+  (oracle-id "fec77e0a-433e-4d32-9260-e26a37f6ad23")
+  (cost {5})
+  (supertypes legendary)
+  (types artifact)
+  ; Timeless Lotus enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {W}{U}{B}{R}{G}.
+  (activated (cost (tap)) (add-mana you {W}{U}{B}{R}{G})))

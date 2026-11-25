@@ -1,0 +1,7 @@
+name: Disallow
+oracle_id: 88b51e15-6630-4e14-a6b8-db0aa12e34ef
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell, activated ability, or triggered ability. (Mana abilities can't be targeted.)

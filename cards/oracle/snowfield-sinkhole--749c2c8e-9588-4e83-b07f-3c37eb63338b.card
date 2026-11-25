@@ -1,0 +1,7 @@
+(card "Snowfield Sinkhole"
+  (oracle-id "749c2c8e-9588-4e83-b07f-3c37eb63338b")
+  (supertypes snow)
+  (types land)
+  (subtypes plains swamp)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

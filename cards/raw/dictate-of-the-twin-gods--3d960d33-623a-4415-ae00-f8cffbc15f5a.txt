@@ -1,0 +1,9 @@
+name: Dictate of the Twin Gods
+oracle_id: 3d960d33-623a-4415-ae00-f8cffbc15f5a
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Enchantment
+oracle_text:
+  Flash
+  If a source would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.
+keywords: Flash, Double

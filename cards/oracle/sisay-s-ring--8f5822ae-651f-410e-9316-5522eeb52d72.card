@@ -1,0 +1,6 @@
+(card "Sisay's Ring"
+  (oracle-id "8f5822ae-651f-410e-9316-5522eeb52d72")
+  (cost {4})
+  (types artifact)
+  ; {T}: Add {C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C})))

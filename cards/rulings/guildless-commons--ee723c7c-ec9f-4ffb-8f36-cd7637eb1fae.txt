@@ -1,0 +1,5 @@
+name: Guildless Commons
+oracle_id: ee723c7c-ec9f-4ffb-8f36-cd7637eb1fae
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Guildless Commons will return itself to its owner's hand if you control no other lands when it enters the battlefield or if you choose to return it to its owner's hand. It's almost never a good idea to play it on your first turn.

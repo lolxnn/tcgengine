@@ -1,0 +1,10 @@
+name: Dazzling Angel
+oracle_id: 7de464e3-fae3-44cc-8233-776fc727c00a
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Angel
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Whenever another creature you control enters, you gain 1 life.
+keywords: Flying

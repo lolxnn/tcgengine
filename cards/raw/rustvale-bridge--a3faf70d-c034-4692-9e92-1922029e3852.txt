@@ -1,0 +1,10 @@
+name: Rustvale Bridge
+oracle_id: a3faf70d-c034-4692-9e92-1922029e3852
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  This land enters tapped.
+  Indestructible
+  {T}: Add {R} or {W}.
+keywords: Indestructible

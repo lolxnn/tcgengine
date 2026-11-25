@@ -1,0 +1,6 @@
+(card "Idyllic Beachfront"
+  (oracle-id "0aea7e5d-40d7-46c7-a8a6-479cb8061e49")
+  (types land)
+  (subtypes plains island)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

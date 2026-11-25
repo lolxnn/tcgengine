@@ -1,0 +1,10 @@
+(card "Desert of the Indomitable"
+  (oracle-id "852d4dc3-404d-4565-99e9-1eac8f6eca5e")
+  (types land)
+  (subtypes desert)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; Cycling {1}{G} ({1}{G}, Discard this card: Draw a card.)
+  (keyword cycling {1}{G}))

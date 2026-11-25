@@ -1,0 +1,8 @@
+name: Blooming Marsh
+oracle_id: 66fa2326-1b5d-41fb-b919-83bf9f383577
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or fewer other lands.
+  {T}: Add {B} or {G}.

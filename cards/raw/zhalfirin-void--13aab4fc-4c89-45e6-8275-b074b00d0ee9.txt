@@ -1,0 +1,9 @@
+name: Zhalfirin Void
+oracle_id: 13aab4fc-4c89-45e6-8275-b074b00d0ee9
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  When this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  {T}: Add {C}.
+keywords: Scry

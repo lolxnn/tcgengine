@@ -1,0 +1,7 @@
+name: Bribery
+oracle_id: 6d194882-ca37-49bb-ac9f-a751c53850a8
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Search target opponent's library for a creature card and put that card onto the battlefield under your control. Then that player shuffles.

@@ -16,6 +16,7 @@ abilities/enters/SkylineCascadeTest.java::testPreventsTappedCreatureUntapping
 abilities/enters/ValakutTheMoltenPinnacleTest.java::enteringMountainLeavesBeforeResolution
 abilities/enters/ValakutTheMoltenPinnacleTest.java::fiveMountainsDamageToPlayerB
 abilities/enters/ValakutTheMoltenPinnacleTest.java::onlyFourMountainsNoDamage
+abilities/enters/ValakutTheMoltenPinnacleTest.java::withPrismaticOmen
 abilities/equipped/BatterskullTest.java::testEquippedToGerm
 abilities/equipped/ScytheOfTheWretchedTest.java::testEquipDied
 abilities/equipped/ScytheOfTheWretchedTest.java::testEquipDiedInCombat
@@ -73,6 +74,7 @@ abilities/keywords/DashTest.java::testDash
 abilities/keywords/DashTest.java::testDashedCreatureDiesInCombat
 abilities/keywords/DashTest.java::testDashedCreatureDiesInCombatAndIsLaterRecast
 abilities/keywords/DashTest.java::testRegularCostReduction
+abilities/keywords/DiscardTest.java::testRestInPeaceAndCycle
 abilities/keywords/ExaltedTest.java::test_OwnAndGainAbilities
 abilities/keywords/ExaltedTest.java::test_StackedAbilityCounters
 abilities/keywords/FadingTest.java::testFadesAway
@@ -290,6 +292,8 @@ continuous/GoblinBushwhackerTest.java::testDoesntWorkFromHand
 continuous/GoblinBushwhackerTest.java::testKicker
 continuous/GoblinGoliathTest.java::test_DoubleDamage
 continuous/ImprisonedInTheMoonTest.java::testEnchantUrzaLand
+continuous/LandTypeChangingEffectsTest.java::testChromaticLanternBeforeMagusOfTheMoon
+continuous/LandTypeChangingEffectsTest.java::testMagusOfTheMoonAndChromaticLantern
 continuous/LayerTests.java::testBloodMoon_UrborgTombOfYawgmothInteraction
 continuous/LayerTests.java::testMultipleLayeredDependency
 continuous/LoosingAbilitiesTest.java::GivingSwampwalkFromGraveyard
@@ -330,6 +334,7 @@ control/ExchangeControlTest.java::testOneTargetBecomesIllegal2
 control/ExchangeControlTest.java::testSimpleExchange
 control/ExileAndReturnUnderYourControlTest.java::testPermanentControlEffect
 control/ExileAndReturnUnderYourControlTest.java::testVillainousWealthExilesSylvanLibrary
+control/GontiLordOfLuxuryEffectTest.java::testCanBeCastLaterWithFlashBack
 control/ItThatBetraysTest.java::testExileItThatBetraysEffect
 control/ItThatBetraysTest.java::testExileItThatBetraysEffectEnchantment
 control/ItThatBetraysTest.java::testPermanentControlEffect
@@ -469,15 +474,18 @@ replacement/MistcutterHydraTest.java::testApocalypseHydraNormal3Counters
 replacement/MistcutterHydraTest.java::testHydraNormal3Counters
 replacement/MistcutterHydraTest.java::testHydraReturnsWithZeroCounters
 replacement/PanharmoniconTest.java::testAddsTrigger
+replacement/PanharmoniconTest.java::testDoesntAddLandsTriggers
 replacement/PanharmoniconTest.java::testDoesntAddOpponentsTriggers
 replacement/RegenerateTest.java::test_Source_Blinked
 replacement/RegenerateTest.java::test_Source_Normal
 replacement/RegenerateTest.java::test_Target_Blinked
 replacement/RegenerateTest.java::test_Target_Normal
 replacement/SanctifierEnVecTest.java::testEntersBattlefieldAbility
+replacement/TorporOrbTest.java::testWallOfOmens
 replacement/ZoneChangeReplacementTest.java::testAnafenzaExileInCombat
 replacement/ZoneChangeReplacementTest.java::testCreatureGetsExiledByKumano
 replacement/ZoneChangeReplacementTest.java::testFromHandZoneChange
+replacement/ZoneChangeReplacementTest.java::testFromLibraryZoneChange
 replacement/ZoneChangeReplacementTest.java::testHumilityDeactivatesReplacementEffectAbilities
 replacement/ZoneChangeReplacementTest.java::testPermanentNewInstanceAndKumano
 replacement/ZoneChangeReplacementTest.java::testWhipOfErebos
@@ -512,6 +520,7 @@ restriction/MeddlingMageTest.java::testMeddlingMageDefaultScenario
 restriction/ReflectorMageTest.java::testReflectorMageAllowsOwnerToCastCreatureReturnedOnSameTurn
 restriction/ReflectorMageTest.java::testReflectorMageRestrictionEffect
 rules/AttachmentTest.java::testAuraMoveFromGraveyardWithNoAttachableObject
+rules/AttachmentTest.java::testCastAuraIllegalTarget
 rules/LegendRuleTest.java::testRegular
 rules/TriggerSourceSacrificedAsCostTest.java::test_CastTrigger_Normal
 rules/TriggerSourceSacrificedAsCostTest.java::test_CastTrigger_SourceSacrificedAsCost
@@ -596,6 +605,7 @@ single/dis/AzoriusAethermageTest.java::testBouncedLand
 single/dis/CourtHussarTest.java::testNoWhiteManaWasPaidCard
 single/dis/CourtHussarTest.java::testWhiteManaWasPaidCard
 single/dka/AlphaBrawlTest.java::testCard
+single/dka/AltarOfTheLostTest.java::testCantCastFromHand
 single/dka/ClingingMistsTest.java::testCard
 single/dka/DungeonGeistsTest.java::testCard
 single/dka/DungeonGeistsTest.java::testCard1
@@ -616,6 +626,7 @@ single/dka/HollowhengeSpiritTest.java::testCard2
 single/dka/IncreasingCardsTest.java::testIncreasingDevotion
 single/dka/SeanceTest.java::testCard
 single/dka/SeanceTest.java::testCard1
+single/dka/SecretsOfTheDeadTest.java::testCard1
 single/dka/SightlessGhoulTest.java::testUndying
 single/dka/SorinLordOfInnistradTest.java::testCard
 single/dka/SuddenDisappearanceTest.java::testCard
@@ -1076,6 +1087,7 @@ single/trk/KiraNerysFirebrandTest.java::test_NotEnterAttacking_OpponentCreature
 single/trk/LiveLongAndProsperTest.java::test_CantBeCountered
 single/trk/LiveLongAndProsperTest.java::test_DoubleLifeTotal_CantGainLife
 single/trk/LiveLongAndProsperTest.java::test_DoubleLifeTotal_IsLifeGain
+single/trk/LiveLongAndProsperTest.java::test_DoubleLifeTotal_LifeGainReplaced
 single/trk/LiveLongAndProsperTest.java::test_DrawEqualToCardsInHand
 single/trk/LiveLongAndProsperTest.java::test_NoMaximumHandSizeUntilYourNextTurn
 single/trk/SaltVampireTest.java::test_EmptyHand_NothingToChoose
@@ -1095,6 +1107,7 @@ single/tsp/WeatherseedTotemTest.java::testNonCreature
 single/uds/PhyrexianNegatorTest.java::test_Trigger_Combat
 single/uds/PhyrexianNegatorTest.java::test_Trigger_NonCombat
 single/uds/UrzasIncubatorTest.java::testEldraziCostReductionWastesRequirement
+single/ulg/NoMercyTest.java::testDamageTrigger
 single/usg/PlanarVoidTest.java::doesntTriggerForItself
 single/usg/PlanarVoidTest.java::triggersForOthers
 single/who/WeepingAngelTests.java::testCreatureTypeRegain
@@ -1169,6 +1182,7 @@ triggers/damage/ChandrasPhoenixTest.java::testReturnByInstantSpell
 triggers/damage/DealsCombatDamageTriggerTest.java::noTriggerOtherDealsDamage
 triggers/damage/DealsCombatDamageTriggerTest.java::triggerSourceDealsDamage
 triggers/damage/DealsCombatDamageTriggerTest.java::triggerTwoSourcesDealDamage
+triggers/damage/FelixFiveBootsTest.java::testSelectRightPartOfBatch
 triggers/damage/HixusPrisonWardenTest.java::testCreatureIsExiled
 triggers/damage/HuntersInsightTest.java::testDrawingCards
 triggers/damage/OsseousSticktwisterTest.java::testDelirium

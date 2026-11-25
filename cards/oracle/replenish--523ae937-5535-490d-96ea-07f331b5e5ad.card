@@ -1,0 +1,6 @@
+(card "Replenish"
+  (oracle-id "523ae937-5535-490d-96ea-07f331b5e5ad")
+  (cost {3}{W})
+  (types sorcery)
+  ; Return all enchantment cards from your graveyard to the battlefield. (Auras with nothing to enchant remain in your graveyard.)
+  (spell (move (cards-in you graveyard enchantment) :to battlefield)))

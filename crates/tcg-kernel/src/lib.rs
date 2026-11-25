@@ -35,7 +35,7 @@ mod value;
 mod view;
 
 pub use cast::{CastFace, Unplayable};
-pub use chars::Chars;
+pub use chars::{AbilityRef, Chars};
 pub use db::{CardDb, CardId, DbError};
 pub use event::{Cause, DamageTarget, Event, EventEnv, LogEntry, LossReason, Position, Visibility};
 pub use game::{Command, DecisionContext, Game, Replay, ReplayError};

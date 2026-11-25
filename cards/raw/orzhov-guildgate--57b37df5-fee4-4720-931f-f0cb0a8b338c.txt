@@ -1,0 +1,8 @@
+name: Orzhov Guildgate
+oracle_id: 57b37df5-fee4-4720-931f-f0cb0a8b338c
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W} or {B}.

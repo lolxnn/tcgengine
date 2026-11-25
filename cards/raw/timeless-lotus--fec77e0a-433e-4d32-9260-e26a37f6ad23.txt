@@ -1,0 +1,8 @@
+name: Timeless Lotus
+oracle_id: fec77e0a-433e-4d32-9260-e26a37f6ad23
+layout: normal
+mana_cost: {5}
+type_line: Legendary Artifact
+oracle_text:
+  Timeless Lotus enters tapped.
+  {T}: Add {W}{U}{B}{R}{G}.

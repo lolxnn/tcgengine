@@ -1,0 +1,8 @@
+(card "Talisman of Unity"
+  (oracle-id "e5fcc5d7-6a60-4a5b-9d02-6c30041a95b9")
+  (cost {2})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {G} or {W}. This artifact deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of G W)) (damage this 1 you)))

@@ -1,0 +1,13 @@
+(card "Heronblade Elite"
+  (oracle-id "e3e255e0-ab04-4488-bdc1-bb1542f51e16")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 1 1)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever another Human you control enters, put a +1/+1 counter on this creature.
+  (triggered (enters x (and (subtype human) (controlled-by you) other))
+    (put-counters this +1/+1 1))
+  ; {T}: Add X mana of any one color, where X is this creature's power.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :times (power this))))

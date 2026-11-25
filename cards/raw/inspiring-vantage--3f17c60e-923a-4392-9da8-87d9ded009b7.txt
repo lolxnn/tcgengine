@@ -1,0 +1,8 @@
+name: Inspiring Vantage
+oracle_id: 3f17c60e-923a-4392-9da8-87d9ded009b7
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or fewer other lands.
+  {T}: Add {R} or {W}.

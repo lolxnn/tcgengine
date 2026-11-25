@@ -1,0 +1,10 @@
+(card "Dazzling Angel"
+  (oracle-id "7de464e3-fae3-44cc-8233-776fc727c00a")
+  (cost {2}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever another creature you control enters, you gain 1 life.
+  (triggered (enters x (and creature other (controlled-by you))) (gain-life you 1)))

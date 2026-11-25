@@ -1,0 +1,9 @@
+name: Millikin
+oracle_id: fa4dffda-6f04-4d0b-829d-28a1a5794dee
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Construct
+power/toughness: 0/1
+oracle_text:
+  {T}, Mill a card: Add {C}. (Activate only as an instant. To mill a card, put the top card of your library into your graveyard.)
+keywords: Mill

@@ -1,0 +1,10 @@
+name: Troll of Khazad-dûm
+oracle_id: 222fd9fc-7af4-4269-bbb9-cd7b8ac029bd
+layout: normal
+mana_cost: {5}{B}
+type_line: Creature — Troll
+power/toughness: 6/5
+oracle_text:
+  This creature can't be blocked except by three or more creatures.
+  Swampcycling {1} ({1}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)
+keywords: Landcycling, Typecycling, Cycling, Swampcycling

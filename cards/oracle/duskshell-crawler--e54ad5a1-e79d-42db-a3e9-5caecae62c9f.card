@@ -1,0 +1,13 @@
+(card "Duskshell Crawler"
+  (oracle-id "e54ad5a1-e79d-42db-a3e9-5caecae62c9f")
+  (cost {1}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 0 3)
+  ; When this creature enters, put a +1/+1 counter on target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1))
+  ; Each creature you control with a +1/+1 counter on it has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)
+  (static (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+    (add-ability (keyword trample)))))

@@ -1,0 +1,8 @@
+name: Molten Tributary
+oracle_id: 58c592ed-20fc-481b-909b-2315567e5f20
+layout: normal
+mana_cost: 
+type_line: Land — Island Mountain
+oracle_text:
+  ({T}: Add {U} or {R}.)
+  This land enters tapped.

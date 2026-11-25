@@ -1,0 +1,7 @@
+name: Blood Pact
+oracle_id: cfc5a284-7238-4c98-9d2f-7e5c3329be7b
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Target player draws two cards and loses 2 life.

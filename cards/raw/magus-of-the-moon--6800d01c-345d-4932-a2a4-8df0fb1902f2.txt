@@ -1,0 +1,8 @@
+name: Magus of the Moon
+oracle_id: 6800d01c-345d-4932-a2a4-8df0fb1902f2
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  Nonbasic lands are Mountains.

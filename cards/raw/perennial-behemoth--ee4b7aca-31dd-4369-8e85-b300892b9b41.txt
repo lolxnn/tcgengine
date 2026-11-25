@@ -1,0 +1,10 @@
+name: Perennial Behemoth
+oracle_id: ee4b7aca-31dd-4369-8e85-b300892b9b41
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Beast
+power/toughness: 2/7
+oracle_text:
+  You may play lands from your graveyard.
+  Unearth {G}{G} ({G}{G}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+keywords: Unearth

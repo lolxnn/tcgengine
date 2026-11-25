@@ -1,0 +1,8 @@
+(card "Simic Guildgate"
+  (oracle-id "e8705df9-6439-4930-91b6-229f818559af")
+  (types land)
+  (subtypes gate)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {G} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of G U))))

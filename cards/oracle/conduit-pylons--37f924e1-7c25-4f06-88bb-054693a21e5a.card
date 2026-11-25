@@ -1,0 +1,10 @@
+(card "Conduit Pylons"
+  (oracle-id "37f924e1-7c25-4f06-88bb-054693a21e5a")
+  (types land)
+  (subtypes desert)
+  ; When this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  (triggered (enters x (is this)) (surveil you 1))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G))))

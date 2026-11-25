@@ -1,0 +1,6 @@
+name: Survivors' Encampment
+oracle_id: 152e7e91-4eda-4e72-a9fb-bd5cb2e68239
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Desert is a land subtype with no special meaning. It doesn’t grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.
+- 2017-07-14 (wotc): To activate the last ability, you may tap any untapped creature you control, including one you haven’t controlled continuously since the beginning of your most recent turn. (Note that tapping the creature doesn’t use {T} [the tap symbol].)

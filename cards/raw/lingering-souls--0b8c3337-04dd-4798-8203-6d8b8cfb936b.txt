@@ -1,0 +1,9 @@
+name: Lingering Souls
+oracle_id: 0b8c3337-04dd-4798-8203-6d8b8cfb936b
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  Create two 1/1 white Spirit creature tokens with flying.
+  Flashback {1}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

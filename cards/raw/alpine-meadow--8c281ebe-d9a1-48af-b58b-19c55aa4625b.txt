@@ -1,0 +1,8 @@
+name: Alpine Meadow
+oracle_id: 8c281ebe-d9a1-48af-b58b-19c55aa4625b
+layout: normal
+mana_cost: 
+type_line: Snow Land — Mountain Plains
+oracle_text:
+  ({T}: Add {R} or {W}.)
+  This land enters tapped.

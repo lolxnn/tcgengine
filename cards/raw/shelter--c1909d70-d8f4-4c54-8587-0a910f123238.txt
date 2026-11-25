@@ -1,0 +1,8 @@
+name: Shelter
+oracle_id: c1909d70-d8f4-4c54-8587-0a910f123238
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Target creature you control gains protection from the color of your choice until end of turn.
+  Draw a card.

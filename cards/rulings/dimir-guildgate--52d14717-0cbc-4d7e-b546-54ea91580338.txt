@@ -1,0 +1,6 @@
+name: Dimir Guildgate
+oracle_id: 52d14717-0cbc-4d7e-b546-54ea91580338
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Gate is not a basic land type.
+- 2013-04-15 (wotc): The subtype Gate has no special rules significance, but other spells and abilities may refer to it.

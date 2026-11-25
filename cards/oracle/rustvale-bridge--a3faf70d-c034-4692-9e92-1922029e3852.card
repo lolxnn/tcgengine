@@ -1,0 +1,9 @@
+(card "Rustvale Bridge"
+  (oracle-id "a3faf70d-c034-4692-9e92-1922029e3852")
+  (types artifact land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Indestructible
+  (keyword indestructible)
+  ; {T}: Add {R} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of R W))))

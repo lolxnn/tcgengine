@@ -1,0 +1,10 @@
+(card "Wall of Blossoms"
+  (oracle-id "ef4d5fb3-70a3-433d-a9d3-18b2beb8d79f")
+  (cost {1}{G})
+  (types creature)
+  (subtypes plant wall)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

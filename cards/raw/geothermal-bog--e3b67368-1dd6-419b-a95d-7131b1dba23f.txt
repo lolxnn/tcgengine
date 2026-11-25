@@ -1,0 +1,8 @@
+name: Geothermal Bog
+oracle_id: e3b67368-1dd6-419b-a95d-7131b1dba23f
+layout: normal
+mana_cost: 
+type_line: Land — Swamp Mountain
+oracle_text:
+  ({T}: Add {B} or {R}.)
+  This land enters tapped.

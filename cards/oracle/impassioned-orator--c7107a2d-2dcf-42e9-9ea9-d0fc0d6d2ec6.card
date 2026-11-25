@@ -1,0 +1,8 @@
+(card "Impassioned Orator"
+  (oracle-id "c7107a2d-2dcf-42e9-9ea9-d0fc0d6d2ec6")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; Whenever another creature you control enters, you gain 1 life.
+  (triggered (enters x (and creature other (controlled-by you))) (gain-life you 1)))

@@ -1,0 +1,9 @@
+name: Jwar Isle Refuge
+oracle_id: 8b96f837-7c32-473a-b5ae-1d66527eaf7b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {U} or {B}.

@@ -1,0 +1,8 @@
+(card "Sharlayan, Nation of Scholars"
+  (oracle-id "564bdbdd-8392-4ee1-a132-1a17a67b2110")
+  (types land)
+  (subtypes town)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {W} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of W U))))

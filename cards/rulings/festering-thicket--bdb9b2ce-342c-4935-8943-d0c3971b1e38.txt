@@ -1,0 +1,5 @@
+name: Festering Thicket
+oracle_id: bdb9b2ce-342c-4935-8943-d0c3971b1e38
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): Unlike some other dual lands, Festering Thicket has two basic land types. It’s not basic, so effects that search for basic lands (such as the ability of a Lander token) can’t find it, but it does have the appropriate land types for effects such as that of Wastewood Verge (from the Aetherdrift release).

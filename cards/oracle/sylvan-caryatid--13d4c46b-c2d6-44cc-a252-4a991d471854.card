@@ -1,0 +1,11 @@
+(card "Sylvan Caryatid"
+  (oracle-id "13d4c46b-c2d6-44cc-a252-4a991d471854")
+  (cost {1}{G})
+  (types creature)
+  (subtypes plant)
+  (pt 0 3)
+  ; Defender, hexproof
+  (keyword defender)
+  (keyword hexproof)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

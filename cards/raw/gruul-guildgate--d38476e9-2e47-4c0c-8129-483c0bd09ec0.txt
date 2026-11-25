@@ -1,0 +1,8 @@
+name: Gruul Guildgate
+oracle_id: d38476e9-2e47-4c0c-8129-483c0bd09ec0
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R} or {G}.

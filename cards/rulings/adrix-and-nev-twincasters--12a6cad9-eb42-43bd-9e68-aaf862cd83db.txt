@@ -1,0 +1,6 @@
+name: Adrix and Nev, Twincasters
+oracle_id: 12a6cad9-eb42-43bd-9e68-aaf862cd83db
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If a player casts a spell that targets multiple permanents their opponent controls with ward, each of those ward abilities will trigger. If that player doesn't pay for all of them, the spell will be countered.
+- 2021-06-18 (wotc): Everything that is specified by the effect creating the original token or tokens will also be true about the additional token or tokens created by Adrix and Nev's replacement effect. For example, if an effect tells you to create a token "tapped and attacking" the additional tokens will also be tapped and attacking. Similarly, if an effect creates a token and puts counters on it (such as a Fractal token) the additional token will also get those counters.

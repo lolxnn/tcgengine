@@ -1,0 +1,10 @@
+name: Rain-Slicked Copse
+oracle_id: 633a41f0-3889-49a0-b2fc-9baf59f4ddc2
+layout: normal
+mana_cost: 
+type_line: Land — Forest Island
+oracle_text:
+  ({T}: Add {G} or {U}.)
+  This land enters tapped.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

@@ -1,0 +1,7 @@
+(card "Glacial Floodplain"
+  (oracle-id "5d3563dd-a2c1-463c-a0ed-5ac22388bdbe")
+  (supertypes snow)
+  (types land)
+  (subtypes plains island)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

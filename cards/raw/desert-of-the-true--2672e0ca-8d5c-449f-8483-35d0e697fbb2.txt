@@ -1,0 +1,10 @@
+name: Desert of the True
+oracle_id: 2672e0ca-8d5c-449f-8483-35d0e697fbb2
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W}.
+  Cycling {1}{W} ({1}{W}, Discard this card: Draw a card.)
+keywords: Cycling

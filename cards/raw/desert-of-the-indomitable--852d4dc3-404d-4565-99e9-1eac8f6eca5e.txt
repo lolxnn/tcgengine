@@ -1,0 +1,10 @@
+name: Desert of the Indomitable
+oracle_id: 852d4dc3-404d-4565-99e9-1eac8f6eca5e
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G}.
+  Cycling {1}{G} ({1}{G}, Discard this card: Draw a card.)
+keywords: Cycling

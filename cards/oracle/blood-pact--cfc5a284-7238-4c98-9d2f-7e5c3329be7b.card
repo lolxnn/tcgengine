@@ -1,0 +1,9 @@
+(card "Blood Pact"
+  (oracle-id "cfc5a284-7238-4c98-9d2f-7e5c3329be7b")
+  (cost {2}{B})
+  (types instant)
+  ; Target player draws two cards and loses 2 life.
+  (spell
+    (target p (players))
+    (draw p 2)
+    (lose-life p 2)))

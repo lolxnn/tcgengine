@@ -1,0 +1,5 @@
+name: Desert of the Mindful
+oracle_id: 508f9e7e-2ff7-4593-b0a9-0612d7b5d646
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Desert is a land subtype with no special meaning. It doesn’t grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

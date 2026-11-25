@@ -1,0 +1,7 @@
+name: Vibrant Cityscape
+oracle_id: 6a7f3e1f-6798-4644-b64c-7765f81f0938
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.

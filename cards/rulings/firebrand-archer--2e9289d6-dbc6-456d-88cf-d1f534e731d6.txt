@@ -1,0 +1,6 @@
+name: Firebrand Archer
+oracle_id: 2e9289d6-dbc6-456d-88cf-d1f534e731d6
+source: Scryfall rulings API
+
+- 2017-07-14 (wotc): Firebrand Archer’s ability will resolve before the spell that caused it to trigger. The ability will resolve even if that spell is countered.
+- 2017-07-14 (wotc): In a Two-Headed Giant game, Firebrand Archer’s ability causes it to deal a total of 2 damage to the opposing team.

@@ -1,0 +1,6 @@
+(card "Vedalken Orrery"
+  (oracle-id "60d640a4-032b-4279-ac75-8f200ca776fb")
+  (cost {4})
+  (types artifact)
+  ; You may cast spells as though they had flash.
+  (static (affect you (flash-for any))))

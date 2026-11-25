@@ -1,0 +1,8 @@
+(card "Prismatic Omen"
+  (oracle-id "d90882ae-6572-4214-8d9c-0bdfb75f9be2")
+  (cost {1}{G})
+  (types enchantment)
+  ; Lands you control are every basic land type in addition to their other types.
+  (static
+    (affect (permanents (and land (controlled-by you)))
+      (add-subtypes plains island swamp mountain forest))))

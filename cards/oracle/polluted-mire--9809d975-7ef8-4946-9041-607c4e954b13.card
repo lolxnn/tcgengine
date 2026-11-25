@@ -1,0 +1,9 @@
+(card "Polluted Mire"
+  (oracle-id "9809d975-7ef8-4946-9041-607c4e954b13")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

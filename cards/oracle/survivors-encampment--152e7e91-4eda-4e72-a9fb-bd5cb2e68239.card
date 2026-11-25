@@ -1,0 +1,9 @@
+(card "Survivors' Encampment"
+  (oracle-id "152e7e91-4eda-4e72-a9fb-bd5cb2e68239")
+  (types land)
+  (subtypes desert)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Tap an untapped creature you control: Add one mana of any color.
+  (activated (cost (tap) (tap-untapped c (permanents (and creature (controlled-by you)))))
+    (add-mana you (one-of W U B R G))))

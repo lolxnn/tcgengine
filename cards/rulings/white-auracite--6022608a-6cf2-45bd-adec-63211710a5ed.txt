@@ -1,0 +1,8 @@
+name: White Auracite
+oracle_id: 6022608a-6cf2-45bd-adec-63211710a5ed
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Auras attached to the exiled permanent will be put into their owners' graveyards. Any Equipment will become unattached and remain on the battlefield. Any counters on the exiled permanent will cease to exist. When the card returns to the battlefield, it will be a new object with no connection to the card that was exiled.
+- 2025-06-06 (wotc): If White Auracite leaves the battlefield before its triggered ability resolves, the target permanent won't be exiled.
+- 2025-06-06 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2025-06-06 (wotc): If an Aura is exiled this way, its owner chooses what it will enchant as it returns to the battlefield. An Aura put onto the battlefield this way doesn't target anything (so it could be attached to a permanent with shroud, for example), but the Aura's enchant ability restricts what it can be attached to. If the Aura can't legally be attached to anything, it remains in exile for the rest of the game.

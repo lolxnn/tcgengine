@@ -1,0 +1,11 @@
+(card "Prizefight"
+  (oracle-id "c0c4ecf6-84e6-443e-8a81-e395b31c631d")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)
+  ; Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (fight a b)
+    (create-treasures 1)))

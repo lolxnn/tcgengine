@@ -1,0 +1,8 @@
+(card "Darksteel Ingot"
+  (oracle-id "a2529491-7389-4cfa-92d2-145eda779603")
+  (cost {3})
+  (types artifact)
+  ; Indestructible (Effects that say "destroy" don't destroy this artifact.)
+  (keyword indestructible)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

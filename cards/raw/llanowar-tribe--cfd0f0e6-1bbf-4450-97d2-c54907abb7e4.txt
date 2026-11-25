@@ -1,0 +1,8 @@
+name: Llanowar Tribe
+oracle_id: cfd0f0e6-1bbf-4450-97d2-c54907abb7e4
+layout: normal
+mana_cost: {G}{G}{G}
+type_line: Creature — Elf Druid
+power/toughness: 3/3
+oracle_text:
+  {T}: Add {G}{G}{G}.

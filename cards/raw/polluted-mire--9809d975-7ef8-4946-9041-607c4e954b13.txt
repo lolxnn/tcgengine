@@ -1,0 +1,10 @@
+name: Polluted Mire
+oracle_id: 9809d975-7ef8-4946-9041-607c4e954b13
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B}.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

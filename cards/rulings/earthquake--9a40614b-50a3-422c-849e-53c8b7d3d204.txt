@@ -1,0 +1,5 @@
+name: Earthquake
+oracle_id: 9a40614b-50a3-422c-849e-53c8b7d3d204
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Whether or not a creature is without flying is only checked on resolution.

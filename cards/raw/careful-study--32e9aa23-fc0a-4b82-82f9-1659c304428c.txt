@@ -1,0 +1,7 @@
+name: Careful Study
+oracle_id: 32e9aa23-fc0a-4b82-82f9-1659c304428c
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Draw two cards, then discard two cards.

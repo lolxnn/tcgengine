@@ -1,0 +1,8 @@
+name: Firebrand Archer
+oracle_id: 2e9289d6-dbc6-456d-88cf-d1f534e731d6
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Archer
+power/toughness: 2/1
+oracle_text:
+  Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent.

@@ -1,0 +1,8 @@
+name: Expedite
+oracle_id: 3501a839-eef5-44e4-8637-b5754780454e
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Target creature gains haste until end of turn.
+  Draw a card.

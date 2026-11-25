@@ -1,0 +1,5 @@
+name: Dazzling Angel
+oracle_id: 7de464e3-fae3-44cc-8233-776fc727c00a
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If Dazzling Angel enters at the same time as one or more other creatures you control, its last ability triggers for each of those other creatures.

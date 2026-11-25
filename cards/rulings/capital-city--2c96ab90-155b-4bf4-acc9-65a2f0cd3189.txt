@@ -1,0 +1,5 @@
+name: Capital City
+oracle_id: 2c96ab90-155b-4bf4-acc9-65a2f0cd3189
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Town is a land type with no special meaning. It doesn't grant the land any intrinsic abilities. Other cards may care about which lands are Towns.

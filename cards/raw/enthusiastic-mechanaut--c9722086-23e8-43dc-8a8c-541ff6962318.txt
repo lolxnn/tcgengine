@@ -1,0 +1,10 @@
+name: Enthusiastic Mechanaut
+oracle_id: c9722086-23e8-43dc-8a8c-541ff6962318
+layout: normal
+mana_cost: {U}{R}
+type_line: Artifact Creature — Goblin Artificer
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Artifact spells you cast cost {1} less to cast.
+keywords: Flying

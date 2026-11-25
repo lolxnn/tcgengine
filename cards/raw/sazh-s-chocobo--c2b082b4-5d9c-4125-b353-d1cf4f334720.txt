@@ -1,0 +1,9 @@
+name: Sazh's Chocobo
+oracle_id: c2b082b4-5d9c-4125-b353-d1cf4f334720
+layout: normal
+mana_cost: {G}
+type_line: Creature — Bird
+power/toughness: 0/1
+oracle_text:
+  Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.
+keywords: Landfall

@@ -1,0 +1,8 @@
+name: Revitalize
+oracle_id: b1385b03-cb4b-4812-857f-7421f1df39af
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  You gain 3 life.
+  Draw a card.

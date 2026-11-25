@@ -1,0 +1,8 @@
+(card "Festering Thicket"
+  (oracle-id "bdb9b2ce-342c-4935-8943-d0c3971b1e38")
+  (types land)
+  (subtypes swamp forest)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

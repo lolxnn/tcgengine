@@ -1,0 +1,10 @@
+name: Sylvan Caryatid
+oracle_id: 13d4c46b-c2d6-44cc-a252-4a991d471854
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Plant
+power/toughness: 0/3
+oracle_text:
+  Defender, hexproof
+  {T}: Add one mana of any color.
+keywords: Hexproof, Defender

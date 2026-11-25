@@ -1,0 +1,9 @@
+name: Lórien Revealed
+oracle_id: 66f28905-c7fc-4ada-8fa0-199626d9bedb
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Draw three cards.
+  Islandcycling {1} ({1}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)
+keywords: Islandcycling, Landcycling, Typecycling, Cycling

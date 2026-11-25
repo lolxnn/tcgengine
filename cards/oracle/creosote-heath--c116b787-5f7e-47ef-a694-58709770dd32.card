@@ -1,0 +1,12 @@
+(card "Creosote Heath"
+  (oracle-id "c116b787-5f7e-47ef-a694-58709770dd32")
+  (types land)
+  (subtypes desert)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, it deals 1 damage to target opponent.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (damage this 1 p))
+  ; {T}: Add {G} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of G W))))

@@ -1,0 +1,10 @@
+name: Graveshifter
+oracle_id: 1eebc02a-9a64-49b0-8322-c5ce671457ce
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Shapeshifter
+power/toughness: 2/2
+oracle_text:
+  Changeling (This card is every creature type.)
+  When this creature enters, you may return target creature card from your graveyard to your hand.
+keywords: Changeling

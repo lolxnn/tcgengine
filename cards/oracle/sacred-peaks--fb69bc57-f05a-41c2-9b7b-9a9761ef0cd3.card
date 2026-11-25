@@ -1,0 +1,6 @@
+(card "Sacred Peaks"
+  (oracle-id "fb69bc57-f05a-41c2-9b7b-9a9761ef0cd3")
+  (types land)
+  (subtypes mountain plains)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

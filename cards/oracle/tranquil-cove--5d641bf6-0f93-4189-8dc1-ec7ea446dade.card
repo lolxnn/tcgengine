@@ -1,0 +1,9 @@
+(card "Tranquil Cove"
+  (oracle-id "5d641bf6-0f93-4189-8dc1-ec7ea446dade")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {W} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of W U))))

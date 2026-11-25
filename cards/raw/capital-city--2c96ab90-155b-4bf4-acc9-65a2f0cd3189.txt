@@ -1,0 +1,10 @@
+name: Capital City
+oracle_id: 2c96ab90-155b-4bf4-acc9-65a2f0cd3189
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

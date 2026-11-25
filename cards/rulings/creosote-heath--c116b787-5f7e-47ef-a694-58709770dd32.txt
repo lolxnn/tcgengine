@@ -1,0 +1,5 @@
+name: Creosote Heath
+oracle_id: c116b787-5f7e-47ef-a694-58709770dd32
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Desert is a land subtype with no special meaning. It doesn’t grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

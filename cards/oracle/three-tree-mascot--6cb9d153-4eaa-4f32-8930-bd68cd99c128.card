@@ -1,0 +1,10 @@
+(card "Three Tree Mascot"
+  (oracle-id "6cb9d153-4eaa-4f32-8930-bd68cd99c128")
+  (cost {2})
+  (types artifact creature)
+  (subtypes shapeshifter)
+  (pt 2 1)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; {1}: Add one mana of any color. Activate only once each turn.
+  (activated (cost {1}) :once-each-turn (add-mana you (one-of W U B R G))))

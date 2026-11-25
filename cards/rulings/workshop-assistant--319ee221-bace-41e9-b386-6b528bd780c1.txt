@@ -1,0 +1,5 @@
+name: Workshop Assistant
+oracle_id: 319ee221-bace-41e9-b386-6b528bd780c1
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If another artifact card is put into your graveyard at the same time as Workshop Assistant, you can target it with Workshop Assistant's triggered ability.

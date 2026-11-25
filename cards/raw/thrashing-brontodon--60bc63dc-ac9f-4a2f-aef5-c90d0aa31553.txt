@@ -1,0 +1,8 @@
+name: Thrashing Brontodon
+oracle_id: 60bc63dc-ac9f-4a2f-aef5-c90d0aa31553
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 3/4
+oracle_text:
+  {1}, Sacrifice this creature: Destroy target artifact or enchantment.

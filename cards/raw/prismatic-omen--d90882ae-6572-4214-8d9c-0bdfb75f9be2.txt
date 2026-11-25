@@ -1,0 +1,7 @@
+name: Prismatic Omen
+oracle_id: d90882ae-6572-4214-8d9c-0bdfb75f9be2
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Lands you control are every basic land type in addition to their other types.

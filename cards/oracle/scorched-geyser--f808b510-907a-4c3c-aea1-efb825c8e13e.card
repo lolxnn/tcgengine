@@ -1,0 +1,9 @@
+(card "Scorched Geyser"
+  (oracle-id "f808b510-907a-4c3c-aea1-efb825c8e13e")
+  (types land)
+  (subtypes island mountain)
+  ; This land enters tapped unless you control two or more basic lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (supertype basic) (controlled-by you)))) 2)
+      (modify tapped))))

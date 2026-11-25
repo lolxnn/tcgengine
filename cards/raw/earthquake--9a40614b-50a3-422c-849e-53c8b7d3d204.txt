@@ -1,0 +1,7 @@
+name: Earthquake
+oracle_id: 9a40614b-50a3-422c-849e-53c8b7d3d204
+layout: normal
+mana_cost: {X}{R}
+type_line: Sorcery
+oracle_text:
+  Earthquake deals X damage to each creature without flying and each player.

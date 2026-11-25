@@ -1,0 +1,9 @@
+name: Graypelt Refuge
+oracle_id: 60b36821-0fad-423c-98c4-f64d991719f3
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {G} or {W}.

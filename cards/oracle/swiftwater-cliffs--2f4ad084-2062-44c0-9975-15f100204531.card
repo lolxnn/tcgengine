@@ -1,0 +1,9 @@
+(card "Swiftwater Cliffs"
+  (oracle-id "2f4ad084-2062-44c0-9975-15f100204531")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {U} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of U R))))

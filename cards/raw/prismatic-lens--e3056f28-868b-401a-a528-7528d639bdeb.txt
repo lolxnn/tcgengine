@@ -1,0 +1,8 @@
+name: Prismatic Lens
+oracle_id: e3056f28-868b-401a-a528-7528d639bdeb
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.

@@ -1,0 +1,9 @@
+name: Gateway Plaza
+oracle_id: a6543f71-0326-4e1f-b58f-9ce325d5d036
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  This land enters tapped.
+  When this land enters, sacrifice it unless you pay {1}.
+  {T}: Add one mana of any color.

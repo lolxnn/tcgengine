@@ -1,0 +1,9 @@
+name: Tranquil Cove
+oracle_id: 5d641bf6-0f93-4189-8dc1-ec7ea446dade
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {W} or {U}.

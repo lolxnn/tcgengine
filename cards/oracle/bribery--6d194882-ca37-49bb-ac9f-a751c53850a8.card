@@ -1,0 +1,11 @@
+(card "Bribery"
+  (oracle-id "6d194882-ca37-49bb-ac9f-a751c53850a8")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Search target opponent's library for a creature card and put that card onto the battlefield under your control. Then that player shuffles.
+  (spell
+    (target p (opponents))
+    (if (some-player q (can-search you) true)
+      (choose c (cards-in p library creature) :by you :up-to 1 :hidden)
+      (move c :to battlefield :under you))
+    (shuffle p)))

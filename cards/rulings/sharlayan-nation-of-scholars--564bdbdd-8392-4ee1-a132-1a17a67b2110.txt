@@ -1,0 +1,5 @@
+name: Sharlayan, Nation of Scholars
+oracle_id: 564bdbdd-8392-4ee1-a132-1a17a67b2110
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Town is a land type with no special meaning. It doesn't grant the land any intrinsic abilities. Other cards may care about which lands are Towns.

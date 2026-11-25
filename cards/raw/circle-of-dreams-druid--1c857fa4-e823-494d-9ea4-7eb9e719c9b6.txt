@@ -1,0 +1,8 @@
+name: Circle of Dreams Druid
+oracle_id: 1c857fa4-e823-494d-9ea4-7eb9e719c9b6
+layout: normal
+mana_cost: {G}{G}{G}
+type_line: Creature — Elf Druid
+power/toughness: 2/1
+oracle_text:
+  {T}: Add {G} for each creature you control.

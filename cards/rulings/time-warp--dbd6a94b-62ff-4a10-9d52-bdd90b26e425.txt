@@ -1,0 +1,5 @@
+name: Time Warp
+oracle_id: dbd6a94b-62ff-4a10-9d52-bdd90b26e425
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): If multiple "extra turn" effects resolve in the same turn, take them in the reverse of the order that the effects resolved. In other words, the most recently created extra turn is taken first.

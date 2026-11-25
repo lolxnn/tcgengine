@@ -1,0 +1,13 @@
+(card "Feather of Flight"
+  (oracle-id "c61b05b8-00f1-4371-9856-c65852b4ca02")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Enchanted creature gets +1/+0 and has flying.
+  (static (affect (enchanted) (modify-pt 1 0) (add-ability (keyword flying)))))

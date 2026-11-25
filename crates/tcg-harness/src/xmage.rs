@@ -1614,6 +1614,17 @@ fn eval_assert(g: &Game, a: &Assert) -> Result<(), String> {
                                 x.lent_mana & (1 << i) != 0
                                     || (x.is(tcg_ir::CardType::Land) && x.subtypes.iter().any(|s| s == basic))
                             }
+                            // "{T}: Add one mana of any color", printed or granted.
+                            None if k == "any-color-mana" => x.abilities.iter().any(|a| {
+                                let tcg_kernel::AbilityRef::Card { card, index } = &a.def else { return false };
+                                let ability = g.db().get(*card).and_then(|d| d.abilities.get(usize::from(*index)));
+                                matches!(ability.map(tcg_ir::Ability::unhidden),
+                                Some(tcg_ir::Ability::Activated { program, .. }) if program.body.iter().any(|s| {
+                                    matches!(s, tcg_ir::Stmt::Verb(tcg_ir::Verb::AddMana {
+                                        mana: tcg_ir::ManaSpec::OneOf(cs), ..
+                                    }) if cs.len() == 5)
+                                }))
+                            }),
                             None => x.has(k),
                         }
                     })

@@ -1,0 +1,10 @@
+name: Glittering Massif
+oracle_id: 23732d20-aba6-46cc-89d0-0542629bc6b5
+layout: normal
+mana_cost: 
+type_line: Land — Mountain Plains
+oracle_text:
+  ({T}: Add {R} or {W}.)
+  This land enters tapped.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

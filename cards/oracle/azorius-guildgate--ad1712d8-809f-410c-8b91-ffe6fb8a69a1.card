@@ -1,0 +1,8 @@
+(card "Azorius Guildgate"
+  (oracle-id "ad1712d8-809f-410c-8b91-ffe6fb8a69a1")
+  (types land)
+  (subtypes gate)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {W} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of W U))))

@@ -1,0 +1,6 @@
+name: Orzhov Guildgate
+oracle_id: 57b37df5-fee4-4720-931f-f0cb0a8b338c
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Gate is not a basic land type.
+- 2013-04-15 (wotc): The subtype Gate has no special rules significance, but other spells and abilities may refer to it.

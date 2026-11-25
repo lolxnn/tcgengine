@@ -1,0 +1,9 @@
+name: Llanowar Visionary
+oracle_id: f75ed312-3a23-4624-80c5-03980aa22d0b
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Druid
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, draw a card.
+  {T}: Add {G}.

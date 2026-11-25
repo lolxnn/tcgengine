@@ -1,0 +1,11 @@
+name: Niv-Mizzet, the Firemind
+oracle_id: 959acb66-84ca-4535-bca2-ad591895735e
+layout: normal
+mana_cost: {2}{U}{U}{R}{R}
+type_line: Legendary Creature — Dragon Wizard
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever you draw a card, Niv-Mizzet deals 1 damage to any target.
+  {T}: Draw a card.
+keywords: Flying

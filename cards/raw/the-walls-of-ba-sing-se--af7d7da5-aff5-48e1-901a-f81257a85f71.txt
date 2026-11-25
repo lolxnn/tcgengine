@@ -1,0 +1,10 @@
+name: The Walls of Ba Sing Se
+oracle_id: af7d7da5-aff5-48e1-901a-f81257a85f71
+layout: normal
+mana_cost: {8}
+type_line: Legendary Artifact Creature — Wall
+power/toughness: 0/30
+oracle_text:
+  Defender
+  Other permanents you control have indestructible.
+keywords: Defender

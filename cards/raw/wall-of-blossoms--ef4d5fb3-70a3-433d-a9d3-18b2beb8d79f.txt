@@ -1,0 +1,10 @@
+name: Wall of Blossoms
+oracle_id: ef4d5fb3-70a3-433d-a9d3-18b2beb8d79f
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Plant Wall
+power/toughness: 0/4
+oracle_text:
+  Defender
+  When this creature enters, draw a card.
+keywords: Defender

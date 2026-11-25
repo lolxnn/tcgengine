@@ -1,0 +1,6 @@
+name: Gruul Guildgate
+oracle_id: d38476e9-2e47-4c0c-8129-483c0bd09ec0
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Gate is not a basic land type.
+- 2013-04-15 (wotc): The subtype Gate has no special rules significance, but other spells and abilities may refer to it.

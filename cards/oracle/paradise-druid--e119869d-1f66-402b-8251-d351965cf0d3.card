@@ -1,0 +1,10 @@
+(card "Paradise Druid"
+  (oracle-id "e119869d-1f66-402b-8251-d351965cf0d3")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 2 1)
+  ; This creature has hexproof as long as it's untapped. (It can't be the target of spells or abilities your opponents control.)
+  (static :if (holds this untapped) (affect this (add-ability (keyword hexproof))))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

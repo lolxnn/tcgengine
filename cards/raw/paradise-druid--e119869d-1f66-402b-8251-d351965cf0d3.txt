@@ -1,0 +1,9 @@
+name: Paradise Druid
+oracle_id: e119869d-1f66-402b-8251-d351965cf0d3
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Druid
+power/toughness: 2/1
+oracle_text:
+  This creature has hexproof as long as it's untapped. (It can't be the target of spells or abilities your opponents control.)
+  {T}: Add one mana of any color.

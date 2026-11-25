@@ -1,0 +1,9 @@
+name: Guildless Commons
+oracle_id: ee723c7c-ec9f-4ffb-8f36-cd7637eb1fae
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, return a land you control to its owner's hand.
+  {T}: Add {C}{C}.

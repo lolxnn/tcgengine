@@ -1,0 +1,9 @@
+name: Dismal Backwater
+oracle_id: 865a2194-fca0-446e-aae3-ca475cd66e00
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {U} or {B}.

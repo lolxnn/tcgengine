@@ -1,0 +1,11 @@
+(card "Geist of Saint Thalia"
+  (oracle-id "ef32a4a9-14e2-4738-b4c2-53ce5e1d2a53")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit cleric)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; Noncreature spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (not creature) (controlled-by you)) 1)))

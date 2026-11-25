@@ -1,0 +1,12 @@
+(card "Jagged Barrens"
+  (oracle-id "64ee02f1-afdb-474b-a893-31538ad7219a")
+  (types land)
+  (subtypes desert)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, it deals 1 damage to target opponent.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (damage this 1 p))
+  ; {T}: Add {B} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of B R))))

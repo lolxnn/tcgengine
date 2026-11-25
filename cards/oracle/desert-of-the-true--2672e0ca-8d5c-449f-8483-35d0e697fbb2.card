@@ -1,0 +1,10 @@
+(card "Desert of the True"
+  (oracle-id "2672e0ca-8d5c-449f-8483-35d0e697fbb2")
+  (types land)
+  (subtypes desert)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  ; Cycling {1}{W} ({1}{W}, Discard this card: Draw a card.)
+  (keyword cycling {1}{W}))

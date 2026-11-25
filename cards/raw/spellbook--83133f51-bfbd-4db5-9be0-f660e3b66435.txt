@@ -1,0 +1,7 @@
+name: Spellbook
+oracle_id: 83133f51-bfbd-4db5-9be0-f660e3b66435
+layout: normal
+mana_cost: {0}
+type_line: Artifact — Book
+oracle_text:
+  You have no maximum hand size.

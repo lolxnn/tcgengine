@@ -1,0 +1,6 @@
+name: Bribery
+oracle_id: 6d194882-ca37-49bb-ac9f-a751c53850a8
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the "search" requires you to find a card with certain characteristics, you don't have to find the card if you don't want to.
+- 2004-10-04 (wotc): You put the creature onto the battlefield, so you control it and any "enters" abilities it has.

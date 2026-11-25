@@ -1,0 +1,8 @@
+name: Samut, Hazoret's Champion
+oracle_id: add02a36-8811-438b-a8e1-f5c8a8146b4e
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Human Warrior Cleric
+power/toughness: 2/2
+oracle_text:
+  Creatures you control have haste.

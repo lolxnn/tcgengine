@@ -1,0 +1,9 @@
+name: Wind-Scarred Crag
+oracle_id: b0af0c54-2a59-4075-8543-d41ff20c4c87
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {R} or {W}.

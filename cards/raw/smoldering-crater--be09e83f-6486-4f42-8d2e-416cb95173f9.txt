@@ -1,0 +1,10 @@
+name: Smoldering Crater
+oracle_id: be09e83f-6486-4f42-8d2e-416cb95173f9
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R}.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

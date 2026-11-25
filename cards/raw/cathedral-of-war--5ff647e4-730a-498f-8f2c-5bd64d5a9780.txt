@@ -1,0 +1,10 @@
+name: Cathedral of War
+oracle_id: 5ff647e4-730a-498f-8f2c-5bd64d5a9780
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  {T}: Add {C}.
+keywords: Exalted

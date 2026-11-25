@@ -1,0 +1,5 @@
+name: Heronblade Elite
+oracle_id: e3e255e0-ab04-4488-bdc1-bb1542f51e16
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): Heronblade Elite's last ability is a mana ability. It doesn't use the stack and can't be responded to. If Heronblade Elite's power is 0 or less at the time the ability resolves, no mana is added.

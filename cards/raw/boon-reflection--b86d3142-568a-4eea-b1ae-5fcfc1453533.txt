@@ -1,0 +1,7 @@
+name: Boon Reflection
+oracle_id: b86d3142-568a-4eea-b1ae-5fcfc1453533
+layout: normal
+mana_cost: {4}{W}
+type_line: Enchantment
+oracle_text:
+  If you would gain life, you gain twice that much life instead.

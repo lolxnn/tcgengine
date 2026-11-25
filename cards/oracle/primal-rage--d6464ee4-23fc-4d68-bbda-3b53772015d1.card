@@ -1,0 +1,6 @@
+(card "Primal Rage"
+  (oracle-id "d6464ee4-23fc-4d68-bbda-3b53772015d1")
+  (cost {1}{G})
+  (types enchantment)
+  ; Creatures you control have trample. (A creature with trample can deal excess combat damage to the player or planeswalker it's attacking.)
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword trample)))))

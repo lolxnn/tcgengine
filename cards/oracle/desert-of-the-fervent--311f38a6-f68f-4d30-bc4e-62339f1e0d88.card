@@ -1,0 +1,10 @@
+(card "Desert of the Fervent"
+  (oracle-id "311f38a6-f68f-4d30-bc4e-62339f1e0d88")
+  (types land)
+  (subtypes desert)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; Cycling {1}{R} ({1}{R}, Discard this card: Draw a card.)
+  (keyword cycling {1}{R}))

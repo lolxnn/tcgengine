@@ -1,0 +1,10 @@
+(card "Auriok Champion"
+  (oracle-id "633fd158-19d0-4d97-a076-2ad897bbed19")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; Protection from black and from red
+  (static (affect this (protection (color black)) (protection (color red))))
+  ; Whenever another creature enters, you may gain 1 life.
+  (triggered (enters x (and creature other)) (may :by you (gain-life you 1))))

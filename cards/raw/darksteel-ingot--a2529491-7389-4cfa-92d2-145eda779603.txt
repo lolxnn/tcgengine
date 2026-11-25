@@ -1,0 +1,9 @@
+name: Darksteel Ingot
+oracle_id: a2529491-7389-4cfa-92d2-145eda779603
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Indestructible (Effects that say "destroy" don't destroy this artifact.)
+  {T}: Add one mana of any color.
+keywords: Indestructible

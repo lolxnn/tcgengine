@@ -1,0 +1,5 @@
+name: Angelic Gift
+oracle_id: e5e04968-d9b7-4bd5-b826-be9502360cd3
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If the target creature is an illegal target by the time Angelic Gift tries to resolve, it doesn't resolve. It won't enter the battlefield, so its enters-the-battlefield ability won't trigger.

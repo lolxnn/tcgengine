@@ -1,0 +1,12 @@
+(card "Eroded Canyon"
+  (oracle-id "852c6520-d148-4923-a312-05a9af821f24")
+  (types land)
+  (subtypes desert)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, it deals 1 damage to target opponent.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (damage this 1 p))
+  ; {T}: Add {U} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of U R))))

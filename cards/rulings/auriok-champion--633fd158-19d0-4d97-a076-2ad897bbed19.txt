@@ -1,0 +1,5 @@
+name: Auriok Champion
+oracle_id: 633fd158-19d0-4d97-a076-2ad897bbed19
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Gaining life when a creature enters is optional.

@@ -1,0 +1,8 @@
+name: Hinterland Sanctifier
+oracle_id: d812fc6d-b96d-4986-b171-9f3feee603dc
+layout: normal
+mana_cost: {W}
+type_line: Creature — Rabbit Cleric
+power/toughness: 1/2
+oracle_text:
+  Whenever another creature you control enters, you gain 1 life.

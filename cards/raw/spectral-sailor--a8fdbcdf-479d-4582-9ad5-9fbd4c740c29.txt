@@ -1,0 +1,11 @@
+name: Spectral Sailor
+oracle_id: a8fdbcdf-479d-4582-9ad5-9fbd4c740c29
+layout: normal
+mana_cost: {U}
+type_line: Creature — Spirit Pirate
+power/toughness: 1/1
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying
+  {3}{U}: Draw a card.
+keywords: Flying, Flash

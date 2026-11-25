@@ -1,0 +1,10 @@
+(card "Gateway Plaza"
+  (oracle-id "a6543f71-0326-4e1f-b58f-9ce325d5d036")
+  (types land)
+  (subtypes gate)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, sacrifice it unless you pay {1}.
+  (triggered (enters x (is this)) (unless-pays you (cost {1}) (sacrifice this)))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

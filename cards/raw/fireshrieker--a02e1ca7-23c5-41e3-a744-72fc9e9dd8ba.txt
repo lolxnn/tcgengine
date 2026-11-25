@@ -1,0 +1,9 @@
+name: Fireshrieker
+oracle_id: a02e1ca7-23c5-41e3-a744-72fc9e9dd8ba
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has double strike. (It deals both first-strike and regular combat damage.)
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

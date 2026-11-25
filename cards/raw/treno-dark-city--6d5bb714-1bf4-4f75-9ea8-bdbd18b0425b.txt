@@ -1,0 +1,8 @@
+name: Treno, Dark City
+oracle_id: 6d5bb714-1bf4-4f75-9ea8-bdbd18b0425b
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U} or {B}.

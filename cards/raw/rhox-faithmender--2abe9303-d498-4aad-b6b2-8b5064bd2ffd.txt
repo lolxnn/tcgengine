@@ -1,0 +1,10 @@
+name: Rhox Faithmender
+oracle_id: 2abe9303-d498-4aad-b6b2-8b5064bd2ffd
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Rhino Monk
+power/toughness: 1/5
+oracle_text:
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  If you would gain life, you gain twice that much life instead.
+keywords: Lifelink

@@ -1,0 +1,12 @@
+(card "Angel of Finality"
+  (oracle-id "48d14b5c-711a-4f8a-9de5-55415cb7a79a")
+  (cost {3}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, exile target player's graveyard.
+  (triggered (enters x (is this))
+    (target p (players))
+    (exile (cards-in p graveyard))))

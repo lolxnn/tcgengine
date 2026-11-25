@@ -1,0 +1,10 @@
+(card "Capital City"
+  (oracle-id "2c96ab90-155b-4bf4-acc9-65a2f0cd3189")
+  (types land)
+  (subtypes town)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

@@ -71,9 +71,20 @@ fn auto_pay_pays_colors() {
             // payment can't finish: the player cancels), or at a Phyrexian symbol (mana or 2
             // life is the player's choice, 107.4f).
             let owed = r.split("\"owed\":\"").nth(1).and_then(|x| x.split('"').next()).unwrap_or("");
-            let mana_labels: Vec<&str> = r.split("{\"i\":").filter(|o| o.contains("\"cat\":\"mana\"")).collect();
-            let helps = ['W', 'U', 'B', 'R', 'G'].iter().any(|c| {
-                owed.contains(&format!("{{{c}}}"))
+            // (Not a source whose cost asks what to tap, sacrifice, …: that choice is the player's.)
+            let asks = |o: &&str| o.contains(", Tap an untapped") || o.contains(", Sacrifice a");
+            let mana_labels: Vec<&str> =
+                r.split("{\"i\":").filter(|o| o.contains("\"cat\":\"mana\"") && !asks(o)).collect();
+            let decider: usize =
+                r.split("\"decider\":").nth(1).and_then(|x| x.split(',').next()?.parse().ok()).unwrap_or(0);
+            let floating: Vec<usize> = r
+                .split("\"pool\":[")
+                .nth(decider + 1)
+                .and_then(|x| x.split(']').next())
+                .map_or(Vec::new(), |x| x.split(',').filter_map(|n| n.parse().ok()).collect());
+            // (`owed` doesn't take the pool off: a color already floating isn't needed.)
+            let helps = ['W', 'U', 'B', 'R', 'G'].iter().enumerate().any(|(i, c)| {
+                owed.matches(&format!("{{{c}}}")).count() > floating.get(i).copied().unwrap_or(0)
                     && mana_labels.iter().any(|l| l.contains(&format!("{{{c}}}")) || l.contains("any color"))
             });
             // Nor when all that's left can't make the total owed (the sources' own costs taken off):
@@ -91,13 +102,7 @@ fn auto_pay_pays_colors() {
                     made.saturating_sub(symbols(cost).saturating_sub(u32::from(cost.contains("{T}"))))
                 })
                 .sum();
-            let decider: usize =
-                r.split("\"decider\":").nth(1).and_then(|x| x.split(',').next()?.parse().ok()).unwrap_or(0);
-            let pool: u32 = r
-                .split("\"pool\":[")
-                .nth(decider + 1)
-                .and_then(|x| x.split(']').next())
-                .map_or(0, |x| x.split(',').filter_map(|n| n.parse::<u32>().ok()).sum());
+            let pool = floating.iter().sum::<usize>() as u32;
             let short = pool + left < symbols(owed);
             if r.contains("\"paying\":true")
                 && !r.contains("Pay 2 life for")

@@ -1,0 +1,10 @@
+name: Goldmire Bridge
+oracle_id: c9b7ea9c-3bcb-4538-aa25-cdb82a52037e
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  This land enters tapped.
+  Indestructible
+  {T}: Add {W} or {B}.
+keywords: Indestructible

@@ -1,0 +1,7 @@
+(card "It'll Quench Ya!"
+  (oracle-id "cb184995-700f-4900-994a-4ce7fd12f942")
+  (cost {1}{U})
+  (types instant)
+  (subtypes lesson)
+  ; Counter target spell unless its controller pays {2}.
+  (spell (target s (spells)) (unless-pays (controller-of s) (cost {2}) (counter s))))

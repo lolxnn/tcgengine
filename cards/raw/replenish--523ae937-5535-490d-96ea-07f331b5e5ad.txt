@@ -1,0 +1,7 @@
+name: Replenish
+oracle_id: 523ae937-5535-490d-96ea-07f331b5e5ad
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  Return all enchantment cards from your graveyard to the battlefield. (Auras with nothing to enchant remain in your graveyard.)

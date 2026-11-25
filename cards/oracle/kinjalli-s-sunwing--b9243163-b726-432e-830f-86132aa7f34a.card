@@ -1,0 +1,10 @@
+(card "Kinjalli's Sunwing"
+  (oracle-id "b9243163-b726-432e-830f-86132aa7f34a")
+  (cost {2}{W})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Creatures your opponents control enter tapped.
+  (static (replace (enters h (and creature (controlled-by (opponents)))) (modify tapped))))

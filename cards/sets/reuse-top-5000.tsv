@@ -1,0 +1,213 @@
+# n	oracle_id	name
+1	ca7d093c-0533-493f-9ad3-8af30118fbfc	Abraded Bluffs
+2	12a6cad9-eb42-43bd-9e68-aaf862cd83db	Adrix and Nev, Twincasters
+3	232bd88c-ecdb-43dd-b34a-d381cb3bedf2	Adventurer's Inn
+4	354fecd1-2371-49e3-81c6-7e47728dbb1f	Akoum Refuge
+5	8c281ebe-d9a1-48af-b58b-19c55aa4625b	Alpine Meadow
+6	0baabe39-72ae-47bd-a095-cbf7eb8a6361	Ancient Ziggurat
+7	48d14b5c-711a-4f8a-9de5-55415cb7a79a	Angel of Finality
+8	e5e04968-d9b7-4bd5-b826-be9502360cd3	Angelic Gift
+9	32fb0096-546c-4633-b6e3-ba3f2d9fa49c	Arctic Treeline
+10	4eb8d877-ee46-4bbe-99da-fee9e238ca58	Audacity
+11	633fd158-19d0-4d97-a076-2ad897bbed19	Auriok Champion
+12	ad1712d8-809f-410c-8b91-ffe6fb8a69a1	Azorius Guildgate
+13	cc710da0-5a2e-4bc4-8fdd-d90e7bc1f224	Baron, Airship Kingdom
+14	326ba371-124c-4949-a048-3a0c8962e567	Barren Moor
+15	5a57fba3-01e3-4852-8c45-7c910502bd03	Bitterthorn, Nissa's Animus
+16	cfc5a284-7238-4c98-9d2f-7e5c3329be7b	Blood Pact
+17	66fa2326-1b5d-41fb-b919-83bf9f383577	Blooming Marsh
+18	45429b2c-be3b-4b2e-9bab-a059ccbda8cd	Blossoming Sands
+19	b86d3142-568a-4eea-b1ae-5fcfc1453533	Boon Reflection
+20	2fcc69ff-8ab5-4e14-afe3-db892049a872	Boreal Druid
+21	73c423b7-cab8-4e69-8070-9edbf96a6c2c	Boros Guildgate
+22	88f8f683-738e-48f3-afff-c8f73f1033a2	Botanical Sanctum
+23	6d194882-ca37-49bb-ac9f-a751c53850a8	Bribery
+24	9880ba09-d5b8-4675-bfb4-2161d86d2d41	Brute Force
+25	2c96ab90-155b-4bf4-acc9-65a2f0cd3189	Capital City
+26	32e9aa23-fc0a-4b82-82f9-1659c304428c	Careful Study
+27	5ff647e4-730a-498f-8f2c-5bd64d5a9780	Cathedral of War
+28	1c857fa4-e823-494d-9ea4-7eb9e719c9b6	Circle of Dreams Druid
+29	0e25faa2-efb0-4ca5-b280-18c38faa860c	Coastal Peak
+30	05c5ee65-651b-4bfb-b57f-305026507135	Colossification
+31	2d899466-b1eb-4901-b626-1f2fb09b786d	Concealed Courtyard
+32	37f924e1-7c25-4f06-88bb-054693a21e5a	Conduit Pylons
+33	c27b771d-b5ec-459a-a101-f078cb8d0184	Contaminated Aquifer
+34	2fc6de19-9d04-422b-90bc-eee2f9f8c84c	Contentious Plan
+35	c116b787-5f7e-47ef-a694-58709770dd32	Creosote Heath
+36	f15fb0cc-8e96-4f03-94d0-b51410415afd	Crystal Grotto
+37	2068185c-1b50-47d0-aa3f-bf505d199428	Dark Confidant
+38	2065cada-4078-41c4-9e06-2460d2a2e8ee	Darkmoss Bridge
+39	932708ae-9d5c-4561-aa8b-0d2222d37fdc	Darkness
+40	1b09d0cf-403c-4a15-aeee-602a1bdaf0c1	Darksteel Colossus
+41	a2529491-7389-4cfa-92d2-145eda779603	Darksteel Ingot
+42	7de464e3-fae3-44cc-8233-776fc727c00a	Dazzling Angel
+43	362fc643-ab76-4160-a73e-73397464db40	Deliberate
+44	311f38a6-f68f-4d30-bc4e-62339f1e0d88	Desert of the Fervent
+45	190e664b-9875-4335-af46-353886ed18ff	Desert of the Glorified
+46	852d4dc3-404d-4565-99e9-1eac8f6eca5e	Desert of the Indomitable
+47	508f9e7e-2ff7-4593-b0a9-0612d7b5d646	Desert of the Mindful
+48	2672e0ca-8d5c-449f-8483-35d0e697fbb2	Desert of the True
+49	3d960d33-623a-4415-ae00-f8cffbc15f5a	Dictate of the Twin Gods
+50	52d14717-0cbc-4d7e-b546-54ea91580338	Dimir Guildgate
+51	88b51e15-6630-4e14-a6b8-db0aa12e34ef	Disallow
+52	865a2194-fca0-446e-aae3-ca475cd66e00	Dismal Backwater
+53	d685799f-cc1a-40d6-9df6-d05b8b1f5b13	Dreadbore
+54	c6eb2814-0021-4308-ad44-6c8cc59b0d1c	Drifting Meadow
+55	44b83535-fdbf-4307-bf53-ca20470a768d	Drossforge Bridge
+56	ea2dce18-195e-4681-a687-f9819edaf9fc	Dusk Legion Zealot
+57	e54ad5a1-e79d-42db-a3e9-5caecae62c9f	Duskshell Crawler
+58	9a40614b-50a3-422c-849e-53c8b7d3d204	Earthquake
+59	6216635f-8e6e-40a3-9659-ef6352ab92ce	Eclipsed Steppe
+60	2fa94a07-c932-4f85-b6e0-a97d2b29eb52	Electrostatic Field
+61	c9722086-23e8-43dc-8a8c-541ff6962318	Enthusiastic Mechanaut
+62	852c6520-d148-4923-a312-05a9af821f24	Eroded Canyon
+63	6ca2a89e-7032-4864-b4e9-66f3178f90ab	Essence Warden
+64	3501a839-eef5-44e4-8637-b5754780454e	Expedite
+65	b2e65e8b-5f08-4cc2-ab1d-00f8903dbea2	Faerie Seer
+66	c61b05b8-00f1-4371-9856-c65852b4ca02	Feather of Flight
+67	bdb9b2ce-342c-4935-8943-d0c3971b1e38	Festering Thicket
+68	2e9289d6-dbc6-456d-88cf-d1f534e731d6	Firebrand Archer
+69	a02e1ca7-23c5-41e3-a744-72fc9e9dd8ba	Fireshrieker
+70	32249228-e300-4865-b977-5e1f285d02f2	Frogify
+71	a6543f71-0326-4e1f-b58f-9ce325d5d036	Gateway Plaza
+72	ef32a4a9-14e2-4738-b4c2-53ce5e1d2a53	Geist of Saint Thalia
+73	e3b67368-1dd6-419b-a95d-7131b1dba23f	Geothermal Bog
+74	5d3563dd-a2c1-463c-a0ed-5ac22388bdbe	Glacial Floodplain
+75	23732d20-aba6-46cc-89d0-0542629bc6b5	Glittering Massif
+76	b5eb72bb-897f-4911-a797-3153c31df3e0	Goldhound
+77	c9b7ea9c-3bcb-4538-aa25-cdb82a52037e	Goldmire Bridge
+78	fa2da325-6859-45bb-b185-35526b01bcc1	Golgari Guildgate
+79	1eebc02a-9a64-49b0-8322-c5ce671457ce	Graveshifter
+80	60b36821-0fad-423c-98c4-f64d991719f3	Graypelt Refuge
+81	d38476e9-2e47-4c0c-8129-483c0bd09ec0	Gruul Guildgate
+82	ee723c7c-ec9f-4ffb-8f36-cd7637eb1fae	Guildless Commons
+83	b0b58a03-462c-4964-97c7-42bc777ec23e	Haunted Mire
+84	0b9a4e06-b21d-4cbe-906f-9dbd08dbe5d3	Hedron Crawler
+85	c0864adb-e9aa-40b6-91ff-a0646193e887	Helpful Hunter
+86	e3e255e0-ab04-4488-bdc1-bb1542f51e16	Heronblade Elite
+87	382d18a2-438e-4ae7-a83f-1658ef1f9b07	Hidden Grotto
+88	35137378-6754-4bb1-a38e-5940890ccab1	Highland Forest
+89	d812fc6d-b96d-4986-b171-9f3feee603dc	Hinterland Sanctifier
+90	e6b77545-de5c-4f4a-b7ea-83498fb33ba8	Holdout Settlement
+91	40c5d6fe-854a-436d-9f80-13eb5f1f8f68	Ice Tunnel
+92	0aea7e5d-40d7-46c7-a8a6-479cb8061e49	Idyllic Beachfront
+93	c7107a2d-2dcf-42e9-9ea9-d0fc0d6d2ec6	Impassioned Orator
+94	3f17c60e-923a-4392-9da8-87d9ded009b7	Inspiring Vantage
+95	cb184995-700f-4900-994a-4ce7fd12f942	It'll Quench Ya!
+96	bf75a3d1-f184-4b48-a913-21caee1db084	Izzet Guildgate
+97	64ee02f1-afdb-474b-a893-31538ad7219a	Jagged Barrens
+98	08c595da-9305-42a9-b72f-5ccc546edc01	Junk Diver
+99	8b96f837-7c32-473a-b5ae-1d66527eaf7b	Jwar Isle Refuge
+100	8d47b78b-11cc-4351-91d6-c891eb63dd98	Keen Sense
+101	eadd9559-6dcb-4b96-8c95-58abddd0e120	Kessig Flamebreather
+102	b9243163-b726-432e-830f-86132aa7f34a	Kinjalli's Sunwing
+103	63686c6b-9051-4002-aa8e-da8a3021330f	Lifecreed Duo
+104	0b8c3337-04dd-4798-8203-6d8b8cfb936b	Lingering Souls
+105	cfd0f0e6-1bbf-4450-97d2-c54907abb7e4	Llanowar Tribe
+106	f75ed312-3a23-4624-80c5-03980aa22d0b	Llanowar Visionary
+107	765863c8-1be0-4bb1-9e9c-db7701cffde3	Lonely Sandbar
+108	66f28905-c7fc-4ada-8fa0-199626d9bedb	Lórien Revealed
+109	ad9b7fbc-61c8-43ee-a65c-99206fd1e4df	Maelstrom Wanderer
+110	6800d01c-345d-4932-a2a4-8df0fb1902f2	Magus of the Moon
+111	d2343af0-468b-42bc-8a0c-347c10f7e2f3	Manakin
+112	013e4281-4e3e-47c2-ac9a-f570668bcb16	Maraleaf Pixie
+113	814b87fe-2a75-4ff2-8637-7e69e3fb285b	Marauding Blight-Priest
+114	910488bf-66ab-415e-973b-1262b2ab7454	Marble Diamond
+115	c3c45d50-9038-41df-bb2f-9bc40071845b	Merciless Executioner
+116	fa4dffda-6f04-4d0b-829d-28a1a5794dee	Millikin
+117	74255add-2894-4c31-81c1-d38873fa325f	Mist-Cloaked Herald
+118	33ee23bc-6327-4a54-a704-dfd83be36bb5	Mistvault Bridge
+119	013ca531-1ff7-4efc-a280-4bc3ab574072	Mocking Sprite
+120	90fdfba8-f29e-44f9-91d2-7bf3c458a9c1	Molten Gatekeeper
+121	58c592ed-20fc-481b-909b-2315567e5f20	Molten Tributary
+122	02500f21-6e15-423e-93ff-891e09fe9904	Moss Diamond
+123	f8263274-8cb4-4eab-b541-c7655b555830	Nightshade Dryad
+124	1f3c2b00-0000-4ae1-9650-9553accac52e	Ninja of the Deep Hours
+125	959acb66-84ca-4535-bca2-ad591895735e	Niv-Mizzet, the Firemind
+126	b9538d53-480b-481a-abbf-83ab17e1a45b	No Mercy
+127	e83b8830-fa97-4e60-b042-005e552a3ceb	Ophidian Eye
+128	383e3fe4-8558-4561-8632-6eadb5d5963c	Orcish Lumberjack
+129	57b37df5-fee4-4720-931f-f0cb0a8b338c	Orzhov Guildgate
+130	e119869d-1f66-402b-8251-d351965cf0d3	Paradise Druid
+131	ee4b7aca-31dd-4369-8e85-b300892b9b41	Perennial Behemoth
+132	9809d975-7ef8-4946-9041-607c4e954b13	Polluted Mire
+133	f9672b63-415a-448b-a3da-140df63a0f0c	Pridemalkin
+134	d6464ee4-23fc-4d68-bbda-3b53772015d1	Primal Rage
+135	e3056f28-868b-401a-a528-7528d639bdeb	Prismatic Lens
+136	d90882ae-6572-4214-8d9c-0bdfb75f9be2	Prismatic Omen
+137	c0c4ecf6-84e6-443e-8a81-e395b31c631d	Prizefight
+138	7bff8d4a-1c7d-48b8-b3e3-737dd6f01823	Quick Study
+139	bd39e333-b0b8-4a85-8645-d77f4a3941db	Rabanastre, Royal City
+140	6db442e5-fbcc-4456-a4c5-bea1aee3fc8e	Radiant Fountain
+141	32c91719-f3dd-4cc7-9e32-7d5ccf18f07c	Radiant Grove
+142	633a41f0-3889-49a0-b2fc-9baf59f4ddc2	Rain-Slicked Copse
+143	361f534b-39d1-4421-b5a8-d3813c62f86d	Rakdos Guildgate
+144	6cb37ac1-dd11-4a8c-bca5-ef44d828059f	Razortide Bridge
+145	f5822e53-ddec-4c77-bcf4-091e35c1e731	Rebuff the Wicked
+146	24aebda0-315f-4d2f-8bd9-00bbaf5bd76a	Remote Isle
+147	523ae937-5535-490d-96ea-07f331b5e5ad	Replenish
+148	b1385b03-cb4b-4812-857f-7421f1df39af	Revitalize
+149	2abe9303-d498-4aad-b6b2-8b5064bd2ffd	Rhox Faithmender
+150	983739cd-0b36-40d9-9a03-7b6aa7ffd0df	Rimewood Falls
+151	6c922206-6e68-4dcd-9559-88da1074f2c4	Rugged Highlands
+152	83f2470e-2114-4cd9-ab1a-21b76e9cdf63	Rumble Arena
+153	a3faf70d-c034-4692-9e92-1922029e3852	Rustvale Bridge
+154	fb69bc57-f05a-41c2-9b7b-9a9761ef0cd3	Sacred Peaks
+155	add02a36-8811-438b-a8e1-f5c8a8146b4e	Samut, Hazoret's Champion
+156	c2b082b4-5d9c-4125-b353-d1cf4f334720	Sazh's Chocobo
+157	3c87ea85-ca29-45a7-b5b2-758c62898b0a	Scattered Groves
+158	f808b510-907a-4c3c-aea1-efb825c8e13e	Scorched Geyser
+159	8dec6fcf-1254-4b1b-ba23-7a3e492a7241	Secluded Steppe
+160	73b3e242-075d-4c4d-9b09-6fef1633c348	Sejiri Refuge
+161	75b235d3-595a-4859-be45-9559d8445db5	Selesnya Guildgate
+162	1436dd81-496e-42a5-b210-fb5b9cdf073f	Selesnya Signet
+163	564bdbdd-8392-4ee1-a132-1a17a67b2110	Sharlayan, Nation of Scholars
+164	c1909d70-d8f4-4c54-8587-0a910f123238	Shelter
+165	b7daa74c-6142-4107-9355-be98af6ccf13	Shivan Devastator
+166	081bfd50-a436-463b-9d2c-5bc8a32b387c	Silverbluff Bridge
+167	e8705df9-6439-4930-91b6-229f818559af	Simic Guildgate
+168	8f5822ae-651f-410e-9316-5522eeb52d72	Sisay's Ring
+169	e040a8e6-b90c-42d1-a1b1-771d954c61ab	Slagwoods Bridge
+170	5a55641b-0818-4418-a2e5-44157056353c	Slither Blade
+171	be09e83f-6486-4f42-8d2e-416cb95173f9	Smoldering Crater
+172	749c2c8e-9588-4e83-b07f-3c37eb63338b	Snowfield Sinkhole
+173	0070db93-142b-4d04-afd3-836792dc134b	Sodden Verdure
+174	a8fdbcdf-479d-4582-9ad5-9fbd4c740c29	Spectral Sailor
+175	83133f51-bfbd-4db5-9be0-f660e3b66435	Spellbook
+176	eb0d8093-5f93-4b25-9384-08f9731bfb28	Spirebluff Canal
+177	78124cd1-2658-43f3-a339-0755d84154d2	Stonecoil Serpent
+178	6d1d53e3-60ee-40a1-89a5-0648760cd83f	Stoneskin
+179	a7ff1b64-8eab-4309-892c-17a619cd302e	Stunt Double
+180	a5e5a259-5fa7-4b01-93cb-a2b4aaf80927	Sunlit Marsh
+181	152e7e91-4eda-4e72-a9fb-bd5cb2e68239	Survivors' Encampment
+182	2f4ad084-2062-44c0-9975-15f100204531	Swiftwater Cliffs
+183	13d4c46b-c2d6-44cc-a252-4a991d471854	Sylvan Caryatid
+184	e5fcc5d7-6a60-4a5b-9d02-6c30041a95b9	Talisman of Unity
+185	4b1f68a2-b606-4c64-bd44-a9714808316d	Tangled Islet
+186	29cd8a7c-108a-43d1-af63-f603a27c24f2	Tanglepool Bridge
+187	af7d7da5-aff5-48e1-901a-f81257a85f71	The Walls of Ba Sing Se
+188	ec96cde2-f1e6-495c-94e2-3e8ae79e556c	Thornwood Falls
+189	60bc63dc-ac9f-4a2f-aef5-c90d0aa31553	Thrashing Brontodon
+190	6cb9d153-4eaa-4f32-8930-bd68cd99c128	Three Tree Mascot
+191	dbd6a94b-62ff-4a10-9d52-bdd90b26e425	Time Warp
+192	fec77e0a-433e-4d32-9260-e26a37f6ad23	Timeless Lotus
+193	5d641bf6-0f93-4189-8dc1-ec7ea446dade	Tranquil Cove
+194	9f8fe514-77ed-41b4-a6f3-c6f095bb97be	Tranquil Thicket
+195	8b4aa971-b919-4750-8388-33d4f42c9280	Tree of Tales
+196	6d5bb714-1bf4-4f75-9ea8-bdbd18b0425b	Treno, Dark City
+197	74f67dcf-5afb-45aa-8d4b-3cdb23f6f2a1	Triskelion
+198	71a60247-17e5-44bd-9fed-f7d550b09ef3	Triton Shorestalker
+199	222fd9fc-7af4-4269-bbb9-cd7b8ac029bd	Troll of Khazad-dûm
+200	60d640a4-032b-4279-ac75-8f200ca776fb	Vedalken Orrery
+201	cd98a31b-cc7e-43f9-982e-109ad9850908	Verduran Enchantress
+202	6a7f3e1f-6798-4644-b64c-7765f81f0938	Vibrant Cityscape
+203	3d4bec90-7bbc-4385-a2b8-303c7a8d0a0f	Virulent Emissary
+204	87e8c044-5f83-437d-a89e-8a95559045f6	Voyager Quickwelder
+205	ef4d5fb3-70a3-433d-a9d3-18b2beb8d79f	Wall of Blossoms
+206	5f601f48-d24b-4883-9fde-b3f620e7c9ea	Wall of Omens
+207	6022608a-6cf2-45bd-adec-63211710a5ed	White Auracite
+208	b0af0c54-2a59-4075-8543-d41ff20c4c87	Wind-Scarred Crag
+209	c2ca3e20-23ca-4d2a-88a1-5e98ff884abb	Wooded Ridgeline
+210	bf5482b6-dd3e-4fb7-bc62-29e23b417a5f	Woodland Chasm
+211	319ee221-bace-41e9-b386-6b528bd780c1	Workshop Assistant
+212	13aab4fc-4c89-45e6-8275-b074b00d0ee9	Zhalfirin Void

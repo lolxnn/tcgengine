@@ -1,0 +1,8 @@
+name: Highland Forest
+oracle_id: 35137378-6754-4bb1-a38e-5940890ccab1
+layout: normal
+mana_cost: 
+type_line: Snow Land — Mountain Forest
+oracle_text:
+  ({T}: Add {R} or {G}.)
+  This land enters tapped.

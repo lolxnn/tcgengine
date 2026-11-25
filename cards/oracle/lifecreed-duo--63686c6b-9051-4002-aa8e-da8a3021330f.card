@@ -1,0 +1,10 @@
+(card "Lifecreed Duo"
+  (oracle-id "63686c6b-9051-4002-aa8e-da8a3021330f")
+  (cost {1}{W})
+  (types creature)
+  (subtypes bat bird)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever another creature you control enters, you gain 1 life.
+  (triggered (enters x (and creature other (controlled-by you))) (gain-life you 1)))

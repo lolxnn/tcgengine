@@ -1,0 +1,8 @@
+name: Glacial Floodplain
+oracle_id: 5d3563dd-a2c1-463c-a0ed-5ac22388bdbe
+layout: normal
+mana_cost: 
+type_line: Snow Land — Plains Island
+oracle_text:
+  ({T}: Add {W} or {U}.)
+  This land enters tapped.

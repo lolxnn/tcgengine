@@ -1,0 +1,10 @@
+name: Secluded Steppe
+oracle_id: 8dec6fcf-1254-4b1b-ba23-7a3e492a7241
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W}.
+  Cycling {W} ({W}, Discard this card: Draw a card.)
+keywords: Cycling

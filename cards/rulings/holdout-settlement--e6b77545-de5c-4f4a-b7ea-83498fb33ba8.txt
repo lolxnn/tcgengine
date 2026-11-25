@@ -1,0 +1,5 @@
+name: Holdout Settlement
+oracle_id: e6b77545-de5c-4f4a-b7ea-83498fb33ba8
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): To activate the last ability, you may tap any untapped creature you control, including one you haven’t controlled continuously since the beginning of your most recent turn. (Note that tapping the creature doesn’t use {T} [the tap symbol].)

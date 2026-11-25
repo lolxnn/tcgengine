@@ -1,0 +1,10 @@
+name: Maraleaf Pixie
+oracle_id: 013e4281-4e3e-47c2-ac9a-f570668bcb16
+layout: normal
+mana_cost: {G}{U}
+type_line: Creature — Faerie
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {T}: Add {G} or {U}.
+keywords: Flying

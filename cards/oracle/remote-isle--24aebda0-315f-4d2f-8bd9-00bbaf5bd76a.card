@@ -1,0 +1,9 @@
+(card "Remote Isle"
+  (oracle-id "24aebda0-315f-4d2f-8bd9-00bbaf5bd76a")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

@@ -1,0 +1,8 @@
+(card "Essence Warden"
+  (oracle-id "6ca2a89e-7032-4864-b4e9-66f3178f90ab")
+  (cost {G})
+  (types creature)
+  (subtypes elf shaman)
+  (pt 1 1)
+  ; Whenever another creature enters, you gain 1 life.
+  (triggered (enters x (and creature other)) (gain-life you 1)))

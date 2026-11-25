@@ -1,0 +1,8 @@
+name: Workshop Assistant
+oracle_id: 319ee221-bace-41e9-b386-6b528bd780c1
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Construct
+power/toughness: 1/2
+oracle_text:
+  When this creature dies, return another target artifact card from your graveyard to your hand.

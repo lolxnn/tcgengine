@@ -1,0 +1,5 @@
+name: Desert of the True
+oracle_id: 2672e0ca-8d5c-449f-8483-35d0e697fbb2
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Desert is a land subtype with no special meaning. It doesn't grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

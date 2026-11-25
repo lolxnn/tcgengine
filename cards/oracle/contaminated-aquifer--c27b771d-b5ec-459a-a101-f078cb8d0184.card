@@ -1,0 +1,6 @@
+(card "Contaminated Aquifer"
+  (oracle-id "c27b771d-b5ec-459a-a101-f078cb8d0184")
+  (types land)
+  (subtypes island swamp)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

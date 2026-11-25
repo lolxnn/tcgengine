@@ -1,0 +1,10 @@
+name: Angelic Gift
+oracle_id: e5e04968-d9b7-4bd5-b826-be9502360cd3
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, draw a card.
+  Enchanted creature has flying.
+keywords: Enchant

@@ -1,0 +1,8 @@
+name: Sharlayan, Nation of Scholars
+oracle_id: 564bdbdd-8392-4ee1-a132-1a17a67b2110
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W} or {U}.

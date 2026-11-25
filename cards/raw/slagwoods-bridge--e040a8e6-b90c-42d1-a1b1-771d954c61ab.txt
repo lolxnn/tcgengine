@@ -1,0 +1,10 @@
+name: Slagwoods Bridge
+oracle_id: e040a8e6-b90c-42d1-a1b1-771d954c61ab
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  This land enters tapped.
+  Indestructible
+  {T}: Add {R} or {G}.
+keywords: Indestructible

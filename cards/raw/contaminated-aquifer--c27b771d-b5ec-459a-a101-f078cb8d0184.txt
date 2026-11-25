@@ -1,0 +1,8 @@
+name: Contaminated Aquifer
+oracle_id: c27b771d-b5ec-459a-a101-f078cb8d0184
+layout: normal
+mana_cost: 
+type_line: Land — Island Swamp
+oracle_text:
+  ({T}: Add {U} or {B}.)
+  This land enters tapped.

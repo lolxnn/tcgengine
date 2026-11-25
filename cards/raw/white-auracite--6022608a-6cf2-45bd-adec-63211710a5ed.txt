@@ -1,0 +1,8 @@
+name: White Auracite
+oracle_id: 6022608a-6cf2-45bd-adec-63211710a5ed
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, exile target nonland permanent an opponent controls until this artifact leaves the battlefield.
+  {T}: Add {W}.

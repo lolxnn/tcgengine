@@ -1,0 +1,10 @@
+(card "Thrashing Brontodon"
+  (oracle-id "60bc63dc-ac9f-4a2f-aef5-c90d0aa31553")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 3 4)
+  ; {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+  (activated (cost {1} (sacrifice s (permanents (is this))))
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)))

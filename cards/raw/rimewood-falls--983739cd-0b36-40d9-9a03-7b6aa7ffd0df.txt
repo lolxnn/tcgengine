@@ -1,0 +1,8 @@
+name: Rimewood Falls
+oracle_id: 983739cd-0b36-40d9-9a03-7b6aa7ffd0df
+layout: normal
+mana_cost: 
+type_line: Snow Land — Forest Island
+oracle_text:
+  ({T}: Add {G} or {U}.)
+  This land enters tapped.

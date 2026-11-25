@@ -1,0 +1,5 @@
+name: Conduit Pylons
+oracle_id: 37f924e1-7c25-4f06-88bb-054693a21e5a
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Desert is a land subtype with no special meaning. It doesn’t grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

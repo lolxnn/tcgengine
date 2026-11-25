@@ -1,0 +1,7 @@
+name: Sisay's Ring
+oracle_id: 8f5822ae-651f-410e-9316-5522eeb52d72
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}{C}.

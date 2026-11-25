@@ -1,0 +1,7 @@
+name: Replenish
+oracle_id: 523ae937-5535-490d-96ea-07f331b5e5ad
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It determines what enchantments to return when its resolution starts. If more enchantments go to the graveyard during the resolution, those additional enchantments are ignored.
+- 2005-08-01 (wotc): Auras can only be placed on permanents that were on the battlefield before this effect started to resolve. You can't put an enchantment onto the battlefield with Replenish and put an Aura that is also entering onto one of those enchantments.
+- 2005-08-01 (wotc): You must return Auras if possible, even if this means enchanting an opponent's permanent with a good enchantment.

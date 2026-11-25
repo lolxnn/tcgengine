@@ -1,0 +1,8 @@
+name: Botanical Sanctum
+oracle_id: 88f8f683-738e-48f3-afff-c8f73f1033a2
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or fewer other lands.
+  {T}: Add {G} or {U}.

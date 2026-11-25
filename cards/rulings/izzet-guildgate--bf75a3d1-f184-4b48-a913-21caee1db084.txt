@@ -1,0 +1,6 @@
+name: Izzet Guildgate
+oracle_id: bf75a3d1-f184-4b48-a913-21caee1db084
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Gate is not a basic land type.
+- 2013-04-15 (wotc): The subtype Gate has no special rules significance, but other spells and abilities may refer to it.

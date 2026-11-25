@@ -1,0 +1,6 @@
+(card "Haunted Mire"
+  (oracle-id "b0b58a03-462c-4964-97c7-42bc777ec23e")
+  (types land)
+  (subtypes swamp forest)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

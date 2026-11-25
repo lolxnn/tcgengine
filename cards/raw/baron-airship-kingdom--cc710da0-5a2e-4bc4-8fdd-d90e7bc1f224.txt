@@ -1,0 +1,8 @@
+name: Baron, Airship Kingdom
+oracle_id: cc710da0-5a2e-4bc4-8fdd-d90e7bc1f224
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U} or {R}.

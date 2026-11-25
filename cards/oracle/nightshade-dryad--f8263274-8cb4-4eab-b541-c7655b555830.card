@@ -1,0 +1,12 @@
+(card "Nightshade Dryad"
+  (oracle-id "f8263274-8cb4-4eab-b541-c7655b555830")
+  (cost {1}{G})
+  (types creature)
+  (subtypes dryad)
+  (pt 1 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

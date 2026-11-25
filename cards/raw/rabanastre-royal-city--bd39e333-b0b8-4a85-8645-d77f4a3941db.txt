@@ -1,0 +1,8 @@
+name: Rabanastre, Royal City
+oracle_id: bd39e333-b0b8-4a85-8645-d77f4a3941db
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R} or {W}.

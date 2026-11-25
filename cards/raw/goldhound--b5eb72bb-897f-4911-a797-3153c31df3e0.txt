@@ -1,0 +1,11 @@
+name: Goldhound
+oracle_id: b5eb72bb-897f-4911-a797-3153c31df3e0
+layout: normal
+mana_cost: {R}
+type_line: Artifact Creature — Treasure Dog
+power/toughness: 1/1
+oracle_text:
+  First strike
+  Menace (This creature can't be blocked except by two or more creatures.)
+  {T}, Sacrifice this creature: Add one mana of any color.
+keywords: First strike, Menace

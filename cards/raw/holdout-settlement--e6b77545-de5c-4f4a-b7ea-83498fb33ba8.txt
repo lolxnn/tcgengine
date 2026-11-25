@@ -1,0 +1,8 @@
+name: Holdout Settlement
+oracle_id: e6b77545-de5c-4f4a-b7ea-83498fb33ba8
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}. ({C} represents colorless mana.)
+  {T}, Tap an untapped creature you control: Add one mana of any color.

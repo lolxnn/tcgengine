@@ -1,0 +1,10 @@
+name: Stoneskin
+oracle_id: 6d1d53e3-60ee-40a1-89a5-0648760cd83f
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  Enchanted creature gets +0/+10.
+keywords: Enchant, Flash

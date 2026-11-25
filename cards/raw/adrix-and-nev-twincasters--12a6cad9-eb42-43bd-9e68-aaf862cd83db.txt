@@ -1,0 +1,10 @@
+name: Adrix and Nev, Twincasters
+oracle_id: 12a6cad9-eb42-43bd-9e68-aaf862cd83db
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Legendary Creature — Merfolk Wizard
+power/toughness: 2/2
+oracle_text:
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  If one or more tokens would be created under your control, twice that many of those tokens are created instead.
+keywords: Ward

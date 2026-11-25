@@ -1,0 +1,8 @@
+name: Idyllic Beachfront
+oracle_id: 0aea7e5d-40d7-46c7-a8a6-479cb8061e49
+layout: normal
+mana_cost: 
+type_line: Land — Plains Island
+oracle_text:
+  ({T}: Add {W} or {U}.)
+  This land enters tapped.

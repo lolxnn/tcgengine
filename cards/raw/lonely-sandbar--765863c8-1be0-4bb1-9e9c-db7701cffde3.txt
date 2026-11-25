@@ -1,0 +1,10 @@
+name: Lonely Sandbar
+oracle_id: 765863c8-1be0-4bb1-9e9c-db7701cffde3
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U}.
+  Cycling {U} ({U}, Discard this card: Draw a card.)
+keywords: Cycling

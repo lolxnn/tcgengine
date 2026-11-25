@@ -1,0 +1,6 @@
+name: Prismatic Omen
+oracle_id: d90882ae-6572-4214-8d9c-0bdfb75f9be2
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): Each land you control will have the land types Plains, Island, Swamp, Mountain, and Forest. They’ll also have the mana ability of each basic land type (for example, Forests can tap to produce {G}). They’ll still have their other subtypes and abilities.
+- 2008-05-01 (wotc): Giving a land extra basic land types doesn’t change its name or whether it’s legendary or basic.

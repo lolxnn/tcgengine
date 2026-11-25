@@ -1,0 +1,9 @@
+name: Rugged Highlands
+oracle_id: 6c922206-6e68-4dcd-9559-88da1074f2c4
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {R} or {G}.

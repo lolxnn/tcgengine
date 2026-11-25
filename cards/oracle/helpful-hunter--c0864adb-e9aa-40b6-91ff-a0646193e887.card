@@ -1,0 +1,8 @@
+(card "Helpful Hunter"
+  (oracle-id "c0864adb-e9aa-40b6-91ff-a0646193e887")
+  (cost {1}{W})
+  (types creature)
+  (subtypes cat)
+  (pt 1 1)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

@@ -1,0 +1,6 @@
+(card "Geothermal Bog"
+  (oracle-id "e3b67368-1dd6-419b-a95d-7131b1dba23f")
+  (types land)
+  (subtypes swamp mountain)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

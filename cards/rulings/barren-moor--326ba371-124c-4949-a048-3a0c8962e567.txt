@@ -1,0 +1,5 @@
+name: Barren Moor
+oracle_id: 326ba371-124c-4949-a048-3a0c8962e567
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.

@@ -1,0 +1,8 @@
+(card "Lórien Revealed"
+  (oracle-id "66f28905-c7fc-4ada-8fa0-199626d9bedb")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Draw three cards.
+  (spell (draw you 3))
+  ; Islandcycling {1} ({1}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype island) {1}))

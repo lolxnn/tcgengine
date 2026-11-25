@@ -1,0 +1,14 @@
+(card "Darksteel Colossus"
+  (oracle-id "1b09d0cf-403c-4a15-aeee-602a1bdaf0c1")
+  (cost {11})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 11 11)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample)
+  ; Indestructible (Damage and effects that say "destroy" don't destroy this creature.)
+  (keyword indestructible)
+  ; If Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.
+  (static :zone any
+    (replace (moves h (is this) :to graveyard)
+      (instead (let o (owner-of h)) (reveal h) (move h :to library) (shuffle o)))))

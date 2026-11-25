@@ -1,0 +1,11 @@
+(card "Audacity"
+  (oracle-id "4eb8d877-ee46-4bbe-99da-fee9e238ca58")
+  (cost {G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+0 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)
+  (static (affect (enchanted) (modify-pt 2 0) (add-ability (keyword trample))))
+  ; When this Aura is put into a graveyard from the battlefield, draw a card.
+  (triggered (moves x (is this) :from battlefield :to graveyard) (draw you 1)))

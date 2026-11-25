@@ -1,0 +1,10 @@
+name: Ophidian Eye
+oracle_id: e83b8830-fa97-4e60-b042-005e552a3ceb
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Enchant creature
+  Whenever enchanted creature deals damage to an opponent, you may draw a card.
+keywords: Enchant, Flash

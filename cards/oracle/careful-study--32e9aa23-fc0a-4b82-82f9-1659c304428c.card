@@ -1,0 +1,9 @@
+(card "Careful Study"
+  (oracle-id "32e9aa23-fc0a-4b82-82f9-1659c304428c")
+  (cost {U})
+  (types sorcery)
+  ; Draw two cards, then discard two cards.
+  (spell
+    (draw you 2)
+    (choose ds (cards-in you hand) :by you :count 2 :hidden)
+    (discard ds)))

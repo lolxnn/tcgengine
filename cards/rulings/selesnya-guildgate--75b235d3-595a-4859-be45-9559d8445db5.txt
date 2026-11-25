@@ -1,0 +1,6 @@
+name: Selesnya Guildgate
+oracle_id: 75b235d3-595a-4859-be45-9559d8445db5
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Gate is not a basic land type.
+- 2013-04-15 (wotc): The subtype Gate has no special rules significance, but other spells and abilities may refer to it.

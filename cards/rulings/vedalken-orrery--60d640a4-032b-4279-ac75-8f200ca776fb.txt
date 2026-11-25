@@ -1,0 +1,6 @@
+name: Vedalken Orrery
+oracle_id: 60d640a4-032b-4279-ac75-8f200ca776fb
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): The controller of Vedalken Orrery can cast nonland artifact, creature, enchantment, and sorcery cards any time they could cast an instant. This includes on other players' turns and during the upkeep step, draw step, combat phase, and end step.
+- 2010-06-15 (wotc): This applies only to casting spells. It does not, for example, change when you may activate abilities that can only be activated "any time you could cast a sorcery".

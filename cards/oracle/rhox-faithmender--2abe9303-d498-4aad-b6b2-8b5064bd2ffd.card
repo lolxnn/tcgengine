@@ -1,0 +1,10 @@
+(card "Rhox Faithmender"
+  (oracle-id "2abe9303-d498-4aad-b6b2-8b5064bd2ffd")
+  (cost {3}{W})
+  (types creature)
+  (subtypes rhino monk)
+  (pt 1 5)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink)
+  ; If you would gain life, you gain twice that much life instead.
+  (static (replace (gains-life p you :amount n) (modify (amount (* 2 n))))))

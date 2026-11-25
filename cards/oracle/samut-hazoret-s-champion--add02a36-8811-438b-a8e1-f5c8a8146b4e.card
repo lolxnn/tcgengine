@@ -1,0 +1,9 @@
+(card "Samut, Hazoret's Champion"
+  (oracle-id "add02a36-8811-438b-a8e1-f5c8a8146b4e")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior cleric)
+  (pt 2 2)
+  ; Creatures you control have haste.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste)))))

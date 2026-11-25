@@ -1,0 +1,8 @@
+(card "Magus of the Moon"
+  (oracle-id "6800d01c-345d-4932-a2a4-8df0fb1902f2")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; Nonbasic lands are Mountains.
+  (static (affect (permanents (and land (not (supertype basic)))) (set-subtypes mountain))))

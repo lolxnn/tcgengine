@@ -1,0 +1,12 @@
+(card "Ophidian Eye"
+  (oracle-id "e83b8830-fa97-4e60-b042-005e552a3ceb")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; Whenever enchanted creature deals damage to an opponent, you may draw a card.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (opponents)))
+    (may :by you (draw you 1))))

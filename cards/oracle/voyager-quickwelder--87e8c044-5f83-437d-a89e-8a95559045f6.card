@@ -1,0 +1,8 @@
+(card "Voyager Quickwelder"
+  (oracle-id "87e8c044-5f83-437d-a89e-8a95559045f6")
+  (cost {2}{W})
+  (types artifact creature)
+  (subtypes robot artificer)
+  (pt 2 4)
+  ; Artifact spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell artifact (controlled-by you)) 1)))

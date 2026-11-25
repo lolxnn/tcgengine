@@ -1,0 +1,5 @@
+name: Baron, Airship Kingdom
+oracle_id: cc710da0-5a2e-4bc4-8fdd-d90e7bc1f224
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Town is a land type with no special meaning. It doesn't grant the land any intrinsic abilities. Other cards may care about which lands are Towns.

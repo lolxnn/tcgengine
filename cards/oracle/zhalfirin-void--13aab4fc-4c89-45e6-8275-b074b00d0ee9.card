@@ -1,0 +1,7 @@
+(card "Zhalfirin Void"
+  (oracle-id "13aab4fc-4c89-45e6-8275-b074b00d0ee9")
+  (types land)
+  ; When this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  (triggered (enters x (is this)) (scry you 1))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C})))

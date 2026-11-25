@@ -1,0 +1,7 @@
+name: Quick Study
+oracle_id: 7bff8d4a-1c7d-48b8-b3e3-737dd6f01823
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Draw two cards.

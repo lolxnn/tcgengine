@@ -1,0 +1,8 @@
+(card "Selesnya Guildgate"
+  (oracle-id "75b235d3-595a-4859-be45-9559d8445db5")
+  (types land)
+  (subtypes gate)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {G} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of G W))))

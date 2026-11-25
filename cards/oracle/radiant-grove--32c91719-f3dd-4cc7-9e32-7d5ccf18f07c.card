@@ -1,0 +1,6 @@
+(card "Radiant Grove"
+  (oracle-id "32c91719-f3dd-4cc7-9e32-7d5ccf18f07c")
+  (types land)
+  (subtypes forest plains)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

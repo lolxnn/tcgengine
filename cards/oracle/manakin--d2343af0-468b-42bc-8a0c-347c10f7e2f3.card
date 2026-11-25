@@ -1,0 +1,8 @@
+(card "Manakin"
+  (oracle-id "d2343af0-468b-42bc-8a0c-347c10f7e2f3")
+  (cost {2})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 1 1)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C})))

@@ -1,0 +1,6 @@
+name: Simic Guildgate
+oracle_id: e8705df9-6439-4930-91b6-229f818559af
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Gate is not a basic land type.
+- 2013-04-15 (wotc): The subtype Gate has no special rules significance, but other spells and abilities may refer to it.

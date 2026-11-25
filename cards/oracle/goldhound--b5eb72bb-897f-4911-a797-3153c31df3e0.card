@@ -1,0 +1,12 @@
+(card "Goldhound"
+  (oracle-id "b5eb72bb-897f-4911-a797-3153c31df3e0")
+  (cost {R})
+  (types artifact creature)
+  (subtypes treasure dog)
+  (pt 1 1)
+  ; First strike
+  (keyword first-strike)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; {T}, Sacrifice this creature: Add one mana of any color.
+  (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))

@@ -1,0 +1,10 @@
+name: Remote Isle
+oracle_id: 24aebda0-315f-4d2f-8bd9-00bbaf5bd76a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U}.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

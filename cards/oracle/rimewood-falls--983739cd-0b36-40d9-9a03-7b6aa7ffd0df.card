@@ -1,0 +1,7 @@
+(card "Rimewood Falls"
+  (oracle-id "983739cd-0b36-40d9-9a03-7b6aa7ffd0df")
+  (supertypes snow)
+  (types land)
+  (subtypes forest island)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

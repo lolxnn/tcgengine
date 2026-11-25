@@ -1,0 +1,5 @@
+name: Jagged Barrens
+oracle_id: 64ee02f1-afdb-474b-a893-31538ad7219a
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Desert is a land subtype with no special meaning. It doesn’t grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

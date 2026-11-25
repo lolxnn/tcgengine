@@ -1,0 +1,10 @@
+(card "Workshop Assistant"
+  (oracle-id "319ee221-bace-41e9-b386-6b528bd780c1")
+  (cost {3})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 1 2)
+  ; When this creature dies, return another target artifact card from your graveyard to your hand.
+  (triggered (dies x (is this))
+    (target t (cards-in you graveyard (and artifact other (not (is (new-object x))))))
+    (move t :to hand)))

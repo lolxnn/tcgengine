@@ -1,0 +1,10 @@
+name: Frogify
+oracle_id: 32249228-e300-4865-b977-5e1f285d02f2
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to a creature may become lethal if Frogify becomes attached to it during that turn.
+- 2020-08-07 (wotc): Effects that modify a creature's power and/or toughness, such as the effect of Dead Weight, will apply to the creature no matter when they started to take effect. The same is true for any counters that change its power and/or toughness.
+- 2020-08-07 (wotc): Frogify may enchant a permanent that is only temporarily a creature, such as a Vehicle. If this happens, Frogify's effect causes the enchanted permanent to remain a 1/1 blue Frog creature even after the temporary effect expires.
+- 2020-08-07 (wotc): Frogify overwrites all colors and creature types the enchanted creature has. It's just a blue Frog. The creature keeps any supertypes (such as legendary) it has, but loses any other card types it has (such as artifact).
+- 2020-08-07 (wotc): Frogify overwrites all previous effects that set the creature's base power and toughness to specific values. Any power- or toughness-setting effects that start to apply after Frogify becomes attached to a creature will overwrite this effect.
+- 2020-08-07 (wotc): If the affected creature gains an ability after Frogify becomes attached to it, it will keep that ability.

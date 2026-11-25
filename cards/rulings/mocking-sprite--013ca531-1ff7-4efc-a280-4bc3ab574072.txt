@@ -1,0 +1,6 @@
+name: Mocking Sprite
+oracle_id: 013ca531-1ff7-4efc-a280-4bc3ab574072
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): Mocking Sprite's last ability can't reduce the amount of colored mana you pay for a spell. It reduces only the generic mana component of that cost.
+- 2023-09-01 (wotc): Mocking Sprite's last ability doesn't change the mana cost or mana value of any spell. It changes only the total cost you pay.

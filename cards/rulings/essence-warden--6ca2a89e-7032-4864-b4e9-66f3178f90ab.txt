@@ -1,0 +1,5 @@
+name: Essence Warden
+oracle_id: 6ca2a89e-7032-4864-b4e9-66f3178f90ab
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): If this creature enters at the same time as one or more other creatures, its ability will trigger for each of those other creatures. 

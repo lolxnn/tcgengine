@@ -1,0 +1,5 @@
+name: No Mercy
+oracle_id: b9538d53-480b-481a-abbf-83ab17e1a45b
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): No Mercy’s ability triggers whenever any creature, including creatures you control, deals damage to you, not only combat damage.

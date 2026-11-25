@@ -1,0 +1,10 @@
+(card "White Auracite"
+  (oracle-id "6022608a-6cf2-45bd-adec-63211710a5ed")
+  (cost {2}{W}{W})
+  (types artifact)
+  ; When this artifact enters, exile target nonland permanent an opponent controls until this artifact leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (exile-until t))
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W})))

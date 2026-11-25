@@ -1,0 +1,8 @@
+name: Dark Confidant
+oracle_id: 2068185c-1b50-47d0-aa3f-bf505d199428
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Wizard
+power/toughness: 2/1
+oracle_text:
+  At the beginning of your upkeep, reveal the top card of your library and put that card into your hand. You lose life equal to its mana value.

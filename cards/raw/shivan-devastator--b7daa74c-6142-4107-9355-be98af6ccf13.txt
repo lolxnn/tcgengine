@@ -1,0 +1,10 @@
+name: Shivan Devastator
+oracle_id: b7daa74c-6142-4107-9355-be98af6ccf13
+layout: normal
+mana_cost: {X}{R}
+type_line: Creature — Dragon Hydra
+power/toughness: 0/0
+oracle_text:
+  Flying, haste
+  This creature enters with X +1/+1 counters on it.
+keywords: Flying, Haste

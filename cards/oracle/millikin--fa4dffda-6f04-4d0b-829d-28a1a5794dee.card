@@ -1,0 +1,8 @@
+(card "Millikin"
+  (oracle-id "fa4dffda-6f04-4d0b-829d-28a1a5794dee")
+  (cost {2})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 0 1)
+  ; {T}, Mill a card: Add {C}. (Activate only as an instant. To mill a card, put the top card of your library into your graveyard.)
+  (activated (cost (tap) (mill 1)) (add-mana you {C})))

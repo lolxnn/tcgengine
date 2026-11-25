@@ -1,0 +1,8 @@
+(card "Scattered Groves"
+  (oracle-id "3c87ea85-ca29-45a7-b5b2-758c62898b0a")
+  (types land)
+  (subtypes forest plains)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

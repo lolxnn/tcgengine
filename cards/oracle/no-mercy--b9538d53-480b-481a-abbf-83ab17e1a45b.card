@@ -1,0 +1,6 @@
+(card "No Mercy"
+  (oracle-id "b9538d53-480b-481a-abbf-83ab17e1a45b")
+  (cost {2}{B}{B})
+  (types enchantment)
+  ; Whenever a creature deals damage to you, destroy it.
+  (triggered (dealt-damage :source (s creature) :to-player (p you)) (destroy s)))

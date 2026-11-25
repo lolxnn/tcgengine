@@ -1,0 +1,8 @@
+name: Rakdos Guildgate
+oracle_id: 361f534b-39d1-4421-b5a8-d3813c62f86d
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B} or {R}.

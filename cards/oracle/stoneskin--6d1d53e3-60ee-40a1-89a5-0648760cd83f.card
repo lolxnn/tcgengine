@@ -1,0 +1,11 @@
+(card "Stoneskin"
+  (oracle-id "6d1d53e3-60ee-40a1-89a5-0648760cd83f")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +0/+10.
+  (static (affect (enchanted) (modify-pt 0 10))))

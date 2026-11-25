@@ -1,0 +1,9 @@
+name: Keen Sense
+oracle_id: 8d47b78b-11cc-4351-91d6-c891eb63dd98
+layout: normal
+mana_cost: {G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Whenever enchanted creature deals damage to an opponent, you may draw a card.
+keywords: Enchant

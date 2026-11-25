@@ -1,0 +1,8 @@
+(card "Verduran Enchantress"
+  (oracle-id "cd98a31b-cc7e-43f9-982e-109ad9850908")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 0 2)
+  ; Whenever you cast an enchantment spell, you may draw a card.
+  (triggered (casts s enchantment :by you) (may :by you (draw you 1))))

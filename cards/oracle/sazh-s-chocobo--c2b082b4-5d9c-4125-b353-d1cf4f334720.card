@@ -1,0 +1,8 @@
+(card "Sazh's Chocobo"
+  (oracle-id "c2b082b4-5d9c-4125-b353-d1cf4f334720")
+  (cost {G})
+  (types creature)
+  (subtypes bird)
+  (pt 0 1)
+  ; Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.
+  (triggered (enters x (and land (controlled-by you))) (put-counters this +1/+1 1)))

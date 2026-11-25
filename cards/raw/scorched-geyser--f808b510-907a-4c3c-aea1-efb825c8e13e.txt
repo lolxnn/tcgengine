@@ -1,0 +1,8 @@
+name: Scorched Geyser
+oracle_id: f808b510-907a-4c3c-aea1-efb825c8e13e
+layout: normal
+mana_cost: 
+type_line: Land — Island Mountain
+oracle_text:
+  ({T}: Add {U} or {R}.)
+  This land enters tapped unless you control two or more basic lands.

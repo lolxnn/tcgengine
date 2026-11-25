@@ -1,0 +1,8 @@
+name: Golgari Guildgate
+oracle_id: fa2da325-6859-45bb-b185-35526b01bcc1
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B} or {G}.

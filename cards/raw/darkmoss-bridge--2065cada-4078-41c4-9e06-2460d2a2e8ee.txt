@@ -1,0 +1,10 @@
+name: Darkmoss Bridge
+oracle_id: 2065cada-4078-41c4-9e06-2460d2a2e8ee
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  This land enters tapped.
+  Indestructible
+  {T}: Add {B} or {G}.
+keywords: Indestructible

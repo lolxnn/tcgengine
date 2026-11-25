@@ -1,0 +1,11 @@
+name: Darksteel Colossus
+oracle_id: 1b09d0cf-403c-4a15-aeee-602a1bdaf0c1
+layout: normal
+mana_cost: {11}
+type_line: Artifact Creature — Golem
+power/toughness: 11/11
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  Indestructible (Damage and effects that say "destroy" don't destroy this creature.)
+  If Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.
+keywords: Indestructible, Trample

@@ -1,0 +1,11 @@
+name: Feather of Flight
+oracle_id: c61b05b8-00f1-4371-9856-c65852b4ca02
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  When this Aura enters, draw a card.
+  Enchanted creature gets +1/+0 and has flying.
+keywords: Enchant, Flash

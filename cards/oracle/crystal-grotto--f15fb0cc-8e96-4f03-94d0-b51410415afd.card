@@ -1,0 +1,9 @@
+(card "Crystal Grotto"
+  (oracle-id "f15fb0cc-8e96-4f03-94d0-b51410415afd")
+  (types land)
+  ; When this land enters, scry 1.
+  (triggered (enters x (is this)) (scry you 1))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G))))

@@ -1,0 +1,9 @@
+name: Eroded Canyon
+oracle_id: 852c6520-d148-4923-a312-05a9af821f24
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  When this land enters, it deals 1 damage to target opponent.
+  {T}: Add {U} or {R}.

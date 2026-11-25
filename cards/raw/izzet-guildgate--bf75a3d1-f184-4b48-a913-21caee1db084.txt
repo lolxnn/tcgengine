@@ -1,0 +1,8 @@
+name: Izzet Guildgate
+oracle_id: bf75a3d1-f184-4b48-a913-21caee1db084
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U} or {R}.

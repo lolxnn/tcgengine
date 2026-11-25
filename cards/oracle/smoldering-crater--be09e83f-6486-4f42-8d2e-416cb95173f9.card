@@ -1,0 +1,9 @@
+(card "Smoldering Crater"
+  (oracle-id "be09e83f-6486-4f42-8d2e-416cb95173f9")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

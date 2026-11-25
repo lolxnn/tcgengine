@@ -1,0 +1,6 @@
+(card "Sunlit Marsh"
+  (oracle-id "a5e5a259-5fa7-4b01-93cb-a2b4aaf80927")
+  (types land)
+  (subtypes plains swamp)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

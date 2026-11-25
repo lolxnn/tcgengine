@@ -1,0 +1,8 @@
+name: Boreal Druid
+oracle_id: 2fcc69ff-8ab5-4e14-afe3-db892049a872
+layout: normal
+mana_cost: {G}
+type_line: Snow Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {C}.

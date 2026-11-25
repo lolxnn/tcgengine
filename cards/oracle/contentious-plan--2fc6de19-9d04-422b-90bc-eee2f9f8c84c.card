@@ -1,0 +1,9 @@
+(card "Contentious Plan"
+  (oracle-id "2fc6de19-9d04-422b-90bc-eee2f9f8c84c")
+  (cost {1}{U})
+  (types sorcery)
+  ; Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  ; Draw a card.
+  (spell
+    (proliferate you)
+    (draw you 1)))

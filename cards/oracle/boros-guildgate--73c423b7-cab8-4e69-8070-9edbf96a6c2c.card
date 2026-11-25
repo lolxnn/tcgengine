@@ -1,0 +1,8 @@
+(card "Boros Guildgate"
+  (oracle-id "73c423b7-cab8-4e69-8070-9edbf96a6c2c")
+  (types land)
+  (subtypes gate)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {R} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of R W))))

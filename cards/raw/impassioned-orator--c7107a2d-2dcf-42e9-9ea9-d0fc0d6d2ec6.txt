@@ -1,0 +1,8 @@
+name: Impassioned Orator
+oracle_id: c7107a2d-2dcf-42e9-9ea9-d0fc0d6d2ec6
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  Whenever another creature you control enters, you gain 1 life.

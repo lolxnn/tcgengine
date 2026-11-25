@@ -1,0 +1,7 @@
+(card "Highland Forest"
+  (oracle-id "35137378-6754-4bb1-a38e-5940890ccab1")
+  (supertypes snow)
+  (types land)
+  (subtypes mountain forest)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

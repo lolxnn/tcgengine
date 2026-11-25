@@ -1,0 +1,6 @@
+name: Boros Guildgate
+oracle_id: 73c423b7-cab8-4e69-8070-9edbf96a6c2c
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Gate is not a basic land type.
+- 2013-04-15 (wotc): The subtype Gate has no special rules significance, but other spells and abilities may refer to it.

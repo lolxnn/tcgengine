@@ -1,0 +1,9 @@
+name: Akoum Refuge
+oracle_id: 354fecd1-2371-49e3-81c6-7e47728dbb1f
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {B} or {R}.

@@ -1,0 +1,8 @@
+(card "Dictate of the Twin Gods"
+  (oracle-id "3d960d33-623a-4415-ae00-f8cffbc15f5a")
+  (cost {3}{R}{R})
+  (types enchantment)
+  ; Flash
+  (keyword flash)
+  ; If a source would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.
+  (static (replace (dealt-damage :amount n) (modify (amount (* 2 n))))))

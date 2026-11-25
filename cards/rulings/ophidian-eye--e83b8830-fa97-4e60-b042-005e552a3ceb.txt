@@ -1,0 +1,5 @@
+name: Ophidian Eye
+oracle_id: e83b8830-fa97-4e60-b042-005e552a3ceb
+source: Scryfall rulings API
+
+- 2006-09-25 (wotc): The third ability triggers when the enchanted creature deals damage to an opponent of the player who controls Ophidian Eye.

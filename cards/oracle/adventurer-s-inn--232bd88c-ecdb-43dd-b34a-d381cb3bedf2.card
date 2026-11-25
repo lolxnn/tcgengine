@@ -1,0 +1,8 @@
+(card "Adventurer's Inn"
+  (oracle-id "232bd88c-ecdb-43dd-b34a-d381cb3bedf2")
+  (types land)
+  (subtypes town)
+  ; When this land enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C})))

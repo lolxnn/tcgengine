@@ -1,0 +1,9 @@
+(card "Drossforge Bridge"
+  (oracle-id "44b83535-fdbf-4307-bf53-ca20470a768d")
+  (types artifact land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Indestructible
+  (keyword indestructible)
+  ; {T}: Add {B} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of B R))))

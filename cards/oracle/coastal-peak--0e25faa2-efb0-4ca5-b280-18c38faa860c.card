@@ -1,0 +1,8 @@
+(card "Coastal Peak"
+  (oracle-id "0e25faa2-efb0-4ca5-b280-18c38faa860c")
+  (types land)
+  (subtypes island mountain)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

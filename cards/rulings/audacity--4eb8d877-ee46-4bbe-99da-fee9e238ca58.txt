@@ -1,0 +1,5 @@
+name: Audacity
+oracle_id: 4eb8d877-ee46-4bbe-99da-fee9e238ca58
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): If the creature Audacity would enchant is an illegal target by the time the Aura spell resolves, the entire spell doesn't resolve. It's put into your graveyard from the stack, not the battlefield, so its last ability won't trigger.

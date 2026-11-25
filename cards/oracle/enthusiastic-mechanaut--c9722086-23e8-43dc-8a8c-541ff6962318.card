@@ -1,0 +1,10 @@
+(card "Enthusiastic Mechanaut"
+  (oracle-id "c9722086-23e8-43dc-8a8c-541ff6962318")
+  (cost {U}{R})
+  (types artifact creature)
+  (subtypes goblin artificer)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Artifact spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell artifact (controlled-by you)) 1)))

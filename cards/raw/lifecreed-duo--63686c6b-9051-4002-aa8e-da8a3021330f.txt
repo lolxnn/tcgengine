@@ -1,0 +1,10 @@
+name: Lifecreed Duo
+oracle_id: 63686c6b-9051-4002-aa8e-da8a3021330f
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Bat Bird
+power/toughness: 1/2
+oracle_text:
+  Flying
+  Whenever another creature you control enters, you gain 1 life.
+keywords: Flying

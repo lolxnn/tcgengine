@@ -1,0 +1,10 @@
+(card "Mocking Sprite"
+  (oracle-id "013ca531-1ff7-4efc-a280-4bc3ab574072")
+  (cost {2}{U})
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Instant and sorcery spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (or instant sorcery) (controlled-by you)) 1)))

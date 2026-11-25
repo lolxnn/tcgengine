@@ -1,0 +1,8 @@
+(card "Holdout Settlement"
+  (oracle-id "e6b77545-de5c-4f4a-b7ea-83498fb33ba8")
+  (types land)
+  ; {T}: Add {C}. ({C} represents colorless mana.)
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Tap an untapped creature you control: Add one mana of any color.
+  (activated (cost (tap) (tap-untapped c (permanents (and creature (controlled-by you)))))
+    (add-mana you (one-of W U B R G))))

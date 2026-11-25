@@ -1,0 +1,10 @@
+(card "Concealed Courtyard"
+  (oracle-id "2d899466-b1eb-4901-b626-1f2fb09b786d")
+  (types land)
+  ; This land enters tapped unless you control two or fewer other lands.
+  (static
+    (replace (enters x (is this))
+      :if (> (count (permanents (and land (controlled-by you) other))) 2)
+      (modify tapped)))
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B))))

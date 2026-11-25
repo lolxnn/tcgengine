@@ -1,0 +1,8 @@
+name: Orcish Lumberjack
+oracle_id: 383e3fe4-8558-4561-8632-6eadb5d5963c
+layout: normal
+mana_cost: {R}
+type_line: Creature — Orc
+power/toughness: 1/1
+oracle_text:
+  {T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}.

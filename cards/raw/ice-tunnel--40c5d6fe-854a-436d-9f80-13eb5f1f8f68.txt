@@ -1,0 +1,8 @@
+name: Ice Tunnel
+oracle_id: 40c5d6fe-854a-436d-9f80-13eb5f1f8f68
+layout: normal
+mana_cost: 
+type_line: Snow Land — Island Swamp
+oracle_text:
+  ({T}: Add {U} or {B}.)
+  This land enters tapped.

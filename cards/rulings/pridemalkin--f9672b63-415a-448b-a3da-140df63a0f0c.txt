@@ -1,0 +1,6 @@
+name: Pridemalkin
+oracle_id: f9672b63-415a-448b-a3da-140df63a0f0c
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Pridemalkin can be the target of its own first ability.
+- 2020-06-23 (wotc): Pridemalkin's second ability applies to Pridemalkin as long as it has a +1/+1 counter on it.

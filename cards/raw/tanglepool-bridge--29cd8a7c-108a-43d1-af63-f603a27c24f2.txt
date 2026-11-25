@@ -1,0 +1,10 @@
+name: Tanglepool Bridge
+oracle_id: 29cd8a7c-108a-43d1-af63-f603a27c24f2
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  This land enters tapped.
+  Indestructible
+  {T}: Add {G} or {U}.
+keywords: Indestructible

@@ -1,0 +1,12 @@
+(card "Spectral Sailor"
+  (oracle-id "a8fdbcdf-479d-4582-9ad5-9fbd4c740c29")
+  (cost {U})
+  (types creature)
+  (subtypes spirit pirate)
+  (pt 1 1)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; {3}{U}: Draw a card.
+  (activated (cost {3}{U}) (draw you 1)))

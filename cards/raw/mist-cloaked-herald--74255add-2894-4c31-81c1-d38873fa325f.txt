@@ -1,0 +1,8 @@
+name: Mist-Cloaked Herald
+oracle_id: 74255add-2894-4c31-81c1-d38873fa325f
+layout: normal
+mana_cost: {U}
+type_line: Creature — Merfolk Warrior
+power/toughness: 1/1
+oracle_text:
+  This creature can't be blocked.

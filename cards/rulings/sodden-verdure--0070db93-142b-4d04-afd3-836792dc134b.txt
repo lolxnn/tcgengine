@@ -1,0 +1,5 @@
+name: Sodden Verdure
+oracle_id: 0070db93-142b-4d04-afd3-836792dc134b
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): This land has two basic land types. It's not basic, so cards such as Tend the Sprigs can't find it, but it does have the appropriate land types for effects such as that of Kishla Village (from the Tarkir: Dragonstorm release).

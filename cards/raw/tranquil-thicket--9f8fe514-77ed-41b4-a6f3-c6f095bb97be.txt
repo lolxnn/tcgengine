@@ -1,0 +1,10 @@
+name: Tranquil Thicket
+oracle_id: 9f8fe514-77ed-41b4-a6f3-c6f095bb97be
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G}.
+  Cycling {G} ({G}, Discard this card: Draw a card.)
+keywords: Cycling

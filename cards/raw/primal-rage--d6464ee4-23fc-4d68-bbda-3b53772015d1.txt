@@ -1,0 +1,7 @@
+name: Primal Rage
+oracle_id: d6464ee4-23fc-4d68-bbda-3b53772015d1
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have trample. (A creature with trample can deal excess combat damage to the player or planeswalker it's attacking.)

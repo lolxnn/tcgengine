@@ -1,0 +1,6 @@
+(card "Wooded Ridgeline"
+  (oracle-id "c2ca3e20-23ca-4d2a-88a1-5e98ff884abb")
+  (types land)
+  (subtypes mountain forest)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

@@ -1,0 +1,10 @@
+(card "Expedite"
+  (oracle-id "3501a839-eef5-44e4-8637-b5754780454e")
+  (cost {R})
+  (types instant)
+  ; Target creature gains haste until end of turn.
+  ; Draw a card.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword haste))))
+    (draw you 1)))

@@ -1,0 +1,10 @@
+(card "Virulent Emissary"
+  (oracle-id "3d4bec90-7bbc-4385-a2b8-303c7a8d0a0f")
+  (cost {G})
+  (types creature)
+  (subtypes elf assassin)
+  (pt 1 1)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever another creature you control enters, you gain 1 life.
+  (triggered (enters x (and creature other (controlled-by you))) (gain-life you 1)))

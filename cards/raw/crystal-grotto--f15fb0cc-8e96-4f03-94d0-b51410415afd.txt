@@ -1,0 +1,10 @@
+name: Crystal Grotto
+oracle_id: f15fb0cc-8e96-4f03-94d0-b51410415afd
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  When this land enters, scry 1.
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.
+keywords: Scry

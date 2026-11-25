@@ -1,0 +1,8 @@
+(card "Marauding Blight-Priest"
+  (oracle-id "814b87fe-2a75-4ff2-8637-7e69e3fb285b")
+  (cost {2}{B})
+  (types creature)
+  (subtypes vampire cleric)
+  (pt 3 2)
+  ; Whenever you gain life, each opponent loses 1 life.
+  (triggered (gains-life p you) (together (for-each o (opponents) (lose-life o 1)))))

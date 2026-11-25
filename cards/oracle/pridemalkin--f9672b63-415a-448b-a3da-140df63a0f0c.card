@@ -1,0 +1,13 @@
+(card "Pridemalkin"
+  (oracle-id "f9672b63-415a-448b-a3da-140df63a0f0c")
+  (cost {2}{G})
+  (types creature)
+  (subtypes cat)
+  (pt 2 1)
+  ; When this creature enters, put a +1/+1 counter on target creature you control.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1))
+  ; Each creature you control with a +1/+1 counter on it has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)
+  (static (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+    (add-ability (keyword trample)))))

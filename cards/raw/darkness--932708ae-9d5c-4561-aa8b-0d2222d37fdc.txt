@@ -1,0 +1,7 @@
+name: Darkness
+oracle_id: 932708ae-9d5c-4561-aa8b-0d2222d37fdc
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Prevent all combat damage that would be dealt this turn.

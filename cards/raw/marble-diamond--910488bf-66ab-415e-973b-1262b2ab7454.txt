@@ -1,0 +1,8 @@
+name: Marble Diamond
+oracle_id: 910488bf-66ab-415e-973b-1262b2ab7454
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  {T}: Add {W}.

@@ -1,0 +1,10 @@
+name: Razortide Bridge
+oracle_id: 6cb37ac1-dd11-4a8c-bca5-ef44d828059f
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  This land enters tapped.
+  Indestructible
+  {T}: Add {W} or {U}.
+keywords: Indestructible

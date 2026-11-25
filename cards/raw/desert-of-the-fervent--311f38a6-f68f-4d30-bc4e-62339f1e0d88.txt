@@ -1,0 +1,10 @@
+name: Desert of the Fervent
+oracle_id: 311f38a6-f68f-4d30-bc4e-62339f1e0d88
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R}.
+  Cycling {1}{R} ({1}{R}, Discard this card: Draw a card.)
+keywords: Cycling

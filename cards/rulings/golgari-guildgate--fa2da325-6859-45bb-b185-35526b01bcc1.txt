@@ -1,0 +1,6 @@
+name: Golgari Guildgate
+oracle_id: fa2da325-6859-45bb-b185-35526b01bcc1
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Gate is not a basic land type.
+- 2013-04-15 (wotc): The subtype Gate has no special rules significance, but other spells and abilities may refer to it.

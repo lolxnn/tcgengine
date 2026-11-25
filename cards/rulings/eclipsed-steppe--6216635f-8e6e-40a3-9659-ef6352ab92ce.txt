@@ -1,0 +1,6 @@
+name: Eclipsed Steppe
+oracle_id: 6216635f-8e6e-40a3-9659-ef6352ab92ce
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If this land enters the battlefield at the same time as any number of basic lands, those other lands are not counted when determining if this land enters the battlefield tapped or untapped.
+- 2026-03-20 (wotc): Unlike some other dual lands, Eclipsed Steppe has two basic land types. It's not basic, so effects that search for basic lands can't find it, but it does have the appropriate land types for effects such as that of Shineshadow Snarl (included in the Secrets of Strixhaven Commander decks).

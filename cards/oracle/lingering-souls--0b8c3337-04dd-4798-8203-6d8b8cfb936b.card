@@ -1,0 +1,9 @@
+(card "Lingering Souls"
+  (oracle-id "0b8c3337-04dd-4798-8203-6d8b8cfb936b")
+  (cost {2}{W})
+  (types sorcery)
+  ; Create two 1/1 white Spirit creature tokens with flying.
+  (spell
+    (create-tokens 2 (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))))
+  ; Flashback {1}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {1}{B}))

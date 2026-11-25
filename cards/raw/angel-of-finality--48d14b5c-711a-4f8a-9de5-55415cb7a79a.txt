@@ -1,0 +1,10 @@
+name: Angel of Finality
+oracle_id: 48d14b5c-711a-4f8a-9de5-55415cb7a79a
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Angel
+power/toughness: 3/4
+oracle_text:
+  Flying
+  When this creature enters, exile target player's graveyard.
+keywords: Flying

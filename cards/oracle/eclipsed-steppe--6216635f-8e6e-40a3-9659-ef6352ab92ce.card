@@ -1,0 +1,9 @@
+(card "Eclipsed Steppe"
+  (oracle-id "6216635f-8e6e-40a3-9659-ef6352ab92ce")
+  (types land)
+  (subtypes plains swamp)
+  ; This land enters tapped unless you control two or more basic lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (supertype basic) (controlled-by you)))) 2)
+      (modify tapped))))

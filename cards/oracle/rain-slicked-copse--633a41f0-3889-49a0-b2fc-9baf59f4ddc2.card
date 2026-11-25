@@ -1,0 +1,8 @@
+(card "Rain-Slicked Copse"
+  (oracle-id "633a41f0-3889-49a0-b2fc-9baf59f4ddc2")
+  (types land)
+  (subtypes forest island)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

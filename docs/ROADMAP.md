@@ -106,6 +106,11 @@ the engine can express far more cards than are written.
    produce (`one-of-produced`, 106.7) (2026-11-25: 51 cards; Cloud, Midgar Mercenary isn't written: what was attached
    isn't kept for abilities that look back). Next: rank again; enters-with-characteristics, spell-copied triggers,
    the first card drawn in a draw step, Classes.
+   **The top 5,000** (adopted 2026-11-25, before the whole corpus): first what `template-cards.py --reuse` can write
+   from the lines of converted cards, word for word or with numbers, mana and colors as slots. Its `--selftest` writes
+   1,703 converted cards again from the other cards' lines: 1,700 compile the same, 3 differ harmlessly (an ability
+   order, `:hidden` on a discard, an empty spell). 212 cards of the top 5,000 written; over the corpus it would write
+   1,833. Then batches in rank order, as for the top 1,000.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

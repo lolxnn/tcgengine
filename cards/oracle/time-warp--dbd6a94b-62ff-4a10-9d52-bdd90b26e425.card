@@ -1,0 +1,6 @@
+(card "Time Warp"
+  (oracle-id "dbd6a94b-62ff-4a10-9d52-bdd90b26e425")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Target player takes an extra turn after this one.
+  (spell (target p (players)) (extra-turn p)))

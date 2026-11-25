@@ -1,0 +1,9 @@
+(card "Orcish Lumberjack"
+  (oracle-id "383e3fe4-8558-4561-8632-6eadb5d5963c")
+  (cost {R})
+  (types creature)
+  (subtypes orc)
+  (pt 1 1)
+  ; {T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}.
+  (activated (cost (tap) (sacrifice s (permanents (and (subtype forest) (controlled-by you)))))
+    (for-each i 3 (add-mana you (one-of R G)))))

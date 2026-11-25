@@ -1,0 +1,10 @@
+name: Drossforge Bridge
+oracle_id: 44b83535-fdbf-4307-bf53-ca20470a768d
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  This land enters tapped.
+  Indestructible
+  {T}: Add {B} or {R}.
+keywords: Indestructible

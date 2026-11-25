@@ -1,0 +1,6 @@
+name: Spirebluff Canal
+oracle_id: eb0d8093-5f93-4b25-9384-08f9731bfb28
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): If one of these lands enters the battlefield at the same time as one or more other lands (due to Oblivion Sower or Warp World, perhaps), it doesn't take those lands into consideration when determining how many other lands you control.
+- 2016-09-20 (wotc): If one of these lands is your first, second, or third land, it enters the battlefield untapped. If you control three or more other lands, however, it enters the battlefield tapped.

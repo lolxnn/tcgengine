@@ -1,0 +1,10 @@
+name: Silverbluff Bridge
+oracle_id: 081bfd50-a436-463b-9d2c-5bc8a32b387c
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  This land enters tapped.
+  Indestructible
+  {T}: Add {U} or {R}.
+keywords: Indestructible

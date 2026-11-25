@@ -1,0 +1,6 @@
+(card "Tangled Islet"
+  (oracle-id "4b1f68a2-b606-4c64-bd44-a9714808316d")
+  (types land)
+  (subtypes forest island)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped))))

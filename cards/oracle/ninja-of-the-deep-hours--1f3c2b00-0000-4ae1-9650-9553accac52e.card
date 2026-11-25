@@ -1,0 +1,11 @@
+(card "Ninja of the Deep Hours"
+  (oracle-id "1f3c2b00-0000-4ae1-9650-9553accac52e")
+  (cost {3}{U})
+  (types creature)
+  (subtypes human ninja)
+  (pt 2 2)
+  ; Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  (keyword ninjutsu {1}{U})
+  ; Whenever this creature deals combat damage to a player, you may draw a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (may :by you (draw you 1))))

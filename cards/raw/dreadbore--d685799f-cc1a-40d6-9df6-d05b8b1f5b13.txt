@@ -1,0 +1,7 @@
+name: Dreadbore
+oracle_id: d685799f-cc1a-40d6-9df6-d05b8b1f5b13
+layout: normal
+mana_cost: {B}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target creature or planeswalker.

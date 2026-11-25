@@ -1,0 +1,9 @@
+(card "Blossoming Sands"
+  (oracle-id "45429b2c-be3b-4b2e-9bab-a059ccbda8cd")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {G} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of G W))))

@@ -1,0 +1,11 @@
+(card "Electrostatic Field"
+  (oracle-id "2fa94a07-c932-4f85-b6e0-a97d2b29eb52")
+  (cost {1}{R})
+  (types creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent.
+  (triggered (casts s (or instant sorcery) :by you)
+    (together (for-each o (opponents) (damage this 1 o)))))

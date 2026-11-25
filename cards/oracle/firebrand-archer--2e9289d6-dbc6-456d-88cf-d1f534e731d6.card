@@ -1,0 +1,9 @@
+(card "Firebrand Archer"
+  (oracle-id "2e9289d6-dbc6-456d-88cf-d1f534e731d6")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human archer)
+  (pt 2 1)
+  ; Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent.
+  (triggered (casts s (not creature) :by you)
+    (together (for-each p (opponents) (damage this 1 p)))))

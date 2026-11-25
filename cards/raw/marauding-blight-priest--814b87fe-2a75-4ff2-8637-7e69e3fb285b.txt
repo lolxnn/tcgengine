@@ -1,0 +1,8 @@
+name: Marauding Blight-Priest
+oracle_id: 814b87fe-2a75-4ff2-8637-7e69e3fb285b
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Vampire Cleric
+power/toughness: 3/2
+oracle_text:
+  Whenever you gain life, each opponent loses 1 life.

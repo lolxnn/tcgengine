@@ -1,0 +1,8 @@
+name: Eclipsed Steppe
+oracle_id: 6216635f-8e6e-40a3-9659-ef6352ab92ce
+layout: normal
+mana_cost: 
+type_line: Land — Plains Swamp
+oracle_text:
+  ({T}: Add {W} or {B}.)
+  This land enters tapped unless you control two or more basic lands.

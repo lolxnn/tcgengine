@@ -1,0 +1,11 @@
+(card "Colossification"
+  (oracle-id "05c5ee65-651b-4bfb-b57f-305026507135")
+  (cost {5}{G}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, tap enchanted creature.
+  (triggered (enters x (is this)) (tap (enchanted)))
+  ; Enchanted creature gets +20/+20.
+  (static (affect (enchanted) (modify-pt 20 20))))

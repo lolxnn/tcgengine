@@ -1,0 +1,12 @@
+(card "Maelstrom Wanderer"
+  (oracle-id "ad9b7fbc-61c8-43ee-a65c-99206fd1e4df")
+  (cost {5}{G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental)
+  (pt 7 5)
+  ; Creatures you control have haste.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste))))
+  ; Cascade, cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Then do it again.)
+  (keyword cascade)
+  (keyword cascade))

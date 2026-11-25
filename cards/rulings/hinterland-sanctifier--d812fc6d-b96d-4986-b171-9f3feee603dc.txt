@@ -1,0 +1,5 @@
+name: Hinterland Sanctifier
+oracle_id: d812fc6d-b96d-4986-b171-9f3feee603dc
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If Hinterland Sanctifier enters at the same time as one or more other creatures you control, its ability will trigger for each of those other creatures.

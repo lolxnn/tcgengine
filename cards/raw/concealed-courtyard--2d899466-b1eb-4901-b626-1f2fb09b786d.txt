@@ -1,0 +1,8 @@
+name: Concealed Courtyard
+oracle_id: 2d899466-b1eb-4901-b626-1f2fb09b786d
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or fewer other lands.
+  {T}: Add {W} or {B}.

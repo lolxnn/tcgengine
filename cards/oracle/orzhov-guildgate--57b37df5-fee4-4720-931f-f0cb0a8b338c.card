@@ -1,0 +1,8 @@
+(card "Orzhov Guildgate"
+  (oracle-id "57b37df5-fee4-4720-931f-f0cb0a8b338c")
+  (types land)
+  (subtypes gate)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B))))

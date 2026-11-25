@@ -1,0 +1,8 @@
+(card "Llanowar Tribe"
+  (oracle-id "cfd0f0e6-1bbf-4450-97d2-c54907abb7e4")
+  (cost {G}{G}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 3 3)
+  ; {T}: Add {G}{G}{G}.
+  (activated (cost (tap)) (add-mana you {G}{G}{G})))

@@ -1,0 +1,10 @@
+name: Barren Moor
+oracle_id: 326ba371-124c-4949-a048-3a0c8962e567
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B}.
+  Cycling {B} ({B}, Discard this card: Draw a card.)
+keywords: Cycling

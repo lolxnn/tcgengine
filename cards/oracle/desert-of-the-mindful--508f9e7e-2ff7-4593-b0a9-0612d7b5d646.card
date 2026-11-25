@@ -1,0 +1,10 @@
+(card "Desert of the Mindful"
+  (oracle-id "508f9e7e-2ff7-4593-b0a9-0612d7b5d646")
+  (types land)
+  (subtypes desert)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; Cycling {1}{U} ({1}{U}, Discard this card: Draw a card.)
+  (keyword cycling {1}{U}))

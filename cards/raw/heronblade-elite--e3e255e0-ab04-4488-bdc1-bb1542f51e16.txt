@@ -1,0 +1,11 @@
+name: Heronblade Elite
+oracle_id: e3e255e0-ab04-4488-bdc1-bb1542f51e16
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Warrior
+power/toughness: 1/1
+oracle_text:
+  Vigilance
+  Whenever another Human you control enters, put a +1/+1 counter on this creature.
+  {T}: Add X mana of any one color, where X is this creature's power.
+keywords: Vigilance

@@ -1,0 +1,10 @@
+name: Mocking Sprite
+oracle_id: 013ca531-1ff7-4efc-a280-4bc3ab574072
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Faerie Rogue
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Instant and sorcery spells you cast cost {1} less to cast.
+keywords: Flying

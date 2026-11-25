@@ -1,0 +1,6 @@
+name: Rakdos Guildgate
+oracle_id: 361f534b-39d1-4421-b5a8-d3813c62f86d
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Gate is not a basic land type.
+- 2013-04-15 (wotc): The subtype Gate has no special rules significance, but other spells and abilities may refer to it.

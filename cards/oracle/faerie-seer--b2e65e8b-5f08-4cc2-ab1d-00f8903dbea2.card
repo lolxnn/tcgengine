@@ -1,0 +1,10 @@
+(card "Faerie Seer"
+  (oracle-id "b2e65e8b-5f08-4cc2-ab1d-00f8903dbea2")
+  (cost {U})
+  (types creature)
+  (subtypes faerie wizard)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+  (triggered (enters x (is this)) (scry you 2)))

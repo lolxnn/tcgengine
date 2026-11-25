@@ -1,0 +1,8 @@
+(card "Slither Blade"
+  (oracle-id "5a55641b-0818-4418-a2e5-44157056353c")
+  (cost {U})
+  (types creature)
+  (subtypes snake rogue)
+  (pt 1 2)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable))))

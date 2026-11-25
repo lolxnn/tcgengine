@@ -1,0 +1,9 @@
+name: Creosote Heath
+oracle_id: c116b787-5f7e-47ef-a694-58709770dd32
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  When this land enters, it deals 1 damage to target opponent.
+  {T}: Add {G} or {W}.

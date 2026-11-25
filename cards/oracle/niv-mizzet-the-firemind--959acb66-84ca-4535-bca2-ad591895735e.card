@@ -1,0 +1,15 @@
+(card "Niv-Mizzet, the Firemind"
+  (oracle-id "959acb66-84ca-4535-bca2-ad591895735e")
+  (cost {2}{U}{U}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon wizard)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever you draw a card, Niv-Mizzet deals 1 damage to any target.
+  (triggered (draws you)
+    (target t any-target)
+    (damage this 1 t))
+  ; {T}: Draw a card.
+  (activated (cost (tap)) (draw you 1)))

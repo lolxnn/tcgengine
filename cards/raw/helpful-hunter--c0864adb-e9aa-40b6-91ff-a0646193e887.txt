@@ -1,0 +1,8 @@
+name: Helpful Hunter
+oracle_id: c0864adb-e9aa-40b6-91ff-a0646193e887
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, draw a card.

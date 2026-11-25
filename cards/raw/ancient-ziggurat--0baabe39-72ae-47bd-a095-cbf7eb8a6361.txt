@@ -1,0 +1,7 @@
+name: Ancient Ziggurat
+oracle_id: 0baabe39-72ae-47bd-a095-cbf7eb8a6361
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add one mana of any color. Spend this mana only to cast a creature spell.

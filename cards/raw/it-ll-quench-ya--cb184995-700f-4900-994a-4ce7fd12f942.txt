@@ -1,0 +1,7 @@
+name: It'll Quench Ya!
+oracle_id: cb184995-700f-4900-994a-4ce7fd12f942
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant — Lesson
+oracle_text:
+  Counter target spell unless its controller pays {2}.

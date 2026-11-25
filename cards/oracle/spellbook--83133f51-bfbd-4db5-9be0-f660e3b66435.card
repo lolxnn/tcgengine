@@ -1,0 +1,7 @@
+(card "Spellbook"
+  (oracle-id "83133f51-bfbd-4db5-9be0-f660e3b66435")
+  (cost {0})
+  (types artifact)
+  (subtypes book)
+  ; You have no maximum hand size.
+  (static (affect you (no-max-hand-size))))

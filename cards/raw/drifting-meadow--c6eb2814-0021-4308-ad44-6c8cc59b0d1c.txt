@@ -1,0 +1,10 @@
+name: Drifting Meadow
+oracle_id: c6eb2814-0021-4308-ad44-6c8cc59b0d1c
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W}.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

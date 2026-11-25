@@ -1,0 +1,9 @@
+(card "Revitalize"
+  (oracle-id "b1385b03-cb4b-4812-857f-7421f1df39af")
+  (cost {1}{W})
+  (types instant)
+  ; You gain 3 life.
+  ; Draw a card.
+  (spell
+    (gain-life you 3)
+    (draw you 1)))

@@ -1,0 +1,7 @@
+name: No Mercy
+oracle_id: b9538d53-480b-481a-abbf-83ab17e1a45b
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature deals damage to you, destroy it.

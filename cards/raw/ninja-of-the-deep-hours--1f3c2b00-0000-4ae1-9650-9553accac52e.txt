@@ -1,0 +1,10 @@
+name: Ninja of the Deep Hours
+oracle_id: 1f3c2b00-0000-4ae1-9650-9553accac52e
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Ninja
+power/toughness: 2/2
+oracle_text:
+  Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  Whenever this creature deals combat damage to a player, you may draw a card.
+keywords: Ninjutsu

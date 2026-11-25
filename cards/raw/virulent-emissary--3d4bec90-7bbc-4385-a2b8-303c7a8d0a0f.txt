@@ -1,0 +1,10 @@
+name: Virulent Emissary
+oracle_id: 3d4bec90-7bbc-4385-a2b8-303c7a8d0a0f
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Assassin
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+  Whenever another creature you control enters, you gain 1 life.
+keywords: Deathtouch

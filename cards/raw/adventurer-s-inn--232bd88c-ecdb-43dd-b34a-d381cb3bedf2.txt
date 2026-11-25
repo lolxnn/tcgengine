@@ -1,0 +1,8 @@
+name: Adventurer's Inn
+oracle_id: 232bd88c-ecdb-43dd-b34a-d381cb3bedf2
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  When this land enters, you gain 2 life.
+  {T}: Add {C}.
