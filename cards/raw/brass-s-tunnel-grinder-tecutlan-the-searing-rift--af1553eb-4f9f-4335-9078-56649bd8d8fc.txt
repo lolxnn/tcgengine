@@ -1,0 +1,18 @@
+name: Brass's Tunnel-Grinder // Tecutlan, the Searing Rift
+oracle_id: af1553eb-4f9f-4335-9078-56649bd8d8fc
+layout: transform
+faces: 2
+face 1: Brass's Tunnel-Grinder
+  mana_cost: {2}{R}
+  type_line: Legendary Artifact
+  oracle_text:
+    When Brass's Tunnel-Grinder enters, discard any number of cards, then draw that many cards plus one.
+    At the beginning of your end step, if you descended this turn, put a bore counter on Brass's Tunnel-Grinder. Then if there are three or more bore counters on it, remove those counters and transform it. (You descended if a permanent card was put into your graveyard from anywhere.)
+face 2: Tecutlan, the Searing Rift
+  mana_cost: 
+  type_line: Legendary Land — Cave
+  oracle_text:
+    (Transforms from Brass's Tunnel-Grinder.)
+    {T}: Add {R}.
+    Whenever you cast a permanent spell using mana produced by Tecutlan, discover X, where X is that spell's mana value.
+keywords: Transform, Discover

@@ -1,0 +1,5 @@
+name: Haliya, Guided by Light
+oracle_id: 9b0af3ad-1b4d-4480-af91-fe9baee5d1c5
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): Haliya, Guided by Light’s second ability checks how much life you’ve gained during the turn at the time it resolves, not what your life total is compared to what it was when the turn began. For example, if you start the turn at 10 life, gain 6 life during the turn, then lose 6 life later that turn, Haliya’s second ability will cause you to draw a card as it resolves.

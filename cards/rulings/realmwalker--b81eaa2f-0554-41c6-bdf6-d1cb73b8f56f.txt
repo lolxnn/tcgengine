@@ -1,0 +1,11 @@
+name: Realmwalker
+oracle_id: b81eaa2f-0554-41c6-bdf6-d1cb73b8f56f
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): If Realmwalker is somehow on the battlefield with no choice having been made for it, you may still look at the top card of your library any time. You won't be able to cast any creature spells from the top of your library, even if they have no creature types.
+- 2021-02-05 (wotc): If the top card of your library changes while you're casting a spell, playing a land, or activating an ability, you can't look at the new top card until you finish doing so. This means that if you cast a spell from the top of your library, you can't look at the next one until you're done paying for that spell.
+- 2021-02-05 (wotc): Realmwalker doesn't change when you can cast creature spells. Normally, this means during your main phase when the stack is empty, although flash may change this.
+- 2021-02-05 (wotc): The top card of your library isn't in your hand, so you can't foretell it, discard it, or activate any of its activated abilities.
+- 2021-02-05 (wotc): You can look at the top card of your library whenever you want (with one restriction; see below), even if you don't have priority. This action doesn't use the stack. Knowing what that card is becomes part of the information you have access to, just like you can look at the cards in your hand.
+- 2021-02-05 (wotc): You must choose an existing creature type, such as Elk or Advisor. You can't choose card types (e.g., artifact) or supertypes (e.g., snow).
+- 2021-02-05 (wotc): You'll still pay all costs for the spell, including additional costs. You may also pay alternative costs if any are available.

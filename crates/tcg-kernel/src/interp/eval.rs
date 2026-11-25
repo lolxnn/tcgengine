@@ -30,6 +30,12 @@ impl Game {
             Expr::ActivePlayer => Value::Player(self.state.active()),
             Expr::YourTurn => Value::Bool(self.state.active() == ctx.you),
             Expr::Kicked => Value::Bool(self.kicked(ctx.this)),
+            Expr::HasCityBlessing(p) => Value::Bool(ev(p).players().first().is_some_and(|p| self.state.blessed(*p))),
+            Expr::CostOpponent(o, label) => ev(o)
+                .objects()
+                .first()
+                .and_then(|o| self.state.cost_opponent(*o, label))
+                .map_or(Value::None, Value::Player),
             Expr::IsMonarch(p) => {
                 Value::Bool(ev(p).players().first().is_some_and(|p| self.state.monarch() == Some(*p)))
             }
@@ -836,6 +842,7 @@ impl Game {
                 None => false,
             },
             Pred::Plotted => self.state.plotted(id).is_some(),
+            Pred::Warped => self.state.warped(id).is_some(),
             Pred::Designated(n) => self.state.designation(id, n).is_some(),
             Pred::Foretold => self.state.foretold(id).is_some(),
             Pred::CastVia(l) => {

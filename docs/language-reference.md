@@ -14,11 +14,11 @@ workflow of converting a card, are in the card-conversion skill.
 | Abilities | 6 | 0 |
 | Rules of a static ability or an effect | 11 | 0 |
 | Statements: targets, choices, control flow | 23 | 0 |
-| Verbs: statements that change the game | 57 | 0 |
+| Verbs: statements that change the game | 59 | 0 |
 | Cost parts | 13 | 0 |
-| Expressions | 78 | 0 |
-| Predicates | 68 | 0 |
-| Modifications: what an `affect` or an effect changes | 71 | 0 |
+| Expressions | 80 | 0 |
+| Predicates | 69 | 0 |
+| Modifications: what an `affect` or an effect changes | 76 | 0 |
 | Event patterns: what triggers and replacements match | 37 | 0 |
 
 ## Card fields
@@ -605,6 +605,12 @@ The exiled cards become foretold (702.143a, 702.143d): from a later turn, their 
 
 The player gains N life (119.3).
 
+### `get-city-blessing`
+
+`(get-city-blessing P)`
+
+The player gets the city's blessing for the rest of the game (702.131a).
+
 ### `keyword-action`
 
 `(keyword-action P NAME [OBJECT])`
@@ -772,6 +778,12 @@ They become unprepared (723.3b).
 `(untap OBJECTS)`
 
 Untap them (701.26b).
+
+### `warp`
+
+`(warp CARDS)`
+
+The exiled cards become warped (702.185a-b): from a later turn, their owner may cast each for as long as it remains exiled, at its normal timing and cost.
 
 ### `win-game`
 
@@ -949,6 +961,12 @@ Those players' commanders, in whatever zone they are (903.3e). Yields objects.
 
 The controller of the object (110.2), as it last existed if it has left (608.2h); given a target that is a player, that player. Yields a player.
 
+### `cost-opponent`
+
+`(cost-opponent OBJECT NAME)`
+
+The opponent chosen as the optional cost NAME (`:opponent`) was paid for the spell, or the permanent it became (702.174a); no player if it wasn't. Yields a player.
+
 ### `count`
 
 `(count SET)`
@@ -1044,6 +1062,12 @@ Whether a set of objects, players or targets is nonempty, or a single player or 
 `(false)`
 
 Atom: no. Yields yes/no.
+
+### `has-city-blessing`
+
+`(has-city-blessing PLAYER)`
+
+Whether the player has the city's blessing (702.131c). Yields yes/no.
 
 ### `holds`
 
@@ -1745,6 +1769,12 @@ Atom: an unblocked creature: attacking, with blockers declared and none declared
 
 Atom: an untapped permanent (110.5).
 
+### `warped`
+
+`(warped)`
+
+Atom: a warped card in exile (702.185b).
+
 ## Modifications: what an `affect` or an effect changes
 
 Compiled in `crates/tcg-lang/src/compile/mods.rs` (`fn modification`).
@@ -1808,6 +1838,12 @@ Objects: they are every creature type (205.3m), in addition to their other subty
 `(alternative-cost PRED (cost …) [:as NAME])`
 
 Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9). `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes.
+
+### `ascends`
+
+`(ascends)`
+
+Players: any time they control ten or more permanents, they get the city's blessing (702.131b).
 
 ### `assign-as-though-unblocked`
 
@@ -1923,6 +1959,12 @@ Players: they can't sacrifice permanents matching PRED to pay a cost of a spell 
 
 Players: they can't search libraries (701.23); `(can-search)` leaves them out.
 
+### `cast-from-top`
+
+`(cast-from-top [PRED])`
+
+Players: they may cast spells matching PRED (default: any) from the top of their library (601.3), which this doesn't reveal.
+
 ### `cda-pt`
 
 `(cda-pt P T)`
@@ -1989,6 +2031,12 @@ Objects or players: they can't be the target of spells or abilities controlled b
 
 Objects: they can't be destroyed, and lethal damage doesn't destroy them (702.12b).
 
+### `lands-from-top`
+
+`(lands-from-top)`
+
+Players: they may play lands from the top of their library (305.1, 401.5).
+
 ### `landwalk`
 
 `(landwalk SUBTYPE)`
@@ -2000,6 +2048,12 @@ Objects: these attackers can't be blocked as long as the defending player contro
 `(life-cant-change)`
 
 Players: their life total can't change: they neither gain life (119.7) nor lose it, nor pay life (119.8).
+
+### `look-at-top`
+
+`(look-at-top)`
+
+Players: they may look at the top card of their library any time (401.5).
 
 ### `lose-ability`
 
@@ -2075,9 +2129,9 @@ Players: they have no maximum hand size, so they discard nothing in their cleanu
 
 ### `optional-cost`
 
-`(optional-cost (cost …) :as NAME)`
+`(optional-cost (cost …) :as NAME [:opponent])`
 
-Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack …)`.
+Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack …)`. `:opponent`: an opponent is chosen too (702.174a), read by `cost-opponent`.
 
 ### `play-from-top`
 
@@ -2108,6 +2162,12 @@ Objects: they lose these supertypes ("except it isn't legendary"). Layer 4 (613.
 `(remove-types TYPE…)`
 
 Objects: they lose these card types ("isn't a creature"), keeping their others; the subtypes of a type lost go with it unless a remaining type shares them (205.1a). Layer 4 (613.1d).
+
+### `reveal-top`
+
+`(reveal-top)`
+
+Players: they play with the top card of their library revealed (401.5).
 
 ### `set-base-pt`
 

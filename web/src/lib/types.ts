@@ -35,6 +35,10 @@ export interface Player {
   counters: [string, number][];
   hand: Obj[];
   graveyard: Obj[];
+  /** The top card of the library, while an effect shows it (401.5): none or one. */
+  top: Obj[];
+  /** The city's blessing (702.131c). */
+  blessed: boolean;
 }
 
 export type OptionCat = 'play' | 'cast' | 'activate' | 'mana' | 'pick' | 'attack' | 'block' | 'pay' | 'pass' | 'done' | 'cancel' | 'other';

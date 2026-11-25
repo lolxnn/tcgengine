@@ -1,0 +1,9 @@
+name: Long River's Pull
+oracle_id: f1993767-1d07-49c8-b8dc-04ec9840a999
+layout: normal
+mana_cost: {U}{U}
+type_line: Instant
+oracle_text:
+  Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)
+  Counter target creature spell. If the gift was promised, instead counter target spell.
+keywords: Gift

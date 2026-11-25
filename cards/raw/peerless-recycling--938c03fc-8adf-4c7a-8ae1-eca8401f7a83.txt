@@ -1,0 +1,9 @@
+name: Peerless Recycling
+oracle_id: 938c03fc-8adf-4c7a-8ae1-eca8401f7a83
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)
+  Return target permanent card from your graveyard to your hand. If the gift was promised, instead return two target permanent cards from your graveyard to your hand.
+keywords: Gift

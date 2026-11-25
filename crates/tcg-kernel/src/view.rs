@@ -41,6 +41,10 @@ pub struct ObjectView {
 pub struct PlayerView {
     pub life: i64,
     pub library: u32,
+    /// 401.5: the top card of the library, while an effect lets the audience see it.
+    pub top: Option<ObjectView>,
+    /// 702.131c: the player has the city's blessing.
+    pub blessed: bool,
     /// The hand, with cards the audience doesn't know as `card: None`.
     pub hand: Vec<ObjectView>,
     pub graveyard: Vec<ObjectView>,
@@ -119,6 +123,18 @@ impl Game {
                     PlayerView {
                         life: pl.life,
                         library: pl.library.len() as u32,
+                        top: pl
+                            .library
+                            .last()
+                            .filter(|_| {
+                                self.legal_mods(crate::chars::Subject::Player(PlayerId(p))).iter().any(|(m, _)| {
+                                    use tcg_ir::Mod;
+                                    matches!(m, Mod::PlayFromTop(_) | Mod::RevealTop | Mod::LookAtTop)
+                                })
+                            })
+                            .map(|&id| object(id))
+                            .filter(|o| o.card.is_some()),
+                        blessed: self.state.blessed(PlayerId(p)),
                         hand: pl.hand.iter().map(|&id| object(id)).collect(),
                         graveyard: pl.graveyard.iter().map(|&id| object(id)).collect(),
                         lost: pl.lost.is_some(),

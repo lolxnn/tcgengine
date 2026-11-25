@@ -1,0 +1,10 @@
+name: Hammers of Moradin
+oracle_id: 97e260c9-3e78-402b-8d97-af4b515b278b
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Dwarf Cleric
+power/toughness: 3/3
+oracle_text:
+  Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+  Whenever this creature attacks, for each opponent, tap up to one target creature that player controls.
+keywords: Myriad

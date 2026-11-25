@@ -46,6 +46,7 @@ impl State {
                 effects: Vec::new(),
                 next_effect: 0,
                 left_game: 0,
+                blessed: Vec::new(),
                 monarch: None,
                 extra_turns: Vec::new(),
                 enter_transformed: Vec::new(),
@@ -72,6 +73,7 @@ impl State {
                 saddled: Vec::new(),
                 saddlers: Vec::new(),
                 plotted: Vec::new(),
+                warped: Vec::new(),
                 foretold: Vec::new(),
                 designations: Vec::new(),
                 spent_perm: Vec::new(),
@@ -278,6 +280,13 @@ impl State {
             return None;
         }
         self.core.foretold.iter().find(|(x, _)| *x == o).map(|(_, t)| *t)
+    }
+    /// 702.185b: the turn `o` became warped, if it is a warped card (in exile).
+    pub(crate) fn warped(&self, o: ObjectId) -> Option<u32> {
+        if self.object(o).is_none_or(|x| x.zone != Zone::Exile) {
+            return None;
+        }
+        self.core.warped.iter().find(|(x, _)| *x == o).map(|(_, t)| *t)
     }
     /// 702.170a: the turn `o` became plotted, if it is a plotted card (in exile).
     pub(crate) fn plotted(&self, o: ObjectId) -> Option<u32> {
@@ -514,6 +523,17 @@ impl State {
 
     pub(crate) fn set_regular_turn(&mut self, p: PlayerId) {
         self.core.regular = Some(p);
+    }
+
+    /// 702.131c: whether the player has the city's blessing.
+    pub fn blessed(&self, p: PlayerId) -> bool {
+        self.core.blessed.contains(&p)
+    }
+
+    /// 702.174a: the opponent chosen as this named optional cost was paid for the spell, or the permanent it
+    /// became.
+    pub(crate) fn cost_opponent(&self, o: ObjectId, label: &str) -> Option<PlayerId> {
+        (0..self.players()).map(PlayerId).find(|p| self.paid_optional(o, &alloc::format!("{label}:{}", p.0)))
     }
 
     /// 726: the monarch, if there is one.

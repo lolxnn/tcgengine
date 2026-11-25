@@ -461,6 +461,8 @@ pub(crate) struct Core {
     next_effect: u32,
     /// 800.4a: physical cards that left the game with their owner (card conservation counts them).
     left_game: u32,
+    /// 702.131c: the players with the city's blessing.
+    blessed: Vec<PlayerId>,
     /// 726: the monarch, once a player has become it.
     monarch: Option<PlayerId>,
     /// Tokens just created, waiting for the move that puts them onto the battlefield.
@@ -505,6 +507,8 @@ pub(crate) struct Core {
     saddlers: Vec<(ObjectId, ObjectId)>,
     /// 702.170a: plotted cards, with the turn each became plotted.
     plotted: Vec<(ObjectId, u32)>,
+    /// 702.185b: warped cards, with the turn each was exiled.
+    warped: Vec<(ObjectId, u32)>,
     /// Named designations of objects, each with its value (701.37, 701.54); sorted by object.
     designations: Vec<(ObjectId, alloc::string::String, i64)>,
     /// 702.143a, 702.143c: foretold cards in exile, and spells cast from them, with the turn

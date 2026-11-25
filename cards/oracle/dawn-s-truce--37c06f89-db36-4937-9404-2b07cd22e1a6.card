@@ -1,0 +1,14 @@
+(card "Dawn's Truce"
+  (oracle-id "37c06f89-db36-4937-9404-2b07cd22e1a6")
+  (cost {1}{W})
+  (types instant)
+  ; Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)
+  (keyword gift)
+  ; You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn.
+  (spell
+    (if (holds this (cast-via gift)) (draw (cost-opponent this gift) 1))
+    (effect :end-of-turn
+      (affect you (hexproof))
+      (affect (permanents (controlled-by you)) (add-ability (keyword hexproof))))
+    (if (holds this (cast-via gift))
+      (effect :end-of-turn (affect (permanents (controlled-by you)) (add-ability (keyword indestructible)))))))

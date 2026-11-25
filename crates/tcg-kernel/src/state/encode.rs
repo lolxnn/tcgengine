@@ -326,6 +326,14 @@ impl State {
             }
             c.regular.canon(s);
         }
+        // 702.131c: written only once a player has it.
+        if !c.blessed.is_empty() {
+            s.u8(0x71);
+            s.len(c.blessed.len());
+            for p in &c.blessed {
+                p.canon(s);
+            }
+        }
         // 726: written only once there is a monarch (earlier encodings unchanged).
         if let Some(m) = c.monarch {
             s.u8(0x4d);
@@ -402,6 +410,15 @@ impl State {
             s.u8(0x5d);
             s.len(c.plotted.len());
             for (o, t) in &c.plotted {
+                o.canon(s);
+                s.u32(*t);
+            }
+        }
+        // 702.185b: written only when there are some.
+        if !c.warped.is_empty() {
+            s.u8(0x70);
+            s.len(c.warped.len());
+            for (o, t) in &c.warped {
                 o.canon(s);
                 s.u32(*t);
             }

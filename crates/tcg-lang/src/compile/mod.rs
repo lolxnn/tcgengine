@@ -374,7 +374,61 @@ fn desugar_chapters(form: &Sx) -> Result<Option<Sx>, Error> {
     Ok(Some(Sx::List(out, form.span())))
 }
 
+/// 717.2a: `(class-level N (cost …) ABILITY…)` is "[Cost]: This Class's level becomes N. Activate only
+/// if this Class is level N-1 and only as a sorcery" and "As long as this Class is level N or greater, it
+/// has ABILITY…". The level is a designation (717.2b), 1 without one (717.2d). Becoming level N is the
+/// action `class-level-N` of the Class, for "When this Class becomes level N":
+/// `(triggered (performs c (is this) :action class-level-N) …)`.
+fn desugar_levels(form: &Sx) -> Result<Option<Sx>, Error> {
+    let Some(items) = form.list() else { return Ok(None) };
+    if !items.iter().any(|f| f.head() == Some("class-level")) {
+        return Ok(None);
+    }
+    let mut out = Vec::new();
+    for f in items {
+        if f.head() != Some("class-level") {
+            out.push(f.clone());
+            continue;
+        }
+        let sp = f.span();
+        let read = |src: String| -> Result<Vec<Sx>, Error> {
+            crate::reader::read(&src).map_err(|e| Error { message: e.message, span: sp })
+        };
+        let fl = list(f, "(class-level N (cost …) ABILITY…)")?;
+        let n = fl.get(1).and_then(Sx::atom).and_then(|a| a.parse::<u32>().ok()).filter(|n| *n >= 2);
+        let (Some(n), Some(cost)) = (n, fl.get(2).filter(|c| c.head() == Some("cost"))) else {
+            return err(f, "(class-level N (cost …) ABILITY…), N at least 2");
+        };
+        if fl.len() < 4 {
+            return err(f, "(class-level N (cost …) ABILITY…)");
+        }
+        let level = "(designation-value this level)";
+        let at = if n == 2 { format!("(<= {level} 1)") } else { format!("(= {level} {})", n - 1) };
+        let mut a = read(format!(
+            "(activated COST :sorcery :if {at} (designate this level {n}) (keyword-action you class-level-{n} this))"
+        ))?
+        .remove(0);
+        if let Sx::List(l, _) = &mut a {
+            l[1] = cost.clone();
+        }
+        out.push(a);
+        for (i, ability) in fl[3..].iter().enumerate() {
+            let name = format!("class-level-{n}-{i}");
+            let mut h = read(format!(
+                "(hidden {name} ABILITY) (static :if (>= {level} {n}) (affect this (grant-own {name})))"
+            ))?;
+            if let Sx::List(l, _) = &mut h[0] {
+                l[2] = ability.clone();
+            }
+            out.extend(h);
+        }
+    }
+    Ok(Some(Sx::List(out, form.span())))
+}
+
 pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
+    let leveled = desugar_levels(form)?;
+    let form = leveled.as_ref().unwrap_or(form);
     let sugared = desugar_chapters(form)?;
     let form = sugared.as_ref().unwrap_or(form);
     let items = list(form, "(card …)")?;

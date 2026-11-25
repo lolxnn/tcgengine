@@ -59,7 +59,7 @@ impl Game {
                     self.db.back_of(self.state.object(o).expect("top card").card),
                 ];
                 self.legal_mods_env(Subject::Player(p)).iter().any(|(m, ctx, env)| {
-                    matches!(m, Mod::PlayFromTop(pr) if self.matches(*ctx, env, o, pr)
+                    matches!(m, Mod::PlayFromTop(pr) | Mod::CastFromTop(pr) if self.matches(*ctx, env, o, pr)
                         || faces.iter().flatten().any(|&f| crate::interp::def_matches(self.db.def(f), pr)))
                 })
             })
@@ -333,6 +333,12 @@ impl Game {
     /// "You may play that card", "you may play lands from …": an effect lets `p` play `o` as a land
     /// from the zone it's in.
     pub(crate) fn may_play_land(&self, p: PlayerId, o: ObjectId) -> bool {
+        // 401.5: the top card of their library.
+        if self.state.player(p).library.last() == Some(&o)
+            && self.legal_mods(Subject::Player(p)).iter().any(|(m, _)| *m == Mod::LandsFromTop)
+        {
+            return true;
+        }
         self.legal_mods_env(Subject::Object(o))
             .iter()
             .any(|(m, ctx, _)| matches!(m, Mod::MayPlay | Mod::MayPlayFree | Mod::MayPlayLand) && ctx.you == p)
@@ -356,6 +362,20 @@ impl Game {
                 down_as: crate::state::FaceDown::Plain,
                 face: CastFace::Front,
                 label: Some("plot".into()),
+            });
+        }
+        // 702.185a: a warped card's owner may cast it after the turn it was exiled.
+        if self.state.warped(o).is_some_and(|t| t < self.state.turn_number())
+            && self.state.object(o).is_some_and(|x| x.owner == p)
+        {
+            out.push(CastMode {
+                alt: None,
+                exile: false,
+                coupled: true,
+                face_down: false,
+                down_as: crate::state::FaceDown::Plain,
+                face: CastFace::Front,
+                label: None,
             });
         }
         // 702.143a: a foretold card's owner may cast it after the turn it was foretold, for its
@@ -668,7 +688,7 @@ impl Game {
                 .legal_mods_env(Subject::Player(p))
                 .into_iter()
                 .filter_map(|(m, ctx, env)| match m {
-                    Mod::PlayFromTop(pr) => Some((pr, ctx, env)),
+                    Mod::PlayFromTop(pr) | Mod::CastFromTop(pr) => Some((pr, ctx, env)),
                     _ => None,
                 })
                 .collect();
@@ -1045,7 +1065,7 @@ impl Game {
             for r in rules {
                 if let tcg_ir::Rule::Affect { mods, .. } = r {
                     for m in mods {
-                        if let Mod::OptionalCost { cost, label } = m
+                        if let Mod::OptionalCost { cost, label, .. } = m
                             && !out.iter().any(|(l, _)| l == label)
                         {
                             out.push((label.clone(), self.fix_cost(ctx, env, cost.clone())));

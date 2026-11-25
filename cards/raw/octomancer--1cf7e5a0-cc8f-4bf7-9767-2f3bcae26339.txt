@@ -1,0 +1,10 @@
+name: Octomancer
+oracle_id: 1cf7e5a0-cc8f-4bf7-9767-2f3bcae26339
+layout: normal
+mana_cost: {3}{G}{U}
+type_line: Creature — Frog Druid
+power/toughness: 3/3
+oracle_text:
+  Gift an Octopus (You may promise an opponent a gift as you cast this spell. If you do, when it enters, they create an 8/8 blue Octopus creature token.)
+  At the beginning of each end step, create a token that's a copy of target creature token that entered the battlefield this turn.
+keywords: Gift

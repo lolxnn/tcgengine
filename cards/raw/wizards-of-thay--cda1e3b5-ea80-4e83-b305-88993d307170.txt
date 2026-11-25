@@ -1,0 +1,11 @@
+name: Wizards of Thay
+oracle_id: cda1e3b5-ea80-4e83-b305-88993d307170
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Wizard
+power/toughness: 3/3
+oracle_text:
+  Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+  Instant and sorcery spells you cast cost {1} less to cast.
+  You may cast sorcery spells as though they had flash.
+keywords: Myriad

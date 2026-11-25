@@ -1,0 +1,9 @@
+name: Coiling Rebirth
+oracle_id: 27a91ebd-39f4-432d-b6cc-cd86b4a3979a
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)
+  Return target creature card from your graveyard to the battlefield. Then if the gift was promised and that creature isn't legendary, create a token that's a copy of that creature, except it's 1/1.
+keywords: Gift

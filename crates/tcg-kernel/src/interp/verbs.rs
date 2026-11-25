@@ -233,6 +233,15 @@ impl Game {
                     .collect(),
                 Capture::Moved,
             ),
+            Verb::GetCityBlessing(p) => (
+                Cause::Effect,
+                player(self, p)
+                    .filter(|p| !self.state.blessed(*p))
+                    .map(|player| Event::CityBlessing { player })
+                    .into_iter()
+                    .collect(),
+                Capture::Moved,
+            ),
             // 726.3: one monarch at a time (the event replaces the current one).
             Verb::BecomeMonarch(p) => (
                 Cause::Effect,
@@ -631,6 +640,16 @@ impl Game {
                     .into_iter()
                     .filter(|&o| on(self, o, Zone::Exile))
                     .map(|object| Event::Plot { object })
+                    .collect(),
+                Capture::Moved,
+            ),
+            // 702.185a
+            Verb::Warp(x) => (
+                Cause::Effect,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Exile))
+                    .map(|object| Event::Warp { object })
                     .collect(),
                 Capture::Moved,
             ),

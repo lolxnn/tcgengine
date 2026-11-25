@@ -1,0 +1,9 @@
+name: Long-Range Sensor
+oracle_id: 358297cd-4a9f-48e2-aaa5-131b0849f8dc
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact
+oracle_text:
+  Whenever you attack a player, put a charge counter on this artifact.
+  {1}, Remove two charge counters from this artifact: Discover 4. Activate only as a sorcery. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
+keywords: Discover

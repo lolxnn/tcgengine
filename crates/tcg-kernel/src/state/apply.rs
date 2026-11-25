@@ -782,6 +782,12 @@ impl State {
                     self.core.plotted.push((*object, turn));
                 }
             }
+            Event::Warp { object } => {
+                let turn = self.turn_number();
+                if self.object(*object).is_some_and(|o| o.zone == Zone::Exile) {
+                    self.core.warped.push((*object, turn));
+                }
+            }
             Event::Foretell { object } => {
                 let turn = self.turn_number();
                 if self.object(*object).is_some_and(|o| o.zone == Zone::Exile)
@@ -830,6 +836,11 @@ impl State {
             // Read from the log (`Game::kicked`).
             Event::Kicked { .. } => {}
             Event::OptionalCost { object, label } => self.stack_data_mut(*object).optional.push(label.clone()),
+            Event::CityBlessing { player } => {
+                if !self.core.blessed.contains(player) {
+                    self.core.blessed.push(*player);
+                }
+            }
             Event::BecameMonarch { player } => self.core.monarch = Some(*player),
             Event::ExtraTurn { player } => self.core.extra_turns.push(*player),
             // It shows its back face from now (the move onto the battlefield follows): 614.12.

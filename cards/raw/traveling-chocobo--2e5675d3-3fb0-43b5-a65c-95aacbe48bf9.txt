@@ -1,0 +1,10 @@
+name: Traveling Chocobo
+oracle_id: 2e5675d3-3fb0-43b5-a65c-95aacbe48bf9
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Bird
+power/toughness: 3/2
+oracle_text:
+  You may look at the top card of your library any time.
+  You may play lands and cast Bird spells from the top of your library.
+  If a land or Bird you control entering the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.

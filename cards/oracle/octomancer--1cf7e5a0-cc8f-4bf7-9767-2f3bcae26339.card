@@ -1,0 +1,15 @@
+(card "Octomancer"
+  (oracle-id "1cf7e5a0-cc8f-4bf7-9767-2f3bcae26339")
+  (cost {3}{G}{U})
+  (types creature)
+  (subtypes frog druid)
+  (pt 3 3)
+  ; Gift an Octopus (You may promise an opponent a gift as you cast this spell. If you do, when it enters, they create an 8/8 blue Octopus creature token.)
+  (keyword gift)
+  (triggered (enters x (is this)) :if (was this (cast-via gift))
+    (create-tokens 1 (token "Octopus" (types creature) (subtypes octopus) (colors blue) (pt 8 8))
+      :under (cost-opponent this gift)))
+  ; At the beginning of each end step, create a token that's a copy of target creature token that entered the battlefield this turn.
+  (triggered (step-begins end)
+    (target t (permanents (and creature token (arrived-this-turn))))
+    (create-token-copy t)))

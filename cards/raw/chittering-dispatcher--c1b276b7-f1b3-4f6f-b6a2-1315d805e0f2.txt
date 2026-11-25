@@ -1,0 +1,11 @@
+name: Chittering Dispatcher
+oracle_id: c1b276b7-f1b3-4f6f-b6a2-1315d805e0f2
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Eldrazi Drone
+power/toughness: 2/3
+oracle_text:
+  Devoid (This card has no color.)
+  Myriad
+  When this creature leaves the battlefield, create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
+keywords: Devoid, Myriad

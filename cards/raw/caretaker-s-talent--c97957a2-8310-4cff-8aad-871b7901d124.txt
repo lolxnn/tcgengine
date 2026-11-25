@@ -1,0 +1,12 @@
+name: Caretaker's Talent
+oracle_id: c97957a2-8310-4cff-8aad-871b7901d124
+layout: class
+mana_cost: {2}{W}
+type_line: Enchantment — Class
+oracle_text:
+  (Gain the next level as a sorcery to add its ability.)
+  Whenever one or more tokens you control enter, draw a card. This ability triggers only once each turn.
+  {W}: Level 2
+  When this Class becomes level 2, create a token that's a copy of target token you control.
+  {3}{W}: Level 3
+  Creature tokens you control get +2/+2.

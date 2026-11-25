@@ -1,0 +1,11 @@
+(card "Weftstalker Ardent"
+  (oracle-id "926d52a5-4db1-46ce-9567-17c28bf56ae7")
+  (cost {2}{R})
+  (types creature)
+  (subtypes drix artificer)
+  (pt 2 3)
+  ; Whenever another creature or artifact you control enters, this creature deals 1 damage to each opponent.
+  (triggered (enters x (and (or creature artifact) other (controlled-by you)))
+    (together (for-each p (opponents) (damage this 1 p))))
+  ; Warp {R} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+  (keyword warp (cost {R})))

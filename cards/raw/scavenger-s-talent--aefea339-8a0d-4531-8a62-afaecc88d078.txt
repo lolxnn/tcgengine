@@ -1,0 +1,13 @@
+name: Scavenger's Talent
+oracle_id: aefea339-8a0d-4531-8a62-afaecc88d078
+layout: class
+mana_cost: {B}
+type_line: Enchantment — Class
+oracle_text:
+  (Gain the next level as a sorcery to add its ability.)
+  Whenever one or more creatures you control die, create a Food token. This ability triggers only once each turn.
+  {1}{B}: Level 2
+  Whenever you sacrifice a permanent, target player mills two cards.
+  {2}{B}: Level 3
+  At the beginning of your end step, you may sacrifice three other nonland permanents. If you do, return a creature card from your graveyard to the battlefield with a finality counter on it.
+keywords: Food, Mill

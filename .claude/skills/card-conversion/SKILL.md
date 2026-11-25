@@ -214,6 +214,18 @@ Atmospheric Greenhouse.
 **Bestow** (702.103): the card field `(bestow (cost …))`, no `(enchant …)` and no keyword; "enchanted
 creature gets …" is a static on `(enchanted)`, "if this is an Aura" `(subtype aura)`. See Boon Satyr.
 
+**Classes** (717): `(class-level N (cost …) ABILITY…)` for each level bar, the first section's abilities
+as usual; "When this Class becomes level N" is
+`(triggered (performs c (is this) :action class-level-N) …)` inside that bar. See Wizard Class.
+
+**Gift** (702.174): `(keyword gift)`; "that player" is `(cost-opponent this gift)`, "if the gift was
+promised" `(holds this (cast-via gift))` on a spell and `(was this (cast-via gift))` on a permanent. The
+gift itself is written out: first in the `(spell …)`, or an enters trigger. See Dawn's Truce, Octomancer;
+targets that depend on it are computed `:count`s (Galadriel's Dismissal). **Ascend** (702.131):
+`(keyword ascend)` on a permanent, `(ascend)` first in the `(spell …)` of an instant or sorcery; "if you
+have the city's blessing" is `(has-city-blessing you)`. **Discover N** is `(discover N)`. The top of the
+library: `look-at-top`, `reveal-top`, `cast-from-top PRED`, `lands-from-top`, all on players.
+
 **Sagas** (714): each chapter ability is `(chapter 1 2 BODY…)` (chapters I and II) or
 `(chapter 3 BODY…)`. See The Sea Devils.
 

@@ -1,0 +1,14 @@
+(card "Traveling Chocobo"
+  (oracle-id "2e5675d3-3fb0-43b5-a65c-95aacbe48bf9")
+  (cost {2}{G})
+  (types creature)
+  (subtypes bird)
+  (pt 3 2)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may play lands and cast Bird spells from the top of your library.
+  (static (affect you (lands-from-top) (cast-from-top (subtype bird))))
+  ; If a land or Bird you control entering the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  (static
+    (trigger-mod (enters x (and (or land (subtype bird)) (controlled-by you)))
+      :of (permanents (controlled-by you)) (additional 1))))

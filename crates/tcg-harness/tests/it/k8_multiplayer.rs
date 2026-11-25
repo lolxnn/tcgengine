@@ -365,6 +365,85 @@ fn a_creature_entering_attacking_may_attack_a_planeswalker() {
     assert_eq!(on_battlefield(&d, jace), None, "4 damage to Jace (loyalty 4): put into the graveyard");
 }
 
+/// Myriad: a token attacking each opponent other than the defending player, exiled at end of combat.
+/// CR: 702.116a
+#[test]
+fn myriad_attacks_each_other_opponent() {
+    let mut d =
+        sides(Spec { battlefield: vec!["Goldlust Triad"], ..Spec::default() }, Spec::default(), Spec::default());
+    let triad = d.find(P0, "Goldlust Triad", true);
+    to_attackers(&mut d);
+    d.answer(Response::Attack { attacker: triad, defender: P1 });
+    done(&mut d);
+    let mut tokens = 0;
+    for _ in 0..60 {
+        if d.game.step() == Some(Step::PostcombatMain) {
+            break;
+        }
+        let v = d.game.view(Audience::Omniscient);
+        tokens = tokens.max(v.battlefield.iter().filter(|o| o.controller == P0).count());
+        let l = legal(&d);
+        let r = if l.contains(&Response::Bool(true)) {
+            Response::Bool(true)
+        } else if l.contains(&Response::Pass) {
+            Response::Pass
+        } else {
+            l[0].clone()
+        };
+        d.answer(r);
+    }
+    assert_eq!((life(&d, P1), life(&d, P2)), (16, 16));
+    assert!(tokens >= 2, "the copy was there");
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(
+        v.battlefield.iter().filter(|o| o.controller == P0).count(),
+        3,
+        "the Triad and two Treasures: the copy was exiled"
+    );
+}
+
+/// Gift: the opponent chosen as the cost was paid, and no other, gets it.
+/// CR: 702.174a, 702.174e
+#[test]
+fn gift_goes_to_the_chosen_opponent() {
+    let mut d = sides(
+        Spec { battlefield: vec!["Plains"; 2], hand: vec!["Dawn's Truce"], ..Spec::default() },
+        Spec::default(),
+        Spec::default(),
+    );
+    main_with_priority(&mut d);
+    let hand = |d: &Driver, p: PlayerId| d.game.view(Audience::Omniscient).players[p.0 as usize].hand.len();
+    let before = (hand(&d, P1), hand(&d, P2));
+    let truce = d.find(P0, "Dawn's Truce", false);
+    d.answer(Response::Cast(truce));
+    for _ in 0..20 {
+        if d.game.stack_len() == 0 && matches!(d.pending(), DecisionKind::Priority) {
+            break;
+        }
+        let l = legal(&d);
+        let r = if matches!(d.pending(), DecisionKind::ChooseNumber { reason: Reason::OptionalCost(_), max: 2, .. }) {
+            Response::Number(2)
+        } else if l.contains(&Response::Pass) {
+            Response::Pass
+        } else {
+            l[0].clone()
+        };
+        d.answer(r);
+    }
+    assert_eq!((hand(&d, P1), hand(&d, P2)), (before.0, before.1 + 1));
+}
+
+/// "You may look at the top card of your library any time": that player sees it, the others don't.
+/// CR: 401.5
+#[test]
+fn looking_at_the_top_card_is_private() {
+    let mut d = sides(Spec { battlefield: vec!["Mystic Forge"], ..Spec::default() }, Spec::default(), Spec::default());
+    main_with_priority(&mut d);
+    let seen = |d: &Driver, by: PlayerId| d.game.view(Audience::Player(by)).players[P0.0 as usize].top.is_some();
+    assert!(seen(&d, P0));
+    assert!(!seen(&d, P1) && !seen(&d, P2));
+}
+
 /// Targeted players choose in turn order, whatever the order they were targeted in.
 /// CR: 101.4
 #[test]

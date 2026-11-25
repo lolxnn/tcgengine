@@ -1,0 +1,9 @@
+name: Parting Gust
+oracle_id: 367bb252-41e1-4f98-9d22-442dd332cccf
+layout: normal
+mana_cost: {W}{W}
+type_line: Instant
+oracle_text:
+  Gift a tapped Fish (You may promise an opponent a gift as you cast this spell. If you do, they create a tapped 1/1 blue Fish creature token before its other effects.)
+  Exile target nontoken creature. If the gift wasn't promised, return that card to the battlefield under its owner's control with a +1/+1 counter on it at the beginning of the next end step.
+keywords: Gift

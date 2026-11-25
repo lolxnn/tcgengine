@@ -1,0 +1,10 @@
+name: Anticausal Vestige
+oracle_id: aceea999-90ab-472c-86a7-48af1542cbcf
+layout: normal
+mana_cost: {6}
+type_line: Creature — Eldrazi
+power/toughness: 7/5
+oracle_text:
+  When this creature leaves the battlefield, draw a card, then you may put a permanent card with mana value less than or equal to the number of lands you control from your hand onto the battlefield tapped.
+  Warp {4} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Warp

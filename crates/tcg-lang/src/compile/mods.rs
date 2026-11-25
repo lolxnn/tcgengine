@@ -376,6 +376,18 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: (no-max-hand-size)
         //: Players: they have no maximum hand size, so they discard nothing in their cleanup step (402.2).
         "no-max-hand-size" => Mod::NoMaxHandSize,
+        //: (ascends)
+        //: Players: any time they control ten or more permanents, they get the city's blessing (702.131b).
+        "ascends" => Mod::Ascends,
+        //: (look-at-top)
+        //: Players: they may look at the top card of their library any time (401.5).
+        "look-at-top" => Mod::LookAtTop,
+        //: (reveal-top)
+        //: Players: they play with the top card of their library revealed (401.5).
+        "reveal-top" => Mod::RevealTop,
+        //: (lands-from-top)
+        //: Players: they may play lands from the top of their library (305.1, 401.5).
+        "lands-from-top" => Mod::LandsFromTop,
         //: (cant-search)
         //: Players: they can't search libraries (701.23); `(can-search)` leaves them out.
         "cant-search" => Mod::CantSearch,
@@ -518,6 +530,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: Players: they may cast spells matching PRED (default: any) from the top of their library (601.3),
         //: and that top card is revealed to every player. Lands aren't played with it.
         "play-from-top" => Mod::PlayFromTop(pred_opt(l.get(1), cx)?),
+        //: (cast-from-top [PRED])
+        //: Players: they may cast spells matching PRED (default: any) from the top of their library (601.3),
+        //: which this doesn't reveal.
+        "cast-from-top" => Mod::CastFromTop(pred_opt(l.get(1), cx)?),
         //: (may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME])
         //: Objects (cards): the controller of the effect may cast them from ZONE (601.3). With `:cost`, only by
         //: paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of
@@ -543,21 +559,22 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 None => Mod::MayCast { from, cost, exile: named.contains_key("exile") },
             }
         }
-        //: (optional-cost (cost …) :as NAME)
+        //: (optional-cost (cost …) :as NAME [:opponent])
         //: Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b:
         //: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack
-        //: …)`.
+        //: …)`. `:opponent`: an opponent is chosen too (702.174a), read by `cost-opponent`.
         "optional-cost" => {
             let c = l
                 .get(1)
                 .ok_or_else(|| Error { message: "(optional-cost (cost …) :as NAME)".into(), span: x.span() })?;
-            let (_, named) = args(&l[2..], &[]);
+            let (_, named) = args(&l[2..], &["opponent"]);
+            let opponent = named.contains_key("opponent");
             let label = named
                 .get("as")
                 .copied()
                 .flatten()
                 .ok_or_else(|| Error { message: "(optional-cost (cost …) :as NAME)".into(), span: x.span() })?;
-            Mod::OptionalCost { cost: cost(c, cx)?, label: atom(label, "a cost name")?.to_string() }
+            Mod::OptionalCost { cost: cost(c, cx)?, label: atom(label, "a cost name")?.to_string(), opponent }
         }
         //: (alternative-cost PRED (cost …) [:as NAME])
         //: Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9).

@@ -1,0 +1,9 @@
+name: Vona's Hunger
+oracle_id: da522912-1bc2-4d70-b426-94d10edb2afe
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  Each opponent sacrifices a creature of their choice. If you have the city's blessing, instead each opponent sacrifices half the creatures they control of their choice, rounded up.
+keywords: Ascend

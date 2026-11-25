@@ -1,0 +1,11 @@
+name: Twilight Prophet
+oracle_id: a3afd8b9-d499-40f7-be41-f8fee6636a1d
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Vampire Cleric
+power/toughness: 2/4
+oracle_text:
+  Flying
+  Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  At the beginning of your upkeep, if you have the city's blessing, reveal the top card of your library and put it into your hand. Each opponent loses X life and you gain X life, where X is that card's mana value.
+keywords: Flying, Ascend

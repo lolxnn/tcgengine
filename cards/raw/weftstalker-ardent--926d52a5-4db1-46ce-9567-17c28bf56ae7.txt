@@ -1,0 +1,10 @@
+name: Weftstalker Ardent
+oracle_id: 926d52a5-4db1-46ce-9567-17c28bf56ae7
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Drix Artificer
+power/toughness: 2/3
+oracle_text:
+  Whenever another creature or artifact you control enters, this creature deals 1 damage to each opponent.
+  Warp {R} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Warp

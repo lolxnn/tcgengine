@@ -1,0 +1,10 @@
+name: Elturel Survivors
+oracle_id: 373ccd23-5c98-4368-995a-e6503cd0dbd8
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Tiefling Peasant
+power/toughness: 0/4
+oracle_text:
+  Trample, myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+  As long as this creature is attacking, it gets +X/+0, where X is the number of lands defending player controls.
+keywords: Trample, Myriad

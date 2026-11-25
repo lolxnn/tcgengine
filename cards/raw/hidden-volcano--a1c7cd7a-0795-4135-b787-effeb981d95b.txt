@@ -1,0 +1,10 @@
+name: Hidden Volcano
+oracle_id: a1c7cd7a-0795-4135-b787-effeb981d95b
+layout: normal
+mana_cost: 
+type_line: Land — Cave
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R}.
+  {4}{R}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
+keywords: Discover

@@ -117,6 +117,8 @@ pub enum Pred {
     Saddled,
     /// 702.170a: a plotted card (in exile).
     Plotted,
+    /// 702.185b: a warped card (in exile).
+    Warped,
     /// A permanent with the named designation (701.37b monstrous, 701.54b Ring-bearer).
     Designated(alloc::string::String),
     /// 702.143c: a foretold card in exile, or a spell that was a foretold card.
@@ -282,6 +284,11 @@ pub enum Expr {
     ActivePlayer,
     /// It is `you`'s turn ("during your turn").
     YourTurn,
+    /// 702.131c: the player has the city's blessing.
+    HasCityBlessing(Box<Expr>),
+    /// 702.174a: the opponent chosen as this named optional cost was paid, for the spell or the permanent
+    /// it became (no player if it wasn't).
+    CostOpponent(Box<Expr>, alloc::string::String),
     /// 726: the player is the monarch.
     IsMonarch(Box<Expr>),
     /// 702.33d: `this` spell was kicked, or `this` permanent was a kicked spell (702.33e: the
@@ -584,6 +591,8 @@ pub enum Verb {
     Counter(Expr, Option<ZoneName>),
     /// 104.2b: a player wins the game (each other player loses).
     WinGame(Expr),
+    /// 702.131a: the player gets the city's blessing, for the rest of the game.
+    GetCityBlessing(Expr),
     /// 726.1, 726.3: the player becomes the monarch (the current one ceases to be).
     BecomeMonarch(Expr),
     /// 500.7: a player takes an extra turn after this one.
@@ -663,6 +672,8 @@ pub enum Verb {
     EnterTapped,
     /// 702.170a, 702.170c: the exiled cards become plotted (this turn).
     Plot(Expr),
+    /// 702.185a: the exiled cards become warped (this turn): cast from exile after it.
+    Warp(Expr),
     /// 701.37b, 701.54b: the permanents get the named designation, with a value, or lose it
     /// (`None`).
     Designate(Expr, alloc::string::String, Option<Expr>),
@@ -1262,6 +1273,8 @@ pub enum Mod {
     OptionalCost {
         cost: Cost,
         label: alloc::string::String,
+        /// 702.174a: paying it is choosing an opponent too.
+        opponent: bool,
     },
     /// 118.9: players may pay this rather than the mana cost of spells matching they cast.
     AltCost {
@@ -1277,6 +1290,16 @@ pub enum Mod {
     },
     /// Players (402.2)
     NoMaxHandSize,
+    /// 702.131b: players: they get the city's blessing any time they control ten or more permanents.
+    Ascends,
+    /// 401.5: players: they may look at the top card of their library any time.
+    LookAtTop,
+    /// 401.5: players: they play with the top card of their library revealed.
+    RevealTop,
+    /// 305.1, 401.5: players: they may play lands from the top of their library.
+    LandsFromTop,
+    /// 601.3: players: they may cast spells matching from the top of their library (which isn't revealed).
+    CastFromTop(Pred),
     /// Players: can't search libraries (701.23; Leonin Arbiter).
     CantSearch,
     /// 702.11: hexproof: can't be the target of spells or abilities opponents control.

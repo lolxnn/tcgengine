@@ -1,0 +1,5 @@
+name: Pinnacle Emissary
+oracle_id: 522e8db5-857e-492f-afed-d60cd2ce3dcd
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): Pinnacle Emissary’s first ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack without resolving.

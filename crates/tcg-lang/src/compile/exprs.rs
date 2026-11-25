@@ -306,6 +306,18 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: (kicked)
         //: Whether this spell was kicked, or this permanent was a kicked spell (702.33d). Yields yes/no.
         "kicked" => (Expr::Kicked, Ty::Bool),
+        //: (has-city-blessing PLAYER)
+        //: Whether the player has the city's blessing (702.131c). Yields yes/no.
+        "has-city-blessing" => (Expr::HasCityBlessing(b(one(cx, &[Ty::Player])?)), Ty::Bool),
+        //: (cost-opponent OBJECT NAME)
+        //: The opponent chosen as the optional cost NAME (`:opponent`) was paid for the spell, or the permanent
+        //: it became (702.174a); no player if it wasn't. Yields a player.
+        "cost-opponent" => {
+            let o = one(cx, &[Ty::Object])?;
+            let name =
+                l.get(2).ok_or_else(|| Error { message: "(cost-opponent OBJECT NAME)".into(), span: x.span() })?;
+            (Expr::CostOpponent(b(o), atom(name, "a cost name")?.to_string()), Ty::Player)
+        }
         //: (is-monarch PLAYER)
         //: Whether the player is the monarch (726.1). Yields yes/no.
         "is-monarch" => (Expr::IsMonarch(b(one(cx, &[Ty::Player])?)), Ty::Bool),
@@ -655,6 +667,9 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             //: (plotted)
             //: Atom: a plotted card in exile (702.170a).
             "plotted" => Pred::Plotted,
+            //: (warped)
+            //: Atom: a warped card in exile (702.185b).
+            "warped" => Pred::Warped,
             //: (damaged-this-turn)
             //: Atom: an object that was dealt damage this turn, by any source.
             "damaged-this-turn" => Pred::DamagedThisTurn,

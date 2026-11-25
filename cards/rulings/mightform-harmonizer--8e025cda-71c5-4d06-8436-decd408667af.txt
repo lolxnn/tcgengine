@@ -1,0 +1,6 @@
+name: Mightform Harmonizer
+oracle_id: 8e025cda-71c5-4d06-8436-decd408667af
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): If a creature’s power is less than 0 when it’s doubled, instead that creature gets -X/-0, where X is how much less than 0 its power is. For example, if an effect has given Bear Cub, a 2/2 creature, -4/-0 so that it’s a -2/2 creature, doubling its power and toughness gives it -2/+2, and it becomes a -4/4 creature.
+- 2025-07-25 (wotc): If an effect instructs you to “double” a creature’s power, that creature gets +X/+0, where X is its power as that effect begins to apply. Similarly, a creature whose toughness is doubled gets +0/+X, where X is its toughness as the effect begins to apply.

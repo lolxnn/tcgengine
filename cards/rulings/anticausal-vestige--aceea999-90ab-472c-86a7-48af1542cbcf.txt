@@ -1,0 +1,5 @@
+name: Anticausal Vestige
+oracle_id: aceea999-90ab-472c-86a7-48af1542cbcf
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): If a card in your hand has {X} in its mana cost, X is 0 for the purpose of determining its mana value.

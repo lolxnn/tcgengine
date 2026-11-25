@@ -1,0 +1,11 @@
+name: Timeline Culler
+oracle_id: 3c307122-bc18-41f1-87d5-ae6b3ca9b8b9
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Drix Warlock
+power/toughness: 2/2
+oracle_text:
+  Haste
+  You may cast this card from your graveyard using its warp ability.
+  Warp—{B}, Pay 2 life. (You may cast this card from your hand or graveyard for its warp cost. If you do, exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Haste, Warp

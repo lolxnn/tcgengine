@@ -1,0 +1,5 @@
+name: Exalted Sunborn
+oracle_id: 43febbcd-ecbe-4edb-ad90-7fc6dc381d05
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): Everything that is specified by the effect creating the original token or tokens will also be true about the additional token or tokens created by Exalted Sunborn’s replacement effect. For example, if an effect tells you to create a token “tapped and attacking,” the additional tokens will also be tapped and attacking. Similarly, if an effect creates a token and puts counters on it, the additional token will also get those counters.

@@ -1,0 +1,11 @@
+name: Trumpeting Carnosaur
+oracle_id: f2ef8bda-373d-4387-900d-0f1b6ccf72e9
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dinosaur
+power/toughness: 7/6
+oracle_text:
+  Trample
+  When this creature enters, discover 5.
+  {2}{R}, Discard this card: It deals 3 damage to target creature or planeswalker.
+keywords: Discover, Trample

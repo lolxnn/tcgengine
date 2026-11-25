@@ -1,0 +1,10 @@
+(card "Arch of Orazca"
+  (oracle-id "3bb518ff-399b-4ce7-b9ad-a1d563dd7792")
+  (types land)
+  ; Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  (keyword ascend)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {5}, {T}: Draw a card. Activate only if you have the city's blessing.
+  (activated (cost {5} (tap)) :if (has-city-blessing you)
+    (draw you 1)))

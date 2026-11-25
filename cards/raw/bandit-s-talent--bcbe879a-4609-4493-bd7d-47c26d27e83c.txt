@@ -1,0 +1,12 @@
+name: Bandit's Talent
+oracle_id: bcbe879a-4609-4493-bd7d-47c26d27e83c
+layout: class
+mana_cost: {1}{B}
+type_line: Enchantment — Class
+oracle_text:
+  (Gain the next level as a sorcery to add its ability.)
+  When this Class enters, each opponent discards two cards unless they discard a nonland card.
+  {B}: Level 2
+  At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 2 life.
+  {3}{B}: Level 3
+  At the beginning of your draw step, draw an additional card for each opponent who has one or fewer cards in hand.

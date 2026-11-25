@@ -1,0 +1,8 @@
+name: Loading Zone
+oracle_id: 16156274-8dc0-439c-94c4-e8c89bbb5687
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): If a creature, Spacecraft, or Planet you control would enter the battlefield with a number of counters on it, it enters with twice that many instead.
+- 2025-07-25 (wotc): If two or more effects attempt to modify how many counters would be put onto a permanent you control, you choose the order to apply those effects, no matter who controls the sources of those effects.
+- 2025-07-25 (wotc): If you control two Loading Zones, the number of counters put on a creature, Spacecraft, or Planet you control is four times the original number. Three Loading Zones multiplies the original number by eight, and so on.
+- 2025-07-25 (wotc): The Loading Zone is for immediate loading and unloading only. There is no stopping in the Loading Zone. (Especially not if it was warped.)

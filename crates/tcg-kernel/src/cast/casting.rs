@@ -155,10 +155,16 @@ impl Game {
                         c.opt_asked += 1;
                         c.opt_pending = Some(label.clone());
                         let player = c.player;
+                        // 702.174a: with an opponent chosen, one way to pay it for each (in turn order).
+                        let max = if self.chooses_opponent(object, &label) {
+                            self.gift_opponents(player).len() as u32
+                        } else {
+                            1
+                        };
                         return Next::Ask(
                             Frame::Cast(c),
                             player,
-                            DecisionKind::ChooseNumber { reason: Reason::OptionalCost(label), min: 0, max: 1 },
+                            DecisionKind::ChooseNumber { reason: Reason::OptionalCost(label), min: 0, max },
                         );
                     }
                 }
@@ -739,7 +745,13 @@ impl Game {
                     return Next::Keep(Frame::Cast(c));
                 }
                 let object = c.object.expect("on the stack");
-                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::OptionalCost { object, label }]))
+                let mut events = vec![Event::OptionalCost { object, label: label.clone() }];
+                if self.chooses_opponent(object, &label)
+                    && let Some(p) = self.gift_opponents(c.player).get(n as usize - 1)
+                {
+                    events.push(Event::OptionalCost { object, label: alloc::format!("{label}:{}", p.0) });
+                }
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, events))
             }
             // 702.33a: kicked or not.
             Response::Number(n) if c.kick_pending => {
@@ -782,7 +794,7 @@ impl Game {
     pub(crate) fn optional_costs(&self, spell: ObjectId) -> Vec<(alloc::string::String, Cost)> {
         let mut out: Vec<(alloc::string::String, Cost)> = Vec::new();
         for (m, ctx, env) in self.legal_mods_env(crate::chars::Subject::Object(spell)) {
-            if let tcg_ir::Mod::OptionalCost { cost, label } = m
+            if let tcg_ir::Mod::OptionalCost { cost, label, .. } = m
                 && ctx.this == spell
                 && !out.iter().any(|(l, _)| *l == label)
             {
@@ -790,6 +802,18 @@ impl Game {
             }
         }
         out
+    }
+
+    /// 702.174a: whether paying this optional cost of the spell is choosing an opponent.
+    fn chooses_opponent(&self, spell: ObjectId, name: &str) -> bool {
+        self.legal_mods_env(crate::chars::Subject::Object(spell)).iter().any(|(m, ctx, _)| {
+            ctx.this == spell && matches!(m, tcg_ir::Mod::OptionalCost { label, opponent: true, .. } if label == name)
+        })
+    }
+
+    /// The opponents of `p`, in turn order.
+    fn gift_opponents(&self, p: PlayerId) -> Vec<PlayerId> {
+        self.state.turn_order_from(p).into_iter().filter(|q| *q != p).collect()
     }
 
     /// 702.33a: the kicker cost of a spell (its first kicker ability's). Recorded bound: a second

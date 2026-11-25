@@ -763,6 +763,68 @@
     (create-tokens n (token "Spirit" (types creature) (subtypes spirit) (colors white black) (pt 1 1)
       (keyword flying)))))
 
+; 702.131b Ascend on a permanent: "Any time you control ten or more permanents and you don't have the city's
+; blessing, you get the city's blessing for the rest of the game." On an instant or sorcery (702.131a) write
+; `(ascend)` first in its `(spell …)` instead of the keyword: a spell ability, done as it resolves.
+(defkeyword ascend ()
+  (static (affect you (ascends))))
+(defverb ascend ()
+  (if (>= (count (permanents (controlled-by you))) 10)
+    (get-city-blessing you)))
+
+; 702.174a Gift a [something]: "As an additional cost to cast this spell, you may choose an opponent." The
+; chosen player is `(cost-opponent this gift)` ("that player"), and "if the gift was promised" is `(holds
+; this (cast-via gift))` on a spell, `(was this (cast-via gift))` on a permanent. The gift itself is written
+; on the card: first in the `(spell …)` (702.174j), or `(triggered (enters x (is this)) :if …)` (702.174b).
+(defkeyword gift ()
+  (static :zone stack (affect this (optional-cost (cost {0}) :as gift :opponent))))
+
+; 701.57a Discover N: "Exile cards from the top of your library until you exile a nonland card with mana
+; value N or less. You may cast that card without paying its mana cost if the resulting spell's mana value
+; is less than or equal to N. If you don't cast it, put that card into your hand. Put the remaining exiled
+; cards on the bottom of your library in a random order." 701.57b: you have discovered once this is done.
+(defverb discover (n)
+  (let limit n)
+  (as found (exile (library-until you (and (not land) (mana-value <= limit)))))
+  (choose hit (objects exile (and (is found) (not land) (mana-value <= limit) (as-spell (mana-value <= limit)))) :by you :up-to 1)
+  (for-each o hit (play-free o :as-spell (mana-value <= limit)))
+  (move (objects exile (and (is found) (not land) (mana-value <= limit))) :to hand)
+  (let others (objects exile (is found)))
+  (choose-random order others :count (count others))
+  (move order :to library :position bottom)
+  (keyword-action you discover))
+
+; 702.116a Myriad: "Whenever this creature attacks, for each opponent other than defending player, you may
+; create a token that's a copy of this creature that's tapped and attacking that player or a planeswalker
+; they control. If one or more tokens are created this way, exile the tokens at end of combat." Each
+; instance triggers separately (702.116b).
+(defkeyword myriad ()
+  (triggered (attacks x (is this))
+    (as made
+      (together
+        (for-each o (except (opponents) (defending-player this))
+          (may :by you
+            (choose w (permanents (and planeswalker (controlled-by o))) :by you :up-to 1)
+            (for-each pw w (create-token-copy this :tapped :attacks pw))
+            (if (= (count w) 0)
+              (create-token-copy this :tapped :attacks o))))))
+    (if (exists made)
+      (delayed (step-begins end-of-combat) :once (exile made)))))
+
+; 702.185a Warp [cost]: "You may cast this card from your hand by paying [cost] rather than its mana cost"
+; and "If this spell's warp cost was paid, exile the permanent this spell becomes at the beginning of the
+; next end step. Its owner may cast this card after the current turn has ended for as long as it remains
+; exiled." `(warp E)` marks the exiled card (702.185b); "a spell was warped this turn" is `(this-turn
+; (casts s (cast-via warp)))` (702.185c).
+(defkeyword warp ((c cost))
+  (static :zone hand (affect (players) (alternative-cost (is this) (cost (given c)) :as warp)))
+  (static :zone stack
+    (replace (enters h (is this)) :if (holds this (cast-via warp))
+      (as-enters
+        (delayed (step-begins end) :once
+          (as e (exile (permanents (is this))))
+          (warp e))))))
+
 ; 702.118b Skulk: "A creature with skulk can't be blocked by creatures with greater power."
 (defkeyword skulk ()
   (static (affect this (block-restriction (power <= (power this))))))

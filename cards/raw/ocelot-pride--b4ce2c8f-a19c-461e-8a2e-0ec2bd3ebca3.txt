@@ -1,0 +1,11 @@
+name: Ocelot Pride
+oracle_id: b4ce2c8f-a19c-461e-8a2e-0ec2bd3ebca3
+layout: normal
+mana_cost: {W}
+type_line: Creature — Cat
+power/toughness: 1/1
+oracle_text:
+  First strike, lifelink
+  Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  At the beginning of your end step, if you gained life this turn, create a 1/1 white Cat creature token. Then if you have the city's blessing, for each token you control that entered this turn, create a token that's a copy of it.
+keywords: Lifelink, Ascend, First strike

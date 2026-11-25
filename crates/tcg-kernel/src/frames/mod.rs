@@ -683,7 +683,15 @@ impl Game {
         let land = |&o: &ObjectId| {
             st.object(o).is_some_and(|x| self.db.def(x.card).has_type(CardType::Land) || self.land_back(x.card))
         };
-        st.exile().iter().chain(graveyards).copied().filter(land).filter(|&o| self.may_play_land(p, o)).collect()
+        let top = st.player(p).library.last();
+        st.exile()
+            .iter()
+            .chain(graveyards)
+            .chain(top)
+            .copied()
+            .filter(land)
+            .filter(|&o| self.may_play_land(p, o))
+            .collect()
     }
 
     /// 712.3, 305.1: a modal double-faced card whose back face is a land may be played back face

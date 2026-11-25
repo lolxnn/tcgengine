@@ -1,0 +1,12 @@
+name: Paladin Class
+oracle_id: ac9d52b2-78a5-4b17-8aaf-1c1cb936a508
+layout: class
+mana_cost: {W}
+type_line: Enchantment — Class
+oracle_text:
+  (Gain the next level as a sorcery to add its ability.)
+  Spells your opponents cast during your turn cost {1} more to cast.
+  {2}{W}: Level 2
+  Creatures you control get +1/+1.
+  {4}{W}: Level 3
+  Whenever you attack, until end of turn, target attacking creature gets +1/+1 for each other attacking creature and gains double strike.

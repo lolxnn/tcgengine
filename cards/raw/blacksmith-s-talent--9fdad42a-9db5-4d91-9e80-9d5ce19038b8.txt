@@ -1,0 +1,12 @@
+name: Blacksmith's Talent
+oracle_id: 9fdad42a-9db5-4d91-9e80-9d5ce19038b8
+layout: class
+mana_cost: {R}
+type_line: Enchantment — Class
+oracle_text:
+  (Gain the next level as a sorcery to add its ability.)
+  When this Class enters, create a colorless Equipment artifact token named Sword with "Equipped creature gets +1/+1" and equip {2}.
+  {2}{R}: Level 2
+  At the beginning of combat on your turn, attach target Equipment you control to up to one target creature you control.
+  {3}{R}: Level 3
+  During your turn, equipped creatures you control have double strike and haste.

@@ -1,0 +1,10 @@
+name: Starwinder
+oracle_id: face2dc0-37ba-4efe-b900-b5521567c943
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Leviathan
+power/toughness: 7/7
+oracle_text:
+  Whenever a creature you control deals combat damage to a player, you may draw that many cards.
+  Warp {2}{U}{U} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Warp

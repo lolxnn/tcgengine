@@ -1,0 +1,10 @@
+name: Mightform Harmonizer
+oracle_id: 8e025cda-71c5-4d06-8436-decd408667af
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Insect Druid
+power/toughness: 4/4
+oracle_text:
+  Landfall — Whenever a land you control enters, double the power of target creature you control until end of turn.
+  Warp {2}{G} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Warp, Double, Landfall

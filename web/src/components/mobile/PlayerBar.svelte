@@ -30,6 +30,8 @@
   </button>
   <div class="counts">
     <span data-zone="lib{seat}">📚{p.library}</span>
+    {#if p.top.length}<span title="Top card of the library">⤒{p.top[0].name}</span>{/if}
+    {#if p.blessed}<span title="The city's blessing">⛲</span>{/if}
     <span data-zone="hand{seat}">✋{p.hand.length}</span>
     <button data-zone="gy{seat}" onclick={graveyard}>🪦{p.graveyard.length}</button>
     {#each pool as x (x.c)}<span class="mana"><span class="pip {x.c}">{x.c === 'C' ? '◇' : x.c}</span>{x.n}</span>{/each}

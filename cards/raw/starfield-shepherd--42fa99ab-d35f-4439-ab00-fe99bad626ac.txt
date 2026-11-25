@@ -1,0 +1,11 @@
+name: Starfield Shepherd
+oracle_id: 42fa99ab-d35f-4439-ab00-fe99bad626ac
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel
+power/toughness: 3/2
+oracle_text:
+  Flying
+  When this creature enters, search your library for a basic Plains card or a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.
+  Warp {1}{W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Flying, Warp

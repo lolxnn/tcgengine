@@ -364,6 +364,9 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (win-game P)
         //: The player wins the game (104.2b), also if an opponent can't lose.
         "win-game" => Verb::WinGame(typed(0, &[Ty::Player], cx)?),
+        //: (get-city-blessing P)
+        //: The player gets the city's blessing for the rest of the game (702.131a).
+        "get-city-blessing" => Verb::GetCityBlessing(typed(0, &[Ty::Player], cx)?),
         //: (become-monarch P)
         //: The player becomes the monarch (726.1).
         "become-monarch" => Verb::BecomeMonarch(typed(0, &[Ty::Player], cx)?),
@@ -460,6 +463,10 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (plot CARDS)
         //: The exiled cards become plotted (702.170a).
         "plot" => Verb::Plot(objs(0, cx)?),
+        //: (warp CARDS)
+        //: The exiled cards become warped (702.185a-b): from a later turn, their owner may cast each for as long
+        //: as it remains exiled, at its normal timing and cost.
+        "warp" => Verb::Warp(objs(0, cx)?),
         //: (foretell CARDS)
         //: The exiled cards become foretold (702.143a, 702.143d): from a later turn, their owner may cast each
         //: for its printed foretell cost, as an alternative cost (601.2b, 601.2f-h), at its normal timing.

@@ -1,0 +1,9 @@
+name: Mystic Forge
+oracle_id: 994bc16d-fdc6-475c-96df-beeb4d5aa03e
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  You may look at the top card of your library any time.
+  You may cast artifact spells and colorless spells from the top of your library.
+  {T}, Pay 1 life: Exile the top card of your library.

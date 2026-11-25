@@ -1,0 +1,12 @@
+name: Sorcerer Class
+oracle_id: 19ba0f2d-4de3-49a0-be7d-da0aa220cd8a
+layout: class
+mana_cost: {U}{R}
+type_line: Enchantment — Class
+oracle_text:
+  (Gain the next level as a sorcery to add its ability.)
+  When this Class enters, draw two cards, then discard two cards.
+  {U}{R}: Level 2
+  Creatures you control have "{T}: Add {U} or {R}. Spend this mana only to cast an instant or sorcery spell or to gain a Class level."
+  {3}{U}{R}: Level 3
+  Whenever you cast an instant or sorcery spell, that spell deals damage to each opponent equal to the number of instant and sorcery spells you've cast this turn.

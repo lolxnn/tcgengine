@@ -1,0 +1,9 @@
+name: Crystal Skull, Isu Spyglass
+oracle_id: b1f8eb7b-7e01-4bf8-a557-64e16a6052af
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Artifact
+oracle_text:
+  You may look at the top card of your library any time.
+  You may play historic lands and cast historic spells from the top of your library. (Artifacts, legendaries, and Sagas are historic.)
+  {T}: Add {U}.

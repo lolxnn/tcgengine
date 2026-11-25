@@ -448,6 +448,10 @@ pub enum Event {
     ExtraTurn {
         player: PlayerId,
     },
+    /// 702.131a: `player` gets the city's blessing.
+    CityBlessing {
+        player: PlayerId,
+    },
     /// 726.3: `player` becomes the monarch.
     BecameMonarch {
         player: PlayerId,
@@ -564,6 +568,10 @@ pub enum Event {
     },
     /// 702.170a: the exiled card becomes plotted.
     Plot {
+        object: ObjectId,
+    },
+    /// 702.185a: the exiled card becomes warped.
+    Warp {
         object: ObjectId,
     },
     /// 702.143a, 702.143d: the exiled card becomes foretold.

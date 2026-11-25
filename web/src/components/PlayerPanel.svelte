@@ -78,6 +78,8 @@
   </div>
   <div class="counts">
     <span class="chip" data-zone="lib{seat}" title="Library"><Icon name="library" size={14} /> {p.library}</span>
+    {#if p.top.length}<span class="chip" title="Top card of the library">⤒ {p.top[0].name}</span>{/if}
+    {#if p.blessed}<span class="chip" title="The city's blessing (702.131)">city's blessing</span>{/if}
     <span class="chip" data-zone="hand{seat}" title="Hand"><Icon name="hand" size={14} /> {p.hand.length}</span>
     <button class="chip click" data-zone="gy{seat}" onclick={showZone} title="Graveyard"><Icon name="grave" size={14} /> {p.graveyard.length}</button>
   </div>

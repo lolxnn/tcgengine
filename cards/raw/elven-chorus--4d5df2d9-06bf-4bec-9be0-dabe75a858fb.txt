@@ -1,0 +1,9 @@
+name: Elven Chorus
+oracle_id: 4d5df2d9-06bf-4bec-9be0-dabe75a858fb
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment
+oracle_text:
+  You may look at the top card of your library any time.
+  You may cast creature spells from the top of your library.
+  Creatures you control have "{T}: Add one mana of any color."

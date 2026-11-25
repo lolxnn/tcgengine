@@ -289,21 +289,43 @@ impl Game {
                 out.push((Cause::Procedure, Event::EffectStarted { id: e.id }, None));
             }
         }
-        // Garruk's Horde: the top card of the library is revealed.
+        // 702.131b: the city's blessing.
+        let ascending: Vec<PlayerId> = self.with_projection(|p| {
+            let mut v: Vec<PlayerId> = p
+                .legal
+                .iter()
+                .filter(|l| l.rule == Mod::Ascends)
+                .filter_map(|l| match l.subject {
+                    Subject::Player(p) => Some(p),
+                    _ => None,
+                })
+                .collect();
+            v.sort();
+            v.dedup();
+            v
+        });
+        for player in ascending {
+            if !self.state.blessed(player) && after.iter().filter(|(_, c)| *c == player).count() >= 10 {
+                out.push((Cause::Procedure, Event::CityBlessing { player }, None));
+            }
+        }
+        // Garruk's Horde: the top card of the library is revealed; 401.5: or looked at by its owner, not
+        // while a spell or ability is being announced.
         for pl in 0..self.state.players() {
             let p = PlayerId(pl);
-            if self.legal_mods(Subject::Player(p)).iter().any(|(m, _)| matches!(m, Mod::PlayFromTop(_)))
+            let mods = self.legal_mods(Subject::Player(p));
+            let to = if mods.iter().any(|(m, _)| matches!(m, Mod::PlayFromTop(_) | Mod::RevealTop)) {
+                crate::ids::PlayerSet::all(self.state.players())
+            } else if mods.iter().any(|(m, _)| *m == Mod::LookAtTop) {
+                crate::ids::PlayerSet(1 << p.0)
+            } else {
+                continue;
+            };
+            if !self.state.in_scope()
                 && let Some(&top) = self.state.player(p).library.last()
-                && self
-                    .state
-                    .object(top)
-                    .is_some_and(|o| o.known_to != crate::ids::PlayerSet::all(self.state.players()))
+                && self.state.object(top).is_some_and(|o| o.known_to.0 & to.0 != to.0)
             {
-                out.push((
-                    Cause::Procedure,
-                    Event::Reveal { objects: vec![top], to: crate::ids::PlayerSet::all(self.state.players()) },
-                    None,
-                ));
+                out.push((Cause::Procedure, Event::Reveal { objects: vec![top], to }, None));
             }
         }
         // "Until your next turn": ends as that turn begins.

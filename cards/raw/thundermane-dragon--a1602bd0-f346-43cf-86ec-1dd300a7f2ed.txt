@@ -1,0 +1,11 @@
+name: Thundermane Dragon
+oracle_id: a1602bd0-f346-43cf-86ec-1dd300a7f2ed
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  You may look at the top card of your library any time.
+  You may cast creature spells with power 4 or greater from the top of your library. If you cast a creature spell this way, it gains haste until end of turn.
+keywords: Flying

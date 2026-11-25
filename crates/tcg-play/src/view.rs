@@ -450,14 +450,16 @@ impl Session {
             let pool: Vec<String> = g.pool(PlayerId(i as u8)).iter().map(u32::to_string).collect();
             let _ = write!(
                 o,
-                "{{\"life\":{},\"library\":{},\"lost\":{},\"pool\":[{}],\"counters\":[{}],\"hand\":[{}],\"graveyard\":[{}]}}",
+                "{{\"life\":{},\"library\":{},\"lost\":{},\"pool\":[{}],\"counters\":[{}],\"hand\":[{}],\"graveyard\":[{}],\"top\":[{}],\"blessed\":{}}}",
                 p.life,
                 p.library,
                 p.lost,
                 pool.join(","),
                 p.counters.iter().map(|(k, n)| format!("[{},{n}]", esc(k))).collect::<Vec<_>>().join(","),
                 objs(&p.hand),
-                objs(&p.graveyard)
+                objs(&p.graveyard),
+                objs(p.top.as_slice()),
+                p.blessed
             );
         }
         let _ = write!(

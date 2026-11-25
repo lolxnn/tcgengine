@@ -1,0 +1,11 @@
+name: Augur of Autumn
+oracle_id: 9e774188-caa1-4b62-b9cc-547f8e444b7f
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Human Druid
+power/toughness: 2/3
+oracle_text:
+  You may look at the top card of your library any time.
+  You may play lands from the top of your library.
+  Coven — As long as you control three or more creatures with different powers, you may cast creature spells from the top of your library.
+keywords: Coven

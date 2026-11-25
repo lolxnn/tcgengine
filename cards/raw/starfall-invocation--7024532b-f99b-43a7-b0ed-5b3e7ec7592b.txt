@@ -1,0 +1,9 @@
+name: Starfall Invocation
+oracle_id: 7024532b-f99b-43a7-b0ed-5b3e7ec7592b
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)
+  Destroy all creatures. If the gift was promised, return a creature card put into your graveyard this way to the battlefield under your control.
+keywords: Gift

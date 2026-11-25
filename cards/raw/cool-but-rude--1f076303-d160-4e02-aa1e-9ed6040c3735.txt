@@ -1,0 +1,12 @@
+name: Cool but Rude
+oracle_id: 1f076303-d160-4e02-aa1e-9ed6040c3735
+layout: class
+mana_cost: {1}{R}
+type_line: Enchantment — Class
+oracle_text:
+  (Gain the next level as a sorcery to add its ability.)
+  Whenever you attack, you may discard a card. If you do, draw a card.
+  {1}{R}: Level 2
+  Whenever you discard a card, this Class deals 2 damage to each opponent.
+  {1}{R}: Level 3
+  When this Class becomes level 3, search your library for a card, put it into your hand, shuffle, then discard a card at random.

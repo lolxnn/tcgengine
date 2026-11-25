@@ -1,0 +1,11 @@
+name: Wayward Swordtooth
+oracle_id: 3875aef0-3102-4fbf-be90-e4139f7a2348
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Dinosaur
+power/toughness: 5/5
+oracle_text:
+  Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  You may play an additional land on each of your turns.
+  This creature can't attack or block unless you have the city's blessing.
+keywords: Ascend

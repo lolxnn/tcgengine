@@ -1,0 +1,10 @@
+name: Hidden Nursery
+oracle_id: 1a26e2d6-6bfc-4cdc-9bd6-8b37a9be2961
+layout: normal
+mana_cost: 
+type_line: Land — Cave
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G}.
+  {4}{G}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
+keywords: Discover

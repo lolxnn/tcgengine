@@ -1,0 +1,10 @@
+(card "Mystic Forge"
+  (oracle-id "994bc16d-fdc6-475c-96df-beeb4d5aa03e")
+  (cost {4})
+  (types artifact)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may cast artifact spells and colorless spells from the top of your library.
+  (static (affect you (cast-from-top (or artifact colorless))))
+  ; {T}, Pay 1 life: Exile the top card of your library.
+  (activated (cost (tap) (pay-life 1)) (exile (top-of-library you 1))))

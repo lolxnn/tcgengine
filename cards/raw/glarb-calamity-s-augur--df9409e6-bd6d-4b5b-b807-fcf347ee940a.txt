@@ -1,0 +1,12 @@
+name: Glarb, Calamity's Augur
+oracle_id: df9409e6-bd6d-4b5b-b807-fcf347ee940a
+layout: normal
+mana_cost: {B}{G}{U}
+type_line: Legendary Creature — Frog Wizard Noble
+power/toughness: 2/4
+oracle_text:
+  Deathtouch
+  You may look at the top card of your library any time.
+  You may play lands and cast spells with mana value 4 or greater from the top of your library.
+  {T}: Surveil 2.
+keywords: Surveil, Deathtouch

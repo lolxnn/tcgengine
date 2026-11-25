@@ -136,7 +136,10 @@ the engine can express far more cards than are written.
    the top 2,000): 108 of 120; conversion 735,000, blind check of 14 188,000, 68 scenarios 364,000 and two more. Fixed:
    what is attached and no longer an Aura, Equipment or Fortification becomes unattached (704.5p; closes
    `prose/unattach-non-attachment-permanent`, whose cards are unattempted again); a changed target can't make an
-   unchanged one illegal (115.7d).
+   unchanged one illegal (115.7d). Then (2026-11-25) 49 more cards with `template-cards.py --reuse`, all read, and seven
+   gaps built: Class levels, myriad, discover and gift's keyword in the prelude or the compiler; warp, the city's
+   blessing, an optional cost that chooses an opponent, and the top of the library (looked at, revealed, cast from,
+   lands from) in the kernel. The cards waiting for them are unattempted again.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 
