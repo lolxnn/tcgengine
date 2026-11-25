@@ -446,15 +446,19 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: "Attacks and isn't blocked": as blockers are declared, no creature is declared as a blocker for the
         //: attacking creature NAME, matching PRED, so it becomes an unblocked creature (509.1h). Triggers only.
         "not-blocked" => object_kind(EventPattern::new(EventKind::AttackerUnblocked), cx)?,
-        //: (casts NAME [PRED] [:by PLAYERS] [:from ZONE])
+        //: (casts NAME [PRED] [:by PLAYERS] [:caster P] [:from ZONE])
         //: A spell matching PRED becomes cast, bound as NAME (601.2i). `:by`: only when the player casting it is
-        //: among PLAYERS; `:from`: only when it was cast from that zone (601.2a). Triggers only.
+        //: among PLAYERS; `:caster`: binds that player as P, "that player", whoever controls the spell later;
+        //: `:from`: only when it was cast from that zone (601.2a). Triggers only.
         "casts" => {
             let mut p = object_kind(EventPattern::new(EventKind::Cast), cx)?;
             if let Some(by) = named.get("by").copied().flatten() {
                 let (e, t) = expr(by, cx)?;
                 expect(by, t, &[Ty::Player, Ty::Players], "players")?;
                 p.players = Some(e);
+            }
+            if let Some(n) = named.get("caster").copied().flatten() {
+                p.player = Some(cx.bind(atom(n, "name")?, Ty::Player, BindKind::Result));
             }
             p
         }

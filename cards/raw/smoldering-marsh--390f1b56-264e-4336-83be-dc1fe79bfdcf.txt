@@ -1,0 +1,8 @@
+name: Smoldering Marsh
+oracle_id: 390f1b56-264e-4336-83be-dc1fe79bfdcf
+layout: normal
+mana_cost: 
+type_line: Land — Swamp Mountain
+oracle_text:
+  ({T}: Add {B} or {R}.)
+  This land enters tapped unless you control two or more basic lands.

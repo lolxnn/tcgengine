@@ -1,0 +1,5 @@
+name: Myriad Landscape
+oracle_id: 2549bc57-9ffb-4053-9f10-f2a5f792b845
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): You can choose to find one basic land card with Myriad Landscape's last ability.

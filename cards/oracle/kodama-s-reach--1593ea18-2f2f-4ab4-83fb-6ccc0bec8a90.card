@@ -1,0 +1,14 @@
+(card "Kodama's Reach"
+  (oracle-id "1593ea18-2f2f-4ab4-83fb-6ccc0bec8a90")
+  (cost {2}{G})
+  (types sorcery)
+  (subtypes arcane)
+  ; Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.
+  (spell
+    (search cs you library (and land (supertype basic)) 2)
+    (reveal cs)
+    (choose b cs :by you)
+    (together
+      (move b :to battlefield :tapped)
+      (move (objects library (and (is cs) (not (is b)))) :to hand))
+    (shuffle you)))

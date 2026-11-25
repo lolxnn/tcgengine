@@ -1,0 +1,16 @@
+(card "Chaos Warp"
+  (oracle-id "07a0cba9-8768-4fd9-a3d5-b0f83b4bf8e8")
+  (cost {2}{R})
+  (types instant)
+  ; The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield.
+  ; (If a replacement effect sends the permanent elsewhere, the library is still shuffled, 701.24c.)
+  (spell
+    (target t (permanents any))
+    (let o (owner-of t))
+    (move t :to library)
+    (shuffle o)
+    ; (A token shuffled in isn't a card, 108.2b, though it's in the library until 704.5d: the top card
+    ; is the first that isn't a token.)
+    (let top (objects library (and (is (library-until o (not token))) (not token))))
+    (reveal top)
+    (move (objects library (and (is top) (or artifact battle creature enchantment land planeswalker))) :to battlefield :under o)))

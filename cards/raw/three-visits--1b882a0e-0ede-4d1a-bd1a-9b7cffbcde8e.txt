@@ -1,0 +1,7 @@
+name: Three Visits
+oracle_id: 1b882a0e-0ede-4d1a-bd1a-9b7cffbcde8e
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a Forest card, put it onto the battlefield, then shuffle.

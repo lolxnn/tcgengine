@@ -1,0 +1,9 @@
+(card "Brainstorm"
+  (oracle-id "36cd2364-d113-47d1-b2c4-b088d9eb88dd")
+  (cost {U})
+  (types instant)
+  ; Draw three cards, then put two cards from your hand on top of your library in any order.
+  (spell
+    (draw you 3)
+    (choose cs (cards-in you hand) :by you :count 2 :hidden :in-order)
+    (move cs :to library)))

@@ -1,0 +1,5 @@
+name: Generous Gift
+oracle_id: fae37e28-e137-4177-b973-fa8b4dd8f409
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If the target permanent is an illegal target by the time Generous Gift tries to resolve, the spell doesn't resolve. No player creates an Elephant. If the target is legal but not destroyed (most likely because it has indestructible), its controller does create an Elephant.

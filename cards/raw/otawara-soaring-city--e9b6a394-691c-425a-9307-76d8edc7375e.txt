@@ -1,0 +1,9 @@
+name: Otawara, Soaring City
+oracle_id: e9b6a394-691c-425a-9307-76d8edc7375e
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {U}.
+  Channel — {3}{U}, Discard this card: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.
+keywords: Channel

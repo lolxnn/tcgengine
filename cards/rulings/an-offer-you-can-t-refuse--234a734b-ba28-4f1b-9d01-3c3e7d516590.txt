@@ -1,0 +1,6 @@
+name: An Offer You Can't Refuse
+oracle_id: 234a734b-ba28-4f1b-9d01-3c3e7d516590
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): If the target is no longer legal as An Offer You Can't Refuse resolves, no Treasure tokens are created.
+- 2022-04-29 (wotc): If the target is still legal as it resolves but the spell can't be countered for some reason, its controller will still create two Treasure tokens.

@@ -1,0 +1,6 @@
+name: Toxic Deluge
+oracle_id: afaef788-34d1-460b-b884-9d7ae6ddeb18
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): All creatures on the battlefield when Toxic Deluge resolves are affected. Ones that enter the battlefield or become creatures later in the turn are not.
+- 2020-08-07 (wotc): If you cast Toxic Deluge without paying its mana cost, you'll still choose a value for X and pay X life. This is because it doesn't have {X} in its mana cost.

@@ -1,0 +1,8 @@
+name: Esper Sentinel
+oracle_id: 5def9f38-0a0b-4e8d-9f9d-29dcb46520b4
+layout: normal
+mana_cost: {W}
+type_line: Artifact Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.

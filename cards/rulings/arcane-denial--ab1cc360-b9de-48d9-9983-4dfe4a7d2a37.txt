@@ -1,0 +1,5 @@
+name: Arcane Denial
+oracle_id: ab1cc360-b9de-48d9-9983-4dfe4a7d2a37
+source: Scryfall rulings API
+
+- 2007-09-16 (wotc): The controller of the countered spell doesn't choose how many cards to draw until the relevant ability resolves. The player may draw 0, 1, or 2 cards. They choose the number before drawing any cards.

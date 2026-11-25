@@ -1,0 +1,6 @@
+name: Lightning Greaves
+oracle_id: ca204b66-8d0c-431a-8d34-282f7c2d17da
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If a creature enters the battlefield under your control and gains haste, but then loses it before attacking, it won't be able to attack that turn. This means that you can't use one Lightning Greaves to allow two new creatures to attack in the same turn.
+- 2020-08-07 (wotc): You can't simply unequip Equipment from a creature. If Lightning Greaves is attached to the only creature you control, you won't be able to attach other equipment to it (or target it with anything else) until you have another creature to which you can attach Lightning Greaves.

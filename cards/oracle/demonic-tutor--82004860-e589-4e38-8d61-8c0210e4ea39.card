@@ -1,0 +1,10 @@
+(card "Demonic Tutor"
+  (oracle-id "82004860-e589-4e38-8d61-8c0210e4ea39")
+  (cost {1}{B})
+  (types sorcery)
+  ; Search your library for a card, put that card into your hand, then shuffle.
+  ; (A search simply for "a card" must find one, 701.23d.)
+  (spell
+    (search-any c you 1)
+    (move c :to hand)
+    (shuffle you)))

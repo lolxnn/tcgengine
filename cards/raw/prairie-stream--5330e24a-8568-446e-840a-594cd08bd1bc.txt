@@ -1,0 +1,8 @@
+name: Prairie Stream
+oracle_id: 5330e24a-8568-446e-840a-594cd08bd1bc
+layout: normal
+mana_cost: 
+type_line: Land — Plains Island
+oracle_text:
+  ({T}: Add {W} or {U}.)
+  This land enters tapped unless you control two or more basic lands.

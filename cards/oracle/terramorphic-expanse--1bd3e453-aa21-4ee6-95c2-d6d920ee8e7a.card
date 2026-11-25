@@ -1,0 +1,8 @@
+(card "Terramorphic Expanse"
+  (oracle-id "1bd3e453-aa21-4ee6-95c2-d6d920ee8e7a")
+  (types land)
+  ; {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (search c you library (and land (supertype basic)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

@@ -1,0 +1,6 @@
+name: Rhystic Study
+oracle_id: 53236dd7-845a-444c-96d5-f41ed7325d8f
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): Rhystic Study's triggered ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered. The player gets the option to pay when this triggered ability resolves.
+- 2023-09-01 (wotc): You don't have to decide whether or not to draw a card until after the player decides whether or not to pay.

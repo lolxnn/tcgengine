@@ -1,0 +1,6 @@
+name: Otawara, Soaring City
+oracle_id: e9b6a394-691c-425a-9307-76d8edc7375e
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): Discarding the card is part of the cost to activate a channel ability.
+- 2022-02-18 (wotc): If a channel ability requires a target, you may not activate it without a target just to discard the card.

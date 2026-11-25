@@ -6,7 +6,7 @@
   ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
   ; I — Search your library for a card, exile it face down, then shuffle.
   (chapter 1
-    (search c you library any 1)
+    (search-any c you 1)
     (look-at you c)
     (exile-linked c :face-down)
     (shuffle you))

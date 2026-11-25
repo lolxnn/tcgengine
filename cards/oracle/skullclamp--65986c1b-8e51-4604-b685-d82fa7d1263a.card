@@ -1,0 +1,11 @@
+(card "Skullclamp"
+  (oracle-id "65986c1b-8e51-4604-b685-d82fa7d1263a")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/-1.
+  (static (affect (enchanted) (modify-pt 1 -1)))
+  ; Whenever equipped creature dies, draw two cards.
+  (triggered (dies d (and creature (is (enchanted)))) (draw you 2))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

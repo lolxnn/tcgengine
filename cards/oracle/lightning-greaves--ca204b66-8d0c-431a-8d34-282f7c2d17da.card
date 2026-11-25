@@ -1,0 +1,9 @@
+(card "Lightning Greaves"
+  (oracle-id "ca204b66-8d0c-431a-8d34-282f7c2d17da")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)
+  (static (affect (enchanted) (add-ability (keyword haste)) (add-ability (keyword shroud))))
+  ; Equip {0}
+  (activated (cost {0}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

@@ -1,0 +1,8 @@
+name: An Offer You Can't Refuse
+oracle_id: 234a734b-ba28-4f1b-9d01-3c3e7d516590
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Counter target noncreature spell. Its controller creates two Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

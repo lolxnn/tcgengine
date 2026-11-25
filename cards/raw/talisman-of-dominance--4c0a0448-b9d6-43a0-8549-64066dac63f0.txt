@@ -1,0 +1,8 @@
+name: Talisman of Dominance
+oracle_id: 4c0a0448-b9d6-43a0-8549-64066dac63f0
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {U} or {B}. This artifact deals 1 damage to you.

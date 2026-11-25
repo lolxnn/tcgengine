@@ -1,0 +1,7 @@
+name: Cultivate
+oracle_id: 8b755881-a72d-4e21-a369-d2924eb4585a
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.

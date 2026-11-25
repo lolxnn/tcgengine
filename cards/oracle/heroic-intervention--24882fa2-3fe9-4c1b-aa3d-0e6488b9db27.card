@@ -1,0 +1,8 @@
+(card "Heroic Intervention"
+  (oracle-id "24882fa2-3fe9-4c1b-aa3d-0e6488b9db27")
+  (cost {1}{G})
+  (types instant)
+  ; Permanents you control gain hexproof and indestructible until end of turn.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (controlled-by you)) (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))))

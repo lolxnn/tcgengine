@@ -1,0 +1,11 @@
+name: The One Ring
+oracle_id: 3aa83ed2-f48b-4ce6-a614-2c54ddf50538
+layout: normal
+mana_cost: {4}
+type_line: Legendary Artifact
+oracle_text:
+  Indestructible
+  When The One Ring enters, if you cast it, you gain protection from everything until your next turn.
+  At the beginning of your upkeep, you lose 1 life for each burden counter on The One Ring.
+  {T}: Put a burden counter on The One Ring, then draw a card for each burden counter on The One Ring.
+keywords: Indestructible

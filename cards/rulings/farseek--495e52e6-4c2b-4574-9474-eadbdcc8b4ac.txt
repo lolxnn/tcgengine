@@ -1,0 +1,5 @@
+name: Farseek
+oracle_id: 495e52e6-4c2b-4574-9474-eadbdcc8b4ac
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Farseek can find any land with any of the listed land types, including nonbasic ones, even if that land is a Forest in addition to one or more of those types.

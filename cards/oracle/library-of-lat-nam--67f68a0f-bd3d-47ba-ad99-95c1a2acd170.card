@@ -11,6 +11,6 @@
     (if (= k 0)
       (delayed (step-begins upkeep) :next-turn (draw you 3))
       :else
-      (search c you library any 1)
+      (search-any c you 1)
       (move c :to hand)
       (shuffle you))))

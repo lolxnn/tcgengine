@@ -1,0 +1,6 @@
+(card "Dark Ritual"
+  (oracle-id "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b")
+  (cost {B})
+  (types instant)
+  ; Add {B}{B}{B}.
+  (spell (add-mana you {B}{B}{B})))

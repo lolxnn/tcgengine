@@ -10,8 +10,8 @@
   ; Whenever a player casts an instant or sorcery spell that targets only a single Golem, that
   ; player copies that spell for each other Golem that spell could target. Each copy targets a
   ; different one of those Golems.
-  (triggered (casts s (and (or instant sorcery) (targets-only (subtype golem))))
+  (triggered (casts s (and (or instant sorcery) (targets-only (subtype golem))) :caster p)
     (for-each g (permanents (and (subtype golem) (could-target s)))
       (if (not (holds s (targets (is g))))
-        (as c (copy-spell s :by (controller-of s)))
+        (as c (copy-spell s :by p))
         (retarget c g :all)))))

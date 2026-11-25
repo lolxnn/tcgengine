@@ -1,0 +1,7 @@
+name: Feed the Swarm
+oracle_id: 5825997b-10d7-4a36-972c-a80ddd90b8ed
+layout: normal
+mana_cost: {1}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target creature or enchantment an opponent controls. You lose life equal to that permanent's mana value.

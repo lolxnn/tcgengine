@@ -1,0 +1,10 @@
+name: Skullclamp
+oracle_id: 65986c1b-8e51-4604-b685-d82fa7d1263a
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/-1.
+  Whenever equipped creature dies, draw two cards.
+  Equip {1}
+keywords: Equip

@@ -1,0 +1,7 @@
+name: Swan Song
+oracle_id: 8ddfc283-c9b4-41a5-af88-cf0068e986cc
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.

@@ -1011,6 +1011,30 @@ fn crew() {
     assert!(!is_creature(&d), "until end of turn");
 }
 
+/// Crewed, a permanent that isn't an artifact becomes an artifact creature.
+/// CR: 702.122a, 205.1b
+#[test]
+fn crew_makes_an_artifact_creature() {
+    let src = r#"(card "Test Wagon" (cost {0}) (types enchantment) (pt 1 1) (keyword crew 1))"#;
+    let root = tcg_harness::repo_root();
+    let prelude = std::fs::read_to_string(root.join("cards/prelude.card")).unwrap();
+    let prelude = tcg_lang::load_prelude(&prelude).unwrap();
+    let mut d = tcg_harness::scenario_with(
+        tcg_lang::compile_source(src, &prelude).unwrap(),
+        Spec { battlefield: vec!["Test Wagon", "Runeclaw Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    let wagon = d.find(P0, "Test Wagon", true);
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    d.activate(wagon);
+    d.pay(vec![Response::Object(bear)]);
+    idle(&mut d);
+    let c = d.game.chars(wagon).unwrap();
+    for t in [tcg_ir::CardType::Artifact, tcg_ir::CardType::Creature, tcg_ir::CardType::Enchantment] {
+        assert!(c.is(t), "{t:?}");
+    }
+}
+
 /// Crew is "any number" of creatures: once the chosen ones' power is enough the player may stop
 /// (Done) or tap more. Uncrewed, a Vehicle can't attack; crewed, it attacks with its abilities.
 /// CR: 702.122a, 508.1a

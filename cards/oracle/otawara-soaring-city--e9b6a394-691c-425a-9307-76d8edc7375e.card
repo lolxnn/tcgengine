@@ -1,0 +1,12 @@
+(card "Otawara, Soaring City"
+  (oracle-id "e9b6a394-691c-425a-9307-76d8edc7375e")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; Channel — {3}{U}, Discard this card: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.
+  (activated (cost {U} (mana-x (- 3 (count (permanents (and creature (supertype legendary) (controlled-by you))))))
+                   (discard d (cards-in you hand (is this))))
+    :zone hand
+    (target t (permanents (or artifact creature enchantment planeswalker)))
+    (move t :to hand)))

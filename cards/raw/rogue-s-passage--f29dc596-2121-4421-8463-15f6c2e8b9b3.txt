@@ -1,0 +1,8 @@
+name: Rogue's Passage
+oracle_id: f29dc596-2121-4421-8463-15f6c2e8b9b3
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {4}, {T}: Target creature can't be blocked this turn.

@@ -1,0 +1,7 @@
+name: Prairie Stream
+oracle_id: 5330e24a-8568-446e-840a-594cd08bd1bc
+source: Scryfall rulings API
+
+- 2015-08-25 (wotc): Even though these lands have basic land types, they are not basic lands because "basic" doesn't appear on their type line. Notably, controlling two or more of them won't allow others to enter the battlefield untapped.
+- 2015-08-25 (wotc): However, because these cards have basic land types, effects that specify a basic land type without also specifying that the land be basic can affect them. For example, a spell or ability that reads "Destroy target Forest" can target Canopy Vista, while one that reads "Destroy target basic Forest" cannot.
+- 2015-08-25 (wotc): If one of these lands enters the battlefield at the same time as any number of basic lands, those other lands are not counted when determining if this land enters the battlefield tapped or untapped.

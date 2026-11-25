@@ -1,0 +1,17 @@
+(card "Boseiju, Who Endures"
+  (oracle-id "bf1341dd-41a3-49f6-87ec-63170dde4324")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; Channel — {1}{G}, Discard this card: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control.
+  (activated (cost {G} (mana-x (- 1 (count (permanents (and creature (supertype legendary) (controlled-by you))))))
+                   (discard d (cards-in you hand (is this))))
+    :zone hand
+    (target t (permanents (and (or artifact enchantment (and land (not (supertype basic)))) (controlled-by (opponents)))))
+    (let q (controller-of t))
+    (destroy t)
+    (may :by q
+      (search c q library (and land (or (subtype plains) (subtype island) (subtype swamp) (subtype mountain) (subtype forest))) 1)
+      (move c :to battlefield :under q)
+      (shuffle q))))

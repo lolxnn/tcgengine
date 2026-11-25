@@ -1,0 +1,10 @@
+(card "Swan Song"
+  (oracle-id "8ddfc283-c9b4-41a5-af88-cf0068e986cc")
+  (cost {U})
+  (types instant)
+  ; Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.
+  (spell
+    (target s (spells (or enchantment instant sorcery)))
+    (let p (controller-of s))
+    (counter s)
+    (create-tokens 1 (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 2 2) (keyword flying)) :under p)))

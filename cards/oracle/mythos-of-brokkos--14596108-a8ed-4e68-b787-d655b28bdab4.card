@@ -7,7 +7,7 @@
   ; (No targets: the searched card may be chosen, rulings.)
   (spell
     (if (and (>= (mana-spent this blue) 1) (>= (mana-spent this black) 1))
-      (search c you library any 1)
+      (search-any c you 1)
       (move c :to graveyard)
       (shuffle you))
     (choose r (cards-in you graveyard (or artifact creature enchantment land planeswalker battle)) :by you :up-to 2)

@@ -1,0 +1,9 @@
+(card "Rogue's Passage"
+  (oracle-id "f29dc596-2121-4421-8463-15f6c2e8b9b3")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {4}, {T}: Target creature can't be blocked this turn.
+  (activated (cost {4} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (unblockable)))))

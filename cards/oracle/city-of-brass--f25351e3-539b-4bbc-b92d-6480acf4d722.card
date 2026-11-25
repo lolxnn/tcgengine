@@ -1,0 +1,7 @@
+(card "City of Brass"
+  (oracle-id "f25351e3-539b-4bbc-b92d-6480acf4d722")
+  (types land)
+  ; Whenever this land becomes tapped, it deals 1 damage to you.
+  (triggered (becomes-tapped x (is this)) (damage this 1 you))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

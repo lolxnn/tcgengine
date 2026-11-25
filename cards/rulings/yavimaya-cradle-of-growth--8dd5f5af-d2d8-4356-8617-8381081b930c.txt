@@ -1,0 +1,7 @@
+name: Yavimaya, Cradle of Growth
+oracle_id: 8dd5f5af-d2d8-4356-8617-8381081b930c
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Land cards not on the battlefield aren't Forests while Yavimaya is on the battlefield.
+- 2021-06-18 (wotc): Yavimaya's ability causes each land on the battlefield to have the land type Forest. Any land that's a Forest has the ability "{T}: Add {G}." Nothing else changes about those lands, including their names, other subtypes, and whether they're legendary, basic, or snow.
+- 2021-06-18 (wotc): Yavimaya, Cradle of Growth isn't a Forest while it's not on the battlefield.

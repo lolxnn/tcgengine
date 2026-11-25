@@ -1,0 +1,5 @@
+name: Cultivate
+oracle_id: 8b755881-a72d-4e21-a369-d2924eb4585a
+source: Scryfall rulings API
+
+- 2010-08-15 (wotc): If you choose to find only one basic land card, you put it onto the battlefield tapped.

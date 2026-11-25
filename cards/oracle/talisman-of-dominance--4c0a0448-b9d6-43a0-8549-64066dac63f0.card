@@ -1,0 +1,8 @@
+(card "Talisman of Dominance"
+  (oracle-id "4c0a0448-b9d6-43a0-8549-64066dac63f0")
+  (cost {2})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {U} or {B}. This artifact deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of U B)) (damage this 1 you)))

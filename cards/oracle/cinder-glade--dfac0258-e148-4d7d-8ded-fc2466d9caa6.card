@@ -1,0 +1,10 @@
+(card "Cinder Glade"
+  (oracle-id "dfac0258-e148-4d7d-8ded-fc2466d9caa6")
+  (types land)
+  (subtypes mountain forest)
+  ; ({T}: Add {R} or {G}.)
+  ; This land enters tapped unless you control two or more basic lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (supertype basic) (controlled-by you)))) 2)
+      (modify tapped))))

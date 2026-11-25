@@ -1,0 +1,7 @@
+name: Generous Gift
+oracle_id: fae37e28-e137-4177-b973-fa8b4dd8f409
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Destroy target permanent. Its controller creates a 3/3 green Elephant creature token.

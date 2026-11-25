@@ -26,6 +26,11 @@
   ; 701.23: a player who can't search finds nothing (a shuffle that follows still happens).
   (choose name (cards-in (can-search p) z pred) :by p :up-to n :hidden))
 
+; 701.23d: P searches their library simply for N cards ("a card"): they must find that many, or as
+; many as there are.
+(defverb search-any (name p n)
+  (choose name (cards-in (can-search p) library) :by p :count n :hidden))
+
 ; 701.23: player P searches OWNER's zone ("search target opponent's library"): P chooses, and a
 ; P who can't search finds nothing (701.23a). `search` is the case P = OWNER.
 (defverb search-of (name p owner z pred n)
@@ -169,7 +174,7 @@
 ; Vehicle" (702.122b-e) are a gap.
 (defkeyword crew ((n int))
   (activated (cost (tap-power c (permanents (and creature other (controlled-by you))) n))
-    (effect :end-of-turn (affect this (add-types creature)))))
+    (effect :end-of-turn (affect this (add-types artifact creature)))))
 
 ; 702.37a Morph [cost]: "You may cast this card as a 2/2 face-down creature with no text, no
 ; name, no subtypes, and no mana cost by paying {3} rather than paying its mana cost"; 702.37e:

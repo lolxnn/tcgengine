@@ -1,0 +1,7 @@
+name: City of Brass
+oracle_id: f25351e3-539b-4bbc-b92d-6480acf4d722
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If you tap City of Brass while you are casting a spell or activating an ability, its ability will trigger and wait. When you finish casting that spell or activating that ability, City of Brass's triggered ability is put on the stack on top of it. City of Brass's ability will resolve first.
+- 2004-10-04 (wotc): On the other hand, you can tap City of Brass, put its triggered ability on the stack, and then respond to that ability by casting an instant or activating an ability using that mana. In that case, the instant spell or activated ability will resolve first.
+- 2004-10-04 (wotc): The first ability triggers no matter how the land becomes tapped.

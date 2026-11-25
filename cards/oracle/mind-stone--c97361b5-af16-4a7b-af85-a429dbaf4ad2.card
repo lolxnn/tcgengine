@@ -1,0 +1,8 @@
+(card "Mind Stone"
+  (oracle-id "c97361b5-af16-4a7b-af85-a429dbaf4ad2")
+  (cost {2})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}, Sacrifice this artifact: Draw a card.
+  (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) (draw you 1)))

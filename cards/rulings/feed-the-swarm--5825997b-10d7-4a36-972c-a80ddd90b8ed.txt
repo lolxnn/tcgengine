@@ -1,0 +1,7 @@
+name: Feed the Swarm
+oracle_id: 5825997b-10d7-4a36-972c-a80ddd90b8ed
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If a permanent on the battlefield has {X} in its mana cost, X is 0 for the purpose of determining its mana value.
+- 2024-11-08 (wotc): If the target permanent is an illegal target by the time Feed the Swarm tries to resolve, the spell doesn't resolve. You don't lose any life. If the target is legal but not destroyed (most likely because it has indestructible), you do lose life.
+- 2024-11-08 (wotc): The amount of life you lose is determined by the permanent's mana value as it last existed on the battlefield.

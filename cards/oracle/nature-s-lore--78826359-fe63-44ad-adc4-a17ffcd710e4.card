@@ -1,0 +1,9 @@
+(card "Nature's Lore"
+  (oracle-id "78826359-fe63-44ad-adc4-a17ffcd710e4")
+  (cost {1}{G})
+  (types sorcery)
+  ; Search your library for a Forest card, put that card onto the battlefield, then shuffle.
+  (spell
+    (search c you library (subtype forest) 1)
+    (move c :to battlefield)
+    (shuffle you)))

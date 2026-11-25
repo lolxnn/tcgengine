@@ -1,0 +1,7 @@
+name: Temple of the False God
+oracle_id: cfdd5dc6-593e-495a-8cfe-3a56b3c4c7df
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}{C}. Activate only if you control five or more lands.

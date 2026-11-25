@@ -1,0 +1,5 @@
+name: Brainstorm
+oracle_id: 36cd2364-d113-47d1-b2c4-b088d9eb88dd
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): You draw three cards and put two cards back all while Brainstorm is resolving. Nothing can happen between the two, and no player may choose to take actions.

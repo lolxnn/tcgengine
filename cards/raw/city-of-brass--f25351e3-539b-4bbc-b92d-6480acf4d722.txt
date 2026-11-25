@@ -1,0 +1,8 @@
+name: City of Brass
+oracle_id: f25351e3-539b-4bbc-b92d-6480acf4d722
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  Whenever this land becomes tapped, it deals 1 damage to you.
+  {T}: Add one mana of any color.

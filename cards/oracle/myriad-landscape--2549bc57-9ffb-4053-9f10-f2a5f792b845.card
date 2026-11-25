@@ -1,0 +1,23 @@
+(card "Myriad Landscape"
+  (oracle-id "2549bc57-9ffb-4053-9f10-f2a5f792b845")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.
+  ; (A basic land card's land types are basic land types; Wastes has none. The two finds are one
+  ; search, 701.23h.)
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+    (search a you library (and land (supertype basic)) 1)
+    (search d you library
+      (and land (supertype basic) (not (is a))
+        (or
+          (and (subtype plains) (is (when (exists (objects library (and (is a) (subtype plains)))) (cards-in you library))))
+          (and (subtype island) (is (when (exists (objects library (and (is a) (subtype island)))) (cards-in you library))))
+          (and (subtype swamp) (is (when (exists (objects library (and (is a) (subtype swamp)))) (cards-in you library))))
+          (and (subtype mountain) (is (when (exists (objects library (and (is a) (subtype mountain)))) (cards-in you library))))
+          (and (subtype forest) (is (when (exists (objects library (and (is a) (subtype forest)))) (cards-in you library))))))
+      1)
+    (move (union a d) :to battlefield :tapped)
+    (shuffle you)))

@@ -1,0 +1,6 @@
+name: Frantic Search
+oracle_id: 16e015b2-f8a3-4b1a-80be-58a8f5fb5e8c
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): You draw two cards and discard two cards all while Frantic Search is resolving. Nothing can happen between the two, and no player may choose to take actions.
+- 2022-12-08 (wotc): You choose which lands to untap as the spell resolves. They aren't targeted, and they don't have to be lands that you control.

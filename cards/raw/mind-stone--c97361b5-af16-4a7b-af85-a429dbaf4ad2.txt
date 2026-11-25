@@ -1,0 +1,8 @@
+name: Mind Stone
+oracle_id: c97361b5-af16-4a7b-af85-a429dbaf4ad2
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}, Sacrifice this artifact: Draw a card.

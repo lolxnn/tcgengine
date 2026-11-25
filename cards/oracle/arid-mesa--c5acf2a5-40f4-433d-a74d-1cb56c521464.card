@@ -1,0 +1,8 @@
+(card "Arid Mesa"
+  (oracle-id "c5acf2a5-40f4-433d-a74d-1cb56c521464")
+  (types land)
+  ; {T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.
+  (activated (cost (tap) (pay-life 1) (sacrifice s (permanents (is this))))
+    (search c you library (or (subtype mountain) (subtype plains)) 1)
+    (move c :to battlefield)
+    (shuffle you)))

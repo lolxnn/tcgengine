@@ -1,0 +1,6 @@
+name: Boseiju, Who Endures
+oracle_id: bf1341dd-41a3-49f6-87ec-63170dde4324
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): Discarding the card is part of the cost to activate a channel ability.
+- 2022-02-18 (wotc): If a channel ability requires a target, you may not activate it without a target just to discard the card.

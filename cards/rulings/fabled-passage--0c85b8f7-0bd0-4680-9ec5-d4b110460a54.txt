@@ -1,0 +1,6 @@
+name: Fabled Passage
+oracle_id: 0c85b8f7-0bd0-4680-9ec5-d4b110460a54
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If you control four or more lands, the basic land doesn't enter untapped; it enters tapped and then you untap it.
+- 2020-06-23 (wotc): The land that you put onto the battlefield will be counted when determining whether you control four or more lands, but Fabled Passage will not.

@@ -1,0 +1,7 @@
+name: Terramorphic Expanse
+oracle_id: 1bd3e453-aa21-4ee6-95c2-d6d920ee8e7a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.

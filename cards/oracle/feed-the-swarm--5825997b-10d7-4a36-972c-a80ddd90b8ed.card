@@ -1,0 +1,10 @@
+(card "Feed the Swarm"
+  (oracle-id "5825997b-10d7-4a36-972c-a80ddd90b8ed")
+  (cost {1}{B})
+  (types sorcery)
+  ; Destroy target creature or enchantment an opponent controls. You lose life equal to that permanent's mana value.
+  (spell
+    (target t (permanents (and (or creature enchantment) (controlled-by (opponents)))))
+    (let v (mana-value t))
+    (destroy t)
+    (lose-life you v)))

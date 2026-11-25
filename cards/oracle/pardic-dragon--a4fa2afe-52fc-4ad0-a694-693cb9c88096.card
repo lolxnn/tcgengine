@@ -12,7 +12,6 @@
   (keyword suspend 2 (cost {R}{R}))
   ; Whenever an opponent casts a spell, if this card is suspended, that player may put a time counter on this card.
   ; (Suspended, 702.62b: in exile, with suspend and a time counter on it.)
-  (triggered (casts s any :by (opponents)) :zone exile
+  (triggered (casts s any :by (opponents) :caster p) :zone exile
     :if (holds this (and (has suspend) (counters time >= 1)))
-    (let p (controller-of s))
     (may :by p (put-counters this time 1))))

@@ -2223,9 +2223,9 @@ A creature matching PRED is declared as a blocker, bound as NAME: once each comb
 
 ### `casts`
 
-`(casts NAME [PRED] [:by PLAYERS] [:from ZONE])`
+`(casts NAME [PRED] [:by PLAYERS] [:caster P] [:from ZONE])`
 
-A spell matching PRED becomes cast, bound as NAME (601.2i). `:by`: only when the player casting it is among PLAYERS; `:from`: only when it was cast from that zone (601.2a). Triggers only.
+A spell matching PRED becomes cast, bound as NAME (601.2i). `:by`: only when the player casting it is among PLAYERS; `:caster`: binds that player as P, "that player", whoever controls the spell later; `:from`: only when it was cast from that zone (601.2a). Triggers only.
 
 ### `counters-put`
 

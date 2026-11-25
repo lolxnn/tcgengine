@@ -1,0 +1,7 @@
+name: Farseek
+oracle_id: 495e52e6-4c2b-4574-9474-eadbdcc8b4ac
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a Plains, Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle.

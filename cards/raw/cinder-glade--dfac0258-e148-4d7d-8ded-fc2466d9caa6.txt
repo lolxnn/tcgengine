@@ -1,0 +1,8 @@
+name: Cinder Glade
+oracle_id: dfac0258-e148-4d7d-8ded-fc2466d9caa6
+layout: normal
+mana_cost: 
+type_line: Land — Mountain Forest
+oracle_text:
+  ({T}: Add {R} or {G}.)
+  This land enters tapped unless you control two or more basic lands.

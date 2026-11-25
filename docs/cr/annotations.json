@@ -3345,6 +3345,15 @@
       "text_hash": "563c327739c38cce"
     },
     {
+      "rule": "701.23d",
+      "status": "implemented",
+      "reasoning": "search-any: a choice of exactly N, or as many as there are",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "3b342478e49a9208"
+    },
+    {
       "rule": "701.25a",
       "status": "implemented",
       "reasoning": "A prelude verb (surveil) composed from existing statements; no kernel verb (docs/corpus/effects.md).",

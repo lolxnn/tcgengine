@@ -1,0 +1,9 @@
+(card "Three Visits"
+  (oracle-id "1b882a0e-0ede-4d1a-bd1a-9b7cffbcde8e")
+  (cost {1}{G})
+  (types sorcery)
+  ; Search your library for a Forest card, put it onto the battlefield, then shuffle.
+  (spell
+    (search c you library (subtype forest) 1)
+    (move c :to battlefield)
+    (shuffle you)))

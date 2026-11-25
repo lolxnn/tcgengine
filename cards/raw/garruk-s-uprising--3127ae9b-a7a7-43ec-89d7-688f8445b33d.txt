@@ -1,0 +1,9 @@
+name: Garruk's Uprising
+oracle_id: 3127ae9b-a7a7-43ec-89d7-688f8445b33d
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, if you control a creature with power 4 or greater, draw a card.
+  Creatures you control have trample. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)
+  Whenever a creature you control with power 4 or greater enters, draw a card.

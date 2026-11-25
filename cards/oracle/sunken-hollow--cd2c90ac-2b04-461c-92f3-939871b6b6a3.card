@@ -1,0 +1,10 @@
+(card "Sunken Hollow"
+  (oracle-id "cd2c90ac-2b04-461c-92f3-939871b6b6a3")
+  (types land)
+  (subtypes island swamp)
+  ; ({T}: Add {U} or {B}.)
+  ; This land enters tapped unless you control two or more basic lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (supertype basic) (controlled-by you)))) 2)
+      (modify tapped))))

@@ -1,0 +1,7 @@
+name: Nature's Lore
+oracle_id: 78826359-fe63-44ad-adc4-a17ffcd710e4
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a Forest card, put that card onto the battlefield, then shuffle.

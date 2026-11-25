@@ -1,0 +1,7 @@
+name: Esper Sentinel
+oracle_id: 5def9f38-0a0b-4e8d-9f9d-29dcb46520b4
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): If Esper Sentinel's has negative power when this ability resolves, then {X} is {0}. The opponent may still choose not to pay the cost if they want you to draw a card.
+- 2021-06-18 (wotc): If a noncreature spell was already cast by an opponent the turn Esper Sentinel enters the battlefield, that opponent already cast their first noncreature spell this turn, and Esper Sentinel's ability won't trigger for that opponent that turn.
+- 2021-06-18 (wotc): This ability checks Esper Sentinel's power when it resolves, not when the ability goes on the stack. If Esper Sentinel is no longer on the battlefield when it resolves, use the power it had the last time it was on the battlefield.

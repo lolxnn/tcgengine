@@ -1,0 +1,5 @@
+name: Kodama's Reach
+oracle_id: 1593ea18-2f2f-4ab4-83fb-6ccc0bec8a90
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): You can get just one basic land card if you wish (or even none at all). If you get only one land card, you put it onto the battlefield tapped.

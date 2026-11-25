@@ -1,0 +1,9 @@
+name: Myriad Landscape
+oracle_id: 2549bc57-9ffb-4053-9f10-f2a5f792b845
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {C}.
+  {2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.

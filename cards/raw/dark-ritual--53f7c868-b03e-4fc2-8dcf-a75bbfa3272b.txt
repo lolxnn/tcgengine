@@ -1,0 +1,7 @@
+name: Dark Ritual
+oracle_id: 53f7c868-b03e-4fc2-8dcf-a75bbfa3272b
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Add {B}{B}{B}.

@@ -7,4 +7,4 @@
   ; Flying
   ; When this creature enters, search your library for a card, put it into your hand, then shuffle.
   (keyword flying)
-  (triggered (enters x (is this)) (search c you library any 1) (move c :to hand) (shuffle you)))
+  (triggered (enters x (is this)) (search-any c you 1) (move c :to hand) (shuffle you)))

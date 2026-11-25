@@ -1,0 +1,8 @@
+name: Sunken Hollow
+oracle_id: cd2c90ac-2b04-461c-92f3-939871b6b6a3
+layout: normal
+mana_cost: 
+type_line: Land — Island Swamp
+oracle_text:
+  ({T}: Add {U} or {B}.)
+  This land enters tapped unless you control two or more basic lands.

@@ -1,0 +1,7 @@
+name: Yavimaya, Cradle of Growth
+oracle_id: 8dd5f5af-d2d8-4356-8617-8381081b930c
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  Each land is a Forest in addition to its other land types.

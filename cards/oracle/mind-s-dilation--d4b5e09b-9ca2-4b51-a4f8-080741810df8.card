@@ -3,8 +3,7 @@
   (cost {5}{U}{U})
   (types enchantment)
   ; Whenever an opponent casts their first spell each turn, that player exiles the top card of their library. If it's a nonland card, you may cast it without paying its mana cost.
-  (triggered (casts s any :by (opponents)) :nth 1
-    (let q (controller-of s))
+  (triggered (casts s any :by (opponents) :caster q) :nth 1
     (as e (exile (top-of-library q 1)))
     (for-each c e
       (if (holds c (not land))

@@ -11,4 +11,4 @@
     (for-each p (opponents)
       (delayed (casts s any :by p) :once (unless-pays p (cost {1}) (counter s)))))
   (keyword flying)
-  (triggered (casts s any :by (opponents)) (unless-pays (controller-of s) (cost {1}) (counter s))))
+  (triggered (casts s any :by (opponents) :caster p) (unless-pays p (cost {1}) (counter s))))

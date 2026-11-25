@@ -396,6 +396,9 @@ fn transformed_permanents_show_their_back_face() {
 /// played say why; a cost being paid says what's still owed.
 #[test]
 fn log_and_reasons_read_well() {
+    let names: Vec<String> =
+        tcg_harness::pool(&tcg_harness::repo_root()).into_iter().map(|c| c.name.to_string()).collect();
+    let named: std::collections::HashSet<&str> = names.iter().flat_map(|n| n.split(' ')).collect();
     let mut s = Session::new(pool());
     // Random games: what the log shows is collected over a few of them (one may happen to have
     // no spell cast at all).
@@ -414,9 +417,11 @@ fn log_and_reasons_read_well() {
             // Every line reads as a sentence (step names aside).
             for line in log.split("{\"k\":").skip(1) {
                 let t = line.split("\"t\":\"").nth(1).unwrap().split('"').next().unwrap();
-                // CamelCase (an event's Rust name), not a word in capitals ("HYDRA" in a card name).
+                // CamelCase (an event's Rust name), not a word in capitals ("HYDRA" in a card name)
+                // nor one of a card's name ("Ramirez DePietro").
                 let camel = t.split(' ').any(|w| {
                     w.len() > 3
+                        && !named.contains(w)
                         && w.chars().skip(1).any(|c| c.is_uppercase())
                         && w.chars().any(|c| c.is_lowercase())
                         && w.chars().all(char::is_alphabetic)

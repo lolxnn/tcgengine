@@ -1,0 +1,16 @@
+(card "The One Ring"
+  (oracle-id "3aa83ed2-f48b-4ce6-a614-2c54ddf50538")
+  (cost {4})
+  (supertypes legendary)
+  (types artifact)
+  ; Indestructible
+  (keyword indestructible)
+  ; When The One Ring enters, if you cast it, you gain protection from everything until your next turn.
+  ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3; a token
+  ; entering from the stack is a copy of a spell, which wasn't cast, 707.10.)
+  (triggered (enters x (and (is this) (not token)) :from stack)
+    (effect :until-your-next-turn (affect you (protection-from-everything))))
+  ; At the beginning of your upkeep, you lose 1 life for each burden counter on The One Ring.
+  (triggered (step-begins upkeep :of you) (lose-life you (counters this burden)))
+  ; {T}: Put a burden counter on The One Ring, then draw a card for each burden counter on The One Ring.
+  (activated (cost (tap)) (put-counters this burden 1) (draw you (counters this burden))))

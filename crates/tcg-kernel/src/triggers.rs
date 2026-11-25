@@ -1058,6 +1058,9 @@ impl Game {
                 set(env, p.object, Value::Object(*spell));
                 // (History: a spell that has resolved is read through its stand-in in `before`.)
                 let caster = pre(*spell).map(|c| c.controller);
+                if let Some(c) = caster {
+                    set(env, p.player, Value::Player(c));
+                }
                 // 601.2a: the zone it was cast from (the move that put it on the stack).
                 let from_ok = p.from.is_none_or(|z| self.cast_zone(*spell) == Some(zone_of(z)));
                 from_ok

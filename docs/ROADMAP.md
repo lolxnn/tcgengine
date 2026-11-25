@@ -74,12 +74,14 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 the engine can express far more cards than are written.
 1. Write by script the unattempted cards whose every line is an exact known template, refusing the rest. Done
    2026-11-25 for cards with no text or only keywords (`scripts/template-cards.py`, 1,052 cards,
-   `cards/sets/templates-keywords.tsv`; not blind-checked beyond Scryfall's keyword list). Open: whole-line templates
+   `cards/sets/templates-keywords.tsv`; 50 of the 197 with arguments blind-checked, all the same). Open: whole-line templates
    beyond keywords; snow costs ({S}, Icehide Golem).
 2. Convert the unattempted cards of the EDHREC top 5,000 (3,412), most played first; one 50-card batch first, to
-   measure its token cost. Blind-check about 5% of each batch, more if the error rate is high.
-3. Headline numbers: how many of the top 1,000 (201 now) and the top 5,000 (805 now) are playable. A missing piece
-   is built when it blocks those.
+   measure its token cost. Blind-check about 5% of each batch, more if the error rate is high. First batch done
+   2026-11-25 (`cards/sets/edhrec-top-1.tsv`): 50 of 50 written, about 264,000 tokens (5,300 a card), 10 blind-checked
+   without a difference. It is the most-played end, with many lands: later batches will cost more and be blocked more.
+3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
+   piece is built when it blocks those.
 
 **Open rules cases** (2026-11-24): 104.3f; 506.3a for `(move … :attacking)` and tokens; 506.4d; `some-player` over
 players who left, and 800.4i's "last turn" limit (Mindbreak Trap); an `instead`'s other events are batches of their
@@ -116,6 +118,8 @@ each failing test and its reason):
   Jitte left (does `(enchanted)` read the last attachment?); Psychic Theft's move of a card
   already cast; Cryptek's `dies` binding; Felix Five-Boots' `trigger-mod` on batch triggers;
   Cranial Extraction and Memoricide read 701.23b differently (graveyard cards optional or not).
+- Madness's trigger is `(discarded x (is this)) :zone exile`, not tied to its own replacement: a discard
+  another effect exiled would trigger it too, where 702.35a says "exiled this way" (2026-11-25, untested).
 - Circle of Protection: Red and Auriok Replica choose a source among permanents and spells only;
   609.7a's sources include objects referred to elsewhere (gap prose/choose-damage-source).
 - An Aura's choice as it enters (303.4f) reads the printed card: a copy of an Aura entering
@@ -182,6 +186,8 @@ a form that compiles and then does less than its rule says, or an option that is
   message recommends it; only `protection-from-everything` works for players, 702.16);
   `(cant-be-targeted-by PRED)` on a player is ignored (shroud for a player, 702.18a);
   protection from everything doesn't stop Auras being attached to the player (702.16j).
+- `(control P)` on a spell compiles, and the spell still resolves for the player who cast it (2026-11-25; no
+  card does it). When it's built, The One Ring's and Skitterbeam Battalion's "if you cast it" must read the caster.
 - `(damage-cant-be-prevented)` is global whichever players it is put on (fine for 615.12 "this
   turn"; wrong for "damage dealt by sources you control can't be prevented").
 - `(play-from-top PRED)` is cast-only: lands can't be played from the top with it.

@@ -1,0 +1,5 @@
+name: Rogue's Passage
+oracle_id: f29dc596-2121-4421-8463-15f6c2e8b9b3
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): Activating the second ability of Rogue's Passage after a creature has become blocked won't cause that creature to become unblocked.

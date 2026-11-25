@@ -5,4 +5,4 @@
   ; Suspend 2—{1}{B}
   (keyword suspend 2 (cost {1}{B}))
   ; Search your library for a card, put that card into your hand, then shuffle.
-  (spell (search c you library any 1) (move c :to hand) (shuffle you)))
+  (spell (search-any c you 1) (move c :to hand) (shuffle you)))

@@ -1,0 +1,5 @@
+name: Swan Song
+oracle_id: 8ddfc283-c9b4-41a5-af88-cf0068e986cc
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): Swan Song can target a spell that can't be countered. That spell won't be countered when Swan Song resolves, but its controller will get a Bird token.

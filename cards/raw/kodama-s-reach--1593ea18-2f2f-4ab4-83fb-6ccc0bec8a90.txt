@@ -1,0 +1,7 @@
+name: Kodama's Reach
+oracle_id: 1593ea18-2f2f-4ab4-83fb-6ccc0bec8a90
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery — Arcane
+oracle_text:
+  Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.

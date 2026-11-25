@@ -1,0 +1,7 @@
+(card "Rhystic Study"
+  (oracle-id "53236dd7-845a-444c-96d5-f41ed7325d8f")
+  (cost {2}{U})
+  (types enchantment)
+  ; Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.
+  (triggered (casts s any :by (opponents) :caster p)
+    (unless-pays p (cost {1}) (may :by you (draw you 1)))))

@@ -1,0 +1,5 @@
+name: Smothering Tithe
+oracle_id: 153376c9-dffd-458c-8ce3-a4c8269bc4e9
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If an opponent is instructed to draw multiple cards, that player draws all of them before deciding how many times to pay as the multiple triggered abilities from Smothering Tithe resolve.

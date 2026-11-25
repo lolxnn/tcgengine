@@ -8,6 +8,7 @@ abilities/curses/CursesTest.java::testCurseOfExhaustion1
 abilities/curses/CursesTest.java::testCurseOfExhaustion2
 abilities/enters/AetherFigmentTest.java::testEnteringWithCounters
 abilities/enters/BanisherPriestTest.java::testBanisherPriestToken
+abilities/enters/SearchEntersBattlefieldTest.java::testLandAfterFetchUntapped
 abilities/enters/SepulchralPrimordialTest.java::testETB2Effect
 abilities/enters/SkylineCascadeTest.java::testDoesNotStopUntappedCreatureUntapping
 abilities/enters/SkylineCascadeTest.java::testPreventsTappedCreatureUntapping
@@ -132,6 +133,7 @@ abilities/keywords/ReboundTest.java::testDontRecastAfterCounter
 abilities/keywords/ReboundTest.java::testDontRecastAfterFizzling
 abilities/keywords/ReboundTest.java::testRecastFromExile
 abilities/keywords/RevoltTest.java::testFalseCondition
+abilities/keywords/RevoltTest.java::testTrueCondition
 abilities/keywords/SoulbondKeywordTest.java::testAngelsTombOnly
 abilities/keywords/SoulbondKeywordTest.java::testChangeControllerAndGettingBack
 abilities/keywords/SoulbondKeywordTest.java::testChangeControllerForAnotherCreature
@@ -253,6 +255,7 @@ conditional/twofaced/TwoFacedCardEffectsTest.java::testTransformedDOesNotTrigger
 continuous/AngelOfJubilationTest.java::testBoost
 continuous/AngelOfJubilationTest.java::testGriselbrandCantPay
 continuous/AngelOfJubilationTest.java::testNoBoostOnBattlefieldLeave
+continuous/BecomesCreatureTargetEffectTest.java::test_BecomeArtifactCreature_LifecraftAwakening_1
 continuous/BecomesCreatureTargetEffectTest.java::test_BecomeArtifactCreature_LifecraftAwakening_2
 continuous/BecomesCreatureTest.java::testChimericMass
 continuous/BoostAllTest.java::testBoostWithOther
@@ -333,6 +336,7 @@ copy/PhyrexianMetamorphTest.java::testHarmonicSliverNative1
 copy/PhyrexianMetamorphTest.java::testHarmonicSliverNative2
 copy/PhyrexianMetamorphTest.java::testShowAndTell
 copy/VesuvaTest.java::testGlimmerpost
+cost/additional/PayXLifeTest.java::testToxicDeluge
 cost/adventure/AdventureCardsTest.java::testCantCastCuriousPairWithMelek
 cost/adventure/AdventureCardsTest.java::testCantCastTreatsToShareTwice
 cost/adventure/AdventureCardsTest.java::testCantCastTreatsToShareWithGarruksHorde
@@ -686,6 +690,8 @@ single/lrw/MulldrifterTest.java::testMulldrifterFlickered
 single/ltc/TauntFromTheRampartTest.java::testBlock
 single/ltr/SavvyTraderTest.java::test_Play_Baneslayer
 single/ltr/SavvyTraderTest.java::test_Play_Swamp
+single/m10/MindShatterTest.java::testMindShatterXZeroOneCardInOpponentHand
+single/m10/MindShatterTest.java::testMindShatterXZeroTwoCardsInOpponentHand
 single/m11/AutumnsVeilTest.java::test_BlueCounter
 single/m12/AegisAngelTest.java::testAngelDiesAfterEntering
 single/m12/AegisAngelTest.java::testAngelLoseControl
@@ -739,6 +745,7 @@ single/mbs/GalvanothTest.java::test_Divination_Cast
 single/mbs/GalvanothTest.java::test_Divination_No_Cast
 single/mdd/TempleOfKhonshuTest.java::test_EntersTapped_NoDimension
 single/mh1/SaddledRimestagTest.java::test_DetectDead
+single/mh1/SaddledRimestagTest.java::test_DetectSelf
 single/mh1/SaddledRimestagTest.java::test_DetectToken
 single/mh2/DauthiVoidwalkerTest.java::test_FromBattlefield
 single/mh2/DauthiVoidwalkerTest.java::test_MakeSureNoTriggerInWrongZones
@@ -1147,3 +1154,4 @@ watchers/AzoriusHeraldTest.java::testNoBlueManaWasPaid
 watchers/CardsPutIntoGraveyardWatcherTest.java::test_FromBattlefield_FaithsReward
 watchers/KiraGreatGlassSpinnerTest.java::counterCorrectlyMultipleOnStack
 watchers/KiraGreatGlassSpinnerTest.java::testKiraGreatGlassSpinnerFirstSpellTurn
+watchers/TunnelIgnusTest.java::testExtraLandsDamage

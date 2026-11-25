@@ -236,6 +236,56 @@ fn permanent_cast_from_hand() {
     assert_eq!(d.game.life(P0), 22);
 }
 
+/// "That player" of "whenever an opponent casts a spell" is the caster, bound by the pattern, also
+/// when the spell has left the stack. (Taking control of a spell isn't built: docs/ROADMAP.md.)
+/// CR: 601.2i
+#[test]
+fn caster_is_fixed_as_the_spell_is_cast() {
+    let src = r#"(card "Test Study" (cost {0}) (types enchantment)
+          (triggered (casts s any :by (opponents) :caster p) (lose-life p 3)))
+        (card "Test Seize" (cost {0}) (types instant) (spell (target s (spells any)) (counter s)))
+        (card "Test Rest" (cost {0}) (types instant) (spell (gain-life you 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Test Rest"], ..Spec::default() },
+        Spec { battlefield: vec!["Test Study"], hand: vec!["Test Seize"], ..Spec::default() },
+    );
+    d.answer(Response::Cast(d.find(P0, "Test Rest", false)));
+    d.answer(Response::Pass);
+    // Its only legal target is the spell (the trigger above it is an ability).
+    d.answer(Response::Cast(d.find(P1, "Test Seize", false)));
+    settle(&mut d, None);
+    assert_eq!(d.game.life(P1), 20);
+    assert_eq!(d.game.life(P0), 17, "P0 cast it, and it was countered");
+}
+
+/// A search simply for "a card" must find one; one for a quality may find nothing.
+/// CR: 701.23b, 701.23d
+#[test]
+fn search_for_a_card_must_find_one() {
+    let src = r#"(card "Test Tutor" (cost {0}) (types sorcery)
+          (spell (search-any c you 1) (move c :to hand) (shuffle you)))
+        (card "Test Seek" (cost {0}) (types sorcery)
+          (spell (search c you library land 1) (move c :to hand) (shuffle you)))"#;
+    for (name, optional) in [("Test Tutor", false), ("Test Seek", true)] {
+        let mut d =
+            tcg_harness::scenario_with(cards(src), Spec { hand: vec![name], ..Spec::default() }, Spec::default());
+        d.answer(Response::Cast(d.find(P0, name, false)));
+        let mut asked = false;
+        for _ in 0..20 {
+            match d.pending() {
+                DecisionKind::ChooseObject { can_stop, .. } => {
+                    assert_eq!(can_stop, optional, "{name}");
+                    asked = true;
+                    break;
+                }
+                _ => d.answer(Response::Pass),
+            }
+        }
+        assert!(asked, "{name}: the search asked");
+    }
+}
+
 /// Evil Twin as a copy of a Clone that copied nothing: the Clone's own copy effect applies in turn.
 /// CR: 707.9e, 616.1f
 #[test]
