@@ -3,7 +3,7 @@
   // Ponder), a graveyard (flashback, a target there), exile. Each card with what can be done
   // with it; a card with a single choice is chosen by clicking it.
   import { game } from '../lib/game.svelte';
-  import { ui } from '../lib/ui.svelte';
+  import { zoomable } from '../lib/zoom';
   import type { Option, PickCard } from '../lib/types';
 
   let { cards, options }: { cards: PickCard[]; options: Option[] } = $props();
@@ -13,18 +13,13 @@
     const opts = byCard.get(c.id) ?? [];
     if (opts.length === 1) game.respond(opts[0].i);
   }
-  function enter(ev: MouseEvent, c: PickCard) {
-    if (ui.touch || ui.compact) return;
-    const r = (ev.currentTarget as HTMLElement).getBoundingClientRect();
-    ui.zoom = { id: c.id, name: c.name, img: c.img, text: c.text, left: r.left + r.width / 2 > innerWidth / 2, top: r.top };
-  }
 </script>
 
 <div class="picker" class:many={cards.length > 4}>
   {#each cards as c (c.id)}
     {@const opts = byCard.get(c.id) ?? []}
     <div class="pc">
-      <button class="img" class:one={opts.length === 1} onclick={() => pick(c)} onmouseenter={(e) => enter(e, c)} onmouseleave={() => (ui.zoom = null)}
+      <button class="img" class:one={opts.length === 1} onclick={() => pick(c)} use:zoomable={c}
         title={opts.length === 1 ? opts[0].label : c.name}>
         {#if c.img}<img src={c.img} alt={c.name} draggable="false" />{:else}<span class="noimg"><b>{c.name}</b><br />{c.types}</span>{/if}
       </button>

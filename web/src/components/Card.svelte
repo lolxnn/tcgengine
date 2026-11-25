@@ -4,6 +4,7 @@
   import { game } from '../lib/game.svelte';
   import { settings, reducedMotion } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
+  import { zoomable } from '../lib/zoom';
   import type { Obj } from '../lib/types';
 
   let {
@@ -77,16 +78,11 @@
     const sorted = [...opts].sort((a, b) => Number(a.cat === 'mana') - Number(b.cat === 'mana'));
     ui.menu = { x: Math.min(ev.clientX, innerWidth - 390), y: ev.clientY, options: sorted };
   }
-  function enter(ev: MouseEvent) {
+  function enter() {
     if (opts.some((x) => x.cat === 'pick')) ui.hoverTarget = o.id;
-    if (!o.name || ui.touch || ui.compact || ui.dragging) return;
-    const el = ev.currentTarget as HTMLElement;
-    const r = el.getBoundingClientRect();
-    ui.zoom = { id: o.id, name: o.name, img: o.img, text: o.text, left: r.left + r.width / 2 > innerWidth / 2, top: r.top, el };
   }
   function leave() {
     if (ui.hoverTarget === o.id) ui.hoverTarget = null;
-    ui.zoom = null;
   }
   function inspect(ev: MouseEvent) {
     ev.preventDefault();
@@ -101,6 +97,7 @@
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <div
     class={cls}
+    use:zoomable={o}
     data-id={o.id}
     data-key={o.key}
     role="button"

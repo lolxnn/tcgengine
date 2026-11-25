@@ -159,6 +159,73 @@ pub fn pool(root: &Path) -> Vec<CardDef> {
     cards
 }
 
+/// The file name part of a card name (`scripts/scryfall-import.py` names the files so).
+fn slug(name: &str) -> String {
+    let mut out = String::new();
+    for c in name.to_lowercase().chars() {
+        if c.is_ascii_alphanumeric() {
+            out.push(c);
+        } else if !out.ends_with('-') {
+            out.push('-');
+        }
+    }
+    out.trim_matches('-').to_string()
+}
+
+/// Only the cards with these names (a face's too) and the basic lands, sorted by name: compiling the
+/// whole pool takes most of a second, and every test is a process. `None` if one isn't there.
+fn named_pool(root: &Path, names: &[&str]) -> Option<Vec<CardDef>> {
+    const ALWAYS: [&str; 5] = ["Plains", "Island", "Swamp", "Mountain", "Forest"];
+    let list = |dir: &str| -> Vec<PathBuf> {
+        std::fs::read_dir(root.join(dir)).map(|rd| rd.flatten().map(|e| e.path()).collect()).unwrap_or_default()
+    };
+    let files: Vec<PathBuf> = list("cards/oracle").into_iter().chain(list("cards/raw")).collect();
+    let prelude_src = std::fs::read_to_string(root.join("cards/prelude.card")).expect("cards/prelude.card");
+    let prelude = tcg_lang::load_prelude(&prelude_src).expect("prelude compiles");
+    let mut want: Vec<&str> = names.iter().copied().chain(ALWAYS).collect();
+    want.sort_unstable();
+    want.dedup();
+    let mut cards: Vec<CardDef> = Vec::new();
+    for name in want {
+        // "slug--id", or "slug-back--id" for a double-faced card named by its front.
+        let start = format!("{}-", slug(name));
+        let mut mine: Vec<&PathBuf> = files
+            .iter()
+            .filter(|f| f.file_stem().and_then(|s| s.to_str()).is_some_and(|s| s.starts_with(&start)))
+            .collect();
+        mine.sort();
+        let found = mine.into_iter().find_map(|f| {
+            let src = std::fs::read_to_string(f).ok()?;
+            let defs = if f.extension().is_some_and(|x| x == "card") {
+                tcg_lang::compile_source(&src, &prelude).expect("card file compiles")
+            } else {
+                parse_raw(&src).into_iter().collect()
+            };
+            defs.into_iter().find(|d| d.name == name)
+        })?;
+        cards.push(found);
+    }
+    cards.sort_by(|a, b| a.name.cmp(&b.name));
+    cards.dedup_by(|a, b| a.name == b.name);
+    Some(cards)
+}
+
+/// The cards a scenario needs: those it names (but `extra`'s); the whole pool if one of them has no file.
+fn scenario_pool(sides: &[Spec], extra: &[CardDef]) -> Vec<CardDef> {
+    let root = repo_root();
+    let names: Vec<&str> = sides
+        .iter()
+        .flat_map(|s| {
+            let library = s.library.iter().flatten();
+            s.battlefield.iter().chain(&s.hand).chain(&s.graveyard).chain(&s.commanders).chain(library).copied()
+        })
+        .filter(|n| !extra.iter().any(|d| d.name == *n))
+        .collect();
+    let mut cards = named_pool(&root, &names).unwrap_or_else(|| pool(&root));
+    cards.extend(extra.iter().cloned());
+    cards
+}
+
 /// The prelude's keyword definitions (v0.5 §5.9).
 pub fn keywords(root: &Path) -> Vec<(String, Vec<tcg_ir::Ability>)> {
     let src = std::fs::read_to_string(root.join("cards/prelude.card")).expect("cards/prelude.card");
@@ -537,7 +604,9 @@ pub fn scenario_start(p0: Spec, p1: Spec) -> Driver {
 /// Start a scenario for any number of players (seated in turn order, P0 first), with these
 /// multiplayer options.
 pub fn scenario_start_n(sides: Vec<Spec>, options: Options) -> Driver {
-    scenario_start_db(db(), sides, options)
+    let cards = scenario_pool(&sides, &[]);
+    let db = Arc::new(CardDb::with_keywords(cards, keywords(&repo_root())).expect("card pool fits"));
+    scenario_start_db(db, sides, options)
 }
 
 /// `scenario` with the real card pool plus these cards (rules tests that need a card shape no
@@ -548,10 +617,8 @@ pub fn scenario_with(extra: Vec<tcg_ir::CardDef>, p0: Spec, p1: Spec) -> Driver 
 
 /// `scenario_with` for any number of players, with these options.
 pub fn scenario_with_n(extra: Vec<tcg_ir::CardDef>, sides: Vec<Spec>, options: Options) -> Driver {
-    let root = repo_root();
-    let mut cards = pool(&root);
-    cards.extend(extra);
-    let db = Arc::new(CardDb::with_keywords(cards, keywords(&root)).expect("card pool fits"));
+    let cards = scenario_pool(&sides, &extra);
+    let db = Arc::new(CardDb::with_keywords(cards, keywords(&repo_root())).expect("card pool fits"));
     let mut d = scenario_start_db(db, sides, options);
     d.pass_until(|g| {
         g.step() == Some(Step::PrecombatMain) && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority))

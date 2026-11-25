@@ -7,7 +7,8 @@
 #   scripts/check.sh commit           before every commit, in this order: the code map and the
 #                                     language reference are up to date (docs/code-map.md,
 #                                     docs/language-reference.md), the card lint
-#                                     (scripts/card-lint.py), fmt (it formats), clippy, all tests
+#                                     (scripts/card-lint.py), fmt (it formats), clippy, the
+#                                     page's types (when web/src changed), all tests
 #                                     with 150 random games, `cargo cr check`, the XMage ratchet
 #                                     (skipped without target/xmage/tests.sx), golden native ==
 #                                     wasm, bench
@@ -102,6 +103,10 @@ case "${1:-quick}" in
     step "card lint" 30 python3 -I scripts/card-lint.py
     step fmt 60 cargo fmt --all
     step clippy 400 cargo clippy -q --release --workspace --all-targets -- -D warnings
+    # The page's types, when it changed.
+    if [ -x web/node_modules/.bin/svelte-check ] && [ -n "$(git status --porcelain -- web/src)" ]; then
+      step "page types" 120 sh -c 'cd web && node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --output machine'
+    fi
     # cargo-nextest when installed (.config/nextest.toml: every test in parallel, a stuck one
     # killed after 60 s); plain cargo test otherwise.
     if cargo nextest --version >/dev/null 2>&1; then

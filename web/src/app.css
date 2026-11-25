@@ -326,6 +326,11 @@ body.zoomcards .handstrip.hidden .slot:hover {
 body.zoomcards .handstrip.hidden .slot:hover {
   rotate: 0deg;
 }
+body.zoomcards .modal .pc:hover,
+body.zoomcards .modal .tile:hover {
+  transform: none;
+  translate: none;
+}
 body.zoomcards .card.act:hover,
 body.zoomcards .card.pick:hover {
   translate: none;

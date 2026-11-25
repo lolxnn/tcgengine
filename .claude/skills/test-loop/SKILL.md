@@ -64,7 +64,8 @@ let results = tcg_harness::par_seeds(0..seeds(30), |seed| {
 `scripts/check.sh commit` runs, in this order: the code map check, the language
 reference check, the card lint (`scripts/card-lint.py`), fmt (it formats the code),
 clippy, the tests (nextest, 150 random games), `cargo cr check`, the XMage ratchet, golden
-native == wasm, and the bench. It takes about 40 s warm.
+native == wasm, and the bench. A scenario test compiles only the cards it names (a process per test: the whole pool
+would cost each most of a second).
 
 - **Commit only if the script itself exits 0.** Read its exit code (`echo $?` right after it);
   never grep the output for "green".

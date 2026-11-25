@@ -4,6 +4,7 @@
   import { commandersOf, decks, deckSize, formatDeck, parseDeck, type DeckList } from '../lib/decks.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
+  import { zoomable } from '../lib/zoom';
   import type { PoolCard } from '../lib/types';
 
   const seat = ui.deckBuilder?.seat ?? 0;
@@ -180,7 +181,7 @@
         <div class="grid">
           {#each pool.slice(0, limit) as c (c.name)}
             {@const n = deck.get(c.name) ?? 0}
-            <button class="pc" class:in={n > 0} onclick={() => add(c.name)} oncontextmenu={(e) => { e.preventDefault(); add(c.name, -1); }} title={`${c.name} ${c.cost}\n${c.types} ${c.subtypes}\n${c.text}`}>
+            <button class="pc" class:in={n > 0} use:zoomable={{ id: c.name, name: c.name, img: c.img, text: c.text }} onclick={() => add(c.name)} oncontextmenu={(e) => { e.preventDefault(); add(c.name, -1); }} aria-label={c.name}>
               {#if c.img}<img loading="lazy" src={c.img} alt={c.name} />{:else}<div class="noimg"><b>{c.name}</b><br />{c.types}<br />{c.text.slice(0, 120)}</div>{/if}
               {#if n}<span class="qty">{n}</span>{/if}
             </button>
@@ -216,7 +217,7 @@
               <div class="line">
                 <button class="pm" onclick={() => add(n, -1)}>−</button><b>{k}</b><button class="pm" onclick={() => add(n, 1)}>+</button>
                 {#if c?.commander || leaders.includes(n)}<button class="pm crown" class:on={leaders.includes(n)} onclick={() => lead(n)} title={leaders.includes(n) ? 'Not the commander' : 'Make it the commander'}>♛</button>{/if}
-                <span class="nm" class:bad={!c && !BASIC_NAMES.has(n)}>{n}</span>
+                <span class="nm" class:bad={!c && !BASIC_NAMES.has(n)} use:zoomable={c ? { id: c.name, name: c.name, img: c.img, text: c.text } : null}>{n}</span>
                 <span class="cost">{#each pips(c?.cost ?? '') as p, i (i)}<span class="pip {/^\d+$/.test(p) ? 'N' : p}">{p}</span>{/each}</span>
               </div>
             {/each}

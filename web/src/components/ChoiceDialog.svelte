@@ -6,6 +6,7 @@
   // pick at a time; the dialog collects them and sends them in order (game.answerSequence).
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
+  import { zoomable } from '../lib/zoom';
   import type { Frame, Option, PickCard, State } from '../lib/types';
 
   const s = $derived(game.state);
@@ -166,21 +167,6 @@
       hide();
     }
   }
-  // The preview goes beside the dialog where there's room, else beside the hovered card (away
-  // from the window's edge), never over it.
-  const PREVIEW = 306;
-  function zoom(ev: MouseEvent, c: PickCard | null) {
-    if (!c || ui.touch || ui.compact) return;
-    const el = ev.currentTarget as HTMLElement;
-    const r = el.getBoundingClientRect();
-    const box = el.closest('.box')?.getBoundingClientRect();
-    let x: number;
-    if (box && innerWidth - box.right >= PREVIEW + 12) x = box.right + 10;
-    else if (box && box.left >= PREVIEW + 12) x = box.left - PREVIEW - 10;
-    else if (r.right + PREVIEW + 12 <= innerWidth) x = r.right + 10;
-    else x = Math.max(8, r.left - PREVIEW - 10);
-    ui.zoom = { id: c.id, name: c.name, img: c.img, text: c.text, left: false, top: r.top, x };
-  }
 </script>
 
 <svelte:window onkeydown={onKey} />
@@ -225,8 +211,7 @@
                 class:sel={at >= 0}
                 class:full={at < 0 && count > 1 && seq.length >= count}
                 onclick={() => toggle(t.id)}
-                onmouseenter={(e) => zoom(e, t.card)}
-                onmouseleave={() => (ui.zoom = null)}
+                use:zoomable={t.card}
                 title={t.label}
               >
                 {@render face(t.card, t.label)}
@@ -240,7 +225,7 @@
                 {@const t = tiles.find((x) => x.id === id)}
                 <div class="slot">
                   <span class="pos">{slot(frame, i, seq.length)}</span>
-                  <div class="mini">{@render face(t?.card ?? null, t?.label ?? '')}</div>
+                  <div class="mini" use:zoomable={t?.card ?? null}>{@render face(t?.card ?? null, t?.label ?? '')}</div>
                   <div class="arrows">
                     <button onclick={() => (seq = move(seq, i, -1))} disabled={i === 0} aria-label="Earlier">◀</button>
                     <button onclick={() => (seq = move(seq, i, 1))} disabled={i === seq.length - 1} aria-label="Later">▶</button>
@@ -251,7 +236,7 @@
           {/if}
         {:else if frame.kind === 'modes'}
           <div class="modes">
-            {#if frame.img}<img class="spell" src={frame.img} alt={frame.name} />{/if}
+            {#if frame.img}<img class="spell" src={frame.img} alt={frame.name} use:zoomable={{ id: frame.name, name: frame.name, img: frame.img, text: '' }} />{/if}
             <div class="mlist">
               {#each frame.modes as m, i (i)}
                 {#if frame.any}
@@ -273,7 +258,7 @@
               {@const t = itemOf(n)}
               <div class="trig">
                 <span class="pos">{i === 0 ? 'Resolves first' : i === tseq.length - 1 ? 'Resolves last' : `${i + 1}`}</span>
-                <div class="mini small" role="img" onmouseenter={(e) => zoom(e, t?.card ?? null)} onmouseleave={() => (ui.zoom = null)}>
+                <div class="mini small" role="img" use:zoomable={t?.card ?? null}>
                   {@render face(t?.card ?? null, '')}
                 </div>
                 <div class="ttext"><b>{t?.card.name}</b><br />{t?.text}</div>
@@ -288,7 +273,7 @@
           {#if frame.cards.length}
             <div class="about">
               {#each frame.cards as c (c.id)}
-                <div class="mini" role="img" onmouseenter={(e) => zoom(e, c)} onmouseleave={() => (ui.zoom = null)}>{@render face(c, c.name)}</div>
+                <div class="mini" role="img" use:zoomable={c}>{@render face(c, c.name)}</div>
               {/each}
             </div>
           {/if}
