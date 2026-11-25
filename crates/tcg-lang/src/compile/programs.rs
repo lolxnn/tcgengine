@@ -492,6 +492,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 bind,
                 by: Expr::You,
                 max: Expr::Sub(Box::new(Expr::CounterKinds(Box::new(from.clone()))), Box::new(Expr::Int(1))),
+                counters: None,
             });
             Some(Expr::Var(bind))
         } else {
@@ -818,14 +819,29 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let program = std::sync::Arc::new(Program { header, body, binds: cx.kinds.clone() });
             Ok(Stmt::Reflexive { program })
         })?,
-        //: (choose-number NAME :by P :max Q)
-        //: The player chooses a number from 0 to Q, bound to NAME.
+        //: (choose-number NAME :by P :max Q [:counters-of OBJECT I])
+        //: The player chooses a number from 0 to Q, bound to NAME. `:counters-of`: it is a number of the object's
+        //: counters of its kind number I (as `counters-of-kind` counts them), which the choice shows.
         "choose-number" => {
-            let [name] = pos[..] else { return err(x, "(choose-number NAME :by P :max Q)") };
+            let (Some(name), None) = (pos.first().copied(), pos.get(2)) else {
+                return err(x, "(choose-number NAME :by P :max Q [:counters-of OBJECT I])");
+            };
             let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
             let max = named_expr(&named, "max", x, cx, &[Ty::Int])?;
             let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
-            Stmt::ChooseNumber { bind, by, max }
+            // `:counters-of OBJ I`: the number is of the object's kind of counters number I (shown with the choice).
+            let counters = match (named.get("counters-of").copied().flatten(), pos.get(1)) {
+                (Some(o), Some(i)) => {
+                    let (oe, ot) = expr(o, cx)?;
+                    expect(o, ot, &[Ty::Object], "an object")?;
+                    let (ie, it) = expr(i, cx)?;
+                    expect(i, it, &[Ty::Int], "a number")?;
+                    Some(Box::new((oe, ie)))
+                }
+                (None, None) => None,
+                _ => return err(x, "(choose-number NAME :by P :max Q [:counters-of OBJ I])"),
+            };
+            Stmt::ChooseNumber { bind, by, max, counters }
         }
         //: (choose-random NAME OBJECTS [:count N])
         //: N of the objects (default one) chosen at random, bound to NAME: "discards a card at random" (701.9b).

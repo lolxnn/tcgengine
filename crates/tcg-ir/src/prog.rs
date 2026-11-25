@@ -805,6 +805,9 @@ pub enum Stmt {
         bind: Bind,
         by: Expr,
         max: Expr,
+        /// How many of an object's kind of counters number `.1` (as `counters-of-kind` counts them) the number
+        /// is: shown with the choice.
+        counters: Option<Box<(Expr, Expr)>>,
     },
     /// 701.9b and "at random": `count` objects chosen at random among a set.
     ChooseRandom {

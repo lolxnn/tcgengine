@@ -343,10 +343,16 @@ impl Game {
                     return Next::Keep(Frame::Pay(f));
                 }
                 let among = self.remove_among(&f, from, left, *one, &chosen);
+                let one = *one;
                 return Next::Ask(
                     Frame::Pay(f),
                     player,
-                    DecisionKind::ChooseObject { reason: Reason::Cost, from: among, remaining: left, can_stop: false },
+                    DecisionKind::ChooseObject {
+                        reason: Reason::CounterCost { one },
+                        from: among,
+                        remaining: left,
+                        can_stop: false,
+                    },
                 );
             }
             // 702.122a: one creature at a time; once their power is enough, the player may stop.

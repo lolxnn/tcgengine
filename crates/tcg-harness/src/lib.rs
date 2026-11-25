@@ -538,7 +538,10 @@ impl Driver {
                         .expect("the cost can be paid");
                     self.answer(r);
                 }
-                DecisionKind::ChooseObject { reason: tcg_kernel::Reason::Cost, .. } => self.answer(parts.remove(0)),
+                DecisionKind::ChooseObject {
+                    reason: tcg_kernel::Reason::Cost | tcg_kernel::Reason::CounterCost { .. },
+                    ..
+                } => self.answer(parts.remove(0)),
                 _ => return,
             }
         }

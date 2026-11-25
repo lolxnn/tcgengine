@@ -20,7 +20,7 @@ function entries(text: string): { main: DeckList; commanders: string[] } {
       heading = true;
       continue;
     }
-    if (/^(deck|main|mainboard|maindeck):?$/i.test(l)) {
+    if (/^(deck|main|mainboard|maindeck|battlefield):?$/i.test(l)) {
       heading = false;
       continue;
     }

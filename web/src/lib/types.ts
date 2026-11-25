@@ -74,6 +74,11 @@ export type Frame = { context: string; source: string } & (
   | { kind: 'pick'; count: number; upto: boolean; prompt: string; cards: PickCard[] }
   /** Yes or no, a number, a player, a color, a name: the options, about these cards. */
   | { kind: 'options'; prompt: string; cards: PickCard[] }
+  /** 118.3: `count` counters to remove for a cost, one at a time underneath, from among these permanents' (by
+   * kind; `one`: all from the same permanent). */
+  | { kind: 'counters'; count: number; one: boolean; items: { card: PickCard; kinds: [string, number][] }[] }
+  /** How many of each kind of a permanent's counters (asked a kind at a time; `current` is the one asked now). */
+  | { kind: 'amounts'; current: string; card: PickCard; kinds: [string, number][] }
 );
 
 export type DecisionType = 'priority' | 'attackers' | 'blockers' | 'mana' | 'pay' | 'target' | 'choose' | string;
@@ -88,6 +93,8 @@ export interface PickCard {
   types: string;
   power: number | null;
   toughness: number | null;
+  /** Who controls it (or owns it, out of play). */
+  controller: Seat | null;
 }
 
 export interface Pending {

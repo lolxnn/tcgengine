@@ -135,28 +135,36 @@ impl Pool {
 
 /// A deck list: lines of `N Name` (or `Name`); `#` comments. `Commander: Name` designates a commander
 /// (903.3; two for partners), as does a line under a `Commander` heading (ended by a blank line or another
-/// heading), as deck sites export it.
+/// heading), as deck sites export it. Lines under a `Battlefield` heading start the game on the battlefield
+/// (a position to try something in).
 pub struct DeckList {
     pub deck: Vec<CardId>,
     pub commanders: Vec<CardId>,
+    pub battlefield: Vec<CardId>,
 }
 
 pub fn parse_deck(pool: &Pool, text: &str) -> Result<DeckList, String> {
-    let mut out = DeckList { deck: Vec::new(), commanders: Vec::new() };
+    let mut out = DeckList { deck: Vec::new(), commanders: Vec::new(), battlefield: Vec::new() };
     let mut heading = false;
+    let mut in_play = false;
     for line in text.lines().map(str::trim).filter(|l| !l.starts_with('#')) {
         if line.is_empty() {
             heading = false;
+            in_play = false;
             continue;
         }
         let word = line.trim_end_matches(':').to_ascii_lowercase();
         match word.as_str() {
             "commander" | "commanders" => {
-                heading = true;
+                (heading, in_play) = (true, false);
+                continue;
+            }
+            "battlefield" => {
+                (heading, in_play) = (false, true);
                 continue;
             }
             "deck" | "main" | "mainboard" | "maindeck" => {
-                heading = false;
+                (heading, in_play) = (false, false);
                 continue;
             }
             _ => {}
@@ -171,7 +179,13 @@ pub fn parse_deck(pool: &Pool, text: &str) -> Result<DeckList, String> {
             _ => (1, entry),
         };
         let id = pool.find(name).ok_or_else(|| format!("not a playable card: {name}"))?;
-        let to = if commander { &mut out.commanders } else { &mut out.deck };
+        let to = if commander {
+            &mut out.commanders
+        } else if in_play {
+            &mut out.battlefield
+        } else {
+            &mut out.deck
+        };
         to.extend((0..n).map(|_| id));
     }
     // A commander also listed with the others is one card (903.5b).

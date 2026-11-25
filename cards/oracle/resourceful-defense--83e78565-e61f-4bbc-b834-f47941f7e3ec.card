@@ -12,5 +12,5 @@
     (target b (permanents (controlled-by you)) :other-than a)
     (together
       (for-each i (counter-kinds a)
-        (choose-number n :by you :max (counters-of-kind a (- i 1)))
+        (choose-number n :by you :max (counters-of-kind a (- i 1)) :counters-of a (- i 1))
         (move-counters a b n :kind-number (- i 1))))))

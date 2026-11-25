@@ -230,7 +230,9 @@ impl Session {
             Some(Reason::TriggerOrder { .. }) => ("Triggered abilities".into(), String::new()),
             Some(Reason::LegendRule) => ("Legend rule".into(), String::new()),
             Some(Reason::CombatDamageTo(_) | Reason::AsThoughUnblocked(_)) => ("Combat damage".into(), String::new()),
-            Some(Reason::Cost) => ("Paying for".into(), paying.or(casting).or(resolving).unwrap_or_default()),
+            Some(Reason::Cost | Reason::CounterCost { .. }) => {
+                ("Paying for".into(), paying.or(casting).or(resolving).unwrap_or_default())
+            }
             _ if casting.is_some() => ("Casting".into(), casting.unwrap_or_default()),
             _ => match resolving {
                 Some(r) => ("Resolving".into(), r),
@@ -241,6 +243,21 @@ impl Session {
 
     fn frame_body(&self, g: &Game, kind: &DecisionKind) -> String {
         match kind {
+            // 118.3: every counter the cost needs, in one dialog: the permanents' counters by kind.
+            DecisionKind::ChooseObject { reason: Reason::CounterCost { one }, from, remaining, .. } => {
+                let items: Vec<String> = from
+                    .iter()
+                    .map(|&o| format!("{{\"card\":{},\"kinds\":[{}]}}", self.card_json(g, o), self.kinds_json(g, o)))
+                    .collect();
+                format!("{{\"kind\":\"counters\",\"count\":{remaining},\"one\":{one},\"items\":[{}]}}", items.join(","))
+            }
+            // How many of each kind of an object's counters, in one dialog (asked one kind at a time).
+            DecisionKind::ChooseNumber { reason: Reason::CounterAmount { object, kind }, .. } => format!(
+                "{{\"kind\":\"amounts\",\"current\":{},\"card\":{},\"kinds\":[{}]}}",
+                esc(kind),
+                self.card_json(g, *object),
+                self.kinds_json(g, *object)
+            ),
             DecisionKind::ChooseObject { reason: Reason::Order { bottom }, remaining, can_stop, .. } => format!(
                 "{{\"kind\":\"order\",\"place\":\"{}\",\"count\":{remaining},\"upto\":{can_stop}}}",
                 match bottom {
@@ -393,7 +410,7 @@ impl Session {
             t.join(" ")
         });
         format!(
-            "{{\"id\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"power\":{},\"toughness\":{}}}",
+            "{{\"id\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"power\":{},\"toughness\":{},\"controller\":{}}}",
             esc(&oid(id)),
             esc(&name),
             esc(&img),
@@ -401,7 +418,21 @@ impl Session {
             esc(&types),
             c.as_ref().and_then(|c| c.power).map_or("null".into(), |p| p.to_string()),
             c.as_ref().and_then(|c| c.toughness).map_or("null".into(), |t| t.to_string()),
+            c.as_ref().map_or("null".into(), |c| c.controller.0.to_string()),
         )
+    }
+
+    /// An object's counters, `[kind, n]` by kind in the order their choices are numbered.
+    fn kinds_json(&self, g: &Game, o: ObjectId) -> String {
+        let v = g.view(Audience::Omniscient);
+        let mut kinds: Vec<(String, u32)> = v
+            .battlefield
+            .iter()
+            .find(|x| x.id == o)
+            .map(|x| x.counters.iter().filter(|c| c.1 > 0).cloned().collect())
+            .unwrap_or_default();
+        kinds.sort();
+        kinds.iter().map(|(k, n)| format!("[{},{n}]", esc(k))).collect::<Vec<_>>().join(",")
     }
 
     /// A commander's name, by its physical card (public wherever it is, 903.3).

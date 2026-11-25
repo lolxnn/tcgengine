@@ -64,7 +64,11 @@ impl Session {
         let setup = Setup {
             players: decks
                 .iter()
-                .map(|d| PlayerSetup { commanders: d.commanders.clone(), ..PlayerSetup::deck(d.deck.clone()) })
+                .map(|d| PlayerSetup {
+                    commanders: d.commanders.clone(),
+                    battlefield: d.battlefield.clone(),
+                    ..PlayerSetup::deck(d.deck.clone())
+                })
                 .collect(),
             seed,
             limits: Limits::default(),

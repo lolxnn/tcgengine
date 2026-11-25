@@ -343,7 +343,7 @@ impl Session {
             _ => None,
         };
         let resolving = if matches!(kind, DecisionKind::Pay { .. } | DecisionKind::ManaAbilities)
-            || matches!(kind, DecisionKind::ChooseObject { reason: Reason::Cost, .. })
+            || matches!(kind, DecisionKind::ChooseObject { reason: Reason::Cost | Reason::CounterCost { .. }, .. })
         {
             paying_for.or(resolving)
         } else {
@@ -392,6 +392,13 @@ impl Session {
                     casting.as_ref().map_or_else(|| "How to cast it".into(), |n| format!("How to cast {n}"))
                 }
                 Reason::CostChoice { .. } => "Which cost?".into(),
+                Reason::CounterAmount { object, kind } => {
+                    format!("How many {kind} counters of {}?", self.name(*object))
+                }
+                Reason::CounterCost { .. } => resolving.as_ref().or(casting.as_ref()).map_or_else(
+                    || "Remove a counter for the cost".into(),
+                    |n| format!("{n}: remove a counter for its cost"),
+                ),
                 Reason::CounterKind { .. } => "Which kind of counter?".into(),
                 Reason::Kicker => {
                     casting.as_ref().map_or_else(|| "Pay the kicker cost?".into(), |n| format!("Kick {n}?"))

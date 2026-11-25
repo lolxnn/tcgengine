@@ -333,9 +333,9 @@ You may choose new targets for the spell, target by target, leaving any of them 
 
 ### `choose-number`
 
-`(choose-number NAME :by P :max Q)`
+`(choose-number NAME :by P :max Q [:counters-of OBJECT I])`
 
-The player chooses a number from 0 to Q, bound to NAME.
+The player chooses a number from 0 to Q, bound to NAME. `:counters-of`: it is a number of the object's counters of its kind number I (as `counters-of-kind` counts them), which the choice shows.
 
 ### `choose-one`
 

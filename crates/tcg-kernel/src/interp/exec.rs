@@ -455,7 +455,7 @@ impl Game {
                 let child = f.propose(Cause::Effect, vec![Event::RandomPlayer { among, chosen: None }]);
                 Some(Next::Call(Frame::Program(f.clone()), child))
             }
-            Stmt::ChooseNumber { bind, by, max } => {
+            Stmt::ChooseNumber { bind, by, max, counters } => {
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
                 let max = self.eval(ctx, &env, max).int().max(0) as u32;
                 // A choice with one option isn't asked.
@@ -464,11 +464,16 @@ impl Game {
                     return None;
                 }
                 f.wait = Some(Wait::Number { bind: bind.0 });
-                Some(Next::Ask(
-                    Frame::Program(f.clone()),
-                    by,
-                    DecisionKind::ChooseNumber { reason: Reason::Effect, min: 0, max },
-                ))
+                let reason = counters
+                    .as_ref()
+                    .and_then(|c| {
+                        let object = self.eval(ctx, &env, &c.0).objects().first().copied()?;
+                        let i = usize::try_from(self.eval(ctx, &env, &c.1).int()).ok()?;
+                        let kind = self.counter_kinds_on(object).into_iter().nth(i)?;
+                        Some(Reason::CounterAmount { object, kind })
+                    })
+                    .unwrap_or(Reason::Effect);
+                Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::ChooseNumber { reason, min: 0, max }))
             }
             Stmt::ChooseNewTargets(v) => {
                 let spell = self.eval(ctx, &env, v).objects().first().copied()?;

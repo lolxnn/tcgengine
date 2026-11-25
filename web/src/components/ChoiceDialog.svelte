@@ -32,6 +32,10 @@
         return frame.any ? 'Choose one or more' : 'Choose one';
       case 'triggers':
         return 'These trigger at the same time: order them';
+      case 'counters':
+        return `Remove ${frame.count} counter${frame.count === 1 ? '' : 's'}${frame.one ? ', all from one permanent' : ''}`;
+      case 'amounts':
+        return `How many of ${frame.card.name}'s counters?`;
       case 'order':
         return frame.place === 'top'
           ? 'Put the cards back on top of the library in any order'
@@ -52,7 +56,45 @@
     mask = 0;
     search = '';
     tseq = frame?.kind === 'triggers' ? frame.items.map((t) => t.num) : [];
+    take = {};
   });
+
+  // --- Counters: for a cost (118.3), or how many of each kind; one dialog for what is asked one at a time -
+  let take = $state<Record<string, number>>({});
+  const at = (id: string, k: string) => `${id}|${k}`;
+  const taken = $derived(Object.values(take).reduce((a, b) => a + b, 0));
+  const takenFrom = $derived(new Set(Object.entries(take).filter(([, n]) => n > 0).map(([key]) => key.split('|')[0])));
+  function bump(id: string, k: string, have: number, d: number) {
+    if (frame?.kind === 'counters') {
+      if (d > 0 && taken >= frame.count) return;
+      if (d > 0 && frame.one && takenFrom.size && !takenFrom.has(id)) return;
+    }
+    take = { ...take, [at(id, k)]: Math.max(0, Math.min(have, (take[at(id, k)] ?? 0) + d)) };
+  }
+  function confirmCounters() {
+    if (frame?.kind !== 'counters') return;
+    // Underneath: a permanent, then (if it has several kinds) which kind, for each counter.
+    for (const [key, n] of Object.entries(take)) {
+      const [id, kind] = key.split('|');
+      for (let i = 0; i < n; i++) {
+        const o = game.state?.pending?.options.find((x) => x.obj === id);
+        if (!o) return;
+        game.respond(o.i);
+        const k = game.state?.pending?.options.find((x) => x.num !== null && x.label === kind);
+        if (k && game.state?.pending?.frame?.kind === 'options') game.respond(k.i);
+      }
+    }
+  }
+  function confirmAmounts() {
+    if (frame?.kind !== 'amounts') return;
+    game.answerSequence(
+      frame.kinds.map(([k]) => (st: State) => {
+        const f = st.pending?.frame;
+        if (f?.kind !== 'amounts' || f.current !== k) return undefined;
+        return st.pending!.options.find((o) => o.num === (take[at(f.card.id, k)] ?? 0));
+      }),
+    );
+  }
 
   // --- Cards: a pick (any order) or an arrangement (order matters) -----------------------------
   type Tile = { id: string; card: PickCard | null; label: string };
@@ -64,6 +106,17 @@
     return p.options
       .filter((o) => o.obj && !seen.has(o.obj) && seen.add(o.obj))
       .map((o) => ({ id: o.obj!, card: known.get(o.obj!) ?? null, label: o.label }));
+  });
+  // Yours first, then each other player's, when the cards are more than one player's (proliferate, a sweeper).
+  const groups = $derived.by((): { title: string; tiles: Tile[] }[] => {
+    const seats = [...new Set(tiles.map((t) => t.card?.controller ?? null))];
+    if (seats.length < 2 || !p) return [{ title: '', tiles }];
+    const me = p.decider;
+    const order = [...seats].sort((a, b) => (a === me ? -1 : b === me ? 1 : (a ?? 9) - (b ?? 9)));
+    return order.map((seat) => ({
+      title: seat === me ? 'Yours' : seat === null ? 'Others' : `Player ${seat + 1}'s`,
+      tiles: tiles.filter((t) => (t.card?.controller ?? null) === seat),
+    }));
   });
   const count = $derived(frame?.kind === 'pick' || frame?.kind === 'order' ? frame.count : 0);
   const upto = $derived(frame?.kind === 'pick' || frame?.kind === 'order' ? frame.upto : false);
@@ -142,6 +195,10 @@
         return frame.any ? { label: 'Confirm', ok: !!maskOpt, go: () => maskOpt && game.respond(maskOpt.i) } : null;
       case 'triggers':
         return { label: 'Confirm', ok: true, go: confirmTriggers };
+      case 'counters':
+        return { label: 'Confirm', ok: taken === frame.count, go: confirmCounters };
+      case 'amounts':
+        return { label: 'Confirm', ok: true, go: confirmAmounts };
       default:
         return null;
     }
@@ -203,8 +260,10 @@
               {:else}{verb} the cards in order.{/if}
             </p>
           {/if}
+          {#each groups as grp (grp.title)}
+          {#if grp.title}<div class="group">{grp.title}</div>{/if}
           <div class="grid">
-            {#each tiles as t (t.id)}
+            {#each grp.tiles as t (t.id)}
               {@const at = seq.indexOf(t.id)}
               <button
                 class="tile"
@@ -219,6 +278,7 @@
               </button>
             {/each}
           </div>
+          {/each}
           {#if frame.kind === 'order' && seq.length}
             <div class="lane">
               {#each seq as id, i (id)}
@@ -250,6 +310,28 @@
                 {#each numbered as o (o.i)}<button class="mode" onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
               {/if}
             </div>
+          </div>
+        {:else if frame.kind === 'counters' || frame.kind === 'amounts'}
+          {@const items = frame.kind === 'counters' ? frame.items : [{ card: frame.card, kinds: frame.kinds }]}
+          <div class="ctrs">
+            {#each items as it (it.card.id)}
+              {@const off = frame.kind === 'counters' && frame.one && takenFrom.size > 0 && !takenFrom.has(it.card.id)}
+              <div class="crow" class:off>
+                <div class="mini" use:zoomable={it.card}>{@render face(it.card, it.card.name)}</div>
+                <div class="kinds">
+                  <b>{it.card.name}</b>
+                  {#each it.kinds as [k, have] (k)}
+                    {@const n = take[at(it.card.id, k)] ?? 0}
+                    <div class="kind">
+                      <button onclick={() => bump(it.card.id, k, have, -1)} disabled={n === 0} aria-label="Fewer">−</button>
+                      <span class="n">{n}</span>
+                      <button onclick={() => bump(it.card.id, k, have, 1)} disabled={n >= have || off || (frame.kind === 'counters' && taken >= frame.count)} aria-label="More">+</button>
+                      <span>{k} <span class="hint">of {have}</span></span>
+                    </div>
+                  {/each}
+                </div>
+              </div>
+            {/each}
           </div>
         {:else if frame.kind === 'triggers'}
           <p class="hint">Arrange them: <b>the first resolves first</b> (it goes on the stack last).</p>
@@ -287,6 +369,7 @@
         {/if}
       </div>
 
+      {#if frame.kind === 'counters'}<div class="count">{taken} / {frame.count} counters</div>{/if}
       {#if frame.kind === 'pick'}<div class="count">{seq.length} / {count} selected</div>{/if}
       {#if hasFooter}
       <footer>
@@ -430,6 +513,49 @@
   .hint {
     color: #b9ad90;
     margin: 0 0 12px;
+  }
+  .group {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 10px 0 6px;
+  }
+  .group:first-child {
+    margin-top: 0;
+  }
+  .ctrs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .crow {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .crow.off {
+    opacity: 0.45;
+  }
+  .kinds {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .kind {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .kind button {
+    min-width: 34px;
+    min-height: 30px;
+  }
+  .kind .n {
+    min-width: 18px;
+    text-align: center;
+    font-weight: 800;
   }
   .grid {
     display: grid;
