@@ -1,0 +1,7 @@
+name: Chart a Course
+oracle_id: 05878e49-93ad-4144-9c50-a0bb86126c2e
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Draw two cards. Then discard a card unless you attacked this turn.

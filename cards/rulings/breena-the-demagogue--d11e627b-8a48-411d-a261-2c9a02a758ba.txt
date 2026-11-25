@@ -1,0 +1,7 @@
+name: Breena, the Demagogue
+oracle_id: d11e627b-8a48-411d-a261-2c9a02a758ba
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Breena's triggered ability will trigger even if you control no creatures.
+- 2021-04-16 (wotc): If the attacking player is one of your opponents and has less life than the player being attacked, then the condition is satisfied.
+- 2021-04-16 (wotc): You choose which creature to put +1/+1 counters on as the ability is resolving. Once you make the choice, no player may take actions until the counters are placed.

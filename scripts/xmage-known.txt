@@ -18,6 +18,8 @@ single/cmr/AlenaKessigTrapperTest.java::test_alena	engine: a spell is offered (a
 single/fin/ViviOrnitierTest.java::test_NoPower	engine: a spell is offered (and rolled back) while a computed amount of mana is zero (as in test_alena)
 abilities/keywords/EchoTest.java::testEchoTriggerChecksIdentity	runner: pays the old Riders' echo, which the script doesn't answer (optional, 118.12a); only the Mountains it taps differ
 single/bfz/UginsInsightTest.java::test_greatest_4	runner: the scripted scry choices are taken in another order than the card asks them (its other cases pass)
+single/spm/MultiversalPassageTest.java::testMultiversalPassage	runner: the basic land type is asked as a number, which the script answers with its name (with the number, the game passes)
+control/GainControlTargetEffectTest.java::testKeepControlOfMutavault	runner: "you may choose not to untap" is answered the other way round (XMage asks whether to untap)
 triggers/AbattoirGhoulTest.java::testAbattoirGhoulEffect	runner: the attacker's combat damage division between two blockers (510.1c) isn't scripted
 single/m21/AlpineHoundmasterTest.java::searchCur	runner: the script's targets are for one search of two names; ours are two searches, in the text's order
 prevention/TestOfFaithTest.java::testOneAttackerTwoBlockerOneUsingFaith	runner: the attacker's combat damage division between two blockers (510.1c) isn't scripted; XMage's AI divides differently

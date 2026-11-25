@@ -1,0 +1,9 @@
+name: Ob Nixilis, the Fallen
+oracle_id: 154104b7-4125-4276-8bc7-9a6edfe48cb9
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Creature — Demon
+power/toughness: 3/3
+oracle_text:
+  Landfall — Whenever a land you control enters, you may have target player lose 3 life. If you do, put three +1/+1 counters on Ob Nixilis.
+keywords: Landfall

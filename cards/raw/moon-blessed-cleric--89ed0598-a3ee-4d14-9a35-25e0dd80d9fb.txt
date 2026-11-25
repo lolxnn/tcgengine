@@ -1,0 +1,8 @@
+name: Moon-Blessed Cleric
+oracle_id: 89ed0598-a3ee-4d14-9a35-25e0dd80d9fb
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Elf Cleric
+power/toughness: 3/2
+oracle_text:
+  Divine Intervention — When this creature enters, you may search your library for an enchantment card, reveal it, then shuffle and put that card on top.

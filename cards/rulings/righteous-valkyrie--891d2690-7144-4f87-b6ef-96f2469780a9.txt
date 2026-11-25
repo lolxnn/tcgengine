@@ -1,0 +1,6 @@
+name: Righteous Valkyrie
+oracle_id: 891d2690-7144-4f87-b6ef-96f2469780a9
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): Because damage remains marked on creatures until the damage is removed as the turn ends, nonlethal damage dealt to creatures you control may become lethal if your life total drops below 7 life more than your starting life total or if Righteous Valkyrie leaves the battlefield that turn.
+- 2021-02-05 (wotc): The amount of life you gain is equal to the Angel or Cleric's toughness as the triggered ability resolves. If the Angel or Cleric is no longer on the battlefield at that time, use its toughness from when it was last on the battlefield.

@@ -1,0 +1,5 @@
+name: Colossal Grave-Reaver
+oracle_id: df8e0d1b-b47c-4807-9c9b-84dcec835254
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): All three of the milled cards are put into your graveyard at the same time. If there is more than one creature card among those cards, the last ability triggers only once.

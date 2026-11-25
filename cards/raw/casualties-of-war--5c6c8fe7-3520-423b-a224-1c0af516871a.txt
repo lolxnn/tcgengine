@@ -1,0 +1,12 @@
+name: Casualties of War
+oracle_id: 5c6c8fe7-3520-423b-a224-1c0af516871a
+layout: normal
+mana_cost: {2}{B}{B}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Choose one or more —
+  • Destroy target artifact.
+  • Destroy target creature.
+  • Destroy target enchantment.
+  • Destroy target land.
+  • Destroy target planeswalker.

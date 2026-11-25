@@ -1,0 +1,10 @@
+name: Harvester of Souls
+oracle_id: 5987ce77-10ad-4871-900a-5a005fcf4955
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Demon
+power/toughness: 5/5
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  Whenever another nontoken creature dies, you may draw a card.
+keywords: Deathtouch

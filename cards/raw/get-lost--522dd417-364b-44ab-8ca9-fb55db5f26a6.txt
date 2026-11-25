@@ -1,0 +1,8 @@
+name: Get Lost
+oracle_id: 522dd417-364b-44ab-8ca9-fb55db5f26a6
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Destroy target creature, enchantment, or planeswalker. Its controller creates two Map tokens. (They're artifacts with "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.")
+keywords: Explore

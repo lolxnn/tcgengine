@@ -1,0 +1,8 @@
+name: Lazotep Quarry
+oracle_id: 0d2fa39a-9cac-4a1f-bb1e-b6162e6d5169
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Except for the listed exceptions, the token created by Lazotep Quarry's last ability copies exactly what was printed on the original card and nothing else. It doesn't copy any information about the object that card was before it was put into your graveyard.
+- 2024-06-07 (wotc): If a card copied by the token had any "when [this creature] enters the battlefield" abilities, the token also has those abilities and will trigger them when it's created. Similarly, any "as [this creature] enters the battlefield" or "[this creature] enters the battlefield with" abilities that the token has copied will also work.
+- 2024-06-07 (wotc): If the copied card has {X} in its mana cost, {X} is 0.
+- 2024-06-07 (wotc): The token is a Zombie instead of its other creature types, and it's black instead of its other colors. These are copiable values of the token that other effects may copy.

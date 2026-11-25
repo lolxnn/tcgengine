@@ -1,0 +1,14 @@
+(card "Power Fist"
+  (oracle-id "bdfcf7df-8c06-4abe-af41-eccabb9fc2c8")
+  (cost {1}{G})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has trample and "Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it."
+  (static
+    (affect (enchanted)
+      (add-ability (keyword trample))
+      (add-ability
+        (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+          (put-counters this +1/+1 n)))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

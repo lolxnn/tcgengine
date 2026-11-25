@@ -1,0 +1,12 @@
+name: Commandeer
+oracle_id: ad7d854b-d303-40eb-acd6-03a8023e05e7
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): After Commandeer resolves, you control the targeted spell. Any instance of "you" in that spell's text now refers to you, "an opponent" refers to one of your opponents, and so on. The change of control happens before new targets are chosen, so any targeting restrictions such as "target opponent" or "target creature you control" are now made in reference to you, not the spell's original controller. You may either change those targets to be legal in reference to you, or, if those are the spell's only targets, the spell doesn't resolve for having illegal targets. When the spell resolves, any illegal targets are unaffected by it and you make all decisions the spell's effect calls for.
+- 2006-07-15 (wotc): If the targeted spell has a triggered ability that copies it (for example, replicate or storm), the copies will be controlled by the player who cast that spell.
+- 2006-07-15 (wotc): If you don't have two cards of the right color in your hand, you can't choose to cast the spell using the alternative cost.
+- 2006-07-15 (wotc): If you gain control of an instant or sorcery spell with Commandeer, it will still be put into its owner's graveyard when it resolves.
+- 2006-07-15 (wotc): You can't exile a card from your hand to pay for itself. At the time you would pay costs, that card is on the stack, not in your hand.
+- 2006-07-15 (wotc): You may change any of the targeted spell's targets. If you change a target, you must choose a legal target for the spell. If you can't, you must leave the target the same (even if that target is now illegal).
+- 2006-07-15 (wotc): You may pay the alternative cost rather than the card's mana cost. Any additional costs are paid as normal.
+- 2007-02-01 (wotc): If you Commandeer a spell for which buyback has been paid, the card returns to its owner's hand.

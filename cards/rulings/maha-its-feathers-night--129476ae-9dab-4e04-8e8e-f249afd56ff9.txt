@@ -1,0 +1,6 @@
+name: Maha, Its Feathers Night
+oracle_id: 129476ae-9dab-4e04-8e8e-f249afd56ff9
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Effects that modify a creature’s power and/or toughness, such as the effect of Overprotect, will apply to the creature no matter when they started to take effect. The same is true for counters that change its power and/or toughness and effects that switch its power and toughness.
+- 2024-07-26 (wotc): Maha’s last ability overwrites all previous effects that set those creatures’ base toughness to specific values. Any toughness-setting effects that start to apply afterward will overwrite this effect.

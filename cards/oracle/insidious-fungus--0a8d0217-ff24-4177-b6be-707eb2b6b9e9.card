@@ -1,0 +1,18 @@
+(card "Insidious Fungus"
+  (oracle-id "0a8d0217-ff24-4177-b6be-707eb2b6b9e9")
+  (cost {G})
+  (types creature)
+  (subtypes fungus)
+  (pt 1 2)
+  ; {2}, Sacrifice this creature: Choose one —
+  ; • Destroy target artifact.
+  ; • Destroy target enchantment.
+  ; • Draw a card. Then you may put a land card from your hand onto the battlefield tapped.
+  (activated (cost {2} (sacrifice s (permanents (is this))))
+    (choose-one
+      (mode (target t (permanents artifact)) (destroy t))
+      (mode (target t (permanents enchantment)) (destroy t))
+      (mode
+        (draw you 1)
+        (choose c (cards-in you hand land) :by you :up-to 1)
+        (move c :to battlefield :tapped)))))

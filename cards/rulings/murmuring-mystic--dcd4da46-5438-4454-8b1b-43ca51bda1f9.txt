@@ -1,0 +1,5 @@
+name: Murmuring Mystic
+oracle_id: dcd4da46-5438-4454-8b1b-43ca51bda1f9
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): Murmuring Mystic's triggered ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

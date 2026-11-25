@@ -1,0 +1,8 @@
+name: Multiversal Passage
+oracle_id: 17770eeb-ecbf-4510-af2d-acececfbe146
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, choose a basic land type. Then you may pay 2 life. If you don't, it enters tapped.
+  This land is the chosen type.

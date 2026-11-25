@@ -1,0 +1,8 @@
+name: Sunhome, Fortress of the Legion
+oracle_id: a9f8344c-1705-4254-81d6-aa05e0c69c29
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {2}{R}{W}, {T}: Target creature gains double strike until end of turn.

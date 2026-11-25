@@ -1,0 +1,12 @@
+(card "Goldvein Pick"
+  (oracle-id "c1624d10-8838-4af8-aea1-a96c0fe6fd6b")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; Whenever equipped creature deals combat damage to a player, create a Treasure token.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+    (create-treasures 1))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

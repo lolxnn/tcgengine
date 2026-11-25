@@ -1,0 +1,8 @@
+name: Dreamstone Hedron
+oracle_id: 0e2575be-c596-4c8c-bf07-7941ca065721
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}{C}{C}.
+  {3}, {T}, Sacrifice this artifact: Draw three cards.

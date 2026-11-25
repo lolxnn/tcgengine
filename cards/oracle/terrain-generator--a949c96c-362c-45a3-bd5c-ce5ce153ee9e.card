@@ -1,0 +1,9 @@
+(card "Terrain Generator"
+  (oracle-id "a949c96c-362c-45a3-bd5c-ce5ce153ee9e")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: You may put a basic land card from your hand onto the battlefield tapped.
+  (activated (cost {2} (tap))
+    (choose c (cards-in you hand (and land (supertype basic))) :by you :up-to 1)
+    (move c :to battlefield :tapped)))

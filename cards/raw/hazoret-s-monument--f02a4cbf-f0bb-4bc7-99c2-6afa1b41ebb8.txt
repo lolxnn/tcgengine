@@ -1,0 +1,8 @@
+name: Hazoret's Monument
+oracle_id: f02a4cbf-f0bb-4bc7-99c2-6afa1b41ebb8
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact
+oracle_text:
+  Red creature spells you cast cost {1} less to cast.
+  Whenever you cast a creature spell, you may discard a card. If you do, draw a card.

@@ -1,0 +1,9 @@
+name: Halo Fountain
+oracle_id: 36a9de4c-8073-475d-8679-e50844eef09e
+layout: normal
+mana_cost: {2}{W}
+type_line: Artifact
+oracle_text:
+  {W}, {T}, Untap a tapped creature you control: Create a 1/1 green and white Citizen creature token.
+  {W}{W}, {T}, Untap two tapped creatures you control: Draw a card.
+  {W}{W}{W}{W}{W}, {T}, Untap fifteen tapped creatures you control: You win the game.

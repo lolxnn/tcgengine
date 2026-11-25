@@ -1,0 +1,11 @@
+name: Dragonlord Dromoka
+oracle_id: 82cdd612-3322-4372-810f-1ff106ea8e6a
+layout: normal
+mana_cost: {4}{G}{W}
+type_line: Legendary Creature — Elder Dragon
+power/toughness: 5/7
+oracle_text:
+  This spell can't be countered.
+  Flying, lifelink
+  Your opponents can't cast spells during your turn.
+keywords: Flying, Lifelink

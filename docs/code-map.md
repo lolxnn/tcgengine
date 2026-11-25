@@ -132,7 +132,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/frames/mod.rs`** (826 lines): Procedures as frames on the one continuation stack (v0.5 §5.2).
   - types: `Frame`, `Mulligan`, `Damage`, `Next`
   - fns: `step_frame`, `handle`, `legal_into`, `playable_lands`, `playable_elsewhere`, `land_back`, `playable_land_backs`, `land_play_left`, `land_check`, `move_to`, `whiles`, `turn_face_up`, `unlock_door`
-- **`src/frames/sba.rs`** (221 lines): State-based actions (704) and the end of the game (104).
+- **`src/frames/sba.rs`** (231 lines): State-based actions (704) and the end of the game (104).
   - fns: `sba_events`, `check_game_over`, `has_mod`, `legend_violation`
 - **`src/frames/start.rs`** (183 lines): Starting the game (103): the first player, opening hands, mulligans (103.5), and cards revealed from the opening hand (103.6).
   - fns: `hand`, `opponents`, `step_start`, `step_opening_hand`, `step_mulligan`
@@ -147,7 +147,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/interp/eval.rs`** (1171 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
   - types: `Departed`
   - fns: `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `enters_trigger`, `cast_x`, `power_or_lki`, `controller_or_lki`, `matches`, `matches_in`, `count_turn_matches`, `with_departed`, `players_now`, `drop`, `names_of`
-- **`src/interp/exec.rs`** (1001 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
+- **`src/interp/exec.rs`** (1012 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
   - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `ask_wait`, `start_pay`, `capture`, `handle_program`, `retarget_events`, `spell_targets`, `ask_new_target`, `grant_args_now`
 - **`src/interp/mod.rs`** (461 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Acted`, `Prog`, `ProgFrame`

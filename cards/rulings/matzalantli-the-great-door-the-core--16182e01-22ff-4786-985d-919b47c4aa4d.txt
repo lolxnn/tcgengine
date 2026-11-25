@@ -1,0 +1,8 @@
+name: Matzalantli, the Great Door // The Core
+oracle_id: 16182e01-22ff-4786-985d-919b47c4aa4d
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Cards with the ability word "fathomless descent" have abilities that care how many permanent cards are in your graveyard.
+- 2023-11-10 (wotc): Some descend triggered abilities include intervening "if" clauses (i.e. "if you have [four or eight] permanent cards in your graveyard" in the middle of the ability). Each of these abilities checks your graveyard at the moment it would trigger to see if it does. If you don't have the required number of permanent cards in your graveyard at that time, the ability doesn't trigger at all. If it does trigger, it will check again as it tries to resolve. If you don't have the required number of permanent cards in your graveyard at that time, the ability won't resolve and none of its effects will happen.
+- 2023-11-10 (wotc): The Core's activated ability is a mana ability. It doesn't use the stack and can't be responded to.
+- 2023-11-10 (wotc): Transforming Matzalantli doesn't cause it to leave the battlefield. It also doesn't cause it to become untapped.

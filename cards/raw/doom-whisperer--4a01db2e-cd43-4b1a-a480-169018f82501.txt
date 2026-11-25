@@ -1,0 +1,10 @@
+name: Doom Whisperer
+oracle_id: 4a01db2e-cd43-4b1a-a480-169018f82501
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Nightmare Demon
+power/toughness: 6/6
+oracle_text:
+  Flying, trample
+  Pay 2 life: Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Flying, Surveil, Trample

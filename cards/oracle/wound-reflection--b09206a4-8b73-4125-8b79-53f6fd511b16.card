@@ -1,0 +1,9 @@
+(card "Wound Reflection"
+  (oracle-id "b09206a4-8b73-4125-8b79-53f6fd511b16")
+  (cost {5}{B})
+  (types enchantment)
+  ; At the beginning of each end step, each opponent loses life equal to the life they lost this turn. (Damage causes loss of life.)
+  ; (Ruling: the amount is read as the ability resolves.)
+  (triggered (step-begins end)
+    (together (for-each p (opponents)
+      (lose-life p (life-lost-this-turn p))))))

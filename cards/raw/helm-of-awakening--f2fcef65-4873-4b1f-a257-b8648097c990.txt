@@ -1,0 +1,7 @@
+name: Helm of Awakening
+oracle_id: f2fcef65-4873-4b1f-a257-b8648097c990
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Spells cost {1} less to cast.

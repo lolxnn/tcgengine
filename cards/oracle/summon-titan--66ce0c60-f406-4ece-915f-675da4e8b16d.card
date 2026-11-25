@@ -1,0 +1,20 @@
+(card "Summon: Titan"
+  (oracle-id "66ce0c60-f406-4ece-915f-675da4e8b16d")
+  (cost {3}{G}{G})
+  (types enchantment creature)
+  (subtypes saga giant)
+  (pt 7 7)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I — Mill five cards.
+  (chapter 1 (mill you 5))
+  ; II — Return all land cards from your graveyard to the battlefield tapped.
+  (chapter 2 (move (cards-in you graveyard land) :to battlefield :tapped))
+  ; III — Until end of turn, another target creature you control gains trample and gets +X/+X, where X is the number of lands you control.
+  ; (X is calculated only once, as the ability resolves: ruling.)
+  (chapter 3
+    (target t (permanents (and creature other (controlled-by you))))
+    (let n (count (permanents (and land (controlled-by you)))))
+    (effect :end-of-turn (affect t (add-ability (keyword trample)) (modify-pt n n))))
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample))

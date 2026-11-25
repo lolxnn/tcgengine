@@ -1,0 +1,7 @@
+name: Defense Grid
+oracle_id: 22ba474e-f6e6-450d-a4cf-0739f0b51079
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Each spell costs {3} more to cast except during its controller's turn.

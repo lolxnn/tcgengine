@@ -1,0 +1,10 @@
+name: Twisted Landscape
+oracle_id: db659cae-2078-423e-a6ed-63898dbab87f
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Sacrifice this land: Search your library for a basic Swamp, Mountain, or Forest card, put it onto the battlefield tapped, then shuffle.
+  Cycling {B}{R}{G} ({B}{R}{G}, Discard this card: Draw a card.)
+keywords: Cycling

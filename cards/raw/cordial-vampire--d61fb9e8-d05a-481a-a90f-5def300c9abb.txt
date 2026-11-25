@@ -1,0 +1,8 @@
+name: Cordial Vampire
+oracle_id: d61fb9e8-d05a-481a-a90f-5def300c9abb
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Vampire
+power/toughness: 1/1
+oracle_text:
+  Whenever this creature or another creature dies, put a +1/+1 counter on each Vampire you control.

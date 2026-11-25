@@ -1,0 +1,10 @@
+(card "Shinka, the Bloodsoaked Keep"
+  (oracle-id "255b937f-c9c9-4ae9-815e-17418eba0602")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; {R}, {T}: Target legendary creature gains first strike until end of turn.
+  (activated (cost {R} (tap))
+    (target t (permanents (and creature (supertype legendary))))
+    (effect :end-of-turn (affect t (add-ability (keyword first-strike))))))

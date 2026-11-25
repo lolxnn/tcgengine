@@ -1,0 +1,5 @@
+name: Threefold Thunderhulk
+oracle_id: b8020a8b-557b-465d-865d-b59fecd7abc1
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If Threefold Thunderhulk leaves the battlefield while its triggered ability is on the stack, use its power as it last existed on the battlefield to determine how many Gnomes to create.

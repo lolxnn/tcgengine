@@ -1,0 +1,7 @@
+name: Scheming Symmetry
+oracle_id: 6dfb50d7-359b-4644-90e3-7ecdacee7c12
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Choose two target players. Each of them searches their library for a card, then shuffles and puts that card on top.

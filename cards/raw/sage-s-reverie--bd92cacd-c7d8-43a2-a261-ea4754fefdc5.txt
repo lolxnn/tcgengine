@@ -1,0 +1,10 @@
+name: Sage's Reverie
+oracle_id: bd92cacd-c7d8-43a2-a261-ea4754fefdc5
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, draw a card for each Aura you control that's attached to a creature.
+  Enchanted creature gets +1/+1 for each Aura you control that's attached to a creature.
+keywords: Enchant

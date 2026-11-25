@@ -1,0 +1,9 @@
+name: Juri, Master of the Revue
+oracle_id: 3364bad6-6d0a-4141-b410-86e3d9e1916e
+layout: normal
+mana_cost: {B}{R}
+type_line: Legendary Creature — Human Shaman
+power/toughness: 1/1
+oracle_text:
+  Whenever you sacrifice a permanent, put a +1/+1 counter on Juri.
+  When Juri dies, it deals damage equal to its power to any target.

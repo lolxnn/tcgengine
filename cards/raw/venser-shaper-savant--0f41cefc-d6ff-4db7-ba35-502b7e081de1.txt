@@ -1,0 +1,10 @@
+name: Venser, Shaper Savant
+oracle_id: 0f41cefc-d6ff-4db7-ba35-502b7e081de1
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  When Venser enters, return target spell or permanent to its owner's hand.
+keywords: Flash

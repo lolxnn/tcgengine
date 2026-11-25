@@ -1,0 +1,5 @@
+name: Harvester of Souls
+oracle_id: 5987ce77-10ad-4871-900a-5a005fcf4955
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If another nontoken creature dies at the same time as Harvester of Souls, its ability triggers for that creature.

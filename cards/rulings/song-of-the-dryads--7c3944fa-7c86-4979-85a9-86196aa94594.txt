@@ -1,0 +1,6 @@
+name: Song of the Dryads
+oracle_id: 7c3944fa-7c86-4979-85a9-86196aa94594
+source: Scryfall rulings API
+
+- 2014-11-07 (wotc): If the permanent was an Aura or an Equipment, it becomes unattached from whatever it was attached to.
+- 2014-11-07 (wotc): The enchanted permanent loses any card types, subtypes, and colors it previously had. It keeps any supertypes it had and its name remains unchanged. It gains “{T}: Add {G}” and loses all other abilities from its rules text. It will still have any abilities it gained from other effects.

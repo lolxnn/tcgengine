@@ -1,0 +1,10 @@
+name: Hero's Blade
+oracle_id: e6bcd25d-39b6-4619-8a27-9f3d87f4a17b
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +3/+2.
+  Whenever a legendary creature you control enters, you may attach this Equipment to it.
+  Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

@@ -1,0 +1,13 @@
+(card "Cryptbreaker"
+  (oracle-id "16f75a65-d067-4f79-81b9-833c373cf4d2")
+  (cost {B})
+  (types creature)
+  (subtypes zombie)
+  (pt 1 1)
+  ; {1}{B}, {T}, Discard a card: Create a 2/2 black Zombie creature token.
+  (activated (cost {1}{B} (tap) (discard d (cards-in you hand)))
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
+  ; Tap three untapped Zombies you control: You draw a card and lose 1 life.
+  (activated (cost (tap-untapped s (permanents (and (subtype zombie) (controlled-by you))) :count 3))
+    (draw you 1)
+    (lose-life you 1)))

@@ -1,0 +1,10 @@
+(card "Thirst for Knowledge"
+  (oracle-id "939e6f71-185e-41f2-9d54-72cce06f1dce")
+  (cost {2}{U})
+  (types instant)
+  ; Draw three cards. Then discard two cards unless you discard an artifact card.
+  (spell
+    (draw you 3)
+    (unless-pays you (cost (discard d (cards-in you hand artifact)))
+      (choose c (cards-in you hand) :by you :count 2)
+      (discard c))))

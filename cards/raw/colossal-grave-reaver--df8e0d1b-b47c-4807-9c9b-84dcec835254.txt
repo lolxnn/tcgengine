@@ -1,0 +1,11 @@
+name: Colossal Grave-Reaver
+oracle_id: df8e0d1b-b47c-4807-9c9b-84dcec835254
+layout: normal
+mana_cost: {6}{B}{G}
+type_line: Creature — Dragon
+power/toughness: 7/6
+oracle_text:
+  Flying
+  Whenever this creature enters or attacks, mill three cards.
+  Whenever one or more creature cards are put into your graveyard from your library, put one of them onto the battlefield.
+keywords: Flying, Mill

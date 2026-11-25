@@ -1,0 +1,8 @@
+name: Terrain Generator
+oracle_id: a949c96c-362c-45a3-bd5c-ce5ce153ee9e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}: You may put a basic land card from your hand onto the battlefield tapped.

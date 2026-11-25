@@ -1,0 +1,9 @@
+name: Witness Protection
+oracle_id: a5f5e71e-83a7-468d-829a-6392b764c76e
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature loses all abilities and is a green and white Citizen creature with base power and toughness 1/1 named Legitimate Businessperson. (It loses all other colors, card types, creature types, and names.)
+keywords: Enchant

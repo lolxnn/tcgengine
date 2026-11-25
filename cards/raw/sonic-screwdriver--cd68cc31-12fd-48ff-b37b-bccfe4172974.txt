@@ -1,0 +1,11 @@
+name: Sonic Screwdriver
+oracle_id: cd68cc31-12fd-48ff-b37b-bccfe4172974
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add one mana of any color.
+  {1}, {T}: Untap another target artifact.
+  {2}, {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  {3}, {T}: Target creature can't be blocked this turn.
+keywords: Scry

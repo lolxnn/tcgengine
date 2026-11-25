@@ -1,0 +1,8 @@
+(card "Homunculus Horde"
+  (oracle-id "b3c69bf4-880f-4198-a67c-87d23d9c3d41")
+  (cost {3}{U})
+  (types creature)
+  (subtypes homunculus)
+  (pt 2 2)
+  ; Whenever you draw your second card each turn, create a token that's a copy of this creature.
+  (triggered (draws you) :nth 2 (create-token-copy this)))

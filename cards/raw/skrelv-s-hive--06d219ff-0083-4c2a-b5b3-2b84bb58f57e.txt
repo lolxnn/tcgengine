@@ -1,0 +1,9 @@
+name: Skrelv's Hive
+oracle_id: 06d219ff-0083-4c2a-b5b3-2b84bb58f57e
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, you lose 1 life and create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
+  Corrupted — As long as an opponent has three or more poison counters, creatures you control with toxic have lifelink.
+keywords: Corrupted

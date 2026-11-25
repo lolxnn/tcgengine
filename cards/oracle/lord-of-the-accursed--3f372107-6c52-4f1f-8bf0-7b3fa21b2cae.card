@@ -1,0 +1,11 @@
+(card "Lord of the Accursed"
+  (oracle-id "3f372107-6c52-4f1f-8bf0-7b3fa21b2cae")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 3)
+  ; Other Zombies you control get +1/+1.
+  (static (affect (permanents (and (subtype zombie) other (controlled-by you))) (modify-pt 1 1)))
+  ; {1}{B}, {T}: All Zombies gain menace until end of turn.
+  (activated (cost {1}{B} (tap))
+    (effect :end-of-turn (affect (permanents (subtype zombie)) (add-ability (keyword menace))))))

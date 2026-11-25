@@ -1,0 +1,16 @@
+(card "Sonic Screwdriver"
+  (oracle-id "cd68cc31-12fd-48ff-b37b-bccfe4172974")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {1}, {T}: Untap another target artifact.
+  (activated (cost {1} (tap))
+    (target t (permanents (and artifact other)))
+    (untap t))
+  ; {2}, {T}: Scry 1.
+  (activated (cost {2} (tap)) (scry you 1))
+  ; {3}, {T}: Target creature can't be blocked this turn.
+  (activated (cost {3} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (unblockable)))))

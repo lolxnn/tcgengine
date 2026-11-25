@@ -1,0 +1,6 @@
+name: Teferi's Puzzle Box
+oracle_id: 37abcc92-9466-47ea-9e0b-5eda2eb62c8e
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If you have more than one of these, each effect triggers separately.
+- 2004-10-04 (wotc): You do your normal draw before this ability is put on the stack.

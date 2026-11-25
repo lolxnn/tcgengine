@@ -1,0 +1,11 @@
+(card "Bennie Bracks, Zoologist"
+  (oracle-id "17bd7ef7-8b4b-4a2d-a667-c751e10e2a47")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf druid)
+  (pt 3 2)
+  ; Convoke
+  (keyword convoke)
+  ; At the beginning of each end step, if you created a token this turn, draw a card.
+  (triggered (step-begins end) :if (> (this-turn (tokens-created you)) 0) (draw you 1)))

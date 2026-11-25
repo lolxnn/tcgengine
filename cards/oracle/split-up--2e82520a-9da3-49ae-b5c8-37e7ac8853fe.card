@@ -1,0 +1,11 @@
+(card "Split Up"
+  (oracle-id "2e82520a-9da3-49ae-b5c8-37e7ac8853fe")
+  (cost {1}{W}{W})
+  (types sorcery)
+  ; Choose one —
+  ; • Destroy all tapped creatures.
+  ; • Destroy all untapped creatures.
+  (spell
+    (choose-one
+      (mode (destroy (permanents (and creature tapped))))
+      (mode (destroy (permanents (and creature untapped)))))))

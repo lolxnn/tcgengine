@@ -1,0 +1,7 @@
+name: Temple Bell
+oracle_id: fc8032e9-c83a-4cf9-92e1-b1d2d9642695
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Each player draws a card.

@@ -1,0 +1,16 @@
+(card "Silver Shroud Costume"
+  (oracle-id "b40138c3-48bc-4825-ae48-5fea95304088")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Flash
+  (keyword flash)
+  ; When this Equipment enters, attach it to target creature you control. That creature gains shroud until end of turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)
+    (effect :end-of-turn (affect t (add-ability (keyword shroud)))))
+  ; Equipped creature can't be blocked.
+  (static (affect (enchanted) (unblockable)))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

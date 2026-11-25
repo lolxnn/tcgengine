@@ -1,0 +1,10 @@
+name: Goldvein Pick
+oracle_id: c1624d10-8838-4af8-aea1-a96c0fe6fd6b
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1.
+  Whenever equipped creature deals combat damage to a player, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Treasure, Equip

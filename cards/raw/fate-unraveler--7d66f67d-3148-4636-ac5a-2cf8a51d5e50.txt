@@ -1,0 +1,8 @@
+name: Fate Unraveler
+oracle_id: 7d66f67d-3148-4636-ac5a-2cf8a51d5e50
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment Creature — Hag
+power/toughness: 3/4
+oracle_text:
+  Whenever an opponent draws a card, this creature deals 1 damage to that player.

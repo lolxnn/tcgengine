@@ -1,0 +1,6 @@
+name: Terrain Generator
+oracle_id: a949c96c-362c-45a3-bd5c-ce5ce153ee9e
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Putting a land onto the battlefield this way does not count as your one land play for the turn.
+- 2007-05-01 (wotc): Putting the card onto the battlefield is optional. When the ability resolves, you can choose not to.

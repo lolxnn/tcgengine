@@ -1,0 +1,8 @@
+(card "Dictate of Kruphix"
+  (oracle-id "be74a4c1-d569-4203-b28a-3e2ac6a82990")
+  (cost {1}{U}{U})
+  (types enchantment)
+  ; Flash
+  (keyword flash)
+  ; At the beginning of each player's draw step, that player draws an additional card.
+  (triggered (step-begins draw) (draw (active-player) 1)))

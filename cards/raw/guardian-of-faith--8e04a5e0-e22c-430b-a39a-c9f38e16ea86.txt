@@ -1,0 +1,11 @@
+name: Guardian of Faith
+oracle_id: 8e04a5e0-e22c-430b-a39a-c9f38e16ea86
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Spirit Knight
+power/toughness: 3/2
+oracle_text:
+  Flash
+  Vigilance
+  When this creature enters, any number of other target creatures you control phase out. (Treat them and anything attached to them as though they don't exist until their controller's next turn.)
+keywords: Vigilance, Flash

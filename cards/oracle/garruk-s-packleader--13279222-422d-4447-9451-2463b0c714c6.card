@@ -1,0 +1,8 @@
+(card "Garruk's Packleader"
+  (oracle-id "13279222-422d-4447-9451-2463b0c714c6")
+  (cost {4}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 4)
+  ; Whenever another creature you control with power 3 or greater enters, you may draw a card.
+  (triggered (enters x (and creature other (controlled-by you) (power >= 3))) (may :by you (draw you 1))))

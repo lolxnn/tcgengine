@@ -1,0 +1,6 @@
+name: Sunhome, Fortress of the Legion
+oracle_id: a9f8344c-1705-4254-81d6-aa05e0c69c29
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): If you give double strike to a creature after either first-strike or normal combat damage has been dealt, it won't help that creature deal any additional combat damage.
+- 2005-10-01 (wotc): If you give double strike to a creature with first strike after first-strike combat damage has been dealt, that creature will also deal damage during the normal combat damage step.

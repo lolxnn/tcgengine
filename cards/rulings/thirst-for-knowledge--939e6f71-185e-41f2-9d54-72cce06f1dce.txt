@@ -1,0 +1,6 @@
+name: Thirst for Knowledge
+oracle_id: 939e6f71-185e-41f2-9d54-72cce06f1dce
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): You can discard either one artifact card or two cards which may or may not be artifacts. If you really want to, you can discard two artifact cards.
+- 2026-06-19 (wotc): You can discard either one artifact card or two cards which may or may not be artifacts. If you really want to, you can discard two artifact cards.

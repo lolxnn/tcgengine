@@ -1,0 +1,8 @@
+name: Garruk's Packleader
+oracle_id: 13279222-422d-4447-9451-2463b0c714c6
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Beast
+power/toughness: 4/4
+oracle_text:
+  Whenever another creature you control with power 3 or greater enters, you may draw a card.

@@ -1,0 +1,12 @@
+(card "Leaf-Crowned Visionary"
+  (oracle-id "ef693b9f-11e3-49bf-8387-b8f480b9007a")
+  (cost {G}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; Other Elves you control get +1/+1.
+  (static (affect (permanents (and (subtype elf) other (controlled-by you))) (modify-pt 1 1)))
+  ; Whenever you cast an Elf spell, you may pay {G}. If you do, draw a card.
+  (triggered (casts s (subtype elf) :by you)
+    (as paid (pay (cost {G}) :by you :optional))
+    (if paid (draw you 1))))

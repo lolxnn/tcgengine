@@ -1,0 +1,9 @@
+(card "Cordial Vampire"
+  (oracle-id "d61fb9e8-d05a-481a-a90f-5def300c9abb")
+  (cost {B}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 1 1)
+  ; Whenever this creature or another creature dies, put a +1/+1 counter on each Vampire you control.
+  (triggered (dies x creature)
+    (put-counters (permanents (and (subtype vampire) (controlled-by you))) +1/+1 1)))

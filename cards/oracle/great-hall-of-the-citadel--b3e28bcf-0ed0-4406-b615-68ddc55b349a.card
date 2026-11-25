@@ -1,0 +1,8 @@
+(card "Great Hall of the Citadel"
+  (oracle-id "b3e28bcf-0ed0-4406-b615-68ddc55b349a")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add two mana in any combination of colors. Spend this mana only to cast legendary spells.
+  (activated (cost {1} (tap))
+    (for-each i 2 (add-mana you (one-of W U B R G) :only (and spell (supertype legendary))))))

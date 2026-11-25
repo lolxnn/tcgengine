@@ -1,0 +1,11 @@
+name: Korvold, Fae-Cursed King
+oracle_id: 9ae669dd-7e60-4649-b96e-35da28be641a
+layout: normal
+mana_cost: {2}{B}{R}{G}
+type_line: Legendary Creature — Dragon Noble
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever Korvold enters or attacks, sacrifice another permanent.
+  Whenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card.
+keywords: Flying

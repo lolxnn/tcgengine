@@ -1,0 +1,6 @@
+name: Cauldron of Essence
+oracle_id: a2f8cde8-bf7b-4234-89f0-a95f9dc937e3
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): Because targets are chosen before costs are paid, the target of Cauldron of Essence's last ability can't be the creature sacrificed to pay its cost.
+- 2026-03-20 (wotc): If one or more creatures you control die at the same time that Cauldron of Essence leaves the battlefield, its first ability triggers once for each of those creatures.

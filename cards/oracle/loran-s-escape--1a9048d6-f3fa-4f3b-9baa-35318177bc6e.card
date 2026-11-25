@@ -1,0 +1,9 @@
+(card "Loran's Escape"
+  (oracle-id "1a9048d6-f3fa-4f3b-9baa-35318177bc6e")
+  (cost {W})
+  (types instant)
+  ; Target artifact or creature gains hexproof and indestructible until end of turn. Scry 1.
+  (spell
+    (target t (permanents (or artifact creature)))
+    (effect :end-of-turn (affect t (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))
+    (scry you 1)))

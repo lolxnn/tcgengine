@@ -1,0 +1,9 @@
+(card "Dreamstone Hedron"
+  (oracle-id "0e2575be-c596-4c8c-bf07-7941ca065721")
+  (cost {6})
+  (types artifact)
+  ; {T}: Add {C}{C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C}{C}))
+  ; {3}, {T}, Sacrifice this artifact: Draw three cards.
+  (activated (cost {3} (tap) (sacrifice s (permanents (is this))))
+    (draw you 3)))

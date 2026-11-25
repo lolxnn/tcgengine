@@ -1,0 +1,10 @@
+(card "Fists of Flame"
+  (oracle-id "e05abb6b-e9f4-4d9e-ad1e-7805ebc09914")
+  (cost {1}{R})
+  (types instant)
+  ; Draw a card. Until end of turn, target creature gains trample and gets +1/+0 for each card you've drawn this turn.
+  (spell
+    (target t creature-permanent)
+    (draw you 1)
+    (let n (this-turn (draws you)))
+    (effect :end-of-turn (affect t (add-ability (keyword trample)) (modify-pt n 0)))))

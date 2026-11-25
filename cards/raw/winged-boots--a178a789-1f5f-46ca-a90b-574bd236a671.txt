@@ -1,0 +1,9 @@
+name: Winged Boots
+oracle_id: a178a789-1f5f-46ca-a90b-574bd236a671
+layout: normal
+mana_cost: {1}{U}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has flying and ward {4}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {4}.)
+  Equip {1}
+keywords: Equip

@@ -1,0 +1,7 @@
+name: Deafening Silence
+oracle_id: 6284ef01-d17d-4584-aecb-1b841ae638e5
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Deafening Silence will look at the entire turn to see if a player has cast a noncreature spell yet that turn, even if Deafening Silence wasn't on the battlefield when that spell was cast. Notably, you can't cast Deafening Silence and then cast another noncreature spell that turn.
+- 2019-10-04 (wotc): If you cast a noncreature spell that was countered, you can't cast another noncreature spell that turn.
+- 2019-10-04 (wotc): Players may cast any number of creature spells plus one noncreature spell each turn.

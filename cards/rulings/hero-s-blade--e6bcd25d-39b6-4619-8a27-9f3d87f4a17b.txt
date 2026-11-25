@@ -1,0 +1,6 @@
+name: Hero's Blade
+oracle_id: e6bcd25d-39b6-4619-8a27-9f3d87f4a17b
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): The triggered ability will trigger when one of the Gods from Theros block enters the battlefield only if your devotion is high enough that it's a creature when it enters. If Hero's Blade is attached to a God that stops being a creature (or any creature that stops being a creature), it will become unattached.
+- 2020-11-10 (wotc): If the legendary creature that entered the battlefield leaves the battlefield before Hero's Blade becomes attached, Hero's Blade stays as it was. If it's already attached to another creature, it remains attached to that creature.

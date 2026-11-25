@@ -131,7 +131,12 @@ the engine can express far more cards than are written.
    the card in the graveyard it had left: the blind form was right). Fixed: a copy's new targets could repeat "another
    target" (707.10c); restricted mana already in the pool didn't count for the largest X (106.6). Open: one target for
    each player (`:one-each`) isn't checked again on resolution (608.2b): Protector of the Wastes, and "for each opponent"
-   cards when a target changes hands between opponents; tokens' names leave out "Token" (111.4).
+   cards when a target changes hands between opponents; tokens' names leave out "Token" (111.4); with Nissa, Who Shakes
+   the World, an opponent is offered spells their Forests can't pay for. Ranks 1,820–2,000 (`edhrec-1820`, the last of
+   the top 2,000): 108 of 120; conversion 735,000, blind check of 14 188,000, 68 scenarios 364,000 and two more. Fixed:
+   what is attached and no longer an Aura, Equipment or Fortification becomes unattached (704.5p; closes
+   `prose/unattach-non-attachment-permanent`, whose cards are unattempted again); a changed target can't make an
+   unchanged one illegal (115.7d).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

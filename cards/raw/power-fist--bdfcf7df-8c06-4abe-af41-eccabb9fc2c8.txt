@@ -1,0 +1,9 @@
+name: Power Fist
+oracle_id: bdfcf7df-8c06-4abe-af41-eccabb9fc2c8
+layout: normal
+mana_cost: {1}{G}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has trample and "Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it."
+  Equip {2}
+keywords: Equip

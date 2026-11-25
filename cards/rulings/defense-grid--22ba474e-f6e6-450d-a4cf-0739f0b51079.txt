@@ -1,0 +1,6 @@
+name: Defense Grid
+oracle_id: 22ba474e-f6e6-450d-a4cf-0739f0b51079
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The additional cost can be reduced by effects that reduce costs, such as Sapphire Medallion.
+- 2006-05-01 (wotc): In Two-Headed Giant, spells don't cost extra on your own turn.

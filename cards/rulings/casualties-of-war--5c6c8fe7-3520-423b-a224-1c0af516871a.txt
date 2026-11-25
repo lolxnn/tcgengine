@@ -1,0 +1,6 @@
+name: Casualties of War
+oracle_id: 5c6c8fe7-3520-423b-a224-1c0af516871a
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Each target permanent is destroyed in the order specified. Abilities that trigger when one is destroyed won't be put onto the stack until Casualties of War has finished resolving.
+- 2019-05-03 (wotc): You can choose any number of the modes for Casualties of War, but you can't choose a mode more than once.

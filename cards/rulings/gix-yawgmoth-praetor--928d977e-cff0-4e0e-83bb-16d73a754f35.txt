@@ -1,0 +1,7 @@
+name: Gix, Yawgmoth Praetor
+oracle_id: 928d977e-cff0-4e0e-83bb-16d73a754f35
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): If a spell you cast this way has an {X} in its mana cost, you must choose 0 for X.
+- 2022-10-14 (wotc): You may play a land this way only during your own turn and only if you have not yet played a land this turn.
+- 2022-10-14 (wotc): You must play the cards as you resolve the last ability. You can't wait and play them later.

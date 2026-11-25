@@ -1,0 +1,6 @@
+(card "Evacuation"
+  (oracle-id "fdd94383-b573-439a-8e1c-925af887c5a6")
+  (cost {3}{U}{U})
+  (types instant)
+  ; Return all creatures to their owners' hands.
+  (spell (move (permanents creature) :to hand)))

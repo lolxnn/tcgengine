@@ -1,0 +1,11 @@
+name: Elenda's Hierophant
+oracle_id: cb99c675-adc5-4dad-8be8-524f5f921213
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Vampire Cleric
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Whenever you gain life, put a +1/+1 counter on this creature.
+  When this creature dies, create X 1/1 white Vampire creature tokens with lifelink, where X is its power.
+keywords: Flying

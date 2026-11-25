@@ -1,0 +1,10 @@
+name: Valgavoth's Lair
+oracle_id: 660d44a2-391a-416c-b46c-ddcc3739f527
+layout: normal
+mana_cost: 
+type_line: Enchantment Land
+oracle_text:
+  Hexproof
+  This land enters tapped. As it enters, choose a color.
+  {T}: Add one mana of the chosen color.
+keywords: Hexproof

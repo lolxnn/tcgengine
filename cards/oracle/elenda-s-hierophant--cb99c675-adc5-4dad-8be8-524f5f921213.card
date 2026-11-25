@@ -1,0 +1,15 @@
+(card "Elenda's Hierophant"
+  (oracle-id "cb99c675-adc5-4dad-8be8-524f5f921213")
+  (cost {2}{W})
+  (types creature)
+  (subtypes vampire cleric)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Whenever you gain life, put a +1/+1 counter on this creature.
+  (triggered (gains-life p you) (put-counters this +1/+1 1))
+  ; When this creature dies, create X 1/1 white Vampire creature tokens with lifelink, where X is its power.
+  ; (Its power as it last existed on the battlefield, 603.10a.)
+  (triggered (dies x (is this))
+    (create-tokens (power x)
+      (token "Vampire" (types creature) (subtypes vampire) (colors white) (pt 1 1) (keyword lifelink)))))

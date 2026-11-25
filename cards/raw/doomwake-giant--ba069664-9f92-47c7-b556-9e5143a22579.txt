@@ -1,0 +1,9 @@
+name: Doomwake Giant
+oracle_id: ba069664-9f92-47c7-b556-9e5143a22579
+layout: normal
+mana_cost: {4}{B}
+type_line: Enchantment Creature — Giant
+power/toughness: 4/6
+oracle_text:
+  Constellation — Whenever this creature or another enchantment you control enters, creatures your opponents control get -1/-1 until end of turn.
+keywords: Constellation

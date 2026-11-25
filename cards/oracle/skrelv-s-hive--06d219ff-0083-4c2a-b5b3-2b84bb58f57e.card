@@ -1,0 +1,12 @@
+(card "Skrelv's Hive"
+  (oracle-id "06d219ff-0083-4c2a-b5b3-2b84bb58f57e")
+  (cost {1}{W})
+  (types enchantment)
+  ; At the beginning of your upkeep, you lose 1 life and create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
+  (triggered (step-begins upkeep :of you)
+    (lose-life you 1)
+    (create-tokens 1
+      (token "Phyrexian Mite" (types artifact creature) (subtypes phyrexian mite) (pt 1 1) (keyword toxic 1) (static (affect this (cant-block))))))
+  ; Corrupted — As long as an opponent has three or more poison counters, creatures you control with toxic have lifelink.
+  (static :if (some-player q (opponents) (>= (counters q poison) 3))
+    (affect (permanents (and creature (has toxic) (controlled-by you))) (add-ability (keyword lifelink)))))

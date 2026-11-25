@@ -1,0 +1,5 @@
+name: Wedding Ring
+oracle_id: 0c34e962-99d9-4163-b852-4f61886546aa
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): The trigger conditions of Wedding Ring's second and third abilities care about opponents who control any artifact named Wedding Ring, not just the token copy created by its first ability.

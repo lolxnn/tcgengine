@@ -1,0 +1,6 @@
+name: Zacama, Primal Calamity
+oracle_id: 23270e4a-a222-4ffb-a946-d0e20d665187
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): Zacama's triggered ability triggers if you cast it from any zone. It doesn't trigger if you put Zacama onto the battlefield without casting it.
+- 2023-07-28 (wotc): Zacama's damage-dealing ability can be activated during combat, perhaps targeting a creature blocking it. If all creatures blocking Zacama are destroyed, its combat damage is assigned to the player, planeswalker, or battle it's attacking because of trample. If the blocking creatures are dealt nonlethal damage, that damage is considered when assigning trample damage.

@@ -1,0 +1,13 @@
+(card "Bloodline Pretender"
+  (oracle-id "51d6d164-6e5f-4be3-8f09-433e0b8d4c6b")
+  (cost {3})
+  (types artifact creature)
+  (subtypes shapeshifter)
+  (pt 2 2)
+  ; Changeling
+  (keyword changeling)
+  ; As this creature enters, choose a creature type.
+  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; Whenever another creature you control of the chosen type enters, put a +1/+1 counter on this creature.
+  (triggered (enters x (and creature other (controlled-by you) (subtype-value (chosen))))
+    (put-counters this +1/+1 1)))

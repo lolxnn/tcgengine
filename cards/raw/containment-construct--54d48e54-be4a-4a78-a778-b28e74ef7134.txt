@@ -1,0 +1,8 @@
+name: Containment Construct
+oracle_id: 54d48e54-be4a-4a78-a778-b28e74ef7134
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Construct
+power/toughness: 2/1
+oracle_text:
+  Whenever you discard a card, you may exile that card from your graveyard. If you do, you may play that card this turn.

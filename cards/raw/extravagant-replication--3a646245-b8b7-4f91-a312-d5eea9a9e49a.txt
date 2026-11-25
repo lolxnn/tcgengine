@@ -1,0 +1,7 @@
+name: Extravagant Replication
+oracle_id: 3a646245-b8b7-4f91-a312-d5eea9a9e49a
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, create a token that's a copy of another target nonland permanent you control.

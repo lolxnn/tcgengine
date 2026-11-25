@@ -1,0 +1,5 @@
+name: Demonic Counsel
+oracle_id: 712e3479-722c-40a1-9b61-d5bdde93042b
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): In the case where Demonic Counsel's delirium ability allows you to search your library for any card, you won't have to reveal that card. (You could, but as your demonic counsel, I wouldn't advise it.)

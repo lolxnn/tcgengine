@@ -1,0 +1,12 @@
+(card "Shattered Landscape"
+  (oracle-id "7fbad3f2-66f6-4e3a-b9e0-1ddbcd94d42a")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Sacrifice this land: Search your library for a basic Mountain, Plains, or Swamp card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (search c you library (and (supertype basic) (or (subtype mountain) (subtype plains) (subtype swamp))) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you))
+  ; Cycling {R}{W}{B} ({R}{W}{B}, Discard this card: Draw a card.)
+  (keyword cycling {R}{W}{B}))

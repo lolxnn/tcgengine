@@ -1,0 +1,10 @@
+(card "Harvester of Souls"
+  (oracle-id "5987ce77-10ad-4871-900a-5a005fcf4955")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 5 5)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever another nontoken creature dies, you may draw a card.
+  (triggered (dies d (and creature other (not token))) (may :by you (draw you 1))))

@@ -1,0 +1,11 @@
+name: Angel of Vitality
+oracle_id: 635fe908-6f58-4c9e-ac55-0775a7c6f278
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Angel
+power/toughness: 2/2
+oracle_text:
+  Flying
+  If you would gain life, you gain that much life plus 1 instead.
+  This creature gets +2/+2 as long as you have 25 or more life.
+keywords: Flying

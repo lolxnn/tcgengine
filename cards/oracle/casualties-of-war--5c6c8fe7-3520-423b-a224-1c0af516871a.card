@@ -1,0 +1,17 @@
+(card "Casualties of War"
+  (oracle-id "5c6c8fe7-3520-423b-a224-1c0af516871a")
+  (cost {2}{B}{B}{G}{G})
+  (types sorcery)
+  ; Choose one or more —
+  ; • Destroy target artifact.
+  ; • Destroy target creature.
+  ; • Destroy target enchantment.
+  ; • Destroy target land.
+  ; • Destroy target planeswalker.
+  (spell
+    (choose-one :one-or-more
+      (mode (target a (permanents artifact)) (destroy a))
+      (mode (target c (permanents creature)) (destroy c))
+      (mode (target e (permanents enchantment)) (destroy e))
+      (mode (target l (permanents land)) (destroy l))
+      (mode (target p (permanents planeswalker)) (destroy p)))))

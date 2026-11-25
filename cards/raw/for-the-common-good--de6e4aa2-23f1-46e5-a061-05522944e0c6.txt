@@ -1,0 +1,7 @@
+name: For the Common Good
+oracle_id: de6e4aa2-23f1-46e5-a061-05522944e0c6
+layout: normal
+mana_cost: {X}{X}{G}
+type_line: Sorcery
+oracle_text:
+  Create X tokens that are copies of target token you control. Then tokens you control gain indestructible until your next turn. You gain 1 life for each token you control.

@@ -1,0 +1,8 @@
+name: Murmuring Mystic
+oracle_id: dcd4da46-5438-4454-8b1b-43ca51bda1f9
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/5
+oracle_text:
+  Whenever you cast an instant or sorcery spell, create a 1/1 blue Bird Illusion creature token with flying.

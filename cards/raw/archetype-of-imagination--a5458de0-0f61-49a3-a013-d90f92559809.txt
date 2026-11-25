@@ -1,0 +1,9 @@
+name: Archetype of Imagination
+oracle_id: a5458de0-0f61-49a3-a013-d90f92559809
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Enchantment Creature — Human Wizard
+power/toughness: 3/2
+oracle_text:
+  Creatures you control have flying.
+  Creatures your opponents control lose flying and can't have or gain flying.

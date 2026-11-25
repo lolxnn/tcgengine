@@ -1,0 +1,10 @@
+(card "Doomwake Giant"
+  (oracle-id "ba069664-9f92-47c7-b556-9e5143a22579")
+  (cost {4}{B})
+  (types enchantment creature)
+  (subtypes giant)
+  (pt 4 6)
+  ; Constellation — Whenever this creature or another enchantment you control enters, creatures your opponents control get -1/-1 until end of turn.
+  (triggered (enters x (or (is this) (and enchantment (controlled-by you))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -1 -1)))))

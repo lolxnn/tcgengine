@@ -1,0 +1,29 @@
+(card "Matzalantli, the Great Door"
+  (oracle-id "16182e01-22ff-4786-985d-919b47c4aa4d")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  ; {T}: Draw a card, then discard a card.
+  (activated (cost (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; {4}, {T}: Transform Matzalantli. Activate only if there are four or more permanent types among cards in your graveyard.
+  ; (Each permanent type counts 1 if a card there has it: max-over is 0 for none. Kindred, instant and
+  ; sorcery aren't permanent types, 110.4.)
+  (activated (cost {4} (tap))
+    :if (>= (+ (+ (+ (max-over c (cards-in you graveyard artifact) 1)
+                     (max-over c (cards-in you graveyard battle) 1))
+                  (+ (max-over c (cards-in you graveyard creature) 1)
+                     (max-over c (cards-in you graveyard enchantment) 1)))
+               (+ (max-over c (cards-in you graveyard land) 1)
+                  (max-over c (cards-in you graveyard planeswalker) 1)))
+            4)
+    (transform this))
+  (back-face "The Core"
+    (supertypes legendary)
+    (types land)
+    ; Fathomless descent — {T}: Add X mana of any one color, where X is the number of permanent cards in your graveyard.
+    (activated (cost (tap))
+      (add-mana you (one-of W U B R G)
+        :times (count (cards-in you graveyard (or artifact battle creature enchantment land planeswalker)))))))

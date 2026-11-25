@@ -1,0 +1,20 @@
+(card "Abundance"
+  (oracle-id "eccc9a54-2b56-4a02-9926-258d5b2e25fb")
+  (cost {2}{G}{G})
+  (types enchantment)
+  ; If you would draw a card, you may instead choose land or nonland and reveal cards from the top of your library until you reveal a card of the chosen kind. Put that card into your hand and put all other cards revealed this way on the bottom of your library in any order.
+  ; (The choice: 0 land, 1 nonland. If no card of that kind is there, the whole library is revealed and put
+  ; back in any order: ruling.)
+  (static
+    (replace (draws p you) :may you
+      (instead
+        (choose-number k :by you :max 1)
+        (let cs (union (when (= k 0) (library-until you land))
+                       (when (= k 1) (library-until you (not land)))))
+        (let found (union (when (= k 0) (objects library (and (is cs) land)))
+                          (when (= k 1) (objects library (and (is cs) (not land))))))
+        (reveal cs)
+        (move found :to hand)
+        (let rest (objects library (and (is cs) (not (is found)))))
+        (choose order rest :by you :count (count rest) :in-order)
+        (move order :to library :position bottom)))))

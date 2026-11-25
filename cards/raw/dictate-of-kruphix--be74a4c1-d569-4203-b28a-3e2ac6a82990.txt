@@ -1,0 +1,9 @@
+name: Dictate of Kruphix
+oracle_id: be74a4c1-d569-4203-b28a-3e2ac6a82990
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  At the beginning of each player's draw step, that player draws an additional card.
+keywords: Flash

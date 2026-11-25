@@ -1,0 +1,13 @@
+(card "Ob Nixilis, the Fallen"
+  (oracle-id "154104b7-4125-4276-8bc7-9a6edfe48cb9")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes demon)
+  (pt 3 3)
+  ; Landfall — Whenever a land you control enters, you may have target player lose 3 life. If you do, put three +1/+1 counters on Ob Nixilis.
+  (triggered (enters x (and land (controlled-by you)))
+    (target p (players))
+    (may :by you
+      (lose-life p 3)
+      (put-counters this +1/+1 3))))

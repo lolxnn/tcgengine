@@ -1,0 +1,20 @@
+(card "Monster Manual"
+  (oracle-id "6d4e7943-1fdf-4085-8af0-658badbd0cb8")
+  (cost {3}{G})
+  (types artifact)
+  (subtypes book)
+  ; {1}{G}, {T}: You may put a creature card from your hand onto the battlefield.
+  (activated (cost {1}{G} (tap))
+    (choose c (cards-in you hand creature) :by you :up-to 1)
+    (move c :to battlefield))
+  ; Zoological Study {2}{G} — Sorcery — Adventure
+  (adventure "Zoological Study"
+    (cost {2}{G})
+    (types sorcery)
+    (subtypes adventure)
+    ; Mill five cards, then return a creature card milled this way to your hand. (Then exile this card. You may cast the artifact later from exile.)
+    ; (A milled card a replacement put elsewhere was still milled, 701.17c.)
+    (spell
+      (as m (mill you 5))
+      (choose c (objects any (and (is m) creature)) :by you)
+      (move c :to hand))))

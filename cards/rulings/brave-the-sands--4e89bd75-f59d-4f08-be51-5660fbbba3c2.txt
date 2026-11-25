@@ -1,0 +1,5 @@
+name: Brave the Sands
+oracle_id: 4e89bd75-f59d-4f08-be51-5660fbbba3c2
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): The last ability is cumulative. If you control an additional Brave the Sands, your creatures will each be able to block three creatures, and so on.

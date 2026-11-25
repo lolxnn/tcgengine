@@ -1,0 +1,10 @@
+name: Brawn
+oracle_id: 00876e98-d062-4a12-85e6-86a2b20cf867
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Incarnation
+power/toughness: 3/3
+oracle_text:
+  Trample
+  As long as this card is in your graveyard and you control a Forest, creatures you control have trample.
+keywords: Trample

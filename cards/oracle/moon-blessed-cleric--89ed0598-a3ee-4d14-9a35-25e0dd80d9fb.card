@@ -1,0 +1,13 @@
+(card "Moon-Blessed Cleric"
+  (oracle-id "89ed0598-a3ee-4d14-9a35-25e0dd80d9fb")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human elf cleric)
+  (pt 3 2)
+  ; Divine Intervention — When this creature enters, you may search your library for an enchantment card, reveal it, then shuffle and put that card on top.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library enchantment 1)
+      (reveal c)
+      (shuffle you)
+      (move c :to library :position top))))

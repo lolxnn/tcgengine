@@ -1,0 +1,10 @@
+(card "Herald of the Pantheon"
+  (oracle-id "9ef24a79-fade-4c38-b63c-22983206b4ad")
+  (cost {1}{G})
+  (types creature)
+  (subtypes centaur shaman)
+  (pt 2 2)
+  ; Enchantment spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell enchantment (controlled-by you)) 1))
+  ; Whenever you cast an enchantment spell, you gain 1 life.
+  (triggered (casts s enchantment :by you) (gain-life you 1)))

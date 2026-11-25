@@ -1,0 +1,12 @@
+(card "Brawn"
+  (oracle-id "00876e98-d062-4a12-85e6-86a2b20cf867")
+  (cost {3}{G})
+  (types creature)
+  (subtypes incarnation)
+  (pt 3 3)
+  ; Trample
+  (keyword trample)
+  ; As long as this card is in your graveyard and you control a Forest, creatures you control have trample.
+  (static :zone graveyard
+    :if (exists (permanents (and (subtype forest) (controlled-by you))))
+    (affect (permanents (and creature (controlled-by you))) (add-ability (keyword trample)))))

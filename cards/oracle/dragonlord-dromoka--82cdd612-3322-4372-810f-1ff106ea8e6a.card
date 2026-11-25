@@ -1,0 +1,14 @@
+(card "Dragonlord Dromoka"
+  (oracle-id "82cdd612-3322-4372-810f-1ff106ea8e6a")
+  (cost {4}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dragon)
+  (pt 5 7)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Your opponents can't cast spells during your turn.
+  (static :if (your-turn) (affect (opponents) (cant-cast any))))

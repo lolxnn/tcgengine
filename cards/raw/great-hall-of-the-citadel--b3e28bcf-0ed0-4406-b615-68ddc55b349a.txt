@@ -1,0 +1,8 @@
+name: Great Hall of the Citadel
+oracle_id: b3e28bcf-0ed0-4406-b615-68ddc55b349a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add two mana in any combination of colors. Spend this mana only to cast legendary spells.

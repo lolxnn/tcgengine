@@ -1,0 +1,10 @@
+name: Sword of Forge and Frontier
+oracle_id: c6331ce3-21f7-4784-80fe-df1f541a4c46
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and has protection from red and from green.
+  Whenever equipped creature deals combat damage to a player, exile the top two cards of your library. You may play those cards this turn. You may play an additional land this turn.
+  Equip {2}
+keywords: Equip

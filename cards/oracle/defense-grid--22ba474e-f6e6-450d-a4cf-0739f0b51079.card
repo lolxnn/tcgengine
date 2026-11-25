@@ -1,0 +1,6 @@
+(card "Defense Grid"
+  (oracle-id "22ba474e-f6e6-450d-a4cf-0739f0b51079")
+  (cost {2})
+  (types artifact)
+  ; Each spell costs {3} more to cast except during its controller's turn.
+  (static (cost-increase (and spell (not (controlled-by (active-player)))) 3)))

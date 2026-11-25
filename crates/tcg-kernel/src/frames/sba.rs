@@ -74,10 +74,14 @@ impl Game {
         }
         // 704.5p, 303.4d: a creature attached to something becomes unattached (an Aura that is also a
         // creature then goes to the graveyard, 704.5m; a bestowed one ceases to be bestowed,
-        // 702.103f).
+        // 702.103f), and so does what is no Aura, Equipment or Fortification (an Equipment that Song of
+        // the Dryads made a Forest; found by a blind conversion).
         for &id in self.state.battlefield() {
             if let Some(from) = self.state.object(id).and_then(|o| o.attached)
-                && self.chars(id).is_some_and(|c| c.is(CardType::Creature))
+                && self.chars(id).is_some_and(|c| {
+                    c.is(CardType::Creature)
+                        || !c.subtypes.iter().any(|s| matches!(s.as_str(), "aura" | "equipment" | "fortification"))
+                })
             {
                 out.push((Cause::Sba, Event::Unattach { object: id, from }));
             }
@@ -117,6 +121,12 @@ impl Game {
         // 704.5m: an Aura attached to nothing, or to an illegal object or player.
         for &id in self.state.battlefield() {
             let Some(o) = self.state.object(id) else { continue };
+            // (One that isn't an Aura any more is none of this rule's: 704.5p.)
+            if !o.bestowed
+                && !self.chars(id).is_some_and(|c| c.subtypes.iter().any(|s| s == "aura") || c.is(CardType::Creature))
+            {
+                continue;
+            }
             if let Some(set) = self.enchant_players(o.card) {
                 let ctx = crate::interp::Ctx { this: id, you: self.controller(id), it: None };
                 let ok = o.attached_player.is_some_and(|p| {

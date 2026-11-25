@@ -1,0 +1,11 @@
+name: Multani, Yavimaya's Avatar
+oracle_id: 4b8bf64b-4800-45ff-81c6-2857f34999b5
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Legendary Creature — Elemental Avatar
+power/toughness: 0/0
+oracle_text:
+  Reach, trample
+  Multani gets +1/+1 for each land you control and each land card in your graveyard.
+  {1}{G}, Return two lands you control to their owner's hand: Return this card from your graveyard to your hand.
+keywords: Reach, Trample

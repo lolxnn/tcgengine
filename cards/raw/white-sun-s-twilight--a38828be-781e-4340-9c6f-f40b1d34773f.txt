@@ -1,0 +1,7 @@
+name: White Sun's Twilight
+oracle_id: a38828be-781e-4340-9c6f-f40b1d34773f
+layout: normal
+mana_cost: {X}{W}{W}
+type_line: Sorcery
+oracle_text:
+  You gain X life. Create X 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and "This token can't block." If X is 5 or more, destroy all other creatures. (Players dealt combat damage by a creature with toxic 1 also get a poison counter.)

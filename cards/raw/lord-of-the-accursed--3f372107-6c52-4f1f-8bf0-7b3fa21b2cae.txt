@@ -1,0 +1,9 @@
+name: Lord of the Accursed
+oracle_id: 3f372107-6c52-4f1f-8bf0-7b3fa21b2cae
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie
+power/toughness: 2/3
+oracle_text:
+  Other Zombies you control get +1/+1.
+  {1}{B}, {T}: All Zombies gain menace until end of turn.

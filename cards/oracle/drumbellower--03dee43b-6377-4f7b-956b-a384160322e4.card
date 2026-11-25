@@ -1,0 +1,10 @@
+(card "Drumbellower"
+  (oracle-id "03dee43b-6377-4f7b-956b-a384160322e4")
+  (cost {2}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Untap all creatures you control during each other player's untap step.
+  (static (affect (permanents (and creature (controlled-by you))) (untaps-during-others-untap-steps))))

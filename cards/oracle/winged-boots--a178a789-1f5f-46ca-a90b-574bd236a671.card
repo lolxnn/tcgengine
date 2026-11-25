@@ -1,0 +1,9 @@
+(card "Winged Boots"
+  (oracle-id "a178a789-1f5f-46ca-a90b-574bd236a671")
+  (cost {1}{U})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has flying and ward {4}.
+  (static (affect (enchanted) (add-ability (keyword flying)) (add-ability (keyword ward {4}))))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

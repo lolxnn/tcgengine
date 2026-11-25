@@ -1,0 +1,5 @@
+name: Cryptbreaker
+oracle_id: 16f75a65-d067-4f79-81b9-833c373cf4d2
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): You can tap any three untapped Zombies you control, including ones you haven’t controlled continuously since the beginning of your most recent turn, to pay the cost of Cryptbreaker’s second activated ability. This includes Cryptbreaker itself.

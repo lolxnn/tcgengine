@@ -1,0 +1,19 @@
+(card "Multani, Yavimaya's Avatar"
+  (oracle-id "4b8bf64b-4800-45ff-81c6-2857f34999b5")
+  (cost {4}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental avatar)
+  (pt 0 0)
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample)
+  ; Multani gets +1/+1 for each land you control and each land card in your graveyard.
+  (static
+    (affect this
+      (modify-pt
+        (+ (count (permanents (and land (controlled-by you)))) (count (cards-in you graveyard land)))
+        (+ (count (permanents (and land (controlled-by you)))) (count (cards-in you graveyard land))))))
+  ; {1}{G}, Return two lands you control to their owner's hand: Return this card from your graveyard to your hand.
+  (activated (cost {1}{G} (return-to-hand r (permanents (and land (controlled-by you))) :count 2)) :zone graveyard
+    (move this :to hand)))

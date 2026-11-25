@@ -1,0 +1,7 @@
+(card "Drownyard Temple"
+  (oracle-id "c30f9be4-c274-4ad0-b5d7-7d3421aa4277")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {3}: Return this card from your graveyard to the battlefield tapped.
+  (activated (cost {3}) :zone graveyard (move this :to battlefield :tapped)))

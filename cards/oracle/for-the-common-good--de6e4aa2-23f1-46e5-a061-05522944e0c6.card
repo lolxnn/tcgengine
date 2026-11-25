@@ -1,0 +1,11 @@
+(card "For the Common Good"
+  (oracle-id "de6e4aa2-23f1-46e5-a061-05522944e0c6")
+  (cost {X}{X}{G})
+  (types sorcery)
+  ; Create X tokens that are copies of target token you control. Then tokens you control gain indestructible until your next turn. You gain 1 life for each token you control.
+  (spell
+    (target t (permanents (and token (controlled-by you))))
+    (create-token-copy t :count x)
+    (effect :until-your-next-turn
+      (affect (permanents (and token (controlled-by you))) (add-ability (keyword indestructible))))
+    (gain-life you (count (permanents (and token (controlled-by you)))))))

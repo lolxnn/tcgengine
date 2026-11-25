@@ -1,0 +1,6 @@
+(card "Helm of Awakening"
+  (oracle-id "f2fcef65-4873-4b1f-a257-b8648097c990")
+  (cost {2})
+  (types artifact)
+  ; Spells cost {1} less to cast.
+  (static (cost-reduction any 1)))

@@ -1,0 +1,8 @@
+name: Commandeer
+oracle_id: ad7d854b-d303-40eb-acd6-03a8023e05e7
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Instant
+oracle_text:
+  You may exile two blue cards from your hand rather than pay this spell's mana cost.
+  Gain control of target noncreature spell. You may choose new targets for it. (If that spell is an artifact, enchantment, or planeswalker, the permanent enters under your control.)

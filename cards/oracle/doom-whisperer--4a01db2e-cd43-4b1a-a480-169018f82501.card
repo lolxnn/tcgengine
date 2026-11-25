@@ -1,0 +1,11 @@
+(card "Doom Whisperer"
+  (oracle-id "4a01db2e-cd43-4b1a-a480-169018f82501")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes nightmare demon)
+  (pt 6 6)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Pay 2 life: Surveil 2.
+  (activated (cost (pay-life 2)) (surveil you 2)))

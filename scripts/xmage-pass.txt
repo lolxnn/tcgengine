@@ -194,6 +194,7 @@ abilities/lose/LoseAbilityTest.java::testMultiGainTriggeredVsLoseAbility
 abilities/mana/SpendOnlyManaProducedByTest.java::castMyrSuperion
 abilities/mana/SpendOnlyManaProducedByTest.java::testImperiosaurPlayable
 abilities/oneshot/AllPermanentsOfKindTest.java::test_DamageByNonbasicLandsOfEachPlayer_SunspineLynx
+abilities/oneshot/AllPermanentsOfKindTest.java::test_DestroyAllOtherCreatures_WhiteSunsTwilight
 abilities/oneshot/ConditionalOneShotEffectTest.java::testDisintegrationWithArtifact
 abilities/oneshot/ConditionalOneShotEffectTest.java::testDisintegrationWithoutArtifact
 abilities/oneshot/OneShotNonTargetTest.java::ModeSelectionTest
@@ -423,10 +424,12 @@ cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Playable_AsLand
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Single_GlasspoolMimic_NormalPlay
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Single_MalakirRebirth
 cost/modification/CostModificationTest.java::AnimarSoulOfElementsTest
+cost/modification/CostModificationTest.java::testCard
 cost/modification/CostModificationTest.java::testCostReductionWithManaSourceRestrictionWorking
 cost/modification/CostReductionConditionPlayableTest.java::test_AnotherInstantOrSorceryThisTurn_MageDuel
 cost/modification/CostReductionConditionPlayableTest.java::test_CreatureAttackingYou_SwatAway
 cost/modification/CostReductionConditionPlayableTest.java::test_OpponentsControlCreatures_LashwhipPredator
+cost/modification/DefenseGridTest.java::testCostIncrease
 cost/modification/MonohybridCostReduceTest.java::test_CostReduction_First
 cost/modification/ThaliaGuardianOfThrabenTest.java::testShouldHaveEnoughMana
 cost/modification/ThaliaGuardianOfThrabenTest.java::testShouldNotHaveEnoughMana
@@ -452,6 +455,7 @@ enchantments/CircleOfAfflictionTest.java::testTwoAttackersDamageDifferentColors
 enchantments/MindsDilationTest.java::testExileNonLandCardAndCastIt
 enchantments/MindsDilationTest.java::testExileNonLandCardDontCastIt
 enchantments/SagaTest.java::testLoreCounterCount
+enchantments/SagesReverieTest.java::testNoCardDrawIfTargetIllegal
 enchantments/SpreadingSeasTest.java::testSpreadingRemovesOtherAbilities
 enchantments/SpreadingSeasTest.java::testSpreadingSeasWithUrzaLand
 enchantments/SpreadingSeasTest.java::testUtopiaSprawlWithSpreadingSeas
@@ -488,6 +492,7 @@ prevention/PreventDamageRemoveCountersTest.java::test_MagmaPummeler
 prevention/SwansOfBrynArgollTest.java::testSwansAgainstBanefire
 prevention/SwansOfBrynArgollTest.java::testSwansOfBrynArgollEffect
 protection/ProtectionTest.java::testProtectionFromColoredSpells
+replacement/DamageEffectsTest.java::testDamageIsDoubledWithLifelink
 replacement/DamageEffectsTest.java::testDamageToPlayer
 replacement/DoublingSeasonTest.java::test_Counters_ByTrigger
 replacement/DoublingSeasonTest.java::test_RiteOfReplication_TokensFromController_CanAttack
@@ -1264,6 +1269,7 @@ triggers/dies/BrainMaggotTest.java::testCardFromHandWillBeExiledAndReturn
 triggers/dies/ElendaTheDuskRoseTest.java::testAddCounter
 triggers/dies/FootlightFiendTest.java::test_GrizzlyBearBlocksFootlightFiend_BothDie
 triggers/dies/GainedDiesTriggersTest.java::testInfernalScarring
+triggers/dies/HarvesterOfSoulsTest.java::testDisabledEffectOnChangeZone
 triggers/dies/OmnathLocusOfRageTest.java::testDiesTriggeredAbility
 triggers/dies/OmnathLocusOfRageTest.java::testDiesTriggeredAbilityOnlyIfPresent
 triggers/dies/PutIntoGraveTest.java::testDiesTriggeredAbility

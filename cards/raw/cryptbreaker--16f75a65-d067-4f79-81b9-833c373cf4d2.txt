@@ -1,0 +1,9 @@
+name: Cryptbreaker
+oracle_id: 16f75a65-d067-4f79-81b9-833c373cf4d2
+layout: normal
+mana_cost: {B}
+type_line: Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  {1}{B}, {T}, Discard a card: Create a 2/2 black Zombie creature token.
+  Tap three untapped Zombies you control: You draw a card and lose 1 life.

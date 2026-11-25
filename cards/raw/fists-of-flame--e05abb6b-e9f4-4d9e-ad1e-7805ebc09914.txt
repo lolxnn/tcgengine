@@ -1,0 +1,7 @@
+name: Fists of Flame
+oracle_id: e05abb6b-e9f4-4d9e-ad1e-7805ebc09914
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Draw a card. Until end of turn, target creature gains trample and gets +1/+0 for each card you've drawn this turn. (A creature with trample can deal excess combat damage to the player or planeswalker it's attacking.)

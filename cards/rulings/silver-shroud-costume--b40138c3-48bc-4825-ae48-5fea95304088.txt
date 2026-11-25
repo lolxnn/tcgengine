@@ -1,0 +1,5 @@
+name: Silver Shroud Costume
+oracle_id: b40138c3-48bc-4825-ae48-5fea95304088
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): Attaching Silver Shroud Costume to a creature that has already been blocked won't cause it to become unblocked.

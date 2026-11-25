@@ -946,15 +946,26 @@ impl Game {
         let sctx = Ctx { this: data.ability.map_or(spell, |(s, _)| s), you: o.controller, it: None };
         let mut among = target_candidates(self, sctx, &data.env, &t.from);
         // 707.10c, 115.3: "another target" isn't what the earlier slots it names have now.
+        let mut taken = Vec::new();
         for b in &t.other_than {
-            if let Some(i) = slots.iter().position(|s| s.bind == *b)
-                && let Some(taken) = data.targets.get(i).copied().flatten()
-            {
-                among.retain(|x| *x != taken);
+            if let Some(i) = slots.iter().position(|s| s.bind == *b) {
+                taken.extend(data.targets.get(i).copied().flatten());
             }
         }
+        // 115.7d: nor what would leave a later slot that must be another with no target it could have.
+        for (i, s) in slots.iter().enumerate().skip(slot as usize + 1) {
+            if s.other_than.contains(&t.bind)
+                && let Some(later) = data.targets.get(i).copied().flatten()
+                && target_candidates(self, sctx, &data.env, &s.from).iter().all(|x| *x == later)
+            {
+                taken.push(later);
+            }
+        }
+        among.retain(|x| !taken.contains(x));
+        // (It may stay as it is, even illegal, unless a changed target makes it so, 115.7d.)
         if let Some(cur) = data.targets.get(slot as usize).copied().flatten()
             && !among.contains(&cur)
+            && !taken.contains(&cur)
         {
             among.push(cur);
         }

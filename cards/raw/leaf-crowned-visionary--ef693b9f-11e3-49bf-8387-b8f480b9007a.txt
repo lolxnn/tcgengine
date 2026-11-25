@@ -1,0 +1,9 @@
+name: Leaf-Crowned Visionary
+oracle_id: ef693b9f-11e3-49bf-8387-b8f480b9007a
+layout: normal
+mana_cost: {G}{G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  Other Elves you control get +1/+1.
+  Whenever you cast an Elf spell, you may pay {G}. If you do, draw a card.

@@ -1,0 +1,11 @@
+(card "Chart a Course"
+  (oracle-id "05878e49-93ad-4144-9c50-a0bb86126c2e")
+  (cost {1}{U})
+  (types sorcery)
+  ; Draw two cards. Then discard a card unless you attacked this turn.
+  ; (You attacked: you declared an attacking creature this turn.)
+  (spell
+    (draw you 2)
+    (if (= (this-turn (attacks a (controlled-by you))) 0)
+      (choose d (cards-in you hand) :by you :hidden)
+      (discard d))))

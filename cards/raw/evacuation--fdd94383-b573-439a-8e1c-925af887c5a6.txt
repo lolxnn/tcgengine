@@ -1,0 +1,7 @@
+name: Evacuation
+oracle_id: fdd94383-b573-439a-8e1c-925af887c5a6
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  Return all creatures to their owners' hands.

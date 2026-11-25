@@ -1,0 +1,5 @@
+name: Temur Sabertooth
+oracle_id: 8bf8e846-9d10-4dbc-a379-df37bb9fb6d4
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): You choose whether to return a creature and which creature to return as the activated ability resolves. This doesn't target any creature.

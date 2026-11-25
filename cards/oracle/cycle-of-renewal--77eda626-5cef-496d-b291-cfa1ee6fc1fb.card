@@ -1,0 +1,12 @@
+(card "Cycle of Renewal"
+  (oracle-id "77eda626-5cef-496d-b291-cfa1ee6fc1fb")
+  (cost {2}{G})
+  (types instant)
+  (subtypes lesson)
+  ; Sacrifice a land. Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (choose l (permanents (and land (controlled-by you))) :by you)
+    (sacrifice l)
+    (search c you library (and land (supertype basic)) 2)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

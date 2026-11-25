@@ -1,0 +1,5 @@
+name: Leaf-Crowned Visionary
+oracle_id: ef693b9f-11e3-49bf-8387-b8f480b9007a
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Leaf-Crowned Visionary's ability triggers when you cast an Elf spell, and it resolves before that spell resolves. You may pay {G} to draw a card even if the spell was countered or Leaf-Crowned Visionary was removed from the battlefield in response.

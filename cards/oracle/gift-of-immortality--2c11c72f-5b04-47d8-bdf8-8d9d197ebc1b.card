@@ -1,0 +1,16 @@
+(card "Gift of Immortality"
+  (oracle-id "2c11c72f-5b04-47d8-bdf8-8d9d197ebc1b")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When enchanted creature dies, return that card to the battlefield under its owner's control. Return this card to the battlefield attached to that creature at the beginning of the next end step.
+  ; (If the creature isn't on the battlefield then, this card stays in the graveyard: ruling.)
+  (triggered (dies d (and creature (is (enchanted))))
+    (let aura (new-object this))
+    (as m (move (new-object d) :to battlefield :under (owner-of d)))
+    (delayed (step-begins end) :once
+      (for-each k m
+        (if (and (holds k (and creature (in-zone battlefield))) (holds aura (in-zone graveyard)))
+          (move aura :to battlefield :attached-to k))))))

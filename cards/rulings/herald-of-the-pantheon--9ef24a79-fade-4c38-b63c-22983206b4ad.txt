@@ -1,0 +1,7 @@
+name: Herald of the Pantheon
+oracle_id: 9ef24a79-fade-4c38-b63c-22983206b4ad
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): Herald of the Pantheon can reduce alternative costs such as bestow costs.
+- 2015-06-22 (wotc): Herald of the Pantheon’s first ability can’t reduce the colored mana requirement of an enchantment spell.
+- 2015-06-22 (wotc): If there are additional costs to cast an enchantment spell, apply those before applying cost reductions.

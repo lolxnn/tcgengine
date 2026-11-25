@@ -1,0 +1,9 @@
+name: Korvold, Fae-Cursed King
+oracle_id: 9ae669dd-7e60-4649-b96e-35da28be641a
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): A legendary permanent that is put into a graveyard because of the "legend rule" isn't sacrificed.
+- 2019-10-04 (wotc): If you sacrifice Korvold, its last ability triggers. You won't put a +1/+1 counter on anything, but you'll draw a card.
+- 2019-10-04 (wotc): If you sacrifice a permanent as part of a spell or activated ability's cost, Korvold's last ability will resolve before that spell or ability.
+- 2019-10-04 (wotc): If you somehow control no other permanents, you can attack with Korvold. You won't sacrifice anything, and there's no penalty for being unable to do so.
+- 2019-10-04 (wotc): Korvold's last ability is a triggered ability, not an activated ability. It doesn't allow you to sacrifice a permanent whenever you want; rather, you need some other way of sacrificing permanents, such as Korvold's first triggered ability.

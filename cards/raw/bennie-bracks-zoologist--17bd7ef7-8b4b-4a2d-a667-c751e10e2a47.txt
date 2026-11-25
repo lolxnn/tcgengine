@@ -1,0 +1,10 @@
+name: Bennie Bracks, Zoologist
+oracle_id: 17bd7ef7-8b4b-4a2d-a667-c751e10e2a47
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Elf Druid
+power/toughness: 3/2
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  At the beginning of each end step, if you created a token this turn, draw a card.
+keywords: Convoke

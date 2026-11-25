@@ -1,0 +1,9 @@
+name: Wedding Ring
+oracle_id: 0c34e962-99d9-4163-b852-4f61886546aa
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, if it was cast, target opponent creates a token that's a copy of it.
+  Whenever an opponent who controls an artifact named Wedding Ring draws a card during their turn, you draw a card.
+  Whenever an opponent who controls an artifact named Wedding Ring gains life during their turn, you gain that much life.

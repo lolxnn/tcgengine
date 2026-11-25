@@ -1,0 +1,6 @@
+name: Gift of Immortality
+oracle_id: 2c11c72f-5b04-47d8-bdf8-8d9d197ebc1b
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): If the creature is no longer on the battlefield at the beginning of the next end step after it's returned to the battlefield, Gift of Immortality will remain in its owner's graveyard.
+- 2013-09-15 (wotc): If the enchanted creature is a token, neither it nor Gift of Immortality will return to the battlefield.

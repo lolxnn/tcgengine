@@ -1,0 +1,14 @@
+(card "Resplendent Angel"
+  (oracle-id "2ac93092-1a57-4cf7-8f03-1dca86d5c476")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of each end step, if you gained 5 or more life this turn, create a 4/4 white Angel creature token with flying and vigilance.
+  (triggered (step-begins end) :if (>= (life-gained-this-turn you) 5)
+    (create-tokens 1 (token "Angel" (types creature) (subtypes angel) (colors white) (pt 4 4) (keyword flying) (keyword vigilance))))
+  ; {3}{W}{W}{W}: Until end of turn, this creature gets +2/+2 and gains lifelink.
+  (activated (cost {3}{W}{W}{W})
+    (effect :end-of-turn (affect this (modify-pt 2 2) (add-ability (keyword lifelink))))))

@@ -1,0 +1,6 @@
+name: Cordial Vampire
+oracle_id: d61fb9e8-d05a-481a-a90f-5def300c9abb
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If Cordial Vampire dies at the same time as one or more other creatures, its ability triggers for each of them.
+- 2019-06-14 (wotc): If a Vampire you control is dealt lethal damage at the same time as another creature, they die at the same time. That Vampire can't receive a counter from Cordial Vampire's ability in time to save it.

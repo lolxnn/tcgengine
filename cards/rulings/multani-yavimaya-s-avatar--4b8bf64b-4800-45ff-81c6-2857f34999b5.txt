@@ -1,0 +1,6 @@
+name: Multani, Yavimaya's Avatar
+oracle_id: 4b8bf64b-4800-45ff-81c6-2857f34999b5
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): Multani's ability that modifies its power and toughness applies only while it's on the battlefield. In all other zones, it's a 0/0 creature card.
+- 2018-04-27 (wotc): To activate Multani's last ability, you must return lands you control from the battlefield to their owner's hand. Land cards in your graveyard can't be returned this way.

@@ -1,0 +1,11 @@
+(card "Refute"
+  (oracle-id "eb1dfa29-7371-4cb6-bfa2-16f7820b69be")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Counter target spell. Draw a card, then discard a card.
+  (spell
+    (target t (spells))
+    (counter t)
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

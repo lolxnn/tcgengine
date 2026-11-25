@@ -1,0 +1,12 @@
+(card "Angel of Vitality"
+  (oracle-id "635fe908-6f58-4c9e-ac55-0775a7c6f278")
+  (cost {2}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; If you would gain life, you gain that much life plus 1 instead.
+  (static (replace (gains-life p you :amount n) (modify (amount (+ n 1)))))
+  ; This creature gets +2/+2 as long as you have 25 or more life.
+  (static :if (>= (life you) 25) (affect this (modify-pt 2 2))))

@@ -1,0 +1,13 @@
+(card "Containment Construct"
+  (oracle-id "54d48e54-be4a-4a78-a778-b28e74ef7134")
+  (cost {2})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 2 1)
+  ; Whenever you discard a card, you may exile that card from your graveyard. If you do, you may play that card this turn.
+  ; (A discarded card leaves its owner's hand, 400.3: "you discard" is a card you own.)
+  (triggered (discarded d (owned-by you))
+    (if (holds d (in-zone graveyard))
+      (may :by you
+        (as e (exile d))
+        (effect :end-of-turn (affect e (may-play)))))))

@@ -1,0 +1,12 @@
+name: Sunbird's Invocation
+oracle_id: 10d482fd-e034-4187-b148-51fe15885360
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Casting Sunbird's Invocation won't cause its own ability to trigger.
+- 2017-09-29 (wotc): For spells with {X} in their mana costs, use the value chosen for X to determine the spell's mana value.
+- 2017-09-29 (wotc): If a revealed card in your library has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2017-09-29 (wotc): If the spell's mana value is 0, you do nothing as the ability of Sunbird's Invocation resolves.
+- 2017-09-29 (wotc): If you cast a card "without paying its mana cost," you can't pay any alternative costs. You can, however, pay additional costs. If the card has any mandatory additional costs, such as that of Costly Plunder, those must be paid to cast the card.
+- 2017-09-29 (wotc): If you cast one of the revealed cards, you do so as part of the resolution of the triggered ability. You can't wait to cast it later in the turn. Timing permissions based on the card's type are ignored, but other restrictions (such as "Cast [this card] only during combat") are not.
+- 2017-09-29 (wotc): The ability of Sunbird's Invocation resolves before the spell that caused it to trigger. It will resolve even if that spell is countered. If you cast a spell as part of the resolution of the ability, that spell resolves before the spell that caused the ability to trigger.
+- 2017-09-29 (wotc): The mana value of a split card, such as cards with aftermath from the Amonkhet block, is based on the combined mana cost of its two halves. The mana value of the resulting spell is based only on the half you cast.

@@ -1,0 +1,10 @@
+(card "Arwen, Weaver of Hope"
+  (oracle-id "c0891157-f3dd-4866-866f-fd13e9be9633")
+  (cost {1}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf noble)
+  (pt 2 1)
+  ; Each other creature you control enters with a number of additional +1/+1 counters on it equal to Arwen's toughness.
+  (static (replace (enters h (and creature other (controlled-by you)))
+    (modify (with-counters +1/+1 (toughness this))))))

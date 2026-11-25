@@ -1,0 +1,26 @@
+(card "Zacama, Primal Calamity"
+  (oracle-id "23270e4a-a222-4ffb-a946-d0e20d665187")
+  (cost {6}{R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dinosaur)
+  (pt 9 9)
+  ; Reach, vigilance, trample
+  (keyword reach)
+  (keyword vigilance)
+  (keyword trample)
+  ; When Zacama enters, if you cast it, untap all lands you control.
+  ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3; a token
+  ; entering from the stack is a copy of a spell, which wasn't cast, 707.10.)
+  (triggered (enters x (and (is this) (not token)) :from stack)
+    (untap (permanents (and land (controlled-by you)))))
+  ; {2}{R}: Zacama deals 3 damage to target creature.
+  (activated (cost {2}{R})
+    (target t creature-permanent)
+    (damage this 3 t))
+  ; {2}{G}: Destroy target artifact or enchantment.
+  (activated (cost {2}{G})
+    (target t (permanents (or artifact enchantment)))
+    (destroy t))
+  ; {2}{W}: You gain 3 life.
+  (activated (cost {2}{W}) (gain-life you 3)))

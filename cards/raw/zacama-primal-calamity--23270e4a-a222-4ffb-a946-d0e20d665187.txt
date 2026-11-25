@@ -1,0 +1,13 @@
+name: Zacama, Primal Calamity
+oracle_id: 23270e4a-a222-4ffb-a946-d0e20d665187
+layout: normal
+mana_cost: {6}{R}{G}{W}
+type_line: Legendary Creature — Elder Dinosaur
+power/toughness: 9/9
+oracle_text:
+  Reach, vigilance, trample
+  When Zacama enters, if you cast it, untap all lands you control.
+  {2}{R}: Zacama deals 3 damage to target creature.
+  {2}{G}: Destroy target artifact or enchantment.
+  {2}{W}: You gain 3 life.
+keywords: Reach, Vigilance, Trample

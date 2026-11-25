@@ -1,0 +1,12 @@
+(card "Twisted Landscape"
+  (oracle-id "db659cae-2078-423e-a6ed-63898dbab87f")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Sacrifice this land: Search your library for a basic Swamp, Mountain, or Forest card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (search c you library (and (supertype basic) (or (subtype swamp) (subtype mountain) (subtype forest))) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you))
+  ; Cycling {B}{R}{G} ({B}{R}{G}, Discard this card: Draw a card.)
+  (keyword cycling {B}{R}{G}))

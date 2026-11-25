@@ -1,0 +1,11 @@
+name: Silver Shroud Costume
+oracle_id: b40138c3-48bc-4825-ae48-5fea95304088
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Flash
+  When this Equipment enters, attach it to target creature you control. That creature gains shroud until end of turn. (It can't be the target of spells or abilities.)
+  Equipped creature can't be blocked.
+  Equip {3}
+keywords: Equip, Flash

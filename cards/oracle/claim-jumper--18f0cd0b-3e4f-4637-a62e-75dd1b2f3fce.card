@@ -1,0 +1,28 @@
+(card "Claim Jumper"
+  (oracle-id "18f0cd0b-3e4f-4637-a62e-75dd1b2f3fce")
+  (cost {2}{W})
+  (types creature)
+  (subtypes rabbit mercenary)
+  (pt 3 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card and put it onto the battlefield tapped. Then if an opponent controls more lands than you, repeat this process once. If you search your library this way, shuffle.
+  ; (One shuffle, after both searches, if there was at least one.)
+  (triggered (enters x (is this))
+    :if (some-player q (opponents)
+          (> (count (permanents (and land (controlled-by q))))
+             (count (permanents (and land (controlled-by you))))))
+    (as first
+      (may :by you
+        (search c you library (subtype plains) 1)
+        (move c :to battlefield :tapped)))
+    (if (some-player q (opponents)
+          (> (count (permanents (and land (controlled-by q))))
+             (count (permanents (and land (controlled-by you))))))
+      (as second
+        (may :by you
+          (search d you library (subtype plains) 1)
+          (move d :to battlefield :tapped)))
+      (if (or first second) (shuffle you))
+      :else
+      (if first (shuffle you)))))

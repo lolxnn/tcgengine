@@ -1,0 +1,23 @@
+; 704.5p: what is attached and is no longer an Aura, Equipment or Fortification becomes unattached and stays
+; (2026-11-25; written with the cards in view).
+(test "Song of the Dryads on an Equipment: it becomes unattached (704.5p, ruling)"
+  (player A (hand "Song of the Dryads") (battlefield "Forest" "Forest" "Forest"))
+  (player B (battlefield "Grizzly Bears" "Loxodon Warhammer" "Plains" "Plains" "Plains"))
+  (action 2 precombat-main B activate "Equip" ("Grizzly Bears"))
+  (action 2 precombat-main B wait)
+  (check 2 precombat-main B (assert pt B "Grizzly Bears" 5 2))
+  (action 3 precombat-main A cast "Song of the Dryads" ("Loxodon Warhammer"))
+  (assert pt B "Grizzly Bears" 2 2)
+  (assert permanents B "Loxodon Warhammer" 1)
+  (stop 3 postcombat-main))
+(test "Song of the Dryads on an Aura: a Forest, it stays when its host leaves (704.5p)"
+  (player A (hand "Song of the Dryads" "Pacifism" "Murder") (battlefield "Forest" "Forest" "Forest" "Plains" "Plains" "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Pacifism" ("Grizzly Bears"))
+  (action 3 precombat-main A cast "Song of the Dryads" ("Pacifism"))
+  (action 3 precombat-main A wait)
+  (action 3 postcombat-main A cast "Murder" ("Grizzly Bears"))
+  (assert permanents B "Grizzly Bears" 0)
+  (assert permanents A "Pacifism" 1)
+  (assert permanents A "Song of the Dryads" 1)
+  (stop 3 end))

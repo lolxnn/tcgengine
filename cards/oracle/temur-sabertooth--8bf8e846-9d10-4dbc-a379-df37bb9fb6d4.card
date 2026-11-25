@@ -1,0 +1,11 @@
+(card "Temur Sabertooth"
+  (oracle-id "8bf8e846-9d10-4dbc-a379-df37bb9fb6d4")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes cat)
+  (pt 4 3)
+  ; {1}{G}: You may return another creature you control to its owner's hand. If you do, this creature gains indestructible until end of turn.
+  (activated (cost {1}{G})
+    (as paid (pay (cost (return-to-hand r (permanents (and creature other (controlled-by you))))) :by you :optional))
+    (if paid
+      (effect :end-of-turn (affect this (add-ability (keyword indestructible)))))))

@@ -1,0 +1,9 @@
+(card "Sunhome, Fortress of the Legion"
+  (oracle-id "a9f8344c-1705-4254-81d6-aa05e0c69c29")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}{R}{W}, {T}: Target creature gains double strike until end of turn.
+  (activated (cost {2}{R}{W} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))

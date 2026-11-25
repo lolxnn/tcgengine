@@ -1,0 +1,8 @@
+name: Arwen, Weaver of Hope
+oracle_id: c0891157-f3dd-4866-866f-fd13e9be9633
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Legendary Creature — Elf Noble
+power/toughness: 2/1
+oracle_text:
+  Each other creature you control enters with a number of additional +1/+1 counters on it equal to Arwen's toughness.

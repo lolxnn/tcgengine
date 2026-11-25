@@ -1,0 +1,17 @@
+name: Matzalantli, the Great Door // The Core
+oracle_id: 16182e01-22ff-4786-985d-919b47c4aa4d
+layout: transform
+faces: 2
+face 1: Matzalantli, the Great Door
+  mana_cost: {3}
+  type_line: Legendary Artifact
+  oracle_text:
+    {T}: Draw a card, then discard a card.
+    {4}, {T}: Transform Matzalantli. Activate only if there are four or more permanent types among cards in your graveyard. (Artifact, battle, creature, enchantment, land, and planeswalker are permanent types.)
+face 2: The Core
+  mana_cost: 
+  type_line: Legendary Land
+  oracle_text:
+    (Transforms from Matzalantli.)
+    Fathomless descent — {T}: Add X mana of any one color, where X is the number of permanent cards in your graveyard.
+keywords: Transform, Fathomless descent

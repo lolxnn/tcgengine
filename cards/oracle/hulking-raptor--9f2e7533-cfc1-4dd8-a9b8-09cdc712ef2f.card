@@ -1,0 +1,11 @@
+(card "Hulking Raptor"
+  (oracle-id "9f2e7533-cfc1-4dd8-a9b8-09cdc712ef2f")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 5 3)
+  ; Ward {2}
+  (keyword ward {2})
+  ; At the beginning of your first main phase, add {G}{G}.
+  (triggered (step-begins precombat-main :of you)
+    (add-mana you {G}{G})))

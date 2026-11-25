@@ -1,0 +1,9 @@
+name: Split Up
+oracle_id: 2e82520a-9da3-49ae-b5c8-37e7ac8853fe
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Destroy all tapped creatures.
+  • Destroy all untapped creatures.

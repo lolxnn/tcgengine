@@ -1,0 +1,5 @@
+name: Refute
+oracle_id: eb1dfa29-7371-4cb6-bfa2-16f7820b69be
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If the target spell is an illegal target when Refute tries to resolve, it won't resolve and none of its effects will happen. You won't draw or discard.

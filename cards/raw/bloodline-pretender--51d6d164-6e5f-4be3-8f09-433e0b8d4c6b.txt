@@ -1,0 +1,11 @@
+name: Bloodline Pretender
+oracle_id: 51d6d164-6e5f-4be3-8f09-433e0b8d4c6b
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Shapeshifter
+power/toughness: 2/2
+oracle_text:
+  Changeling (This card is every creature type.)
+  As this creature enters, choose a creature type.
+  Whenever another creature you control of the chosen type enters, put a +1/+1 counter on this creature.
+keywords: Changeling

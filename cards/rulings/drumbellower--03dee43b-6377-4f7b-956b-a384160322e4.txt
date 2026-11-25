@@ -1,0 +1,6 @@
+name: Drumbellower
+oracle_id: 03dee43b-6377-4f7b-956b-a384160322e4
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): All your creatures untap during each other player's untap step. You have no choice about what untaps.
+- 2022-02-18 (wotc): Other effects can prevent a creature from untapping during an untap step. You do need to look carefully, however, as many effects say that the creature doesn't untap during its controller's untap step, and this card's ability applies during other players' untap steps. If a card does say this, then Drumbellower can untap it.

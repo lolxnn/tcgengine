@@ -1,0 +1,13 @@
+(card "Venser, Shaper Savant"
+  (oracle-id "0f41cefc-d6ff-4db7-ba35-502b7e081de1")
+  (cost {2}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; When Venser enters, return target spell or permanent to its owner's hand.
+  (triggered (enters x (is this))
+    (target t (union (spells) (permanents any)))
+    (move t :to hand)))

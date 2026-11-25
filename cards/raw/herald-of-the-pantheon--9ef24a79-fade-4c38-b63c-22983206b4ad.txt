@@ -1,0 +1,9 @@
+name: Herald of the Pantheon
+oracle_id: 9ef24a79-fade-4c38-b63c-22983206b4ad
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Centaur Shaman
+power/toughness: 2/2
+oracle_text:
+  Enchantment spells you cast cost {1} less to cast.
+  Whenever you cast an enchantment spell, you gain 1 life.

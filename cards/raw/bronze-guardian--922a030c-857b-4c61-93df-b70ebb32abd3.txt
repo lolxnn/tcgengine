@@ -1,0 +1,12 @@
+name: Bronze Guardian
+oracle_id: 922a030c-857b-4c61-93df-b70ebb32abd3
+layout: normal
+mana_cost: {4}{W}
+type_line: Artifact Creature — Golem
+power/toughness: */5
+oracle_text:
+  Double strike
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  Other artifacts you control have ward {2}.
+  Bronze Guardian's power is equal to the number of artifacts you control.
+keywords: Ward, Double strike

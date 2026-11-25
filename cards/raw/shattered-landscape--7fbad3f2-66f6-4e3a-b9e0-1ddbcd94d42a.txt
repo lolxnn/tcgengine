@@ -1,0 +1,10 @@
+name: Shattered Landscape
+oracle_id: 7fbad3f2-66f6-4e3a-b9e0-1ddbcd94d42a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Sacrifice this land: Search your library for a basic Mountain, Plains, or Swamp card, put it onto the battlefield tapped, then shuffle.
+  Cycling {R}{W}{B} ({R}{W}{B}, Discard this card: Draw a card.)
+keywords: Cycling

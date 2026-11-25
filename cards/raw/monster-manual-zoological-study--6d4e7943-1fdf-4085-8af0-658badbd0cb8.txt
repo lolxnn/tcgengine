@@ -1,0 +1,15 @@
+name: Monster Manual // Zoological Study
+oracle_id: 6d4e7943-1fdf-4085-8af0-658badbd0cb8
+layout: adventure
+faces: 2
+face 1: Monster Manual
+  mana_cost: {3}{G}
+  type_line: Artifact — Book
+  oracle_text:
+    {1}{G}, {T}: You may put a creature card from your hand onto the battlefield.
+face 2: Zoological Study
+  mana_cost: {2}{G}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Mill five cards, then return a creature card milled this way to your hand. (Then exile this card. You may cast the artifact later from exile.)
+keywords: Mill

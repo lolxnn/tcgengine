@@ -1,0 +1,10 @@
+name: Razaketh, the Foulblooded
+oracle_id: 136c9ecb-59b4-4ef6-bcb2-7b8d3df3ee75
+layout: normal
+mana_cost: {5}{B}{B}{B}
+type_line: Legendary Creature — Demon
+power/toughness: 8/8
+oracle_text:
+  Flying, trample
+  Pay 2 life, Sacrifice another creature: Search your library for a card, put that card into your hand, then shuffle.
+keywords: Flying, Trample

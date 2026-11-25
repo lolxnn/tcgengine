@@ -1,0 +1,7 @@
+name: Divine Visitation
+oracle_id: 5917216f-5b42-41fa-8976-401bdbeb782e
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Enchantment
+oracle_text:
+  If one or more creature tokens would be created under your control, that many 4/4 white Angel creature tokens with flying and vigilance are created instead.

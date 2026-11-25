@@ -1,0 +1,18 @@
+(card "Valgavoth's Lair"
+  (oracle-id "660d44a2-391a-416c-b46c-ddcc3739f527")
+  (types enchantment land)
+  ; Hexproof
+  (keyword hexproof)
+  ; This land enters tapped. As it enters, choose a color.
+  ; (Remembered as the color's number plus one, so that 0 means no color was chosen: white 1,
+  ; blue 2, black 3, red 4, green 5.)
+  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters h (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
+  ; {T}: Add one mana of the chosen color.
+  ; (With no color chosen, no mana.)
+  (activated (cost (tap))
+    (if (= (chosen) 1) (add-mana you {W}))
+    (if (= (chosen) 2) (add-mana you {U}))
+    (if (= (chosen) 3) (add-mana you {B}))
+    (if (= (chosen) 4) (add-mana you {R}))
+    (if (= (chosen) 5) (add-mana you {G}))))

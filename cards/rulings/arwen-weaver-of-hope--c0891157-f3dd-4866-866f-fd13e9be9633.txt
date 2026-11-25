@@ -1,0 +1,6 @@
+name: Arwen, Weaver of Hope
+oracle_id: c0891157-f3dd-4866-866f-fd13e9be9633
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If Arwen, Weaver of Hope and another creature you control enter the battlefield at the same time, Arwen's ability won't cause that creature to enter with additional +1/+1 counters on it.
+- 2023-06-16 (wotc): To determine how many additional +1/+1 counters a creature enters the battlefield with, use Arwen, Weaver of Hope's toughness as that creature is entering the battlefield.

@@ -1,0 +1,15 @@
+(card "Razaketh, the Foulblooded"
+  (oracle-id "136c9ecb-59b4-4ef6-bcb2-7b8d3df3ee75")
+  (cost {5}{B}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes demon)
+  (pt 8 8)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Pay 2 life, Sacrifice another creature: Search your library for a card, put that card into your hand, then shuffle.
+  (activated (cost (pay-life 2) (sacrifice s (permanents (and creature other (controlled-by you)))))
+    (search-any c you 1)
+    (move c :to hand)
+    (shuffle you)))

@@ -1,0 +1,9 @@
+name: Drivnod, Carnage Dominus
+oracle_id: 51780f71-bf60-4208-94ea-76fa84790fb6
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Creature — Phyrexian Horror
+power/toughness: 8/3
+oracle_text:
+  If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  {B/P}{B/P}, Exile three creature cards from your graveyard: Put an indestructible counter on Drivnod. ({B/P} can be paid with either {B} or 2 life.)

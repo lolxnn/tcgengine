@@ -1,0 +1,6 @@
+name: Honest Rutstein
+oracle_id: 439bf6d1-bd65-474b-a70c-7fdd446de4bb
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Honest Rutstein’s last ability can’t reduce the amount of colored mana you pay for a spell. It reduces only the generic mana component of that spell’s cost.
+- 2024-04-12 (wotc): Honest Rutstein’s last ability doesn’t change the mana cost or mana value of any spell. It changes only the total cost you pay to cast creature spells.

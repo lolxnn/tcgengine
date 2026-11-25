@@ -1,0 +1,8 @@
+name: Shinka, the Bloodsoaked Keep
+oracle_id: 255b937f-c9c9-4ae9-815e-17418eba0602
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {R}.
+  {R}, {T}: Target legendary creature gains first strike until end of turn.

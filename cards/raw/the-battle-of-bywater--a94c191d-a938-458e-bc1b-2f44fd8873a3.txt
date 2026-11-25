@@ -1,0 +1,8 @@
+name: The Battle of Bywater
+oracle_id: a94c191d-a938-458e-bc1b-2f44fd8873a3
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures with power 3 or greater. Then create a Food token for each creature you control. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+keywords: Food

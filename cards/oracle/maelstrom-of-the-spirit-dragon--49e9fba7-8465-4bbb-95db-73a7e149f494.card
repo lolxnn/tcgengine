@@ -1,0 +1,13 @@
+(card "Maelstrom of the Spirit Dragon"
+  (oracle-id "49e9fba7-8465-4bbb-95db-73a7e149f494")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a Dragon spell or an Omen spell.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :only (and spell (or (subtype dragon) (subtype omen)))))
+  ; {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.
+  (activated (cost {4} (tap) (sacrifice s (permanents (is this))))
+    (search c you library (subtype dragon) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

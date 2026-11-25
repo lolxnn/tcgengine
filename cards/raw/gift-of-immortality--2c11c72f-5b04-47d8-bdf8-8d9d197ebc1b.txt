@@ -1,0 +1,9 @@
+name: Gift of Immortality
+oracle_id: 2c11c72f-5b04-47d8-bdf8-8d9d197ebc1b
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When enchanted creature dies, return that card to the battlefield under its owner's control. Return this card to the battlefield attached to that creature at the beginning of the next end step.
+keywords: Enchant

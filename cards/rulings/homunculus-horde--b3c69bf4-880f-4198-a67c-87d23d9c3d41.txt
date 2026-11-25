@@ -1,0 +1,9 @@
+name: Homunculus Horde
+oracle_id: b3c69bf4-880f-4198-a67c-87d23d9c3d41
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Homunculus Horde doesn't need to have been under your control when the first card is drawn for its ability to trigger. As long as you control it when you draw your second card in a turn, that ability will trigger.
+- 2024-11-08 (wotc): If Homunculus Horde leaves the battlefield before its triggered ability resolves, the token will still enter as a copy of Homunculus Horde, using Homunculus Horde's copiable values from when it was last on the battlefield.
+- 2024-11-08 (wotc): In the unusual case where Homunculus Horde becomes a copy of something else while its triggered ability is on the stack but before it resolves, the token will enter as a copy of whatever Homunculus Horde is copying. (Sometimes a horde of homunculi isn't helpful.)
+- 2024-11-08 (wotc): The token copy will have Homunculus Horde's ability and will be able to create copies of itself.
+- 2024-11-08 (wotc): The token doesn't copy whether Homunculus Horde is tapped or untapped, whether it has any counters on it or Auras attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.
