@@ -55,6 +55,9 @@
     ><input type="checkbox" bind:checked={settings.autoPass} onchange={save} /> Auto-pass (stops: ● on phases)</label>
   <label title="Put the active player at the bottom (flips once per turn)"><input type="checkbox" bind:checked={settings.flip} onchange={save} /> Active player at bottom</label>
   <label title="Animate cards moving, damage, life changes and turns"><input type="checkbox" bind:checked={settings.animations} onchange={save} /> Animations</label>
+  {#if !ui.compact && !ui.touch}
+    <label title="Hovering a card enlarges it where it is; off, it's shown at the side"><input type="checkbox" bind:checked={settings.zoomCards} onchange={save} /> Zoom cards in place</label>
+  {/if}
   <label title="Ctrl+Z undoes your last decision, Ctrl+Shift+Z redoes; the engine panel's timeline jumps anywhere. Rewinding shows you the future: the library order and coin flips are fixed by the seed."
     ><input type="checkbox" bind:checked={settings.rewinds} onchange={save} /> Allow rewinds (Ctrl+Z)</label>
   <label>Show

@@ -308,6 +308,28 @@ body.dragging * {
 #board[data-drop='over'] .half {
   box-shadow: inset 0 0 0 2px rgba(126, 224, 138, 0.75), inset 0 0 60px rgba(126, 224, 138, 0.14);
 }
+/* ---- the hovered card enlarged (CardZoom.svelte) ---- */
+body.zoomcards .handstrip .slot:hover {
+  rotate: var(--rot);
+  translate: 0 var(--drop);
+  scale: none;
+  z-index: auto;
+}
+body.zoomcards .handstrip.top .slot:hover {
+  translate: 0 calc(-1 * var(--drop));
+}
+body.zoomcards .handstrip .zone .slot:hover,
+body.zoomcards .handstrip.hidden .slot:hover {
+  rotate: none;
+  translate: none;
+}
+body.zoomcards .handstrip.hidden .slot:hover {
+  rotate: 0deg;
+}
+body.zoomcards .card.act:hover,
+body.zoomcards .card.pick:hover {
+  translate: none;
+}
 .card.lit {
   box-shadow: 0 0 0 3px #fff, 0 0 22px rgba(255, 255, 255, 0.7);
   z-index: 4;

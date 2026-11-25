@@ -80,8 +80,9 @@
   function enter(ev: MouseEvent) {
     if (opts.some((x) => x.cat === 'pick')) ui.hoverTarget = o.id;
     if (!o.name || ui.touch || ui.compact || ui.dragging) return;
-    const r = (ev.currentTarget as HTMLElement).getBoundingClientRect();
-    ui.zoom = { id: o.id, name: o.name, img: o.img, text: o.text, left: r.left + r.width / 2 > innerWidth / 2, top: r.top };
+    const el = ev.currentTarget as HTMLElement;
+    const r = el.getBoundingClientRect();
+    ui.zoom = { id: o.id, name: o.name, img: o.img, text: o.text, left: r.left + r.width / 2 > innerWidth / 2, top: r.top, el };
   }
   function leave() {
     if (ui.hoverTarget === o.id) ui.hoverTarget = null;

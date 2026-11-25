@@ -2,6 +2,8 @@
   // The popover menu (several actions of one card, a graveyard or exile), the card preview, the
   // banner and errors.
   import Card from './Card.svelte';
+  import CardZoom from './CardZoom.svelte';
+  import { settings } from '../lib/settings.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
   import { cardInfo } from '../lib/cardinfo';
@@ -33,7 +35,7 @@
   </div>
 {/if}
 
-{#if ui.zoom}
+{#if ui.zoom && !(settings.zoomCards && ui.zoom.el)}
   <div
     class="zoom"
     bind:this={zoomEl}
@@ -50,6 +52,8 @@
     {#if ui.zoom.text}<pre>{ui.zoom.text}</pre>{/if}
   </div>
 {/if}
+
+<CardZoom />
 
 <div id="banner"></div>
 

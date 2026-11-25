@@ -10,6 +10,8 @@ interface Saved {
   flip: boolean;
   rewinds: boolean;
   animations: boolean;
+  /** Hovering a card enlarges it in place (off: the preview at the side). */
+  zoomCards: boolean;
   view: ViewMode;
   stops: string[];
   opponent: Opponent;
@@ -23,6 +25,7 @@ const DEFAULTS: Saved = {
   flip: false,
   rewinds: false,
   animations: true,
+  zoomCards: true,
   view: 'all',
   stops: [],
   opponent: 'human',
@@ -48,6 +51,7 @@ class Settings {
   flip = $state(DEFAULTS.flip);
   rewinds = $state(DEFAULTS.rewinds);
   animations = $state(DEFAULTS.animations);
+  zoomCards = $state(DEFAULTS.zoomCards);
   view = $state<ViewMode>(DEFAULTS.view);
   stops = $state<string[]>(DEFAULTS.stops);
   /** Who plays Player 2: you (hot seat), the computer, or random moves. */
@@ -67,6 +71,7 @@ class Settings {
       flip: this.flip,
       rewinds: this.rewinds,
       animations: this.animations,
+      zoomCards: this.zoomCards,
       view: this.view,
       stops: this.stops,
       opponent: this.opponent,
