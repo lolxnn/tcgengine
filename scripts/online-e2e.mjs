@@ -1,6 +1,6 @@
 // Two browsers play a game over WebRTC on this machine (a local relay, nothing outside), with faults
 // injected: a reload, a killed browser, racing rewinds, engine traps, wrong hashes. Not in the gate.
-//   scripts/web.sh build && timeout 290 node scripts/online-e2e.mjs      (SHOTS=DIR: screenshots)
+//   scripts/web.sh build && timeout 290 node scripts/online-e2e.mjs      (SHOTS=DIR: screenshots; URL=http://127.0.0.1:8080/: a running server)
 import { spawn } from 'node:child_process'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'
 const ROOT=path.resolve(import.meta.dirname,'../web'), S=fs.mkdtempSync(path.join(os.tmpdir(),'tcg-online-')), CHROME=process.env.CHROME||'/usr/bin/chromium'
 const { createWsRelayServer } = await import(ROOT+'/node_modules/@trystero-p2p/ws-relay/dist/server.mjs')
@@ -24,7 +24,8 @@ class Page{ constructor(n,port){this.n=n;this.port=port;this.dir=`${S}/prof-${n}
  // one random move if it's this player's
  move(){return this.ev(`(()=>{const g=tcg.game,s=g.state; if(!s?.pending||g.locked||g.history) return 0; const o=s.pending.options.filter(x=>x.cat!=='cancel'); const n=o.filter(x=>x.cat!=='pass'&&x.cat!=='mana'); const l=n.length&&Math.random()<.7?n:(o.length?o:s.pending.options); g.respond(l[Math.floor(Math.random()*l.length)].i); return 1})()`)}
  kill(){this.proc.kill('SIGKILL')} }
-const U='http://127.0.0.1:9872/?relay=ws://127.0.0.1:9871'
+// URL=…: a server that is already running, with its own relay.
+const U=process.env.URL||'http://127.0.0.1:9872/?relay=ws://127.0.0.1:9871'
 const A=new Page('A',9881), B=new Page('B',9882); let fails=0
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m); if(!c)fails++}
 async function play(n,ps=[A,B]){ let k=0,idle=0; while(k<n&&idle<200){ let m=0; for(const p of ps){ try{ m+=await p.move()||0 }catch(e){console.log('move error',e.message)} } k+=m; if(m) idle=0; else{idle++; await sleep(40)} if(await A.ev('!tcg.game.state?.pending').catch(()=>0)) break } return k }

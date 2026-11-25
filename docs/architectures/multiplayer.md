@@ -39,8 +39,9 @@ Netcode isn't ours. Checked 2026-11-25 (npm registry and the libraries' document
 Ours: what an entry is, which branch is current (section 4), `allowed` (section 6), the recovery ladder
 (section 7), and about a page that carries Yjs updates over Trystero's actions.
 
-- **No relay of ours.** Trystero's default signalling uses public Nostr relays, which see encrypted
-  connection messages. `@trystero-p2p/ws-relay` is the self-hosted alternative, one import away.
+- **The relay is Trystero's `ws-relay`**, in the small Node server that serves the page (`Dockerfile`,
+  `web/server.mjs`, `/relay`). A build without one (`VITE_RELAY` unset, as `scripts/web.sh` makes) uses
+  Trystero's public Nostr relays, which see encrypted connection messages; `?relay=public` forces them.
 - **Seen in the prototype** (2026-11-25, two local Chromiums, a local relay): a reloaded or killed browser
   rejoins and catches up. **Not tried:** the public relays, NATs, other browsers, a link that drops while
   both pages stay open.

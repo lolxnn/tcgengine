@@ -47,8 +47,12 @@ export async function openRoom(id: string): Promise<Room> {
   const entries = doc.getMap<Entry>('entries');
   const members = doc.getMap<Member>('members');
 
-  // `?relay=ws://…`: a relay of our own (tests, a home network) instead of the public ones.
-  const relay = new URLSearchParams(location.search).get('relay');
+  // A relay of our own instead of the public ones: `?relay=ws://…` (tests), or the path on this
+  // server that the build was made for (the Dockerfile). `?relay=public`: the public ones anyway.
+  const asked = new URLSearchParams(location.search).get('relay');
+  const own = import.meta.env.VITE_RELAY as string | undefined;
+  const here = own ? `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${own}` : null;
+  const relay = asked === 'public' ? null : (asked ?? here);
   const room = relay
     ? (await import('@trystero-p2p/ws-relay')).joinRoom({ appId: APP, relayConfig: { urls: [relay] } }, id)
     : (await import('trystero')).joinRoom({ appId: APP }, id);

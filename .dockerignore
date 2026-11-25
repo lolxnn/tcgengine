@@ -1,0 +1,14 @@
+*
+!Cargo.toml
+!Cargo.lock
+!crates
+!cards
+!docs/cr/cr.txt
+!web
+web/node_modules
+web/dist
+web/public/tcg_play.wasm
+web/public/pool.bundle
+web/public/cr.txt
+web/public/coverage.json
+web/package-lock.json

@@ -24,11 +24,11 @@ async function instantiate(): Promise<void> {
 export async function loadEngine(): Promise<{ bundle: string }> {
   const base = import.meta.env.BASE_URL;
   const [bytes, bundle] = await Promise.all([
-    fetch(`${base}tcg_play.wasm`, { cache: 'no-store' }).then((r) => {
+    fetch(`${base}tcg_play.wasm`, { cache: 'no-cache' }).then((r) => {
       if (!r.ok) throw new Error('tcg_play.wasm not found: run scripts/web.sh');
       return r.arrayBuffer();
     }),
-    fetch(`${base}pool.bundle`, { cache: 'no-store' }).then((r) => {
+    fetch(`${base}pool.bundle`, { cache: 'no-cache' }).then((r) => {
       if (!r.ok) throw new Error('pool.bundle not found: run scripts/web.sh');
       return r.text();
     }),

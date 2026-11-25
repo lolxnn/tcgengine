@@ -117,7 +117,7 @@ makes it done:
 - B. The history's rules over Yjs (`web/src/net/`), no network. Done: simulated peers under loss, reordering,
   splits, reloads, lost storage, injected desyncs and panics, and racing rewinds always end playing on from the same
   history, and no entry that was sent is ever lost while a peer that had it is left; in the gate.
-- C. Trystero: rooms, links, rejoin (no relay of ours). Done: Chrome and Firefox finish a game through reloads and a blocked pair.
+- C. Trystero: rooms, links, rejoin. Done: Chrome and Firefox finish a game through reloads and a blocked pair.
 - D. The four-player board, the lobby, the deck check (cards of a deck we can't play are named). Done: the group plays
   a game.
 - E. The history tree and rewinds in the page, play through another peer's engine, TURN if needed. Done: an evening without losing a game.
