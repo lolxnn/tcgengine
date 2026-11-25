@@ -22,7 +22,8 @@ usage:
   tcg xmage [--only S] [--show]    run XMage's card tests translated by scripts/xmage-import.py
                                    (target/xmage/tests.sx): pass, fail, missing card, unsupported;
                                    writes target/xmage/report.tsv (--only: names containing S;
-                                   --show: print each failure's reasons)
+                                   --show: print each failure's reasons; --file F: the tests of F, a
+                                   file of cards/scenarios, instead, without a report)
   tcg stuck --seed N [--tail K]    replay a random game that doesn't end (tcg fired reports its
                                    seed) up to the decision cap; print its last K decisions
   tcg fired [--games N]            firing coverage: random games over the pool; for each card's
@@ -320,9 +321,11 @@ fn main() -> ExitCode {
         }
         Some("xmage") => {
             let root = tcg_harness::repo_root();
-            let src =
-                std::fs::read_to_string(root.join("target/xmage/tests.sx")).expect("run scripts/xmage-import.py first");
-            let forms = tcg_lang::read(&src).expect("tests.sx reads");
+            // Scenarios of ours in the same format (cards/scenarios): no report, the ratchet's.
+            let file = args.iter().position(|a| a == "--file").and_then(|i| args.get(i + 1)).cloned();
+            let path = file.as_ref().map_or_else(|| root.join("target/xmage/tests.sx"), std::path::PathBuf::from);
+            let src = std::fs::read_to_string(&path).expect("the test file (run scripts/xmage-import.py first)");
+            let forms = tcg_lang::read(&src).expect("the test file reads");
             let only = args.iter().position(|a| a == "--only").and_then(|i| args.get(i + 1)).cloned();
             let show = args.iter().any(|a| a == "--show");
             let db = tcg_harness::db_skipping();
@@ -412,7 +415,9 @@ fn main() -> ExitCode {
                 };
                 tsv.push_str(&format!("{name}\t{status}\t{detail}\n"));
             }
-            std::fs::write(root.join("target/xmage/report.tsv"), tsv).expect("write report");
+            if file.is_none() {
+                std::fs::write(root.join("target/xmage/report.tsv"), tsv).expect("write report");
+            }
             let ran = pass + fail + error + ambiguous + disputes;
             println!(
                 "ran {ran}: {pass} pass, {fail} fail, {ambiguous} ambiguous (a guessed target), {disputes} disputed (scripts/xmage-disputed.txt), {error} error; not run: {missing} missing a card, {unsupported} unsupported"
@@ -420,7 +425,9 @@ fn main() -> ExitCode {
             let mut top: Vec<_> = missing_cards.into_iter().collect();
             top.sort_by_key(|x| std::cmp::Reverse(x.1));
             println!("most-wanted missing cards (tests each alone blocks): {:?}", &top[..top.len().min(12)]);
-            println!("wrote target/xmage/report.tsv");
+            if file.is_none() {
+                println!("wrote target/xmage/report.tsv");
+            }
         }
         Some("stuck") => {
             let seed = flag(&args, "--seed").unwrap_or(1);

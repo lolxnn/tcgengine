@@ -6,6 +6,8 @@
                                        enforced family has no doc line (the commit gate runs this)
     scripts/lang-ref.py NAME           one form: its shape, meaning, rules, how many cards use it,
                                        and a real card that does
+    scripts/lang-ref.py --cards DIR NAME   the same, counting and quoting the cards of DIR instead of
+                                       cards/oracle (a blind conversion: scripts/census-blind.py)
     scripts/lang-ref.py --family verbs every form of a family, one line each
     scripts/lang-ref.py --missing      forms without a doc line, by family
 
@@ -226,7 +228,12 @@ def show(name, forms):
 
 
 def main():
+    global CARDS
     args = sys.argv[1:]
+    if args[:1] == ['--cards']:
+        if len(args) < 3 or not glob.glob(os.path.join(args[1], '*.card')):
+            sys.exit('--cards DIR NAME: a directory of card files, and a form')
+        CARDS, args = args[1], args[2:]
     forms, missing = inventory()
     if args[:1] == ['--check']:
         bad = False

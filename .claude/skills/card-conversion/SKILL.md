@@ -518,8 +518,12 @@ The coordinator then:
 
 ## 15. After a batch
 
+- **Scenarios:** another agent, which doesn't read the `.card` files, writes scripted games with exact
+  results for the batch in `cards/scenarios/<batch>.sx` from the Oracle text, rulings and rules
+  (`cards/scenarios/README.md` has the format and how a failure is judged). The gate runs them.
 - **Blind check:** before a batch is accepted, another agent converts 10 to 20% of its cards again from
-  a copy without them (`scripts/census-blind.py`); compare with `tcg ir` and judge each difference by
+  a copy without them (`scripts/census-blind.py`; the list leaves out every card of the batch, and the
+  agent looks forms up with `lang-ref.py --cards COPY NAME`, whose examples come from that copy); compare with `tcg ir` and judge each difference by
   the rules. Search the pool for the pattern of each mistake found, and make it a rule of
   `scripts/card-lint.py` when it can be seen mechanically.
 - `scripts/check.sh commit` (the test-loop skill): random games over the whole pool exercise

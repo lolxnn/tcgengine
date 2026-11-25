@@ -82,7 +82,9 @@ the engine can express far more cards than are written.
    without a difference. It is the most-played end, with many lands. Second, from rank 2,500
    (`cards/sets/edhrec-2500.tsv`): 41 of 50 written, 9 blocked, about 301,000 tokens (6,000 a card attempted, 7,300 a
    card written), 12 of the complex ones blind-checked for 125,000 more: 6 the same, 6 different only in writing.
-   (`lang-ref.py`'s examples come from cards/oracle, so a blind agent using it can see a first conversion.)
+   From 2026-11-25 (owner): 100-card batches in rank order, four agents each; each batch gets scenarios written
+   without reading its cards (`cards/scenarios/`, in the gate; two-player only, as the runner is) and a blind check
+   with `lang-ref.py --cards`.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 
