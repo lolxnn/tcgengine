@@ -590,7 +590,8 @@ impl Game {
                         let cv = |id: ObjectId| hyp.get(&id).cloned();
                         if let Some(n) = cv(object).and_then(|c| self.db.def(c.card).loyalty).filter(|n| *n > 0) {
                             let kind = alloc::string::String::from("loyalty");
-                            results.push(Event::PutCounters { object, kind, amount: n as u32 });
+                            let by = Some(controller.unwrap_or(o.owner));
+                            results.push(Event::PutCounters { object, kind, amount: n as u32, by });
                         }
                         // 707.9e: the additional effects of the copy effect applied last only.
                         let e = self.state.effects().iter().find(|e| e.id == effect);
@@ -602,12 +603,13 @@ impl Game {
                                 {
                                     let amount = self.eval(ctx, &e.env, n).int().max(0) as u32;
                                     if amount > 0 {
-                                        results.push(Event::PutCounters { object, kind: kind.clone(), amount });
+                                        let by = Some(controller.unwrap_or(o.owner));
+                                        results.push(Event::PutCounters { object, kind: kind.clone(), amount, by });
                                     }
                                 }
                             }
                         }
-                    } else if let Event::Move { object, to: Zone::Battlefield, .. } = p.event
+                    } else if let Event::Move { object, to: Zone::Battlefield, controller, .. } = p.event
                         && let Some(loyalty) = self.state.object(object).and_then(|o| {
                             let face = if self.state.enters_transformed(object) {
                                 self.db.back_of(o.card).unwrap_or(o.card)
@@ -622,6 +624,7 @@ impl Game {
                             object,
                             kind: alloc::string::String::from("loyalty"),
                             amount: loyalty as u32,
+                            by: controller.or_else(|| self.state.object(object).map(|o| o.owner)),
                         });
                     }
                     let cause = p.cause;
@@ -797,9 +800,13 @@ impl Game {
                         continue;
                     }
                     // 122.6, S5: a companion event in the same batch, through this step too.
-                    if let (Event::Move { object, .. }, Change::WithCounters(kind, _)) = (&f.queue[0].event, c) {
+                    // 122.6a: its controller puts them.
+                    if let (Event::Move { object, controller, .. }, Change::WithCounters(kind, _)) =
+                        (&f.queue[0].event, c)
+                    {
                         if amount > 0 {
-                            let companion = Event::PutCounters { object: *object, kind: kind.clone(), amount };
+                            let by = controller.or_else(|| self.state.object(*object).map(|o| o.owner));
+                            let companion = Event::PutCounters { object: *object, kind: kind.clone(), amount, by };
                             let cause = f.queue[0].cause;
                             f.queue.insert(1, Pend::new(cause, companion));
                         }
@@ -1223,8 +1230,11 @@ impl Game {
                 set(&mut env, p.object, Value::Object(*object));
                 object_ok(&env, *object, &p.object_pred).then_some(env)
             }
-            (EventKind::PutCounters, Event::PutCounters { object, kind, amount }) => {
+            (EventKind::PutCounters, Event::PutCounters { object, kind, amount, by }) => {
                 if p.counter.as_ref().is_some_and(|k| k != kind) {
+                    return None;
+                }
+                if !self.put_by(p, r.ctx, &env, *by) {
                     return None;
                 }
                 set(&mut env, p.object, Value::Object(*object));
@@ -1236,8 +1246,11 @@ impl Game {
                 set(&mut env, p.amount, Value::Int(i64::from(*count)));
                 player_ok(&env, *controller).then_some(env)
             }
-            (EventKind::PutPlayerCounters, Event::PutPlayerCounters { player, kind, amount }) => {
+            (EventKind::PutPlayerCounters, Event::PutPlayerCounters { player, kind, amount, by }) => {
                 if p.counter.as_ref().is_some_and(|k| k != kind) {
+                    return None;
+                }
+                if !self.put_by(p, r.ctx, &env, *by) {
                     return None;
                 }
                 set(&mut env, p.player, Value::Player(*player));
@@ -1334,10 +1347,17 @@ impl Game {
                 out.push(Event::ExcessDamage { object: *o, amount: excess });
             }
         }
+        // 120.3b, d, g: the source's controller puts the counters.
+        let dealer = self.chars_or_lki(*source).map(|c| c.controller);
         // 120.3a; 120.3b, 702.90b: from a source with infect, poison counters instead of life loss.
         if let DamageTarget::Player(p) = to {
             out.push(if *infect {
-                Event::PutPlayerCounters { player: *p, kind: alloc::string::String::from("poison"), amount: *amount }
+                Event::PutPlayerCounters {
+                    player: *p,
+                    kind: alloc::string::String::from("poison"),
+                    amount: *amount,
+                    by: dealer,
+                }
             } else {
                 Event::LifeLoss { player: *p, amount: *amount }
             });
@@ -1360,6 +1380,7 @@ impl Game {
                     player: *p,
                     kind: alloc::string::String::from("poison"),
                     amount: toxic as u32,
+                    by: dealer,
                 });
             }
         }
@@ -1368,7 +1389,12 @@ impl Game {
             && (*wither || *infect)
             && self.chars(*o).is_some_and(|c| c.is(tcg_ir::CardType::Creature))
         {
-            out.push(Event::PutCounters { object: *o, kind: alloc::string::String::from("-1/-1"), amount: *amount });
+            out.push(Event::PutCounters {
+                object: *o,
+                kind: alloc::string::String::from("-1/-1"),
+                amount: *amount,
+                by: dealer,
+            });
         }
         // 120.3c: damage to a planeswalker removes that many loyalty counters.
         if let DamageTarget::Object(o) = to

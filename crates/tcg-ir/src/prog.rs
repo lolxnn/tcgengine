@@ -137,6 +137,8 @@ pub enum Pred {
     Power(Cmp, Box<Expr>),
     Toughness(Cmp, Box<Expr>),
     ManaValue(Cmp, Box<Expr>),
+    /// 202.1: its mana cost is exactly this one (an object with no mana cost has none).
+    ManaCostIs(Box<ManaCost>),
     /// Has a keyword ability (ir-v2 §7.4 `has`), by keyword identity.
     Has(alloc::string::String),
     /// A color (105).
@@ -241,6 +243,11 @@ pub enum Expr {
         pred: Pred,
     },
     /// Players or objects matching: used for "any target" (115.4).
+    /// 115.1: one of these players or objects ("target opponent or planeswalker").
+    PlayersAmongOr {
+        players: Box<Expr>,
+        objects: Box<Expr>,
+    },
     PlayersOrObjects {
         players: bool,
         objects: Box<Expr>,
@@ -286,6 +293,17 @@ pub enum Expr {
     YourTurn,
     /// 702.131c: the player has the city's blessing.
     HasCityBlessing(Box<Expr>),
+    /// 702.33c-d: how many times `this` spell, or the spell `this` permanent was, was kicked.
+    TimesKicked,
+    /// 122.1: how many counters of the object's kind number `.1` there are (the kinds in alphabetical order).
+    CountersOfKind(Box<Expr>, Box<Expr>),
+    /// 702.44a, 105.2: the number of colors of mana spent to cast the spell, or the spell the permanent was.
+    ColorsSpent(Box<Expr>),
+    /// 701.34a, 614.1a: how many times the player takes a keyword action they would take once
+    /// (`Mod::RepeatAction`).
+    ActionTimes(Box<Expr>, alloc::string::String),
+    /// 508.1b: the players this player attacked with a creature this combat.
+    AttackedThisCombat(Box<Expr>),
     /// 702.174a: the opponent chosen as this named optional cost was paid, for the spell or the permanent
     /// it became (no player if it wasn't).
     CostOpponent(Box<Expr>, alloc::string::String),
@@ -523,6 +541,8 @@ pub enum Verb {
         objs: Expr,
         kind: alloc::string::String,
         n: Expr,
+        /// 122.6: who puts them (the controller when none).
+        by: Option<Expr>,
     },
     /// 122.5: move counters from one object to another: all of every kind (`n: None`), or `n` of
     /// a named kind, or of the kind at `kind_index` among the source's kinds (sorted by name;
@@ -541,7 +561,13 @@ pub enum Verb {
     },
     /// 701.34a: one additional counter of each kind each permanent or player already has (the
     /// action proliferate performs on what was chosen).
-    AddCounterOfEachKind(Expr),
+    AddCounterOfEachKind(Expr, Option<Expr>),
+    /// 122.8: put as many counters of each kind as the first object had (as it last existed if it left) onto
+    /// the second.
+    PutCountersOf {
+        of: Expr,
+        onto: Expr,
+    },
     /// 725.1: end the turn.
     EndTurn,
     /// 724.1: you control the player during their next turn.
@@ -858,6 +884,15 @@ pub enum CostPart {
         kind: alloc::string::String,
         n: u32,
     },
+    /// 118.3: remove N counters, each of the payer's choice, from among permanents of the set (all from the
+    /// same one with `one`).
+    RemoveFrom {
+        from: alloc::boxed::Box<Expr>,
+        n: alloc::boxed::Box<Expr>,
+        one: bool,
+    },
+    /// 601.2b: one of these costs, the payer's choice, announced (activation costs only).
+    OneOf(Vec<Cost>),
     /// 701.17a: mill N cards (as a cost).
     Mill(u32),
     /// Tap untapped permanents (not {T}: summoning sickness doesn't matter, 302.6).
@@ -1326,6 +1361,8 @@ pub enum Mod {
     CantBeTargetedBy(Pred),
     /// Players (305.2): may play this many additional lands each turn.
     ExtraLandDrops(u32),
+    /// 614.1a: a player who would take this keyword action takes it this many times instead.
+    RepeatAction(alloc::string::String, u32),
     /// Players: life total can't change (life gain and loss are forbidden, 119.7, 119.8).
     LifeCantChange,
     /// Players (119.7): can't gain life.
@@ -1452,6 +1489,11 @@ pub struct TriggerOpts {
     /// pattern matches (for `:each-player`, those of the bound player): "whenever you attack
     /// with three or more creatures", "… attack, draw that many cards" (603.2c, 508.3c).
     pub count: Option<Bind>,
+    /// `(one-or-more PATTERN :each-object)`: once per batch for each object the pattern binds.
+    pub each_object: bool,
+    /// `(one-or-more PATTERN :total N)`: N is bound to the amounts of the batch's matching events
+    /// together (for `:each-player` and `:each-object`, those of the bound player or object).
+    pub total: Option<Bind>,
 }
 
 // The derived text without `chapter` when it is unset: abilities are hashed through their
@@ -1474,6 +1516,12 @@ impl core::fmt::Debug for TriggerOpts {
         }
         if let Some(b) = &self.count {
             d.field("count", b);
+        }
+        if self.each_object {
+            d.field("each_object", &true);
+        }
+        if let Some(b) = &self.total {
+            d.field("total", b);
         }
         d.finish()
     }
@@ -1551,6 +1599,8 @@ pub struct EventPattern {
     pub counter: Option<alloc::string::String>,
     /// 603.8: a state trigger's condition.
     pub state: Option<Expr>,
+    /// `PutCounters`, `PutPlayerCounters`: who puts them (122.6).
+    pub by: Option<alloc::boxed::Box<Expr>>,
 }
 
 impl EventPattern {
@@ -1574,6 +1624,7 @@ impl EventPattern {
             noncombat: false,
             action: None,
             state: None,
+            by: None,
         }
     }
 }

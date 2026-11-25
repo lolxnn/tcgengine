@@ -1,0 +1,19 @@
+(card "Urza's Saga"
+  (oracle-id "4c6a0c30-b547-4eff-8ff4-0ca25803c076")
+  (types enchantment land)
+  (subtypes urzas saga)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I — This Saga gains "{T}: Add {C}."
+  (chapter 1 (effect :forever (affect this (add-ability (activated (cost (tap)) (add-mana you {C}))))))
+  ; II — This Saga gains "{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'"
+  (chapter 2
+    (effect :forever (affect this (add-ability
+      (activated (cost {2} (tap))
+        (create-tokens 1
+          (token "Construct" (types artifact creature) (subtypes construct) (pt 0 0)
+            (static (affect this (modify-pt (count (permanents (and artifact (controlled-by you)))) (count (permanents (and artifact (controlled-by you))))))))))))))
+  ; III — Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.
+  (chapter 3
+    (search c you library (and artifact (or (mana-cost-is {0}) (mana-cost-is {1}))) 1)
+    (move c :to battlefield)
+    (shuffle you)))

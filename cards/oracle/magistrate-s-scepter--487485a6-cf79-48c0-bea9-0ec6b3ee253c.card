@@ -1,0 +1,8 @@
+(card "Magistrate's Scepter"
+  (oracle-id "487485a6-cf79-48c0-bea9-0ec6b3ee253c")
+  (cost {3})
+  (types artifact)
+  ; {4}, {T}: Put a charge counter on this artifact.
+  (activated (cost {4} (tap)) (put-counters this charge 1))
+  ; {T}, Remove three charge counters from this artifact: Take an extra turn after this one.
+  (activated (cost (tap) (remove-counters charge 3)) (extra-turn you)))

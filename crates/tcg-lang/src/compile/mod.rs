@@ -123,6 +123,8 @@ struct Cx<'p> {
     kinds: Vec<BindKind>,
     fresh: u32,
     depth: u32,
+    /// In an activated ability's cost (`one-of` is allowed).
+    one_of: bool,
     /// How deep inside other statements (`may`, `if`, `for-each`, …) compilation is.
     nest: u32,
     /// Inside `as-enters`: `enter-tapped` is allowed.
@@ -744,6 +746,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     fresh: 0,
                     depth: 0,
                     nest: 0,
+                    one_of: false,
                     modes_any: false,
                     as_enters: false,
                     modes_any_if: None,

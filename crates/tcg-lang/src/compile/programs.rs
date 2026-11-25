@@ -16,6 +16,7 @@ pub(super) fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Re
         fresh: 0,
         depth: 0,
         nest: 0,
+        one_of: false,
         modes_any: false,
         as_enters: false,
         modes_any_if: None,
@@ -173,6 +174,7 @@ pub(super) fn constant_cost(x: &Sx, prelude: &Prelude) -> Result<Cost, Error> {
         fresh: 0,
         depth: 0,
         nest: 0,
+        one_of: false,
         modes_any: false,
         as_enters: false,
         modes_any_if: None,
@@ -295,6 +297,38 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                     .ok_or_else(|| Error { message: "(remove-counters KIND N)".into(), span: part.span() })?;
                 c.parts.push(CostPart::RemoveCounters { kind: k.to_string(), n });
             }
+            //: (remove-counters-from SET N [:one])
+            //: Remove N counters, each of any kind the payer chooses, from among the permanents of SET (118.3); `:one`:
+            //: all from one of them. N is a number, or `x`, announced (601.2b).
+            "remove-counters-from" => {
+                let [set, n] = pos[..] else { return err(part, "(remove-counters-from SET N [:one])") };
+                let (from, t) = expr(set, cx)?;
+                expect(set, t, &[Ty::Objects, Ty::Object], "objects")?;
+                let (n, t) = expr(n, cx)?;
+                expect(part, t, &[Ty::Int], "a number")?;
+                c.parts.push(CostPart::RemoveFrom {
+                    from: Box::new(from),
+                    n: Box::new(n),
+                    one: named.contains_key("one"),
+                });
+            }
+            //: (one-of COST COST…)
+            //: One of these costs, the payer's choice ("Equip—Pay {3} or remove a counter", 601.2b). Only in an
+            //: activated ability's cost.
+            "one-of" => {
+                let mut costs = Vec::new();
+                for p in &pos {
+                    let c = cost(p, cx)?;
+                    if binds_of(&c.parts).next().is_some() {
+                        return err(p, "a cost of one-of binds nothing yet");
+                    }
+                    costs.push(c);
+                }
+                if costs.len() < 2 || !cx.one_of {
+                    return err(part, "(one-of COST COST…), in an activated ability's cost");
+                }
+                c.parts.push(CostPart::OneOf(costs));
+            }
             //: (mana-x Q)
             //: Q generic mana more, Q an expression read when the cost is fixed: "pay {X}" during resolution,
             //: or an activation cost of a computed amount.
@@ -414,10 +448,11 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
     if matches!(head, "effect" | "delayed" | "if" | "choose-one") {
         named.all_read();
     }
-    // (move-counters FROM TO [N] [:kind K]) (122.5): all counters, or N of kind K, or N of a kind
-    // the controller chooses among FROM's (a hidden choice first).
+    // (move-counters FROM TO [N] [:kind K | :kind-number I]) (122.5): all counters, or N of kind K (of the kind
+    // number I, as `counters-of-kind` counts them), or N of a kind the controller chooses among FROM's (a
+    // hidden choice first).
     if head == "move-counters" {
-        let usage = "(move-counters FROM TO [N] [:kind K])";
+        let usage = "(move-counters FROM TO [N] [:kind K | :kind-number I])";
         let (Some(f0), Some(t0)) = (pos.first(), pos.get(1)) else { return err(x, usage) };
         let (from, ft) = expr(f0, cx)?;
         expect(f0, ft, &[Ty::Object], "an object")?;
@@ -435,8 +470,21 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             Some(k) => Some(atom(k, "a counter kind")?.to_string()),
             None => None,
         };
+        let number = match named.get("kind-number").copied().flatten() {
+            Some(a) => {
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Int], "a number")?;
+                if n.is_none() || kind.is_some() {
+                    return err(x, usage);
+                }
+                Some(e)
+            }
+            None => None,
+        };
         named.finish(x)?;
-        let kind_index = if n.is_some() && kind.is_none() {
+        let kind_index = if number.is_some() {
+            number
+        } else if n.is_some() && kind.is_none() {
             cx.fresh += 1;
             let name = format!("%kind{}", cx.fresh);
             let bind = cx.bind(&name, Ty::Int, BindKind::Result);
@@ -455,7 +503,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
     let s = match head {
         //: (as NAME STATEMENT)
         //: Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made,
-        //: as they became (400.7), drew, tapped or untapped (not what moved because of that, 610.3); damage, life gained or lost: the amount; a coin flip: whether it was won; a
+        //: as they became (400.7), drew, tapped, untapped or put counters on (not what moved because of that, 610.3); damage, life gained or lost: the amount; a coin flip: whether it was won; a
         //: die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded.
         "as" => {
             let [name, inner] = pos[..] else { return err(x, "(as NAME STATEMENT)") };

@@ -1,0 +1,11 @@
+(card "Mistveil Plains"
+  (oracle-id "bb5c1817-ac22-4779-9005-251bc354f181")
+  (types land)
+  (subtypes plains)
+  ; ({T}: Add {W}.)
+  ; This land enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; {W}, {T}: Put target card from your graveyard on the bottom of your library. Activate only if you control two or more white permanents.
+  (activated (cost {W} (tap)) :if (>= (count (permanents (and (color white) (controlled-by you)))) 2)
+    (target t (cards-in you graveyard))
+    (move t :to library :position bottom)))

@@ -1,0 +1,8 @@
+(card "Universal Surveillance"
+  (oracle-id "c5a5c17d-d1e4-4d23-9d2b-1c2febdcb0e7")
+  (cost {X}{U}{U}{U})
+  (types sorcery)
+  ; Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  (keyword improvise)
+  ; Draw X cards.
+  (spell (draw you x)))

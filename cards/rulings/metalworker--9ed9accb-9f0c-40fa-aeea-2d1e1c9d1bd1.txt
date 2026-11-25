@@ -1,0 +1,6 @@
+name: Metalworker
+oracle_id: 9ed9accb-9f0c-40fa-aeea-2d1e1c9d1bd1
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This is a mana ability. It does not go on the stack and can’t be responded to.
+- 2004-10-04 (wotc): You can reveal zero cards to gain zero mana.

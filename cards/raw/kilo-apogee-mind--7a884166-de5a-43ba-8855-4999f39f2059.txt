@@ -1,0 +1,10 @@
+name: Kilo, Apogee Mind
+oracle_id: 7a884166-de5a-43ba-8855-4999f39f2059
+layout: normal
+mana_cost: {U}{R}{W}
+type_line: Legendary Artifact Creature — Robot Artificer
+power/toughness: 3/3
+oracle_text:
+  Haste
+  Whenever Kilo becomes tapped, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Haste, Proliferate

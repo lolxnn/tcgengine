@@ -1,0 +1,6 @@
+name: Mistveil Plains
+oracle_id: bb5c1817-ac22-4779-9005-251bc354f181
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): A land card that produces white mana, even a Plains, normally has no color.
+- 2018-12-07 (wotc): Once you activate Mistveil Plains's last ability, it doesn't matter if you lose control of some of your white permanents.

@@ -291,11 +291,18 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        //: (counters-put NAME [PRED] [:kind KIND] [:amount N])
+        //: (counters-put NAME [PRED] [:by PLAYERS] [:kind KIND] [:amount N])
         //: Counters are put on an object matching PRED, the counters a permanent enters with included (122.6):
-        //: NAME is the object, N the number put on it in that one event. `:kind`: only counters of that kind.
+        //: NAME is the object, N the number put on it in that one event. `:kind`: only counters of that kind. `:by`: only
+        //: put by a player among PLAYERS ("if you would put …"): an effect's or cost's player, the source's
+        //: controller for damage (120.3), the controller of a permanent that enters with them (122.6a).
         "counters-put" => {
             let mut p = object_kind(EventPattern::new(EventKind::PutCounters), cx)?;
+            if let Some(b) = named.get("by").copied().flatten() {
+                let (e, t) = expr(b, cx)?;
+                expect(b, t, &[Ty::Player, Ty::Players], "players")?;
+                p.by = Some(Box::new(e));
+            }
             p.counter = named.get("kind").copied().flatten().and_then(Sx::atom).map(str::to_string);
             if let Some(a) = named.get("amount").copied().flatten() {
                 p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
@@ -320,12 +327,17 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        //: (player-counters-put [[NAME] PLAYERS] [:kind KIND] [:amount N])
+        //: (player-counters-put [[NAME] PLAYERS] [:by PLAYERS] [:kind KIND] [:amount N])
         //: Counters are put on a player among PLAYERS (122.1; "you get {E}", 107.14): NAME is that player, N the
         //: number put in that one event. `:kind`: only counters of that kind. Under `replace`, "if you would get
-        //: one or more {E}" (614.1a).
+        //: one or more {E}" (614.1a). `:by`: only put by a player among those.
         "player-counters-put" => {
             let mut p = players_kind(EventKind::PutPlayerCounters, cx, true)?;
+            if let Some(b) = named.get("by").copied().flatten() {
+                let (e, t) = expr(b, cx)?;
+                expect(b, t, &[Ty::Player, Ty::Players], "players")?;
+                p.by = Some(Box::new(e));
+            }
             p.counter = named.get("kind").copied().flatten().and_then(Sx::atom).map(str::to_string);
             p
         }

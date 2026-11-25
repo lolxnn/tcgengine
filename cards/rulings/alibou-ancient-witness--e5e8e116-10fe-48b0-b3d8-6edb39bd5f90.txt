@@ -1,0 +1,7 @@
+name: Alibou, Ancient Witness
+oracle_id: e5e8e116-10fe-48b0-b3d8-6edb39bd5f90
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If Alibou leaves the battlefield, artifact creatures you control lose haste. If they haven't been under your control since the turn began and don't otherwise have haste, they can't attack that turn. If they've already attacked, losing haste won't remove them from combat and they'll remain attackers.
+- 2021-04-16 (wotc): If you control no tapped artifacts when the triggered ability resolves (perhaps because they were destroyed or had vigilance), no damage will be dealt and you won't scry.
+- 2021-04-16 (wotc): You choose a target as Alibou's triggered ability is put on the stack. If that target isn't legal as the triggered ability tries to resolve, it doesn't resolve and you don't scry.

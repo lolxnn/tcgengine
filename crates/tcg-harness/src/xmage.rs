@@ -281,7 +281,8 @@ fn cost_text(c: &tcg_ir::Cost) -> String {
             PayEnergy(_) => "Pay".into(),
             Loyalty(k) if *k > 0 => format!("+{k}"),
             Loyalty(k) => format!("{k}"),
-            RemoveCounters { .. } => "Remove".into(),
+            RemoveCounters { .. } | RemoveFrom { .. } => "Remove".into(),
+            OneOf(ways) => ways.iter().map(cost_text).collect::<Vec<_>>().join(" or "),
             ReturnToHand { .. } => "Return".into(),
             // "Tap ten untapped Elves you control" (Lathril): one word, matched by prefix.
             TapUntapped { .. } | TapPower { .. } => "Tap".into(),
@@ -399,7 +400,10 @@ fn adds_mana_of(program: &tcg_ir::Program, effect: &str) -> bool {
         .filter_map(|s| s.split('}').next())
         .filter_map(|s| "WUBRGC".find(s))
         .fold(0u8, |a, i| a | 1 << i);
-    named & !ours == 0
+    // "{T}: Add {C}{C}" isn't "{T}: Add {C}" (Sol Ring's beside Urza's Saga's).
+    let symbols = first.matches('{').count() as u32;
+    let exact = |m: &&tcg_ir::ManaSpec| matches!(m, tcg_ir::ManaSpec::Exactly(c) if c.mana_value() != symbols);
+    named & !ours == 0 && (first.contains(" or ") || first.contains("for each") || !specs.iter().all(exact))
 }
 
 /// Two costs as Oracle text, compared part by part: mana symbols in any order (XMage prints
@@ -1387,6 +1391,31 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     if legal.contains(&Response::Number(n)) { Response::Number(n) } else { first() }
                 } else {
                     first()
+                }
+            }
+            // XMage answers multikicker yes for each time, then no.
+            DecisionKind::ChooseNumber { reason: Reason::Kicker, max, .. }
+                if *max > 1 && matches!(choices[pl.0 as usize].front(), Some(Choice::Yes | Choice::No)) =>
+            {
+                let queue = &mut choices[pl.0 as usize];
+                let mut n = 0;
+                while n < *max && matches!(queue.front(), Some(Choice::Yes)) {
+                    queue.pop_front();
+                    n += 1;
+                }
+                if matches!(queue.front(), Some(Choice::No)) {
+                    queue.pop_front();
+                }
+                Response::Number(n)
+            }
+            DecisionKind::ChooseNumber { reason: Reason::Kicker, max, .. } if *max > 1 => {
+                match choices[pl.0 as usize].front() {
+                    Some(Choice::Name(t)) if t.starts_with("X=") => {
+                        let n = t[2..].parse().unwrap_or(0);
+                        choices[pl.0 as usize].pop_front();
+                        Response::Number(n)
+                    }
+                    _ => first(),
                 }
             }
             // XMage answers the kicker, and an optional additional cost (buyback, bargain,

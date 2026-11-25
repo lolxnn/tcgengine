@@ -540,3 +540,24 @@ fn myriad_copy_attacks_a_planeswalker() {
     let v = d.game.view(Audience::Omniscient);
     assert!(!v.battlefield.iter().any(|o| o.controller == P2), "3 loyalty, 4 damage");
 }
+
+/// Melee counts each opponent attacked this combat.
+/// CR: 702.121a
+#[test]
+fn melee_counts_the_opponents_attacked() {
+    let mut d = sides(
+        Spec { battlefield: vec!["Depthshaker Titan", "Memnite", "Memnite"], ..Spec::default() },
+        Spec::default(),
+        Spec::default(),
+    );
+    let first = d.find(P0, "Memnite", true);
+    let v = d.game.view(Audience::Omniscient);
+    let card = |o: ObjectId| v.battlefield.iter().find(|x| x.id == o).and_then(|x| x.card);
+    let ms: Vec<ObjectId> = v.battlefield.iter().filter(|o| o.card == card(first)).map(|o| o.id).collect();
+    to_attackers(&mut d);
+    d.answer(Response::Attack { attacker: ms[0], defender: P1 });
+    d.answer(Response::Attack { attacker: ms[1], defender: P2 });
+    done(&mut d);
+    run_myriad(&mut d, false);
+    assert_eq!((life(&d, P1), life(&d, P2)), (17, 17), "1/1 with +2/+2 each");
+}

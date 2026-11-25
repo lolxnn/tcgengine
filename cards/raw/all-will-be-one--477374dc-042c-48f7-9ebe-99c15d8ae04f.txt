@@ -1,0 +1,7 @@
+name: All Will Be One
+oracle_id: 477374dc-042c-48f7-9ebe-99c15d8ae04f
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever you put one or more counters on a permanent or player, this enchantment deals that much damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.

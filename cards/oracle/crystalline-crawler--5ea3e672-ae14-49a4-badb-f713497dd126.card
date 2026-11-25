@@ -1,0 +1,12 @@
+(card "Crystalline Crawler"
+  (oracle-id "5ea3e672-ae14-49a4-badb-f713497dd126")
+  (cost {4})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 1 1)
+  ; Converge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 (colors-spent this)))))
+  ; Remove a +1/+1 counter from this creature: Add one mana of any color.
+  (activated (cost (remove-counters +1/+1 1)) (add-mana you (one-of W U B R G)))
+  ; {T}: Put a +1/+1 counter on this creature.
+  (activated (cost (tap)) (put-counters this +1/+1 1)))

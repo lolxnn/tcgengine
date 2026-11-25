@@ -1,0 +1,5 @@
+name: Reshape
+oracle_id: 42a3855d-25ab-45b3-9e5d-9a0f3da35a05
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If a card in a player's library has {X} in its mana cost, X is considered to be 0 for that card.

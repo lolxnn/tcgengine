@@ -322,8 +322,14 @@ impl Game {
                     }),
                     _ => None,
                 });
+                let copy = self.chars_or_lki(ctx.this).map(|c| c.card).filter(|&c| {
+                    let printed = self.state.object(ctx.this).map(|o| o.card);
+                    printed.or_else(|| self.state.lki(ctx.this).map(|l| l.card)) != Some(c)
+                        && matches!(&f.prog, Prog::Ability(key) if key.card == c)
+                });
                 let e = Event::CreateEffect {
                     source: ctx.this,
+                    card: copy,
                     controller: ctx.you,
                     duration: duration.clone(),
                     rules,
@@ -698,6 +704,13 @@ impl Game {
                             if of.objects.contains(object) || made.contains(object) =>
                         {
                             out.push(*n);
+                        }
+                        Event::PutCounters { object, .. }
+                            if of.countered.contains(object)
+                                && !of.objects.contains(object)
+                                && !out.contains(object) =>
+                        {
+                            out.push(*object);
                         }
                         Event::CreateTokens { created, .. } if of.tokens => made.extend(created),
                         Event::Draw { card: Some(c), .. } if of.draws => out.push(*c),

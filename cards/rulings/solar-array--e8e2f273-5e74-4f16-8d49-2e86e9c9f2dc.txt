@@ -1,0 +1,7 @@
+name: Solar Array
+oracle_id: e8e2f273-5e74-4f16-8d49-2e86e9c9f2dc
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): If a spell has multiple instances of sunburst, each one applies. For example, if you activate the abilities of two Solar Arrays and then cast Selfcraft Mechan (an artifact creature), it will have two instances of sunburst and will thus enter with two +1/+1 counters on it for each color of mana spent to cast it.
+- 2025-07-25 (wotc): Sunburst checks what mana was actually spent to cast the spell. If an effect allows you to spend mana “as though it were” mana of any color or type, that allows you to spend mana you couldn’t otherwise spend, but it doesn’t change what mana you spent to cast the spell.
+- 2025-07-25 (wotc): The five colors are white, blue, black, red, and green. Colorless is not a color.

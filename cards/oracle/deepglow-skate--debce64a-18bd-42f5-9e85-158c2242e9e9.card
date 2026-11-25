@@ -1,0 +1,10 @@
+(card "Deepglow Skate"
+  (oracle-id "debce64a-18bd-42f5-9e85-158c2242e9e9")
+  (cost {4}{U})
+  (types creature)
+  (subtypes fish)
+  (pt 3 3)
+  ; When this creature enters, double the number of each kind of counter on any number of target permanents.
+  (triggered (enters x (is this))
+    (target ts (permanents) :any-number)
+    (double-counters ts any)))

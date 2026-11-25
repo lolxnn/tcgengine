@@ -30,6 +30,55 @@ impl Game {
             Expr::ActivePlayer => Value::Player(self.state.active()),
             Expr::YourTurn => Value::Bool(self.state.active() == ctx.you),
             Expr::Kicked => Value::Bool(self.kicked(ctx.this)),
+            Expr::CountersOfKind(o, i) => {
+                let i = ev(i).int();
+                let mut kinds: Vec<(alloc::string::String, u32)> = ev(o)
+                    .objects()
+                    .first()
+                    .and_then(|&o| self.state.object(o))
+                    .map(|x| x.counters.iter().filter(|c| c.1 > 0).cloned().collect())
+                    .unwrap_or_default();
+                kinds.sort();
+                Value::Int(usize::try_from(i).ok().and_then(|i| kinds.get(i)).map_or(0, |k| i64::from(k.1)))
+            }
+            Expr::TimesKicked => Value::Int(self.times_kicked(ctx.this) as i64),
+            Expr::ColorsSpent(x) => {
+                let s = ev(x).objects().first().map(|&o| self.state.mana_spent(o)).unwrap_or_default();
+                Value::Int(s[..5].iter().filter(|n| **n > 0).count() as i64)
+            }
+            Expr::ActionTimes(p, action) => {
+                let mods = ev(p).players().first().map(|&p| self.legal_mods(crate::chars::Subject::Player(p)));
+                Value::Int(
+                    mods.unwrap_or_default()
+                        .iter()
+                        .map(|(m, _)| match m {
+                            tcg_ir::Mod::RepeatAction(a, n) if a == action => i64::from(*n),
+                            _ => 1,
+                        })
+                        .product(),
+                )
+            }
+            Expr::AttackedThisCombat(p) => {
+                let log = self.state.log();
+                let began = log
+                    .iter()
+                    .rposition(|e| {
+                        matches!(e.env.event, Event::StepBegan { step: crate::state::Step::BeginningOfCombat })
+                    })
+                    .unwrap_or(log.len());
+                let by = ev(p).players();
+                let mut out = Vec::new();
+                for e in log[began..].iter().filter(|e| !e.undone) {
+                    // 508.1: only the active player declares attackers.
+                    if let Event::AttackerDeclared { defender: d, planeswalker: None, .. } = e.env.event
+                        && by.contains(&self.state.active())
+                        && !out.contains(&d)
+                    {
+                        out.push(d);
+                    }
+                }
+                Value::Players(out)
+            }
             Expr::HasCityBlessing(p) => Value::Bool(ev(p).players().first().is_some_and(|p| self.state.blessed(*p))),
             Expr::CostOpponent(o, label) => ev(o)
                 .objects()
@@ -418,7 +467,7 @@ impl Game {
                 }
                 Value::Objects(out)
             }
-            Expr::PlayersOrObjects { objects, .. } => {
+            Expr::PlayersOrObjects { objects, .. } | Expr::PlayersAmongOr { objects, .. } => {
                 // Only used as a target set; see `target_candidates`.
                 ev(objects)
             }
@@ -877,6 +926,7 @@ impl Game {
             Pred::ManaValue(op, x) => cmp(*op, i64::from(c.mana_value), ev(x).int()),
             Pred::Has(k) => c.has(k),
             Pred::Color(i) => c.colors & (1 << i) != 0,
+            Pred::ManaCostIs(m) => c.mana_cost == Some(**m),
             Pred::ColorCount(lo, hi) => (*lo..=*hi).contains(&((c.colors & 0x1f).count_ones() as u8)),
             Pred::DrawnThisTurn => self.state.drawn_this_turn(id),
             Pred::NameIs(n) => names_of(&c.name).any(|x| x == n) || c.name == *n,

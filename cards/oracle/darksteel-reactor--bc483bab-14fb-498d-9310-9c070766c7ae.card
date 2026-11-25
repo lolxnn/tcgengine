@@ -1,0 +1,11 @@
+(card "Darksteel Reactor"
+  (oracle-id "bc483bab-14fb-498d-9310-9c070766c7ae")
+  (cost {4})
+  (types artifact)
+  ; Indestructible (Effects that say "destroy" don't destroy this artifact.)
+  (keyword indestructible)
+  ; At the beginning of your upkeep, you may put a charge counter on this artifact.
+  (triggered (step-begins upkeep :of you)
+    (may :by you (put-counters this charge 1)))
+  ; When this artifact has twenty or more charge counters on it, you win the game.
+  (triggered (state (>= (counters this charge) 20)) (win-game you)))

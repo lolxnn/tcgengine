@@ -1,0 +1,7 @@
+name: Insight Engine
+oracle_id: 83409a22-10de-4d51-90a3-e0579ca8cbea
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact
+oracle_text:
+  {2}, {T}: Put a charge counter on this artifact, then draw a card for each charge counter on it.

@@ -1,0 +1,10 @@
+name: Alibou, Ancient Witness
+oracle_id: e5e8e116-10fe-48b0-b3d8-6edb39bd5f90
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Legendary Artifact Creature — Golem
+power/toughness: 4/5
+oracle_text:
+  Other artifact creatures you control have haste.
+  Whenever one or more artifact creatures you control attack, Alibou deals X damage to any target and you scry X, where X is the number of tapped artifacts you control.
+keywords: Scry

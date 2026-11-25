@@ -14,4 +14,4 @@
   ; (Suspended, 702.62b: in exile, with suspend and a time counter on it.)
   (triggered (casts s any :by (opponents) :caster p) :zone exile
     :if (holds this (and (has suspend) (counters time >= 1)))
-    (may :by p (put-counters this time 1))))
+    (may :by p (put-counters this time 1 :by p))))

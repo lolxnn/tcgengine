@@ -1,0 +1,10 @@
+name: Darksteel Reactor
+oracle_id: bc483bab-14fb-498d-9310-9c070766c7ae
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Indestructible (Effects that say "destroy" don't destroy this artifact.)
+  At the beginning of your upkeep, you may put a charge counter on this artifact.
+  When this artifact has twenty or more charge counters on it, you win the game.
+keywords: Indestructible

@@ -40,6 +40,16 @@ impl Game {
     /// one per color of the creature still owed, and generic.
     pub(super) fn convokable(&self, f: &PayFrame) -> Vec<Response> {
         let mut out = Vec::new();
+        // 702.126a: each untapped artifact, for generic mana only (not toward a hybrid symbol).
+        if f.improvise && f.generic > 0 && f.hybrid.is_empty() {
+            for &o in self.state.battlefield() {
+                if self.state.object(o).is_some_and(|x| !x.tapped)
+                    && self.chars(o).is_some_and(|c| c.is(CardType::Artifact) && c.controller == f.player)
+                {
+                    out.push(Response::Convoke { creature: o, color: None });
+                }
+            }
+        }
         if !f.convoke {
             return out;
         }
@@ -53,7 +63,8 @@ impl Game {
                 }
             }
             // Generic: as colorless mana would.
-            if if f.hybrid.is_empty() { f.generic > 0 } else { self.flexible_takes(f, 5) } {
+            let improvised = out.contains(&Response::Convoke { creature: o, color: None });
+            if !improvised && if f.hybrid.is_empty() { f.generic > 0 } else { self.flexible_takes(f, 5) } {
                 out.push(Response::Convoke { creature: o, color: None });
             }
         }
@@ -197,6 +208,43 @@ impl Game {
         Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
     }
 
+    /// 118.3: the permanents the next counter of a remove-from part can come from.
+    fn remove_among(
+        &self,
+        f: &PayFrame,
+        from: &tcg_ir::Expr,
+        left: u32,
+        one: bool,
+        chosen: &[ObjectId],
+    ) -> Vec<ObjectId> {
+        self.eval(f.ctx, &f.env, from)
+            .objects()
+            .into_iter()
+            .filter(|&o| {
+                let have = self.state.object(o).filter(|x| x.zone == Zone::Battlefield);
+                let have = have.map_or(0, |x| x.counters.iter().map(|c| c.1).sum::<u32>());
+                have >= if one { left } else { 1 } && (!one || chosen.iter().all(|c| *c == o))
+            })
+            .collect()
+    }
+
+    /// 122.1: the kinds of counters on a permanent, in the order their choice is numbered.
+    pub(crate) fn counter_kinds_on(&self, o: ObjectId) -> Vec<alloc::string::String> {
+        let mut kinds: Vec<_> = self
+            .state
+            .object(o)
+            .map(|x| x.counters.iter().filter(|c| c.1 > 0).map(|c| c.0.clone()).collect())
+            .unwrap_or_default();
+        kinds.sort();
+        kinds
+    }
+
+    /// 118.3: remove one counter of the permanent's kind `k` as part of a cost.
+    fn remove_for_cost(&mut self, f: Box<PayFrame>, object: ObjectId, k: usize) -> Next {
+        let Some(kind) = self.counter_kinds_on(object).into_iter().nth(k) else { return self.finish_pay(&f, false) };
+        Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::RemoveCounters { object, kind, amount: 1 }]))
+    }
+
     pub(super) fn part_payable(&self, f: &PayFrame, part: &CostPart) -> bool {
         // A pending mana part is added to the mana owed, not paid as a part.
         if matches!(part, CostPart::Mana(_)) {
@@ -285,6 +333,22 @@ impl Game {
         }
         if let Some((i, chosen)) = &f.choosing {
             let (i, chosen) = (*i, chosen.clone());
+            // 118.3: one counter at a time; which permanent, then which kind.
+            if let CostPart::RemoveFrom { from, n, one } = &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
+                let n = self.eval(f.ctx, &f.env, n).int().max(0) as u32;
+                let left = n.saturating_sub(chosen.len() as u32);
+                if left == 0 {
+                    f.parts.retain(|(j, _)| *j != i);
+                    f.choosing = None;
+                    return Next::Keep(Frame::Pay(f));
+                }
+                let among = self.remove_among(&f, from, left, *one, &chosen);
+                return Next::Ask(
+                    Frame::Pay(f),
+                    player,
+                    DecisionKind::ChooseObject { reason: Reason::Cost, from: among, remaining: left, can_stop: false },
+                );
+            }
             // 702.122a: one creature at a time; once their power is enough, the player may stop.
             if let CostPart::TapPower { from, power, bind } = &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
                 let (left, enough) = self.tap_power(&f, from, power, &chosen);
@@ -517,7 +581,9 @@ impl Game {
                         let kind = alloc::string::String::from("loyalty");
                         let mut events = vec![Event::LoyaltyActivated { object }];
                         match n {
-                            1.. => events.push(Event::PutCounters { object, kind, amount: n as u32 }),
+                            1.. => {
+                                events.push(Event::PutCounters { object, kind, amount: n as u32, by: Some(f.player) })
+                            }
                             ..0 => events.push(Event::RemoveCounters { object, kind, amount: n.unsigned_abs() }),
                             0 => {}
                         }
@@ -537,10 +603,33 @@ impl Game {
                     }
                 }
             }
+            // 118.3: the kind of the counter removed.
+            Response::Number(n) if f.kind_on.is_some() => {
+                let o = f.kind_on.take().expect("a permanent");
+                self.remove_for_cost(f, o, n as usize)
+            }
             Response::Object(o) => {
                 let (i, mut chosen) = f.choosing.take().expect("choosing");
                 chosen.push(o);
                 let part = f.parts.iter().find(|(j, _)| *j == i).expect("part").1.clone();
+                if let CostPart::RemoveFrom { .. } = part {
+                    f.choosing = Some((i, chosen));
+                    let kinds = self.counter_kinds_on(o).len();
+                    if kinds > 1 {
+                        f.kind_on = Some(o);
+                        let player = f.player;
+                        return Next::Ask(
+                            Frame::Pay(f),
+                            player,
+                            DecisionKind::ChooseNumber {
+                                reason: Reason::CounterKind { kinds: self.counter_kinds_on(o) },
+                                min: 0,
+                                max: kinds as u32 - 1,
+                            },
+                        );
+                    }
+                    return self.remove_for_cost(f, o, 0);
+                }
                 // 702.122a: keep choosing (step_pay asks again, or ends it when none is left).
                 if let CostPart::TapPower { .. } = part {
                     f.choosing = Some((i, chosen));
@@ -637,6 +726,11 @@ impl Game {
             if enough {
                 out.push(Response::Done);
             }
+        } else if let Some((i, chosen)) = &f.choosing
+            && let CostPart::RemoveFrom { from, n, one } = &f.parts.iter().find(|(j, _)| j == i).expect("part").1
+        {
+            let left = (self.eval(f.ctx, &f.env, n).int().max(0) as u32).saturating_sub(chosen.len() as u32);
+            out.extend(self.remove_among(f, from, left, *one, chosen).into_iter().map(Response::Object));
         } else if let Some((i, chosen)) = &f.choosing {
             let waiting = self.source_still_needed(f);
             let from = match &f.parts.iter().find(|(j, _)| j == i).expect("part").1 {

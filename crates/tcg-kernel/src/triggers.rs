@@ -609,9 +609,10 @@ impl Game {
                 // a player": rulings, each opponent dealt damage at once; census c6, Feywild
                 // Visitor). Without, once ("your opponents are dealt combat damage": Mindblade
                 // Render's ruling).
+                let per_object = opts.each_object && pattern.object.is_some();
                 let per_player =
                     (pattern.kind == EventKind::AttackerDeclared || opts.each_player) && pattern.player.is_some();
-                if opts.per_batch && !per_player && batch_done.iter().any(|(x, _)| x == l) {
+                if opts.per_batch && !per_player && !per_object && batch_done.iter().any(|(x, _)| x == l) {
                     continue;
                 }
                 let ctx = Ctx { this: l.source, you: l.controller, it: None };
@@ -670,21 +671,24 @@ impl Game {
                 }
                 // `:count N`: how many of the batch's events the pattern matches (those of the
                 // same bound player with :each-player), read by an intervening "if" and the effect.
-                if let Some(b) = opts.count {
-                    let key = pattern.player.filter(|_| per_player).and_then(|p| env.get(p.0 as usize).cloned());
-                    let n = applied
+                if opts.count.is_some() || opts.total.is_some() {
+                    let bound = pattern.player.filter(|_| per_player).or(pattern.object.filter(|_| per_object));
+                    let key = bound.and_then(|p| env.get(p.0 as usize).cloned());
+                    let matched: Vec<i64> = applied
                         .iter()
-                        .filter(|(c2, e2)| {
+                        .filter_map(|(c2, e2)| {
                             let mut env2 = alloc::vec![Value::None; env.len()];
                             env2[..l.args.len()].clone_from_slice(&l.args);
-                            self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, before.seen(pattern, e2))
-                                && key
-                                    .as_ref()
-                                    .is_none_or(|k| pattern.player.and_then(|p| env2.get(p.0 as usize)) == Some(k))
+                            (self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, before.seen(pattern, e2))
+                                && key.as_ref().is_none_or(|k| bound.and_then(|p| env2.get(p.0 as usize)) == Some(k)))
+                            .then(|| event_amount(e2))
                         })
-                        .count();
-                    if let Some(slot) = env.get_mut(b.0 as usize) {
-                        *slot = Value::Int(n as i64);
+                        .collect();
+                    if let Some(slot) = opts.count.and_then(|b| env.get_mut(b.0 as usize)) {
+                        *slot = Value::Int(matched.len() as i64);
+                    }
+                    if let Some(slot) = opts.total.and_then(|b| env.get_mut(b.0 as usize)) {
+                        *slot = Value::Int(matched.iter().sum());
                     }
                 }
                 // 506.5: "attacks alone": the only attacker of the declaration (one batch).
@@ -714,8 +718,12 @@ impl Game {
                     continue;
                 }
                 if opts.per_batch {
-                    let key = pattern.player.filter(|_| per_player).and_then(|b| env.get(b.0 as usize).cloned());
-                    if per_player && batch_done.iter().any(|(x, k)| x == l && *k == key) {
+                    let key = pattern
+                        .player
+                        .filter(|_| per_player)
+                        .or(pattern.object.filter(|_| per_object))
+                        .and_then(|b| env.get(b.0 as usize).cloned());
+                    if (per_player || per_object) && batch_done.iter().any(|(x, k)| x == l && *k == key) {
                         continue;
                     }
                     // Any of the batch's events that make it trigger may be the one that has it trigger
@@ -929,13 +937,18 @@ impl Game {
         times
     }
 
+    /// 122.6: whether the player who puts the counters is among the pattern's.
+    pub(crate) fn put_by(&self, p: &tcg_ir::EventPattern, ctx: Ctx, env: &[Value], by: Option<PlayerId>) -> bool {
+        p.by.as_ref().is_none_or(|e| by.is_some_and(|b| self.eval(ctx, env, e).players().contains(&b)))
+    }
+
     /// 715.2b: whether the lore counters put on `saga` by this batch took their number from
     /// less than `n` to at least `n` (counters on an entering object go on what it became, 122.6).
     fn chapter_crossed(&self, saga: ObjectId, n: u32, applied: &[(Cause, Event)]) -> bool {
         let added: u32 = applied
             .iter()
             .filter_map(|(_, e)| match e {
-                Event::PutCounters { object, kind, amount }
+                Event::PutCounters { object, kind, amount, .. }
                     if kind == "lore" && (*object == saga || self.state.successor(*object) == Some(saga)) =>
                 {
                     Some(*amount)
@@ -1278,8 +1291,11 @@ impl Game {
                 set(env, p.amount, Value::Int(i64::from(*amount)));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
             }
-            (EventKind::PutPlayerCounters, Event::PutPlayerCounters { player, kind, amount }) => {
+            (EventKind::PutPlayerCounters, Event::PutPlayerCounters { player, kind, amount, by }) => {
                 if p.counter.as_ref().is_some_and(|k| k != kind) {
+                    return false;
+                }
+                if !self.put_by(p, ctx, env, *by) {
                     return false;
                 }
                 set(env, p.player, Value::Player(*player));
@@ -1288,8 +1304,11 @@ impl Game {
             }
             // 122.6: counters given to an object as it enters are "put" on it: the event names the
             // object it was, the trigger sees the permanent it became.
-            (EventKind::PutCounters, Event::PutCounters { object, kind, amount }) => {
+            (EventKind::PutCounters, Event::PutCounters { object, kind, amount, by }) => {
                 if p.counter.as_ref().is_some_and(|k| k != kind) {
+                    return false;
+                }
+                if !self.put_by(p, ctx, env, *by) {
                     return false;
                 }
                 let o = match self.state.object(*object) {
@@ -1420,6 +1439,19 @@ impl Game {
             }
         }
         n
+    }
+}
+
+/// The amount an event is about (counters, damage, life, cards), 1 for one of none.
+fn event_amount(e: &Event) -> i64 {
+    match e {
+        Event::PutCounters { amount, .. }
+        | Event::PutPlayerCounters { amount, .. }
+        | Event::RemoveCounters { amount, .. }
+        | Event::Damage { amount, .. }
+        | Event::LifeGain { amount, .. }
+        | Event::LifeLoss { amount, .. } => i64::from(*amount),
+        _ => 1,
     }
 }
 
@@ -1556,9 +1588,11 @@ mod tests {
                 },
                 EventKind::Tap => Event::Tap { object: o },
                 EventKind::AddMana => Event::AddMana { player: p, color: 0, amount: 1, source: None, only: None },
-                EventKind::PutCounters => Event::PutCounters { object: o, kind: "+1/+1".into(), amount: 1 },
+                EventKind::PutCounters => {
+                    Event::PutCounters { object: o, kind: "+1/+1".into(), amount: 1, by: Some(p) }
+                }
                 EventKind::PutPlayerCounters => {
-                    Event::PutPlayerCounters { player: p, kind: "energy".into(), amount: 1 }
+                    Event::PutPlayerCounters { player: p, kind: "energy".into(), amount: 1, by: Some(p) }
                 }
                 EventKind::RemoveCounters => Event::RemoveCounters { object: o, kind: "time".into(), amount: 1 },
                 EventKind::CreateTokens => Event::CreateTokens {

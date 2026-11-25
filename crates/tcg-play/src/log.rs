@@ -31,7 +31,7 @@ impl Session {
             Event::Cast { spell } => format!("{} is cast", n(spell)),
             Event::Activated { ability } => format!("{} is activated", n(ability)),
             Event::AbilityTriggered { source, .. } => format!("{} triggers", n(source)),
-            Event::PutCounters { object, kind, amount } => format!("{amount} {kind} counter(s) on {}", n(object)),
+            Event::PutCounters { object, kind, amount, .. } => format!("{amount} {kind} counter(s) on {}", n(object)),
             Event::RemoveCounters { object, kind, amount } => format!("{amount} {kind} counter(s) off {}", n(object)),
             Event::CreateTokens { card, count, .. } => {
                 format!("{count} {} token(s)", self.pool.db.get(*card).map_or("?", |d| d.name.as_str()))
@@ -53,7 +53,7 @@ impl Session {
             Event::BecameTarget { object, target, .. } => format!("{} targets {}", n(object), self.target(target)),
             // Bookkeeping the log doesn't need.
             Event::RolledBack => "(cancelled: rolled back)".into(),
-            Event::PutPlayerCounters { player, kind, amount } => {
+            Event::PutPlayerCounters { player, kind, amount, .. } => {
                 format!("Player {} gets {amount} {kind} counter{}", player.0 + 1, if *amount == 1 { "" } else { "s" })
             }
             Event::RemovePlayerCounters { player, kind, amount } => {
@@ -312,7 +312,7 @@ impl Session {
                     }
                     _ => ("head", format!("{} resolves", n(object)), "608.2n", vec![]),
                 }),
-                Event::PutCounters { object, kind, amount } => Some((
+                Event::PutCounters { object, kind, amount, .. } => Some((
                     "detail",
                     format!("{amount} {kind} counter{} on {}", plural(*amount), n(object)),
                     "122.1",
@@ -324,7 +324,7 @@ impl Session {
                     "122.1",
                     vec![oid(*object)],
                 )),
-                Event::PutPlayerCounters { player: p, kind, amount } => Some((
+                Event::PutPlayerCounters { player: p, kind, amount, .. } => Some((
                     "detail",
                     format!("{} gets {amount} {kind} counter{}", player(p), plural(*amount)),
                     "122.1",

@@ -128,6 +128,38 @@
 ; offers it (Response::Convoke) for a spell with this keyword.
 (defkeyword convoke ())
 
+; 702.126a Improvise: "For each generic mana in this spell's total cost, you may tap an untapped artifact you
+; control rather than pay that mana." Read by the payment.
+(defkeyword improvise ())
+
+; 702.33c Multikicker: "You may pay an additional [cost] any number of times as you cast this spell." Read as it is
+; cast; `(times-kicked)` is how many times.
+(defkeyword multikicker ((c mana)))
+
+; 702.44a, b Sunburst: "If this object is entering as a creature, it enters with a +1/+1 counter on it for each color of
+; mana spent to cast it. Otherwise, it enters with a charge counter on it for each color of mana spent to cast it."
+; Each instance works separately (702.44d). On the stack: only a resolving spell.
+(defkeyword sunburst ()
+  (static :zone stack
+    (replace (enters h (and (is this) creature)) (modify (with-counters +1/+1 (colors-spent this)))))
+  (static :zone stack
+    (replace (enters h (and (is this) (not creature))) (modify (with-counters charge (colors-spent this))))))
+
+; 702.121a Melee: "Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked with a
+; creature this combat."
+(defkeyword melee ()
+  (triggered (attacks x (is this))
+    (let n (count (attacked-this-combat you)))
+    (effect :end-of-turn (affect this (modify-pt n n)))))
+
+; 702.63a Vanishing N.
+(defkeyword vanishing ((n int))
+  (static (replace (enters h (is this)) (modify (with-counters time n))))
+  (triggered (step-begins upkeep :of you) :if (> (counters this time) 0)
+    (remove-counters this time 1))
+  (triggered (counters-removed x (is this) :kind time :last)
+    (sacrifice this)))
+
 ; 702.66a Delve: "For each generic mana in this spell's total cost, you may exile a card from your
 ; graveyard rather than pay that mana." The kernel's payment offers it (Response::Delve); 702.66b:
 ; after the total cost is determined; 702.66c: redundant.
@@ -284,13 +316,16 @@
 ; give each one additional counter of each kind already there. The choices come first; the
 ; counters are put on all at once (one batch).
 (defverb proliferate (p)
-  (together
-    (choose os (permanents (counters any > 0)) :by p :up-to (count (permanents (counters any > 0))))
-    (add-counter-of-each-kind os)
-    (for-each pl (players)
-      (if (> (counters pl any) 0) (may :by p (add-counter-of-each-kind pl)))))
-  ; "Whenever you proliferate", also if nothing was chosen: (acts p you :action proliferate).
-  (keyword-action p proliferate))
+  (for-each i (action-times p proliferate)
+    (as given
+      (together
+        (choose os (permanents (counters any > 0)) :by p :up-to (count (permanents (counters any > 0))))
+        (add-counter-of-each-kind os :by p)
+        (for-each pl (players)
+          (if (> (counters pl any) 0) (may :by p (add-counter-of-each-kind pl :by p))))))
+    (yield given)
+    ; "Whenever you proliferate", also if nothing was chosen: (acts p you :action proliferate).
+    (keyword-action p proliferate)))
 
 ; 701.17a Mill: a player puts that many cards from the top of their library into their graveyard.
 (defverb mill (p n)

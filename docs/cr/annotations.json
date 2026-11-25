@@ -1000,6 +1000,24 @@
       "text_hash": "096df965275fd340"
     },
     {
+      "rule": "122.6a",
+      "status": "implemented",
+      "reasoning": "PutCounters.by: an effect's player, a cost's payer, a damage source's controller, or the controller of the entering permanent.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "text_hash": "6a919e201538e67d"
+    },
+    {
+      "rule": "122.8",
+      "status": "implemented",
+      "reasoning": "(put-counters-of X Y) puts as many of each kind as X had, by last known information.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "f55bd1235ed7bd4a"
+    },
+    {
       "rule": "201.2",
       "status": "implemented",
       "reasoning": "same-name-as compares current names (a copy has the copied name, 707.2), or last known ones; an object with no name (face down) shares none. Fixed 2026-11-19: it compared the reference object's printed name, so Evil Twin couldn't target what it copied.",
@@ -3985,6 +4003,15 @@
       "text_hash": "11ac69e8ddec9c52"
     },
     {
+      "rule": "702.33c",
+      "status": "implemented",
+      "reasoning": "Keyword multikicker: the number of times is chosen at the kicker step, at most what could be paid; (times-kicked) counts them.",
+      "code": [
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "text_hash": "21f4a523b5c3e3b3"
+    },
+    {
       "rule": "702.33d",
       "status": "implemented",
       "reasoning": "(kicked): Game::kicked reads the log: the spell was kicked, or the permanent entered from a stack object that was (702.33e linked abilities; a later zone change is a new object, 400.7).",
@@ -4105,6 +4132,15 @@
       "text_hash": "7816be100f5abc68"
     },
     {
+      "rule": "702.44a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword sunburst: two enters replacements functioning on the stack (creature or not), counting colors-spent; each instance applies (702.44d).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "0490dbf42110197b"
+    },
+    {
       "rule": "702.49a",
       "reasoning": "ninjutsu: CostPart::ReturnToHand of an unblocked attacker, move :attacks (attack-target ret); test census_c1::ninjutsu",
       "code": [
@@ -4200,6 +4236,15 @@
         "k9"
       ],
       "text_hash": "d6be1cd8d5f2be0a"
+    },
+    {
+      "rule": "702.63a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword vanishing.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "9fe0146810e4b264"
     },
     {
       "rule": "702.66a",
@@ -4384,6 +4429,15 @@
       "text_hash": "f54a7f418fa2b518"
     },
     {
+      "rule": "702.121a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword melee: (attacked-this-combat you) reads this combat's attack declarations on players.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "e725d4fab45e2efc"
+    },
+    {
       "rule": "702.122a",
       "status": "implemented",
       "reasoning": "Prelude defkeyword crew ((n int)): an activated ability costing (tap-power c (other creatures you control) n), CostPart::TapPower: chosen one at a time, Done once their total power is enough (any number); then (add-types creature) until end of turn.",
@@ -4447,6 +4501,15 @@
         "commander"
       ],
       "text_hash": "9e22853fbbaed0ff"
+    },
+    {
+      "rule": "702.126a",
+      "status": "implemented",
+      "reasoning": "Improvise: the payment offers each untapped artifact for one generic mana (as convoke does creatures), not toward a hybrid symbol; castability and X count them.",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "text_hash": "cdec9df76f08f2dc"
     },
     {
       "rule": "702.134a",

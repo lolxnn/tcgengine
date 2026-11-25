@@ -1,0 +1,9 @@
+name: Depthshaker Titan
+oracle_id: 23bf0648-7097-41df-a539-1d36ac42cf9c
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Artifact Creature — Robot
+power/toughness: 5/5
+oracle_text:
+  When this creature enters, any number of target noncreature artifacts you control become 3/3 artifact creatures. Sacrifice them at the beginning of the next end step.
+  Each artifact creature you control has melee, trample, and haste. (Whenever a creature with melee attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)

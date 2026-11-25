@@ -1,0 +1,15 @@
+(card "Tekuthal, Inquiry Dominus"
+  (oracle-id "4716ab91-30e6-4c63-8389-a9db8f9414d8")
+  (cost {2}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 3 5)
+  ; Flying
+  (keyword flying)
+  ; If you would proliferate, proliferate twice instead.
+  (static (affect you (repeat-action proliferate 2)))
+  ; {1}{U/P}{U/P}, Remove three counters from among other artifacts, creatures, and planeswalkers you control: Put an indestructible counter on Tekuthal. ({U/P} can be paid with either {U} or 2 life.)
+  (activated
+    (cost {1}{U/P}{U/P} (remove-counters-from (permanents (and (or artifact creature planeswalker) other (controlled-by you))) 3))
+    (put-counters this indestructible 1)))

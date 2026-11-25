@@ -244,6 +244,18 @@ impl Session {
                 DecisionKind::ChooseNumber { reason: Reason::CardName { cards }, .. } => {
                     cards.get(*n as usize).and_then(|c| g.db().get(*c)).map_or("?".into(), |d| d.name.clone())
                 }
+                DecisionKind::ChooseNumber { reason: Reason::CounterKind { kinds }, .. } => {
+                    kinds.get(*n as usize).cloned().unwrap_or_default()
+                }
+                DecisionKind::ChooseNumber { reason: Reason::CostChoice { costs }, .. } => {
+                    costs.get(*n as usize).map_or("?".into(), |c| format!("Pay {}", cost_text(c)))
+                }
+                // 702.33c
+                DecisionKind::ChooseNumber { reason: Reason::Kicker, max, .. } if *max > 1 => match n {
+                    0 => "Not kicked".into(),
+                    1 => "Kicked once".into(),
+                    n => format!("Kicked {n} times"),
+                },
                 DecisionKind::ChooseNumber { reason: Reason::CreatureType, .. } => {
                     g.db().creature_types().get(*n as usize).cloned().unwrap_or_default()
                 }
@@ -379,6 +391,8 @@ impl Session {
                 Reason::CastingCost => {
                     casting.as_ref().map_or_else(|| "How to cast it".into(), |n| format!("How to cast {n}"))
                 }
+                Reason::CostChoice { .. } => "Which cost?".into(),
+                Reason::CounterKind { .. } => "Which kind of counter?".into(),
                 Reason::Kicker => {
                     casting.as_ref().map_or_else(|| "Pay the kicker cost?".into(), |n| format!("Kick {n}?"))
                 }
@@ -481,6 +495,10 @@ pub(super) fn part_text(p: &tcg_ir::CostPart) -> String {
         Loyalty(k) if *k >= 0 => format!("Put {k} loyalty counter{} on it", plural(*k as u32)),
         Loyalty(k) => format!("Remove {} loyalty counter{} from it", -k, plural(k.unsigned_abs())),
         RemoveCounters { kind, n: k } => format!("Remove {k} {kind} counter{}", plural(*k)),
+        RemoveFrom { n: k, .. } => match **k {
+            tcg_ir::Expr::Int(k) => format!("Remove {k} counter{}", plural(k as u32)),
+            _ => "Remove X counters".into(),
+        },
         Mill(k) => format!("Mill {}", n(*k, "card")),
         TapUntapped { count, .. } => format!("Tap {} untapped permanent{}", count, plural(*count)),
         other => {

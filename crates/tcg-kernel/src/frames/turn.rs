@@ -163,6 +163,7 @@ impl Game {
                                 object,
                                 kind: alloc::string::String::from("lore"),
                                 amount: 1,
+                                by: Some(active),
                             })
                             .collect();
                         if lore.is_empty() {

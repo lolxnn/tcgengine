@@ -1,0 +1,6 @@
+name: Pentad Prism
+oracle_id: 72e8d67a-41e6-4074-bcbd-b54ead995237
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Once Pentad Prism has run out of charge counters, it remains on the battlefield.
+- 2020-08-07 (wotc): Sunburst checks what mana was actually spent to cast the spell. If an effect allows you to spend mana "as though it were mana" of any color or type, that allows you to spend mana you couldn't otherwise spend, but it doesn't change what mana you spent to cast the spell.

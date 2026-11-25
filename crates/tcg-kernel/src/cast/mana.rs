@@ -543,6 +543,18 @@ impl Game {
                 _ => Afford::Unpayable,
             };
         }
+        // 601.2b: whichever of the costs could be paid.
+        if let Some(i) = cost.parts.iter().position(|p| matches!(p, CostPart::OneOf(_))) {
+            let mut best = Afford::Unpayable;
+            for c in one_of_ways(cost, i) {
+                match self.afford_env(p, ctx, env, &c, source) {
+                    Afford::Payable => return Afford::Payable,
+                    Afford::Unknown => best = Afford::Unknown,
+                    Afford::Unpayable => {}
+                }
+            }
+            return best;
+        }
         // Mana replacement effects and triggered mana abilities (Mana Reflection, Overgrowth)
         // can make more mana than the sources show: their total isn't known in advance.
         let mut unknown = self.mana_can_grow();
@@ -612,6 +624,14 @@ impl Game {
                         return Afford::Unpayable;
                     }
                 }
+                // 118.3 (X may be 0, announced later).
+                CostPart::RemoveFrom { from, n, one } => {
+                    let n = if **n == tcg_ir::Expr::X { 0 } else { self.eval(ctx, env, n).int().max(0) as u32 };
+                    if n > self.removable_counters(ctx, env, from, *one) {
+                        return Afford::Unpayable;
+                    }
+                }
+                CostPart::OneOf(_) => unreachable!("chosen above"),
                 CostPart::TapUntapped { from, count, .. } => {
                     let c: Vec<ObjectId> = self
                         .eval(ctx, env, from)
@@ -843,6 +863,22 @@ impl Game {
                 }
             }
         }
+        // 702.126a Improvise: each untapped artifact is one generic mana (counted as colorless, which a
+        // {C} symbol would wrongly take: never no).
+        if self.improvising.get() == Some(ctx.this) {
+            for o in self.untapped_artifacts(p) {
+                match tapped.iter().position(|t| t.0 == o) {
+                    Some(i) => {
+                        if tapped[i].2 != 1 {
+                            over = true;
+                        }
+                        tapped[i].1 |= 1 << 5;
+                        tapped[i].2 = tapped[i].2.max(1);
+                    }
+                    None => tapped.push((o, 1 << 5, 1, Vec::new())),
+                }
+            }
+        }
         unknown |= elsewhere && tapped.iter().any(|t| !t.3.is_empty());
         // Which filters are used: every combination (few sources have one), each source making its
         // free mana or using one of its filters.
@@ -914,5 +950,36 @@ impl Game {
                     demand <= units.iter().filter(|&&u| u & subset != 0).count() as u32
                 })
         })
+    }
+}
+
+/// 601.2b: the costs a cost whose part `i` is `OneOf` can be.
+pub(crate) fn one_of_ways(cost: &Cost, i: usize) -> Vec<Cost> {
+    let CostPart::OneOf(ways) = &cost.parts[i] else { return Vec::new() };
+    ways.iter()
+        .map(|w| {
+            let mut c = cost.clone();
+            c.parts.remove(i);
+            if let Some(m) = &w.mana {
+                let mut total = c.mana.unwrap_or_default();
+                total.add(m);
+                c.mana = Some(total);
+            }
+            c.parts.extend(w.parts.iter().cloned());
+            c
+        })
+        .collect()
+}
+
+impl Game {
+    /// 118.3: how many counters there are to remove from among these permanents (from one, the most).
+    pub(crate) fn removable_counters(&self, ctx: Ctx, env: &[Value], from: &tcg_ir::Expr, one: bool) -> u32 {
+        let on = self
+            .eval(ctx, env, from)
+            .objects()
+            .into_iter()
+            .filter_map(|o| self.state.object(o).filter(|x| x.zone == Zone::Battlefield))
+            .map(|o| o.counters.iter().map(|c| c.1).sum::<u32>());
+        if one { on.max().unwrap_or(0) } else { on.sum() }
     }
 }

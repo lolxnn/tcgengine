@@ -71,6 +71,10 @@ pub enum Reason {
     LegendRule,
     /// 903.9: whether to put this commander into the command zone.
     CommandZone(ObjectId),
+    /// 601.2b: which of these costs is paid ("pay {3} or remove a counter"), the index into `costs`.
+    CostChoice { costs: Vec<tcg_ir::Cost> },
+    /// A kind of counter, the index into `kinds` (122.1).
+    CounterKind { kinds: Vec<alloc::string::String> },
     /// Choose a color: W U B R G = 0..5 (105.1).
     ChooseColor,
     /// Choose a card name (201.4): the answer is an index into `cards`.

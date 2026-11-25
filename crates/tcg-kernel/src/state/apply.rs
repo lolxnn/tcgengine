@@ -460,6 +460,7 @@ impl State {
             }
             Event::CreateEffect {
                 source,
+                card,
                 controller,
                 duration,
                 rules,
@@ -491,11 +492,8 @@ impl State {
                     grant_args: grant_args.clone(),
                     follows: *follows,
                     copied: copied.clone(),
-                    source_card: self
-                        .core
-                        .objects
-                        .get(source.0)
-                        .map(|o| o.card)
+                    source_card: card
+                        .or_else(|| self.core.objects.get(source.0).map(|o| o.card))
                         .or_else(|| self.lki(*source).map(|l| l.card)),
                 });
             }
@@ -875,7 +873,7 @@ impl State {
                 self.core.memory.push((*object, value.clone()));
             }
             // 122.1: counters on a player.
-            Event::PutPlayerCounters { player, kind, amount } => {
+            Event::PutPlayerCounters { player, kind, amount, .. } => {
                 let max = self.limits.max_magnitude as u32;
                 let p = &mut self.core.players[player.0 as usize];
                 match p.counters.iter_mut().find(|(k, _)| k == kind) {
@@ -897,7 +895,7 @@ impl State {
                 }
             }
             // 122.6: counters put on an object entering in the same batch go on what it became.
-            Event::PutCounters { object, kind, amount } => {
+            Event::PutCounters { object, kind, amount, .. } => {
                 let id =
                     if self.core.objects.get(object.0).is_some() { Some(*object) } else { self.successor(*object) };
                 if let Some(id) = id {

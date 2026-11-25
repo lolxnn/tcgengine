@@ -1,0 +1,11 @@
+name: Crystalline Crawler
+oracle_id: 5ea3e672-ae14-49a4-badb-f713497dd126
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Construct
+power/toughness: 1/1
+oracle_text:
+  Converge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.
+  Remove a +1/+1 counter from this creature: Add one mana of any color.
+  {T}: Put a +1/+1 counter on this creature.
+keywords: Converge

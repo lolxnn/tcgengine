@@ -289,6 +289,9 @@ pub enum Event {
     /// 611.2: a recorded continuous effect begins; `id` is filled in when applied.
     CreateEffect {
         source: ObjectId,
+        /// 707.2: the card whose ability made it, when the source is a copy: its rules' own abilities
+        /// are that card's.
+        card: Option<CardId>,
         controller: PlayerId,
         duration: tcg_ir::Duration,
         rules: Vec<tcg_ir::Rule>,
@@ -475,12 +478,16 @@ pub enum Event {
         object: ObjectId,
         kind: alloc::string::String,
         amount: u32,
+        /// 122.6: the player who puts them.
+        by: Option<PlayerId>,
     },
     /// 122.1: counters put on a player (poison counters, 122.1f).
     PutPlayerCounters {
         player: PlayerId,
         kind: alloc::string::String,
         amount: u32,
+        /// 122.1: the player who puts them.
+        by: Option<PlayerId>,
     },
     /// 122.1, 107.14: counters removed from a player (energy paid).
     RemovePlayerCounters {

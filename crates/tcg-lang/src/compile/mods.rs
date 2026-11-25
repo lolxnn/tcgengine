@@ -464,6 +464,18 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 .and_then(|n| n.parse().ok())
                 .ok_or_else(|| Error { message: "(extra-land-drops N)".into(), span: x.span() })?,
         ),
+        //: (repeat-action ACTION N)
+        //: Players: if they would take the keyword action, they take it N times instead, N a literal number
+        //: (614.1a); several of these multiply. Read by the actions whose definition says so (proliferate).
+        "repeat-action" => {
+            const ACTIONS: [&str; 1] = ["proliferate"];
+            let a = l.get(1).and_then(Sx::atom).filter(|a| ACTIONS.contains(a));
+            let n = l.get(2).and_then(Sx::atom).and_then(|n| n.parse().ok());
+            match (a, n) {
+                (Some(a), Some(n)) => Mod::RepeatAction(a.to_string(), n),
+                _ => return err(x, "(repeat-action proliferate N)"),
+            }
+        }
         //: (lure)
         //: Objects: all creatures able to block one of these attackers do so (a blocking requirement on each,
         //: 509.1c).

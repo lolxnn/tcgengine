@@ -727,3 +727,131 @@ fn jeweled_lotus_only_for_your_commander() {
     let melira = d.game.view(Audience::Omniscient).command.iter().map(|o| o.id).next().unwrap();
     assert!(legal(&d).contains(&Response::Cast(melira)), "but can pay for your commander");
 }
+
+/// A whole real deck (the owner's, Inspirit): legal as a Commander deck, and four of it play random games to
+/// the end or the decision cap without a panic.
+/// CR: 903.3, 903.5
+#[test]
+fn a_whole_real_deck() {
+    const DECK: [&str; 99] = [
+        "Adarkar Wastes",
+        "Alibou, Ancient Witness",
+        "All Will Be One",
+        "Ancient Den",
+        "Arcane Signet",
+        "Astral Cornucopia",
+        "Battlefield Forge",
+        "Buried Ruin",
+        "Cascade Bluffs",
+        "Chain Reaction",
+        "Chaos Warp",
+        "Cloud Key",
+        "Command Tower",
+        "Coretapper",
+        "Crystalline Crawler",
+        "Cyberdrive Awakener",
+        "Darksteel Reactor",
+        "Deepglow Skate",
+        "Depthshaker Titan",
+        "Dispatch",
+        "Dreamtide Whale",
+        "Empowered Autogenerator",
+        "Emry, Lurker of the Loch",
+        "Enthusiastic Mechanaut",
+        "Etched Oracle",
+        "Etherium Sculptor",
+        "Everflowing Chalice",
+        "Exotic Orchard",
+        "Experimental Augury",
+        "Flashback",
+        "Flooded Strand",
+        "Fumigate",
+        "Gavel of the Righteous",
+        "Glacial Fortress",
+        "Glittering Massif",
+        "Golem Foundry",
+        "Great Furnace",
+        "Hallowed Fountain",
+        "Hangarback Walker",
+        "Insight Engine",
+        "Irrigated Farmland",
+        "Island",
+        "Island",
+        "Island",
+        "Jhoira, Weatherlight Captain",
+        "Kappa Cannoneer",
+        "Karn's Bastion",
+        "Kilo, Apogee Mind",
+        "Long-Range Sensor",
+        "Lux Cannon",
+        "Magistrate's Scepter",
+        "Metalworker",
+        "Mistveil Plains",
+        "Mountain",
+        "Mountain",
+        "Mountain",
+        "Moxite Refinery",
+        "Mystic Monastery",
+        "Mystical Tutor",
+        "Organic Extinction",
+        "Pentad Prism",
+        "Perilous Landscape",
+        "Phyrexian Metamorph",
+        "Plains",
+        "Plains",
+        "Pull from Tomorrow",
+        "Radiant Summit",
+        "Reshape",
+        "Resourceful Defense",
+        "Ripples of Potential",
+        "Rugged Prairie",
+        "Seat of the Synod",
+        "Shivan Reef",
+        "Skycloud Expanse",
+        "Sol Ring",
+        "Solar Array",
+        "Spire of Industry",
+        "Steam Vents",
+        "Steel Overseer",
+        "Sulfur Falls",
+        "Sunbaked Canyon",
+        "Surge Conductor",
+        "Swan Song",
+        "Swords to Plowshares",
+        "Tekuthal, Inquiry Dominus",
+        "Temple of Enlightenment",
+        "Temple of Epiphany",
+        "Temple of Triumph",
+        "Tezzeret's Gambit",
+        "The Mycosynth Gardens",
+        "Thirst for Knowledge",
+        "Thought Monitor",
+        "Thoughtcast",
+        "Threefold Thunderhulk",
+        "Thrummingbird",
+        "Universal Surveillance",
+        "Urza's Saga",
+        "Uthros Research Craft",
+        "Wake the Past",
+    ];
+    const INSPIRIT: &str = "Inspirit, Flagship Vessel";
+    assert_eq!(deck_error(deck_setup(&[INSPIRIT], DECK.to_vec())), "legal");
+    let db = tcg_harness::db();
+    let id = |n: &str| db.find(n).unwrap_or_else(|| panic!("{n}"));
+    let decisions = tcg_harness::par_seeds(0..12, |seed| {
+        let player = || PlayerSetup {
+            commanders: vec![id(INSPIRIT)],
+            ..PlayerSetup::deck(DECK.iter().map(|n| id(n)).collect())
+        };
+        let setup = Setup {
+            players: (0..4).map(|_| player()).collect(),
+            seed,
+            limits: Limits::default(),
+            options: Options { commander: Some(CommanderOptions::default()), ..Options::default() },
+        };
+        let mut g = Game::new(db.clone(), setup).expect("a game");
+        let mut rng = tcg_base::Pcg64::new(u128::from(seed), 5);
+        tcg_harness::play_out(&mut g, &mut rng)
+    });
+    assert!(decisions.iter().all(|&n| n > 100), "{decisions:?}");
+}

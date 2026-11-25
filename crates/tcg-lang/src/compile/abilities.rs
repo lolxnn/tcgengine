@@ -24,6 +24,7 @@ pub(super) fn ability_params(
         fresh: 0,
         depth: 0,
         nest: 0,
+        one_of: false,
         modes_any: false,
         as_enters: false,
         modes_any_if: None,
@@ -50,7 +51,9 @@ pub(super) fn ability_params(
         "activated" => {
             let cost_form =
                 rest.first().ok_or_else(|| Error { message: "(activated (cost …) …)".into(), span: f.span() })?;
+            cx.one_of = true;
             let cost = cost(cost_form, &mut cx)?;
+            cx.one_of = false;
             let mut opts = ActivationOpts::default();
             let mut i = 1;
             while let Some(a) = rest.get(i).and_then(Sx::atom) {
@@ -146,9 +149,9 @@ pub(super) fn ability_params(
         //: (triggered PATTERN [:once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)
         //: A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go
         //: on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN
-        //: [:each-player] [:count NAME])`, "whenever one or more …": it triggers once for a batch of
-        //: simultaneous events (603.2c), with `:each-player` once for each player the pattern binds; NAME is
-        //: bound to how many events matched. `:once-each-turn`: "this ability triggers only once each turn".
+        //: [:each-player] [:each-object] [:count NAME] [:total NAME])`, "whenever one or more …": it triggers once for a batch of
+        //: simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the
+        //: pattern binds; `:count` is how many events matched, `:total` their amounts together. `:once-each-turn`: "this ability triggers only once each turn".
         //: `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an
         //: intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions:
         //: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's
@@ -158,16 +161,19 @@ pub(super) fn ability_params(
                 rest.first().ok_or_else(|| Error { message: "(triggered PATTERN …)".into(), span: f.span() })?;
             let mut opts = TriggerOpts::default();
             let mut count_name = None;
+            let mut total_name = None;
             let inner = if pat.head() == Some("one-or-more") {
                 opts.per_batch = true;
-                const USAGE: &str = "(one-or-more PATTERN [:each-player] [:count NAME])";
+                const USAGE: &str = "(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME])";
                 let l = list(pat, USAGE)?;
                 let mut j = 2;
                 while let Some(a) = l.get(j) {
                     match a.atom() {
                         Some(":each-player") => opts.each_player = true,
-                        Some(":count") => {
-                            count_name = Some(atom(
+                        Some(":each-object") => opts.each_object = true,
+                        Some(o @ (":count" | ":total")) => {
+                            let to = if o == ":count" { &mut count_name } else { &mut total_name };
+                            *to = Some(atom(
                                 l.get(j + 1).ok_or_else(|| Error { message: USAGE.into(), span: pat.span() })?,
                                 "name",
                             )?);
@@ -184,6 +190,9 @@ pub(super) fn ability_params(
             let pattern = pattern(inner, &mut cx)?;
             if let Some(n) = count_name {
                 opts.count = Some(cx.bind(n, Ty::Int, BindKind::Result));
+            }
+            if let Some(n) = total_name {
+                opts.total = Some(cx.bind(n, Ty::Int, BindKind::Result));
             }
             let mut i = 1;
             while let Some(a) = rest.get(i).and_then(Sx::atom) {
@@ -304,8 +313,18 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             // card itself) does nothing when granted to spells on the stack: it compiled and
             // silently didn't work ("spells you cast have convoke", census c2). Refused until the
             // casting rules read granted keywords.
-            const CASTING: [&str; 8] =
-                ["convoke", "delve", "flash", "kicker", "affinity", "morph", "megamorph", "disguise"];
+            const CASTING: [&str; 10] = [
+                "improvise",
+                "multikicker",
+                "convoke",
+                "delve",
+                "flash",
+                "kicker",
+                "affinity",
+                "morph",
+                "megamorph",
+                "disguise",
+            ];
             if let Expr::Objects { zones, .. } = &set
                 && zones.contains(&ZoneName::Stack)
                 && let Some(k) = mods.iter().find_map(|m| match m {

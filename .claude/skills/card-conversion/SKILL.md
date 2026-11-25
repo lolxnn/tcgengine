@@ -225,6 +225,13 @@ targets that depend on it are computed `:count`s (Galadriel's Dismissal). **Asce
 `(keyword ascend)` on a permanent, `(ascend)` first in the `(spell …)` of an instant or sorcery; "if you
 have the city's blessing" is `(has-city-blessing you)`. **Discover N** is `(discover N)`. The top of the
 library: `look-at-top`, `reveal-top`, `cast-from-top PRED`, `lands-from-top`, all on players.
+**Improvise**, **sunburst**, **vanishing N**, **melee** are `(keyword …)`; **multikicker** is
+`(keyword multikicker {2})` with `(times-kicked)`; **converge** is `(colors-spent this)`. "Whenever/if
+you put counters" is `:by you` on `counters-put` and `player-counters-put`; once per permanent with the
+total: `(one-or-more (counters-put x PRED :by you) :each-object :total n)`. "Each kind of counter":
+`(double-counters X any)`; "put its counters on Y": `(put-counters-of X Y)`; "remove N counters from among …" as a
+cost: `(remove-counters-from SET N [:one])`; "pay A or B" in an activation cost: `(one-of (cost …) (cost …))`;
+"target opponent or …": `(players-or SET (opponents))`. `(as g (proliferate you))` is what got counters.
 
 **Sagas** (714): each chapter ability is `(chapter 1 2 BODY…)` (chapters I and II) or
 `(chapter 3 BODY…)`. See The Sea Devils.

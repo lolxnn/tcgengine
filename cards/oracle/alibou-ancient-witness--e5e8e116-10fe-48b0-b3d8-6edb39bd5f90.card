@@ -1,0 +1,15 @@
+(card "Alibou, Ancient Witness"
+  (oracle-id "e5e8e116-10fe-48b0-b3d8-6edb39bd5f90")
+  (cost {3}{R}{W})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes golem)
+  (pt 4 5)
+  ; Other artifact creatures you control have haste.
+  (static (affect (permanents (and artifact creature other (controlled-by you))) (add-ability (keyword haste))))
+  ; Whenever one or more artifact creatures you control attack, Alibou deals X damage to any target and you scry X, where X is the number of tapped artifacts you control.
+  (triggered (one-or-more (attacks x (and artifact creature (controlled-by you))))
+    (target t any-target)
+    (let n (count (permanents (and artifact tapped (controlled-by you)))))
+    (damage this n t)
+    (scry you n)))

@@ -1,0 +1,5 @@
+name: Magistrate's Scepter
+oracle_id: 487485a6-cf79-48c0-bea9-0ec6b3ee253c
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If multiple extra turns would be taken after this one, perhaps because more than one player has activated the last ability of their Magistrate’s Scepter, the most recently created one is taken first.

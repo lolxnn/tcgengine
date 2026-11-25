@@ -1,0 +1,9 @@
+name: Moxite Refinery
+oracle_id: 3fe9367b-def1-4820-9e23-92ce3d7a4afc
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {2}, {T}, Remove X counters from an artifact or creature you control: Choose one. Activate only as a sorcery.
+  • Put X charge counters on target artifact.
+  • Put X +1/+1 counters on target creature.

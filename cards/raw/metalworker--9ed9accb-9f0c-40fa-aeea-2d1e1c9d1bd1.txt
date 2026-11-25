@@ -1,0 +1,8 @@
+name: Metalworker
+oracle_id: 9ed9accb-9f0c-40fa-aeea-2d1e1c9d1bd1
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Construct
+power/toughness: 1/2
+oracle_text:
+  {T}: Reveal any number of artifact cards in your hand. Add {C}{C} for each card revealed this way.

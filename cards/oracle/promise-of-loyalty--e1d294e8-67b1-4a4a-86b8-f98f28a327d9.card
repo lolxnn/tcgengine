@@ -9,7 +9,7 @@
       (for-each q (players)
         (choose k (permanents (and creature (controlled-by q))) :by q)
         (yield k)))
-    (put-counters kept vow 1)
+    (together (for-each o kept (put-counters o vow 1 :by (controller-of o))))
     (sacrifice (permanents (and creature (not (is kept)))))
     (for-each k kept
       (effect (:while (holds k (counters vow >= 1)))

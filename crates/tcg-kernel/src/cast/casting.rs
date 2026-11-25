@@ -141,10 +141,54 @@ impl Game {
                     if self.kicker_cost(c.object.expect("on the stack")).is_some() {
                         c.kick_pending = true;
                         let player = c.player;
+                        let object = c.object.expect("on the stack");
+                        // 702.33c: any number of times, what could be paid for at most.
+                        let max = match self.multikicker(object) {
+                            true => {
+                                let each = self.kicker_cost(object).map_or(1, |k| k.mana_value()).max(1);
+                                let pool = self.state.player(player).mana.len() as u32;
+                                let sources = self.mana_abilities(player).len() as u32;
+                                let mana = pool + if self.mana_can_grow() { 4 * sources } else { sources };
+                                mana.max(self.mana_potential(player)) / each
+                            }
+                            false => 1,
+                        };
                         return Next::Ask(
                             Frame::Cast(c),
                             player,
-                            DecisionKind::ChooseNumber { reason: Reason::Kicker, min: 0, max: 1 },
+                            DecisionKind::ChooseNumber { reason: Reason::Kicker, min: 0, max },
+                        );
+                    }
+                }
+                // 601.2b: which of an activation cost's alternatives ("pay {3} or remove a counter"), among those
+                // that can be paid.
+                if let Some(i) = c.ability
+                    && c.one_of.is_none()
+                    && let Some(Ability::Activated { cost, .. }) =
+                        self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden)
+                    && let Some(at) = cost.parts.iter().position(|p| matches!(p, CostPart::OneOf(_)))
+                {
+                    let ctx = Ctx { this: c.from, you: c.player, it: None };
+                    let CostPart::OneOf(costs) = &cost.parts[at] else { unreachable!() };
+                    let ways: Vec<u8> = super::mana::one_of_ways(cost, at)
+                        .iter()
+                        .enumerate()
+                        .filter(|(_, w)| {
+                            let w = self.ability_cost(c.from, w);
+                            self.afford(c.player, ctx, &w, Some(c.from)) != Afford::Unpayable
+                        })
+                        .map(|(k, _)| k as u8)
+                        .collect();
+                    c.one_of = Some(ways.first().copied().unwrap_or(0));
+                    if ways.len() > 1 {
+                        let max = ways.len() as u32 - 1;
+                        let costs = ways.iter().map(|&k| costs[usize::from(k)].clone()).collect();
+                        c.one_of_among = ways;
+                        let player = c.player;
+                        return Next::Ask(
+                            Frame::Cast(c),
+                            player,
+                            DecisionKind::ChooseNumber { reason: Reason::CostChoice { costs }, min: 0, max },
                         );
                     }
                 }
@@ -256,6 +300,10 @@ impl Game {
                         // 119.8
                         CostPart::PayLifeExpr(tcg_ir::Expr::X) if self.cant_pay_life(c.player) => Some(0),
                         CostPart::PayLifeExpr(tcg_ir::Expr::X) => Some(self.state.player(c.player).life.max(0) as u32),
+                        CostPart::RemoveFrom { from, n, one } if **n == tcg_ir::Expr::X => {
+                            let ctx = Ctx { this: c.from, you: c.player, it: None };
+                            Some(self.removable_counters(ctx, &[], from, *one))
+                        }
                         _ => None,
                     })
                 };
@@ -352,6 +400,8 @@ impl Game {
                     } else {
                         0
                     };
+                    let convoke =
+                        convoke + if has("improvise") { self.untapped_artifacts(c.player).len() as u32 } else { 0 };
                     let delve = if has("delve") { self.state.player(c.player).graveyard.len() as u32 } else { 0 };
                     let max = max.max(self.mana_potential(c.player)) + convoke + delve;
                     // 601.2f: reductions may pay part of it (targets are chosen after: the best ones).
@@ -508,7 +558,9 @@ impl Game {
                         if self.kicked(object)
                             && let Some(k) = self.kicker_cost(object)
                         {
-                            added.add(&k);
+                            for _ in 0..self.times_kicked(object) {
+                                added.add(&k);
+                            }
                         }
                         // 601.2f: the optional additional costs paid (buyback).
                         let paid = self.state.stack_data(object).map(|d| d.optional.clone()).unwrap_or_default();
@@ -562,6 +614,10 @@ impl Game {
                         }
                         _ => Cost::default(),
                     },
+                };
+                let cost = match cost.parts.iter().position(|p| matches!(p, CostPart::OneOf(_))) {
+                    Some(at) => super::mana::one_of_ways(&cost, at).swap_remove(usize::from(c.one_of.unwrap_or(0))),
+                    None => cost,
                 };
                 let this = if c.ability.is_some() { c.from } else { object };
                 let ctx = Ctx { this, you: c.player, it: None };
@@ -625,6 +681,7 @@ impl Game {
                 let mut pay = PayFrame::new(c.player, Some(object), ctx, &cost, true, false);
                 // 702.51a: convoke applies to a spell's total cost (702.51b), not to an ability's.
                 pay.convoke = c.ability.is_none() && self.chars(object).is_some_and(|ch| ch.has("convoke"));
+                pay.improvise = c.ability.is_none() && self.chars(object).is_some_and(|ch| ch.has("improvise"));
                 pay.delve = c.ability.is_none() && self.chars(object).is_some_and(|ch| ch.has("delve"));
                 pay.subject = Some(ctx.this);
                 pay.wild = c.wild.max(self.wild_mana(c.player, Some(ctx.this)));
@@ -753,6 +810,12 @@ impl Game {
                 }
                 Next::Call(Frame::Cast(c), propose(Cause::Cast, events))
             }
+            // 601.2b: which of the costs.
+            Response::Number(n) if !c.one_of_among.is_empty() => {
+                c.one_of = c.one_of_among.get(n as usize).copied();
+                c.one_of_among.clear();
+                Next::Keep(Frame::Cast(c))
+            }
             // 702.33a: kicked or not.
             Response::Number(n) if c.kick_pending => {
                 c.kick_pending = false;
@@ -760,7 +823,7 @@ impl Game {
                     return Next::Keep(Frame::Cast(c));
                 }
                 let object = c.object.expect("on the stack");
-                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::Kicked { object }]))
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, (0..n).map(|_| Event::Kicked { object }).collect()))
             }
             // 601.2b: the way it's cast.
             Response::Number(n) if c.ability.is_none() && c.mode.is_none() && c.modes.len() > 1 => {
@@ -817,17 +880,38 @@ impl Game {
     }
 
     /// 702.33a: the kicker cost of a spell (its first kicker ability's). Recorded bound: a second
-    /// kicker cost (702.33b, f) and multikicker (702.33c) aren't offered.
+    /// kicker cost (702.33b, f) isn't offered. Multikicker's is a kicker cost (702.33c).
     pub(crate) fn kicker_cost(&self, spell: ObjectId) -> Option<ManaCost> {
         self.chars(spell)?.abilities.iter().find_map(|a| match (&a.def, a.args.first()) {
-            (crate::chars::AbilityRef::Keyword(k), Some(Value::Mana(m))) if k == "kicker" => Some(*m),
+            (crate::chars::AbilityRef::Keyword(k), Some(Value::Mana(m))) if k == "kicker" || k == "multikicker" => {
+                Some(*m)
+            }
             _ => None,
         })
+    }
+
+    /// 702.33c: the spell's kicker cost may be paid any number of times.
+    fn multikicker(&self, spell: ObjectId) -> bool {
+        self.chars(spell).is_some_and(|c| c.has("multikicker"))
+    }
+
+    /// 702.126a: the artifacts `p` could tap for improvise.
+    pub(crate) fn untapped_artifacts(&self, p: PlayerId) -> Vec<ObjectId> {
+        let mine = |&o: &ObjectId| {
+            self.state.object(o).is_some_and(|x| !x.tapped)
+                && self.chars(o).is_some_and(|c| c.is(CardType::Artifact) && c.controller == p)
+        };
+        self.state.battlefield().iter().copied().filter(mine).collect()
     }
 
     /// 702.33d: `o` is a kicked spell, or a permanent that was one (702.33e: abilities linked to
     /// its kicker read the spell it was; 400.7: not after it changes zones again).
     pub(crate) fn kicked(&self, o: ObjectId) -> bool {
+        self.times_kicked(o) > 0
+    }
+
+    /// 702.33c-d: how many times it was kicked.
+    pub(crate) fn times_kicked(&self, o: ObjectId) -> usize {
         let log = self.state.log();
         let spell = log
             .iter()
@@ -841,17 +925,21 @@ impl Game {
         // a copy back to what it copied.
         let mut spell = spell;
         for _ in 0..8 {
-            if log.iter().any(|e| !e.undone && matches!(e.env.event, Event::Kicked { object } if object == spell)) {
-                return true;
+            let times = log
+                .iter()
+                .filter(|e| !e.undone && matches!(e.env.event, Event::Kicked { object } if object == spell))
+                .count();
+            if times > 0 {
+                return times;
             }
             match log.iter().find_map(|e| match e.env.event {
                 Event::CopySpell { original, object: Some(o), .. } if o == spell => Some(original),
                 _ => None,
             }) {
                 Some(orig) => spell = orig,
-                None => return false,
+                None => return 0,
             }
         }
-        false
+        0
     }
 }

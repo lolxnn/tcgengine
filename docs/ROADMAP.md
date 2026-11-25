@@ -145,6 +145,13 @@ the engine can express far more cards than are written.
    took its first target's place (Sazacap's Brew; now refused); `mana-spent :from` and `spend-only-from` refuse what a
    mana source isn't remembered by; XMage's "with Warp" is read. Not built: an ability granted to a card in hand that
    follows the spell (400.7g), X chosen before a top-card permission is judged (601.3e; both gap rows).
+   **The owner's deck** (Inspirit, 2026-11-25; `cards/sets/inspirit-deck.tsv`): its 29 missing cards, and 14 gap rows
+   built for them as general forms (improvise, sunburst and converge, multikicker, vanishing, melee, who puts counters,
+   doubling every kind, moving and copying counters, counters removed from among permanents as a cost, costs to choose
+   among, "target opponent or …", a mana cost, what got counters). 45 scenarios by an agent that didn't see the cards
+   (193,000), no blind conversion. Found and fixed: no Spacecraft could be a commander (903.3); an effect made by a copy
+   granted the printed card's abilities (707.2; XMage); two instances of sunburst counted once (702.44d); a permanent
+   placed by a scenario had no counters from its keywords. `commander::a_whole_real_deck` plays four of the deck.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

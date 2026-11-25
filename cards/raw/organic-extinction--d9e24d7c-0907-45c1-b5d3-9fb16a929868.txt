@@ -1,0 +1,9 @@
+name: Organic Extinction
+oracle_id: d9e24d7c-0907-45c1-b5d3-9fb16a929868
+layout: normal
+mana_cost: {8}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  Destroy all nonartifact creatures.
+keywords: Improvise

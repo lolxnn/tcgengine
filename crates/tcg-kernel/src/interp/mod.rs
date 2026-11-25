@@ -172,6 +172,8 @@ struct Acted {
     /// The objects tapped or untapped (a regenerated permanent is tapped instead of moved: it
     /// wasn't destroyed, 701.19a).
     turned: Vec<ObjectId>,
+    /// The permanents counters are put on.
+    countered: Vec<ObjectId>,
     /// Tokens are created.
     tokens: bool,
     /// Cards are drawn.
@@ -190,6 +192,7 @@ impl Acted {
             match e {
                 Event::Move { object, .. } => self.objects.push(*object),
                 Event::Tap { object } | Event::Untap { object } => self.turned.push(*object),
+                Event::PutCounters { object, .. } => self.countered.push(*object),
                 Event::CreateTokens { .. } => self.tokens = true,
                 Event::Draw { .. } => self.draws = true,
                 _ => {}
@@ -375,6 +378,12 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
     use crate::protocol::TargetChoice;
     let mut out = Vec::new();
     match from {
+        Expr::PlayersAmongOr { players, objects } => {
+            let among = g.eval(ctx, env, players).players();
+            let order = g.state.turn_order_from(g.state.active()).into_iter();
+            out.extend(order.filter(|p| among.contains(p)).map(TargetChoice::Player));
+            out.extend(g.eval(ctx, env, objects).objects().into_iter().map(TargetChoice::Object));
+        }
         Expr::PlayersOrObjects { players, objects } => {
             if *players {
                 out.extend(g.state.turn_order_from(g.state.active()).into_iter().map(TargetChoice::Player));

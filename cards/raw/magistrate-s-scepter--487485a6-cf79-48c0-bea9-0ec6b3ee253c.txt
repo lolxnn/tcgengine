@@ -1,0 +1,8 @@
+name: Magistrate's Scepter
+oracle_id: 487485a6-cf79-48c0-bea9-0ec6b3ee253c
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {4}, {T}: Put a charge counter on this artifact.
+  {T}, Remove three charge counters from this artifact: Take an extra turn after this one.

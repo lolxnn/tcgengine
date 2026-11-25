@@ -1,0 +1,12 @@
+(card "All Will Be One"
+  (oracle-id "477374dc-042c-48f7-9ebe-99c15d8ae04f")
+  (cost {3}{R}{R})
+  (types enchantment)
+  ; Whenever you put one or more counters on a permanent or player, this enchantment deals that much damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.
+  ; (Once for each permanent or player, with all the counters put on it at once, ruling.)
+  (triggered (one-or-more (counters-put x (in-zone battlefield) :by you) :each-object :total n)
+    (target t (players-or (permanents (and (or creature planeswalker) (controlled-by (opponents)))) (opponents)))
+    (damage this n t))
+  (triggered (one-or-more (player-counters-put p (players) :by you) :each-player :total n)
+    (target t (players-or (permanents (and (or creature planeswalker) (controlled-by (opponents)))) (opponents)))
+    (damage this n t)))

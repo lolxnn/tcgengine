@@ -1,0 +1,8 @@
+(card "Insight Engine"
+  (oracle-id "83409a22-10de-4d51-90a3-e0579ca8cbea")
+  (cost {2}{U})
+  (types artifact)
+  ; {2}, {T}: Put a charge counter on this artifact, then draw a card for each charge counter on it.
+  (activated (cost {2} (tap))
+    (put-counters this charge 1)
+    (draw you (counters this charge))))

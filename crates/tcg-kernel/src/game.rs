@@ -90,6 +90,8 @@ pub struct Game {
     /// The spell whose castability is being checked, when it has convoke (702.51a): its
     /// payment may tap creatures (read by `afford_env`). Not part of the state.
     pub(crate) convoking: core::cell::Cell<Option<ObjectId>>,
+    /// 702.126a: the same for improvise.
+    pub(crate) improvising: core::cell::Cell<Option<ObjectId>>,
     /// While a hypothetical projection is computed (614.12): the object treated as being on the
     /// battlefield.
     pub(crate) hypothetical: core::cell::Cell<Option<ObjectId>>,
@@ -168,7 +170,7 @@ impl Game {
                 // 614.1c, 122.6: likewise the counters it would have entered with, by its own
                 // unconditional "enters with N counters" (a constant N; found by XMage's
                 // ArgentDaisTest: a permanent placed for a test had none).
-                for (kind, n) in enters_with_counters(db.def(card)) {
+                for (kind, n) in enters_with_counters(&db, db.def(card)) {
                     state.setup_counters(o, &kind, n);
                 }
             }
@@ -214,6 +216,7 @@ impl Game {
             last_bound: Vec::new(),
             projection: RefCell::new(None),
             projecting: core::cell::Cell::new(false),
+            improvising: core::cell::Cell::new(None),
             convoking: core::cell::Cell::new(None),
             hypothetical: core::cell::Cell::new(None),
             casting_probe: core::cell::Cell::new(None),
@@ -540,6 +543,15 @@ fn commander_deck(db: &CardDb, p: &crate::setup::PlayerSetup) -> Result<(), allo
     use tcg_ir::{Ability, CardType, Supertype};
     let has = |c: CardId, k: &str| db.def(c).abilities.iter().any(|a| matches!(a, Ability::Keyword(n, _) if n == k));
     let name = |c: CardId| db.def(c).name.clone();
+    // 722.2b: a station symbol's power/toughness box is written as a static (Inspirit was refused).
+    let pt_box = |d: &tcg_ir::CardDef| {
+        d.abilities.iter().any(|a| {
+            matches!(a, Ability::Static { rules, .. } if rules.iter().any(|r| {
+                matches!(r, tcg_ir::Rule::Affect { set: tcg_ir::Expr::This, mods }
+                    if mods.iter().any(|m| matches!(m, tcg_ir::Mod::SetBasePt(..))))
+            }))
+        })
+    };
     // 903.3, 903.3a: a legendary creature, Vehicle or Spacecraft with P/T, or a card that says so;
     // 702.124k: a legendary Background beside a commander that may choose one.
     let chooses = p.commanders.iter().any(|&c| has(c, "choose-a-background"));
@@ -548,7 +560,7 @@ fn commander_deck(db: &CardDb, p: &crate::setup::PlayerSetup) -> Result<(), allo
         let legendary = d.supertypes.contains(&Supertype::Legendary);
         let kind = d.has_type(CardType::Creature)
             || d.subtypes.iter().any(|s| s == "vehicle")
-            || (d.subtypes.iter().any(|s| s == "spacecraft") && d.power.is_some());
+            || (d.subtypes.iter().any(|s| s == "spacecraft") && (d.power.is_some() || pt_box(d)));
         let background = chooses && d.has_type(CardType::Enchantment) && d.subtypes.iter().any(|s| s == "background");
         if !((legendary && (kind || background)) || has(c, "can-be-your-commander")) {
             return Err(format!("{} can't be a commander (903.3)", name(c)));
@@ -650,11 +662,16 @@ fn commander_deck(db: &CardDb, p: &crate::setup::PlayerSetup) -> Result<(), allo
 }
 
 /// The counters a card's own unconditional replacement "this enters with N counters" gives it
-/// (614.1c), for a constant N.
-fn enters_with_counters(d: &tcg_ir::CardDef) -> Vec<(alloc::string::String, u32)> {
+/// (614.1c), for a constant N; a keyword's too ("vanishing 2").
+fn enters_with_counters(db: &CardDb, d: &tcg_ir::CardDef) -> Vec<(alloc::string::String, u32)> {
     use tcg_ir::{Ability, Change, EventKind, Expr, Pred, ReplaceAction, Rule, ZoneName};
     let mut out = Vec::new();
-    for a in &d.abilities {
+    let own = d.abilities.iter().map(|a| (a, &[][..]));
+    let of_keywords = d.abilities.iter().flat_map(|a| match a {
+        Ability::Keyword(k, args) => db.keyword(k).iter().map(|a| (a, args.as_slice())).collect(),
+        _ => Vec::new(),
+    });
+    for (a, args) in own.chain(of_keywords) {
         let Ability::Static { opts, rules } = a.unhidden() else { continue };
         if opts.cond.is_some() || opts.zone.is_some() {
             continue;
@@ -666,7 +683,13 @@ fn enters_with_counters(d: &tcg_ir::CardDef) -> Vec<(alloc::string::String, u32)
                 && matches!(&pattern.object_pred, Some(Pred::Is(e)) if **e == Expr::This)
             {
                 for c in changes {
-                    if let Change::WithCounters(kind, Expr::Int(n)) = c
+                    let Change::WithCounters(kind, n) = c else { continue };
+                    let n = match n {
+                        // A keyword's arguments are its first bindings.
+                        Expr::Var(b) => args.get(usize::from(b.0)),
+                        n => Some(n),
+                    };
+                    if let Some(Expr::Int(n)) = n
                         && *n > 0
                     {
                         out.push((kind.clone(), *n as u32));

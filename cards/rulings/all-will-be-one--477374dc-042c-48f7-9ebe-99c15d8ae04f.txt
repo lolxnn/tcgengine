@@ -1,0 +1,6 @@
+name: All Will Be One
+oracle_id: 477374dc-042c-48f7-9ebe-99c15d8ae04f
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): All Will Be One's ability will trigger any time you put one or more counters on a permanent or player. This might be due to a spell or ability resolving, a permanent you control entering the battlefield with counters, or combat damage from a source with toxic, infect, or wither.
+- 2023-02-04 (wotc): If more than one creature with toxic deals combat damage to a player at the same time, those counters are placed as a single event, and the ability triggers one time.

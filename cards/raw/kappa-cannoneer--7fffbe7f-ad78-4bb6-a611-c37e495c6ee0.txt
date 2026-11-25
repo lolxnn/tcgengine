@@ -1,0 +1,11 @@
+name: Kappa Cannoneer
+oracle_id: 7fffbe7f-ad78-4bb6-a611-c37e495c6ee0
+layout: normal
+mana_cost: {5}{U}
+type_line: Artifact Creature — Turtle Warrior
+power/toughness: 4/4
+oracle_text:
+  Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  Ward {4}
+  Whenever this creature or another artifact you control enters, put a +1/+1 counter on this creature. It can't be blocked this turn.
+keywords: Improvise, Ward

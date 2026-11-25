@@ -1,0 +1,12 @@
+(card "Etched Oracle"
+  (oracle-id "7ecfa47e-1165-46a6-884c-290b1c14d020")
+  (cost {4})
+  (types artifact creature)
+  (subtypes wizard)
+  (pt 0 0)
+  ; Sunburst (This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.)
+  (keyword sunburst)
+  ; {1}, Remove four +1/+1 counters from this creature: Target player draws three cards.
+  (activated (cost {1} (remove-counters +1/+1 4))
+    (target p (players))
+    (draw p 3)))

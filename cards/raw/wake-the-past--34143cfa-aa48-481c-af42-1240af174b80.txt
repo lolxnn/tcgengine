@@ -1,0 +1,7 @@
+name: Wake the Past
+oracle_id: 34143cfa-aa48-481c-af42-1240af174b80
+layout: normal
+mana_cost: {5}{R}{W}
+type_line: Sorcery
+oracle_text:
+  Return all artifact cards from your graveyard to the battlefield. They gain haste until end of turn.

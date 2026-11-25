@@ -1,0 +1,14 @@
+(card "Coretapper"
+  (oracle-id "66e37011-f3d2-41ed-8e09-7bba9464e8c3")
+  (cost {2})
+  (types artifact creature)
+  (subtypes myr)
+  (pt 1 1)
+  ; {T}: Put a charge counter on target artifact.
+  (activated (cost (tap))
+    (target t (permanents artifact))
+    (put-counters t charge 1))
+  ; Sacrifice this creature: Put two charge counters on target artifact.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (target t (permanents artifact))
+    (put-counters t charge 2)))

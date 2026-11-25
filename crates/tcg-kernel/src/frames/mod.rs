@@ -791,7 +791,12 @@ fn turn_face_up(object: ObjectId, player: PlayerId, cost: tcg_ir::Cost, mega: bo
             Stmt::If {
                 cond: Expr::Var(Bind(0)),
                 then: mega
-                    .then(|| Stmt::Verb(Verb::PutCounters { objs: Expr::This, kind: "+1/+1".into(), n: Expr::Int(1) }))
+                    .then(|| Stmt::Verb(Verb::PutCounters {
+                        objs: Expr::This,
+                        kind: "+1/+1".into(),
+                        n: Expr::Int(1),
+                        by: None
+                    }))
                     .into_iter()
                     .chain([Stmt::Verb(Verb::TurnFace { objs: Expr::This, down: false })])
                     .collect(),

@@ -14,11 +14,11 @@ workflow of converting a card, are in the card-conversion skill.
 | Abilities | 6 | 0 |
 | Rules of a static ability or an effect | 11 | 0 |
 | Statements: targets, choices, control flow | 23 | 0 |
-| Verbs: statements that change the game | 59 | 0 |
-| Cost parts | 13 | 0 |
-| Expressions | 80 | 0 |
-| Predicates | 69 | 0 |
-| Modifications: what an `affect` or an effect changes | 76 | 0 |
+| Verbs: statements that change the game | 60 | 0 |
+| Cost parts | 15 | 0 |
+| Expressions | 85 | 0 |
+| Predicates | 70 | 0 |
+| Modifications: what an `affect` or an effect changes | 77 | 0 |
 | Event patterns: what triggers and replacements match | 37 | 0 |
 
 ## Card fields
@@ -219,7 +219,7 @@ A static ability (604.1): its rules hold while the object is in the zone the abi
 
 `(triggered PATTERN [:once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)`
 
-A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:count NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` once for each player the pattern binds; NAME is bound to how many events matched. `:once-each-turn`: "this ability triggers only once each turn". `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
+A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the pattern binds; `:count` is how many events matched, `:total` their amounts together. `:once-each-turn`: "this ability triggers only once each turn". `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
 
 ## Rules of a static ability or an effect
 
@@ -299,7 +299,7 @@ Compiled in `crates/tcg-lang/src/compile/programs.rs` (`fn stmt`).
 
 `(as NAME STATEMENT)`
 
-Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made, as they became (400.7), drew, tapped or untapped (not what moved because of that, 610.3); damage, life gained or lost: the amount; a coin flip: whether it was won; a die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded.
+Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made, as they became (400.7), drew, tapped, untapped or put counters on (not what moved because of that, 610.3); damage, life gained or lost: the amount; a coin flip: whether it was won; a die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded.
 
 ### `choose`
 
@@ -439,7 +439,7 @@ Compiled in `crates/tcg-lang/src/compile/verbs.rs` (`fn verb`).
 
 ### `add-counter-of-each-kind`
 
-`(add-counter-of-each-kind OBJECTS-OR-PLAYERS)`
+`(add-counter-of-each-kind OBJECTS-OR-PLAYERS [:by P])`
 
 One more counter of each kind each already has: what proliferate does to what was chosen (701.34a).
 
@@ -549,7 +549,7 @@ Their owner discards them (701.9a).
 
 `(double-counters OBJECTS KIND)`
 
-Double the number of counters of that kind on each (701.10e).
+Double the number of counters of that kind on each (701.10e); KIND `any`: of each kind.
 
 ### `draw`
 
@@ -673,9 +673,15 @@ They become prepared (723.3a).
 
 ### `put-counters`
 
-`(put-counters OBJECTS-OR-PLAYERS KIND N)`
+`(put-counters OBJECTS-OR-PLAYERS KIND N [:by P])`
 
-Put N counters of that kind on each (122.1; players: poison, 122.1f).
+Put N counters of that kind on each (122.1; players: poison, 122.1f). `:by`: the player who puts them ("each player puts …", 122.6); you, left out.
+
+### `put-counters-of`
+
+`(put-counters-of X Y)`
+
+Put onto Y as many counters of each kind as X had, X read as it last was if it left ("put its counters on …", 122.8); nothing is removed from X.
 
 ### `remove-counters`
 
@@ -825,6 +831,12 @@ Q generic mana more, Q an expression read when the cost is fixed: "pay {X}" duri
 
 Mill N cards, a literal number (701.17a); payable only with N cards in the library (701.17b).
 
+### `one-of`
+
+`(one-of COST COST…)`
+
+One of these costs, the payer's choice ("Equip—Pay {3} or remove a counter", 601.2b). Only in an activated ability's cost.
+
 ### `pay-energy`
 
 `(pay-energy N)`
@@ -842,6 +854,12 @@ Pay N life, a number or an expression read as the cost is paid. Payable only wit
 `(remove-counters KIND N)`
 
 Remove N counters of that kind (a literal number) from this permanent; payable only if they are there (118.3).
+
+### `remove-counters-from`
+
+`(remove-counters-from SET N [:one])`
+
+Remove N counters, each of any kind the payer chooses, from among the permanents of SET (118.3); `:one`: all from one of them. N is a number, or `x`, announced (601.2b).
 
 ### `return-to-hand`
 
@@ -883,6 +901,12 @@ Compiled in `crates/tcg-lang/src/compile/exprs.rs` (`fn expr`).
 
 The activated and triggered abilities on the stack (113.1c), or those of one kind, that match the predicate, topmost first. An ability's controller is the player who put it on the stack (113.8): "target activated or triggered ability you don't control" is `(abilities (not (controlled-by you)))`. "Target spell or ability" is `(union (spells) (abilities))`. Yields objects.
 
+### `action-times`
+
+`(action-times PLAYER ACTION)`
+
+How many times the player takes the keyword action they would take once: 1, changed by `(repeat-action ACTION N)` (614.1a). Yields a number.
+
 ### `active-player`
 
 `(active-player)`
@@ -900,6 +924,12 @@ Whether every condition is true. Yields yes/no.
 `(attack-target ATTACKER)`
 
 What the attacking creature attacks: a player, or the planeswalker it attacks (508.1b). Yields a player or an object.
+
+### `attacked-this-combat`
+
+`(attacked-this-combat PLAYER)`
+
+The players PLAYER attacked with a creature this combat (508.1b, 702.121a); attacking a planeswalker or battle isn't attacking a player. Yields players.
 
 ### `bottom-of-library`
 
@@ -943,6 +973,12 @@ The value this object remembers from a choice made as it entered (614.12a): a co
 
 The number of different colors among the objects (105.1). Yields a number.
 
+### `colors-spent`
+
+`(colors-spent OBJECT)`
+
+The number of colors of mana spent to cast the spell, or the spell the permanent was (105.1, 400.7d): converge and sunburst (702.44a). Yields a number.
+
 ### `commander-casts`
 
 `(commander-casts PLAYERS-OR-OBJECTS)`
@@ -984,6 +1020,12 @@ The number of kinds of counters on the object (122.1). Yields a number.
 `(counters OBJECT-OR-PLAYER KIND)`
 
 The number of counters of that kind on the object or the player (122.1), on an object that has left as it last existed (608.2h); the kind `any` counts every kind. Yields a number.
+
+### `counters-of-kind`
+
+`(counters-of-kind OBJECT I)`
+
+How many counters there are of the object's kind of counters number I, from 0 (122.1): `(for-each i (counter-kinds X) …)` goes through them. Yields a number.
 
 ### `dealt-damage-this-turn`
 
@@ -1245,9 +1287,9 @@ Every player still in the game, in turn order from the active player (101.4). Yi
 
 ### `players-or`
 
-`(players-or OBJECTS)`
+`(players-or OBJECTS [PLAYERS])`
 
-A set of targets to choose from: any player, or one of the objects ("any target", 115.4; "target player or planeswalker"). Yields targets.
+A set of targets to choose from: any player (of PLAYERS), or one of the objects ("any target", 115.4; "target player or planeswalker"; "target opponent or …" with `(opponents)`). Yields targets.
 
 ### `power`
 
@@ -1296,6 +1338,12 @@ Atom: the object the ability is on: this card, spell or permanent. Yields an obj
 `(this-turn PATTERN)`
 
 The number of this turn's events matching the event pattern, written as a trigger's is ("creatures that died this turn"); the names it binds are local to it. Yields a number.
+
+### `times-kicked`
+
+`(times-kicked)`
+
+How many times this spell, or the spell this permanent was, was kicked (702.33c, 702.33d). Yields a number.
 
 ### `top-of-library`
 
@@ -1552,6 +1600,12 @@ That very object, or any object of the set: `(is this)`, `(is t)`.
 `(land)`
 
 Atom: an object with the card type land (205.2a).
+
+### `mana-cost-is`
+
+`(mana-cost-is MANA)`
+
+Its mana cost is exactly MANA (202.1a), not only its mana value; what has no mana cost (a land) doesn't match `{0}`.
 
 ### `mana-value`
 
@@ -2163,6 +2217,12 @@ Objects: they lose these supertypes ("except it isn't legendary"). Layer 4 (613.
 
 Objects: they lose these card types ("isn't a creature"), keeping their others; the subtypes of a type lost go with it unless a remaining type shares them (205.1a). Layer 4 (613.1d).
 
+### `repeat-action`
+
+`(repeat-action ACTION N)`
+
+Players: if they would take the keyword action, they take it N times instead, N a literal number (614.1a); several of these multiply. Read by the actions whose definition says so (proliferate).
+
 ### `reveal-top`
 
 `(reveal-top)`
@@ -2301,9 +2361,9 @@ A spell matching PRED becomes cast, bound as NAME (601.2i). `:by`: only when the
 
 ### `counters-put`
 
-`(counters-put NAME [PRED] [:kind KIND] [:amount N])`
+`(counters-put NAME [PRED] [:by PLAYERS] [:kind KIND] [:amount N])`
 
-Counters are put on an object matching PRED, the counters a permanent enters with included (122.6): NAME is the object, N the number put on it in that one event. `:kind`: only counters of that kind.
+Counters are put on an object matching PRED, the counters a permanent enters with included (122.6): NAME is the object, N the number put on it in that one event. `:kind`: only counters of that kind. `:by`: only put by a player among PLAYERS ("if you would put …"): an effect's or cost's player, the source's controller for damage (120.3), the controller of a permanent that enters with them (122.6a).
 
 ### `counters-removed`
 
@@ -2409,9 +2469,9 @@ An object matching PRED performs the keyword action ACTION (`connive`: the name 
 
 ### `player-counters-put`
 
-`(player-counters-put [[NAME] PLAYERS] [:kind KIND] [:amount N])`
+`(player-counters-put [[NAME] PLAYERS] [:by PLAYERS] [:kind KIND] [:amount N])`
 
-Counters are put on a player among PLAYERS (122.1; "you get {E}", 107.14): NAME is that player, N the number put in that one event. `:kind`: only counters of that kind. Under `replace`, "if you would get one or more {E}" (614.1a).
+Counters are put on a player among PLAYERS (122.1; "you get {E}", 107.14): NAME is that player, N the number put in that one event. `:kind`: only counters of that kind. Under `replace`, "if you would get one or more {E}" (614.1a). `:by`: only put by a player among those.
 
 ### `sacrificed`
 

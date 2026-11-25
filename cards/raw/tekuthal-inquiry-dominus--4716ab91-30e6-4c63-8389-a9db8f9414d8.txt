@@ -1,0 +1,11 @@
+name: Tekuthal, Inquiry Dominus
+oracle_id: 4716ab91-30e6-4c63-8389-a9db8f9414d8
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Creature — Phyrexian Horror
+power/toughness: 3/5
+oracle_text:
+  Flying
+  If you would proliferate, proliferate twice instead.
+  {1}{U/P}{U/P}, Remove three counters from among other artifacts, creatures, and planeswalkers you control: Put an indestructible counter on Tekuthal. ({U/P} can be paid with either {U} or 2 life.)
+keywords: Flying, Proliferate

@@ -1,0 +1,15 @@
+(card "Gavel of the Righteous"
+  (oracle-id "204a5616-9f19-4d4c-aeb0-d1ec486b9ace")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; At the beginning of combat on your turn, put a charge counter on this Equipment.
+  (triggered (step-begins beginning-of-combat :of you) (put-counters this charge 1))
+  ; Equipped creature gets +1/+1 for each counter on this Equipment.
+  (static (affect (enchanted) (modify-pt (counters this any) (counters this any))))
+  ; As long as this Equipment has four or more counters on it, equipped creature has double strike.
+  (static :if (>= (counters this any) 4) (affect (enchanted) (add-ability (keyword double-strike))))
+  ; Equip—Pay {3} or remove a counter from this Equipment.
+  (activated (cost (one-of (cost {3}) (cost (remove-counters-from (permanents (is this)) 1)))) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

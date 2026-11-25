@@ -120,6 +120,9 @@ pub(crate) struct CastFrame {
     /// 702.33a: the kicker question was asked (and is awaiting its answer while `kick_pending`).
     kick_asked: bool,
     kick_pending: bool,
+    /// 601.2b: which of an activation cost's alternatives is paid, and those it is being chosen among.
+    one_of: Option<u8>,
+    one_of_among: Vec<u8>,
     /// 601.2b: how many optional additional costs were asked; the one awaiting its answer.
     opt_asked: u8,
     opt_pending: Option<alloc::string::String>,
@@ -215,6 +218,10 @@ pub(crate) struct PayFrame {
     bound: Vec<(u16, Value)>,
     /// 702.51a: the spell being paid for has convoke.
     pub(crate) convoke: bool,
+    /// 118.3: the permanent whose counter is being removed, while its kind is chosen.
+    pub(crate) kind_on: Option<ObjectId>,
+    /// 702.126a: the spell being paid for has improvise.
+    pub(crate) improvise: bool,
     /// 702.66a: the spell being paid for has delve.
     pub(crate) delve: bool,
     /// 609.4b: 1: any mana may pay colored symbols ("as though it were mana of any color"); 2: {C}
@@ -288,6 +295,8 @@ impl PayFrame {
             rebind: None,
             bound: Vec::new(),
             convoke: false,
+            improvise: false,
+            kind_on: None,
             delve: false,
             wild: 0,
             hybrid: hybrid_masks(&m),

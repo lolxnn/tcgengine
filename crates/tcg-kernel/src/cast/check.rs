@@ -936,6 +936,7 @@ impl Game {
                 }
                 cost.mana = Some(m);
                 // 702.51a: a spell with convoke may be paid by tapping creatures.
+                self.improvising.set(self.chars(o).is_some_and(|c| c.has("improvise")).then_some(o));
                 self.convoking.set(self.chars(o).is_some_and(|c| c.has("convoke")).then_some(o));
                 // 106.6: a spending restriction ("only to cast your commander", "only to cast a
                 // creature spell") reads the card as the spell it would become (found with Jeweled
@@ -944,6 +945,7 @@ impl Game {
                 let ok = self.afford(p, ctx, &cost, None) != Afford::Unpayable;
                 self.casting_probe.set(None);
                 self.convoking.set(None);
+                self.improvising.set(None);
                 self.probe_face.set(None);
                 ok
             })

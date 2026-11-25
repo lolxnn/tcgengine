@@ -1323,18 +1323,20 @@ impl Game {
                 // existed when it has left its zone (608.2h: a resolved spell's effect grants
                 // after the spell is in the graveyard; the grant was dropped: Arm with Aether,
                 // found by XMage).
-                let own_card = inst
-                    .card
-                    .or_else(|| self.state.object(inst.ctx.this).map(|o| o.card))
-                    .or_else(|| self.state.lki(inst.ctx.this).map(|l| l.card))
-                    // A recorded effect keeps its source's card past the turn (Cosima's "it
-                    // gains …" on the exiled card; found by XMage).
-                    .or_else(|| {
-                        (inst.key.0 == 1)
-                            .then(|| self.state.effects().iter().find(|e| u64::from(e.id) == inst.key.1))
-                            .flatten()
-                            .and_then(|e| e.source_card)
-                    });
+                // A recorded effect keeps the card of the ability that made it: a copy's is the copied
+                // card (707.2; Echoing Deeps as Urza's Saga, found by XMage), and past the turn (Cosima's
+                // "it gains …" on the exiled card; found by XMage).
+                let own_card = || {
+                    inst.card
+                        .or_else(|| {
+                            (inst.key.0 == 1)
+                                .then(|| self.state.effects().iter().find(|e| u64::from(e.id) == inst.key.1))
+                                .flatten()
+                                .and_then(|e| e.source_card)
+                        })
+                        .or_else(|| self.state.object(inst.ctx.this).map(|o| o.card))
+                        .or_else(|| self.state.lki(inst.ctx.this).map(|l| l.card))
+                };
                 // A grant's arguments: evaluated for this object (`it`), from the effect's
                 // bindings; a resolving effect's were fixed when it began (611.2c).
                 let grant_args: Vec<crate::value::Value> = match m {
@@ -1367,7 +1369,7 @@ impl Game {
                         }
                     }
                     Mod::GrantOwn(i) => {
-                        if let Some(card) = own_card {
+                        if let Some(card) = own_card() {
                             c.abilities.push(AbilityInst {
                                 def: AbilityRef::Card { card, index: *i },
                                 args: Vec::new(),
@@ -1497,6 +1499,10 @@ impl Game {
                                     Ability::Static { rules, .. } => rules.iter().any(|r| {
                                         matches!(r, Rule::Affect { mods, .. }
                                             if mods.iter().any(|m| matches!(m, Mod::Toxic(_))))
+                                            // 702.44d (sunburst), 702.43b: each one enters it with counters.
+                                            || matches!(r, Rule::Replace {
+                                                action: tcg_ir::ReplaceAction::Modify(cs), ..
+                                            } if cs.iter().any(|c| matches!(c, tcg_ir::Change::WithCounters(..))))
                                     }),
                                     _ => false,
                                 })
@@ -1510,7 +1516,7 @@ impl Game {
                         }
                     }
                     Mod::Grant { index, .. } => {
-                        if let Some(card) = own_card {
+                        if let Some(card) = own_card() {
                             c.abilities.push(AbilityInst {
                                 def: AbilityRef::Card { card, index: *index },
                                 args: grant_args.clone(),
@@ -1628,6 +1634,14 @@ impl Game {
             m.generic = m.generic.saturating_add_signed(n);
             if min_one && before >= 1 && m.generic + others == 0 {
                 m.generic = 1;
+            }
+        }
+        // 601.2b: whichever cost is chosen.
+        for p in c.parts.iter_mut() {
+            if let tcg_ir::CostPart::OneOf(ways) = p {
+                for w in ways.iter_mut() {
+                    *w = self.ability_cost(source, w);
+                }
             }
         }
         c

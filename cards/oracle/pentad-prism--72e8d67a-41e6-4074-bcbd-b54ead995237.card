@@ -1,0 +1,8 @@
+(card "Pentad Prism"
+  (oracle-id "72e8d67a-41e6-4074-bcbd-b54ead995237")
+  (cost {2})
+  (types artifact)
+  ; Sunburst (This artifact enters with a charge counter on it for each color of mana spent to cast it.)
+  (keyword sunburst)
+  ; Remove a charge counter from this artifact: Add one mana of any color.
+  (activated (cost (remove-counters charge 1)) (add-mana you (one-of W U B R G))))

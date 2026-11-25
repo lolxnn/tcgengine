@@ -1,0 +1,16 @@
+(card "Resourceful Defense"
+  (oracle-id "83e78565-e61f-4bbc-b834-f47941f7e3ec")
+  (cost {2}{W})
+  (types enchantment)
+  ; Whenever a permanent you control leaves the battlefield, if it had counters on it, put those counters on target permanent you control.
+  (triggered (moves x (and (controlled-by you) (counters any >= 1)) :from battlefield)
+    (target t (permanents (controlled-by you)))
+    (put-counters-of x t))
+  ; {4}{W}: Move any number of counters from target permanent you control onto a second target permanent you control.
+  (activated (cost {4}{W})
+    (target a (permanents (controlled-by you)))
+    (target b (permanents (controlled-by you)) :other-than a)
+    (together
+      (for-each i (counter-kinds a)
+        (choose-number n :by you :max (counters-of-kind a (- i 1)))
+        (move-counters a b n :kind-number (- i 1))))))

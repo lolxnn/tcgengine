@@ -306,6 +306,37 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: (kicked)
         //: Whether this spell was kicked, or this permanent was a kicked spell (702.33d). Yields yes/no.
         "kicked" => (Expr::Kicked, Ty::Bool),
+        //: (counters-of-kind OBJECT I)
+        //: How many counters there are of the object's kind of counters number I, from 0 (122.1): `(for-each i
+        //: (counter-kinds X) …)` goes through them. Yields a number.
+        "counters-of-kind" => {
+            let o = one(cx, &[Ty::Object])?;
+            let i = l.get(2).ok_or_else(|| Error { message: "(counters-of-kind O I)".into(), span: x.span() })?;
+            let (e, t) = expr(i, cx)?;
+            expect(i, t, &[Ty::Int], "a number")?;
+            (Expr::CountersOfKind(b(o), b(e)), Ty::Int)
+        }
+        //: (times-kicked)
+        //: How many times this spell, or the spell this permanent was, was kicked (702.33c, 702.33d). Yields a
+        //: number.
+        "times-kicked" => (Expr::TimesKicked, Ty::Int),
+        //: (colors-spent OBJECT)
+        //: The number of colors of mana spent to cast the spell, or the spell the permanent was (105.1, 400.7d):
+        //: converge and sunburst (702.44a). Yields a number.
+        "colors-spent" => (Expr::ColorsSpent(b(one(cx, &[Ty::Object])?)), Ty::Int),
+        //: (action-times PLAYER ACTION)
+        //: How many times the player takes the keyword action they would take once: 1, changed by
+        //: `(repeat-action ACTION N)` (614.1a). Yields a number.
+        "action-times" => {
+            let p = one(cx, &[Ty::Player])?;
+            let a = l.get(2).and_then(Sx::atom);
+            let a = a.ok_or_else(|| Error { message: "(action-times P ACTION)".into(), span: x.span() })?;
+            (Expr::ActionTimes(b(p), a.to_string()), Ty::Int)
+        }
+        //: (attacked-this-combat PLAYER)
+        //: The players PLAYER attacked with a creature this combat (508.1b, 702.121a); attacking a planeswalker or
+        //: battle isn't attacking a player. Yields players.
+        "attacked-this-combat" => (Expr::AttackedThisCombat(b(one(cx, &[Ty::Player])?)), Ty::Players),
         //: (has-city-blessing PLAYER)
         //: Whether the player has the city's blessing (702.131c). Yields yes/no.
         "has-city-blessing" => (Expr::HasCityBlessing(b(one(cx, &[Ty::Player])?)), Ty::Bool),
@@ -399,13 +430,18 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: (dealt-damage-this-turn PLAYERS)
         //: Whether any of those players was dealt damage this turn (bloodthirst, 702.54a). Yields yes/no.
         "dealt-damage-this-turn" => (Expr::DealtDamageThisTurn(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Bool),
-        //: (players-or OBJECTS)
-        //: A set of targets to choose from: any player, or one of the objects ("any target", 115.4; "target
-        //: player or planeswalker"). Yields targets.
+        //: (players-or OBJECTS [PLAYERS])
+        //: A set of targets to choose from: any player (of PLAYERS), or one of the objects ("any target", 115.4;
+        //: "target player or planeswalker"; "target opponent or …" with `(opponents)`). Yields targets.
         "players-or" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(players-or OBJECTS)".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
             expect(a, t, &[Ty::Objects], "objects")?;
+            if let Some(p) = l.get(2) {
+                let (players, t) = expr(p, cx)?;
+                expect(p, t, &[Ty::Player, Ty::Players], "players")?;
+                return Ok((Expr::PlayersAmongOr { players: b(players), objects: b(e) }, Ty::Targets));
+            }
             (Expr::PlayersOrObjects { players: true, objects: b(e) }, Ty::Targets)
         }
         //: (commanders-of PLAYERS)
@@ -938,6 +974,10 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         //: A spell that was cast from that zone (601.2a): "if you cast it from your hand". A copy that wasn't
         //: cast matches none.
         "cast-from" => Pred::CastFrom(zone(arg(1)?)?),
+        //: (mana-cost-is MANA)
+        //: Its mana cost is exactly MANA (202.1a), not only its mana value; what has no mana cost (a land) doesn't
+        //: match `{0}`.
+        "mana-cost-is" => Pred::ManaCostIs(Box::new(mana(arg(1)?)?)),
         //: (color-is V)
         //: An object of the color a choice stored in V (105.1): `choose-color`, `(chosen)`.
         //: (named V)

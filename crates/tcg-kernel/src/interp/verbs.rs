@@ -153,7 +153,12 @@ impl Game {
                             let amount = ev(self, n).int().max(0) as u32;
                             objs.iter()
                                 .filter(|_| amount > 0)
-                                .map(|&object| Event::PutCounters { object, kind: kind.clone(), amount })
+                                .map(|&object| Event::PutCounters {
+                                    object,
+                                    kind: kind.clone(),
+                                    amount,
+                                    by: Some(f.ctx.you),
+                                })
                                 .collect()
                         }
                         None => Vec::new(),
@@ -321,7 +326,7 @@ impl Game {
                     // 122.5: each counter that can be removed here and put there.
                     let mods = self.legal_mods(crate::chars::Subject::Object(t));
                     for (k, amount) in moves.into_iter().filter(|m| m.1 > 0) {
-                        let put = Event::PutCounters { object: t, kind: k.clone(), amount };
+                        let put = Event::PutCounters { object: t, kind: k.clone(), amount, by: Some(f.ctx.you) };
                         if mods.iter().any(|(m, _)| {
                             matches!(m, tcg_ir::Mod::CantHaveCounters(x) if x.as_ref().is_none_or(|x| *x == k))
                         }) || self.forbidden(&put, Cause::Effect)
@@ -796,24 +801,27 @@ impl Game {
                 (Cause::Effect, e, Capture::Moved)
             }
             // 122.1
-            Verb::PutCounters { objs, kind, n } => {
+            Verb::PutCounters { objs, kind, n, by } => {
+                let by = by.as_ref().and_then(|p| ev(self, p).players().first().copied()).or(Some(f.ctx.you));
                 let n = ev(self, n).int().max(0) as u32;
                 let mut e: Vec<Event> = live(self, objs)
                     .into_iter()
                     .filter(|_| n > 0)
-                    .map(|object| Event::PutCounters { object, kind: kind.clone(), amount: n })
+                    .map(|object| Event::PutCounters { object, kind: kind.clone(), amount: n, by })
                     .collect();
                 if n > 0 {
                     e.extend(ev(self, objs).players().into_iter().map(|player| Event::PutPlayerCounters {
                         player,
                         kind: kind.clone(),
                         amount: n,
+                        by,
                     }));
                 }
                 (Cause::Effect, e, Capture::Moved)
             }
             // 701.34a: one more of each kind already there, on each permanent and player.
-            Verb::AddCounterOfEachKind(targets) => {
+            Verb::AddCounterOfEachKind(targets, by) => {
+                let by = by.as_ref().and_then(|p| ev(self, p).players().first().copied()).or(Some(f.ctx.you));
                 let mut e: Vec<Event> = Vec::new();
                 for object in live(self, targets) {
                     let kinds: Vec<alloc::string::String> = self
@@ -821,24 +829,39 @@ impl Game {
                         .object(object)
                         .map(|o| o.counters.iter().filter(|c| c.1 > 0).map(|c| c.0.clone()).collect())
                         .unwrap_or_default();
-                    e.extend(kinds.into_iter().map(|kind| Event::PutCounters { object, kind, amount: 1 }));
+                    e.extend(kinds.into_iter().map(|kind| Event::PutCounters { object, kind, amount: 1, by }));
                 }
                 for player in ev(self, targets).players() {
                     let kinds: Vec<alloc::string::String> =
                         self.state.player(player).counters.iter().filter(|c| c.1 > 0).map(|c| c.0.clone()).collect();
-                    e.extend(kinds.into_iter().map(|kind| Event::PutPlayerCounters { player, kind, amount: 1 }));
+                    e.extend(kinds.into_iter().map(|kind| Event::PutPlayerCounters { player, kind, amount: 1, by }));
+                }
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 122.8, 608.2h
+            Verb::PutCountersOf { of, onto } => {
+                let had = ev(self, of).objects().first().map(|&o| match self.state.object(o) {
+                    Some(x) => x.counters.clone(),
+                    None => self.state.lki(o).map(|l| l.counters.clone()).unwrap_or_default(),
+                });
+                let mut e = Vec::new();
+                for object in live(self, onto) {
+                    for (kind, amount) in had.iter().flatten().filter(|c| c.1 > 0).cloned() {
+                        e.push(Event::PutCounters { object, kind, amount, by: Some(f.ctx.you) });
+                    }
                 }
                 (Cause::Effect, e, Capture::Moved)
             }
             // 701.10e: put as many more as it has.
             Verb::DoubleCounters { objs, kind } => {
-                let e = live(self, objs)
-                    .into_iter()
-                    .filter_map(|object| {
-                        let amount = self.counters_on(object, kind);
-                        (amount > 0).then(|| Event::PutCounters { object, kind: kind.clone(), amount })
-                    })
-                    .collect();
+                let mut e = Vec::new();
+                for object in live(self, objs) {
+                    for (k, amount) in self.state.object(object).map(|o| o.counters.clone()).unwrap_or_default() {
+                        if amount > 0 && (kind == "any" || *kind == k) {
+                            e.push(Event::PutCounters { object, kind: k, amount, by: Some(f.ctx.you) });
+                        }
+                    }
+                }
                 (Cause::Effect, e, Capture::Moved)
             }
             // 725.1: exile every object on the stack, remove creatures from combat, then skip to

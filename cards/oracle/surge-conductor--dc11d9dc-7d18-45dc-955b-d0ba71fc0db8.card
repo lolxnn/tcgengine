@@ -1,0 +1,8 @@
+(card "Surge Conductor"
+  (oracle-id "dc11d9dc-7d18-45dc-955b-d0ba71fc0db8")
+  (cost {3})
+  (types artifact creature)
+  (subtypes robot)
+  (pt 3 2)
+  ; Whenever another nontoken artifact you control enters, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (triggered (enters x (and artifact other (not token) (controlled-by you))) (proliferate you)))

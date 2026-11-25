@@ -1,0 +1,5 @@
+name: Kappa Cannoneer
+oracle_id: 7fffbe7f-ad78-4bb6-a611-c37e495c6ee0
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If a player casts a spell that targets multiple permanents their opponent controls with ward, each of those ward abilities will trigger. If that player doesn't pay for all of them, the spell will be countered.

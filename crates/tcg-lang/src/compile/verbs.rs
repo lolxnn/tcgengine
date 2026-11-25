@@ -310,8 +310,9 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 attacks: attacks_opt(named, cx)?,
             }
         }
-        //: (put-counters OBJECTS-OR-PLAYERS KIND N)
-        //: Put N counters of that kind on each (122.1; players: poison, 122.1f).
+        //: (put-counters OBJECTS-OR-PLAYERS KIND N [:by P])
+        //: Put N counters of that kind on each (122.1; players: poison, 122.1f). `:by`: the player who puts them
+        //: ("each player puts …", 122.6); you, left out.
         "put-counters" => Verb::PutCounters {
             objs: {
                 if let Some(k) = pos.get(1) {
@@ -325,9 +326,17 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             )?
             .to_string(),
             n: typed(2, &[Ty::Int], cx)?,
+            by: match named.get("by").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    Some(e)
+                }
+                None => None,
+            },
         },
         //: (double-counters OBJECTS KIND)
-        //: Double the number of counters of that kind on each (701.10e).
+        //: Double the number of counters of that kind on each (701.10e); KIND `any`: of each kind.
         "double-counters" => Verb::DoubleCounters {
             objs: {
                 if let Some(k) = pos.get(1) {
@@ -344,10 +353,25 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (sacrifice OBJECTS)
         //: Their controller sacrifices them (701.21a).
         "sacrifice" => Verb::Sacrifice(objs(0, cx)?),
-        //: (add-counter-of-each-kind OBJECTS-OR-PLAYERS)
+        //: (add-counter-of-each-kind OBJECTS-OR-PLAYERS [:by P])
         //: One more counter of each kind each already has: what proliferate does to what was chosen (701.34a).
         "add-counter-of-each-kind" => {
-            Verb::AddCounterOfEachKind(typed(0, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], cx)?)
+            let targets = typed(0, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], cx)?;
+            let by = match named.get("by").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    Some(e)
+                }
+                None => None,
+            };
+            Verb::AddCounterOfEachKind(targets, by)
+        }
+        //: (put-counters-of X Y)
+        //: Put onto Y as many counters of each kind as X had, X read as it last was if it left ("put its counters
+        //: on …", 122.8); nothing is removed from X.
+        "put-counters-of" => {
+            Verb::PutCountersOf { of: typed(0, &[Ty::Object], cx)?, onto: typed(1, &[Ty::Object], cx)? }
         }
         //: (discard CARDS)
         //: Their owner discards them (701.9a).

@@ -369,6 +369,7 @@ copy/AlteredEgoTest.java::testAddingTheCounters
 copy/AlteredEgoTest.java::testNoCreatureToCopyAvailable
 copy/CantBeCopiedTest.java::test_NormalSpell_CanBeCopied
 copy/CloneTest.java::testCard3
+copy/CopyEnchantmentTest.java::copySagaLandTest
 copy/CopyOfDoubleFacedCardTest.java::test_CreaturesBecomeCopiesOfRevealedCard_DeceiverOfForm
 copy/CopyOfDoubleFacedCardTest.java::test_EntersAsCopyOfCardPutIntoGraveyard_ActivatedSleeper
 copy/CopySpellTest.java::copyChainOfVapor
@@ -627,6 +628,7 @@ single/c18/TurntimberSowerTest.java::test_NonLandCardsMilled_NoTrigger
 single/c18/TurntimberSowerTest.java::test_OpponentLandCardsMilled_NoTrigger
 single/c18/VarchildBetrayerOfKjeldorTest.java::testGetControlEffect
 single/c18/VarchildBetrayerOfKjeldorTest.java::testOpponentGetsSurvivorTokens
+single/c21/AlibouAncientWitnessTest.java::test_scry2
 single/c21/LivingLoreTest.java::testLivingLoreNotSharingExile
 single/c21/LivingLoreTest.java::testZCC
 single/clb/BattleAngelsOfTyrTest.java::test_MoreLands_CreatesTreasure
@@ -874,6 +876,7 @@ single/mh1/SaddledRimestagTest.java::test_DetectSelf
 single/mh1/SaddledRimestagTest.java::test_DetectToken
 single/mh2/DauthiVoidwalkerTest.java::test_FromBattlefield
 single/mh2/DauthiVoidwalkerTest.java::test_MakeSureNoTriggerInWrongZones
+single/mh2/UrzasSagaTest.java::test_SimplePlay
 single/mh3/ArgentDaisTest.java::test_Activate_On_Opponent_Creature
 single/mh3/ArgentDaisTest.java::test_Activate_On_Own_Creature
 single/mh3/ArgentDaisTest.java::test_Attack_One_No_Trigger
