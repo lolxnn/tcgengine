@@ -33,7 +33,7 @@ async function same(what,ms=20000){ const t=Date.now(); let a,b; while(Date.now(
 const main=async()=>{
  await A.launch(); await B.launch(); await A.go(U); await B.go(U)
  await A.ev(`(async()=>{tcg.online.name='Ann'; await tcg.online.create(tcg.game.randomDeck())})()`)
- const room=await A.ev('tcg.online.roomId'); console.log('room',room, await A.info())
+ const room=await A.ev('tcg.online.roomId'); await A.ev('tcg.ui.online=true'); await sleep(500); await A.shot('lobby.png'); await A.ev('tcg.ui.online=false'); console.log('room',room, await A.info())
  await B.ev(`(async()=>{tcg.online.name='Bob'; await tcg.online.join('${room}',tcg.game.randomDeck())})()`)
  await A.until('tcg.online.members.length===2&&!tcg.online.blocked',30000,'two members'); ok(true,'both in the room over WebRTC')
  await A.ev('tcg.online.start()'); await A.until("tcg.online.stage==='playing'",10000); await B.until("tcg.online.stage==='playing'",10000); ok(true,'game started on both')

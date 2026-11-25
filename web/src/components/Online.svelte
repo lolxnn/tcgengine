@@ -1,5 +1,6 @@
 <script lang="ts">
   // The online lobby: your name and deck, the room's link, who is here, Start.
+  import { renderSVG } from 'uqr';
   import { game } from '../lib/game.svelte';
   import { decks, deckSize, parseDeck } from '../lib/decks.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -12,6 +13,9 @@
   const unknown = $derived(
     [...parseDeck(deck).keys()].filter((n) => !known.has(n) && !/^(Plains|Island|Swamp|Mountain|Forest)$/.test(n)),
   );
+
+  // The room's link, to scan with the other player's phone.
+  const qr = $derived(online.roomId ? renderSVG(online.link, { border: 3 }) : '');
 
   function pick(e: Event) {
     const sel = e.currentTarget as HTMLSelectElement;
@@ -70,6 +74,8 @@
       </div>
     {:else}
       <div class="row"><input class="link" readonly value={online.link} /><button onclick={copy}>{copied ? 'Copied' : 'Copy link'}</button></div>
+      <!-- (Until someone has joined.) -->
+      {#if online.members.length < 2}<div class="qr" role="img" aria-label="QR code of the room's link">{@html qr}</div>{/if}
       <ul>
         {#each online.members as [id, m] (id)}
           <li>
@@ -106,6 +112,17 @@
   .link {
     flex: 1;
     min-width: 200px;
+  }
+  .qr {
+    width: min(220px, 55vh, 70vw);
+    margin: 8px auto;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .qr > :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   .go {
     background: #4d3c17;
