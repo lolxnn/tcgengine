@@ -1,0 +1,10 @@
+name: Adaptive Omnitool
+oracle_id: e91240bc-4a13-4131-9379-5ddac6555f4a
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1 for each artifact you control.
+  Whenever equipped creature attacks, look at the top six cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+  Equip {3}
+keywords: Equip

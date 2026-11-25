@@ -1,0 +1,9 @@
+name: Metalwork Colossus
+oracle_id: 64ffe529-ba53-48ec-8af1-b046fbd1f0cc
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): If a permanent has {X} in its mana cost, X is considered to be 0.
+- 2016-09-20 (wotc): If the total mana value of noncreature artifacts you control is 11 or greater, Metalwork Colossus costs {0} to cast.
+- 2016-09-20 (wotc): Metalwork Colossus's last ability can be activated only if it is in your graveyard.
+- 2016-09-20 (wotc): Once a player has announced that they are casting Metalwork Colossus, no player may take actions to try to change the number of artifacts its controller controls before that spell's cost is locked in.
+- 2016-09-20 (wotc): The total cost to cast Metalwork Colossus is locked in before you pay that cost. For example, if you control three noncreature artifacts each with mana value 2, including one you can sacrifice to add {C} , the total cost of Metalwork Colossus is {5}. Then you can sacrifice the artifact when you activate mana abilities just before paying the cost.

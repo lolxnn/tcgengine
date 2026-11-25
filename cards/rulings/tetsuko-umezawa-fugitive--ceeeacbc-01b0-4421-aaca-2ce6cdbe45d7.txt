@@ -1,0 +1,5 @@
+name: Tetsuko Umezawa, Fugitive
+oracle_id: ceeeacbc-01b0-4421-aaca-2ce6cdbe45d7
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): Once a creature you control has been blocked, changing its power to 1 or less won't cause it to become unblocked. Changing its toughness to 1 won't cause it to become unblocked, and changing its toughness to less than 1 will cause it to die.

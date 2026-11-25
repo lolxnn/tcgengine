@@ -1,0 +1,8 @@
+name: Relic of Sauron
+oracle_id: b3a81bb1-cbd5-41a0-8dd4-faea06593f84
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {T}: Add two mana in any combination of {U}, {B}, and/or {R}.
+  {3}, {T}: Draw two cards, then discard a card.

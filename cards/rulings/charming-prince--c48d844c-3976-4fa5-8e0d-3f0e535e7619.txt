@@ -1,0 +1,7 @@
+name: Charming Prince
+oracle_id: c48d844c-3976-4fa5-8e0d-3f0e535e7619
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Auras attached to the exiled creature will be put into their owners' graveyards. Equipment attached to the exiled creature will become unattached and remain on the battlefield. Any counters on the exiled creature will cease to exist. Once the exiled creature returns, it's considered a new object with no relation to the object that it was.
+- 2019-10-04 (wotc): Charming Prince's third mode can target any creature you own, including those another player controls.
+- 2019-10-04 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.

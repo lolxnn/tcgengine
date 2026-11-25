@@ -1,0 +1,12 @@
+name: Charming Prince
+oracle_id: c48d844c-3976-4fa5-8e0d-3f0e535e7619
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Noble
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, choose one —
+  • Scry 2.
+  • You gain 3 life.
+  • Exile another target creature you own. Return it to the battlefield under your control at the beginning of the next end step.
+keywords: Scry

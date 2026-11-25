@@ -1,0 +1,10 @@
+name: Ancient Brass Dragon
+oracle_id: 7d79fb4e-2ca0-404a-9663-1f5abce6e733
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Creature — Elder Dragon
+power/toughness: 7/6
+oracle_text:
+  Flying
+  Whenever this creature deals combat damage to a player, roll a d20. When you do, put any number of target creature cards with total mana value X or less from graveyards onto the battlefield under your control, where X is the result.
+keywords: Flying

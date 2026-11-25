@@ -1,0 +1,7 @@
+name: Flashback
+oracle_id: 02070488-9203-4304-9392-a111d20218c5
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)

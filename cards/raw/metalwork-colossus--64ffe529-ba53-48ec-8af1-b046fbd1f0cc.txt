@@ -1,0 +1,9 @@
+name: Metalwork Colossus
+oracle_id: 64ffe529-ba53-48ec-8af1-b046fbd1f0cc
+layout: normal
+mana_cost: {11}
+type_line: Artifact Creature — Construct
+power/toughness: 10/10
+oracle_text:
+  This spell costs {X} less to cast, where X is the total mana value of noncreature artifacts you control.
+  Sacrifice two artifacts: Return this card from your graveyard to your hand.

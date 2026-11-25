@@ -1,0 +1,10 @@
+name: Archmage's Charm
+oracle_id: 85cbb035-25df-43bb-ae06-ab098f448b02
+layout: normal
+mana_cost: {U}{U}{U}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Counter target spell.
+  • Target player draws two cards.
+  • Gain control of target nonland permanent with mana value 1 or less.

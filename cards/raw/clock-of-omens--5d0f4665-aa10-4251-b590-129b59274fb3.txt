@@ -1,0 +1,7 @@
+name: Clock of Omens
+oracle_id: 5d0f4665-aa10-4251-b590-129b59274fb3
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Tap two untapped artifacts you control: Untap target artifact.

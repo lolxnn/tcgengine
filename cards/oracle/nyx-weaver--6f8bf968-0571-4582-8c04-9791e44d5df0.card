@@ -1,0 +1,14 @@
+(card "Nyx Weaver"
+  (oracle-id "6f8bf968-0571-4582-8c04-9791e44d5df0")
+  (cost {1}{B}{G})
+  (types enchantment creature)
+  (subtypes spider)
+  (pt 2 3)
+  ; Reach
+  (keyword reach)
+  ; At the beginning of your upkeep, mill two cards. (Put the top two cards of your library into your graveyard.)
+  (triggered (step-begins upkeep :of you) (mill you 2))
+  ; {1}{B}{G}, Exile this creature: Return target card from your graveyard to your hand.
+  (activated (cost {1}{B}{G} (exile-from e (permanents (is this))))
+    (target t (cards-in you graveyard))
+    (move t :to hand)))

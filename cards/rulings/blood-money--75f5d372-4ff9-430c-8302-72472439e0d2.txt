@@ -1,0 +1,5 @@
+name: Blood Money
+oracle_id: 75f5d372-4ff9-430c-8302-72472439e0d2
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): If a creature isn't destroyed this way for some reason, such as having indestructible or being regenerated, Blood Money's controller will not create a Treasure token for it.

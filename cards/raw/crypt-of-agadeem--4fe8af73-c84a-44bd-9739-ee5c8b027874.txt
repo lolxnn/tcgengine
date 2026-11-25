@@ -1,0 +1,9 @@
+name: Crypt of Agadeem
+oracle_id: 4fe8af73-c84a-44bd-9739-ee5c8b027874
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B}.
+  {2}, {T}: Add {B} for each black creature card in your graveyard.

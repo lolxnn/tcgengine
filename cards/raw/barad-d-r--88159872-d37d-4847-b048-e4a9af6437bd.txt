@@ -1,0 +1,10 @@
+name: Barad-dûr
+oracle_id: 88159872-d37d-4847-b048-e4a9af6437bd
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  Barad-dûr enters tapped unless you control a legendary creature.
+  {T}: Add {B}.
+  {X}{X}{B}, {T}: Amass Orcs X. Activate only if a creature died this turn.
+keywords: Amass

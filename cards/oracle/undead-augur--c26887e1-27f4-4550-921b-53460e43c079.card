@@ -1,0 +1,10 @@
+(card "Undead Augur"
+  (oracle-id "c26887e1-27f4-4550-921b-53460e43c079")
+  (cost {B}{B})
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 2 2)
+  ; Whenever this creature or another Zombie you control dies, you draw a card and lose 1 life.
+  (triggered (dies x (or (is this) (and (subtype zombie) (controlled-by you))))
+    (draw you 1)
+    (lose-life you 1)))

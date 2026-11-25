@@ -1,0 +1,9 @@
+name: Call the Coppercoats
+oracle_id: 73d8c33d-916a-4220-96ae-9622aad36210
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Strive — This spell costs {1}{W} more to cast for each target beyond the first.
+  Choose any number of target opponents. Create X 1/1 white Human Soldier creature tokens, where X is the number of creatures those opponents control.
+keywords: Strive

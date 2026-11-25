@@ -1,0 +1,14 @@
+(card "Leyline of the Guildpact"
+  (oracle-id "6b2e6a51-b9e6-4848-b7d7-98f02f2b897f")
+  (cost {G/W}{G/U}{B/G}{R/G})
+  (types enchantment)
+  ; If this card is in your opening hand, you may begin the game with it on the battlefield.
+  (opening-hand (move this :to battlefield))
+  ; Each nonland permanent you control is all colors.
+  (static
+    (affect (permanents (and (not land) (controlled-by you)))
+      (set-colors white blue black red green)))
+  ; Lands you control are every basic land type in addition to their other types.
+  (static
+    (affect (permanents (and land (controlled-by you)))
+      (add-subtypes plains island swamp mountain forest))))

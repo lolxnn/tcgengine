@@ -1,0 +1,8 @@
+name: Allosaurus Shepherd
+oracle_id: 98295bdc-db58-4e1f-ad4c-63092aea207e
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): A spell or ability that counters spells can still target spells that can't be countered. When that spell or ability resolves, the uncounterable spell won't be countered, but any additional effects of the countering spell or ability will still happen.
+- 2020-06-23 (wotc): Allosaurus Shepherd's last ability overwrites all previous effects that set the affected creatures' power and/or toughness to specific values. Other effects that set these characteristics to specific values that start to apply after the ability resolves will overwrite that part of the effect.
+- 2020-06-23 (wotc): Effects that modify an affected creature's power or toughness without setting it will apply no matter when they started to take effect. The same is true for counters that change the creature's power or toughness.
+- 2020-06-23 (wotc): The affected creatures don't lose any abilities when they become Dinosaurs.

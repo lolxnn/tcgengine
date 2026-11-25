@@ -1,0 +1,9 @@
+name: Paradise Mantle
+oracle_id: c1121b83-1ba2-473d-89c9-e3bbd4529072
+layout: normal
+mana_cost: {0}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has "{T}: Add one mana of any color."
+  Equip {1}
+keywords: Equip

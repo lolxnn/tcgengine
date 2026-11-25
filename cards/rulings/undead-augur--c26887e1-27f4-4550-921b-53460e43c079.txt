@@ -1,0 +1,5 @@
+name: Undead Augur
+oracle_id: c26887e1-27f4-4550-921b-53460e43c079
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If Undead Augur dies at the same time as one or more other Zombies you control, Undead Augur's ability triggers for each of them.

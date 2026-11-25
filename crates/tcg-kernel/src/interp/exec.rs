@@ -945,6 +945,14 @@ impl Game {
         // An ability's `this` is its source (as when it resolves).
         let sctx = Ctx { this: data.ability.map_or(spell, |(s, _)| s), you: o.controller, it: None };
         let mut among = target_candidates(self, sctx, &data.env, &t.from);
+        // 707.10c, 115.3: "another target" isn't what the earlier slots it names have now.
+        for b in &t.other_than {
+            if let Some(i) = slots.iter().position(|s| s.bind == *b)
+                && let Some(taken) = data.targets.get(i).copied().flatten()
+            {
+                among.retain(|x| *x != taken);
+            }
+        }
         if let Some(cur) = data.targets.get(slot as usize).copied().flatten()
             && !among.contains(&cur)
         {

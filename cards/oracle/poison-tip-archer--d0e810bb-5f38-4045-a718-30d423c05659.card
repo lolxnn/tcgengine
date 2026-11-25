@@ -1,0 +1,12 @@
+(card "Poison-Tip Archer"
+  (oracle-id "d0e810bb-5f38-4045-a718-30d423c05659")
+  (cost {2}{B}{G})
+  (types creature)
+  (subtypes elf archer)
+  (pt 2 3)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch)
+  ; Whenever another creature dies, each opponent loses 1 life.
+  (triggered (dies x (and creature other)) (together (for-each p (opponents) (lose-life p 1)))))

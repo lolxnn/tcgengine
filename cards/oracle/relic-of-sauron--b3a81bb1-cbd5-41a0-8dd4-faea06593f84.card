@@ -1,0 +1,12 @@
+(card "Relic of Sauron"
+  (oracle-id "b3a81bb1-cbd5-41a0-8dd4-faea06593f84")
+  (cost {4})
+  (types artifact)
+  ; {T}: Add two mana in any combination of {U}, {B}, and/or {R}.
+  (activated (cost (tap))
+    (for-each i 2 (add-mana you (one-of U B R))))
+  ; {3}, {T}: Draw two cards, then discard a card.
+  (activated (cost {3} (tap))
+    (draw you 2)
+    (choose d (cards-in you hand) :by you)
+    (discard d)))

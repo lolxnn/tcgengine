@@ -1,0 +1,5 @@
+name: Supernatural Stamina
+oracle_id: 65756e6d-9825-4ed6-91c4-79f1e3bd4ae5
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Supernatural Stamina's effect works only once. If the targeted creature dies and is then returned to the battlefield, it's considered to be a new creature. If that new creature dies, it won't come back a second time.

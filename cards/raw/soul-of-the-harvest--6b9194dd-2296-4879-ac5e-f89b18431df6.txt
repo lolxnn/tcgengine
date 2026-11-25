@@ -1,0 +1,10 @@
+name: Soul of the Harvest
+oracle_id: 6b9194dd-2296-4879-ac5e-f89b18431df6
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 6/6
+oracle_text:
+  Trample
+  Whenever another nontoken creature you control enters, you may draw a card.
+keywords: Trample

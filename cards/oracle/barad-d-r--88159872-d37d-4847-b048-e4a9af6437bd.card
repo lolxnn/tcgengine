@@ -1,0 +1,15 @@
+(card "Barad-dûr"
+  (oracle-id "88159872-d37d-4847-b048-e4a9af6437bd")
+  (supertypes legendary)
+  (types land)
+  ; Barad-dûr enters tapped unless you control a legendary creature.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and creature (supertype legendary) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; {X}{X}{B}, {T}: Amass Orcs X. Activate only if a creature died this turn.
+  (activated (cost {X}{X}{B} (tap))
+    :if (> (this-turn (dies d creature)) 0)
+    (amass you orc x)))

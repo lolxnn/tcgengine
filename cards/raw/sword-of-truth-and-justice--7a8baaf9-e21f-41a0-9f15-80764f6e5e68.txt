@@ -1,0 +1,10 @@
+name: Sword of Truth and Justice
+oracle_id: 7a8baaf9-e21f-41a0-9f15-80764f6e5e68
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and has protection from white and from blue.
+  Whenever equipped creature deals combat damage to a player, put a +1/+1 counter on a creature you control, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  Equip {2}
+keywords: Proliferate, Equip

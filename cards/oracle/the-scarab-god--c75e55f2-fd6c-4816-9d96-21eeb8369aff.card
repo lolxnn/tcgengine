@@ -1,0 +1,22 @@
+(card "The Scarab God"
+  (oracle-id "c75e55f2-fd6c-4816-9d96-21eeb8369aff")
+  (cost {3}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god)
+  (pt 5 5)
+  ; At the beginning of your upkeep, each opponent loses X life and you scry X, where X is the number of Zombies you control.
+  (triggered (step-begins upkeep :of you)
+    (let n (count (permanents (and (subtype zombie) (controlled-by you)))))
+    (together (for-each p (opponents) (lose-life p n)))
+    (scry you n))
+  ; {2}{U}{B}: Exile target creature card from a graveyard. Create a token that's a copy of it, except it's a 4/4 black Zombie.
+  (activated (cost {2}{U}{B})
+    (target t (cards-in (players) graveyard creature))
+    (as e (exile t))
+    (create-token-copy e :except ((set-base-pt 4 4) (set-colors black) (set-subtypes zombie))))
+  ; When The Scarab God dies, return it to its owner's hand at the beginning of the next end step.
+  ; (Only if it's still in the graveyard then: ruling.)
+  (triggered (dies x (is this))
+    (let card (new-object x))
+    (delayed (step-begins end) :once (move card :to hand))))

@@ -1,0 +1,6 @@
+name: Massacre Girl, Known Killer
+oracle_id: ccb39f4a-2684-4eb7-9066-aad81ae08962
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Use the toughness of the creature as it last existed on the battlefield to determine whether or not Massacre Girl's ability triggers.
+- 2024-02-02 (wotc): Wither applies to any damage dealt to creatures by creatures you control. This includes combat damage as well as anything that causes creatures you control to deal noncombat damage, such as Incinerator of the Guilty's reflexive triggered ability or the effect of Hard-Hitting Question.

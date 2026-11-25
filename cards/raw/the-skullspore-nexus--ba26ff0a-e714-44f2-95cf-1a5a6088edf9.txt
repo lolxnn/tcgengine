@@ -1,0 +1,10 @@
+name: The Skullspore Nexus
+oracle_id: ba26ff0a-e714-44f2-95cf-1a5a6088edf9
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Legendary Artifact
+oracle_text:
+  This spell costs {X} less to cast, where X is the greatest power among creatures you control.
+  Whenever one or more nontoken creatures you control die, create a green Fungus Dinosaur creature token with base power and toughness each equal to the total power of those creatures.
+  {2}, {T}: Double target creature's power until end of turn.
+keywords: Double

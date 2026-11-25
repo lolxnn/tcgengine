@@ -68,7 +68,7 @@ impl Game {
                 })
                 .sum()
         }
-        let pool: u32 = self.state.player(p).pool().iter().sum();
+        let pool = self.state.player(p).mana.len() as u32;
         let abilities: u32 = self
             .mana_abilities(p)
             .into_iter()
@@ -280,10 +280,17 @@ impl Game {
         let _ = source;
         let ManaAbility::Printed { card, ability } = a else { return None };
         match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
-            Some(Ability::Activated { program, .. }) => program.body.iter().find_map(|s| match s {
-                Stmt::Verb(Verb::AddMana { only: Some(p), .. }) => Some(p.clone()),
-                _ => None,
-            }),
+            Some(Ability::Activated { program, .. }) => {
+                // ("Two mana in any combination of colors" is in a loop: Gwenna, Eyes of Gaea.)
+                let body = match program.body.as_slice() {
+                    [Stmt::ForEach { body, .. }] => body,
+                    body => body,
+                };
+                body.iter().find_map(|s| match s {
+                    Stmt::Verb(Verb::AddMana { only: Some(p), .. }) => Some(p.clone()),
+                    _ => None,
+                })
+            }
             _ => None,
         }
     }

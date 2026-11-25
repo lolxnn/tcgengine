@@ -1,0 +1,19 @@
+(card "Archmage's Charm"
+  (oracle-id "85cbb035-25df-43bb-ae06-ab098f448b02")
+  (cost {U}{U}{U})
+  (types instant)
+  ; Choose one —
+  ; • Counter target spell.
+  ; • Target player draws two cards.
+  ; • Gain control of target nonland permanent with mana value 1 or less.
+  (spell
+    (choose-one
+      (mode
+        (target s (spells))
+        (counter s))
+      (mode
+        (target p (players))
+        (draw p 2))
+      (mode
+        (target t (permanents (and (not land) (mana-value <= 1))))
+        (effect :forever (affect t (control you)))))))

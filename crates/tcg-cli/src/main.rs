@@ -325,10 +325,11 @@ fn main() -> ExitCode {
             let file = args.iter().position(|a| a == "--file").and_then(|i| args.get(i + 1)).cloned();
             let path = file.as_ref().map_or_else(|| root.join("target/xmage/tests.sx"), std::path::PathBuf::from);
             let src = std::fs::read_to_string(&path).expect("the test file (run scripts/xmage-import.py first)");
+            let db = tcg_harness::db_skipping();
+            let src = tcg_harness::xmage::spelled(&db, src);
             let forms = tcg_lang::read(&src).expect("the test file reads");
             let only = args.iter().position(|a| a == "--only").and_then(|i| args.get(i + 1)).cloned();
             let show = args.iter().any(|a| a == "--show");
-            let db = tcg_harness::db_skipping();
             let (mut pass, mut fail, mut missing, mut unsupported, mut error, mut ambiguous) = (0, 0, 0, 0, 0, 0);
             // Tests whose expectation contradicts our reading of the rules, with the reason
             // (scripts/xmage-disputed.txt: "TEST<TAB>REASON"): a failure there is "disputed".

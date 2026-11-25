@@ -1,0 +1,5 @@
+name: Battle Hymn
+oracle_id: 4b977117-741c-4157-8fcf-719e475a8a4c
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): Battle Hymn uses the stack and can be responded to. The amount of mana produced is based on the number of creatures you control when Battle Hymn resolves.

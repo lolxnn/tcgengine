@@ -1,0 +1,7 @@
+name: Proft's Eidetic Memory
+oracle_id: b749e9e4-0f2a-4157-8cca-facd6b48157f
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If you haven't drawn more than one card by the time a beginning of combat step begins on your turn, Proft's Eidetic Memory's last ability won't trigger at all.
+- 2024-02-02 (wotc): Proft's Eidetic Memory's last ability looks at how many cards you've drawn this turn, even if it wasn't on the battlefield when you drew those cards.
+- 2024-02-02 (wotc): The value of X is determined only once, as Proft's Eidetic Memory's last ability resolves.

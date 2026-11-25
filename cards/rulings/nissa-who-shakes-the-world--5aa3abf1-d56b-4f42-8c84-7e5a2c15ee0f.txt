@@ -1,0 +1,5 @@
+name: Nissa, Who Shakes the World
+oracle_id: 5aa3abf1-d56b-4f42-8c84-7e5a2c15ee0f
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): The effect of Nissa's first loyalty ability lasts indefinitely. It doesn't wear off during the cleanup step.

@@ -1,0 +1,11 @@
+(card "Tetsuko Umezawa, Fugitive"
+  (oracle-id "ceeeacbc-01b0-4421-aaca-2ce6cdbe45d7")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rogue)
+  (pt 1 3)
+  ; Creatures you control with power or toughness 1 or less can't be blocked.
+  (static
+    (affect (permanents (and creature (controlled-by you) (or (power <= 1) (toughness <= 1))))
+      (unblockable))))

@@ -476,6 +476,19 @@ fn fold(s: &str) -> String {
         .collect()
 }
 
+/// The tests' text with XMage's unaccented card names spelled as Oracle does ("Barad-dûr").
+pub fn spelled(db: &CardDb, mut src: String) -> String {
+    for c in (0..db.len()).map(tcg_kernel::CardId) {
+        if let Some(d) = db.get(c)
+            && let plain = fold(&d.name)
+            && plain != d.name
+        {
+            src = src.replace(&format!("\"{plain}\""), &format!("\"{}\"", d.name));
+        }
+    }
+    src
+}
+
 /// The test's name (its first argument).
 pub fn test_name(form: &Sx) -> String {
     items(form).get(1).and_then(text).unwrap_or_default()
@@ -491,10 +504,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
     let mut asserts: Vec<Assert> = Vec::new();
     let mut stop = (2u32, Step::Untap);
     let id = |n: &str| -> Result<tcg_kernel::CardId, Outcome> {
-        let found = db.find(n).or_else(|| {
-            (0..db.len()).map(tcg_kernel::CardId).find(|&c| db.get(c).is_some_and(|d| fold(&d.name) == fold(n)))
-        });
-        match found {
+        match db.find(n) {
             Some(c) if db.support(c).is_some_and(|s| s.is_ok()) => Ok(c),
             _ => Err(Outcome::MissingCard(vec![n.to_string()])),
         }

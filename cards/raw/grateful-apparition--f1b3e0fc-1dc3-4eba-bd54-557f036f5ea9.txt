@@ -1,0 +1,10 @@
+name: Grateful Apparition
+oracle_id: f1b3e0fc-1dc3-4eba-bd54-557f036f5ea9
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Whenever this creature deals combat damage to a player or planeswalker, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Flying, Proliferate

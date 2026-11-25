@@ -1,0 +1,11 @@
+name: Massacre Girl, Known Killer
+oracle_id: ccb39f4a-2684-4eb7-9066-aad81ae08962
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Creature — Human Assassin
+power/toughness: 4/4
+oracle_text:
+  Menace
+  Creatures you control have wither. (They deal damage to creatures in the form of -1/-1 counters.)
+  Whenever a creature an opponent controls dies, if its toughness was less than 1, draw a card.
+keywords: Menace

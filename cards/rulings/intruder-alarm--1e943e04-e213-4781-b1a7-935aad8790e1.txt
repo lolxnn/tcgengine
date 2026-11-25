@@ -1,0 +1,5 @@
+name: Intruder Alarm
+oracle_id: 1e943e04-e213-4781-b1a7-935aad8790e1
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If multiple creatures enter the battlefield at one time, this ability triggers once for each of those creatures.

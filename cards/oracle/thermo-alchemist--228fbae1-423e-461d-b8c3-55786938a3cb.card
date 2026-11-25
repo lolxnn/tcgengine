@@ -1,0 +1,13 @@
+(card "Thermo-Alchemist"
+  (oracle-id "228fbae1-423e-461d-b8c3-55786938a3cb")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 0 3)
+  ; Defender
+  (keyword defender)
+  ; {T}: This creature deals 1 damage to each opponent.
+  (activated (cost (tap))
+    (together (for-each p (opponents) (damage this 1 p))))
+  ; Whenever you cast an instant or sorcery spell, untap this creature.
+  (triggered (casts s (or instant sorcery) :by you) (untap this)))

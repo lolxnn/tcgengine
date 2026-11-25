@@ -1,0 +1,8 @@
+name: Psychic Corrosion
+oracle_id: 328b42f1-d679-4f9c-80e3-38fe3b965d10
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever you draw a card, each opponent mills two cards.
+keywords: Mill

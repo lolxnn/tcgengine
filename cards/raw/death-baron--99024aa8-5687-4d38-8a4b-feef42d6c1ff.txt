@@ -1,0 +1,8 @@
+name: Death Baron
+oracle_id: 99024aa8-5687-4d38-8a4b-feef42d6c1ff
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Zombie Wizard
+power/toughness: 2/2
+oracle_text:
+  Skeletons you control and other Zombies you control get +1/+1 and have deathtouch. (Any amount of damage they deal to a creature is enough to destroy it.)

@@ -1,0 +1,5 @@
+name: Ilysian Caryatid
+oracle_id: 5f2be3c2-060a-43e1-b63b-9cd3c78ffcb0
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): Ilysian Caryatid’s activated ability is a mana ability. It doesn’t use the stack and can’t be responded to.

@@ -1,0 +1,5 @@
+name: Soul of the Harvest
+oracle_id: 6b9194dd-2296-4879-ac5e-f89b18431df6
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): A creature card that enters as a copy of a token creature is still a nontoken creature. You'll be able to draw a card.

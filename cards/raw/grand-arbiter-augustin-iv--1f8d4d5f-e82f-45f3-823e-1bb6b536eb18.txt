@@ -1,0 +1,10 @@
+name: Grand Arbiter Augustin IV
+oracle_id: 1f8d4d5f-e82f-45f3-823e-1bb6b536eb18
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 2/3
+oracle_text:
+  White spells you cast cost {1} less to cast.
+  Blue spells you cast cost {1} less to cast.
+  Spells your opponents cast cost {1} more to cast.

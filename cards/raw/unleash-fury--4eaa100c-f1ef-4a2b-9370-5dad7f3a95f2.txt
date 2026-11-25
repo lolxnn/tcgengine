@@ -1,0 +1,8 @@
+name: Unleash Fury
+oracle_id: 4eaa100c-f1ef-4a2b-9370-5dad7f3a95f2
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Double the power of target creature until end of turn.
+keywords: Double

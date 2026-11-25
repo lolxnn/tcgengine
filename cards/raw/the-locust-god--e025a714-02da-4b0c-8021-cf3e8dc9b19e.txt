@@ -1,0 +1,12 @@
+name: The Locust God
+oracle_id: e025a714-02da-4b0c-8021-cf3e8dc9b19e
+layout: normal
+mana_cost: {4}{U}{R}
+type_line: Legendary Creature — God
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever you draw a card, create a 1/1 blue and red Insect creature token with flying and haste.
+  {2}{U}{R}: Draw a card, then discard a card.
+  When The Locust God dies, return it to its owner's hand at the beginning of the next end step.
+keywords: Flying

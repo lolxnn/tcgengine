@@ -1,0 +1,8 @@
+name: Springleaf Parade
+oracle_id: b1305916-53cc-4021-897e-bbefc65dce78
+layout: normal
+mana_cost: {X}{G}{G}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, create X 1/1 colorless Shapeshifter creature tokens with changeling. (They're every creature type.)
+  Creature tokens you control have "{T}: Add one mana of any color."

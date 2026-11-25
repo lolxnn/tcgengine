@@ -1,0 +1,8 @@
+name: Open the Way
+oracle_id: e07297c7-83bc-4162-bbb1-362bc737efe0
+layout: normal
+mana_cost: {X}{G}{G}
+type_line: Sorcery
+oracle_text:
+  X can't be greater than the number of players in the game.
+  Reveal cards from the top of your library until you reveal X land cards. Put those land cards onto the battlefield tapped and the rest on the bottom of your library in a random order.

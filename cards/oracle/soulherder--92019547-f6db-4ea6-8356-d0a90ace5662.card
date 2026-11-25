@@ -1,0 +1,15 @@
+(card "Soulherder"
+  (oracle-id "92019547-f6db-4ea6-8356-d0a90ace5662")
+  (cost {1}{W}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; Whenever a creature is exiled from the battlefield, put a +1/+1 counter on this creature.
+  (triggered (moves x creature :from battlefield :to exile) (put-counters this +1/+1 1))
+  ; At the beginning of your end step, you may exile another target creature you control, then return that card to the battlefield under its owner's control.
+  ; (A token exiled this way ceases to exist and doesn't return.)
+  (triggered (step-begins end :of you)
+    (target t (permanents (and creature other (controlled-by you))))
+    (may :by you
+      (as e (exile t))
+      (move e :to battlefield))))

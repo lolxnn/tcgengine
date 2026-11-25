@@ -1,0 +1,101 @@
+# n	oracle_id	name
+1	99024aa8-5687-4d38-8a4b-feef42d6c1ff	Death Baron
+2	4eaa100c-f1ef-4a2b-9370-5dad7f3a95f2	Unleash Fury
+3	cce643fb-cd88-457c-8f13-c203554df675	Twenty-Toed Toad
+4	4b977117-741c-4157-8fcf-719e475a8a4c	Battle Hymn
+5	3029df1d-d02a-4fed-8ab4-000a2096f823	Return to Dust
+6	cc6a83c7-e645-4a53-9550-be79b42cd851	Loyal Warhound
+7	64ffe529-ba53-48ec-8af1-b046fbd1f0cc	Metalwork Colossus
+8	73d8c33d-916a-4220-96ae-9622aad36210	Call the Coppercoats
+9	3952c288-5633-4e40-abe6-18940d079644	Thran Power Suit
+10	6b9194dd-2296-4879-ac5e-f89b18431df6	Soul of the Harvest
+11	ba26ff0a-e714-44f2-95cf-1a5a6088edf9	The Skullspore Nexus
+12	290faa28-450e-4797-9a8f-642d8af3f82a	Run Away Together
+13	26d3a818-7faf-443a-a6bd-9773edaedf17	Orim's Chant
+14	71fc2393-f55c-4b06-897c-fb7d4199b5f5	Teval's Judgment
+15	393a254f-be31-431a-9341-a51286f8cbce	Blast Zone
+16	ed4cd3a1-688b-4c05-948d-39d3336e00c0	Oversold Cemetery
+17	02070488-9203-4304-9392-a111d20218c5	Flashback
+18	ceeeacbc-01b0-4421-aaca-2ce6cdbe45d7	Tetsuko Umezawa, Fugitive
+19	e8d20361-d9b7-4f9c-8ec5-3ac7c460dcb2	Horizon Explorer
+20	0d49cf51-af1f-4c17-9cf4-b82bc7c2c72e	Traverse the Outlands
+21	76cb1912-3791-44b8-b594-b92dab21bafc	Tannuk, Memorial Ensign
+22	262a5d83-506c-4781-9bc9-1a2b5d83955c	Horizon Canopy
+23	c9d8c983-2845-42e6-b6b8-bf7cf2729b23	Shore Up
+24	3ca8113b-f5b8-41a7-aae6-ebb32554dfe3	Twinning Staff
+25	b1305916-53cc-4021-897e-bbefc65dce78	Springleaf Parade
+26	7fab8d65-af51-47d3-8f10-2676bf6e8ba3	Eldrazi Temple
+27	4fe8af73-c84a-44bd-9739-ee5c8b027874	Crypt of Agadeem
+28	5d0f4665-aa10-4251-b590-129b59274fb3	Clock of Omens
+29	7d95e72a-461e-4993-a190-847466a4b17c	Gwenna, Eyes of Gaea
+30	0be907b2-54f9-4c8c-b6af-7c0093892e42	Curiosity Crafter
+31	75f5d372-4ff9-430c-8302-72472439e0d2	Blood Money
+32	98295bdc-db58-4e1f-ad4c-63092aea207e	Allosaurus Shepherd
+33	10b8d4c7-7553-4d76-b643-d98b80701e13	Gingerbrute
+34	1080c5b5-6651-4c6a-93e6-099fbe389e26	Murderous Rider // Swift End
+35	09aeea91-b1dc-443f-a509-4758f052c0a7	Voltaic Key
+36	4cdbc466-42fc-471f-beab-397caec18101	Vengeful Bloodwitch
+37	5aa3abf1-d56b-4f42-8c84-7e5a2c15ee0f	Nissa, Who Shakes the World
+38	ccb39f4a-2684-4eb7-9066-aad81ae08962	Massacre Girl, Known Killer
+39	d0e810bb-5f38-4045-a718-30d423c05659	Poison-Tip Archer
+40	7a8baaf9-e21f-41a0-9f15-80764f6e5e68	Sword of Truth and Justice
+41	592c91fc-6430-4c76-9460-65f047350f67	Lyra Dawnbringer
+42	a6fd90dc-0ec3-4dce-a77a-4d04f5e254bf	Winds of Rath
+43	92019547-f6db-4ea6-8356-d0a90ace5662	Soulherder
+44	7359e82b-db79-488d-a1d4-75a00f12a4cf	Kaldra Compleat
+45	bcfe1653-e602-4d38-abe7-bfcc7f203f9d	Foreboding Landscape
+46	373395b2-f04b-46c9-b9f4-4f6815b71009	Moonsilver Key
+47	3f6f4c98-ed7e-4fb1-8bfe-4210a39f77f2	Unstoppable Plan
+48	e07297c7-83bc-4162-bbb1-362bc737efe0	Open the Way
+49	c75e55f2-fd6c-4816-9d96-21eeb8369aff	The Scarab God
+50	6b2e6a51-b9e6-4848-b7d7-98f02f2b897f	Leyline of the Guildpact
+51	177113f8-1188-4e5e-8ad7-34a7bb8ca7f1	Origin of Metalbending
+52	b749e9e4-0f2a-4157-8cca-facd6b48157f	Proft's Eidetic Memory
+53	92b91910-9b65-4421-8eef-a33793161089	Molten Duplication
+54	85cbb035-25df-43bb-ae06-ab098f448b02	Archmage's Charm
+55	5f2be3c2-060a-43e1-b63b-9cd3c78ffcb0	Ilysian Caryatid
+56	3b1f8108-6911-49e9-8f78-f950bb58cb6c	Hornet Queen
+57	c450f6b7-bb2a-4b8c-aec7-d27555137b63	Retreat to Coralhelm
+58	1e943e04-e213-4781-b1a7-935aad8790e1	Intruder Alarm
+59	dc31a6f8-6228-4a25-b937-5d8d78514333	Obscura Storefront
+60	7b1a59db-0ffc-490b-a881-c8192f3747db	Gift of the Viper
+61	f5daadc1-98ff-480a-82bb-fe7bfaa7b60e	Jin-Gitaxias, Progress Tyrant
+62	b3a81bb1-cbd5-41a0-8dd4-faea06593f84	Relic of Sauron
+63	71ae0fab-eb3e-4226-9fcc-29186f98a569	Knuckles the Echidna
+64	c0957e5e-c71b-439c-931c-9f55d2f76ace	Fable of the Mirror-Breaker // Reflection of Kiki-Jiki
+65	cce081eb-8820-415a-a7b2-3c5b9d4a2601	Gala Greeters
+66	e8d0accc-b320-4c07-8a71-a09db860351e	Vaultborn Tyrant
+67	c48d844c-3976-4fa5-8e0d-3f0e535e7619	Charming Prince
+68	e91240bc-4a13-4131-9379-5ddac6555f4a	Adaptive Omnitool
+69	22f6391e-2634-440f-af1b-9581d1bff818	Tomb of the Spirit Dragon
+70	88159872-d37d-4847-b048-e4a9af6437bd	Barad-dûr
+71	65756e6d-9825-4ed6-91c4-79f1e3bd4ae5	Supernatural Stamina
+72	c1121b83-1ba2-473d-89c9-e3bbd4529072	Paradise Mantle
+73	e025a714-02da-4b0c-8021-cf3e8dc9b19e	The Locust God
+74	3d1b09a3-f151-4218-974b-02bb6159247a	Seize the Spotlight
+75	c26887e1-27f4-4550-921b-53460e43c079	Undead Augur
+76	228fbae1-423e-461d-b8c3-55786938a3cb	Thermo-Alchemist
+77	7d79fb4e-2ca0-404a-9663-1f5abce6e733	Ancient Brass Dragon
+78	cbad3570-5417-42e6-b3ef-f42194098314	Shigeki, Jukai Visionary
+79	ead4c01a-e2ae-49c9-95d9-651d81005907	Satyr Wayfinder
+80	6f8bf968-0571-4582-8c04-9791e44d5df0	Nyx Weaver
+81	444d50dd-a44a-42db-bbf6-d0978e3bd6a3	Riptide Laboratory
+82	4aeafdf3-7828-4114-8c74-3bd46357caec	Tezzeret the Seeker
+83	0623c51a-e829-413f-a3a0-817c0902821e	Call Forth the Tempest
+84	1582e16d-4825-4cc5-b12c-449c45e4e449	Humble Defector
+85	483c747a-b602-4747-95bc-72c2c17ed509	The Aetherspark
+86	2eb69a8f-9456-4852-b868-85ae609d3441	Bountiful Landscape
+87	a019e34d-00c4-4687-9d41-fe550bf1dbdc	Talion, the Kindly Lord
+88	cba94732-1f1f-4ffd-9aba-45db990043fa	Utter End
+89	63e6cb7d-cc27-4200-85fc-ff6472318c1a	Massacre Girl
+90	87e65e36-9483-49fe-b644-2caca092107f	Jarad, Golgari Lich Lord
+91	328b42f1-d679-4f9c-80e3-38fe3b965d10	Psychic Corrosion
+92	f1b3e0fc-1dc3-4eba-bd54-557f036f5ea9	Grateful Apparition
+93	38cfe4a0-6ead-435b-9f86-928205c0a52c	Kami of the Crescent Moon
+94	145737a7-c597-4dec-b752-207c2d0501e3	Goblin Matron
+95	20a1671d-e8a4-4cf1-87a7-f2f6319f4b9e	The Eternal Wanderer
+96	2a800427-ff8c-4b3c-baee-85211b70656d	Aurelia, the Law Above
+97	7f7c204f-be1a-47e4-91c6-ba6f906d9012	Insurrection
+98	cfb8cdde-11f6-441a-942b-32d8c191fc90	Nyx Lotus
+99	1f8d4d5f-e82f-45f3-823e-1bb6b536eb18	Grand Arbiter Augustin IV
+100	d7e1d4eb-1d4e-460e-9304-7db9ab50ccb5	Nimbus Maze

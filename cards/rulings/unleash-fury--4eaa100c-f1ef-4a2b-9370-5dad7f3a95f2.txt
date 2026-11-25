@@ -1,0 +1,5 @@
+name: Unleash Fury
+oracle_id: 4eaa100c-f1ef-4a2b-9370-5dad7f3a95f2
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If an effect instructs you to "double" a creature's power, that creature gets +X/+0, where X is its power as that effect begins to apply. If its power is negative, instead it gets -X/-0 where X is how far below 0 its power is. The value of X won't change if another effect alters the creature's power later in the turn.

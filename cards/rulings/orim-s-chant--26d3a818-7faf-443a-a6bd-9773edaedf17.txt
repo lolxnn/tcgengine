@@ -1,0 +1,14 @@
+name: Orim's Chant
+oracle_id: 26d3a818-7faf-443a-a6bd-9773edaedf17
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): A player who can't cast a spell can't suspend a card.
+- 2024-06-07 (wotc): Orim's Chant also won't affect creatures that are already attacking. It does not remove them from combat.
+- 2024-06-07 (wotc): Orim's Chant won't affect spells that your opponents cast before you cast Orim's Chant, including any spells that are still on the stack. Orim's Chant also won't stop your opponents from casting spells after you cast Orim's Chant but before Orim's Chant resolves.
+- 2024-06-07 (wotc): The target opponent can still activate abilities, including abilities of cards in their hands (like cycling). Their triggered abilities work as normal, they can still play lands, and so on.
+- 2024-11-08 (wotc): If a card or token enters as a copy of a permanent, the new permanent isn't kicked, even if the original was.
+- 2024-11-08 (wotc): If a spell's kicker cost was paid, the spell is "kicked."
+- 2024-11-08 (wotc): If you copy a kicked spell on the stack, the copy is also kicked. If the copied spell is a permanent spell, the token the copy of that spell becomes when it enters is also kicked.
+- 2024-11-08 (wotc): If you put a permanent with a kicker ability onto the battlefield without casting it, you can't kick it.
+- 2024-11-08 (wotc): The kicker ability doesn't let you pay a kicker cost more than once.
+- 2024-11-08 (wotc): To determine a spell's total cost, start with the mana cost (or an alternative cost if another card's effect allows you to pay one instead), add any cost increases (such as kicker), then apply any cost reductions. The spell's mana value remains unchanged, no matter what the total cost to cast it was.

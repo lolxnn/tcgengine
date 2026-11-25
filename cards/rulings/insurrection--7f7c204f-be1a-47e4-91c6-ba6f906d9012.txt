@@ -1,0 +1,5 @@
+name: Insurrection
+oracle_id: 7f7c204f-be1a-47e4-91c6-ba6f906d9012
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You untap all creatures, control all creatures, and give all creatures haste.

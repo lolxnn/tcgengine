@@ -1,0 +1,5 @@
+name: Open the Way
+oracle_id: e07297c7-83bc-4162-bbb1-362bc737efe0
+source: Scryfall rulings API
+
+- 2023-05-12 (wotc): The number of players in the game is checked only as you choose the value for X. Once you've cast Open the Way, players leaving the game in response to the spell won't affect the number of land cards you'll find.

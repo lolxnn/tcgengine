@@ -1,0 +1,13 @@
+(card "Metalwork Colossus"
+  (oracle-id "64ffe529-ba53-48ec-8af1-b046fbd1f0cc")
+  (cost {11})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 10 10)
+  ; This spell costs {X} less to cast, where X is the total mana value of noncreature artifacts you control.
+  (static :zone stack
+    (cost-reduction (is this)
+      (sum-over a (permanents (and artifact (not creature) (controlled-by you))) (mana-value a))))
+  ; Sacrifice two artifacts: Return this card from your graveyard to your hand.
+  (activated (cost (sacrifice s (permanents (and artifact (controlled-by you))) :count 2)) :zone graveyard
+    (move this :to hand)))

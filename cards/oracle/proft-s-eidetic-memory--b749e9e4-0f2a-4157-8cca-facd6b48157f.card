@@ -1,0 +1,14 @@
+(card "Proft's Eidetic Memory"
+  (oracle-id "b749e9e4-0f2a-4157-8cca-facd6b48157f")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Proft's Eidetic Memory enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; You have no maximum hand size.
+  (static (affect you (no-max-hand-size)))
+  ; At the beginning of combat on your turn, if you've drawn more than one card this turn, put X +1/+1 counters on target creature you control, where X is the number of cards you've drawn this turn minus one.
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (> (this-turn (draws you)) 1)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 (- (this-turn (draws you)) 1))))

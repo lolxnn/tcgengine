@@ -1,0 +1,9 @@
+name: Nimbus Maze
+oracle_id: d7e1d4eb-1d4e-460e-9304-7db9ab50ccb5
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {W}. Activate only if you control an Island.
+  {T}: Add {U}. Activate only if you control a Plains.

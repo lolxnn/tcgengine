@@ -1,0 +1,13 @@
+(card "Grand Arbiter Augustin IV"
+  (oracle-id "1f8d4d5f-e82f-45f3-823e-1bb6b536eb18")
+  (cost {2}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 2 3)
+  ; White spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (color white) (controlled-by you)) 1))
+  ; Blue spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (color blue) (controlled-by you)) 1))
+  ; Spells your opponents cast cost {1} more to cast.
+  (static (cost-increase (and spell (controlled-by (opponents))) 1)))

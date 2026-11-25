@@ -1,0 +1,8 @@
+name: Riptide Laboratory
+oracle_id: 444d50dd-a44a-42db-bbf6-d0978e3bd6a3
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}{U}, {T}: Return target Wizard you control to its owner's hand.

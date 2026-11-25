@@ -1,0 +1,13 @@
+(card "Curiosity Crafter"
+  (oracle-id "0be907b2-54f9-4c8c-b6af-7c0093892e42")
+  (cost {3}{U})
+  (types creature)
+  (subtypes bird wizard)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; You have no maximum hand size.
+  (static (affect you (no-max-hand-size)))
+  ; Whenever a creature token you control deals combat damage to a player, draw a card.
+  (triggered (dealt-damage :source (s (and creature token (controlled-by you))) :to-player (p (players)) :combat)
+    (draw you 1)))

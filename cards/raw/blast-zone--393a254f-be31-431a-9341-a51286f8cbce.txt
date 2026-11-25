@@ -1,0 +1,10 @@
+name: Blast Zone
+oracle_id: 393a254f-be31-431a-9341-a51286f8cbce
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters with a charge counter on it.
+  {T}: Add {C}.
+  {X}{X}, {T}: Put X charge counters on this land.
+  {3}, {T}, Sacrifice this land: Destroy each nonland permanent with mana value equal to the number of charge counters on this land.

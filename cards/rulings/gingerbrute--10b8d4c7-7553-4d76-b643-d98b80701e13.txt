@@ -1,0 +1,9 @@
+name: Gingerbrute
+oracle_id: 10b8d4c7-7553-4d76-b643-d98b80701e13
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Activating Gingerbrute's middle ability after it has become blocked by a creature without haste won't cause it to become unblocked.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): If an effect refers to a Food, it means any Food artifact, not just a Food artifact token. For example, you can sacrifice Tough Cookie (an Artifact Creature — Food Golem) to activate Maraleaf Rider's ability (an ability with "Sacrifice a Food" in its cost).
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

@@ -1,0 +1,8 @@
+name: Intruder Alarm
+oracle_id: 1e943e04-e213-4781-b1a7-935aad8790e1
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment
+oracle_text:
+  Creatures don't untap during their controllers' untap steps.
+  Whenever a creature enters, untap all creatures.

@@ -1,0 +1,12 @@
+(card "Orim's Chant"
+  (oracle-id "26d3a818-7faf-443a-a6bd-9773edaedf17")
+  (cost {W})
+  (types instant)
+  ; Kicker {W} (You may pay an additional {W} as you cast this spell.)
+  (keyword kicker {W})
+  ; Target player can't cast spells this turn. If this spell was kicked, creatures can't attack this turn.
+  (spell
+    (target p (players))
+    (effect :end-of-turn (affect p (cant-cast any)))
+    (if (kicked)
+      (effect :end-of-turn (affect (permanents creature) (cant-attack))))))

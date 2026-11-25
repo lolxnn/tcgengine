@@ -1,0 +1,11 @@
+(card "Vengeful Bloodwitch"
+  (oracle-id "4cdbc466-42fc-471f-beab-397caec18101")
+  (cost {1}{B})
+  (types creature)
+  (subtypes vampire warlock)
+  (pt 1 1)
+  ; Whenever this creature or another creature you control dies, target opponent loses 1 life and you gain 1 life.
+  (triggered (dies x (or (is this) (and creature (controlled-by you))))
+    (target p (opponents))
+    (lose-life p 1)
+    (gain-life you 1)))

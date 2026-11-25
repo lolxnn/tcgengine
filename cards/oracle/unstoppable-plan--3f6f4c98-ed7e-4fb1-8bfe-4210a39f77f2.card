@@ -1,0 +1,7 @@
+(card "Unstoppable Plan"
+  (oracle-id "3f6f4c98-ed7e-4fb1-8bfe-4210a39f77f2")
+  (cost {2}{U})
+  (types enchantment)
+  ; At the beginning of your end step, untap all nonland permanents you control.
+  (triggered (step-begins end :of you)
+    (untap (permanents (and (not land) (controlled-by you))))))

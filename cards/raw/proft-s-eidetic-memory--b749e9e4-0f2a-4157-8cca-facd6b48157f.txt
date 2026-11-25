@@ -1,0 +1,9 @@
+name: Proft's Eidetic Memory
+oracle_id: b749e9e4-0f2a-4157-8cca-facd6b48157f
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Enchantment
+oracle_text:
+  When Proft's Eidetic Memory enters, draw a card.
+  You have no maximum hand size.
+  At the beginning of combat on your turn, if you've drawn more than one card this turn, put X +1/+1 counters on target creature you control, where X is the number of cards you've drawn this turn minus one.

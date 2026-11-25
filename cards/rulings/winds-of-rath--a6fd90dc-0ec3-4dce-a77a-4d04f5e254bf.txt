@@ -1,0 +1,5 @@
+name: Winds of Rath
+oracle_id: a6fd90dc-0ec3-4dce-a77a-4d04f5e254bf
+source: Scryfall rulings API
+
+- 2005-08-01 (wotc): A creature is "enchanted" if it has any Auras attached to it.

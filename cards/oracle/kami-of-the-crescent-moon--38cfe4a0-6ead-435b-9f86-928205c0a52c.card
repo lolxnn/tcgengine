@@ -1,0 +1,9 @@
+(card "Kami of the Crescent Moon"
+  (oracle-id "38cfe4a0-6ead-435b-9f86-928205c0a52c")
+  (cost {U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit)
+  (pt 1 3)
+  ; At the beginning of each player's draw step, that player draws an additional card.
+  (triggered (step-begins draw) (draw (active-player) 1)))

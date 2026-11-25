@@ -1,0 +1,6 @@
+name: Poison-Tip Archer
+oracle_id: d0e810bb-5f38-4045-a718-30d423c05659
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If another creature dies at the same time as Poison-Tip Archer does, each opponent loses 1 life.
+- 2018-07-13 (wotc): In a Two-Headed Giant game, Poison-tip Archer's last ability causes the opposing team to lose 2 life.

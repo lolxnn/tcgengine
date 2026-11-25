@@ -1,0 +1,14 @@
+(card "Hornet Queen"
+  (oracle-id "3b1f8108-6911-49e9-8f78-f950bb58cb6c")
+  (cost {4}{G}{G}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 2 2)
+  ; Flying, deathtouch
+  (keyword flying)
+  (keyword deathtouch)
+  ; When this creature enters, create four 1/1 green Insect creature tokens with flying and deathtouch.
+  (triggered (enters x (is this))
+    (create-tokens 4
+      (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1)
+        (keyword flying) (keyword deathtouch)))))

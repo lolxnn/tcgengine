@@ -1,0 +1,18 @@
+(card "Knuckles the Echidna"
+  (oracle-id "71ae0fab-eb3e-4226-9fcc-29186f98a569")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes echidna warrior)
+  (pt 2 4)
+  ; Double strike, trample, haste
+  (keyword double-strike)
+  (keyword trample)
+  (keyword haste)
+  ; Whenever one or more creatures you control deal combat damage to a player, create a Treasure token.
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat) :each-player)
+    (create-treasures 1))
+  ; Treasure Hunter — At the beginning of your upkeep, if you control thirty or more artifacts, you win the game.
+  (triggered (step-begins upkeep :of you)
+    :if (>= (count (permanents (and artifact (controlled-by you)))) 30)
+    (win-game you)))

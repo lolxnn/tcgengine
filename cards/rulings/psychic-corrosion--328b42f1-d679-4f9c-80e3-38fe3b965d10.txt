@@ -1,0 +1,5 @@
+name: Psychic Corrosion
+oracle_id: 328b42f1-d679-4f9c-80e3-38fe3b965d10
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If a spell or ability causes you to put cards into your hand without specifically using the word “draw,” Psychic Corrosion’s ability won’t trigger.

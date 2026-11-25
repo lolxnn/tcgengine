@@ -1,0 +1,8 @@
+(card "Voltaic Key"
+  (oracle-id "09aeea91-b1dc-443f-a509-4758f052c0a7")
+  (cost {1})
+  (types artifact)
+  ; {1}, {T}: Untap target artifact.
+  (activated (cost {1} (tap))
+    (target t (permanents artifact))
+    (untap t)))

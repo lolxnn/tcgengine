@@ -1,0 +1,10 @@
+(card "Unleash Fury"
+  (oracle-id "4eaa100c-f1ef-4a2b-9370-5dad7f3a95f2")
+  (cost {1}{R})
+  (types instant)
+  ; Double the power of target creature until end of turn.
+  ; (701.10b: +X/+0, X its power as the spell resolves.)
+  (spell
+    (target t creature-permanent)
+    (let n (power t))
+    (effect :end-of-turn (affect t (modify-pt n 0)))))

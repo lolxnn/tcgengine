@@ -1,0 +1,9 @@
+name: Tannuk, Memorial Ensign
+oracle_id: 76cb1912-3791-44b8-b594-b92dab21bafc
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Legendary Creature — Kavu Pilot
+power/toughness: 2/4
+oracle_text:
+  Landfall — Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.
+keywords: Landfall

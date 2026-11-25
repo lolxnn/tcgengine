@@ -1,0 +1,6 @@
+name: Moonsilver Key
+oracle_id: 373395b2-f04b-46c9-b9f4-4f6815b71009
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): Most mana abilities found on artifacts are activated mana abilities. An activated mana ability is an activated ability that could produce mana as it resolves, does not require a target, and isn't a loyalty ability.
+- 2021-09-24 (wotc): Some artifacts, such as Gauntlet of Power, have triggered mana abilities. A triggered mana ability is a triggered ability that could produce mana as it resolves, triggers on the resolution of an activated mana ability or on mana being added, and doesn't require a target.

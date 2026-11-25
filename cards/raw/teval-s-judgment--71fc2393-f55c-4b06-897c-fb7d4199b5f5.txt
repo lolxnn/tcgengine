@@ -1,0 +1,11 @@
+name: Teval's Judgment
+oracle_id: 71fc2393-f55c-4b06-897c-fb7d4199b5f5
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever one or more cards leave your graveyard, choose one that hasn't been chosen this turn —
+  • Draw a card.
+  • Create a Treasure token.
+  • Create a 2/2 black Zombie Druid creature token.
+keywords: Treasure

@@ -1,0 +1,15 @@
+(card "Allosaurus Shepherd"
+  (oracle-id "98295bdc-db58-4e1f-ad4c-63092aea207e")
+  (cost {G})
+  (types creature)
+  (subtypes elf shaman)
+  (pt 1 1)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Green spells you control can't be countered.
+  (static (affect (spells (and (color green) (controlled-by you))) (cant-be-countered)))
+  ; {4}{G}{G}: Until end of turn, each Elf creature you control has base power and toughness 5/5 and becomes a Dinosaur in addition to its other creature types.
+  (activated (cost {4}{G}{G})
+    (effect :end-of-turn
+      (affect (permanents (and creature (subtype elf) (controlled-by you)))
+        (set-base-pt 5 5) (add-subtypes dinosaur)))))

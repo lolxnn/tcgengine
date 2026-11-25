@@ -1,0 +1,10 @@
+name: Twenty-Toed Toad
+oracle_id: cce643fb-cd88-457c-8f13-c203554df675
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Frog Wizard
+power/toughness: 3/3
+oracle_text:
+  Your maximum hand size is twenty.
+  Whenever you attack with two or more creatures, put a +1/+1 counter on this creature and draw a card.
+  Whenever this creature attacks, you win the game if there are twenty or more counters on it or you have twenty or more cards in hand.

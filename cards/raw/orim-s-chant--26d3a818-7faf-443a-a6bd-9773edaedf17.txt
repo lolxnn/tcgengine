@@ -1,0 +1,9 @@
+name: Orim's Chant
+oracle_id: 26d3a818-7faf-443a-a6bd-9773edaedf17
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Kicker {W} (You may pay an additional {W} as you cast this spell.)
+  Target player can't cast spells this turn. If this spell was kicked, creatures can't attack this turn.
+keywords: Kicker

@@ -1,0 +1,13 @@
+(card "Supernatural Stamina"
+  (oracle-id "65756e6d-9825-4ed6-91c4-79f1e3bd4ae5")
+  (cost {B})
+  (types instant)
+  ; Until end of turn, target creature gets +2/+0 and gains "When this creature dies, return it to the battlefield tapped under its owner's control."
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn
+      (affect t
+        (modify-pt 2 0)
+        (add-ability
+          (triggered (dies x (is this))
+            (move (new-object x) :to battlefield :tapped :under (owner-of x))))))))

@@ -1,0 +1,14 @@
+(card "Gingerbrute"
+  (oracle-id "10b8d4c7-7553-4d76-b643-d98b80701e13")
+  (cost {1})
+  (types artifact creature)
+  (subtypes food golem)
+  (pt 1 1)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste)
+  ; {1}: This creature can't be blocked this turn except by creatures with haste.
+  (activated (cost {1})
+    (effect :end-of-turn (affect this (block-restriction (has haste)))))
+  ; {2}, {T}, Sacrifice this creature: You gain 3 life.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+    (gain-life you 3)))

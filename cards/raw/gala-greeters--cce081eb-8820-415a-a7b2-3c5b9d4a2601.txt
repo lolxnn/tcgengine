@@ -1,0 +1,12 @@
+name: Gala Greeters
+oracle_id: cce081eb-8820-415a-a7b2-3c5b9d4a2601
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  Alliance — Whenever another creature you control enters, choose one that hasn't been chosen this turn —
+  • Put a +1/+1 counter on this creature.
+  • Create a tapped Treasure token.
+  • You gain 2 life.
+keywords: Alliance, Treasure

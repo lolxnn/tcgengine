@@ -126,7 +126,12 @@ the engine can express far more cards than are written.
    678,000, blind check of 14 209,000 (one card moved to the second form), 60 scenarios 356,000 and one more. Fixed: a
    computed number of targets that came out as one couldn't be answered (601.2c); a second target that depends on the
    first, and a discard cost, were offered with nothing to choose. Galadriel's Dismissal composes targets that depend
-   on kicker: the other cards of `prose/kicker-dependent-target` may too.
+   on kicker: the other cards of `prose/kicker-dependent-target` may too. Ranks 1,652–1,819 (`edhrec-1652`): 84 of 100;
+   conversion 589,000, blind check of 14 174,000 and 60 scenarios 390,000 (one wrong card, The Scarab God, which copied
+   the card in the graveyard it had left: the blind form was right). Fixed: a copy's new targets could repeat "another
+   target" (707.10c); restricted mana already in the pool didn't count for the largest X (106.6). Open: one target for
+   each player (`:one-each`) isn't checked again on resolution (608.2b): Protector of the Wastes, and "for each opponent"
+   cards when a target changes hands between opponents; tokens' names leave out "Token" (111.4).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

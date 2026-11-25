@@ -1,0 +1,8 @@
+name: Blood Money
+oracle_id: 75f5d372-4ff9-430c-8302-72472439e0d2
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures. For each nontoken creature destroyed this way, you create a tapped Treasure token.
+keywords: Treasure

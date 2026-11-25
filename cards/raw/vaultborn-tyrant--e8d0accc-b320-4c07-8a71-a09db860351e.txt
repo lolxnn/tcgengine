@@ -1,0 +1,11 @@
+name: Vaultborn Tyrant
+oracle_id: e8d0accc-b320-4c07-8a71-a09db860351e
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 6/6
+oracle_text:
+  Trample
+  Whenever this creature or another creature you control with power 4 or greater enters, you gain 3 life and draw a card.
+  When this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types.
+keywords: Trample

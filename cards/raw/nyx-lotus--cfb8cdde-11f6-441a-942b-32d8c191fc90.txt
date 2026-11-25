@@ -1,0 +1,8 @@
+name: Nyx Lotus
+oracle_id: cfb8cdde-11f6-441a-942b-32d8c191fc90
+layout: normal
+mana_cost: {4}
+type_line: Legendary Artifact
+oracle_text:
+  Nyx Lotus enters tapped.
+  {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color. (Your devotion to a color is the number of mana symbols of that color in the mana costs of permanents you control.)

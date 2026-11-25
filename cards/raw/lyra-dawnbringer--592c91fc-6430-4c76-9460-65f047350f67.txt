@@ -1,0 +1,12 @@
+name: Lyra Dawnbringer
+oracle_id: 592c91fc-6430-4c76-9460-65f047350f67
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 5/5
+oracle_text:
+  Flying
+  First strike (This creature deals combat damage before creatures without first strike.)
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  Other Angels you control get +1/+1 and have lifelink.
+keywords: Flying, Lifelink, First strike

@@ -1,0 +1,13 @@
+(card "Nimbus Maze"
+  (oracle-id "d7e1d4eb-1d4e-460e-9304-7db9ab50ccb5")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {W}. Activate only if you control an Island.
+  (activated (cost (tap))
+    :if (exists (permanents (and (subtype island) (controlled-by you))))
+    (add-mana you {W}))
+  ; {T}: Add {U}. Activate only if you control a Plains.
+  (activated (cost (tap))
+    :if (exists (permanents (and (subtype plains) (controlled-by you))))
+    (add-mana you {U})))

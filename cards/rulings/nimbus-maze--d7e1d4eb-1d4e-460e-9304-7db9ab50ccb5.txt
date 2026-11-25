@@ -1,0 +1,5 @@
+name: Nimbus Maze
+oracle_id: d7e1d4eb-1d4e-460e-9304-7db9ab50ccb5
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): Nimbus Maze's last two abilities check the subtypes of lands you control, not their names. You can activate the appropriate abilities as long as you control a land with the corresponding subtype, Plains or Island. Most nonbasic lands don't have basic land types, even if they produce colored mana. For example, Nimbus Maze itself is neither a Plains nor an Island, while Hallowed Fountain is both.

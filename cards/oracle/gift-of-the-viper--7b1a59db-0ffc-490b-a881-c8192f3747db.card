@@ -1,0 +1,12 @@
+(card "Gift of the Viper"
+  (oracle-id "7b1a59db-0ffc-490b-a881-c8192f3747db")
+  (cost {G})
+  (types instant)
+  ; Put a +1/+1 counter, a reach counter, and a deathtouch counter on target creature. Untap it.
+  (spell
+    (target t creature-permanent)
+    (together
+      (put-counters t +1/+1 1)
+      (put-counters t reach 1)
+      (put-counters t deathtouch 1))
+    (untap t)))

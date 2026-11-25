@@ -1,0 +1,5 @@
+name: The Aetherspark
+oracle_id: 483c747a-b602-4747-95bc-72c2c17ed509
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): If an effect causes The Aetherspark to become attached to a creature while it is being attacked, it will continue to be attacked.

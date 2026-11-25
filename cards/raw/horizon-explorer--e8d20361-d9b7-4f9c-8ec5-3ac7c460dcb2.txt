@@ -1,0 +1,9 @@
+name: Horizon Explorer
+oracle_id: e8d20361-d9b7-4f9c-8ec5-3ac7c460dcb2
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Insect Scout
+power/toughness: 2/4
+oracle_text:
+  Lands you control enter untapped.
+  Whenever you attack a player, create a Lander token. (It's an artifact with "{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.")

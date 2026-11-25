@@ -1,0 +1,10 @@
+(card "Insurrection"
+  (oracle-id "7f7c204f-be1a-47e4-91c6-ba6f906d9012")
+  (cost {5}{R}{R}{R})
+  (types sorcery)
+  ; Untap all creatures and gain control of them until end of turn. They gain haste until end of turn.
+  (spell
+    (let cs (permanents creature))
+    (untap cs)
+    (effect :end-of-turn (affect cs (control you)))
+    (effect :end-of-turn (affect cs (add-ability (keyword haste))))))

@@ -1,0 +1,17 @@
+(card "Origin of Metalbending"
+  (oracle-id "177113f8-1188-4e5e-8ad7-34a7bb8ca7f1")
+  (cost {1}{G})
+  (types instant)
+  (subtypes lesson)
+  ; Choose one —
+  ; • Destroy target artifact or enchantment.
+  ; • Put a +1/+1 counter on target creature you control. It gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
+  (spell
+    (choose-one
+      (mode
+        (target t (permanents (or artifact enchantment)))
+        (destroy t))
+      (mode
+        (target c (permanents (and creature (controlled-by you))))
+        (put-counters c +1/+1 1)
+        (effect :end-of-turn (affect c (add-ability (keyword indestructible))))))))

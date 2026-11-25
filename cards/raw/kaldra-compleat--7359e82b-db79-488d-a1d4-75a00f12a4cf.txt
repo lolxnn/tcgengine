@@ -1,0 +1,11 @@
+name: Kaldra Compleat
+oracle_id: 7359e82b-db79-488d-a1d4-75a00f12a4cf
+layout: normal
+mana_cost: {7}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Living weapon
+  Indestructible
+  Equipped creature gets +5/+5 and has first strike, trample, indestructible, haste, and "Whenever this creature deals combat damage to a creature, exile that creature."
+  Equip {7}
+keywords: Indestructible, Equip, Living weapon

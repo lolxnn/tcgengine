@@ -1,0 +1,15 @@
+name: Twinning Staff
+oracle_id: 3ca8113b-f5b8-41a7-aae6-ebb32554dfe3
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If an effect copies a card rather than a spell (such as that of God-Eternal Kefnet), this doesn't cause an additional copy to be created.
+- 2020-04-17 (wotc): If the spell has damage divided as it was cast (like Mythos of Vadrok), the division can't be changed, although the targets receiving that damage still can. The same is true of spells that distribute counters.
+- 2020-04-17 (wotc): If the spell that's copied has an X whose value was determined as it was cast, the copy will have the same value of X.
+- 2020-04-17 (wotc): If the spell that's copied is modal (that is, it says “Choose one —” or the like), the copy will have the same mode. A different mode can't be chosen.
+- 2020-04-17 (wotc): If you have a second Twinning Staff, copying a spell results in two additional copies. If you have a third, you get three additional copies, and so on.
+- 2020-04-17 (wotc): The controller of a copy can't choose to pay any alternative or additional costs for the copy. However, effects based on any alternative or additional costs that were paid for the original spell are copied as though those same costs were paid for the copy.
+- 2020-04-17 (wotc): The copy is created on the stack, so it's not “cast.” Abilities that trigger when a player casts a spell won't trigger. It will resolve before the original spell does.
+- 2020-04-17 (wotc): The copy will have the same targets as the spell it's copying unless you choose new ones. You may change any number of the targets, including all of them or none of them. If, for one of the targets, you can't choose a new legal target, then it remains unchanged (even if the current target is illegal).
+- 2020-04-17 (wotc): Twinning Staff's last ability can copy any instant or sorcery spell you control, not just one with targets.
+- 2020-04-17 (wotc): You choose whether the additional copy is put onto the stack before or after the original copy. If a spell is being copied more than once, you can even have the additional copy put onto the stack in between the original copies.
+- 2020-04-17 (wotc): You may choose new targets for the additional copy, even if you can't choose new targets for the original copy or copies.

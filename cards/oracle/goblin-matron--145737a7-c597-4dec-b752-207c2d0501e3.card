@@ -1,0 +1,13 @@
+(card "Goblin Matron"
+  (oracle-id "145737a7-c597-4dec-b752-207c2d0501e3")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 1 1)
+  ; When this creature enters, you may search your library for a Goblin card, reveal that card, put it into your hand, then shuffle.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (subtype goblin) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

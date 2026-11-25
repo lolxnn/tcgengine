@@ -1,0 +1,11 @@
+name: The Aetherspark
+oracle_id: 483c747a-b602-4747-95bc-72c2c17ed509
+layout: normal
+mana_cost: {4}
+type_line: Legendary Artifact Planeswalker — Equipment
+loyalty: 4
+oracle_text:
+  As long as The Aetherspark is attached to a creature, The Aetherspark can't be attacked and has "Whenever equipped creature deals combat damage during your turn, put that many loyalty counters on The Aetherspark."
+  +1: Attach The Aetherspark to up to one target creature you control. Put a +1/+1 counter on that creature.
+  −5: Draw two cards.
+  −10: Add ten mana of any one color.

@@ -1,0 +1,8 @@
+(card "Clock of Omens"
+  (oracle-id "5d0f4665-aa10-4251-b590-129b59274fb3")
+  (cost {4})
+  (types artifact)
+  ; Tap two untapped artifacts you control: Untap target artifact.
+  (activated (cost (tap-untapped a (permanents (and artifact (controlled-by you))) :count 2))
+    (target t (permanents artifact))
+    (untap t)))

@@ -1,0 +1,10 @@
+name: Jarad, Golgari Lich Lord
+oracle_id: 87e65e36-9483-49fe-b644-2caca092107f
+layout: normal
+mana_cost: {B}{B}{G}{G}
+type_line: Legendary Creature — Zombie Elf
+power/toughness: 2/2
+oracle_text:
+  Jarad gets +1/+1 for each creature card in your graveyard.
+  {1}{B}{G}, Sacrifice another creature: Each opponent loses life equal to the sacrificed creature's power.
+  Sacrifice a Swamp and a Forest: Return this card from your graveyard to your hand.

@@ -1,0 +1,19 @@
+(card "Shigeki, Jukai Visionary"
+  (oracle-id "cbad3570-5417-42e6-b3ef-f42194098314")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes snake druid)
+  (pt 1 3)
+  ; {1}{G}, {T}, Return Shigeki to its owner's hand: Reveal the top four cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest into your graveyard.
+  (activated (cost {1}{G} (tap) (return-to-hand r (permanents (is this))))
+    (let top (top-of-library you 4))
+    (reveal top)
+    (choose c (objects library (and (is top) land)) :by you :up-to 1)
+    (move c :to battlefield :tapped)
+    (move (objects library (is top)) :to graveyard))
+  ; Channel — {X}{X}{G}{G}, Discard this card: Return X target nonlegendary cards from your graveyard to your hand.
+  (activated (cost {X}{X}{G}{G} (discard d (cards-in you hand (is this))))
+    :zone hand
+    (target ts (cards-in you graveyard (not (supertype legendary))) :count x)
+    (move ts :to hand)))

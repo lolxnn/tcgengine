@@ -1,0 +1,30 @@
+(card "Fable of the Mirror-Breaker"
+  (oracle-id "c0957e5e-c71b-439c-931c-9f55d2f76ace")
+  (cost {2}{R})
+  (types enchantment)
+  (subtypes saga)
+  ; (As this Saga enters and after your draw step, add a lore counter.)
+  ; I — Create a 2/2 red Goblin Shaman creature token with "Whenever this token attacks, create a Treasure token."
+  (chapter 1
+    (create-tokens 1
+      (token "Goblin Shaman" (types creature) (subtypes goblin shaman) (colors red) (pt 2 2)
+        (triggered (attacks a (is this)) (create-treasures 1)))))
+  ; II — You may discard up to two cards. If you do, draw that many cards.
+  (chapter 2
+    (choose cs (cards-in you hand) :by you :up-to 2)
+    (as d (discard cs))
+    (draw you (count d)))
+  ; III — Exile this Saga, then return it to the battlefield transformed under your control.
+  (chapter 3
+    (as e (exile this))
+    (move e :to battlefield :transformed :under you))
+  (back-face "Reflection of Kiki-Jiki"
+    (types enchantment creature)
+    (subtypes goblin shaman)
+    (colors red)
+    (pt 2 2)
+    ; {1}, {T}: Create a token that's a copy of another target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.
+    (activated (cost {1} (tap))
+      (target t (permanents (and creature other (not (supertype legendary)) (controlled-by you))))
+      (as c (create-token-copy t :except ((add-ability (keyword haste)))))
+      (delayed (step-begins end) :once (sacrifice (permanents (and (is c) (controlled-by you))))))))

@@ -1,0 +1,18 @@
+(card "Charming Prince"
+  (oracle-id "c48d844c-3976-4fa5-8e0d-3f0e535e7619")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human noble)
+  (pt 2 2)
+  ; When this creature enters, choose one —
+  ; • Scry 2.
+  ; • You gain 3 life.
+  ; • Exile another target creature you own. Return it to the battlefield under your control at the beginning of the next end step.
+  (triggered (enters x (is this))
+    (choose-one
+      (mode (scry you 2))
+      (mode (gain-life you 3))
+      (mode
+        (target t (permanents (and creature other (owned-by you))))
+        (as e (exile t))
+        (delayed (step-begins end) :once (move e :to battlefield :under you))))))

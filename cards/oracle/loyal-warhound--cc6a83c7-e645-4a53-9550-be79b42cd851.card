@@ -1,0 +1,16 @@
+(card "Loyal Warhound"
+  (oracle-id "cc6a83c7-e645-4a53-9550-be79b42cd851")
+  (cost {1}{W})
+  (types creature)
+  (subtypes dog)
+  (pt 3 1)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.
+  (triggered (enters x (is this))
+    :if (some-player q (opponents)
+          (> (count (permanents (and land (controlled-by q))))
+             (count (permanents (and land (controlled-by you))))))
+    (search c you library (and (supertype basic) (subtype plains)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

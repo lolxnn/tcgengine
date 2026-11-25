@@ -1,0 +1,11 @@
+name: Aurelia, the Law Above
+oracle_id: 2a800427-ff8c-4b3c-baee-85211b70656d
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Flying, vigilance, haste
+  Whenever a player attacks with three or more creatures, you draw a card.
+  Whenever a player attacks with five or more creatures, Aurelia deals 3 damage to each of your opponents and you gain 3 life.
+keywords: Flying, Vigilance, Haste

@@ -1,0 +1,11 @@
+(card "Ilysian Caryatid"
+  (oracle-id "5f2be3c2-060a-43e1-b63b-9cd3c78ffcb0")
+  (cost {1}{G})
+  (types creature)
+  (subtypes plant)
+  (pt 1 1)
+  ; {T}: Add one mana of any color. If you control a creature with power 4 or greater, add two mana of any one color instead.
+  (activated (cost (tap))
+    (if (exists (permanents (and creature (power >= 4) (controlled-by you))))
+      (add-mana you (one-of W U B R G) :times 2)
+      :else (add-mana you (one-of W U B R G)))))

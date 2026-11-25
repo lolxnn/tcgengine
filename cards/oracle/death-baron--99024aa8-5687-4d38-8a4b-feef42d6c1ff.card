@@ -1,0 +1,12 @@
+(card "Death Baron"
+  (oracle-id "99024aa8-5687-4d38-8a4b-feef42d6c1ff")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 2 2)
+  ; Skeletons you control and other Zombies you control get +1/+1 and have deathtouch. (Any amount of damage they deal to a creature is enough to destroy it.)
+  ; (Itself too if it becomes a Skeleton; one that is both gets the bonus once: rulings.)
+  (static
+    (affect (permanents (and (or (subtype skeleton) (and (subtype zombie) other)) (controlled-by you)))
+      (modify-pt 1 1)
+      (add-ability (keyword deathtouch)))))

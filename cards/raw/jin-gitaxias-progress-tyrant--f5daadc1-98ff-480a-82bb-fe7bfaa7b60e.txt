@@ -1,0 +1,9 @@
+name: Jin-Gitaxias, Progress Tyrant
+oracle_id: f5daadc1-98ff-480a-82bb-fe7bfaa7b60e
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Legendary Creature — Phyrexian Praetor
+power/toughness: 5/5
+oracle_text:
+  Whenever you cast an artifact, instant, or sorcery spell, copy that spell. You may choose new targets for the copy. This ability triggers only once each turn. (A copy of a permanent spell becomes a token.)
+  Whenever an opponent casts an artifact, instant, or sorcery spell, counter that spell. This ability triggers only once each turn.

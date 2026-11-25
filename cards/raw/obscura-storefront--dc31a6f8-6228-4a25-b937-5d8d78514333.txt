@@ -1,0 +1,7 @@
+name: Obscura Storefront
+oracle_id: dc31a6f8-6228-4a25-b937-5d8d78514333
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  When this land enters, sacrifice it. When you do, search your library for a basic Plains, Island, or Swamp card, put it onto the battlefield tapped, then shuffle and you gain 1 life.

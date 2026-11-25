@@ -1,0 +1,8 @@
+name: Satyr Wayfinder
+oracle_id: ead4c01a-e2ae-49c9-95d9-651d81005907
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Satyr
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, reveal the top four cards of your library. You may put a land card from among them into your hand. Put the rest into your graveyard.

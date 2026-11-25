@@ -1,0 +1,6 @@
+(card "Winds of Rath"
+  (oracle-id "a6fd90dc-0ec3-4dce-a77a-4d04f5e254bf")
+  (cost {3}{W}{W})
+  (types sorcery)
+  ; Destroy all creatures that aren't enchanted. They can't be regenerated.
+  (spell (destroy (permanents (and creature (not enchanted))) :no-regenerate)))

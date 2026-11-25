@@ -1,0 +1,11 @@
+name: Gingerbrute
+oracle_id: 10b8d4c7-7553-4d76-b643-d98b80701e13
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Food Golem
+power/toughness: 1/1
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  {1}: This creature can't be blocked this turn except by creatures with haste.
+  {2}, {T}, Sacrifice this creature: You gain 3 life.
+keywords: Haste

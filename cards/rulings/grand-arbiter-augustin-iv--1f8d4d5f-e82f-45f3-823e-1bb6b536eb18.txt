@@ -1,0 +1,6 @@
+name: Grand Arbiter Augustin IV
+oracle_id: 1f8d4d5f-e82f-45f3-823e-1bb6b536eb18
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): Spells you cast that are both blue and white cost {2} less to cast.
+- 2006-05-01 (wotc): This reduces only generic mana portion of mana costs. A spell you cast with mana cost {1}{W}{U} will cost {W}{U} to cast.

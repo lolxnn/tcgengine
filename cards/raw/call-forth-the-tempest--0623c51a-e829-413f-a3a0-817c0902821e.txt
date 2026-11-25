@@ -1,0 +1,9 @@
+name: Call Forth the Tempest
+oracle_id: 0623c51a-e829-413f-a3a0-817c0902821e
+layout: normal
+mana_cost: {5}{R}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Cascade, cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom of your library in a random order. Then do it again.)
+  Call Forth the Tempest deals damage to each creature your opponents control equal to the total mana value of other spells you've cast this turn.
+keywords: Cascade

@@ -1,0 +1,19 @@
+(card "Murderous Rider"
+  (oracle-id "1080c5b5-6651-4c6a-93e6-099fbe389e26")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes zombie knight)
+  (pt 2 3)
+  ; Lifelink
+  (keyword lifelink)
+  ; When this creature dies, put it on the bottom of its owner's library.
+  (triggered (dies x (is this)) (move (new-object this) :to library :position bottom))
+  (adventure "Swift End"
+    (cost {1}{B}{B})
+    (types instant)
+    (subtypes adventure)
+    ; Destroy target creature or planeswalker. You lose 2 life. (Then exile this card. You may cast the creature later from exile.)
+    (spell
+      (target t (permanents (or creature planeswalker)))
+      (destroy t)
+      (lose-life you 2))))

@@ -1,0 +1,10 @@
+name: Nissa, Who Shakes the World
+oracle_id: 5aa3abf1-d56b-4f42-8c84-7e5a2c15ee0f
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Legendary Planeswalker — Nissa
+loyalty: 5
+oracle_text:
+  Whenever you tap a Forest for mana, add an additional {G}.
+  +1: Put three +1/+1 counters on up to one target noncreature land you control. Untap it. It becomes a 0/0 Elemental creature with vigilance and haste that's still a land.
+  −8: You get an emblem with "Lands you control have indestructible." Search your library for any number of Forest cards, put them onto the battlefield tapped, then shuffle.

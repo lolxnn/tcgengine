@@ -1,0 +1,8 @@
+name: Jarad, Golgari Lich Lord
+oracle_id: 87e65e36-9483-49fe-b644-2caca092107f
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): Jarad's first ability applies only when Jarad is on the battlefield.
+- 2012-10-01 (wotc): The life loss is based on the power of the sacrificed creature as it last existed on the battlefield.
+- 2012-10-01 (wotc): To activate Jarad's last ability, you must sacrifice two lands. It doesn't matter what other land types the two lands have, as long as one is a Swamp and one is a Forest. Even if one of the lands you sacrifice is both a Swamp and a Forest, you have to sacrifice another land that is a Swamp or a Forest.
+- 2012-10-01 (wotc): You can sacrifice any land with the land type Swamp or Forest, not just ones named Swamp or Forest. For example, you could sacrifice two Overgrown Tombs.

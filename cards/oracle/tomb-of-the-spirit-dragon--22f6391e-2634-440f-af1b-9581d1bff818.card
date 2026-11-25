@@ -1,0 +1,8 @@
+(card "Tomb of the Spirit Dragon"
+  (oracle-id "22f6391e-2634-440f-af1b-9581d1bff818")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: You gain 1 life for each colorless creature you control.
+  (activated (cost {2} (tap))
+    (gain-life you (count (permanents (and creature colorless (controlled-by you)))))))

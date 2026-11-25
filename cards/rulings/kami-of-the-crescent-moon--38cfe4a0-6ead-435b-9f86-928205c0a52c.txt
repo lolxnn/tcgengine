@@ -1,0 +1,5 @@
+name: Kami of the Crescent Moon
+oracle_id: 38cfe4a0-6ead-435b-9f86-928205c0a52c
+source: Scryfall rulings API
+
+- 2005-06-01 (wotc): The additional draw triggers just after the normal draw for the turn happens.

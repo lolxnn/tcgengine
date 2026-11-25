@@ -153,6 +153,7 @@ abilities/keywords/ReboundTest.java::testRecastFromExile
 abilities/keywords/RevoltTest.java::testFalseCondition
 abilities/keywords/RevoltTest.java::testTrueCondition
 abilities/keywords/SoulbondKeywordTest.java::testAngelsTombOnly
+abilities/keywords/SoulbondKeywordTest.java::testBothPairedCreaturesChangeControl
 abilities/keywords/SoulbondKeywordTest.java::testChangeControllerAndGettingBack
 abilities/keywords/SoulbondKeywordTest.java::testChangeControllerForAnotherCreature
 abilities/keywords/SoulbondKeywordTest.java::testChangeControllerForSoulbondCreature
@@ -333,6 +334,8 @@ continuous/PlatinumEmperionTest.java::testSwordsToPlowshares
 continuous/PraetorsGraspTest.java::test_SimpleCast
 continuous/PsychicIntrusionTest.java::testCastFromExile
 continuous/SilenceTest.java::testSilence
+continuous/SubTypeChangingEffectsTest.java::testKeepOtherTypes
+continuous/SubTypeChangingEffectsTest.java::testKeepOtherTypes2
 continuous/SubTypeChangingEffectsTest.java::testMaskwoodNexus3
 continuous/UnboundFlourishingTest.java::test_MultipleXInstances
 continuous/WonderTest.java::testDestroyIsland
@@ -366,6 +369,7 @@ copy/CostTagCopyCloneTests.java::KickerETBCountersClone
 copy/CryptoplasmTest.java::testTransform
 copy/CryptoplasmTest.java::testTransformMultipleTime
 copy/FeldonOfTheThirdPathTest.java::testETB2Effect
+copy/KikiJikiMirrorBreakerTest.java::testTokenNotSacrificedIfNotControlled
 copy/MimicVatTest.java::TestClone
 copy/MimicVatTest.java::TestPhyrexianMetamorph
 copy/MirrorworksTest.java::TestCopyWithoutLand
@@ -380,6 +384,7 @@ copy/PhyrexianMetamorphTest.java::testHarmonicSliver
 copy/PhyrexianMetamorphTest.java::testHarmonicSliverNative1
 copy/PhyrexianMetamorphTest.java::testHarmonicSliverNative2
 copy/PhyrexianMetamorphTest.java::testShowAndTell
+copy/ReflectionOfKikiJikiTest.java::testTokenNotSacrificedIfNotControlled
 copy/VesuvaTest.java::testGlimmerpost
 cost/additional/PayXLifeTest.java::testToxicDeluge
 cost/adventure/AdventureCardsTest.java::testCantCastCuriousPairWithMelek
@@ -459,6 +464,7 @@ filters/MassAppealTest.java::testNoDraw
 filters/WhipflareTest.java::testDealDamage
 flip/ReplayBeforeFlippedCardsTest.java::testHanweirMilitiaCaptain
 flip/ReplayBeforeFlippedCardsTest.java::testHanweirMilitiaCaptainReturned
+mana/EldraziTempleTest.java::TestUseOfUnconditionalMana
 mana/ForbiddenOrchardTest.java::testSpiritCreation
 mana/HybridManaTest.java::testCastReaperKingMonoHybrid
 mana/ReflectingPoolTest.java::testTriggeredManaAbility
@@ -521,6 +527,7 @@ replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_El
 replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_EldraineAdamantLands_NotMet
 replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_FastLand_Met
 replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_FastLand_NotMet
+replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_LTRLegendary_NotMet
 replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_SlowLand_Met
 replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_SlowLand_NotMet
 replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_Tango_Met
@@ -1275,6 +1282,7 @@ triggers/dies/SelhoffOccultistTest.java::testDiesTriggeredAbilityForTwoCopies
 triggers/dies/SelhoffOccultistTest.java::testDiesTriggeredAbilityInOtherZone
 triggers/dies/ShowstopperTest.java::test_OneTrigger
 triggers/dies/SidisiBroodTyrantTest.java::testDiesTriggeredAbility
+triggers/dies/SidisiBroodTyrantTest.java::testDiesTriggeredAbilityNormal
 triggers/dies/SidisiBroodTyrantTest.java::testWithAnafenza
 triggers/dies/TidehollowScullerTest.java::test_CastOneCardFromHandWillBeExiled
 triggers/dies/VengefulTownsfolkTest.java::testControllerMatters

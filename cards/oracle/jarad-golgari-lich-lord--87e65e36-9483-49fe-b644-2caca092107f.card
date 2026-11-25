@@ -1,0 +1,23 @@
+(card "Jarad, Golgari Lich Lord"
+  (oracle-id "87e65e36-9483-49fe-b644-2caca092107f")
+  (cost {B}{B}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie elf)
+  (pt 2 2)
+  ; Jarad gets +1/+1 for each creature card in your graveyard.
+  (static
+    (affect this
+      (modify-pt (count (cards-in you graveyard creature)) (count (cards-in you graveyard creature)))))
+  ; {1}{B}{G}, Sacrifice another creature: Each opponent loses life equal to the sacrificed creature's power.
+  (activated (cost {1}{B}{G} (sacrifice s (permanents (and creature other (controlled-by you)))))
+    (let n (power s))
+    (together (for-each p (opponents) (lose-life p n))))
+  ; Sacrifice a Swamp and a Forest: Return this card from your graveyard to your hand.
+  ; (Two permanents, even if one is both: ruling. The cost can't be paid with fewer, 118.3: the
+  ; condition only keeps it from being offered then.)
+  (activated (cost (sacrifice a (permanents (and (subtype swamp) (controlled-by you))))
+                   (sacrifice b (permanents (and (subtype forest) (controlled-by you)))))
+    :zone graveyard
+    :if (>= (count (permanents (and (or (subtype swamp) (subtype forest)) (controlled-by you)))) 2)
+    (move this :to hand)))

@@ -1,0 +1,11 @@
+name: Poison-Tip Archer
+oracle_id: d0e810bb-5f38-4045-a718-30d423c05659
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Creature — Elf Archer
+power/toughness: 2/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  Whenever another creature dies, each opponent loses 1 life.
+keywords: Reach, Deathtouch

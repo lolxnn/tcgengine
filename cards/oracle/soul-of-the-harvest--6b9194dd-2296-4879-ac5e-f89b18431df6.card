@@ -1,0 +1,11 @@
+(card "Soul of the Harvest"
+  (oracle-id "6b9194dd-2296-4879-ac5e-f89b18431df6")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; Whenever another nontoken creature you control enters, you may draw a card.
+  (triggered (enters x (and creature other (not token) (controlled-by you)))
+    (may :by you (draw you 1))))

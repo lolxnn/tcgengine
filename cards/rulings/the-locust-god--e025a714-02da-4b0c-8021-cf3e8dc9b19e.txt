@@ -1,0 +1,7 @@
+name: The Locust God
+oracle_id: e025a714-02da-4b0c-8021-cf3e8dc9b19e
+source: Scryfall rulings API
+
+- 2017-07-14 (wotc): If a spell or ability causes you to put cards into your hand without specifically using the word “draw,” The Locust God's first triggered ability won't trigger.
+- 2017-07-14 (wotc): If this creature dies but leaves your graveyard before the next end step, it will remain in its new zone.
+- 2017-07-14 (wotc): The “next end step” refers to the next end step that occurs, not the end step of the next turn. If this creature dies before a turn's end step (for example, during combat), it will be returned to its owner's hand at the beginning of that turn's end step.

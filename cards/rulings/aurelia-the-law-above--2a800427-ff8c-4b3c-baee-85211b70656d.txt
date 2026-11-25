@@ -1,0 +1,5 @@
+name: Aurelia, the Law Above
+oracle_id: 2a800427-ff8c-4b3c-baee-85211b70656d
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): For both triggered abilities, it doesn't matter what happens to the attacking creatures in response. As long as a player attacked with at least the appropriate number of creatures, the effects of Aurelia's triggered abilities will still occur.

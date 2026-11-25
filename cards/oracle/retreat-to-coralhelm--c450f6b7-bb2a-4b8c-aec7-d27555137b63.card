@@ -1,0 +1,15 @@
+(card "Retreat to Coralhelm"
+  (oracle-id "c450f6b7-bb2a-4b8c-aec7-d27555137b63")
+  (cost {2}{U})
+  (types enchantment)
+  ; Landfall — Whenever a land you control enters, choose one —
+  ; • You may tap or untap target creature.
+  ; • Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  ; (Tapping a tapped permanent, or untapping an untapped one, does nothing, so the choice is
+  ; whether to change it.)
+  (triggered (enters l (and land (controlled-by you)))
+    (choose-one
+      (mode
+        (target t creature-permanent)
+        (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t))))
+      (mode (scry you 1)))))

@@ -1,0 +1,16 @@
+(card "Nyx Lotus"
+  (oracle-id "cfb8cdde-11f6-441a-942b-32d8c191fc90")
+  (cost {4})
+  (supertypes legendary)
+  (types artifact)
+  ; Nyx Lotus enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color. (Your devotion to a color is the number of mana symbols of that color in the mana costs of permanents you control.)
+  ; (A chosen color is a number: white 0, blue 1, black 2, red 3, green 4.)
+  (activated (cost (tap))
+    (choose-color c :by you)
+    (if (= c 0) (add-mana you {W} :times (devotion you white)))
+    (if (= c 1) (add-mana you {U} :times (devotion you blue)))
+    (if (= c 2) (add-mana you {B} :times (devotion you black)))
+    (if (= c 3) (add-mana you {R} :times (devotion you red)))
+    (if (= c 4) (add-mana you {G} :times (devotion you green)))))

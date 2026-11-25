@@ -1,0 +1,11 @@
+name: Curiosity Crafter
+oracle_id: 0be907b2-54f9-4c8c-b6af-7c0093892e42
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Bird Wizard
+power/toughness: 3/3
+oracle_text:
+  Flying
+  You have no maximum hand size.
+  Whenever a creature token you control deals combat damage to a player, draw a card.
+keywords: Flying

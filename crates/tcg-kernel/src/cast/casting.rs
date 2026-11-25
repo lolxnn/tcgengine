@@ -327,7 +327,8 @@ impl Game {
                     || alt_x
                     || (!x_unpaid && c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0))
                 {
-                    let pool: u32 = self.state.player(c.player).pool().iter().sum();
+                    // (Mana with a spending restriction too: what it may pay is judged as it's paid, 106.6.)
+                    let pool = self.state.player(c.player).mana.len() as u32;
                     let sources = self.mana_abilities(c.player).len() as u32;
                     let max = pool + if self.mana_can_grow() { 4 * sources } else { sources };
                     // A source may make more than one mana; 702.51a, 702.66a: a creature tapped for

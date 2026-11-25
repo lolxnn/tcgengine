@@ -1,0 +1,24 @@
+(card "The Locust God"
+  (oracle-id "e025a714-02da-4b0c-8021-cf3e8dc9b19e")
+  (cost {4}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever you draw a card, create a 1/1 blue and red Insect creature token with flying and haste.
+  (triggered (draws you)
+    (create-tokens 1
+      (token "Insect" (types creature) (subtypes insect) (colors blue red) (pt 1 1)
+        (keyword flying) (keyword haste))))
+  ; {2}{U}{R}: Draw a card, then discard a card.
+  (activated (cost {2}{U}{R})
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; When The Locust God dies, return it to its owner's hand at the beginning of the next end step.
+  ; (Only if it's still in the graveyard then: ruling.)
+  (triggered (dies x (is this))
+    (let card (new-object x))
+    (delayed (step-begins end) :once (move card :to hand))))

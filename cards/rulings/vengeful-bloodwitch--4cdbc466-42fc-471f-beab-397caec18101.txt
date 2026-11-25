@@ -1,0 +1,5 @@
+name: Vengeful Bloodwitch
+oracle_id: 4cdbc466-42fc-471f-beab-397caec18101
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If Vengeful Bloodwitch dies at the same time as one or more other creatures you control, its ability will trigger for each of those creatures, including itself.

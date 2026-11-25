@@ -1,0 +1,8 @@
+name: Tetsuko Umezawa, Fugitive
+oracle_id: ceeeacbc-01b0-4421-aaca-2ce6cdbe45d7
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Human Rogue
+power/toughness: 1/3
+oracle_text:
+  Creatures you control with power or toughness 1 or less can't be blocked.

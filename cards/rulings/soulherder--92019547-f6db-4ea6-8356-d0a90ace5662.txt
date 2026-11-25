@@ -1,0 +1,8 @@
+name: Soulherder
+oracle_id: 92019547-f6db-4ea6-8356-d0a90ace5662
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If a creature is exiled but ends up in another zone (most likely because it’s a player’s commander in the Commander variant), Soulherder’s first ability triggers.
+- 2019-06-14 (wotc): If a token is exiled this way, it will cease to exist and won’t return to the battlefield.
+- 2019-06-14 (wotc): If any other abilities you control trigger at the beginning of your end step, you choose the targets for all of them as they’re put onto the stack, and you choose the order they’re put onto the stack. For example, this means that you could exile a creature put onto the battlefield by an unearth ability (and then unearth’s delayed triggered ability won’t exile that creature), but you can’t target a creature that will be returned to the battlefield by another ability during your end step (such as Astral Drift’s delayed triggered ability).
+- 2019-06-14 (wotc): Once the exiled creature returns, it’s considered a new object with no relation to the object that it was. Auras attached to the exiled creature will be put into their owners’ graveyards. Equipment attached to the exiled creature will become unattached and remain on the battlefield. Any counters on the exiled creature will cease to exist.

@@ -1,0 +1,10 @@
+name: Foreboding Landscape
+oracle_id: bcfe1653-e602-4d38-abe7-bfcc7f203f9d
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Sacrifice this land: Search your library for a basic Swamp, Forest, or Island card, put it onto the battlefield tapped, then shuffle.
+  Cycling {B}{G}{U} ({B}{G}{U}, Discard this card: Draw a card.)
+keywords: Cycling

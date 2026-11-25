@@ -1,0 +1,7 @@
+name: Winds of Rath
+oracle_id: a6fd90dc-0ec3-4dce-a77a-4d04f5e254bf
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures that aren't enchanted. They can't be regenerated.

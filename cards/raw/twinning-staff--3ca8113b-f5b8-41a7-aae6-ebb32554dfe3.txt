@@ -1,0 +1,8 @@
+name: Twinning Staff
+oracle_id: 3ca8113b-f5b8-41a7-aae6-ebb32554dfe3
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  If you would copy a spell one or more times, instead copy it that many times plus an additional time. You may choose new targets for the additional copy.
+  {7}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy.

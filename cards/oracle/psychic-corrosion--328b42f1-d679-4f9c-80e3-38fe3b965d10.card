@@ -1,0 +1,6 @@
+(card "Psychic Corrosion"
+  (oracle-id "328b42f1-d679-4f9c-80e3-38fe3b965d10")
+  (cost {2}{U})
+  (types enchantment)
+  ; Whenever you draw a card, each opponent mills two cards.
+  (triggered (draws you) (together (for-each p (opponents) (mill p 2)))))

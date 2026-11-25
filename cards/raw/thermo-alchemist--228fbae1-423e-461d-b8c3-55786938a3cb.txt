@@ -1,0 +1,11 @@
+name: Thermo-Alchemist
+oracle_id: 228fbae1-423e-461d-b8c3-55786938a3cb
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Shaman
+power/toughness: 0/3
+oracle_text:
+  Defender
+  {T}: This creature deals 1 damage to each opponent.
+  Whenever you cast an instant or sorcery spell, untap this creature.
+keywords: Defender

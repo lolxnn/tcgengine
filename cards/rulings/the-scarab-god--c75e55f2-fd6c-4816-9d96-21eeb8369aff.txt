@@ -1,0 +1,8 @@
+name: The Scarab God
+oracle_id: c75e55f2-fd6c-4816-9d96-21eeb8369aff
+source: Scryfall rulings API
+
+- 2017-07-14 (wotc): If this creature dies but leaves your graveyard before the next end step, it will remain in its new zone.
+- 2017-07-14 (wotc): The “next end step” refers to the next end step that occurs, not the end step of the next turn. If this creature dies before a turn's end step (for example, during combat), it will be returned to its owner's hand at the beginning of that turn's end step.
+- 2020-08-07 (wotc): In a Two-Headed Giant game, The Scarab God's first ability causes the opposing team to lose life equal to twice the number of Zombies you control, although you scry only equal to the number of Zombies you control.
+- 2020-08-07 (wotc): The number of Zombies you control is counted as The Scarab God's first ability resolves. Players can try to change that number in response to the ability (perhaps by activating its second ability).

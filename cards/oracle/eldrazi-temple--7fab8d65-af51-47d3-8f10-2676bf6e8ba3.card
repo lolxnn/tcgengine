@@ -1,0 +1,9 @@
+(card "Eldrazi Temple"
+  (oracle-id "7fab8d65-af51-47d3-8f10-2676bf6e8ba3")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {C}{C}. Spend this mana only to cast colorless Eldrazi spells or activate abilities of colorless Eldrazi.
+  ; (Not abilities of Eldrazi sources that aren't on the battlefield: ruling.)
+  (activated (cost (tap))
+    (add-mana you {C}{C} :only (and colorless (subtype eldrazi) (or spell (in-zone battlefield))))))

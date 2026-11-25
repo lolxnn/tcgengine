@@ -1,0 +1,8 @@
+name: Humble Defector
+oracle_id: 1582e16d-4825-4cc5-b12c-449c45e4e449
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Humble Defector's ability can be activated any time during your turn, including in response to a spell or ability.
+- 2020-11-10 (wotc): If Humble Defector is controlled by a player other than its owner, and its controller leaves the game, the effect giving that player control of Humble Defector ends. Humble Defector will return to the control of the player still in the game who most recently controlled it.
+- 2020-11-10 (wotc): If Humble Defector isn't on the battlefield as its ability resolves, but the target player is still a legal target, the ability will resolve. You'll draw two cards, even though the player doesn't gain control of Humble Defector.
+- 2020-11-10 (wotc): If Humble Defector's owner leaves the game, Humble Defector humbly leaves the game along with that player.
