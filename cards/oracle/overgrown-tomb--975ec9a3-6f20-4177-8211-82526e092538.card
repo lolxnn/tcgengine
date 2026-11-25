@@ -1,0 +1,11 @@
+(card "Overgrown Tomb"
+  (oracle-id "975ec9a3-6f20-4177-8211-82526e092538")
+  (types land)
+  (subtypes swamp forest)
+  ; ({T}: Add {B} or {G}.)
+  ; As this land enters, you may pay 2 life. If you don't, it enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (as paid (pay (cost (pay-life 2)) :by you :optional))
+        (if (not paid) (enter-tapped))))))

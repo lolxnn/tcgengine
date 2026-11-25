@@ -1,0 +1,15 @@
+name: Fell the Profane // Fell Mire
+oracle_id: 053a69d8-2b5e-4f14-8b02-ca405891dc4a
+layout: modal_dfc
+faces: 2
+face 1: Fell the Profane
+  mana_cost: {2}{B}{B}
+  type_line: Instant
+  oracle_text:
+    Destroy target creature or planeswalker.
+face 2: Fell Mire
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    {T}: Add {B}.

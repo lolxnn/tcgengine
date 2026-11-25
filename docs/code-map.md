@@ -78,7 +78,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (644 lines): Runs games: the card pool (vanilla cards from `cards/raw/`, everything else compiled from `cards/oracle/` with the prelude), a deterministic random agent, random setups, and a …
   - types: `Skip`, `Driver`, `Spec`, `SetCard`
   - fns: `repo_root`, `parse_raw`, `vanilla_pool`, `oracle_pool`, `oracle_pool_skipping`, `pool`, `keywords`, `db_skipping`, `db`, `random_setup`, `random_setup_n`, `random_commander_setup`, `pool_of`, `random_setup_among`, `random_response`, `par_seeds`, `par_seeds_on`, `play_out`, `start`, `pending`, `decider`, `answer`, `pass_until`, `find`, `pay`, `owed`, `cast`, `activate`, `tap_for_mana`, `scenario_start`, `scenario_start_n`, `scenario_with`, `scenario_with_n`, `scenario_start_db`, `scenario`, `scenario_n`, `set_status`
-- **`src/xmage.rs`** (1656 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
+- **`src/xmage.rs`** (1663 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
   - types: `Outcome`, `Tgt`, `Act`, `Action`, `Choice`, `Assert`
   - fns: `items`, `text`, `who`, `step`, `order`, `num`, `name_opt`, `names_match`, `unlock_text`, `land_named`, `adventure_named`, `norm`, `mana_text`, `cost_text`, `phyrexian_part`, `ability_matches`, `mana_specs`, `spec_mask`, `adds_mana_of`, `same_cost`, `fold`, `test_name`, `run`, `parse_assert`, `eval_assert`
 
@@ -88,7 +88,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (377 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
   - types: `CardType`, `Supertype`, `ManaCost`, `CardDef`
   - fns: `parse`, `name`, `is_permanent`, `add`, `color_bits`, `mana_value`, `has_type`, `normalize`, `canon`, `mana_costs`, `type_names`
-- **`src/prog.rs`** (1631 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
+- **`src/prog.rs`** (1633 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
   - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `ValueDomain`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
   - fns: `unbound`, `binds_of`, `fmt`, `unhidden`, `new`
 
@@ -152,14 +152,14 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/interp/mod.rs`** (459 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Acted`, `Prog`, `ProgFrame`
   - fns: `of`, `add`, `new`, `rule`, `with_inherit`, `propose`, `propose_mixed`, `replaced`, `joined`, `prog_of`, `program_of`, `block_at`, `child`, `unwrap_as`, `cmp`, `zone_of`, `target_candidates`, `count_kind`, `def_matches`, `constant`
-- **`src/interp/verbs.rs`** (1138 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
+- **`src/interp/verbs.rs`** (1151 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
   - fns: `verb`
 - **`src/lib.rs`** (51 lines): The rules kernel (`docs/architectures/v0.5.md` §5).
 - **`src/protocol.rs`** (274 lines): The decision protocol (v0.5 §5.10): one pending decision at a time, a small closed set of kinds, atomic choices (combinatorial choices are sequences of small ones).
   - types: `TriggerOrigin`, `Reason`, `TargetChoice`, `ManaAbility`, `DeclareKind`, `DecisionKind`, `Pending`, `Response`, `Outcome`, `RulesError`, `Audience`
-- **`src/replace.rs`** (1361 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
+- **`src/replace.rs`** (1372 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
   - types: `Inherit`, `Replaced`, `Pend`, `Wait`, `ProposeFrame`, `Additional`
-  - fns: `new`, `mixed`, `additional`, `drop_companions`, `only_this`, `replaces_destruction`, `enters_as_copy`, `copies`, `drop_first`, `propose`, `impossible`, `life_cant_change`, `cant_pay_life`, `sac_forbidden`, `source_matches`, `step_propose`, `handle_propose`, `ask_may`, `replace_first`, `apply_shield`, `rule_applies`, `enters_attacking`, `join_attack`, `join_replaced`, `additional_effect`, `protected`, `forbidden`, `replacements`, `pattern_env`, `pattern_env_in`, `affected`, `damage_results`
+  - fns: `new`, `mixed`, `additional`, `enter_tapped`, `drop_companions`, `only_this`, `replaces_destruction`, `enters_as_copy`, `copies`, `drop_first`, `propose`, `impossible`, `life_cant_change`, `cant_pay_life`, `sac_forbidden`, `source_matches`, `step_propose`, `handle_propose`, `ask_may`, `replace_first`, `apply_shield`, `rule_applies`, `enters_attacking`, `join_attack`, `join_replaced`, `additional_effect`, `protected`, `forbidden`, `replacements`, `pattern_env`, `pattern_env_in`, `affected`, `damage_results`
 - **`src/setup.rs`** (166 lines): Game setup and limits (v0.5 §5.12).
   - types: `Limit`, `Limits`, `PlayerSetup`, `AttackOption`, `Options`, `CommanderOptions`, `Setup`, `SetupError`
   - fns: `default`, `deck`, `canon`
@@ -190,11 +190,11 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-lang
 
-- **`src/compile/abilities.rs`** (584 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
+- **`src/compile/abilities.rs`** (588 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
   - fns: `ability_with`, `ability_params`, `rule`, `cause_checked`
 - **`src/compile/exprs.rs`** (958 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
   - fns: `zoned`, `expr`, `selector_call`, `cmp`, `pred_opt`, `pred`, `step_named`
-- **`src/compile/mod.rs`** (740 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
+- **`src/compile/mod.rs`** (743 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Named`
   - fns: `err`, `keyword_arg`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `compile_card`, `compile_card_inner`
 - **`src/compile/mods.rs`** (610 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
@@ -203,9 +203,9 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `head_is`, `pattern`
 - **`src/compile/prelude.rs`** (194 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
-- **`src/compile/programs.rs`** (925 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+- **`src/compile/programs.rs`** (927 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`
-- **`src/compile/verbs.rs`** (555 lines): The verbs (ir-v2 §6): each verb form and its options.
+- **`src/compile/verbs.rs`** (560 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `verb`
 - **`src/lib.rs`** (54 lines): The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.
   - fns: `load_prelude`, `compile_source`, `alloc_debug_has_renamed_word`, `line_col`

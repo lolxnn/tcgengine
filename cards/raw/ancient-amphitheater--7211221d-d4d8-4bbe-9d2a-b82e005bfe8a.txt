@@ -1,0 +1,8 @@
+name: Ancient Amphitheater
+oracle_id: 7211221d-d4d8-4bbe-9d2a-b82e005bfe8a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, you may reveal a Giant card from your hand. If you don't, this land enters tapped.
+  {T}: Add {R} or {W}.

@@ -1,0 +1,8 @@
+name: Necroblossom Snarl
+oracle_id: 761ee6f9-b0fa-43c9-8d1f-9591ea18e52d
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, you may reveal a Swamp or Forest card from your hand. If you don't, this land enters tapped.
+  {T}: Add {B} or {G}.

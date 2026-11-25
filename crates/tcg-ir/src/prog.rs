@@ -651,6 +651,8 @@ pub enum Verb {
     /// 702.171a: the permanents become saddled until end of turn; 702.171c: the creatures that
     /// saddled them (tapped to pay the cost), when given.
     BecomeSaddled(Expr, Option<Expr>),
+    /// 614.1c, 614.12a: in an "as it enters" program, the permanent enters tapped.
+    EnterTapped,
     /// 702.170a, 702.170c: the exiled cards become plotted (this turn).
     Plot(Expr),
     /// 701.37b, 701.54b: the permanents get the named designation, with a value, or lose it

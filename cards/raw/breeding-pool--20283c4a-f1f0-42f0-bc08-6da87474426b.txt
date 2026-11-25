@@ -1,0 +1,8 @@
+name: Breeding Pool
+oracle_id: 20283c4a-f1f0-42f0-bc08-6da87474426b
+layout: normal
+mana_cost: 
+type_line: Land — Forest Island
+oracle_text:
+  ({T}: Add {G} or {U}.)
+  As this land enters, you may pay 2 life. If you don't, it enters tapped.

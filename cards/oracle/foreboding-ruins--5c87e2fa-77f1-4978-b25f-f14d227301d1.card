@@ -1,0 +1,12 @@
+(card "Foreboding Ruins"
+  (oracle-id "5c87e2fa-77f1-4978-b25f-f14d227301d1")
+  (types land)
+  ; As this land enters, you may reveal a Swamp or Mountain card from your hand. If you don't, this land enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose c (cards-in you hand (or (subtype swamp) (subtype mountain))) :by you :up-to 1)
+        (reveal c)
+        (if (= (count c) 0) (enter-tapped)))))
+  ; {T}: Add {B} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of B R))))

@@ -1,0 +1,8 @@
+name: Furycalm Snarl
+oracle_id: 651dea9c-2375-4e44-8e65-ba8e40f0c0ef
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, you may reveal a Mountain or Plains card from your hand. If you don't, this land enters tapped.
+  {T}: Add {R} or {W}.

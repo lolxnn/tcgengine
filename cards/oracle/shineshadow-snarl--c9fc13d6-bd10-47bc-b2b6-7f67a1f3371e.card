@@ -1,0 +1,12 @@
+(card "Shineshadow Snarl"
+  (oracle-id "c9fc13d6-bd10-47bc-b2b6-7f67a1f3371e")
+  (types land)
+  ; As this land enters, you may reveal a Plains or Swamp card from your hand. If you don't, this land enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose c (cards-in you hand (or (subtype plains) (subtype swamp))) :by you :up-to 1)
+        (reveal c)
+        (if (= (count c) 0) (enter-tapped)))))
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B))))

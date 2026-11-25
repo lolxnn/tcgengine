@@ -1,0 +1,11 @@
+(card "Watery Grave"
+  (oracle-id "fc9ec820-4245-4a96-b009-5308a818ca58")
+  (types land)
+  (subtypes island swamp)
+  ; ({T}: Add {U} or {B}.)
+  ; As this land enters, you may pay 2 life. If you don't, it enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (as paid (pay (cost (pay-life 2)) :by you :optional))
+        (if (not paid) (enter-tapped))))))

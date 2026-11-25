@@ -1,0 +1,15 @@
+name: Shatterskull Smashing // Shatterskull, the Hammer Pass
+oracle_id: 78301998-fd9b-4cd5-afad-dbcb43cac2a7
+layout: modal_dfc
+faces: 2
+face 1: Shatterskull Smashing
+  mana_cost: {X}{R}{R}
+  type_line: Sorcery
+  oracle_text:
+    Shatterskull Smashing deals X damage divided as you choose among up to two target creatures and/or planeswalkers. If X is 6 or more, Shatterskull Smashing deals twice X damage divided as you choose among them instead.
+face 2: Shatterskull, the Hammer Pass
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    {T}: Add {R}.

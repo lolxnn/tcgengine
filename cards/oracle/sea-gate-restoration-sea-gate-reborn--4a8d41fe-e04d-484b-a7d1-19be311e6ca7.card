@@ -1,0 +1,19 @@
+(card "Sea Gate Restoration"
+  (oracle-id "4a8d41fe-e04d-484b-a7d1-19be311e6ca7")
+  (layout modal-dfc)
+  (cost {4}{U}{U}{U})
+  (types sorcery)
+  ; Draw cards equal to the number of cards in your hand plus one. You have no maximum hand size for the rest of the game.
+  (spell
+    (draw you (+ 1 (count (cards-in you hand))))
+    (effect :forever (affect you (no-max-hand-size))))
+  (back-face "Sea Gate, Reborn"
+    (types land)
+    ; As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    (static
+      (replace (enters h (is this))
+        (as-enters
+          (as paid (pay (cost (pay-life 3)) :by you :optional))
+          (if (not paid) (enter-tapped)))))
+    ; {T}: Add {U}.
+    (activated (cost (tap)) (add-mana you {U}))))

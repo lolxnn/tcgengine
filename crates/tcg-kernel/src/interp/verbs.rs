@@ -39,6 +39,19 @@ impl Game {
             })
         };
         let (cause, events, kind): (Cause, Vec<Event>, Capture) = match v {
+            // 614.12a: the event this program runs for is the innermost one being proposed for it.
+            Verb::EnterTapped => {
+                if let Some(o) = f.entering {
+                    for frame in self.frames.iter_mut().rev() {
+                        if let crate::frames::Frame::Propose(p) = frame
+                            && p.enter_tapped(o)
+                        {
+                            break;
+                        }
+                    }
+                }
+                return None;
+            }
             Verb::Move {
                 objs,
                 to,

@@ -1,0 +1,6 @@
+name: Primal Beyond
+oracle_id: 541744d9-449d-420a-a5a1-2fffba18450f
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): The mana can't be spent to activate activated abilities of Elemental sources that aren't on the battlefield (such as the reinforce ability of an Elemental card in your hand).
+- 2008-04-01 (wotc): You can use the mana produced by Primal Beyond's last ability to pay an alternative cost (such as evoke) or additional cost incurred while casting an Elemental spell. It's not limited to just that spell's mana cost.

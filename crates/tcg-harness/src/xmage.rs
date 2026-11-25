@@ -876,6 +876,13 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                     }
                                 }),
                                 None => legal.iter().any(|r| match r {
+                                    // As `Activate` below: a cast from the graveyard.
+                                    Response::Cast(o) if norm(text).starts_with("flashback") => {
+                                        g.view(Audience::Omniscient).players[pl.0 as usize]
+                                            .graveyard
+                                            .iter()
+                                            .any(|x| x.id == *o)
+                                    }
                                     Response::UnlockDoor { half, .. } => unlock_text(text) == Some(*half),
                                     Response::Activate { card, ability, .. } => {
                                         ability_matches(db, *card, *ability, text)

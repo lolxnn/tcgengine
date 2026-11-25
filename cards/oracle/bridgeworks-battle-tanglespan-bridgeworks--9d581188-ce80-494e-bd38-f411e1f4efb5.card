@@ -1,0 +1,21 @@
+(card "Bridgeworks Battle"
+  (oracle-id "9d581188-ce80-494e-bd38-f411e1f4efb5")
+  (layout modal-dfc)
+  (cost {2}{G})
+  (types sorcery)
+  ; Target creature you control gets +2/+2 until end of turn. It fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (target u (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (effect :end-of-turn (affect t (modify-pt 2 2)))
+    (for-each v u (fight t v)))
+  (back-face "Tanglespan Bridgeworks"
+    (types land)
+    ; As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    (static
+      (replace (enters h (is this))
+        (as-enters
+          (as paid (pay (cost (pay-life 3)) :by you :optional))
+          (if (not paid) (enter-tapped)))))
+    ; {T}: Add {G}.
+    (activated (cost (tap)) (add-mana you {G}))))

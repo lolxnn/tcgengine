@@ -1,0 +1,25 @@
+(card "Sundering Eruption"
+  (oracle-id "c95309e9-5c2f-4518-b2fd-825d3d0a4ae0")
+  (layout modal-dfc)
+  (cost {2}{R})
+  (types sorcery)
+  ; Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle. Creatures without flying can't block this turn.
+  (spell
+    (target t (permanents land))
+    (let q (controller-of t))
+    (destroy t)
+    (may :by q
+      (search c q library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle q))
+    (effect :end-of-turn (affect (permanents (and creature (not (has flying)))) (cant-block))))
+  (back-face "Volcanic Fissure"
+    (types land)
+    ; As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    (static
+      (replace (enters h (is this))
+        (as-enters
+          (as paid (pay (cost (pay-life 3)) :by you :optional))
+          (if (not paid) (enter-tapped)))))
+    ; {T}: Add {R}.
+    (activated (cost (tap)) (add-mana you {R}))))

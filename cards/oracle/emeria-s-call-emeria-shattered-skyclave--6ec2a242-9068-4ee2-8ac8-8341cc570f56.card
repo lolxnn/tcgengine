@@ -1,0 +1,22 @@
+(card "Emeria's Call"
+  (oracle-id "6ec2a242-9068-4ee2-8ac8-8341cc570f56")
+  (layout modal-dfc)
+  (cost {4}{W}{W}{W})
+  (types sorcery)
+  ; Create two 4/4 white Angel Warrior creature tokens with flying. Non-Angel creatures you control gain indestructible until your next turn.
+  (spell
+    (create-tokens 2
+      (token "Angel Warrior" (types creature) (subtypes angel warrior) (colors white) (pt 4 4) (keyword flying)))
+    (effect :until-your-next-turn
+      (affect (permanents (and creature (not (subtype angel)) (controlled-by you)))
+        (add-ability (keyword indestructible)))))
+  (back-face "Emeria, Shattered Skyclave"
+    (types land)
+    ; As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    (static
+      (replace (enters h (is this))
+        (as-enters
+          (as paid (pay (cost (pay-life 3)) :by you :optional))
+          (if (not paid) (enter-tapped)))))
+    ; {T}: Add {W}.
+    (activated (cost (tap)) (add-mana you {W}))))

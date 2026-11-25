@@ -1,0 +1,11 @@
+(card "Blood Crypt"
+  (oracle-id "43985bbc-a0f6-4812-984e-392bc8562633")
+  (types land)
+  (subtypes swamp mountain)
+  ; ({T}: Add {B} or {R}.)
+  ; As this land enters, you may pay 2 life. If you don't, it enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (as paid (pay (cost (pay-life 2)) :by you :optional))
+        (if (not paid) (enter-tapped))))))

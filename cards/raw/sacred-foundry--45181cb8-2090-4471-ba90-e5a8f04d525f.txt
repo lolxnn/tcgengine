@@ -1,0 +1,8 @@
+name: Sacred Foundry
+oracle_id: 45181cb8-2090-4471-ba90-e5a8f04d525f
+layout: normal
+mana_cost: 
+type_line: Land — Mountain Plains
+oracle_text:
+  ({T}: Add {R} or {W}.)
+  As this land enters, you may pay 2 life. If you don't, it enters tapped.

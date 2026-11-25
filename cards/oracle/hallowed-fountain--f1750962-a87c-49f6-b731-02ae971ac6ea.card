@@ -1,0 +1,11 @@
+(card "Hallowed Fountain"
+  (oracle-id "f1750962-a87c-49f6-b731-02ae971ac6ea")
+  (types land)
+  (subtypes plains island)
+  ; ({T}: Add {W} or {U}.)
+  ; As this land enters, you may pay 2 life. If you don't, it enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (as paid (pay (cost (pay-life 2)) :by you :optional))
+        (if (not paid) (enter-tapped))))))

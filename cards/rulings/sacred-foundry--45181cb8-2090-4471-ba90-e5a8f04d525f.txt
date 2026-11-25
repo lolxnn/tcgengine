@@ -1,0 +1,8 @@
+name: Sacred Foundry
+oracle_id: 45181cb8-2090-4471-ba90-e5a8f04d525f
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): If an effect puts this land onto the battlefield tapped, you may pay 2 life, but it still enters tapped.
+- 2018-10-05 (wotc): Unlike most dual lands, this land has two basic land types. It's not basic, so cards such as District Guide can't find it, but it does have the appropriate land types for effects such as that of Drowned Catacomb (from the Ixalan set).
+- 2026-10-07 (wotc): If an effect puts this land onto the battlefield tapped, you may pay 2 life, but it still enters tapped.
+- 2026-10-07 (wotc): This land has two basic land types. It's not basic, so cards such as Final Frontier can't find it, but it does have the appropriate land types for effects such as that of Mistrise Village (from the Tarkir: Dragonstorm release).

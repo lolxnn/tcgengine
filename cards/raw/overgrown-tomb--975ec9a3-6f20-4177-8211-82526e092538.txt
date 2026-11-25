@@ -1,0 +1,8 @@
+name: Overgrown Tomb
+oracle_id: 975ec9a3-6f20-4177-8211-82526e092538
+layout: normal
+mana_cost: 
+type_line: Land — Swamp Forest
+oracle_text:
+  ({T}: Add {B} or {G}.)
+  As this land enters, you may pay 2 life. If you don't, it enters tapped.

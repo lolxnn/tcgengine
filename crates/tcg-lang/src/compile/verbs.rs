@@ -433,6 +433,11 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (prepare OBJECTS)
         //: They become prepared (723.3a).
         "prepare" => Verb::Prepare(objs(0, cx)?),
+        //: (enter-tapped)
+        //: Inside `as-enters`: the permanent enters tapped ("As this land enters, you may pay 2 life. If you
+        //: don't, it enters tapped", 614.1c, 614.12a).
+        "enter-tapped" if cx.as_enters => Verb::EnterTapped,
+        "enter-tapped" => return err(x, "(enter-tapped) is for `as-enters` (614.12a)"),
         //: (plot CARDS)
         //: The exiled cards become plotted (702.170a).
         "plot" => Verb::Plot(objs(0, cx)?),

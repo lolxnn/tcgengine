@@ -1,0 +1,8 @@
+name: Frostboil Snarl
+oracle_id: 7137aae6-260d-41de-8b4e-42a8cf752697
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, you may reveal an Island or Mountain card from your hand. If you don't, this land enters tapped.
+  {T}: Add {U} or {R}.

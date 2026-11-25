@@ -1,0 +1,11 @@
+(card "Sacred Foundry"
+  (oracle-id "45181cb8-2090-4471-ba90-e5a8f04d525f")
+  (types land)
+  (subtypes mountain plains)
+  ; ({T}: Add {R} or {W}.)
+  ; As this land enters, you may pay 2 life. If you don't, it enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (as paid (pay (cost (pay-life 2)) :by you :optional))
+        (if (not paid) (enter-tapped))))))

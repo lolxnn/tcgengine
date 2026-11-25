@@ -1,0 +1,19 @@
+(card "Razorgrass Ambush"
+  (oracle-id "5da954fa-9001-4557-825c-1462035d21ed")
+  (layout modal-dfc)
+  (cost {1}{W})
+  (types instant)
+  ; Razorgrass Ambush deals 3 damage to target attacking or blocking creature.
+  (spell
+    (target t (permanents (and creature (or attacking blocking))))
+    (damage this 3 t))
+  (back-face "Razorgrass Field"
+    (types land)
+    ; As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    (static
+      (replace (enters h (is this))
+        (as-enters
+          (as paid (pay (cost (pay-life 3)) :by you :optional))
+          (if (not paid) (enter-tapped)))))
+    ; {T}: Add {W}.
+    (activated (cost (tap)) (add-mana you {W}))))

@@ -1,0 +1,12 @@
+(card "Frostboil Snarl"
+  (oracle-id "7137aae6-260d-41de-8b4e-42a8cf752697")
+  (types land)
+  ; As this land enters, you may reveal an Island or Mountain card from your hand. If you don't, this land enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose c (cards-in you hand (or (subtype island) (subtype mountain))) :by you :up-to 1)
+        (reveal c)
+        (if (= (count c) 0) (enter-tapped)))))
+  ; {T}: Add {U} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of U R))))

@@ -1,0 +1,5 @@
+name: Murmuring Bosk
+oracle_id: 42b9d383-3fe2-4fc8-ab86-f80a288d502b
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): Murmuring Bosk is a Forest, but it isn't a basic land. Things that affect basic lands don't affect it. Things that affect basic land types do. For example, you can't find Murmuring Bosk with Fertilid's ability ("searches their library for a basic land card"), but you can find Murmuring Bosk with Everbark Shaman's ability ("search your library for two Forest cards").

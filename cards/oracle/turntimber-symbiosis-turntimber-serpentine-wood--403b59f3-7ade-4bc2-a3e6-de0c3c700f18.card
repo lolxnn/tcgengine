@@ -1,0 +1,28 @@
+(card "Turntimber Symbiosis"
+  (oracle-id "403b59f3-7ade-4bc2-a3e6-de0c3c700f18")
+  (layout modal-dfc)
+  (cost {4}{G}{G}{G})
+  (types sorcery)
+  ; Look at the top seven cards of your library. You may put a creature card from among them onto the battlefield. If that card has mana value 3 or less, it enters with three additional +1/+1 counters on it. Put the rest on the bottom of your library in a random order.
+  ; (Its mana value in the library: ruling.)
+  (spell
+    (let top (top-of-library you 7))
+    (look-at you top)
+    (choose c (objects library (and (is top) creature)) :by you :up-to 1)
+    (let small (objects library (and (is c) (mana-value <= 3))))
+    (if (exists small)
+      (move c :to battlefield :with-counters +1/+1 3)
+      :else (move c :to battlefield))
+    (let rest (objects library (and (is top) (not (is c)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom))
+  (back-face "Turntimber, Serpentine Wood"
+    (types land)
+    ; As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    (static
+      (replace (enters h (is this))
+        (as-enters
+          (as paid (pay (cost (pay-life 3)) :by you :optional))
+          (if (not paid) (enter-tapped)))))
+    ; {T}: Add {G}.
+    (activated (cost (tap)) (add-mana you {G}))))

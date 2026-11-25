@@ -25,6 +25,7 @@ pub(super) fn ability_params(
         depth: 0,
         nest: 0,
         modes_any: false,
+        as_enters: false,
         modes_any_if: None,
         modes_count: None,
         it: None,
@@ -505,7 +506,10 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                 //: and their choices are made, before the permanent enters (614.12a); it then enters, and what
                 //: `this` remembers or is affected by carries to the permanent.
                 "as-enters" => {
-                    let body = nested(&al[1..], cx)?;
+                    let outer = core::mem::replace(&mut cx.as_enters, true);
+                    let body = nested(&al[1..], cx);
+                    cx.as_enters = outer;
+                    let body = body?;
                     ReplaceAction::AsEnters(std::sync::Arc::new(Program {
                         header: Header::default(),
                         body,

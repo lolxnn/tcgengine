@@ -1,0 +1,8 @@
+name: Steam Vents
+oracle_id: 17039058-822d-409f-938c-b727a366ba63
+layout: normal
+mana_cost: 
+type_line: Land — Island Mountain
+oracle_text:
+  ({T}: Add {U} or {R}.)
+  As this land enters, you may pay 2 life. If you don't, it enters tapped.

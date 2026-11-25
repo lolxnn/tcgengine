@@ -1,0 +1,20 @@
+(card "Sink into Stupor"
+  (oracle-id "bcc6eece-75ea-494c-b33a-d4477d504e0b")
+  (layout modal-dfc)
+  (cost {1}{U}{U})
+  (types instant)
+  ; Return target spell or nonland permanent an opponent controls to its owner's hand.
+  (spell
+    (target t (union (spells (controlled-by (opponents)))
+                     (permanents (and (not land) (controlled-by (opponents))))))
+    (move t :to hand))
+  (back-face "Soporific Springs"
+    (types land)
+    ; As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    (static
+      (replace (enters h (is this))
+        (as-enters
+          (as paid (pay (cost (pay-life 3)) :by you :optional))
+          (if (not paid) (enter-tapped)))))
+    ; {T}: Add {U}.
+    (activated (cost (tap)) (add-mana you {U}))))

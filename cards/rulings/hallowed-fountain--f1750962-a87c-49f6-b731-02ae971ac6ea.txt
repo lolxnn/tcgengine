@@ -1,0 +1,10 @@
+name: Hallowed Fountain
+oracle_id: f1750962-a87c-49f6-b731-02ae971ac6ea
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): If an effect puts this land onto the battlefield tapped, you may pay 2 life, but it still enters tapped.
+- 2018-10-05 (wotc): Unlike most dual lands, this land has two basic land types. It's not basic, so cards such as District Guide can't find it, but it does have the appropriate land types for effects such as that of Drowned Catacomb (from the Ixalan set).
+- 2025-11-17 (wotc): If an effect puts this land onto the battlefield tapped, you may pay 2 life, but it still enters tapped.
+- 2025-11-17 (wotc): This land has two basic land types. It's not basic, so cards such as Tend the Sprigs can't find it, but it does have the appropriate land types for effects such as that of Kishla Village (from the Tarkir: Dragonstorm release).
+- 2026-10-07 (wotc): If an effect puts this land onto the battlefield tapped, you may pay 2 life, but it still enters tapped.
+- 2026-10-07 (wotc): This land has two basic land types. It's not basic, so cards such as Final Frontier can't find it, but it does have the appropriate land types for effects such as that of Kishla Village (from the Tarkir: Dragonstorm release).

@@ -1,0 +1,9 @@
+name: Murmuring Bosk
+oracle_id: 42b9d383-3fe2-4fc8-ab86-f80a288d502b
+layout: normal
+mana_cost: 
+type_line: Land — Forest
+oracle_text:
+  ({T}: Add {G}.)
+  As this land enters, you may reveal a Treefolk card from your hand. If you don't, this land enters tapped.
+  {T}: Add {W} or {B}. This land deals 1 damage to you.

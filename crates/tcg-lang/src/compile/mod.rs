@@ -125,6 +125,8 @@ struct Cx<'p> {
     depth: u32,
     /// How deep inside other statements (`may`, `if`, `for-each`, …) compilation is.
     nest: u32,
+    /// Inside `as-enters`: `enter-tapped` is allowed.
+    as_enters: bool,
     /// Inside `affect`: the type `it` has.
     it: Option<Ty>,
     /// The card's hidden abilities by name, for `grant-own`.
@@ -669,6 +671,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     depth: 0,
                     nest: 0,
                     modes_any: false,
+                    as_enters: false,
                     modes_any_if: None,
                     modes_count: None,
                     it: None,

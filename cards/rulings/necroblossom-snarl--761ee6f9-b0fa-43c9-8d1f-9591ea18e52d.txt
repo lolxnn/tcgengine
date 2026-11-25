@@ -1,0 +1,8 @@
+name: Necroblossom Snarl
+oracle_id: 761ee6f9-b0fa-43c9-8d1f-9591ea18e52d
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If a land card with an appropriate subtype is entering the battlefield from your hand at the same time as one of these lands, you may reveal the other land to have the "Snarl" enter untapped.
+- 2021-04-16 (wotc): If an effect instructs you to put one of these lands onto the battlefield tapped, it will still enter the battlefield tapped even if you reveal a land card from your hand.
+- 2021-04-16 (wotc): The "Snarl" itself doesn't have any land subtypes. You can't reveal one to satisfy the ability of another.
+- 2021-04-16 (wotc): You may reveal any land card with either or both of the appropriate subtypes. It doesn't have to be a basic land card.

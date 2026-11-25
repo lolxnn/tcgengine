@@ -1,0 +1,16 @@
+name: Bridgeworks Battle // Tanglespan Bridgeworks
+oracle_id: 9d581188-ce80-494e-bd38-f411e1f4efb5
+layout: modal_dfc
+faces: 2
+face 1: Bridgeworks Battle
+  mana_cost: {2}{G}
+  type_line: Sorcery
+  oracle_text:
+    Target creature you control gets +2/+2 until end of turn. It fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)
+face 2: Tanglespan Bridgeworks
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    {T}: Add {G}.
+keywords: Fight

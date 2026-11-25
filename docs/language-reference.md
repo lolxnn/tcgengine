@@ -14,7 +14,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Abilities | 6 | 0 |
 | Rules of a static ability or an effect | 11 | 0 |
 | Statements: targets, choices, control flow | 23 | 0 |
-| Verbs: statements that change the game | 55 | 0 |
+| Verbs: statements that change the game | 56 | 0 |
 | Cost parts | 13 | 0 |
 | Expressions | 78 | 0 |
 | Predicates | 68 | 0 |
@@ -556,6 +556,12 @@ The player draws N cards (121.1).
 `(end-turn)`
 
 End the turn (725.1).
+
+### `enter-tapped`
+
+`(enter-tapped)`
+
+Inside `as-enters`: the permanent enters tapped ("As this land enters, you may pay 2 life. If you don't, it enters tapped", 614.1c, 614.12a).
 
 ### `exile-linked`
 

@@ -1,0 +1,16 @@
+name: Disciple of Freyalise // Garden of Freyalise
+oracle_id: 2699005b-a471-429f-a9d8-fbf2077ee2fd
+layout: modal_dfc
+faces: 2
+face 1: Disciple of Freyalise
+  mana_cost: {3}{G}{G}{G}
+  type_line: Creature — Elf Druid
+  power/toughness: 3/3
+  oracle_text:
+    When this creature enters, you may sacrifice another creature. If you do, you gain X life and draw X cards, where X is that creature's power.
+face 2: Garden of Freyalise
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    {T}: Add {G}.

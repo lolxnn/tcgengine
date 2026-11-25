@@ -1,0 +1,15 @@
+name: Sink into Stupor // Soporific Springs
+oracle_id: bcc6eece-75ea-494c-b33a-d4477d504e0b
+layout: modal_dfc
+faces: 2
+face 1: Sink into Stupor
+  mana_cost: {1}{U}{U}
+  type_line: Instant
+  oracle_text:
+    Return target spell or nonland permanent an opponent controls to its owner's hand.
+face 2: Soporific Springs
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    {T}: Add {U}.

@@ -1,0 +1,8 @@
+name: Hallowed Fountain
+oracle_id: f1750962-a87c-49f6-b731-02ae971ac6ea
+layout: normal
+mana_cost: 
+type_line: Land — Plains Island
+oracle_text:
+  ({T}: Add {W} or {U}.)
+  As this land enters, you may pay 2 life. If you don't, it enters tapped.

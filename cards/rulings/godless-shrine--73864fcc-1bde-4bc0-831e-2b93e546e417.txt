@@ -1,0 +1,8 @@
+name: Godless Shrine
+oracle_id: 73864fcc-1bde-4bc0-831e-2b93e546e417
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): If an effect puts this land onto the battlefield tapped, you may pay 2 life, but it still enters tapped.
+- 2018-10-05 (wotc): Unlike most dual lands, this land has two basic land types. It's not basic, so cards such as District Guide can't find it, but it does have the appropriate land types for effects such as that of Drowned Catacomb (from the Ixalan set).
+- 2026-10-07 (wotc): If an effect puts this land onto the battlefield tapped, you may pay 2 life, but it still enters tapped.
+- 2026-10-07 (wotc): This land has two basic land types. It's not basic, so cards such as Final Frontier can't find it, but it does have the appropriate land types for effects such as that of Kishla Village (from the Tarkir: Dragonstorm release).

@@ -1,0 +1,15 @@
+name: Turntimber Symbiosis // Turntimber, Serpentine Wood
+oracle_id: 403b59f3-7ade-4bc2-a3e6-de0c3c700f18
+layout: modal_dfc
+faces: 2
+face 1: Turntimber Symbiosis
+  mana_cost: {4}{G}{G}{G}
+  type_line: Sorcery
+  oracle_text:
+    Look at the top seven cards of your library. You may put a creature card from among them onto the battlefield. If that card has mana value 3 or less, it enters with three additional +1/+1 counters on it. Put the rest on the bottom of your library in a random order.
+face 2: Turntimber, Serpentine Wood
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    {T}: Add {G}.

@@ -1,0 +1,18 @@
+name: Pinnacle Monk // Mystic Peak
+oracle_id: f3d48efa-910a-4872-a5b1-a353c5dbce99
+layout: modal_dfc
+faces: 2
+face 1: Pinnacle Monk
+  mana_cost: {3}{R}{R}
+  type_line: Creature — Djinn Monk
+  power/toughness: 2/2
+  oracle_text:
+    Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+    When this creature enters, return target instant or sorcery card from your graveyard to your hand.
+face 2: Mystic Peak
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    {T}: Add {R}.
+keywords: Prowess

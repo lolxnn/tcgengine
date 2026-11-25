@@ -1,0 +1,8 @@
+name: Blood Crypt
+oracle_id: 43985bbc-a0f6-4812-984e-392bc8562633
+layout: normal
+mana_cost: 
+type_line: Land — Swamp Mountain
+oracle_text:
+  ({T}: Add {B} or {R}.)
+  As this land enters, you may pay 2 life. If you don't, it enters tapped.

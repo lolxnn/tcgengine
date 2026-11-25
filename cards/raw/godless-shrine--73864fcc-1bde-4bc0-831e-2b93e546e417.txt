@@ -1,0 +1,8 @@
+name: Godless Shrine
+oracle_id: 73864fcc-1bde-4bc0-831e-2b93e546e417
+layout: normal
+mana_cost: 
+type_line: Land — Plains Swamp
+oracle_text:
+  ({T}: Add {W} or {B}.)
+  As this land enters, you may pay 2 life. If you don't, it enters tapped.

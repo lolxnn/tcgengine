@@ -1,0 +1,8 @@
+name: Stomping Ground
+oracle_id: 16052b52-ade1-406f-a06b-ce7ea607fb63
+layout: normal
+mana_cost: 
+type_line: Land — Mountain Forest
+oracle_text:
+  ({T}: Add {R} or {G}.)
+  As this land enters, you may pay 2 life. If you don't, it enters tapped.

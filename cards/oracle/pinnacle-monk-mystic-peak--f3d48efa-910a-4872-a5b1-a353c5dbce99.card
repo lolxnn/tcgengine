@@ -1,0 +1,23 @@
+(card "Pinnacle Monk"
+  (oracle-id "f3d48efa-910a-4872-a5b1-a353c5dbce99")
+  (layout modal-dfc)
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes djinn monk)
+  (pt 2 2)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess)
+  ; When this creature enters, return target instant or sorcery card from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard (or instant sorcery)))
+    (move t :to hand))
+  (back-face "Mystic Peak"
+    (types land)
+    ; As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    (static
+      (replace (enters h (is this))
+        (as-enters
+          (as paid (pay (cost (pay-life 3)) :by you :optional))
+          (if (not paid) (enter-tapped)))))
+    ; {T}: Add {R}.
+    (activated (cost (tap)) (add-mana you {R}))))

@@ -13,6 +13,7 @@ abilities/enters/SearchEntersBattlefieldTest.java::testLandAfterFetchUntapped
 abilities/enters/SepulchralPrimordialTest.java::testETB2Effect
 abilities/enters/SkylineCascadeTest.java::testDoesNotStopUntappedCreatureUntapping
 abilities/enters/SkylineCascadeTest.java::testPreventsTappedCreatureUntapping
+abilities/enters/ValakutTheMoltenPinnacleTest.java::enteringMountainLeavesBeforeResolution
 abilities/enters/ValakutTheMoltenPinnacleTest.java::fiveMountainsDamageToPlayerB
 abilities/enters/ValakutTheMoltenPinnacleTest.java::onlyFourMountainsNoDamage
 abilities/equipped/BatterskullTest.java::testEquippedToGerm
@@ -263,6 +264,7 @@ conditional/TragicSlipTest.java::testPlayedWithFlashbackAgain
 conditional/twofaced/TwoFacedCardEffectsTest.java::testCopyCantTransform
 conditional/twofaced/TwoFacedCardEffectsTest.java::testCopyCardWithTransform
 conditional/twofaced/TwoFacedCardEffectsTest.java::testTransformedDOesNotTriggerFrontsideAbilities
+conditional/twofaced/TwoFacedLandAllowedTest.java::testModalAllowed
 continuous/AngelOfJubilationTest.java::testBoost
 continuous/AngelOfJubilationTest.java::testGriselbrandCantPay
 continuous/AngelOfJubilationTest.java::testNoBoostOnBattlefieldLeave
@@ -383,6 +385,7 @@ cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ETB_OnlyActualSideCar
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ExileAndReturnToBattlefield_AsLand
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ExileAsSecondSideAndReturnAsMainSide
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ManaValue_MDFC_TargetingWithManaValueFilter_FrontSide
+cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_PlayFromNonHand_GraveyardByFlashback
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Playable_AsLand
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Single_MalakirRebirth
 cost/modification/CostModificationTest.java::AnimarSoulOfElementsTest
@@ -581,6 +584,7 @@ single/clu/SludgeTitanTest.java::testNoValidChoice
 single/cmd/AcornCatapultTest.java::testAcornCatapultPlayer
 single/cmr/HansErikssonTest.java::test_RevealCreature_NoPlaneswalkerChoose
 single/cmr/HansErikssonTest.java::test_RevealLand
+single/cmr/SianiEyeOfTheStormTest.java::test_scry2
 single/dft/MuYanlingWindRiderTest.java::testToken
 single/dis/AzoriusAethermageTest.java::testBouncedLand
 single/dis/CourtHussarTest.java::testNoWhiteManaWasPaidCard
@@ -697,6 +701,7 @@ single/khm/CripplingFearTest.java::testChooseCat
 single/khm/CripplingFearTest.java::testChooseElf
 single/khm/CripplingFearTest.java::testChooseGoblin
 single/khm/DemonicGiftsTest.java::test_Return
+single/khm/GravenLoreTest.java::test_scry2
 single/khm/KingNarfisBetrayalTest.java::test_SimplePlay
 single/khm/RuneOfFlightTest.java::testGivesFlying
 single/khm/RuneOfFlightTest.java::testGivesFlying2
@@ -997,6 +1002,10 @@ single/soi/AsylumVisitorTest.java::testCardsInOwnHand
 single/soi/AsylumVisitorTest.java::testNoCardsInOpponentsHand
 single/soi/AsylumVisitorTest.java::testNoCardsInOwnHand
 single/soi/BriarbridgePatrolTest.java::dealtDamageToCreatureInvestigate
+single/soi/GameTrailTest.java::test_NotReveal
+single/soi/GameTrailTest.java::test_Reveal
+single/soi/GameTrailTest.java::test_RevealAfterCultivate
+single/soi/GameTrailTest.java::test_RevealWithoutCards
 single/soi/NightSideCMCTest.java::insectileAbberationRepealXis1Test
 single/soi/PrizedAmalgamTest.java::testOpponentReturnsCreatureFromGrave
 single/soi/PrizedAmalgamTest.java::testReanimation

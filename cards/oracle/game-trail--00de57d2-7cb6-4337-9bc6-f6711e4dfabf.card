@@ -1,0 +1,12 @@
+(card "Game Trail"
+  (oracle-id "00de57d2-7cb6-4337-9bc6-f6711e4dfabf")
+  (types land)
+  ; As this land enters, you may reveal a Mountain or Forest card from your hand. If you don't, this land enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose c (cards-in you hand (or (subtype mountain) (subtype forest))) :by you :up-to 1)
+        (reveal c)
+        (if (= (count c) 0) (enter-tapped)))))
+  ; {T}: Add {R} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of R G))))

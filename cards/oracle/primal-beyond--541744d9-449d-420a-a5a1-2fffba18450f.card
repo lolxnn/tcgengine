@@ -1,0 +1,16 @@
+(card "Primal Beyond"
+  (oracle-id "541744d9-449d-420a-a5a1-2fffba18450f")
+  (types land)
+  ; As this land enters, you may reveal an Elemental card from your hand. If you don't, this land enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose c (cards-in you hand (subtype elemental)) :by you :up-to 1)
+        (reveal c)
+        (if (= (count c) 0) (enter-tapped)))))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast an Elemental spell or activate an ability of an Elemental.
+  ; (Not abilities of Elemental cards that aren't on the battlefield: ruling.)
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :only (and (subtype elemental) (or spell (in-zone battlefield))))))

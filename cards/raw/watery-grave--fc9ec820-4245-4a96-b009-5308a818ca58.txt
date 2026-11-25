@@ -1,0 +1,8 @@
+name: Watery Grave
+oracle_id: fc9ec820-4245-4a96-b009-5308a818ca58
+layout: normal
+mana_cost: 
+type_line: Land — Island Swamp
+oracle_text:
+  ({T}: Add {U} or {B}.)
+  As this land enters, you may pay 2 life. If you don't, it enters tapped.

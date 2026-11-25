@@ -99,7 +99,10 @@ the engine can express far more cards than are written.
    after the only attacker left combat). Found while converting: ending the turn kept waiting triggers (725.1a), and
    mana abilities without {T} counted once. Ranks 818–999 (`edhrec-818`, the last of the top 1,000): 108 of 117;
    conversion 610,000, blind check of 14 170,000 (no mistake), 60 scenarios of 42 cards 300,000 (one kernel bug: Rest in
-   Peace could be chosen before regeneration, 616.1g).
+   Peace could be chosen before regeneration, 616.1g). Then the gaps that alone block its cards, largest first:
+   `(enter-tapped)` in `as-enters` (2026-11-25: 41 cards, 30 of the top 1,000 were waiting for it); next, four cards each:
+   additional combat phases, lands played from the graveyard, doubling any trigger, overload, enters-with-characteristics,
+   mana another permanent could produce.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

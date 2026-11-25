@@ -1,0 +1,24 @@
+(card "Disciple of Freyalise"
+  (oracle-id "2699005b-a471-429f-a9d8-fbf2077ee2fd")
+  (layout modal-dfc)
+  (cost {3}{G}{G}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 3 3)
+  ; When this creature enters, you may sacrifice another creature. If you do, you gain X life and draw X cards, where X is that creature's power.
+  (triggered (enters x (is this))
+    (as paid (pay (cost (sacrifice s (permanents (and creature other (controlled-by you))))) :by you :optional))
+    (if paid
+      (let n (power s))
+      (gain-life you n)
+      (draw you n)))
+  (back-face "Garden of Freyalise"
+    (types land)
+    ; As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    (static
+      (replace (enters h (is this))
+        (as-enters
+          (as paid (pay (cost (pay-life 3)) :by you :optional))
+          (if (not paid) (enter-tapped)))))
+    ; {T}: Add {G}.
+    (activated (cost (tap)) (add-mana you {G}))))

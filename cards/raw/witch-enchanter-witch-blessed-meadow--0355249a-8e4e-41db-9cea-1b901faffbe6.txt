@@ -1,0 +1,16 @@
+name: Witch Enchanter // Witch-Blessed Meadow
+oracle_id: 0355249a-8e4e-41db-9cea-1b901faffbe6
+layout: modal_dfc
+faces: 2
+face 1: Witch Enchanter
+  mana_cost: {3}{W}
+  type_line: Creature — Human Warlock
+  power/toughness: 2/2
+  oracle_text:
+    When this creature enters, destroy target artifact or enchantment an opponent controls.
+face 2: Witch-Blessed Meadow
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    {T}: Add {W}.

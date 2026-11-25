@@ -1,0 +1,8 @@
+name: Gilt-Leaf Palace
+oracle_id: 85573a3d-2993-491a-8f8d-bbdb844fa84e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, you may reveal an Elf card from your hand. If you don't, this land enters tapped.
+  {T}: Add {B} or {G}.

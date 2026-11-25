@@ -1,0 +1,18 @@
+name: Hydroelectric Specimen // Hydroelectric Laboratory
+oracle_id: 573151f0-00d4-4a8a-8a09-745c5f376532
+layout: modal_dfc
+faces: 2
+face 1: Hydroelectric Specimen
+  mana_cost: {2}{U}
+  type_line: Creature — Weird
+  power/toughness: 1/4
+  oracle_text:
+    Flash
+    When this creature enters, you may change the target of target instant or sorcery spell with a single target to this creature.
+face 2: Hydroelectric Laboratory
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    {T}: Add {U}.
+keywords: Flash

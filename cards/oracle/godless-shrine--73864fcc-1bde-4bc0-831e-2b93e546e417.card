@@ -1,0 +1,11 @@
+(card "Godless Shrine"
+  (oracle-id "73864fcc-1bde-4bc0-831e-2b93e546e417")
+  (types land)
+  (subtypes plains swamp)
+  ; ({T}: Add {W} or {B}.)
+  ; As this land enters, you may pay 2 life. If you don't, it enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (as paid (pay (cost (pay-life 2)) :by you :optional))
+        (if (not paid) (enter-tapped))))))

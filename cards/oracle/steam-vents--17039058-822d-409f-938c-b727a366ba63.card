@@ -1,0 +1,11 @@
+(card "Steam Vents"
+  (oracle-id "17039058-822d-409f-938c-b727a366ba63")
+  (types land)
+  (subtypes island mountain)
+  ; ({T}: Add {U} or {R}.)
+  ; As this land enters, you may pay 2 life. If you don't, it enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (as paid (pay (cost (pay-life 2)) :by you :optional))
+        (if (not paid) (enter-tapped))))))

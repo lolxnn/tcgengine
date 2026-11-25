@@ -1,0 +1,11 @@
+(card "Breeding Pool"
+  (oracle-id "20283c4a-f1f0-42f0-bc08-6da87474426b")
+  (types land)
+  (subtypes forest island)
+  ; ({T}: Add {G} or {U}.)
+  ; As this land enters, you may pay 2 life. If you don't, it enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (as paid (pay (cost (pay-life 2)) :by you :optional))
+        (if (not paid) (enter-tapped))))))

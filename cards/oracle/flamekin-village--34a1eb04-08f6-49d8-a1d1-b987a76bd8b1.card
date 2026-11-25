@@ -1,0 +1,16 @@
+(card "Flamekin Village"
+  (oracle-id "34a1eb04-08f6-49d8-a1d1-b987a76bd8b1")
+  (types land)
+  ; As this land enters, you may reveal an Elemental card from your hand. If you don't, this land enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose c (cards-in you hand (subtype elemental)) :by you :up-to 1)
+        (reveal c)
+        (if (= (count c) 0) (enter-tapped)))))
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; {R}, {T}: Target creature gains haste until end of turn.
+  (activated (cost {R} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword haste))))))

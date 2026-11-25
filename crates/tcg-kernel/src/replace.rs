@@ -154,6 +154,17 @@ impl ProposeFrame {
         }
     }
 
+    /// 614.12a: the permanent whose entering is first in the queue enters tapped.
+    pub(crate) fn enter_tapped(&mut self, entering: ObjectId) -> bool {
+        match self.queue.first_mut().map(|p| &mut p.event) {
+            Some(Event::Move { object, tapped, .. }) if *object == entering => {
+                *tapped = true;
+                true
+            }
+            _ => false,
+        }
+    }
+
     /// What was to happen to a permanent as it entered doesn't: it no longer enters.
     fn drop_companions(&mut self, entering: ObjectId) {
         self.queue.retain(|p| match &p.event {

@@ -1,0 +1,8 @@
+name: Fortified Village
+oracle_id: 56f1a16a-9f41-41fb-b580-c200bca27cd6
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, you may reveal a Forest or Plains card from your hand. If you don't, this land enters tapped.
+  {T}: Add {G} or {W}.

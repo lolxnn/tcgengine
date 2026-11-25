@@ -1,0 +1,11 @@
+(card "Stomping Ground"
+  (oracle-id "16052b52-ade1-406f-a06b-ce7ea607fb63")
+  (types land)
+  (subtypes mountain forest)
+  ; ({T}: Add {R} or {G}.)
+  ; As this land enters, you may pay 2 life. If you don't, it enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (as paid (pay (cost (pay-life 2)) :by you :optional))
+        (if (not paid) (enter-tapped))))))

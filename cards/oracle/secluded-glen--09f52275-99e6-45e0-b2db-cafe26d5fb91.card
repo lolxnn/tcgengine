@@ -1,0 +1,12 @@
+(card "Secluded Glen"
+  (oracle-id "09f52275-99e6-45e0-b2db-cafe26d5fb91")
+  (types land)
+  ; As this land enters, you may reveal a Faerie card from your hand. If you don't, this land enters tapped.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose c (cards-in you hand (subtype faerie)) :by you :up-to 1)
+        (reveal c)
+        (if (= (count c) 0) (enter-tapped)))))
+  ; {T}: Add {U} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of U B))))
