@@ -1,0 +1,7 @@
+name: Octopus Form
+oracle_id: 6fec368d-374d-4318-861b-ff478ba51a3c
+layout: normal
+mana_cost: {U}
+type_line: Instant — Lesson
+oracle_text:
+  Target creature you control gets +1/+1 and gains hexproof until end of turn. Untap it. (It can't be the target of spells or abilities your opponents control.)

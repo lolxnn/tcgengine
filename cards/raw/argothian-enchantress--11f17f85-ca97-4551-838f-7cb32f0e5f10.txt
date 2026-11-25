@@ -1,0 +1,10 @@
+name: Argothian Enchantress
+oracle_id: 11f17f85-ca97-4551-838f-7cb32f0e5f10
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Druid
+power/toughness: 0/1
+oracle_text:
+  Shroud (This creature can't be the target of spells or abilities.)
+  Whenever you cast an enchantment spell, draw a card.
+keywords: Shroud

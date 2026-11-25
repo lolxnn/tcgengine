@@ -1,0 +1,10 @@
+name: Yarok, the Desecrated
+oracle_id: 95b53836-18aa-451a-992d-2a111deeeab2
+layout: normal
+mana_cost: {2}{B}{G}{U}
+type_line: Legendary Creature — Elemental Horror
+power/toughness: 3/5
+oracle_text:
+  Deathtouch, lifelink
+  If a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+keywords: Lifelink, Deathtouch

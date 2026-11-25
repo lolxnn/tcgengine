@@ -1,0 +1,12 @@
+(card "Predator Ooze"
+  (oracle-id "a51ec70d-1356-4403-a858-b99445bac54a")
+  (cost {G}{G}{G})
+  (types creature)
+  (subtypes ooze)
+  (pt 1 1)
+  ; Indestructible (Damage and effects that say "destroy" don't destroy this creature.)
+  (keyword indestructible)
+  ; Whenever this creature attacks, put a +1/+1 counter on it.
+  (triggered (attacks x (is this)) (put-counters this +1/+1 1))
+  ; Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.
+  (triggered (dies x (and creature (dealt-damage-by this))) (put-counters this +1/+1 1)))

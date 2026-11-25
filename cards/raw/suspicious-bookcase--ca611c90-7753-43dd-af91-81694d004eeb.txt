@@ -1,0 +1,10 @@
+name: Suspicious Bookcase
+oracle_id: ca611c90-7753-43dd-af91-81694d004eeb
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Wall
+power/toughness: 0/4
+oracle_text:
+  Defender
+  {3}, {T}: Target creature can't be blocked this turn.
+keywords: Defender

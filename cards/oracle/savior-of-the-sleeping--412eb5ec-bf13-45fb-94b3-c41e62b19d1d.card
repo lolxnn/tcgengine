@@ -1,0 +1,11 @@
+(card "Savior of the Sleeping"
+  (oracle-id "412eb5ec-bf13-45fb-94b3-c41e62b19d1d")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever an enchantment you control is put into a graveyard from the battlefield, put a +1/+1 counter on this creature.
+  (triggered (moves x (and enchantment (controlled-by you)) :from battlefield :to graveyard)
+    (put-counters this +1/+1 1)))

@@ -1,0 +1,7 @@
+name: Recollect
+oracle_id: 5b38fafb-3999-46dc-928b-1677625c1943
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Return target card from your graveyard to your hand.

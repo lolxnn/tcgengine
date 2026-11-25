@@ -1,0 +1,10 @@
+(card "Octopus Form"
+  (oracle-id "6fec368d-374d-4318-861b-ff478ba51a3c")
+  (cost {U})
+  (types instant)
+  (subtypes lesson)
+  ; Target creature you control gets +1/+1 and gains hexproof until end of turn. Untap it. (It can't be the target of spells or abilities your opponents control.)
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword hexproof))))
+    (untap t)))

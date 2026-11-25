@@ -1,0 +1,8 @@
+(card "Seer's Lantern"
+  (oracle-id "4b3dd7e5-e0b5-4773-bb16-37b757ae74d8")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  (activated (cost {2} (tap)) (scry you 1)))

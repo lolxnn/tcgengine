@@ -1,0 +1,10 @@
+(card "Priest of Ancient Lore"
+  (oracle-id "a89b0fd5-84b2-487c-8b03-e78d97276fd3")
+  (cost {2}{W})
+  (types creature)
+  (subtypes dwarf cleric)
+  (pt 2 1)
+  ; When this creature enters, you gain 1 life and draw a card.
+  (triggered (enters x (is this))
+    (gain-life you 1)
+    (draw you 1)))

@@ -1,0 +1,11 @@
+name: Predator Ooze
+oracle_id: a51ec70d-1356-4403-a858-b99445bac54a
+layout: normal
+mana_cost: {G}{G}{G}
+type_line: Creature — Ooze
+power/toughness: 1/1
+oracle_text:
+  Indestructible (Damage and effects that say "destroy" don't destroy this creature.)
+  Whenever this creature attacks, put a +1/+1 counter on it.
+  Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.
+keywords: Indestructible

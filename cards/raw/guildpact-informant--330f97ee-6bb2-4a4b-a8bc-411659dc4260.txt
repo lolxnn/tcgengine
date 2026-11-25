@@ -1,0 +1,10 @@
+name: Guildpact Informant
+oracle_id: 330f97ee-6bb2-4a4b-a8bc-411659dc4260
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Faerie Rogue
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Whenever this creature deals combat damage to a player or planeswalker, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Flying, Proliferate

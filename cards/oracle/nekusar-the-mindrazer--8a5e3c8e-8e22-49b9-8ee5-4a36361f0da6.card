@@ -1,0 +1,11 @@
+(card "Nekusar, the Mindrazer"
+  (oracle-id "8a5e3c8e-8e22-49b9-8ee5-4a36361f0da6")
+  (cost {2}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 2 4)
+  ; At the beginning of each player's draw step, that player draws an additional card.
+  (triggered (step-begins draw) (draw (active-player) 1))
+  ; Whenever an opponent draws a card, Nekusar deals 1 damage to that player.
+  (triggered (draws p (opponents)) (damage this 1 p)))

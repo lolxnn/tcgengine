@@ -1,0 +1,8 @@
+name: Ondu Giant
+oracle_id: ed8b2887-15fa-4e62-83ac-55973ac6f76c
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Giant Druid
+power/toughness: 2/4
+oracle_text:
+  When this creature enters, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.

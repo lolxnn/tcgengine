@@ -1,0 +1,8 @@
+name: Kami of False Hope
+oracle_id: 49984248-4800-4f46-933a-fedd970ae910
+layout: normal
+mana_cost: {W}
+type_line: Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  Sacrifice this creature: Prevent all combat damage that would be dealt this turn.

@@ -1,0 +1,11 @@
+name: Untethered Express
+oracle_id: 652f049d-770e-4bd7-b65f-fe56e618366a
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Vehicle
+power/toughness: 4/4
+oracle_text:
+  Trample
+  Whenever this Vehicle attacks, put a +1/+1 counter on it.
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew, Trample

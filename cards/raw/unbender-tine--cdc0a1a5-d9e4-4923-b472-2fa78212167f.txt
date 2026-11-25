@@ -1,0 +1,7 @@
+name: Unbender Tine
+oracle_id: cdc0a1a5-d9e4-4923-b472-2fa78212167f
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Artifact
+oracle_text:
+  {T}: Untap another target permanent.

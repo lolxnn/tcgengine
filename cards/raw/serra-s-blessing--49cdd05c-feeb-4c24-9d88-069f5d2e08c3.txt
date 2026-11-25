@@ -1,0 +1,7 @@
+name: Serra's Blessing
+oracle_id: 49cdd05c-feeb-4c24-9d88-069f5d2e08c3
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have vigilance. (Attacking doesn't cause them to tap.)

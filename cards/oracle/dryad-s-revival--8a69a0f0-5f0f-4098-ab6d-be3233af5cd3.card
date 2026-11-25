@@ -1,0 +1,8 @@
+(card "Dryad's Revival"
+  (oracle-id "8a69a0f0-5f0f-4098-ab6d-be3233af5cd3")
+  (cost {2}{G})
+  (types sorcery)
+  ; Return target card from your graveyard to your hand.
+  (spell (target t (cards-in you graveyard any)) (move t :to hand))
+  ; Flashback {4}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {4}{G}))

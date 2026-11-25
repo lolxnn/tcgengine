@@ -1,0 +1,6 @@
+(card "Unbender Tine"
+  (oracle-id "cdc0a1a5-d9e4-4923-b472-2fa78212167f")
+  (cost {2}{W}{U})
+  (types artifact)
+  ; {T}: Untap another target permanent.
+  (activated (cost (tap)) (target t (permanents other)) (untap t)))

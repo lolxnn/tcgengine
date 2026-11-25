@@ -1,0 +1,5 @@
+name: Savior of the Sleeping
+oracle_id: 412eb5ec-bf13-45fb-94b3-c41e62b19d1d
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): Enchantment tokens (such as Roles) that are sacrificed, destroyed, or would otherwise go to the graveyard are put into their owner's graveyard before ceasing to exist. If you controlled the token, Savior of the Sleeping's ability will trigger.

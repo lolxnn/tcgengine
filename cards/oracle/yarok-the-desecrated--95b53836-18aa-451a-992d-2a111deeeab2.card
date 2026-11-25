@@ -1,0 +1,12 @@
+(card "Yarok, the Desecrated"
+  (oracle-id "95b53836-18aa-451a-992d-2a111deeeab2")
+  (cost {2}{B}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental horror)
+  (pt 3 5)
+  ; Deathtouch, lifelink
+  (keyword deathtouch)
+  (keyword lifelink)
+  ; If a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  (static (trigger-mod (enters x any) :of (permanents (controlled-by you)) (additional 1))))

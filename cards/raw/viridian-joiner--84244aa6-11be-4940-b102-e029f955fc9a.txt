@@ -1,0 +1,8 @@
+name: Viridian Joiner
+oracle_id: 84244aa6-11be-4940-b102-e029f955fc9a
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Druid
+power/toughness: 1/2
+oracle_text:
+  {T}: Add an amount of {G} equal to this creature's power.

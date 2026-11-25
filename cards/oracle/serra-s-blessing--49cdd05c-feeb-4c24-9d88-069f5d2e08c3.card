@@ -1,0 +1,6 @@
+(card "Serra's Blessing"
+  (oracle-id "49cdd05c-feeb-4c24-9d88-069f5d2e08c3")
+  (cost {1}{W})
+  (types enchantment)
+  ; Creatures you control have vigilance. (Attacking doesn't cause them to tap.)
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword vigilance)))))

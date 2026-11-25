@@ -1,0 +1,8 @@
+name: Wild Wanderer
+oracle_id: ff16f889-9203-4874-919b-42e540cadcbc
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Druid
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.

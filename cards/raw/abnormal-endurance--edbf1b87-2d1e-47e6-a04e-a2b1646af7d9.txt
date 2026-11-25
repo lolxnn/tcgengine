@@ -1,0 +1,7 @@
+name: Abnormal Endurance
+oracle_id: edbf1b87-2d1e-47e6-a04e-a2b1646af7d9
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Until end of turn, target creature gets +2/+0 and gains "When this creature dies, return it to the battlefield tapped under its owner's control."

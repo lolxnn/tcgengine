@@ -1,0 +1,13 @@
+(card "Abnormal Endurance"
+  (oracle-id "edbf1b87-2d1e-47e6-a04e-a2b1646af7d9")
+  (cost {1}{B})
+  (types instant)
+  ; Until end of turn, target creature gets +2/+0 and gains "When this creature dies, return it to the battlefield tapped under its owner's control."
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn
+      (affect t
+        (modify-pt 2 0)
+        (add-ability
+          (triggered (dies x (is this))
+            (move (new-object x) :to battlefield :tapped :under (owner-of x))))))))

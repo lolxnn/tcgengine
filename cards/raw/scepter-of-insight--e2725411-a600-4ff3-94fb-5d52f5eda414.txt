@@ -1,0 +1,7 @@
+name: Scepter of Insight
+oracle_id: e2725411-a600-4ff3-94fb-5d52f5eda414
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Artifact
+oracle_text:
+  {3}{U}, {T}: Draw a card.

@@ -1,0 +1,11 @@
+name: Operations Officer
+oracle_id: c8ed45e6-ae4f-4c44-9f73-45793f30acd6
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Officer
+power/toughness: 2/2
+oracle_text:
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  When this creature enters, draw a card.
+  Whenever this creature attacks, put a +1/+1 counter on it.
+keywords: Lifelink

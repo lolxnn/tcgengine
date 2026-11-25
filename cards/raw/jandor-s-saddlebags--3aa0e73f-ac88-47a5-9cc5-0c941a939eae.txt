@@ -1,0 +1,7 @@
+name: Jandor's Saddlebags
+oracle_id: 3aa0e73f-ac88-47a5-9cc5-0c941a939eae
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {3}, {T}: Untap target creature.

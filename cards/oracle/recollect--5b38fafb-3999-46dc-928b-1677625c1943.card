@@ -1,0 +1,6 @@
+(card "Recollect"
+  (oracle-id "5b38fafb-3999-46dc-928b-1677625c1943")
+  (cost {2}{G})
+  (types sorcery)
+  ; Return target card from your graveyard to your hand.
+  (spell (target t (cards-in you graveyard any)) (move t :to hand)))

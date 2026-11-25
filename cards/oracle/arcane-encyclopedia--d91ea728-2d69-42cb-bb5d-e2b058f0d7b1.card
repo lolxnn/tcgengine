@@ -1,0 +1,7 @@
+(card "Arcane Encyclopedia"
+  (oracle-id "d91ea728-2d69-42cb-bb5d-e2b058f0d7b1")
+  (cost {3})
+  (types artifact)
+  (subtypes book)
+  ; {3}, {T}: Draw a card.
+  (activated (cost {3} (tap)) (draw you 1)))

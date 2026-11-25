@@ -1,0 +1,6 @@
+name: High Ground
+oracle_id: b59053d5-b5f2-44aa-a29c-7f3908d86577
+source: Scryfall rulings API
+
+- 2007-07-15 (wotc): High Ground allows you to make some complicated blocks. For example, if you’re being attacked by three creatures (call them A, B, and C) and you control three creatures (X, Y, and Z), you can have X block A and B, Y block B and C, and Z block just C, among many other possible options. The defending player chooses how each blocking creature’s combat damage will be divided among the creatures it’s blocking.
+- 2007-07-15 (wotc): High Ground’s effect is cumulative. If you have a creature that can already block an additional creature, now it can block three creatures.

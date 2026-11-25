@@ -1,0 +1,12 @@
+(card "Suspicious Bookcase"
+  (oracle-id "ca611c90-7753-43dd-af91-81694d004eeb")
+  (cost {2})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; {3}, {T}: Target creature can't be blocked this turn.
+  (activated (cost {3} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (unblockable)))))

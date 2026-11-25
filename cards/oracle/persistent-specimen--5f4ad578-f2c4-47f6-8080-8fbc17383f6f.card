@@ -1,0 +1,8 @@
+(card "Persistent Specimen"
+  (oracle-id "5f4ad578-f2c4-47f6-8080-8fbc17383f6f")
+  (cost {B})
+  (types creature)
+  (subtypes skeleton)
+  (pt 1 1)
+  ; {2}{B}: Return this card from your graveyard to the battlefield tapped.
+  (activated (cost {2}{B}) :zone graveyard (move this :to battlefield :tapped)))

@@ -1,0 +1,8 @@
+(card "Malakir Cullblade"
+  (oracle-id "4fbaf052-a8c3-4395-8f40-0cb3a10d5ccd")
+  (cost {1}{B})
+  (types creature)
+  (subtypes vampire warrior)
+  (pt 1 1)
+  ; Whenever a creature an opponent controls dies, put a +1/+1 counter on this creature.
+  (triggered (dies x (and creature (controlled-by (opponents)))) (put-counters this +1/+1 1)))

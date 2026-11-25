@@ -1,0 +1,6 @@
+(card "Jandor's Saddlebags"
+  (oracle-id "3aa0e73f-ac88-47a5-9cc5-0c941a939eae")
+  (cost {2})
+  (types artifact)
+  ; {3}, {T}: Untap target creature.
+  (activated (cost {3} (tap)) (target t creature-permanent) (untap t)))

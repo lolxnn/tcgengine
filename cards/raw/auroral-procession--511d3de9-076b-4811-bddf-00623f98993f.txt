@@ -1,0 +1,7 @@
+name: Auroral Procession
+oracle_id: 511d3de9-076b-4811-bddf-00623f98993f
+layout: normal
+mana_cost: {G}{U}
+type_line: Instant
+oracle_text:
+  Return target card from your graveyard to your hand.

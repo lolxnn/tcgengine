@@ -1,0 +1,9 @@
+name: Dryad's Revival
+oracle_id: 8a69a0f0-5f0f-4098-ab6d-be3233af5cd3
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Return target card from your graveyard to your hand.
+  Flashback {4}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

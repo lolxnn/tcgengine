@@ -1,0 +1,10 @@
+name: Prying Blade
+oracle_id: 5fe86083-1009-4de2-b186-f817ad1cc4e4
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+0.
+  Whenever equipped creature deals combat damage to a player, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Treasure, Equip

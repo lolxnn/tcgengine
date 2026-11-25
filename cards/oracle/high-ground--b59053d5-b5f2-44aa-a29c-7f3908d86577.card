@@ -1,0 +1,6 @@
+(card "High Ground"
+  (oracle-id "b59053d5-b5f2-44aa-a29c-7f3908d86577")
+  (cost {W})
+  (types enchantment)
+  ; Each creature you control can block an additional creature each combat.
+  (static (affect (permanents (and creature (controlled-by you))) (block-additional 1))))

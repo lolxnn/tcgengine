@@ -1,0 +1,8 @@
+(card "Viridian Joiner"
+  (oracle-id "84244aa6-11be-4940-b102-e029f955fc9a")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 2)
+  ; {T}: Add an amount of {G} equal to this creature's power.
+  (activated (cost (tap)) (add-mana you {G} :times (power this))))

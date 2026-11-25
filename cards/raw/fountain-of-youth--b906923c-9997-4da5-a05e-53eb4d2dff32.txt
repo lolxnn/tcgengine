@@ -1,0 +1,7 @@
+name: Fountain of Youth
+oracle_id: b906923c-9997-4da5-a05e-53eb4d2dff32
+layout: normal
+mana_cost: {0}
+type_line: Artifact
+oracle_text:
+  {2}, {T}: You gain 1 life.

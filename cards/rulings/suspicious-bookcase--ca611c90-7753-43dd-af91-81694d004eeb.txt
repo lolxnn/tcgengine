@@ -1,0 +1,5 @@
+name: Suspicious Bookcase
+oracle_id: ca611c90-7753-43dd-af91-81694d004eeb
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Activating Suspicious Bookcase's ability after a creature has become blocked won't cause that creature to become unblocked.

@@ -1,0 +1,5 @@
+name: Liliana's Elite
+oracle_id: b6492082-d0ef-4f7c-a4b1-f8ecf6eb0890
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): The ability applies only while Liliana's Elite is on the battlefield.

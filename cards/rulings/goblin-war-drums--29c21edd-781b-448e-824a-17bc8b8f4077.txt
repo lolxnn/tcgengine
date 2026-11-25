@@ -1,0 +1,6 @@
+name: Goblin War Drums
+oracle_id: 29c21edd-781b-448e-824a-17bc8b8f4077
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Multiple War Drums are not cumulative. They are redundant.
+- 2004-10-04 (wotc): When combined with an effect that reads "Each creature you control can't be blocked by more than one creature," none of your creatures can be blocked.

@@ -1,0 +1,10 @@
+name: Careening Mine Cart
+oracle_id: c3775748-ff62-469f-916b-8e551ccce23c
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Vehicle
+power/toughness: 3/3
+oracle_text:
+  Whenever this Vehicle attacks, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Treasure, Crew

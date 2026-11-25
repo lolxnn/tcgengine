@@ -1,0 +1,8 @@
+name: Persistent Specimen
+oracle_id: 5f4ad578-f2c4-47f6-8080-8fbc17383f6f
+layout: normal
+mana_cost: {B}
+type_line: Creature — Skeleton
+power/toughness: 1/1
+oracle_text:
+  {2}{B}: Return this card from your graveyard to the battlefield tapped.

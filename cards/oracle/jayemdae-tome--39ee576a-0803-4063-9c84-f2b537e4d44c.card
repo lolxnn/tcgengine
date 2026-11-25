@@ -1,0 +1,7 @@
+(card "Jayemdae Tome"
+  (oracle-id "39ee576a-0803-4063-9c84-f2b537e4d44c")
+  (cost {4})
+  (types artifact)
+  (subtypes book)
+  ; {4}, {T}: Draw a card.
+  (activated (cost {4} (tap)) (draw you 1)))

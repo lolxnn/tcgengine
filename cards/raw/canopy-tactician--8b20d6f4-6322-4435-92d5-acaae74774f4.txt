@@ -1,0 +1,9 @@
+name: Canopy Tactician
+oracle_id: 8b20d6f4-6322-4435-92d5-acaae74774f4
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 3/3
+oracle_text:
+  Other Elves you control get +1/+1.
+  {T}: Add {G}{G}{G}.

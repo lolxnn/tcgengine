@@ -1,0 +1,7 @@
+name: Jayemdae Tome
+oracle_id: 39ee576a-0803-4063-9c84-f2b537e4d44c
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Book
+oracle_text:
+  {4}, {T}: Draw a card.

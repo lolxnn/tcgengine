@@ -1,0 +1,9 @@
+name: Seer's Lantern
+oracle_id: 4b3dd7e5-e0b5-4773-bb16-37b757ae74d8
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+keywords: Scry

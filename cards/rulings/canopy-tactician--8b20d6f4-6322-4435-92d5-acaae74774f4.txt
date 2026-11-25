@@ -1,0 +1,5 @@
+name: Canopy Tactician
+oracle_id: 8b20d6f4-6322-4435-92d5-acaae74774f4
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): Because damage remains marked on creatures until the damage is removed as the turn ends, nonlethal damage dealt to Elves you control may become lethal if Canopy Tactician leaves the battlefield that turn.

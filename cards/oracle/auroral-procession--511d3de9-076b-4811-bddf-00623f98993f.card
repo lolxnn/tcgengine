@@ -1,0 +1,6 @@
+(card "Auroral Procession"
+  (oracle-id "511d3de9-076b-4811-bddf-00623f98993f")
+  (cost {G}{U})
+  (types instant)
+  ; Return target card from your graveyard to your hand.
+  (spell (target t (cards-in you graveyard any)) (move t :to hand)))

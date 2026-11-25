@@ -1,0 +1,6 @@
+(card "Elven Cache"
+  (oracle-id "8a922366-ee2a-4ddb-a904-683dcf4f191a")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; Return target card from your graveyard to your hand.
+  (spell (target t (cards-in you graveyard any)) (move t :to hand)))

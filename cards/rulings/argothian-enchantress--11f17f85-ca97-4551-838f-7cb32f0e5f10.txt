@@ -1,0 +1,7 @@
+name: Argothian Enchantress
+oracle_id: 11f17f85-ca97-4551-838f-7cb32f0e5f10
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): Argothian Enchantress’s last ability will resolve before the spell that caused it to trigger.
+- 2016-06-08 (wotc): Enchantments put onto the battlefield without being cast won’t cause Argothian Enchantress’s last ability to trigger.
+- 2016-06-08 (wotc): If the enchantment spell is countered, Argothian Enchantress’s last ability still resolves and causes you to draw a card.

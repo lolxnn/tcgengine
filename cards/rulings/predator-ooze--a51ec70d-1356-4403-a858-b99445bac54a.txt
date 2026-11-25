@@ -1,0 +1,5 @@
+name: Predator Ooze
+oracle_id: a51ec70d-1356-4403-a858-b99445bac54a
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): Each time a creature dies, check whether Predator Ooze had dealt any damage to it at any time during that turn. If so, Predator Ooze's ability will trigger. It doesn't matter who controlled the creature or whose graveyard it was put into.

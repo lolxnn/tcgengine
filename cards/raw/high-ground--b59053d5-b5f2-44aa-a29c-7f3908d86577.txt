@@ -1,0 +1,7 @@
+name: High Ground
+oracle_id: b59053d5-b5f2-44aa-a29c-7f3908d86577
+layout: normal
+mana_cost: {W}
+type_line: Enchantment
+oracle_text:
+  Each creature you control can block an additional creature each combat.

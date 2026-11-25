@@ -1,0 +1,7 @@
+name: Sizzle
+oracle_id: 938cc97f-3908-401e-94cd-32004aff1ef1
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Sizzle deals 3 damage to each opponent.

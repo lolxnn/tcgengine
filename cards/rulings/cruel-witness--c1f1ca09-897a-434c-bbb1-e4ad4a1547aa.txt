@@ -1,0 +1,5 @@
+name: Cruel Witness
+oracle_id: c1f1ca09-897a-434c-bbb1-e4ad4a1547aa
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): If you don't put the card into your graveyard, it stays on top of your library.

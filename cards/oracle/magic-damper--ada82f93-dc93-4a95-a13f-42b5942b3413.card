@@ -1,0 +1,9 @@
+(card "Magic Damper"
+  (oracle-id "ada82f93-dc93-4a95-a13f-42b5942b3413")
+  (cost {U})
+  (types instant)
+  ; Target creature you control gets +1/+1 and gains hexproof until end of turn. Untap it.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword hexproof))))
+    (untap t)))

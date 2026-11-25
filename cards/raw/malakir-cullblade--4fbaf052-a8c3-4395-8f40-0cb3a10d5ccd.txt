@@ -1,0 +1,8 @@
+name: Malakir Cullblade
+oracle_id: 4fbaf052-a8c3-4395-8f40-0cb3a10d5ccd
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Vampire Warrior
+power/toughness: 1/1
+oracle_text:
+  Whenever a creature an opponent controls dies, put a +1/+1 counter on this creature.

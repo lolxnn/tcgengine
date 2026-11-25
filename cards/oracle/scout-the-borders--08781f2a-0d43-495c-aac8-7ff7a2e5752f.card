@@ -1,0 +1,11 @@
+(card "Scout the Borders"
+  (oracle-id "08781f2a-0d43-495c-aac8-7ff7a2e5752f")
+  (cost {2}{G})
+  (types sorcery)
+  ; Reveal the top five cards of your library. You may put a creature or land card from among them into your hand. Put the rest into your graveyard.
+  (spell
+    (let top (top-of-library you 5))
+    (reveal top)
+    (choose c (objects library (and (is top) (or creature land))) :by you :up-to 1)
+    (move c :to hand)
+    (move (objects library (and (is top) (not (is c)))) :to graveyard)))

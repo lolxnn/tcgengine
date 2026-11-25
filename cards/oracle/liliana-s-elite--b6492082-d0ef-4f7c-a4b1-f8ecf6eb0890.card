@@ -1,0 +1,9 @@
+(card "Liliana's Elite"
+  (oracle-id "b6492082-d0ef-4f7c-a4b1-f8ecf6eb0890")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 1 1)
+  ; This creature gets +1/+1 for each creature card in your graveyard.
+  (static (affect this
+    (modify-pt (count (cards-in you graveyard creature)) (count (cards-in you graveyard creature))))))

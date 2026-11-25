@@ -1,0 +1,7 @@
+name: Arcane Encyclopedia
+oracle_id: d91ea728-2d69-42cb-bb5d-e2b058f0d7b1
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Book
+oracle_text:
+  {3}, {T}: Draw a card.

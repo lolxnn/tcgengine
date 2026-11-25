@@ -1,0 +1,5 @@
+name: Satyr Enchanter
+oracle_id: aa321138-b1a7-4b8e-a2ca-b9ce65704e92
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Satyr Enchanter’s triggered ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

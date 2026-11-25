@@ -1,0 +1,8 @@
+name: Liliana's Elite
+oracle_id: b6492082-d0ef-4f7c-a4b1-f8ecf6eb0890
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  This creature gets +1/+1 for each creature card in your graveyard.

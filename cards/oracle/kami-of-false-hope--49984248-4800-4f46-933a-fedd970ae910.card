@@ -1,0 +1,9 @@
+(card "Kami of False Hope"
+  (oracle-id "49984248-4800-4f46-933a-fedd970ae910")
+  (cost {W})
+  (types creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; Sacrifice this creature: Prevent all combat damage that would be dealt this turn.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (effect :end-of-turn (prevent (dealt-damage :combat)))))

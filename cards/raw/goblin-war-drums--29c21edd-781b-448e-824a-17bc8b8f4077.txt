@@ -1,0 +1,7 @@
+name: Goblin War Drums
+oracle_id: 29c21edd-781b-448e-824a-17bc8b8f4077
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have menace. (They can't be blocked except by two or more creatures.)

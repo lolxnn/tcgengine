@@ -1,0 +1,5 @@
+name: Abnormal Endurance
+oracle_id: edbf1b87-2d1e-47e6-a04e-a2b1646af7d9
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Abnormal Endurance's effect works only once. If the targeted creature dies and is then returned to the battlefield, it's considered to be a new creature. If that new creature dies, it won't come back.

@@ -783,6 +783,7 @@ single/lea/CircleOfProtectionTest.java::test_DamageOnYou_Prevent
 single/lea/CircleOfProtectionTest.java::test_NoSourceOfCircleColor_NoPrevent
 single/lea/ManabarbsTest.java::testMultiTriggers
 single/leg/JuxtaposeTest.java::test_AI_ExchangeTiedCreatures
+single/leg/JuxtaposeTest.java::test_ExchangeTiedCreatureWithShroud
 single/lrw/AquitectsWillTest.java::testProduceBlueDuringCast
 single/lrw/AquitectsWillTest.java::testProduceBlueOutsideCast
 single/lrw/DistantMelodyTest.java::testDrawsForChosenCreatureType

@@ -1,0 +1,6 @@
+(card "Goblin War Drums"
+  (oracle-id "29c21edd-781b-448e-824a-17bc8b8f4077")
+  (cost {2}{R})
+  (types enchantment)
+  ; Creatures you control have menace. (They can't be blocked except by two or more creatures.)
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword menace)))))

@@ -1,0 +1,8 @@
+(card "Satyr Enchanter"
+  (oracle-id "aa321138-b1a7-4b8e-a2ca-b9ce65704e92")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes satyr druid)
+  (pt 2 2)
+  ; Whenever you cast an enchantment spell, draw a card.
+  (triggered (casts s enchantment :by you) (draw you 1)))

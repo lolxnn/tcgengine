@@ -1,0 +1,10 @@
+(card "Yew Spirit"
+  (oracle-id "0333cb81-5f44-4f31-9ee7-725e4f6af7b3")
+  (cost {4}{G})
+  (types creature)
+  (subtypes spirit treefolk)
+  (pt 3 3)
+  ; {2}{G}{G}: This creature gets +X/+X until end of turn, where X is its power.
+  (activated (cost {2}{G}{G})
+    (let n (power this))
+    (if (> n 0) (effect :end-of-turn (affect this (modify-pt n n))))))

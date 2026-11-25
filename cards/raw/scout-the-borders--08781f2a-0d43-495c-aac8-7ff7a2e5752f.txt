@@ -1,0 +1,7 @@
+name: Scout the Borders
+oracle_id: 08781f2a-0d43-495c-aac8-7ff7a2e5752f
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Reveal the top five cards of your library. You may put a creature or land card from among them into your hand. Put the rest into your graveyard.

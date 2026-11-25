@@ -1,0 +1,6 @@
+(card "Fountain of Youth"
+  (oracle-id "b906923c-9997-4da5-a05e-53eb4d2dff32")
+  (cost {0})
+  (types artifact)
+  ; {2}, {T}: You gain 1 life.
+  (activated (cost {2} (tap)) (gain-life you 1)))

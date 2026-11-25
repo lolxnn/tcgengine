@@ -1,0 +1,8 @@
+name: Hammerhead, Maggia Boss
+oracle_id: 2ff5a5ed-d6db-4dfa-b1fd-38ad872ad30a
+layout: normal
+mana_cost: {1}{B}
+type_line: Legendary Creature — Human Rogue Villain
+power/toughness: 2/1
+oracle_text:
+  Sacrifice another creature or artifact: Put a +1/+1 counter on Hammerhead.

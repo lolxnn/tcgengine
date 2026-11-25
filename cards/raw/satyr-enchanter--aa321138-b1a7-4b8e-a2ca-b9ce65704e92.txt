@@ -1,0 +1,8 @@
+name: Satyr Enchanter
+oracle_id: aa321138-b1a7-4b8e-a2ca-b9ce65704e92
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Creature — Satyr Druid
+power/toughness: 2/2
+oracle_text:
+  Whenever you cast an enchantment spell, draw a card.

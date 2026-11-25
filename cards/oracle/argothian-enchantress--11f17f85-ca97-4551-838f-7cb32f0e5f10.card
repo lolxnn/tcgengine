@@ -1,0 +1,10 @@
+(card "Argothian Enchantress"
+  (oracle-id "11f17f85-ca97-4551-838f-7cb32f0e5f10")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 0 1)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud)
+  ; Whenever you cast an enchantment spell, draw a card.
+  (triggered (casts s enchantment :by you) (draw you 1)))
