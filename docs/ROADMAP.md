@@ -107,6 +107,18 @@ the engine can express far more cards than are written.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 
+**Online play for friends** (adopted 2026-11-25; design: `docs/architectures/multiplayer.md`). Phases, each with what
+makes it done:
+- A. The n-seat session: seats as data in `tcg-play` and the page, each seat's own view (today a seat's state carries
+  the decider's options, and `recent` is built from every event), Commander setup and the command zone, automation
+  for one seat only. Done: four seats play a full Commander game in one browser, and local play is unchanged.
+- B. The history, branches and synchronization (`tcg-net`, no I/O). Done: simulated peers under loss, reordering,
+  splits, reloads and racing rewinds end with equal hashes or an explicit freeze; in the gate.
+- C. WebRTC mesh and the relay. Done: Chrome and Firefox finish a game through reloads and a blocked pair.
+- D. The four-player board, the lobby, the deck check (cards of a deck we can't play are named). Done: the group plays
+  a game.
+- E. The history tree and rewinds in the page, TURN if needed. Done: an evening without losing a game.
+
 **Open rules cases** (2026-11-24): 104.3f; 506.3a for `(move … :attacking)` and tokens; 506.4d; `some-player` over
 players who left, and 800.4i's "last turn" limit (Mindbreak Trap); an `instead`'s other events are batches of their
 own; an as-enters `choose` offers the entering object (614.13a); `:while (holds …)` and phasing (702.26f); `except`
