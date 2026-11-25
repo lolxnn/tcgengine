@@ -1,0 +1,11 @@
+name: Valley Floodcaller
+oracle_id: 4879c8f0-8832-4290-bc71-9838940f75cd
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Otter Wizard
+power/toughness: 2/2
+oracle_text:
+  Flash
+  You may cast noncreature spells as though they had flash.
+  Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them.
+keywords: Flash

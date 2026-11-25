@@ -1,0 +1,6 @@
+name: Seize the Spoils
+oracle_id: 58f83528-9110-4895-b5ea-51b90af30a8d
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): You must discard exactly one card to cast Seize the Spoils; you can't cast it without discarding a card, and you can't discard additional cards.
+- 2026-03-20 (wotc): You must discard exactly one card to cast Seize the Spoils; you can't cast it without discarding a card, and you can't discard additional cards.

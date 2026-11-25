@@ -1,0 +1,7 @@
+name: Goblin Electromancer
+oracle_id: 81f06f84-1580-43c0-89d5-08d34541a519
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): Two Goblin Electromancers will make instant and sorcery spells you cast cost {2} less to cast, and so on.
+- 2018-10-05 (wotc): Goblin Electromancer's effect reduces only generic mana in the spell's total cost.
+- 2018-10-05 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions. The mana value of the spell remains unchanged, no matter what the total cost to cast it was.

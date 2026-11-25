@@ -1,0 +1,8 @@
+name: Void Rend
+oracle_id: 713f16db-95ec-479e-a48c-7a69f7668d7f
+layout: normal
+mana_cost: {W}{U}{B}
+type_line: Instant
+oracle_text:
+  This spell can't be countered.
+  Destroy target nonland permanent.

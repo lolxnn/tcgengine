@@ -1,0 +1,9 @@
+(card "Jungle Hollow"
+  (oracle-id "6de714e1-446d-4fb9-9e3d-bcd3ec6af9ca")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; When this land enters, you gain 1 life.
+  (triggered (enters x (is this)) (gain-life you 1))
+  ; {T}: Add {B} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of B G))))

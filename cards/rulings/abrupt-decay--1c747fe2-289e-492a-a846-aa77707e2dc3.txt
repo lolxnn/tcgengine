@@ -1,0 +1,8 @@
+name: Abrupt Decay
+oracle_id: 1c747fe2-289e-492a-a846-aa77707e2dc3
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): A spell or ability that counters spells can still target Abrupt Decay. When that spell or ability resolves, Abrupt Decay won't be countered, but any additional effects of the countering spell or ability will still happen.
+- 2021-03-19 (wotc): If a permanent has {X} in its mana cost, X is considered to be 0.
+- 2021-03-19 (wotc): The mana value of a token that isn't a copy of another object is 0. A token that is a copy of another object has the same mana cost as that object.
+- 2024-04-12 (wotc): If you target a creature with ward, you may still pay the ward cost, but Abrupt Decay won't be countered even if you don't.

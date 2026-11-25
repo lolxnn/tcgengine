@@ -1,0 +1,5 @@
+(card "Overflowing Basin"
+  (oracle-id "5ac8e01c-b0a7-4855-a122-1cd26b07c4a5")
+  (types land)
+  ; {1}, {T}: Add {G}{U}.
+  (activated (cost {1} (tap)) (add-mana you {G}{U})))

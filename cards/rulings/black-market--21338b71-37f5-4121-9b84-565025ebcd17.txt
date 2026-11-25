@@ -1,0 +1,5 @@
+name: Black Market
+oracle_id: 21338b71-37f5-4121-9b84-565025ebcd17
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Getting the mana is not optional.

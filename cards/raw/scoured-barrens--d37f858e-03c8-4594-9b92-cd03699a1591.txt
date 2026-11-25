@@ -1,0 +1,9 @@
+name: Scoured Barrens
+oracle_id: d37f858e-03c8-4594-9b92-cd03699a1591
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {W} or {B}.

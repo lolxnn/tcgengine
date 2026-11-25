@@ -1,0 +1,8 @@
+name: Wood Elves
+oracle_id: 8973bd99-20f8-4867-90ef-50392147ee1b
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Scout
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, search your library for a Forest card, put that card onto the battlefield, then shuffle.

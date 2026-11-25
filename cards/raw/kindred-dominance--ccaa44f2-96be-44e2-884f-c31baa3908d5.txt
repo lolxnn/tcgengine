@@ -1,0 +1,7 @@
+name: Kindred Dominance
+oracle_id: ccaa44f2-96be-44e2-884f-c31baa3908d5
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Choose a creature type. Destroy all creatures that aren't of the chosen type.

@@ -1,0 +1,16 @@
+(card "Revitalizing Repast"
+  (oracle-id "8dd6d060-d023-48a6-85cb-7a5521b6257b")
+  (layout modal-dfc)
+  (cost {B/G})
+  (types instant)
+  ; Put a +1/+1 counter on target creature. It gains indestructible until end of turn.
+  (spell
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (effect :end-of-turn (affect t (add-ability (keyword indestructible)))))
+  (back-face "Old-Growth Grove"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {B} or {G}.
+    (activated (cost (tap)) (add-mana you (one-of B G)))))

@@ -1,0 +1,5 @@
+(card "Ferrous Lake"
+  (oracle-id "62c15af0-40e1-407d-b056-7a3d909e3fdb")
+  (types land)
+  ; {1}, {T}: Add {U}{R}.
+  (activated (cost {1} (tap)) (add-mana you {U}{R})))

@@ -1,0 +1,8 @@
+name: Meteor Golem
+oracle_id: d9f11aa1-9219-42a8-85a9-a8f204160706
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Golem
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, destroy target nonland permanent an opponent controls.

@@ -1,0 +1,5 @@
+name: Leyline of Anticipation
+oracle_id: 9dc65ffe-17fc-4280-b4bd-78073ac7e12b
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): A player's "opening hand" is the hand of cards the player has after all players have taken mulligans. If players have any cards in hand that allow actions to be taken with them from a player's opening hand, the starting player takes all such actions first in any order, followed by each other player in turn order. Then the first turn begins.

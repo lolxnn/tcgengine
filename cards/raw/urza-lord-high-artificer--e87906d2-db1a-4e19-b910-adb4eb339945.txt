@@ -1,0 +1,10 @@
+name: Urza, Lord High Artificer
+oracle_id: e87906d2-db1a-4e19-b910-adb4eb339945
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 1/4
+oracle_text:
+  When Urza enters, create a 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."
+  Tap an untapped artifact you control: Add {U}.
+  {5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.

@@ -1,0 +1,6 @@
+name: High Tide
+oracle_id: dc671205-f2fa-454f-9957-921a6069ad53
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): The delayed triggered ability refers to any land with the land type Island, not just those named Island.
+- 2022-12-08 (wotc): The effect applies even if the Island in question entered the battlefield after High Tide resolved.

@@ -1,0 +1,14 @@
+(card "Whip of Erebos"
+  (oracle-id "53987a39-c18c-4c13-b1ea-fd1b2a369f9e")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types enchantment artifact)
+  ; Creatures you control have lifelink.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword lifelink))))
+  ; {2}{B}{B}, {T}: Return target creature card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step. If it would leave the battlefield, exile it instead of putting it anywhere else. Activate only as a sorcery.
+  (activated (cost {2}{B}{B} (tap)) :sorcery
+    (target c (cards-in you graveyard creature))
+    (as e (move c :to battlefield))
+    (effect :forever (affect e (add-ability (keyword haste))))
+    (effect :forever (replace (moves h (is e) :from battlefield) (modify (to exile))))
+    (delayed (step-begins end) :once (exile e))))

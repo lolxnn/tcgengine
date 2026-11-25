@@ -1,0 +1,5 @@
+name: Champion's Helm
+oracle_id: c01aafb8-3da5-4eb1-8731-2a223e747d63
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): It's possible for a Champion's Helm you control to be attached to a creature an opponent controls (if an opponent gains control of your equipped creature, for example). In this case, the creature couldn't be the target of spells or abilities you control, as you are an opponent of the controller of the creature with hexproof.

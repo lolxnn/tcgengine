@@ -1,0 +1,7 @@
+name: Narset's Reversal
+oracle_id: d55f6c70-321f-4fb4-bd33-0850ae1a7c36
+layout: normal
+mana_cost: {U}{U}
+type_line: Instant
+oracle_text:
+  Copy target instant or sorcery spell, then return it to its owner's hand. You may choose new targets for the copy.

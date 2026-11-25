@@ -1,0 +1,8 @@
+name: Vanquish the Horde
+oracle_id: a332e80a-dc51-4dc6-bc85-e114a1c6fdb8
+layout: normal
+mana_cost: {6}{W}{W}
+type_line: Sorcery
+oracle_text:
+  This spell costs {1} less to cast for each creature on the battlefield.
+  Destroy all creatures.

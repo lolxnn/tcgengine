@@ -1,0 +1,5 @@
+name: Steel Overseer
+oracle_id: 986ae327-f433-4c58-93dc-afc544b9bfcb
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): Steel Overseer's ability puts a +1/+1 counter on each artifact creature you control, including Steel Overseer.

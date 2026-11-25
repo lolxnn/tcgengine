@@ -1,0 +1,20 @@
+(card "Urza, Lord High Artificer"
+  (oracle-id "e87906d2-db1a-4e19-b910-adb4eb339945")
+  (cost {2}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer)
+  (pt 1 4)
+  ; When Urza enters, create a 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."
+  (triggered (enters x (is this))
+    (create-tokens 1
+      (token "Construct" (types artifact creature) (subtypes construct) (pt 0 0)
+        (static (affect this (modify-pt (count (permanents (and artifact (controlled-by you))))
+                                        (count (permanents (and artifact (controlled-by you))))))))))
+  ; Tap an untapped artifact you control: Add {U}.
+  (activated (cost (tap-untapped a (permanents (and artifact (controlled-by you))))) (add-mana you {U}))
+  ; {5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.
+  (activated (cost {5})
+    (shuffle you)
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play :free)))))

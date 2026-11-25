@@ -1,0 +1,11 @@
+name: Thought Monitor
+oracle_id: 9deded8b-cec4-4ede-a50b-131404d456d4
+layout: normal
+mana_cost: {6}{U}
+type_line: Artifact Creature — Construct
+power/toughness: 2/2
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  Flying
+  When this creature enters, draw two cards.
+keywords: Flying, Affinity

@@ -1,0 +1,10 @@
+name: Danitha Capashen, Paragon
+oracle_id: 4b6377da-83e7-4519-9582-16a9c16b8faa
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  First strike, vigilance, lifelink
+  Aura and Equipment spells you cast cost {1} less to cast.
+keywords: Lifelink, Vigilance, First strike

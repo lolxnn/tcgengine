@@ -590,7 +590,12 @@ impl State {
             }
             Event::Link { source, object, auto } => self.core.links.push((*source, *object, *auto)),
             // 702.26b: treated as though it doesn't exist; no zone change.
-            Event::EndTurn => self.core.ending = true,
+            // 725.1a: abilities that triggered before the process began and aren't on the stack yet
+            // cease to exist (those its own events trigger are found after this batch, 725.1f).
+            Event::EndTurn => {
+                self.core.triggers.clear();
+                self.core.ending = true;
+            }
             Event::CoinFlip { won, .. } => *won = Some(self.core.rng.below(2) == 0),
             Event::DieRoll { sides, result, .. } => {
                 *result = (*sides > 0).then(|| 1 + self.core.rng.below(u64::from(*sides)) as u32);

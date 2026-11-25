@@ -1,0 +1,11 @@
+name: Kaya's Ghostform
+oracle_id: b15c6203-6311-44eb-916d-a4c271960c74
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): If Kaya’s Ghostform and the enchanted permanent are both put into graveyards and/or exiled at the same time, the enchanted permanent will be returned to the battlefield.
+- 2019-05-03 (wotc): If Kaya’s Ghostform enchants a permanent you control but don’t own, that permanent will return to the battlefield under your control when it dies or is exiled. In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. If you leave the game, any creatures you control from Kaya’s Ghostform’s effect are exiled.
+- 2019-05-03 (wotc): If an effect exiles the enchanted permanent and immediately returns it to the battlefield, the last ability of Kaya’s Ghostform triggers but will have no effect. If an effect exiles the enchanted permanent and would return it to the battlefield at a later time, Kaya’s Ghostform will return that card to the battlefield and it won’t be returned later.
+- 2019-05-03 (wotc): If another player gains control of the enchanted permanent, Kaya’s Ghostform will be put into your graveyard.
+- 2019-05-03 (wotc): If the enchanted permanent is put into a graveyard or exile but leaves that zone before the last ability of Kaya’s Ghostform resolves, that card stays in its new zone, even if that zone is also a graveyard or exile. You don’t return it to the battlefield.
+- 2019-05-03 (wotc): Kaya’s Ghostform can enchant a token, but its last ability won’t return the token to the battlefield.
+- 2019-05-03 (wotc): Kaya’s Ghostform is put into your graveyard once the enchanted permanent leaves the battlefield. It doesn’t return to the battlefield with that permanent.

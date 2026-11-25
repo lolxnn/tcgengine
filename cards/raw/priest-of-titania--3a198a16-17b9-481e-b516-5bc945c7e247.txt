@@ -1,0 +1,8 @@
+name: Priest of Titania
+oracle_id: 3a198a16-17b9-481e-b516-5bc945c7e247
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {G} for each Elf on the battlefield.

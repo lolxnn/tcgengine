@@ -1,0 +1,9 @@
+name: Reflections of Littjara
+oracle_id: c3fdfb94-2d10-4743-864c-a59fdd57d8b7
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): As a copy of a permanent spell resolves, it's put onto the battlefield as a token rather than putting a copy of the spell onto the battlefield. The rules that apply to a permanent spell becoming a permanent apply to a copy of a spell becoming a token.
+- 2021-02-05 (wotc): If a spell has the kindred card type and the chosen creature type, Reflections of Littjara will copy it.
+- 2021-02-05 (wotc): The token that a resolving copy of a permanent spell becomes isn't "created." Abilities that refer to a copy being created won't interact with the copy resolving.
+- 2021-02-05 (wotc): The triggered ability and the copy it creates will resolve before the spell that caused the ability to trigger.
+- 2021-02-05 (wotc): You must choose an existing creature type, such as Zombie or Angel. You can't choose card types (e.g., artifact) or supertypes (e.g., snow).

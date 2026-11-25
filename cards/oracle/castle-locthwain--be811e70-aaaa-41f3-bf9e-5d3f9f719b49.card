@@ -1,0 +1,14 @@
+(card "Castle Locthwain"
+  (oracle-id "be811e70-aaaa-41f3-bf9e-5d3f9f719b49")
+  (types land)
+  ; This land enters tapped unless you control a Swamp.
+  (static
+    (replace (enters h (is this))
+      :if (not (exists (permanents (and (subtype swamp) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; {1}{B}{B}, {T}: Draw a card, then you lose life equal to the number of cards in your hand.
+  (activated (cost {1}{B}{B} (tap))
+    (draw you 1)
+    (lose-life you (count (cards-in you hand)))))

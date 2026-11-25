@@ -1,0 +1,8 @@
+name: Reflections of Littjara
+oracle_id: c3fdfb94-2d10-4743-864c-a59fdd57d8b7
+layout: normal
+mana_cost: {4}{U}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose a creature type.
+  Whenever you cast a spell of the chosen type, copy that spell. (A copy of a permanent spell becomes a token.)

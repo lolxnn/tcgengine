@@ -1,0 +1,5 @@
+name: Hellkite Tyrant
+oracle_id: d9b066ff-9519-415c-ae17-bfea703c9889
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): If you don't control twenty or more artifacts at the beginning of your upkeep, Hellkite Tyrant's last ability won't trigger. If it does trigger, it will check again when it tries to resolve. If you don't control twenty or more artifacts at that time, the ability will do nothing.

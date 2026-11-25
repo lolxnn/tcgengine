@@ -1,0 +1,9 @@
+(card "Thornspire Verge"
+  (oracle-id "e861bc08-4f0b-4d22-9b85-9d20227fd5b4")
+  (types land)
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; {T}: Add {G}. Activate only if you control a Mountain or a Forest.
+  (activated (cost (tap))
+    :if (exists (permanents (and (or (subtype mountain) (subtype forest)) (controlled-by you))))
+    (add-mana you {G})))

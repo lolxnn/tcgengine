@@ -1,0 +1,10 @@
+name: Bloodthirsty Conqueror
+oracle_id: fd505c02-c59e-476d-8e88-35da862ddc23
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Vampire Knight
+power/toughness: 5/5
+oracle_text:
+  Flying, deathtouch
+  Whenever an opponent loses life, you gain that much life. (Damage causes loss of life.)
+keywords: Deathtouch, Flying

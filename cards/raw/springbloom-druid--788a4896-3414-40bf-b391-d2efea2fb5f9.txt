@@ -1,0 +1,8 @@
+name: Springbloom Druid
+oracle_id: 788a4896-3414-40bf-b391-d2efea2fb5f9
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, you may sacrifice a land. If you do, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.

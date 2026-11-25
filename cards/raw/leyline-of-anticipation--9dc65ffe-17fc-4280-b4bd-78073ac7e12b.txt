@@ -1,0 +1,8 @@
+name: Leyline of Anticipation
+oracle_id: 9dc65ffe-17fc-4280-b4bd-78073ac7e12b
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment
+oracle_text:
+  If this card is in your opening hand, you may begin the game with it on the battlefield.
+  You may cast spells as though they had flash.

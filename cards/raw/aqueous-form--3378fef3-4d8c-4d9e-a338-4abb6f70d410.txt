@@ -1,0 +1,10 @@
+name: Aqueous Form
+oracle_id: 3378fef3-4d8c-4d9e-a338-4abb6f70d410
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature can't be blocked.
+  Whenever enchanted creature attacks, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+keywords: Enchant, Scry

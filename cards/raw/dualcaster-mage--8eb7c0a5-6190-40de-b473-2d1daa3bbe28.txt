@@ -1,0 +1,10 @@
+name: Dualcaster Mage
+oracle_id: 8eb7c0a5-6190-40de-b473-2d1daa3bbe28
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  Flash
+  When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.
+keywords: Flash

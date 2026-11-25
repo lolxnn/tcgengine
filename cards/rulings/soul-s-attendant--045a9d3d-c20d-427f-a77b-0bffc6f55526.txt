@@ -1,0 +1,5 @@
+name: Soul's Attendant
+oracle_id: 045a9d3d-c20d-427f-a77b-0bffc6f55526
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): If Soul's Attendant and another creature enter at the same time, Soul's Attendant's ability will trigger.

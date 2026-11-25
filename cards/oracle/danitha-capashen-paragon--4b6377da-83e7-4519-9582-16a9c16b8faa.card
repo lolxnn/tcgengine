@@ -1,0 +1,13 @@
+(card "Danitha Capashen, Paragon"
+  (oracle-id "4b6377da-83e7-4519-9582-16a9c16b8faa")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; First strike, vigilance, lifelink
+  (keyword first-strike)
+  (keyword vigilance)
+  (keyword lifelink)
+  ; Aura and Equipment spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (or (subtype aura) (subtype equipment)) (controlled-by you)) 1)))

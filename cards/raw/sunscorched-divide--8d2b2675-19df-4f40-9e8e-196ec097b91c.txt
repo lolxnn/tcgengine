@@ -1,0 +1,7 @@
+name: Sunscorched Divide
+oracle_id: 8d2b2675-19df-4f40-9e8e-196ec097b91c
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {1}, {T}: Add {R}{W}.

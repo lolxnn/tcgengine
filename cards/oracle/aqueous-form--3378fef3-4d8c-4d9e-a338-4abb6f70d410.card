@@ -1,0 +1,11 @@
+(card "Aqueous Form"
+  (oracle-id "3378fef3-4d8c-4d9e-a338-4abb6f70d410")
+  (cost {U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature can't be blocked.
+  (static (affect (enchanted) (unblockable)))
+  ; Whenever enchanted creature attacks, scry 1.
+  (triggered (attacks x (is (enchanted))) (scry you 1)))

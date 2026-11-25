@@ -1,0 +1,7 @@
+name: Overflowing Basin
+oracle_id: 5ac8e01c-b0a7-4855-a122-1cd26b07c4a5
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {1}, {T}: Add {G}{U}.

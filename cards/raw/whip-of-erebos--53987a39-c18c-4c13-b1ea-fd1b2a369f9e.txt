@@ -1,0 +1,8 @@
+name: Whip of Erebos
+oracle_id: 53987a39-c18c-4c13-b1ea-fd1b2a369f9e
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Enchantment Artifact
+oracle_text:
+  Creatures you control have lifelink.
+  {2}{B}{B}, {T}: Return target creature card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step. If it would leave the battlefield, exile it instead of putting it anywhere else. Activate only as a sorcery.

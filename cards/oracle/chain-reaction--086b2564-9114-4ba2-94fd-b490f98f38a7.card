@@ -1,0 +1,8 @@
+(card "Chain Reaction"
+  (oracle-id "086b2564-9114-4ba2-94fd-b490f98f38a7")
+  (cost {2}{R}{R})
+  (types sorcery)
+  ; Chain Reaction deals X damage to each creature, where X is the number of creatures on the battlefield.
+  (spell
+    (let n (count (permanents creature)))
+    (together (for-each c (permanents creature) (damage this n c)))))

@@ -1,0 +1,9 @@
+(card "Bleachbone Verge"
+  (oracle-id "2b8144a0-08d2-4c28-9fd7-5d90f90105e4")
+  (types land)
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; {T}: Add {W}. Activate only if you control a Plains or a Swamp.
+  (activated (cost (tap))
+    :if (exists (permanents (and (or (subtype plains) (subtype swamp)) (controlled-by you))))
+    (add-mana you {W})))

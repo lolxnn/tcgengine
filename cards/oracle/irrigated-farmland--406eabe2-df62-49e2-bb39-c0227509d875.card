@@ -1,0 +1,9 @@
+(card "Irrigated Farmland"
+  (oracle-id "406eabe2-df62-49e2-bb39-c0227509d875")
+  (types land)
+  (subtypes plains island)
+  ; ({T}: Add {W} or {U}.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

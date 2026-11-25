@@ -1,0 +1,11 @@
+name: Liliana, Dreadhorde General
+oracle_id: 5e958212-6a5b-4288-8d31-f1572619d7dc
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Legendary Planeswalker — Liliana
+loyalty: 6
+oracle_text:
+  Whenever a creature you control dies, draw a card.
+  +1: Create a 2/2 black Zombie creature token.
+  −4: Each player sacrifices two creatures of their choice.
+  −9: Each opponent chooses a permanent they control of each permanent type and sacrifices the rest.

@@ -1,0 +1,10 @@
+name: Champion's Helm
+oracle_id: c01aafb8-3da5-4eb1-8731-2a223e747d63
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2.
+  As long as equipped creature is legendary, it has hexproof. (It can't be the target of spells or abilities your opponents control.)
+  Equip {1}
+keywords: Equip

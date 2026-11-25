@@ -1,0 +1,7 @@
+name: Viridescent Bog
+oracle_id: 6bd6d259-1af7-4dff-a79c-48a616d2a36e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {1}, {T}: Add {B}{G}.

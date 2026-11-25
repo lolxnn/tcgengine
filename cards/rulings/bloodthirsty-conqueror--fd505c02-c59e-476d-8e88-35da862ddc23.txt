@@ -1,0 +1,6 @@
+name: Bloodthirsty Conqueror
+oracle_id: fd505c02-c59e-476d-8e88-35da862ddc23
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Damage dealt to an opponent causes that opponent to lose life. An opponent paying life also causes loss of life.
+- 2024-11-08 (wotc): If you and an opponent both lose life simultaneously, and this causes your life total to become 0 or less, you'll lose the game before Bloodthirsty Conqueror's triggered ability can resolve.

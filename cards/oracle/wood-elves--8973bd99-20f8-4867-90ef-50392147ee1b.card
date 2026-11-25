@@ -1,0 +1,11 @@
+(card "Wood Elves"
+  (oracle-id "8973bd99-20f8-4867-90ef-50392147ee1b")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf scout)
+  (pt 1 1)
+  ; When this creature enters, search your library for a Forest card, put that card onto the battlefield, then shuffle.
+  (triggered (enters x (is this))
+    (search c you library (subtype forest) 1)
+    (move c :to battlefield)
+    (shuffle you)))

@@ -1,0 +1,7 @@
+name: Grim Tutor
+oracle_id: e62f8d69-a559-4f13-a5c9-5fb750b4af2c
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Search your library for a card, put that card into your hand, then shuffle. You lose 3 life.

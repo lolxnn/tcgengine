@@ -1,0 +1,8 @@
+name: Sylvan Safekeeper
+oracle_id: bddf8f4a-3149-4dd6-a9e5-7747e7e45a1c
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)

@@ -1,0 +1,13 @@
+(card "Dualcaster Mage"
+  (oracle-id "8eb7c0a5-6190-40de-b473-2d1daa3bbe28")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.
+  (triggered (enters x (is this))
+    (target t (spells (or instant sorcery)))
+    (as c (copy-spell t))
+    (choose-new-targets c)))

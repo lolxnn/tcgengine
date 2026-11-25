@@ -1,0 +1,8 @@
+name: Riverpyre Verge
+oracle_id: 510a6ac5-f098-4145-ac07-771b1b6f7cdf
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {R}.
+  {T}: Add {U}. Activate only if you control an Island or a Mountain.

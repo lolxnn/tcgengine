@@ -1,0 +1,6 @@
+name: Spelunking
+oracle_id: 2962fe4c-bf48-454b-8a6b-0f8253352ae8
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If Spelunking would enter the battlefield at the same time a land you control would enter the battlefield tapped, that land still enters the battlefield tapped.
+- 2023-11-10 (wotc): If a land has an ability that says it enters the battlefield tapped, you choose the order in which that ability's effect and Spelunking's effect apply. This means you can choose to have the land enter tapped or untapped. If a land you control is simply put onto the battlefield tapped without a replacement effect being applied, it always enters untapped if you control Spelunking.

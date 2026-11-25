@@ -1,0 +1,10 @@
+name: Elspeth, Sun's Champion
+oracle_id: 05e6b243-48a6-4a42-bc5f-413441de9c33
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Legendary Planeswalker — Elspeth
+loyalty: 4
+oracle_text:
+  +1: Create three 1/1 white Soldier creature tokens.
+  −3: Destroy all creatures with power 4 or greater.
+  −7: You get an emblem with "Creatures you control get +2/+2 and have flying."

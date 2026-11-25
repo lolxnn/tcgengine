@@ -1,0 +1,10 @@
+(card "Meteor Golem"
+  (oracle-id "d9f11aa1-9219-42a8-85a9-a8f204160706")
+  (cost {7})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 3 3)
+  ; When this creature enters, destroy target nonland permanent an opponent controls.
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (destroy t)))

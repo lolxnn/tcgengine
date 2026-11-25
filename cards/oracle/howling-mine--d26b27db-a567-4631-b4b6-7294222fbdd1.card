@@ -1,0 +1,7 @@
+(card "Howling Mine"
+  (oracle-id "d26b27db-a567-4631-b4b6-7294222fbdd1")
+  (cost {2})
+  (types artifact)
+  ; At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.
+  ; (On resolution, as it last existed if it has left, 608.2h.)
+  (triggered (step-begins draw) :if (was this untapped) (draw (active-player) 1)))

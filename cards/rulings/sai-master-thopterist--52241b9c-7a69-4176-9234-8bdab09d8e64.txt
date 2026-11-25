@@ -1,0 +1,5 @@
+name: Sai, Master Thopterist
+oracle_id: 52241b9c-7a69-4176-9234-8bdab09d8e64
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Sai's triggered ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

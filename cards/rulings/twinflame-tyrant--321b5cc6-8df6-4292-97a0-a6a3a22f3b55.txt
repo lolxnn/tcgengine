@@ -1,0 +1,7 @@
+name: Twinflame Tyrant
+oracle_id: 321b5cc6-8df6-4292-97a0-a6a3a22f3b55
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If another effect (or effects) modifies how much damage a source you control would deal—by preventing some of it, for example—the player being dealt damage or the controller of the permanent being dealt damage chooses the order in which any such effects (including Twinflame Tyrant's) apply. If all of the damage is prevented, Twinflame Tyrant's effect no longer applies.
+- 2024-11-08 (wotc): If damage dealt by a source you control is being divided or assigned among multiple permanents and/or players, that damage is divided or assigned before doubling. For example, if you attack with a 5/5 creature with trample and it's blocked by a 2/2 creature, you can assign 2 damage to the blocker and 3 damage to the defending player. Those amounts are then doubled to 4 and 6, respectively.
+- 2024-11-08 (wotc): The damage is dealt by the same source as the original source of damage. The doubled damage isn't dealt by Twinflame Tyrant unless it was the original source of damage.

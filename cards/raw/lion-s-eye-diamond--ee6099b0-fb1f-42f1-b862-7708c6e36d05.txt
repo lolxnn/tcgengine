@@ -1,0 +1,7 @@
+name: Lion's Eye Diamond
+oracle_id: ee6099b0-fb1f-42f1-b862-7708c6e36d05
+layout: normal
+mana_cost: {0}
+type_line: Artifact
+oracle_text:
+  Discard your hand, Sacrifice this artifact: Add three mana of any one color. Activate only as an instant.

@@ -1,0 +1,9 @@
+(card "Steel Overseer"
+  (oracle-id "986ae327-f433-4c58-93dc-afc544b9bfcb")
+  (cost {2})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 1 1)
+  ; {T}: Put a +1/+1 counter on each artifact creature you control.
+  (activated (cost (tap))
+    (put-counters (permanents (and artifact creature (controlled-by you))) +1/+1 1)))

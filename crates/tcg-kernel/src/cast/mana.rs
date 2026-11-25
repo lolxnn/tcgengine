@@ -670,7 +670,13 @@ impl Game {
             }
             let cost = self.mana_ability_cost(a);
             if !cost.parts.contains(&CostPart::Tap) {
-                if cost.mana.is_some() {
+                // It can be activated as long as its cost can be paid (605.3a; Urza taps each
+                // artifact): how often isn't known, unless it sacrifices itself.
+                let once = cost.parts.iter().any(|part| {
+                    matches!(part, CostPart::Sacrifice { from, .. }
+                        if self.eval(Ctx { this: o, you: p, it: None }, &[], from).objects() == [o])
+                });
+                if cost.mana.is_some() || !once {
                     unknown = true;
                 }
                 units.extend(core::iter::repeat_n(widen(mask), n as usize));

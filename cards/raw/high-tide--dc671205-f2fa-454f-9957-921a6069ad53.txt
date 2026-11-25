@@ -1,0 +1,7 @@
+name: High Tide
+oracle_id: dc671205-f2fa-454f-9957-921a6069ad53
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}.

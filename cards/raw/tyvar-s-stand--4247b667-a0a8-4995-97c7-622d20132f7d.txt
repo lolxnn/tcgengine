@@ -1,0 +1,7 @@
+name: Tyvar's Stand
+oracle_id: 4247b667-a0a8-4995-97c7-622d20132f7d
+layout: normal
+mana_cost: {X}{G}
+type_line: Instant
+oracle_text:
+  Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn. (It can't be the target of spells or abilities your opponents control. Damage and effects that say "destroy" don't destroy it.)

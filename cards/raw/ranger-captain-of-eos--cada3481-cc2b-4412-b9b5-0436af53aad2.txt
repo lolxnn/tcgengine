@@ -1,0 +1,9 @@
+name: Ranger-Captain of Eos
+oracle_id: cada3481-cc2b-4412-b9b5-0436af53aad2
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Human Soldier Ranger
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, you may search your library for a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.
+  Sacrifice this creature: Your opponents can't cast noncreature spells this turn.

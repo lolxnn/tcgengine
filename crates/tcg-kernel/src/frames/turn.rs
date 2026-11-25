@@ -70,7 +70,8 @@ impl Game {
 
     pub(super) fn step_step(&mut self, step: Step, stage: u8) -> Next {
         let active = self.state.active();
-        let attacking = self.state.combat().is_some_and(|c| !c.attackers.is_empty());
+        // (Declared or put there: also when all were removed from combat since, 506.4.)
+        let attacking = self.state.combat().is_some_and(|c| !c.attackers.is_empty() || !c.removed.is_empty());
         match stage {
             0 => {
                 // 508.8: no attackers, no declare-blockers or combat-damage step.

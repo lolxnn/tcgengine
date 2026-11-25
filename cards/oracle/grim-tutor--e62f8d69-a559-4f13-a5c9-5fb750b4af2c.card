@@ -1,0 +1,11 @@
+(card "Grim Tutor"
+  (oracle-id "e62f8d69-a559-4f13-a5c9-5fb750b4af2c")
+  (cost {1}{B}{B})
+  (types sorcery)
+  ; Search your library for a card, put that card into your hand, then shuffle. You lose 3 life.
+  ; (A search simply for "a card" must find one, 701.23d.)
+  (spell
+    (search-any c you 1)
+    (move c :to hand)
+    (shuffle you)
+    (lose-life you 3)))

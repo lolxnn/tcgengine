@@ -1,0 +1,12 @@
+(card "Kaya's Ghostform"
+  (oracle-id "b15c6203-6311-44eb-916d-a4c271960c74")
+  (cost {B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature or planeswalker you control
+  (enchant (and (or creature planeswalker) (controlled-by you)))
+  ; When enchanted permanent dies or is put into exile, return that card to the battlefield under your control.
+  (triggered (dies d (is (enchanted)))
+    (move (new-object d) :to battlefield :under you))
+  (triggered (moves d (is (enchanted)) :from battlefield :to exile)
+    (move (new-object d) :to battlefield :under you)))

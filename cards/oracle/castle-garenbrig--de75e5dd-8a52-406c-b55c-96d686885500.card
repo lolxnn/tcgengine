@@ -1,0 +1,14 @@
+(card "Castle Garenbrig"
+  (oracle-id "de75e5dd-8a52-406c-b55c-96d686885500")
+  (types land)
+  ; This land enters tapped unless you control a Forest.
+  (static
+    (replace (enters h (is this))
+      :if (not (exists (permanents (and (subtype forest) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {2}{G}{G}, {T}: Add six {G}. Spend this mana only to cast creature spells or activate abilities of creatures.
+  ; (Not abilities of creature cards that aren't on the battlefield: ruling.)
+  (activated (cost {2}{G}{G} (tap))
+    (add-mana you {G}{G}{G}{G}{G}{G} :only (and creature (or spell (in-zone battlefield))))))

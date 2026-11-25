@@ -1,0 +1,9 @@
+(card "Shared Animosity"
+  (oracle-id "a27445db-33f2-4571-98b5-83206b797484")
+  (cost {2}{R})
+  (types enchantment)
+  ; Whenever a creature you control attacks, it gets +1/+0 until end of turn for each other attacking creature that shares a creature type with it.
+  ; (Every attacking creature is counted, whoever controls it, once each: rulings.)
+  (triggered (attacks x (and creature (controlled-by you)))
+    (let n (count (permanents (and creature attacking (not (is x)) (shares-creature-type-with x)))))
+    (effect :end-of-turn (affect x (modify-pt n 0)))))

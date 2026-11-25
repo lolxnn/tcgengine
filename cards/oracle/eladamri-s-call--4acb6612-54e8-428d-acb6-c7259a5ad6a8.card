@@ -1,0 +1,10 @@
+(card "Eladamri's Call"
+  (oracle-id "4acb6612-54e8-428d-acb6-c7259a5ad6a8")
+  (cost {G}{W})
+  (types instant)
+  ; Search your library for a creature card, reveal that card, put it into your hand, then shuffle.
+  (spell
+    (search c you library creature 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

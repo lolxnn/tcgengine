@@ -1,0 +1,9 @@
+(card "Colossus Hammer"
+  (oracle-id "8ec03b88-8d3a-4a32-8b7c-7da59b0c03d0")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +10/+10 and loses flying.
+  (static (affect (enchanted) (modify-pt 10 10) (lose-ability flying)))
+  ; Equip {8} ({8}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {8}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

@@ -1,0 +1,7 @@
+name: Riveteers Overlook
+oracle_id: 5548ff43-e5f6-4a63-8562-a2b1de06d6f5
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  When this land enters, sacrifice it. When you do, search your library for a basic Swamp, Mountain, or Forest card, put it onto the battlefield tapped, then shuffle and you gain 1 life.

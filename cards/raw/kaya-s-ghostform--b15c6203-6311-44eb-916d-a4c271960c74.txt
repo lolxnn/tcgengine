@@ -1,0 +1,9 @@
+name: Kaya's Ghostform
+oracle_id: b15c6203-6311-44eb-916d-a4c271960c74
+layout: normal
+mana_cost: {B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature or planeswalker you control
+  When enchanted permanent dies or is put into exile, return that card to the battlefield under your control.
+keywords: Enchant

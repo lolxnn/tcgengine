@@ -1,0 +1,8 @@
+(card "Goblin Electromancer"
+  (oracle-id "81f06f84-1580-43c0-89d5-08d34541a519")
+  (cost {U}{R})
+  (types creature)
+  (subtypes goblin wizard)
+  (pt 2 2)
+  ; Instant and sorcery spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (or instant sorcery) (controlled-by you)) 1)))

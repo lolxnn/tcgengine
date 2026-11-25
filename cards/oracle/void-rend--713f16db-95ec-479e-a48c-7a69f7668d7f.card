@@ -1,0 +1,10 @@
+(card "Void Rend"
+  (oracle-id "713f16db-95ec-479e-a48c-7a69f7668d7f")
+  (cost {W}{U}{B})
+  (types instant)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Destroy target nonland permanent.
+  (spell
+    (target t (permanents (not land)))
+    (destroy t)))

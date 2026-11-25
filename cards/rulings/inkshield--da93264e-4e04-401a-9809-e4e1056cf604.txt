@@ -1,0 +1,5 @@
+name: Inkshield
+oracle_id: da93264e-4e04-401a-9809-e4e1056cf604
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If multiple damage prevention effects would apply to combat damage that would be dealt to you, you get to choose the order the prevention effects are applied in.

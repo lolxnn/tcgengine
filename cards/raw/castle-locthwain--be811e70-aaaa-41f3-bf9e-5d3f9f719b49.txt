@@ -1,0 +1,9 @@
+name: Castle Locthwain
+oracle_id: be811e70-aaaa-41f3-bf9e-5d3f9f719b49
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Swamp.
+  {T}: Add {B}.
+  {1}{B}{B}, {T}: Draw a card, then you lose life equal to the number of cards in your hand.

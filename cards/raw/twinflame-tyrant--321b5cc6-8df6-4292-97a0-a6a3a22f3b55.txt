@@ -1,0 +1,10 @@
+name: Twinflame Tyrant
+oracle_id: 321b5cc6-8df6-4292-97a0-a6a3a22f3b55
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 3/5
+oracle_text:
+  Flying
+  If a source you control would deal damage to an opponent or a permanent an opponent controls, it deals double that damage instead.
+keywords: Flying, Double

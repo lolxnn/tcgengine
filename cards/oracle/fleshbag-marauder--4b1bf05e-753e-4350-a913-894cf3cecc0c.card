@@ -1,0 +1,12 @@
+(card "Fleshbag Marauder"
+  (oracle-id "4b1bf05e-753e-4350-a913-894cf3cecc0c")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie warrior)
+  (pt 3 1)
+  ; When this creature enters, each player sacrifices a creature of their choice.
+  (triggered (enters x (is this))
+    (together
+      (for-each p (players)
+        (choose c (permanents (and creature (controlled-by p))) :by p)
+        (sacrifice c)))))

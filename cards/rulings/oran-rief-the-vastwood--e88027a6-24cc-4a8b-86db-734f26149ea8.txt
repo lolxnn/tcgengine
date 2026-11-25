@@ -1,0 +1,6 @@
+name: Oran-Rief, the Vastwood
+oracle_id: e88027a6-24cc-4a8b-86db-734f26149ea8
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Oran-Rief's last ability affects all permanents that are green creatures that entered this turn, not just the ones you control.
+- 2009-10-01 (wotc): Oran-Rief's last ability cares about permanents' characteristics at the time the ability resolves, not their characteristics at the time they entered. For example, if a blue creature enters, then is turned green by a spell or ability, then Oran-Rief's second ability resolves, you'll put a +1/+1 counter on that creature.

@@ -1,0 +1,5 @@
+name: Fact or Fiction
+oracle_id: 437b2dab-15e0-4b9a-a204-58622d37a3b3
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Piles may be empty.

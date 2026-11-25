@@ -1,0 +1,6 @@
+name: Archivist of Oghma
+oracle_id: 08b13e1f-27ca-40a8-b5ed-88ac933d24bf
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): Archivist of Oghma's triggered ability won't be put onto the stack until after the spell or ability causing the opponent to search their library finishes resolving. Notably, if that spell or ability causes any other abilities to trigger (for example, if the opponent searched for a card and put it onto the battlefield), those abilities and Archivist of Oghma's triggered ability will go on the stack at the same time. The active player puts all their abilities on the stack in any order, then each other player in turn order does the same. The last ability put onto the stack this way resolves first, and so on.
+- 2022-06-10 (wotc): Archivist of Oghma's triggered ability won't trigger if you search an opponent's library or an opponent searches another player's library.

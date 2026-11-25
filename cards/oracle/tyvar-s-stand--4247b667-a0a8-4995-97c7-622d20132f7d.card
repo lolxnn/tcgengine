@@ -1,0 +1,9 @@
+(card "Tyvar's Stand"
+  (oracle-id "4247b667-a0a8-4995-97c7-622d20132f7d")
+  (cost {X}{G})
+  (types instant)
+  ; Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn
+      (affect t (modify-pt x x) (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))))

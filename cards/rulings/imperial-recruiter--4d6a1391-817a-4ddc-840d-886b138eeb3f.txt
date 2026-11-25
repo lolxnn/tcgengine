@@ -1,0 +1,6 @@
+name: Imperial Recruiter
+oracle_id: 4d6a1391-817a-4ddc-840d-886b138eeb3f
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the "search" requires you to find a card with certain characteristics, you don't have to find the card if you don't want to.
+- 2008-10-01 (wotc): If a creature card has "*" in its power, the ability that defines its power works in all zones.

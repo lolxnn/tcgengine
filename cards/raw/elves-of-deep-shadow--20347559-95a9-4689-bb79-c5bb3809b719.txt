@@ -1,0 +1,8 @@
+name: Elves of Deep Shadow
+oracle_id: 20347559-95a9-4689-bb79-c5bb3809b719
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {B}. This creature deals 1 damage to you.

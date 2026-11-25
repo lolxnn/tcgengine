@@ -1,0 +1,8 @@
+name: Goblin Electromancer
+oracle_id: 81f06f84-1580-43c0-89d5-08d34541a519
+layout: normal
+mana_cost: {U}{R}
+type_line: Creature — Goblin Wizard
+power/toughness: 2/2
+oracle_text:
+  Instant and sorcery spells you cast cost {1} less to cast.

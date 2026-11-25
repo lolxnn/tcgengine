@@ -1,0 +1,6 @@
+name: Hammer of Nazahn
+oracle_id: e3955573-3db5-490e-903e-65e0172a9202
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to the equipped creature may become lethal if you attach Hammer of Nazahn to a different creature during that turn.
+- 2020-08-07 (wotc): If Hammer of Nazahn enters the battlefield at the same time as other Equipment you control, its ability will trigger for each of those Equipment.

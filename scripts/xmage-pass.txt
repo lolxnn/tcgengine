@@ -24,6 +24,7 @@ abilities/flicker/CloudshiftTest.java::testReturnIfExiledByAnotherSpell
 abilities/flicker/CloudshiftTest.java::testReturnOfOwnerIsAnotherPlayer
 abilities/flicker/CloudshiftTest.java::testReturnOfOwnerIsAnotherPlayerConjurersCloset
 abilities/flicker/CloudshiftTest.java::testSpellFizzle
+abilities/flicker/TokenCopyFlickerTest.java::testCopyTokenFlicker
 abilities/keywords/AffinityForArtifactsTest.java::testCastForCheaperCost
 abilities/keywords/AffinityForArtifactsTest.java::testCorrectCostReduction
 abilities/keywords/AnnihilatorTest.java::testCardsSacrificedToAnnihilatorTrigger
@@ -187,6 +188,7 @@ abilities/oneshot/counter/AddingCountersToPermanentsTest.java::testSoulstinger
 abilities/oneshot/counter/AddingCountersToPermanentsTest.java::testSoulstingerNormal
 abilities/oneshot/counterspell/AutumnsVeilTest.java::testCantBeCounteredNormal
 abilities/oneshot/counterspell/CardMovementTest.java::testCounterWithRestInPeace
+abilities/oneshot/counterspell/CounterActivatedAbilityTest.java::testSquelch
 abilities/oneshot/counterspell/CounterspellTest.java::testCopyCounterToCounterExile
 abilities/oneshot/counterspell/CounterspellTest.java::testCopyCounterToCounterGraveyard
 abilities/oneshot/counterspell/CrypticCommandTest.java::testCommand
@@ -305,6 +307,7 @@ continuous/PlatinumEmperionTest.java::testLifeGain
 continuous/PlatinumEmperionTest.java::testLifeLoose
 continuous/PlatinumEmperionTest.java::testSwordsToPlowshares
 continuous/PraetorsGraspTest.java::test_SimpleCast
+continuous/PsychicIntrusionTest.java::testCastFromExile
 continuous/SilenceTest.java::testSilence
 continuous/SubTypeChangingEffectsTest.java::testMaskwoodNexus3
 continuous/UnboundFlourishingTest.java::test_MultipleXInstances
@@ -419,6 +422,7 @@ filters/MassAppealTest.java::testNoDraw
 filters/WhipflareTest.java::testDealDamage
 flip/ReplayBeforeFlippedCardsTest.java::testHanweirMilitiaCaptain
 flip/ReplayBeforeFlippedCardsTest.java::testHanweirMilitiaCaptainReturned
+mana/ForbiddenOrchardTest.java::testSpiritCreation
 mana/HybridManaTest.java::testCastReaperKingMonoHybrid
 mana/RosheenMeandererManaXTest.java::test_SimpleDragon
 mana/RosheenMeandererManaXTest.java::test_SimpleKicker
@@ -444,6 +448,7 @@ replacement/DamageEffectsTest.java::testDamageToPlayer
 replacement/DoublingSeasonTest.java::test_Counters_ByTrigger
 replacement/DoublingSeasonTest.java::test_RiteOfReplication_TokensFromController_CanAttack
 replacement/DoublingSeasonTest.java::test_Tokens_ByActivate
+replacement/DoublingSeasonTest.java::test_Tokens_ByPlaneswalkerActivate
 replacement/DryadMilitantTest.java::test_DiesByDamage_MustWork
 replacement/DryadMilitantTest.java::test_DiesByDestroy_MustNotWork
 replacement/DryadMilitantTest.java::test_OnResolve_MustWork
@@ -462,6 +467,7 @@ replacement/ZoneChangeReplacementTest.java::testCreatureGetsExiledByKumano
 replacement/ZoneChangeReplacementTest.java::testFromHandZoneChange
 replacement/ZoneChangeReplacementTest.java::testHumilityDeactivatesReplacementEffectAbilities
 replacement/ZoneChangeReplacementTest.java::testPermanentNewInstanceAndKumano
+replacement/ZoneChangeReplacementTest.java::testWhipOfErebos
 replacement/entersBattlefield/EntersTheBattlefieldTappedTest.java::testScryLandEntersTapped
 replacement/entersBattlefield/EntersTheBattlefieldTappedTest.java::testTappedFromGraveyard
 replacement/entersBattlefield/EntersTheBattlefieldTappedTest.java::testTappedFromHand
@@ -548,6 +554,7 @@ single/bok/UmezawasJitteTest.java::testTrampleSingleDamageTrigger
 single/bro/MishraDominationTest.java::test_Boost
 single/bro/MishraDominationTest.java::test_CantBlock
 single/bro/ThranVigilTest.java::test_Panharmonicon_CardExiled_NoAdditionalTrigger
+single/c17/KindredDominanceTest.java::testDestroysCreaturesNotOfChosenType
 single/c18/TurntimberSowerTest.java::test_LandCardsMilled_OneTrigger
 single/c18/TurntimberSowerTest.java::test_LandFromBattlefield
 single/c18/TurntimberSowerTest.java::test_NonLandCardsMilled_NoTrigger
@@ -660,6 +667,7 @@ single/grn/ThousandYearStormTest.java::test_WaitStackResolvedWithBolts
 single/gtc/DiluvianPrimordialTest.java::test_MDFC
 single/gtc/SpellRuptureTest.java::test_no_creature
 single/hob/AzogMoriasRuinTest.java::test_BlinkedTarget_TriggerDoesNotResolve
+single/hob/AzogMoriasRuinTest.java::test_BothHaveArmies_CountersOnArmyOfThatPlayer
 single/hob/AzogMoriasRuinTest.java::test_IndestructibleCreature_StillAmasses
 single/hob/AzogMoriasRuinTest.java::test_NoTarget_NothingHappens
 single/hob/AzogMoriasRuinTest.java::test_OnlyYouHaveArmy_OpponentCreatesToken
@@ -1112,6 +1120,7 @@ triggers/CardsLeaveGraveyardTriggeredAbilityTest.java::test_OpponentGraveyard_No
 triggers/CardsLeaveGraveyardTriggeredAbilityTest.java::test_TwoCardsReturnToHand_OneTrigger
 triggers/DelayedTriggerTest.java::testOtherworldlyJourney1
 triggers/DelayedTriggerTest.java::testOtherworldlyJourney2
+triggers/DrawTriggeredTest.java::DaysUndoingTriggeredDrewEventAreRemovedTest
 triggers/DrawTriggeredTest.java::TwoConsecratedSphinxDifferentPlayers
 triggers/DrawTriggeredTest.java::TwoConsecratedSphinxSamePlayer
 triggers/EnterLeaveBattlefieldExileTargetTest.java::testAngelOfSerenityExile
@@ -1142,6 +1151,7 @@ triggers/damage/DealsCombatDamageTriggerTest.java::triggerSourceDealsDamage
 triggers/damage/DealsCombatDamageTriggerTest.java::triggerTwoSourcesDealDamage
 triggers/damage/HixusPrisonWardenTest.java::testCreatureIsExiled
 triggers/damage/HuntersInsightTest.java::testDrawingCards
+triggers/damage/OsseousSticktwisterTest.java::testDelirium
 triggers/damage/SpitemareTest.java::combatDamageTargetCreature
 triggers/damage/SpitemareTest.java::combatDamageTargetPlayer
 triggers/damage/SpitemareTest.java::nonCombatDamageTargetCreature
@@ -1182,6 +1192,7 @@ triggers/dies/VengefulTownsfolkTest.java::testTwoSeparateDestroy
 triggers/dies/ZulaportCutthroatTest.java::testDiesAndControllerDamage
 triggers/state/SynodCenturionTest.java::testAlone
 triggers/state/SynodCenturionTest.java::testWithFlicker
+triggers/step/EndStepTriggerTest.java::testTriggersForEachPlayer
 watchers/AzoriusHeraldTest.java::testBlueManaWasPaid
 watchers/AzoriusHeraldTest.java::testNoBlueManaWasPaid
 watchers/CardsPutIntoGraveyardWatcherTest.java::test_FromBattlefield_FaithsReward

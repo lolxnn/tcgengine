@@ -1,0 +1,5 @@
+(card "Viridescent Bog"
+  (oracle-id "6bd6d259-1af7-4dff-a79c-48a616d2a36e")
+  (types land)
+  ; {1}, {T}: Add {B}{G}.
+  (activated (cost {1} (tap)) (add-mana you {B}{G})))

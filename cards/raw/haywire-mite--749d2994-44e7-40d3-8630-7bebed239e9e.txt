@@ -1,0 +1,9 @@
+name: Haywire Mite
+oracle_id: 749d2994-44e7-40d3-8630-7bebed239e9e
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Insect
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, you gain 2 life.
+  {G}, Sacrifice this creature: Exile target noncreature artifact or noncreature enchantment.

@@ -1,0 +1,11 @@
+name: Hellkite Tyrant
+oracle_id: d9b066ff-9519-415c-ae17-bfea703c9889
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 6/5
+oracle_text:
+  Flying, trample
+  Whenever this creature deals combat damage to a player, gain control of all artifacts that player controls.
+  At the beginning of your upkeep, if you control twenty or more artifacts, you win the game.
+keywords: Flying, Trample

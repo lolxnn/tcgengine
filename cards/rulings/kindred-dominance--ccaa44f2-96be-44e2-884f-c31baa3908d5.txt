@@ -1,0 +1,7 @@
+name: Kindred Dominance
+oracle_id: ccaa44f2-96be-44e2-884f-c31baa3908d5
+source: Scryfall rulings API
+
+- 2017-08-25 (wotc): Once Kindred Dominance begins to resolve, no players may take other actions until it's done. Notably, players can't try to save their creatures after you've chosen a creature type.
+- 2017-08-25 (wotc): You can't choose multiple creature types, such as "Cat Warrior." A Cat Warrior is both a Cat and a Warrior. It's affected by anything that affects either type and unaffected by things that affect non-Cat or non-Warrior creatures.
+- 2017-08-25 (wotc): You must choose an existing creature type, such as Vampire or Cat. Card types such as "artifact" can't be chosen.

@@ -1,0 +1,10 @@
+name: Elegant Parlor
+oracle_id: 9ea747cf-5d04-4aa7-bdc3-8145860cd1ba
+layout: normal
+mana_cost: 
+type_line: Land — Mountain Plains
+oracle_text:
+  ({T}: Add {R} or {W}.)
+  This land enters tapped.
+  When this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Surveil

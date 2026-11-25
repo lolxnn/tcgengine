@@ -1,0 +1,11 @@
+(card "Champion's Helm"
+  (oracle-id "c01aafb8-3da5-4eb1-8731-2a223e747d63")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2.
+  (static (affect (enchanted) (modify-pt 2 2)))
+  ; As long as equipped creature is legendary, it has hexproof. (It can't be the target of spells or abilities your opponents control.)
+  (static :if (holds (enchanted) (supertype legendary)) (affect (enchanted) (add-ability (keyword hexproof))))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

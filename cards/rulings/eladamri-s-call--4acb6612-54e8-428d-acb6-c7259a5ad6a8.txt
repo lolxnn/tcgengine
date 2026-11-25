@@ -1,0 +1,5 @@
+name: Eladamri's Call
+oracle_id: 4acb6612-54e8-428d-acb6-c7259a5ad6a8
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the "search" requires you to find a card with certain characteristics, you don't have to find the card if you don't want to.

@@ -1,0 +1,10 @@
+name: Changeling Outcast
+oracle_id: a61ef0cc-1da9-49f9-b0dc-01cf9f6205be
+layout: normal
+mana_cost: {B}
+type_line: Creature — Shapeshifter
+power/toughness: 1/1
+oracle_text:
+  Changeling (This card is every creature type.)
+  This creature can't block and can't be blocked.
+keywords: Changeling

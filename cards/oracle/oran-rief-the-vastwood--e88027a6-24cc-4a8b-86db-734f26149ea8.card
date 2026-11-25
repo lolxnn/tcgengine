@@ -1,0 +1,10 @@
+(card "Oran-Rief, the Vastwood"
+  (oracle-id "e88027a6-24cc-4a8b-86db-734f26149ea8")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {T}: Put a +1/+1 counter on each green creature that entered this turn.
+  (activated (cost (tap))
+    (put-counters (permanents (and creature (color green) (arrived-this-turn))) +1/+1 1)))

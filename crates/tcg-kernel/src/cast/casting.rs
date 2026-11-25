@@ -214,6 +214,10 @@ impl Game {
                     && h.modes > 0
                 {
                     let player = c.player;
+                    // 601.2b: X is announced next, so back here once the mode is bound.
+                    if c.trigger.is_none() {
+                        c.stage = 1;
+                    }
                     // 700.2d: one or more modes: any nonempty set of them, as a bitmask; with a
                     // condition that doesn't hold, one mode (its number, made a mask when bound).
                     let max = if h.modes_any && !self.modes_single(&c, &h) { (1u32 << h.modes) - 1 } else { h.modes };

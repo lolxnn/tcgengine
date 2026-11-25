@@ -1,0 +1,10 @@
+(card "Noble Hierarch"
+  (oracle-id "98aa9424-5912-4bd6-9300-b3972a31d8af")
+  (cost {G})
+  (types creature)
+  (subtypes human druid)
+  (pt 0 1)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted)
+  ; {T}: Add {G}, {W}, or {U}.
+  (activated (cost (tap)) (add-mana you (one-of G W U))))

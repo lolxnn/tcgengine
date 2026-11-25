@@ -1,0 +1,12 @@
+(card "Chasm Skulker"
+  (oracle-id "69facbc7-3859-4716-b627-5199571fb3cf")
+  (cost {2}{U})
+  (types creature)
+  (subtypes squid horror)
+  (pt 1 1)
+  ; Whenever you draw a card, put a +1/+1 counter on this creature.
+  (triggered (draws you) (put-counters this +1/+1 1))
+  ; When this creature dies, create X 1/1 blue Squid creature tokens with islandwalk, where X is the number of +1/+1 counters on this creature.
+  (triggered (dies x (is this))
+    (create-tokens (counters x +1/+1)
+      (token "Squid" (types creature) (subtypes squid) (colors blue) (pt 1 1) (keyword islandwalk)))))

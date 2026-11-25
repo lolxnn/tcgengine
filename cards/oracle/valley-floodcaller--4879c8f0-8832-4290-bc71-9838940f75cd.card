@@ -1,0 +1,17 @@
+(card "Valley Floodcaller"
+  (oracle-id "4879c8f0-8832-4290-bc71-9838940f75cd")
+  (cost {2}{U})
+  (types creature)
+  (subtypes otter wizard)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; You may cast noncreature spells as though they had flash.
+  (static (affect you (flash-for (not creature))))
+  ; Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them.
+  (triggered (casts s (not creature) :by you)
+    (let them
+      (permanents
+        (and (or (subtype bird) (subtype frog) (subtype otter) (subtype rat)) (controlled-by you))))
+    (effect :end-of-turn (affect them (modify-pt 1 1)))
+    (untap them)))

@@ -1,0 +1,5 @@
+name: Wood Elves
+oracle_id: 8973bd99-20f8-4867-90ef-50392147ee1b
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the "search" requires you to find a card with certain characteristics, you don't have to find the card if you don't want to.

@@ -1,0 +1,9 @@
+(card "Sanctum Weaver"
+  (oracle-id "acfe7ec0-0606-4d5e-b1fa-25f0c7aeec47")
+  (cost {1}{G})
+  (types enchantment creature)
+  (subtypes dryad)
+  (pt 0 2)
+  ; {T}: Add X mana of any one color, where X is the number of enchantments you control.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :times (count (permanents (and enchantment (controlled-by you)))))))

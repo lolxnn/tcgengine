@@ -1,0 +1,7 @@
+name: Chain Reaction
+oracle_id: 086b2564-9114-4ba2-94fd-b490f98f38a7
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Chain Reaction deals X damage to each creature, where X is the number of creatures on the battlefield.

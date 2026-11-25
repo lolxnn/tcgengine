@@ -1,0 +1,8 @@
+(card "Fire Diamond"
+  (oracle-id "97b477d8-2e05-475e-8ed6-7d680cb21cd9")
+  (cost {2})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R})))

@@ -1,0 +1,10 @@
+(card "Krosan Grip"
+  (oracle-id "3e39224c-72ce-4ecc-aa17-12c071ea1f3e")
+  (cost {2}{G})
+  (types instant)
+  ; Split second
+  (keyword split-second)
+  ; Destroy target artifact or enchantment.
+  (spell
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)))

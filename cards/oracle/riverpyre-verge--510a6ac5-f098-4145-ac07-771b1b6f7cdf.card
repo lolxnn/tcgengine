@@ -1,0 +1,9 @@
+(card "Riverpyre Verge"
+  (oracle-id "510a6ac5-f098-4145-ac07-771b1b6f7cdf")
+  (types land)
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; {T}: Add {U}. Activate only if you control an Island or a Mountain.
+  (activated (cost (tap))
+    :if (exists (permanents (and (or (subtype island) (subtype mountain)) (controlled-by you))))
+    (add-mana you {U})))

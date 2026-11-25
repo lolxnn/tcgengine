@@ -1,0 +1,8 @@
+(card "Elves of Deep Shadow"
+  (oracle-id "20347559-95a9-4689-bb79-c5bb3809b719")
+  (cost {G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; {T}: Add {B}. This creature deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you {B}) (damage this 1 you)))

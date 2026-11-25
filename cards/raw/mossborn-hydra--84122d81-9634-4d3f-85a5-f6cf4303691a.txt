@@ -1,0 +1,11 @@
+name: Mossborn Hydra
+oracle_id: 84122d81-9634-4d3f-85a5-f6cf4303691a
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elemental Hydra
+power/toughness: 0/0
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  This creature enters with a +1/+1 counter on it.
+  Landfall — Whenever a land you control enters, double the number of +1/+1 counters on this creature.
+keywords: Trample, Double, Landfall

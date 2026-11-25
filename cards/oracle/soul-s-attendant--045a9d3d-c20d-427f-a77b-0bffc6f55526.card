@@ -1,0 +1,8 @@
+(card "Soul's Attendant"
+  (oracle-id "045a9d3d-c20d-427f-a77b-0bffc6f55526")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; Whenever another creature enters, you may gain 1 life.
+  (triggered (enters x (and creature other)) (may :by you (gain-life you 1))))

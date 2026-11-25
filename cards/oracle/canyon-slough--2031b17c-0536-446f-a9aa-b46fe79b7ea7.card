@@ -1,0 +1,9 @@
+(card "Canyon Slough"
+  (oracle-id "2031b17c-0536-446f-a9aa-b46fe79b7ea7")
+  (types land)
+  (subtypes swamp mountain)
+  ; ({T}: Add {B} or {R}.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

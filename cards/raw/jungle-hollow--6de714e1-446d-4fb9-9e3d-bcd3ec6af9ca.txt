@@ -1,0 +1,9 @@
+name: Jungle Hollow
+oracle_id: 6de714e1-446d-4fb9-9e3d-bcd3ec6af9ca
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, you gain 1 life.
+  {T}: Add {B} or {G}.

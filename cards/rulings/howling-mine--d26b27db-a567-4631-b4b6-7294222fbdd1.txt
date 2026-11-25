@@ -1,0 +1,8 @@
+name: Howling Mine
+oracle_id: d26b27db-a567-4631-b4b6-7294222fbdd1
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If Howling Mine leaves the battlefield before it resolves, then the last known tap or untap state of the card is used for resolution.
+- 2004-10-04 (wotc): It does not trigger at all if this is tapped at the start of the draw step, and it checks this again on resolution.
+- 2004-10-04 (wotc): The additional draw is separate from any other draw during your draw step. It happens when the triggered ability resolves.
+- 2013-04-15 (wotc): The triggered ability is put onto the stack after you have already drawn your card for the turn.

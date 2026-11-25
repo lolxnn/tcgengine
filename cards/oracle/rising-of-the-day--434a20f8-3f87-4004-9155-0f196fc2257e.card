@@ -1,0 +1,8 @@
+(card "Rising of the Day"
+  (oracle-id "434a20f8-3f87-4004-9155-0f196fc2257e")
+  (cost {2}{R})
+  (types enchantment)
+  ; Creatures you control have haste.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste))))
+  ; Legendary creatures you control get +1/+0.
+  (static (affect (permanents (and creature (supertype legendary) (controlled-by you))) (modify-pt 1 0))))

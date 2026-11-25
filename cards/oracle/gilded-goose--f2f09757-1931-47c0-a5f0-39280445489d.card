@@ -1,0 +1,15 @@
+(card "Gilded Goose"
+  (oracle-id "f2f09757-1931-47c0-a5f0-39280445489d")
+  (cost {G})
+  (types creature)
+  (subtypes bird)
+  (pt 0 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, create a Food token.
+  (triggered (enters x (is this)) (create-food 1))
+  ; {1}{G}, {T}: Create a Food token.
+  (activated (cost {1}{G} (tap)) (create-food 1))
+  ; {T}, Sacrifice a Food: Add one mana of any color.
+  (activated (cost (tap) (sacrifice f (permanents (and (subtype food) (controlled-by you)))))
+    (add-mana you (one-of W U B R G))))

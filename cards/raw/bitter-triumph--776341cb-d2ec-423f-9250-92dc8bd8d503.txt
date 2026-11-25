@@ -1,0 +1,8 @@
+name: Bitter Triumph
+oracle_id: 776341cb-d2ec-423f-9250-92dc8bd8d503
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, discard a card or pay 3 life.
+  Destroy target creature or planeswalker.

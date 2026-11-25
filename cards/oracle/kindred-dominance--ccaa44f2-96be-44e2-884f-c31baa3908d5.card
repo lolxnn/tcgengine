@@ -1,0 +1,8 @@
+(card "Kindred Dominance"
+  (oracle-id "ccaa44f2-96be-44e2-884f-c31baa3908d5")
+  (cost {5}{B}{B})
+  (types sorcery)
+  ; Choose a creature type. Destroy all creatures that aren't of the chosen type.
+  (spell
+    (choose-creature-type ct :by you)
+    (destroy (permanents (and creature (not (subtype-value ct)))))))

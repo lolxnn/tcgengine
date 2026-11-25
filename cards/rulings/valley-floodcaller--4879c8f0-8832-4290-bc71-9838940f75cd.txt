@@ -1,0 +1,6 @@
+name: Valley Floodcaller
+oracle_id: 4879c8f0-8832-4290-bc71-9838940f75cd
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Valley Floodcaller’s second ability applies to noncreature cards in any zone, provided something is allowing you to cast them. For example, you could cast a sorcery with flashback as though it had flash.
+- 2024-07-26 (wotc): Valley Floodcaller’s second ability has no effect on abilities that you can activate “any time you could cast a sorcery.”

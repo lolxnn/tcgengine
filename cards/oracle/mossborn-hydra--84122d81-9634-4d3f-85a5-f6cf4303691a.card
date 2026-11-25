@@ -1,0 +1,12 @@
+(card "Mossborn Hydra"
+  (oracle-id "84122d81-9634-4d3f-85a5-f6cf4303691a")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elemental hydra)
+  (pt 0 0)
+  ; Trample
+  (keyword trample)
+  ; This creature enters with a +1/+1 counter on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 1))))
+  ; Landfall — Whenever a land you control enters, double the number of +1/+1 counters on this creature.
+  (triggered (enters x (and land (controlled-by you))) (double-counters this +1/+1)))

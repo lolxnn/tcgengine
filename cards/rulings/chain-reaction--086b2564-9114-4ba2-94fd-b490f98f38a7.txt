@@ -1,0 +1,5 @@
+name: Chain Reaction
+oracle_id: 086b2564-9114-4ba2-94fd-b490f98f38a7
+source: Scryfall rulings API
+
+- 2010-03-01 (wotc): The value of X is determined as Chain Reaction resolves.

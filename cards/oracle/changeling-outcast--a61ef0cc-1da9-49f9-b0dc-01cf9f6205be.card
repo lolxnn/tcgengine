@@ -1,0 +1,10 @@
+(card "Changeling Outcast"
+  (oracle-id "a61ef0cc-1da9-49f9-b0dc-01cf9f6205be")
+  (cost {B})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 1 1)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; This creature can't block and can't be blocked.
+  (static (affect this (cant-block) (unblockable))))

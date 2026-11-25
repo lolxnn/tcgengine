@@ -1,0 +1,10 @@
+name: Irrigated Farmland
+oracle_id: 406eabe2-df62-49e2-bb39-c0227509d875
+layout: normal
+mana_cost: 
+type_line: Land — Plains Island
+oracle_text:
+  ({T}: Add {W} or {U}.)
+  This land enters tapped.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

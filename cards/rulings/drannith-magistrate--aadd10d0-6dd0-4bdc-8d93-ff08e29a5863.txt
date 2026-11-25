@@ -1,0 +1,7 @@
+name: Drannith Magistrate
+oracle_id: aadd10d0-6dd0-4bdc-8d93-ff08e29a5863
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Effects may put cards from other zones onto the battlefield under an opponent's control.
+- 2020-04-17 (wotc): If a rule or effect allows them to do so, your opponents may play lands from zones other than their hand and activate abilities of cards in zones other than their hand.
+- 2020-04-17 (wotc): If an effect says that an opponent may cast a spell from anywhere other than their hand, Drannith Magistrate's restriction overrules that permission.

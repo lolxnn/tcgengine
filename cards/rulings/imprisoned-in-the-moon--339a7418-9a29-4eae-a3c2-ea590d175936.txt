@@ -1,0 +1,9 @@
+name: Imprisoned in the Moon
+oracle_id: 339a7418-9a29-4eae-a3c2-ea590d175936
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): At the time the permanent becomes enchanted, Imprisoned in the Moon causes it to lose all abilities except the noted mana ability. Any abilities the permanent gains after that point will work normally.
+- 2016-07-13 (wotc): Becoming a land may cause other Auras to become illegally attached. These are put into their owner's graveyard, and any Equipment attached to the land become unattached and remain on the battlefield. Counters on the land remain on it even if they don't do anything.
+- 2016-07-13 (wotc): If the enchanted permanent is a land and has land types, it retains those types even though it loses any intrinsic mana abilities associated with them. For example, a Plains enchanted by Imprisoned in the Moon is still a Plains, but it can't tap for {W}, only for {C}.
+- 2016-07-13 (wotc): If you remove Imprisoned in the Moon from a planeswalker after tapping it for mana, you can still activate a loyalty ability of that planeswalker even though it's tapped.
+- 2016-07-13 (wotc): The permanent will keep any supertypes it previously had. Notably, if Imprisoned in the Moon is enchanting a legendary permanent, that permanent will continue to be legendary.

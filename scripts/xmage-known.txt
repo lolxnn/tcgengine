@@ -6,9 +6,8 @@ abilities/keywords/SoulbondKeywordTest.java::testAngelsTombAndAnother	runner: th
 continuous/AngelsTombTest.java::testUnsummonToAnimatedArtifact	runner: a noncreature's P/T is None where XMage asserts 0/0
 single/ice/OathOfLimDulTest.java::test_AllSacrificeNoDiscard_KeepCardInHand	runner: a name queued for a choice the engine made itself is spent on a later yes/no
 dynamicvalue/SweepTest.java::testSweep0x	to investigate (Plow Through Reito returning no Plains)
-copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility	engine: a copy entering doesn't make the copied card's as-enters choice (614.12)
+asthough/LeylineOfAnticipationTest.java::testCastAsThoughHasFlashDuringCombat	runner: scenarios start without the opening-hand procedure (103.6)
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ManaValue_MDFC_TargetingWithManaValueFilter_BackSide	to investigate: Esika's back face (The Prismatic Bridge) isn't cast
-single/mh3/GristVoraciousLarvaTest.java::test_CastGravecrawler_Trigger	to investigate (newly runnable with tier 2: cast from the graveyard)
 single/snc/BallroomBrawlersTest.java::testBothLifelink	runner: a keyword chosen by name ("lifelink") isn't applied
 single/who/TheWarGamesTest.java::test_SimplePlay_Exile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones
 single/who/TheWarGamesTest.java::test_SimplePlay_NoExile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones

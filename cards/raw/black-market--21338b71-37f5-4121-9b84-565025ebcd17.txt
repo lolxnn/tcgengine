@@ -1,0 +1,8 @@
+name: Black Market
+oracle_id: 21338b71-37f5-4121-9b84-565025ebcd17
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature dies, put a charge counter on this enchantment.
+  At the beginning of your first main phase, add {B} for each charge counter on this enchantment.

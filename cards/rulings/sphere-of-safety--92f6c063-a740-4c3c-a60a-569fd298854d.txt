@@ -1,0 +1,5 @@
+name: Sphere of Safety
+oracle_id: 92f6c063-a740-4c3c-a60a-569fd298854d
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): If you control Sphere of Safety, your opponents can choose not to attack with a creature with an ability that says it attacks if able.

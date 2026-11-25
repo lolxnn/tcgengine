@@ -1,0 +1,19 @@
+(card "Fact or Fiction"
+  (oracle-id "437b2dab-15e0-4b9a-a204-58622d37a3b3")
+  (cost {3}{U})
+  (types instant)
+  ; Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.
+  (spell
+    (let cards (top-of-library you 5))
+    (reveal cards)
+    (choose-player o (opponents) :by you)
+    (choose pile (top-of-library you 5) :by o :up-to 5)
+    (as first (may :by you))
+    (if first
+      (together
+        (move pile :to hand)
+        (move (objects library (and (is cards) (not (is pile)))) :to graveyard))
+      :else
+      (together
+        (move (objects library (and (is cards) (not (is pile)))) :to hand)
+        (move pile :to graveyard)))))

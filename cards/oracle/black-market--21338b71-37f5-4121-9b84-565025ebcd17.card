@@ -1,0 +1,9 @@
+(card "Black Market"
+  (oracle-id "21338b71-37f5-4121-9b84-565025ebcd17")
+  (cost {3}{B}{B})
+  (types enchantment)
+  ; Whenever a creature dies, put a charge counter on this enchantment.
+  (triggered (dies x creature) (put-counters this charge 1))
+  ; At the beginning of your first main phase, add {B} for each charge counter on this enchantment.
+  (triggered (step-begins precombat-main :of you)
+    (add-mana you {B} :times (counters this charge))))

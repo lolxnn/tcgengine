@@ -1,0 +1,9 @@
+name: Imprisoned in the Moon
+oracle_id: 339a7418-9a29-4eae-a3c2-ea590d175936
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature, land, or planeswalker
+  Enchanted permanent is a colorless land with "{T}: Add {C}" and loses all other card types and abilities.
+keywords: Enchant

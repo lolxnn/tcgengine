@@ -1,0 +1,5 @@
+(card "Sunscorched Divide"
+  (oracle-id "8d2b2675-19df-4f40-9e8e-196ec097b91c")
+  (types land)
+  ; {1}, {T}: Add {R}{W}.
+  (activated (cost {1} (tap)) (add-mana you {R}{W})))

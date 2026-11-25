@@ -1,0 +1,15 @@
+name: Revitalizing Repast // Old-Growth Grove
+oracle_id: 8dd6d060-d023-48a6-85cb-7a5521b6257b
+layout: modal_dfc
+faces: 2
+face 1: Revitalizing Repast
+  mana_cost: {B/G}
+  type_line: Instant
+  oracle_text:
+    Put a +1/+1 counter on target creature. It gains indestructible until end of turn.
+face 2: Old-Growth Grove
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {B} or {G}.

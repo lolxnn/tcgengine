@@ -1,0 +1,9 @@
+(card "Elegant Parlor"
+  (oracle-id "9ea747cf-5d04-4aa7-bdc3-8145860cd1ba")
+  (types land)
+  (subtypes mountain plains)
+  ; ({T}: Add {R} or {W}.) (The basic land types give the mana abilities: 305.6.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, surveil 1.
+  (triggered (enters x (is this)) (surveil you 1)))

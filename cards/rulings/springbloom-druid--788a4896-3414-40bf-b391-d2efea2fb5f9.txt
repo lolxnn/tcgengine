@@ -1,0 +1,5 @@
+name: Springbloom Druid
+oracle_id: 788a4896-3414-40bf-b391-d2efea2fb5f9
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): While resolving Springbloom Druid's triggered ability, you can't sacrifice multiple lands to search for more than two basic land cards.

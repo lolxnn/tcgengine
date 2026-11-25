@@ -1,0 +1,9 @@
+name: Seize the Spoils
+oracle_id: 58f83528-9110-4895-b5ea-51b90af30a8d
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, discard a card.
+  Draw two cards and create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

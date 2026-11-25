@@ -1,0 +1,7 @@
+name: Ferrous Lake
+oracle_id: 62c15af0-40e1-407d-b056-7a3d909e3fdb
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {1}, {T}: Add {U}{R}.

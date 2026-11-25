@@ -1,0 +1,10 @@
+name: Archivist of Oghma
+oracle_id: 08b13e1f-27ca-40a8-b5ed-88ac933d24bf
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Halfling Cleric
+power/toughness: 2/2
+oracle_text:
+  Flash
+  Whenever an opponent searches their library, you gain 1 life and draw a card.
+keywords: Flash

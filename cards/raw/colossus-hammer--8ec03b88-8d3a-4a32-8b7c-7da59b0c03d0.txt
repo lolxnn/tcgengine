@@ -1,0 +1,9 @@
+name: Colossus Hammer
+oracle_id: 8ec03b88-8d3a-4a32-8b7c-7da59b0c03d0
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +10/+10 and loses flying.
+  Equip {8} ({8}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

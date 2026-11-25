@@ -1,0 +1,13 @@
+(card "Eldritch Evolution"
+  (oracle-id "0f77c0c9-4dc4-489a-b547-e93287c4d1a5")
+  (cost {1}{G}{G})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; Search your library for a creature card with mana value X or less, where X is 2 plus the sacrificed creature's mana value. Put that card onto the battlefield, then shuffle. Exile Eldritch Evolution.
+  (spell
+    (additional-cost (cost (sacrifice s (permanents (and creature (controlled-by you))))))
+    (let n (+ 2 (mana-value s)))
+    (search f you library (and creature (mana-value <= n)) 1)
+    (move f :to battlefield)
+    (shuffle you)
+    (move this :to exile)))

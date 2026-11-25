@@ -1,0 +1,9 @@
+name: Chasm Skulker
+oracle_id: 69facbc7-3859-4716-b627-5199571fb3cf
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Squid Horror
+power/toughness: 1/1
+oracle_text:
+  Whenever you draw a card, put a +1/+1 counter on this creature.
+  When this creature dies, create X 1/1 blue Squid creature tokens with islandwalk, where X is the number of +1/+1 counters on this creature. (They can't be blocked as long as defending player controls an Island.)

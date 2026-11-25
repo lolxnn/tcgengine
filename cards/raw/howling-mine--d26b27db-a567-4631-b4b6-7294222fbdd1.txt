@@ -1,0 +1,7 @@
+name: Howling Mine
+oracle_id: d26b27db-a567-4631-b4b6-7294222fbdd1
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.

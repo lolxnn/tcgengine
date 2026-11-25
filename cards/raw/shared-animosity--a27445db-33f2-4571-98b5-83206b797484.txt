@@ -1,0 +1,7 @@
+name: Shared Animosity
+oracle_id: a27445db-33f2-4571-98b5-83206b797484
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control attacks, it gets +1/+0 until end of turn for each other attacking creature that shares a creature type with it.

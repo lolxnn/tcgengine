@@ -1,0 +1,8 @@
+name: Rising of the Day
+oracle_id: 434a20f8-3f87-4004-9155-0f196fc2257e
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have haste.
+  Legendary creatures you control get +1/+0.

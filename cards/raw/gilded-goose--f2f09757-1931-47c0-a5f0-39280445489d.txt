@@ -1,0 +1,12 @@
+name: Gilded Goose
+oracle_id: f2f09757-1931-47c0-a5f0-39280445489d
+layout: normal
+mana_cost: {G}
+type_line: Creature — Bird
+power/toughness: 0/2
+oracle_text:
+  Flying
+  When this creature enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  {1}{G}, {T}: Create a Food token.
+  {T}, Sacrifice a Food: Add one mana of any color.
+keywords: Flying, Food

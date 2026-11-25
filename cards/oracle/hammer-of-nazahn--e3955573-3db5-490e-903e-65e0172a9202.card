@@ -1,0 +1,14 @@
+(card "Hammer of Nazahn"
+  (oracle-id "e3955573-3db5-490e-903e-65e0172a9202")
+  (cost {4})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever Hammer of Nazahn or another Equipment you control enters, you may attach that Equipment to target creature you control.
+  (triggered (enters x (or (is this) (and (subtype equipment) (controlled-by you))))
+    (target t (permanents (and creature (controlled-by you))))
+    (may :by you (attach x t)))
+  ; Equipped creature gets +2/+0 and has indestructible.
+  (static (affect (enchanted) (modify-pt 2 0) (add-ability (keyword indestructible))))
+  ; Equip {4}
+  (activated (cost {4}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

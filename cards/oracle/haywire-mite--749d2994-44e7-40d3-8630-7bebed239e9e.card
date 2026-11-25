@@ -1,0 +1,12 @@
+(card "Haywire Mite"
+  (oracle-id "749d2994-44e7-40d3-8630-7bebed239e9e")
+  (cost {1})
+  (types artifact creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; When this creature dies, you gain 2 life.
+  (triggered (dies x (is this)) (gain-life you 2))
+  ; {G}, Sacrifice this creature: Exile target noncreature artifact or noncreature enchantment.
+  (activated (cost {G} (sacrifice s (permanents (is this))))
+    (target t (permanents (and (not creature) (or artifact enchantment))))
+    (exile t)))

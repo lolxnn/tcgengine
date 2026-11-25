@@ -1,0 +1,9 @@
+(card "Mystic Gate"
+  (oracle-id "e9f5feb2-2c1a-46ce-885a-4f378d7d10af")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {W/U}, {T}: Add {W}{W}, {W}{U}, or {U}{U}.
+  (activated (cost {W/U} (tap))
+    (add-mana you (one-of W U))
+    (add-mana you (one-of W U))))

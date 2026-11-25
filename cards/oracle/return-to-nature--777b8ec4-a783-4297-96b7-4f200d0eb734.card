@@ -1,0 +1,13 @@
+(card "Return to Nature"
+  (oracle-id "777b8ec4-a783-4297-96b7-4f200d0eb734")
+  (cost {1}{G})
+  (types instant)
+  ; Choose one —
+  ; • Destroy target artifact.
+  ; • Destroy target enchantment.
+  ; • Exile target card from a graveyard.
+  (spell
+    (choose-one
+      (mode (target t (permanents artifact)) (destroy t))
+      (mode (target t (permanents enchantment)) (destroy t))
+      (mode (target t (objects graveyard any)) (exile t)))))

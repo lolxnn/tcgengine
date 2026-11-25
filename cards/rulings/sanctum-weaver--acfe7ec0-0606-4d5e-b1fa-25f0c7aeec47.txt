@@ -1,0 +1,5 @@
+name: Sanctum Weaver
+oracle_id: acfe7ec0-0606-4d5e-b1fa-25f0c7aeec47
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Sanctum Weaver's ability is a mana ability and does not use the stack. This means that no player can respond to the ability by taking an action that would reduce the number of enchantments you have.

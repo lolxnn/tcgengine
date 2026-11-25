@@ -1,0 +1,5 @@
+name: Lion's Eye Diamond
+oracle_id: ee6099b0-fb1f-42f1-b862-7708c6e36d05
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The ability is a mana ability, so it is activated and resolves as a mana ability, but it can only be activated at times when you can cast an instant. Yes, this is a bit weird.

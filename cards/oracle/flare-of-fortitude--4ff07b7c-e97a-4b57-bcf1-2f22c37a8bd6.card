@@ -1,0 +1,15 @@
+(card "Flare of Fortitude"
+  (oracle-id "4ff07b7c-e97a-4b57-bcf1-2f22c37a8bd6")
+  (cost {2}{W}{W})
+  (types instant)
+  ; You may sacrifice a nontoken white creature rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (sacrifice s (permanents (and creature (not token) (color white) (controlled-by you))))))))
+  ; Until end of turn, your life total can't change, and permanents you control gain hexproof and indestructible.
+  (spell
+    (effect :end-of-turn
+      (affect you (life-cant-change))
+      (affect (permanents (controlled-by you)) (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))))

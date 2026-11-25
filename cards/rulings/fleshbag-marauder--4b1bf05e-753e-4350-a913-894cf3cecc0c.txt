@@ -1,0 +1,6 @@
+name: Fleshbag Marauder
+oracle_id: 4b1bf05e-753e-4350-a913-894cf3cecc0c
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): As Fleshbag Marauder's ability resolves, first the player whose turn it is chooses a creature to sacrifice, then each other player in turn order does the same knowing the choices made before them. Then all those creatures are sacrificed simultaneously.
+- 2020-11-10 (wotc): When its ability resolves, you may sacrifice Fleshbag Marauder itself. If you control no other creatures, you'll have to sacrifice Fleshbag Marauder.

@@ -213,7 +213,8 @@ impl Game {
             };
             (0..=self.mana_potential(p).min(40)).any(|x| {
                 self.x_probe.set(Some((o, x)));
-                let ok = self.targets_possible(ctx, &[], &targets);
+                let ok = self.targets_possible(ctx, &[], &targets)
+                    && spell.is_none_or(|prog| self.some_mode_possible(ctx, &prog.header));
                 self.x_probe.set(None);
                 ok
             })
@@ -269,11 +270,29 @@ impl Game {
             None => self.targets_of(c.key),
         };
         let ctx = Ctx { this: c.object.unwrap_or(c.from), you: c.player, it: None };
-        all.iter().filter(|t| t.mode.is_some() && super::mode_applies(t.mode, Some(m), h.modes_any)).all(|t| {
-            t.min == 0
-                || alloc::format!("{:?}", t.from).contains("Var(")
-                || !target_candidates(self, ctx, &[], &t.from).is_empty()
-        })
+        let possible = || {
+            all.iter().filter(|t| t.mode.is_some() && super::mode_applies(t.mode, Some(m), h.modes_any)).all(|t| {
+                t.min == 0
+                    || alloc::format!("{:?}", t.from).contains("Var(")
+                    || !target_candidates(self, ctx, &[], &t.from).is_empty()
+            })
+        };
+        // 601.2b: X is announced after the mode: with an X to announce, some X the player could
+        // pay must have the targets.
+        let x_cost = match c.ability {
+            None => self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0),
+            Some(i) => matches!(self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden),
+                Some(Ability::Activated { cost, .. }) if cost.mana.as_ref().is_some_and(|m| m.x > 0)),
+        };
+        possible()
+            || (x_cost
+                && c.trigger.is_none()
+                && (0..=self.mana_potential(c.player).min(40)).any(|x| {
+                    self.x_probe.set(Some((ctx.this, x)));
+                    let ok = possible();
+                    self.x_probe.set(None);
+                    ok
+                }))
     }
 
     /// "You may play that card": an effect lets `p` play `o` from the zone it's in.

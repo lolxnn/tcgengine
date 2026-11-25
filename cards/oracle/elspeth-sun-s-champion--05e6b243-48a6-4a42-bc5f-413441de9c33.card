@@ -1,0 +1,19 @@
+(card "Elspeth, Sun's Champion"
+  (oracle-id "05e6b243-48a6-4a42-bc5f-413441de9c33")
+  (cost {4}{W}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes elspeth)
+  (loyalty 4)
+  ; +1: Create three 1/1 white Soldier creature tokens.
+  (loyalty-ability +1
+    (create-tokens 3 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))
+  ; −3: Destroy all creatures with power 4 or greater.
+  (loyalty-ability -3 (destroy (permanents (and creature (power >= 4)))))
+  ; −7: You get an emblem with "Creatures you control get +2/+2 and have flying."
+  (loyalty-ability -7
+    (create-emblem
+      (emblem "Elspeth, Sun's Champion Emblem"
+        (static (affect (permanents (and creature (controlled-by you)))
+          (modify-pt 2 2)
+          (add-ability (keyword flying))))))))

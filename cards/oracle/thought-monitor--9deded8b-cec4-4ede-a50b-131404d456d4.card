@@ -1,0 +1,12 @@
+(card "Thought Monitor"
+  (oracle-id "9deded8b-cec4-4ede-a50b-131404d456d4")
+  (cost {6}{U})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 2 2)
+  ; Affinity for artifacts
+  (keyword affinity artifact)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, draw two cards.
+  (triggered (enters x (is this)) (draw you 2)))

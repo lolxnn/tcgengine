@@ -1,0 +1,10 @@
+name: Lush Portico
+oracle_id: d51831b1-7394-456e-a1de-6787a59f5932
+layout: normal
+mana_cost: 
+type_line: Land — Forest Plains
+oracle_text:
+  ({T}: Add {G} or {W}.)
+  This land enters tapped.
+  When this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Surveil

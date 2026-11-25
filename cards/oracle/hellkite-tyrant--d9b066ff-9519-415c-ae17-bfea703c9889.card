@@ -1,0 +1,16 @@
+(card "Hellkite Tyrant"
+  (oracle-id "d9b066ff-9519-415c-ae17-bfea703c9889")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 6 5)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Whenever this creature deals combat damage to a player, gain control of all artifacts that player controls.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (effect :forever (affect (permanents (and artifact (controlled-by p))) (control you))))
+  ; At the beginning of your upkeep, if you control twenty or more artifacts, you win the game.
+  (triggered (step-begins upkeep :of you)
+    :if (>= (count (permanents (and artifact (controlled-by you)))) 20)
+    (win-game you)))

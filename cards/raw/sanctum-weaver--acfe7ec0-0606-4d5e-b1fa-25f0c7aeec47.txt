@@ -1,0 +1,8 @@
+name: Sanctum Weaver
+oracle_id: acfe7ec0-0606-4d5e-b1fa-25f0c7aeec47
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment Creature — Dryad
+power/toughness: 0/2
+oracle_text:
+  {T}: Add X mana of any one color, where X is the number of enchantments you control.

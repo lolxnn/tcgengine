@@ -1,0 +1,6 @@
+name: Priest of Titania
+oracle_id: 3a198a16-17b9-481e-b516-5bc945c7e247
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Priest of Titania's ability counts all Elves on the battlefield. This includes Priest of Titania itself as well as Elves controlled by other players.
+- 2024-06-07 (wotc): Priest of Titania's ability is a mana ability. It doesn't use the stack and players can't respond to it. Notably, this means other players can't try to remove Elves from the battlefield after you activate this ability but before it resolves.

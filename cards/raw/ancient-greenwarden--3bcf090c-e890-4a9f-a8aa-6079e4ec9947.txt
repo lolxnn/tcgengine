@@ -1,0 +1,11 @@
+name: Ancient Greenwarden
+oracle_id: 3bcf090c-e890-4a9f-a8aa-6079e4ec9947
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 5/7
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  You may play lands from your graveyard.
+  If a land entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+keywords: Reach

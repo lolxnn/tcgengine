@@ -1,0 +1,9 @@
+name: Sai, Master Thopterist
+oracle_id: 52241b9c-7a69-4176-9234-8bdab09d8e64
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 1/4
+oracle_text:
+  Whenever you cast an artifact spell, create a 1/1 colorless Thopter artifact creature token with flying.
+  {1}{U}, Sacrifice two artifacts: Draw a card.

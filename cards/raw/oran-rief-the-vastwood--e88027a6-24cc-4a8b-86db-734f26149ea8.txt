@@ -1,0 +1,9 @@
+name: Oran-Rief, the Vastwood
+oracle_id: e88027a6-24cc-4a8b-86db-734f26149ea8
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G}.
+  {T}: Put a +1/+1 counter on each green creature that entered this turn.
