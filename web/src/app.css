@@ -392,6 +392,18 @@ body.zoomcards .card.pick:hover {
   z-index: 24;
   pointer-events: none;
 }
+/* A creature striking (combat.ts): over the panels, in its own 3D. */
+.ghost.flyer {
+  z-index: 58;
+  will-change: transform;
+}
+/* An attacking creature stands out of its row, toward the player it attacks. */
+.half[data-seat='bottom'] .card.attacking {
+  translate: 0 -22px;
+}
+.half[data-seat='top'] .card.attacking {
+  translate: 0 22px;
+}
 .ghost > .card {
   margin: 0 !important;
   width: 100%;

@@ -612,7 +612,7 @@ impl Session {
         let log = self.log_lines(g, audience);
         let _ = write!(
             o,
-            "\"log\":[{}],\"recent\":[{}],\"steps\":[{}],\"answers\":{},\"paying\":{}}}",
+            "\"log\":[{}],\"recent\":[{}],\"steps\":[{}],\"hits\":[{}],\"answers\":{},\"paying\":{}}}",
             log.join(","),
             self.recent(g, &all_events).join(","),
             // The steps begun since the mark, for the page to show what auto-pass went through.
@@ -621,6 +621,24 @@ impl Session {
                 .skip(self.mark.min(all_events.len()))
                 .filter_map(|e| match e {
                     Event::StepBegan { step } => Some(format!("\"{step:?}\"")),
+                    _ => None,
+                })
+                .collect::<Vec<_>>()
+                .join(","),
+            // The combat damage since the mark, for the page to show who hit whom (510.2):
+            // [source, target ("pN" for a player), amount].
+            all_events
+                .iter()
+                .skip(self.mark.min(all_events.len()))
+                .filter_map(|e| match e {
+                    Event::Damage { source, to, amount, combat: true, .. } => Some(format!(
+                        "[{},{},{amount}]",
+                        esc(&oid(*source)),
+                        esc(&match to {
+                            DamageTarget::Player(p) => format!("p{}", p.0),
+                            DamageTarget::Object(o) => oid(*o),
+                        })
+                    )),
                     _ => None,
                 })
                 .collect::<Vec<_>>()

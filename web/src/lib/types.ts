@@ -132,6 +132,8 @@ export interface State {
   owed: string;
   recent: Recent[];
   steps: string[];
+  /** The combat damage since the last answer (510.2): [source, target ("pN": a player), amount]. */
+  hits?: [string, string, number][];
   answers: number;
   paying: boolean;
 }

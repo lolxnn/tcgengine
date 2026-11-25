@@ -5,6 +5,7 @@
 // ability); one that left flies to its new zone or dissolves. Damage, life and counters float
 // up, attacks lunge, a new turn gets a banner. Cards are matched by `key` (the card's instance:
 // the object changes when it changes zones, the card doesn't).
+import { blows, plan, strike } from './combat';
 import { droppedRect } from './flight';
 import type { Obj, Seat, State } from './types';
 
@@ -73,6 +74,9 @@ export function animate(root: ParentNode, snap: Snapshot, before: State, after: 
   const now = places(after);
   const z = zones(root);
   const seen = new Set<string>();
+  // Combat damage is shown by the blows (combat.ts): its damage numbers, shakes and deaths wait for them.
+  const hits = blows(before, after);
+  const blown = plan(hits);
 
   for (const el of root.querySelectorAll<HTMLElement>('[data-board] [data-key]')) {
     const k = el.dataset.key!;
@@ -125,15 +129,7 @@ export function animate(root: ParentNode, snap: Snapshot, before: State, after: 
     const po = old.get(k)?.o;
     const no = now.get(k)?.o;
     if (po && no) {
-      if (no.attacking && !po.attacking) {
-        const up = el.closest('[data-seat="bottom"]') ? -1 : 1;
-        el.animate([{ translate: '0 0' }, { translate: `0 ${up * 26}px`, offset: 0.4 }, { translate: '0 0' }], {
-          duration: dur(500),
-          easing: 'ease-out',
-          composite: 'add',
-        });
-      }
-      if (no.damage > po.damage) {
+      if (no.damage > po.damage && !blown.hit.has(no.id)) {
         fx.float(center(r), `-${no.damage - po.damage}`, 'dmg');
         el.animate([{ translate: '0 0' }, { translate: '-6px 0' }, { translate: '6px 0' }, { translate: '-3px 0' }, { translate: '0 0' }], {
           duration: dur(360),
@@ -149,7 +145,7 @@ export function animate(root: ParentNode, snap: Snapshot, before: State, after: 
 
   // Cards that left the board: a ghost flies to where they went, or dissolves.
   for (const [k, was] of snap.cards) {
-    if (seen.has(k)) continue;
+    if (seen.has(k) || blown.keys.has(k) || hits.some((b) => before.battlefield.some((o) => o.id === b.target && String(o.key) === k))) continue;
     const g = document.createElement('div');
     g.className = 'ghost';
     g.innerHTML = was.html;
@@ -180,13 +176,15 @@ export function animate(root: ParentNode, snap: Snapshot, before: State, after: 
     if (!el || !q) return;
     const d = p.life - q.life;
     const c = center(el.getBoundingClientRect());
-    if (d) {
+    if (d && !blown.hit.has(`p${i}`)) {
       fx.float({ x: c.x + 40, y: c.y }, `${d > 0 ? '+' : ''}${d}`, d > 0 ? 'gain' : 'dmg');
       el.animate([{ scale: 1 }, { scale: 1.35, color: d > 0 ? '#7ee08a' : '#ff5a4a' }, { scale: 1 }], { duration: dur(520), easing: EASE });
     }
     const poison = (x: typeof p) => x.counters.find(([k]) => k === 'poison')?.[1] ?? 0;
     if (poison(p) > poison(q)) fx.float({ x: c.x + 40, y: c.y + 30 }, `+${poison(p) - poison(q)} poison`, 'poison');
   });
+
+  strike(root, hits, snap.cards, before, dur, (at, text) => fx.float(at, text, 'dmg'));
 
   if (after.turn !== before.turn && after.turn > 0)
     fx.banner(`Player ${after.active + 1} · turn ${after.turn}`, after.active ? 'var(--p1)' : 'var(--p0)');

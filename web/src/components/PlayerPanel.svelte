@@ -3,6 +3,7 @@
   // the turn and priority badges.
   import { untrack } from 'svelte';
   import Icon from './Icon.svelte';
+  import { lifeDelay } from '../lib/combat';
   import { game } from '../lib/game.svelte';
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -34,10 +35,11 @@
       shown = target;
       return;
     }
-    const t0 = performance.now();
+    // A blow at this player (combat.ts): the total changes as it lands.
+    const t0 = performance.now() + untrack(() => (game.history ? 0 : lifeDelay(game.state, seat)));
     cancelAnimationFrame(raf);
     const step = (t: number) => {
-      const k = Math.min(1, (t - t0) / 500);
+      const k = Math.max(0, Math.min(1, (t - t0) / 500));
       shown = Math.round(from + (target - from) * k);
       if (k < 1) raf = requestAnimationFrame(step);
     };
