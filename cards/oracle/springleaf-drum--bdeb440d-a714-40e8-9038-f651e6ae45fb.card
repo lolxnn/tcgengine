@@ -1,0 +1,7 @@
+(card "Springleaf Drum"
+  (oracle-id "bdeb440d-a714-40e8-9038-f651e6ae45fb")
+  (cost {1})
+  (types artifact)
+  ; {T}, Tap an untapped creature you control: Add one mana of any color.
+  (activated (cost (tap) (tap-untapped c (permanents (and creature (controlled-by you)))))
+    (add-mana you (one-of W U B R G))))

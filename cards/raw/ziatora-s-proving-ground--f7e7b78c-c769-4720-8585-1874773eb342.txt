@@ -1,0 +1,10 @@
+name: Ziatora's Proving Ground
+oracle_id: f7e7b78c-c769-4720-8585-1874773eb342
+layout: normal
+mana_cost: 
+type_line: Land — Swamp Mountain Forest
+oracle_text:
+  ({T}: Add {B}, {R}, or {G}.)
+  This land enters tapped.
+  Cycling {3} ({3}, Discard this card: Draw a card.)
+keywords: Cycling

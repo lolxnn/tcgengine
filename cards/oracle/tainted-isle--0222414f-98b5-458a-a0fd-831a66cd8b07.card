@@ -1,0 +1,9 @@
+(card "Tainted Isle"
+  (oracle-id "0222414f-98b5-458a-a0fd-831a66cd8b07")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {U} or {B}. Activate only if you control a Swamp.
+  (activated (cost (tap))
+    :if (exists (permanents (and (subtype swamp) (controlled-by you))))
+    (add-mana you (one-of U B))))

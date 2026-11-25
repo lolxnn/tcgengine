@@ -1,0 +1,9 @@
+name: Mangara, the Diplomat
+oracle_id: cbcb6d9a-6ae5-4bcd-8013-2b657553764a
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2020-06-23 (wotc): If some of the attacking creatures leave the battlefield while Mangara's triggered ability is on the stack, use the player or planeswalker they were attacking before they left to determine whether you draw a card. On the other hand, if they're removed from combat without leaving the battlefield, use their current information to determine that they're not attacking you or a planeswalker you control anymore.
+- 2020-06-23 (wotc): If your opponent attacks you with one creature and your planeswalker with another, you draw a card.
+- 2020-06-23 (wotc): Players can cast spells and activate abilities after the triggered ability resolves but before the spell that caused it to trigger does.
+- 2020-06-23 (wotc): You draw just one card, no matter how many creatures are attacking you and your planeswalkers beyond the second.

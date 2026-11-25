@@ -1,0 +1,5 @@
+name: Graven Cairns
+oracle_id: 5004b84a-33b7-4f6f-b2c2-7086b9087535
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): {(b/r)}, {T}" is the same as saying "{B}, {T} or {R}, {T}.

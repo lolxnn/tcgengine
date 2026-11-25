@@ -1,0 +1,5 @@
+name: Borne Upon a Wind
+oracle_id: ce19962d-94f9-4b2b-b668-963c0acce308
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): This applies only to casting spells. It does not, for example, change when you can activate abilities that can be activated "only as a sorcery."

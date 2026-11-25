@@ -1,0 +1,8 @@
+name: Ozolith, the Shattered Spire
+oracle_id: 41fed659-237c-4d8e-ad31-d17fa0d3f764
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): However, if Ozolith, the Shattered Spire somehow enters the battlefield with +1/+1 counters it, its first ability won't apply to itself.
+- 2023-04-14 (wotc): If another artifact or creature you control would enter the battlefield with a number of +1/+1 counters on it, it enters with that many plus one instead.
+- 2023-04-14 (wotc): If two or more effects attempt to modify how many counters would be put onto a permanent you control, you choose the order to apply those effects, no matter who controls the sources of those effects.
+- 2023-04-14 (wotc): If you somehow control two copies of Ozolith, the Shattered Spire, the number of +1/+1 counters put on an artifact or creature you control is two plus the original number. Three Ozoliths add three, and so on.

@@ -1,0 +1,8 @@
+(card "Goblin Anarchomancer"
+  (oracle-id "e9319f13-1f2b-429c-9d61-e58a3cbec86a")
+  (cost {R}{G})
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 2 2)
+  ; Each spell you cast that's red or green costs {1} less to cast.
+  (static (cost-reduction (and spell (or (color red) (color green)) (controlled-by you)) 1)))

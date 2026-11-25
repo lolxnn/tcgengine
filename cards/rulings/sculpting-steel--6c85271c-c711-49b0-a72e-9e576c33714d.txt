@@ -1,0 +1,9 @@
+name: Sculpting Steel
+oracle_id: 6c85271c-c711-49b0-a72e-9e576c33714d
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Any "enters" abilities of the copied artifact will trigger when Sculpting Steel enters. Any "as enters" or "enters with" abilities of the chosen artifact will also work. For example, if Sculpting Steel copies an artifact creature with sunburst, the copy will get +1/+1 counters based on the number of different colors of mana used to pay Sculpting Steel's total cost. If Sculpting Steel copies a noncreature artifact with sunburst, the copy will get charge counters based on the number of different colors of mana used to pay Sculpting Steel's total cost.
+- 2007-07-15 (wotc): If the chosen artifact is a token, your Sculpting Steel copies the original characteristics of that token as stated by the effect that put it onto the battlefield. Your Sculpting Steel is not considered to be a token.
+- 2007-07-15 (wotc): If the chosen artifact is copying something else (for example, if the chosen artifact is another Sculpting Steel), then your Sculpting Steel enters as whatever the chosen artifact copied.
+- 2007-07-15 (wotc): Sculpting Steel doesn't copy whether the original artifact is tapped or untapped. It also doesn't copy any counters on that artifact, any Auras or Equipment attached to that artifact, or any effects that are currently affecting that artifact — you get exactly what's printed on the chosen card and nothing more. So if you copy an animated Chimeric Staff, for example, you get a normal, nonanimated Chimeric Staff.
+- 2007-07-15 (wotc): You can choose not to copy anything. In that case, Sculpting Steel stays on the battlefield as an artifact that doesn't do much of anything.

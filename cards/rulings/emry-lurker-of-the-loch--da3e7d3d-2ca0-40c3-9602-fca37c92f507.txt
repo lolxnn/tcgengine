@@ -1,0 +1,11 @@
+name: Emry, Lurker of the Loch
+oracle_id: da3e7d3d-2ca0-40c3-9602-fca37c92f507
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Casting the target card causes it to leave your graveyard and become a new object. You can't cast it again if it returns to your graveyard this turn.
+- 2019-10-04 (wotc): If Emry's last ability targets an artifact land card, you can't play it. Effects that allow you to "cast" a card don't allow you to play a land card.
+- 2019-10-04 (wotc): Once you announce that you're casting a spell, no player may take actions until the spell has been paid for. Notably, opponents can't try to change by how much Emry's cost is reduced.
+- 2019-10-04 (wotc): The cost reduction ability reduces only the generic mana in Emry's cost. The colored mana must still be paid.
+- 2019-10-04 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions (such as that of Emry). The mana value of the spell remains unchanged, no matter what the total cost to cast it was.
+- 2019-10-04 (wotc): You must follow the normal timing permissions and restrictions for the target artifact card. Unless it has flash, you'll most likely only be able to cast it during your main phase while the stack is empty.
+- 2019-10-04 (wotc): You'll still pay all costs for a spell cast this way, including additional costs. You may also pay alternative costs if any are available.

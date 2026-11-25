@@ -1,0 +1,7 @@
+name: Maze of Ith
+oracle_id: 38a12bd7-4394-44a8-91a0-6a4ff7fa4f71
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.

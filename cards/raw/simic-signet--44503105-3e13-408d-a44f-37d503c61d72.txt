@@ -1,0 +1,7 @@
+name: Simic Signet
+oracle_id: 44503105-3e13-408d-a44f-37d503c61d72
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Add {G}{U}.

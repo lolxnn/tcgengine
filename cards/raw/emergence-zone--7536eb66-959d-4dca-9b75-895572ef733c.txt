@@ -1,0 +1,8 @@
+name: Emergence Zone
+oracle_id: 7536eb66-959d-4dca-9b75-895572ef733c
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}, Sacrifice this land: You may cast spells this turn as though they had flash.

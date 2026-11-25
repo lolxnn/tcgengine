@@ -1,0 +1,10 @@
+(card "Grim Monolith"
+  (oracle-id "229d6627-1292-4ae1-8849-b0f956fa6540")
+  (cost {2})
+  (types artifact)
+  ; This artifact doesn't untap during your untap step.
+  (static (forbid (untaps u (is this) :untap-step)))
+  ; {T}: Add {C}{C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C}{C}))
+  ; {4}: Untap this artifact.
+  (activated (cost {4}) (untap this)))

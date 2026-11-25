@@ -1,0 +1,11 @@
+name: Emry, Lurker of the Loch
+oracle_id: da3e7d3d-2ca0-40c3-9602-fca37c92f507
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Merfolk Wizard
+power/toughness: 1/2
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  When Emry enters, mill four cards.
+  {T}: Choose target artifact card in your graveyard. You may cast that card this turn. (You still pay its costs. Timing rules still apply.)
+keywords: Affinity, Mill

@@ -1,0 +1,7 @@
+name: Ophiomancer
+oracle_id: 55eca80c-dcd8-4c2f-aa0f-fb0aec7b80f7
+source: Scryfall rulings API
+
+- 2013-10-17 (wotc): If the ability does trigger, but you control a Snake when it tries to resolve, the ability will do nothing. No Snake token will be created.
+- 2013-10-17 (wotc): Ophiomancer's ability checks if you control a Snake at the beginning of each upkeep. If you do, the ability won't trigger.
+- 2013-10-17 (wotc): Ophiomancer's ability considers any creature you control with the creature type Snake, not just the tokens Ophiomancer creates.

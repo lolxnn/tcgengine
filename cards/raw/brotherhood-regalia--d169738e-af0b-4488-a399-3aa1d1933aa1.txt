@@ -1,0 +1,10 @@
+name: Brotherhood Regalia
+oracle_id: d169738e-af0b-4488-a399-3aa1d1933aa1
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has ward {2}, is an Assassin in addition to its other types, and can't be blocked.
+  Equip legendary creature {1}
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

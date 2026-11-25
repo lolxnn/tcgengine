@@ -1,0 +1,10 @@
+(card "Clever Concealment"
+  (oracle-id "42bb7ea9-f6e4-4551-8d93-3b1eae84b865")
+  (cost {2}{W}{W})
+  (types instant)
+  ; Convoke
+  (keyword convoke)
+  ; Any number of target nonland permanents you control phase out.
+  (spell
+    (target ts (permanents (and (not land) (controlled-by you))) :any-number)
+    (phase-out ts)))

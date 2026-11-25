@@ -1,0 +1,7 @@
+name: Saw in Half
+oracle_id: eea18c55-8695-4ba1-9b38-3e7638692f5f
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Destroy target creature. If that creature dies this way, its controller creates two tokens that are copies of that creature, except their power is half that creature's power and their toughness is half that creature's toughness. Round up each time.

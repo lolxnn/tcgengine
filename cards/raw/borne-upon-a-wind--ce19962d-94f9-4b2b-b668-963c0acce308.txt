@@ -1,0 +1,8 @@
+name: Borne Upon a Wind
+oracle_id: ce19962d-94f9-4b2b-b668-963c0acce308
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  You may cast spells this turn as though they had flash.
+  Draw a card.

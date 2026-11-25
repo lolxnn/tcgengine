@@ -1,0 +1,7 @@
+name: Cathars' Crusade
+oracle_id: cc65ac73-5bef-4ecb-ad8e-39199084c027
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control enters, put a +1/+1 counter on each creature you control.

@@ -1,0 +1,6 @@
+name: Springleaf Drum
+oracle_id: bdeb440d-a714-40e8-9038-f651e6ae45fb
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): You can tap a creature that hasn't been under your control since your most recent turn began to activate Springleaf Drum's ability.
+- 2025-11-17 (wotc): You can tap a creature that hasn't been under your control since your most recent turn began to activate Springleaf Drum's ability.

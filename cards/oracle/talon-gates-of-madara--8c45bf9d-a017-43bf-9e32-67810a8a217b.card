@@ -1,0 +1,14 @@
+(card "Talon Gates of Madara"
+  (oracle-id "8c45bf9d-a017-43bf-9e32-67810a8a217b")
+  (types land)
+  (subtypes gate)
+  ; When this land enters, up to one target creature phases out.
+  (triggered (enters x (is this))
+    (target t (permanents creature) :up-to 1)
+    (phase-out t))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G)))
+  ; {4}: Put this card from your hand onto the battlefield.
+  (activated (cost {4}) :zone hand (move this :to battlefield)))

@@ -1,0 +1,11 @@
+(card "Nesting Grounds"
+  (oracle-id "d27bb97d-286b-4947-8d7b-443e4df93319")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Move a counter from target permanent you control onto a second target permanent. Activate only as a sorcery.
+  ; (Ruling: the kind of counter is chosen on resolution.)
+  (activated (cost {1} (tap)) :sorcery
+    (target a (permanents (controlled-by you)))
+    (target b (permanents any) :other-than a)
+    (move-counters a b 1)))

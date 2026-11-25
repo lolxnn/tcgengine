@@ -1,0 +1,16 @@
+(card "The Reaver Cleaver"
+  (oracle-id "37a2a31d-51e6-4c07-b4c2-b206ad40eb42")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1 and has trample and "Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens."
+  (static
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (keyword trample))
+      (add-ability
+        (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :to-object (o planeswalker) :combat :amount n)
+          (create-treasures n)))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

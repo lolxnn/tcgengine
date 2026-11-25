@@ -1,0 +1,6 @@
+name: Champion of Lambholt
+oracle_id: c549b0fd-1e08-4873-952e-a14dc45a0fd2
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Champion of Lambholt's first ability applies even if it isn't attacking.
+- 2020-08-07 (wotc): The comparison of power is done only when blockers are declared. Decreasing the power of a blocking creature (or increasing the power of Champion of Lambholt) after this point won't cause any creature to stop blocking or become unblocked.

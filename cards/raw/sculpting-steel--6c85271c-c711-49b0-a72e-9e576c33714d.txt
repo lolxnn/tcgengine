@@ -1,0 +1,7 @@
+name: Sculpting Steel
+oracle_id: 6c85271c-c711-49b0-a72e-9e576c33714d
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  You may have this artifact enter as a copy of any artifact on the battlefield.

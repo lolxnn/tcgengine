@@ -1,0 +1,13 @@
+(card "Thespian's Stage"
+  (oracle-id "b01e698b-608a-4fc7-8073-b01d044743ec")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: This land becomes a copy of target land, except it has this ability.
+  (activated (cost {2} (tap))
+    (target t (permanents land))
+    (effect :forever (affect this (copy-of t :except (grant-own become-copy)))))
+  (hidden become-copy
+    (activated (cost {2} (tap))
+      (target t (permanents land))
+      (effect :forever (affect this (copy-of t :except (grant-own become-copy)))))))

@@ -1,0 +1,101 @@
+# n	oracle_id	name
+1	8fa3ac81-3dfe-4565-be99-5554f7597b4b	Boros Garrison
+2	0a023964-2905-4928-9c3e-dc63e6ebd218	Rakdos Carnarium
+3	42bb7ea9-f6e4-4551-8d93-3b1eae84b865	Clever Concealment
+4	37a2a31d-51e6-4c07-b4c2-b206ad40eb42	The Reaver Cleaver
+5	96c2d71e-0fc9-42aa-bc6b-6d0ae3f66f8b	Hexing Squelcher
+6	c8de43a3-ebd3-4000-b343-a6ffed11d34d	Ignoble Hierarch
+7	d21a89eb-7c5b-459a-acc7-12b20b13bf79	Strip Mine
+8	0222414f-98b5-458a-a0fd-831a66cd8b07	Tainted Isle
+9	7536eb66-959d-4dca-9b75-895572ef733c	Emergence Zone
+10	352b64d2-2ae5-44ee-a64f-94932ef545d3	Dread Return
+11	32263baa-d3f0-463f-92b3-4e9938476add	Hedron Archive
+12	f7e7b78c-c769-4720-8585-1874773eb342	Ziatora's Proving Ground
+13	d9a7e5a6-3e41-4fc6-987a-18fe1b9d67dd	Elemental Bond
+14	16cd0b90-f70c-4efa-b252-8de8784ef9a3	Imperial Seal
+15	09ef446c-a13d-49d9-a94c-cd5f5a2d440b	Displacer Kitten
+16	5004b84a-33b7-4f6f-b2c2-7086b9087535	Graven Cairns
+17	61a6341e-0d36-44b6-8026-9c87c8ef61cb	Second Harvest
+18	cc65ac73-5bef-4ecb-ad8e-39199084c027	Cathars' Crusade
+19	bdeb440d-a714-40e8-9038-f651e6ae45fb	Springleaf Drum
+20	d27bb97d-286b-4947-8d7b-443e4df93319	Nesting Grounds
+21	ca4b6689-04ee-4227-9bdc-cb5a9590c745	Hedge Maze
+22	38a12bd7-4394-44a8-91a0-6a4ff7fa4f71	Maze of Ith
+23	3baa8e38-ef93-435d-b63e-f781d5bfcc68	Temple of Abandon
+24	e9319f13-1f2b-429c-9d61-e58a3cbec86a	Goblin Anarchomancer
+25	8c45bf9d-a017-43bf-9e32-67810a8a217b	Talon Gates of Madara
+26	6b8cf2a0-b045-4d91-9d91-c602d40c6237	Basalt Monolith
+27	1d60c80d-9a95-4051-bbf7-02ca51ee1be2	Scrawling Crawler
+28	d169738e-af0b-4488-a399-3aa1d1933aa1	Brotherhood Regalia
+29	b166b670-febc-4821-855e-f8d465644c03	Worn Powerstone
+30	4709f11c-aef8-45ac-b2bf-e640c568dfac	Mayhem Devil
+31	04e5e84f-8fd4-43ab-8f9d-5b24646f7ae5	Raucous Theater
+32	ed14be15-8f8d-4fe3-a147-f5da8ed873bf	Conduit of Worlds
+33	eea18c55-8695-4ba1-9b38-3e7638692f5f	Saw in Half
+34	11b5308d-5bc0-4782-875f-a28be36e665d	Beastmaster Ascension
+35	97435e03-2fff-4fe0-8fa9-69ab0a046a33	Unbreakable Formation
+36	6f4ac4a4-53ec-4bc9-8f5c-d4b801d867b2	Grave Pact
+37	216a2a92-9ca3-4ca3-8af7-686c13b04290	Shadowy Backstreet
+38	a8abd966-de7b-46a3-8ac7-8747ab35653a	Wheel of Fortune
+39	d683024d-8fe7-4509-851b-7655fadc1de7	Emerald Medallion
+40	faa01ed1-ccfa-4e58-951f-cd81f9068027	Mortify
+41	b01e698b-608a-4fc7-8073-b01d044743ec	Thespian's Stage
+42	ea9c459a-6047-43aa-968f-a582be4000e8	Growing Rites of Itlimoc // Itlimoc, Cradle of the Sun
+43	f0449cbd-855c-4c20-a1f5-f76a395d8d39	Reprieve
+44	109cdefd-e8cc-4ac7-b6ba-2cfdef8d780f	Icetill Explorer
+45	f2ccc9e8-8e92-4f8c-8728-8c748630e0dd	Talisman of Impulse
+46	00ef1c55-dea1-4564-bd57-66de86cba4df	Selesnya Sanctuary
+47	71d785a9-ddc8-472e-a778-a551b444a4bd	Selfless Spirit
+48	c549b0fd-1e08-4873-952e-a14dc45a0fd2	Champion of Lambholt
+49	d71bda4c-3dee-4398-8fd0-f77d8743b887	Gloomlake Verge
+50	15e5136e-ed15-49a8-b027-e09436673fb4	Culling Ritual
+51	ed9cc560-f30b-4b60-a094-ccf93ed656a7	Access Tunnel
+52	2a838818-d590-4374-9a63-d9e6381a0f0d	Cloud Key
+53	6623cb85-fb1e-4561-8b21-0977c25096c2	Tibalt's Trickery
+54	da3e7d3d-2ca0-40c3-9602-fca37c92f507	Emry, Lurker of the Loch
+55	b45e35df-9032-4482-89a6-c7c50c6d0a79	Corrupted Conviction
+56	cbcb6d9a-6ae5-4bcd-8013-2b657553764a	Mangara, the Diplomat
+57	17784f90-89a1-47a5-83ef-ae60dfc30bd1	Minamo, School at Water's Edge
+58	8c220dbd-6572-4715-aae6-dd09a4252d68	Banner of Kinship
+59	f1e9abfb-c3c8-483e-b446-5c2afc9f6394	Floodfarm Verge
+60	09496421-74e4-466a-9546-56f2a0c8eef4	Vault of Whispers
+61	a4d33e21-d3fe-4d5b-903c-b75e859d6f7f	Elas il-Kor, Sadistic Pilgrim
+62	22f1a4a4-c423-4d1c-8775-0ed604a9fa51	Deathrite Shaman
+63	55eca80c-dcd8-4c2f-aa0f-fb0aec7b80f7	Ophiomancer
+64	72deedab-7c17-4505-aeca-4bc8596d80a5	Tribute to the World Tree
+65	374e54d8-8e73-4268-9dde-c28c77bbbf32	Aftermath Analyst
+66	008f2698-1721-45a3-8353-10f2f400dc8f	Shizo, Death's Storehouse
+67	48daee9d-ddaf-410f-8c3a-12fa1064ab56	Ancient Copper Dragon
+68	40544d12-0391-4a61-af95-9b8ec01ed8fc	Vernal Fen
+69	3c1ef404-e2c6-486d-a5a2-d5779c71d498	Archdruid's Charm
+70	f78af825-023a-42e9-8374-5c52303a1417	Elspeth, Storm Slayer
+71	30a0a6c2-1fbb-4784-ab96-22611d57e62c	Torment of Hailfire
+72	dc0593c2-ccb4-4648-a592-c5bcd121dc72	Greater Good
+73	d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e	Thundering Falls
+74	befb211f-37ca-4083-98d4-9ff1f28be3f2	Goreclaw, Terror of Qal Sisma
+75	30ec73ad-c7a1-4527-8dc6-44bdd65b9ba6	Imp's Mischief
+76	2e3ee458-fa3f-4452-ab95-5a7fb5a0483b	Plaguecrafter
+77	2ecf7771-8061-4710-ad2e-80b092ae0b4b	Open the Armory
+78	44503105-3e13-408d-a44f-37d503c61d72	Simic Signet
+79	d64e9152-ef24-4394-aeb0-9c3befc56549	Altar of Dementia
+80	8a2e53f9-8100-488f-8504-b59e9bd1cc29	Rite of Flame
+81	ce19962d-94f9-4b2b-b668-963c0acce308	Borne Upon a Wind
+82	043f869d-b11c-4c0d-9591-2bf0df7bde55	Cryptolith Rite
+83	a4d751e0-41c1-4e90-853d-512f385acd81	All That Glitters
+84	5e7ef7fe-968b-4ada-9fe4-6fda0541aafc	The Earth Crystal
+85	41fed659-237c-4d8e-ad31-d17fa0d3f764	Ozolith, the Shattered Spire
+86	940ba435-7abc-40f8-a5af-c1c653b3284e	Bontu's Monument
+87	a6f38908-aa4f-4f99-a28e-85d11dab52e4	Ruinous Ultimatum
+88	180e1a7e-890d-477c-80a5-da8a5f2857b3	Reckless Fireweaver
+89	634d5009-cbf3-44cb-8c15-7057f501a210	Trailblazer's Boots
+90	db8d8643-3d0b-4f20-bf53-f4cd26a0e8df	Sheltered Thicket
+91	a3292406-3f49-42d6-a547-e43dd5797f84	Savage Lands
+92	ac6c5852-71c7-4f19-8c87-ccb345052862	Distant Melody
+93	d04e0975-f401-41b8-a9db-9bcf9cbbce66	Starting Town
+94	b33656ae-3473-4223-845f-f9147f87678b	Commercial District
+95	324824cb-f938-401c-b9b5-d8908b431ef0	Snuff Out
+96	ccfb8b4d-651c-418a-aa19-cb23105b3f2f	Meticulous Archive
+97	6c85271c-c711-49b0-a72e-9e576c33714d	Sculpting Steel
+98	e6555cca-e608-4c87-b835-9cd47fd1f543	Tireless Tracker
+99	cce328b9-6100-417e-9ddf-808bbe3e3bc5	Hushwood Verge
+100	229d6627-1292-4ae1-8849-b0f956fa6540	Grim Monolith

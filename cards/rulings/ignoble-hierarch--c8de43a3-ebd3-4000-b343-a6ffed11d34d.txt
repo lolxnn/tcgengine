@@ -1,0 +1,5 @@
+name: Ignoble Hierarch
+oracle_id: c8de43a3-ebd3-4000-b343-a6ffed11d34d
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): A creature attacks alone if it's the only creature declared as an attacker during the declare attackers step (including creatures controlled by your teammates, if applicable). For example, exalted won't trigger if you attack with multiple creatures and all but one of them are removed from combat.

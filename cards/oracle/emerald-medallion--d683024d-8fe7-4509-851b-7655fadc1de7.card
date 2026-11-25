@@ -1,0 +1,6 @@
+(card "Emerald Medallion"
+  (oracle-id "d683024d-8fe7-4509-851b-7655fadc1de7")
+  (cost {2})
+  (types artifact)
+  ; Green spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (color green) (controlled-by you)) 1)))

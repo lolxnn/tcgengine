@@ -1,0 +1,6 @@
+name: Second Harvest
+oracle_id: 61a6341e-0d36-44b6-8026-9c87c8ef61cb
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): Second Harvest copies all tokens, not only creature tokens.
+- 2025-01-24 (wotc): Second Harvest copies the original characteristics of each token as stated by the effect that created that token. It doesn’t copy whether that token is tapped or untapped, whether it has any counters on it or any Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, or so on.

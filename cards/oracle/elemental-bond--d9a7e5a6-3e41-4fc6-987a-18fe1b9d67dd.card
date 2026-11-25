@@ -1,0 +1,6 @@
+(card "Elemental Bond"
+  (oracle-id "d9a7e5a6-3e41-4fc6-987a-18fe1b9d67dd")
+  (cost {2}{G})
+  (types enchantment)
+  ; Whenever a creature you control with power 3 or greater enters, draw a card.
+  (triggered (enters x (and creature (controlled-by you) (power >= 3))) (draw you 1)))

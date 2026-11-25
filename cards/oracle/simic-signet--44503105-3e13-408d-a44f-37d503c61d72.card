@@ -1,0 +1,6 @@
+(card "Simic Signet"
+  (oracle-id "44503105-3e13-408d-a44f-37d503c61d72")
+  (cost {2})
+  (types artifact)
+  ; {1}, {T}: Add {G}{U}.
+  (activated (cost {1} (tap)) (add-mana you {G}{U})))

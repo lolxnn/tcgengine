@@ -683,7 +683,7 @@ impl Game {
                         Event::CreateTokens { created, .. } if of.tokens => made.extend(created),
                         Event::Draw { card: Some(c), .. } if of.draws => out.push(*c),
                         Event::Tap { object } | Event::Untap { object }
-                            if of.objects.contains(object) && self.state.object(*object).is_some() =>
+                            if of.turned.contains(object) && self.state.object(*object).is_some() =>
                         {
                             out.push(*object);
                         }

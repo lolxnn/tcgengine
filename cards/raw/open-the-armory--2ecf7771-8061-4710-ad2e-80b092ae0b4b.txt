@@ -1,0 +1,7 @@
+name: Open the Armory
+oracle_id: 2ecf7771-8061-4710-ad2e-80b092ae0b4b
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.

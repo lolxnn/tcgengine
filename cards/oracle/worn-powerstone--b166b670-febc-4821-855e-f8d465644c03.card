@@ -1,0 +1,8 @@
+(card "Worn Powerstone"
+  (oracle-id "b166b670-febc-4821-855e-f8d465644c03")
+  (cost {3})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C})))

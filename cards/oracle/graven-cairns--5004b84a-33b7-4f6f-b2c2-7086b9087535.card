@@ -1,0 +1,9 @@
+(card "Graven Cairns"
+  (oracle-id "5004b84a-33b7-4f6f-b2c2-7086b9087535")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {B/R}, {T}: Add {B}{B}, {B}{R}, or {R}{R}.
+  (activated (cost {B/R} (tap))
+    (add-mana you (one-of B R))
+    (add-mana you (one-of B R))))

@@ -1,0 +1,11 @@
+name: Elas il-Kor, Sadistic Pilgrim
+oracle_id: a4d33e21-d3fe-4d5b-903c-b75e859d6f7f
+layout: normal
+mana_cost: {W}{B}
+type_line: Legendary Creature — Phyrexian Kor Cleric
+power/toughness: 2/2
+oracle_text:
+  Deathtouch
+  Whenever another creature you control enters, you gain 1 life.
+  Whenever another creature you control dies, each opponent loses 1 life.
+keywords: Deathtouch

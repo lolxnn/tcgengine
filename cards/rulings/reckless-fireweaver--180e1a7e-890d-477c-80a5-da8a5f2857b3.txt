@@ -1,0 +1,5 @@
+name: Reckless Fireweaver
+oracle_id: 180e1a7e-890d-477c-80a5-da8a5f2857b3
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): In a Two-Headed Giant game, Reckless Fireweaver's ability causes 2 damage total to be dealt to the opposing team.

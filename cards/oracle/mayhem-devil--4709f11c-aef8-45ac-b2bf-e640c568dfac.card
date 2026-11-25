@@ -1,0 +1,10 @@
+(card "Mayhem Devil"
+  (oracle-id "4709f11c-aef8-45ac-b2bf-e640c568dfac")
+  (cost {1}{B}{R})
+  (types creature)
+  (subtypes devil)
+  (pt 3 3)
+  ; Whenever a player sacrifices a permanent, this creature deals 1 damage to any target.
+  (triggered (sacrificed s any)
+    (target t any-target)
+    (damage this 1 t)))

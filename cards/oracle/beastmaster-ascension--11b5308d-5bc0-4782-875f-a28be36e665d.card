@@ -1,0 +1,10 @@
+(card "Beastmaster Ascension"
+  (oracle-id "11b5308d-5bc0-4782-875f-a28be36e665d")
+  (cost {2}{G})
+  (types enchantment)
+  ; Whenever a creature you control attacks, you may put a quest counter on this enchantment.
+  (triggered (attacks x (and creature (controlled-by you)))
+    (may :by you (put-counters this quest 1)))
+  ; As long as this enchantment has seven or more quest counters on it, creatures you control get +5/+5.
+  (static :if (>= (counters this quest) 7)
+    (affect (permanents (and creature (controlled-by you))) (modify-pt 5 5))))

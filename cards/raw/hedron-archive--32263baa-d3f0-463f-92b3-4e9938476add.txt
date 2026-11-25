@@ -1,0 +1,8 @@
+name: Hedron Archive
+oracle_id: 32263baa-d3f0-463f-92b3-4e9938476add
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}{C}.
+  {2}, {T}, Sacrifice this artifact: Draw two cards.

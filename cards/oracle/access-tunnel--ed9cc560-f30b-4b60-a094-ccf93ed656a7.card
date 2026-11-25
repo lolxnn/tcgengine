@@ -1,0 +1,9 @@
+(card "Access Tunnel"
+  (oracle-id "ed9cc560-f30b-4b60-a094-ccf93ed656a7")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {3}, {T}: Target creature with power 3 or less can't be blocked this turn.
+  (activated (cost {3} (tap))
+    (target t (permanents (and creature (power <= 3))))
+    (effect :end-of-turn (affect t (unblockable)))))

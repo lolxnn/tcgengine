@@ -1,0 +1,5 @@
+name: Beastmaster Ascension
+oracle_id: 11b5308d-5bc0-4782-875f-a28be36e665d
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If you attack with multiple creatures, Beastmaster Ascension's first ability triggers multiple times.

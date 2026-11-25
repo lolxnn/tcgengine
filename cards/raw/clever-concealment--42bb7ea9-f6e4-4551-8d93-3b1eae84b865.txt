@@ -1,0 +1,9 @@
+name: Clever Concealment
+oracle_id: 42bb7ea9-f6e4-4551-8d93-3b1eae84b865
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Instant
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Any number of target nonland permanents you control phase out. (Treat them and anything attached to them as though they don't exist until your next turn.)
+keywords: Convoke

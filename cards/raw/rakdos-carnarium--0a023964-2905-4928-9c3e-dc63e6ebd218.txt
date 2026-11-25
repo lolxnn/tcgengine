@@ -1,0 +1,9 @@
+name: Rakdos Carnarium
+oracle_id: 0a023964-2905-4928-9c3e-dc63e6ebd218
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, return a land you control to its owner's hand.
+  {T}: Add {B}{R}.

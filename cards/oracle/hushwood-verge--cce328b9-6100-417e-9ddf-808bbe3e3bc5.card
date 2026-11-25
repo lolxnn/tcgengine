@@ -1,0 +1,9 @@
+(card "Hushwood Verge"
+  (oracle-id "cce328b9-6100-417e-9ddf-808bbe3e3bc5")
+  (types land)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {T}: Add {W}. Activate only if you control a Forest or a Plains.
+  (activated (cost (tap))
+    :if (exists (permanents (and (or (subtype forest) (subtype plains)) (controlled-by you))))
+    (add-mana you {W})))

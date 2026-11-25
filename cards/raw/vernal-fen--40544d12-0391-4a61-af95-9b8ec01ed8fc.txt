@@ -1,0 +1,8 @@
+name: Vernal Fen
+oracle_id: 40544d12-0391-4a61-af95-9b8ec01ed8fc
+layout: normal
+mana_cost: 
+type_line: Land — Swamp Forest
+oracle_text:
+  ({T}: Add {B} or {G}.)
+  This land enters tapped unless you control two or more basic lands.

@@ -1,0 +1,5 @@
+name: Selesnya Sanctuary
+oracle_id: 00ef1c55-dea1-4564-bd57-66de86cba4df
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If this land enters the battlefield and you control no other lands, its ability will force you to return it to your hand.

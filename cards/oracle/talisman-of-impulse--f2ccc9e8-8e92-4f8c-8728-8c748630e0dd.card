@@ -1,0 +1,8 @@
+(card "Talisman of Impulse"
+  (oracle-id "f2ccc9e8-8e92-4f8c-8728-8c748630e0dd")
+  (cost {2})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {R} or {G}. This artifact deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of R G)) (damage this 1 you)))

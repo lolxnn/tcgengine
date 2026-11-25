@@ -1,0 +1,8 @@
+name: Altar of Dementia
+oracle_id: d64e9152-ef24-4394-aeb0-9c3befc56549
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.
+keywords: Mill

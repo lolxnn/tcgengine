@@ -1,0 +1,8 @@
+name: Ophiomancer
+oracle_id: 55eca80c-dcd8-4c2f-aa0f-fb0aec7b80f7
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Shaman
+power/toughness: 2/2
+oracle_text:
+  At the beginning of each upkeep, if you control no Snakes, create a 1/1 black Snake creature token with deathtouch.

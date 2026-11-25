@@ -1,0 +1,9 @@
+name: The Earth Crystal
+oracle_id: 5e7ef7fe-968b-4ada-9fe4-6fda0541aafc
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Legendary Artifact
+oracle_text:
+  Green spells you cast cost {1} less to cast.
+  If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on that creature instead.
+  {4}{G}{G}, {T}: Distribute two +1/+1 counters among one or two target creatures you control.

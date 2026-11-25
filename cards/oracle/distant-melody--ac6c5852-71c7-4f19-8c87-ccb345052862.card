@@ -1,0 +1,8 @@
+(card "Distant Melody"
+  (oracle-id "ac6c5852-71c7-4f19-8c87-ccb345052862")
+  (cost {3}{U})
+  (types sorcery)
+  ; Choose a creature type. Draw a card for each permanent you control of that type.
+  (spell
+    (choose-creature-type ct :by you)
+    (draw you (count (permanents (and (subtype-value ct) (controlled-by you)))))))

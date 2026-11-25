@@ -103,12 +103,17 @@ impl Game {
                                 .extend(self.state.phased_with().iter().filter(|(_, h)| *h == host).map(|(x, _)| *x));
                             i += 1;
                         }
-                        let mut untaps: Vec<Event> = phasing.iter().map(|&object| Event::PhaseIn { object }).collect();
+                        // 502.1, then 502.3: what phased in untaps with the rest (an untap proposed
+                        // while it is phased out would be dropped, 702.26b).
+                        if !phasing.is_empty() {
+                            let events = phasing.iter().map(|&object| Event::PhaseIn { object }).collect();
+                            return Next::Call(Frame::Step { step, stage: 1 }, propose(Cause::Procedure, events));
+                        }
+                        let mut untaps: Vec<Event> = Vec::new();
                         untaps.extend(
                             self.state
                                 .battlefield()
                                 .iter()
-                                .chain(&phasing)
                                 .copied()
                                 .filter(|&o| {
                                     self.state.object(o).is_some_and(|x| {

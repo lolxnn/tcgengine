@@ -1,0 +1,7 @@
+name: Elemental Bond
+oracle_id: d9a7e5a6-3e41-4fc6-987a-18fe1b9d67dd
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control with power 3 or greater enters, draw a card.

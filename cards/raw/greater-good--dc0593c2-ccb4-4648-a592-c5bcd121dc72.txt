@@ -1,0 +1,7 @@
+name: Greater Good
+oracle_id: dc0593c2-ccb4-4648-a592-c5bcd121dc72
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Sacrifice a creature: Draw cards equal to the sacrificed creature's power, then discard three cards.

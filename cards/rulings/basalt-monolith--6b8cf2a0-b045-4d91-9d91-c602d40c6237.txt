@@ -1,0 +1,5 @@
+name: Basalt Monolith
+oracle_id: 6b8cf2a0-b045-4d91-9d91-c602d40c6237
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Basalt Monolith's last ability can untap it as often as you can pay for it. If you believe you've found a way to generate an unbounded amount of mana with it, you're probably right.

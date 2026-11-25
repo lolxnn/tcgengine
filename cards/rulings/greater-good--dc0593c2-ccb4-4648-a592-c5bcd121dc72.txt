@@ -1,0 +1,7 @@
+name: Greater Good
+oracle_id: dc0593c2-ccb4-4648-a592-c5bcd121dc72
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If you don't have three cards in hand when instructed to discard three cards, you discard your hand.
+- 2020-08-07 (wotc): Use the sacrificed creature's power as it last existed on the battlefield to determine how many cards you draw.
+- 2020-08-07 (wotc): You draw and discard cards all while Greater Good's ability is resolving. Nothing can happen between the two, and no player may choose to take actions.

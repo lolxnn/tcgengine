@@ -1,0 +1,10 @@
+name: Ignoble Hierarch
+oracle_id: c8de43a3-ebd3-4000-b343-a6ffed11d34d
+layout: normal
+mana_cost: {G}
+type_line: Creature — Goblin Shaman
+power/toughness: 0/1
+oracle_text:
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  {T}: Add {B}, {R}, or {G}.
+keywords: Exalted

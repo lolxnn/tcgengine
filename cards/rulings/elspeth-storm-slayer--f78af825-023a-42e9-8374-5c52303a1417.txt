@@ -1,0 +1,5 @@
+name: Elspeth, Storm Slayer
+oracle_id: f78af825-023a-42e9-8374-5c52303a1417
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): Everything that is specified by the effect creating the original token or tokens will also be true about the additional token or tokens created by Elspeth’s replacement effect. For example, if an effect tells you to create a token “tapped and attacking,” the additional tokens will also be tapped and attacking.

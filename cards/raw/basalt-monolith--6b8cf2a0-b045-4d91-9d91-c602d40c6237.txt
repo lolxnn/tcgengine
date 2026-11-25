@@ -1,0 +1,9 @@
+name: Basalt Monolith
+oracle_id: 6b8cf2a0-b045-4d91-9d91-c602d40c6237
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  This artifact doesn't untap during your untap step.
+  {T}: Add {C}{C}{C}.
+  {3}: Untap this artifact.

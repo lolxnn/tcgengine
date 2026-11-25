@@ -1,0 +1,8 @@
+(card "Mortify"
+  (oracle-id "faa01ed1-ccfa-4e58-951f-cd81f9068027")
+  (cost {1}{W}{B})
+  (types instant)
+  ; Destroy target creature or enchantment.
+  (spell
+    (target t (permanents (or creature enchantment)))
+    (destroy t)))

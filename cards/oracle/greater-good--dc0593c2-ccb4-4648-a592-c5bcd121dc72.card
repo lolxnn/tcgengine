@@ -1,0 +1,10 @@
+(card "Greater Good"
+  (oracle-id "dc0593c2-ccb4-4648-a592-c5bcd121dc72")
+  (cost {2}{G}{G})
+  (types enchantment)
+  ; Sacrifice a creature: Draw cards equal to the sacrificed creature's power, then discard three cards.
+  ; (Its power as it last existed on the battlefield, ruling.)
+  (activated (cost (sacrifice s (permanents (and creature (controlled-by you)))))
+    (draw you (power s))
+    (choose c (cards-in you hand) :by you :count 3 :hidden)
+    (discard c)))

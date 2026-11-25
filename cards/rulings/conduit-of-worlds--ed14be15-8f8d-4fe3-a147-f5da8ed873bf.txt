@@ -1,0 +1,7 @@
+name: Conduit of Worlds
+oracle_id: ed14be15-8f8d-4fe3-a147-f5da8ed873bf
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): The first ability of Conduit of Worlds doesn't change the times when you can play those land cards. You can still play only one land per turn, and only during your main phase when you have priority and the stack is empty.
+- 2023-02-04 (wotc): The second ability of Conduit of Worlds allows you to cast the target card as the ability resolves. You can't wait and cast that card later in the turn. If you cast it, you can't cast any other spells this turn, even if another effect would allow you to.
+- 2023-02-04 (wotc): The second ability of Conduit of Worlds will count spells you cast earlier in the turn even if Conduit of Worlds wasn't on the battlefield or under your control at that time. It will also count a spell you cast that subsequently was countered or failed to resolve. Notably, it will also include Conduit of Worlds itself on the turn you cast it.

@@ -1,0 +1,11 @@
+(card "Imperial Seal"
+  (oracle-id "16cd0b90-f70c-4efa-b252-8de8784ef9a3")
+  (cost {B})
+  (types sorcery)
+  ; Search your library for a card, then shuffle and put that card on top. You lose 2 life.
+  ; (A search simply for "a card" must find one, 701.23d.)
+  (spell
+    (search-any c you 1)
+    (shuffle you)
+    (move c :to library)
+    (lose-life you 2)))

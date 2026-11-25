@@ -1,0 +1,8 @@
+name: Nesting Grounds
+oracle_id: d27bb97d-286b-4947-8d7b-443e4df93319
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Move a counter from target permanent you control onto a second target permanent. Activate only as a sorcery.

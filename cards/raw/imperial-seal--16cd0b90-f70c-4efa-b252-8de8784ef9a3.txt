@@ -1,0 +1,7 @@
+name: Imperial Seal
+oracle_id: 16cd0b90-f70c-4efa-b252-8de8784ef9a3
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Search your library for a card, then shuffle and put that card on top. You lose 2 life.

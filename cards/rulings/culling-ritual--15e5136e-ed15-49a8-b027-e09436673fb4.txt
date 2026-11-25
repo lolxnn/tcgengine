@@ -1,0 +1,5 @@
+name: Culling Ritual
+oracle_id: 15e5136e-ed15-49a8-b027-e09436673fb4
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): You can choose to add either {B} or {G} for each permanent destroyed. You aren't limited to one color.

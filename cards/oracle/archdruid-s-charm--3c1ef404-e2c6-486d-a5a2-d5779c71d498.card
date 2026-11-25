@@ -1,0 +1,27 @@
+(card "Archdruid's Charm"
+  (oracle-id "3c1ef404-e2c6-486d-a5a2-d5779c71d498")
+  (cost {G}{G}{G})
+  (types instant)
+  ; Choose one —
+  ; • Search your library for a creature or land card and reveal it. Put it onto the battlefield tapped if it's a land card. Otherwise, put it into your hand. Then shuffle.
+  ; • Put a +1/+1 counter on target creature you control. It deals damage equal to its power to target creature you don't control.
+  ; • Exile target artifact or enchantment.
+  (spell
+    (choose-one
+      (mode
+        (search c you library (or creature land) 1)
+        (reveal c)
+        (for-each o c
+          (if (holds o land)
+            (move o :to battlefield :tapped)
+            :else
+            (move o :to hand)))
+        (shuffle you))
+      (mode
+        (target a (permanents (and creature (controlled-by you))))
+        (target b (permanents (and creature (not (controlled-by you)))))
+        (put-counters a +1/+1 1)
+        (damage a (power a) b))
+      (mode
+        (target t (permanents (or artifact enchantment)))
+        (exile t)))))

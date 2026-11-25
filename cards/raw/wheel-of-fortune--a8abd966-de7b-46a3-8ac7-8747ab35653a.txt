@@ -1,0 +1,7 @@
+name: Wheel of Fortune
+oracle_id: a8abd966-de7b-46a3-8ac7-8747ab35653a
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Each player discards their hand, then draws seven cards.

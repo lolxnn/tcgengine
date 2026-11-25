@@ -1,0 +1,9 @@
+(card "Ziatora's Proving Ground"
+  (oracle-id "f7e7b78c-c769-4720-8585-1874773eb342")
+  (types land)
+  (subtypes swamp mountain forest)
+  ; ({T}: Add {B}, {R}, or {G}.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {3}
+  (keyword cycling {3}))

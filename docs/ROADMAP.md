@@ -91,6 +91,9 @@ the engine can express far more cards than are written.
    390–528 (`edhrec-389`): 90 of 100; conversion 548,000, blind check of 14 182,000 (one card approximate, now
    blocked; one misnamed), 60 scenarios of 39 cards 319,000 (five kernel bugs: events made `together` lost their
    cause, untapping read the base controller, X of a trigger whose source left, X and convoke, doubled attackers).
+   Ranks 530–676 (`edhrec-529`): 93 of 100; conversion 525,000, blind check of 14 152,000 (no mistake), 59 scenarios of
+   40 cards 302,000 (three kernel bugs: regeneration counted as destruction, what phased in didn't untap, a source
+   tapped twice for one cost).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

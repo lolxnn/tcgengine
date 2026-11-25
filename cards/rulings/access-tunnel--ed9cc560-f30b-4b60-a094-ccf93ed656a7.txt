@@ -1,0 +1,6 @@
+name: Access Tunnel
+oracle_id: ed9cc560-f30b-4b60-a094-ccf93ed656a7
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If the target creature's power is greater than 3 as Access Tunnel's second ability tries to resolve, the ability doesn't resolve. However, if instead the creature's power is raised above 3 after the ability resolves, it still can't be blocked that turn.
+- 2021-04-16 (wotc): Once a creature with power 3 or less has been blocked, Access Tunnel's second ability won't cause it to become unblocked.

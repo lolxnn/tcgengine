@@ -245,7 +245,7 @@ impl Game {
                     })
                     && (cost.mana.is_some()
                         || cost.parts.iter().all(|x| matches!(x, CostPart::Tap))
-                        || self.afford(p, crate::interp::Ctx { this: o, you: p, it: None }, &Cost { mana: None, parts: cost.parts.iter().filter(|x| !matches!(x, CostPart::Tap)).cloned().collect() }, Some(o)) != Afford::Unpayable)
+                        || self.afford(p, crate::interp::Ctx { this: o, you: p, it: None }, &Cost { mana: None, parts: cost.parts.clone() }, Some(o)) != Afford::Unpayable)
                     // 602.1b (Mox Opal)
                     && opts.cond.as_ref().is_none_or(|c| {
                         self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &[], c).truthy()
@@ -514,6 +514,8 @@ impl Game {
                         .objects()
                         .into_iter()
                         .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped && x.zone == Zone::Battlefield))
+                        // 118.3: not the source itself, tapped for the {T} of the same cost.
+                        .filter(|&o| source != Some(o) || !cost.parts.contains(&CostPart::Tap))
                         .collect();
                     if (c.len() as u32) < *count {
                         return Afford::Unpayable;

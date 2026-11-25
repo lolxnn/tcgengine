@@ -1,0 +1,10 @@
+(card "Maze of Ith"
+  (oracle-id "38a12bd7-4394-44a8-91a0-6a4ff7fa4f71")
+  (types land)
+  ; {T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.
+  (activated (cost (tap))
+    (target t (permanents (and creature attacking)))
+    (untap t)
+    (effect :end-of-turn
+      (prevent (dealt-damage :source (s (is t)) :combat))
+      (prevent (dealt-damage :to-object (o (is t)) :combat)))))

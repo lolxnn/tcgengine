@@ -1,0 +1,10 @@
+(card "Vernal Fen"
+  (oracle-id "40544d12-0391-4a61-af95-9b8ec01ed8fc")
+  (types land)
+  (subtypes swamp forest)
+  ; ({T}: Add {B} or {G}.)
+  ; This land enters tapped unless you control two or more basic lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (supertype basic) (controlled-by you)))) 2)
+      (modify tapped))))

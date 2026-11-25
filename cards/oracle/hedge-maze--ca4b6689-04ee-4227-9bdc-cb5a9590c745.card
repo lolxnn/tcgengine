@@ -1,0 +1,9 @@
+(card "Hedge Maze"
+  (oracle-id "ca4b6689-04ee-4227-9bdc-cb5a9590c745")
+  (types land)
+  (subtypes forest island)
+  ; ({T}: Add {G} or {U}.) (The basic land types give the mana abilities: 305.6.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, surveil 1.
+  (triggered (enters x (is this)) (surveil you 1)))

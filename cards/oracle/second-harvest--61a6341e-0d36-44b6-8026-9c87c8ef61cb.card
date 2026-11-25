@@ -1,0 +1,9 @@
+(card "Second Harvest"
+  (oracle-id "61a6341e-0d36-44b6-8026-9c87c8ef61cb")
+  (cost {2}{G}{G})
+  (types instant)
+  ; For each token you control, create a token that's a copy of that permanent.
+  (spell
+    (together
+      (for-each k (permanents (and token (controlled-by you)))
+        (create-token-copy k)))))

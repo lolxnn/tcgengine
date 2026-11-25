@@ -1,0 +1,7 @@
+name: Mortify
+oracle_id: faa01ed1-ccfa-4e58-951f-cd81f9068027
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Instant
+oracle_text:
+  Destroy target creature or enchantment.

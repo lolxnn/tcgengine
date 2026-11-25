@@ -1,0 +1,8 @@
+name: Goblin Anarchomancer
+oracle_id: e9319f13-1f2b-429c-9d61-e58a3cbec86a
+layout: normal
+mana_cost: {R}{G}
+type_line: Creature — Goblin Shaman
+power/toughness: 2/2
+oracle_text:
+  Each spell you cast that's red or green costs {1} less to cast.

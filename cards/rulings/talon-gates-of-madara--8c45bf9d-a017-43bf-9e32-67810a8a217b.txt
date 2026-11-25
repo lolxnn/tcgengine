@@ -1,0 +1,12 @@
+name: Talon Gates of Madara
+oracle_id: 8c45bf9d-a017-43bf-9e32-67810a8a217b
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): An attacking or blocking creature that phases out is removed from combat.
+- 2024-06-07 (wotc): Any continuous effects with a "for as long as" duration ignore phased-out objects. If ignoring those objects causes the effect's conditions to no longer be met, the duration will expire.
+- 2024-06-07 (wotc): As a permanent is phased out, Auras and Equipment attached to it also phase out at the same time. Those Auras and Equipment will phase in at the same time that permanent does, and they'll phase in still attached to that permanent.
+- 2024-06-07 (wotc): Choices made for permanents as they entered the battlefield are remembered when they phase in.
+- 2024-06-07 (wotc): Permanents phase back in during their controller's untap step, immediately before that player untaps their permanents. Creatures that phase in this way are able to attack during that turn, and their activated abilities with {T} in their costs can be activated. If a permanent had counters on it when it phased out, it will have those counters when it phases back in.
+- 2024-06-07 (wotc): Phased-out permanents are treated as though they don't exist. They can't be the targets of spells or abilities, their static abilities have no effect on the game, their triggered abilities can't trigger, they can't attack or block, and so on.
+- 2024-06-07 (wotc): Phasing out doesn't cause any "leaves the battlefield" abilities to trigger. Similarly, phasing in won't cause any "enters the battlefield" abilities to trigger.
+- 2024-06-07 (wotc): When you activate Talon Gates of Madara's last ability, you must reveal Talon Gates of Madara from your hand until that ability resolves or otherwise leaves the stack. If Talon Gates of Madara isn't still in your hand as that ability resolves, nothing happens.

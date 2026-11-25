@@ -165,8 +165,11 @@ enum Capture {
 /// happened because of it (610.3 returns, what an "as it enters" effect moved).
 #[derive(Clone, Debug, Default)]
 struct Acted {
-    /// The objects moved, tapped or untapped.
+    /// The objects moved.
     objects: Vec<ObjectId>,
+    /// The objects tapped or untapped (a regenerated permanent is tapped instead of moved: it
+    /// wasn't destroyed, 701.19a).
+    turned: Vec<ObjectId>,
     /// Tokens are created.
     tokens: bool,
     /// Cards are drawn.
@@ -183,9 +186,8 @@ impl Acted {
     fn add(&mut self, events: &[Event]) {
         for e in events {
             match e {
-                Event::Move { object, .. } | Event::Tap { object } | Event::Untap { object } => {
-                    self.objects.push(*object)
-                }
+                Event::Move { object, .. } => self.objects.push(*object),
+                Event::Tap { object } | Event::Untap { object } => self.turned.push(*object),
                 Event::CreateTokens { .. } => self.tokens = true,
                 Event::Draw { .. } => self.draws = true,
                 _ => {}

@@ -1,0 +1,9 @@
+name: Trailblazer's Boots
+oracle_id: 634d5009-cbf3-44cb-8c15-7057f501a210
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has nonbasic landwalk. (It can't be blocked as long as defending player controls a nonbasic land.)
+  Equip {2}
+keywords: Equip

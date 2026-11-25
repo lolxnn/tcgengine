@@ -1,0 +1,7 @@
+name: Ruinous Ultimatum
+oracle_id: a6f38908-aa4f-4f99-a28e-85d11dab52e4
+layout: normal
+mana_cost: {R}{R}{W}{W}{W}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy all nonland permanents your opponents control.

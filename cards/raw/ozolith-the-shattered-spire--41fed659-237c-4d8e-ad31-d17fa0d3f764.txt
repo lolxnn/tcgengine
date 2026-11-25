@@ -1,0 +1,10 @@
+name: Ozolith, the Shattered Spire
+oracle_id: 41fed659-237c-4d8e-ad31-d17fa0d3f764
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Artifact
+oracle_text:
+  If one or more +1/+1 counters would be put on an artifact or creature you control, that many plus one +1/+1 counters are put on it instead.
+  {1}{G}, {T}: Put a +1/+1 counter on target artifact or creature you control. Activate only as a sorcery.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

@@ -1,0 +1,5 @@
+name: Cryptolith Rite
+oracle_id: 043f869d-b11c-4c0d-9591-2bf0df7bde55
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): If a creature has multiple mana abilities with a cost of {T}, such as if you control two Cryptolith Rites, you can only activate one of them at a time. Tapping the creature doesn’t produce multiple mana.

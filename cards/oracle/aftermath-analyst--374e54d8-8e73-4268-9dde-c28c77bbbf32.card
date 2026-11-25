@@ -1,0 +1,11 @@
+(card "Aftermath Analyst"
+  (oracle-id "374e54d8-8e73-4268-9dde-c28c77bbbf32")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf detective)
+  (pt 1 3)
+  ; When this creature enters, mill three cards.
+  (triggered (enters x (is this)) (mill you 3))
+  ; {3}{G}, Sacrifice this creature: Return all land cards from your graveyard to the battlefield tapped.
+  (activated (cost {3}{G} (sacrifice s (permanents (is this))))
+    (move (cards-in you graveyard land) :to battlefield :tapped)))

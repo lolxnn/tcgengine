@@ -1,0 +1,5 @@
+name: Starting Town
+oracle_id: d04e0975-f401-41b8-a9db-9bcf9cbbce66
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Town is a land type with no special meaning. It doesn't grant the land any intrinsic abilities. Other cards may care about which lands are Towns.

@@ -1,0 +1,8 @@
+name: Banner of Kinship
+oracle_id: 8c220dbd-6572-4715-aae6-dd09a4252d68
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  As this artifact enters, choose a creature type. This artifact enters with a fellowship counter on it for each creature you control of the chosen type.
+  Creatures you control of the chosen type get +1/+1 for each fellowship counter on this artifact.

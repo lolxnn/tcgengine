@@ -1,0 +1,21 @@
+(card "Deathrite Shaman"
+  (oracle-id "22f1a4a4-c423-4d1c-8775-0ed604a9fa51")
+  (cost {B/G})
+  (types creature)
+  (subtypes elf shaman)
+  (pt 1 2)
+  ; {T}: Exile target land card from a graveyard. Add one mana of any color.
+  (activated (cost (tap))
+    (target t (cards-in (players) graveyard land))
+    (exile t)
+    (add-mana you (one-of W U B R G)))
+  ; {B}, {T}: Exile target instant or sorcery card from a graveyard. Each opponent loses 2 life.
+  (activated (cost {B} (tap))
+    (target t (cards-in (players) graveyard (or instant sorcery)))
+    (exile t)
+    (together (for-each p (opponents) (lose-life p 2))))
+  ; {G}, {T}: Exile target creature card from a graveyard. You gain 2 life.
+  (activated (cost {G} (tap))
+    (target t (cards-in (players) graveyard creature))
+    (exile t)
+    (gain-life you 2)))

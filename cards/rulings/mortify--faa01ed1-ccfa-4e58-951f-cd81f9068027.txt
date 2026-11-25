@@ -1,0 +1,5 @@
+name: Mortify
+oracle_id: faa01ed1-ccfa-4e58-951f-cd81f9068027
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): This spell isn't modal. When it resolves, it will destroy the target if it's a creature or an enchantment, even if it changed from one to the other between targeting and resolution.

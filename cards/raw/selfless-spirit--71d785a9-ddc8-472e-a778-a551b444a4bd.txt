@@ -1,0 +1,10 @@
+name: Selfless Spirit
+oracle_id: 71d785a9-ddc8-472e-a778-a551b444a4bd
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Spirit Cleric
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Sacrifice this creature: Creatures you control gain indestructible until end of turn.
+keywords: Flying

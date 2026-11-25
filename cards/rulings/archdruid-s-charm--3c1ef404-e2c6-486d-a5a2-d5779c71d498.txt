@@ -1,0 +1,7 @@
+name: Archdruid's Charm
+oracle_id: 3c1ef404-e2c6-486d-a5a2-d5779c71d498
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If you choose the second mode and the creature you don't control is not a legal target as Archdruid's Charm resolves, you'll still put a +1/+1 counter on your creature.
+- 2024-02-02 (wotc): If you choose the second mode and your creature is not a legal target as Archdruid's Charm resolves, you won't put a +1/+1 counter on it, and no damage will be dealt.
+- 2024-02-02 (wotc): You can't choose the second mode for Archdruid's Charm unless you and another player have creatures to target.

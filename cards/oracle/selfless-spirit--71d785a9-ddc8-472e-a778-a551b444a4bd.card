@@ -1,0 +1,12 @@
+(card "Selfless Spirit"
+  (oracle-id "71d785a9-ddc8-472e-a778-a551b444a4bd")
+  (cost {1}{W})
+  (types creature)
+  (subtypes spirit cleric)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Sacrifice this creature: Creatures you control gain indestructible until end of turn.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword indestructible))))))

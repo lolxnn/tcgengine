@@ -1,0 +1,40 @@
+; Scenarios of edhrec-529 that failed on kernel bugs, as their authors wrote them (fixed 2026-11-25).
+; A regenerated permanent wasn't destroyed (614.6, 614.8, 701.19a).
+(test "Culling Ritual: a regenerated permanent adds no mana"
+  (player A (hand "Culling Ritual" "Elvish Mystic") (battlefield "Swamp" "Swamp" "Forest" "Forest"))
+  (player B (battlefield "Drudge Skeletons" "Swamp"))
+  (action 1 precombat-main A cast "Culling Ritual" ())
+  (action 1 precombat-main B activate "{B}" ())
+  (choice A "Green")
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Elvish Mystic" no)
+  (assert permanents B "Drudge Skeletons" 1)
+  (stop 1 end))
+; 502.1, 502.3: what phases in untaps with the rest.
+(test "Talon Gates of Madara: a tapped attacker that phased out phases in and then untaps (502.1, 502.3)"
+  (player A (hand "Talon Gates of Madara") (battlefield "Forest" "Forest" "Forest" "Forest"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 2 declare-attackers B attack "Grizzly Bears")
+  (action 2 declare-attackers A activate "{4}" ())
+  (target A "Grizzly Bears")
+  (check 2 postcombat-main B (assert permanents B "Grizzly Bears" 0))
+  (assert tapped - "Grizzly Bears" no)
+  (assert life A 20)
+  (stop 4 upkeep))
+(test "Clever Concealment: a creature tapped for convoke, phased out, untaps as it phases in (ruling)"
+  (player A (hand "Clever Concealment") (battlefield "Plains" "Plains" "Plains" "Memnite"))
+  (player B)
+  (action 2 upkeep A cast "Clever Concealment" ("Memnite" (skip)))
+  (check 2 draw B (assert permanents A "Memnite" 0))
+  (assert permanents A "Memnite" 1)
+  (assert tapped - "Memnite" no)
+  (stop 3 upkeep))
+; 118.3: a permanent can't be tapped twice for one cost.
+(test "Springleaf Drum: as a creature it can't tap itself for both parts of the cost"
+  (player A (hand "Savannah Lions") (battlefield "Springleaf Drum" "March of the Machines"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A check "{T}, Tap" no)
+  (action 1 precombat-main A check "Cast Savannah Lions" no)
+  (assert pt A "Springleaf Drum" 1 1)
+  (assert tapped - "Springleaf Drum" no)
+  (stop 1 end))

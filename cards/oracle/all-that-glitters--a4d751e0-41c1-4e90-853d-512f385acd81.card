@@ -1,0 +1,11 @@
+(card "All That Glitters"
+  (oracle-id "a4d751e0-41c1-4e90-853d-512f385acd81")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1 for each artifact and/or enchantment you control.
+  (static (affect (enchanted)
+    (modify-pt (count (permanents (and (or artifact enchantment) (controlled-by you))))
+               (count (permanents (and (or artifact enchantment) (controlled-by you))))))))

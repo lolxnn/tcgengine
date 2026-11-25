@@ -1,0 +1,7 @@
+name: Emerald Medallion
+oracle_id: d683024d-8fe7-4509-851b-7655fadc1de7
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Green spells you cast cost {1} less to cast.

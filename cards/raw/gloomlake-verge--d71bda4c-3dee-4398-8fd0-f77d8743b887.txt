@@ -1,0 +1,8 @@
+name: Gloomlake Verge
+oracle_id: d71bda4c-3dee-4398-8fd0-f77d8743b887
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {U}.
+  {T}: Add {B}. Activate only if you control an Island or a Swamp.

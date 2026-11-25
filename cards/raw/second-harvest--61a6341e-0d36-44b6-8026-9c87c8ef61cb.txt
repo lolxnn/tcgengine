@@ -1,0 +1,7 @@
+name: Second Harvest
+oracle_id: 61a6341e-0d36-44b6-8026-9c87c8ef61cb
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Instant
+oracle_text:
+  For each token you control, create a token that's a copy of that permanent.

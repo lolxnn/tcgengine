@@ -1,0 +1,5 @@
+name: Vernal Fen
+oracle_id: 40544d12-0391-4a61-af95-9b8ec01ed8fc
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): Unlike some other dual lands, Vernal Fen has two basic land types. It’s not basic, so effects that search for basic lands (such as the ability of a Lander token) can’t find it, but it does have the appropriate land types for effects such as that of Wastewood Verge (from the Aetherdrift release).

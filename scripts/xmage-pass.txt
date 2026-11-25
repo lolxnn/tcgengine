@@ -517,6 +517,8 @@ single/afr/ProsperousInnkeeperTest.java::createTreasureToken
 single/afr/ProsperousInnkeeperTest.java::gainLife
 single/akh/DecimatorBeetleTest.java::declineOptionalTargetWithDecimator
 single/akh/DecimatorBeetleTest.java::targetOpponentCreatureWithDecimator
+single/avr/ChampionOfLambholtTest.java::testThatEffectIsNotTriggeredByOpponentPlayer
+single/avr/ChampionOfLambholtTest.java::testThatEffectIsTriggeredByControllingPlayer
 single/avr/CraterhoofBehemothTest.java::test_simple
 single/avr/EssenceHarvestTest.java::test_4_power
 single/avr/EssenceHarvestTest.java::test_no_creature
@@ -612,6 +614,7 @@ single/eld/DoomForetoldTest.java::test_Simple_OpponentCantSacrifice
 single/eld/DoomForetoldTest.java::test_Simple_Sac_It
 single/eld/RobberOfTheRichTest.java::testRobber
 single/eld/RobberOfTheRichTest.java::testRobberWithOtherRogue
+single/ema/DeathriteShamanTest.java::manaAbility
 single/emn/TreeOfPerditionTest.java::testTreeOfPerditionBouncedAndReplayed
 single/emn/TreeOfPerditionTest.java::testTreeOfPerditionOnlyGainsToughnessEqualToLife
 single/eoe/CryoshatterTest.java::test_damage
@@ -702,6 +705,7 @@ single/lea/CircleOfProtectionTest.java::test_NoSourceOfCircleColor_NoPrevent
 single/leg/JuxtaposeTest.java::test_AI_ExchangeTiedCreatures
 single/lrw/AquitectsWillTest.java::testProduceBlueDuringCast
 single/lrw/AquitectsWillTest.java::testProduceBlueOutsideCast
+single/lrw/DistantMelodyTest.java::testDrawsForChosenCreatureType
 single/lrw/HostilityTest.java::testCombatDamage
 single/lrw/HostilityTest.java::testOpponentSpellDamage
 single/lrw/HostilityTest.java::testSpellDamage
@@ -987,6 +991,7 @@ single/soi/PrizedAmalgamTest.java::testReanimation
 single/soi/SageOfAncientLoreTest.java::testBackFacePowerToughness
 single/soi/SageOfAncientLoreTest.java::testFrontFacePowerToughness
 single/soi/TheGitrogMonsterTest.java::hasLandsSacrificeLand
+single/soi/TirelessTrackerTest.java::landfallUnderOwnControlTriggers
 single/som/ContagionEngineTest.java::testCountersArePut
 single/som/NimDeathmantleTest.java::test_Basic
 single/sos/ExhibitionTidecallerTest.java::testSmall

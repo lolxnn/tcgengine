@@ -1,0 +1,10 @@
+(card "Shizo, Death's Storehouse"
+  (oracle-id "008f2698-1721-45a3-8353-10f2f400dc8f")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; {B}, {T}: Target legendary creature gains fear until end of turn.
+  (activated (cost {B} (tap))
+    (target t (permanents (and creature (supertype legendary))))
+    (effect :end-of-turn (affect t (add-ability (keyword fear))))))

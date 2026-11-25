@@ -1,0 +1,9 @@
+(card "Meticulous Archive"
+  (oracle-id "ccfb8b4d-651c-418a-aa19-cb23105b3f2f")
+  (types land)
+  (subtypes plains island)
+  ; ({T}: Add {W} or {U}.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, surveil 1.
+  (triggered (enters x (is this)) (surveil you 1)))

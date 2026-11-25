@@ -1,0 +1,11 @@
+name: Icetill Explorer
+oracle_id: 109cdefd-e8cc-4ac7-b6ba-2cfdef8d780f
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Insect Scout
+power/toughness: 2/4
+oracle_text:
+  You may play an additional land on each of your turns.
+  You may play lands from your graveyard.
+  Landfall — Whenever a land you control enters, mill a card.
+keywords: Mill, Landfall

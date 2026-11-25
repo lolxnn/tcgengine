@@ -1,0 +1,8 @@
+name: Reprieve
+oracle_id: f0449cbd-855c-4c20-a1f5-f76a395d8d39
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Return target spell to its owner's hand.
+  Draw a card.

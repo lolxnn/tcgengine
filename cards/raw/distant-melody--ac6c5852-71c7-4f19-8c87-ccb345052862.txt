@@ -1,0 +1,7 @@
+name: Distant Melody
+oracle_id: ac6c5852-71c7-4f19-8c87-ccb345052862
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Choose a creature type. Draw a card for each permanent you control of that type.

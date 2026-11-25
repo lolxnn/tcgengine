@@ -1,0 +1,8 @@
+name: Floodfarm Verge
+oracle_id: f1e9abfb-c3c8-483e-b446-5c2afc9f6394
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {W}.
+  {T}: Add {U}. Activate only if you control a Plains or an Island.

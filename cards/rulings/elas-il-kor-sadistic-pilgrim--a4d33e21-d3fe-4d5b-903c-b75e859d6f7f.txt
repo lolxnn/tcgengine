@@ -1,0 +1,7 @@
+name: Elas il-Kor, Sadistic Pilgrim
+oracle_id: a4d33e21-d3fe-4d5b-903c-b75e859d6f7f
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): If one or more other creatures enter the battlefield under your control at the same time that Elas il-Kor enters the battlefield, its second ability will trigger for each of those other creatures.
+- 2022-09-09 (wotc): If one or more other creatures you control die at the same time that Elas il-Kor dies, its last ability triggers for each of those other creatures.
+- 2022-09-09 (wotc): In a Two-Headed Giant game, Elas il-Kor’s last ability causes the opposing team to lose 2 life.

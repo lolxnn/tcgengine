@@ -1,0 +1,5 @@
+name: Distant Melody
+oracle_id: ac6c5852-71c7-4f19-8c87-ccb345052862
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): Note that this spell counts the number of permanents you control of the chosen type, not just the number of creatures you control. It will also take your kindred permanents of the chosen type into account.

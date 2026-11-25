@@ -1,0 +1,21 @@
+(card "Elspeth, Storm Slayer"
+  (oracle-id "f78af825-023a-42e9-8374-5c52303a1417")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes elspeth)
+  (loyalty 5)
+  ; If one or more tokens would be created under your control, twice that many of those tokens are created instead.
+  (static (replace (tokens-created you :amount n) (modify (amount (* 2 n)))))
+  ; +1: Create a 1/1 white Soldier creature token.
+  (loyalty-ability +1
+    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))
+  ; 0: Put a +1/+1 counter on each creature you control. Those creatures gain flying until your next turn.
+  (loyalty-ability 0
+    (let cs (permanents (and creature (controlled-by you))))
+    (put-counters cs +1/+1 1)
+    (effect :until-your-next-turn (affect cs (add-ability (keyword flying)))))
+  ; −3: Destroy target creature an opponent controls with mana value 3 or greater.
+  (loyalty-ability -3
+    (target t (permanents (and creature (controlled-by (opponents)) (mana-value >= 3))))
+    (destroy t)))

@@ -1,0 +1,5 @@
+name: Boros Garrison
+oracle_id: 8fa3ac81-3dfe-4565-be99-5554f7597b4b
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If this land enters the battlefield and you control no other lands, its ability will force you to return it to your hand.

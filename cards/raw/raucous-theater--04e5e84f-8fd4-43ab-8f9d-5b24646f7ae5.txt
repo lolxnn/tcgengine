@@ -1,0 +1,10 @@
+name: Raucous Theater
+oracle_id: 04e5e84f-8fd4-43ab-8f9d-5b24646f7ae5
+layout: normal
+mana_cost: 
+type_line: Land — Swamp Mountain
+oracle_text:
+  ({T}: Add {B} or {R}.)
+  This land enters tapped.
+  When this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Surveil

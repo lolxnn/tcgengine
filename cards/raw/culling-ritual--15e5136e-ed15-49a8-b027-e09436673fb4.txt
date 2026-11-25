@@ -1,0 +1,7 @@
+name: Culling Ritual
+oracle_id: 15e5136e-ed15-49a8-b027-e09436673fb4
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Sorcery
+oracle_text:
+  Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.

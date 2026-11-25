@@ -1,0 +1,8 @@
+name: Strip Mine
+oracle_id: d21a89eb-7c5b-459a-acc7-12b20b13bf79
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Sacrifice this land: Destroy target land.

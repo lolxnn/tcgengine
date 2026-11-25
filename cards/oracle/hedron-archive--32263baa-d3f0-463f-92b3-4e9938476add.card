@@ -1,0 +1,8 @@
+(card "Hedron Archive"
+  (oracle-id "32263baa-d3f0-463f-92b3-4e9938476add")
+  (cost {4})
+  (types artifact)
+  ; {T}: Add {C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C}))
+  ; {2}, {T}, Sacrifice this artifact: Draw two cards.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this)))) (draw you 2)))

@@ -1,0 +1,9 @@
+name: Starting Town
+oracle_id: d04e0975-f401-41b8-a9db-9bcf9cbbce66
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  This land enters tapped unless it's your first, second, or third turn of the game.
+  {T}: Add {C}.
+  {T}, Pay 1 life: Add one mana of any color.

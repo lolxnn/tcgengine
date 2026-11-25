@@ -1,0 +1,8 @@
+(card "Altar of Dementia"
+  (oracle-id "d64e9152-ef24-4394-aeb0-9c3befc56549")
+  (cost {2})
+  (types artifact)
+  ; Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.
+  (activated (cost (sacrifice c (permanents (and creature (controlled-by you)))))
+    (target p (players))
+    (mill p (power c))))

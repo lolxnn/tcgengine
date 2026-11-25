@@ -1,0 +1,9 @@
+(card "Gloomlake Verge"
+  (oracle-id "d71bda4c-3dee-4398-8fd0-f77d8743b887")
+  (types land)
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; {T}: Add {B}. Activate only if you control an Island or a Swamp.
+  (activated (cost (tap))
+    :if (exists (permanents (and (or (subtype island) (subtype swamp)) (controlled-by you))))
+    (add-mana you {B})))

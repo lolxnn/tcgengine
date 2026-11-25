@@ -1,0 +1,15 @@
+(card "Brotherhood Regalia"
+  (oracle-id "d169738e-af0b-4488-a399-3aa1d1933aa1")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has ward {2}, is an Assassin in addition to its other types, and can't be blocked.
+  (static
+    (affect (enchanted)
+      (add-ability (keyword ward {2}))
+      (add-subtypes assassin)
+      (unblockable)))
+  ; Equip legendary creature {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (supertype legendary) (controlled-by you)))) (attach this t))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

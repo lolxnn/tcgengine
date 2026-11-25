@@ -1,0 +1,10 @@
+name: Archdruid's Charm
+oracle_id: 3c1ef404-e2c6-486d-a5a2-d5779c71d498
+layout: normal
+mana_cost: {G}{G}{G}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Search your library for a creature or land card and reveal it. Put it onto the battlefield tapped if it's a land card. Otherwise, put it into your hand. Then shuffle.
+  • Put a +1/+1 counter on target creature you control. It deals damage equal to its power to target creature you don't control.
+  • Exile target artifact or enchantment.

@@ -1,0 +1,7 @@
+name: Cryptolith Rite
+oracle_id: 043f869d-b11c-4c0d-9591-2bf0df7bde55
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have "{T}: Add one mana of any color."

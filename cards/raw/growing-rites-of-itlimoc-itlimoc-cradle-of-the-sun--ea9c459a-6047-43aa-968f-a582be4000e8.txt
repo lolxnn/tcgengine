@@ -1,0 +1,18 @@
+name: Growing Rites of Itlimoc // Itlimoc, Cradle of the Sun
+oracle_id: ea9c459a-6047-43aa-968f-a582be4000e8
+layout: transform
+faces: 2
+face 1: Growing Rites of Itlimoc
+  mana_cost: {2}{G}
+  type_line: Legendary Enchantment
+  oracle_text:
+    When Growing Rites of Itlimoc enters, look at the top four cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in any order.
+    At the beginning of your end step, if you control four or more creatures, transform Growing Rites of Itlimoc.
+face 2: Itlimoc, Cradle of the Sun
+  mana_cost: 
+  type_line: Legendary Land
+  oracle_text:
+    (Transforms from Growing Rites of Itlimoc.)
+    {T}: Add {G}.
+    {T}: Add {G} for each creature you control.
+keywords: Transform

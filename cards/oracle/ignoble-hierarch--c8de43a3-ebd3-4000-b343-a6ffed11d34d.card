@@ -1,0 +1,10 @@
+(card "Ignoble Hierarch"
+  (oracle-id "c8de43a3-ebd3-4000-b343-a6ffed11d34d")
+  (cost {G})
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 0 1)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted)
+  ; {T}: Add {B}, {R}, or {G}.
+  (activated (cost (tap)) (add-mana you (one-of B R G))))

@@ -1,0 +1,23 @@
+(card "Plaguecrafter"
+  (oracle-id "2e3ee458-fa3f-4452-ab95-5a7fb5a0483b")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human shaman)
+  (pt 3 2)
+  ; When this creature enters, each player sacrifices a creature or planeswalker of their choice. Each player who can't discards a card.
+  ; (Ruling: the sacrifices happen at once; then the players who couldn't each choose a card
+  ; without revealing it and discard at once. hs: the hands of the players with nothing to
+  ; sacrifice.)
+  (triggered (enters x (is this))
+    (as hs
+      (for-each p (players)
+        (if (not (exists (permanents (and (or creature planeswalker) (controlled-by p)))))
+          (yield (cards-in p hand)))))
+    (together
+      (for-each p (players)
+        (choose c (permanents (and (or creature planeswalker) (controlled-by p))) :by p)
+        (sacrifice c)))
+    (together
+      (for-each p (players)
+        (choose d (cards-in p hand (is hs)) :by p :hidden)
+        (discard d)))))

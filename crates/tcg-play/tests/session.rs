@@ -190,6 +190,8 @@ fn auto_pass_stops_are_predictable() {
         // through filter lands, to the player) isn't tried again that turn.
         let mut casting: Option<(u32, String)> = None;
         let mut gave_up: Vec<(u32, String)> = Vec::new();
+        // Nor is an attack whose cost couldn't be paid (Norn's Annex).
+        let mut no_attack: Option<u32> = None;
         for _ in 0..1500 {
             if st.contains("\"pending\":null") {
                 break;
@@ -235,13 +237,20 @@ fn auto_pass_stops_are_predictable() {
                 (o.contains("\"cat\":\"play\"") || o.contains("\"cat\":\"cast\""))
                     && !gave_up.contains(&(turn, label(o)))
             })
-            .or_else(|| find(&|o| o.contains("\"cat\":\"attack\"") || o.contains("\"cat\":\"pick\"")))
+            .or_else(|| {
+                find(&|o| {
+                    (o.contains("\"cat\":\"attack\"") && no_attack != Some(turn)) || o.contains("\"cat\":\"pick\"")
+                })
+            })
             .or_else(|| find(&|o| o.contains("\"cat\":\"pass\"") || o.contains("\"cat\":\"done\"")))
             .unwrap_or_else(|| "0".into());
             let chosen = opts.iter().find(|o| o.split(',').next() == Some(pick.as_str())).copied().unwrap_or("");
             if chosen.contains("\"cat\":\"cast\"") {
                 casting = Some((turn, label(chosen)));
             } else if chosen.contains("\"cat\":\"cancel\"") {
+                if step == "DeclareAttackers" {
+                    no_attack = Some(turn);
+                }
                 gave_up.extend(casting.take());
             } else if chosen.contains("\"cat\":\"pass\"") {
                 casting = None;

@@ -1,0 +1,9 @@
+(card "Raucous Theater"
+  (oracle-id "04e5e84f-8fd4-43ab-8f9d-5b24646f7ae5")
+  (types land)
+  (subtypes swamp mountain)
+  ; ({T}: Add {B} or {R}.)
+  ; This land enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; When this land enters, surveil 1.
+  (triggered (enters x (is this)) (surveil you 1)))

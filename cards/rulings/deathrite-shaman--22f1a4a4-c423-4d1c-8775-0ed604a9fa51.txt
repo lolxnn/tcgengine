@@ -1,0 +1,6 @@
+name: Deathrite Shaman
+oracle_id: 22f1a4a4-c423-4d1c-8775-0ed604a9fa51
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): Because the first ability requires a target, it is not a mana ability. It uses the stack and can be responded to.
+- 2016-06-08 (wotc): If the target of any of Deathrite Shaman's three abilities is an illegal target when that ability tries to resolve, it won't resolve and none of its effects will happen. You won't add mana, no opponent will lose life, or you won't gain life, as appropriate.

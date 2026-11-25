@@ -1,0 +1,6 @@
+name: Corrupted Conviction
+oracle_id: b45e35df-9032-4482-89a6-c7c50c6d0a79
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Players can't respond to this spell until it's been cast and all its costs have been paid. No one can try to interfere with the creature you sacrificed to prevent you from casting this spell.
+- 2023-04-14 (wotc): You must sacrifice exactly one creature to cast this spell; you can't cast it without sacrificing a creature, and you can't sacrifice additional creatures.

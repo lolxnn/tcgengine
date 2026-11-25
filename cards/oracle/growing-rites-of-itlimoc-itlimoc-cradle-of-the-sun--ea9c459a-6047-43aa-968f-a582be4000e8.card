@@ -1,0 +1,27 @@
+(card "Growing Rites of Itlimoc"
+  (oracle-id "ea9c459a-6047-43aa-968f-a582be4000e8")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Growing Rites of Itlimoc enters, look at the top four cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in any order.
+  (triggered (enters x (is this))
+    (let top (top-of-library you 4))
+    (look-at you top)
+    (choose c (objects library (and (is top) creature)) :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (let rest (objects library (is top)))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom))
+  ; At the beginning of your end step, if you control four or more creatures, transform Growing Rites of Itlimoc.
+  (triggered (step-begins end :of you)
+    :if (>= (count (permanents (and creature (controlled-by you)))) 4)
+    (transform this))
+  (back-face "Itlimoc, Cradle of the Sun"
+    (supertypes legendary)
+    (types land)
+    ; {T}: Add {G}.
+    (activated (cost (tap)) (add-mana you {G}))
+    ; {T}: Add {G} for each creature you control.
+    (activated (cost (tap))
+      (add-mana you {G} :times (count (permanents (and creature (controlled-by you))))))))

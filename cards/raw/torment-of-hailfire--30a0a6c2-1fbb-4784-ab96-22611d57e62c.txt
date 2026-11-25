@@ -1,0 +1,7 @@
+name: Torment of Hailfire
+oracle_id: 30a0a6c2-1fbb-4784-ab96-22611d57e62c
+layout: normal
+mana_cost: {X}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Repeat the following process X times. Each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card.

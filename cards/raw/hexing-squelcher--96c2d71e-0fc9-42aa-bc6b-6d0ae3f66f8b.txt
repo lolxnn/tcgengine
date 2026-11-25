@@ -1,0 +1,12 @@
+name: Hexing Squelcher
+oracle_id: 96c2d71e-0fc9-42aa-bc6b-6d0ae3f66f8b
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Sorcerer
+power/toughness: 2/2
+oracle_text:
+  This spell can't be countered.
+  Ward—Pay 2 life.
+  Spells you control can't be countered.
+  Other creatures you control have "Ward—Pay 2 life."
+keywords: Ward

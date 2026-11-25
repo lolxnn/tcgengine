@@ -1,0 +1,8 @@
+name: Beastmaster Ascension
+oracle_id: 11b5308d-5bc0-4782-875f-a28be36e665d
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control attacks, you may put a quest counter on this enchantment.
+  As long as this enchantment has seven or more quest counters on it, creatures you control get +5/+5.

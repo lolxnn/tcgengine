@@ -1,0 +1,12 @@
+(card "Ancient Copper Dragon"
+  (oracle-id "48daee9d-ddaf-410f-8c3a-12fa1064ab56")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes elder dragon)
+  (pt 6 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (as r (roll-die you 20))
+    (create-treasures r)))

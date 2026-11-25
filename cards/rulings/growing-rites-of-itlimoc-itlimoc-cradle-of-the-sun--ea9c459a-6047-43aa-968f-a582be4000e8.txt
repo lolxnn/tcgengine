@@ -1,0 +1,7 @@
+name: Growing Rites of Itlimoc // Itlimoc, Cradle of the Sun
+oracle_id: ea9c459a-6047-43aa-968f-a582be4000e8
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If you control a creature that will be removed from the battlefield "at the beginning of the next end step," you can resolve the ability of Growing Rites of Itlimoc before that creature leaves the battlefield.
+- 2017-09-29 (wotc): If you gain control of a creature "until end of turn," or if a noncreature permanent you control becomes a creature "until end of turn," it'll be a creature under your control through the entire end step.
+- 2017-09-29 (wotc): The last ability of Growing Rites of Itlimoc doesn't trigger if you don't control four or more creatures as your end step begins. If you don't control four or more creatures as it resolves, it does nothing.

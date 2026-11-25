@@ -1,0 +1,5 @@
+name: Selfless Spirit
+oracle_id: 71d785a9-ddc8-472e-a778-a551b444a4bd
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): The set of creatures affected by Selfless Spirit's last ability is determined as the ability resolves. Creatures you begin to control later in the turn won't gain indestructible.

@@ -1,0 +1,9 @@
+(card "Borne Upon a Wind"
+  (oracle-id "ce19962d-94f9-4b2b-b668-963c0acce308")
+  (cost {1}{U})
+  (types instant)
+  ; You may cast spells this turn as though they had flash.
+  ; Draw a card.
+  (spell
+    (effect :end-of-turn (affect you (flash-for any)))
+    (draw you 1)))

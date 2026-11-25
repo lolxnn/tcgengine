@@ -1,0 +1,9 @@
+name: Grim Monolith
+oracle_id: 229d6627-1292-4ae1-8849-b0f956fa6540
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  This artifact doesn't untap during your untap step.
+  {T}: Add {C}{C}{C}.
+  {4}: Untap this artifact.

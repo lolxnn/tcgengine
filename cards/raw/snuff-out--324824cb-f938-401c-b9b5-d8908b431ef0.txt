@@ -1,0 +1,8 @@
+name: Snuff Out
+oracle_id: 324824cb-f938-401c-b9b5-d8908b431ef0
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  If you control a Swamp, you may pay 4 life rather than pay this spell's mana cost.
+  Destroy target nonblack creature. It can't be regenerated.

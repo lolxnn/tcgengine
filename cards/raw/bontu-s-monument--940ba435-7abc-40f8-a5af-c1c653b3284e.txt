@@ -1,0 +1,8 @@
+name: Bontu's Monument
+oracle_id: 940ba435-7abc-40f8-a5af-c1c653b3284e
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact
+oracle_text:
+  Black creature spells you cast cost {1} less to cast.
+  Whenever you cast a creature spell, each opponent loses 1 life and you gain 1 life.

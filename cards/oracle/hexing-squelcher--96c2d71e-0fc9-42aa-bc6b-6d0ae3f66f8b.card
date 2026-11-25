@@ -1,0 +1,15 @@
+(card "Hexing Squelcher"
+  (oracle-id "96c2d71e-0fc9-42aa-bc6b-6d0ae3f66f8b")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin sorcerer)
+  (pt 2 2)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Ward—Pay 2 life.
+  (keyword ward (cost (pay-life 2)))
+  ; Spells you control can't be countered.
+  (static (affect (spells (controlled-by you)) (cant-be-countered)))
+  ; Other creatures you control have "Ward—Pay 2 life."
+  (static (affect (permanents (and creature other (controlled-by you)))
+    (add-ability (keyword ward (cost (pay-life 2)))))))

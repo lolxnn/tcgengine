@@ -1,0 +1,10 @@
+name: Tireless Tracker
+oracle_id: e6555cca-e608-4c87-b835-9cd47fd1f543
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Scout
+power/toughness: 3/2
+oracle_text:
+  Landfall — Whenever a land you control enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  Whenever you sacrifice a Clue, put a +1/+1 counter on this creature.
+keywords: Investigate, Landfall

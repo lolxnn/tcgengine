@@ -1,0 +1,9 @@
+(card "Reckless Fireweaver"
+  (oracle-id "180e1a7e-890d-477c-80a5-da8a5f2857b3")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human artificer)
+  (pt 1 3)
+  ; Whenever an artifact you control enters, this creature deals 1 damage to each opponent.
+  (triggered (enters x (and artifact (controlled-by you)))
+    (together (for-each p (opponents) (damage this 1 p)))))

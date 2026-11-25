@@ -1,0 +1,8 @@
+(card "Wheel of Fortune"
+  (oracle-id "a8abd966-de7b-46a3-8ac7-8747ab35653a")
+  (cost {2}{R})
+  (types sorcery)
+  ; Each player discards their hand, then draws seven cards.
+  (spell
+    (each-player p (discard (cards-in p hand)))
+    (for-each p (players) (draw p 7))))

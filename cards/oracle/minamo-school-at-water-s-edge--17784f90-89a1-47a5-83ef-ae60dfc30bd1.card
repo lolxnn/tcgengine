@@ -1,0 +1,10 @@
+(card "Minamo, School at Water's Edge"
+  (oracle-id "17784f90-89a1-47a5-83ef-ae60dfc30bd1")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; {U}, {T}: Untap target legendary permanent.
+  (activated (cost {U} (tap))
+    (target t (permanents (supertype legendary)))
+    (untap t)))

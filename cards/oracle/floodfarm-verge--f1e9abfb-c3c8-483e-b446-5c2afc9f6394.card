@@ -1,0 +1,9 @@
+(card "Floodfarm Verge"
+  (oracle-id "f1e9abfb-c3c8-483e-b446-5c2afc9f6394")
+  (types land)
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  ; {T}: Add {U}. Activate only if you control a Plains or an Island.
+  (activated (cost (tap))
+    :if (exists (permanents (and (or (subtype plains) (subtype island)) (controlled-by you))))
+    (add-mana you {U})))

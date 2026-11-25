@@ -1,0 +1,9 @@
+name: Boros Garrison
+oracle_id: 8fa3ac81-3dfe-4565-be99-5554f7597b4b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, return a land you control to its owner's hand.
+  {T}: Add {R}{W}.

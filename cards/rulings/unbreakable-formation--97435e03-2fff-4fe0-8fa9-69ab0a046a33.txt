@@ -1,0 +1,7 @@
+name: Unbreakable Formation
+oracle_id: 97435e03-2fff-4fe0-8fa9-69ab0a046a33
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): Unbreakable Formation affects only creatures you control at the time it resolves. Creatures you begin to control later in the turn won't gain indestructible or vigilance and they won't get a +1/+1 counter.
+- 2024-01-12 (wotc): Addendum abilities of instant spells apply while the spell is resolving, not immediately after casting it. If the spell is countered, you don't get the addendum bonus.
+- 2024-01-12 (wotc): If an effect copies a spell with an addendum ability while it's on the stack, the copy wasn't cast at all, so you won't get the addendum bonus.

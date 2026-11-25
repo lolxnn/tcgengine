@@ -1,0 +1,6 @@
+name: Altar of Dementia
+oracle_id: d64e9152-ef24-4394-aeb0-9c3befc56549
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If the target player's library contains fewer cards than the sacrificed creature's power, all of those cards are put into that player's graveyard. That player won't lose the game until they try to draw from the empty library.
+- 2019-06-14 (wotc): The number of cards the target player puts into their graveyard is equal to the power of the sacrificed creature as it last existed on the battlefield.

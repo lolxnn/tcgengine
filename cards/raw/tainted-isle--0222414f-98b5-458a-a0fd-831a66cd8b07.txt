@@ -1,0 +1,8 @@
+name: Tainted Isle
+oracle_id: 0222414f-98b5-458a-a0fd-831a66cd8b07
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {U} or {B}. Activate only if you control a Swamp.

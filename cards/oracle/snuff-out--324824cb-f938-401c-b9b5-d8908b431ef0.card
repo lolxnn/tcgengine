@@ -1,0 +1,12 @@
+(card "Snuff Out"
+  (oracle-id "324824cb-f938-401c-b9b5-d8908b431ef0")
+  (cost {3}{B})
+  (types instant)
+  ; If you control a Swamp, you may pay 4 life rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any :if (exists (permanents (and (subtype swamp) (controlled-by you))))
+    (affect you (alternative-cost (is this) (cost (pay-life 4)))))
+  ; Destroy target nonblack creature. It can't be regenerated.
+  (spell
+    (target t (permanents (and creature (not (color black)))))
+    (destroy t :no-regenerate)))

@@ -1,0 +1,7 @@
+name: All That Glitters
+oracle_id: a4d751e0-41c1-4e90-853d-512f385acd81
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): A permanent that's both an artifact and an enchantment is counted only once.
+- 2019-10-04 (wotc): Because All That Glitters is an enchantment, the enchanted creature usually gets at least +1/+1.
+- 2019-10-04 (wotc): You still control Auras that you put onto the battlefield attached to a permanent you don't control.

@@ -1,0 +1,9 @@
+name: Tibalt's Trickery
+oracle_id: 6623cb85-fb1e-4561-8b21-0977c25096c2
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): If a player casts a spell "without paying its mana cost," they can't choose to cast it for any alternative costs. They can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, those must be paid to cast the spell.
+- 2021-02-05 (wotc): If the spell has {X} in its mana cost, they must choose 0 as the value of X.
+- 2021-02-05 (wotc): If the spell that's countered was the back face of a modal double-faced card, no card in the player's library will have the same name as that spell because those cards all use only their front-face characteristics while in the library; however, if the first card the player exiles that has a different name than the spell is a modal double-faced card, they may cast either face, even if the back face has the same name as the countered spell.
+- 2021-02-05 (wotc): If there aren't any nonland cards in that library with a different name than the countered spell, the player will exile all cards from their library, revealing all of them, and then they'll put those cards on the bottom of their library in a random order.
+- 2021-02-05 (wotc): Tibalt's Trickery can target a spell that can't be countered. If Tibalt's Trickery resolves, the target spell won't be countered, but all of the other effects will still happen.

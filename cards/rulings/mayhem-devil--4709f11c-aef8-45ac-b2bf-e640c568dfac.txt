@@ -1,0 +1,9 @@
+name: Mayhem Devil
+oracle_id: 4709f11c-aef8-45ac-b2bf-e640c568dfac
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): A legendary permanent that is put into a graveyard because of the "legend rule" isn't sacrificed.
+- 2019-05-03 (wotc): If a permanent is sacrificed to pay a cost of a spell or ability, Mayhem Devil's ability will resolve before that spell or ability. Conversely, if a permanent is sacrificed during the resolution of a spell or ability, that spell or ability will finish resolving before Mayhem Devil's ability is put onto the stack.
+- 2019-05-03 (wotc): If you sacrifice Mayhem Devil, its ability triggers.
+- 2019-05-03 (wotc): Mayhem Devil itself doesn't allow any player to sacrifice any permanents. Its ability triggers whenever a player sacrifices a permanent because some other spell, ability, or cost instructed the player to do so.
+- 2019-05-03 (wotc): You control Mayhem Devil's triggered ability and choose the target, no matter who sacrificed the permanent.

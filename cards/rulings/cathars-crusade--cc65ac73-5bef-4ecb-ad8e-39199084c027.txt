@@ -1,0 +1,5 @@
+name: Cathars' Crusade
+oracle_id: cc65ac73-5bef-4ecb-ad8e-39199084c027
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): The creature that entered and caused the ability to trigger will also get a +1/+1 counter, provided it's still on the battlefield when the ability resolves.
