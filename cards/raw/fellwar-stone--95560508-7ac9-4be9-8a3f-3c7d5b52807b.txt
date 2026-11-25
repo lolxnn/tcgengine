@@ -1,0 +1,7 @@
+name: Fellwar Stone
+oracle_id: 95560508-7ac9-4be9-8a3f-3c7d5b52807b
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Add one mana of any color that a land an opponent controls could produce.

@@ -1,0 +1,7 @@
+(card "Fellwar Stone"
+  (oracle-id "95560508-7ac9-4be9-8a3f-3c7d5b52807b")
+  (cost {2})
+  (types artifact)
+  ; {T}: Add one mana of any color that a land an opponent controls could produce.
+  (activated (cost (tap))
+    (add-mana you (one-of-produced (permanents (and land (controlled-by (opponents)))) :colors))))

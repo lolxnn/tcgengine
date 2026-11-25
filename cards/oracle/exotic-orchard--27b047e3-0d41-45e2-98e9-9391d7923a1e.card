@@ -1,0 +1,6 @@
+(card "Exotic Orchard"
+  (oracle-id "27b047e3-0d41-45e2-98e9-9391d7923a1e")
+  (types land)
+  ; {T}: Add one mana of any color that a land an opponent controls could produce.
+  (activated (cost (tap))
+    (add-mana you (one-of-produced (permanents (and land (controlled-by (opponents)))) :colors))))

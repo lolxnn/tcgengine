@@ -1,0 +1,12 @@
+(card "Icetill Explorer"
+  (oracle-id "109cdefd-e8cc-4ac7-b6ba-2cfdef8d780f")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes insect scout)
+  (pt 2 4)
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1)))
+  ; You may play lands from your graveyard.
+  (static (affect (cards-in you graveyard) (may-play :lands)))
+  ; Landfall — Whenever a land you control enters, mill a card.
+  (triggered (enters x (and land (controlled-by you))) (mill you 1)))

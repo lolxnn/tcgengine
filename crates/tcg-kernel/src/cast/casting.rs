@@ -183,11 +183,18 @@ impl Game {
                 if let Some(label) = c.mode.as_ref().and_then(|m| m.label.clone()) {
                     let object = c.object.expect("on the stack");
                     if self.state.stack_data(object).is_none_or(|d| d.via.is_none()) {
+                        // 702.96a: its text from here on, if this cost changes it.
+                        c.via = true;
                         return Next::Call(
                             Frame::Cast(c),
                             propose(Cause::Cast, vec![Event::CastVia { object, label }]),
                         );
                     }
+                }
+                if core::mem::take(&mut c.via)
+                    && let Some((i, _)) = self.spell_program(c.object.expect("on the stack"))
+                {
+                    c.key.ability = i;
                 }
                 // 702.34a: the exile rider is recorded on the spell.
                 if c.mode.as_ref().is_some_and(|m| m.exile) {

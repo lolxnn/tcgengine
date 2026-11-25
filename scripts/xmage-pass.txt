@@ -97,6 +97,7 @@ abilities/keywords/LandfallTest.java::testNormalUse
 abilities/keywords/MetalcraftTest.java::testMetalcraftFromBlinkmoth
 abilities/keywords/MorphTest.java::testCastMorphCreatureWithoutMorph
 abilities/keywords/MorphTest.java::test_LandWithMorph_PlayLand
+abilities/keywords/OverloadTest.java::test_OverloadTargetPlayer
 abilities/keywords/ParleyTest.java::testNothingHappens
 abilities/keywords/ParleyTest.java::testTwoMana
 abilities/keywords/PersistTest.java::testCopiedCreatureWithPersists
@@ -223,6 +224,8 @@ abilities/oneshot/exile/FiendHunterTest.java::testExileWorks
 abilities/oneshot/sacrifice/ProtectionSacrificeTest.java::gethVerdictVersusProtectionFromBlack
 abilities/optional/IdentityThiefTests.java::shouldExileIfAbilityChosen
 abilities/optional/IdentityThiefTests.java::shouldntExileIfAbilityDeclined
+abilities/other/CrucibleOfWorldsTest.java::testCantPlayMoreThanOneLandPerTurn
+abilities/other/CrucibleOfWorldsTest.java::testPlayLand
 abilities/other/FeatherTheRedeemedTest.java::test_Adventure
 abilities/other/FeatherTheRedeemedTest.java::test_ExileSpellWithReturnAtTheEnd
 abilities/other/MachinateTest.java::checkDrawCount
@@ -318,6 +321,8 @@ continuous/SubTypeChangingEffectsTest.java::testMaskwoodNexus3
 continuous/UnboundFlourishingTest.java::test_MultipleXInstances
 continuous/WonderTest.java::testNoIsland
 continuous/WonderTest.java::testOtherZones
+continuous/playereffects/PlayCardsFromGraveyardTest.java::testYawgmothsWill
+continuous/playereffects/PlayCardsFromGraveyardTest.java::testYawgmothsWillNoCastingCost
 control/ExchangeControlTest.java::testInteractionWithOtherChangeControlEffect
 control/ExchangeControlTest.java::testOneSideExchange
 control/ExchangeControlTest.java::testOneTargetBecomesIllegal
@@ -644,6 +649,7 @@ single/eoe/KavLandseekerTest.java::test_Simple
 single/eoe/KavLandseekerTest.java::test_TimeStop
 single/eoe/LashwhipPredatorTest.java::test_CostNotReduced
 single/eoe/LashwhipPredatorTest.java::test_CostReduced
+single/eoe/SeedshipImpactTest.java::test_NoLander
 single/eve/HotheadedGiantTest.java::testNoSpell
 single/eve/HotheadedGiantTest.java::testSpell
 single/eve/SoulReapTest.java::testNoSpell

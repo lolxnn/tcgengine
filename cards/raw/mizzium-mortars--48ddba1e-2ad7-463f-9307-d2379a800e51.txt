@@ -1,0 +1,9 @@
+name: Mizzium Mortars
+oracle_id: 48ddba1e-2ad7-463f-9307-d2379a800e51
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Mizzium Mortars deals 4 damage to target creature you don't control.
+  Overload {3}{R}{R}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

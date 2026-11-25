@@ -1,0 +1,11 @@
+name: Wizard's Staff
+oracle_id: 30c3c700-46f4-4a77-8c45-5c7e3a21bd62
+layout: normal
+mana_cost: {1}{U}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has prowess. (Whenever its controller casts a noncreature spell, that creature gets +1/+1 until end of turn.)
+  If a triggered ability of equipped creature triggers, that ability triggers an additional time.
+  Equip Wizard {1}
+  Equip {3}
+keywords: Equip

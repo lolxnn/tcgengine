@@ -447,7 +447,9 @@ impl Game {
             let ctx = Ctx { this: l.source, you: l.controller, it: None };
             env.resize(env.len().max(16), Value::None);
             if !waiting && !on_stack && self.eval(ctx, &env, cond).truthy() {
-                out.push(Event::AbilityTriggered {
+                // 603.2d: the effects that double whatever triggers.
+                let times = self.state_trigger_times(l.source);
+                let event = Event::AbilityTriggered {
                     source: l.source,
                     card: l.card,
                     ability: l.ability,
@@ -457,10 +459,28 @@ impl Game {
                     origin: l.keyword.as_ref().map(|(k, _)| crate::protocol::TriggerOrigin::Keyword(k.clone())),
                     instance: l.instance,
                     among: Vec::new(),
-                });
+                };
+                out.extend(core::iter::repeat_n(event, times as usize));
             }
         }
         out
+    }
+
+    /// 603.2d: how many times a state trigger of `source` triggers: once, and the additional times of
+    /// the effects that apply whatever makes it trigger.
+    fn state_trigger_times(&self, source: ObjectId) -> u32 {
+        let rules: Vec<crate::chars::EventRule> = self.with_projection(|p| {
+            p.events.iter().filter(|r| matches!(r.rule, Rule::TriggerMod { .. })).cloned().collect()
+        });
+        let mut times = 1;
+        for m in &rules {
+            if let Rule::TriggerMod { pattern: None, sources, action: TriggerAction::Additional(n) } = &m.rule
+                && sources.as_ref().is_none_or(|s| self.eval(m.ctx, &m.env, s).objects().contains(&source))
+            {
+                times += n;
+            }
+        }
+        times
     }
 
     /// Before a batch is applied: what look-back matching will need (M1).
@@ -688,7 +708,7 @@ impl Game {
                 }
                 // 603.2d (S1): suppression first, then additional times.
                 let rules = if old { &before.projection.events } else { &projection.events };
-                let times = self.trigger_times(rules, Some(l.source), *cause, e, &before);
+                let times = self.trigger_times(rules, Some(l.source), *cause, e, &before, old);
                 if times == 0 {
                     continue;
                 }
@@ -748,7 +768,7 @@ impl Game {
                 // 603.2d, 603.7: a triggered ability too, though no ability of a permanent.
                 let back = class == Some(true) || looks_back(&d.pattern, e);
                 let rules = if back { &before.projection.events } else { &projection.events };
-                let times = self.trigger_times(rules, None, *cause, e, &before);
+                let times = self.trigger_times(rules, None, *cause, e, &before, back);
                 if times == 0 {
                     continue;
                 }
@@ -847,17 +867,31 @@ impl Game {
         cause: Cause,
         e: &Event,
         before: &Before,
+        back: bool,
     ) -> u32 {
         let mut times = 1;
         for m in rules {
             let Rule::TriggerMod { pattern: mp, sources, action } = &m.rule else { continue };
             let mut menv = m.env.clone();
             menv.resize(menv.len().max(16), Value::None);
-            if !self.trigger_matches(mp, m.ctx, &mut menv, cause, e, before.seen(mp, e)) {
+            if let Some(mp) = mp
+                && !self.trigger_matches(mp, m.ctx, &mut menv, cause, e, before.seen(mp, e))
+            {
                 continue;
             }
+            // 603.10a: an ability that looks back is one its source had before the event, so the source
+            // is judged as it was then.
+            let then = |l: ObjectId| match sources {
+                Some(tcg_ir::Expr::Objects { zones, owner: None, pred })
+                    if back && zones.contains(&tcg_ir::ZoneName::Battlefield) =>
+                {
+                    let was = |id: ObjectId| before.projection.chars.get(&id).cloned();
+                    was(l).is_some() && self.matches_in(&was, m.ctx, &menv, l, pred)
+                }
+                _ => false,
+            };
             if let Some(s) = sources
-                && source.is_none_or(|l| !self.eval(m.ctx, &menv, s).objects().contains(&l))
+                && source.is_none_or(|l| !self.eval(m.ctx, &menv, s).objects().contains(&l) && !then(l))
             {
                 continue;
             }

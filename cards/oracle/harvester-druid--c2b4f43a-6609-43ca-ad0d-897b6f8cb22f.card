@@ -1,0 +1,9 @@
+(card "Harvester Druid"
+  (oracle-id "c2b4f43a-6609-43ca-ad0d-897b6f8cb22f")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 1 1)
+  ; {T}: Add one mana of any color that a land you control could produce.
+  (activated (cost (tap))
+    (add-mana you (one-of-produced (permanents (and land (controlled-by you))) :colors))))

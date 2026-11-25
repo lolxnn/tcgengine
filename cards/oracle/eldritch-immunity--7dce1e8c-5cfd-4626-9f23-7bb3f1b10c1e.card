@@ -1,0 +1,13 @@
+(card "Eldritch Immunity"
+  (oracle-id "7dce1e8c-5cfd-4626-9f23-7bb3f1b10c1e")
+  (cost {C})
+  (types kindred instant)
+  (subtypes eldrazi)
+  ; Target creature you control gains protection from each color until end of turn.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (protection (color white)) (protection (color blue)) (protection (color black)) (protection (color red)) (protection (color green)))))
+  ; Overload {4}{C} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {4}{C})
+  (spell :via overload
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (protection (color white)) (protection (color blue)) (protection (color black)) (protection (color red)) (protection (color green))))))

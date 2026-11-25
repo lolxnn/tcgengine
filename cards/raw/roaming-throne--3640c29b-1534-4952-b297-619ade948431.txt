@@ -1,0 +1,12 @@
+name: Roaming Throne
+oracle_id: 3640c29b-1534-4952-b297-619ade948431
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Golem
+power/toughness: 4/4
+oracle_text:
+  Ward {2}
+  As this creature enters, choose a creature type.
+  This creature is the chosen type in addition to its other types.
+  If a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.
+keywords: Ward

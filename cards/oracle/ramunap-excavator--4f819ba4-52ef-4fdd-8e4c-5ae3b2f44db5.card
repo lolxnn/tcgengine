@@ -1,0 +1,8 @@
+(card "Ramunap Excavator"
+  (oracle-id "4f819ba4-52ef-4fdd-8e4c-5ae3b2f44db5")
+  (cost {2}{G})
+  (types creature)
+  (subtypes snake cleric)
+  (pt 2 3)
+  ; You may play lands from your graveyard.
+  (static (affect (cards-in you graveyard) (may-play :lands))))

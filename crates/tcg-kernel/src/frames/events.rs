@@ -359,7 +359,7 @@ impl Game {
                     _ => continue,
                 },
                 None => match def.abilities.iter().find_map(|a| match a {
-                    tcg_ir::Ability::Spell(p) => Some(p),
+                    tcg_ir::Ability::Spell(p) if p.header.via.is_none() || p.header.via == data.via => Some(p),
                     _ => None,
                 }) {
                     Some(p) => p,

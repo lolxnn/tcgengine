@@ -1,0 +1,12 @@
+(card "Stirring Address"
+  (oracle-id "45a60f56-35e4-46e5-838f-8b4407a67cd6")
+  (cost {1}{W})
+  (types instant)
+  ; Target creature you control gets +2/+2 until end of turn.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 2 2))))
+  ; Overload {5}{W} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {5}{W})
+  (spell :via overload
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 2)))))

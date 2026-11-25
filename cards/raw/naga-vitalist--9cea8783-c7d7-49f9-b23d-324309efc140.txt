@@ -1,0 +1,8 @@
+name: Naga Vitalist
+oracle_id: 9cea8783-c7d7-49f9-b23d-324309efc140
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Snake Druid
+power/toughness: 1/2
+oracle_text:
+  {T}: Add one mana of any type that a land you control could produce.

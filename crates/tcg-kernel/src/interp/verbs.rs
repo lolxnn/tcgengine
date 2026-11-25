@@ -1112,6 +1112,17 @@ impl Game {
                         f.wait = Some(Wait::Color { who: p, colors: colors.clone(), amount: k, only: restriction });
                         return Some(self.ask_wait(f));
                     }
+                    // 106.7: a type that one of them could produce; none if there is none (106.5).
+                    ManaSpec::CouldProduce { of, colors } => {
+                        let mask = self.could_produce(&ev(self, of).objects(), *colors);
+                        let colors: Vec<u8> = (0..6u8).filter(|c| mask & (1 << c) != 0).collect();
+                        if colors.is_empty() || k == 0 {
+                            (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)
+                        } else {
+                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction });
+                            return Some(self.ask_wait(f));
+                        }
+                    }
                     // 903.4, 903.4f: a color of the commanders' identity; none without one.
                     ManaSpec::Identity(_) if k == 0 => {
                         (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)

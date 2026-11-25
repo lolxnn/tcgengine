@@ -1,0 +1,9 @@
+name: Splinter, Radical Rat
+oracle_id: fb2cd508-f5cd-4d5b-b8e7-3cae1f39fd58
+layout: normal
+mana_cost: {1}{W/B}{W/B}
+type_line: Legendary Creature — Mutant Ninja Rat
+power/toughness: 2/4
+oracle_text:
+  If a triggered ability of a Ninja creature you control triggers, that ability triggers an additional time.
+  {1}{U}: Target Ninja can't be blocked this turn.

@@ -1,0 +1,9 @@
+name: Cloud, Midgar Mercenary
+oracle_id: 33d2584b-bf29-4c22-bd45-14ba2fb98c0e
+layout: normal
+mana_cost: {W}{W}
+type_line: Legendary Creature — Human Soldier Mercenary
+power/toughness: 2/1
+oracle_text:
+  When Cloud enters, search your library for an Equipment card, reveal it, put it into your hand, then shuffle.
+  As long as Cloud is equipped, if a triggered ability of Cloud or an Equipment attached to it triggers, that ability triggers an additional time.

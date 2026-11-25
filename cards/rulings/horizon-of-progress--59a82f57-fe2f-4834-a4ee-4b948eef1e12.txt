@@ -1,0 +1,7 @@
+name: Horizon of Progress
+oracle_id: 59a82f57-fe2f-4834-a4ee-4b948eef1e12
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Any change to a land's type or abilities gained by a land can affect the types of mana that land can produce.
+- 2024-06-07 (wotc): Horizon of Progress's first ability checks the effects of all mana-producing abilities of lands you control, but it doesn't check their costs or legality. For example, Spire of Industry says "{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact." If you control Spire of Industry and Horizon of Progress, Horizon of Progress's first ability can generate any color of mana. It doesn't matter whether you control an artifact or whether Spire of Industry is untapped.
+- 2024-06-07 (wotc): The types of mana are white, blue, black, red, green, and colorless.

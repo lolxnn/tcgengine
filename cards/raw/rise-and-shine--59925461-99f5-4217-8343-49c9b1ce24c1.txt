@@ -1,0 +1,9 @@
+name: Rise and Shine
+oracle_id: 59925461-99f5-4217-8343-49c9b1ce24c1
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on each artifact that became a creature this way.
+  Overload {4}{U}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

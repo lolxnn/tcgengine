@@ -1,0 +1,8 @@
+name: Katara, the Fearless
+oracle_id: 0972d46e-423b-454e-87c7-a2d40fb6fb6d
+layout: normal
+mana_cost: {G}{W}{U}
+type_line: Legendary Creature — Human Warrior Ally
+power/toughness: 3/3
+oracle_text:
+  If a triggered ability of an Ally you control triggers, that ability triggers an additional time.

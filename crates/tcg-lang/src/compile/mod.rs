@@ -633,7 +633,20 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             //: 608.2c). HEADER is what is settled while casting: `(target NAME SET …)` slots (601.2c),
             //: `(additional-cost (cost …))` (118.8), `(x-color COLOR)` ("spend only COLOR mana on X") and
             //: `(extra-generic Q)`.
-            "spell" => card.abilities.push(Ability::Spell(program(rest, None, prelude)?)),
+            //:
+            //: `(spell :via NAME …)`, beside the card's own: its text instead when it was cast for the alternative
+            //: cost named NAME (overload: "each" for "target", so no targets, 702.96a-b).
+            "spell" => {
+                let (via, rest) = match rest {
+                    [k, n, rest @ ..] if k.atom() == Some(":via") => {
+                        (Some(atom(n, "a cost's name")?.to_string()), rest)
+                    }
+                    _ => (None, rest),
+                };
+                let mut p = program(rest, None, prelude)?;
+                p.header.via = via;
+                card.abilities.push(Ability::Spell(p));
+            }
             //: (opening-hand STMT…)
             //: An action the card allows from the opening hand (103.6): once the mulligans are done its owner
             //: is asked, and on yes the statements run: beginning the game with it on the battlefield (103.6a),

@@ -1,0 +1,12 @@
+(card "March of Progress"
+  (oracle-id "dd45c284-c34c-4085-8066-dbeee223fb6e")
+  (cost {2}{U})
+  (types sorcery)
+  ; Choose target artifact creature you control. For each creature chosen this way, create a token that's a copy of it.
+  (spell
+    (target t (permanents (and artifact creature (controlled-by you))))
+    (create-token-copy t))
+  ; Overload {6}{U} (You may cast this spell for its overload cost. If you do, change its text by replacing all instances of "target" with "each.")
+  (keyword overload {6}{U})
+  (spell :via overload
+    (together (for-each c (permanents (and artifact creature (controlled-by you))) (create-token-copy c)))))

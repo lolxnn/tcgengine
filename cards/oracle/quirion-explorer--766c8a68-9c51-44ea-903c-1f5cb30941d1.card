@@ -1,0 +1,9 @@
+(card "Quirion Explorer"
+  (oracle-id "766c8a68-9c51-44ea-903c-1f5cb30941d1")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid scout)
+  (pt 1 1)
+  ; {T}: Add one mana of any color that a land an opponent controls could produce.
+  (activated (cost (tap))
+    (add-mana you (one-of-produced (permanents (and land (controlled-by (opponents)))) :colors))))

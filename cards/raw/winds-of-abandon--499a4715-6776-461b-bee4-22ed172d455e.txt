@@ -1,0 +1,9 @@
+name: Winds of Abandon
+oracle_id: 499a4715-6776-461b-bee4-22ed172d455e
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Exile target creature you don't control. For each creature exiled this way, its controller searches their library for a basic land card. Those players put those cards onto the battlefield tapped, then shuffle.
+  Overload {4}{W}{W} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

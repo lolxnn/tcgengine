@@ -226,7 +226,8 @@ fn land_named(g: &Game, r: &Response, n: &str) -> bool {
         Response::PlayLand(o) => names_match(g, *o, n),
         Response::PlayLandBack(o) => {
             let v = g.view(Audience::Omniscient);
-            let card = v.players.iter().flat_map(|p| p.hand.iter()).find(|x| x.id == *o).and_then(|x| x.card);
+            let mut zones = v.players.iter().flat_map(|p| p.hand.iter().chain(&p.graveyard)).chain(&v.exile);
+            let card = zones.find(|x| x.id == *o).and_then(|x| x.card);
             card.and_then(|c| g.db().get(c)).and_then(|d| d.back.as_ref()).is_some_and(|b| b.name == n)
         }
         _ => false,
@@ -375,6 +376,7 @@ fn spec_mask(m: &tcg_ir::ManaSpec) -> u8 {
         }
         tcg_ir::ManaSpec::OneOf(cs) => cs.iter().fold(0, |a, c| a | 1 << c),
         tcg_ir::ManaSpec::Identity(_) => 0b11111,
+        tcg_ir::ManaSpec::CouldProduce { .. } => 0b111111,
     }
 }
 
@@ -568,8 +570,10 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 let arg = |i: usize| l.get(i).and_then(text).unwrap_or_default();
                 let act = match kind.as_str() {
                     "cast" => {
-                        if let Err(o) =
-                            id(arg(5).trim_end_matches(" using Prototype").trim_end_matches(" using bestow"))
+                        if let Err(o) = id(arg(5)
+                            .trim_end_matches(" using Prototype")
+                            .trim_end_matches(" using bestow")
+                            .trim_end_matches(" with overload"))
                         {
                             return o;
                         }
@@ -581,7 +585,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     // XMage casts some spells through an "activate" step ("Cast Abolish"): a cast.
                     "activate" if arg(5).starts_with("Cast ") => {
                         let card = arg(5)["Cast ".len()..].to_string();
-                        if let Err(o) = id(&card) {
+                        if let Err(o) = id(card.trim_end_matches(" with overload")) {
                             return o;
                         }
                         let ts = l.get(6).map(|x| items(x).iter().filter_map(tgt).collect()).unwrap_or_default();
@@ -791,6 +795,15 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                 Some((c, "bestow")) => (c, tcg_kernel::CastFace::Bestow),
                                 _ => (card.as_str(), tcg_kernel::CastFace::Front),
                             };
+                            // "Vandalblast with overload": for its alternative cost (702.96a).
+                            let card = match card.strip_suffix(" with overload") {
+                                Some(c) => {
+                                    choices[pl.0 as usize]
+                                        .push_front(Choice::Name("Cast with alternative cost".into()));
+                                    c
+                                }
+                                None => card,
+                            };
                             let mut r =
                                 legal.iter().find(|r| matches!(r, Response::Cast(o) if named(&g, *o, card))).cloned();
                             face_want = Some(way);
@@ -912,6 +925,10 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                 .iter()
                                 .find(|r| match r {
                                     Response::Cast(o) if flashback => gy.contains(o),
+                                    // "Play Swamp": a land play (XMage writes one from a graveyard so).
+                                    Response::PlayLand(_) | Response::PlayLandBack(_) => {
+                                        text.strip_prefix("Play ").is_some_and(|n| land_named(&g, r, n))
+                                    }
                                     // 709.5e: XMage's "{U}: Unlock the left half." is the special action.
                                     Response::UnlockDoor { half, .. } => unlock_text(text) == Some(*half),
                                     Response::Activate { card, ability, .. } => {

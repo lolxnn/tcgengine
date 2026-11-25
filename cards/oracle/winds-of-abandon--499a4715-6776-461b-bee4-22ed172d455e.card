@@ -1,0 +1,34 @@
+(card "Winds of Abandon"
+  (oracle-id "499a4715-6776-461b-bee4-22ed172d455e")
+  (cost {1}{W})
+  (types sorcery)
+  ; Exile target creature you don't control. For each creature exiled this way, its controller searches their library for a basic land card. Those players put those cards onto the battlefield tapped, then shuffle.
+  (spell
+    (target t1 (permanents (and creature (not (controlled-by you)))))
+    (let ts (permanents (is t1)))
+    (exile ts)
+    ; (One search for as many cards as creatures of theirs were exiled this way, wherever those went: ruling.)
+    (as found
+      (for-each p (players)
+        (let n (sum-over t ts (- 1 (count (except (controller-of t) p)))))
+        (if (> n 0)
+          (search c p library (and land (supertype basic)) n)
+          (yield c))))
+    (move found :to battlefield :tapped)
+    (for-each p (players)
+      (if (> (sum-over t ts (- 1 (count (except (controller-of t) p)))) 0) (shuffle p))))
+  ; Overload {4}{W}{W} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {4}{W}{W})
+  (spell :via overload
+    (let ts (permanents (and creature (not (controlled-by you)))))
+    (exile ts)
+    ; (One search for as many cards as creatures of theirs were exiled this way, wherever those went: ruling.)
+    (as found
+      (for-each p (players)
+        (let n (sum-over t ts (- 1 (count (except (controller-of t) p)))))
+        (if (> n 0)
+          (search c p library (and land (supertype basic)) n)
+          (yield c))))
+    (move found :to battlefield :tapped)
+    (for-each p (players)
+      (if (> (sum-over t ts (- 1 (count (except (controller-of t) p)))) 0) (shuffle p)))))

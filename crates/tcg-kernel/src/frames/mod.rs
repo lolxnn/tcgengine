@@ -664,8 +664,8 @@ impl Game {
     /// 305.2, 116.2a: the active player, a main phase, an empty stack, a land drop left.
     fn playable_lands(&self, p: PlayerId) -> Vec<ObjectId> {
         let st = &self.state;
-        // 305.1: from the hand, or from exile when an effect lets the player play the card.
-        let exiled = st.exile().iter().copied().filter(|&o| self.may_play(p, o));
+        // 305.1: from the hand, or from elsewhere when an effect lets the player play the card.
+        let exiled = self.playable_elsewhere(p);
         st.player(p)
             .hand
             .iter()
@@ -674,6 +674,16 @@ impl Game {
             .filter(|&o| st.object(o).is_some_and(|x| self.db.def(x.card).has_type(CardType::Land)))
             .filter(|_| self.land_check(p).is_ok())
             .collect()
+    }
+
+    /// The cards in exile and graveyards an effect lets `p` play as lands.
+    fn playable_elsewhere(&self, p: PlayerId) -> Vec<ObjectId> {
+        let st = &self.state;
+        let graveyards = (0..st.players()).flat_map(|q| st.player(PlayerId(q)).graveyard.iter());
+        let land = |&o: &ObjectId| {
+            st.object(o).is_some_and(|x| self.db.def(x.card).has_type(CardType::Land) || self.land_back(x.card))
+        };
+        st.exile().iter().chain(graveyards).copied().filter(land).filter(|&o| self.may_play_land(p, o)).collect()
     }
 
     /// 712.3, 305.1: a modal double-faced card whose back face is a land may be played back face
@@ -688,7 +698,7 @@ impl Game {
             return Vec::new();
         }
         let st = &self.state;
-        let exiled = st.exile().iter().copied().filter(|&o| self.may_play(p, o));
+        let exiled = self.playable_elsewhere(p);
         st.player(p)
             .hand
             .iter()

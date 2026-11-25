@@ -1,0 +1,19 @@
+name: Corporeal Projection
+oracle_id: 09038989-3c1f-4426-a150-e0a9374f34c3
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Although the tokens enter the battlefield attacking, they were never declared as attackers. Abilities that trigger whenever a creature attacks won't trigger, including the myriad ability of the tokens. If there are any costs to have a creature attack, those costs won't apply to the tokens.
+- 2024-02-02 (wotc): Any enters-the-battlefield abilities of the copied creature will trigger when the token enters the battlefield. Any "as [this permanent] enters the battlefield" or "[this permanent] enters the battlefield with" abilities of the copied creature will also work.
+- 2024-02-02 (wotc): Because a spell with overload doesn't target when its overload cost is paid, it may affect permanents with hexproof or with protection from the appropriate color.
+- 2024-02-02 (wotc): Casting a spell with overload doesn't change that spell's mana cost. You just pay the overload cost instead.
+- 2024-02-02 (wotc): Each token copies exactly what was printed on the original creature and nothing else. It doesn't copy whether that creature is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.
+- 2024-02-02 (wotc): Effects that cause you to pay more or less for a spell will cause you to pay that much more or less while casting it for its overload cost, too.
+- 2024-02-02 (wotc): If myriad creates more than one token for any given player (due to an effect such as the one Doubling Season creates), you may choose separately for each token whether it's attacking the player or a planeswalker they control.
+- 2024-02-02 (wotc): If the defending player is your only opponent, no tokens are put onto the battlefield.
+- 2024-02-02 (wotc): If you are instructed to cast a spell with overload "without paying its mana cost," you can't choose to pay its overload cost instead.
+- 2024-02-02 (wotc): If you don't pay the overload cost of a spell, that spell will have a single target. If you pay the overload cost, the spell won't have any targets.
+- 2024-02-02 (wotc): Overload doesn't change when you can cast the spell.
+- 2024-02-02 (wotc): The term "defending player" in the myriad rules (or any other ability of an attacking creature) refers to the player the creature with myriad was attacking at the time it became an attacking creature this combat, the controller of the planeswalker the creature was attacking at the time it became an attacking creature this combat, or the protector of the battle this creature was attacking at the time it became an attacking creature this combat.
+- 2024-02-02 (wotc): The token creatures all enter the battlefield at the same time.
+- 2024-02-02 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying (such as an overload cost), add any cost increases, then apply any cost reductions. The mana value of the spell is determined by only its mana cost, no matter what the total cost to cast that spell was.
+- 2024-02-02 (wotc): You choose whether each token is attacking the player or a planeswalker they control as the token is created.

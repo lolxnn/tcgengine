@@ -1,0 +1,9 @@
+name: Plaza of Harmony
+oracle_id: 5ff1d6d8-8cea-4a25-90d9-b575f4c99bc8
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  When this land enters, if you control two or more Gates, you gain 3 life.
+  {T}: Add {C}.
+  {T}: Add one mana of any type that a Gate you control could produce.

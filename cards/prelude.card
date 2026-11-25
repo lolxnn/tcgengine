@@ -608,6 +608,11 @@
   (choose b (permanents (and creature (controlled-by you) (toughness = least))) :by you)
   (put-counters b +1/+1 n))
 
+; 702.96a Overload [cost]: "You may choose to pay [cost] rather than pay this spell's mana cost"; if it
+; was paid, its text is the card's `(spell :via overload …)` ("each" for "target").
+(defkeyword overload ((c mana))
+  (static :zone any (affect (players) (alternative-cost (is this) (cost (mana c)) :as overload))))
+
 ; 702.74a Evoke [cost]: "You may cast this spell by paying [cost] rather than paying its mana
 ; cost" and "When this permanent enters, if its evoke cost was paid, its controller sacrifices
 ; it." (The alternative cost is named, so the permanent knows it was evoked.)

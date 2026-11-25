@@ -1,0 +1,9 @@
+name: Delney, Streetwise Lookout
+oracle_id: 245d0ccf-87b6-460a-8b99-9e2079f2d375
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Scout
+power/toughness: 2/2
+oracle_text:
+  Creatures you control with power 2 or less can't be blocked by creatures with power 3 or greater.
+  If a triggered ability of a creature you control with power 2 or less triggers, that ability triggers an additional time.

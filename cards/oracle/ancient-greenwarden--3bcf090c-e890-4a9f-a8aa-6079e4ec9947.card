@@ -1,0 +1,13 @@
+(card "Ancient Greenwarden"
+  (oracle-id "3bcf090c-e890-4a9f-a8aa-6079e4ec9947")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 5 7)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; You may play lands from your graveyard.
+  (static (affect (cards-in you graveyard) (may-play :lands)))
+  ; If a land entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  (static
+    (trigger-mod (enters x land) :of (permanents (controlled-by you)) (additional 1))))

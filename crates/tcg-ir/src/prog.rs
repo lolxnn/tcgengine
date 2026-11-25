@@ -436,6 +436,11 @@ pub enum ManaSpec {
     /// 903.4: one mana of any color in these players' commanders' color identity (none if they
     /// have no commander, 903.4f).
     Identity(Expr),
+    /// 106.7: one mana of a type that one of these permanents could produce (`colors`: of a color).
+    CouldProduce {
+        of: Expr,
+        colors: bool,
+    },
 }
 
 /// ir-v2 §6.3: core verbs, one event kind each.
@@ -980,6 +985,8 @@ pub struct Header {
     pub modes_any_if: Option<Expr>,
     /// 700.2: "choose two" (and so on): with `modes_any`, exactly this many modes.
     pub modes_count: Option<u8>,
+    /// 702.96a: the text of the spell cast for this named alternative cost (overload).
+    pub via: Option<alloc::string::String>,
 }
 
 // The derived text without `modes_any_if` when it is unset: abilities are hashed through their
@@ -999,6 +1006,9 @@ impl core::fmt::Debug for Header {
         }
         if let Some(n) = &self.modes_count {
             d.field("modes_count", n);
+        }
+        if let Some(v) = &self.via {
+            d.field("via", v);
         }
         d.finish()
     }
@@ -1173,6 +1183,8 @@ pub enum Mod {
     /// play this object from the zone it's in (601.3, 305.1); a new object (400.7) has no such
     /// permission, so it lasts as long as the card stays there.
     MayPlay,
+    /// As `MayPlay`, for lands only (305.1): the card, or a modal double-faced card's land face.
+    MayPlayLand,
     /// "You may play that card without paying its mana cost": `MayPlay`, but a spell cast this way
     /// costs {0} rather than its mana cost (118.9), as whichever face it is cast.
     MayPlayFree,
@@ -1600,7 +1612,8 @@ pub enum Rule {
     Replace { pattern: EventPattern, cond: Option<Expr>, optional: Option<Expr>, action: ReplaceAction, binds: u16 },
     /// 603.2d (S1): modify how events matching the pattern make the abilities of `sources`
     /// (`None`: any) trigger.
-    TriggerMod { pattern: EventPattern, sources: Option<Expr>, action: TriggerAction },
+    /// `pattern` `None`: whatever makes them trigger.
+    TriggerMod { pattern: Option<EventPattern>, sources: Option<Expr>, action: TriggerAction },
 }
 
 /// Where and when a static ability functions (113.6, 611.3).

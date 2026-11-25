@@ -1,0 +1,9 @@
+name: Spectacular Showdown
+oracle_id: b6f61b77-d571-4508-a5e8-435b4e097f3a
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Put a double strike counter on target creature, then goad each creature that had a double strike counter put on it this way. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)
+  Overload {4}{R}{R}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload, Goad

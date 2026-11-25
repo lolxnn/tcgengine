@@ -1,0 +1,15 @@
+(card "Cactus Preserve"
+  (oracle-id "8da29533-f389-4bc2-ab9b-b469f893a362")
+  (types land)
+  (subtypes desert)
+  ; This land enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; {T}: Add one mana of any type that a land you control could produce.
+  (activated (cost (tap))
+    (add-mana you (one-of-produced (permanents (and land (controlled-by you))))))
+  ; {3}: Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.
+  (activated (cost {3})
+    (let n (max-over c (commanders-of you) (mana-value c)))
+    (effect :end-of-turn
+      (affect this (add-types creature) (add-subtypes plant) (set-colors green) (set-base-pt n n)
+        (add-ability (keyword reach))))))

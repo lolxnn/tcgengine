@@ -1,0 +1,6 @@
+name: Star Compass
+oracle_id: b5e9599f-9561-4e3f-9904-9a4dab98cabb
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If a basic land you control gains another basic land type or gains another ability that lets it produce mana, consider those effects when determining what colors of mana that land can produce.
+- 2017-11-17 (wotc): The colors of mana are white, blue, black, red, and green. Colorless is a type but not a color.

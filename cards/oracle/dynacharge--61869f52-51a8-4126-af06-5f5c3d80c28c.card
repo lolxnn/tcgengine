@@ -1,0 +1,12 @@
+(card "Dynacharge"
+  (oracle-id "61869f52-51a8-4126-af06-5f5c3d80c28c")
+  (cost {R})
+  (types instant)
+  ; Target creature you control gets +2/+0 until end of turn.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 2 0))))
+  ; Overload {2}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {2}{R})
+  (spell :via overload
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 0)))))

@@ -1,0 +1,8 @@
+name: Star Compass
+oracle_id: b5e9599f-9561-4e3f-9904-9a4dab98cabb
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  {T}: Add one mana of any color that a basic land you control could produce.

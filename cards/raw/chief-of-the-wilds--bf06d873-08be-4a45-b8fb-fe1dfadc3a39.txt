@@ -1,0 +1,11 @@
+name: Chief of the Wilds
+oracle_id: bf06d873-08be-4a45-b8fb-fe1dfadc3a39
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Legendary Creature — Wolf
+power/toughness: 4/4
+oracle_text:
+  Menace
+  Whenever another Wolf you control enters, put two +1/+1 counters on Chief of the Wilds.
+  If a triggered ability of another Wolf or battle you control triggers, that ability triggers an additional time.
+keywords: Menace

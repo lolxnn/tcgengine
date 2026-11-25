@@ -1,0 +1,12 @@
+(card "Mizzium Mortars"
+  (oracle-id "48ddba1e-2ad7-463f-9307-d2379a800e51")
+  (cost {1}{R})
+  (types sorcery)
+  ; Mizzium Mortars deals 4 damage to target creature you don't control.
+  (spell
+    (target t (permanents (and creature (not (controlled-by you)))))
+    (damage this 4 t))
+  ; Overload {3}{R}{R}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {3}{R}{R}{R})
+  (spell :via overload
+    (together (for-each c (permanents (and creature (not (controlled-by you)))) (damage this 4 c)))))

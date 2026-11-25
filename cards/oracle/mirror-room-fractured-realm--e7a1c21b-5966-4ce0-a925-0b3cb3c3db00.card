@@ -1,0 +1,16 @@
+(card "Mirror Room // Fractured Realm"
+  (oracle-id "e7a1c21b-5966-4ce0-a925-0b3cb3c3db00")
+  (half "Mirror Room"
+    (cost {2}{U})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, create a token that's a copy of target creature you control, except it's a Reflection in addition to its other creature types.
+    (triggered (door-unlocked x (is this))
+      (target t (permanents (and creature (controlled-by you))))
+      (create-token-copy t :except ((add-subtypes reflection)))))
+  (half "Fractured Realm"
+    (cost {5}{U}{U})
+    (types enchantment)
+    (subtypes room)
+    ; If a triggered ability of a permanent you control triggers, that ability triggers an additional time.
+    (static (trigger-mod any :of (permanents (controlled-by you)) (additional 1)))))

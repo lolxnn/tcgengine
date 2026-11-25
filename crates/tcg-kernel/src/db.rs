@@ -513,7 +513,7 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
         return Ok(());
     }
     let spell_card = c.has_type(CardType::Instant) || c.has_type(CardType::Sorcery);
-    let spells = c.abilities.iter().filter(|a| matches!(a, Ability::Spell(_))).count();
+    let spells = c.abilities.iter().filter(|a| matches!(a, Ability::Spell(p) if p.header.via.is_none())).count();
     if spell_card && spells != 1 {
         return Err("an instant or sorcery needs exactly one spell ability".into());
     }
@@ -534,7 +534,7 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
             Ability::Triggered { pattern, .. } => pattern_ok(pattern)?,
             Ability::Static { rules, .. } => {
                 for r in rules {
-                    if let Rule::TriggerMod { pattern, .. } = r {
+                    if let Rule::TriggerMod { pattern: Some(pattern), .. } = r {
                         pattern_ok(pattern)?;
                     }
                 }

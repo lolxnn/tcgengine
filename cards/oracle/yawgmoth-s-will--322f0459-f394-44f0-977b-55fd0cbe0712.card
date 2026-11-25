@@ -1,0 +1,11 @@
+(card "Yawgmoth's Will"
+  (oracle-id "322f0459-f394-44f0-977b-55fd0cbe0712")
+  (cost {2}{B})
+  (types sorcery)
+  ; Until end of turn, you may play lands and cast spells from your graveyard.
+  ; If a card would be put into your graveyard from anywhere this turn, exile that card instead.
+  (spell
+    (effect :end-of-turn (affect (cards-in you graveyard) (may-play)))
+    (effect :end-of-turn
+      (replace (moves h (and (not token) (owned-by you)) :to graveyard)
+        (modify (to exile))))))

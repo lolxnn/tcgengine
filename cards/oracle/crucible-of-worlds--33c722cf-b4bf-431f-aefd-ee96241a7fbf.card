@@ -1,0 +1,6 @@
+(card "Crucible of Worlds"
+  (oracle-id "33c722cf-b4bf-431f-aefd-ee96241a7fbf")
+  (cost {3})
+  (types artifact)
+  ; You may play lands from your graveyard.
+  (static (affect (cards-in you graveyard) (may-play :lands))))

@@ -1,0 +1,12 @@
+(card "Teleportal"
+  (oracle-id "d5b4876f-d28d-40dc-be7f-2c4f4c0bd6b3")
+  (cost {U}{R})
+  (types sorcery)
+  ; Target creature you control gets +1/+0 until end of turn and can't be blocked this turn.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 1 0) (unblockable))))
+  ; Overload {3}{U}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {3}{U}{R})
+  (spell :via overload
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0) (unblockable)))))

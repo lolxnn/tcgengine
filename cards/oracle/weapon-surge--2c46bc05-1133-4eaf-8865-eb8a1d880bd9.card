@@ -1,0 +1,12 @@
+(card "Weapon Surge"
+  (oracle-id "2c46bc05-1133-4eaf-8865-eb8a1d880bd9")
+  (cost {R})
+  (types instant)
+  ; Target creature you control gets +1/+0 and gains first strike until end of turn.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword first-strike)))))
+  ; Overload {1}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {1}{R})
+  (spell :via overload
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0) (add-ability (keyword first-strike))))))

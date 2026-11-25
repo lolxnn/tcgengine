@@ -1,0 +1,7 @@
+name: Exotic Orchard
+oracle_id: 27b047e3-0d41-45e2-98e9-9391d7923a1e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add one mana of any color that a land an opponent controls could produce.

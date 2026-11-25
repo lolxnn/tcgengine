@@ -1,0 +1,9 @@
+name: Mizzium Skin
+oracle_id: 02d998a6-0afd-4be1-a209-05618fcc43ea
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Target creature you control gets +0/+1 and gains hexproof until end of turn.
+  Overload {1}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

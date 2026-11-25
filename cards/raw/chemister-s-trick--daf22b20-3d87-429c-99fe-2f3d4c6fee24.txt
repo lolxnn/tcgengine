@@ -1,0 +1,9 @@
+name: Chemister's Trick
+oracle_id: daf22b20-3d87-429c-99fe-2f3d4c6fee24
+layout: normal
+mana_cost: {U}{R}
+type_line: Instant
+oracle_text:
+  Target creature you don't control gets -2/-0 until end of turn and attacks this turn if able.
+  Overload {3}{U}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

@@ -1,0 +1,11 @@
+name: Chemister's Trick
+oracle_id: daf22b20-3d87-429c-99fe-2f3d4c6fee24
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): If you cast Chemister's Trick with overload, only creatures you don't control that are on the battlefield when Chemister's Trick resolves are affected. Creatures that come under another player's control later in the turn are not.
+- 2012-10-01 (wotc): If, during a player's declare attacker's step, a creature is tapped, is affected by a spell or ability that says it can't attack, or hasn't been under that player's control continuously since the turn began (and doesn't have haste), then it doesn't attack. If there's a cost associated with having a creature attack, the player isn't forced to pay that cost, so it doesn't have to attack in that case either.
+- 2012-10-01 (wotc): The controller of a creature that attacks if able still chooses which player or planeswalker it attacks.
+- 2024-01-12 (wotc): Because a spell with overload doesn't target when its overload cost is paid, it may affect permanents with hexproof or with protection from the appropriate color.
+- 2024-01-12 (wotc): If you are instructed to cast a spell with overload "without paying its mana cost," you can't choose to pay its overload cost instead.
+- 2024-01-12 (wotc): If you don't pay the overload cost of a spell with overload, that spell will have a single target. If you pay the overload cost, the spell won't have any targets.
+- 2024-01-12 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying (such as an overload cost), add any cost increases, then apply any cost reductions. The mana value of the spell remains unchanged, no matter what the total cost to cast it was.

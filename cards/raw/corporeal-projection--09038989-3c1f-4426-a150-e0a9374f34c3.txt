@@ -1,0 +1,9 @@
+name: Corporeal Projection
+oracle_id: 09038989-3c1f-4426-a150-e0a9374f34c3
+layout: normal
+mana_cost: {U}{R}
+type_line: Sorcery
+oracle_text:
+  Target creature you control gains myriad until end of turn. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+  Overload {3}{U}{U}{R}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

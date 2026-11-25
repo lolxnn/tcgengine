@@ -1,0 +1,9 @@
+name: Stirring Address
+oracle_id: 45a60f56-35e4-46e5-838f-8b4407a67cd6
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Target creature you control gets +2/+2 until end of turn.
+  Overload {5}{W} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

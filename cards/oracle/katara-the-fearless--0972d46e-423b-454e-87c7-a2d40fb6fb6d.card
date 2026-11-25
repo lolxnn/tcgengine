@@ -1,0 +1,10 @@
+(card "Katara, the Fearless"
+  (oracle-id "0972d46e-423b-454e-87c7-a2d40fb6fb6d")
+  (cost {G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior ally)
+  (pt 3 3)
+  ; If a triggered ability of an Ally you control triggers, that ability triggers an additional time.
+  (static
+    (trigger-mod any :of (permanents (and (subtype ally) (controlled-by you))) (additional 1))))

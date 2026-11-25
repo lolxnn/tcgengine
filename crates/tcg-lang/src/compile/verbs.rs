@@ -513,8 +513,9 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         "untap" => Verb::Untap(objs(0, cx)?),
         //: (add-mana P MANA [:times N] [:only PRED])
         //: Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one
-        //: mana of a chosen color, or `(one-of-identity PLAYERS)`. `:times` adds it N times; `:only` restricts
-        //: what it may be spent on (106.6).
+        //: mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one
+        //: mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7). `:times`
+        //: adds it N times; `:only` restricts what it may be spent on (106.6).
         "add-mana" => {
             let who = typed(0, &[Ty::Player], cx)?;
             let m = pos.get(1).ok_or_else(|| Error { message: "(add-mana P MANA)".into(), span: x.span() })?;
@@ -527,6 +528,22 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                     let (e, t) = expr(a, cx)?;
                     expect(a, t, &[Ty::Player, Ty::Players], "players")?;
                     ManaSpec::Identity(e)
+                }
+                // (one-of-produced OBJECTS [:colors]): 106.7.
+                Some("one-of-produced") => {
+                    let ml = list(m, "(one-of-produced OBJECTS [:colors])")?;
+                    let a = ml.get(1).ok_or_else(|| Error {
+                        message: "(one-of-produced OBJECTS [:colors])".into(),
+                        span: m.span(),
+                    })?;
+                    let (e, t) = expr(a, cx)?;
+                    expect(a, t, &[Ty::Object, Ty::Objects], "objects")?;
+                    let colors = match ml.get(2) {
+                        None => false,
+                        Some(f) if f.atom() == Some(":colors") => true,
+                        Some(f) => return err(f, ":colors"),
+                    };
+                    ManaSpec::CouldProduce { of: e, colors }
                 }
                 Some("one-of") => {
                     let mut colors = Vec::new();

@@ -1,0 +1,9 @@
+name: Lwaxana Troi, Charming Guest
+oracle_id: e56472ec-6ae8-48b2-a4ce-0ed154161c06
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Betazoid Advisor
+power/toughness: 2/2
+oracle_text:
+  You may choose not to untap Lwaxana Troi during your untap step.
+  {2}, {T}: Choose another target creature you control. For as long as Lwaxana Troi remains tapped, if a triggered ability of that creature triggers, that ability triggers an additional time.

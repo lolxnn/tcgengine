@@ -1,0 +1,9 @@
+name: Weapon Surge
+oracle_id: 2c46bc05-1133-4eaf-8865-eb8a1d880bd9
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Target creature you control gets +1/+0 and gains first strike until end of turn.
+  Overload {1}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

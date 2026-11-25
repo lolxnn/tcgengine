@@ -1,0 +1,5 @@
+name: Quirion Explorer
+oracle_id: 766c8a68-9c51-44ea-903c-1f5cb30941d1
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): If the opponent only has lands that produce colorless or no mana, this card’s ability can still be activated; it just won’t produce any mana.

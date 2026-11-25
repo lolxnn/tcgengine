@@ -1,0 +1,8 @@
+name: Benthic Explorers
+oracle_id: bc0518fc-d34b-474a-92c5-2cb013828396
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Merfolk Scout
+power/toughness: 2/4
+oracle_text:
+  {T}, Untap a tapped land an opponent controls: Add one mana of any type that land could produce.

@@ -2,6 +2,7 @@
 //! cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
 
 use super::*;
+use alloc::collections::BTreeMap;
 
 impl Game {
     /// Whether any card in the game has a rule about where mana came from (cheap: a flag per
@@ -284,6 +285,79 @@ impl Game {
         }
     }
 
+    /// 106.7: the types of mana these permanents could produce, W U B R G C as bits (`colors`: without
+    /// colorless): what their abilities would add if they resolved now, whatever they cost.
+    pub(crate) fn could_produce(&self, of: &[ObjectId], colors: bool) -> u8 {
+        // Permanents whose mana is of a type that others could produce ask about each other: the types
+        // found so far are fed back until nothing is added (a circle of them has no type, 106.7).
+        let mut found: BTreeMap<ObjectId, u8> = of.iter().map(|&o| (o, 0)).collect();
+        loop {
+            let before = found.clone();
+            for &o in before.keys() {
+                let mask = self.types_of(o, &mut found);
+                found.insert(o, mask);
+            }
+            if found == before {
+                break;
+            }
+        }
+        let mask = of.iter().fold(0, |m, o| m | found[o]);
+        if colors { mask & 0x1f } else { mask }
+    }
+
+    fn types_of(&self, o: ObjectId, found: &mut BTreeMap<ObjectId, u8>) -> u8 {
+        let Some(c) = self.chars(o) else { return 0 };
+        let ctx = Ctx { this: o, you: c.controller, it: None };
+        let mut mask = c.intrinsic_mana();
+        for (card, i) in self.card_abilities(o) {
+            if let Ability::Activated { program, .. } = self.db.def(card).abilities[i as usize].unhidden() {
+                mask |= self.types_added(ctx, &program.body, found);
+            }
+        }
+        mask
+    }
+
+    fn types_added(&self, ctx: Ctx, body: &[Stmt], found: &mut BTreeMap<ObjectId, u8>) -> u8 {
+        body.iter().fold(0, |m, s| {
+            m | match s {
+                Stmt::Verb(Verb::AddMana { mana, times, .. }) => {
+                    // "For each …" with none adds nothing. (An amount that reads what a cost took isn't
+                    // known: costs aren't considered.)
+                    let none = times.as_ref().is_some_and(|t| {
+                        !alloc::format!("{t:?}").contains("Var(") && self.eval(ctx, &[], t).int() <= 0
+                    });
+                    match mana {
+                        _ if none => 0,
+                        ManaSpec::OneOf(cs) => cs.iter().fold(0, |m, c| m | 1 << c),
+                        ManaSpec::Identity(who) => self.commander_identity(&self.eval(ctx, &[], who).players()),
+                        ManaSpec::CouldProduce { of, colors } => {
+                            let of = self.eval(ctx, &[], of).objects();
+                            let mask = of.iter().fold(0, |m, &x| m | *found.entry(x).or_insert(0));
+                            if *colors { mask & 0x1f } else { mask }
+                        }
+                        ManaSpec::Exactly(m) => {
+                            let colored = (0..5).filter(|&c| m.colored[c] > 0).fold(0, |x, c| x | 1 << c);
+                            colored | if m.generic > 0 { 1 << 5 } else { 0 }
+                        }
+                    }
+                }
+                Stmt::As { stmt, .. } => self.types_added(ctx, core::slice::from_ref(stmt), found),
+                Stmt::May { body, .. } | Stmt::Together(body) | Stmt::ForEach { body, .. } => {
+                    self.types_added(ctx, body, found)
+                }
+                // (A condition on a binding isn't known: either way.)
+                Stmt::If { cond, then, otherwise } => {
+                    let unknown = alloc::format!("{cond:?}").contains("Var(");
+                    let holds = !unknown && self.eval(ctx, &[], cond).truthy();
+                    let a = if unknown || holds { self.types_added(ctx, then, found) } else { 0 };
+                    let b = if unknown || !holds { self.types_added(ctx, otherwise, found) } else { 0 };
+                    a | b
+                }
+                _ => 0,
+            }
+        })
+    }
+
     /// Whether a mana ability's only mana is of its commanders' identity (ManaSpec::Identity).
     fn identity_only(&self, _source: ObjectId, a: ManaAbility) -> bool {
         let ManaAbility::Printed { card, ability } = a else { return false };
@@ -348,6 +422,15 @@ impl Game {
                             ManaSpec::OneOf(cs) => {
                                 cs.iter().for_each(|&c| mask |= 1 << c);
                                 units += k;
+                            }
+                            ManaSpec::CouldProduce { of, colors } => {
+                                let you = self.chars(source).map_or(PlayerId(0), |c| c.controller);
+                                let of = self.eval(Ctx { this: source, you, it: None }, &[], of).objects();
+                                let bits = self.could_produce(&of, *colors);
+                                if bits != 0 {
+                                    mask |= bits;
+                                    units += k;
+                                }
                             }
                             // 903.4f: none without a commander.
                             ManaSpec::Identity(who) => {
@@ -661,6 +744,10 @@ impl Game {
             // Several units of one color ({C}{C}) are exact; mixed or chosen colors aren't. Taking
             // each unit as any of the colors ({R}{G}) is an upper bound, if the ability makes
             // nothing more than it shows.
+            // (None of a fixed kind: no type to choose, 106.5; nothing to add.)
+            if n == 0 && mask == 0 && self.fixed_mana(a) {
+                continue;
+            }
             if n != 1 && mask.count_ones() != 1 {
                 if n > 0 && self.fixed_mana(a) {
                     over = true;

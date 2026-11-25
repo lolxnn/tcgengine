@@ -1,0 +1,9 @@
+name: Break the Ice
+oracle_id: 22ec98d2-0ac5-48a2-b48b-c6a98f35ecf0
+layout: normal
+mana_cost: {B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target land that is snow or could produce {C}.
+  Overload {4}{B}{B} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

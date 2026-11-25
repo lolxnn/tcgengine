@@ -1,0 +1,6 @@
+(card "Reflecting Pool"
+  (oracle-id "67f43ac6-2a58-4b53-b5d7-0330e2a252e2")
+  (types land)
+  ; {T}: Add one mana of any type that a land you control could produce.
+  (activated (cost (tap))
+    (add-mana you (one-of-produced (permanents (and land (controlled-by you)))))))

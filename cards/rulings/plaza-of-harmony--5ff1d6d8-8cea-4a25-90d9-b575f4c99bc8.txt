@@ -1,0 +1,7 @@
+name: Plaza of Harmony
+oracle_id: 5ff1d6d8-8cea-4a25-90d9-b575f4c99bc8
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): Any additions to a Gate’s land types or abilities gained by a Gate can affect the types of mana a Gate can produce.
+- 2019-01-25 (wotc): Plaza of Harmony checks the effects of all mana-producing abilities of Gates you control, but it doesn’t check their costs or legality. For example, it doesn’t check whether a Gate is untapped.
+- 2019-01-25 (wotc): The types of mana are white, blue, black, red, green, and colorless.

@@ -1,0 +1,12 @@
+(card "Electrickery"
+  (oracle-id "99fd4b51-1698-4168-9366-a6ea2df22361")
+  (cost {R})
+  (types instant)
+  ; Electrickery deals 1 damage to target creature you don't control.
+  (spell
+    (target t (permanents (and creature (not (controlled-by you)))))
+    (damage this 1 t))
+  ; Overload {1}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {1}{R})
+  (spell :via overload
+    (together (for-each c (permanents (and creature (not (controlled-by you)))) (damage this 1 c)))))

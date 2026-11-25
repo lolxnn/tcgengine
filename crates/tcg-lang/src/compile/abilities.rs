@@ -535,13 +535,13 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             let binds = cx.kinds.len() as u16;
             Ok(Rule::Replace { pattern, cond, optional, action, binds })
         }),
-        //: (trigger-mod PATTERN [:of OBJECTS] (suppress)|(additional N))
-        //: Changes how events matching PATTERN make abilities trigger. `(suppress)`: they don't cause abilities
+        //: (trigger-mod PATTERN|any [:of OBJECTS] (suppress)|(additional N))
+        //: Changes how events matching PATTERN (`any`: whatever the event) make abilities trigger. `(suppress)`: they don't cause abilities
         //: to trigger. `(additional N)`: an ability they make trigger triggers N more times (603.2d). `:of`:
         //: only abilities of those objects.
         "trigger-mod" => cx.scoped(|cx| {
             let pat = l.get(1).ok_or_else(|| Error { message: "(trigger-mod PATTERN …)".into(), span: x.span() })?;
-            let pattern = pattern(pat, cx)?;
+            let pattern = if pat.atom() == Some("any") { None } else { Some(pattern(pat, cx)?) };
             let mut i = 2;
             let mut sources = None;
             if l.get(i).and_then(Sx::atom) == Some(":of") {

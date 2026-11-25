@@ -1,0 +1,12 @@
+(card "Street Spasm"
+  (oracle-id "95385d84-550c-4d6c-a889-62bdbc1d518d")
+  (cost {X}{R})
+  (types instant)
+  ; Street Spasm deals X damage to target creature without flying you don't control.
+  (spell
+    (target t (permanents (and creature (not (has flying)) (not (controlled-by you)))))
+    (damage this x t))
+  ; Overload {X}{X}{R}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {X}{X}{R}{R})
+  (spell :via overload
+    (together (for-each c (permanents (and creature (not (has flying)) (not (controlled-by you)))) (damage this x c)))))

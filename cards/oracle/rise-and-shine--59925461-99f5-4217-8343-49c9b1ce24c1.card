@@ -1,0 +1,15 @@
+(card "Rise and Shine"
+  (oracle-id "59925461-99f5-4217-8343-49c9b1ce24c1")
+  (cost {1}{U})
+  (types sorcery)
+  ; Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on each artifact that became a creature this way.
+  (spell
+    (target t (permanents (and artifact (not creature) (controlled-by you))))
+    (effect :forever (affect t (add-types artifact creature) (set-base-pt 0 0)))
+    (put-counters t +1/+1 4))
+  ; Overload {4}{U}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {4}{U}{U})
+  (spell :via overload
+    (let ts (permanents (and artifact (not creature) (controlled-by you))))
+    (effect :forever (affect ts (add-types artifact creature) (set-base-pt 0 0)))
+    (put-counters ts +1/+1 4)))

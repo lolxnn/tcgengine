@@ -1,0 +1,12 @@
+(card "Blustersquall"
+  (oracle-id "2dfad8c3-1973-4fc8-971d-f66cacd88070")
+  (cost {U})
+  (types instant)
+  ; Tap target creature you don't control.
+  (spell
+    (target t (permanents (and creature (not (controlled-by you)))))
+    (tap t))
+  ; Overload {3}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {3}{U})
+  (spell :via overload
+    (tap (permanents (and creature (not (controlled-by you)))))))

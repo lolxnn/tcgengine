@@ -1,0 +1,11 @@
+(card "Vandalblast"
+  (oracle-id "3567c3c8-b3c7-45b7-935b-b1fdbc973720")
+  (cost {R})
+  (types sorcery)
+  ; Destroy target artifact you don't control.
+  (spell
+    (target t (permanents (and artifact (not (controlled-by you)))))
+    (destroy t))
+  ; Overload {4}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {4}{R})
+  (spell :via overload (destroy (permanents (and artifact (not (controlled-by you)))))))

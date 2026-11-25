@@ -1,0 +1,12 @@
+(card "Cyclonic Rift"
+  (oracle-id "d75b9c82-1b49-4c3e-a1b5-aeef57d6644b")
+  (cost {1}{U})
+  (types instant)
+  ; Return target nonland permanent you don't control to its owner's hand.
+  (spell
+    (target t (permanents (and (not land) (not (controlled-by you)))))
+    (move t :to hand))
+  ; Overload {6}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {6}{U})
+  (spell :via overload
+    (move (permanents (and (not land) (not (controlled-by you)))) :to hand)))

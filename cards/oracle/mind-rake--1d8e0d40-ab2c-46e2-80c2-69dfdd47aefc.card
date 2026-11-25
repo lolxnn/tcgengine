@@ -1,0 +1,16 @@
+(card "Mind Rake"
+  (oracle-id "1d8e0d40-ab2c-46e2-80c2-69dfdd47aefc")
+  (cost {2}{B})
+  (types sorcery)
+  ; Target player discards two cards.
+  (spell
+    (target p (players))
+    (choose d (cards-in p hand) :by p :count 2 :hidden)
+    (discard d))
+  ; Overload {1}{B} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {1}{B})
+  (spell :via overload
+    (together
+      (for-each p (players)
+        (choose d (cards-in p hand) :by p :count 2 :hidden)
+        (discard d)))))

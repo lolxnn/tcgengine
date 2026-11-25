@@ -115,6 +115,8 @@ pub(crate) struct CastFrame {
     free: bool,
     /// 700.2: the mode has been chosen.
     mode_bound: bool,
+    /// The alternative cost was just recorded: the spell's program may be another one now.
+    via: bool,
     /// 702.33a: the kicker question was asked (and is awaiting its answer while `kick_pending`).
     kick_asked: bool,
     kick_pending: bool,

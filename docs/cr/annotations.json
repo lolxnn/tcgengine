@@ -240,6 +240,15 @@
       "text_hash": "9654549ed32951ec"
     },
     {
+      "rule": "106.7",
+      "status": "implemented",
+      "reasoning": "could_produce: what the permanents' activated abilities would add if they resolved now, costs and activation conditions ignored; a fixpoint over permanents that ask about each other. Replacement effects that change the type of mana: none is implemented.",
+      "code": [
+        "crates/tcg-kernel/src/cast/mana.rs"
+      ],
+      "text_hash": "c6ddc04b6f782dd2"
+    },
+    {
       "rule": "106.12",
       "status": "implemented",
       "reasoning": "Tapping a permanent for mana: the {T} of a mana ability and its mana have cause TapForMana (Mana Reflection, Overgrowth).",
@@ -4294,6 +4303,15 @@
         "crates/tcg-kernel/src/triggers.rs"
       ],
       "text_hash": "55b8cbd0ecfb8a4c"
+    },
+    {
+      "rule": "702.96",
+      "status": "implemented",
+      "reasoning": "(keyword overload COST) is the alternative cost; (spell :via overload …) the text with 'each': spell_program picks it once the cost is recorded, and each way of casting has its own targets (payable_modes).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "text_hash": "8736d2cb45dffd67"
     },
     {
       "rule": "702.103",

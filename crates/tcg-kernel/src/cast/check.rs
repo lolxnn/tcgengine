@@ -18,8 +18,15 @@ impl Game {
             return None;
         }
         let card = self.face_card(id);
+        // 702.96a: cast for a named alternative cost that changes its text, that text.
+        let via = self.state.stack_data(id).and_then(|d| d.via.as_deref());
+        self.via_program(card, via).or_else(|| self.via_program(card, None))
+    }
+
+    /// A card's spell ability for a named alternative cost (`None`: its own text).
+    fn via_program(&self, card: crate::db::CardId, via: Option<&str>) -> Option<(u16, &Program)> {
         self.db.def(card).abilities.iter().enumerate().find_map(|(i, a)| match a {
-            Ability::Spell(p) => Some((i as u16, p)),
+            Ability::Spell(p) if p.header.via.as_deref() == via => Some((i as u16, p)),
             _ => None,
         })
     }
@@ -190,7 +197,10 @@ impl Game {
         self.casting_probe.set(Some(o));
         let (header_ok, extra) = match spell {
             Some(prog) => (
-                self.targets_possible(ctx, &[], &prog.header.targets) && self.some_mode_possible(ctx, &prog.header),
+                // (With a text of its own for an alternative cost, each way is judged: `payable_modes`.)
+                d.abilities.iter().any(|a| matches!(a, Ability::Spell(p) if p.header.via.is_some()))
+                    || self.targets_possible(ctx, &[], &prog.header.targets)
+                        && self.some_mode_possible(ctx, &prog.header),
                 prog.header.additional_cost.clone(),
             ),
             // A permanent spell: an Aura targets what it will enchant (303.4a).
@@ -295,11 +305,12 @@ impl Game {
                 }))
     }
 
-    /// "You may play that card": an effect lets `p` play `o` from the zone it's in.
-    pub(crate) fn may_play(&self, p: PlayerId, o: ObjectId) -> bool {
+    /// "You may play that card", "you may play lands from …": an effect lets `p` play `o` as a land
+    /// from the zone it's in.
+    pub(crate) fn may_play_land(&self, p: PlayerId, o: ObjectId) -> bool {
         self.legal_mods_env(Subject::Object(o))
             .iter()
-            .any(|(m, ctx, _)| matches!(m, Mod::MayPlay | Mod::MayPlayFree) && ctx.you == p)
+            .any(|(m, ctx, _)| matches!(m, Mod::MayPlay | Mod::MayPlayFree | Mod::MayPlayLand) && ctx.you == p)
     }
 
     /// 601.3: the permissions to cast `o` from the zone it's in, for `p` (its owner): each
@@ -762,6 +773,21 @@ impl Game {
                     out.push(m);
                 }
             }
+        }
+        // 702.96a-b: each way of casting it has its own text, and so its own targets.
+        if let Some(card) = self.state.object(o).map(|x| x.card)
+            && self.db.def(card).abilities.iter().any(|a| matches!(a, Ability::Spell(p) if p.header.via.is_some()))
+        {
+            let ctx = Ctx { this: o, you: p, it: None };
+            let probing = self.casting_probe.replace(Some(o));
+            out.retain(|m| {
+                let prog = self.via_program(card, m.label.as_deref()).or_else(|| self.via_program(card, None));
+                m.face != CastFace::Front
+                    || prog.is_none_or(|(_, g)| {
+                        self.targets_possible(ctx, &[], &g.header.targets) && self.some_mode_possible(ctx, &g.header)
+                    })
+            });
+            self.casting_probe.set(probing);
         }
         out
     }

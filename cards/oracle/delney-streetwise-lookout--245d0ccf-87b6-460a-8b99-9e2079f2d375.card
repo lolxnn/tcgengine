@@ -1,0 +1,14 @@
+(card "Delney, Streetwise Lookout"
+  (oracle-id "245d0ccf-87b6-460a-8b99-9e2079f2d375")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human scout)
+  (pt 2 2)
+  ; Creatures you control with power 2 or less can't be blocked by creatures with power 3 or greater.
+  (static
+    (affect (permanents (and creature (controlled-by you) (power <= 2)))
+      (block-restriction (not (power >= 3)))))
+  ; If a triggered ability of a creature you control with power 2 or less triggers, that ability triggers an additional time.
+  (static
+    (trigger-mod any :of (permanents (and creature (controlled-by you) (power <= 2))) (additional 1))))

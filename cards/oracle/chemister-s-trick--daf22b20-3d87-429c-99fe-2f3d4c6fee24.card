@@ -1,0 +1,12 @@
+(card "Chemister's Trick"
+  (oracle-id "daf22b20-3d87-429c-99fe-2f3d4c6fee24")
+  (cost {U}{R})
+  (types instant)
+  ; Target creature you don't control gets -2/-0 until end of turn and attacks this turn if able.
+  (spell
+    (target t (permanents (and creature (not (controlled-by you)))))
+    (effect :end-of-turn (affect t (modify-pt -2 0) (must-attack))))
+  ; Overload {3}{U}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {3}{U}{R})
+  (spell :via overload
+    (effect :end-of-turn (affect (permanents (and creature (not (controlled-by you)))) (modify-pt -2 0) (must-attack)))))

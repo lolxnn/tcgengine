@@ -149,7 +149,7 @@ Printed power and toughness, two integers (208.1). A `*` (208.2) is written as a
 
 `(spell HEADER… STMT…)`
 
-What an instant or sorcery does as it resolves: its statements, followed in order (113.3a, 608.2c). HEADER is what is settled while casting: `(target NAME SET …)` slots (601.2c), `(additional-cost (cost …))` (118.8), `(x-color COLOR)` ("spend only COLOR mana on X") and `(extra-generic Q)`.
+What an instant or sorcery does as it resolves: its statements, followed in order (113.3a, 608.2c). HEADER is what is settled while casting: `(target NAME SET …)` slots (601.2c), `(additional-cost (cost …))` (118.8), `(x-color COLOR)` ("spend only COLOR mana on X") and `(extra-generic Q)`.  `(spell :via NAME …)`, beside the card's own: its text instead when it was cast for the alternative cost named NAME (overload: "each" for "target", so no targets, 702.96a-b).
 
 ### `static`
 
@@ -287,9 +287,9 @@ A replacement effect (614.1): an event matching PATTERN doesn't happen as it wou
 
 ### `trigger-mod`
 
-`(trigger-mod PATTERN [:of OBJECTS] (suppress)|(additional N))`
+`(trigger-mod PATTERN|any [:of OBJECTS] (suppress)|(additional N))`
 
-Changes how events matching PATTERN make abilities trigger. `(suppress)`: they don't cause abilities to trigger. `(additional N)`: an ability they make trigger triggers N more times (603.2d). `:of`: only abilities of those objects.
+Changes how events matching PATTERN (`any`: whatever the event) make abilities trigger. `(suppress)`: they don't cause abilities to trigger. `(additional N)`: an ability they make trigger triggers N more times (603.2d). `:of`: only abilities of those objects.
 
 ## Statements: targets, choices, control flow
 
@@ -447,7 +447,7 @@ One more counter of each kind each already has: what proliferate does to what wa
 
 `(add-mana P MANA [:times N] [:only PRED])`
 
-Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, or `(one-of-identity PLAYERS)`. `:times` adds it N times; `:only` restricts what it may be spent on (106.6).
+Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7). `:times` adds it N times; `:only` restricts what it may be spent on (106.6).
 
 ### `additional-phases`
 
@@ -2027,9 +2027,9 @@ Objects (cards): the controller of the effect may cast them from ZONE (601.3). W
 
 ### `may-play`
 
-`(may-play [:free])`
+`(may-play [:free | :lands])`
 
-Objects (cards): the controller of the effect may play them from the zone they are in, casting them (601.3) or playing them as lands (116.2a), at the usual times and for the usual costs, as any face (712.8b, 709.3, 716.3). The permission ends when the card changes zones (400.7). `:free`: "without paying its mana cost": a spell cast this way costs {0} instead, with no other alternative cost (118.9a), so neither bestowed nor face down.
+Objects (cards): the controller of the effect may play them from the zone they are in, casting them (601.3) or playing them as lands (116.2a), at the usual times and for the usual costs, as any face (712.8b, 709.3, 716.3). The permission ends when the card changes zones (400.7). `:free`: "without paying its mana cost": a spell cast this way costs {0} instead, with no other alternative cost (118.9a), so neither bestowed nor face down. `:lands`: only as lands ("you may play lands from your graveyard", 305.1).
 
 ### `min-blockers`
 

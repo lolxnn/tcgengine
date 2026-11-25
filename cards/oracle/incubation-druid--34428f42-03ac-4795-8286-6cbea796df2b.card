@@ -1,0 +1,12 @@
+(card "Incubation Druid"
+  (oracle-id "34428f42-03ac-4795-8286-6cbea796df2b")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 0 2)
+  ; {T}: Add one mana of any type that a land you control could produce. If this creature has a +1/+1 counter on it, add three mana of that type instead.
+  (activated (cost (tap))
+    (add-mana you (one-of-produced (permanents (and land (controlled-by you))))
+      :times (+ 1 (* 2 (count (permanents (and (is this) (counters +1/+1 >= 1))))))))
+  ; {3}{G}{G}: Adapt 3. (If this creature has no +1/+1 counters on it, put three +1/+1 counters on it.)
+  (activated (cost {3}{G}{G}) (adapt 3)))

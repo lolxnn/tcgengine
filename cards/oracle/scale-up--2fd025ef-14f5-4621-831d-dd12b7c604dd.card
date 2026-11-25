@@ -1,0 +1,13 @@
+(card "Scale Up"
+  (oracle-id "2fd025ef-14f5-4621-831d-dd12b7c604dd")
+  (cost {G})
+  (types sorcery)
+  ; Until end of turn, target creature you control becomes a green Wurm with base power and toughness 6/4.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (set-colors green) (set-subtypes wurm) (set-base-pt 6 4))))
+  ; Overload {4}{G}{G} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {4}{G}{G})
+  (spell :via overload
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (set-colors green) (set-subtypes wurm) (set-base-pt 6 4)))))

@@ -1,0 +1,18 @@
+(card "Wizard's Staff"
+  (oracle-id "30c3c700-46f4-4a77-8c45-5c7e3a21bd62")
+  (cost {1}{U})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has prowess. (Whenever its controller casts a noncreature spell, that creature gets +1/+1 until end of turn.)
+  (static (affect (enchanted) (add-ability (keyword prowess))))
+  ; If a triggered ability of equipped creature triggers, that ability triggers an additional time.
+  (static
+    (trigger-mod any :of (permanents (is (enchanted))) (additional 1)))
+  ; Equip Wizard {1}
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (subtype wizard) (controlled-by you))))
+    (attach this t))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

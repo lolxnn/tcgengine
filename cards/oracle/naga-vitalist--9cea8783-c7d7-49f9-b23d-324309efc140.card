@@ -1,0 +1,9 @@
+(card "Naga Vitalist"
+  (oracle-id "9cea8783-c7d7-49f9-b23d-324309efc140")
+  (cost {1}{G})
+  (types creature)
+  (subtypes snake druid)
+  (pt 1 2)
+  ; {T}: Add one mana of any type that a land you control could produce.
+  (activated (cost (tap))
+    (add-mana you (one-of-produced (permanents (and land (controlled-by you)))))))

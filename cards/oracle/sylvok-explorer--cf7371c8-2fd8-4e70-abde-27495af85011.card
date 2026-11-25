@@ -1,0 +1,9 @@
+(card "Sylvok Explorer"
+  (oracle-id "cf7371c8-2fd8-4e70-abde-27495af85011")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 1 1)
+  ; {T}: Add one mana of any color that a land an opponent controls could produce.
+  (activated (cost (tap))
+    (add-mana you (one-of-produced (permanents (and land (controlled-by (opponents)))) :colors))))

@@ -1,0 +1,15 @@
+(card "Chief of the Wilds"
+  (oracle-id "bf06d873-08be-4a45-b8fb-fe1dfadc3a39")
+  (cost {2}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes wolf)
+  (pt 4 4)
+  ; Menace
+  (keyword menace)
+  ; Whenever another Wolf you control enters, put two +1/+1 counters on Chief of the Wilds.
+  (triggered (enters x (and (subtype wolf) other (controlled-by you)))
+    (put-counters this +1/+1 2))
+  ; If a triggered ability of another Wolf or battle you control triggers, that ability triggers an additional time.
+  (static
+    (trigger-mod any :of (permanents (and other (or (subtype wolf) battle) (controlled-by you))) (additional 1))))
