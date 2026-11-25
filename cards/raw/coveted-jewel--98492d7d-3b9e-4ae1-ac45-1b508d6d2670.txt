@@ -1,0 +1,9 @@
+name: Coveted Jewel
+oracle_id: 98492d7d-3b9e-4ae1-ac45-1b508d6d2670
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, draw three cards.
+  {T}: Add three mana of any one color.
+  Whenever one or more creatures an opponent controls attack you and aren't blocked, that player draws three cards and gains control of this artifact. Untap it.

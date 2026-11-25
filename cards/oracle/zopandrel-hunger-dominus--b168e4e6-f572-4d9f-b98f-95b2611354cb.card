@@ -1,0 +1,20 @@
+(card "Zopandrel, Hunger Dominus"
+  (oracle-id "b168e4e6-f572-4d9f-b98f-95b2611354cb")
+  (cost {5}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 4 6)
+  ; Reach
+  (keyword reach)
+  ; At the beginning of each combat, double the power and toughness of each creature you control until end of turn.
+  ; (701.10b: +X/+Y, its power and toughness as the ability resolves, each read before any changes.)
+  (triggered (step-begins beginning-of-combat)
+    (together
+      (for-each c (permanents (and creature (controlled-by you)))
+        (let p (power c))
+        (let q (toughness c))
+        (effect :end-of-turn (affect c (modify-pt p q))))))
+  ; {G/P}{G/P}, Sacrifice two other creatures: Put an indestructible counter on Zopandrel.
+  (activated (cost {G/P}{G/P} (sacrifice s (permanents (and creature other (controlled-by you))) :count 2))
+    (put-counters this indestructible 1)))

@@ -1,0 +1,6 @@
+name: Wheel of Misfortune
+oracle_id: 10aff3f6-8347-4e1b-b8e7-c204c9e46657
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): For each player to secretly choose a number, that player should write down their chosen number without showing it to anyone else. Each player then keeps their number secret until all players simultaneously reveal their numbers.
+- 2020-11-10 (wotc): The number of players choosing the highest number doesn't change how much damage is dealt. For example, if the four players in your game reveal 4, 7, 7, and 7, Wheel of Misfortune will deal 7 damage to each of the last three players and those three players will discard their hand and draw seven cards.

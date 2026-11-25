@@ -1,0 +1,16 @@
+(card "Thriving Bluff"
+  (oracle-id "91fceb34-0f2d-4392-be27-00dcd765637f")
+  (types land)
+  ; This land enters tapped. As it enters, choose a color other than red.
+  ; (The choice is a number, 0 white, 1 blue, 2 black, 3 green; remembered plus one, so that 0
+  ; means no color was chosen.)
+  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters h (is this)) (as-enters (choose-number k :by you :max 3) (remember (+ k 1)))))
+  ; {T}: Add {R} or one mana of the chosen color.
+  ; (With no color chosen, only {R}.)
+  (activated (cost (tap))
+    (if (= (chosen) 1) (add-mana you (one-of R W))
+      :else (if (= (chosen) 2) (add-mana you (one-of R U))
+        :else (if (= (chosen) 3) (add-mana you (one-of R B))
+          :else (if (= (chosen) 4) (add-mana you (one-of R G))
+            :else (add-mana you {R})))))))

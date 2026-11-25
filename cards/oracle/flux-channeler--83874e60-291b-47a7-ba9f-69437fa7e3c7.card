@@ -1,0 +1,8 @@
+(card "Flux Channeler"
+  (oracle-id "83874e60-291b-47a7-ba9f-69437fa7e3c7")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; Whenever you cast a noncreature spell, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (triggered (casts s (not creature) :by you) (proliferate you)))

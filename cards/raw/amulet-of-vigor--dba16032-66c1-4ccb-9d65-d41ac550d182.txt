@@ -1,0 +1,7 @@
+name: Amulet of Vigor
+oracle_id: dba16032-66c1-4ccb-9d65-d41ac550d182
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  Whenever a permanent you control enters tapped, untap it.

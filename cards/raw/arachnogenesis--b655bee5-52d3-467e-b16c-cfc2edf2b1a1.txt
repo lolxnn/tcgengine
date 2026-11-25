@@ -1,0 +1,7 @@
+name: Arachnogenesis
+oracle_id: b655bee5-52d3-467e-b16c-cfc2edf2b1a1
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Create X 1/2 green Spider creature tokens with reach, where X is the number of creatures attacking you. Prevent all combat damage that would be dealt this turn by non-Spider creatures.

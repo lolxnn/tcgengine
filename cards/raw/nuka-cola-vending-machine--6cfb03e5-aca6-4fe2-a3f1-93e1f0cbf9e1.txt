@@ -1,0 +1,9 @@
+name: Nuka-Cola Vending Machine
+oracle_id: 6cfb03e5-aca6-4fe2-a3f1-93e1f0cbf9e1
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Whenever you sacrifice a Food, create a tapped Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure, Food

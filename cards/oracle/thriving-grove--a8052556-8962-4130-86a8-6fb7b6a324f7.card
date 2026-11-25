@@ -1,0 +1,16 @@
+(card "Thriving Grove"
+  (oracle-id "a8052556-8962-4130-86a8-6fb7b6a324f7")
+  (types land)
+  ; This land enters tapped. As it enters, choose a color other than green.
+  ; (The choice is a number, 0 white, 1 blue, 2 black, 3 red; remembered plus one, so that 0
+  ; means no color was chosen.)
+  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters h (is this)) (as-enters (choose-number k :by you :max 3) (remember (+ k 1)))))
+  ; {T}: Add {G} or one mana of the chosen color.
+  ; (With no color chosen, only {G}.)
+  (activated (cost (tap))
+    (if (= (chosen) 1) (add-mana you (one-of G W))
+      :else (if (= (chosen) 2) (add-mana you (one-of G U))
+        :else (if (= (chosen) 3) (add-mana you (one-of G B))
+          :else (if (= (chosen) 4) (add-mana you (one-of G R))
+            :else (add-mana you {G})))))))

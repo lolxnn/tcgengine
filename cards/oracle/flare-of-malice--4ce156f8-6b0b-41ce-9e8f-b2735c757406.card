@@ -1,0 +1,20 @@
+(card "Flare of Malice"
+  (oracle-id "4ce156f8-6b0b-41ce-9e8f-b2735c757406")
+  (cost {2}{B}{B})
+  (types instant)
+  ; You may sacrifice a nontoken black creature rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (sacrifice s (permanents (and creature (not token) (color black) (controlled-by you))))))))
+  ; Each opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and planeswalkers they control.
+  ; (Chosen in turn order, then sacrificed at the same time: ruling.)
+  (spell
+    (as picked
+      (for-each p (opponents)
+        (choose c (permanents (and (or creature planeswalker) (controlled-by p)
+                                   (mana-value = (max-over d (permanents (and (or creature planeswalker) (controlled-by p))) (mana-value d)))))
+          :by p)
+        (yield c)))
+    (sacrifice picked)))

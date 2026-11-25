@@ -577,7 +577,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         //: 608.2e). `as` binds the objects moved. `exile-linked` and `exile-until` are refused inside it (their
         //: links would be lost): collect the objects first, then exile them at once. So is `pay`, which would be
         //: paid before the others choose: make the choices first (`choose … :up-to 1`), then act together. Cards
-        //: are drawn after the rest, one at a time (121.2).
+        //: are drawn after the rest, one at a time (121.2). One inside another is part of its event.
         "together" => {
             let body = nested(&l[1..], cx)?;
             let text = format!("{body:?}");

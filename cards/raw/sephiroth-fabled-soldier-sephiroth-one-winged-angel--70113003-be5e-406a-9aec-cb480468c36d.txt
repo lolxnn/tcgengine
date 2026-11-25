@@ -1,0 +1,21 @@
+name: Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel
+oracle_id: 70113003-be5e-406a-9aec-cb480468c36d
+layout: transform
+faces: 2
+face 1: Sephiroth, Fabled SOLDIER
+  mana_cost: {2}{B}
+  type_line: Legendary Creature — Human Avatar Soldier
+  power/toughness: 3/3
+  oracle_text:
+    Whenever Sephiroth enters or attacks, you may sacrifice another creature. If you do, draw a card.
+    Whenever another creature dies, target opponent loses 1 life and you gain 1 life. If this is the fourth time this ability has resolved this turn, transform Sephiroth.
+face 2: Sephiroth, One-Winged Angel
+  mana_cost: 
+  type_line: Legendary Creature — Angel Nightmare Avatar
+  power/toughness: 5/5
+  color_indicator: B
+  oracle_text:
+    Flying
+    Super Nova — As this creature transforms into Sephiroth, One-Winged Angel, you get an emblem with "Whenever a creature dies, target opponent loses 1 life and you gain 1 life."
+    Whenever Sephiroth attacks, you may sacrifice any number of other creatures. If you do, draw that many cards.
+keywords: Flying, Transform, Super Nova

@@ -1,0 +1,11 @@
+name: Archfiend of Ifnir
+oracle_id: 535e2af0-7b08-4026-b1bf-87626407dd42
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Demon
+power/toughness: 5/4
+oracle_text:
+  Flying
+  Whenever you cycle or discard another card, put a -1/-1 counter on each creature your opponents control.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Flying, Cycling

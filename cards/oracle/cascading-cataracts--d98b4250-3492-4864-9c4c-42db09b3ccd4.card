@@ -1,0 +1,9 @@
+(card "Cascading Cataracts"
+  (oracle-id "d98b4250-3492-4864-9c4c-42db09b3ccd4")
+  (types land)
+  ; Indestructible
+  (keyword indestructible)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {5}, {T}: Add five mana in any combination of colors.
+  (activated (cost {5} (tap)) (for-each i 5 (add-mana you (one-of W U B R G)))))

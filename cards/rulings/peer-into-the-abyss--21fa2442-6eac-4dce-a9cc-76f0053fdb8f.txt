@@ -1,0 +1,6 @@
+name: Peer into the Abyss
+oracle_id: 21fa2442-6eac-4dce-a9cc-76f0053fdb8f
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): The life lost is rounded up, not the remaining life total. For example, if the target player has 7 life, they lose 4 life and end up with 3. Similarly, the number of cards drawn is rounded up, not the number of cards remaining in the library.
+- 2020-06-23 (wotc): To draw the cards, first the player determines how many cards to draw, then draws them. This event may be modified so that a different number of cards are actually drawn.

@@ -1,0 +1,8 @@
+name: Astral Cornucopia
+oracle_id: 1bc42024-52da-4d93-8b47-544f0a4a72a1
+layout: normal
+mana_cost: {X}{X}{X}
+type_line: Artifact
+oracle_text:
+  This artifact enters with X charge counters on it.
+  {T}: Choose a color. Add one mana of that color for each charge counter on this artifact.

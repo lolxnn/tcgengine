@@ -1,0 +1,6 @@
+name: Kogla, the Titan Ape
+oracle_id: 8b21062e-97b0-4967-96df-30e8309f4fba
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If the target Human is an illegal target by the time Kogla's last ability tries to resolve, the ability won't resolve. Kogla won't gain indestructible.
+- 2020-04-17 (wotc): If the target creature is an illegal target when Kogla's first ability tries to resolve, the ability doesn't resolve. If it's a legal target but Kogla is no longer on the battlefield when the ability resolves, the target creature won't deal or be dealt damage.

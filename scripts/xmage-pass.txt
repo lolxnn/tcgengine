@@ -76,6 +76,7 @@ abilities/keywords/DashTest.java::testDash
 abilities/keywords/DashTest.java::testDashedCreatureDiesInCombat
 abilities/keywords/DashTest.java::testDashedCreatureDiesInCombatAndIsLaterRecast
 abilities/keywords/DashTest.java::testRegularCostReduction
+abilities/keywords/DeathtouchTest.java::simpleDeathtouchDuringCombat
 abilities/keywords/DiscardTest.java::testRestInPeaceAndCycle
 abilities/keywords/ExaltedTest.java::test_OwnAndGainAbilities
 abilities/keywords/ExaltedTest.java::test_StackedAbilityCounters
@@ -744,6 +745,7 @@ single/khm/CripplingFearTest.java::testChooseGoblin
 single/khm/DemonicGiftsTest.java::test_Return
 single/khm/GravenLoreTest.java::test_scry2
 single/khm/KingNarfisBetrayalTest.java::test_SimplePlay
+single/khm/MaskwoodNexusTest.java::magdaSearch
 single/khm/RuneOfFlightTest.java::testGivesFlying
 single/khm/RuneOfFlightTest.java::testGivesFlying2
 single/ktk/KinTreeInvocationTest.java::test_no_creature

@@ -1,0 +1,11 @@
+name: Kogla, the Titan Ape
+oracle_id: 8b21062e-97b0-4967-96df-30e8309f4fba
+layout: normal
+mana_cost: {3}{G}{G}{G}
+type_line: Legendary Creature — Ape
+power/toughness: 7/6
+oracle_text:
+  When Kogla enters, it fights up to one target creature you don't control.
+  Whenever Kogla attacks, destroy target artifact or enchantment defending player controls.
+  {1}{G}: Return target Human you control to its owner's hand. Kogla gains indestructible until end of turn.
+keywords: Fight

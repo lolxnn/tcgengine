@@ -1,0 +1,5 @@
+name: Hedge Shredder
+oracle_id: f22665cd-4710-48df-83c1-3c9081097cb5
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): If your library contains one or fewer cards when Hedge Shredder's first ability begins to resolve, you can't choose to mill two cards.

@@ -1,0 +1,10 @@
+(card "Enter the Enigma"
+  (oracle-id "67554654-e751-4679-9e92-f3588525ae4f")
+  (cost {U})
+  (types sorcery)
+  ; Target creature can't be blocked this turn.
+  ; Draw a card.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (unblockable)))
+    (draw you 1)))

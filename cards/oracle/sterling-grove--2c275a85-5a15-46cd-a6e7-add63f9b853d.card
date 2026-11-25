@@ -1,0 +1,12 @@
+(card "Sterling Grove"
+  (oracle-id "2c275a85-5a15-46cd-a6e7-add63f9b853d")
+  (cost {G}{W})
+  (types enchantment)
+  ; Other enchantments you control have shroud. (They can't be the targets of spells or abilities.)
+  (static (affect (permanents (and enchantment other (controlled-by you))) (add-ability (keyword shroud))))
+  ; {1}, Sacrifice this enchantment: Search your library for an enchantment card, reveal it, then shuffle and put that card on top.
+  (activated (cost {1} (sacrifice s (permanents (is this))))
+    (search c you library enchantment 1)
+    (reveal c)
+    (shuffle you)
+    (move c :to library)))

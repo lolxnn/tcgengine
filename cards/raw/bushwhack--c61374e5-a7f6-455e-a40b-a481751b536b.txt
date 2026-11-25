@@ -1,0 +1,10 @@
+name: Bushwhack
+oracle_id: c61374e5-a7f6-455e-a40b-a481751b536b
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  • Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)
+keywords: Fight

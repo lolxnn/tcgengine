@@ -1,0 +1,8 @@
+name: Aven Mindcensor
+oracle_id: d9517c5d-66d0-4178-96fb-a8c04f311ad8
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): After the search is complete, the entire library is shuffled.
+- 2021-03-19 (wotc): Each search works exactly the same as normal except that the opponent doing the searching sees only the top four cards of that library. They can't look at the other cards in that library at all. Cards not in the top four cards of the library can't be found in the search, even if they're identifiable in some manner.
+- 2021-03-19 (wotc): For effects that check whether a player searched a library or may search a library, searching the top four cards of that library counts as searching that library.
+- 2021-03-19 (wotc): If an effect uses the word "search" once but allows an opponent to search for multiple cards, the top four cards remain the same throughout the entire search. Finding one card won't cause the fifth card to become included in the search.

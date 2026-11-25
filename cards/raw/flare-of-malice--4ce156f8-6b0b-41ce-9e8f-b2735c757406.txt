@@ -1,0 +1,8 @@
+name: Flare of Malice
+oracle_id: 4ce156f8-6b0b-41ce-9e8f-b2735c757406
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Instant
+oracle_text:
+  You may sacrifice a nontoken black creature rather than pay this spell's mana cost.
+  Each opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and planeswalkers they control.

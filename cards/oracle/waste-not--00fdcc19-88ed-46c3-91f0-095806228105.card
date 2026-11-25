@@ -1,0 +1,11 @@
+(card "Waste Not"
+  (oracle-id "00fdcc19-88ed-46c3-91f0-095806228105")
+  (cost {1}{B})
+  (types enchantment)
+  ; Whenever an opponent discards a creature card, create a 2/2 black Zombie creature token.
+  (triggered (discarded d (and creature (owned-by (opponents))))
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
+  ; Whenever an opponent discards a land card, add {B}{B}.
+  (triggered (discarded d (and land (owned-by (opponents)))) (add-mana you {B}{B}))
+  ; Whenever an opponent discards a noncreature, nonland card, draw a card.
+  (triggered (discarded d (and (not creature) (not land) (owned-by (opponents)))) (draw you 1)))

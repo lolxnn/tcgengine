@@ -1,0 +1,11 @@
+name: Magda, Brazen Outlaw
+oracle_id: 3d268e48-3004-4384-bf52-e63243fb5e02
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Dwarf Berserker
+power/toughness: 2/1
+oracle_text:
+  Other Dwarves you control get +1/+0.
+  Whenever a Dwarf you control becomes tapped, create a Treasure token.
+  Sacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle.
+keywords: Treasure

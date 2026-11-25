@@ -1,0 +1,9 @@
+name: Mount Doom
+oracle_id: 995c8dac-fd27-468a-abd4-02372cf0c850
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}, Pay 1 life: Add {B} or {R}.
+  {1}{B}{R}, {T}: Mount Doom deals 1 damage to each opponent.
+  {5}{B}{R}, {T}, Sacrifice Mount Doom and a legendary artifact: Choose up to two creatures, then destroy the rest. Activate only as a sorcery.

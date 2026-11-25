@@ -1,0 +1,13 @@
+(card "Goblin Engineer"
+  (oracle-id "c1d6cce8-085f-42cb-8b0c-b6fbbf88b16a")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin artificer)
+  (pt 1 2)
+  ; When this creature enters, you may search your library for an artifact card, put it into your graveyard, then shuffle.
+  (triggered (enters x (is this))
+    (may :by you (search c you library artifact 1) (move c :to graveyard) (shuffle you)))
+  ; {R}, {T}, Sacrifice an artifact: Return target artifact card with mana value 3 or less from your graveyard to the battlefield.
+  (activated (cost {R} (tap) (sacrifice s (permanents (and artifact (controlled-by you)))))
+    (target t (cards-in you graveyard (and artifact (mana-value <= 3))))
+    (move t :to battlefield)))

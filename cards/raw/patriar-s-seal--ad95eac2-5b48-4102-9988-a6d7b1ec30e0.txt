@@ -1,0 +1,8 @@
+name: Patriar's Seal
+oracle_id: ad95eac2-5b48-4102-9988-a6d7b1ec30e0
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add one mana of any color.
+  {1}, {T}: Untap target legendary creature you control.

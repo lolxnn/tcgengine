@@ -1,0 +1,10 @@
+(card "Darkbore Pathway"
+  (oracle-id "868e6e68-4367-4073-a864-235d5961ae56")
+  (layout modal-dfc)
+  (types land)
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  (back-face "Slitherbore Pathway"
+    (types land)
+    ; {T}: Add {G}.
+    (activated (cost (tap)) (add-mana you {G}))))

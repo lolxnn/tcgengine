@@ -1,0 +1,12 @@
+name: Liberator, Urza's Battlethopter
+oracle_id: 798a4a6f-7443-4e8e-afcb-0a694fdfcbb3
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact Creature — Thopter
+power/toughness: 1/2
+oracle_text:
+  Flash
+  Flying
+  You may cast colorless spells and artifact spells as though they had flash.
+  Whenever you cast a spell, if the amount of mana spent to cast that spell is greater than Liberator's power, put a +1/+1 counter on Liberator.
+keywords: Flying, Flash

@@ -1,0 +1,12 @@
+(card "Defense of the Heart"
+  (oracle-id "e7e1b166-9267-426d-897d-24903327b48d")
+  (cost {3}{G})
+  (types enchantment)
+  ; At the beginning of your upkeep, if an opponent controls three or more creatures, sacrifice this enchantment, search your library for up to two creature cards, put those cards onto the battlefield, then shuffle.
+  (triggered (step-begins upkeep :of you)
+    :if (some-player q (opponents)
+          (>= (count (permanents (and creature (controlled-by q)))) 3))
+    (sacrifice this)
+    (search c you library creature 2)
+    (move c :to battlefield)
+    (shuffle you)))

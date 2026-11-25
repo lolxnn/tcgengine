@@ -1,0 +1,16 @@
+(card "Thriving Moor"
+  (oracle-id "bff416bb-d193-4c45-b2c1-7c297dbfad08")
+  (types land)
+  ; This land enters tapped. As it enters, choose a color other than black.
+  ; (The choice is a number, 0 white, 1 blue, 2 red, 3 green; remembered plus one, so that 0
+  ; means no color was chosen.)
+  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters h (is this)) (as-enters (choose-number k :by you :max 3) (remember (+ k 1)))))
+  ; {T}: Add {B} or one mana of the chosen color.
+  ; (With no color chosen, only {B}.)
+  (activated (cost (tap))
+    (if (= (chosen) 1) (add-mana you (one-of B W))
+      :else (if (= (chosen) 2) (add-mana you (one-of B U))
+        :else (if (= (chosen) 3) (add-mana you (one-of B R))
+          :else (if (= (chosen) 4) (add-mana you (one-of B G))
+            :else (add-mana you {B})))))))

@@ -1,0 +1,7 @@
+name: Akroma's Memorial
+oracle_id: 967e8b3f-8266-4d9a-a38b-d0e10184e1e4
+layout: normal
+mana_cost: {7}
+type_line: Legendary Artifact
+oracle_text:
+  Creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red.

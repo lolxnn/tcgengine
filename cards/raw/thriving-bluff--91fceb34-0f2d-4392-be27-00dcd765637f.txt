@@ -1,0 +1,8 @@
+name: Thriving Bluff
+oracle_id: 91fceb34-0f2d-4392-be27-00dcd765637f
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped. As it enters, choose a color other than red.
+  {T}: Add {R} or one mana of the chosen color.

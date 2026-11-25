@@ -1,0 +1,8 @@
+name: Enter the Enigma
+oracle_id: 67554654-e751-4679-9e92-f3588525ae4f
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Target creature can't be blocked this turn.
+  Draw a card.

@@ -1,0 +1,5 @@
+name: Marwyn, the Nurturer
+oracle_id: ee35de1c-aef1-4bd4-85fd-fe77bc927790
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): Marwyn's activated ability is a mana ability. It doesn't use the stack and can't be responded to.

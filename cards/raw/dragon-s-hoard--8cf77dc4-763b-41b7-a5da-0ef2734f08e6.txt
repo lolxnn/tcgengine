@@ -1,0 +1,9 @@
+name: Dragon's Hoard
+oracle_id: 8cf77dc4-763b-41b7-a5da-0ef2734f08e6
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Whenever a Dragon you control enters, put a gold counter on this artifact.
+  {T}, Remove a gold counter from this artifact: Draw a card.
+  {T}: Add one mana of any color.

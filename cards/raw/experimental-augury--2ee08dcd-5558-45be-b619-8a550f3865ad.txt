@@ -1,0 +1,8 @@
+name: Experimental Augury
+oracle_id: 2ee08dcd-5558-45be-b619-8a550f3865ad
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate

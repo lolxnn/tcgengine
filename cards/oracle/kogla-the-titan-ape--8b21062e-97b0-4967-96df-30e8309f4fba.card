@@ -1,0 +1,20 @@
+(card "Kogla, the Titan Ape"
+  (oracle-id "8b21062e-97b0-4967-96df-30e8309f4fba")
+  (cost {3}{G}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes ape)
+  (pt 7 6)
+  ; When Kogla enters, it fights up to one target creature you don't control.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (for-each u t (fight this u)))
+  ; Whenever Kogla attacks, destroy target artifact or enchantment defending player controls.
+  (triggered (attacks x (is this))
+    (target t (permanents (and (or artifact enchantment) (controlled-by (defending-player)))))
+    (destroy t))
+  ; {1}{G}: Return target Human you control to its owner's hand. Kogla gains indestructible until end of turn.
+  (activated (cost {1}{G})
+    (target t (permanents (and (subtype human) (controlled-by you))))
+    (move t :to hand)
+    (effect :end-of-turn (affect this (add-ability (keyword indestructible))))))

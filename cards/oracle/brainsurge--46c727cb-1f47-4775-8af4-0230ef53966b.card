@@ -1,0 +1,9 @@
+(card "Brainsurge"
+  (oracle-id "46c727cb-1f47-4775-8af4-0230ef53966b")
+  (cost {2}{U})
+  (types instant)
+  ; Draw four cards, then put two cards from your hand on top of your library in any order.
+  (spell
+    (draw you 4)
+    (choose cs (cards-in you hand) :by you :count 2 :hidden :in-order)
+    (move cs :to library)))

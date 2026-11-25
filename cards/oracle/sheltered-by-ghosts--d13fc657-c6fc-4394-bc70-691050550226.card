@@ -1,0 +1,13 @@
+(card "Sheltered by Ghosts"
+  (oracle-id "d13fc657-c6fc-4394-bc70-691050550226")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature you control
+  (enchant (and creature (controlled-by you)))
+  ; When this Aura enters, exile target nonland permanent an opponent controls until this Aura leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (exile-until t))
+  ; Enchanted creature gets +1/+0 and has lifelink and ward {2}.
+  (static (affect (enchanted) (modify-pt 1 0) (add-ability (keyword lifelink)) (add-ability (keyword ward {2})))))

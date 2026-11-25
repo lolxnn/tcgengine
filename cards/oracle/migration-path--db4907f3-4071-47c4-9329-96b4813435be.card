@@ -1,0 +1,11 @@
+(card "Migration Path"
+  (oracle-id "db4907f3-4071-47c4-9329-96b4813435be")
+  (cost {3}{G})
+  (types sorcery)
+  ; Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (search c you library (and land (supertype basic)) 2)
+    (move c :to battlefield :tapped)
+    (shuffle you))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

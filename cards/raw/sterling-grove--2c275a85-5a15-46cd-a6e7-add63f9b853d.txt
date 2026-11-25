@@ -1,0 +1,8 @@
+name: Sterling Grove
+oracle_id: 2c275a85-5a15-46cd-a6e7-add63f9b853d
+layout: normal
+mana_cost: {G}{W}
+type_line: Enchantment
+oracle_text:
+  Other enchantments you control have shroud. (They can't be the targets of spells or abilities.)
+  {1}, Sacrifice this enchantment: Search your library for an enchantment card, reveal it, then shuffle and put that card on top.

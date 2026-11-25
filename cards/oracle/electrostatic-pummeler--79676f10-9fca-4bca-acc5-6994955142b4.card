@@ -7,7 +7,7 @@
   ; When this creature enters, you get {E}{E}{E} (three energy counters).
   (triggered (enters x (is this)) (put-counters you energy 3))
   ; Pay {E}{E}{E}: This creature gets +X/+X until end of turn, where X is its power.
-  ; (X is fixed as the ability resolves, 608.2h.)
+  ; (X is fixed as the ability resolves, 608.2h; a negative power is 0, 107.1b.)
   (activated (cost (pay-energy 3))
     (let n (power this))
-    (effect :end-of-turn (affect this (modify-pt n n)))))
+    (if (> n 0) (effect :end-of-turn (affect this (modify-pt n n))))))

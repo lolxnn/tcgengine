@@ -1,0 +1,5 @@
+name: Duelist's Heritage
+oracle_id: 5cdc4654-b8c5-4599-a1d2-9e9d5f6509cb
+source: Scryfall rulings API
+
+- 2016-11-08 (wotc): The ability of Duelist's Heritage triggers whenever any player attacks with one or more creatures, not just when you do. You know which players and planeswalkers the creatures are attacking before you choose the target creature.

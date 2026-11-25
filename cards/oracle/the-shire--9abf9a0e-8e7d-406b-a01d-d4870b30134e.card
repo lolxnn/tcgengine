@@ -1,0 +1,14 @@
+(card "The Shire"
+  (oracle-id "9abf9a0e-8e7d-406b-a01d-d4870b30134e")
+  (supertypes legendary)
+  (types land)
+  ; The Shire enters tapped unless you control a legendary creature.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and creature (supertype legendary) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {1}{G}, {T}, Tap an untapped creature you control: Create a Food token.
+  (activated (cost {1}{G} (tap) (tap-untapped c (permanents (and creature (controlled-by you)))))
+    (create-food 1)))

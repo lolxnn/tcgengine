@@ -1,0 +1,12 @@
+(card "Dragon's Hoard"
+  (oracle-id "8cf77dc4-763b-41b7-a5da-0ef2734f08e6")
+  (cost {3})
+  (types artifact)
+  ; Whenever a Dragon you control enters, put a gold counter on this artifact.
+  (triggered (enters x (and (subtype dragon) (controlled-by you)))
+    (put-counters this gold 1))
+  ; {T}, Remove a gold counter from this artifact: Draw a card.
+  (activated (cost (tap) (remove-counters gold 1))
+    (draw you 1))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

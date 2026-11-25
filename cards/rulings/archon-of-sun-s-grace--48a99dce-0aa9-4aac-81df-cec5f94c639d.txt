@@ -1,0 +1,7 @@
+name: Archon of Sun's Grace
+oracle_id: 48a99dce-0aa9-4aac-81df-cec5f94c639d
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): A constellation ability triggers whenever an enchantment enters the battlefield under your control for any reason. Enchantments with other card types, such as enchantment creatures, will also cause constellation abilities to trigger.
+- 2020-01-24 (wotc): An Aura spell that has an illegal target when it tries to resolve doesn't resolve and is instead put into its owner's graveyard. It doesn't enter the battlefield, so constellation abilities don't trigger.
+- 2020-01-24 (wotc): Multiple instances of lifelink on the same creature are redundant.

@@ -1,0 +1,6 @@
+name: Mount Doom
+oracle_id: 995c8dac-fd27-468a-abd4-02372cf0c850
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): For the last ability, none of the chosen creatures are targets of the ability. You may choose creatures with shroud, for example.
+- 2023-06-16 (wotc): You must follow all normal timing rules for a card you play using Moria Marauder's last ability and, if it's a spell, you must pay its costs to cast it.

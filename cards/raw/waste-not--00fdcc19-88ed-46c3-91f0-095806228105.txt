@@ -1,0 +1,9 @@
+name: Waste Not
+oracle_id: 00fdcc19-88ed-46c3-91f0-095806228105
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent discards a creature card, create a 2/2 black Zombie creature token.
+  Whenever an opponent discards a land card, add {B}{B}.
+  Whenever an opponent discards a noncreature, nonland card, draw a card.

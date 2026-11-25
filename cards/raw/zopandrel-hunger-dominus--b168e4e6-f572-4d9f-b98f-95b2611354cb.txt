@@ -1,0 +1,11 @@
+name: Zopandrel, Hunger Dominus
+oracle_id: b168e4e6-f572-4d9f-b98f-95b2611354cb
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Legendary Creature — Phyrexian Horror
+power/toughness: 4/6
+oracle_text:
+  Reach
+  At the beginning of each combat, double the power and toughness of each creature you control until end of turn.
+  {G/P}{G/P}, Sacrifice two other creatures: Put an indestructible counter on Zopandrel. ({G/P} can be paid with either {G} or 2 life.)
+keywords: Reach, Double

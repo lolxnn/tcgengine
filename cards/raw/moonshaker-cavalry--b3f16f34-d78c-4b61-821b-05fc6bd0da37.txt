@@ -1,0 +1,10 @@
+name: Moonshaker Cavalry
+oracle_id: b3f16f34-d78c-4b61-821b-05fc6bd0da37
+layout: normal
+mana_cost: {5}{W}{W}{W}
+type_line: Creature — Spirit Knight
+power/toughness: 6/6
+oracle_text:
+  Flying
+  When this creature enters, creatures you control gain flying and get +X/+X until end of turn, where X is the number of creatures you control.
+keywords: Flying

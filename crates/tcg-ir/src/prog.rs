@@ -1600,7 +1600,7 @@ pub enum Rule {
     /// 601.2f: spells matching cost {N} more (positive) or less (negative); the generic part
     /// can't go below {0}.
     CostChange { spells: Pred, generic: Expr },
-    /// 602.2b, 601.2f: activated abilities (not mana abilities) of sources matching cost {N}
+    /// 602.2b, 601.2f: activated abilities (mana abilities too) of sources matching cost {N}
     /// more or less; the generic part can't go below {0}, and with `min_one` the mana in the
     /// cost can't go below one mana ("can't reduce … to less than one mana").
     AbilityCostChange { sources: Pred, generic: Expr, min_one: bool },

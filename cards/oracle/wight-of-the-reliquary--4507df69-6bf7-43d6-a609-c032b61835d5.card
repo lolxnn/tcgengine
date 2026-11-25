@@ -1,0 +1,16 @@
+(card "Wight of the Reliquary"
+  (oracle-id "4507df69-6bf7-43d6-a609-c032b61835d5")
+  (cost {B}{G})
+  (types creature)
+  (subtypes zombie knight)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; This creature gets +1/+1 for each creature card in your graveyard.
+  (static (affect this
+    (modify-pt (count (cards-in you graveyard creature)) (count (cards-in you graveyard creature)))))
+  ; {T}, Sacrifice another creature: Search your library for a land card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost (tap) (sacrifice s (permanents (and creature other (controlled-by you)))))
+    (search c you library land 1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

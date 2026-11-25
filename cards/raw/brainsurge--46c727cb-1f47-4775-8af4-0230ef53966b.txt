@@ -1,0 +1,7 @@
+name: Brainsurge
+oracle_id: 46c727cb-1f47-4775-8af4-0230ef53966b
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Draw four cards, then put two cards from your hand on top of your library in any order.

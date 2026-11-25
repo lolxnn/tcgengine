@@ -1,0 +1,8 @@
+name: Revel in Riches
+oracle_id: cc3fcd26-c088-4335-9a35-0e11019e3d5b
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If an opponent's creature dies at the same time that Revel in Riches is destroyed, you'll get a Treasure.
+- 2017-09-29 (wotc): If the second ability of Revel in Riches causes you to win the game, please refrain from throwing your Treasure tokens into the air as this may distract or injure other players.
+- 2017-09-29 (wotc): If you don't control ten Treasures as the second ability of Revel in Riches resolves, you won't win the game.
+- 2017-09-29 (wotc): If you don't control ten Treasures as your upkeep begins, the second ability of Revel in Riches won't trigger. You can't take any actions during your turn before your upkeep begins.

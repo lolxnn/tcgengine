@@ -1,0 +1,8 @@
+name: Archfiend of Ifnir
+oracle_id: 535e2af0-7b08-4026-b1bf-87626407dd42
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): An ability that triggers whenever you "cycle or discard" a card triggers only once if you cycle a card. The ability "Whenever you discard a card" is functionally identical to this ability; cycling is mentioned for clarity.
+- 2017-04-18 (wotc): An ability that triggers whenever you discard a card doesn't give you permission to discard cards. You'll need another effect that instructs or allows you to discard them.
+- 2017-04-18 (wotc): If a player discards a card during their cleanup step due to having too many cards in hand, any appropriate abilities that trigger on discarding that card trigger. If this happens, those triggered abilities are put onto the stack and players receive priority in that cleanup step to cast spells or activate abilities (normally, no players may take actions during a cleanup step). Another cleanup step is created following that one.
+- 2017-04-18 (wotc): Some cards have an ability that triggers whenever you cycle any card. These triggered abilities resolve before you draw from the cycling ability.

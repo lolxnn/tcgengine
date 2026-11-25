@@ -1,0 +1,9 @@
+name: Marwyn, the Nurturer
+oracle_id: ee35de1c-aef1-4bd4-85fd-fe77bc927790
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  Whenever another Elf you control enters, put a +1/+1 counter on Marwyn.
+  {T}: Add an amount of {G} equal to Marwyn's power.

@@ -1,0 +1,11 @@
+(card "Marwyn, the Nurturer"
+  (oracle-id "ee35de1c-aef1-4bd4-85fd-fe77bc927790")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; Whenever another Elf you control enters, put a +1/+1 counter on Marwyn.
+  (triggered (enters x (and (subtype elf) other (controlled-by you))) (put-counters this +1/+1 1))
+  ; {T}: Add an amount of {G} equal to Marwyn's power.
+  (activated (cost (tap)) (add-mana you {G} :times (power this))))

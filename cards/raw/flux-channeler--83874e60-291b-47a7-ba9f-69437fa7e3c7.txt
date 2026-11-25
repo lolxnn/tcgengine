@@ -1,0 +1,9 @@
+name: Flux Channeler
+oracle_id: 83874e60-291b-47a7-ba9f-69437fa7e3c7
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  Whenever you cast a noncreature spell, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate

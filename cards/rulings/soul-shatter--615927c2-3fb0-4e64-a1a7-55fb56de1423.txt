@@ -1,0 +1,5 @@
+name: Soul Shatter
+oracle_id: 615927c2-3fb0-4e64-a1a7-55fb56de1423
+source: Scryfall rulings API
+
+- 2020-09-25 (wotc): As Soul Shatter resolves, first the opponent whose turn it is (or the next opponent in turn order, if it's your turn) chooses a creature or planeswalker they control with the highest mana value among that player's creatures and planeswalkers, then each other opponent in turn order does the same, knowing the choices made before them. Then all of the chosen permanents are sacrificed at the same time.

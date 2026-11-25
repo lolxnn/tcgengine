@@ -1,0 +1,16 @@
+(card "Stump Stomp"
+  (oracle-id "eb7b1284-0b2c-4b6a-a389-b2b932838083")
+  (layout modal-dfc)
+  (cost {1}{R/G})
+  (types sorcery)
+  ; Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and (or creature planeswalker) (not (controlled-by you)))))
+    (damage a (power a) b))
+  (back-face "Burnwillow Clearing"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {R} or {G}.
+    (activated (cost (tap)) (add-mana you (one-of R G)))))

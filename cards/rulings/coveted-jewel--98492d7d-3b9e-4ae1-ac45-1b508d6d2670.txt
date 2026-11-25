@@ -1,0 +1,8 @@
+name: Coveted Jewel
+oracle_id: 98492d7d-3b9e-4ae1-ac45-1b508d6d2670
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): A creature attacking a planeswalker you control won't cause Coveted Jewel's last ability to trigger.
+- 2018-07-13 (wotc): Coveted Jewel's last ability resolves after blockers are chosen but before combat damage is dealt.
+- 2018-07-13 (wotc): Coveted Jewel's last ability triggers after you declare blockers (or declare no blockers at all) if any attacking creatures are unblocked. It doesn't matter if some attacking creatures were blocked.
+- 2018-07-13 (wotc): If more than one opponent attacks you at the same time, Coveted Jewel's last ability triggers for each of them. You choose which player ends up with Coveted Jewel, but each of them draws three cards and has a chance to activate its mana ability.

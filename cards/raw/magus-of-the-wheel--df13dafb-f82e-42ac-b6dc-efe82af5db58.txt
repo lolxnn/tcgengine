@@ -1,0 +1,8 @@
+name: Magus of the Wheel
+oracle_id: df13dafb-f82e-42ac-b6dc-efe82af5db58
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Wizard
+power/toughness: 3/3
+oracle_text:
+  {1}{R}, {T}, Sacrifice this creature: Each player discards their hand, then draws seven cards.

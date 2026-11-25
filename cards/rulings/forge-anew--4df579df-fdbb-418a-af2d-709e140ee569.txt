@@ -1,0 +1,5 @@
+name: Forge Anew
+oracle_id: 4df579df-fdbb-418a-af2d-709e140ee569
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Some Equipment creature cards in other sets have reconfigure, a different ability that attaches them to a creature. Reconfigure is not an equip ability. Reconfigure abilities cannot be activated at instant speed by Forge Anew's second ability, and you may not pay {0} rather than pay their reconfigure cost with Forge Anew's last ability. Equip variants or equip abilities with restrictions, like the "equip Human" ability of Dúnedain Blade, are still equip abilities, and you may pay {0} rather than pay their cost.

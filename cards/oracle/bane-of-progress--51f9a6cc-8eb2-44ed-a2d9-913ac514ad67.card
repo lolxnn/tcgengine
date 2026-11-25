@@ -1,0 +1,10 @@
+(card "Bane of Progress"
+  (oracle-id "51f9a6cc-8eb2-44ed-a2d9-913ac514ad67")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 2)
+  ; When this creature enters, destroy all artifacts and enchantments. Put a +1/+1 counter on this creature for each permanent destroyed this way.
+  (triggered (enters x (is this))
+    (as d (destroy (permanents (or artifact enchantment))))
+    (put-counters this +1/+1 (count d))))

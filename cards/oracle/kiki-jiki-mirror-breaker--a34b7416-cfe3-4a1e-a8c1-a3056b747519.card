@@ -1,0 +1,14 @@
+(card "Kiki-Jiki, Mirror Breaker"
+  (oracle-id "a34b7416-cfe3-4a1e-a8c1-a3056b747519")
+  (cost {2}{R}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; {T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.
+  (activated (cost (tap))
+    (target t (permanents (and creature (not (supertype legendary)) (controlled-by you))))
+    (as c (create-token-copy t :except ((add-ability (keyword haste)))))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is c) (controlled-by you)))))))

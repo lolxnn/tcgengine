@@ -1,0 +1,13 @@
+name: Summon: Bahamut
+oracle_id: fe9f6825-597b-4d80-ab7c-f4ee4e824b6f
+layout: saga
+mana_cost: {9}
+type_line: Enchantment Creature — Saga Dragon
+power/toughness: 9/9
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  I, II — Destroy up to one target nonland permanent.
+  III — Draw two cards.
+  IV — Mega Flare — This creature deals damage equal to the total mana value of other permanents you control to each opponent.
+  Flying
+keywords: Flying

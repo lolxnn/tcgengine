@@ -1,0 +1,101 @@
+# n	oracle_id	name
+1	7b459306-149b-4f43-abc1-2dd70c748c0e	Ravenous Chupacabra
+2	fe9f6825-597b-4d80-ab7c-f4ee4e824b6f	Summon: Bahamut
+3	38c83332-2d21-450c-ae97-34109b565f59	Tyrite Sanctum
+4	a8052556-8962-4130-86a8-6fb7b6a324f7	Thriving Grove
+5	1cdf30de-d88c-421a-80df-4917bbd2f09e	Silent Arbiter
+6	d521a329-a53a-4962-810a-2abed80df260	Recruiter of the Guard
+7	b3f16f34-d78c-4b61-821b-05fc6bd0da37	Moonshaker Cavalry
+8	cc3fcd26-c088-4335-9a35-0e11019e3d5b	Revel in Riches
+9	d0ade00d-a496-441d-9b7e-7dc033d3292c	Titania, Protector of Argoth
+10	70fa2eba-565e-4fed-adc9-7f5d9fcbf1fa	Waterlogged Grove
+11	615927c2-3fb0-4e64-a1a7-55fb56de1423	Soul Shatter
+12	7c304547-a4b1-46c9-baed-16d2bfbe16eb	Branchloft Pathway // Boulderloft Pathway
+13	2bace3ea-7d28-4a1c-857a-d3c3a1c11b59	Wan Shi Tong, Librarian
+14	40eb9904-dea3-47cf-963a-04821f98ba64	The Black Gate
+15	cb8ec2e4-8223-4172-8f2c-37c918a573fa	Homeward Path
+16	8cf77dc4-763b-41b7-a5da-0ef2734f08e6	Dragon's Hoard
+17	46c727cb-1f47-4775-8af4-0230ef53966b	Brainsurge
+18	df13dafb-f82e-42ac-b6dc-efe82af5db58	Magus of the Wheel
+19	a4580a1d-141e-449b-9018-e0258130634b	Mikokoro, Center of the Sea
+20	c1d6cce8-085f-42cb-8b0c-b6fbbf88b16a	Goblin Engineer
+21	70113003-be5e-406a-9aec-cb480468c36d	Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel
+22	9abf9a0e-8e7d-406b-a01d-d4870b30134e	The Shire
+23	91fceb34-0f2d-4392-be27-00dcd765637f	Thriving Bluff
+24	5bd06f9e-9a42-455d-ad26-24bc04e51c7c	Formidable Speaker
+25	f4770345-f15e-4e31-b6ef-4c2608df9644	Sphere Grid
+26	d0dd425b-fdba-41b4-b9e6-f5161610bd7e	Ezuri's Predation
+27	967e8b3f-8266-4d9a-a38b-d0e10184e1e4	Akroma's Memorial
+28	d98b4250-3492-4864-9c4c-42db09b3ccd4	Cascading Cataracts
+29	868e6e68-4367-4073-a864-235d5961ae56	Darkbore Pathway // Slitherbore Pathway
+30	3d268e48-3004-4384-bf52-e63243fb5e02	Magda, Brazen Outlaw
+31	4df579df-fdbb-418a-af2d-709e140ee569	Forge Anew
+32	235bf0ba-658c-463f-b112-7478ba27bd7b	Captain Lannery Storm
+33	2ffb38ec-5852-4e91-85a5-cfccd1f23556	Tarrian's Soulcleaver
+34	ee35de1c-aef1-4bd4-85fd-fe77bc927790	Marwyn, the Nurturer
+35	8ea46945-d5ab-4209-b473-4769e7b8b962	Shrine of the Forsaken Gods
+36	995c8dac-fd27-468a-abd4-02372cf0c850	Mount Doom
+37	bff416bb-d193-4c45-b2c1-7c297dbfad08	Thriving Moor
+38	b168e4e6-f572-4d9f-b98f-95b2611354cb	Zopandrel, Hunger Dominus
+39	09a70ae8-3859-4a09-901d-dce063fa3b5f	Wasteland
+40	8c0520fa-276b-4d21-b4a9-dce1fce59f6b	Shark Typhoon
+41	cb15a8dd-57fe-466f-847e-66476b690a1f	Xenagos, God of Revels
+42	83874e60-291b-47a7-ba9f-69437fa7e3c7	Flux Channeler
+43	b655bee5-52d3-467e-b16c-cfc2edf2b1a1	Arachnogenesis
+44	78a48f4e-ba4c-4d8d-938a-9ddb342a885b	Junji, the Midnight Sky
+45	12db6263-75c2-442f-a1a5-7af7915f8f9f	Umbral Collar Zealot
+46	ad225ec2-ff3a-48f6-81a7-dfdd1b75e1f7	Legion Leadership // Legion Stronghold
+47	10aff3f6-8347-4e1b-b8e7-c204c9e46657	Wheel of Misfortune
+48	d90af00a-d322-4265-9954-7b1e80702e18	Skyclave Apparition
+49	51f9a6cc-8eb2-44ed-a2d9-913ac514ad67	Bane of Progress
+50	8b21062e-97b0-4967-96df-30e8309f4fba	Kogla, the Titan Ape
+51	4f2d4538-dc1d-4c09-964b-b0d7c240fb7d	Archangel of Thune
+52	db4907f3-4071-47c4-9329-96b4813435be	Migration Path
+53	c665544f-557b-4631-a1dc-39571470ca2e	Primal Vigor
+54	2c275a85-5a15-46cd-a6e7-add63f9b853d	Sterling Grove
+55	83cf1169-5853-4332-b897-7b17d72d76ab	Twinflame
+56	ad95eac2-5b48-4102-9988-a6d7b1ec30e0	Patriar's Seal
+57	2975590d-6a5b-41e5-8a3b-e9325e71226a	Starfield Mystic
+58	798a4a6f-7443-4e8e-afcb-0a694fdfcbb3	Liberator, Urza's Battlethopter
+59	c61374e5-a7f6-455e-a40b-a481751b536b	Bushwhack
+60	98492d7d-3b9e-4ae1-ac45-1b508d6d2670	Coveted Jewel
+61	d13fc657-c6fc-4394-bc70-691050550226	Sheltered by Ghosts
+62	00fdcc19-88ed-46c3-91f0-095806228105	Waste Not
+63	dba16032-66c1-4ccb-9d65-d41ac550d182	Amulet of Vigor
+64	f21d0319-0509-4ac1-b6e3-10955a26fd7a	Fracture
+65	535e2af0-7b08-4026-b1bf-87626407dd42	Archfiend of Ifnir
+66	aff34f28-f707-4458-8af3-1bd5b13a6b10	Cleansing Nova
+67	48a99dce-0aa9-4aac-81df-cec5f94c639d	Archon of Sun's Grace
+68	4507df69-6bf7-43d6-a609-c032b61835d5	Wight of the Reliquary
+69	2de7367b-a5a4-43f4-8f8f-b931ea28150d	Slayers' Stronghold
+70	5cdc4654-b8c5-4599-a1d2-9e9d5f6509cb	Duelist's Heritage
+71	e3fc10d2-2733-4265-8275-112c285fd11a	Topiary Stomper
+72	a0abd957-01a0-4aa9-8fc8-0e6840d21606	Explosive Vegetation
+73	4987c458-604a-4727-b360-170616e91e67	Kambal, Consul of Allocation
+74	d9517c5d-66d0-4178-96fb-a8c04f311ad8	Aven Mindcensor
+75	168d5711-4459-440f-8de4-aabffd47c44d	Rosie Cotton of South Lane
+76	6cfb03e5-aca6-4fe2-a3f1-93e1f0cbf9e1	Nuka-Cola Vending Machine
+77	1bc42024-52da-4d93-8b47-544f0a4a72a1	Astral Cornucopia
+78	f22665cd-4710-48df-83c1-3c9081097cb5	Hedge Shredder
+79	e7e1b166-9267-426d-897d-24903327b48d	Defense of the Heart
+80	8b061702-1bc3-45aa-a758-446b25034801	Undying Malice
+81	eb7b1284-0b2c-4b6a-a389-b2b932838083	Stump Stomp // Burnwillow Clearing
+82	68e1f7e0-a9b3-437f-8086-0c0cb85f2880	Krark-Clan Ironworks
+83	9464ddf2-4bcb-44f6-b945-89a132544de6	Maestros Theater
+84	81c6c4f0-81ad-463c-a42b-60a73e6d70f3	Alexios, Deimos of Kosmos
+85	21fa2442-6eac-4dce-a9cc-76f0053fdb8f	Peer into the Abyss
+86	4e07a0b3-f340-4ed1-a8a9-c25fe6f37fb3	Saryth, the Viper's Fang
+87	1b3e841e-0f8f-467d-9983-f9b8d081a67f	Mahadi, Emporium Master
+88	6556c4c0-b10d-4208-821b-0c0a49abd188	Wandering Archaic // Explore the Vastlands
+89	4ce156f8-6b0b-41ce-9e8f-b2735c757406	Flare of Malice
+90	6a29f36b-7911-4d84-a3ae-546b131d5159	Dragonspeaker Shaman
+91	a34b7416-cfe3-4a1e-a8c1-a3056b747519	Kiki-Jiki, Mirror Breaker
+92	70787d8b-0a40-43ea-837a-9617dc13e7e5	Vigor
+93	9aace0d3-89e6-4254-b96f-ee3a878f2f91	Conqueror's Flail
+94	67554654-e751-4679-9e92-f3588525ae4f	Enter the Enigma
+95	fb3defc0-c93a-4423-9ff9-c399f8a8ef1f	Jadar, Ghoulcaller of Nephalia
+96	ee24bf27-484d-4e1c-998e-6a74e3d3f6c4	Sylvan Scrying
+97	2b7c4dab-e432-4b34-b058-3cec5c0d72df	Martial Coup
+98	01deabbb-af6a-4998-99a7-35b7cfa9ef77	Dreadhorde Invasion
+99	2ee08dcd-5558-45be-b619-8a550f3865ad	Experimental Augury
+100	2396299a-c031-4020-b13e-1f9bf9d64511	Thassa, Deep-Dwelling

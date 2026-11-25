@@ -1,0 +1,19 @@
+(card "Summon: Bahamut"
+  (oracle-id "fe9f6825-597b-4d80-ab7c-f4ee4e824b6f")
+  (cost {9})
+  (types enchantment creature)
+  (subtypes saga dragon)
+  (pt 9 9)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  ; I, II — Destroy up to one target nonland permanent.
+  (chapter 1 2
+    (target t (permanents (not land)) :up-to 1)
+    (destroy t))
+  ; III — Draw two cards.
+  (chapter 3 (draw you 2))
+  ; IV — Mega Flare — This creature deals damage equal to the total mana value of other permanents you control to each opponent.
+  (chapter 4
+    (let n (sum-over c (permanents (and other (controlled-by you))) (mana-value c)))
+    (together (for-each p (opponents) (damage this n p))))
+  ; Flying
+  (keyword flying))

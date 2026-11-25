@@ -1,0 +1,8 @@
+(card "Mikokoro, Center of the Sea"
+  (oracle-id "a4580a1d-141e-449b-9018-e0258130634b")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Each player draws a card.
+  (activated (cost {2} (tap)) (each-player p (draw p 1))))

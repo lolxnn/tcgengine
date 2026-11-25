@@ -1,0 +1,8 @@
+name: Jadar, Ghoulcaller of Nephalia
+oracle_id: fb3defc0-c93a-4423-9ff9-c399f8a8ef1f
+layout: normal
+mana_cost: {1}{B}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  At the beginning of your end step, if you control no creatures with decayed, create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)

@@ -1,0 +1,8 @@
+name: Kambal, Consul of Allocation
+oracle_id: 4987c458-604a-4727-b360-170616e91e67
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 2/3
+oracle_text:
+  Whenever an opponent casts a noncreature spell, that player loses 2 life and you gain 2 life.

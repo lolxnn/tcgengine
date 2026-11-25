@@ -1,0 +1,9 @@
+name: Cleansing Nova
+oracle_id: aff34f28-f707-4458-8af3-1bd5b13a6b10
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Destroy all creatures.
+  • Destroy all artifacts and enchantments.

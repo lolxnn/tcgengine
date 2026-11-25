@@ -1,0 +1,5 @@
+name: Sphere Grid
+oracle_id: f4770345-f15e-4e31-b6ef-4c2608df9644
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Once a creature that has reach because of Sphere Grid's last ability has blocked a creature, removing all +1/+1 counters from that creature or causing Sphere Grid to leave the battlefield won't cause that creature to stop blocking.

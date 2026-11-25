@@ -1,0 +1,10 @@
+(card "Peer into the Abyss"
+  (oracle-id "21fa2442-6eac-4dce-a9cc-76f0053fdb8f")
+  (cost {4}{B}{B}{B})
+  (types sorcery)
+  ; Target player draws cards equal to half the number of cards in their library and loses half their life. Round up each time.
+  ; (Integer division truncates: (n + 1) / 2 rounds up, and a negative life total loses no life, 107.1b.)
+  (spell
+    (target p (players))
+    (draw p (/ (+ (count (cards-in p library)) 1) 2))
+    (lose-life p (/ (+ (life p) 1) 2))))

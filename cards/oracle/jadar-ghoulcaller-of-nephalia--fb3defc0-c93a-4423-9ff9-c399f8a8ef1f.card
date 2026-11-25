@@ -1,0 +1,12 @@
+(card "Jadar, Ghoulcaller of Nephalia"
+  (oracle-id "fb3defc0-c93a-4423-9ff9-c399f8a8ef1f")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; At the beginning of your end step, if you control no creatures with decayed, create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)
+  (triggered (step-begins end :of you)
+    :if (not (exists (permanents (and creature (has decayed) (controlled-by you)))))
+    (create-tokens 1
+      (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2) (keyword decayed)))))

@@ -1,0 +1,11 @@
+name: Wight of the Reliquary
+oracle_id: 4507df69-6bf7-43d6-a609-c032b61835d5
+layout: normal
+mana_cost: {B}{G}
+type_line: Creature — Zombie Knight
+power/toughness: 2/2
+oracle_text:
+  Vigilance
+  This creature gets +1/+1 for each creature card in your graveyard.
+  {T}, Sacrifice another creature: Search your library for a land card, put it onto the battlefield tapped, then shuffle.
+keywords: Vigilance

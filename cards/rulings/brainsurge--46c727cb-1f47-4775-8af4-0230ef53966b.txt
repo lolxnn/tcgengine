@@ -1,0 +1,5 @@
+name: Brainsurge
+oracle_id: 46c727cb-1f47-4775-8af4-0230ef53966b
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): The two cards you put on top of your library can be from the four you just drew or ones that were already in your hand.

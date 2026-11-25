@@ -1,0 +1,7 @@
+name: Maestros Theater
+oracle_id: 9464ddf2-4bcb-44f6-b945-89a132544de6
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  When this land enters, sacrifice it. When you do, search your library for a basic Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle and you gain 1 life.

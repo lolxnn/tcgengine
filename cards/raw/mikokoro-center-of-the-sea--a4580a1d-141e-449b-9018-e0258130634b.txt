@@ -1,0 +1,8 @@
+name: Mikokoro, Center of the Sea
+oracle_id: a4580a1d-141e-449b-9018-e0258130634b
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}: Each player draws a card.

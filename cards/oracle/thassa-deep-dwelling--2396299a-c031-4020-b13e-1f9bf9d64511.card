@@ -1,0 +1,20 @@
+(card "Thassa, Deep-Dwelling"
+  (oracle-id "2396299a-c031-4020-b13e-1f9bf9d64511")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 6 5)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to blue is less than five, Thassa isn't a creature.
+  (static :if (< (devotion you blue) 5) (affect this (remove-types creature)))
+  ; At the beginning of your end step, exile up to one other target creature you control, then return that card to the battlefield under your control.
+  (triggered (step-begins end :of you)
+    (target t (permanents (and creature other (controlled-by you))) :up-to 1)
+    (as x (exile t))
+    (move x :to battlefield :under you))
+  ; {3}{U}: Tap another target creature.
+  (activated (cost {3}{U})
+    (target t (permanents (and creature other)))
+    (tap t)))

@@ -1,0 +1,10 @@
+(card "Slayers' Stronghold"
+  (oracle-id "2de7367b-a5a4-43f4-8f8f-b931ea28150d")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {R}{W}, {T}: Target creature gets +2/+0 and gains vigilance and haste until end of turn.
+  (activated (cost {R}{W} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn
+      (affect t (modify-pt 2 0) (add-ability (keyword vigilance)) (add-ability (keyword haste))))))

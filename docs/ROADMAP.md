@@ -115,7 +115,10 @@ the engine can express far more cards than are written.
    (`edhrec-1001`): 91 of 100; conversion 653,000 tokens, blind check of 14 180,000 (no mistake; one card moved to the
    second form), 60 scenarios 332,000. Kernel bugs found: mana abilities' "only once each turn" and "only during your
    turn" weren't checked (602.5b); cost reductions of activated abilities left {X} and mana abilities out (601.2f);
-   lifelink gained once per recipient, not per source (702.15e).
+   lifelink gained once per recipient, not per source (702.15e). Ranks 1,168–1,326 (`edhrec-1168`): 87 of 100;
+   conversion 629,000, blind check of 14 165,000 (no mistake in a card; it found that a `together` inside another was an
+   event of its own: the several fights of Ezuri's Predation), 60 scenarios. Also found: effects on cards in libraries
+   weren't applied (Maskwood Nexus), and eight cards' X read a negative power (107.1b).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

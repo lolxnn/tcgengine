@@ -9,7 +9,7 @@
   ; Protection from black
   (static (affect this (protection (color black))))
   ; {2}{G}{G}: This creature gets +X/+X until end of turn, where X is its power.
-  ; X is its power as the ability resolves (608.2h).
+  ; (X is its power as the ability resolves, 608.2h; a negative power is 0, 107.1b's example.)
   (activated (cost {2}{G}{G})
     (let n (power this))
-    (effect :end-of-turn (affect this (modify-pt n n)))))
+    (if (> n 0) (effect :end-of-turn (affect this (modify-pt n n))))))

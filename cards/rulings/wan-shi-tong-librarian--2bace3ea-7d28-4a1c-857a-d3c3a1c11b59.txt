@@ -1,0 +1,6 @@
+name: Wan Shi Tong, Librarian
+oracle_id: 2bace3ea-7d28-4a1c-857a-d3c3a1c11b59
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): The second triggered ability won't be put on the stack until after the spell or ability causing the opponent to search their library finishes resolving.
+- 2025-10-02 (wotc): Wan Shi Tong, Librarian's second triggered ability won't trigger if you search an opponent's library or if an opponent searches another player's library.

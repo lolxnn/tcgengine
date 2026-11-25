@@ -1,0 +1,11 @@
+name: Captain Lannery Storm
+oracle_id: 235bf0ba-658c-463f-b112-7478ba27bd7b
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human Pirate
+power/toughness: 2/2
+oracle_text:
+  Haste
+  Whenever Captain Lannery Storm attacks, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Whenever you sacrifice a Treasure, Captain Lannery Storm gets +1/+0 until end of turn.
+keywords: Treasure, Haste

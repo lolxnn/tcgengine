@@ -1,0 +1,6 @@
+name: The Black Gate
+oracle_id: 40eb9904-dea3-47cf-963a-04821f98ba64
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): The chosen player needs only to have the most life or tied for most life as The Black Gate's last ability resolves. After the ability resolves, any changes in life total won't affect which creatures can block or be blocked that turn.
+- 2023-06-16 (wotc): The creature that was targeted by The Black Gate's last ability can't be blocked by any creature the chosen player controls, including creatures that weren't on the battlefield when The Black Gate's ability resolved.

@@ -1,0 +1,11 @@
+name: Aven Mindcensor
+oracle_id: d9517c5d-66d0-4178-96fb-a8c04f311ad8
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Bird Wizard
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Flying
+  If an opponent would search a library, that player searches the top four cards of that library instead.
+keywords: Flying, Flash

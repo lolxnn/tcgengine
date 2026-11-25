@@ -1,0 +1,6 @@
+(card "Amulet of Vigor"
+  (oracle-id "dba16032-66c1-4ccb-9d65-d41ac550d182")
+  (cost {1})
+  (types artifact)
+  ; Whenever a permanent you control enters tapped, untap it.
+  (triggered (enters x (and tapped (controlled-by you))) (untap x)))

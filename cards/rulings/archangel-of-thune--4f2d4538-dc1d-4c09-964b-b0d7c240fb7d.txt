@@ -1,0 +1,8 @@
+name: Archangel of Thune
+oracle_id: 4f2d4538-dc1d-4c09-964b-b0d7c240fb7d
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Each creature with lifelink dealing combat damage causes a separate life-gaining event. For example, if two creatures you control with lifelink deal combat damage at the same time, the ability will trigger twice. However, if a single creature you control with lifelink deals combat damage to multiple creatures, players, and/or planeswalkers at the same time (perhaps because it has trample or was blocked by more than one creature), the ability will trigger only once.
+- 2020-08-07 (wotc): If a creature you control is dealt lethal damage at the same time that you gain life, it won't receive a counter from Archangel of Thune's ability in time to save it.
+- 2020-08-07 (wotc): If you gain an amount of life “for each” of something, that life is gained as one event and the ability triggers only once.
+- 2020-08-07 (wotc): In a Two-Headed Giant game, life gained by your teammate won't cause the ability to trigger, even though it caused your team's life total to increase.

@@ -1,0 +1,18 @@
+(card "Bushwhack"
+  (oracle-id "c61374e5-a7f6-455e-a40b-a481751b536b")
+  (cost {G})
+  (types sorcery)
+  ; Choose one —
+  (spell
+    (choose-one
+      ; • Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+      (mode
+        (search c you library (and land (supertype basic)) 1)
+        (reveal c)
+        (move c :to hand)
+        (shuffle you))
+      ; • Target creature you control fights target creature you don't control.
+      (mode
+        (target a (permanents (and creature (controlled-by you))))
+        (target b (permanents (and creature (not (controlled-by you)))))
+        (fight a b)))))

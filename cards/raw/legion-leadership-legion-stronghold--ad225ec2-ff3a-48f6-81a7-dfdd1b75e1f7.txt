@@ -1,0 +1,16 @@
+name: Legion Leadership // Legion Stronghold
+oracle_id: ad225ec2-ff3a-48f6-81a7-dfdd1b75e1f7
+layout: modal_dfc
+faces: 2
+face 1: Legion Leadership
+  mana_cost: {1}{R/W}
+  type_line: Instant
+  oracle_text:
+    Until end of turn, double target creature's power and it gains first strike.
+face 2: Legion Stronghold
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {R} or {W}.
+keywords: Double

@@ -1,0 +1,8 @@
+name: Shrine of the Forsaken Gods
+oracle_id: 8ea46945-d5ab-4209-b473-4769e7b8b962
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {C}{C}. Spend this mana only to cast colorless spells. Activate only if you control seven or more lands.

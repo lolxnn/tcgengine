@@ -1,0 +1,5 @@
+name: Magus of the Wheel
+oracle_id: df13dafb-f82e-42ac-b6dc-efe82af5db58
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): If each player has fewer than seven cards in their library as Magus of the Wheel's ability resolves, the game ends in a draw.

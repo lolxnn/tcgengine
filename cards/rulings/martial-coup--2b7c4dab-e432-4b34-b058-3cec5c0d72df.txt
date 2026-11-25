@@ -1,0 +1,7 @@
+name: Martial Coup
+oracle_id: 2b7c4dab-e432-4b34-b058-3cec5c0d72df
+source: Scryfall rulings API
+
+- 2009-02-01 (wotc): Martial Coup checks the number you chose for X, not the amount of mana you actually spent.
+- 2009-02-01 (wotc): No one can cast spells or activate abilities between the time the Soldier tokens are put onto the battlefield and the time all other creatures are destroyed. For example, you can't sacrifice one of those Soldier tokens to regenerate a Skeletal Kathari.
+- 2009-02-01 (wotc): You do what the spell says in order. If X is 5 or more, you'll put the Soldier tokens onto the battlefield, then you'll destroy all other creatures.

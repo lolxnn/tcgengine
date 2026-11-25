@@ -1,0 +1,14 @@
+(card "Tyrite Sanctum"
+  (oracle-id "38c83332-2d21-450c-ae97-34109b565f59")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Target legendary creature becomes a God in addition to its other types. Put a +1/+1 counter on it.
+  (activated (cost {2} (tap))
+    (target t (permanents (and creature (supertype legendary))))
+    (effect :forever (affect t (add-subtypes god)))
+    (put-counters t +1/+1 1))
+  ; {4}, {T}, Sacrifice this land: Put an indestructible counter on target God.
+  (activated (cost {4} (tap) (sacrifice s (permanents (is this))))
+    (target t (permanents (subtype god)))
+    (put-counters t indestructible 1)))

@@ -1,0 +1,10 @@
+(card "Branchloft Pathway"
+  (oracle-id "7c304547-a4b1-46c9-baed-16d2bfbe16eb")
+  (layout modal-dfc)
+  (types land)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  (back-face "Boulderloft Pathway"
+    (types land)
+    ; {T}: Add {W}.
+    (activated (cost (tap)) (add-mana you {W}))))

@@ -1,0 +1,7 @@
+name: Conqueror's Flail
+oracle_id: 9aace0d3-89e6-4254-b96f-ee3a878f2f91
+source: Scryfall rulings API
+
+- 2016-11-08 (wotc): If Conquerer's Flail is attached to a creature you control and you activate its equip ability targeting another creature you control, there's no time in between activating that ability and the resolution of that ability during which it's not attached to a creature. Assuming it's your turn, your opponents won't be able to cast spells.
+- 2016-11-08 (wotc): The first ability of Conqueror's Flail constantly updates as the number of colors among permanents you control changes. If the number of colors decreases and the damage that was marked on the equipped creature earlier in the turn is now lethal damage, that creature is destroyed. Similarly, if its toughness becomes 0, that creature is put into its owner's graveyard.
+- 2016-11-08 (wotc): The five colors are white, blue, black, red, and green. Conqueror's Flail can't give a creature more than +5/+5. (Gold, artifact, and colorless aren't colors.)

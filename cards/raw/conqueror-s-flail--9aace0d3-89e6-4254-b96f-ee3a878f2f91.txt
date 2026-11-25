@@ -1,0 +1,10 @@
+name: Conqueror's Flail
+oracle_id: 9aace0d3-89e6-4254-b96f-ee3a878f2f91
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1 for each color among permanents you control.
+  As long as this Equipment is attached to a creature, your opponents can't cast spells during your turn.
+  Equip {2}
+keywords: Equip

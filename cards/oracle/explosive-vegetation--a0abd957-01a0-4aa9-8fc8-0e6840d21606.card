@@ -1,0 +1,9 @@
+(card "Explosive Vegetation"
+  (oracle-id "a0abd957-01a0-4aa9-8fc8-0e6840d21606")
+  (cost {3}{G})
+  (types sorcery)
+  ; Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (search c you library (and land (supertype basic)) 2)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

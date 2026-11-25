@@ -1,0 +1,10 @@
+(card "Ravenous Chupacabra"
+  (oracle-id "7b459306-149b-4f43-abc1-2dd70c748c0e")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes beast horror)
+  (pt 2 2)
+  ; When this creature enters, destroy target creature an opponent controls.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (destroy t)))

@@ -1,0 +1,7 @@
+name: Zopandrel, Hunger Dominus
+oracle_id: b168e4e6-f572-4d9f-b98f-95b2611354cb
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): If a creature's power is less than 0 when it's doubled, instead that creature gets -X/-0, where X is how much less than 0 its power is. For example, if an effect has given Bear Cub, a 2/2 creature, -4/-0 so that it's a -2/2 creature, doubling its power and toughness gives it -2/+2, and it becomes a -4/4 creature.
+- 2023-02-04 (wotc): If an effect instructs you to "double" a creature's power, that creature gets +X/+0, where X is its power as that effect begins to apply. Similarly, a creature whose toughness is doubled gets +0/+X, where X is its toughness as the effect begins to apply.
+- 2023-02-04 (wotc): If you somehow control more than one Zopandrel, each one applies independently. For example, if you somehow control two copies of Zopandrel, a 2/2 Bear Cub becomes a 4/4 creature when the first ability resolves and then becomes an 8/8 creature when the second one resolves.

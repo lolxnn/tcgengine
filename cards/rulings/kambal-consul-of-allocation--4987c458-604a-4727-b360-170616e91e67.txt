@@ -1,0 +1,6 @@
+name: Kambal, Consul of Allocation
+oracle_id: 4987c458-604a-4727-b360-170616e91e67
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): A noncreature spell is a spell that isn't a creature at all. An artifact creature spell isn't a noncreature spell. Lands are never spells.
+- 2016-09-20 (wotc): Kambal's ability resolves before the spell that caused it to trigger.

@@ -1,0 +1,9 @@
+name: Umbral Collar Zealot
+oracle_id: 12db6263-75c2-442f-a1a5-7af7915f8f9f
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Cleric
+power/toughness: 3/2
+oracle_text:
+  Sacrifice another creature or artifact: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Surveil

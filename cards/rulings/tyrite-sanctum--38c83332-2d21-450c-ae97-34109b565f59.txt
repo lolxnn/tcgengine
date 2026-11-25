@@ -1,0 +1,6 @@
+name: Tyrite Sanctum
+oracle_id: 38c83332-2d21-450c-ae97-34109b565f59
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): An indestructible counter on a permanent gives that permanent indestructible.
+- 2021-02-05 (wotc): You can activate the middle ability targeting a legendary creature that's already a God. You'll put a +1/+1 counter on it.

@@ -1,0 +1,9 @@
+name: Rosie Cotton of South Lane
+oracle_id: 168d5711-4459-440f-8de4-aabffd47c44d
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If you create a creature token, you can target it with Rosie Cotton of South Lane's last ability.
+- 2023-06-16 (wotc): If you create multiple tokens at once, Rosie Cotton of South Lane's last ability will trigger once for each token you created.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

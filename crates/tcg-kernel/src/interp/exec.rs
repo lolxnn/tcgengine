@@ -52,6 +52,14 @@ impl Game {
                         }
                         continue;
                     }
+                    // Inside another `together` (several fights at once): part of its one event.
+                    if capture.is_none()
+                        && from.is_none()
+                        && let Some(outer) = f.together.last_mut()
+                    {
+                        outer.extend(events);
+                        continue;
+                    }
                     // 121.2: cards are drawn one at a time, after the batch's other events: a
                     // replacement of the draws sees those done (a hand exiled in the same
                     // instruction is empty by then).

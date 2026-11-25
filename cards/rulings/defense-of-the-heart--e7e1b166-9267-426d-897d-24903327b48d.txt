@@ -1,0 +1,6 @@
+name: Defense of the Heart
+oracle_id: e7e1b166-9267-426d-897d-24903327b48d
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): Defense of the Heart's ability will check if an opponent controls three or more creatures as your upkeep begins. If none of them do, the ability won't trigger at all. If an opponent does, the ability will check again as it tries to resolve. If none of your opponents control three or more creatures at that point, the ability won't do anything. The opponent that controls three or more creatures as the ability resolves doesn't have to be the same opponent that controlled three or more creatures as it triggered.
+- 2023-09-01 (wotc): If Defense of the Heart leaves the battlefield while its triggered ability is on the stack, the ability will still resolve as normal.

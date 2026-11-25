@@ -1,0 +1,11 @@
+name: Xenagos, God of Revels
+oracle_id: cb15a8dd-57fe-466f-847e-66476b690a1f
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Legendary Enchantment Creature — God
+power/toughness: 6/5
+oracle_text:
+  Indestructible
+  As long as your devotion to red and green is less than seven, Xenagos isn't a creature.
+  At the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power.
+keywords: Indestructible

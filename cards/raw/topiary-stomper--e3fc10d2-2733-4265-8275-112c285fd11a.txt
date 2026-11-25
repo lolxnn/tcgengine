@@ -1,0 +1,11 @@
+name: Topiary Stomper
+oracle_id: e3fc10d2-2733-4265-8275-112c285fd11a
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Plant Dinosaur
+power/toughness: 4/4
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+  When this creature enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  This creature can't attack or block unless you control seven or more lands.
+keywords: Vigilance

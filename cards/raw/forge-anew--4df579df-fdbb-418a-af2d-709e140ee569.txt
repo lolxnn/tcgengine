@@ -1,0 +1,9 @@
+name: Forge Anew
+oracle_id: 4df579df-fdbb-418a-af2d-709e140ee569
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, return target Equipment card from your graveyard to the battlefield.
+  During your turn, you may activate equip abilities any time you could cast an instant.
+  You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your turns.

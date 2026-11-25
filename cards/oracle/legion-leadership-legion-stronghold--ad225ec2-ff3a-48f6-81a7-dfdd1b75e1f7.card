@@ -1,0 +1,17 @@
+(card "Legion Leadership"
+  (oracle-id "ad225ec2-ff3a-48f6-81a7-dfdd1b75e1f7")
+  (layout modal-dfc)
+  (cost {1}{R/W})
+  (types instant)
+  ; Until end of turn, double target creature's power and it gains first strike.
+  ; (701.10b: +X/+0, X its power as the spell resolves.)
+  (spell
+    (target t (permanents creature))
+    (let n (power t))
+    (effect :end-of-turn (affect t (modify-pt n 0) (add-ability (keyword first-strike)))))
+  (back-face "Legion Stronghold"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {R} or {W}.
+    (activated (cost (tap)) (add-mana you (one-of R W)))))

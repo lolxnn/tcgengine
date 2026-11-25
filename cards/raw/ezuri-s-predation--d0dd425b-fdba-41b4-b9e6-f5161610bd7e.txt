@@ -1,0 +1,8 @@
+name: Ezuri's Predation
+oracle_id: d0dd425b-fdba-41b4-b9e6-f5161610bd7e
+layout: normal
+mana_cost: {5}{G}{G}{G}
+type_line: Sorcery
+oracle_text:
+  For each creature your opponents control, create a 4/4 green Phyrexian Beast creature token. Each of those tokens fights a different one of those creatures.
+keywords: Fight

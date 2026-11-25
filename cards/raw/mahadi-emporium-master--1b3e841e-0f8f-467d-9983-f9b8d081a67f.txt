@@ -1,0 +1,9 @@
+name: Mahadi, Emporium Master
+oracle_id: 1b3e841e-0f8f-467d-9983-f9b8d081a67f
+layout: normal
+mana_cost: {1}{B}{R}
+type_line: Legendary Creature — Devil
+power/toughness: 3/3
+oracle_text:
+  At the beginning of your end step, create a Treasure token for each creature that died this turn. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

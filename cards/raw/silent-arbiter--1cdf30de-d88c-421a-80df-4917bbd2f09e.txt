@@ -1,0 +1,9 @@
+name: Silent Arbiter
+oracle_id: 1cdf30de-d88c-421a-80df-4917bbd2f09e
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Construct
+power/toughness: 1/5
+oracle_text:
+  No more than one creature can attack each combat.
+  No more than one creature can block each combat.

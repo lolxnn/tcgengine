@@ -1,0 +1,10 @@
+name: Rosie Cotton of South Lane
+oracle_id: 168d5711-4459-440f-8de4-aabffd47c44d
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Halfling Peasant
+power/toughness: 1/1
+oracle_text:
+  When Rosie Cotton enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Whenever you create a token, put a +1/+1 counter on target creature you control other than Rosie Cotton.
+keywords: Food

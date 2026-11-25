@@ -1,0 +1,8 @@
+(card "Shrine of the Forsaken Gods"
+  (oracle-id "8ea46945-d5ab-4209-b473-4769e7b8b962")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {C}{C}. Spend this mana only to cast colorless spells. Activate only if you control seven or more lands.
+  (activated (cost (tap)) :if (>= (count (permanents (and land (controlled-by you)))) 7)
+    (add-mana you {C}{C} :only (and spell colorless))))

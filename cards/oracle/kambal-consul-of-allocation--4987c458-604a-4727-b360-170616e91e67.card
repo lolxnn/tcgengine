@@ -1,0 +1,11 @@
+(card "Kambal, Consul of Allocation"
+  (oracle-id "4987c458-604a-4727-b360-170616e91e67")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 2 3)
+  ; Whenever an opponent casts a noncreature spell, that player loses 2 life and you gain 2 life.
+  (triggered (casts s (not creature) :by (opponents) :caster p)
+    (lose-life p 2)
+    (gain-life you 2)))

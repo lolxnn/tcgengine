@@ -1,0 +1,16 @@
+(card "Magda, Brazen Outlaw"
+  (oracle-id "3d268e48-3004-4384-bf52-e63243fb5e02")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dwarf berserker)
+  (pt 2 1)
+  ; Other Dwarves you control get +1/+0.
+  (static (affect (permanents (and (subtype dwarf) other (controlled-by you))) (modify-pt 1 0)))
+  ; Whenever a Dwarf you control becomes tapped, create a Treasure token.
+  (triggered (becomes-tapped x (and (subtype dwarf) (controlled-by you))) (create-treasures 1))
+  ; Sacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle.
+  (activated (cost (sacrifice s (permanents (and (subtype treasure) (controlled-by you))) :count 5))
+    (search c you library (or artifact (subtype dragon)) 1)
+    (move c :to battlefield)
+    (shuffle you)))

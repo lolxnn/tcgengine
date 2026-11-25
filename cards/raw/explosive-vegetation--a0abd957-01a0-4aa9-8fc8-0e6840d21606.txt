@@ -1,0 +1,7 @@
+name: Explosive Vegetation
+oracle_id: a0abd957-01a0-4aa9-8fc8-0e6840d21606
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.

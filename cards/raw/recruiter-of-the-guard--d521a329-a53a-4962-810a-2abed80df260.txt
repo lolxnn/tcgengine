@@ -1,0 +1,8 @@
+name: Recruiter of the Guard
+oracle_id: d521a329-a53a-4962-810a-2abed80df260
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, you may search your library for a creature card with toughness 2 or less, reveal it, put it into your hand, then shuffle.

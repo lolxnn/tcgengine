@@ -1,0 +1,14 @@
+(card "Akroma's Memorial"
+  (oracle-id "967e8b3f-8266-4d9a-a38b-d0e10184e1e4")
+  (cost {7})
+  (supertypes legendary)
+  (types artifact)
+  ; Creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red.
+  (static (affect (permanents (and creature (controlled-by you)))
+    (add-ability (keyword flying))
+    (add-ability (keyword first-strike))
+    (add-ability (keyword vigilance))
+    (add-ability (keyword trample))
+    (add-ability (keyword haste))
+    (protection (color black))
+    (protection (color red)))))

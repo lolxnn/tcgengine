@@ -1,0 +1,9 @@
+name: Goblin Engineer
+oracle_id: c1d6cce8-085f-42cb-8b0c-b6fbbf88b16a
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Artificer
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, you may search your library for an artifact card, put it into your graveyard, then shuffle.
+  {R}, {T}, Sacrifice an artifact: Return target artifact card with mana value 3 or less from your graveyard to the battlefield.

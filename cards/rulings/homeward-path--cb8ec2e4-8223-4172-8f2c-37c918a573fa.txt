@@ -1,0 +1,6 @@
+name: Homeward Path
+oracle_id: cb8ec2e4-8223-4172-8f2c-37c918a573fa
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The owner of a card is the player who started the game with that card in their deck.
+- 2011-09-22 (wotc): The owner of a token is the player under whose control the token was put onto the battlefield.

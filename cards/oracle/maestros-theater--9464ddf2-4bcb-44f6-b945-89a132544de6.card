@@ -1,0 +1,12 @@
+(card "Maestros Theater"
+  (oracle-id "9464ddf2-4bcb-44f6-b945-89a132544de6")
+  (types land)
+  ; When this land enters, sacrifice it. When you do, search your library for a basic Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle and you gain 1 life.
+  (triggered (enters x (is this))
+    (as s (sacrifice this))
+    (if (exists s)
+      (reflexive
+        (search c you library (and (supertype basic) (or (subtype island) (subtype swamp) (subtype mountain))) 1)
+        (move c :to battlefield :tapped)
+        (shuffle you)
+        (gain-life you 1)))))

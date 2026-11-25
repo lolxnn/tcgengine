@@ -1,0 +1,8 @@
+(card "Primal Vigor"
+  (oracle-id "c665544f-557b-4631-a1dc-39571470ca2e")
+  (cost {4}{G})
+  (types enchantment)
+  ; If one or more tokens would be created, twice that many of those tokens are created instead.
+  (static (replace (tokens-created :amount n) (modify (amount (* 2 n)))))
+  ; If one or more +1/+1 counters would be put on a creature, twice that many +1/+1 counters are put on that creature instead.
+  (static (replace (counters-put x creature :kind +1/+1 :amount n) (modify (amount (* 2 n))))))

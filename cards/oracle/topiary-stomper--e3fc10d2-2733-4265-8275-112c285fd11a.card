@@ -1,0 +1,16 @@
+(card "Topiary Stomper"
+  (oracle-id "e3fc10d2-2733-4265-8275-112c285fd11a")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes plant dinosaur)
+  (pt 4 4)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; When this creature enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (triggered (enters x (is this))
+    (search c you library (and land (supertype basic)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you))
+  ; This creature can't attack or block unless you control seven or more lands.
+  (static :if (< (count (permanents (and land (controlled-by you)))) 7)
+    (affect this (cant-attack) (cant-block))))

@@ -1,0 +1,15 @@
+name: Wandering Archaic // Explore the Vastlands
+oracle_id: 6556c4c0-b10d-4208-821b-0c0a49abd188
+layout: modal_dfc
+faces: 2
+face 1: Wandering Archaic
+  mana_cost: {5}
+  type_line: Creature — Avatar
+  power/toughness: 4/4
+  oracle_text:
+    Whenever an opponent casts an instant or sorcery spell, they may pay {2}. If they don't, you may copy that spell. You may choose new targets for the copy.
+face 2: Explore the Vastlands
+  mana_cost: {3}
+  type_line: Sorcery
+  oracle_text:
+    Each player looks at the top five cards of their library and may reveal a land card and/or an instant or sorcery card from among them. Each player puts the cards they revealed this way into their hand and the rest on the bottom of their library in a random order. Each player gains 3 life.

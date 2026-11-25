@@ -1,0 +1,6 @@
+(card "Krark-Clan Ironworks"
+  (oracle-id "68e1f7e0-a9b3-437f-8086-0c0cb85f2880")
+  (cost {4})
+  (types artifact)
+  ; Sacrifice an artifact: Add {C}{C}.
+  (activated (cost (sacrifice a (permanents (and artifact (controlled-by you))))) (add-mana you {C}{C})))

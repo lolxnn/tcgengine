@@ -1,0 +1,10 @@
+name: Tarrian's Soulcleaver
+oracle_id: 2ffb38ec-5852-4e91-85a5-cfccd1f23556
+layout: normal
+mana_cost: {1}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Equipped creature has vigilance.
+  Whenever another artifact or creature is put into a graveyard from the battlefield, put a +1/+1 counter on equipped creature.
+  Equip {2}
+keywords: Equip

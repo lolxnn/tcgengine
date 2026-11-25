@@ -1,0 +1,13 @@
+(card "Conqueror's Flail"
+  (oracle-id "9aace0d3-89e6-4254-b96f-ee3a878f2f91")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1 for each color among permanents you control.
+  (static (affect (enchanted)
+    (modify-pt (colors-among (permanents (controlled-by you))) (colors-among (permanents (controlled-by you))))))
+  ; As long as this Equipment is attached to a creature, your opponents can't cast spells during your turn.
+  (static :if (and (holds (enchanted) creature) (your-turn))
+    (affect (opponents) (cant-cast any)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

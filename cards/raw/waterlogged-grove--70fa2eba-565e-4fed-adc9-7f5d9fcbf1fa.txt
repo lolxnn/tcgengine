@@ -1,0 +1,8 @@
+name: Waterlogged Grove
+oracle_id: 70fa2eba-565e-4fed-adc9-7f5d9fcbf1fa
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}, Pay 1 life: Add {G} or {U}.
+  {1}, {T}, Sacrifice this land: Draw a card.

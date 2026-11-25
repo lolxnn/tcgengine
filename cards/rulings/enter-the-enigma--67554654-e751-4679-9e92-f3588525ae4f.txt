@@ -1,0 +1,5 @@
+name: Enter the Enigma
+oracle_id: 67554654-e751-4679-9e92-f3588525ae4f
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): If the target creature is an illegal target when Enter the Enigma tries to resolve, it won't resolve and none of its effects will happen. You won't draw a card.

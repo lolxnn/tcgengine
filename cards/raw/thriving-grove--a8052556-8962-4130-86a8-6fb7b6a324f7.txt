@@ -1,0 +1,8 @@
+name: Thriving Grove
+oracle_id: a8052556-8962-4130-86a8-6fb7b6a324f7
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped. As it enters, choose a color other than green.
+  {T}: Add {G} or one mana of the chosen color.

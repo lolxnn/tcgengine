@@ -16,5 +16,7 @@
   (triggered (attacks x (and (subtype cat) other (controlled-by you)))
     (as paid (pay (cost {1}{G}{W}) :by you :optional))
     (if paid
+      ; (A negative power is 0, 107.1b.)
       (let n (power x))
-      (effect :end-of-turn (affect x (modify-pt n n) (add-ability (keyword trample)))))))
+      (effect :end-of-turn (affect x (add-ability (keyword trample))))
+      (if (> n 0) (effect :end-of-turn (affect x (modify-pt n n)))))))

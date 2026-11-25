@@ -44,6 +44,8 @@ pub struct CardDb {
     identity: Vec<u8>,
     /// 106.3: cards with a rule about where mana came from ("spend only mana produced by …").
     spend_rules: Vec<bool>,
+    /// 613.1: cards with a static ability that changes the cards in a library (Maskwood Nexus).
+    library_rules: Vec<bool>,
     /// Keywords defined with activated abilities (702.29a cycling): each keyword's abilities
     /// as a generated definition of their own, so an activation addresses them like any card's
     /// (`ProgKey { card, ability }`).
@@ -62,6 +64,11 @@ impl CardDb {
     /// 106.3: whether the card has a rule about where mana came from.
     pub(crate) fn has_spend_rule(&self, card: CardId) -> bool {
         self.spend_rules.get(card.0 as usize).copied().unwrap_or(false)
+    }
+
+    /// 613.1: whether a static ability of the card changes cards in a library.
+    pub(crate) fn has_library_rule(&self, card: CardId) -> bool {
+        self.library_rules.get(card.0 as usize).copied().unwrap_or(false)
     }
 
     /// 712: the back face of a double-faced card.
@@ -329,6 +336,24 @@ impl CardDb {
                 })
             })
             .collect();
+        fn in_library(set: &tcg_ir::Expr) -> bool {
+            match set {
+                tcg_ir::Expr::Union(sets) => sets.iter().any(in_library),
+                tcg_ir::Expr::Objects { zones, .. } => zones.contains(&tcg_ir::ZoneName::Library),
+                _ => false,
+            }
+        }
+        let library_rules = cards
+            .iter()
+            .map(|c| {
+                c.abilities.iter().any(|a| match a.unhidden() {
+                    tcg_ir::Ability::Static { rules, .. } => {
+                        rules.iter().any(|r| matches!(r, tcg_ir::Rule::Affect { set, .. } if in_library(set)))
+                    }
+                    _ => false,
+                })
+            })
+            .collect();
         // 205.3m: the creature types are the rules' list, not the subtypes found on creature cards
         // (an artifact creature's "Equipment" isn't one: reconfigure cards; census g3 found it
         // through "loses all creature types").
@@ -372,6 +397,7 @@ impl CardDb {
             halves,
             identity,
             spend_rules,
+            library_rules,
             keyword_holders,
             blank,
         })

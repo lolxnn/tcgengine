@@ -1,0 +1,10 @@
+name: The Shire
+oracle_id: 9abf9a0e-8e7d-406b-a01d-d4870b30134e
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  The Shire enters tapped unless you control a legendary creature.
+  {T}: Add {G}.
+  {1}{G}, {T}, Tap an untapped creature you control: Create a Food token.
+keywords: Food

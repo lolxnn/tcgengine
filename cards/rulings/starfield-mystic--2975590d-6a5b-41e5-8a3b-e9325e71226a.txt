@@ -1,0 +1,5 @@
+name: Starfield Mystic
+oracle_id: 2975590d-6a5b-41e5-8a3b-e9325e71226a
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): If you cast an Aura spell targeting an opponent's permanent, you still control the Aura after it resolves.

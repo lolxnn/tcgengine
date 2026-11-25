@@ -1,0 +1,7 @@
+name: Martial Coup
+oracle_id: 2b7c4dab-e432-4b34-b058-3cec5c0d72df
+layout: normal
+mana_cost: {X}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Create X 1/1 white Soldier creature tokens. If X is 5 or more, destroy all other creatures.

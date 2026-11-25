@@ -870,7 +870,18 @@ impl Game {
 
     fn project_now(&self, hyp: Hyp) -> Projection {
         crate::stats::PROJECT.bump();
-        // Projected zones: everything but libraries (no K3 rule ranges over a library).
+        // Projected zones: everything, libraries only while a permanent's static ability may change
+        // cards in one (Maskwood Nexus; found by a conversion agent with XMage's test of it). A
+        // permanent that copies such a card counts too.
+        let copies = self.state.effects().iter().any(|e| {
+            e.rules
+                .iter()
+                .any(|r| matches!(r, Rule::Affect { mods, .. } if mods.iter().any(|m| matches!(m, Mod::CopyOf(..)))))
+        });
+        let libraries = self.state.battlefield().iter().any(|&o| {
+            self.state.object(o).is_some_and(|x| self.db.has_library_rule(x.card))
+                || copies && self.copy_source(o).is_some_and(|s| self.db.has_library_rule(s.card))
+        });
         let mut partial: Partial = BTreeMap::new();
         let mut ids: Vec<ObjectId> = Vec::new();
         ids.extend(self.state.battlefield());
@@ -884,13 +895,14 @@ impl Game {
             // 113.6b: cards in a library with an ability that functions everywhere
             // (Blightsteel Colossus's "from anywhere").
             ids.extend(pl.library.iter().filter(|&&o| {
-                self.state.object(o).is_some_and(|x| {
-                    self.db
-                        .def(x.card)
-                        .abilities
-                        .iter()
-                        .any(|a| matches!(a.unhidden(), Ability::Static { opts, .. } if opts.anywhere))
-                })
+                libraries
+                    || self.state.object(o).is_some_and(|x| {
+                        self.db
+                            .def(x.card)
+                            .abilities
+                            .iter()
+                            .any(|a| matches!(a.unhidden(), Ability::Static { opts, .. } if opts.anywhere))
+                    })
             }));
         }
         ids.extend(hyp.map(|(h, _)| h));

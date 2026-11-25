@@ -1,0 +1,14 @@
+(card "Captain Lannery Storm"
+  (oracle-id "235bf0ba-658c-463f-b112-7478ba27bd7b")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human pirate)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Whenever Captain Lannery Storm attacks, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (attacks x (is this)) (create-treasures 1))
+  ; Whenever you sacrifice a Treasure, Captain Lannery Storm gets +1/+0 until end of turn.
+  (triggered (sacrificed s (and (subtype treasure) (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 1 0)))))

@@ -2271,3 +2271,26 @@ fn kroxa_discards() {
         assert!(named(&d, "Kroxa, Titan of Death's Hunger").is_none());
     }
 }
+
+/// A `together` inside another is part of its one event (Ezuri's Predation: the fights are
+/// simultaneous), and a source with lifelink gains once for all the damage of one event.
+/// CR: 608.2e, 702.15e, 120.3f
+#[test]
+fn nested_together_is_one_event() {
+    let src = r#"(card "Giver" (cost {0}) (types creature) (pt 1 1) (keyword lifelink)
+        (activated (cost {0}) :once-each-turn
+          (together (for-each p (opponents) (together (damage this 1 p)))
+                    (for-each c (permanents (and creature (controlled-by (opponents)))) (together (damage this 1 c)))))
+        (triggered (gains-life p you) (for-each q (opponents) (lose-life q 10))))
+      (card "Wall" (cost {0}) (types creature) (pt 0 5))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Giver"], ..Spec::default() },
+        Spec { battlefield: vec!["Wall", "Wall"], ..Spec::default() },
+    );
+    let activate = legal(&d).into_iter().find(|r| matches!(r, Response::Activate { .. })).expect("activate");
+    d.answer(activate);
+    d.pass_until(settled);
+    assert_eq!(d.game.life(P0), 23);
+    assert_eq!(d.game.life(P1), 20 - 1 - 10, "one life gain event");
+}

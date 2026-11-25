@@ -1,0 +1,10 @@
+name: Cascading Cataracts
+oracle_id: d98b4250-3492-4864-9c4c-42db09b3ccd4
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  Indestructible
+  {T}: Add {C}.
+  {5}, {T}: Add five mana in any combination of colors.
+keywords: Indestructible

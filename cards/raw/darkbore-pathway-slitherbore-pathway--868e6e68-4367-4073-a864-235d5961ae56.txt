@@ -1,0 +1,14 @@
+name: Darkbore Pathway // Slitherbore Pathway
+oracle_id: 868e6e68-4367-4073-a864-235d5961ae56
+layout: modal_dfc
+faces: 2
+face 1: Darkbore Pathway
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    {T}: Add {B}.
+face 2: Slitherbore Pathway
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    {T}: Add {G}.

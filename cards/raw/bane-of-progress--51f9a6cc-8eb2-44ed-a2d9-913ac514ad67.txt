@@ -1,0 +1,8 @@
+name: Bane of Progress
+oracle_id: 51f9a6cc-8eb2-44ed-a2d9-913ac514ad67
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, destroy all artifacts and enchantments. Put a +1/+1 counter on this creature for each permanent destroyed this way.

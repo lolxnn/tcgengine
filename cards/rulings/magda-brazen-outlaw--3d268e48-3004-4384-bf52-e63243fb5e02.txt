@@ -1,0 +1,6 @@
+name: Magda, Brazen Outlaw
+oracle_id: 3d268e48-3004-4384-bf52-e63243fb5e02
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): For the triggered ability to trigger, a Dwarf you control has to actually change from untapped to tapped. If an effect attempts to tap a Dwarf you control while it is already tapped, the ability won’t trigger.
+- 2021-02-05 (wotc): Magda’s triggered ability doesn’t allow you to tap any Dwarves. You have to find some other way to tap them. Attacking is still a great way to go.

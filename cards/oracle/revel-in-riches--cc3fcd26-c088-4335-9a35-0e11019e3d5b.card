@@ -1,0 +1,10 @@
+(card "Revel in Riches"
+  (oracle-id "cc3fcd26-c088-4335-9a35-0e11019e3d5b")
+  (cost {4}{B})
+  (types enchantment)
+  ; Whenever a creature an opponent controls dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (dies x (and creature (controlled-by (opponents)))) (create-treasures 1))
+  ; At the beginning of your upkeep, if you control ten or more Treasures, you win the game.
+  (triggered (step-begins upkeep :of you)
+    :if (>= (count (permanents (and (subtype treasure) (controlled-by you)))) 10)
+    (win-game you)))

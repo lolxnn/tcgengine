@@ -1,0 +1,15 @@
+(card "Saryth, the Viper's Fang"
+  (oracle-id "4e07a0b3-f340-4ed1-a8a9-c25fe6f37fb3")
+  (cost {2}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warlock)
+  (pt 3 4)
+  ; Other tapped creatures you control have deathtouch.
+  (static (affect (permanents (and creature tapped other (controlled-by you))) (add-ability (keyword deathtouch))))
+  ; Other untapped creatures you control have hexproof.
+  (static (affect (permanents (and creature untapped other (controlled-by you))) (add-ability (keyword hexproof))))
+  ; {1}, {T}: Untap another target creature or land you control.
+  (activated (cost {1} (tap))
+    (target t (permanents (and (or creature land) other (controlled-by you))))
+    (untap t)))

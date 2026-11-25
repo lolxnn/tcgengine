@@ -1,0 +1,9 @@
+name: Revel in Riches
+oracle_id: cc3fcd26-c088-4335-9a35-0e11019e3d5b
+layout: normal
+mana_cost: {4}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature an opponent controls dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  At the beginning of your upkeep, if you control ten or more Treasures, you win the game.
+keywords: Treasure

@@ -1,0 +1,7 @@
+name: Wheel of Misfortune
+oracle_id: 10aff3f6-8347-4e1b-b8e7-c204c9e46657
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Each player secretly chooses a number 0 or greater, then all players reveal those numbers simultaneously and determine the highest and lowest numbers revealed this way. Wheel of Misfortune deals damage equal to the highest number to each player who chose that number. Each player who didn't choose the lowest number discards their hand, then draws seven cards.

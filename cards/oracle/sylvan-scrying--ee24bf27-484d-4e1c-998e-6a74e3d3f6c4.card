@@ -1,0 +1,10 @@
+(card "Sylvan Scrying"
+  (oracle-id "ee24bf27-484d-4e1c-998e-6a74e3d3f6c4")
+  (cost {1}{G})
+  (types sorcery)
+  ; Search your library for a land card, reveal it, put it into your hand, then shuffle.
+  (spell
+    (search c you library land 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

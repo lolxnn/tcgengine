@@ -9,4 +9,8 @@
   (triggered (enters x (is this))
     (target t (permanents (and creature (not token))))
     (may :by you (exile-linked t)))
-  (static (affect this (modify-pt (sum-over c (linked) (power c)) (sum-over c (linked) (toughness c))))))
+  ; (A negative X or Y is 0, 107.1b.)
+  (static
+    (affect this
+      (modify-pt (sum-over c (objects exile (and (is (linked)) (power >= 0))) (power c))
+                 (sum-over c (objects exile (and (is (linked)) (toughness >= 0))) (toughness c))))))

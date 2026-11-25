@@ -1,0 +1,6 @@
+name: Liberator, Urza's Battlethopter
+oracle_id: 798a4a6f-7443-4e8e-afcb-0a694fdfcbb3
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): The last ability cares only about the amount of mana that was actually spent to cast the spell, regardless of its mana cost.
+- 2022-10-14 (wotc): The third ability applies only to casting spells. It does not, for example, change when you may activate abilities that can be activated "only as a sorcery."

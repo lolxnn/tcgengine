@@ -1,0 +1,12 @@
+name: Archon of Sun's Grace
+oracle_id: 48a99dce-0aa9-4aac-81df-cec5f94c639d
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Archon
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  Pegasus creatures you control have lifelink.
+  Constellation — Whenever an enchantment you control enters, create a 2/2 white Pegasus creature token with flying.
+keywords: Flying, Lifelink, Constellation

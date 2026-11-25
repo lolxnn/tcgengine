@@ -1,0 +1,8 @@
+name: Ezuri's Predation
+oracle_id: d0dd425b-fdba-41b4-b9e6-f5161610bd7e
+source: Scryfall rulings API
+
+- 2015-11-04 (wotc): Each of the "fights" happens at the same time.
+- 2015-11-04 (wotc): If Ezuri's Predation creates more than one token for any given creature (due to an effect such as the one Doubling Season creates), the extra tokens won't fight any creature.
+- 2015-11-04 (wotc): Players can't cast spells or activate any abilities in between the Beasts entering the battlefield and fighting the other creatures. If the Beasts entering the battlefield cause any abilities to trigger, those abilities will be put onto the stack after Ezuri's Predation is finished resolving.
+- 2015-11-04 (wotc): You choose which Beast is fighting which creature an opponent controls.

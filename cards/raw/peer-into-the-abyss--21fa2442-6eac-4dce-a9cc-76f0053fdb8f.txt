@@ -1,0 +1,7 @@
+name: Peer into the Abyss
+oracle_id: 21fa2442-6eac-4dce-a9cc-76f0053fdb8f
+layout: normal
+mana_cost: {4}{B}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Target player draws cards equal to half the number of cards in their library and loses half their life. Round up each time.

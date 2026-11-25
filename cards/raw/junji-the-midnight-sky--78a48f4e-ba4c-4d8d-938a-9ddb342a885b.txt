@@ -1,0 +1,12 @@
+name: Junji, the Midnight Sky
+oracle_id: 78a48f4e-ba4c-4d8d-938a-9ddb342a885b
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Creature — Dragon Spirit
+power/toughness: 5/5
+oracle_text:
+  Flying, menace
+  When Junji dies, choose one —
+  • Each opponent discards two cards and loses 2 life.
+  • Put target non-Dragon creature card from a graveyard onto the battlefield under your control. You lose 2 life.
+keywords: Flying, Menace

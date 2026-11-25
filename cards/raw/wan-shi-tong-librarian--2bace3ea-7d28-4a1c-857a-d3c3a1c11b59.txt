@@ -1,0 +1,12 @@
+name: Wan Shi Tong, Librarian
+oracle_id: 2bace3ea-7d28-4a1c-857a-d3c3a1c11b59
+layout: normal
+mana_cost: {X}{U}{U}
+type_line: Legendary Creature — Bird Spirit
+power/toughness: 1/1
+oracle_text:
+  Flash
+  Flying, vigilance
+  When Wan Shi Tong enters, put X +1/+1 counters on him. Then draw half X cards, rounded down.
+  Whenever an opponent searches their library, put a +1/+1 counter on Wan Shi Tong and draw a card.
+keywords: Flying, Vigilance, Flash

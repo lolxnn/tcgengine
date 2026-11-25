@@ -1,0 +1,8 @@
+name: Dragonspeaker Shaman
+oracle_id: 6a29f36b-7911-4d84-a3ae-546b131d5159
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Human Barbarian Shaman
+power/toughness: 2/2
+oracle_text:
+  Dragon spells you cast cost {2} less to cast.

@@ -1,0 +1,9 @@
+name: Formidable Speaker
+oracle_id: 5bd06f9e-9a42-455d-ad26-24bc04e51c7c
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Druid
+power/toughness: 2/4
+oracle_text:
+  When this creature enters, you may discard a card. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle.
+  {1}, {T}: Untap another target permanent.

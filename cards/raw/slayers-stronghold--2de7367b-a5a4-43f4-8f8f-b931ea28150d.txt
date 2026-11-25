@@ -1,0 +1,8 @@
+name: Slayers' Stronghold
+oracle_id: 2de7367b-a5a4-43f4-8f8f-b931ea28150d
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {R}{W}, {T}: Target creature gets +2/+0 and gains vigilance and haste until end of turn.

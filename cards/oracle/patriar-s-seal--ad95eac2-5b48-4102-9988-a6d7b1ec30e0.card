@@ -1,0 +1,10 @@
+(card "Patriar's Seal"
+  (oracle-id "ad95eac2-5b48-4102-9988-a6d7b1ec30e0")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {1}, {T}: Untap target legendary creature you control.
+  (activated (cost {1} (tap))
+    (target t (permanents (and creature (supertype legendary) (controlled-by you))))
+    (untap t)))
