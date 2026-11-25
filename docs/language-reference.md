@@ -18,7 +18,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Cost parts | 13 | 0 |
 | Expressions | 78 | 0 |
 | Predicates | 68 | 0 |
-| Modifications: what an `affect` or an effect changes | 70 | 0 |
+| Modifications: what an `affect` or an effect changes | 71 | 0 |
 | Event patterns: what triggers and replacements match | 37 | 0 |
 
 ## Card fields
@@ -1922,6 +1922,12 @@ Objects: a characteristic-defining ability setting their power and toughness to 
 `(control PLAYER)`
 
 Objects: PLAYER controls them, in layer 2 (613.1b).
+
+### `copy-enters-with`
+
+`(copy-enters-with KIND N [:if PRED])`
+
+Objects: in the same `affect` as a `copy-of`, in an `as-enters` program: "except it enters with N additional KIND counters on it" (707.9e): an additional effect, not part of the copiable values. It happens only if that copy effect is the last one applied as the object enters. `:if`: only if the copy matches PRED (707.9f). N is fixed as the copy effect begins.
 
 ### `copy-of`
 

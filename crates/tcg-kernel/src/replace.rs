@@ -541,8 +541,33 @@ impl Game {
                     let mut results = self.damage_results(&p.event);
                     // 306.5b: a planeswalker enters with loyalty counters (a replaceable companion).
                     // 712.11a: entering transformed, the back face's (Grist; found by XMage: it read
-                    // the front's, none, and the planeswalker died).
-                    if let Event::Move { object, to: Zone::Battlefield, .. } = p.event
+                    // the front's, none, and the planeswalker died). A copy has what it copies' (707.2).
+                    if let Event::Move { object, to: Zone::Battlefield, controller, .. } = p.event
+                        && let Some((effect, rule)) = self.last_copy_effect(object)
+                        && let Some(o) = self.state.object(object)
+                    {
+                        let hyp = self.project_hypothetical(object, controller.unwrap_or(o.owner)).chars;
+                        let cv = |id: ObjectId| hyp.get(&id).cloned();
+                        if let Some(n) = cv(object).and_then(|c| self.db.def(c.card).loyalty).filter(|n| *n > 0) {
+                            let kind = alloc::string::String::from("loyalty");
+                            results.push(Event::PutCounters { object, kind, amount: n as u32 });
+                        }
+                        // 707.9e: the additional effects of the copy effect applied last only.
+                        let e = self.state.effects().iter().find(|e| e.id == effect);
+                        if let Some((e, Rule::Affect { mods, .. })) = e.and_then(|e| Some((e, e.rules.get(rule)?))) {
+                            let ctx = crate::interp::Ctx { it: Some(object), ..e.ctx };
+                            for m in mods {
+                                if let tcg_ir::Mod::CopyEntersWith(kind, n, when) = m
+                                    && when.as_ref().is_none_or(|p| self.matches_in(&cv, ctx, &e.env, object, p))
+                                {
+                                    let amount = self.eval(ctx, &e.env, n).int().max(0) as u32;
+                                    if amount > 0 {
+                                        results.push(Event::PutCounters { object, kind: kind.clone(), amount });
+                                    }
+                                }
+                            }
+                        }
+                    } else if let Event::Move { object, to: Zone::Battlefield, .. } = p.event
                         && let Some(loyalty) = self.state.object(object).and_then(|o| {
                             let face = if self.state.enters_transformed(object) {
                                 self.db.back_of(o.card).unwrap_or(o.card)

@@ -4893,6 +4893,15 @@
       "text_hash": "bedebc1ad70783f1"
     },
     {
+      "rule": "707.9e",
+      "status": "implemented",
+      "reasoning": "copy-enters-with: counters of the last copy effect applied to the entering object only",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "text_hash": "734bcbe03a4138b1"
+    },
+    {
       "rule": "707.10",
       "status": "implemented",
       "reasoning": "A copy of a spell copies its casting decisions, kicked included: kicked() follows a copy to its original. Test audit_paths::copy_of_a_kicked_spell_is_kicked.",

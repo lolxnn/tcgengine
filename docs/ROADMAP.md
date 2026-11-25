@@ -1,6 +1,6 @@
 # Roadmap: where the project is and what is open
 
-Last reviewed 2026-11-24. This is the one place that says what is being worked on now. When a
+Last reviewed 2026-11-25. This is the one place that says what is being worked on now. When a
 session changes direction or closes an item here, it updates this file. Dated session reports
 (`docs/reports/`) record what happened; they don't replace this.
 
@@ -70,11 +70,7 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 
 ## Open now
 
-**First: approximate cards still in the pool** (2026-11-24; `docs/reports/2026-11-24-recap.md`). Build the form or
-block the card in `cards/gaps.tsv`:
-- an additional effect of a copy exception, dropped by a later copy effect (707.9e): Spark Double, Altered Ego.
-
-**Proposed 2026-11-24, not yet adopted by the owner: an endpoint and an order by use.** Measured in the recap:
+**Adopted 2026-11-25: an endpoint and an order by use.** Measured in the recap (2026-11-24):
 the engine can express far more cards than are written.
 1. Write by script the unattempted cards whose every line is an exact known template, refusing the rest; start with
    the 789 that have no text or only common keywords.

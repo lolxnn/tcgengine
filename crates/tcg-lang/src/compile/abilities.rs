@@ -293,6 +293,11 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             let mods = l[2..].iter().map(|m| modification(m, cx)).collect::<Result<Vec<_>, _>>();
             cx.it = saved;
             let mods = mods?;
+            if mods.iter().any(|m| matches!(m, Mod::CopyEntersWith(..)))
+                && !mods.iter().any(|m| matches!(m, Mod::CopyOf(..)))
+            {
+                return err(x, "copy-enters-with belongs in the affect of its copy-of (707.9e)");
+            }
             // A keyword the casting rules read from the card before it is a spell (whether and how
             // it can be cast: convoke, flash; kicker, affinity and the face-down family read the
             // card itself) does nothing when granted to spells on the stack: it compiled and

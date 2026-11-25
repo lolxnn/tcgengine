@@ -268,3 +268,60 @@ fn copy_of_an_uncopied_clone() {
     let n = d.game.battlefield().iter().filter(|&&o| d.game.chars(o).is_some_and(|c| c.name == "Grizzly Bears"));
     assert_eq!(n.count(), 2);
 }
+
+/// Play "Test Ego" (copies a chosen creature or planeswalker with two more counters) over a
+/// battlefield, choosing in order; the entered permanent's name and counters.
+fn ego(battlefield: Vec<&'static str>, picks: &[&str]) -> (String, u32, u32) {
+    let src = r#"(card "Test Clone" (cost {0}) (types creature) (pt 0 1)
+          (static (replace (enters h (is this)) (as-enters (may :by you
+            (choose c (permanents (and (or creature planeswalker) other)) :by you)
+            (effect :forever (affect this (copy-of c))))))))
+        (card "Test Walker" (cost {0}) (types planeswalker) (subtypes jace) (loyalty 3)
+          (loyalty-ability +1 (gain-life you 1)))
+        (card "Test Ego" (cost {0}) (types creature) (pt 0 0)
+          (static (replace (enters h (is this)) (as-enters (may :by you
+            (choose c (permanents (and (or creature planeswalker) other)) :by you)
+            (effect :forever (affect this (copy-of c)
+              (copy-enters-with +1/+1 2 :if creature) (copy-enters-with loyalty 2 :if planeswalker))))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield, hand: vec!["Test Ego"], ..Spec::default() },
+        Spec::default(),
+    );
+    let before = d.game.battlefield().to_vec();
+    let mut picks: Vec<_> = picks.iter().rev().map(|n| d.find(P0, n, true)).collect();
+    d.answer(Response::Cast(d.find(P0, "Test Ego", false)));
+    for _ in 0..40 {
+        let mut l = Vec::new();
+        d.game.legal(&mut l);
+        match d.pending() {
+            DecisionKind::Priority if d.game.stack_len() == 0 => break,
+            DecisionKind::Priority => d.answer(Response::Pass),
+            DecisionKind::YesNo { .. } => d.answer(Response::Bool(true)),
+            DecisionKind::ChooseObject { .. } => d.answer(Response::Object(picks.pop().unwrap())),
+            _ => d.answer(l[0].clone()),
+        }
+    }
+    let new = *d.game.battlefield().iter().find(|o| !before.contains(o)).expect("it entered");
+    let name = d.game.chars(new).unwrap().name.to_string();
+    let v = d.game.view(tcg_kernel::Audience::Omniscient);
+    let o = v.battlefield.iter().find(|o| o.id == new).unwrap();
+    let n = |kind: &str| o.counters.iter().filter(|(k, _)| k == kind).map(|(_, n)| *n).sum();
+    (name, n("+1/+1"), n("loyalty"))
+}
+
+/// A copy's additional counters, by what the copy is; a copied planeswalker's own loyalty too.
+/// CR: 707.9e, 707.9f, 306.5b
+#[test]
+fn copy_enters_with_counters() {
+    assert_eq!(ego(vec!["Grizzly Bears"], &["Grizzly Bears"]), ("Grizzly Bears".into(), 2, 0));
+    assert_eq!(ego(vec!["Test Walker"], &["Test Walker"]), ("Test Walker".into(), 0, 5));
+}
+
+/// Altered Ego's example: as a copy of a Clone that then copies something else, no counters.
+/// CR: 707.9e
+#[test]
+fn later_copy_effect_drops_additional_effect() {
+    let got = ego(vec!["Test Clone", "Grizzly Bears"], &["Test Clone", "Grizzly Bears"]);
+    assert_eq!(got, ("Grizzly Bears".into(), 0, 0));
+}

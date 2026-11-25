@@ -79,6 +79,23 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             }
             Mod::CopyOf(e, except)
         }
+        //: (copy-enters-with KIND N [:if PRED])
+        //: Objects: in the same `affect` as a `copy-of`, in an `as-enters` program: "except it enters with N
+        //: additional KIND counters on it" (707.9e): an additional effect, not part of the copiable values.
+        //: It happens only if that copy effect is the last one applied as the object enters. `:if`: only if
+        //: the copy matches PRED (707.9f). N is fixed as the copy effect begins.
+        "copy-enters-with" => {
+            let (k, n, p) = match l {
+                [_, k, n] => (k, n, None),
+                [_, k, n, f, p] if f.atom() == Some(":if") => (k, n, Some(p)),
+                _ => return err(x, "(copy-enters-with KIND N [:if PRED])"),
+            };
+            super::counter_kind_supported(k)?;
+            let kind = atom(k, "counter kind")?.to_string();
+            let (n, t) = expr(n, cx)?;
+            expect(&l[2], t, &[Ty::Int], "a number")?;
+            Mod::CopyEntersWith(kind, n, p.map(|p| pred(p, cx)).transpose()?)
+        }
         //: (grant-own NAME)
         //: Objects: each gains the ability this card declares as `(hidden NAME …)`, in layer 6 (613.1f).
         "grant-own" => {

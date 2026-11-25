@@ -1694,6 +1694,11 @@ impl Game {
             .collect()
     }
 
+    /// The copy effect applied last to an object: the effect and the index of its rule (707.9e).
+    pub(crate) fn last_copy_effect(&self, o: ObjectId) -> Option<(u32, usize)> {
+        self.copy_effects(o).last().map(|(e, i)| (e.id, *i))
+    }
+
     /// 707.2, 613.2c: an object's copiable values: its printed face (the face it shows, 712), or
     /// its face-down status, as modified by copy effects and their exceptions; as it last existed if
     /// it has left its zone (608.2h).

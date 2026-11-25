@@ -16,5 +16,4 @@
           (choose c creature-permanent :by you)
           (if (exists c)
             (effect :forever
-              (affect this (copy-of c)))
-            (effect (:next-time) (replace (enters e (is this)) (modify (with-counters +1/+1 x))))))))))
+              (affect this (copy-of c) (copy-enters-with +1/+1 x)))))))))

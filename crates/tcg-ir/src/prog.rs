@@ -1092,6 +1092,9 @@ pub enum Mod {
     /// Layer 1 (707.2): become a copy of an object's copiable values, with exceptions that are
     /// part of the copiable values (707.9b).
     CopyOf(Expr, Vec<Mod>),
+    /// 707.9e, 707.9f: an additional effect of the copy effect in the same rule: it enters with
+    /// this many more counters of a kind, if what it would be matches.
+    CopyEntersWith(alloc::string::String, Expr, Option<Pred>),
     /// Layer 6: gain one of the effect source's card's own hidden abilities (by index).
     GrantOwn(u16),
     /// Layer 6: gain an ability of the effect source's card (an inline quoted ability the
