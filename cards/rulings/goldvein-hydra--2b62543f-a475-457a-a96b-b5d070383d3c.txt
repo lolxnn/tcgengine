@@ -1,0 +1,5 @@
+name: Goldvein Hydra
+oracle_id: 2b62543f-a475-457a-a96b-b5d070383d3c
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Use Goldvein Hydra's power as it last existed on the battlefield to determine how many Treasure tokens to create.

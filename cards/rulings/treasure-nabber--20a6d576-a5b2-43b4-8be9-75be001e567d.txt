@@ -1,0 +1,11 @@
+name: Treasure Nabber
+oracle_id: 20a6d576-a5b2-43b4-8be9-75be001e567d
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): An artifact is "tapped for mana" when a player activates a mana ability of an artifact that includes {T} (the tap symbol). Notably, tapping an artifact to pay for a spell with the improvise keyword is not tapping that artifact for mana.
+- 2018-07-13 (wotc): If an opponent taps an artifact for mana during your turn, you'll gain control of it and keep control of it until the end of your next turn.
+- 2018-07-13 (wotc): If multiple players each control Treasure Nabbers, an artifact tapped for mana will make quite a journey. For example, if player A taps an artifact for mana during their turn, and players B and C are the next players in turn order who control Treasure Nabbers, C's ability resolves before B and C gains control of the artifact. Then B gains control of the artifact. B keeps it during their turn, and then C regains control of the artifact once B's effect expires, then A will have it back after C's expires. However, if B or C taps the artifact for mana, one of them will take it from the other. You may need to pay very careful attention to which effects are still in effect, which have expired, and who owns what.
+- 2018-07-13 (wotc): If the artifact leaves the battlefield, Treasure Nabber doesn't nab it from the zone it moved to.
+- 2018-07-13 (wotc): If you control multiple Treasure Nabbers, their effects all expire at the same time. You won't keep an artifact for any longer.
+- 2018-07-13 (wotc): In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. If that player controls any nabbed treasures, the effect giving that player control of those artifacts ends.
+- 2018-07-13 (wotc): The artifact remains tapped when you gain control of it.

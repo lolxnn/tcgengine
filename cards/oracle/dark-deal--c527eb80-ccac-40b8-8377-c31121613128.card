@@ -1,0 +1,9 @@
+(card "Dark Deal"
+  (oracle-id "c527eb80-ccac-40b8-8377-c31121613128")
+  (cost {2}{B})
+  (types sorcery)
+  ; Each player discards all the cards in their hand, then draws that many cards minus one.
+  ; (A player who discarded one card or none draws none: 107.1b, ruling.)
+  (spell
+    (as ds (together (for-each p (players) (discard (cards-in p hand)))))
+    (for-each p (players) (draw p (- (count (objects any (and (is ds) (owned-by p)))) 1)))))

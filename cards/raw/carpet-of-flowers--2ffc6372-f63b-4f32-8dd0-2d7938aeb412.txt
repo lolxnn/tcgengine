@@ -1,0 +1,7 @@
+name: Carpet of Flowers
+oracle_id: 2ffc6372-f63b-4f32-8dd0-2d7938aeb412
+layout: normal
+mana_cost: {G}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each of your main phases, if you haven't added mana with this ability this turn, you may add X mana of any one color, where X is the number of Islands target opponent controls.

@@ -1,0 +1,7 @@
+name: Ad Nauseam
+oracle_id: 981b0e21-e5e6-4a1e-bfde-679d56623f7f
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): Each time you put the revealed card into your hand and lose the appropriate amount of life, you decide whether to continue by revealing another card. You don't decide in advance how many cards to put into your hand this way.
+- 2026-03-20 (wotc): If a card in a player's library has {X} in its mana cost, X is 0 for the purpose of determining its mana value.
+- 2026-03-20 (wotc): You may continue to reveal cards with Ad Nauseam even if your life total has been reduced to 0 or less. If you continue, you will continue to lose life, dropping your life total into negative numbers. As soon as you stop, you'll lose the game as a state-based action.

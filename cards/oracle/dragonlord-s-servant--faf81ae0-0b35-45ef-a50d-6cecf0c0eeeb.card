@@ -1,0 +1,8 @@
+(card "Dragonlord's Servant"
+  (oracle-id "faf81ae0-0b35-45ef-a50d-6cecf0c0eeeb")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 1 3)
+  ; Dragon spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype dragon) (controlled-by you)) 1)))

@@ -1,0 +1,5 @@
+name: Ominous Seas
+oracle_id: 58ea9b0a-1bef-4ccb-acb7-f03c8daf3df3
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If a spell or ability causes you to put cards into your hand without specifically using the word “draw,” it’s not a card drawn.

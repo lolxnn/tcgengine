@@ -1,0 +1,11 @@
+name: Goldvein Hydra
+oracle_id: 2b62543f-a475-457a-a96b-b5d070383d3c
+layout: normal
+mana_cost: {X}{G}
+type_line: Creature — Hydra
+power/toughness: 0/0
+oracle_text:
+  Vigilance, trample, haste
+  This creature enters with X +1/+1 counters on it.
+  When this creature dies, create a number of tapped Treasure tokens equal to its power.
+keywords: Vigilance, Treasure, Haste, Trample

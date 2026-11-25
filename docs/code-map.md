@@ -147,7 +147,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/interp/eval.rs`** (1171 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
   - types: `Departed`
   - fns: `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `enters_trigger`, `cast_x`, `power_or_lki`, `controller_or_lki`, `matches`, `matches_in`, `count_turn_matches`, `with_departed`, `players_now`, `drop`, `names_of`
-- **`src/interp/exec.rs`** (982 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
+- **`src/interp/exec.rs`** (993 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
   - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `ask_wait`, `start_pay`, `capture`, `handle_program`, `retarget_events`, `spell_targets`, `ask_new_target`, `grant_args_now`
 - **`src/interp/mod.rs`** (461 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Acted`, `Prog`, `ProgFrame`
@@ -178,7 +178,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/subtypes.rs`** (222 lines): Subtype sets (205.3), generated from `docs/cr/cr.txt` (CR effective Nov 6, 2026) by the list in each rule; `subtype_sets_match_the_cr` (tcg-harness) checks them against the CR.
   - types: `SubtypeSet`
   - fns: `normalized`, `correlated`, `set_of`
-- **`src/triggers.rs`** (1571 lines): Triggered abilities (v0.5 §5.6; 603).
+- **`src/triggers.rs`** (1596 lines): Triggered abilities (v0.5 §5.6; 603).
   - types: `Listener`, `Before`, `Seen`
   - fns: `looks_back`, `from_anywhere`, `looked_back_at`, `step_name`, `monarch_draw`, `monarch_steal`, `kernel_only`, `triggerable`, `seen`, `history_kind`, `history_objects`, `paired_with`, `paired_with_by`, `cast_zone`, `listeners`, `listeners_among`, `state_triggers`, `state_triggers_among`, `state_trigger_times`, `before_batch`, `before_control_change`, `remember_history`, `match_triggers`, `trigger_times`, `chapter_crossed`, `chapters`, `once_ok`, `trigger_matches`, `next_triggers`, `step_triggers`, `put_trigger`, `choose_trigger_event`, `drop_trigger`, `nth_of_turn`, `every_triggerable_kind_can_match`
 - **`src/value.rs`** (163 lines): Runtime values of program bindings (ir-v2 §6.2).

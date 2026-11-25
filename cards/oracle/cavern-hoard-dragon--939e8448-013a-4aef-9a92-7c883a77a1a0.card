@@ -1,0 +1,16 @@
+(card "Cavern-Hoard Dragon"
+  (oracle-id "939e8448-013a-4aef-9a92-7c883a77a1a0")
+  (cost {7}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 6 6)
+  ; This spell costs {X} less to cast, where X is the greatest number of artifacts an opponent controls.
+  (static :zone stack
+    (cost-reduction (is this) (max-over p (opponents) (count (permanents (and artifact (controlled-by p)))))))
+  ; Flying, trample, haste
+  (keyword flying)
+  (keyword trample)
+  (keyword haste)
+  ; Whenever this creature deals combat damage to a player, you create a Treasure token for each artifact that player controls.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (create-treasures (count (permanents (and artifact (controlled-by p)))))))

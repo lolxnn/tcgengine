@@ -1,0 +1,12 @@
+(card "Bulk Up"
+  (oracle-id "fade8af0-5fdb-4237-9dd6-48bfd1d62767")
+  (cost {1}{R})
+  (types instant)
+  ; Double target creature's power until end of turn.
+  ; (701.10b: +X/+0, X its power as the spell resolves.)
+  (spell
+    (target t (permanents creature))
+    (let n (power t))
+    (effect :end-of-turn (affect t (modify-pt n 0))))
+  ; Flashback {4}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {4}{R}{R}))

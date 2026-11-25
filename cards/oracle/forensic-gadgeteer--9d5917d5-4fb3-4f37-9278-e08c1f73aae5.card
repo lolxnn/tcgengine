@@ -1,0 +1,10 @@
+(card "Forensic Gadgeteer"
+  (oracle-id "9d5917d5-4fb3-4f37-9278-e08c1f73aae5")
+  (cost {2}{U})
+  (types creature)
+  (subtypes vedalken artificer detective)
+  (pt 2 3)
+  ; Whenever you cast an artifact spell, investigate.
+  (triggered (casts s artifact :by you) (investigate))
+  ; Activated abilities of artifacts you control cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.
+  (static (ability-cost-reduction (and artifact (in-zone battlefield) (controlled-by you)) 1 :min-one)))

@@ -1,0 +1,11 @@
+(card "Soul-Guide Lantern"
+  (oracle-id "1b5e6560-ff2e-4475-96cb-63f64c8a86db")
+  (cost {1})
+  (types artifact)
+  ; When this artifact enters, exile target card from a graveyard.
+  (triggered (enters x (is this)) (target t (objects graveyard any)) (exile t))
+  ; {T}, Sacrifice this artifact: Exile each opponent's graveyard.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (exile (cards-in (opponents) graveyard)))
+  ; {1}, {T}, Sacrifice this artifact: Draw a card.
+  (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) (draw you 1)))

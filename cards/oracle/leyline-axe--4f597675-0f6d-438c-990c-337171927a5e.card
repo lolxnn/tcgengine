@@ -1,0 +1,11 @@
+(card "Leyline Axe"
+  (oracle-id "4f597675-0f6d-438c-990c-337171927a5e")
+  (cost {4})
+  (types artifact)
+  (subtypes equipment)
+  ; If this card is in your opening hand, you may begin the game with it on the battlefield.
+  (opening-hand (move this :to battlefield))
+  ; Equipped creature gets +1/+1 and has double strike and trample.
+  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword double-strike)) (add-ability (keyword trample))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

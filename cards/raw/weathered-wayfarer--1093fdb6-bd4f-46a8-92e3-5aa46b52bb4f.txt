@@ -1,0 +1,8 @@
+name: Weathered Wayfarer
+oracle_id: 1093fdb6-bd4f-46a8-92e3-5aa46b52bb4f
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Nomad Cleric
+power/toughness: 1/1
+oracle_text:
+  {W}, {T}: Search your library for a land card, reveal it, put it into your hand, then shuffle. Activate only if an opponent controls more lands than you.

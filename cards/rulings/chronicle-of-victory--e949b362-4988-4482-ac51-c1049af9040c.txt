@@ -1,0 +1,7 @@
+name: Chronicle of Victory
+oracle_id: e949b362-4988-4482-ac51-c1049af9040c
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): Chronicle of Victory's last ability resolves before the spell that causes it to trigger. The ability will resolve even if that spell is countered or otherwise leaves the stack.
+- 2025-11-17 (wotc): The choice of creature type is made as Chronicle of Victory enters. Players can't take any actions between the time the choice is made and the time the appropriate creatures begin to get +2/+2.
+- 2025-11-17 (wotc): You must choose an existing creature type, such as Goblin or Elemental. Card types such as artifact and supertypes such as legendary can't be chosen.

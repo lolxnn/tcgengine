@@ -1,0 +1,7 @@
+name: Grisly Salvage
+oracle_id: a89ebf63-63c9-42cd-98b4-ec852cd9b0a8
+layout: normal
+mana_cost: {B}{G}
+type_line: Instant
+oracle_text:
+  Reveal the top five cards of your library. You may put a creature or land card from among them into your hand. Put the rest into your graveyard.

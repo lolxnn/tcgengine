@@ -1,0 +1,5 @@
+name: Dark Deal
+oracle_id: c527eb80-ccac-40b8-8377-c31121613128
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): If a player had one card or no cards in their hand, that player won't draw any cards.

@@ -1,0 +1,11 @@
+name: Cloud of Faeries
+oracle_id: adc1f3b4-cce7-42c9-a208-dbab1d1924f5
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Faerie
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature enters, untap up to two lands.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Flying, Cycling

@@ -1,0 +1,5 @@
+name: Cloud of Faeries
+oracle_id: adc1f3b4-cce7-42c9-a208-dbab1d1924f5
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): You choose which lands to untap as the triggered ability resolves. They aren't targeted, and they don't have to be lands that you control.

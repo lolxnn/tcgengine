@@ -1,0 +1,10 @@
+name: Dragonlord's Servant
+oracle_id: faf81ae0-0b35-45ef-a50d-6cecf0c0eeeb
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): Dragonlord's Servant can't reduce the colored mana requirement of a Dragon spell you cast.
+- 2015-02-25 (wotc): If there are any additional costs to cast a Dragon spell, apply those before applying Dragonlord's Servant and any other cost reductions.
+- 2015-02-25 (wotc): The ability can apply to alternative costs to cast a Dragon spell.
+- 2015-02-25 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost (such as a flashback cost) you're paying, add any cost increases, then apply any cost reductions. The mana value of the spell is determined only by its mana cost, no matter what the total cost to cast the spell was.
+- 2024-11-08 (wotc): Dragonlord's Servant's ability can't reduce the amount of colored mana you pay for a spell. It reduces only the generic mana component of that spell.
+- 2024-11-08 (wotc): Dragonlord's Servant's ability doesn't change the mana cost or mana value of any spell. It changes only the total cost you pay to cast Dragon spells.

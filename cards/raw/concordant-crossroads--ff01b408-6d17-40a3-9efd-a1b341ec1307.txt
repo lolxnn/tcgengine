@@ -1,0 +1,7 @@
+name: Concordant Crossroads
+oracle_id: ff01b408-6d17-40a3-9efd-a1b341ec1307
+layout: normal
+mana_cost: {G}
+type_line: World Enchantment
+oracle_text:
+  All creatures have haste.

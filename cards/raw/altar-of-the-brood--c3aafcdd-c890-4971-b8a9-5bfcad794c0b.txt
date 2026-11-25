@@ -1,0 +1,8 @@
+name: Altar of the Brood
+oracle_id: c3aafcdd-c890-4971-b8a9-5bfcad794c0b
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  Whenever another permanent you control enters, each opponent mills a card.
+keywords: Mill

@@ -1,0 +1,6 @@
+name: Time Wipe
+oracle_id: 36c78a5f-0148-4596-a346-f8e35037b694
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): If you control no creatures, you simply destroy all creatures.
+- 2019-05-03 (wotc): You chose which creature to return to its owner's hand while Time Wipe is resolving. No player may take any actions between the time you choose the creature to return and the time other creatures are destroyed.

@@ -1,0 +1,10 @@
+name: Leyline Axe
+oracle_id: 4f597675-0f6d-438c-990c-337171927a5e
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Equipment
+oracle_text:
+  If this card is in your opening hand, you may begin the game with it on the battlefield.
+  Equipped creature gets +1/+1 and has double strike and trample.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

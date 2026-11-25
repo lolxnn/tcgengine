@@ -1,0 +1,8 @@
+name: Corpse Knight
+oracle_id: 0c77b805-728d-4ae4-88a9-223f4b7b52e0
+layout: normal
+mana_cost: {W}{B}
+type_line: Creature — Zombie Knight
+power/toughness: 2/2
+oracle_text:
+  Whenever another creature you control enters, each opponent loses 1 life.

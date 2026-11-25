@@ -1,0 +1,8 @@
+name: Key to the City
+oracle_id: a242c9bf-dab6-4996-bb3a-b4356f9ed0c9
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}, Discard a card: Up to one target creature can't be blocked this turn.
+  Whenever this artifact becomes untapped, you may pay {2}. If you do, draw a card.

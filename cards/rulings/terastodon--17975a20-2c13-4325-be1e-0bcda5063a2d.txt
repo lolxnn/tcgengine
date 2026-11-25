@@ -1,0 +1,6 @@
+name: Terastodon
+oracle_id: 17975a20-2c13-4325-be1e-0bcda5063a2d
+source: Scryfall rulings API
+
+- 2010-03-01 (wotc): The targeted permanents may be controlled by different players.
+- 2013-07-01 (wotc): If a targeted permanent has indestructible or regenerates, its controller won't get an Elephant token for it. Similarly, if the targeted permanent is destroyed but a replacement effect moves it to a different zone instead of its owner's graveyard, its controller won't get an Elephant token for it.

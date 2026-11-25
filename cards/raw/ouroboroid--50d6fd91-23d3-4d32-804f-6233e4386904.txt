@@ -1,0 +1,8 @@
+name: Ouroboroid
+oracle_id: 50d6fd91-23d3-4d32-804f-6233e4386904
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Plant Wurm
+power/toughness: 1/3
+oracle_text:
+  At the beginning of combat on your turn, put X +1/+1 counters on each creature you control, where X is this creature's power.

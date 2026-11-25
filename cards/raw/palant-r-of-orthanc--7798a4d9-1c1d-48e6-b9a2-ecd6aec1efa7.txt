@@ -1,0 +1,8 @@
+name: Palantír of Orthanc
+oracle_id: 7798a4d9-1c1d-48e6-b9a2-ecd6aec1efa7
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact
+oracle_text:
+  At the beginning of your end step, put an influence counter on Palantír of Orthanc and scry 2. Then target opponent may have you draw a card. If that player doesn't, you mill X cards, where X is the number of influence counters on Palantír of Orthanc, and that player loses life equal to the total mana value of those cards.
+keywords: Mill, Scry

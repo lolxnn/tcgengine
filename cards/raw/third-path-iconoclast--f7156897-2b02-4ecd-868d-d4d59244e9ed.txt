@@ -1,0 +1,8 @@
+name: Third Path Iconoclast
+oracle_id: f7156897-2b02-4ecd-868d-d4d59244e9ed
+layout: normal
+mana_cost: {U}{R}
+type_line: Creature — Human Monk
+power/toughness: 2/1
+oracle_text:
+  Whenever you cast a noncreature spell, create a 1/1 colorless Soldier artifact creature token.

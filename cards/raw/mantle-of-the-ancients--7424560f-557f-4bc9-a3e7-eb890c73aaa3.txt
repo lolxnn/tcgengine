@@ -1,0 +1,10 @@
+name: Mantle of the Ancients
+oracle_id: 7424560f-557f-4bc9-a3e7-eb890c73aaa3
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature you control
+  When this Aura enters, return any number of target Aura and/or Equipment cards from your graveyard to the battlefield attached to enchanted creature.
+  Enchanted creature gets +1/+1 for each Aura and Equipment attached to it.
+keywords: Enchant

@@ -1,0 +1,11 @@
+(card "Imperious Perfect"
+  (oracle-id "3fa71348-fa4d-4f39-a451-cf1570591991")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 2 2)
+  ; Other Elves you control get +1/+1.
+  (static (affect (permanents (and (subtype elf) other (controlled-by you))) (modify-pt 1 1)))
+  ; {G}, {T}: Create a 1/1 green Elf Warrior creature token.
+  (activated (cost {G} (tap))
+    (create-tokens 1 (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))))

@@ -1,0 +1,9 @@
+name: Drown in the Loch
+oracle_id: 0f264e5b-264e-4e97-9a8d-8ae1d6a286ce
+layout: normal
+mana_cost: {U}{B}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Counter target spell with mana value less than or equal to the number of cards in its controller's graveyard.
+  • Destroy target creature with mana value less than or equal to the number of cards in its controller's graveyard.

@@ -1,0 +1,6 @@
+name: Keeper of the Accord
+oracle_id: 49b9a3ac-d245-431a-bf40-64d1b8dc2b91
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Both triggered abilities trigger at the same time. You may put them on the stack in either order.
+- 2020-11-10 (wotc): If the opponent doesn't control more creatures than you as their end step begins, the first ability won't trigger. The same is true for lands and the second ability. Each of those abilities will check again when it tries to resolve. If the opponent no longer controls more creatures (or lands) than you, the ability won't resolve and will have no effect.

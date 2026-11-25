@@ -1,0 +1,11 @@
+name: Chandra, Torch of Defiance
+oracle_id: 12cc800c-c7be-4811-8207-fd01a99cc892
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Planeswalker — Chandra
+loyalty: 4
+oracle_text:
+  +1: Exile the top card of your library. You may cast that card. If you don't, Chandra deals 2 damage to each opponent.
+  +1: Add {R}{R}.
+  −3: Chandra deals 4 damage to target creature.
+  −7: You get an emblem with "Whenever you cast a spell, this emblem deals 5 damage to any target."

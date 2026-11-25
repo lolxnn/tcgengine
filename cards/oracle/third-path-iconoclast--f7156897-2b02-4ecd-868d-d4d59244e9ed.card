@@ -1,0 +1,9 @@
+(card "Third Path Iconoclast"
+  (oracle-id "f7156897-2b02-4ecd-868d-d4d59244e9ed")
+  (cost {U}{R})
+  (types creature)
+  (subtypes human monk)
+  (pt 2 1)
+  ; Whenever you cast a noncreature spell, create a 1/1 colorless Soldier artifact creature token.
+  (triggered (casts s (not creature) :by you)
+    (create-tokens 1 (token "Soldier" (types artifact creature) (subtypes soldier) (pt 1 1)))))

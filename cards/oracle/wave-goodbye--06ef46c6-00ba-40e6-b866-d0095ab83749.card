@@ -1,0 +1,6 @@
+(card "Wave Goodbye"
+  (oracle-id "06ef46c6-00ba-40e6-b866-d0095ab83749")
+  (cost {2}{U}{U})
+  (types sorcery)
+  ; Return each creature without a +1/+1 counter on it to its owner's hand.
+  (spell (move (permanents (and creature (not (counters +1/+1 >= 1)))) :to hand)))

@@ -1,0 +1,5 @@
+name: Crawlspace
+oracle_id: 2296370c-fe34-4df6-92a5-260f1634bede
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Your opponents can still attack planeswalkers you control with any number of creatures each combat.

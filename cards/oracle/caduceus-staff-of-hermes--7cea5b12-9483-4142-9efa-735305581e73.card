@@ -1,0 +1,16 @@
+(card "Caduceus, Staff of Hermes"
+  (oracle-id "7cea5b12-9483-4142-9efa-735305581e73")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has lifelink.
+  (static (affect (enchanted) (add-ability (keyword lifelink))))
+  ; As long as you have 30 or more life, equipped creature gets +5/+5 and has indestructible and "Prevent all damage that would be dealt to this creature."
+  (static :if (>= (life you) 30)
+    (affect (enchanted)
+      (modify-pt 5 5)
+      (add-ability (keyword indestructible))
+      (add-ability (static (prevent (dealt-damage :to-object (o (is this))))))))
+  ; Equip {W}{W}
+  (activated (cost {W}{W}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

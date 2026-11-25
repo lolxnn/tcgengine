@@ -1,0 +1,12 @@
+name: Mirage Mirror
+oracle_id: 6a84eda1-7e72-4b5a-849f-b6e177565aeb
+source: Scryfall rulings API
+
+- 2017-07-14 (wotc): If Mirage Mirror becomes a copy of a legendary permanent you control, you'll put one of them into your graveyard.
+- 2017-07-14 (wotc): If Mirage Mirror becomes a copy of an Aura, it's put into its owner's graveyard unless it's somehow attached to an appropriate object or player already. If it becomes a copy of an Equipment and is attached to a creature, it'll become unattached when it becomes a non-Equipment artifact again.
+- 2017-07-14 (wotc): If Mirage Mirror becomes a creature the same turn it enters the battlefield, you can't attack with it or use any of its {T} abilities (if it gains any) unless it has haste.
+- 2017-07-14 (wotc): If Mirage Mirror copies a permanent that's copying something else, it will become whatever the target is copying.
+- 2017-07-14 (wotc): If an effect begins to apply to Mirage Mirror before it becomes a copy of another permanent, that effect will continue to apply. For example, if Mirage Mirror is activated twice in response to itself targeting first Rampaging Hippo then Frilled Sandwalla, the ability it has while it's a copy of Frilled Sandwalla can be activated and its effect will continue to apply while Mirage Mirror is a copy of Rampaging Hippo.
+- 2017-07-14 (wotc): If you activate Mirage Mirror's ability multiple times in a turn in response to itself, then each time one of those abilities resolves, it will overwrite whatever Mirage Mirror is copying. Mirage Mirror will wind up as a copy of the permanent targeted by the last ability to resolve. When the turn ends, all instances of the ability will wear off at the same time.
+- 2017-07-14 (wotc): Mirage Mirror copies the printed values of the target permanent, plus any copy effects that have been applied to it. It won't copy counters on that permanent or effects that have changed its power, toughness, types, color, or so on. Notably, it won't copy effects that made the target permanent become a creature.
+- 2017-07-14 (wotc): Once Mirage Mirror's ability resolves, it no longer has that ability.

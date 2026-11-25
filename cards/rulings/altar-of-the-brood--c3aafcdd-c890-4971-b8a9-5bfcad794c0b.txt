@@ -1,0 +1,5 @@
+name: Altar of the Brood
+oracle_id: c3aafcdd-c890-4971-b8a9-5bfcad794c0b
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): If Altar of the Brood enters the battlefield under your control at the same time as other permanents, its ability will trigger for each of those permanents.

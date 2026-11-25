@@ -709,7 +709,7 @@ impl Game {
                 }
                 // 603.2d (S1): suppression first, then additional times.
                 let rules = if old { &before.projection.events } else { &projection.events };
-                let times = self.trigger_times(rules, Some(l.source), *cause, e, &before, old);
+                let mut times = self.trigger_times(rules, Some(l.source), pattern, (*cause, e), &before, old);
                 if times == 0 {
                     continue;
                 }
@@ -717,6 +717,23 @@ impl Game {
                     let key = pattern.player.filter(|_| per_player).and_then(|b| env.get(b.0 as usize).cloned());
                     if per_player && batch_done.iter().any(|(x, k)| x == l && *k == key) {
                         continue;
+                    }
+                    // Any of the batch's events that make it trigger may be the one that has it trigger
+                    // again (Teysa Karlov: an artifact and a creature put into a graveyard at once).
+                    if rules.iter().any(|r| matches!(r.rule, Rule::TriggerMod { .. })) {
+                        for (c2, e2) in applied.iter().skip(k + 1) {
+                            let mut env2 = alloc::vec![Value::None; env.len()];
+                            env2[..l.args.len()].clone_from_slice(&l.args);
+                            if self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, before.seen(pattern, e2))
+                                && pattern
+                                    .player
+                                    .filter(|_| per_player)
+                                    .is_none_or(|b| env2.get(b.0 as usize) == key.as_ref())
+                            {
+                                let t = self.trigger_times(rules, Some(l.source), pattern, (*c2, e2), &before, old);
+                                times = times.max(t);
+                            }
+                        }
                     }
                     batch_done.push((l.clone(), key));
                 }
@@ -769,7 +786,7 @@ impl Game {
                 // 603.2d, 603.7: a triggered ability too, though no ability of a permanent.
                 let back = class == Some(true) || looks_back(&d.pattern, e);
                 let rules = if back { &before.projection.events } else { &projection.events };
-                let times = self.trigger_times(rules, None, *cause, e, &before, back);
+                let times = self.trigger_times(rules, None, &d.pattern, (*cause, e), &before, back);
                 if times == 0 {
                     continue;
                 }
@@ -865,14 +882,22 @@ impl Game {
         &self,
         rules: &[crate::chars::EventRule],
         source: Option<ObjectId>,
-        cause: Cause,
-        e: &Event,
+        pattern: &tcg_ir::EventPattern,
+        (cause, e): (Cause, &Event),
         before: &Before,
         back: bool,
     ) -> u32 {
         let mut times = 1;
         for m in rules {
             let Rule::TriggerMod { pattern: mp, sources, action } = &m.rule else { continue };
+            // What triggers on a permanent being sacrificed or destroyed triggers on what causes it to
+            // die, not on its dying (Teysa Karlov's ruling of 2019-01-25).
+            if let Some(mp) = mp
+                && matches!(pattern.cause, Some(PatCause::Sacrifice | PatCause::Destroy))
+                && mp.cause != pattern.cause
+            {
+                continue;
+            }
             let mut menv = m.env.clone();
             menv.resize(menv.len().max(16), Value::None);
             if let Some(mp) = mp

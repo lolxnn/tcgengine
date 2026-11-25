@@ -1,0 +1,9 @@
+name: Halimar Depths
+oracle_id: 42d121a2-5266-483a-ab16-e0a8073cd6a3
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, look at the top three cards of your library, then put them back in any order.
+  {T}: Add {U}.

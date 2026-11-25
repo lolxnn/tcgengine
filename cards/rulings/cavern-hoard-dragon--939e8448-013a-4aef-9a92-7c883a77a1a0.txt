@@ -1,0 +1,8 @@
+name: Cavern-Hoard Dragon
+oracle_id: 939e8448-013a-4aef-9a92-7c883a77a1a0
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Cavern-Hoard Dragon's first ability counts only the artifacts controlled by the opponent who controls the greatest number of artifacts among your opponents. If you have an opponent who controls two artifacts and another opponent who controls three artifacts, Cavern-Hoard Dragon's mana cost would be reduced by {3}.
+- 2023-06-16 (wotc): Cavern-Hoard Dragon's last ability cares about the number of artifacts that player controls as the ability resolves.
+- 2023-06-16 (wotc): If the greatest number of artifacts an opponent controls is seven or more, Cavern-Hoard Dragon costs {R}{R} to cast.
+- 2023-06-16 (wotc): Once a player has announced that they are casting Cavern-Hoard Dragon, no player may take actions to try and change the greatest number of artifacts an opponent controls before Cavern-Hoard Dragon's cost is locked in.

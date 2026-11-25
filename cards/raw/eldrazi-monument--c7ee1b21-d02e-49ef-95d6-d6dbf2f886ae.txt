@@ -1,0 +1,8 @@
+name: Eldrazi Monument
+oracle_id: c7ee1b21-d02e-49ef-95d6-d6dbf2f886ae
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  Creatures you control get +1/+1 and have flying and indestructible.
+  At the beginning of your upkeep, sacrifice a creature. If you can't, sacrifice this artifact.

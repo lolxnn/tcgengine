@@ -1,0 +1,9 @@
+(card "Isshin, Two Heavens as One"
+  (oracle-id "65114758-9a75-43a7-96e8-0aa68faa6b24")
+  (cost {R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human samurai)
+  (pt 3 4)
+  ; If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  (static (trigger-mod (attacks x creature) :of (permanents (controlled-by you)) (additional 1))))

@@ -1,0 +1,12 @@
+(card "Fauna Shaman"
+  (oracle-id "35b8fa77-4e85-418b-b335-cd1af127075c")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf shaman)
+  (pt 2 2)
+  ; {G}, {T}, Discard a creature card: Search your library for a creature card, reveal it, put it into your hand, then shuffle.
+  (activated (cost {G} (tap) (discard d (cards-in you hand creature)))
+    (search c you library creature 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

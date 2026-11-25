@@ -1,0 +1,7 @@
+name: Darksteel Forge
+oracle_id: 9b3bec05-441f-4fdf-8b51-69fa8613fcd4
+layout: normal
+mana_cost: {9}
+type_line: Artifact
+oracle_text:
+  Artifacts you control have indestructible. (Effects that say "destroy" don't destroy them. Artifact creatures with indestructible can't be destroyed by damage.)

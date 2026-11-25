@@ -1,0 +1,13 @@
+(card "Miirym, Sentinel Wyrm"
+  (oracle-id "880fcf86-e6a9-482c-b91d-750f293127b2")
+  (cost {3}{G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon spirit)
+  (pt 6 6)
+  ; Flying, ward {2}
+  (keyword flying)
+  (keyword ward {2})
+  ; Whenever another nontoken Dragon you control enters, create a token that's a copy of it, except the token isn't legendary.
+  (triggered (enters x (and (subtype dragon) other (not token) (controlled-by you)))
+    (create-token-copy x :except ((remove-supertypes legendary)))))

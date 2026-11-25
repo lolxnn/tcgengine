@@ -1,0 +1,8 @@
+name: Odric, Lunarch Marshal
+oracle_id: bad76170-c773-4be5-9457-20dc9f745cb4
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/3
+oracle_text:
+  At the beginning of each combat, creatures you control gain first strike until end of turn if a creature you control has first strike. The same is true for flying, deathtouch, double strike, haste, hexproof, indestructible, lifelink, menace, reach, skulk, trample, and vigilance.

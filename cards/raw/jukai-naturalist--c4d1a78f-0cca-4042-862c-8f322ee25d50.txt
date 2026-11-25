@@ -1,0 +1,10 @@
+name: Jukai Naturalist
+oracle_id: c4d1a78f-0cca-4042-862c-8f322ee25d50
+layout: normal
+mana_cost: {G}{W}
+type_line: Enchantment Creature — Human Monk
+power/toughness: 2/2
+oracle_text:
+  Lifelink
+  Enchantment spells you cast cost {1} less to cast.
+keywords: Lifelink

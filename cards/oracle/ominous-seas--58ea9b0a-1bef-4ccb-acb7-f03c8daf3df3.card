@@ -1,0 +1,11 @@
+(card "Ominous Seas"
+  (oracle-id "58ea9b0a-1bef-4ccb-acb7-f03c8daf3df3")
+  (cost {1}{U})
+  (types enchantment)
+  ; Whenever you draw a card, put a foreshadow counter on this enchantment.
+  (triggered (draws you) (put-counters this foreshadow 1))
+  ; Remove eight foreshadow counters from this enchantment: Create an 8/8 blue Kraken creature token.
+  (activated (cost (remove-counters foreshadow 8))
+    (create-tokens 1 (token "Kraken" (types creature) (subtypes kraken) (colors blue) (pt 8 8))))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

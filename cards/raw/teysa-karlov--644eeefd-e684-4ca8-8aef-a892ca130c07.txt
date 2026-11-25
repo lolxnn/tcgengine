@@ -1,0 +1,9 @@
+name: Teysa Karlov
+oracle_id: 644eeefd-e684-4ca8-8aef-a892ca130c07
+layout: normal
+mana_cost: {2}{W}{B}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 2/4
+oracle_text:
+  If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  Creature tokens you control have vigilance and lifelink.

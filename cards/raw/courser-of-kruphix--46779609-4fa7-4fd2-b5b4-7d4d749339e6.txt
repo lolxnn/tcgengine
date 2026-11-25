@@ -1,0 +1,11 @@
+name: Courser of Kruphix
+oracle_id: 46779609-4fa7-4fd2-b5b4-7d4d749339e6
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Enchantment Creature — Centaur
+power/toughness: 2/4
+oracle_text:
+  Play with the top card of your library revealed.
+  You may play lands from the top of your library.
+  Landfall — Whenever a land you control enters, you gain 1 life.
+keywords: Landfall

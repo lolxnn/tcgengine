@@ -1,0 +1,12 @@
+(card "Flare of Denial"
+  (oracle-id "437cfd16-94bc-43ba-afd8-e9e9d028a4ca")
+  (cost {1}{U}{U})
+  (types instant)
+  ; You may sacrifice a nontoken blue creature rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (sacrifice s (permanents (and creature (not token) (color blue) (controlled-by you))))))))
+  ; Counter target spell.
+  (spell (target s (spells)) (counter s)))

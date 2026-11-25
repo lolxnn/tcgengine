@@ -1,0 +1,15 @@
+(card "Iroas, God of Victory"
+  (oracle-id "36041cf2-159f-4809-9377-930ac4db545f")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 7 4)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to red and white is less than seven, Iroas isn't a creature.
+  (static :if (< (devotion you red white) 7) (affect this (remove-types creature)))
+  ; Creatures you control have menace.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword menace))))
+  ; Prevent all damage that would be dealt to attacking creatures you control.
+  (static (prevent (dealt-damage :to-object (o (and creature attacking (controlled-by you)))))))

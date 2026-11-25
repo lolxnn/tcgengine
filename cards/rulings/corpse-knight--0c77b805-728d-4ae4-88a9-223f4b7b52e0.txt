@@ -1,0 +1,5 @@
+name: Corpse Knight
+oracle_id: 0c77b805-728d-4ae4-88a9-223f4b7b52e0
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): In a Two-Headed Giant game, Corpse Knight's ability causes the opposing team to lose 1 life twice.

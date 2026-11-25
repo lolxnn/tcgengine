@@ -1,0 +1,7 @@
+name: Mantle of the Ancients
+oracle_id: 7424560f-557f-4bc9-a3e7-eb890c73aaa3
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): As the enters-the-battlefield ability is resolving, any targets that couldn't be legally attached to the creature enchanted by Mantle of the Ancients stay in your graveyard.
+- 2021-07-23 (wotc): If Mantle of the Ancients becomes attached to a different creature in response to its enters-the-battlefield ability, the creature it's attached to as that ability is resolving is the "enchanted creature," even though you used the original enchanted creature to choose targets. This means some of those targets may become illegal.
+- 2021-07-23 (wotc): If Mantle of the Ancients leaves the battlefield before its enters-the-battlefield ability resolves, the last permanent it was attached to before leaving the battlefield is the "enchanted creature" (even if that permanent is no longer a creature).

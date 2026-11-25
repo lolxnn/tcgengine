@@ -1,0 +1,7 @@
+name: Lifecrafter's Bestiary
+oracle_id: 5f2a3797-28aa-4c7a-ba2b-fd243a1747fd
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): Lifecrafter's Bestiary's second triggered ability resolves before the spell that caused it to trigger. The ability will resolve even if that spell is countered.
+- 2017-02-09 (wotc): The draw step is after the upkeep step, so you'll scry 1 before you draw for the turn.
+- 2017-02-09 (wotc): While resolving Lifecrafter's Bestiary's second triggered ability, you can't pay {G} multiple times to draw multiple cards.

@@ -1,0 +1,11 @@
+(card "Coiling Oracle"
+  (oracle-id "69fd4ddf-9ed8-4c56-bef3-9944daf05e4f")
+  (cost {G}{U})
+  (types creature)
+  (subtypes snake elf druid)
+  (pt 1 1)
+  ; When this creature enters, reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put that card into your hand.
+  (triggered (enters x (is this))
+    (choose c (top-of-library you 1) :by you)
+    (reveal c)
+    (if (holds c land) (move c :to battlefield) :else (move c :to hand))))

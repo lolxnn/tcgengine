@@ -1,0 +1,8 @@
+(card "Cover of Darkness"
+  (oracle-id "d78654fc-7d90-40ce-9c36-a211424d1a88")
+  (cost {1}{B})
+  (types enchantment)
+  ; As this enchantment enters, choose a creature type.
+  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; Creatures of the chosen type have fear. (They can't be blocked except by artifact creatures and/or black creatures.)
+  (static (affect (permanents (and creature (subtype-value (chosen)))) (add-ability (keyword fear)))))

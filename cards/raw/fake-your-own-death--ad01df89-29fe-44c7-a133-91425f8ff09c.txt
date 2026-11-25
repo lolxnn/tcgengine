@@ -1,0 +1,8 @@
+name: Fake Your Own Death
+oracle_id: ad01df89-29fe-44c7-a133-91425f8ff09c
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Until end of turn, target creature gets +2/+0 and gains "When this creature dies, return it to the battlefield tapped under its owner's control and you create a Treasure token." (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

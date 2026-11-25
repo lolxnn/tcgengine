@@ -1,0 +1,10 @@
+name: Binding the Old Gods
+oracle_id: 4050e5b3-07c2-461c-9852-a2c081c0198d
+layout: saga
+mana_cost: {2}{B}{G}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Destroy target nonland permanent an opponent controls.
+  II — Search your library for a Forest card, put it onto the battlefield tapped, then shuffle.
+  III — Creatures you control gain deathtouch until end of turn.

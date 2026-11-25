@@ -1,0 +1,7 @@
+name: Sigil of the Empty Throne
+oracle_id: 3b9b5b22-5a7d-4e37-a870-ca0f0efa4f36
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast an enchantment spell, create a 4/4 white Angel creature token with flying.

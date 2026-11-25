@@ -1,0 +1,5 @@
+name: Skirk Prospector
+oracle_id: c18013e4-0b99-44e3-a2b2-027ace68723a
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): You can sacrifice any Goblin you control to activate Skirk Prospector’s activated ability, including Skirk Prospector itself. Note that once you sacrifice Skirk Prospector, you won’t be able to activate its ability again, so if you’d like to sacrifice multiple Goblins including Skirk Prospector for mana, be sure to sacrifice Skirk Prospector last.

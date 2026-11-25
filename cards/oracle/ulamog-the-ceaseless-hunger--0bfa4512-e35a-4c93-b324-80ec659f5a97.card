@@ -1,0 +1,16 @@
+(card "Ulamog, the Ceaseless Hunger"
+  (oracle-id "0bfa4512-e35a-4c93-b324-80ec659f5a97")
+  (cost {10})
+  (supertypes legendary)
+  (types creature)
+  (subtypes eldrazi)
+  (pt 10 10)
+  ; When you cast this spell, exile two target permanents.
+  (triggered (casts s (is this)) :zone stack
+    (target t (permanents) :count 2)
+    (exile t))
+  ; Indestructible
+  (keyword indestructible)
+  ; Whenever Ulamog attacks, defending player exiles the top twenty cards of their library.
+  (triggered (attacks x (is this))
+    (exile (top-of-library (defending-player x) 20))))

@@ -1,0 +1,12 @@
+name: Staff of Compleation
+oracle_id: 11c7662f-e688-40a6-98fd-6ae89d231b44
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}, Pay 1 life: Destroy target permanent you own.
+  {T}, Pay 2 life: Add one mana of any color.
+  {T}, Pay 3 life: Proliferate.
+  {T}, Pay 4 life: Draw a card.
+  {5}: Untap this artifact.
+keywords: Proliferate

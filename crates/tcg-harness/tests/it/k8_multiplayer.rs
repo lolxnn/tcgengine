@@ -364,3 +364,42 @@ fn a_creature_entering_attacking_may_attack_a_planeswalker() {
     assert_eq!(life(&d, P1), 18, "only Geist's damage reached the player");
     assert_eq!(on_battlefield(&d, jace), None, "4 damage to Jace (loyalty 4): put into the graveyard");
 }
+
+/// Targeted players choose in turn order, whatever the order they were targeted in.
+/// CR: 101.4
+#[test]
+fn targeted_players_choose_in_turn_order() {
+    let two = || Spec { battlefield: vec!["Runeclaw Bear", "Elite Vanguard"], ..Spec::default() };
+    let mut d = sides(
+        Spec { battlefield: vec!["Priest of Forgotten Gods", "Runeclaw Bear", "Elite Vanguard"], ..Spec::default() },
+        two(),
+        two(),
+    );
+    main_with_priority(&mut d);
+    let activate = legal(&d).into_iter().find(|r| matches!(r, Response::Activate { .. })).expect("activate");
+    d.answer(activate);
+    let mut choosers = Vec::new();
+    for _ in 0..40 {
+        if d.game.stack_len() == 0 && life(&d, P2) == 18 && choosers.len() == 2 {
+            break;
+        }
+        let l = legal(&d);
+        let target = |p| Response::Target(TargetChoice::Player(p));
+        let r = if l.contains(&target(P2)) {
+            target(P2)
+        } else if l.contains(&target(P1)) {
+            target(P1)
+        } else if l.contains(&Response::Done) {
+            Response::Done
+        } else if l.contains(&Response::Pass) {
+            Response::Pass
+        } else {
+            if d.decider() != P0 {
+                choosers.push(d.decider());
+            }
+            l[0].clone()
+        };
+        d.answer(r);
+    }
+    assert_eq!(choosers, vec![P1, P2]);
+}

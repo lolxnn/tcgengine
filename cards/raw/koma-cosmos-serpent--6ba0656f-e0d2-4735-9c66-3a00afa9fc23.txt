@@ -1,0 +1,12 @@
+name: Koma, Cosmos Serpent
+oracle_id: 6ba0656f-e0d2-4735-9c66-3a00afa9fc23
+layout: normal
+mana_cost: {3}{G}{G}{U}{U}
+type_line: Legendary Creature — Serpent
+power/toughness: 6/6
+oracle_text:
+  This spell can't be countered.
+  At the beginning of each upkeep, create a 3/3 blue Serpent creature token named Koma's Coil.
+  Sacrifice another Serpent: Choose one —
+  • Tap target permanent. Its activated abilities can't be activated this turn.
+  • Koma gains indestructible until end of turn.

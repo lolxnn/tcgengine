@@ -1,0 +1,6 @@
+(card "Darksteel Forge"
+  (oracle-id "9b3bec05-441f-4fdf-8b51-69fa8613fcd4")
+  (cost {9})
+  (types artifact)
+  ; Artifacts you control have indestructible. (Effects that say "destroy" don't destroy them. Artifact creatures with indestructible can't be destroyed by damage.)
+  (static (affect (permanents (and artifact (controlled-by you))) (add-ability (keyword indestructible)))))

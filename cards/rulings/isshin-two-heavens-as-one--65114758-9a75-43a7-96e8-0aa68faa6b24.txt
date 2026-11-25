@@ -1,0 +1,6 @@
+name: Isshin, Two Heavens as One
+oracle_id: 65114758-9a75-43a7-96e8-0aa68faa6b24
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): Isshin's effect doesn't copy the triggered ability; it just causes the ability to trigger twice. Any choices made as you put the ability onto the stack, such as modes and targets, are made separately for each instance of the ability. Any choices made on resolution are also made individually.
+- 2022-02-18 (wotc): Isshin, Two Heavens as One's ability affects only triggered abilities with conditions that are directly related to attacking, such as “whenever [this creature] attacks” or “whenever you attack with one or more creatures.” It does not affect triggered abilities with other trigger conditions, such as “whenever [this creature] becomes tapped.”

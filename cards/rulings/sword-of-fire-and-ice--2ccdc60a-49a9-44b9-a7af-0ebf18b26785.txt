@@ -1,0 +1,5 @@
+name: Sword of Fire and Ice
+oracle_id: 2ccdc60a-49a9-44b9-a7af-0ebf18b26785
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If the chosen target is an illegal target by the time the triggered ability tries to resolve, the ability won't resolve. You won't draw a card.

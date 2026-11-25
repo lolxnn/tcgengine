@@ -1,0 +1,16 @@
+(card "Eldrazi Monument"
+  (oracle-id "c7ee1b21-d02e-49ef-95d6-d6dbf2f886ae")
+  (cost {5})
+  (types artifact)
+  ; Creatures you control get +1/+1 and have flying and indestructible.
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (modify-pt 1 1)
+      (add-ability (keyword flying))
+      (add-ability (keyword indestructible))))
+  ; At the beginning of your upkeep, sacrifice a creature. If you can't, sacrifice this artifact.
+  (triggered (step-begins upkeep :of you)
+    (choose c (permanents (and creature (controlled-by you))) :by you)
+    (as s (sacrifice c))
+    (if (not (exists s))
+      (sacrifice this))))

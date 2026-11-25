@@ -1,0 +1,7 @@
+name: Time Wipe
+oracle_id: 36c78a5f-0148-4596-a346-f8e35037b694
+layout: normal
+mana_cost: {2}{W}{W}{U}
+type_line: Sorcery
+oracle_text:
+  Return a creature you control to its owner's hand, then destroy all creatures.

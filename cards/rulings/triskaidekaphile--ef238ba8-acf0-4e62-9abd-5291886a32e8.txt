@@ -1,0 +1,5 @@
+name: Triskaidekaphile
+oracle_id: ef238ba8-acf0-4e62-9abd-5291886a32e8
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): Triskaidekaphile's triggered ability will trigger only if you have exactly thirteen cards in your hand as your upkeep starts. If you have fewer cards in your hand, you won't be able to draw cards during your upkeep in time to cause the ability to trigger.

@@ -1,0 +1,11 @@
+name: Chandra, Torch of Defiance
+oracle_id: 12cc800c-c7be-4811-8207-fd01a99cc892
+source: Scryfall rulings API
+
+- 2026-08-21 (wotc): An effect that instructs you to "cast" a card doesn't allow you to play lands. If the card exiled with Chandra's first ability is a land card, you can't play it and Chandra deals 2 damage to each opponent.
+- 2026-08-21 (wotc): Chandra's emblem's ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.
+- 2026-08-21 (wotc): If you cast the exiled card, you do so as part of the resolution of Chandra's ability. You can't wait to cast it later in the turn. Timing permissions based on the card's type are ignored, but other restrictions (such as "Cast [this card] only during combat") are not.
+- 2026-08-21 (wotc): In a Two-Headed Giant game, Chandra's first ability causes 4 damage total to be dealt to the opposing team.
+- 2026-08-21 (wotc): Loyalty abilities can't be mana abilities. Chandra's second ability uses the stack and can be countered or otherwise responded to. Like all loyalty abilities, it can be activated only once per turn, during your main phase, when the stack is empty, and only if no other loyalty abilities of the planeswalker have been activated this turn.
+- 2026-08-21 (wotc): The emblem created by Chandra's last ability is colorless. The damage it deals is from a colorless source.
+- 2026-08-21 (wotc): You pay the costs for the exiled card if you cast it. You may pay alternative costs such as emerge rather than the card's mana cost.

@@ -1,0 +1,10 @@
+(card "Lifecrafter's Bestiary"
+  (oracle-id "5f2a3797-28aa-4c7a-ba2b-fd243a1747fd")
+  (cost {3})
+  (types artifact)
+  ; At the beginning of your upkeep, scry 1.
+  (triggered (step-begins upkeep :of you) (scry you 1))
+  ; Whenever you cast a creature spell, you may pay {G}. If you do, draw a card.
+  (triggered (casts s creature :by you)
+    (as paid (pay (cost {G}) :by you :optional))
+    (if paid (draw you 1))))

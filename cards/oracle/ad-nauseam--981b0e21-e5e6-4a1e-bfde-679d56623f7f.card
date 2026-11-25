@@ -1,0 +1,23 @@
+(card "Ad Nauseam"
+  (oracle-id "981b0e21-e5e6-4a1e-bfde-679d56623f7f")
+  (cost {3}{B}{B})
+  (types instant)
+  ; Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times.
+  ; (Whether to repeat is decided each time: ruling. The process does something at most once for each
+  ; card of the library, and goes on while every repetition so far has taken a card from it.)
+  (spell
+    (let cards (count (cards-in you library)))
+    (if (> cards 0)
+      (let first (top-of-library you 1))
+      (reveal first)
+      (let m (sum-over o first (mana-value o)))
+      (move first :to hand)
+      (lose-life you m)
+      (for-each i (- cards 1)
+        (if (= (count (cards-in you library)) (- cards i))
+          (may :by you
+            (let c (top-of-library you 1))
+            (reveal c)
+            (let n (sum-over o c (mana-value o)))
+            (move c :to hand)
+            (lose-life you n)))))))

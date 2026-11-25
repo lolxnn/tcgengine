@@ -1,0 +1,9 @@
+name: Baral, Chief of Compliance
+oracle_id: baf80db7-2ca8-4bfc-b5b6-25ed51878dd7
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 1/3
+oracle_text:
+  Instant and sorcery spells you cast cost {1} less to cast.
+  Whenever a spell or ability you control counters a spell, you may draw a card. If you do, discard a card.

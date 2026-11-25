@@ -1,0 +1,8 @@
+(card "Colossal Majesty"
+  (oracle-id "cac95494-0db0-4bec-8665-998431a6f76b")
+  (cost {2}{G})
+  (types enchantment)
+  ; At the beginning of your upkeep, if you control a creature with power 4 or greater, draw a card.
+  (triggered (step-begins upkeep :of you)
+    :if (exists (permanents (and creature (controlled-by you) (power >= 4))))
+    (draw you 1)))

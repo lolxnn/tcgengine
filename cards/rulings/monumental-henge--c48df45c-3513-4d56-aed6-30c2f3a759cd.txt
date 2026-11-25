@@ -1,0 +1,5 @@
+name: Monumental Henge
+oracle_id: c48df45c-3513-4d56-aed6-30c2f3a759cd
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): You must already control a Plains as Monumental Henge enters the battlefield for it to enter untapped. If it enters the battlefield at the same time as a Plains when you control no other Plains, it will enter tapped.

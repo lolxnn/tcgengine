@@ -1,0 +1,6 @@
+name: Carpet of Flowers
+oracle_id: 2ffc6372-f63b-4f32-8dd0-2d7938aeb412
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The ability is not a mana ability.
+- 2004-10-04 (wotc): You can target a different opponent each turn.

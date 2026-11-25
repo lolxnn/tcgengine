@@ -763,6 +763,10 @@
     (create-tokens n (token "Spirit" (types creature) (subtypes spirit) (colors white black) (pt 1 1)
       (keyword flying)))))
 
+; 702.118b Skulk: "A creature with skulk can't be blocked by creatures with greater power."
+(defkeyword skulk ()
+  (static (affect this (block-restriction (power <= (power this))))))
+
 ; 702.147a Decayed: "This creature can't block" and "When this creature attacks, sacrifice it at end of
 ; combat." (Even if it no longer has decayed then: ruling. A player sacrifices only what they control,
 ; 701.21a.)

@@ -1,0 +1,17 @@
+(card "Waterlogged Teachings"
+  (oracle-id "e6ad1be9-f13d-4590-b3db-e2d0fff46f03")
+  (layout modal-dfc)
+  (cost {3}{U/B})
+  (types instant)
+  ; Search your library for an instant card or a card with flash, reveal it, put it into your hand, then shuffle.
+  (spell
+    (search c you library (or instant (has flash)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  (back-face "Inundated Archive"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {U} or {B}.
+    (activated (cost (tap)) (add-mana you (one-of U B)))))

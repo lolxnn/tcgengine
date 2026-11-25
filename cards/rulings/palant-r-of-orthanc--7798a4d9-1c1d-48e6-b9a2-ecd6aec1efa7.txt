@@ -1,0 +1,5 @@
+name: Palantír of Orthanc
+oracle_id: 7798a4d9-1c1d-48e6-b9a2-ecd6aec1efa7
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): You choose a target for Palantír of Orthanc's ability when it goes on the stack. If that target is illegal as the ability tries to resolve, the ability is removed from the stack. You won't put an influence counter on Palantír of Orthanc, and you won't scry, draw, or mill.

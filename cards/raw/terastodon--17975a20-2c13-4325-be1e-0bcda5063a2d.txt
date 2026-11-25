@@ -1,0 +1,8 @@
+name: Terastodon
+oracle_id: 17975a20-2c13-4325-be1e-0bcda5063a2d
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Creature — Elephant
+power/toughness: 9/9
+oracle_text:
+  When this creature enters, you may destroy up to three target noncreature permanents. For each permanent put into a graveyard this way, its controller creates a 3/3 green Elephant creature token.

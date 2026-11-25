@@ -1,0 +1,12 @@
+name: Iroas, God of Victory
+oracle_id: 36041cf2-159f-4809-9377-930ac4db545f
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Legendary Enchantment Creature — God
+power/toughness: 7/4
+oracle_text:
+  Indestructible
+  As long as your devotion to red and white is less than seven, Iroas isn't a creature.
+  Creatures you control have menace.
+  Prevent all damage that would be dealt to attacking creatures you control.
+keywords: Indestructible

@@ -1,0 +1,5 @@
+name: Darksteel Forge
+oracle_id: 9b3bec05-441f-4fdf-8b51-69fa8613fcd4
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to an artifact creature you control may become lethal if Darksteel Forge leaves the battlefield during that turn.

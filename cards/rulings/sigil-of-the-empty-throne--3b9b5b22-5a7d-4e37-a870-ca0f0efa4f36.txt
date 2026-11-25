@@ -1,0 +1,6 @@
+name: Sigil of the Empty Throne
+oracle_id: 3b9b5b22-5a7d-4e37-a870-ca0f0efa4f36
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger, but after targets have been chosen for that spell. It resolves even if that spell is countered.
+- 2021-03-19 (wotc): Because it's not on the battlefield yet, casting Sigil of the Empty Throne won't cause its own ability to trigger.

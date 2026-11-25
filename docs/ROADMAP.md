@@ -117,8 +117,12 @@ the engine can express far more cards than are written.
    turn" weren't checked (602.5b); cost reductions of activated abilities left {X} and mana abilities out (601.2f);
    lifelink gained once per recipient, not per source (702.15e). Ranks 1,168–1,326 (`edhrec-1168`): 87 of 100;
    conversion 629,000, blind check of 14 165,000 (no mistake in a card; it found that a `together` inside another was an
-   event of its own: the several fights of Ezuri's Predation), 60 scenarios. Also found: effects on cards in libraries
-   weren't applied (Maskwood Nexus), and eight cards' X read a negative power (107.1b).
+   event of its own: the several fights of Ezuri's Predation), 60 scenarios 323,000. Also found: effects on cards in libraries
+   weren't applied (Maskwood Nexus), and eight cards' X read a negative power (107.1b). Ranks 1,327–1,495 (`edhrec-1327`):
+   85 of 100; conversion 629,000, blind check of 14 185,000 (targeted players acted in the order they were targeted,
+   not in turn order, 101.4: fixed), 60 scenarios 340,000 (with Teysa Karlov "whenever you sacrifice" triggered twice:
+   fixed). Also fixed: a "one or more" trigger was doubled by its batch's first event only (603.2d). Skulk is in the
+   prelude: the cards waiting for it are unattempted again.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

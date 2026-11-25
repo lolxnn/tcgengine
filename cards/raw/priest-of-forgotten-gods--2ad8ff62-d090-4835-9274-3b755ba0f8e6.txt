@@ -1,0 +1,8 @@
+name: Priest of Forgotten Gods
+oracle_id: 2ad8ff62-d090-4835-9274-3b755ba0f8e6
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Cleric
+power/toughness: 1/2
+oracle_text:
+  {T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature of their choice. You add {B}{B} and draw a card. (Activate only as an instant.)

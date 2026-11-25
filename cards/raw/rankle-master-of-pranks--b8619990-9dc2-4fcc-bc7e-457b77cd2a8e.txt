@@ -1,0 +1,13 @@
+name: Rankle, Master of Pranks
+oracle_id: b8619990-9dc2-4fcc-bc7e-457b77cd2a8e
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Creature — Faerie Rogue
+power/toughness: 3/3
+oracle_text:
+  Flying, haste
+  Whenever Rankle deals combat damage to a player, choose any number —
+  • Each player discards a card.
+  • Each player loses 1 life and draws a card.
+  • Each player sacrifices a creature of their choice.
+keywords: Flying, Haste

@@ -1,0 +1,10 @@
+name: Ominous Seas
+oracle_id: 58ea9b0a-1bef-4ccb-acb7-f03c8daf3df3
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever you draw a card, put a foreshadow counter on this enchantment.
+  Remove eight foreshadow counters from this enchantment: Create an 8/8 blue Kraken creature token.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

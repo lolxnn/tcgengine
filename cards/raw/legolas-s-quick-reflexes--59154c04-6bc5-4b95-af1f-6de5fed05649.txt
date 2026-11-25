@@ -1,0 +1,9 @@
+name: Legolas's Quick Reflexes
+oracle_id: 59154c04-6bc5-4b95-af1f-6de5fed05649
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+  Untap target creature. Until end of turn, it gains reach, hexproof, and "Whenever this creature becomes tapped, it deals damage equal to its power to up to one target creature."
+keywords: Split second

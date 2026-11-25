@@ -1,0 +1,8 @@
+name: Key to the City
+oracle_id: a242c9bf-dab6-4996-bb3a-b4356f9ed0c9
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): Activating Key to the City's ability targeting a creature that has already been blocked won't cause it to become unblocked.
+- 2016-09-20 (wotc): Key to the City's last ability triggers during your untap step, but it's put onto the stack at the same time as abilities that trigger at the beginning of your upkeep step. Even though Key to the City's ability triggered first, you may order it before or after other abilities you control that are put onto the stack at this time.
+- 2016-09-20 (wotc): You can activate Key to the City's first ability without targeting any creature.
+- 2016-09-20 (wotc): You can pay {2} only once each time Key to the City's triggered ability resolves. You can't pay more to draw additional cards.

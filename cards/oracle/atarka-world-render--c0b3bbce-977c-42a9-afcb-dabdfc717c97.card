@@ -1,0 +1,13 @@
+(card "Atarka, World Render"
+  (oracle-id "c0b3bbce-977c-42a9-afcb-dabdfc717c97")
+  (cost {5}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon)
+  (pt 6 4)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Whenever a Dragon you control attacks, it gains double strike until end of turn.
+  (triggered (attacks x (and (subtype dragon) (controlled-by you)))
+    (effect :end-of-turn (affect x (add-ability (keyword double-strike))))))

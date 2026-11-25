@@ -1,0 +1,7 @@
+name: Brokers Hideout
+oracle_id: bd002797-a545-4bee-88bf-b878436e7cca
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  When this land enters, sacrifice it. When you do, search your library for a basic Forest, Plains, or Island card, put it onto the battlefield tapped, then shuffle and you gain 1 life.

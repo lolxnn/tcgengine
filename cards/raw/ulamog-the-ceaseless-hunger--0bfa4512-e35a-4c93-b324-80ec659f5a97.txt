@@ -1,0 +1,11 @@
+name: Ulamog, the Ceaseless Hunger
+oracle_id: 0bfa4512-e35a-4c93-b324-80ec659f5a97
+layout: normal
+mana_cost: {10}
+type_line: Legendary Creature — Eldrazi
+power/toughness: 10/10
+oracle_text:
+  When you cast this spell, exile two target permanents.
+  Indestructible
+  Whenever Ulamog attacks, defending player exiles the top twenty cards of their library.
+keywords: Indestructible

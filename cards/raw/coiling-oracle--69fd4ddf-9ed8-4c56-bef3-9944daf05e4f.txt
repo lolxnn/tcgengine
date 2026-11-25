@@ -1,0 +1,8 @@
+name: Coiling Oracle
+oracle_id: 69fd4ddf-9ed8-4c56-bef3-9944daf05e4f
+layout: normal
+mana_cost: {G}{U}
+type_line: Creature — Snake Elf Druid
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put that card into your hand.

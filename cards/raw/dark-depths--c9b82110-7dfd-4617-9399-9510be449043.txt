@@ -1,0 +1,9 @@
+name: Dark Depths
+oracle_id: c9b82110-7dfd-4617-9399-9510be449043
+layout: normal
+mana_cost: 
+type_line: Legendary Snow Land
+oracle_text:
+  Dark Depths enters with ten ice counters on it.
+  {3}: Remove an ice counter from Dark Depths.
+  When Dark Depths has no ice counters on it, sacrifice it. If you do, create Marit Lage, a legendary 20/20 black Avatar creature token with flying and indestructible.

@@ -1,0 +1,10 @@
+(card "Electrodominance"
+  (oracle-id "4a59d86e-405d-4c70-b2a5-c64f5cecfd9e")
+  (cost {X}{R}{R})
+  (types instant)
+  ; Electrodominance deals X damage to any target. You may cast a spell with mana value X or less from your hand without paying its mana cost.
+  (spell
+    (target t any-target)
+    (damage this x t)
+    (choose c (objects hand (and (owned-by you) (as-spell (mana-value <= x)))) :by you :up-to 1)
+    (for-each o c (may :by you (play-free o :as-spell (mana-value <= x))))))

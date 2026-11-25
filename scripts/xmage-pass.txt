@@ -184,6 +184,9 @@ abilities/keywords/TransformTest.java::testTransformCopy
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndying
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndyingWrath
 abilities/keywords/UndyingTest.java::testUndyingCreatureReturnsUnderOwnersControl
+abilities/keywords/UndyingTest.java::testUndyingMikaeusAndTatterkite
+abilities/keywords/UndyingTest.java::testUndyingMikaeusAndTatterkiteSacrifice
+abilities/keywords/UndyingTest.java::testUndyingMikaeusTheUnhallowed
 abilities/keywords/UndyingTest.java::testWithBoost
 abilities/keywords/UnearthTest.java::testUnearthAttackExile
 abilities/lose/LoseAbilityTest.java::testMultiGainTriggeredVsLoseAbility
@@ -230,6 +233,7 @@ abilities/oneshot/destroy/UnlicensedDisintegrationTest.java::testDestroyCreature
 abilities/oneshot/destroy/UnlicensedDisintegrationTest.java::testDestroyCreatureNoLifeLossNoArtifact
 abilities/oneshot/destroy/UnlicensedDisintegrationTest.java::testDestroyCreatureNoLifeLossNoArtifactIndestructible
 abilities/oneshot/exile/CelestialPurgeTest.java::testExileWorks
+abilities/oneshot/exile/FiendHunterTest.java::testExileAndReturnWorks
 abilities/oneshot/exile/FiendHunterTest.java::testExileWorks
 abilities/oneshot/sacrifice/ProtectionSacrificeTest.java::gethVerdictVersusProtectionFromBlack
 abilities/optional/IdentityThiefTests.java::shouldExileIfAbilityChosen
@@ -1150,6 +1154,7 @@ single/uds/UrzasIncubatorTest.java::testEldraziCostReductionWastesRequirement
 single/ulg/NoMercyTest.java::testDamageTrigger
 single/usg/PlanarVoidTest.java::doesntTriggerForItself
 single/usg/PlanarVoidTest.java::triggersForOthers
+single/who/TraverseEternityTest.java::test_greatest_3
 single/who/WeepingAngelTests.java::testCreatureTypeRegain
 single/woe/AshPartyCrasherTest.java::celebrationBearThenItself
 single/woe/AshPartyCrasherTest.java::celebrationDoubleBear
@@ -1165,6 +1170,7 @@ single/woe/HeartflameDuelistTest.java::lifelinkOnPlayer
 single/woe/ThePrincessTakesFlightTest.java::test_SimplePlay
 single/wth/UrborgStalkerTest.java::test_OpponentUpkeep
 single/wth/UrborgStalkerTest.java::test_YourUpkeep
+single/wwk/TerastodonTest.java::testAmountTokens
 single/xln/DeadeyeTormentorTest.java::testConditionFalse
 single/xln/DeadeyeTormentorTest.java::testConditionTrue
 single/zen/BlazingTorchTest.java::testCard

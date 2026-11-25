@@ -1,0 +1,10 @@
+name: Shiny Impetus
+oracle_id: aae76e5c-f5e0-4d18-b465-e6a829be908a
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2 and is goaded. (It attacks each combat if able and attacks a player other than you if able.)
+  Whenever enchanted creature attacks, you create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Goad, Treasure, Enchant

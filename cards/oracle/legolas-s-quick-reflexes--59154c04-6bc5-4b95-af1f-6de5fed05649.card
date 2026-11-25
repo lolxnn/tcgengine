@@ -1,0 +1,18 @@
+(card "Legolas's Quick Reflexes"
+  (oracle-id "59154c04-6bc5-4b95-af1f-6de5fed05649")
+  (cost {G})
+  (types instant)
+  ; Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+  (keyword split-second)
+  ; Untap target creature. Until end of turn, it gains reach, hexproof, and "Whenever this creature becomes tapped, it deals damage equal to its power to up to one target creature."
+  (spell
+    (target t creature-permanent)
+    (untap t)
+    (effect :end-of-turn
+      (affect t
+        (add-ability (keyword reach))
+        (add-ability (keyword hexproof))
+        (add-ability
+          (triggered (becomes-tapped x (is this))
+            (target c creature-permanent :up-to 1)
+            (for-each u c (damage this (power this) u))))))))

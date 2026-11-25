@@ -174,7 +174,18 @@ impl Game {
                 None
             }
             Stmt::ForEach { over, .. } => {
-                let v = self.eval(ctx, &env, over);
+                let mut v = self.eval(ctx, &env, over);
+                // 101.4: targeted players act and choose in turn order, whatever the order they were
+                // targeted in (Priest of Forgotten Gods; found by a blind conversion).
+                if let Value::Targets(ts) = &mut v
+                    && ts.iter().all(|t| matches!(t, crate::protocol::TargetChoice::Player(_)))
+                {
+                    let order = self.state.turn_order_from(self.state.active());
+                    ts.sort_by_key(|t| match t {
+                        crate::protocol::TargetChoice::Player(p) => order.iter().position(|q| q == p),
+                        _ => None,
+                    });
+                }
                 let items: Vec<Value> = match v {
                     Value::Players(ps) => ps.into_iter().map(Value::Player).collect(),
                     Value::Objects(os) => os.into_iter().map(Value::Object).collect(),

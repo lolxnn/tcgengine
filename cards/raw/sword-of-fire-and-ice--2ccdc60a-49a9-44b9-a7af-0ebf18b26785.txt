@@ -1,0 +1,10 @@
+name: Sword of Fire and Ice
+oracle_id: 2ccdc60a-49a9-44b9-a7af-0ebf18b26785
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and has protection from red and from blue.
+  Whenever equipped creature deals combat damage to a player, this Equipment deals 2 damage to any target and you draw a card.
+  Equip {2}
+keywords: Equip

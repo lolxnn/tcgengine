@@ -2272,6 +2272,38 @@ fn kroxa_discards() {
     }
 }
 
+/// A "one or more" trigger triggers an additional time if any event of its batch is one the effect names,
+/// whichever comes first.
+/// CR: 603.2d
+#[test]
+fn batch_trigger_doubled_by_any_event() {
+    for order in
+        ["(union (permanents artifact) (permanents creature))", "(union (permanents creature) (permanents artifact))"]
+    {
+        let src = format!(
+            r#"(card "Doubler" (cost {{0}}) (types enchantment)
+                (static (trigger-mod (dies x creature) :of (permanents (controlled-by you)) (additional 1))))
+              (card "Mourner" (cost {{0}}) (types enchantment)
+                (triggered (one-or-more (moves x (controlled-by you) :from battlefield :to graveyard)) (gain-life you 1)))
+              (card "Rock" (cost {{0}}) (types artifact))
+              (card "Beast" (cost {{0}}) (types creature) (pt 2 2))
+              (card "Test Zap" (cost {{0}}) (types instant) (spell (destroy {order})))"#
+        );
+        let mut d = tcg_harness::scenario_with(
+            cards(&src),
+            Spec {
+                battlefield: vec!["Doubler", "Mourner", "Rock", "Beast"],
+                hand: vec!["Test Zap"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        d.cast(P0, "Test Zap", &[], vec![]);
+        d.pass_until(settled);
+        assert_eq!(d.game.life(P0), 22, "{order}");
+    }
+}
+
 /// A `together` inside another is part of its one event (Ezuri's Predation: the fights are
 /// simultaneous), and a source with lifelink gains once for all the damage of one event.
 /// CR: 608.2e, 702.15e, 120.3f

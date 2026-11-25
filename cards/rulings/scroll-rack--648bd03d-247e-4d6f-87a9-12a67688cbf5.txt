@@ -1,0 +1,5 @@
+name: Scroll Rack
+oracle_id: 648bd03d-247e-4d6f-87a9-12a67688cbf5
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If there are not enough cards in the library, you do not lose. This is not a draw effect. You just get as many cards as are there, even if there are zero cards in the library.

@@ -1,0 +1,14 @@
+(card "Butcher of Malakir"
+  (oracle-id "a85197ab-dc94-4b72-9716-8dbdbbe90ff8")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes vampire warrior)
+  (pt 5 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature or another creature you control dies, each opponent sacrifices a creature of their choice.
+  (triggered (dies x (or (is this) (and creature (controlled-by you))))
+    (together
+      (for-each o (opponents)
+        (choose c (permanents (and creature (controlled-by o))) :by o)
+        (sacrifice c)))))

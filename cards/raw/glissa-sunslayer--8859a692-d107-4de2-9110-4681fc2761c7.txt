@@ -1,0 +1,13 @@
+name: Glissa Sunslayer
+oracle_id: 8859a692-d107-4de2-9110-4681fc2761c7
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Legendary Creature — Phyrexian Zombie Elf
+power/toughness: 3/3
+oracle_text:
+  First strike, deathtouch
+  Whenever Glissa Sunslayer deals combat damage to a player, choose one —
+  • You draw a card and lose 1 life.
+  • Destroy target enchantment.
+  • Remove up to three counters from target permanent.
+keywords: First strike, Deathtouch

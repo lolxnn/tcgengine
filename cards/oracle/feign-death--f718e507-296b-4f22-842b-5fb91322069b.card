@@ -1,0 +1,12 @@
+(card "Feign Death"
+  (oracle-id "f718e507-296b-4f22-842b-5fb91322069b")
+  (cost {B})
+  (types instant)
+  ; Until end of turn, target creature gains "When this creature dies, return it to the battlefield tapped under its owner's control with a +1/+1 counter on it."
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn
+      (affect t
+        (add-ability
+          (triggered (dies x (is this))
+            (move (new-object x) :to battlefield :tapped :under (owner-of x) :with-counters +1/+1 1)))))))

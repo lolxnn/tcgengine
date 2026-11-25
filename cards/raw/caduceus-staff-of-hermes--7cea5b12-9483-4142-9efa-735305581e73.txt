@@ -1,0 +1,10 @@
+name: Caduceus, Staff of Hermes
+oracle_id: 7cea5b12-9483-4142-9efa-735305581e73
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Equipped creature has lifelink.
+  As long as you have 30 or more life, equipped creature gets +5/+5 and has indestructible and "Prevent all damage that would be dealt to this creature."
+  Equip {W}{W}
+keywords: Equip

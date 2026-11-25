@@ -1,0 +1,15 @@
+(card "Weathered Wayfarer"
+  (oracle-id "1093fdb6-bd4f-46a8-92e3-5aa46b52bb4f")
+  (cost {W})
+  (types creature)
+  (subtypes human nomad cleric)
+  (pt 1 1)
+  ; {W}, {T}: Search your library for a land card, reveal it, put it into your hand, then shuffle. Activate only if an opponent controls more lands than you.
+  (activated (cost {W} (tap))
+    :if (some-player q (opponents)
+          (> (count (permanents (and land (controlled-by q))))
+             (count (permanents (and land (controlled-by you))))))
+    (search c you library land 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

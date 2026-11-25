@@ -1,0 +1,6 @@
+name: Whirlwind of Thought
+oracle_id: 6467cbb7-1e4e-482d-a20f-6cb9fc0f1ad1
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2020-04-17 (wotc): Players can cast spells and activate abilities after the triggered ability resolves but before the spell that caused it to trigger does.

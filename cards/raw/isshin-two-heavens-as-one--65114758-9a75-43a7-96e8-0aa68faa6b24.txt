@@ -1,0 +1,8 @@
+name: Isshin, Two Heavens as One
+oracle_id: 65114758-9a75-43a7-96e8-0aa68faa6b24
+layout: normal
+mana_cost: {R}{W}{B}
+type_line: Legendary Creature — Human Samurai
+power/toughness: 3/4
+oracle_text:
+  If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.

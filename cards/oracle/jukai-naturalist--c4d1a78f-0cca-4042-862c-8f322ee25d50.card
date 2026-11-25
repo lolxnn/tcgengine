@@ -1,0 +1,10 @@
+(card "Jukai Naturalist"
+  (oracle-id "c4d1a78f-0cca-4042-862c-8f322ee25d50")
+  (cost {G}{W})
+  (types enchantment creature)
+  (subtypes human monk)
+  (pt 2 2)
+  ; Lifelink
+  (keyword lifelink)
+  ; Enchantment spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell enchantment (controlled-by you)) 1)))

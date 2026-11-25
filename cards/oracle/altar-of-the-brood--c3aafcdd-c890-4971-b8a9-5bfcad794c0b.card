@@ -1,0 +1,7 @@
+(card "Altar of the Brood"
+  (oracle-id "c3aafcdd-c890-4971-b8a9-5bfcad794c0b")
+  (cost {1})
+  (types artifact)
+  ; Whenever another permanent you control enters, each opponent mills a card.
+  (triggered (enters x (and other (controlled-by you)))
+    (together (for-each p (opponents) (mill p 1)))))

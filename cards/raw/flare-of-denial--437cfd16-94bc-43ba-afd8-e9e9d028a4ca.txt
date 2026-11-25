@@ -1,0 +1,8 @@
+name: Flare of Denial
+oracle_id: 437cfd16-94bc-43ba-afd8-e9e9d028a4ca
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  You may sacrifice a nontoken blue creature rather than pay this spell's mana cost.
+  Counter target spell.

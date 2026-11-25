@@ -1,0 +1,12 @@
+(card "Halimar Depths"
+  (oracle-id "42d121a2-5266-483a-ab16-e0a8073cd6a3")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; When this land enters, look at the top three cards of your library, then put them back in any order.
+  (triggered (enters x (is this))
+    (look-at you (top-of-library you 3))
+    (choose cs (top-of-library you 3) :by you :count 3 :hidden :in-order)
+    (move cs :to library))
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U})))

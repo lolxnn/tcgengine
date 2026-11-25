@@ -1,0 +1,8 @@
+name: Colossal Majesty
+oracle_id: cac95494-0db0-4bec-8665-998431a6f76b
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If you don't control a creature with power 4 or greater as Colossal Majesty's ability resolves, you won't draw a card.
+- 2018-07-13 (wotc): If you don't control a creature with power 4 or greater as your upkeep begins, Colossal Majesty's ability won't trigger. You can't take any actions during your turn before your upkeep begins.
+- 2018-07-13 (wotc): The creature with power 4 or greater that you control as Colossal Majesty's ability resolves doesn't have to be the same creature with power 4 or greater that was under your control as the ability triggered.
+- 2018-07-13 (wotc): You draw only one card, no matter how many creatures with power 4 or greater you control.

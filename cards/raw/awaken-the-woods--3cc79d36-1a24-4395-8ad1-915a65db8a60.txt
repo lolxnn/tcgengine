@@ -1,0 +1,7 @@
+name: Awaken the Woods
+oracle_id: 3cc79d36-1a24-4395-8ad1-915a65db8a60
+layout: normal
+mana_cost: {X}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Create X 1/1 green Forest Dryad land creature tokens. (They're affected by summoning sickness.)

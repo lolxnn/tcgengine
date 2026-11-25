@@ -1,0 +1,9 @@
+name: Hedron Crab
+oracle_id: 7216f974-3c84-40ef-b904-82019900c204
+layout: normal
+mana_cost: {U}
+type_line: Creature — Crab
+power/toughness: 0/2
+oracle_text:
+  Landfall — Whenever a land you control enters, target player mills three cards. (They put the top three cards of their library into their graveyard.)
+keywords: Mill, Landfall

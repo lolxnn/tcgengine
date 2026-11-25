@@ -1,0 +1,8 @@
+name: Kinnan, Bonder Prodigy
+oracle_id: 8d11aa49-d4cd-48b1-aa0f-8548fa733416
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Kinnan doesn’t care about any restrictions or riders the nonland permanent put on the mana it produced. The additional mana Kinnan produces won’t have any restrictions or riders.
+- 2020-04-17 (wotc): The additional mana is produced by Kinnan, not by the nonland permanent that you tapped for mana.
+- 2020-04-17 (wotc): The types of mana are white, blue, black, red, green, and colorless.
+- 2020-04-17 (wotc): You’re “tapping a permanent for mana” only if you’re activating a mana ability of that permanent that includes the {T} symbol in its cost. A mana ability produces mana as part of its effect.

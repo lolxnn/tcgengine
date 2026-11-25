@@ -1,0 +1,10 @@
+name: Butcher of Malakir
+oracle_id: a85197ab-dc94-4b72-9716-8dbdbbe90ff8
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Creature — Vampire Warrior
+power/toughness: 5/4
+oracle_text:
+  Flying
+  Whenever this creature or another creature you control dies, each opponent sacrifices a creature of their choice.
+keywords: Flying

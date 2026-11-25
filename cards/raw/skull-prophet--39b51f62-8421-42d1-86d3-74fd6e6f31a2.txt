@@ -1,0 +1,10 @@
+name: Skull Prophet
+oracle_id: 39b51f62-8421-42d1-86d3-74fd6e6f31a2
+layout: normal
+mana_cost: {B}{G}
+type_line: Creature — Human Druid
+power/toughness: 3/1
+oracle_text:
+  {T}: Add {B} or {G}.
+  {T}: Mill two cards. (Put the top two cards of your library into your graveyard.)
+keywords: Mill

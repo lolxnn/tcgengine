@@ -1,0 +1,16 @@
+(card "Dark Depths"
+  (oracle-id "c9b82110-7dfd-4617-9399-9510be449043")
+  (supertypes legendary snow)
+  (types land)
+  ; Dark Depths enters with ten ice counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters ice 10))))
+  ; {3}: Remove an ice counter from Dark Depths.
+  (activated (cost {3}) (remove-counters this ice 1))
+  ; When Dark Depths has no ice counters on it, sacrifice it. If you do, create Marit Lage, a legendary 20/20 black Avatar creature token with flying and indestructible.
+  ; (You can sacrifice only a permanent you control, 701.21a.)
+  (triggered (state (= (counters this ice) 0))
+    (as s (sacrifice (permanents (and (is this) (controlled-by you)))))
+    (if (exists s)
+      (create-tokens 1
+        (token "Marit Lage" (supertypes legendary) (types creature) (subtypes avatar) (colors black) (pt 20 20)
+          (keyword flying) (keyword indestructible))))))

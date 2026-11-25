@@ -1,0 +1,8 @@
+name: Insidious Roots
+oracle_id: d75b2b8e-05c9-47da-b359-a867256d78ea
+layout: normal
+mana_cost: {B}{G}
+type_line: Enchantment
+oracle_text:
+  Creature tokens you control have "{T}: Add one mana of any color."
+  Whenever one or more creature cards leave your graveyard, create a 0/1 green Plant creature token, then put a +1/+1 counter on each Plant you control.

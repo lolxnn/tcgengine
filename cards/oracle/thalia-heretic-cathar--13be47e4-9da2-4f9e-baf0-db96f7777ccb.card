@@ -1,0 +1,13 @@
+(card "Thalia, Heretic Cathar"
+  (oracle-id "13be47e4-9da2-4f9e-baf0-db96f7777ccb")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 2)
+  ; First strike
+  (keyword first-strike)
+  ; Creatures and nonbasic lands your opponents control enter tapped.
+  (static
+    (replace (enters h (and (or creature (and land (not (supertype basic)))) (controlled-by (opponents))))
+      (modify tapped))))

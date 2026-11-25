@@ -1,0 +1,8 @@
+name: Dragonlord's Servant
+oracle_id: faf81ae0-0b35-45ef-a50d-6cecf0c0eeeb
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Shaman
+power/toughness: 1/3
+oracle_text:
+  Dragon spells you cast cost {1} less to cast.

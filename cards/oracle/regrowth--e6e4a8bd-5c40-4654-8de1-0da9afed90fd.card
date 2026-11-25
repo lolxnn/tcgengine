@@ -1,0 +1,6 @@
+(card "Regrowth"
+  (oracle-id "e6e4a8bd-5c40-4654-8de1-0da9afed90fd")
+  (cost {1}{G})
+  (types sorcery)
+  ; Return target card from your graveyard to your hand.
+  (spell (target t (cards-in you graveyard any)) (move t :to hand)))

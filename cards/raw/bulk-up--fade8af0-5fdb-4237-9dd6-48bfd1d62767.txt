@@ -1,0 +1,9 @@
+name: Bulk Up
+oracle_id: fade8af0-5fdb-4237-9dd6-48bfd1d62767
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Double target creature's power until end of turn.
+  Flashback {4}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback, Double

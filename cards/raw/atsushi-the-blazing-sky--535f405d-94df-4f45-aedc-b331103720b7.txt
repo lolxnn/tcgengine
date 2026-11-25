@@ -1,0 +1,12 @@
+name: Atsushi, the Blazing Sky
+oracle_id: 535f405d-94df-4f45-aedc-b331103720b7
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Creature — Dragon Spirit
+power/toughness: 4/4
+oracle_text:
+  Flying, trample
+  When Atsushi dies, choose one —
+  • Exile the top two cards of your library. Until the end of your next turn, you may play those cards.
+  • Create three Treasure tokens.
+keywords: Flying, Treasure, Trample

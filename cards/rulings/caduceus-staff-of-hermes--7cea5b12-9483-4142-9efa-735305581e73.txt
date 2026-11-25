@@ -1,0 +1,5 @@
+name: Caduceus, Staff of Hermes
+oracle_id: 7cea5b12-9483-4142-9efa-735305581e73
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): If the equipped creature is dealt damage at the same time that you gain life (most likely because it dealt combat damage to a creature blocking or blocked by it) and your life total becomes 30 or greater as a result, the damage won’t be prevented. However, the equipped creature will have indestructible before state-based actions are checked, so it won’t be destroyed even if that damage would ordinarily be lethal.

@@ -1,0 +1,20 @@
+(card "Keeper of the Accord"
+  (oracle-id "49b9a3ac-d245-431a-bf40-64d1b8dc2b91")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 4)
+  ; At the beginning of each opponent's end step, if that player controls more creatures than you, create a 1/1 white Soldier creature token.
+  ; (The end step's player is the active player, 500.1.)
+  (triggered (step-begins end :of (opponents))
+    :if (> (count (permanents (and creature (controlled-by (active-player)))))
+           (count (permanents (and creature (controlled-by you)))))
+    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))
+  ; At the beginning of each opponent's end step, if that player controls more lands than you, you may search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.
+  (triggered (step-begins end :of (opponents))
+    :if (> (count (permanents (and land (controlled-by (active-player)))))
+           (count (permanents (and land (controlled-by you)))))
+    (may :by you
+      (search c you library (and (supertype basic) (subtype plains)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

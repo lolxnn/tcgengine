@@ -1,0 +1,101 @@
+# n	oracle_id	name
+1	1b5e6560-ff2e-4475-96cb-63f64c8a86db	Soul-Guide Lantern
+2	49b9a3ac-d245-431a-bf40-64d1b8dc2b91	Keeper of the Accord
+3	6a84eda1-7e72-4b5a-849f-b6e177565aeb	Mirage Mirror
+4	57c1a98e-c4fb-4144-9e3e-d0fe6789ba26	Simic Ascendancy
+5	a242c9bf-dab6-4996-bb3a-b4356f9ed0c9	Key to the City
+6	5d27c63e-d1ef-48af-b51d-01ebc6daeac9	Mikaeus, the Unhallowed
+7	0bfa4512-e35a-4c93-b324-80ec659f5a97	Ulamog, the Ceaseless Hunger
+8	2ccdc60a-49a9-44b9-a7af-0ebf18b26785	Sword of Fire and Ice
+9	3cc79d36-1a24-4395-8ad1-915a65db8a60	Awaken the Woods
+10	755bd5d8-67f1-4f24-a4e8-d98edf2f2e03	Finale of Revelation
+11	11c7662f-e688-40a6-98fd-6ae89d231b44	Staff of Compleation
+12	7798a4d9-1c1d-48e6-b9a2-ecd6aec1efa7	Palantír of Orthanc
+13	faf81ae0-0b35-45ef-a50d-6cecf0c0eeeb	Dragonlord's Servant
+14	bd002797-a545-4bee-88bf-b878436e7cca	Brokers Hideout
+15	644eeefd-e684-4ca8-8aef-a892ca130c07	Teysa Karlov
+16	367d4cf2-270f-4236-af10-7d5e8ea8c9fe	Persist
+17	535f405d-94df-4f45-aedc-b331103720b7	Atsushi, the Blazing Sky
+18	4f597675-0f6d-438c-990c-337171927a5e	Leyline Axe
+19	648bd03d-247e-4d6f-87a9-12a67688cbf5	Scroll Rack
+20	baf80db7-2ca8-4bfc-b5b6-25ed51878dd7	Baral, Chief of Compliance
+21	4cc014f3-05e0-442e-9dee-03eab1aa65a3	Lindblum, Industrial Regency // Mage Siege
+22	c18013e4-0b99-44e3-a2b2-027ace68723a	Skirk Prospector
+23	981b0e21-e5e6-4a1e-bfde-679d56623f7f	Ad Nauseam
+24	f7156897-2b02-4ecd-868d-d4d59244e9ed	Third Path Iconoclast
+25	cac95494-0db0-4bec-8665-998431a6f76b	Colossal Majesty
+26	8d11aa49-d4cd-48b1-aa0f-8548fa733416	Kinnan, Bonder Prodigy
+27	2ffc6372-f63b-4f32-8dd0-2d7938aeb412	Carpet of Flowers
+28	939e8448-013a-4aef-9a92-7c883a77a1a0	Cavern-Hoard Dragon
+29	dfbd3afc-9905-4cff-a4f4-df08a4d0a7fa	Restoration Angel
+30	5996b1d0-7fe3-4fec-8730-9db901d887b1	Crime Novelist
+31	46779609-4fa7-4fd2-b5b4-7d4d749339e6	Courser of Kruphix
+32	42d121a2-5266-483a-ab16-e0a8073cd6a3	Halimar Depths
+33	7216f974-3c84-40ef-b904-82019900c204	Hedron Crab
+34	fade8af0-5fdb-4237-9dd6-48bfd1d62767	Bulk Up
+35	4ec85850-f274-4c0c-9a03-0488267caa14	Giver of Runes
+36	2ad8ff62-d090-4835-9274-3b755ba0f8e6	Priest of Forgotten Gods
+37	8859a692-d107-4de2-9110-4681fc2761c7	Glissa Sunslayer
+38	adc1f3b4-cce7-42c9-a208-dbab1d1924f5	Cloud of Faeries
+39	bb8cccc8-e56f-42fa-a0d7-fc889b5e1c7b	Boltwave
+40	6467cbb7-1e4e-482d-a20f-6cb9fc0f1ad1	Whirlwind of Thought
+41	e949b362-4988-4482-ac51-c1049af9040c	Chronicle of Victory
+42	4a59d86e-405d-4c70-b2a5-c64f5cecfd9e	Electrodominance
+43	c0b3bbce-977c-42a9-afcb-dabdfc717c97	Atarka, World Render
+44	c4d1a78f-0cca-4042-862c-8f322ee25d50	Jukai Naturalist
+45	4050e5b3-07c2-461c-9852-a2c081c0198d	Binding the Old Gods
+46	660de988-b6fb-4f36-8006-42af3e7f908d	Vampiric Rites
+47	4d6120d6-fcce-40bc-9fc6-e1f5beb6c728	Embercleave
+48	2296370c-fe34-4df6-92a5-260f1634bede	Crawlspace
+49	7ba550a5-81fc-42c2-8df8-ad455d938605	Bonehoard Dracosaur
+50	a89ebf63-63c9-42cd-98b4-ec852cd9b0a8	Grisly Salvage
+51	e6e4a8bd-5c40-4654-8de1-0da9afed90fd	Regrowth
+52	aae76e5c-f5e0-4d18-b465-e6a829be908a	Shiny Impetus
+53	e6ad1be9-f13d-4590-b3db-e2d0fff46f03	Waterlogged Teachings // Inundated Archive
+54	f8d2a94f-7be1-4b17-8556-398dde531360	The Water Crystal
+55	39b51f62-8421-42d1-86d3-74fd6e6f31a2	Skull Prophet
+56	9d5917d5-4fb3-4f37-9278-e08c1f73aae5	Forensic Gadgeteer
+57	12cc800c-c7be-4811-8207-fd01a99cc892	Chandra, Torch of Defiance
+58	58ea9b0a-1bef-4ccb-acb7-f03c8daf3df3	Ominous Seas
+59	a85197ab-dc94-4b72-9716-8dbdbbe90ff8	Butcher of Malakir
+60	69fd4ddf-9ed8-4c56-bef3-9944daf05e4f	Coiling Oracle
+61	c3aafcdd-c890-4971-b8a9-5bfcad794c0b	Altar of the Brood
+62	1093fdb6-bd4f-46a8-92e3-5aa46b52bb4f	Weathered Wayfarer
+63	59154c04-6bc5-4b95-af1f-6de5fed05649	Legolas's Quick Reflexes
+64	2b62543f-a475-457a-a96b-b5d070383d3c	Goldvein Hydra
+65	9b3bec05-441f-4fdf-8b51-69fa8613fcd4	Darksteel Forge
+66	3fa71348-fa4d-4f39-a451-cf1570591991	Imperious Perfect
+67	06ef46c6-00ba-40e6-b866-d0095ab83749	Wave Goodbye
+68	b8619990-9dc2-4fcc-bc7e-457b77cd2a8e	Rankle, Master of Pranks
+69	616d6013-24f4-4999-9bf3-5b0764e52fa6	Crystal Vein
+70	ad01df89-29fe-44c7-a133-91425f8ff09c	Fake Your Own Death
+71	0c77b805-728d-4ae4-88a9-223f4b7b52e0	Corpse Knight
+72	6aea681e-88d2-48df-a717-3ce0bc95205b	Silent Hallcreeper
+73	36041cf2-159f-4809-9377-930ac4db545f	Iroas, God of Victory
+74	50d6fd91-23d3-4d32-804f-6233e4386904	Ouroboroid
+75	2cb95721-56c8-4008-8055-579a5a97fc8b	Gaea's Gift
+76	65114758-9a75-43a7-96e8-0aa68faa6b24	Isshin, Two Heavens as One
+77	f718e507-296b-4f22-842b-5fb91322069b	Feign Death
+78	7424560f-557f-4bc9-a3e7-eb890c73aaa3	Mantle of the Ancients
+79	437cfd16-94bc-43ba-afd8-e9e9d028a4ca	Flare of Denial
+80	0f264e5b-264e-4e97-9a8d-8ae1d6a286ce	Drown in the Loch
+81	17975a20-2c13-4325-be1e-0bcda5063a2d	Terastodon
+82	c7ee1b21-d02e-49ef-95d6-d6dbf2f886ae	Eldrazi Monument
+83	7cea5b12-9483-4142-9efa-735305581e73	Caduceus, Staff of Hermes
+84	ff01b408-6d17-40a3-9efd-a1b341ec1307	Concordant Crossroads
+85	c48df45c-3513-4d56-aed6-30c2f3a759cd	Monumental Henge
+86	939556c8-e363-4453-a624-ca52b151467e	Ancient Silver Dragon
+87	ef238ba8-acf0-4e62-9abd-5291886a32e8	Triskaidekaphile
+88	880fcf86-e6a9-482c-b91d-750f293127b2	Miirym, Sentinel Wyrm
+89	6ba0656f-e0d2-4735-9c66-3a00afa9fc23	Koma, Cosmos Serpent
+90	c527eb80-ccac-40b8-8377-c31121613128	Dark Deal
+91	35b8fa77-4e85-418b-b335-cd1af127075c	Fauna Shaman
+92	13be47e4-9da2-4f9e-baf0-db96f7777ccb	Thalia, Heretic Cathar
+93	5f2a3797-28aa-4c7a-ba2b-fd243a1747fd	Lifecrafter's Bestiary
+94	d75b2b8e-05c9-47da-b359-a867256d78ea	Insidious Roots
+95	3b9b5b22-5a7d-4e37-a870-ca0f0efa4f36	Sigil of the Empty Throne
+96	c9b82110-7dfd-4617-9399-9510be449043	Dark Depths
+97	d78654fc-7d90-40ce-9c36-a211424d1a88	Cover of Darkness
+98	20a6d576-a5b2-43b4-8be9-75be001e567d	Treasure Nabber
+99	36c78a5f-0148-4596-a346-f8e35037b694	Time Wipe
+100	bad76170-c773-4be5-9457-20dc9f745cb4	Odric, Lunarch Marshal

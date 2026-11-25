@@ -1,0 +1,7 @@
+(card "Crystal Vein"
+  (oracle-id "616d6013-24f4-4999-9bf3-5b0764e52fa6")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Sacrifice this land: Add {C}{C}.
+  (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you {C}{C})))

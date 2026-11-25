@@ -1,0 +1,8 @@
+name: Simic Ascendancy
+oracle_id: 57c1a98e-c4fb-4144-9e3e-d0fe6789ba26
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): An ability that triggers when counters are put on a permanent will trigger if that permanent somehow enters the battlefield with those counters.
+- 2019-01-25 (wotc): If Simic Ascendancy doesn't have twenty or more growth counters on it as your upkeep begins, its last ability won't trigger. You can't take any actions during your turn before your upkeep begins.
+- 2019-01-25 (wotc): If the last ability does trigger, but Simic Ascendancy leaves the battlefield, use the number of counters it had on it immediately before it left the battlefield to determine whether you win the game.
+- 2019-01-25 (wotc): If the last ability does trigger, but counters are removed from Simic Ascendancy so it has fewer than twenty remaining on it, you won't win the game.

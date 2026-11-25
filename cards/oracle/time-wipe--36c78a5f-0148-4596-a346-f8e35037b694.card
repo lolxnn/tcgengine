@@ -1,0 +1,9 @@
+(card "Time Wipe"
+  (oracle-id "36c78a5f-0148-4596-a346-f8e35037b694")
+  (cost {2}{W}{W}{U})
+  (types sorcery)
+  ; Return a creature you control to its owner's hand, then destroy all creatures.
+  (spell
+    (choose c (permanents (and creature (controlled-by you))) :by you)
+    (move c :to hand)
+    (destroy (permanents creature))))

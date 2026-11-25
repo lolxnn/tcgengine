@@ -1,0 +1,11 @@
+name: Cavern-Hoard Dragon
+oracle_id: 939e8448-013a-4aef-9a92-7c883a77a1a0
+layout: normal
+mana_cost: {7}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 6/6
+oracle_text:
+  This spell costs {X} less to cast, where X is the greatest number of artifacts an opponent controls.
+  Flying, trample, haste
+  Whenever this creature deals combat damage to a player, you create a Treasure token for each artifact that player controls.
+keywords: Flying, Treasure, Haste, Trample

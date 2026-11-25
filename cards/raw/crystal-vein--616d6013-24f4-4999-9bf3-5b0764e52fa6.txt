@@ -1,0 +1,8 @@
+name: Crystal Vein
+oracle_id: 616d6013-24f4-4999-9bf3-5b0764e52fa6
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Sacrifice this land: Add {C}{C}.

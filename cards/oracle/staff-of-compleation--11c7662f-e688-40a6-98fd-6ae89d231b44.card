@@ -1,0 +1,16 @@
+(card "Staff of Compleation"
+  (oracle-id "11c7662f-e688-40a6-98fd-6ae89d231b44")
+  (cost {3})
+  (types artifact)
+  ; {T}, Pay 1 life: Destroy target permanent you own.
+  (activated (cost (tap) (pay-life 1))
+    (target t (permanents (owned-by you)))
+    (destroy t))
+  ; {T}, Pay 2 life: Add one mana of any color.
+  (activated (cost (tap) (pay-life 2)) (add-mana you (one-of W U B R G)))
+  ; {T}, Pay 3 life: Proliferate.
+  (activated (cost (tap) (pay-life 3)) (proliferate you))
+  ; {T}, Pay 4 life: Draw a card.
+  (activated (cost (tap) (pay-life 4)) (draw you 1))
+  ; {5}: Untap this artifact.
+  (activated (cost {5}) (untap this)))

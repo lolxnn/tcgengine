@@ -1,0 +1,14 @@
+(card "Sword of Fire and Ice"
+  (oracle-id "2ccdc60a-49a9-44b9-a7af-0ebf18b26785")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and has protection from red and from blue.
+  (static (affect (enchanted) (modify-pt 2 2) (protection (color red)) (protection (color blue))))
+  ; Whenever equipped creature deals combat damage to a player, this Equipment deals 2 damage to any target and you draw a card.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+    (target t any-target)
+    (damage this 2 t)
+    (draw you 1))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

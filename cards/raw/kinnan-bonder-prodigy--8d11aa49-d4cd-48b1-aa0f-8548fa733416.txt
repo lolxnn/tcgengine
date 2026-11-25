@@ -1,0 +1,9 @@
+name: Kinnan, Bonder Prodigy
+oracle_id: 8d11aa49-d4cd-48b1-aa0f-8548fa733416
+layout: normal
+mana_cost: {G}{U}
+type_line: Legendary Creature — Human Druid
+power/toughness: 2/2
+oracle_text:
+  Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.
+  {5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.

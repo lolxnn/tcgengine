@@ -1,0 +1,15 @@
+name: Lindblum, Industrial Regency // Mage Siege
+oracle_id: 4cc014f3-05e0-442e-9dee-03eab1aa65a3
+layout: adventure
+faces: 2
+face 1: Lindblum, Industrial Regency
+  mana_cost: 
+  type_line: Land — Town
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {R}.
+face 2: Mage Siege
+  mana_cost: {2}{R}
+  type_line: Instant — Adventure
+  oracle_text:
+    Create a 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent."

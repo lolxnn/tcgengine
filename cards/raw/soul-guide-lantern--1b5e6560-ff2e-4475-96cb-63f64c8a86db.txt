@@ -1,0 +1,9 @@
+name: Soul-Guide Lantern
+oracle_id: 1b5e6560-ff2e-4475-96cb-63f64c8a86db
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, exile target card from a graveyard.
+  {T}, Sacrifice this artifact: Exile each opponent's graveyard.
+  {1}, {T}, Sacrifice this artifact: Draw a card.

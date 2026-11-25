@@ -1,0 +1,10 @@
+name: Miirym, Sentinel Wyrm
+oracle_id: 880fcf86-e6a9-482c-b91d-750f293127b2
+layout: normal
+mana_cost: {3}{G}{U}{R}
+type_line: Legendary Creature — Dragon Spirit
+power/toughness: 6/6
+oracle_text:
+  Flying, ward {2}
+  Whenever another nontoken Dragon you control enters, create a token that's a copy of it, except the token isn't legendary.
+keywords: Flying, Ward

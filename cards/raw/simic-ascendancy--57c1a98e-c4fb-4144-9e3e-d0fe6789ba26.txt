@@ -1,0 +1,9 @@
+name: Simic Ascendancy
+oracle_id: 57c1a98e-c4fb-4144-9e3e-d0fe6789ba26
+layout: normal
+mana_cost: {G}{U}
+type_line: Enchantment
+oracle_text:
+  {1}{G}{U}: Put a +1/+1 counter on target creature you control.
+  Whenever one or more +1/+1 counters are put on a creature you control, put that many growth counters on this enchantment.
+  At the beginning of your upkeep, if this enchantment has twenty or more growth counters on it, you win the game.

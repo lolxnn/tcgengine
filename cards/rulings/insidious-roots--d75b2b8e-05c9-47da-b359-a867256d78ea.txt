@@ -1,0 +1,6 @@
+name: Insidious Roots
+oracle_id: d75b2b8e-05c9-47da-b359-a867256d78ea
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If multiple creature cards leave your graveyard at the same time, Insidious Roots's last ability will trigger only once.
+- 2024-02-02 (wotc): In the rare case where Insidious Roots is a creature token, it will grant itself the ability "{T}: Add one mana of any color."

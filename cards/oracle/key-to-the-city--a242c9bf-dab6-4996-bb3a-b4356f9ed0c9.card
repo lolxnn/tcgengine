@@ -1,0 +1,12 @@
+(card "Key to the City"
+  (oracle-id "a242c9bf-dab6-4996-bb3a-b4356f9ed0c9")
+  (cost {2})
+  (types artifact)
+  ; {T}, Discard a card: Up to one target creature can't be blocked this turn.
+  (activated (cost (tap) (discard d (cards-in you hand)))
+    (target t creature-permanent :up-to 1)
+    (effect :end-of-turn (affect t (unblockable))))
+  ; Whenever this artifact becomes untapped, you may pay {2}. If you do, draw a card.
+  (triggered (untaps u (is this))
+    (as paid (pay (cost {2}) :by you :optional))
+    (if paid (draw you 1))))

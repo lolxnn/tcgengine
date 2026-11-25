@@ -1,0 +1,20 @@
+(card "Embercleave"
+  (oracle-id "4d6120d6-fcce-40bc-9fc6-e1f5beb6c728")
+  (cost {4}{R}{R})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Flash
+  (keyword flash)
+  ; This spell costs {1} less to cast for each attacking creature you control.
+  (static :zone stack (cost-reduction (is this) (count (permanents (and creature attacking (controlled-by you))))))
+  ; When Embercleave enters, attach it to target creature you control.
+  (triggered (enters x (is this)) (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  ; Equipped creature gets +1/+1 and has double strike and trample.
+  (static
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (keyword double-strike))
+      (add-ability (keyword trample))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

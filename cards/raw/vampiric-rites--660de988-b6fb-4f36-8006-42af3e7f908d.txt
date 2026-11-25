@@ -1,0 +1,7 @@
+name: Vampiric Rites
+oracle_id: 660de988-b6fb-4f36-8006-42af3e7f908d
+layout: normal
+mana_cost: {B}
+type_line: Enchantment
+oracle_text:
+  {1}{B}, Sacrifice a creature: You gain 1 life and draw a card.

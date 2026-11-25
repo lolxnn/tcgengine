@@ -1,0 +1,7 @@
+name: Crawlspace
+oracle_id: 2296370c-fe34-4df6-92a5-260f1634bede
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  No more than two creatures can attack you each combat.

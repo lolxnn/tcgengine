@@ -1,0 +1,8 @@
+name: Treasure Nabber
+oracle_id: 20a6d576-a5b2-43b4-8be9-75be001e567d
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Rogue
+power/toughness: 3/2
+oracle_text:
+  Whenever an opponent taps an artifact for mana, gain control of that artifact until the end of your next turn.

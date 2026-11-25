@@ -1,0 +1,8 @@
+name: Butcher of Malakir
+oracle_id: a85197ab-dc94-4b72-9716-8dbdbbe90ff8
+source: Scryfall rulings API
+
+- 2010-03-01 (wotc): If multiple creatures you control (possibly including Butcher of Malakir itself) are put into their owners' graveyards at the same time, Butcher of Malakir's triggered ability will trigger that many times.
+- 2010-03-01 (wotc): If you and an opponent each control a Butcher of Malakir and a creature is put into a graveyard, a chain reaction happens. First the ability of one player's Butcher will trigger, causing each opponent to sacrifice a creature. That sacrifice causes the ability of the other player's Butcher to trigger, and so on.
+- 2010-03-01 (wotc): If you control more than one Butcher of Malakir and a creature you control is put into a graveyard, each of those Butchers' abilities will trigger. Each opponent will sacrifice a creature each time one of those abilities resolves.
+- 2010-03-01 (wotc): When the triggered ability resolves, first the player whose turn it is (if that player is an opponent) chooses which creature they will sacrifice, then each other opponent in turn order does the same, then all chosen creatures are sacrificed at the same time.

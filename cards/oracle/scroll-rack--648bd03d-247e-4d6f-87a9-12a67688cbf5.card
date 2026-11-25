@@ -1,0 +1,12 @@
+(card "Scroll Rack"
+  (oracle-id "648bd03d-247e-4d6f-87a9-12a67688cbf5")
+  (cost {2})
+  (types artifact)
+  ; {1}, {T}: Exile any number of cards from your hand face down. Put that many cards from the top of your library into your hand. Then look at the exiled cards and put them on top of your library in any order.
+  (activated (cost {1} (tap))
+    (choose cs (cards-in you hand) :by you :up-to (count (cards-in you hand)) :hidden)
+    (as e (move cs :to exile :face-down :cause exile))
+    (move (top-of-library you (count e)) :to hand)
+    (look-at you e)
+    (choose order e :by you :count (count e) :hidden :in-order)
+    (move order :to library :position top)))

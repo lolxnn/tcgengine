@@ -1,0 +1,9 @@
+name: Monumental Henge
+oracle_id: c48df45c-3513-4d56-aed6-30c2f3a759cd
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Plains.
+  {T}: Add {W}.
+  {2}{W}{W}, {T}: Look at the top five cards of your library. You may reveal a historic card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. (Artifacts, legendaries, and Sagas are historic.)

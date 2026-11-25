@@ -1,0 +1,8 @@
+(card "Awaken the Woods"
+  (oracle-id "3cc79d36-1a24-4395-8ad1-915a65db8a60")
+  (cost {X}{G}{G})
+  (types sorcery)
+  ; Create X 1/1 green Forest Dryad land creature tokens. (They're affected by summoning sickness.)
+  (spell
+    (create-tokens x
+      (token "Forest Dryad" (types land creature) (subtypes forest dryad) (colors green) (pt 1 1)))))

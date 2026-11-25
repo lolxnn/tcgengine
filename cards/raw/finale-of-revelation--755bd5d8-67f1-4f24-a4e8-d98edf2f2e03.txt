@@ -1,0 +1,8 @@
+name: Finale of Revelation
+oracle_id: 755bd5d8-67f1-4f24-a4e8-d98edf2f2e03
+layout: normal
+mana_cost: {X}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Draw X cards. If X is 10 or more, instead shuffle your graveyard into your library, draw X cards, untap up to five lands, and you have no maximum hand size for the rest of the game.
+  Exile Finale of Revelation.

@@ -1,0 +1,10 @@
+name: The Water Crystal
+oracle_id: f8d2a94f-7be1-4b17-8556-398dde531360
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Artifact
+oracle_text:
+  Blue spells you cast cost {1} less to cast.
+  If an opponent would mill one or more cards, they mill that many cards plus four instead.
+  {4}{U}{U}, {T}: Each opponent mills cards equal to the number of cards in your hand.
+keywords: Mill

@@ -1,0 +1,5 @@
+name: Glissa Sunslayer
+oracle_id: 8859a692-d107-4de2-9110-4681fc2761c7
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): For the third mode, you choose which counters to remove as the ability resolves. You may remove any three (or fewer) counters, even if the permanent has multiple kinds of counters on it.

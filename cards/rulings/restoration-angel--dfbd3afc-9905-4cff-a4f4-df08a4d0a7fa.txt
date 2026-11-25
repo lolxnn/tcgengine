@@ -1,0 +1,7 @@
+name: Restoration Angel
+oracle_id: dfbd3afc-9905-4cff-a4f4-df08a4d0a7fa
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2021-03-19 (wotc): Once the exiled creature returns, it's considered a new object with no relation to the object that it was. Auras attached to the exiled creature will be put into their owners' graveyards. Equipment attached to the exiled creature will become unattached and remain on the battlefield. Any counters on the exiled creature will cease to exist.
+- 2021-03-19 (wotc): When an effect returns the exiled card "under your control," you control it indefinitely after that. If you had temporarily gained control of a creature, it won't return to its previous controller. In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. If you leave the game, a creature you took with Restoration Angel's effect is exiled.

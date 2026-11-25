@@ -1,0 +1,11 @@
+(card "Shiny Impetus"
+  (oracle-id "aae76e5c-f5e0-4d18-b465-e6a829be908a")
+  (cost {2}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2 and is goaded.
+  (static (affect (enchanted) (modify-pt 2 2) (goaded you)))
+  ; Whenever enchanted creature attacks, you create a Treasure token.
+  (triggered (attacks x (is (enchanted))) (create-treasures 1)))
