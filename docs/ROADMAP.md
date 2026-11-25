@@ -126,8 +126,8 @@ each failing test and its reason):
   Cranial Extraction and Memoricide read 701.23b differently (graveyard cards optional or not).
 - A cast is offered that can only be cancelled (2026-11-25): Big Score or Thrill of Possibility as the only card in
   hand (the discard), Victimize with one target in the graveyard. So a scenario's `check "Cast X" no` isn't reliable.
-- The scenario runner (2026-11-25): two abilities with the same cost can't be told apart, so a painland's or Talisman's
-  colored ability is never chosen; landcycling is named "Typecycling" only; two players; no opening hands.
+- The scenario runner (2026-11-25): two players; no opening hands. Abilities with the same cost are told apart only by
+  the mana they add.
 - Madness's trigger is `(discarded x (is this)) :zone exile`, not tied to its own replacement: a discard
   another effect exiled would trigger it too, where 702.35a says "exiled this way" (2026-11-25, untested).
 - Circle of Protection: Red and Auriok Replica choose a source among permanents and spells only;

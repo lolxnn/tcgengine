@@ -311,6 +311,10 @@ fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &s
     if let Some(k) = d.name.strip_prefix("keyword ") {
         // XMage names an ability by its text or a start of it ("Fore" for "Foretell {1}{U}").
         let (k, t) = (norm(&k.replace('-', " ")), norm(t));
+        // 702.29e: typecycling is named by its type ("Basic landcycling", "Swampcycling {2}").
+        if k == "typecycling" && t.contains("cycling") && !t.starts_with("cycling") {
+            return true;
+        }
         return !t.is_empty() && (t.starts_with(&k) || k.starts_with(&t));
     }
     let Some(tcg_ir::Ability::Activated { cost, program, .. }) =
@@ -331,7 +335,7 @@ fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &s
             && t.split_whitespace().nth(1).is_none_or(|m| ours == norm(m));
     }
     match t.split_once(':') {
-        Some((c, _)) => ours == norm(c) || same_cost(&cost_text(cost), c),
+        Some((c, effect)) => (ours == norm(c) || same_cost(&cost_text(cost), c)) && adds_mana_of(program, effect),
         // Only the cost, or its start ("{2}, {T}, Sacrifice a creature" is all of ours).
         // A start made only of mana symbols ("{7}" for Pteramander's "{7}{U}") names an ability
         // whose cost has a computed mana part.
@@ -347,6 +351,53 @@ fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &s
                             .any(|p| matches!(p, tcg_ir::CostPart::GenericMana(_) | tcg_ir::CostPart::Mana(_)))))
         }
     }
+}
+
+/// The mana specs a program adds directly (not inside a condition).
+fn mana_specs(program: &tcg_ir::Program) -> Vec<&tcg_ir::ManaSpec> {
+    program
+        .body
+        .iter()
+        .filter_map(|s| match s {
+            tcg_ir::Stmt::Verb(tcg_ir::Verb::AddMana { mana, .. }) => Some(mana),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The colors (W U B R G as bits 0..5, colorless 5) a spec can add.
+fn spec_mask(m: &tcg_ir::ManaSpec) -> u8 {
+    match m {
+        tcg_ir::ManaSpec::Exactly(c) => {
+            // (Colorless mana added is the cost's generic part.)
+            let colorless = c.colorless + c.generic > 0;
+            (0..5).filter(|&k| c.colored[k] > 0).fold(u8::from(colorless) << 5, |a, k| a | 1 << k)
+        }
+        tcg_ir::ManaSpec::OneOf(cs) => cs.iter().fold(0, |a, c| a | 1 << c),
+        tcg_ir::ManaSpec::Identity(_) => 0b11111,
+    }
+}
+
+/// Whether an ability's program can be the effect text names: "Add {R}" isn't an ability that adds {C}
+/// (a painland's two abilities have the same cost). Any other text, or a program that adds no mana
+/// directly, isn't compared.
+fn adds_mana_of(program: &tcg_ir::Program, effect: &str) -> bool {
+    let first = effect.trim().split('.').next().unwrap_or("");
+    let specs = mana_specs(program);
+    if !first.starts_with("Add") || specs.is_empty() {
+        return true;
+    }
+    let ours = specs.iter().fold(0, |a, m| a | spec_mask(m));
+    if first.contains("any color") {
+        return ours & 0b11111 == 0b11111;
+    }
+    let named = first
+        .split('{')
+        .skip(1)
+        .filter_map(|s| s.split('}').next())
+        .filter_map(|s| "WUBRGC".find(s))
+        .fold(0u8, |a, i| a | 1 << i);
+    named & !ours == 0
 }
 
 /// Two costs as Oracle text, compared part by part: mana symbols in any order (XMage prints
@@ -1039,6 +1090,20 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         })
                         .map(|(r, _, _)| r.clone()),
                 };
+                // An owed color no land type makes: a printed ability that adds it (a painland's).
+                let printed = |c: u8| {
+                    legal.iter().find(|r| match r {
+                        Response::ActivateMana {
+                            ability: tcg_kernel::ManaAbility::Printed { card, ability }, ..
+                        } => matches!(
+                            db.get(*card).and_then(|d| d.abilities.get(*ability as usize)).map(|a| a.unhidden()),
+                            Some(tcg_ir::Ability::Activated { program, .. })
+                                if mana_specs(program).iter().any(|m| spec_mask(m) & (1 << c) != 0)
+                        ),
+                        _ => false,
+                    })
+                };
+                let pick = pick.or_else(|| need.and_then(printed).cloned());
                 match pick.or_else(|| legal.iter().find(|r| matches!(r, Response::ActivateMana { .. })).cloned()) {
                     Some(r) if have < owed => r,
                     _ => Response::Done,
@@ -1155,11 +1220,23 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         colors.iter().position(|x| *x == c).map(|i| i as u32)
                     }
                     (_, Some(c)) => Some(u32::from(c)),
+                    // Not scripted, while paying: a color still owed.
+                    (DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. }, None) => {
+                        g.paying().and_then(|(_, owed)| {
+                            let pool = g.pool(pl);
+                            colors
+                                .iter()
+                                .position(|&c| owed.get(c as usize).is_some_and(|n| *n > pool[c as usize]))
+                                .map(|i| i as u32)
+                        })
+                    }
                     _ => None,
                 };
                 match n.map(Response::Number).filter(|r| legal.contains(r)) {
                     Some(r) => {
-                        choices[pl.0 as usize].pop_front();
+                        if want.is_some() {
+                            choices[pl.0 as usize].pop_front();
+                        }
                         r
                     }
                     None => first(),

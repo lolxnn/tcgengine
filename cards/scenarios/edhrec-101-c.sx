@@ -1,0 +1,39 @@
+; Scenarios of edhrec-101 the runner couldn't play until it told apart two abilities with the same cost
+; (2026-11-25; the first and the Talisman's as their author wrote them).
+(test "Shivan Reef: {R} costs 1 damage"
+  (player A (hand "Shock") (battlefield "Shivan Reef"))
+  (player B)
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (assert life B 18)
+  (assert life A 19)
+  (stop 1 end))
+(test "Talisman of Creativity: red mana with 1 damage to you"
+  (player A (hand "Lightning Bolt") (battlefield "Talisman of Creativity"))
+  (player B)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (assert life B 17)
+  (assert life A 19)
+  (stop 1 end))
+(test "Shivan Reef: {U} costs 1 damage"
+  (player A (hand "Pongify") (battlefield "Shivan Reef"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Pongify" ("Grizzly Bears"))
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert life A 19)
+  (assert life B 20)
+  (stop 1 end))
+(test "Shivan Reef: {C} costs no damage"
+  (player A (battlefield "Shivan Reef"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {C}" ())
+  (assert life A 20)
+  (assert tapped - "Shivan Reef" yes)
+  (stop 1 end))
+(test "Ash Barrens: basic landcycling by its own name finds a basic land"
+  (player A (hand "Ash Barrens") (battlefield "Plains") (library "Forest"))
+  (player B)
+  (action 1 precombat-main A activate "Basic landcycling" ())
+  (choice A "Forest")
+  (assert graveyard A "Ash Barrens" 1)
+  (assert hand A "Forest" 1)
+  (stop 1 end))
