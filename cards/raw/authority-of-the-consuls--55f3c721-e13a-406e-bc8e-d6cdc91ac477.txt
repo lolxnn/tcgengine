@@ -1,0 +1,8 @@
+name: Authority of the Consuls
+oracle_id: 55f3c721-e13a-406e-bc8e-d6cdc91ac477
+layout: normal
+mana_cost: {W}
+type_line: Enchantment
+oracle_text:
+  Creatures your opponents control enter tapped.
+  Whenever a creature an opponent controls enters, you gain 1 life.

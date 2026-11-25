@@ -1,0 +1,8 @@
+name: Azusa, Lost but Seeking
+oracle_id: 6c2c8bf3-9bf8-4a86-89d3-3bb36260dc51
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Human Monk
+power/toughness: 1/2
+oracle_text:
+  You may play two additional lands on each of your turns.

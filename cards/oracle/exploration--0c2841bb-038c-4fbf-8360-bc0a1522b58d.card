@@ -1,0 +1,6 @@
+(card "Exploration"
+  (oracle-id "0c2841bb-038c-4fbf-8360-bc0a1522b58d")
+  (cost {G})
+  (types enchantment)
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1))))

@@ -1,0 +1,8 @@
+name: Spire of Industry
+oracle_id: 55a519b4-61cb-448a-875b-4d6dbe00580f
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.

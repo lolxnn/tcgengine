@@ -1,0 +1,5 @@
+name: Shamanic Revelation
+oracle_id: d1d171de-1c6d-4fb9-817a-9c689c709f3d
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): After you draw cards while Shamanic Revelation is resolving, nothing else can happen before you gain the appropriate amount of life. Notably, abilities that trigger when you draw cards won't be put onto the stack until after you've gained life.

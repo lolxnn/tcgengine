@@ -1,0 +1,7 @@
+name: Phyrexian Altar
+oracle_id: 8d02b297-97c4-4379-9862-0a462400f66f
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Sacrifice a creature: Add one mana of any color.

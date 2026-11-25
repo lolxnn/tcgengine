@@ -1,0 +1,12 @@
+(card "Anger"
+  (oracle-id "eaabd151-2160-4bff-82c0-3fa88659be98")
+  (cost {3}{R})
+  (types creature)
+  (subtypes incarnation)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; As long as this card is in your graveyard and you control a Mountain, creatures you control have haste.
+  (static :zone graveyard
+    :if (exists (permanents (and (subtype mountain) (controlled-by you))))
+    (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste)))))

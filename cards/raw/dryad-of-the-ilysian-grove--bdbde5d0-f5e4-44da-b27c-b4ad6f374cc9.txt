@@ -1,0 +1,9 @@
+name: Dryad of the Ilysian Grove
+oracle_id: bdbde5d0-f5e4-44da-b27c-b4ad6f374cc9
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment Creature — Nymph Dryad
+power/toughness: 2/4
+oracle_text:
+  You may play an additional land on each of your turns.
+  Lands you control are every basic land type in addition to their other types.

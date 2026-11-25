@@ -1,0 +1,8 @@
+name: Kindred Discovery
+oracle_id: 005ee549-1bf5-478f-bc3f-3e791bd7eecf
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose a creature type.
+  Whenever a creature you control of the chosen type enters or attacks, draw a card.

@@ -1,0 +1,11 @@
+(card "Rampaging Baloths"
+  (oracle-id "2d3e6549-6cc6-434f-a189-ba3b55e64c34")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; Landfall — Whenever a land you control enters, create a 4/4 green Beast creature token.
+  (triggered (enters x (and land (controlled-by you)))
+    (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 4 4)))))

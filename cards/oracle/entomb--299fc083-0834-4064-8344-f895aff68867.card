@@ -1,0 +1,9 @@
+(card "Entomb"
+  (oracle-id "299fc083-0834-4064-8344-f895aff68867")
+  (cost {B})
+  (types instant)
+  ; Search your library for a card, put that card into your graveyard, then shuffle.
+  (spell
+    (search-any c you 1)
+    (move c :to graveyard)
+    (shuffle you)))

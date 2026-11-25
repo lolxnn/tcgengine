@@ -1,0 +1,6 @@
+(card "Jet Medallion"
+  (oracle-id "bccb06f1-8839-4104-9ffa-c79a817f8378")
+  (cost {2})
+  (types artifact)
+  ; Black spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (color black) (controlled-by you)) 1)))

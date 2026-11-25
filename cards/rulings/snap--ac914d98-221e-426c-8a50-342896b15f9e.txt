@@ -1,0 +1,5 @@
+name: Snap
+oracle_id: ac914d98-221e-426c-8a50-342896b15f9e
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): You choose which lands to untap as the spell resolves. They aren't targeted, and they don't have to be lands that you control.

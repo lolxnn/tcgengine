@@ -1,0 +1,7 @@
+name: Takenuma, Abandoned Mire
+oracle_id: ac2dd694-d2f1-4025-8400-12332bdc882a
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): Discarding the card is part of the cost to activate a channel ability.
+- 2022-02-18 (wotc): If a channel ability requires a target, you may not activate it without a target just to discard the card.
+- 2022-02-18 (wotc): The creature or planeswalker card you return to your hand is not chosen until after you mill three cards. You may choose a creature or planeswalker card from among all the cards in your graveyard, including the milled cards.

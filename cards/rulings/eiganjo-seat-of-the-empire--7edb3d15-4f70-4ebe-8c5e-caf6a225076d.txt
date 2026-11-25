@@ -1,0 +1,6 @@
+name: Eiganjo, Seat of the Empire
+oracle_id: 7edb3d15-4f70-4ebe-8c5e-caf6a225076d
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): Discarding the card is part of the cost to activate a channel ability.
+- 2022-02-18 (wotc): If a channel ability requires a target, you may not activate it without a target just to discard the card.

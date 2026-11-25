@@ -1,0 +1,8 @@
+name: Shattered Sanctum
+oracle_id: c854ecb0-cc60-4c48-a9aa-7f2348a7a8c6
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or more other lands.
+  {T}: Add {W} or {B}.

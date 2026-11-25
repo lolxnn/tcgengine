@@ -1,0 +1,14 @@
+(card "Faerie Mastermind"
+  (oracle-id "a984db23-40ea-428d-829f-e944267280f8")
+  (cost {1}{U})
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Whenever an opponent draws their second card each turn, you draw a card.
+  (triggered (draws p (opponents)) :nth 2 (draw you 1))
+  ; {3}{U}: Each player draws a card.
+  (activated (cost {3}{U}) (each-player p (draw p 1))))

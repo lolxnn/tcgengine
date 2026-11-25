@@ -1,0 +1,10 @@
+name: Anger
+oracle_id: eaabd151-2160-4bff-82c0-3fa88659be98
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Incarnation
+power/toughness: 2/2
+oracle_text:
+  Haste
+  As long as this card is in your graveyard and you control a Mountain, creatures you control have haste.
+keywords: Haste

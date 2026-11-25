@@ -1,0 +1,8 @@
+name: Aetherflux Reservoir
+oracle_id: 5f15125e-ae89-471e-b055-226a783bc7c1
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.
+  Pay 50 life: This artifact deals 50 damage to any target.

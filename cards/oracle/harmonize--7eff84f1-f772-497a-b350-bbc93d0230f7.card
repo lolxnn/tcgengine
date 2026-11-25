@@ -1,0 +1,6 @@
+(card "Harmonize"
+  (oracle-id "7eff84f1-f772-497a-b350-bbc93d0230f7")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; Draw three cards.
+  (spell (draw you 3)))

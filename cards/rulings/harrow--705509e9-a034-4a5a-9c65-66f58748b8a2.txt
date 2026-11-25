@@ -1,0 +1,6 @@
+name: Harrow
+oracle_id: 705509e9-a034-4a5a-9c65-66f58748b8a2
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The sacrifice of a land is part of the cost of casting Harrow. You can't pay this cost more than once to get a multiple effect.
+- 2004-10-04 (wotc): The two lands do not count toward your normal one land you can play each turn.

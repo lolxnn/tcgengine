@@ -3335,7 +3335,7 @@
     {
       "rule": "701.23b",
       "status": "implemented",
-      "reasoning": "Searching a hidden zone may find fewer than exist (up-to).",
+      "reasoning": "search finds up to N; search-library-graveyard: a search of the graveyard alone, a public zone, must find",
       "code": [
         "cards/prelude.card"
       ],

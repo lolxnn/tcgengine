@@ -1,0 +1,5 @@
+name: Gamble
+oracle_id: a54f0869-94c8-42af-9080-166efb9486a4
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): You might end up discarding the card you searched for. It's a gamble!

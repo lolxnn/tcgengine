@@ -1,0 +1,7 @@
+name: Snap
+oracle_id: ac914d98-221e-426c-8a50-342896b15f9e
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Return target creature to its owner's hand. Untap up to two lands.

@@ -1,0 +1,8 @@
+(card "Seedborn Muse"
+  (oracle-id "463865bc-087e-477b-9e86-84e77f1ad931")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 4)
+  ; Untap all permanents you control during each other player's untap step.
+  (static (affect (permanents (controlled-by you)) (untaps-during-others-untap-steps))))

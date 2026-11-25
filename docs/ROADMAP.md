@@ -85,7 +85,9 @@ the engine can express far more cards than are written.
    From 2026-11-25 (owner): 100-card batches in rank order, four agents each; each batch gets scenarios written
    without reading its cards (`cards/scenarios/`, in the gate; two-player only, as the runner is) and a blind check
    with `lang-ref.py --cards`. Ranks 103–241 (`edhrec-101`): 95 of 100 written; conversion 556,000 tokens, blind check
-   of 14 126,000 (a negative cost reduction raised costs: fixed), 206 scenarios of 69 cards (no bug found).
+   of 14 126,000 (a negative cost reduction raised costs: fixed), 206 scenarios of 69 cards (no bug found). Ranks
+   242–388 (`edhrec-241`): 95 of 100; conversion 589,000, blind check of 14 164,000 (Finale of Devastation wrong, with
+   three cards of the pool), 130 scenarios of 56 cards 303,000 (granted mana abilities were never offered).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 
@@ -127,7 +129,9 @@ each failing test and its reason):
 - A cast is offered that can only be cancelled (2026-11-25): Big Score or Thrill of Possibility as the only card in
   hand (the discard), Victimize with one target in the graveyard. So a scenario's `check "Cast X" no` isn't reliable.
 - The scenario runner (2026-11-25): two players; no opening hands. Abilities with the same cost are told apart only by
-  the mana they add.
+  the mana they add (a Treasure's under Goldspan Dragon aren't).- A granted permission to cast with "the card's mana cost" (Past in Flames, Snapcaster Mage) may price a split card's
+  half wrongly (2026-11-25, from reading `mod_permissions`; `prose/granted-cast-cost-of-the-face-cast`).
+- Secret Rendezvous draws you first, then the opponent: the wrong order on the opponent's turn (121.2c; 2026-11-25).
 - Madness's trigger is `(discarded x (is this)) :zone exile`, not tied to its own replacement: a discard
   another effect exiled would trigger it too, where 702.35a says "exiled this way" (2026-11-25, untested).
 - Circle of Protection: Red and Auriok Replica choose a source among permanents and spells only;

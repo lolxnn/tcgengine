@@ -1,0 +1,8 @@
+name: Kindred Discovery
+oracle_id: 005ee549-1bf5-478f-bc3f-3e791bd7eecf
+source: Scryfall rulings API
+
+- 2017-08-25 (wotc): If you somehow control a Kindred Discovery with no chosen creature type, its last ability can't trigger, even if a creature with no creature types enters the battlefield or attacks.
+- 2022-06-10 (wotc): The choice of creature type is made as Kindred Discovery enters the battlefield. Players can't take any actions between the time the choice is made and the time it enters the battlefield. Notably, this means that if it is entering the battlefield at the same time as any creatures of the chosen type, its last ability will trigger.
+- 2022-06-10 (wotc): You must choose an existing creature type, such as Human or Warrior. Card types such as artifact and supertypes such as legendary can't be chosen.
+- 2023-09-01 (wotc): You can't choose multiple creature types, such as "Cat Warrior." A Cat Warrior is both a Cat and a Warrior. It's affected by anything that affects either type and unaffected by things that affect non-Cat or non-Warrior creatures.

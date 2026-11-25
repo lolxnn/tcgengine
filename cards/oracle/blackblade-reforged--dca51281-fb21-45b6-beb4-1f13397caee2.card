@@ -1,0 +1,14 @@
+(card "Blackblade Reforged"
+  (oracle-id "dca51281-fb21-45b6-beb4-1f13397caee2")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1 for each land you control.
+  (static (affect (enchanted)
+    (modify-pt (count (permanents (and land (controlled-by you))))
+               (count (permanents (and land (controlled-by you)))))))
+  ; Equip legendary creature {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (supertype legendary) (controlled-by you)))) (attach this t))
+  ; Equip {7}
+  (activated (cost {7}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

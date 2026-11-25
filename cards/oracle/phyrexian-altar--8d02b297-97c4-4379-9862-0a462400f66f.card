@@ -1,0 +1,6 @@
+(card "Phyrexian Altar"
+  (oracle-id "8d02b297-97c4-4379-9862-0a462400f66f")
+  (cost {3})
+  (types artifact)
+  ; Sacrifice a creature: Add one mana of any color.
+  (activated (cost (sacrifice s (permanents (and creature (controlled-by you))))) (add-mana you (one-of W U B R G))))

@@ -1,0 +1,9 @@
+(card "Temple of Silence"
+  (oracle-id "e6e6fce8-0f6a-4b84-865e-d4e4a4182f9f")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, scry 1.
+  (triggered (enters x (is this)) (scry you 1))
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B))))

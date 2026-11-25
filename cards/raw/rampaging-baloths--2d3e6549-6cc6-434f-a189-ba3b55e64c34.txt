@@ -1,0 +1,10 @@
+name: Rampaging Baloths
+oracle_id: 2d3e6549-6cc6-434f-a189-ba3b55e64c34
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Beast
+power/toughness: 6/6
+oracle_text:
+  Trample
+  Landfall — Whenever a land you control enters, create a 4/4 green Beast creature token.
+keywords: Trample, Landfall

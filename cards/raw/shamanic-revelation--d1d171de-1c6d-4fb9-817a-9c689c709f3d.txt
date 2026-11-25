@@ -1,0 +1,9 @@
+name: Shamanic Revelation
+oracle_id: d1d171de-1c6d-4fb9-817a-9c689c709f3d
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Draw a card for each creature you control.
+  Ferocious — You gain 4 life for each creature you control with power 4 or greater.
+keywords: Ferocious

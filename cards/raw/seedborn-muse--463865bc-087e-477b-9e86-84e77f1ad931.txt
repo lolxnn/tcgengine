@@ -1,0 +1,8 @@
+name: Seedborn Muse
+oracle_id: 463865bc-087e-477b-9e86-84e77f1ad931
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Spirit
+power/toughness: 2/4
+oracle_text:
+  Untap all permanents you control during each other player's untap step.

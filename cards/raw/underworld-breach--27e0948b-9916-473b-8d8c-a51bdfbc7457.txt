@@ -1,0 +1,8 @@
+name: Underworld Breach
+oracle_id: 27e0948b-9916-473b-8d8c-a51bdfbc7457
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment
+oracle_text:
+  Each nonland card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)
+  At the beginning of the end step, sacrifice this enchantment.

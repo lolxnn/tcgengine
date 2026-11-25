@@ -1,0 +1,6 @@
+(card "Sapphire Medallion"
+  (oracle-id "f1ef5698-14bd-42bf-aae5-2870699e4186")
+  (cost {2})
+  (types artifact)
+  ; Blue spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (color blue) (controlled-by you)) 1)))

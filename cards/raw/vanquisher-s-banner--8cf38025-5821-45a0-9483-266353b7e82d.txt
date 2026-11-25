@@ -1,0 +1,9 @@
+name: Vanquisher's Banner
+oracle_id: 8cf38025-5821-45a0-9483-266353b7e82d
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  As this artifact enters, choose a creature type.
+  Creatures you control of the chosen type get +1/+1.
+  Whenever you cast a creature spell of the chosen type, draw a card.

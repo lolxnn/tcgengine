@@ -1,0 +1,11 @@
+(card "Gamble"
+  (oracle-id "a54f0869-94c8-42af-9080-166efb9486a4")
+  (cost {R})
+  (types sorcery)
+  ; Search your library for a card, put that card into your hand, discard a card at random, then shuffle.
+  (spell
+    (search-any c you 1)
+    (move c :to hand)
+    (choose-random d (cards-in you hand))
+    (discard d)
+    (shuffle you)))

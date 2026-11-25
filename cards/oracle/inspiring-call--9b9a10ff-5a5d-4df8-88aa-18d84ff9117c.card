@@ -1,0 +1,9 @@
+(card "Inspiring Call"
+  (oracle-id "9b9a10ff-5a5d-4df8-88aa-18d84ff9117c")
+  (cost {2}{G})
+  (types instant)
+  ; Draw a card for each creature you control with a +1/+1 counter on it. Those creatures gain indestructible until end of turn. (Damage and effects that say "destroy" don't destroy them.)
+  (spell
+    (let cs (permanents (and creature (controlled-by you) (counters +1/+1 >= 1))))
+    (draw you (count cs))
+    (effect :end-of-turn (affect cs (add-ability (keyword indestructible))))))

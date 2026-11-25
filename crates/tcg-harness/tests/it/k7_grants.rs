@@ -85,6 +85,44 @@ fn pending(g: &Game, f: impl Fn(&DecisionKind) -> bool) -> bool {
     g.pending().is_some_and(|p| f(&p.kind))
 }
 
+/// A granted mana ability can be activated, and counts as mana the player could have: Chromatic
+/// Lantern's on a Plains, and Goldspan Dragon's two mana on a Treasure.
+/// CR: 605.1a, 605.3a, 613.1f
+#[test]
+fn granted_mana_abilities() {
+    let offered = |d: &tcg_harness::Driver, spell: &str| {
+        let mut l = Vec::new();
+        d.game.legal(&mut l);
+        let s = d.find(P0, spell, false);
+        l.contains(&Response::Cast(s))
+    };
+    for (lantern, castable) in [(true, true), (false, false)] {
+        let mut battlefield = vec!["Plains", "Plains"];
+        if lantern {
+            battlefield.push("Chromatic Lantern");
+        }
+        // {1}{R}{R}: the Lantern's own mana and two Plains.
+        let d = tcg_harness::scenario(
+            Spec { battlefield, hand: vec!["Hordeling Outburst"], ..Spec::default() },
+            Spec::default(),
+        );
+        assert_eq!(offered(&d, "Hordeling Outburst"), castable, "with the Lantern: {lantern}");
+    }
+    let src = r#"(card "Test Gift" (cost {0}) (types sorcery) (spell (create-treasures 1)))"#;
+    for (dragon, castable) in [(true, true), (false, false)] {
+        let battlefield = if dragon { vec!["Goldspan Dragon"] } else { vec![] };
+        let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
+        let mut d = tcg_harness::scenario_with(
+            tcg_lang::compile_source(src, &prelude).unwrap(),
+            Spec { battlefield, hand: vec!["Test Gift", "Grizzly Bears"], ..Spec::default() },
+            Spec::default(),
+        );
+        d.cast(P0, "Test Gift", &[], vec![]);
+        d.pass_until(|g| g.stack_len() == 0);
+        assert_eq!(offered(&d, "Grizzly Bears"), castable, "a Treasure's two mana: {dragon}");
+    }
+}
+
 /// Snapcaster Mage: a granted keyword with an argument evaluated for the card ("its mana
 /// cost"); the card is then castable from the graveyard for that cost (a permission coupled
 /// with an alternative cost), and exiled after (the rider on its cast record).

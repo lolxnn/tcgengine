@@ -1,0 +1,10 @@
+(card "Overgrown Farmland"
+  (oracle-id "709d2f10-1585-48c3-9058-ddd5f62f0452")
+  (types land)
+  ; This land enters tapped unless you control two or more other lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (controlled-by you) other))) 2)
+      (modify tapped)))
+  ; {T}: Add {G} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of G W))))

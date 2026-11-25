@@ -1,0 +1,7 @@
+name: Goldspan Dragon
+oracle_id: 716b3ea2-45b7-4a8f-af72-de7f4e510eff
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): An ability that triggers when a creature becomes the target of a spell resolves before the spell that caused it to trigger. Such an ability resolves even if that spell is countered.
+- 2021-02-05 (wotc): If a spell targets Goldspan Dragon more than once, the triggered ability will trigger only once.
+- 2021-02-05 (wotc): Players can cast spells and activate abilities after the triggered ability resolves but before the spell that caused it to trigger does.

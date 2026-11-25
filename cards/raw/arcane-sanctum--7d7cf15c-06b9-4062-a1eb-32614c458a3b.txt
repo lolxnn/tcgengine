@@ -1,0 +1,8 @@
+name: Arcane Sanctum
+oracle_id: 7d7cf15c-06b9-4062-a1eb-32614c458a3b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W}, {U}, or {B}.

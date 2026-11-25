@@ -1,0 +1,6 @@
+name: Craterhoof Behemoth
+oracle_id: 8c52bd39-0586-48ca-b263-17210cf9feb6
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): Craterhoof Behemoth’s triggered ability affects only creatures you control at the time it resolves. Creatures you begin to control later in the turn won’t gain trample and get +X/+X.
+- 2025-04-04 (wotc): The value of X is calculated only once, as Craterhoof Behemoth’s last ability resolves.

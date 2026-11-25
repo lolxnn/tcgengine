@@ -1,0 +1,15 @@
+(card "Shifting Woodland"
+  (oracle-id "7c2a4fe5-43e8-4e20-bef2-0278d18afc4b")
+  (types land)
+  ; This land enters tapped unless you control a Forest.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and (controlled-by you) (subtype forest)))))
+      (modify tapped)))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; Delirium — {2}{G}{G}: This land becomes a copy of target permanent card in your graveyard until end of turn. Activate only if there are four or more card types among cards in your graveyard.
+  (activated (cost {2}{G}{G})
+    :if (>= (card-types-among (cards-in you graveyard)) 4)
+    (target t (cards-in you graveyard (or artifact battle creature enchantment land planeswalker)))
+    (effect :end-of-turn (affect this (copy-of t)))))

@@ -1,0 +1,15 @@
+(card "Sevinne's Reclamation"
+  (oracle-id "1b9f9f5b-8712-4f00-90cb-1b7b9970eccc")
+  (cost {2}{W})
+  (types sorcery)
+  ; Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy.
+  (spell
+    (target t (cards-in you graveyard
+      (and (or artifact battle creature enchantment land planeswalker) (mana-value <= 3))))
+    (move t :to battlefield)
+    (if (holds this (cast-from graveyard))
+      (may :by you
+        (as c (copy-spell this))
+        (choose-new-targets c))))
+  ; Flashback {4}{W}
+  (flashback (cost {4}{W})))

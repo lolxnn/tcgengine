@@ -1,0 +1,8 @@
+name: Jungle Shrine
+oracle_id: 2e69537c-c898-4e13-a72d-ce3957a90304
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R}, {G}, or {W}.

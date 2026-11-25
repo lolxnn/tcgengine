@@ -1,0 +1,13 @@
+(card "Bala Ged Recovery"
+  (oracle-id "d2075f58-b0e9-4e85-b7e6-0523a27a1d5b")
+  (layout modal-dfc)
+  (cost {2}{G})
+  (types sorcery)
+  ; Return target card from your graveyard to your hand.
+  (spell (target t (cards-in you graveyard)) (move t :to hand))
+  (back-face "Bala Ged Sanctuary"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {G}.
+    (activated (cost (tap)) (add-mana you {G}))))

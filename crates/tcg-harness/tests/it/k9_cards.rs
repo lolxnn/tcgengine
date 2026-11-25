@@ -289,6 +289,59 @@ fn a_creature_aura_token_isnt_created() {
     }
 }
 
+/// An X spell whose target depends on X is offered for every X one mana ability could pay, also one
+/// that adds its mana in a loop ("three mana in any combination of colors").
+/// CR: 601.2b, 106.4
+#[test]
+fn mana_potential_counts_a_loop() {
+    let src = r#"(card "Test Font" (cost {0}) (types artifact)
+          (activated (cost (tap)) (for-each i 3 (add-mana you (one-of W U B R G)))))
+        (card "Test Exact" (cost {X}) (types sorcery)
+          (spell (target t (permanents (and creature (mana-value = x)))) (destroy t)))"#;
+    let d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Font", "Runeclaw Bear"], hand: vec!["Test Exact"], ..Spec::default() },
+        Spec::default(),
+    );
+    let mut l = Vec::new();
+    d.game.legal(&mut l);
+    assert!(l.contains(&Response::Cast(d.find(P0, "Test Exact", false))), "X = 2 for the Bear");
+}
+
+/// A search of "your library and/or graveyard": searching only the graveyard finds a card that is
+/// there; searching the library too may find nothing.
+/// CR: 701.23b
+#[test]
+fn search_library_and_or_graveyard() {
+    let src = r#"(card "Test Both" (cost {0}) (types sorcery)
+          (spell (search-library-graveyard c searched you creature) (move c :to battlefield)
+            (if searched (shuffle you) (gain-life you 1))))"#;
+    for (library, optional) in [(false, false), (true, true)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { hand: vec!["Test Both"], graveyard: vec!["Runeclaw Bear", "Silvercoat Lion"], ..Spec::default() },
+            Spec::default(),
+        );
+        d.answer(Response::Cast(d.find(P0, "Test Both", false)));
+        let mut asked = false;
+        for _ in 0..20 {
+            match d.pending() {
+                DecisionKind::Priority if d.game.stack_len() == 0 => break,
+                DecisionKind::YesNo { .. } => d.answer(Response::Bool(library)),
+                DecisionKind::ChooseObject { can_stop, from, .. } => {
+                    assert_eq!(can_stop, optional, "library searched: {library}");
+                    asked = true;
+                    d.answer(Response::Object(from[0]));
+                }
+                _ => d.answer(Response::Pass),
+            }
+        }
+        assert!(asked);
+        assert_eq!(d.game.life(P0), if library { 21 } else { 20 });
+        assert!(named(&d, "Runeclaw Bear").or(named(&d, "Silvercoat Lion")).is_some());
+    }
+}
+
 /// A search simply for "a card" must find one; one for a quality may find nothing.
 /// CR: 701.23b, 701.23d
 #[test]

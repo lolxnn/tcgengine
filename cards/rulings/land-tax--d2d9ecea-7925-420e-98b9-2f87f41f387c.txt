@@ -1,0 +1,7 @@
+name: Land Tax
+oracle_id: d2d9ecea-7925-420e-98b9-2f87f41f387c
+source: Scryfall rulings API
+
+- 2006-10-15 (wotc): You can fetch any of the "Snow-Covered" lands, since they all also have the supertype basic.
+- 2009-10-01 (wotc): This ability has an "intervening 'if' clause." That means (1) the ability won't trigger at all unless any one of your opponents controls more lands than you, and (2) the ability will do nothing if you control at least as many lands as each of your opponents by the time it resolves.
+- 2009-10-01 (wotc): You shuffle your library if you search, even if you don't put any basic land cards into your hand.

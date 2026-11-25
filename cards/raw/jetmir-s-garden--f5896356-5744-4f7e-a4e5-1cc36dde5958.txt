@@ -1,0 +1,10 @@
+name: Jetmir's Garden
+oracle_id: f5896356-5744-4f7e-a4e5-1cc36dde5958
+layout: normal
+mana_cost: 
+type_line: Land — Mountain Forest Plains
+oracle_text:
+  ({T}: Add {R}, {G}, or {W}.)
+  This land enters tapped.
+  Cycling {3} ({3}, Discard this card: Draw a card.)
+keywords: Cycling

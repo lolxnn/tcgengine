@@ -1,0 +1,7 @@
+name: Boros Signet
+oracle_id: 41c84665-1f99-40ab-aaca-1188649eb263
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Add {R}{W}.

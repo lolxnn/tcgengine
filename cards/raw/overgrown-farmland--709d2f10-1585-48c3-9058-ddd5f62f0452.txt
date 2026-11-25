@@ -1,0 +1,8 @@
+name: Overgrown Farmland
+oracle_id: 709d2f10-1585-48c3-9058-ddd5f62f0452
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or more other lands.
+  {T}: Add {G} or {W}.

@@ -1,0 +1,7 @@
+name: Withering Torment
+oracle_id: ffce81c5-1b58-4882-a4e7-6f8d7cb170de
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Destroy target creature or enchantment. You lose 2 life.

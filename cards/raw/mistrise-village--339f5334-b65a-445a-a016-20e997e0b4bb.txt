@@ -1,0 +1,9 @@
+name: Mistrise Village
+oracle_id: 339f5334-b65a-445a-a016-20e997e0b4bb
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Mountain or a Forest.
+  {T}: Add {U}.
+  {U}, {T}: The next spell you cast this turn can't be countered.

@@ -31,6 +31,16 @@
 (defverb search-any (name p n)
   (choose name (cards-in (can-search p) library) :by p :count n :hidden))
 
+; 701.23b: P searches their library and/or graveyard for a card matching PRED. P says whether the
+; library is searched (SEARCHED: then they shuffle, and may find nothing); searching only the
+; graveyard, a public zone, they find one if one is there. (if SEARCHED (shuffle P)) after.
+(defverb search-library-graveyard (name searched p pred)
+  (as lib (may :by p (look-at p (cards-in (can-search p) library))))
+  (let searched (and lib (exists (can-search p))))
+  (choose both (when searched (union (cards-in p graveyard pred) (cards-in p library pred))) :by p :up-to 1 :hidden)
+  (choose open (when (not searched) (cards-in p graveyard pred)) :by p)
+  (let name (union both (cards-in p graveyard (is open)))))
+
 ; 701.23: player P searches OWNER's zone ("search target opponent's library"): P chooses, and a
 ; P who can't search finds nothing (701.23a). `search` is the case P = OWNER.
 (defverb search-of (name p owner z pred n)

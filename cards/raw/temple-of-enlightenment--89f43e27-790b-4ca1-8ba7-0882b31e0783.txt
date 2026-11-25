@@ -1,0 +1,10 @@
+name: Temple of Enlightenment
+oracle_id: 89f43e27-790b-4ca1-8ba7-0882b31e0783
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  {T}: Add {W} or {U}.
+keywords: Scry

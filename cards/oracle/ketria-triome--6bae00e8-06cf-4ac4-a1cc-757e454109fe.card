@@ -1,0 +1,9 @@
+(card "Ketria Triome"
+  (oracle-id "6bae00e8-06cf-4ac4-a1cc-757e454109fe")
+  (types land)
+  (subtypes forest island mountain)
+  ; ({T}: Add {G}, {U}, or {R}.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {3}
+  (keyword cycling {3}))

@@ -1,0 +1,5 @@
+name: Faerie Mastermind
+oracle_id: a984db23-40ea-428d-829f-e944267280f8
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Faerie Mastermind doesn't need to have been under your control when the first card is drawn for its ability to trigger. As long as you control it when an opponent draws their second card in a turn, that ability will trigger.

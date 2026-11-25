@@ -1,0 +1,7 @@
+name: Harmonize
+oracle_id: 7eff84f1-f772-497a-b350-bbc93d0230f7
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Draw three cards.

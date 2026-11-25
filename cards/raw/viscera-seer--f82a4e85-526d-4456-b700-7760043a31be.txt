@@ -1,0 +1,9 @@
+name: Viscera Seer
+oracle_id: f82a4e85-526d-4456-b700-7760043a31be
+layout: normal
+mana_cost: {B}
+type_line: Creature — Vampire Wizard
+power/toughness: 1/1
+oracle_text:
+  Sacrifice a creature: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+keywords: Scry

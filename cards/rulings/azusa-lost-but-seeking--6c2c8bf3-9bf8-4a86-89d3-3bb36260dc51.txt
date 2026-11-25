@@ -1,0 +1,5 @@
+name: Azusa, Lost but Seeking
+oracle_id: 6c2c8bf3-9bf8-4a86-89d3-3bb36260dc51
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Azusa's ability is cumulative with other effects that allow you to play additional lands, such as that of Song of Creation (from the Ikoria: Lair of Behemoths set).

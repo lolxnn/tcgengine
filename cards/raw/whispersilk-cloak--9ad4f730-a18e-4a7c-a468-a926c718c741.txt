@@ -1,0 +1,9 @@
+name: Whispersilk Cloak
+oracle_id: 9ad4f730-a18e-4a7c-a468-a926c718c741
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature can't be blocked and has shroud. (It can't be the target of spells or abilities.)
+  Equip {2}
+keywords: Equip

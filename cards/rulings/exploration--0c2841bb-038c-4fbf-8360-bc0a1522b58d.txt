@@ -1,0 +1,5 @@
+name: Exploration
+oracle_id: 0c2841bb-038c-4fbf-8360-bc0a1522b58d
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Exploration's ability is cumulative with other effects that allow you to play additional lands, including ones created by other Explorations you control.

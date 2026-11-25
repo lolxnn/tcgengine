@@ -1,0 +1,10 @@
+(card "Flooded Grove"
+  (oracle-id "dc974eb4-72b9-4213-887b-8ee684b93420")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {G/U}, {T}: Add {G}{G}, {G}{U}, or {U}{U}.
+  ; (Two mana, each of either color: exactly those three outcomes.)
+  (activated (cost {G/U} (tap))
+    (add-mana you (one-of G U))
+    (add-mana you (one-of G U))))

@@ -1,0 +1,13 @@
+name: Hullbreaker Horror
+oracle_id: d4a84e78-d9b9-4c67-8a4b-4329e65f0f15
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Kraken Horror
+power/toughness: 7/8
+oracle_text:
+  Flash
+  This spell can't be countered.
+  Whenever you cast a spell, choose up to one —
+  • Return target spell you don't control to its owner's hand.
+  • Return target nonland permanent to its owner's hand.
+keywords: Flash

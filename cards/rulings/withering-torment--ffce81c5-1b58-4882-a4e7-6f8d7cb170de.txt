@@ -1,0 +1,5 @@
+name: Withering Torment
+oracle_id: ffce81c5-1b58-4882-a4e7-6f8d7cb170de
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): If the target creature or enchantment is an illegal target as Withering Torment tries to resolve, it won't resolve and none of its effects will happen. You won't lose life.

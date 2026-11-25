@@ -1,0 +1,32 @@
+; Granted mana abilities (605.1a), which the kernel never offered until 2026-11-25: found by a scenario of
+; Goldspan Dragon. (The runner can't choose between a Treasure's two abilities, so the Dragon's own is
+; tested in k7_grants.rs.)
+(test "Chromatic Lantern: lands pay colors with the granted ability"
+  (player A (hand "Hordeling Outburst") (battlefield "Chromatic Lantern" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Hordeling Outburst" ())
+  (assert permanents A "Goblin Token" 3)
+  (assert tapped-count "Plains" yes 2)
+  (stop 1 end))
+; Filter lands: hybrid mana is paid with its colors only (107.4e).
+(test "Fetid Heath: green mana doesn't pay for the hybrid symbol"
+  (player A (hand "Savannah Lions") (battlefield "Forest" "Fetid Heath"))
+  (player B)
+  (action 1 precombat-main A check "Cast Savannah Lions" no)
+  (assert hand A "Savannah Lions" 1)
+  (stop 1 end))
+(test "Fetid Heath: black mana pays for it, and it makes white"
+  (player A (hand "Savannah Lions") (battlefield "Swamp" "Fetid Heath"))
+  (player B)
+  (action 1 precombat-main A check "Cast Savannah Lions" yes)
+  (stop 1 end))
+(test "Fetid Heath: two of them with no black or white mana make none"
+  (player A (hand "Savannah Lions") (battlefield "Fetid Heath" "Fetid Heath"))
+  (player B)
+  (action 1 precombat-main A check "Cast Savannah Lions" no)
+  (stop 1 end))
+(test "Fetid Heath: a land that costs life to tap pays for it"
+  (player A (hand "Knight of Meadowgrain") (battlefield "Mana Confluence" "Fetid Heath"))
+  (player B)
+  (action 1 precombat-main A check "Cast Knight of Meadowgrain" yes)
+  (stop 1 end))

@@ -1,0 +1,8 @@
+name: Crumbling Necropolis
+oracle_id: 7190debf-708b-4f41-9714-0d0a5bd5a74e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U}, {B}, or {R}.

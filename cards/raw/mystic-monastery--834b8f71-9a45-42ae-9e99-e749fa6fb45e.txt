@@ -1,0 +1,8 @@
+name: Mystic Monastery
+oracle_id: 834b8f71-9a45-42ae-9e99-e749fa6fb45e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U}, {R}, or {W}.

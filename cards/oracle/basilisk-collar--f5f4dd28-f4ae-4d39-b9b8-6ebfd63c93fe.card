@@ -1,0 +1,9 @@
+(card "Basilisk Collar"
+  (oracle-id "f5f4dd28-f4ae-4d39-b9b8-6ebfd63c93fe")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has deathtouch and lifelink.
+  (static (affect (enchanted) (add-ability (keyword deathtouch)) (add-ability (keyword lifelink))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

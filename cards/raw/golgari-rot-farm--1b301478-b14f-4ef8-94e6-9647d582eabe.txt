@@ -1,0 +1,9 @@
+name: Golgari Rot Farm
+oracle_id: 1b301478-b14f-4ef8-94e6-9647d582eabe
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, return a land you control to its owner's hand.
+  {T}: Add {B}{G}.

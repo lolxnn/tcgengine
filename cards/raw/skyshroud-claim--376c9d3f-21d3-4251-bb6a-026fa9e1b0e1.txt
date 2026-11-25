@@ -1,0 +1,7 @@
+name: Skyshroud Claim
+oracle_id: 376c9d3f-21d3-4251-bb6a-026fa9e1b0e1
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to two Forest cards, put them onto the battlefield, then shuffle.

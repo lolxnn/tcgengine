@@ -1,0 +1,9 @@
+name: Simic Growth Chamber
+oracle_id: 046f5783-cc7b-416a-8cf6-2bcef9c2cc1a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, return a land you control to its owner's hand.
+  {T}: Add {G}{U}.

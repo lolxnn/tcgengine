@@ -1,0 +1,9 @@
+name: Unexpected Windfall
+oracle_id: 498c10c9-253d-4b15-b48c-1509381b17e8
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, discard a card.
+  Draw two cards and create two Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

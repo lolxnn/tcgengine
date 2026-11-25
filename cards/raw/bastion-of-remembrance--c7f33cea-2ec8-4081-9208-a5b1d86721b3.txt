@@ -1,0 +1,8 @@
+name: Bastion of Remembrance
+oracle_id: c7f33cea-2ec8-4081-9208-a5b1d86721b3
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, create a 1/1 white Human Soldier creature token.
+  Whenever a creature you control dies, each opponent loses 1 life and you gain 1 life.

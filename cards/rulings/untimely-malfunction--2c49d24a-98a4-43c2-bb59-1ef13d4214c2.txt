@@ -1,0 +1,7 @@
+name: Untimely Malfunction
+oracle_id: 2c49d24a-98a4-43c2-bb59-1ef13d4214c2
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): If a spell or ability targets multiple things, you can't target it with Untimely Malfunction's second mode, even if all but one of those targets have become illegal.
+- 2024-09-20 (wotc): The effect of Untimely Malfunction's last mode won't cause creatures that are already blocking to stop blocking.
+- 2024-09-20 (wotc): You don't choose the new target for the spell or ability targeted with Untimely Malfunction's second mode until Untimely Malfunction resolves. You must change the target if possible. However, you can't change the target to an illegal target. If there are no legal targets to choose from, the target isn't changed. It doesn't matter if the original target has somehow become illegal itself.

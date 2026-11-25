@@ -1,0 +1,8 @@
+name: Foundry Inspector
+oracle_id: 18f22960-87ec-43cd-82ea-ec5cabf49ad3
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Construct
+power/toughness: 3/2
+oracle_text:
+  Artifact spells you cast cost {1} less to cast.

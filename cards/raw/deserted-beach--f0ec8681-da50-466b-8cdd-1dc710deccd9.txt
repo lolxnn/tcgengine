@@ -1,0 +1,8 @@
+name: Deserted Beach
+oracle_id: f0ec8681-da50-466b-8cdd-1dc710deccd9
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or more other lands.
+  {T}: Add {W} or {U}.

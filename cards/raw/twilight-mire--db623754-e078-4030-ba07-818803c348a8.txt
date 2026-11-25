@@ -1,0 +1,8 @@
+name: Twilight Mire
+oracle_id: db623754-e078-4030-ba07-818803c348a8
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {B/G}, {T}: Add {B}{B}, {B}{G}, or {G}{G}.

@@ -1,0 +1,6 @@
+name: Inspiring Call
+oracle_id: 9b9a10ff-5a5d-4df8-88aa-18d84ff9117c
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): Creatures you control that have +1/+1 counters put on them after Inspiring Call resolves won't gain indestructible.
+- 2017-11-17 (wotc): Once a creature gains indestructible, it will have it for the turn, even if it loses all its +1/+1 counters.

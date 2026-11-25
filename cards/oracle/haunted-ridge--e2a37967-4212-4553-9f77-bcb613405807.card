@@ -1,0 +1,10 @@
+(card "Haunted Ridge"
+  (oracle-id "e2a37967-4212-4553-9f77-bcb613405807")
+  (types land)
+  ; This land enters tapped unless you control two or more other lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (controlled-by you) other))) 2)
+      (modify tapped)))
+  ; {T}: Add {B} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of B R))))

@@ -1,0 +1,10 @@
+name: Shifting Woodland
+oracle_id: 7c2a4fe5-43e8-4e20-bef2-0278d18afc4b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Forest.
+  {T}: Add {G}.
+  Delirium — {2}{G}{G}: This land becomes a copy of target permanent card in your graveyard until end of turn. Activate only if there are four or more card types among cards in your graveyard.
+keywords: Delirium

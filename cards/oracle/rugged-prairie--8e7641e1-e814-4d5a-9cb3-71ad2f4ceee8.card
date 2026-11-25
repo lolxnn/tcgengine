@@ -1,0 +1,9 @@
+(card "Rugged Prairie"
+  (oracle-id "8e7641e1-e814-4d5a-9cb3-71ad2f4ceee8")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {R/W}, {T}: Add {R}{R}, {R}{W}, or {W}{W}.
+  (activated (cost {R/W} (tap))
+    (add-mana you (one-of R W))
+    (add-mana you (one-of R W))))

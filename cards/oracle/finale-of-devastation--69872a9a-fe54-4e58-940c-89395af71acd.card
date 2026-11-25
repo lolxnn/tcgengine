@@ -1,0 +1,13 @@
+(card "Finale of Devastation"
+  (oracle-id "69872a9a-fe54-4e58-940c-89395af71acd")
+  (cost {X}{G}{G})
+  (types sorcery)
+  ; Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlefield. If you search your library this way, shuffle. If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn.
+  (spell
+    (search-library-graveyard c searched you (and creature (mana-value <= x)))
+    (move c :to battlefield)
+    (if searched (shuffle you))
+    (if (>= x 10)
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you)))
+          (modify-pt x x) (add-ability (keyword haste)))))))

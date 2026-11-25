@@ -1,0 +1,8 @@
+name: The Ozolith
+oracle_id: 1946ded1-5f53-409f-b0a6-5433bb0357d2
+layout: normal
+mana_cost: {1}
+type_line: Legendary Artifact
+oracle_text:
+  Whenever a creature you control leaves the battlefield, if it had counters on it, put those counters on The Ozolith.
+  At the beginning of combat on your turn, if The Ozolith has counters on it, you may move all counters from The Ozolith onto target creature.

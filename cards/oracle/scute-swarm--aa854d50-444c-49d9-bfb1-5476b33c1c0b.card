@@ -1,0 +1,11 @@
+(card "Scute Swarm"
+  (oracle-id "aa854d50-444c-49d9-bfb1-5476b33c1c0b")
+  (cost {2}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; Landfall — Whenever a land you control enters, create a 1/1 green Insect creature token. If you control six or more lands, create a token that's a copy of this creature instead.
+  (triggered (enters x (and land (controlled-by you)))
+    (if (>= (count (permanents (and land (controlled-by you)))) 6)
+      (create-token-copy this)
+      :else (create-tokens 1 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))))

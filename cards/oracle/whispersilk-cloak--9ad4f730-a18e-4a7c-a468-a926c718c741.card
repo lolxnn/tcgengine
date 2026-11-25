@@ -1,0 +1,9 @@
+(card "Whispersilk Cloak"
+  (oracle-id "9ad4f730-a18e-4a7c-a468-a926c718c741")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature can't be blocked and has shroud. (It can't be the target of spells or abilities.)
+  (static (affect (enchanted) (unblockable) (add-ability (keyword shroud))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

@@ -1,0 +1,9 @@
+name: Scute Swarm
+oracle_id: aa854d50-444c-49d9-bfb1-5476b33c1c0b
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Insect
+power/toughness: 1/1
+oracle_text:
+  Landfall — Whenever a land you control enters, create a 1/1 green Insect creature token. If you control six or more lands, create a token that's a copy of this creature instead.
+keywords: Landfall

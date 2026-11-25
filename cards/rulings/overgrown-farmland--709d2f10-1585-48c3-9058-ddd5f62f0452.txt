@@ -1,0 +1,5 @@
+name: Overgrown Farmland
+oracle_id: 709d2f10-1585-48c3-9058-ddd5f62f0452
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): If this land enters the battlefield at the same time as any number of other lands, those other lands are not counted when determining if this land enters the battlefield tapped or untapped.

@@ -1,0 +1,10 @@
+name: Craterhoof Behemoth
+oracle_id: 8c52bd39-0586-48ca-b263-17210cf9feb6
+layout: normal
+mana_cost: {5}{G}{G}{G}
+type_line: Creature — Beast
+power/toughness: 5/5
+oracle_text:
+  Haste
+  When this creature enters, creatures you control gain trample and get +X/+X until end of turn, where X is the number of creatures you control.
+keywords: Haste

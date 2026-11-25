@@ -29,7 +29,7 @@ impl Game {
         replaced
             || self.state.battlefield().iter().any(|&id| {
                 self.card_abilities(id).iter().any(|&(card, i)| {
-                    matches!(&self.db.def(card).abilities[i as usize], Ability::Triggered { pattern, .. }
+                    matches!(self.db.def(card).abilities[i as usize].unhidden(), Ability::Triggered { pattern, .. }
                         if matches!(pattern.kind, tcg_ir::EventKind::Tap | tcg_ir::EventKind::AddMana))
                 })
             })
@@ -51,7 +51,17 @@ impl Game {
                         each * n
                     }
                     Stmt::As { stmt, .. } => added(g, ctx, core::slice::from_ref(stmt)),
-                    Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => added(g, ctx, body),
+                    Stmt::May { body, .. } | Stmt::Together(body) => added(g, ctx, body),
+                    // Once for each of them ("add three mana in any combination of colors").
+                    Stmt::ForEach { over, body, .. } => {
+                        let n = match g.eval(ctx, &[], over) {
+                            Value::Int(n) => n.clamp(0, 1000) as u32,
+                            Value::Players(v) => v.len() as u32,
+                            Value::Objects(v) => v.len() as u32,
+                            _ => 1,
+                        };
+                        added(g, ctx, body).saturating_mul(n)
+                    }
                     Stmt::If { then, otherwise, .. } => added(g, ctx, then).max(added(g, ctx, otherwise)),
                     _ => 0,
                 })
@@ -122,7 +132,7 @@ impl Game {
                 };
                 basic
                     || self.card_abilities(q).into_iter().any(|(card, i)| {
-                        matches!(&self.db.def(card).abilities[i as usize],
+                        matches!(self.db.def(card).abilities[i as usize].unhidden(),
                             Ability::Activated { cost, program, .. } if is_mana_ability(program)
                                 && cost.mana.is_none()
                                 && cost.parts.iter().all(|x| matches!(x, CostPart::Tap))
@@ -131,6 +141,59 @@ impl Game {
             })
             .count() as u32;
         pool + sources
+    }
+
+    /// An upper bound on the colors of mana (colorless is bit 5) `p` could have without `except`: the pool,
+    /// what each other source's abilities add, those that cost mana only if their symbols can be paid with
+    /// colors already found.
+    fn colors_on_hand(&self, p: PlayerId, except: ObjectId) -> u8 {
+        let mut mask = self.state.player(p).mana.iter().fold(0u8, |m, u| m | 1 << u.color);
+        let mut sources: Vec<(Option<tcg_ir::ManaCost>, u8)> = Vec::new();
+        for &q in self.state.battlefield() {
+            let Some(c) = self.chars(q) else { continue };
+            if q == except || c.controller != p {
+                continue;
+            }
+            let sick = c.is(CardType::Creature) && self.state.summoning_sick(q, p) && !c.has("haste");
+            let can_tap = !sick && self.state.object(q).is_some_and(|x| !x.tapped);
+            if can_tap {
+                mask |= c.intrinsic_mana();
+            }
+            for (card, i) in self.card_abilities(q) {
+                if let Ability::Activated { cost, program, .. } = self.db.def(card).abilities[i as usize].unhidden()
+                    && is_mana_ability(program)
+                    && (can_tap || !cost.parts.contains(&CostPart::Tap))
+                {
+                    // (Mana added under a condition isn't read by `produces`: any color.)
+                    let made = match self.produces(q, ManaAbility::Printed { card, ability: i }).0 {
+                        0 => 0x3f,
+                        m => m,
+                    };
+                    sources.push((cost.mana, made));
+                }
+            }
+        }
+        loop {
+            let before = mask;
+            for (cost, made) in &sources {
+                if cost.is_none_or(|m| Self::symbols_in(&m, mask)) {
+                    mask |= made;
+                }
+            }
+            if mask == before {
+                return mask;
+            }
+        }
+    }
+
+    /// Whether each colored and hybrid symbol of a cost has a color among `mask` (107.4e).
+    fn symbols_in(m: &tcg_ir::ManaCost, mask: u8) -> bool {
+        (0..5).all(|c| m.colored[c] == 0 || mask & (1 << c) != 0)
+            && (m.generic == 0 || mask != 0)
+            && tcg_ir::HYBRID_PAIRS
+                .iter()
+                .enumerate()
+                .all(|(k, &(a, b))| m.hybrid[k] == 0 || mask & (1 << a | 1 << b) != 0)
     }
 
     pub(crate) fn mana_abilities(&self, p: PlayerId) -> Vec<(ObjectId, ManaAbility)> {
@@ -161,7 +224,9 @@ impl Game {
                 continue;
             }
             for (card, i) in self.card_abilities(o) {
-                if let Ability::Activated { cost, program, opts } = &self.db.def(card).abilities[i as usize]
+                // (A granted ability is one of the granting card's hidden ones.)
+                if let Ability::Activated { cost, program, opts } =
+                    self.db.def(card).abilities[i as usize].unhidden()
                     && is_mana_ability(program)
                     && !opts.loyalty
                     && (can_tap || !cost.parts.contains(&CostPart::Tap))
@@ -171,7 +236,12 @@ impl Game {
                     // census r2, the simulator's session test).
                     && cost.mana.as_ref().is_none_or(|m| {
                         let need = m.generic + m.colored.iter().sum::<u32>();
-                        need == 0 || self.mana_on_hand(p, o) >= need
+                        (need == 0 || self.mana_on_hand(p, o) >= need)
+                            // 107.4e: a filter land's hybrid symbol takes mana of its colors (two
+                            // filter lands and no such mana were offered and cancelled forever).
+                            && (m.hybrid.iter().all(|&n| n == 0)
+                                || self.wild_mana(p, Some(o)) > 0
+                                || Self::symbols_in(m, self.colors_on_hand(p, o)))
                     })
                     && (cost.mana.is_some()
                         || cost.parts.iter().all(|x| matches!(x, CostPart::Tap))

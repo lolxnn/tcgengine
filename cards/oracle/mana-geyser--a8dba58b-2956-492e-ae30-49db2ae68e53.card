@@ -1,0 +1,7 @@
+(card "Mana Geyser"
+  (oracle-id "a8dba58b-2956-492e-ae30-49db2ae68e53")
+  (cost {3}{R}{R})
+  (types sorcery)
+  ; Add {R} for each tapped land your opponents control.
+  (spell
+    (add-mana you {R} :times (count (permanents (and land tapped (controlled-by (opponents))))))))

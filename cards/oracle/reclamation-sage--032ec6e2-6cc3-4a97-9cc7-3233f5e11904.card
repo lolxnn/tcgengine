@@ -1,0 +1,10 @@
+(card "Reclamation Sage"
+  (oracle-id "032ec6e2-6cc3-4a97-9cc7-3233f5e11904")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf shaman)
+  (pt 2 1)
+  ; When this creature enters, you may destroy target artifact or enchantment.
+  (triggered (enters x (is this))
+    (target t (permanents (or artifact enchantment)))
+    (may :by you (destroy t))))

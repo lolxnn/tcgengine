@@ -1,0 +1,5 @@
+name: Anger
+oracle_id: eaabd151-2160-4bff-82c0-3fa88659be98
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The timestamp for the "in your graveyard" ability is set at the time that this card goes to your graveyard, regardless of whether you control a Mountain at that time.

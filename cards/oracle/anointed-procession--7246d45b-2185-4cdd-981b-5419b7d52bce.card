@@ -1,0 +1,6 @@
+(card "Anointed Procession"
+  (oracle-id "7246d45b-2185-4cdd-981b-5419b7d52bce")
+  (cost {3}{W})
+  (types enchantment)
+  ; If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.
+  (static (replace (tokens-created you :amount n) (modify (amount (* 2 n))))))

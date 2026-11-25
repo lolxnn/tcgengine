@@ -1,0 +1,8 @@
+(card "Branching Evolution"
+  (oracle-id "28fe909b-06e0-424c-9f75-c824a25f5865")
+  (cost {2}{G})
+  (types enchantment)
+  ; If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on that creature instead.
+  (static
+    (replace (counters-put x (and creature (controlled-by you)) :kind +1/+1 :amount n)
+      (modify (amount (* 2 n))))))

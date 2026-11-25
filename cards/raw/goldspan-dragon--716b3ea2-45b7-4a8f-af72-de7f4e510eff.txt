@@ -1,0 +1,11 @@
+name: Goldspan Dragon
+oracle_id: 716b3ea2-45b7-4a8f-af72-de7f4e510eff
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying, haste
+  Whenever this creature attacks or becomes the target of a spell, create a Treasure token.
+  Treasures you control have "{T}, Sacrifice this artifact: Add two mana of any one color."
+keywords: Flying, Treasure, Haste

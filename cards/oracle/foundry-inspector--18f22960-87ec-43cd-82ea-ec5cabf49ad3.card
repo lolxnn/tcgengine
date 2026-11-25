@@ -1,0 +1,8 @@
+(card "Foundry Inspector"
+  (oracle-id "18f22960-87ec-43cd-82ea-ec5cabf49ad3")
+  (cost {3})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 3 2)
+  ; Artifact spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell artifact (controlled-by you)) 1)))

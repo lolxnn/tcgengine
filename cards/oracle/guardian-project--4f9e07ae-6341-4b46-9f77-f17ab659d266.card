@@ -1,0 +1,12 @@
+(card "Guardian Project"
+  (oracle-id "4f9e07ae-6341-4b46-9f77-f17ab659d266")
+  (cost {3}{G})
+  (types enchantment)
+  ; Whenever a nontoken creature you control enters, if it doesn't have the same name as another creature you control or a creature card in your graveyard, draw a card.
+  ; (An object with no name shares none, 201.2a. Checked again on resolution with the name it last had
+  ; if it left; a new object it became counts, rulings.)
+  (triggered (enters x (and creature (not token) (controlled-by you)))
+    :if (and
+          (= (count (permanents (and creature (controlled-by you) (not (is x)) (same-name-as x)))) 0)
+          (= (count (cards-in you graveyard (and creature (same-name-as x)))) 0))
+    (draw you 1)))

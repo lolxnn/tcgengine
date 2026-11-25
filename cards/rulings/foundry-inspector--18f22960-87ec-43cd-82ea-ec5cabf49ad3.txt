@@ -1,0 +1,6 @@
+name: Foundry Inspector
+oracle_id: 18f22960-87ec-43cd-82ea-ec5cabf49ad3
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): If an artifact spell has {X} in its mana cost, choose the value for X first, and then reduce the cost by {1}. For example, an artifact that costs {X} with X chosen as 4 costs {3} to cast if you control Foundry Inspector.
+- 2016-09-20 (wotc): Once a player has announced an artifact spell, no player may take actions to try to remove Foundry Inspector from the battlefield before that spell's cost is locked in.

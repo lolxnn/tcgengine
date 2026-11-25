@@ -1,0 +1,10 @@
+(card "Fetid Heath"
+  (oracle-id "42bf259d-4bb9-49c3-b4ec-223dca62f4d6")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {W/B}, {T}: Add {W}{W}, {W}{B}, or {B}{B}.
+  ; (Two mana, each {W} or {B}: the same three outcomes.)
+  (activated (cost {W/B} (tap))
+    (add-mana you (one-of W B))
+    (add-mana you (one-of W B))))

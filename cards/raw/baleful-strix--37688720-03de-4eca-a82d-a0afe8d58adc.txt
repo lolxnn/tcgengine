@@ -1,0 +1,10 @@
+name: Baleful Strix
+oracle_id: 37688720-03de-4eca-a82d-a0afe8d58adc
+layout: normal
+mana_cost: {U}{B}
+type_line: Artifact Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying, deathtouch
+  When this creature enters, draw a card.
+keywords: Deathtouch, Flying

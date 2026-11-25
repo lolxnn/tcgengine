@@ -1,0 +1,6 @@
+name: Blackblade Reforged
+oracle_id: dca51281-fb21-45b6-beb4-1f13397caee2
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): "Equip [quality] creature" is a variant of the equip keyword. "Equip [quality] creature [cost]" means "[Cost]: Attach this Equipment to target [quality] creature you control. Activate only as a sorcery."
+- 2018-04-27 (wotc): Whether the target creature is legendary is checked only as Blackblade Reforged's first equip ability is activated and as that ability resolves. If the creature somehow becomes nonlegendary later, Blackblade Reforged remains attached to it.

@@ -1,0 +1,8 @@
+name: Aetherflux Reservoir
+oracle_id: 5f15125e-ae89-471e-b055-226a783bc7c1
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): Aetherflux Reservoir's first ability doesn't trigger when you cast Aetherflux Reservoir itself.
+- 2016-09-20 (wotc): The first ability counts spells you cast earlier in the turn even if you didn't control Aetherflux Reservoir as you cast them, and even if those spells were countered.
+- 2016-09-20 (wotc): The first ability counts the spell that caused it to trigger plus any other spells you cast earlier in the turn.
+- 2016-09-20 (wotc): The number of spells you've cast is counted only as Aetherflux Reservoir's triggered ability resolves. For example, if you cast a spell, then respond to the triggered ability with a second spell, you'll gain 4 life total.

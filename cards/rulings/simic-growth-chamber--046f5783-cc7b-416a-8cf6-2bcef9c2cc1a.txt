@@ -1,0 +1,5 @@
+name: Simic Growth Chamber
+oracle_id: 046f5783-cc7b-416a-8cf6-2bcef9c2cc1a
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If this land enters the battlefield and you control no other lands, its ability will force you to return it to your hand.

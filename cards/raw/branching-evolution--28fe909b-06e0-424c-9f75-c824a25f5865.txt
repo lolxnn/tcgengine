@@ -1,0 +1,7 @@
+name: Branching Evolution
+oracle_id: 28fe909b-06e0-424c-9f75-c824a25f5865
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on that creature instead.

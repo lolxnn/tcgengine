@@ -1,0 +1,9 @@
+(card "Shamanic Revelation"
+  (oracle-id "d1d171de-1c6d-4fb9-817a-9c689c709f3d")
+  (cost {3}{G}{G})
+  (types sorcery)
+  ; Draw a card for each creature you control.
+  ; Ferocious — You gain 4 life for each creature you control with power 4 or greater.
+  (spell
+    (draw you (count (permanents (and creature (controlled-by you)))))
+    (gain-life you (* 4 (count (permanents (and creature (controlled-by you) (power >= 4))))))))

@@ -1,0 +1,8 @@
+name: Rugged Prairie
+oracle_id: 8e7641e1-e814-4d5a-9cb3-71ad2f4ceee8
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {R/W}, {T}: Add {R}{R}, {R}{W}, or {W}{W}.

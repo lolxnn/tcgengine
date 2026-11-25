@@ -1,0 +1,7 @@
+name: Anointed Procession
+oracle_id: 7246d45b-2185-4cdd-981b-5419b7d52bce
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.

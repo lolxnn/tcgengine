@@ -1,0 +1,7 @@
+name: Branching Evolution
+oracle_id: 28fe909b-06e0-424c-9f75-c824a25f5865
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If a creature you control would enter the battlefield with a number of +1/+1 counters on it, it enters with twice that many instead.
+- 2020-06-23 (wotc): If two or more effects attempt to modify how many counters would be put onto a creature you control, you choose the order to apply those effects, no matter who controls the sources of those effects.
+- 2020-06-23 (wotc): If you control two Branching Evolutions, the number of +1/+1 counters put on a creature is four times the original number. Three Branching Evolutions multiplies the original number by eight, and so on.

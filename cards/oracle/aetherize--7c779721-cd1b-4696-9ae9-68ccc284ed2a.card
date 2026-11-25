@@ -1,0 +1,6 @@
+(card "Aetherize"
+  (oracle-id "7c779721-cd1b-4696-9ae9-68ccc284ed2a")
+  (cost {3}{U})
+  (types instant)
+  ; Return all attacking creatures to their owner's hand.
+  (spell (move (permanents (and creature attacking)) :to hand)))

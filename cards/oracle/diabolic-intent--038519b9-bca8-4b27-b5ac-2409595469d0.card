@@ -1,0 +1,12 @@
+(card "Diabolic Intent"
+  (oracle-id "038519b9-bca8-4b27-b5ac-2409595469d0")
+  (cost {1}{B})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; Search your library for a card, put that card into your hand, then shuffle.
+  ; (A search simply for "a card" must find one, 701.23d.)
+  (spell
+    (additional-cost (cost (sacrifice s (permanents (and creature (controlled-by you))))))
+    (search-any c you 1)
+    (move c :to hand)
+    (shuffle you)))

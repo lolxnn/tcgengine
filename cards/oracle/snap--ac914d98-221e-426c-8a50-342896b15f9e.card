@@ -1,0 +1,10 @@
+(card "Snap"
+  (oracle-id "ac914d98-221e-426c-8a50-342896b15f9e")
+  (cost {1}{U})
+  (types instant)
+  ; Return target creature to its owner's hand. Untap up to two lands.
+  (spell
+    (target t creature-permanent)
+    (move t :to hand)
+    (choose ls (permanents land) :by you :up-to 2)
+    (untap ls)))

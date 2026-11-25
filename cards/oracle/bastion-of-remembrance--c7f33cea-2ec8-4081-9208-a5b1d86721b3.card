@@ -1,0 +1,11 @@
+(card "Bastion of Remembrance"
+  (oracle-id "c7f33cea-2ec8-4081-9208-a5b1d86721b3")
+  (cost {2}{B})
+  (types enchantment)
+  ; When this enchantment enters, create a 1/1 white Human Soldier creature token.
+  (triggered (enters x (is this))
+    (create-tokens 1 (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1))))
+  ; Whenever a creature you control dies, each opponent loses 1 life and you gain 1 life.
+  (triggered (dies x (and creature (controlled-by you)))
+    (together (for-each p (opponents) (lose-life p 1)))
+    (gain-life you 1)))

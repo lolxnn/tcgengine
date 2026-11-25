@@ -1,0 +1,10 @@
+name: Vanquisher's Banner
+oracle_id: 8cf38025-5821-45a0-9483-266353b7e82d
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): The choice of creature type is made as Vanquisher's Banner enters the battlefield. Players can't respond to this choice. The bonus starts applying immediately.
+- 2017-09-29 (wotc): The last ability of Vanquisher's Banner resolves before the spell that caused it to trigger. The ability will resolve even if the creature spell is countered.
+- 2021-03-19 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to a creature you control of the chosen type may become lethal if Vanquisher's Banner leaves the battlefield during that turn.
+- 2021-03-19 (wotc): The choice of creature type is made as Vanquisher's Banner enters the battlefield. Players can't respond to this choice. The bonus starts applying immediately.
+- 2021-03-19 (wotc): The last ability of Vanquisher's Banner resolves before the spell that caused it to trigger. The ability will resolve even if the creature spell is countered.
+- 2021-03-19 (wotc): To choose a creature type, you must choose an existing creature type, such as Fungus or Sliver. You can't choose multiple creature types, such as Fungus Sliver. Card types such as artifact can't be chosen, nor can subtypes that aren't creature types, such as Jace, Vehicle, or Treasure.

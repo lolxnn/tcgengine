@@ -1,0 +1,7 @@
+name: Scavenger Grounds
+oracle_id: 5ece7d03-9ee7-4953-a06e-9d8e41874903
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Desert is a land subtype with no special meaning. It doesn't grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.
+- 2017-07-14 (wotc): If a Desert has an ability with a cost of "Sacrifice a Desert," you can sacrifice that Desert to pay the cost for its own ability.
+- 2017-07-14 (wotc): The sacrificed Desert will be in your graveyard to be exiled by the last ability of Scavenger Grounds.

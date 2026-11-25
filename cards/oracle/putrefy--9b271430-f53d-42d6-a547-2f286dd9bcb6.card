@@ -1,0 +1,8 @@
+(card "Putrefy"
+  (oracle-id "9b271430-f53d-42d6-a547-2f286dd9bcb6")
+  (cost {1}{B}{G})
+  (types instant)
+  ; Destroy target artifact or creature. It can't be regenerated.
+  (spell
+    (target t (permanents (or artifact creature)))
+    (destroy t :no-regenerate)))

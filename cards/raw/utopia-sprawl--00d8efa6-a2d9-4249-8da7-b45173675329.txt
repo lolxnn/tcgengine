@@ -1,0 +1,10 @@
+name: Utopia Sprawl
+oracle_id: 00d8efa6-a2d9-4249-8da7-b45173675329
+layout: normal
+mana_cost: {G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant Forest
+  As this Aura enters, choose a color.
+  Whenever enchanted Forest is tapped for mana, its controller adds an additional one mana of the chosen color.
+keywords: Enchant

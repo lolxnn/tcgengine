@@ -1,0 +1,5 @@
+name: Mistrise Village
+oracle_id: 339f5334-b65a-445a-a016-20e997e0b4bb
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): You must already control a Mountain or Forest as Mistrise Village enters for it to enter untapped. If it enters at the same time as a Mountain or Forest when you control no other Mountains or Forests, it will enter tapped.

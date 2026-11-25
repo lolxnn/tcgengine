@@ -1,0 +1,18 @@
+(card "Loran of the Third Path"
+  (oracle-id "b3d81980-76f2-44e2-b1c9-01e30c726312")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 1)
+  ; Vigilance
+  (keyword vigilance)
+  ; When Loran enters, destroy up to one target artifact or enchantment.
+  (triggered (enters x (is this))
+    (target t (permanents (or artifact enchantment)) :up-to 1)
+    (destroy t))
+  ; {T}: You and target opponent each draw a card.
+  ; (In turn order, the active player first, 121.2c.)
+  (activated (cost (tap))
+    (target o (opponents))
+    (together (for-each p (except (players) (except (opponents) o)) (draw p 1)))))

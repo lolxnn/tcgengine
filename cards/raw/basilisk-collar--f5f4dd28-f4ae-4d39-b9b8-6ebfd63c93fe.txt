@@ -1,0 +1,9 @@
+name: Basilisk Collar
+oracle_id: f5f4dd28-f4ae-4d39-b9b8-6ebfd63c93fe
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has deathtouch and lifelink. (Any amount of damage it deals to a creature is enough to destroy it. Damage dealt by this creature also causes you to gain that much life.)
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

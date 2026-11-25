@@ -1,0 +1,7 @@
+name: Putrefy
+oracle_id: 9b271430-f53d-42d6-a547-2f286dd9bcb6
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Instant
+oracle_text:
+  Destroy target artifact or creature. It can't be regenerated.

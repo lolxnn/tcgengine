@@ -1,0 +1,7 @@
+name: Mana Geyser
+oracle_id: a8dba58b-2956-492e-ae30-49db2ae68e53
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Add {R} for each tapped land your opponents control.

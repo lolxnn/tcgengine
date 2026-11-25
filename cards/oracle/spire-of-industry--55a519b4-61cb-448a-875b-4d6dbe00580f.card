@@ -1,0 +1,8 @@
+(card "Spire of Industry"
+  (oracle-id "55a519b4-61cb-448a-875b-4d6dbe00580f")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.
+  (activated (cost (tap) (pay-life 1)) :if (exists (permanents (and artifact (controlled-by you))))
+    (add-mana you (one-of W U B R G))))

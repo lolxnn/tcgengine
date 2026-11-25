@@ -1,0 +1,9 @@
+(card "Withering Torment"
+  (oracle-id "ffce81c5-1b58-4882-a4e7-6f8d7cb170de")
+  (cost {2}{B})
+  (types instant)
+  ; Destroy target creature or enchantment. You lose 2 life.
+  (spell
+    (target t (permanents (or creature enchantment)))
+    (destroy t)
+    (lose-life you 2)))

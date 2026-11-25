@@ -1,0 +1,8 @@
+(card "Lotus Cobra"
+  (oracle-id "8ad91f64-ccab-4edc-bd54-b2ee9267d614")
+  (cost {1}{G})
+  (types creature)
+  (subtypes snake)
+  (pt 2 1)
+  ; Landfall — Whenever a land you control enters, add one mana of any color.
+  (triggered (enters x (and land (controlled-by you))) (add-mana you (one-of W U B R G))))

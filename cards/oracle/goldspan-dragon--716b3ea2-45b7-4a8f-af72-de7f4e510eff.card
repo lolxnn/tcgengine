@@ -1,0 +1,16 @@
+(card "Goldspan Dragon"
+  (oracle-id "716b3ea2-45b7-4a8f-af72-de7f4e510eff")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Whenever this creature attacks or becomes the target of a spell, create a Treasure token.
+  (triggered (attacks x (is this)) (create-treasures 1))
+  (triggered (becomes-target x (is this) :by (s spell)) (create-treasures 1))
+  ; Treasures you control have "{T}, Sacrifice this artifact: Add two mana of any one color."
+  (static (affect (permanents (and (subtype treasure) (controlled-by you)))
+    (add-ability (activated (cost (tap) (sacrifice s (permanents (is this))))
+      (add-mana you (one-of W U B R G) :times 2))))))

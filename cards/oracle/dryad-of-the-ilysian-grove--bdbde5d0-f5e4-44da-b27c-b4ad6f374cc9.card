@@ -1,0 +1,12 @@
+(card "Dryad of the Ilysian Grove"
+  (oracle-id "bdbde5d0-f5e4-44da-b27c-b4ad6f374cc9")
+  (cost {2}{G})
+  (types enchantment creature)
+  (subtypes nymph dryad)
+  (pt 2 4)
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1)))
+  ; Lands you control are every basic land type in addition to their other types.
+  (static
+    (affect (permanents (and land (controlled-by you)))
+      (add-subtypes plains island swamp mountain forest))))

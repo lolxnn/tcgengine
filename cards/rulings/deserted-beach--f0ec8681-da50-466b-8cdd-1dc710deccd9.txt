@@ -1,0 +1,5 @@
+name: Deserted Beach
+oracle_id: f0ec8681-da50-466b-8cdd-1dc710deccd9
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): If this land enters the battlefield at the same time as any number of other lands, those other lands are not counted when determining if this land enters the battlefield tapped or untapped.

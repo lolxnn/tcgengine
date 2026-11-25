@@ -1,0 +1,5 @@
+(card "Seat of the Synod"
+  (oracle-id "39451b4d-cd7a-40da-b457-cb51b609173f")
+  (types artifact land)
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U})))

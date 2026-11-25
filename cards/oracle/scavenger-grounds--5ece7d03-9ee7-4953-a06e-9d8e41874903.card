@@ -1,0 +1,9 @@
+(card "Scavenger Grounds"
+  (oracle-id "5ece7d03-9ee7-4953-a06e-9d8e41874903")
+  (types land)
+  (subtypes desert)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}, Sacrifice a Desert: Exile all graveyards.
+  (activated (cost {2} (tap) (sacrifice s (permanents (and (subtype desert) (controlled-by you)))))
+    (exile (objects graveyard))))

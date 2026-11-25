@@ -1,0 +1,6 @@
+name: Viscera Seer
+oracle_id: f82a4e85-526d-4456-b700-7760043a31be
+source: Scryfall rulings API
+
+- 2010-08-15 (wotc): If you sacrifice an attacking or blocking creature during the declare blockers step, it won't deal combat damage. If you wait until the combat damage step, but that creature is dealt lethal damage, it'll be destroyed before you get a chance to sacrifice it.
+- 2010-08-15 (wotc): You can sacrifice Viscera Seer to activate its own ability.

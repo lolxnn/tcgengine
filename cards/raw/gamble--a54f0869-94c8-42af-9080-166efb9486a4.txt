@@ -1,0 +1,7 @@
+name: Gamble
+oracle_id: a54f0869-94c8-42af-9080-166efb9486a4
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Search your library for a card, put that card into your hand, discard a card at random, then shuffle.

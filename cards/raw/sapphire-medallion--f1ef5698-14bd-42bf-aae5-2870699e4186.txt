@@ -1,0 +1,7 @@
+name: Sapphire Medallion
+oracle_id: f1ef5698-14bd-42bf-aae5-2870699e4186
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Blue spells you cast cost {1} less to cast.

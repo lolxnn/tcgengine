@@ -1,0 +1,8 @@
+name: Harrow
+oracle_id: 705509e9-a034-4a5a-9c65-66f58748b8a2
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a land.
+  Search your library for up to two basic land cards, put them onto the battlefield, then shuffle.

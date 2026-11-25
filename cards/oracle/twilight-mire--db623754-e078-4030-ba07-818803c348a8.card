@@ -1,0 +1,10 @@
+(card "Twilight Mire"
+  (oracle-id "db623754-e078-4030-ba07-818803c348a8")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {B/G}, {T}: Add {B}{B}, {B}{G}, or {G}{G}.
+  ; (Two mana, each of either color: exactly those three outcomes.)
+  (activated (cost {B/G} (tap))
+    (add-mana you (one-of B G))
+    (add-mana you (one-of B G))))

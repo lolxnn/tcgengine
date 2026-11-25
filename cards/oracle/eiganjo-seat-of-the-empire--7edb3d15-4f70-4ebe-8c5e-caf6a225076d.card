@@ -1,0 +1,12 @@
+(card "Eiganjo, Seat of the Empire"
+  (oracle-id "7edb3d15-4f70-4ebe-8c5e-caf6a225076d")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  ; Channel — {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature. This ability costs {1} less to activate for each legendary creature you control.
+  (activated (cost {W} (mana-x (- 2 (count (permanents (and creature (supertype legendary) (controlled-by you))))))
+                   (discard d (cards-in you hand (is this))))
+    :zone hand
+    (target t (permanents (and creature (or attacking blocking))))
+    (damage d 4 t)))

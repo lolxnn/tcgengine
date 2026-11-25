@@ -1,0 +1,9 @@
+name: Inventors' Fair
+oracle_id: 91d4a5fe-fd6d-4b14-a63f-61b4d0ecd9c4
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.
+  {T}: Add {C}.
+  {4}, {T}, Sacrifice Inventors' Fair: Search your library for an artifact card, reveal it, put it into your hand, then shuffle. Activate only if you control three or more artifacts.

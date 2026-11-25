@@ -1,0 +1,101 @@
+# n	oracle_id	name
+1	a54f0869-94c8-42af-9080-166efb9486a4	Gamble
+2	aa854d50-444c-49d9-bfb1-5476b33c1c0b	Scute Swarm
+3	ac2dd694-d2f1-4025-8400-12332bdc882a	Takenuma, Abandoned Mire
+4	0c23fefe-9891-4dd8-9bb1-eebdb3274e31	Bloom Tender
+5	18f22960-87ec-43cd-82ea-ec5cabf49ad3	Foundry Inspector
+6	584b15f2-6ae9-413a-8b8d-9244dbea4878	Unclaimed Territory
+7	f0ec8681-da50-466b-8cdd-1dc710deccd9	Deserted Beach
+8	705509e9-a034-4a5a-9c65-66f58748b8a2	Harrow
+9	f5f4dd28-f4ae-4d39-b9b8-6ebfd63c93fe	Basilisk Collar
+10	c854ecb0-cc60-4c48-a9aa-7f2348a7a8c6	Shattered Sanctum
+11	f82a4e85-526d-4456-b700-7760043a31be	Viscera Seer
+12	41c84665-1f99-40ab-aaca-1188649eb263	Boros Signet
+13	5ad0b405-cca4-475e-985c-4d7e3599d87e	Sundown Pass
+14	e2a37967-4212-4553-9f77-bcb613405807	Haunted Ridge
+15	ffce81c5-1b58-4882-a4e7-6f8d7cb170de	Withering Torment
+16	2c49d24a-98a4-43c2-bb59-1ef13d4214c2	Untimely Malfunction
+17	91d4a5fe-fd6d-4b14-a63f-61b4d0ecd9c4	Inventors' Fair
+18	14c3ff84-1e82-4606-a433-869fc52cc382	Syr Konrad, the Grim
+19	498c10c9-253d-4b15-b48c-1509381b17e8	Unexpected Windfall
+20	bccb06f1-8839-4104-9ffa-c79a817f8378	Jet Medallion
+21	709d2f10-1585-48c3-9058-ddd5f62f0452	Overgrown Farmland
+22	ac2173f9-f223-440a-9231-fd98762bdc6f	Force of Negation
+23	038519b9-bca8-4b27-b5ac-2409595469d0	Diabolic Intent
+24	d4a84e78-d9b9-4c67-8a4b-4329e65f0f15	Hullbreaker Horror
+25	8e7641e1-e814-4d5a-9cb3-71ad2f4ceee8	Rugged Prairie
+26	ac914d98-221e-426c-8a50-342896b15f9e	Snap
+27	9b9a10ff-5a5d-4df8-88aa-18d84ff9117c	Inspiring Call
+28	078def07-ae5d-4591-8db6-d156834aab97	Etali, Primal Storm
+29	7c779721-cd1b-4696-9ae9-68ccc284ed2a	Aetherize
+30	a984db23-40ea-428d-829f-e944267280f8	Faerie Mastermind
+31	463865bc-087e-477b-9e86-84e77f1ad931	Seedborn Muse
+32	a8dba58b-2956-492e-ae30-49db2ae68e53	Mana Geyser
+33	f1603384-4361-49c9-98aa-7785fc3504c4	Cascade Bluffs
+34	5ece7d03-9ee7-4953-a06e-9d8e41874903	Scavenger Grounds
+35	8c52bd39-0586-48ca-b263-17210cf9feb6	Craterhoof Behemoth
+36	69872a9a-fe54-4e58-940c-89395af71acd	Finale of Devastation
+37	64bf8929-f5f2-4d50-8667-13b1d007bcfc	Seething Song
+38	55f3c721-e13a-406e-bc8e-d6cdc91ac477	Authority of the Consuls
+39	39451b4d-cd7a-40da-b457-cb51b609173f	Seat of the Synod
+40	79f94050-d850-41ca-b1db-5ae0cf743f0a	Temple of Epiphany
+41	4ba5b3f6-503b-43e6-b66e-4f8c55cffed7	Avenger of Zendikar
+42	dc974eb4-72b9-4213-887b-8ee684b93420	Flooded Grove
+43	8d02b297-97c4-4379-9862-0a462400f66f	Phyrexian Altar
+44	8b27326f-e7b8-4a4d-b589-df459246d19a	Shadowspear
+45	0c2841bb-038c-4fbf-8360-bc0a1522b58d	Exploration
+46	1946ded1-5f53-409f-b0a6-5433bb0357d2	The Ozolith
+47	42bf259d-4bb9-49c3-b4ec-223dca62f4d6	Fetid Heath
+48	376c9d3f-21d3-4251-bb6a-026fa9e1b0e1	Skyshroud Claim
+49	e6e6fce8-0f6a-4b84-865e-d4e4a4182f9f	Temple of Silence
+50	bdbde5d0-f5e4-44da-b27c-b4ad6f374cc9	Dryad of the Ilysian Grove
+51	d2075f58-b0e9-4e85-b7e6-0523a27a1d5b	Bala Ged Recovery // Bala Ged Sanctuary
+52	299fc083-0834-4064-8344-f895aff68867	Entomb
+53	89f43e27-790b-4ca1-8ba7-0882b31e0783	Temple of Enlightenment
+54	4f9e07ae-6341-4b46-9f77-f17ab659d266	Guardian Project
+55	8ad91f64-ccab-4edc-bd54-b2ee9267d614	Lotus Cobra
+56	6f0d94d9-64bb-4175-83bc-301e8f79f54f	Temple of Triumph
+57	7eff84f1-f772-497a-b350-bbc93d0230f7	Harmonize
+58	c7f33cea-2ec8-4081-9208-a5b1d86721b3	Bastion of Remembrance
+59	046f5783-cc7b-416a-8cf6-2bcef9c2cc1a	Simic Growth Chamber
+60	2e69537c-c898-4e13-a72d-ce3957a90304	Jungle Shrine
+61	4869a530-757f-4364-8d8e-4dc8001f433c	Darkwater Catacombs
+62	6c2c8bf3-9bf8-4a86-89d3-3bb36260dc51	Azusa, Lost but Seeking
+63	8ae98ef8-8f52-4877-a08c-1fae5514184e	Decanter of Endless Water
+64	9ad4f730-a18e-4a7c-a468-a926c718c741	Whispersilk Cloak
+65	032ec6e2-6cc3-4a97-9cc7-3233f5e11904	Reclamation Sage
+66	b3d81980-76f2-44e2-b1c9-01e30c726312	Loran of the Third Path
+67	005ee549-1bf5-478f-bc3f-3e791bd7eecf	Kindred Discovery
+68	1b9f9f5b-8712-4f00-90cb-1b7b9970eccc	Sevinne's Reclamation
+69	7e26f0b7-20e6-46d5-8130-d98c14d6aa29	Temple of Mystery
+70	1b301478-b14f-4ef8-94e6-9647d582eabe	Golgari Rot Farm
+71	76f335d0-7f71-4b1a-b60d-73de954cbe2c	Skycloud Expanse
+72	eaabd151-2160-4bff-82c0-3fa88659be98	Anger
+73	9b271430-f53d-42d6-a547-2f286dd9bcb6	Putrefy
+74	7d7cf15c-06b9-4062-a1eb-32614c458a3b	Arcane Sanctum
+75	00d8efa6-a2d9-4249-8da7-b45173675329	Utopia Sprawl
+76	f1ef5698-14bd-42bf-aae5-2870699e4186	Sapphire Medallion
+77	d2d9ecea-7925-420e-98b9-2f87f41f387c	Land Tax
+78	db623754-e078-4030-ba07-818803c348a8	Twilight Mire
+79	716b3ea2-45b7-4a8f-af72-de7f4e510eff	Goldspan Dragon
+80	339f5334-b65a-445a-a016-20e997e0b4bb	Mistrise Village
+81	6bae00e8-06cf-4ac4-a1cc-757e454109fe	Ketria Triome
+82	f4819061-b0b5-48ab-af7b-6525c3d2eab7	Great Furnace
+83	dca51281-fb21-45b6-beb4-1f13397caee2	Blackblade Reforged
+84	5f15125e-ae89-471e-b055-226a783bc7c1	Aetherflux Reservoir
+85	7c2a4fe5-43e8-4e20-bef2-0278d18afc4b	Shifting Woodland
+86	7246d45b-2185-4cdd-981b-5419b7d52bce	Anointed Procession
+87	37688720-03de-4eca-a82d-a0afe8d58adc	Baleful Strix
+88	d1d171de-1c6d-4fb9-817a-9c689c709f3d	Shamanic Revelation
+89	f5896356-5744-4f7e-a4e5-1cc36dde5958	Jetmir's Garden
+90	834b8f71-9a45-42ae-9e99-e749fa6fb45e	Mystic Monastery
+91	7190debf-708b-4f41-9714-0d0a5bd5a74e	Crumbling Necropolis
+92	7edb3d15-4f70-4ebe-8c5e-caf6a225076d	Eiganjo, Seat of the Empire
+93	33b9b3bd-33ca-46f3-b8bb-a978bc3d1085	Temple of Deceit
+94	28fe909b-06e0-424c-9f75-c824a25f5865	Branching Evolution
+95	4619de7e-3d6e-4c6b-8e6e-e24db324839d	Nomad Outpost
+96	55a519b4-61cb-448a-875b-4d6dbe00580f	Spire of Industry
+97	dc55421f-dee8-4263-9df0-2365df5f14bb	Temple of Malady
+98	2d3e6549-6cc6-434f-a189-ba3b55e64c34	Rampaging Baloths
+99	8cf38025-5821-45a0-9483-266353b7e82d	Vanquisher's Banner
+100	27e0948b-9916-473b-8d8c-a51bdfbc7457	Underworld Breach

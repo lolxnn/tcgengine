@@ -1,0 +1,9 @@
+(card "Azusa, Lost but Seeking"
+  (oracle-id "6c2c8bf3-9bf8-4a86-89d3-3bb36260dc51")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human monk)
+  (pt 1 2)
+  ; You may play two additional lands on each of your turns.
+  (static (affect you (extra-land-drops 2))))

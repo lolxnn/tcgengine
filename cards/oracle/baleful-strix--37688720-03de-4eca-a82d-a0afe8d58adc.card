@@ -1,0 +1,11 @@
+(card "Baleful Strix"
+  (oracle-id "37688720-03de-4eca-a82d-a0afe8d58adc")
+  (cost {U}{B})
+  (types artifact creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying, deathtouch
+  (keyword flying)
+  (keyword deathtouch)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

@@ -1,0 +1,7 @@
+name: Jet Medallion
+oracle_id: bccb06f1-8839-4104-9ffa-c79a817f8378
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Black spells you cast cost {1} less to cast.

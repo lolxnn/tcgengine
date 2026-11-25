@@ -1,0 +1,7 @@
+name: Shadowspear
+oracle_id: 8b27326f-e7b8-4a4d-b589-df459246d19a
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, damage previously dealt to a creature with indestructible may cause it to be destroyed if Shadowspear's second ability resolves during that turn.
+- 2020-01-24 (wotc): If a permanent enters the battlefield under an opponent's control with hexproof or indestructible after Shadowspear's second ability resolves, it won't lose that ability unless you activate Shadowspear's second ability again. The same is true if an opponent's permanent gains indestructible or hexproof after Shadowspear's second ability resolves.
+- 2020-01-24 (wotc): You can activate Shadowspear's second ability whether or not it's equipped to a creature.

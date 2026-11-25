@@ -1,0 +1,9 @@
+(card "Temple of Triumph"
+  (oracle-id "6f0d94d9-64bb-4175-83bc-301e8f79f54f")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; When this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  (triggered (enters x (is this)) (scry you 1))
+  ; {T}: Add {R} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of R W))))

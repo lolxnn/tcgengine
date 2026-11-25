@@ -1,0 +1,8 @@
+name: Haunted Ridge
+oracle_id: e2a37967-4212-4553-9f77-bcb613405807
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or more other lands.
+  {T}: Add {B} or {R}.

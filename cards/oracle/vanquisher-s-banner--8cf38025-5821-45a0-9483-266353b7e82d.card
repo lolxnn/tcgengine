@@ -1,0 +1,11 @@
+(card "Vanquisher's Banner"
+  (oracle-id "8cf38025-5821-45a0-9483-266353b7e82d")
+  (cost {5})
+  (types artifact)
+  ; As this artifact enters, choose a creature type.
+  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; Creatures you control of the chosen type get +1/+1.
+  (static (affect (permanents (and creature (controlled-by you) (subtype-value (chosen)))) (modify-pt 1 1)))
+  ; Whenever you cast a creature spell of the chosen type, draw a card.
+  (triggered (casts s (and creature (subtype-value (chosen))) :by you)
+    (draw you 1)))

@@ -1,0 +1,8 @@
+name: Cascade Bluffs
+oracle_id: f1603384-4361-49c9-98aa-7785fc3504c4
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {U/R}, {T}: Add {U}{U}, {U}{R}, or {R}{R}.

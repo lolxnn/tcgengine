@@ -1,0 +1,12 @@
+name: Faerie Mastermind
+oracle_id: a984db23-40ea-428d-829f-e944267280f8
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Faerie Rogue
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Flying
+  Whenever an opponent draws their second card each turn, you draw a card.
+  {3}{U}: Each player draws a card.
+keywords: Flying, Flash

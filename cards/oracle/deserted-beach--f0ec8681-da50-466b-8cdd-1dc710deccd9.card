@@ -1,0 +1,10 @@
+(card "Deserted Beach"
+  (oracle-id "f0ec8681-da50-466b-8cdd-1dc710deccd9")
+  (types land)
+  ; This land enters tapped unless you control two or more other lands.
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (controlled-by you) other))) 2)
+      (modify tapped)))
+  ; {T}: Add {W} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of W U))))

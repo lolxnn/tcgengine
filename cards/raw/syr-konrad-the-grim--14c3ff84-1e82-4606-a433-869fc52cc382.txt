@@ -1,0 +1,10 @@
+name: Syr Konrad, the Grim
+oracle_id: 14c3ff84-1e82-4606-a433-869fc52cc382
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Creature — Human Knight
+power/toughness: 5/4
+oracle_text:
+  Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, Syr Konrad deals 1 damage to each opponent.
+  {1}{B}: Each player mills a card. (They each put the top card of their library into their graveyard.)
+keywords: Mill

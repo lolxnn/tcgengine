@@ -1,0 +1,7 @@
+name: Seething Song
+oracle_id: 64bf8929-f5f2-4d50-8667-13b1d007bcfc
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Add {R}{R}{R}{R}{R}.

@@ -1,0 +1,9 @@
+name: Unclaimed Territory
+oracle_id: 584b15f2-6ae9-413a-8b8d-9244dbea4878
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, choose a creature type.
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type.

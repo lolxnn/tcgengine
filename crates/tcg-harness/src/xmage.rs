@@ -410,7 +410,13 @@ fn same_cost(ours: &str, theirs: &str) -> bool {
             .map(|p| {
                 let p = norm(p);
                 if p.starts_with('{') && !p.contains("{t}") && !p.contains("{q}") {
-                    let mut sym: Vec<&str> = p.split_inclusive('}').collect();
+                    // A hybrid symbol's halves too: Oracle's "{G/U}" is `cost_text`'s "{U/G}".
+                    let half = |s: &str| {
+                        let mut h: Vec<&str> = s.trim_matches(['{', '}']).split('/').collect();
+                        h.sort();
+                        h.join("/")
+                    };
+                    let mut sym: Vec<String> = p.split_inclusive('}').map(|s| format!("{{{}}}", half(s))).collect();
                     sym.sort();
                     sym.concat()
                 } else {
@@ -1076,6 +1082,17 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 // colored costs.
                 let width = |o: ObjectId| basics.iter().filter(|(_, _, s)| *s == o).count();
                 let need = (0..5u8).find(|&c| colored[c as usize] > pool[c as usize]);
+                // 107.4e: hybrid symbols are owed with the generic mana, but only their colors pay them.
+                let hybrid = g.paying_hybrid();
+                let need = need.or_else(|| {
+                    hybrid
+                        .iter()
+                        .find(|&&h| {
+                            let of = |k: &[u32]| -> u32 { (0..5).filter(|c| h & (1 << c) != 0).map(|c| k[c]).sum() };
+                            of(&pool[..5]) < of(&colored) + hybrid.iter().filter(|&&x| x == h).count() as u32
+                        })
+                        .and_then(|h| basics.iter().map(|(_, c, _)| *c).find(|c| h & (1 << c) != 0))
+                });
                 let pick = match need {
                     Some(c) => basics
                         .iter()

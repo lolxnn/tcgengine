@@ -1,0 +1,11 @@
+(card "Harrow"
+  (oracle-id "705509e9-a034-4a5a-9c65-66f58748b8a2")
+  (cost {2}{G})
+  (types instant)
+  ; As an additional cost to cast this spell, sacrifice a land.
+  ; Search your library for up to two basic land cards, put them onto the battlefield, then shuffle.
+  (spell
+    (additional-cost (cost (sacrifice s (permanents (and land (controlled-by you))))))
+    (search c you library (and land (supertype basic)) 2)
+    (move c :to battlefield)
+    (shuffle you)))

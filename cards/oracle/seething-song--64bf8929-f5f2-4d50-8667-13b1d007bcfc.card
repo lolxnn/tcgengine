@@ -1,0 +1,6 @@
+(card "Seething Song"
+  (oracle-id "64bf8929-f5f2-4d50-8667-13b1d007bcfc")
+  (cost {2}{R})
+  (types instant)
+  ; Add {R}{R}{R}{R}{R}.
+  (spell (add-mana you {R}{R}{R}{R}{R})))

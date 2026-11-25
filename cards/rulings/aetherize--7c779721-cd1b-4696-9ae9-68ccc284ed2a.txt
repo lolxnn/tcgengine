@@ -1,0 +1,5 @@
+name: Aetherize
+oracle_id: 7c779721-cd1b-4696-9ae9-68ccc284ed2a
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): An "attacking creature" is one that has been declared as an attacker this combat, or one that was put onto the battlefield attacking this combat. Unless that creature leaves combat, it continues to be an attacking creature through the end of combat step, even if the player it was attacking has left the game, or the planeswalker it was attacking has left combat. There's no such thing as an attacking creature outside of the combat phase.

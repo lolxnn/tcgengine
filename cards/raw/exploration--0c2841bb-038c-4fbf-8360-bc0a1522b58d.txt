@@ -1,0 +1,7 @@
+name: Exploration
+oracle_id: 0c2841bb-038c-4fbf-8360-bc0a1522b58d
+layout: normal
+mana_cost: {G}
+type_line: Enchantment
+oracle_text:
+  You may play an additional land on each of your turns.
