@@ -191,18 +191,19 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             (p.from, p.to, p.cause) = (Some(ZoneName::Hand), None, Some(PatCause::Cycle));
             p
         }
-        //: (discarded NAME [PRED] [:effect])
+        //: (discarded NAME [PRED] [:effect] [:to ZONE])
         //: A card matching PRED is discarded from a hand, by an effect, to pay a cost (cycling included) or down
         //: to the maximum hand size (514.1), wherever it goes (701.9a; a madness card goes to exile, 702.35a).
         //: `:effect`: only a discard an effect causes, "if an effect causes you to discard a card" (Library of
-        //: Leng's ruling: not one that pays a cost). NAME is the card in the zone it went to; under `replace`,
-        //: the card still in hand.
+        //: Leng's ruling: not one that pays a cost). `:to`: only when it goes to that zone. NAME is the card in
+        //: the zone it went to; under `replace`, the card still in hand.
         "discarded" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             // 701.9a: a discard wherever the card goes (a madness card is exiled instead, 702.35a,
             // and is still discarded: census r3).
             let cause = if named.contains_key("effect") { PatCause::DiscardByEffect } else { PatCause::Discard };
-            (p.from, p.to, p.cause) = (Some(ZoneName::Hand), None, Some(cause));
+            // (`:to` was read by `object_kind`.)
+            (p.from, p.cause) = (Some(ZoneName::Hand), Some(cause));
             p
         }
         //: (dies NAME [PRED])

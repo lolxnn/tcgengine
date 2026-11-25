@@ -289,6 +289,116 @@ fn a_creature_aura_token_isnt_created() {
     }
 }
 
+/// Madness with Rest in Peace: the player discarding chooses which replacement applies first. Exiled by
+/// madness, its owner may cast it; exiled by Rest in Peace, it wasn't "exiled this way".
+/// CR: 702.35a, 616.1
+#[test]
+fn madness_and_another_exile() {
+    let src = r#"(card "Test Mad" (cost {9}) (types sorcery) (keyword madness {0}) (spell (gain-life you 7)))
+        (card "Test Toss" (cost {0}) (types sorcery) (spell (choose c (cards-in you hand) :by you) (discard c)))"#;
+    let mut lives = Vec::new();
+    for first in 0..2 {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Rest in Peace"], hand: vec!["Test Toss", "Test Mad"], ..Spec::default() },
+            Spec::default(),
+        );
+        d.cast(P0, "Test Toss", &[], vec![]);
+        let mut chose = false;
+        for _ in 0..40 {
+            let mut l = Vec::new();
+            d.game.legal(&mut l);
+            match d.pending() {
+                DecisionKind::Priority if d.game.stack_len() == 0 => break,
+                DecisionKind::Priority => d.answer(Response::Pass),
+                DecisionKind::ChooseNumber { reason: Reason::Replacement { .. }, .. } => {
+                    chose = true;
+                    d.answer(Response::Number(first));
+                }
+                DecisionKind::YesNo { .. } => d.answer(Response::Bool(true)),
+                _ => d.answer(l[0].clone()),
+            }
+        }
+        assert!(chose, "two replacements to order");
+        lives.push(d.game.life(P0));
+    }
+    lives.sort();
+    assert_eq!(lives, vec![20, 27]);
+}
+
+/// A split card given flashback for "its mana cost" costs the mana cost of the half being cast.
+/// CR: 709.3a, 702.34a (Past in Flames and Snapcaster Mage rulings)
+#[test]
+fn granted_flashback_of_a_split_card() {
+    let src = r#"(card "Test Flames" (cost {0}) (types sorcery)
+          (spell (effect :end-of-turn (affect (cards-in you graveyard (or instant sorcery))
+            (add-ability (keyword flashback (mana-cost-of it)))))))"#;
+    for (lands, castable) in [(vec!["Mountain"], false), (vec!["Mountain"; 2], true), (vec!["Island"; 2], true)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec {
+                battlefield: lands.clone(),
+                hand: vec!["Test Flames"],
+                graveyard: vec!["Fire // Ice"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        d.cast(P0, "Test Flames", &[], vec![]);
+        settle(&mut d, None);
+        let v = d.game.view(Audience::Omniscient);
+        let card = v.players[0]
+            .graveyard
+            .iter()
+            .map(|o| o.id)
+            .find(|&o| d.game.chars(o).is_some_and(|c| c.name.contains("Fire")))
+            .unwrap();
+        let mut l = Vec::new();
+        d.game.legal(&mut l);
+        assert_eq!(l.contains(&Response::Cast(card)), castable, "{lands:?}");
+    }
+}
+
+/// Syr Konrad: a countered copy of a creature spell isn't a card; a creature card that leaves the
+/// graveyard for the battlefield is read as it was in the graveyard, whatever it becomes.
+/// CR: 704.5e, 603.10a
+#[test]
+fn syr_konrad_reads_cards() {
+    let src = r#"(card "Test Echo" (cost {0}) (types instant)
+          (spell (target s (spells creature)) (as c (copy-spell s)) (counter c)))
+        (card "Test Cub" (cost {0}) (types creature) (pt 1 1) (keyword flash))
+        (card "Test Stone" (cost {0}) (types enchantment)
+          (static (affect (permanents (name "Test Cub")) (set-types enchantment))))
+        (card "Test Raise" (cost {0}) (types sorcery)
+          (spell (target t (cards-in you graveyard creature)) (move t :to battlefield)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Syr Konrad, the Grim"], hand: vec!["Test Cub", "Test Echo"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Test Cub", &[], vec![]);
+    let cub = d.game.stack_top().unwrap();
+    d.cast(P0, "Test Echo", &[TargetChoice::Object(cub)], vec![]);
+    settle(&mut d, None);
+    assert_eq!(d.game.life(P1), 20, "a copy of a spell isn't a creature card");
+
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Syr Konrad, the Grim", "Test Stone"],
+            hand: vec!["Test Raise"],
+            graveyard: vec!["Test Cub"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let v = d.game.view(Audience::Omniscient);
+    let cub = v.players[0].graveyard[0].id;
+    d.cast(P0, "Test Raise", &[TargetChoice::Object(cub)], vec![]);
+    settle(&mut d, None);
+    assert_eq!(d.game.life(P1), 19, "a creature card left the graveyard, though it entered as no creature");
+}
+
 /// An X spell whose target depends on X is offered for every X one mana ability could pay, also one
 /// that adds its mana in a loop ("three mana in any combination of colors").
 /// CR: 601.2b, 106.4

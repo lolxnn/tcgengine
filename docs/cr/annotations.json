@@ -3995,7 +3995,7 @@
     },
     {
       "rule": "702.35a",
-      "reasoning": "Madness: a hand-zone replacement exiles the discarded card (still a discard), and an exile-zone trigger casts it with (cast-paying this (cost (mana c))) or puts it into the graveyard. Test census_c1::madness.",
+      "reasoning": "the replacement exiles a discard to the graveyard and creates the trigger itself (reflexive): exiled this way",
       "code": [
         "cards/prelude.card"
       ],

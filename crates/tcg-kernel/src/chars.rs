@@ -1847,7 +1847,17 @@ impl Game {
         }
         let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
         let ctx = Ctx { it: Some(subject), ..inst.ctx };
-        es.iter().map(|e| self.eval_in(&view, ctx, &inst.env, e)).collect()
+        es.iter()
+            .map(|e| self.half_cost(subject, e).unwrap_or_else(|| self.eval_in(&view, ctx, &inst.env, e)))
+            .collect()
+    }
+
+    /// 709.3a: "its mana cost" of a split card given as an ability's cost (Snapcaster Mage) is that of
+    /// the half being cast: the card itself stands for it until the half is known (`fix_cost`).
+    pub(crate) fn half_cost(&self, o: ObjectId, e: &tcg_ir::Expr) -> Option<crate::value::Value> {
+        let card = self.state.object(o)?.card;
+        (matches!(e, tcg_ir::Expr::ManaCostOf(x) if **x == tcg_ir::Expr::It) && self.db.halves_of(card).is_some())
+            .then_some(crate::value::Value::Object(o))
     }
 
     /// An object's card-defined ability instances: (card, index, nth instance of that

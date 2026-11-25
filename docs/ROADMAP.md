@@ -129,11 +129,7 @@ each failing test and its reason):
 - A cast is offered that can only be cancelled (2026-11-25): Big Score or Thrill of Possibility as the only card in
   hand (the discard), Victimize with one target in the graveyard. So a scenario's `check "Cast X" no` isn't reliable.
 - The scenario runner (2026-11-25): two players; no opening hands. Abilities with the same cost are told apart only by
-  the mana they add (a Treasure's under Goldspan Dragon aren't).- A granted permission to cast with "the card's mana cost" (Past in Flames, Snapcaster Mage) may price a split card's
-  half wrongly (2026-11-25, from reading `mod_permissions`; `prose/granted-cast-cost-of-the-face-cast`).
-- Secret Rendezvous draws you first, then the opponent: the wrong order on the opponent's turn (121.2c; 2026-11-25).
-- Madness's trigger is `(discarded x (is this)) :zone exile`, not tied to its own replacement: a discard
-  another effect exiled would trigger it too, where 702.35a says "exiled this way" (2026-11-25, untested).
+  the mana they add (a Treasure's under Goldspan Dragon aren't).
 - Circle of Protection: Red and Auriok Replica choose a source among permanents and spells only;
   609.7a's sources include objects referred to elsewhere (gap prose/choose-damage-source).
 - An Aura's choice as it enters (303.4f) reads the printed card: a copy of an Aura entering
@@ -215,7 +211,7 @@ a form that compiles and then does less than its rule says, or an option that is
   `replace`, `trigger-mod`, `enchant`, of the changes inside `modify`, and of several card
   fields. Patterns and targets now reject unknown options; these forms should too.
 - Patterns: `:to` on `enters`, `:from`/`:to` on `sacrificed`, `dies`, `destroyed`, `cycles`,
-  `discarded`, and `:amount` on `draws`, `acts`, `loses-game`, `wins-game` are accepted and
+  `:from` on `discarded`, and `:amount` on `draws`, `acts`, `loses-game`, `wins-game` are accepted and
   dropped. `sacrificed` is refused under `replace` and `forbid` (the replacement step doesn't check the
   cause). `untaps :untap-step`
   in a trigger ignores the cause. `destroyed` as a trigger misses "can't be regenerated"

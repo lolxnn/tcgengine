@@ -950,7 +950,8 @@ impl Game {
                 }
                 for &o in sets.get(ri).map_or(&[][..], |v| v.as_slice()) {
                     let c = Ctx { it: Some(o), ..ctx };
-                    out.push((ri as u32, mi as u32, o, es.iter().map(|e| self.eval(c, env, e)).collect()));
+                    let value = |e: &Expr| self.half_cost(o, e).unwrap_or_else(|| self.eval(c, env, e));
+                    out.push((ri as u32, mi as u32, o, es.iter().map(value).collect()));
                 }
             }
         }

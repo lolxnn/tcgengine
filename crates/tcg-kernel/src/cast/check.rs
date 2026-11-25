@@ -3,6 +3,10 @@
 
 use super::*;
 
+/// 709.3a: in a split card's cost, "its mana cost": the mana cost of the half being cast, not yet known
+/// (`fix_cost` leaves it, `cast_modes` fills it in for each half). Never in a compiled cost.
+const HALF_COST: CostPart = CostPart::Mana(tcg_ir::Expr::This);
+
 impl Game {
     /// The card's spell program and its index, if it has one.
     pub(crate) fn spell_program(&self, id: ObjectId) -> Option<(u16, &Program)> {
@@ -707,15 +711,17 @@ impl Game {
                 .into_iter()
                 .filter(|m| m.face == CastFace::Front && !m.face_down)
                 .flat_map(|m| {
-                    [(0u8, l), (1u8, r)].map(|(h, half)| CastMode {
-                        alt: m.alt.clone().or_else(|| {
-                            Some(Cost {
-                                mana: Some(self.db.def(half).mana_cost.unwrap_or_default()),
-                                parts: Vec::new(),
-                            })
-                        }),
-                        face: CastFace::Half(h),
-                        ..m.clone()
+                    [(0u8, l), (1u8, r)].map(|(h, half)| {
+                        let own = self.db.def(half).mana_cost.unwrap_or_default();
+                        let mut alt = m.alt.clone().unwrap_or(Cost { mana: Some(own), parts: Vec::new() });
+                        // 709.3a: a cost that is "its mana cost" is the half's.
+                        if alt.parts.contains(&HALF_COST) {
+                            alt.parts.retain(|p| *p != HALF_COST);
+                            let mut total = alt.mana.unwrap_or_default();
+                            total.add(&own);
+                            alt.mana = Some(total);
+                        }
+                        CastMode { alt: Some(alt), face: CastFace::Half(h), ..m.clone() }
                     })
                 })
                 .collect();
@@ -879,22 +885,27 @@ impl Game {
         }
         let mut m = c.mana.unwrap_or_default();
         let mut any = c.mana.is_some();
+        let mut of_half = false;
         c.parts.retain(|part| match part {
             CostPart::Mana(e) => {
-                if let Value::Mana(v) = self.eval(ctx, env, e) {
-                    m.add(&v);
-                    any = true;
-                } else {
+                match self.eval(ctx, env, e) {
+                    Value::Mana(v) => m.add(&v),
+                    // 709.3a: a split card's, of the half being cast (`half_cost`; filled in by
+                    // `cast_modes`).
+                    Value::Object(_) => of_half = true,
                     // No mana cost: this way of casting isn't available (an impossible cost).
-                    m.generic = u32::MAX / 4;
-                    any = true;
+                    _ => m.generic = u32::MAX / 4,
                 }
+                any = true;
                 false
             }
             _ => true,
         });
         if any {
             c.mana = Some(m);
+        }
+        if of_half {
+            c.parts.push(HALF_COST);
         }
         c
     }

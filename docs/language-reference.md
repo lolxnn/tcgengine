@@ -2265,9 +2265,9 @@ A permanent matching PRED is put into a graveyard from the battlefield (700.4), 
 
 ### `discarded`
 
-`(discarded NAME [PRED] [:effect])`
+`(discarded NAME [PRED] [:effect] [:to ZONE])`
 
-A card matching PRED is discarded from a hand, by an effect, to pay a cost (cycling included) or down to the maximum hand size (514.1), wherever it goes (701.9a; a madness card goes to exile, 702.35a). `:effect`: only a discard an effect causes, "if an effect causes you to discard a card" (Library of Leng's ruling: not one that pays a cost). NAME is the card in the zone it went to; under `replace`, the card still in hand.
+A card matching PRED is discarded from a hand, by an effect, to pay a cost (cycling included) or down to the maximum hand size (514.1), wherever it goes (701.9a; a madness card goes to exile, 702.35a). `:effect`: only a discard an effect causes, "if an effect causes you to discard a card" (Library of Leng's ruling: not one that pays a cost). `:to`: only when it goes to that zone. NAME is the card in the zone it went to; under `replace`, the card still in hand.
 
 ### `door-unlocked`
 
