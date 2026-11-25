@@ -1,0 +1,5 @@
+name: The Meathook Massacre
+oracle_id: 127de52b-df75-4342-95a0-20d84c5bf916
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): If The Meathook Massacre enters the battlefield and it wasn't cast (or it was cast without paying its mana cost), X will be 0. The first ability will trigger, but it won't be much of a massacre.

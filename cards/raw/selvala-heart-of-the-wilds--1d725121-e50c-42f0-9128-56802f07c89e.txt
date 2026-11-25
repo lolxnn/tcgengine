@@ -1,0 +1,9 @@
+name: Selvala, Heart of the Wilds
+oracle_id: 1d725121-e50c-42f0-9128-56802f07c89e
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Legendary Creature — Elf Scout
+power/toughness: 2/3
+oracle_text:
+  Whenever another creature enters, its controller may draw a card if its power is greater than each other creature's power.
+  {G}, {T}: Add X mana in any combination of colors, where X is the greatest power among creatures you control.

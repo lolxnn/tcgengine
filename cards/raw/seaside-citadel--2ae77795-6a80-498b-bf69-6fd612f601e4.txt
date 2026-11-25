@@ -1,0 +1,8 @@
+name: Seaside Citadel
+oracle_id: 2ae77795-6a80-498b-bf69-6fd612f601e4
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G}, {W}, or {U}.

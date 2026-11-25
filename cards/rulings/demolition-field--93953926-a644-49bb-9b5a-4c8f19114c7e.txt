@@ -1,0 +1,6 @@
+name: Demolition Field
+oracle_id: 93953926-a644-49bb-9b5a-4c8f19114c7e
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): If the targeted land is an illegal target by the time Demolition Field's ability resolves, it won't resolve and none of its effects will happen. Neither player will get to search for a basic land card.
+- 2022-10-14 (wotc): The target land's controller gets to search for a basic land card even if that land wasn't destroyed by Demolition Field's ability. This may happen because the land has indestructible.

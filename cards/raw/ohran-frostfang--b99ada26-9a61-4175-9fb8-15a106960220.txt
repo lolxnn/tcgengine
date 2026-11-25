@@ -1,0 +1,9 @@
+name: Ohran Frostfang
+oracle_id: b99ada26-9a61-4175-9fb8-15a106960220
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Snow Creature — Snake
+power/toughness: 2/6
+oracle_text:
+  Attacking creatures you control have deathtouch.
+  Whenever a creature you control deals combat damage to a player, draw a card.

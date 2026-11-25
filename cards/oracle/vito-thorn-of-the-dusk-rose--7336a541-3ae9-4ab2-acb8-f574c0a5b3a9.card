@@ -1,0 +1,15 @@
+(card "Vito, Thorn of the Dusk Rose"
+  (oracle-id "7336a541-3ae9-4ab2-acb8-f574c0a5b3a9")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire cleric)
+  (pt 1 3)
+  ; Whenever you gain life, target opponent loses that much life.
+  (triggered (gains-life p you :amount n)
+    (target t (opponents))
+    (lose-life t n))
+  ; {3}{B}{B}: Creatures you control gain lifelink until end of turn.
+  (activated (cost {3}{B}{B})
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword lifelink))))))

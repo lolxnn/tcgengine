@@ -1,0 +1,8 @@
+name: Conjurer's Closet
+oracle_id: cd1eda60-53e4-44d0-9b2c-7a57395e291f
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2020-08-07 (wotc): If you gain control of a creature “until end of turn,” you control it during that turn's end step.
+- 2020-08-07 (wotc): Once the exiled creature returns, it's considered a new object with no relation to the object that it was. Auras attached to the exiled creature will be put into their owners' graveyards. Equipment attached to the exiled creature will become unattached and remain on the battlefield. Any counters on the exiled creature will cease to exist.
+- 2020-08-07 (wotc): When an effect returns the exiled card “under your control,” you control it indefinitely after that. In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. If you leave the game, any creatures you control from Conjurer's Closet effect are exiled.

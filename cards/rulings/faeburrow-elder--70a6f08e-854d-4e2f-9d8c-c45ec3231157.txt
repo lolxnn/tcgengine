@@ -1,0 +1,6 @@
+name: Faeburrow Elder
+oracle_id: 70a6f08e-854d-4e2f-9d8c-c45ec3231157
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Faeburrow Elder's middle ability can give it at most +5/+5, that is, +1/+1 each for white, blue, black, red, and green. "Gold," "multicolor," and "colorless" aren't colors. Similarly, Faeburrow Elder's last ability can produce at most five mana.
+- 2019-10-04 (wotc): Since Faeburrow Elder is a green and white permanent, its middle ability usually gives it at least +2/+2 and its last ability usually produces at least {G}{W}.

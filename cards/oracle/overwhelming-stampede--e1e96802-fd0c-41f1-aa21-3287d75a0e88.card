@@ -1,0 +1,13 @@
+(card "Overwhelming Stampede"
+  (oracle-id "e1e96802-fd0c-41f1-aa21-3287d75a0e88")
+  (cost {3}{G}{G})
+  (types sorcery)
+  ; Until end of turn, creatures you control gain trample and get +X/+X, where X is the greatest power among creatures you control.
+  ; (X is fixed on resolution; a negative greatest power counts as 0: 107.1b.)
+  (spell
+    (let n (max-over c (permanents (and creature (controlled-by you))) (power c)))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword trample))))
+    (if (> n 0)
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you))) (modify-pt n n))))))

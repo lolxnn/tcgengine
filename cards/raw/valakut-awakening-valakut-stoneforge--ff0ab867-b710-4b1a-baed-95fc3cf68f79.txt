@@ -1,0 +1,15 @@
+name: Valakut Awakening // Valakut Stoneforge
+oracle_id: ff0ab867-b710-4b1a-baed-95fc3cf68f79
+layout: modal_dfc
+faces: 2
+face 1: Valakut Awakening
+  mana_cost: {2}{R}
+  type_line: Instant
+  oracle_text:
+    Put any number of cards from your hand on the bottom of your library, then draw that many cards plus one.
+face 2: Valakut Stoneforge
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {R}.

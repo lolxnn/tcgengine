@@ -1,0 +1,8 @@
+name: Bender's Waterskin
+oracle_id: 3bc46467-323f-4cbf-9d0a-f3d2ae3c3a34
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Untap this artifact during each other player's untap step.
+  {T}: Add one mana of any color.

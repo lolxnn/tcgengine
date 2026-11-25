@@ -1,0 +1,10 @@
+(card "Liquimetal Torque"
+  (oracle-id "b7d4b7dd-fbb1-4ca3-875f-ef13a95e66ad")
+  (cost {2})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Target nonland permanent becomes an artifact in addition to its other types until end of turn.
+  (activated (cost (tap))
+    (target t (permanents (not land)))
+    (effect :end-of-turn (affect t (add-types artifact)))))

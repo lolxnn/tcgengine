@@ -1,0 +1,9 @@
+(card "Undercity Sewers"
+  (oracle-id "08d80efc-9542-4ba2-824c-c8615d8d07f2")
+  (types land)
+  (subtypes island swamp)
+  ; ({T}: Add {U} or {B}.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, surveil 1.
+  (triggered (enters x (is this)) (surveil you 1)))

@@ -113,7 +113,8 @@ impl Game {
                                 .filter(|&o| {
                                     self.state.object(o).is_some_and(|x| {
                                         x.tapped
-                                            && (x.controller == active
+                                            // (Its controller now, whoever its base controller is.)
+                                            && (self.controller(o) == active
                                                 || self.has_mod(o, &Mod::UntapsDuringOthersUntapSteps))
                                     })
                                 })

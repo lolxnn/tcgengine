@@ -1,0 +1,6 @@
+name: Pyroblast
+oracle_id: ecc435e2-deb1-420a-a79f-01dd08747314
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The decision to counter a spell or destroy a permanent is a decision made on announcement before the target is selected. If the spell is redirected, this mode can't be changed, so only targets of the selected type are valid.
+- 2016-06-08 (wotc): Pyroblast can target any spell or permanent, not just a blue one. It checks the color of the target only on resolution.

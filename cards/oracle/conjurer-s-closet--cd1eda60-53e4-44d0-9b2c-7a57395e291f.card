@@ -1,0 +1,10 @@
+(card "Conjurer's Closet"
+  (oracle-id "cd1eda60-53e4-44d0-9b2c-7a57395e291f")
+  (cost {5})
+  (types artifact)
+  ; At the beginning of your end step, you may exile target creature you control, then return that card to the battlefield under your control.
+  (triggered (step-begins end :of you)
+    (target t (permanents (and creature (controlled-by you))))
+    (may :by you
+      (as x (exile t))
+      (move x :to battlefield :under you))))

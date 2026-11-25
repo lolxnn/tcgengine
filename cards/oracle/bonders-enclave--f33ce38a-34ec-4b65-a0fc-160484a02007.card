@@ -1,0 +1,9 @@
+(card "Bonders' Enclave"
+  (oracle-id "f33ce38a-34ec-4b65-a0fc-160484a02007")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {3}, {T}: Draw a card. Activate only if you control a creature with power 4 or greater.
+  (activated (cost {3} (tap))
+    :if (exists (permanents (and creature (controlled-by you) (power >= 4))))
+    (draw you 1)))

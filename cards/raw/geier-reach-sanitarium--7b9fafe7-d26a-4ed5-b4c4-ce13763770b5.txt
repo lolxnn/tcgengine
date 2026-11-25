@@ -1,0 +1,8 @@
+name: Geier Reach Sanitarium
+oracle_id: 7b9fafe7-d26a-4ed5-b4c4-ce13763770b5
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}: Each player draws a card, then discards a card.

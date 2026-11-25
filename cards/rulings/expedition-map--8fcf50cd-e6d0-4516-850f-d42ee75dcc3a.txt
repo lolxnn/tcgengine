@@ -1,0 +1,5 @@
+name: Expedition Map
+oracle_id: 8fcf50cd-e6d0-4516-850f-d42ee75dcc3a
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): You may find any land card, not just a basic land card.

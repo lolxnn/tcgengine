@@ -87,7 +87,10 @@ the engine can express far more cards than are written.
    with `lang-ref.py --cards`. Ranks 103–241 (`edhrec-101`): 95 of 100 written; conversion 556,000 tokens, blind check
    of 14 126,000 (a negative cost reduction raised costs: fixed), 206 scenarios of 69 cards (no bug found). Ranks
    242–388 (`edhrec-241`): 95 of 100; conversion 589,000, blind check of 14 164,000 (Finale of Devastation wrong, with
-   three cards of the pool), 130 scenarios of 56 cards 303,000 (granted mana abilities were never offered).
+   three cards of the pool), 130 scenarios of 56 cards 303,000 (granted mana abilities were never offered). Ranks
+   390–528 (`edhrec-389`): 90 of 100; conversion 548,000, blind check of 14 182,000 (one card approximate, now
+   blocked; one misnamed), 60 scenarios of 39 cards 319,000 (five kernel bugs: events made `together` lost their
+   cause, untapping read the base controller, X of a trigger whose source left, X and convoke, doubled attackers).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 
@@ -128,6 +131,9 @@ each failing test and its reason):
   Cranial Extraction and Memoricide read 701.23b differently (graveyard cards optional or not).
 - A cast is offered that can only be cancelled (2026-11-25): Big Score or Thrill of Possibility as the only card in
   hand (the discard), Victimize with one target in the graveyard. So a scenario's `check "Cast X" no` isn't reliable.
+- Attacking tokens a replacement adds attack what the effect's own do (2026-11-25): with several players their
+  controller should choose for each (508.4), unless the effect says what they attack.
+- `may-play` on a land card also lets its Adventure or back face be cast: The Omenkeel's "play lands" (2026-11-25).
 - The scenario runner (2026-11-25): two players; no opening hands. Abilities with the same cost are told apart only by
   the mana they add (a Treasure's under Goldspan Dragon aren't).
 - Circle of Protection: Red and Auriok Replica choose a source among permanents and spells only;

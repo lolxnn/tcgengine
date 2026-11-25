@@ -1,0 +1,6 @@
+name: Ramunap Excavator
+oracle_id: 4f819ba4-52ef-4fdd-8e4c-5ae3b2f44db5
+source: Scryfall rulings API
+
+- 2017-07-14 (wotc): Ramunap Excavator doesn't allow you to activate activated abilities (such as cycling) of land cards in your graveyard.
+- 2017-07-14 (wotc): Ramunap Excavator doesn't change the times when you can play those land cards. You can still play only one land per turn, and only during your main phase when you have priority and the stack is empty.

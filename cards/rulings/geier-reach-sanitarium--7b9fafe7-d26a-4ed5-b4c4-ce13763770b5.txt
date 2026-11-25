@@ -1,0 +1,6 @@
+name: Geier Reach Sanitarium
+oracle_id: 7b9fafe7-d26a-4ed5-b4c4-ce13763770b5
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): If more than one player discards a card with madness simultaneously, the player whose turn it is puts their madness abilities onto the stack first, then each other player does the same in turn order. The last one put onto the stack resolves first, and a spell cast this way will resolve before resolving the next madness ability.
+- 2016-07-13 (wotc): When you activate Geier Reach Sanitarium's last ability, first each player draws a card. Then the player whose turn it is selects a card from their hand and sets it aside without revealing it; proceeding in turn order, each other player does the same. Then the cards that were set aside are discarded at once.

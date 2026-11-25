@@ -1,0 +1,6 @@
+name: Bender's Waterskin
+oracle_id: 3bc46467-323f-4cbf-9d0a-f3d2ae3c3a34
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): Bender's Waterskin untaps at the same time as the active player's permanents. You can't choose to not untap it at that time.
+- 2025-10-02 (wotc): Some effects state that an artifact doesn't untap during its controller's untap step. These effects won't apply and stop Bender's Waterskin from untapping during another player's untap step.

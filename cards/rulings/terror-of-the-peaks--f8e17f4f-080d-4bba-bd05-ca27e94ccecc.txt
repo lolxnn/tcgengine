@@ -1,0 +1,5 @@
+name: Terror of the Peaks
+oracle_id: f8e17f4f-080d-4bba-bd05-ca27e94ccecc
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): The amount of damage Terror of the Peaks deals is the entering creature's power as the triggered ability resolves. If that creature leaves the battlefield before the ability resolves, use its power as it last existed on the battlefield.

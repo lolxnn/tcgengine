@@ -1,0 +1,7 @@
+name: Chandra's Ignition
+oracle_id: f61680da-606e-4d16-b0a0-361aa5210901
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Target creature you control deals damage equal to its power to each other creature and each opponent.

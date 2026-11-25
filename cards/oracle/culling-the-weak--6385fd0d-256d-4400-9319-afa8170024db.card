@@ -1,0 +1,9 @@
+(card "Culling the Weak"
+  (oracle-id "6385fd0d-256d-4400-9319-afa8170024db")
+  (cost {B})
+  (types instant)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; Add {B}{B}{B}{B}.
+  (spell
+    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (add-mana you {B}{B}{B}{B})))

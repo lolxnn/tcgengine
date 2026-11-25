@@ -1,0 +1,9 @@
+name: Kami of Whispered Hopes
+oracle_id: f122624f-f30d-444e-a62a-939829241045
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.
+  {T}: Add X mana of any one color, where X is this creature's power.

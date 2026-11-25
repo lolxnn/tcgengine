@@ -1,0 +1,7 @@
+(card "Treasure Vault"
+  (oracle-id "3c43efd6-b1a8-452c-ae20-9a936c3340ab")
+  (types artifact land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {X}{X}, {T}, Sacrifice this land: Create X Treasure tokens.
+  (activated (cost {X}{X} (tap) (sacrifice s (permanents (is this)))) (create-treasures x)))

@@ -1,0 +1,10 @@
+name: Plaza of Heroes
+oracle_id: 9c58d241-4d9f-4b46-b8ee-f4587f9acfd6
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast a legendary spell.
+  {T}: Add one mana of any color among legendary permanents you control.
+  {3}, {T}, Exile this land: Target legendary creature gains hexproof and indestructible until end of turn.

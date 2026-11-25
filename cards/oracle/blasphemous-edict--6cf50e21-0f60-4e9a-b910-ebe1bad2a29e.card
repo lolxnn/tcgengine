@@ -1,0 +1,14 @@
+(card "Blasphemous Edict"
+  (oracle-id "6cf50e21-0f60-4e9a-b910-ebe1bad2a29e")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; You may pay {B} rather than pay this spell's mana cost if there are thirteen or more creatures on the battlefield.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any
+    :if (>= (count (permanents creature)) 13)
+    (affect you (alternative-cost (is this) (cost {B}))))
+  ; Each player sacrifices thirteen creatures of their choice.
+  (spell
+    (each-player p
+      (choose c (permanents (and creature (controlled-by p))) :by p :count 13)
+      (sacrifice c))))

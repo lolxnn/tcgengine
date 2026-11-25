@@ -24,6 +24,8 @@ Exits 1 when there are findings.
                       attacker: none with several opponents (802.2a)
   one-at-a-time       "each opponent|player mills|discards|sacrifices|loses|gains|creates|exiles", "damage to each
                       opponent|player" as a for-each outside `together`: it happens at the same time (101.4)
+  both-names          a card with a back face, an Adventure or a prepare spell named "A // B": its name is the
+                      front face's (only a split card, of two halves, has both: 709.4)
 """
 import glob, os, re, sys
 
@@ -111,6 +113,8 @@ def findings(src):
     for top in parse(src):
         for x, path in walk(top):
             h = head(x)
+            if h == 'card' and len(x) > 1 and ' // ' in flat(x[1]) and not any(head(y) == 'half' for y in x):
+                yield 'both-names'
             if h == 'delayed' and any(
                 head(y) == 'new-object' and y[1:] != bound(x)
                 for z in x[2:] for y, _ in walk(z)):

@@ -1,0 +1,9 @@
+(card "Tatyova, Benthic Druid"
+  (oracle-id "0715e860-3b3b-4331-9718-207973e94fee")
+  (cost {3}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk druid)
+  (pt 3 3)
+  ; Landfall — Whenever a land you control enters, you gain 1 life and draw a card.
+  (triggered (enters x (and land (controlled-by you))) (gain-life you 1) (draw you 1)))

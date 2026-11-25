@@ -1,0 +1,7 @@
+name: Bedevil
+oracle_id: bceecc64-96f1-4e7b-8904-0aef90377764
+layout: normal
+mana_cost: {B}{B}{R}
+type_line: Instant
+oracle_text:
+  Destroy target artifact, creature, or planeswalker.

@@ -1,0 +1,9 @@
+(card "Zagoth Triome"
+  (oracle-id "fdd46004-eaba-4024-8687-39b23dc6a58c")
+  (types land)
+  (subtypes swamp forest island)
+  ; ({T}: Add {B}, {G}, or {U}.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {3}
+  (keyword cycling {3}))

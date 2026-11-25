@@ -1,0 +1,9 @@
+(card "Warren Soultrader"
+  (oracle-id "ace86e56-efde-4eb7-8815-71456a4c3abe")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie goblin wizard)
+  (pt 3 3)
+  ; Pay 1 life, Sacrifice another creature: Create a Treasure token.
+  (activated (cost (pay-life 1) (sacrifice s (permanents (and creature other (controlled-by you)))))
+    (create-treasures 1)))

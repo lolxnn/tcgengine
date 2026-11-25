@@ -1,0 +1,8 @@
+(card "High Market"
+  (oracle-id "86fb3749-37d6-48a6-8524-71e996850307")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Sacrifice a creature: You gain 1 life.
+  (activated (cost (tap) (sacrifice s (permanents (and creature (controlled-by you)))))
+    (gain-life you 1)))

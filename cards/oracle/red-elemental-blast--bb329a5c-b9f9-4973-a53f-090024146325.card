@@ -1,0 +1,11 @@
+(card "Red Elemental Blast"
+  (oracle-id "bb329a5c-b9f9-4973-a53f-090024146325")
+  (cost {R})
+  (types instant)
+  ; Choose one —
+  ; • Counter target blue spell.
+  ; • Destroy target blue permanent.
+  (spell
+    (choose-one
+      (mode (target t (spells (color blue))) (counter t))
+      (mode (target t (permanents (color blue))) (destroy t)))))

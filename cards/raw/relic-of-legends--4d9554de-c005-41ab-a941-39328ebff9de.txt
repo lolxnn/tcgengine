@@ -1,0 +1,8 @@
+name: Relic of Legends
+oracle_id: 4d9554de-c005-41ab-a941-39328ebff9de
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add one mana of any color.
+  Tap an untapped legendary creature you control: Add one mana of any color.

@@ -1,0 +1,9 @@
+name: Red Elemental Blast
+oracle_id: bb329a5c-b9f9-4973-a53f-090024146325
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Counter target blue spell.
+  • Destroy target blue permanent.

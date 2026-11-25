@@ -1,0 +1,9 @@
+name: Evolution Sage
+oracle_id: b45fdeab-00cc-4422-af9f-66f30a880a7c
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Druid
+power/toughness: 3/2
+oracle_text:
+  Landfall — Whenever a land you control enters, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate, Landfall

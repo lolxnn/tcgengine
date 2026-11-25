@@ -1,0 +1,10 @@
+name: Xander's Lounge
+oracle_id: 8291543f-d086-48aa-b2b7-5481ca8c9198
+layout: normal
+mana_cost: 
+type_line: Land — Island Swamp Mountain
+oracle_text:
+  ({T}: Add {U}, {B}, or {R}.)
+  This land enters tapped.
+  Cycling {3} ({3}, Discard this card: Draw a card.)
+keywords: Cycling

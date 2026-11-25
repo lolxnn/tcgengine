@@ -1,0 +1,11 @@
+(card "Burnished Hart"
+  (oracle-id "893fed41-c144-433f-af88-bc7d419b7fb3")
+  (cost {3})
+  (types artifact creature)
+  (subtypes elk)
+  (pt 2 2)
+  ; {3}, Sacrifice this creature: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+  (activated (cost {3} (sacrifice s (permanents (is this))))
+    (search c you library (and land (supertype basic)) 2)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

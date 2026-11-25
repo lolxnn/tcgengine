@@ -1,0 +1,11 @@
+name: Sheoldred, the Apocalypse
+oracle_id: 34f34409-326d-4994-a0ea-1a69aa278f03
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Creature — Phyrexian Praetor
+power/toughness: 4/5
+oracle_text:
+  Deathtouch
+  Whenever you draw a card, you gain 2 life.
+  Whenever an opponent draws a card, they lose 2 life.
+keywords: Deathtouch

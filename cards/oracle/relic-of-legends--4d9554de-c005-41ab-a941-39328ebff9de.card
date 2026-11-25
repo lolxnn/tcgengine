@@ -1,0 +1,9 @@
+(card "Relic of Legends"
+  (oracle-id "4d9554de-c005-41ab-a941-39328ebff9de")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; Tap an untapped legendary creature you control: Add one mana of any color.
+  (activated (cost (tap-untapped s (permanents (and creature (supertype legendary) (controlled-by you)))))
+    (add-mana you (one-of W U B R G))))

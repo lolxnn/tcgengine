@@ -1,0 +1,5 @@
+name: Orzhov Basilica
+oracle_id: aa00ae0b-7c0f-427e-8102-ce0e2a6af5df
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If this land enters the battlefield and you control no other lands, its ability will force you to return it to your hand.

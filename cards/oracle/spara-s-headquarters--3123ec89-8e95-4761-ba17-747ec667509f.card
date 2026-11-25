@@ -1,0 +1,9 @@
+(card "Spara's Headquarters"
+  (oracle-id "3123ec89-8e95-4761-ba17-747ec667509f")
+  (types land)
+  (subtypes forest plains island)
+  ; ({T}: Add {G}, {W}, or {U}.) (The basic land types give the mana abilities: 305.6.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {3}
+  (keyword cycling {3}))

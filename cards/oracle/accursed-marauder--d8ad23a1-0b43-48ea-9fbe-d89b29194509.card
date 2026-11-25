@@ -1,0 +1,11 @@
+(card "Accursed Marauder"
+  (oracle-id "d8ad23a1-0b43-48ea-9fbe-d89b29194509")
+  (cost {1}{B})
+  (types creature)
+  (subtypes zombie warrior)
+  (pt 2 1)
+  ; When this creature enters, each player sacrifices a nontoken creature of their choice.
+  (triggered (enters x (is this))
+    (each-player p
+      (choose c (permanents (and creature (not token) (controlled-by p))) :by p)
+      (sacrifice c))))

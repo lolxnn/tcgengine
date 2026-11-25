@@ -1,0 +1,9 @@
+name: Azorius Chancery
+oracle_id: 189fc8f4-17ac-4f1d-82c8-8401445bdaf4
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, return a land you control to its owner's hand.
+  {T}: Add {W}{U}.

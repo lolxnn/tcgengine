@@ -1,0 +1,6 @@
+name: Blasphemous Edict
+oracle_id: 6cf50e21-0f60-4e9a-b910-ebe1bad2a29e
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If a player controls fewer than thirteen creatures when Blasphemous Edict resolves, they will sacrifice all of their creatures.
+- 2024-11-08 (wotc): Starting with the player whose turn it is, each player in turn order chooses which creatures they will sacrifice, then all the creatures chosen by all players are sacrificed at the same time. Players get to know the choices made by players who chose before them.

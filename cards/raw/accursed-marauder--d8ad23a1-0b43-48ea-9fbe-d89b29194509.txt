@@ -1,0 +1,8 @@
+name: Accursed Marauder
+oracle_id: d8ad23a1-0b43-48ea-9fbe-d89b29194509
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Zombie Warrior
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, each player sacrifices a nontoken creature of their choice.

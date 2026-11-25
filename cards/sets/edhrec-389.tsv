@@ -1,0 +1,101 @@
+# n	oracle_id	name
+1	83b43aba-bf9c-4da2-967d-9daa632e97d2	Helm of the Host
+2	93953926-a644-49bb-9b5a-4c8f19114c7e	Demolition Field
+3	378a1d57-e2f1-4b84-9692-1564602e9e99	Dimir Aqueduct
+4	a8e707ec-ce77-4bc5-8c76-5ea3e81e8c7f	Toski, Bearer of Secrets
+5	8aed54cb-d1bb-45ad-adbe-38e55d84ff31	Silence
+6	3233af43-7826-4895-b67e-03c6102c2cd5	Kutzil, Malamet Exemplar
+7	3123ec89-8e95-4761-ba17-747ec667509f	Spara's Headquarters
+8	b45fdeab-00cc-4422-af9f-66f30a880a7c	Evolution Sage
+9	fdd46004-eaba-4024-8687-39b23dc6a58c	Zagoth Triome
+10	bd16434d-55ea-4c5a-a9ef-752971a4af16	Despark
+11	1d725121-e50c-42f0-9128-56802f07c89e	Selvala, Heart of the Wilds
+12	f122624f-f30d-444e-a62a-939829241045	Kami of Whispered Hopes
+13	e4cf6c2f-0f1e-4980-9ef9-e4eabcae42a9	Frontier Bivouac
+14	135cc078-1c45-465e-b0b9-7168c89f56f4	Lotho, Corrupt Shirriff
+15	86fb3749-37d6-48a6-8524-71e996850307	High Market
+16	c6bdaf76-6a03-4695-9c4b-f040e73435af	Guttersnipe
+17	2ae77795-6a80-498b-bf69-6fd612f601e4	Seaside Citadel
+18	ace86e56-efde-4eb7-8815-71456a4c3abe	Warren Soultrader
+19	9a02a9a7-39d9-4763-85d3-747a0540b60b	Gilded Lotus
+20	6e9ef5ef-6aed-4d3e-a59b-9e3dc8740b1b	Raffine's Tower
+21	4d67e2a7-4aa7-44cc-853b-500d7aac046d	Cursed Mirror
+22	7b0d7e62-0287-454a-8702-b0bfa7b41245	Minas Tirith
+23	c11e84a1-dbda-429b-8cd6-fd0deaefc689	Demand Answers
+24	08d80efc-9542-4ba2-824c-c8615d8d07f2	Undercity Sewers
+25	1e6a24be-8281-41c1-a5ba-b68f0ef1d7b8	Snakeskin Veil
+26	19015380-1332-4960-8cc6-0732009525a2	Pearl Medallion
+27	aa00ae0b-7c0f-427e-8102-ce0e2a6af5df	Orzhov Basilica
+28	3577c47e-76d3-4659-b922-31c4b74be3a0	Enduring Vitality
+29	605c1ee0-5e8a-4e0a-a99b-42a38873f822	Welcoming Vampire
+30	5b5bf1fa-6502-4790-b66b-f0f8504ebc7c	Cabal Ritual
+31	4474ecee-0ec3-409b-90df-738d9313fe3c	Urza's Cave
+32	0a28dff0-2bd6-4105-b73a-b6c4735833fd	Sungrass Prairie
+33	7324abaa-48da-439d-9339-b0ea5eea612e	Unnatural Growth
+34	fe83087d-c6c1-40be-9295-baaa1c6b2db1	Mondrak, Glory Dominus
+35	44e0ffa3-8915-4c1f-8f1a-4aeea1365f07	Simian Spirit Guide
+36	15687ee3-3cdb-4a8f-a726-46b73bceb792	Shadowblood Ridge
+37	7c427c3d-ecd8-45ef-bebd-8f10f4a311db	Gaea's Cradle
+38	7e00b0cd-d212-4604-ba07-da21f4fe00b0	Sram, Senior Edificer
+39	7b9fafe7-d26a-4ed5-b4c4-ce13763770b5	Geier Reach Sanitarium
+40	e1afaef7-9fa3-4662-a95f-adfb0da9fd11	Bident of Thassa
+41	b99ada26-9a61-4175-9fb8-15a106960220	Ohran Frostfang
+42	bb2b324c-970a-4920-884e-c92ba49669f0	Tamiyo's Safekeeping
+43	fa6d05a1-3df4-4751-b1a0-8d9693faec73	Tainted Wood
+44	8fcf50cd-e6d0-4516-850f-d42ee75dcc3a	Expedition Map
+45	1cb9d94a-3039-4f2e-8fcc-6996f9a45f74	Izzet Boilerworks
+46	b0b6be0c-41cf-4757-9f0e-87227b6ba6b3	Ghalta, Primal Hunger
+47	cd1eda60-53e4-44d0-9b2c-7a57395e291f	Conjurer's Closet
+48	bb329a5c-b9f9-4973-a53f-090024146325	Red Elemental Blast
+49	439de49b-1091-4688-9ffb-80a025df31c2	Tainted Field
+50	9c58d241-4d9f-4b46-b8ee-f4587f9acfd6	Plaza of Heroes
+51	34f34409-326d-4994-a0ea-1a69aa278f03	Sheoldred, the Apocalypse
+52	3c43efd6-b1a8-452c-ae20-9a936c3340ab	Treasure Vault
+53	736017e2-bc33-49e8-812d-1639443fdb51	Entish Restoration
+54	422e1869-134f-463d-9fa1-86b66a998b3e	Fabricate
+55	eeaac65a-3480-475a-bb28-e6375d53f487	Vault of the Archangel
+56	0230de18-8d15-4cfa-9d42-7ccddd9f9570	Supreme Verdict
+57	f61680da-606e-4d16-b0a0-361aa5210901	Chandra's Ignition
+58	c7fa1dda-9312-4ec8-82cd-a1ba7bc33497	Raugrin Triome
+59	8291543f-d086-48aa-b2b7-5481ca8c9198	Xander's Lounge
+60	02f16726-f2f6-4943-b71a-93f8e26251d3	Ancient Den
+61	d8ad23a1-0b43-48ea-9fbe-d89b29194509	Accursed Marauder
+62	657243dd-e479-4f4b-99d2-09b55d833a35	Gruul Turf
+63	7c439c18-31dc-41fe-b03d-3fca06e6fc0b	Temple of Malice
+64	ec2b3779-55f7-4169-aa66-6312fb52721f	Indatha Triome
+65	ecc435e2-deb1-420a-a79f-01dd08747314	Pyroblast
+66	189fc8f4-17ac-4f1d-82c8-8401445bdaf4	Azorius Chancery
+67	840119bf-e60f-4ff7-9c9b-d420d09df545	Underground Mortuary
+68	0715e860-3b3b-4331-9718-207973e94fee	Tatyova, Benthic Druid
+69	c62b5c22-e058-436f-9575-a01cb2112829	Redirect Lightning
+70	70a6f08e-854d-4e2f-9d8c-c45ec3231157	Faeburrow Elder
+71	8c34b089-aad1-476e-958a-3077bf1bbb51	Talisman of Curiosity
+72	7336a541-3ae9-4ab2-acb8-f574c0a5b3a9	Vito, Thorn of the Dusk Rose
+73	38515f89-348b-4cf3-b7bd-1f6fe4ce2fba	Adeline, Resplendent Cathar
+74	6385fd0d-256d-4400-9319-afa8170024db	Culling the Weak
+75	bceecc64-96f1-4e7b-8904-0aef90377764	Bedevil
+76	3bc46467-323f-4cbf-9d0a-f3d2ae3c3a34	Bender's Waterskin
+77	00625242-9348-4ef4-b975-f2ac82fee21d	Savai Triome
+78	977c2f33-b622-4172-9efb-7f523becd32b	Blazemire Verge
+79	5bf4d8d9-a2b2-4dba-ac05-9d4470a89db2	Read the Bones
+80	aa959340-c869-4caa-92c7-572bd8d23eef	Field of the Dead
+81	6cf50e21-0f60-4e9a-b910-ebe1bad2a29e	Blasphemous Edict
+82	b2bae7fc-0668-4b34-9cd6-0d80aea52275	Tainted Peak
+83	4f819ba4-52ef-4fdd-8e4c-5ae3b2f44db5	Ramunap Excavator
+84	c20a96f7-aa5a-4c15-b8b1-806685c99b27	Bolt Bend
+85	60433b48-d27f-413c-905c-43839b1943f1	Mother of Runes
+86	73089a39-a2f6-4aa2-a058-e6551475153d	Sanguine Bond
+87	f8e17f4f-080d-4bba-bd05-ca27e94ccecc	Terror of the Peaks
+88	42b8aa14-10bc-4bd6-88d9-4bb287eadd19	Talisman of Resilience
+89	b7d4b7dd-fbb1-4ca3-875f-ef13a95e66ad	Liquimetal Torque
+90	544dbabd-cbfc-40da-a5ba-2fea9cddb453	Sandsteppe Citadel
+91	e1e96802-fd0c-41f1-aa21-3287d75a0e88	Overwhelming Stampede
+92	ff0ab867-b710-4b1a-baed-95fc3cf68f79	Valakut Awakening // Valakut Stoneforge
+93	e521322b-0e83-458c-8936-7021a80ee279	Temple of Plenty
+94	127de52b-df75-4342-95a0-20d84c5bf916	The Meathook Massacre
+95	6789a170-f2c5-4fc0-8a45-2b2361e67410	Chord of Calling
+96	f33ce38a-34ec-4b65-a0fc-160484a02007	Bonders' Enclave
+97	893fed41-c144-433f-af88-bc7d419b7fb3	Burnished Hart
+98	16629f59-bae8-4c19-bf50-443eb0ed6856	Felidar Retreat
+99	4d9554de-c005-41ab-a941-39328ebff9de	Relic of Legends
+100	81c70ae7-3c18-4c9b-8505-e4db9e0e6518	Wishclaw Talisman

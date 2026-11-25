@@ -1,0 +1,5 @@
+name: Overwhelming Stampede
+oracle_id: e1e96802-fd0c-41f1-aa21-3287d75a0e88
+source: Scryfall rulings API
+
+- 2010-08-15 (wotc): You check the power of your creatures as Overwhelming Stampede resolves. For example, if you control a 2/1 creature, a 2/2 creature, a 2/4 creature, a 4/1 creature, a 5/5 creature, and a 5/6 creature at that time, each of your creatures gets +5/+5 and gains trample until end of turn.

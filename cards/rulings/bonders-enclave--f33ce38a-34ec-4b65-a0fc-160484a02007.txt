@@ -1,0 +1,6 @@
+name: Bonders' Enclave
+oracle_id: f33ce38a-34ec-4b65-a0fc-160484a02007
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Once you announce that you're activating the last ability of Bonders' Enclave, no player may take actions until you've finished activating it. Notably, opponents can't try to change whether you control a creature with power 4 or greater.
+- 2020-04-17 (wotc): Once you've activated the last ability of Bonders' Enclave, it doesn't check again at any point whether you control a creature with power 4 or greater.

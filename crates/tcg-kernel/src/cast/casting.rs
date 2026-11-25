@@ -319,6 +319,23 @@ impl Game {
                     let pool: u32 = self.state.player(c.player).pool().iter().sum();
                     let sources = self.mana_abilities(c.player).len() as u32;
                     let max = pool + if self.mana_can_grow() { 4 * sources } else { sources };
+                    // A source may make more than one mana; 702.51a, 702.66a: a creature tapped for
+                    // convoke or a card exiled for delve pays for X too.
+                    let spell = c.object.filter(|_| c.ability.is_none()).and_then(|o| self.chars(o));
+                    let has = |k: &str| spell.as_ref().is_some_and(|ch| ch.has(k));
+                    let convoke = if has("convoke") {
+                        let mine = |&&o: &&ObjectId| {
+                            self.state.object(o).is_some_and(|x| !x.tapped)
+                                && self
+                                    .chars(o)
+                                    .is_some_and(|ch| ch.is(CardType::Creature) && ch.controller == c.player)
+                        };
+                        self.state.battlefield().iter().filter(mine).count() as u32
+                    } else {
+                        0
+                    };
+                    let delve = if has("delve") { self.state.player(c.player).graveyard.len() as u32 } else { 0 };
+                    let max = max.max(self.mana_potential(c.player)) + convoke + delve;
                     // 601.2f: reductions may pay part of it (targets are chosen after: the best ones).
                     let reduced = c.object.filter(|_| c.ability.is_none()).map_or(0, |o| {
                         self.casting_probe.set(Some(o));

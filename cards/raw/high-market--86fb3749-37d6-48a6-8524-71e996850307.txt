@@ -1,0 +1,8 @@
+name: High Market
+oracle_id: 86fb3749-37d6-48a6-8524-71e996850307
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Sacrifice a creature: You gain 1 life.

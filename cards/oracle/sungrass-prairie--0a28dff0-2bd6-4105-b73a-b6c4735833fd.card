@@ -1,0 +1,5 @@
+(card "Sungrass Prairie"
+  (oracle-id "0a28dff0-2bd6-4105-b73a-b6c4735833fd")
+  (types land)
+  ; {1}, {T}: Add {G}{W}.
+  (activated (cost {1} (tap)) (add-mana you {G}{W})))

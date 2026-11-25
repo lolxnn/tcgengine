@@ -1,0 +1,6 @@
+name: Welcoming Vampire
+oracle_id: 605c1ee0-5e8a-4e0a-a99b-42a38873f822
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): If creatures enter the battlefield with +1/+1 counters or a continuous effect such as that of Wedding Festivity will apply to the creatures on the battlefield, those effects apply when checking to see if Welcoming Vampire's ability will trigger.
+- 2021-11-19 (wotc): Welcoming Vampire's ability checks the power of the other creatures only as they enter the battlefield. If one of those creatures has power 2 or less, the ability will trigger. Once the ability triggers, raising that creature's power above 2 won't affect that ability. Similarly, reducing a creature's power to 2 or less after it enters the battlefield won't cause the ability to trigger.

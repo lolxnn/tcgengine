@@ -1,0 +1,8 @@
+name: Frontier Bivouac
+oracle_id: e4cf6c2f-0f1e-4980-9ef9-e4eabcae42a9
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G}, {U}, or {R}.

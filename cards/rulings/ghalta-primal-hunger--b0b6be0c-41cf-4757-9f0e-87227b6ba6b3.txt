@@ -1,0 +1,8 @@
+name: Ghalta, Primal Hunger
+oracle_id: b0b6be0c-41cf-4757-9f0e-87227b6ba6b3
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): Ghalta's first ability can't reduce its cost below {G}{G}.
+- 2018-01-19 (wotc): If a creature's power is somehow less than 0, it subtracts from the total power of your other creatures. If the total power of your creatures is 0 or less, Ghalta's cost remains {10}{G}{G}.
+- 2018-01-19 (wotc): The total cost to cast Ghalta is locked in before you pay that cost. For example, if you control three 2/2 creatures, including one you can sacrifice to add {C}, the total cost of Ghalta is {4}{G}{G}. Then you can sacrifice the creature when you activate mana abilities just before paying the cost.
+- 2018-01-19 (wotc): To determine Ghalta's total cost, start with the mana cost (or an alternative cost if another card's effect allows you to pay one instead), add any cost increases, then apply any cost reductions. Ghalta's mana value remains unchanged, no matter what the total cost to cast it was.

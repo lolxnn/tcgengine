@@ -1,0 +1,16 @@
+(card "Entish Restoration"
+  (oracle-id "736017e2-bc33-49e8-812d-1639443fdb51")
+  (cost {2}{G})
+  (types instant)
+  ; Sacrifice a land. Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. If you control a creature with power 4 or greater, instead search your library for up to three basic land cards, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (choose l (permanents (and land (controlled-by you))) :by you)
+    (sacrifice l)
+    (if (exists (permanents (and creature (controlled-by you) (power >= 4))))
+      (search c you library (and land (supertype basic)) 3)
+      (move c :to battlefield :tapped)
+      (shuffle you)
+      :else
+      (search d you library (and land (supertype basic)) 2)
+      (move d :to battlefield :tapped)
+      (shuffle you))))

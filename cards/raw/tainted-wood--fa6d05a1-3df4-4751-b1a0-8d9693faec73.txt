@@ -1,0 +1,8 @@
+name: Tainted Wood
+oracle_id: fa6d05a1-3df4-4751-b1a0-8d9693faec73
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {B} or {G}. Activate only if you control a Swamp.

@@ -1,0 +1,10 @@
+(card "Expedition Map"
+  (oracle-id "8fcf50cd-e6d0-4516-850f-d42ee75dcc3a")
+  (cost {1})
+  (types artifact)
+  ; {2}, {T}, Sacrifice this artifact: Search your library for a land card, reveal it, put it into your hand, then shuffle.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+    (search c you library land 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

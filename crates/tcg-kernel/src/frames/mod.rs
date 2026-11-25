@@ -253,7 +253,7 @@ impl Game {
                     t if t.is_empty() => Next::Pop,
                     t => Next::Then(propose(Cause::Procedure, t)),
                 },
-                events => Next::Call(Frame::Sba, Frame::Propose(Box::new(ProposeFrame::mixed(events)))),
+                events => Next::Call(Frame::Sba, Frame::Propose(Box::new(ProposeFrame::mixed(events, None)))),
             },
             Frame::AttackTax { declared, at } => {
                 if self.last_pay.take() == Some(true) {

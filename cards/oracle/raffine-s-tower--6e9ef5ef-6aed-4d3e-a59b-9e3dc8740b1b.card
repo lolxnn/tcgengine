@@ -1,0 +1,9 @@
+(card "Raffine's Tower"
+  (oracle-id "6e9ef5ef-6aed-4d3e-a59b-9e3dc8740b1b")
+  (types land)
+  (subtypes plains island swamp)
+  ; ({T}: Add {W}, {U}, or {B}.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {3}
+  (keyword cycling {3}))

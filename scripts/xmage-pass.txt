@@ -22,6 +22,7 @@ abilities/equipped/ScytheOfTheWretchedTest.java::testEquipDiedInCombat2
 abilities/flicker/CloudshiftTest.java::testEntersTriggerNotSuppressed
 abilities/flicker/CloudshiftTest.java::testReturnIfExiledByAnotherSpell
 abilities/flicker/CloudshiftTest.java::testReturnOfOwnerIsAnotherPlayer
+abilities/flicker/CloudshiftTest.java::testReturnOfOwnerIsAnotherPlayerConjurersCloset
 abilities/flicker/CloudshiftTest.java::testSpellFizzle
 abilities/keywords/AffinityForArtifactsTest.java::testCastForCheaperCost
 abilities/keywords/AffinityForArtifactsTest.java::testCorrectCostReduction
@@ -95,6 +96,7 @@ abilities/keywords/MorphTest.java::testCastMorphCreatureWithoutMorph
 abilities/keywords/MorphTest.java::test_LandWithMorph_PlayLand
 abilities/keywords/ParleyTest.java::testNothingHappens
 abilities/keywords/ParleyTest.java::testTwoMana
+abilities/keywords/PersistTest.java::testCopiedCreatureWithPersists
 abilities/keywords/PersistTest.java::testInteractionWithLifelink
 abilities/keywords/PersistTest.java::testMeliraSylvokOutcast
 abilities/keywords/PhasingLastKnownInformationTest.java::test_Damage_PhasedOutSource_DeathtouchAndLifelinkFromEquipment
@@ -104,6 +106,7 @@ abilities/keywords/PlotTest.java::TestSharpshooterTrigger
 abilities/keywords/PrepareTest.java::alreadyPreparedPermanentCanStillPayPrepareAbilityCost
 abilities/keywords/PrepareTest.java::canChoosePrepareSpellAsCardName
 abilities/keywords/PrepareTest.java::costIncreaseAppliesToPrepareSpell
+abilities/keywords/PrepareTest.java::costReductionAppliesToPrepareSpell
 abilities/keywords/PrepareTest.java::currentControllerCanCastPrepareCopy
 abilities/keywords/PrepareTest.java::entersPreparedAndCastsPersistentExileCopy
 abilities/keywords/PrepareTest.java::prepareCardAndPrepareSpellReturnTheirOwnNames
@@ -126,6 +129,7 @@ abilities/keywords/PrototypeTest.java::testHumility
 abilities/keywords/PrototypeTest.java::testMetamorphCopyA
 abilities/keywords/PrototypeTest.java::testMetamorphCopyB
 abilities/keywords/PrototypeTest.java::testNormal
+abilities/keywords/PrototypeTest.java::testProgenitor
 abilities/keywords/PrototypeTest.java::testStackManaValuePrototype
 abilities/keywords/PrototypeTest.java::testStackManaValueRegular
 abilities/keywords/PrototypeTest.java::testTokenCopyPrototype
@@ -301,6 +305,7 @@ continuous/PlatinumEmperionTest.java::testLifeGain
 continuous/PlatinumEmperionTest.java::testLifeLoose
 continuous/PlatinumEmperionTest.java::testSwordsToPlowshares
 continuous/PraetorsGraspTest.java::test_SimpleCast
+continuous/SilenceTest.java::testSilence
 continuous/SubTypeChangingEffectsTest.java::testMaskwoodNexus3
 continuous/UnboundFlourishingTest.java::test_MultipleXInstances
 continuous/WonderTest.java::testNoIsland
@@ -489,6 +494,8 @@ restriction/ReflectorMageTest.java::testReflectorMageAllowsOwnerToCastCreatureRe
 restriction/ReflectorMageTest.java::testReflectorMageRestrictionEffect
 rules/AttachmentTest.java::testAuraMoveFromGraveyardWithNoAttachableObject
 rules/LegendRuleTest.java::testRegular
+rules/TriggerSourceSacrificedAsCostTest.java::test_CastTrigger_Normal
+rules/TriggerSourceSacrificedAsCostTest.java::test_CastTrigger_SourceSacrificedAsCost
 single/_40k/LuciusTheEternalTest.java::testLuciusDelayedOnDieTrigger
 single/_40k/LuciusTheEternalTest.java::testLuciusDelayedOnReturnTrigger
 single/_40k/LuciusTheEternalTest.java::testLuciusNeverReturn
@@ -647,6 +654,7 @@ single/grn/PeltCollectorTest.java::testEntersTrigger2
 single/grn/PeltCollectorTest.java::testInterveningIf
 single/grn/PeltCollectorTest.java::test_Simple
 single/grn/ThousandYearStormTest.java::test_WaitStackResolvedWithBolts
+single/gtc/DiluvianPrimordialTest.java::test_MDFC
 single/gtc/SpellRuptureTest.java::test_no_creature
 single/hob/AzogMoriasRuinTest.java::test_BlinkedTarget_TriggerDoesNotResolve
 single/hob/AzogMoriasRuinTest.java::test_IndestructibleCreature_StillAmasses
@@ -704,6 +712,7 @@ single/ltr/SavvyTraderTest.java::test_Play_Swamp
 single/m10/MindShatterTest.java::testMindShatterXZeroOneCardInOpponentHand
 single/m10/MindShatterTest.java::testMindShatterXZeroTwoCardsInOpponentHand
 single/m11/AutumnsVeilTest.java::test_BlueCounter
+single/m11/OverwhelmingStampedeTest.java::test_simple
 single/m12/AegisAngelTest.java::testAngelDiesAfterEntering
 single/m12/AegisAngelTest.java::testAngelLoseControl
 single/m12/AegisAngelTest.java::testGainsAbility
@@ -1107,6 +1116,7 @@ triggers/EntersTheBattlefieldTriggerTest.java::testNoxiousGhoul1
 triggers/EntersTheBattlefieldTriggerTest.java::testReanimateHarmonicSliver
 triggers/GeistOfSaintTraftTest.java::testTokenwillBeCreated
 triggers/GeistOfSaintTraftTest.java::testTokenwillBeExiled
+triggers/GolemsHeartTest.java::testFirstTriggeredAbility
 triggers/HoodedAssassinTest.java::testFirstTriggeredAbility
 triggers/JourneyToNowhereTest.java::testTargetGetsExiled
 triggers/JourneyToNowhereTest.java::testTargetGetsExiledAndDoesNeverReturn

@@ -1,0 +1,6 @@
+name: Bident of Thassa
+oracle_id: e1afaef7-9fa3-4662-a95f-adfb0da9fd11
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): If a creature can't attack for any reason (such as being tapped or having come under that player's control that turn), then it doesn't attack. If there's a cost associated with having a creature attack, the player isn't forced to pay that cost, so it doesn't have to attack in that case either.
+- 2018-03-16 (wotc): The controller of each attacking creature still chooses which player or planeswalker that creature attacks.

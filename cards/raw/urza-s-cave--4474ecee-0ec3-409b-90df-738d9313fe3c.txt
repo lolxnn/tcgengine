@@ -1,0 +1,8 @@
+name: Urza's Cave
+oracle_id: 4474ecee-0ec3-409b-90df-738d9313fe3c
+layout: normal
+mana_cost: 
+type_line: Land — Urza's Cave
+oracle_text:
+  {T}: Add {C}.
+  {3}, {T}, Sacrifice this land: Search your library for a land card, put it onto the battlefield tapped, then shuffle.

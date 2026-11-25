@@ -1,0 +1,10 @@
+name: Zagoth Triome
+oracle_id: fdd46004-eaba-4024-8687-39b23dc6a58c
+layout: normal
+mana_cost: 
+type_line: Land — Swamp Forest Island
+oracle_text:
+  ({T}: Add {B}, {G}, or {U}.)
+  This land enters tapped.
+  Cycling {3} ({3}, Discard this card: Draw a card.)
+keywords: Cycling

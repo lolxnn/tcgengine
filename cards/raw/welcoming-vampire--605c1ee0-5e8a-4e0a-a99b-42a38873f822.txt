@@ -1,0 +1,10 @@
+name: Welcoming Vampire
+oracle_id: 605c1ee0-5e8a-4e0a-a99b-42a38873f822
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Vampire
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn.
+keywords: Flying

@@ -1,0 +1,9 @@
+name: Sanguine Bond
+oracle_id: 73089a39-a2f6-4aa2-a058-e6551475153d
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Sanguine Bond's ability triggers just once for each life-gaining event, whether it's 1 life from Soul Warden or 8 life from Tendrils of Corruption.
+- 2021-03-19 (wotc): If an ability triggers whenever an opponent loses life and causes you to gain life, such as the ability of Exquisite Blood, this will loop until either you win the game or a player takes an action to break the loop. If neither of these happen, the game ends in a draw.
+- 2021-03-19 (wotc): If you gain an amount of life "for each" of something, that life is gained as one event and Sanguine Bond's ability triggers only once.
+- 2023-09-01 (wotc): Each creature with lifelink dealing combat damage causes a separate life-gaining event. For example, if two creatures you control with lifelink deal combat damage at the same time, Sanguine Bond's ability will trigger twice and you may choose a different opponent for each trigger. However, if a single creature you control with lifelink deals combat damage to multiple creatures, players, planeswalkers, and/or battles at the same time (perhaps because it has trample or was blocked by more than one creature), the ability will trigger only once.
+- 2024-04-12 (wotc): In a Two-Headed Giant game, life gained by your teammate won't cause Sanguine Bond's ability to trigger, even though it caused your team's life total to increase.

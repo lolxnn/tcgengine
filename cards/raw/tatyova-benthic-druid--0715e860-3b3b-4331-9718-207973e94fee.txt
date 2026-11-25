@@ -1,0 +1,9 @@
+name: Tatyova, Benthic Druid
+oracle_id: 0715e860-3b3b-4331-9718-207973e94fee
+layout: normal
+mana_cost: {3}{G}{U}
+type_line: Legendary Creature — Merfolk Druid
+power/toughness: 3/3
+oracle_text:
+  Landfall — Whenever a land you control enters, you gain 1 life and draw a card.
+keywords: Landfall

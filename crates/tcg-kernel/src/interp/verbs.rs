@@ -1113,7 +1113,7 @@ impl Game {
             }
         };
         if let Some(buf) = f.together.last_mut() {
-            buf.extend(events);
+            buf.extend(events.into_iter().map(|e| (cause, e)));
             return None;
         }
         if events.is_empty() {

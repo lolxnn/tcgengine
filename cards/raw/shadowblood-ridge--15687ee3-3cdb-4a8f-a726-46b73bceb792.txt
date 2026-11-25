@@ -1,0 +1,7 @@
+name: Shadowblood Ridge
+oracle_id: 15687ee3-3cdb-4a8f-a726-46b73bceb792
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {1}, {T}: Add {B}{R}.

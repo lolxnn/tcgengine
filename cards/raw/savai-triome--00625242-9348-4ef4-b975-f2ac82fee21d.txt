@@ -1,0 +1,10 @@
+name: Savai Triome
+oracle_id: 00625242-9348-4ef4-b975-f2ac82fee21d
+layout: normal
+mana_cost: 
+type_line: Land — Mountain Plains Swamp
+oracle_text:
+  ({T}: Add {R}, {W}, or {B}.)
+  This land enters tapped.
+  Cycling {3} ({3}, Discard this card: Draw a card.)
+keywords: Cycling

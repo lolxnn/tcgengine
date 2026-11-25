@@ -1,0 +1,8 @@
+(card "Talisman of Resilience"
+  (oracle-id "42b8aa14-10bc-4bd6-88d9-4bb287eadd19")
+  (cost {2})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {B} or {G}. This artifact deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of B G)) (damage this 1 you)))

@@ -1,0 +1,10 @@
+(card "Sram, Senior Edificer"
+  (oracle-id "7e00b0cd-d212-4604-ba07-da21f4fe00b0")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dwarf advisor)
+  (pt 2 2)
+  ; Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card.
+  (triggered (casts s (or (subtype aura) (subtype equipment) (subtype vehicle)) :by you)
+    (draw you 1)))

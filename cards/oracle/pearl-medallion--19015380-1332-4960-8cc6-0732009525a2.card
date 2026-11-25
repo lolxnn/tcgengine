@@ -1,0 +1,6 @@
+(card "Pearl Medallion"
+  (oracle-id "19015380-1332-4960-8cc6-0732009525a2")
+  (cost {2})
+  (types artifact)
+  ; White spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (color white) (controlled-by you)) 1)))

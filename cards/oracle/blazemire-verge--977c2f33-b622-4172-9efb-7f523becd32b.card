@@ -1,0 +1,9 @@
+(card "Blazemire Verge"
+  (oracle-id "977c2f33-b622-4172-9efb-7f523becd32b")
+  (types land)
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; {T}: Add {R}. Activate only if you control a Swamp or a Mountain.
+  (activated (cost (tap))
+    :if (exists (permanents (and (or (subtype swamp) (subtype mountain)) (controlled-by you))))
+    (add-mana you {R})))

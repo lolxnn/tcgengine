@@ -1,0 +1,8 @@
+(card "Tainted Wood"
+  (oracle-id "fa6d05a1-3df4-4751-b1a0-8d9693faec73")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {B} or {G}. Activate only if you control a Swamp.
+  (activated (cost (tap)) :if (exists (permanents (and (subtype swamp) (controlled-by you))))
+    (add-mana you (one-of B G))))

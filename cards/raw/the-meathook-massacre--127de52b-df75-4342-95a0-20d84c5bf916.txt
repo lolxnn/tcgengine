@@ -1,0 +1,9 @@
+name: The Meathook Massacre
+oracle_id: 127de52b-df75-4342-95a0-20d84c5bf916
+layout: normal
+mana_cost: {X}{B}{B}
+type_line: Legendary Enchantment
+oracle_text:
+  When The Meathook Massacre enters, each creature gets -X/-X until end of turn.
+  Whenever a creature you control dies, each opponent loses 1 life.
+  Whenever a creature an opponent controls dies, you gain 1 life.

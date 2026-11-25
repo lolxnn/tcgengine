@@ -1,0 +1,7 @@
+name: Redirect Lightning
+oracle_id: c62b5c22-e058-436f-9575-a01cb2112829
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): If a spell or ability targets multiple things, you can't target it with Redirect Lightning, even if all but one of those targets have become illegal.
+- 2025-10-02 (wotc): If a spell or ability targets the same player or object multiple times, you can't target it with Redirect Lightning.
+- 2025-10-02 (wotc): You don't choose the new target for the spell or ability until Redirect Lightning resolves. You must change the target if possible. However, you can't change the target to an illegal target. If there are no legal targets to choose from, the target isn't changed. It doesn't matter if the original target has somehow become illegal itself.

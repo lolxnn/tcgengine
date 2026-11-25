@@ -1,0 +1,7 @@
+name: Pearl Medallion
+oracle_id: 19015380-1332-4960-8cc6-0732009525a2
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  White spells you cast cost {1} less to cast.

@@ -1,0 +1,7 @@
+name: Silence
+oracle_id: 8aed54cb-d1bb-45ad-adbe-38e55d84ff31
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): A player who can't cast a spell can't suspend a card.
+- 2021-03-19 (wotc): Silence won't affect spells that your opponents cast before you cast Silence, including any spells that are still on the stack. Silence also won't stop your opponents from casting spells after you cast Silence but before Silence resolves.
+- 2021-03-19 (wotc): The only thing Silence stops is casting spells. Your opponents can still activate abilities, including abilities of cards in their hands (like cycling). Their triggered abilities work as normal, they can still play lands, and so on.

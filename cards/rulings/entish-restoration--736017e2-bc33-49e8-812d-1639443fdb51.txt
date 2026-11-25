@@ -1,0 +1,5 @@
+name: Entish Restoration
+oracle_id: 736017e2-bc33-49e8-812d-1639443fdb51
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): You sacrifice the lands as part of the resolution of Entish Restoration. It isn't an additional cost. If Entish Restoration is countered, you won't sacrifice any lands.

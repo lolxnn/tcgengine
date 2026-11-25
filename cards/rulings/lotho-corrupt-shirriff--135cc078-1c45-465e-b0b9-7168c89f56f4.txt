@@ -1,0 +1,5 @@
+name: Lotho, Corrupt Shirriff
+oracle_id: 135cc078-1c45-465e-b0b9-7168c89f56f4
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Spells that were cast before Lotho, Corrupt Shirriff count. If Lotho, Corrupt Shirriff was the first spell you cast this turn, the next spell you cast this turn is your second spell.

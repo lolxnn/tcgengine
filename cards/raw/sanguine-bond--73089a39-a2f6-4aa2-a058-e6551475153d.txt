@@ -1,0 +1,7 @@
+name: Sanguine Bond
+oracle_id: 73089a39-a2f6-4aa2-a058-e6551475153d
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever you gain life, target opponent loses that much life.

@@ -1,0 +1,8 @@
+name: Wishclaw Talisman
+oracle_id: 81c70ae7-3c18-4c9b-8505-e4db9e0e6518
+layout: normal
+mana_cost: {1}{B}
+type_line: Artifact
+oracle_text:
+  This artifact enters with three wish counters on it.
+  {1}, {T}, Remove a wish counter from this artifact: Search your library for a card, put it into your hand, then shuffle. An opponent gains control of this artifact. Activate only during your turn.

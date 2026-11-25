@@ -1,0 +1,19 @@
+(card "Faeburrow Elder"
+  (oracle-id "70a6f08e-854d-4e2f-9d8c-c45ec3231157")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes treefolk druid)
+  (pt 0 0)
+  ; Vigilance
+  (keyword vigilance)
+  ; This creature gets +1/+1 for each color among permanents you control.
+  (static (affect this
+    (modify-pt (colors-among (permanents (controlled-by you))) (colors-among (permanents (controlled-by you))))))
+  ; {T}: For each color among permanents you control, add one mana of that color.
+  ; (Each color's amount: 1 if a permanent you control has it, else 0.)
+  (activated (cost (tap))
+    (add-mana you {W} :times (max-over q (permanents (and (color white) (controlled-by you))) 1))
+    (add-mana you {U} :times (max-over q (permanents (and (color blue) (controlled-by you))) 1))
+    (add-mana you {B} :times (max-over q (permanents (and (color black) (controlled-by you))) 1))
+    (add-mana you {R} :times (max-over q (permanents (and (color red) (controlled-by you))) 1))
+    (add-mana you {G} :times (max-over q (permanents (and (color green) (controlled-by you))) 1))))

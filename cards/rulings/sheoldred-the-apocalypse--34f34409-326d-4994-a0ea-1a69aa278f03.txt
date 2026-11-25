@@ -1,0 +1,5 @@
+name: Sheoldred, the Apocalypse
+oracle_id: 34f34409-326d-4994-a0ea-1a69aa278f03
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): If you and an opponent draw a card at the same time, you choose the order that the triggered abilities will resolve in.

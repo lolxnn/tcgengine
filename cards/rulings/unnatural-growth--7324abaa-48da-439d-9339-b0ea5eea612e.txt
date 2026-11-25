@@ -1,0 +1,5 @@
+name: Unnatural Growth
+oracle_id: 7324abaa-48da-439d-9339-b0ea5eea612e
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): If you control more than one Unnatural Growth, each one applies independently. For example, if you control two copies of Unnatural Growth, a 2/2 Bear Cub becomes a 4/4 creature when the first ability resolves and then becomes an 8/8 creature when the second one resolves.

@@ -1,0 +1,9 @@
+(card "Raugrin Triome"
+  (oracle-id "c7fa1dda-9312-4ec8-82cd-a1ba7bc33497")
+  (types land)
+  (subtypes island mountain plains)
+  ; ({T}: Add {U}, {R}, or {W}.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {3}
+  (keyword cycling {3}))

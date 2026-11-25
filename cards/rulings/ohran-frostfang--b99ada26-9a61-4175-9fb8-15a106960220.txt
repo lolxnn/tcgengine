@@ -1,0 +1,6 @@
+name: Ohran Frostfang
+oracle_id: b99ada26-9a61-4175-9fb8-15a106960220
+source: Scryfall rulings API
+
+- 2019-08-23 (wotc): If one or more creatures you control deal combat damage to players at the same time that lethal damage is dealt to Ohran Frostfang, its ability triggers for each of those creatures.
+- 2019-08-23 (wotc): Snow is a supertype, not a card type. It has no rules meaning or function by itself, but other cards and abilities may refer to it.

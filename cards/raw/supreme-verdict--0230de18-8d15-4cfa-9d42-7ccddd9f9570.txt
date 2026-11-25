@@ -1,0 +1,8 @@
+name: Supreme Verdict
+oracle_id: 0230de18-8d15-4cfa-9d42-7ccddd9f9570
+layout: normal
+mana_cost: {1}{W}{W}{U}
+type_line: Sorcery
+oracle_text:
+  This spell can't be countered.
+  Destroy all creatures.

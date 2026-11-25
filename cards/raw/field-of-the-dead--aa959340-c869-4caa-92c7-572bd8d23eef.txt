@@ -1,0 +1,9 @@
+name: Field of the Dead
+oracle_id: aa959340-c869-4caa-92c7-572bd8d23eef
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {C}.
+  Whenever this land or another land you control enters, if you control seven or more lands with different names, create a 2/2 black Zombie creature token.

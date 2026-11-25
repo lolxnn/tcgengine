@@ -1,0 +1,11 @@
+name: Faeburrow Elder
+oracle_id: 70a6f08e-854d-4e2f-9d8c-c45ec3231157
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Creature — Treefolk Druid
+power/toughness: 0/0
+oracle_text:
+  Vigilance
+  This creature gets +1/+1 for each color among permanents you control.
+  {T}: For each color among permanents you control, add one mana of that color.
+keywords: Vigilance

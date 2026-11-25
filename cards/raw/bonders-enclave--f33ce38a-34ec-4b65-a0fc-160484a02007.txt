@@ -1,0 +1,8 @@
+name: Bonders' Enclave
+oracle_id: f33ce38a-34ec-4b65-a0fc-160484a02007
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {3}, {T}: Draw a card. Activate only if you control a creature with power 4 or greater.

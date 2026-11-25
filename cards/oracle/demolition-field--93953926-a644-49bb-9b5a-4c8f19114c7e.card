@@ -1,0 +1,18 @@
+(card "Demolition Field"
+  (oracle-id "93953926-a644-49bb-9b5a-4c8f19114c7e")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+    (target t (permanents (and land (not (supertype basic)) (controlled-by (opponents)))))
+    (let q (controller-of t))
+    (destroy t)
+    (may :by q
+      (search c q library (and land (supertype basic)) 1)
+      (move c :to battlefield)
+      (shuffle q))
+    (may :by you
+      (search d you library (and land (supertype basic)) 1)
+      (move d :to battlefield)
+      (shuffle you))))

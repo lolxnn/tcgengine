@@ -1,0 +1,5 @@
+name: Simian Spirit Guide
+oracle_id: 44e0ffa3-8915-4c1f-8f1a-4aeea1365f07
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If a spell or ability's cost includes returning a creature to your hand and paying mana, you can't activate Simian Spirit Guide's mana ability after returning it to your hand. This is because mana abilities must be activated before you begin paying costs.

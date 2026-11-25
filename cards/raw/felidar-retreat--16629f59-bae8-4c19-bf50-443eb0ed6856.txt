@@ -1,0 +1,10 @@
+name: Felidar Retreat
+oracle_id: 16629f59-bae8-4c19-bf50-443eb0ed6856
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  Landfall — Whenever a land you control enters, choose one —
+  • Create a 2/2 white Cat Beast creature token.
+  • Put a +1/+1 counter on each creature you control. Those creatures gain vigilance until end of turn.
+keywords: Landfall

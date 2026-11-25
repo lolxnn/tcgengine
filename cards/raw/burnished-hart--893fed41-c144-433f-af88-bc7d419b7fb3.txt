@@ -1,0 +1,8 @@
+name: Burnished Hart
+oracle_id: 893fed41-c144-433f-af88-bc7d419b7fb3
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Elk
+power/toughness: 2/2
+oracle_text:
+  {3}, Sacrifice this creature: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.

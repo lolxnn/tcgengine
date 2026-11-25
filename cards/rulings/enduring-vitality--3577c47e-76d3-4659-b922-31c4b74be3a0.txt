@@ -1,0 +1,7 @@
+name: Enduring Vitality
+oracle_id: 3577c47e-76d3-4659-b922-31c4b74be3a0
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): A token that's a copy of Enduring Vitality won't return to the battlefield when its last ability resolves.
+- 2024-09-20 (wotc): Elk and Glimmer are both creature types. Enduring Vitality won't have those creature types when its last ability returns it to the battlefield because it won't be a creature.
+- 2024-09-20 (wotc): If a nontoken permanent that's a copy of Enduring Vitality dies while it's a creature, it will return to the battlefield as an enchantment when its last ability resolves. It won't have any card types other than enchantment.

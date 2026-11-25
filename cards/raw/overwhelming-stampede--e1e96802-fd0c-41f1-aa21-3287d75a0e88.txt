@@ -1,0 +1,7 @@
+name: Overwhelming Stampede
+oracle_id: e1e96802-fd0c-41f1-aa21-3287d75a0e88
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Until end of turn, creatures you control gain trample and get +X/+X, where X is the greatest power among creatures you control.

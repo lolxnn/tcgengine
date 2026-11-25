@@ -207,7 +207,9 @@ pub(crate) struct ProgFrame {
     pub ctx: Ctx,
     pub env: Vec<Value>,
     work: Vec<Work>,
-    together: Vec<Vec<Event>>,
+    /// The events of the `together` blocks being run, each with its cause (a discard, a sacrifice
+    /// or a destruction made in one is still that).
+    together: Vec<Vec<(Cause, Event)>>,
     wait: Option<Wait>,
     /// A replacement program: what its events inherit (614.5).
     inherit: Option<Inherit>,
@@ -259,19 +261,22 @@ impl ProgFrame {
 
     /// A `Propose` frame for events this program proposes.
     fn propose(&self, cause: Cause, events: Vec<Event>) -> Frame {
+        self.propose_mixed(events.into_iter().map(|e| (cause, e)).collect())
+    }
+
+    /// `propose`, for a batch whose events have causes of their own.
+    fn propose_mixed(&self, mut events: Vec<(Cause, Event)>) -> Frame {
         // A replacement's move of the replaced card keeps a discard's, cycling's or sacrifice's
         // cause (Inherit::cause).
-        let cause = match &self.inherit {
-            Some(i)
-                if (i.cause.is_discard() || i.cause == Cause::Sacrifice)
-                    && !events.is_empty()
-                    && events.iter().all(|e| matches!(e, Event::Move { .. })) =>
-            {
-                i.cause
+        if let Some(i) = &self.inherit
+            && (i.cause.is_discard() || i.cause == Cause::Sacrifice)
+            && events.iter().all(|(_, e)| matches!(e, Event::Move { .. }))
+        {
+            for (cause, _) in &mut events {
+                *cause = i.cause;
             }
-            _ => cause,
-        };
-        Frame::Propose(Box::new(ProposeFrame::new(cause, events, self.inherit.as_ref())))
+        }
+        Frame::Propose(Box::new(ProposeFrame::mixed(events, self.inherit.as_ref())))
     }
 
     /// 614.6: the replaced move this program runs instead of.

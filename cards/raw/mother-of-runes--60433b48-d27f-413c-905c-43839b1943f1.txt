@@ -1,0 +1,8 @@
+name: Mother of Runes
+oracle_id: 60433b48-d27f-413c-905c-43839b1943f1
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  {T}: Target creature you control gains protection from the color of your choice until end of turn.

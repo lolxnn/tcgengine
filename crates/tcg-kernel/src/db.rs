@@ -636,6 +636,14 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
     }
     for a in &c.abilities {
         match a {
+            // `mana_abilities` reads the battlefield only: such an ability could never be activated.
+            Ability::Activated { program, opts, .. }
+                if opts.zone.is_some_and(|z| z != tcg_ir::ZoneName::Battlefield)
+                    && !opts.loyalty
+                    && crate::cast::is_mana_ability(program) =>
+            {
+                return Err("a mana ability outside the battlefield (605.1a)".into());
+            }
             Ability::Activated { .. } => {}
             Ability::Keyword(k, _) if !known(k) => return Err(alloc::format!("keyword {k} (not implemented yet)")),
             Ability::Static { rules, .. } => rules_ok(rules)?,

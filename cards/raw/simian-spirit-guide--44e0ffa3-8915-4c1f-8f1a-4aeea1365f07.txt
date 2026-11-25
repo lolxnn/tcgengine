@@ -1,0 +1,8 @@
+name: Simian Spirit Guide
+oracle_id: 44e0ffa3-8915-4c1f-8f1a-4aeea1365f07
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Ape Spirit
+power/toughness: 2/2
+oracle_text:
+  Exile this card from your hand: Add {R}.

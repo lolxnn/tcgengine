@@ -1,0 +1,7 @@
+(card "Sandsteppe Citadel"
+  (oracle-id "544dbabd-cbfc-40da-a5ba-2fea9cddb453")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {W}, {B}, or {G}.
+  (activated (cost (tap)) (add-mana you (one-of W B G))))

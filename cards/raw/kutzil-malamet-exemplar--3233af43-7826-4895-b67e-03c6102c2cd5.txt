@@ -1,0 +1,9 @@
+name: Kutzil, Malamet Exemplar
+oracle_id: 3233af43-7826-4895-b67e-03c6102c2cd5
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Creature — Cat Warrior
+power/toughness: 3/3
+oracle_text:
+  Your opponents can't cast spells during your turn.
+  Whenever one or more creatures you control each with power greater than its base power deals combat damage to a player, draw a card.

@@ -1,0 +1,13 @@
+(card "Ghalta, Primal Hunger"
+  (oracle-id "b0b6be0c-41cf-4757-9f0e-87227b6ba6b3")
+  (cost {10}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dinosaur)
+  (pt 12 12)
+  ; This spell costs {X} less to cast, where X is the total power of creatures you control.
+  ; (A total below 0 reduces nothing: 107.1b.)
+  (static :zone stack
+    (cost-reduction (is this) (sum-over c (permanents (and creature (controlled-by you))) (power c))))
+  ; Trample
+  (keyword trample))

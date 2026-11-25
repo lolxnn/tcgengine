@@ -1,0 +1,7 @@
+name: Ancient Den
+oracle_id: 02f16726-f2f6-4943-b71a-93f8e26251d3
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  {T}: Add {W}.

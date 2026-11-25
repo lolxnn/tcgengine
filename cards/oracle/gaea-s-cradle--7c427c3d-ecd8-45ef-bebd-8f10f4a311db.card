@@ -1,0 +1,7 @@
+(card "Gaea's Cradle"
+  (oracle-id "7c427c3d-ecd8-45ef-bebd-8f10f4a311db")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {G} for each creature you control.
+  (activated (cost (tap))
+    (add-mana you {G} :times (count (permanents (and creature (controlled-by you)))))))

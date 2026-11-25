@@ -1,0 +1,6 @@
+name: Accursed Marauder
+oracle_id: d8ad23a1-0b43-48ea-9fbe-d89b29194509
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): As Accursed Marauder's enters-the-battlefield ability resolves, first the player whose turn it is chooses which creature they'll sacrifice, then each other player in turn order does the same. Players will know the choices of previous players when making their choice. Then all of the chosen creatures are sacrificed by their controllers simultaneously.
+- 2024-06-07 (wotc): You may sacrifice Accursed Marauder to its own ability. If it is the only creature you control when that ability resolves, you must sacrifice it.

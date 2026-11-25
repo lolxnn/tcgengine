@@ -1,0 +1,7 @@
+name: Sungrass Prairie
+oracle_id: 0a28dff0-2bd6-4105-b73a-b6c4735833fd
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {1}, {T}: Add {G}{W}.

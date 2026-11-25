@@ -1,0 +1,11 @@
+(card "Izzet Boilerworks"
+  (oracle-id "1cb9d94a-3039-4f2e-8fcc-6996f9a45f74")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, return a land you control to its owner's hand.
+  (triggered (enters x (is this))
+    (choose c (permanents (and land (controlled-by you))) :by you)
+    (move c :to hand))
+  ; {T}: Add {U}{R}.
+  (activated (cost (tap)) (add-mana you {U}{R})))

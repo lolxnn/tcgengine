@@ -1,0 +1,6 @@
+name: Guttersnipe
+oracle_id: c6bdaf76-6a03-4695-9c4b-f040e73435af
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Guttersnipe's triggered ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack without resolving.
+- 2024-11-08 (wotc): In a Two-Headed Giant game, Guttersnipe's ability causes the opposing team to lose 4 life.

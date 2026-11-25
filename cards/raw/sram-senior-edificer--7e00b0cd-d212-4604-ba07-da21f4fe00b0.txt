@@ -1,0 +1,8 @@
+name: Sram, Senior Edificer
+oracle_id: 7e00b0cd-d212-4604-ba07-da21f4fe00b0
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Dwarf Advisor
+power/toughness: 2/2
+oracle_text:
+  Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card.

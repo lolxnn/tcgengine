@@ -1,0 +1,8 @@
+name: Cursed Mirror
+oracle_id: 4d67e2a7-4aa7-44cc-853b-500d7aac046d
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact
+oracle_text:
+  {T}: Add {R}.
+  As this artifact enters, you may have it become a copy of any creature on the battlefield until end of turn, except it has haste.

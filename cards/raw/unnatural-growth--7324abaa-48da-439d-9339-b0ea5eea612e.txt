@@ -1,0 +1,8 @@
+name: Unnatural Growth
+oracle_id: 7324abaa-48da-439d-9339-b0ea5eea612e
+layout: normal
+mana_cost: {1}{G}{G}{G}{G}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each combat, double the power and toughness of each creature you control until end of turn.
+keywords: Double

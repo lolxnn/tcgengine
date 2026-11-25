@@ -1,0 +1,8 @@
+name: Culling the Weak
+oracle_id: 6385fd0d-256d-4400-9319-afa8170024db
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  Add {B}{B}{B}{B}.

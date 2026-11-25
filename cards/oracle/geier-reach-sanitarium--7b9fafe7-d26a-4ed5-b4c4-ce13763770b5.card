@@ -1,0 +1,11 @@
+(card "Geier Reach Sanitarium"
+  (oracle-id "7b9fafe7-d26a-4ed5-b4c4-ce13763770b5")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Each player draws a card, then discards a card.
+  ; (Ruling: everyone draws, then each chooses in turn order, then the cards are discarded at once.)
+  (activated (cost {2} (tap))
+    (each-player p (draw p 1))
+    (each-player q (choose d (cards-in q hand) :by q :hidden) (discard d))))

@@ -1,0 +1,6 @@
+name: Wishclaw Talisman
+oracle_id: 81c70ae7-3c18-4c9b-8505-e4db9e0e6518
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Once Wishclaw Talisman runs out of wish counters, it remains on the battlefield. You can't activate its last ability at all.
+- 2019-10-04 (wotc): You choose which opponent gains control of Wishclaw Talisman while its ability is resolving. If that player later leaves the game, you regain control of Wishclaw Talisman.

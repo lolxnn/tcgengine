@@ -1,0 +1,8 @@
+name: Tainted Peak
+oracle_id: b2bae7fc-0668-4b34-9cd6-0d80aea52275
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {B} or {R}. Activate only if you control a Swamp.

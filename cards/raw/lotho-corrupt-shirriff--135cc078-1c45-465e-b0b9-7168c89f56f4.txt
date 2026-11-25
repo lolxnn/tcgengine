@@ -1,0 +1,9 @@
+name: Lotho, Corrupt Shirriff
+oracle_id: 135cc078-1c45-465e-b0b9-7168c89f56f4
+layout: normal
+mana_cost: {W}{B}
+type_line: Legendary Creature — Halfling Rogue
+power/toughness: 2/1
+oracle_text:
+  Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

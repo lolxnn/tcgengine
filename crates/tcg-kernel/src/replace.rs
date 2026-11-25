@@ -116,29 +116,18 @@ struct Additional {
 
 impl ProposeFrame {
     pub fn new(cause: Cause, events: Vec<Event>, inherit: Option<&Inherit>) -> ProposeFrame {
-        let queue = events
-            .into_iter()
-            .map(|event| Pend {
-                event,
-                cause,
-                lineage: inherit.map(|i| i.lineage),
-                applied: inherit.map(|i| i.applied.clone()).unwrap_or_default(),
-                commander_asked: false,
-                aura_asked: false,
-            })
-            .collect();
-        ProposeFrame { queue, done: Vec::new(), wait: None, after: Vec::new(), later: Vec::new() }
+        ProposeFrame::mixed(events.into_iter().map(|e| (cause, e)).collect(), inherit)
     }
 
-    /// A batch whose events have different causes (state-based actions, 704.3).
-    pub fn mixed(events: Vec<(Cause, Event)>) -> ProposeFrame {
+    /// A batch whose events have different causes (state-based actions, 704.3; `together`).
+    pub fn mixed(events: Vec<(Cause, Event)>, inherit: Option<&Inherit>) -> ProposeFrame {
         let queue = events
             .into_iter()
             .map(|(cause, event)| Pend {
                 event,
                 cause,
-                lineage: None,
-                applied: Vec::new(),
+                lineage: inherit.map(|i| i.lineage),
+                applied: inherit.map(|i| i.applied.clone()).unwrap_or_default(),
                 commander_asked: false,
                 aura_asked: false,
             })
@@ -1219,7 +1208,7 @@ impl Game {
             (EventKind::Untap, Event::Untap { object }) => {
                 if p.cause == Some(PatCause::UntapStep)
                     && (self.state.step() != Some(crate::state::Step::Untap)
-                        || self.state.object(*object).is_none_or(|o| o.controller != self.state.active()))
+                        || self.controller(*object) != self.state.active())
                 {
                     return None;
                 }

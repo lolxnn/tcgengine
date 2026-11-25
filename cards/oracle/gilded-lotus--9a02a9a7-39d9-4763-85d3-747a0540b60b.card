@@ -1,0 +1,6 @@
+(card "Gilded Lotus"
+  (oracle-id "9a02a9a7-39d9-4763-85d3-747a0540b60b")
+  (cost {5})
+  (types artifact)
+  ; {T}: Add three mana of any one color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :times 3)))

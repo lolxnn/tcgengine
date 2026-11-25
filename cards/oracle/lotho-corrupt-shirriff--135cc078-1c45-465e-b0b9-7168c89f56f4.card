@@ -1,0 +1,11 @@
+(card "Lotho, Corrupt Shirriff"
+  (oracle-id "135cc078-1c45-465e-b0b9-7168c89f56f4")
+  (cost {W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling rogue)
+  (pt 2 1)
+  ; Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token.
+  (triggered (casts s any :by (players)) :nth 2
+    (lose-life you 1)
+    (create-treasures 1)))

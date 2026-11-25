@@ -1,0 +1,7 @@
+name: Snakeskin Veil
+oracle_id: 1e6a24be-8281-41c1-a5ba-b68f0ef1d7b8
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Put a +1/+1 counter on target creature you control. It gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)

@@ -1,0 +1,7 @@
+name: Gilded Lotus
+oracle_id: 9a02a9a7-39d9-4763-85d3-747a0540b60b
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  {T}: Add three mana of any one color.

@@ -1,0 +1,11 @@
+(card "Mother of Runes"
+  (oracle-id "60433b48-d27f-413c-905c-43839b1943f1")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; {T}: Target creature you control gains protection from the color of your choice until end of turn.
+  (activated (cost (tap))
+    (target t (permanents (and creature (controlled-by you))))
+    (choose-color c :by you)
+    (effect :end-of-turn (affect t (protection (color-is c))))))

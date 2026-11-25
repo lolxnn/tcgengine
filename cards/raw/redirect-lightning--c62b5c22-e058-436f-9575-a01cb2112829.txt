@@ -1,0 +1,8 @@
+name: Redirect Lightning
+oracle_id: c62b5c22-e058-436f-9575-a01cb2112829
+layout: normal
+mana_cost: {R}
+type_line: Instant — Lesson
+oracle_text:
+  As an additional cost to cast this spell, pay 5 life or pay {2}.
+  Change the target of target spell or ability with a single target.

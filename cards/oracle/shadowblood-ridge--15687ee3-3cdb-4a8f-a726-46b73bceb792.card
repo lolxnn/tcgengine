@@ -1,0 +1,5 @@
+(card "Shadowblood Ridge"
+  (oracle-id "15687ee3-3cdb-4a8f-a726-46b73bceb792")
+  (types land)
+  ; {1}, {T}: Add {B}{R}.
+  (activated (cost {1} (tap)) (add-mana you {B}{R})))

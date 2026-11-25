@@ -1,0 +1,9 @@
+(card "Indatha Triome"
+  (oracle-id "ec2b3779-55f7-4169-aa66-6312fb52721f")
+  (types land)
+  (subtypes plains swamp forest)
+  ; ({T}: Add {W}, {B}, or {G}.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {3}
+  (keyword cycling {3}))

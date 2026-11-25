@@ -1,0 +1,8 @@
+name: Ramunap Excavator
+oracle_id: 4f819ba4-52ef-4fdd-8e4c-5ae3b2f44db5
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Snake Cleric
+power/toughness: 2/3
+oracle_text:
+  You may play lands from your graveyard.

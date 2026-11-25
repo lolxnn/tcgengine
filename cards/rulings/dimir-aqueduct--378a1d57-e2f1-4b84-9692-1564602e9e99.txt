@@ -1,0 +1,5 @@
+name: Dimir Aqueduct
+oracle_id: 378a1d57-e2f1-4b84-9692-1564602e9e99
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If this land enters the battlefield and you control no other lands, its ability will force you to return it to your hand.

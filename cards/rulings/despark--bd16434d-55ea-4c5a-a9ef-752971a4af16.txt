@@ -1,0 +1,5 @@
+name: Despark
+oracle_id: bd16434d-55ea-4c5a-a9ef-752971a4af16
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): If a permanent has {X} in its mana cost, X is considered to be 0.

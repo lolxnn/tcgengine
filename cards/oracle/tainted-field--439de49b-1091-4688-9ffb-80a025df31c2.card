@@ -1,0 +1,9 @@
+(card "Tainted Field"
+  (oracle-id "439de49b-1091-4688-9ffb-80a025df31c2")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {W} or {B}. Activate only if you control a Swamp.
+  (activated (cost (tap))
+    :if (exists (permanents (and (subtype swamp) (controlled-by you))))
+    (add-mana you (one-of W B))))

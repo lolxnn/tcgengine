@@ -1,0 +1,11 @@
+name: Enduring Vitality
+oracle_id: 3577c47e-76d3-4659-b922-31c4b74be3a0
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Enchantment Creature — Elk Glimmer
+power/toughness: 3/3
+oracle_text:
+  Vigilance
+  Creatures you control have "{T}: Add one mana of any color."
+  When Enduring Vitality dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment. (It's not a creature.)
+keywords: Vigilance

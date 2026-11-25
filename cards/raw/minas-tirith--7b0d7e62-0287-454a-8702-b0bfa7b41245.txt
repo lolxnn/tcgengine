@@ -1,0 +1,9 @@
+name: Minas Tirith
+oracle_id: 7b0d7e62-0287-454a-8702-b0bfa7b41245
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  Minas Tirith enters tapped unless you control a legendary creature.
+  {T}: Add {W}.
+  {1}{W}, {T}: Draw a card. Activate only if you attacked with two or more creatures this turn.

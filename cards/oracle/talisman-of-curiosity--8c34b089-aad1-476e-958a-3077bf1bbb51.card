@@ -1,0 +1,8 @@
+(card "Talisman of Curiosity"
+  (oracle-id "8c34b089-aad1-476e-958a-3077bf1bbb51")
+  (cost {2})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {G} or {U}. This artifact deals 1 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of G U)) (damage this 1 you)))

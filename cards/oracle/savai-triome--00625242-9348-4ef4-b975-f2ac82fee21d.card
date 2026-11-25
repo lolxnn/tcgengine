@@ -1,0 +1,9 @@
+(card "Savai Triome"
+  (oracle-id "00625242-9348-4ef4-b975-f2ac82fee21d")
+  (types land)
+  (subtypes mountain plains swamp)
+  ; ({T}: Add {R}, {W}, or {B}.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; Cycling {3}
+  (keyword cycling {3}))

@@ -199,7 +199,10 @@ impl Game {
                 if self.state.object(id).is_none_or(|o| o.zone != Zone::Staging) {
                     continue;
                 }
-                let attack = attacking.get(i).copied();
+                // 508.4: those a replacement effect added are attacking too (Mondrak's ruling), what
+                // the effect's own attack. (Bound: where their controller chooses what each token
+                // attacks, they don't choose again for the added ones.)
+                let attack = attacking.get(i).or_else(|| attacking.get(i % attacking.len().max(1))).copied();
                 self.follow_up.push(Event::Move {
                     object: id,
                     card: None,

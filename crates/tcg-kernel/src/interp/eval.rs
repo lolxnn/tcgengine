@@ -707,7 +707,9 @@ impl Game {
     /// Whether ability `i` of `src`'s card is a triggered ability on its own entering the
     /// battlefield (107.3m).
     fn enters_trigger(&self, src: ObjectId, i: u16) -> bool {
-        let Some(card) = self.state.object(src).map(|o| o.card) else { return false };
+        // (608.2h: it may have left before its trigger resolves.)
+        let card = self.state.object(src).map(|o| o.card).or_else(|| self.state.lki(src).map(|l| l.card));
+        let Some(card) = card else { return false };
         matches!(self.db.def(card).abilities.get(i as usize).map(|a| a.unhidden()),
             Some(tcg_ir::Ability::Triggered { pattern, .. })
                 if pattern.kind == tcg_ir::EventKind::Move && pattern.to == Some(tcg_ir::ZoneName::Battlefield))

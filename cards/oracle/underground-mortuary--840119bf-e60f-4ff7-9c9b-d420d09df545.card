@@ -1,0 +1,9 @@
+(card "Underground Mortuary"
+  (oracle-id "840119bf-e60f-4ff7-9c9b-d420d09df545")
+  (types land)
+  (subtypes swamp forest)
+  ; ({T}: Add {B} or {G}.) (The basic land types give the mana abilities: 305.6.)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, surveil 1.
+  (triggered (enters x (is this)) (surveil you 1)))

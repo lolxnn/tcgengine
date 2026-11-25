@@ -1,0 +1,9 @@
+name: Pyroblast
+oracle_id: ecc435e2-deb1-420a-a79f-01dd08747314
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Counter target spell if it's blue.
+  • Destroy target permanent if it's blue.

@@ -1,0 +1,10 @@
+name: Ghalta, Primal Hunger
+oracle_id: b0b6be0c-41cf-4757-9f0e-87227b6ba6b3
+layout: normal
+mana_cost: {10}{G}{G}
+type_line: Legendary Creature — Elder Dinosaur
+power/toughness: 12/12
+oracle_text:
+  This spell costs {X} less to cast, where X is the total power of creatures you control.
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Trample

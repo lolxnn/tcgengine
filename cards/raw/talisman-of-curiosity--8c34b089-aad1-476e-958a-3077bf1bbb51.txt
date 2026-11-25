@@ -1,0 +1,8 @@
+name: Talisman of Curiosity
+oracle_id: 8c34b089-aad1-476e-958a-3077bf1bbb51
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {G} or {U}. This artifact deals 1 damage to you.

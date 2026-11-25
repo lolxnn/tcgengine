@@ -38,7 +38,7 @@ impl Game {
                     let mut events = f.together.pop().unwrap_or_default();
                     // Two parts that move the same object move it once (the first part's way).
                     let mut moved: Vec<ObjectId> = Vec::new();
-                    events.retain(|e| match e {
+                    events.retain(|(_, e)| match e {
                         Event::Move { object, .. } if moved.contains(object) => false,
                         Event::Move { object, .. } => {
                             moved.push(*object);
@@ -55,9 +55,9 @@ impl Game {
                     // 121.2: cards are drawn one at a time, after the batch's other events: a
                     // replacement of the draws sees those done (a hand exiled in the same
                     // instruction is empty by then).
-                    let is_draw = |e: &Event| matches!(e, Event::Draw { .. });
+                    let is_draw = |e: &(Cause, Event)| matches!(e.1, Event::Draw { .. });
                     let (log_from, mut of) = from.unwrap_or((self.state.log().len(), Acted::default()));
-                    of.add(&events);
+                    of.add(&events.iter().map(|(_, e)| e.clone()).collect::<Vec<_>>());
                     if events.iter().any(is_draw) && !events.iter().all(is_draw) {
                         let draws = events.iter().filter(|e| is_draw(e)).cloned().collect();
                         events.retain(|e| !is_draw(e));
@@ -67,7 +67,7 @@ impl Game {
                     if let Some(b) = capture {
                         f.wait = Some(Wait::Child { bind: b, kind: Capture::Moved, log_from, of });
                     }
-                    let child = f.propose(Cause::Effect, events);
+                    let child = f.propose_mixed(events);
                     return Next::Call(Frame::Program(f), child);
                 }
                 Work::ForEach { at, items, next, .. } => {
@@ -318,7 +318,7 @@ impl Game {
                     copied: copied.map(alloc::boxed::Box::new),
                 };
                 if let Some(buf) = f.together.last_mut() {
-                    buf.push(e);
+                    buf.push((Cause::Effect, e));
                     return None;
                 }
                 Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
@@ -827,7 +827,7 @@ impl Game {
             (Some(Wait::Retarget { spell, to, slots }), Response::Number(i)) => {
                 let events = self.retarget_events(spell, to, &slots[i as usize..=i as usize]);
                 if let Some(buf) = f.together.last_mut() {
-                    buf.extend(events);
+                    buf.extend(events.into_iter().map(|e| (Cause::Effect, e)));
                     return Next::Keep(Frame::Program(f));
                 }
                 let child = f.propose(Cause::Effect, events);
@@ -848,11 +848,12 @@ impl Game {
                 let color = colors[i as usize];
                 let source = self.mana_source(f.ctx.this);
                 let e = Event::AddMana { player: who, color, amount, source, only };
+                let cause = f.mana_cause.unwrap_or(Cause::Effect);
                 if let Some(buf) = f.together.last_mut() {
-                    buf.push(e);
+                    buf.push((cause, e));
                     return Next::Keep(Frame::Program(f));
                 }
-                let child = f.propose(f.mana_cause.unwrap_or(Cause::Effect), vec![e]);
+                let child = f.propose(cause, vec![e]);
                 Next::Call(Frame::Program(f), child)
             }
             (w, r) => unreachable!("program response {r:?} while waiting for {w:?}"),

@@ -1,0 +1,8 @@
+(card "Bedevil"
+  (oracle-id "bceecc64-96f1-4e7b-8904-0aef90377764")
+  (cost {B}{B}{R})
+  (types instant)
+  ; Destroy target artifact, creature, or planeswalker.
+  (spell
+    (target t (permanents (or artifact creature planeswalker)))
+    (destroy t)))

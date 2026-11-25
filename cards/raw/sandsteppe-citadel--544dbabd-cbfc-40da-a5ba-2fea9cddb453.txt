@@ -1,0 +1,8 @@
+name: Sandsteppe Citadel
+oracle_id: 544dbabd-cbfc-40da-a5ba-2fea9cddb453
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W}, {B}, or {G}.

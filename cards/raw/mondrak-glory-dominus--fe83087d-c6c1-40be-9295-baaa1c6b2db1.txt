@@ -1,0 +1,9 @@
+name: Mondrak, Glory Dominus
+oracle_id: fe83087d-c6c1-40be-9295-baaa1c6b2db1
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Creature — Phyrexian Horror
+power/toughness: 4/4
+oracle_text:
+  If one or more tokens would be created under your control, twice that many of those tokens are created instead.
+  {1}{W/P}{W/P}, Sacrifice two other artifacts and/or creatures: Put an indestructible counter on Mondrak. ({W/P} can be paid with either {W} or 2 life.)

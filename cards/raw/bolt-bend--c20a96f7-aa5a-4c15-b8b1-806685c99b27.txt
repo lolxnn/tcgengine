@@ -1,0 +1,8 @@
+name: Bolt Bend
+oracle_id: c20a96f7-aa5a-4c15-b8b1-806685c99b27
+layout: normal
+mana_cost: {3}{R}
+type_line: Instant
+oracle_text:
+  This spell costs {3} less to cast if you control a creature with power 4 or greater.
+  Change the target of target spell or ability with a single target.

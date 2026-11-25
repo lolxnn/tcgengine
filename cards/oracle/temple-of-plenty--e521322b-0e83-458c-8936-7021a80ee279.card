@@ -1,0 +1,9 @@
+(card "Temple of Plenty"
+  (oracle-id "e521322b-0e83-458c-8936-7021a80ee279")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, scry 1.
+  (triggered (enters x (is this)) (scry you 1))
+  ; {T}: Add {G} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of G W))))

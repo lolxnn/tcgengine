@@ -1,0 +1,14 @@
+(card "The Meathook Massacre"
+  (oracle-id "127de52b-df75-4342-95a0-20d84c5bf916")
+  (cost {X}{B}{B})
+  (supertypes legendary)
+  (types enchantment)
+  ; When The Meathook Massacre enters, each creature gets -X/-X until end of turn.
+  (triggered (enters e (is this))
+    (effect :end-of-turn (affect (permanents creature) (modify-pt (- 0 x) (- 0 x)))))
+  ; Whenever a creature you control dies, each opponent loses 1 life.
+  (triggered (dies c (and creature (controlled-by you)))
+    (together (for-each o (opponents) (lose-life o 1))))
+  ; Whenever a creature an opponent controls dies, you gain 1 life.
+  (triggered (dies c (and creature (controlled-by (opponents))))
+    (gain-life you 1)))

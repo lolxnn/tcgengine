@@ -1,0 +1,9 @@
+name: Orzhov Basilica
+oracle_id: aa00ae0b-7c0f-427e-8102-ce0e2a6af5df
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, return a land you control to its owner's hand.
+  {T}: Add {W}{B}.

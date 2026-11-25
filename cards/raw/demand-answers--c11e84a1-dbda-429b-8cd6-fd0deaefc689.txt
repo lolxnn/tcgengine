@@ -1,0 +1,8 @@
+name: Demand Answers
+oracle_id: c11e84a1-dbda-429b-8cd6-fd0deaefc689
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice an artifact or discard a card.
+  Draw two cards.

@@ -1,0 +1,8 @@
+name: Talisman of Resilience
+oracle_id: 42b8aa14-10bc-4bd6-88d9-4bb287eadd19
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {B} or {G}. This artifact deals 1 damage to you.

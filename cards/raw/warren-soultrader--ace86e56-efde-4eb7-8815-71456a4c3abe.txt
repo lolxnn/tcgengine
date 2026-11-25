@@ -1,0 +1,9 @@
+name: Warren Soultrader
+oracle_id: ace86e56-efde-4eb7-8815-71456a4c3abe
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Goblin Wizard
+power/toughness: 3/3
+oracle_text:
+  Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

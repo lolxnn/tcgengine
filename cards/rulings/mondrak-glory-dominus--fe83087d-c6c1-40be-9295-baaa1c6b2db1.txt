@@ -1,0 +1,5 @@
+name: Mondrak, Glory Dominus
+oracle_id: fe83087d-c6c1-40be-9295-baaa1c6b2db1
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): Everything that is specified by the effect creating the original token or tokens will also be true about the additional token or tokens created by Mondrak's replacement effect. For example, if an effect tells you to create a token "tapped and attacking," the additional tokens will also be tapped and attacking. Similarly, if an effect creates a token and puts counters on it (such as a Fractal token) the additional token will also get those counters.

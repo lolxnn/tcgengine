@@ -1,0 +1,5 @@
+name: Minas Tirith
+oracle_id: 7b0d7e62-0287-454a-8702-b0bfa7b41245
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): The legendary creature must already be on the battlefield as the land enters the battlefield. If it enters the battlefield at the same time, the land will enter tapped.
