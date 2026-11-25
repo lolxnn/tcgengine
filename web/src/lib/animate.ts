@@ -5,6 +5,7 @@
 // ability); one that left flies to its new zone or dissolves. Damage, life and counters float
 // up, attacks lunge, a new turn gets a banner. Cards are matched by `key` (the card's instance:
 // the object changes when it changes zones, the card doesn't).
+import { droppedRect } from './flight';
 import type { Obj, Seat, State } from './types';
 
 interface CardSnap {
@@ -22,7 +23,7 @@ const EASE = 'cubic-bezier(.22,.9,.25,1)';
 export function snapshot(root: ParentNode): Snapshot {
   const cards = new Map<string, CardSnap>();
   for (const el of root.querySelectorAll<HTMLElement>('[data-board] [data-key]'))
-    cards.set(el.dataset.key!, { r: el.getBoundingClientRect(), html: el.outerHTML, tapped: el.classList.contains('tapped') });
+    cards.set(el.dataset.key!, { r: droppedRect(el.dataset.key!) ?? el.getBoundingClientRect(), html: el.outerHTML, tapped: el.classList.contains('tapped') });
   return { cards, zones: zones(root) };
 }
 

@@ -14,7 +14,7 @@
     {#each p.command as o (o.key)}
       {@const n = tax.get(String(o.key)) ?? 0}
       <div class="slot">
-        <Card {o} last={last.has(o.id)} label={tax.has(String(o.key)) ? (n ? `♛+${n}` : '♛') : ''} />
+        <Card {o} drag last={last.has(o.id)} label={tax.has(String(o.key)) ? (n ? `♛+${n}` : '♛') : ''} />
       </div>
     {/each}
   </div>

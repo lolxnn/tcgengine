@@ -1,5 +1,6 @@
 <script lang="ts">
   // One card: its image (or text), status badges, and the glow of what can be done with it.
+  import { dropOptions, press } from '../lib/drag';
   import { game } from '../lib/game.svelte';
   import { settings, reducedMotion } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -12,7 +13,10 @@
     last = false,
     count = 0,
     hand = false,
-  }: { o: Obj; extra?: string; label?: string; last?: boolean; count?: number; hand?: boolean } = $props();
+    drag = false,
+  }: { o: Obj; extra?: string; label?: string; last?: boolean; count?: number; hand?: boolean; drag?: boolean } = $props();
+  // In a hand or the command zone: it can be dragged onto the board to play it.
+  const draggable = $derived((hand || drag) && dropOptions(o).length > 0);
 
   let img = $state<HTMLImageElement>();
   // A transform (701.27) turns the card over: the same card, its other face's name.
@@ -51,6 +55,7 @@
     else if (opts.length) c += ' mana-only';
     if (last) c += ' last';
     if (dim) c += ' dim';
+    if (draggable) c += ' draggable';
     if (ui.logHover.includes(o.id)) c += ' lit';
     return `${c} ${extra}`;
   });
@@ -74,7 +79,7 @@
   }
   function enter(ev: MouseEvent) {
     if (opts.some((x) => x.cat === 'pick')) ui.hoverTarget = o.id;
-    if (!o.name || ui.touch || ui.compact) return;
+    if (!o.name || ui.touch || ui.compact || ui.dragging) return;
     const r = (ev.currentTarget as HTMLElement).getBoundingClientRect();
     ui.zoom = { id: o.id, name: o.name, img: o.img, text: o.text, left: r.left + r.width / 2 > innerWidth / 2, top: r.top };
   }
@@ -100,6 +105,7 @@
     role="button"
     tabindex="-1"
     onclick={click}
+    onpointerdown={hand || drag ? (e) => press(e, o) : undefined}
     onmouseenter={enter}
     onmouseleave={leave}
     oncontextmenu={inspect}

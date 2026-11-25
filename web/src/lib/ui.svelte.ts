@@ -38,6 +38,9 @@ class Ui {
     this.zoom = null;
   }
 
+  /** A card is being dragged (no hover previews meanwhile). */
+  dragging = $state(false);
+
   menu = $state<MenuState | null>(null);
   /** The card under the pointer (for the preview). */
   /** The card preview: beside the left or right column, or at `x` (px from the left: in a
