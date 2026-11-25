@@ -5,6 +5,7 @@
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
   import Icon from './Icon.svelte';
+  import { online } from '../net/online.svelte';
   import Mana from './Mana.svelte';
   import Picker from './Picker.svelte';
   import { outcomeText } from '../lib/format';
@@ -81,6 +82,7 @@
   <div class="decision">
     <button class="primary" onclick={() => (ui.newGame = true)}><span>New game</span><span class="key">N</span></button>
     <button onclick={() => game.startWatch()} disabled={game.loading}><Icon name="eye" /> Watch games</button>
+    <button onclick={() => (ui.online = true)} disabled={game.loading}>Play online</button>
   </div>
 {:else if !p}
   <div class="decision over">
@@ -95,6 +97,11 @@
     <div class="q">Passing to the end of the turn…</div>
     <div class="hint">Stops if anything goes on the stack or you need to decide something.</div>
     <button onclick={() => (game.passTurn = null)}>Stop passing</button>
+  </div>
+{:else if game.othersDecide}
+  <div class="decision d{p.decider} thinking">
+    <div class="who c{p.decider}">{online.nameOf(p.decider)}</div>
+    <div class="q">Deciding<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
   </div>
 {:else if game.computerDecides}
   <div class="decision d{p.decider} thinking">
@@ -148,8 +155,8 @@
   <!-- Always here during a game: rewinds, passing the turn; on phones also the log and history. -->
   <div class="tools" class:compact={ui.compact}>
     <button onclick={() => game.undo()} disabled={!s.answers} title="Undo your last decision (Ctrl+Z)"><Icon name="undo" /> <span>Undo</span></button>
-    <button onclick={() => game.undo(true)} disabled={!settings.rewinds} title="Redo (Ctrl+Shift+Z)"><Icon name="redo" /> <span>Redo</span></button>
-    <button onclick={() => game.startPassTurn()} disabled={!canPassTurn || game.computerDecides || !!game.passTurn} title="Pass until the end of the turn; stops if anything goes on the stack (hold Space)"><Icon name="skip" /> <span>Pass turn</span></button>
+    <button onclick={() => game.undo(true)} disabled={!settings.rewinds || !!game.remote} title="Redo (Ctrl+Shift+Z)"><Icon name="redo" /> <span>Redo</span></button>
+    <button onclick={() => game.startPassTurn()} disabled={!canPassTurn || game.locked || !!game.passTurn} title="Pass until the end of the turn; stops if anything goes on the stack (hold Space)"><Icon name="skip" /> <span>Pass turn</span></button>
     <button onclick={() => (ui.report = true)} title="Report something that doesn't work (R): it's saved with the game"><Icon name="report" /> <span>Report</span></button>
     {#if ui.compact}
       <button onclick={() => ui.openSheet('log')} title="Turn, phases and log"><Icon name="log" /> <span>Log</span></button>

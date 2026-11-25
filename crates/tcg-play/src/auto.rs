@@ -11,8 +11,14 @@ impl Session {
     /// - with something on the stack, a player who could respond stops, except right after
     ///   putting it there themselves (they hold priority only by choice);
     /// - any other step stops only if it is one of `stops` and the player has something to do.
-    pub(super) fn auto(&mut self, pay: bool, pass: bool, stops: &[Step]) -> Result<(), String> {
+    ///
+    /// With `seat`, it stops at another player's decision (online play: each browser answers only for
+    /// its own player).
+    pub(super) fn auto(&mut self, pay: bool, pass: bool, stops: &[Step], seat: Option<PlayerId>) -> Result<(), String> {
         for k in 0..3000 {
+            if seat.is_some() && self.game()?.pending().map(|p| p.decider) != seat {
+                break;
+            }
             trace::AUTO_ITER.bump();
             trace::doing(|| {
                 let g = self.game().ok();

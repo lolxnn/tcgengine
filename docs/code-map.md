@@ -215,14 +215,14 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-play
 
-- **`src/auto.rs`** (317 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
+- **`src/auto.rs`** (323 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
   - types: `Produces`
   - fns: `auto`, `pass_until`, `auto_pay`, `agent_moves`, `pay_pick`, `pay_pick_with`, `greedy_finishes`
 - **`src/labels.rs`** (503 lines): Wording: every option, decision, cost and amount of mana as the page shows it.
   - fns: `option_meta`, `obj_name`, `name_now`, `name`, `target`, `mode_info`, `trigger_text`, `modes_of`, `ability_text`, `oracle_line`, `label`, `kind_text`, `unplayable_text`, `mana_text`, `part_text`, `cost_text`
-- **`src/lib.rs`** (448 lines): A play session for the simulator (`web/`): one human plays both players through the public protocol, following the rules like any host would.
+- **`src/lib.rs`** (482 lines): A play session for the simulator (`web/`): one human plays both players through the public protocol, following the rules like any host would.
   - types: `Pool`, `Node`, `Session`
-  - fns: `from_bundle`, `playable`, `find`, `parse_deck`, `deck_text`, `plural`, `fold_names`, `esc`, `oid`, `new`, `command`, `game`, `digits`, `g_snapshot`, `cmd_view`, `bundle`
+  - fns: `from_bundle`, `playable`, `find`, `parse_deck`, `deck_text`, `plural`, `fold_names`, `esc`, `oid`, `new`, `command`, `hash_json`, `game`, `digits`, `g_snapshot`, `cmd_view`, `bundle`
 - **`src/log.rs`** (610 lines): The game log: each event as a sentence, with its rule and the objects it concerns.
   - fns: `event_text`, `log_lines`, `recent`
 - **`src/play.rs`** (203 lines): A game in the session: starting one, answering, and the history tree (undo, redo, jumping to any earlier decision).
@@ -231,5 +231,5 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `replay_text`, `load_replay`
 - **`src/trace.rs`** (73 lines): Instrumentation: with `TCG_TRACE=1`, a watcher thread prints every second which work counters grew (the kernel's and the session's) and what the session is doing, so a slow or …
   - fns: `enabled`, `doing`, `snapshot`, `watch`
-- **`src/view.rs`** (578 lines): The state the page renders (JSON): players, zones, objects, cards, the pending decision and its options, the debug view.
+- **`src/view.rs`** (591 lines): The state the page renders (JSON): players, zones, objects, cards, the pending decision and its options, the debug view.
   - fns: `pool_json`, `debug_json`, `inspect`, `obj_json`, `frame_json`, `frame_context`, `frame_body`, `pick_prompt`, `card_json`, `state`

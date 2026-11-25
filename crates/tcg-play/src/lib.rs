@@ -315,10 +315,36 @@ impl Session {
             "pass-step" => self.pass_until(false).and_then(|_| self.state("")),
             "pass-turn" => self.pass_until(true).and_then(|_| self.state("")),
             "auto-pay" => self.auto_pay().and_then(|_| self.state("")),
+            // Online play (docs/architectures/multiplayer.md): apply an answer without drawing
+            // the state (`1`: a person's, for undo), the answers so far from index N, the state hash.
+            "answer" => {
+                let mut f = rest.split_whitespace();
+                match f.next().and_then(|x| x.parse::<u32>().ok()) {
+                    Some(i) => {
+                        self.human = f.next() == Some("1");
+                        let r = self.respond(i);
+                        self.human = false;
+                        r.and_then(|_| self.hash_json())
+                    }
+                    None => Err("answer N [1]".into()),
+                }
+            }
+            "answers" => {
+                let from = rest.trim().parse::<usize>().unwrap_or(0);
+                let list: Vec<String> = self
+                    .path
+                    .iter()
+                    .skip(1 + from)
+                    .map(|&n| format!("[{},{},{}]", self.nodes[n].answer, self.nodes[n].decider, self.nodes[n].human))
+                    .collect();
+                Ok(format!("{{\"answers\":[{}]}}", list.join(",")))
+            }
+            "hash" => self.hash_json(),
             // `auto PAY PASS` (1/0 each): pay pending costs, and pass priority while the player can
             // do nothing but pass or activate mana abilities.
             "auto" => {
-                // `auto PAY PASS [STEP,STEP…]`: extra stops by step name (`Upkeep`, `End`, …).
+                // `auto PAY PASS [STEP,STEP… [SEAT]]`: extra stops by step name (`Upkeep`, `End`, …);
+                // with SEAT, only that player's decisions are made.
                 let mut f = rest.split_whitespace();
                 let pay = f.next().is_none_or(|x| x == "1");
                 let pass = f.next().is_none_or(|x| x == "1");
@@ -328,7 +354,8 @@ impl Session {
                     .split(',')
                     .filter_map(|n| Step::TURN.iter().copied().find(|s| format!("{s:?}") == n))
                     .collect();
-                self.auto(pay, pass, &stops).and_then(|_| self.state(""))
+                let seat = f.next().and_then(|x| x.parse::<u8>().ok()).map(PlayerId);
+                self.auto(pay, pass, &stops, seat).and_then(|_| self.state(""))
             }
             "agent" => {
                 let n: u32 = rest.trim().parse().unwrap_or(1);
@@ -339,6 +366,13 @@ impl Session {
             _ => Err(format!("unknown command {head}")),
         };
         r.unwrap_or_else(|e| format!("{{\"error\":{}}}", esc(&e)))
+    }
+
+    /// The state hash, the number of answers and who decides now (-1: the game is over).
+    fn hash_json(&self) -> Result<String, String> {
+        let g = self.game()?;
+        let decider = g.pending().map_or(-1, |p| i32::from(p.decider.0));
+        Ok(format!("{{\"hash\":\"{}\",\"answers\":{},\"decider\":{decider}}}", g.state_hash(), self.answers.len()))
     }
 
     fn game(&self) -> Result<&Game, String> {

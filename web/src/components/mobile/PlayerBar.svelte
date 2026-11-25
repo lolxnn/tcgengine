@@ -10,7 +10,7 @@
   const s = $derived(game.state!);
   const p = $derived(s.players[seat]);
   const target = $derived(game.byObj['p' + seat] ?? []);
-  const computer = $derived(seat === 1 && settings.opponent !== 'human');
+  const computer = $derived(game.isComputer(seat));
   const pool = $derived(p.pool.map((n, c) => (n ? { n, c: 'WUBRGC'[c] } : null)).filter((x): x is { n: number; c: string } => !!x));
 
   function graveyard() {

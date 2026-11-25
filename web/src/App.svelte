@@ -12,6 +12,8 @@
   import LifeChart from './components/LifeChart.svelte';
   import Log from './components/Log.svelte';
   import NewGame from './components/NewGame.svelte';
+  import Online from './components/Online.svelte';
+  import OnlineBar from './components/OnlineBar.svelte';
   import Overlays from './components/Overlays.svelte';
   import ChoiceDialog from './components/ChoiceDialog.svelte';
   import Report from './components/Report.svelte';
@@ -57,6 +59,10 @@
     if (s && !playing && wasPlaying && !game.history && !game.watch) setTimeout(() => (ui.summary = true), 1400);
     wasPlaying = s ? playing : null;
   });
+  // A room's link opens the lobby.
+  $effect(() => {
+    if (!game.loading && /^#room=/.test(location.hash)) untrack(() => (ui.online = true));
+  });
   // One dialog at a time: opening the new-game dialog or the deck builder closes the others.
   $effect(() => {
     if (ui.newGame || ui.deckBuilder)
@@ -74,7 +80,7 @@
       spaceTimer = undefined;
       const p = game.state?.pending;
       const o = p?.options.find((x) => x.cat === 'pass' || x.cat === 'done');
-      if (o && !game.computerDecides && !game.history) game.respond(o.i);
+      if (o && !game.locked && !game.history) game.respond(o.i);
     }
   }
 
@@ -82,7 +88,7 @@
     const t = e.target as HTMLElement;
     return t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable;
   }
-  const dialogOpen = () => ui.newGame || !!ui.deckBuilder || ui.help || ui.summary || ui.choiceOpen || ui.report;
+  const dialogOpen = () => ui.newGame || ui.online || !!ui.deckBuilder || ui.help || ui.summary || ui.choiceOpen || ui.report;
 
   function onKey(e: KeyboardEvent) {
     if (typing(e) || dialogOpen()) return;
@@ -210,6 +216,8 @@
 {#if game.history && !ui.compact}<HistoryBar />{/if}
 {#if game.watch && !game.history}<WatchBar />{/if}
 {#if ui.newGame}<NewGame />{/if}
+{#if ui.online}<Online />{/if}
+<OnlineBar />
 {#if ui.deckBuilder}<DeckBuilder />{/if}
 {#if ui.summary}<Summary />{/if}
 {#if ui.help}<Help />{/if}

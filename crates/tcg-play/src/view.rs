@@ -412,6 +412,11 @@ impl Session {
             "all" => Audience::Omniscient,
             "p1" => Audience::Player(PlayerId(0)),
             "p2" => Audience::Player(PlayerId(1)),
+            // Online play: this player's own view, without another's decision.
+            v if v.starts_with("seat") => {
+                let p = v[4..].parse::<u8>().map_err(|_| "seatN")?;
+                Audience::Player(PlayerId(p))
+            }
             _ => g.pending().map_or(Audience::Omniscient, |p| Audience::Player(p.decider)),
         };
         let v = g.view(audience);
@@ -483,6 +488,14 @@ impl Session {
         let _ = write!(o, "\"why\":{{{}}},\"owed\":{},", why.join(","), esc(&owed));
         match g.pending() {
             None => o.push_str("\"pending\":null,"),
+            // What another player is choosing among isn't this player's to see.
+            Some(p) if view.starts_with("seat") && audience != Audience::Player(p.decider) => {
+                let _ = write!(
+                    o,
+                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":\"\",\"type\":\"waiting\",\"cards\":[],\"options\":[],\"frame\":null}},",
+                    p.decider.0, p.for_player.0
+                );
+            }
             Some(p) => {
                 let mut legal = Vec::new();
                 g.legal(&mut legal);

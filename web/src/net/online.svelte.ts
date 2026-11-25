@@ -1,0 +1,281 @@
+// Online play (docs/architectures/multiplayer.md, a prototype for two seats): keeps this page's
+// engine at the shared history, and writes to it what this player does. The history is the game;
+// the engine can be thrown away and rebuilt from it at any time.
+import { call, EnginePanic, isError, reloadEngine, engineVersion } from '../lib/engine';
+import { game } from '../lib/game.svelte';
+import type { Seat, State } from '../lib/types';
+import { allowed, current, nextEpoch, type Entry } from './history';
+import { newId, openRoom, type Member, type Room } from './room';
+
+interface Applied {
+  hash: string;
+  answers: number;
+  decider: number;
+}
+
+const NAME = 'tcg-online-name';
+
+class Online {
+  roomId = $state('');
+  /** lobby: no game yet; playing: the board shows the room's game. */
+  stage = $state<'off' | 'joining' | 'lobby' | 'playing'>('off');
+  error = $state('');
+  me = $state('');
+  members = $state.raw<[string, Member][]>([]);
+  connected = $state.raw<ReadonlySet<string>>(new Set());
+  seats = $state.raw<string[]>([]);
+  entries = $state(0);
+  /** A problem with the game itself (a desync, an engine failure): the way back is a rewind. */
+  trouble = $state('');
+  name = $state(localStorage.getItem(NAME) ?? '');
+
+  #room: Room | null = null;
+  /** The entries the engine has applied: the start, then one per answer. */
+  #applied: string[] = [];
+  #tip = '';
+  #epoch = 0;
+  #busy = false;
+  /** Rebuilt after a panic: the automations stay off until the player does something. */
+  #careful = false;
+  #rebuiltAt = '';
+
+  get link(): string {
+    const u = new URL(location.href);
+    u.hash = `room=${this.roomId}`;
+    return u.toString();
+  }
+
+  async join(roomId: string, deck: string): Promise<void> {
+    if (this.stage !== 'off') return;
+    this.stage = 'joining';
+    this.error = '';
+    try {
+      localStorage.setItem(NAME, this.name);
+      this.#room = await openRoom(roomId);
+    } catch (e) {
+      this.stage = 'off';
+      this.error = e instanceof Error ? e.message : String(e);
+      return;
+    }
+    this.roomId = roomId;
+    this.me = this.#room.me;
+    history.replaceState(null, '', `#room=${roomId}`);
+    const was = this.#room.members().get(this.me);
+    this.#room.setMember({
+      name: this.name || 'Player',
+      deck: deck || was?.deck || '',
+      version: await engineVersion(),
+      joined: was?.joined ?? Date.now(),
+    });
+    this.stage = 'lobby';
+    this.#room.onChange(() => this.#changed());
+    this.#changed();
+  }
+
+  async create(deck: string): Promise<void> {
+    await this.join(newId(), deck);
+  }
+
+  /** Why the game can't start yet ("" when it can). */
+  get blocked(): string {
+    const players = this.#players();
+    if (players.length < 2) return 'Waiting for the other player: send them the link.';
+    const [a, b] = players.map((x) => x[1]);
+    if (a.version !== b.version) return `${a.name} and ${b.name} have different versions: reload both pages.`;
+    const none = players.find((x) => !x[1].deck.trim());
+    return none ? `${none[1].name} has no deck.` : '';
+  }
+
+  /** Two seats in this prototype: the two who joined first. */
+  #players(): [string, Member][] {
+    return [...this.members].sort((a, b) => a[1].joined - b[1].joined || (a[0] < b[0] ? -1 : 1)).slice(0, 2);
+  }
+
+  start(): void {
+    const r = this.#room;
+    if (!r || this.blocked) return;
+    const players = this.#players();
+    r.write({
+      id: newId(),
+      parent: null,
+      epoch: nextEpoch(r.entries()),
+      author: this.me,
+      kind: 'start',
+      seed: crypto.getRandomValues(new Uint32Array(1))[0],
+      decks: players.map((x) => x[1].deck),
+      seats: players.map((x) => x[0]),
+      version: players[0][1].version,
+    });
+  }
+
+  nameOf(seat: number): string {
+    return this.members.find((m) => m[0] === this.seats[seat])?.[1].name ?? `Player ${seat + 1}`;
+  }
+
+  async leave(): Promise<void> {
+    const r = this.#room;
+    this.#room = null;
+    this.stage = 'off';
+    this.trouble = '';
+    this.#applied = [];
+    game.remote = null;
+    history.replaceState(null, '', location.pathname + location.search);
+    await r?.leave();
+    // The lock on the room goes with the page.
+    location.reload();
+  }
+
+  #changed(): void {
+    const r = this.#room;
+    if (!r) return;
+    this.members = [...r.members()];
+    this.connected = r.connected();
+    this.entries = r.entries().size;
+    this.sync();
+  }
+
+  /** Bring the engine to the current branch. */
+  sync(): void {
+    const r = this.#room;
+    // (History mode has the engine elsewhere: it's brought back on leaving it.)
+    if (!r || this.#busy || game.history) return;
+    this.#busy = true;
+    try {
+      this.#sync(r);
+    } catch (e) {
+      if (e instanceof EnginePanic) void this.#rescue('');
+      else this.trouble = e instanceof Error ? e.message : String(e);
+    } finally {
+      this.#busy = false;
+    }
+  }
+
+  #sync(r: Room): void {
+    const b = current(r.entries());
+    if (!b) return;
+    const start = b.path[0];
+    const before = this.#applied.length;
+    const fresh = this.#applied[0] !== start.id;
+    let now: Applied;
+    if (fresh) {
+      const g = call<State>(`new ${start.seed}\n${start.decks![0]}\n---\n${start.decks![1]}`);
+      if (isError(g)) throw new Error(g.error);
+      this.#applied = [start.id];
+      this.seats = start.seats!;
+      const seat = start.seats!.indexOf(this.me);
+      game.remote = {
+        seat: (seat < 0 ? 0 : seat) as Seat,
+        playing: seat >= 0,
+        wrote: () => this.#wrote(),
+        rewound: () => this.#rewound(),
+        back: () => this.sync(),
+        panicked: () => void this.#rescue('That crashed the engine, so it was not sent. Choose something else.'),
+      };
+      this.stage = 'playing';
+    }
+    let k = 0;
+    while (k < this.#applied.length && k < b.path.length && this.#applied[k] === b.path[k].id) k++;
+    const back = k < this.#applied.length;
+    if (back) {
+      const p = call<{ path: [number][] }>('path');
+      const j = call(`jump ${k === 1 ? 0 : p.path[k - 2][0]}`);
+      if (isError(j)) throw new Error(j.error);
+      this.#applied.length = k;
+    }
+    now = call<Applied>('hash');
+    let trouble = '';
+    for (const e of b.path.slice(k)) {
+      if (!allowed(e, start, now.decider)) {
+        trouble = `An answer by someone who wasn't deciding (entry ${this.#applied.length}).`;
+        break;
+      }
+      const a = call<Applied>(`answer ${e.option} ${e.human ? 1 : 0}`);
+      if (isError(a)) {
+        trouble = `Entry ${this.#applied.length} can't be applied: ${a.error}.`;
+        break;
+      }
+      now = a;
+      this.#applied.push(e.id);
+      if (e.hash && e.hash !== a.hash) {
+        trouble = `The two engines differ after entry ${this.#applied.length - 1}.`;
+        break;
+      }
+    }
+    if (trouble && this.#rebuiltAt !== b.tip) {
+      // Section 7, step 1: rebuild from the history once, and look again.
+      this.#rebuiltAt = b.tip;
+      void this.#rescue('');
+      return;
+    }
+    this.trouble = trouble;
+    this.#tip = b.tip;
+    this.#epoch = b.epoch;
+    const went = this.#applied.length > before || fresh || back;
+    if (!went) return;
+    // Automations for this player only, and not over a rewind (it would undo itself).
+    const auto = !trouble && !back && !fresh && !this.#careful;
+    game.shown(auto && now.decider === game.remote?.seat && !!game.remote.playing, back || fresh);
+  }
+
+  /** This player's engine took answers (theirs, and what their automations did): into the history. */
+  #wrote(): void {
+    const r = this.#room;
+    if (!r || this.trouble) return;
+    this.#careful = false;
+    const list = call<{ answers: [number, number, boolean][] }>(`answers ${this.#applied.length - 1}`).answers;
+    if (!list.length) return;
+    const { hash } = call<Applied>('hash');
+    const wasBusy = this.#busy;
+    this.#busy = true;
+    list.forEach(([option, seat, human], i) => {
+      const e: Entry = { id: newId(), parent: this.#tip, epoch: this.#epoch, author: this.me, kind: 'answer', seat, option, human };
+      if (i === list.length - 1) e.hash = hash;
+      this.#applied.push(e.id);
+      this.#tip = e.id;
+      r.write(e);
+    });
+    this.#busy = wasBusy;
+  }
+
+  /** The player undid: everyone goes there. */
+  #rewound(): void {
+    const r = this.#room;
+    if (!r) return;
+    const n = call<Applied>('hash').answers;
+    const target = this.#applied[n];
+    if (target && n + 1 < this.#applied.length) this.rewindTo(target);
+    else this.sync();
+  }
+
+  rewindTo(target: string): void {
+    const r = this.#room;
+    if (!r) return;
+    this.trouble = '';
+    r.write({ id: newId(), parent: target, epoch: nextEpoch(r.entries()), author: this.me, kind: 'rewind' });
+    this.sync();
+  }
+
+  /** Out of trouble: back some answers. */
+  rewindBy(n: number): void {
+    const b = this.#room && current(this.#room.entries());
+    if (!b) return;
+    const upTo = Math.min(b.path.length, this.#applied.length) - 1 - n;
+    this.rewindTo(b.path[Math.max(0, upTo)].id);
+  }
+
+  /** The engine failed: a new one, brought to the history again. */
+  async #rescue(message: string): Promise<void> {
+    if (message) this.#careful = true;
+    this.#busy = true;
+    try {
+      await reloadEngine();
+    } finally {
+      this.#busy = false;
+    }
+    this.#applied = [];
+    this.sync();
+    if (message) game.notify(message);
+  }
+}
+
+export const online = new Online();

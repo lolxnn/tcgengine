@@ -3,6 +3,7 @@ import App from './App.svelte';
 import { game } from './lib/game.svelte';
 import { settings } from './lib/settings.svelte';
 import { ui } from './lib/ui.svelte';
+import { online } from './net/online.svelte';
 import './app.css';
 
 // #coverage: the coverage map (scripts/coverage-map.py's data), without starting a game.
@@ -16,6 +17,6 @@ addEventListener('hashchange', () => {
   if ((location.hash === '#coverage') !== coverage) location.reload();
 });
 // For the console (and the browser tests): the stores driving the page.
-Object.assign(window, { tcg: { game, ui, settings } });
+Object.assign(window, { tcg: { game, ui, settings, online } });
 
 export default app;

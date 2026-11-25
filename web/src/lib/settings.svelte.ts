@@ -85,9 +85,9 @@ class Settings {
     this.save();
   }
 
-  /** The `auto PAY PASS STOPS` command for the session. */
-  autoCommand(): string {
-    return `auto ${this.autoPay ? 1 : 0} ${this.autoPass ? 1 : 0} ${this.stops.join(',') || '-'}`;
+  /** The `auto PAY PASS STOPS [SEAT]` command for the session (a seat: online, only that player's). */
+  autoCommand(seat?: number): string {
+    return `auto ${this.autoPay ? 1 : 0} ${this.autoPass ? 1 : 0} ${this.stops.join(',') || '-'}${seat === undefined ? '' : ` ${seat}`}`;
   }
 }
 

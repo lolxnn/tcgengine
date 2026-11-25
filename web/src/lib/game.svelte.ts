@@ -1,6 +1,6 @@
 // The game as the page sees it: the session's state, the short history of what happened, the
 // history (replay) mode and the opponent. Every rule is the engine's; this only sends answers.
-import { call, isError, loadEngine } from './engine';
+import { call, EnginePanic, isError, loadEngine } from './engine';
 import { settings } from './settings.svelte';
 import { chooseFor } from './ai';
 import { replayFromLink } from './share';
@@ -44,7 +44,22 @@ function lifeFromLog(s: State): LifePoint[] {
   return out;
 }
 
+/** Online play (net/online.svelte.ts): this player's seat, and what it's told. */
+export interface Remote {
+  seat: Seat;
+  /** Not a spectator. */
+  playing: boolean;
+  /** The engine took this player's answers. */
+  wrote(): void;
+  /** This player undid. */
+  rewound(): void;
+  /** Back from history mode. */
+  back(): void;
+  panicked(): void;
+}
+
 class Game {
+  remote = $state.raw<Remote | null>(null);
   /** The latest state (replaced as a whole: `$state.raw`). */
   state = $state.raw<State | null>(null);
   pool = $state.raw<PoolCard[]>([]);
@@ -84,23 +99,32 @@ class Game {
   byObj = $derived.by(() => {
     const m: Record<string, Option[]> = {};
     const s = this.state;
-    if (!s?.pending || this.history || this.computerDecides) return m;
+    if (!s?.pending || this.history || this.locked) return m;
     for (const o of s.pending.options) if (this.onBoard(o)) (m[o.obj as string] ||= []).push(o);
     return m;
   });
 
   /** The seat drawn at the bottom. */
-  bottom = $derived<Seat>(settings.flip && this.state ? this.state.active : 0);
+  bottom = $derived<Seat>(this.remote ? this.remote.seat : settings.flip && this.state ? this.state.active : 0);
   top = $derived<Seat>(this.bottom === 0 ? 1 : 0);
 
   /** Whether the pending decision is the computer's to make. */
-  computerDecides = $derived(!!this.state?.pending && !this.history && this.isComputer(this.state.pending.decider));
+  computerDecides = $derived(
+    !!this.state?.pending && !this.history && !this.remote && this.isComputer(this.state.pending.decider),
+  );
+
+  /** Online: the pending decision is another player's. */
+  othersDecide = $derived(
+    !!this.state?.pending && !!this.remote && (!this.remote.playing || this.state.pending.decider !== this.remote.seat),
+  );
+  /** The page can't answer the pending decision. */
+  locked = $derived(this.computerDecides || this.othersDecide);
 
   /** Watch mode: the computer plays both seats, game after game. */
   watch = $state<{ paused: boolean; games: number; speed: number; crash: string } | null>(null);
 
   isComputer(seat: Seat): boolean {
-    return !!this.watch || (seat === 1 && settings.opponent !== 'human');
+    return !this.remote && (!!this.watch || (seat === 1 && settings.opponent !== 'human'));
   }
 
   /** Players are clicked on the board only as targets; other player choices are buttons. */
@@ -148,7 +172,7 @@ class Game {
       }
       addEventListener('beforeunload', () => {
         try {
-          if (this.state) sessionStorage.setItem('tcg-replay', this.replayText());
+          if (this.state && !this.remote) sessionStorage.setItem('tcg-replay', this.replayText());
         } catch {
           // Not saved.
         }
@@ -170,8 +194,12 @@ class Game {
     return true;
   }
 
+  #view(): string {
+    return this.remote ? `seat${this.remote.seat}` : this.watch ? 'all' : settings.view;
+  }
+
   #viewed(r: State): State {
-    const view = this.watch ? 'all' : settings.view;
+    const view = this.#view();
     return view ? call<State>('state ' + view) : r;
   }
 
@@ -193,7 +221,7 @@ class Game {
   /** Pass priority until the turn ends or something goes on the stack (Arena's F6). */
   startPassTurn(): void {
     const s = this.state;
-    if (!s?.pending || this.history || this.computerDecides) return;
+    if (!s?.pending || this.history || this.locked) return;
     if (s.stack.length) {
       // Something to respond to: hold-to-pass passes just this once.
       const pass = s.pending.options.find((o) => o.cat === 'pass');
@@ -264,22 +292,53 @@ class Game {
   /** Every answer goes through here: answer, let the automations run, then draw. */
   run(command: string): void {
     if (!this.state || this.history) return;
-    const t0 = performance.now();
+    const remote = this.remote;
     const rewind = REWIND.test(command);
+    if (remote && !rewind && this.othersDecide) return;
+    if (remote && /^(redo|jump|before)\b/.test(command)) return this.showError('Online, only undo rewinds (for everyone).');
+    try {
+      this.#run(command, rewind, remote);
+    } catch (e) {
+      if (!remote || !(e instanceof EnginePanic)) throw e;
+      // Nothing was sent: the engine is rebuilt and the player chooses again.
+      remote.panicked();
+    }
+  }
+
+  #run(command: string, rewind: boolean, remote: Remote | null): void {
+    const t0 = performance.now();
     call('mark');
     let r = call<State>(command);
     if (isError(r)) return this.showError(r.error);
     this.showError('');
     if (!rewind) {
-      const a = call<State>(settings.autoCommand());
+      const a = call<State>(settings.autoCommand(remote?.seat));
       if (!isError(a)) r = a;
     }
+    if (remote && rewind) return remote.rewound();
+    remote?.wrote();
     this.engineMs = performance.now() - t0;
     const v = this.#viewed(r);
     if (rewind) this.recent = [];
     else if (r.recent?.length) this.recent = [...this.recent, ...r.recent].slice(-12);
     if (r.steps?.length > 1 && !rewind) this.sweep = r.steps;
     this.#set(v);
+  }
+
+  /** Online: the engine is at the shared history again; draw it, after this player's automations. */
+  shown(auto: boolean, jumped: boolean): void {
+    let r = call<State>('state');
+    if (auto) {
+      const a = call<State>(settings.autoCommand(this.remote?.seat));
+      if (!isError(a)) {
+        r = a;
+        this.remote?.wrote();
+      }
+    }
+    if (jumped) this.recent = [];
+    else if (r.recent?.length) this.recent = [...this.recent, ...r.recent].slice(-12);
+    call('mark');
+    this.#set(this.#viewed(r), jumped);
   }
 
   respond = (i: number): void => this.run('respond ' + i);
@@ -298,7 +357,7 @@ class Game {
 
   /** Redraw with the current view setting. */
   refresh(): void {
-    if (this.state) this.#set(call<State>('state ' + (this.watch ? 'all' : settings.view)));
+    if (this.state) this.#set(call<State>('state ' + this.#view()));
   }
 
   debug(): Debug {
@@ -322,7 +381,7 @@ class Game {
   undo(redo = false): void {
     // Pressing undo is asking for rewinds: turn them on (they show what's to come, so they're
     // off until asked for).
-    if (!settings.rewinds) {
+    if (!settings.rewinds && !this.remote) {
       settings.rewinds = true;
       settings.save();
       this.notify('Rewinds turned on (they can show what comes next: the library order is fixed by the seed).');
@@ -339,6 +398,7 @@ class Game {
   #scheduleComputer(): void {
     clearTimeout(this.#aiTimer);
     this.aiThinking = false;
+    if (this.remote) return;
     const w = this.watch;
     if (w && (w.paused || this.history)) return;
     if (w && this.state && !this.state.pending) {
@@ -402,6 +462,7 @@ class Game {
   // ---- watch mode ----
 
   startWatch(): void {
+    if (this.remote) return;
     this.exitHistory();
     this.passTurn = null;
     this.watch = { paused: false, games: 0, speed: 1, crash: '' };
@@ -512,6 +573,7 @@ class Game {
     this.state = this.#viewed(r);
     this.tick++;
     this.#scheduleComputer();
+    this.remote?.back();
   }
 }
 

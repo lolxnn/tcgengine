@@ -109,6 +109,8 @@ the engine can express far more cards than are written.
 
 **Online play for friends** (adopted 2026-11-25; design: `docs/architectures/multiplayer.md`). Phases, each with what
 makes it done:
+- Prototype (2026-11-25, done): two seats in the page, `web/src/net/`; the parts of A–C two seats need. Still open
+  there: the history test under loss in the gate, the golden hash compared at join, entries keep only the index.
 - A. The n-seat session: seats as data in `tcg-play` and the page, each seat's own view (today a seat's state carries
   the decider's options, and `recent` is built from every event), Commander setup and the command zone, automation
   for one seat only. Done: four seats play a full Commander game in one browser, and local play is unchanged.

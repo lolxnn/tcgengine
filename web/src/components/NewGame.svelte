@@ -53,6 +53,7 @@
     <div class="foot">
       <button class="go" onclick={start}>Start game</button>
       <button onclick={() => (ui.newGame = false)}>Cancel</button>
+      <button onclick={() => { ui.newGame = false; ui.online = true; }}>Play online…</button>
       <label class="hint">Seed <input type="number" bind:value={seed} style="width:110px" /></label>
       <label class="hint">Player 2
         <select bind:value={settings.opponent} onchange={() => settings.save()}>

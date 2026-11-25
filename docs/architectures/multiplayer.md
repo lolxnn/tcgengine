@@ -1,6 +1,7 @@
 # Online play for friends: peers with the same engine and the same history
 
-Status: design, 2026-11-25; nothing is built yet. The order of work is in `docs/ROADMAP.md`.
+Status: design, 2026-11-25. A two-seat prototype is in `web/src/net/` (no Commander, no concession, no
+votes; `scripts/online-e2e.mjs` plays it in two browsers with injected faults). The order of work is in `docs/ROADMAP.md`.
 
 **Scope.** A group of friends playing (Commander first). Information is hidden by the UI only: every
 browser has every deck, the seed and the whole history. Play against untrusted opponents is a later,
@@ -40,7 +41,10 @@ Ours: what an entry is, which branch is current (section 4), `allowed` (section 
 
 - **No relay of ours.** Trystero's default signalling uses public Nostr relays, which see encrypted
   connection messages. `@trystero-p2p/ws-relay` is the self-hosted alternative, one import away.
-- **To verify in phase C:** how Trystero re-establishes a link that dropped. Its `roles()` isn't used: an
+- **Seen in the prototype** (2026-11-25, two local Chromiums, a local relay): a reloaded or killed browser
+  rejoins and catches up. **Not tried:** the public relays, NATs, other browsers, a link that drops while
+  both pages stay open.
+- Trystero's `roles()` isn't used: an
   admin there is one key, and the leader's role passes on.
 - **Not `y-webrtc`:** its last release is of 2023 and it stands on `simple-peer` (2022).
 - **Not Trystero's shared state for the history:** it keeps the last write of a slot, with quotas.

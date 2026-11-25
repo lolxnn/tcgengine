@@ -507,3 +507,37 @@ fn off_board_choices_carry_their_cards() {
     assert!(cards.contains("\"name\":\"Island\"") || cards.contains("\"name\":\"Forbidden Alchemy\""), "{cards}");
     assert!(!st.contains("\"label\":\"object "), "unnamed option in {st}");
 }
+
+/// Online play: a player's own view has neither another's decision nor their hand, and automation
+/// limited to a seat answers nothing for another; answers applied one by one reach the same state.
+#[test]
+fn a_seat_sees_and_answers_only_its_own() {
+    let mut s = Session::new(pool());
+    let (d0, d1) = (deck(&mut s, 70), deck(&mut s, 71));
+    let setup = format!("new 7\n{d0}\n---\n{d1}");
+    s.command(&setup);
+    let decider =
+        |r: &str| r.split("\"decider\":").nth(1).and_then(|x| x.split(['}', ',']).next()?.parse::<i32>().ok());
+    let mut waited = 0;
+    for _ in 0..300 {
+        let Some(d) = decider(&s.command("hash")).filter(|d| *d >= 0) else { break };
+        let other = s.command(&format!("state seat{}", 1 - d));
+        assert!(other.contains("\"type\":\"waiting\"") && other.contains("\"options\":[]"), "{other}");
+        assert!(!s.command(&format!("state seat{d}")).contains("\"type\":\"waiting\""));
+        let before = s.command("hash");
+        s.command(&format!("auto 1 1 - {}", 1 - d));
+        assert_eq!(s.command("hash"), before, "automation answered for another player");
+        s.command("agent 1");
+        waited += 1;
+    }
+    assert!(waited > 50);
+    let end = s.command("hash");
+    let answers = s.command("answers 0");
+    let mut t = Session::new(pool());
+    t.command(&setup);
+    for a in answers.split('[').skip(2) {
+        let r = t.command(&format!("answer {} 1", a.split(',').next().unwrap()));
+        assert!(!r.contains("\"error\""), "{r}");
+    }
+    assert_eq!(t.command("hash"), end);
+}

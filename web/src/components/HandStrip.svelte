@@ -10,7 +10,7 @@
   let { seat, top, last, height = $bindable(0) }: { seat: Seat; top: boolean; last: Set<string>; height?: number } = $props();
   const hand = $derived(game.state!.players[seat].hand);
   // On phones the computer's hand is shown as backs (no room, and no peeking at it).
-  const forceBacks = $derived(ui.compact && seat === 1 && settings.opponent !== 'human');
+  const forceBacks = $derived(ui.compact && (game.remote ? seat !== game.remote.seat : seat === 1 && settings.opponent !== 'human'));
   const hidden = $derived(hand.length > 0 && (forceBacks || hand.every((o) => !o.name)));
   let width = $state(800);
   // Overlap as the hand grows, so it stays one row.
