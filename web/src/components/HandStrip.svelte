@@ -2,6 +2,7 @@
   // A player's hand, fanned like cards held in a hand (the top player's fans the other way).
   // Hovering a card lifts it out of the fan. A hidden hand is a short row of card backs.
   import Card from './Card.svelte';
+  import CommandZone from './CommandZone.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
   import { settings } from '../lib/settings.svelte';
@@ -12,14 +13,15 @@
   // On phones the computer's hand is shown as backs (no room, and no peeking at it).
   const forceBacks = $derived(ui.compact && (game.remote ? seat !== game.remote.seat : seat === 1 && settings.opponent !== 'human'));
   const hidden = $derived(hand.length > 0 && (forceBacks || hand.every((o) => !o.name)));
+  const hasCommand = $derived(game.state!.players[seat].command.length > 0);
   let width = $state(800);
   // Overlap as the hand grows, so it stays one row.
   const cardPx = $derived(ui.compact ? 66 : 86);
-  const overlap = $derived(Math.max(0, Math.min(cardPx * 0.6, (hand.length * cardPx - (width - 40)) / Math.max(1, hand.length - 1))));
+  const overlap = $derived(Math.max(0, Math.min(cardPx * 0.6, (hand.length * cardPx - (width - 40 - (ui.compact && hasCommand ? 62 : 0))) / Math.max(1, hand.length - 1))));
   const mid = $derived((hand.length - 1) / 2);
 </script>
 
-{#if hand.length || !ui.compact}
+{#if hand.length || !ui.compact || hasCommand}
   <div
     class="handstrip"
     class:top
@@ -28,7 +30,9 @@
     bind:clientWidth={width}
     bind:offsetHeight={height}
     style:--overlap="{overlap}px"
+    class:cmd={hasCommand}
   >
+    <CommandZone {seat} {last} />
     {#each hand as o, i (o.key)}
       {@const d = i - mid}
       <div class="slot" style:--rot="{(top ? -1 : 1) * d * Math.min(3, 24 / hand.length)}deg" style:--drop="{Math.abs(d) ** 1.6 * 1.6}px">
@@ -52,6 +56,17 @@
     justify-content: center;
     min-height: 30px;
     border-top: 1px solid var(--line);
+  }
+  .handstrip {
+    position: relative;
+  }
+  /* A row of hidden hand backs is too low for the command zone's cards. */
+  .handstrip.cmd {
+    min-height: 118px;
+  }
+  :global(.compact-shell) .handstrip.cmd {
+    min-height: 78px;
+    padding-left: 60px;
   }
   .handstrip.top {
     border-top: none;

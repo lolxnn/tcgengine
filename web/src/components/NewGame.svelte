@@ -1,8 +1,9 @@
 <script lang="ts">
   // A new game: two deck lists (presets, your saved decks, random, or typed), the seed, and who
   // plays Player 2.
+  import CommanderPick from './CommanderPick.svelte';
   import { game } from '../lib/game.svelte';
-  import { decks, deckSize, parseDeck } from '../lib/decks.svelte';
+  import { commandersOf, decks, deckSize, parseDeck } from '../lib/decks.svelte';
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
 
@@ -41,11 +42,13 @@
               {#each decks.all() as [name] (name)}<option>{name}</option>{/each}
             </select>
             <button onclick={() => (ui.decks[seat] = game.randomDeck())}>Random</button>
+            <button onclick={() => (ui.decks[seat] = game.randomDeck(true))} title="A random legal Commander deck">♛ Random</button>
             <button onclick={() => (ui.deckBuilder = { seat })} title="Open this deck in the deck builder">Edit…</button>
           </div>
           <textarea bind:value={ui.decks[seat]} placeholder={'4 Shock\n20 Mountain\n…'}></textarea>
+          <CommanderPick bind:text={ui.decks[seat]} />
           <div class="hint">
-            {sizes[seat]} cards{#if unknown[seat].length} · <span class="warn">not in the pool: {unknown[seat].join(', ')}</span>{/if}
+            {sizes[seat]} cards{#if commandersOf(ui.decks[seat]).length && sizes[seat] !== 100} <span class="warn">(a Commander deck has 100)</span>{/if}{#if unknown[seat].length} · <span class="warn">not in the pool: {unknown[seat].join(', ')}</span>{/if}
           </div>
         </div>
       {/each}
@@ -62,7 +65,7 @@
           <option value="random">random moves</option>
         </select>
       </label>
-      <span class="hint">{game.pool.length} playable cards. Deck lines look like "4 Shock".</span>
+      <span class="hint">{game.pool.length} playable cards. Deck lines look like "4 Shock"; "Commander: Name" makes it a Commander deck (both players need one).</span>
     </div>
   </div>
 </div>

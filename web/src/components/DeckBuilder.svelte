@@ -1,7 +1,7 @@
 <script lang="ts">
   // Build a deck from the playable card pool: search and filter the gallery, click to add, see
   // the curve and colors, fill with basic lands, save it in this browser, use it in a game.
-  import { decks, deckSize, formatDeck, parseDeck, type DeckList } from '../lib/decks.svelte';
+  import { commandersOf, decks, deckSize, formatDeck, parseDeck, type DeckList } from '../lib/decks.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
   import type { PoolCard } from '../lib/types';
@@ -12,6 +12,10 @@
   const TYPES = ['Creature', 'Instant', 'Sorcery', 'Artifact', 'Enchantment', 'Planeswalker', 'Land'];
 
   let deck = $state<DeckList>(parseDeck(ui.decks[seat]));
+  /** The commanders, among the deck's cards. */
+  let chosen = $state<string[]>(commandersOf(ui.decks[seat]));
+  const leaders = $derived(chosen.filter((c) => deck.get(c)));
+  const size = $derived(leaders.length ? 100 : 60);
   let name = $state('');
   let query = $state('');
   let colors = $state<Set<string>>(new Set());
@@ -24,6 +28,7 @@
   let tab = $state<'cards' | 'deck'>('cards');
 
   const byName = $derived(new Map(game.pool.map((c) => [c.name, c])));
+  const identity = $derived(leaders.length ? new Set(leaders.flatMap((c) => [...(byName.get(c)?.identity ?? '')])) : null);
   const pool = $derived.by(() => {
     const q = query.trim().toLowerCase();
     const list = game.pool.filter((c) => {
@@ -34,6 +39,8 @@
       }
       if (type && !c.types.includes(type)) return false;
       if (c.mv > mvMax) return false;
+      // 903.5c: within the commanders' color identity.
+      if (identity !== null && [...c.identity].some((x) => !identity.has(x))) return false;
       return true;
     });
     const order = 'WUBRG';
@@ -75,16 +82,20 @@
 
   function add(n: string, d = 1) {
     const m = new Map(deck);
-    const max = BASIC_NAMES.has(n) ? 99 : 4;
+    const max = BASIC_NAMES.has(n) ? 99 : leaders.length ? 1 : 4;
     m.set(n, Math.max(0, Math.min(max, (m.get(n) ?? 0) + d)));
     if (!m.get(n)) m.delete(n);
     deck = m;
   }
-  // Fill to 60 with basic lands in proportion to the colored mana symbols.
+  // ♛ makes a card the commander (of a deck of 100), or a second one, or takes it back.
+  function lead(n: string) {
+    chosen = leaders.includes(n) ? leaders.filter((c) => c !== n) : [...leaders, n].slice(-2);
+  }
+  // Fill to 60 (Commander: 100) with basic lands in proportion to the colored mana symbols.
   function fillBasics() {
     const m = new Map(deck);
     for (const b of BASIC_NAMES) m.delete(b);
-    const missing = 60 - deckSize(m);
+    const missing = size - deckSize(m);
     if (missing <= 0) return (deck = m);
     const sum = Object.values(colorCount).reduce((a, b) => a + b, 0);
     if (!sum) return game.showError('No colored mana symbols: add some spells first.');
@@ -95,27 +106,28 @@
     deck = m;
   }
   function use() {
-    ui.decks[seat] = formatDeck(deck);
+    ui.decks[seat] = formatDeck(deck, leaders);
     ui.deckBuilder = null;
     ui.newGame = true;
   }
   function save() {
     const n = name.trim();
     if (!n) return game.showError('Name the deck first.');
-    decks.save(n, formatDeck(deck));
+    decks.save(n, formatDeck(deck, leaders));
   }
   function load(e: Event) {
     const sel = e.currentTarget as HTMLSelectElement;
     const found = decks.all().find(([k]) => k === sel.value);
     if (found) {
       deck = parseDeck(found[1]);
+      chosen = commandersOf(found[1]);
       name = found[0].replace(/^★ /, '');
     }
     sel.value = '';
   }
   async function copy() {
     try {
-      await navigator.clipboard.writeText(formatDeck(deck));
+      await navigator.clipboard.writeText(formatDeck(deck, leaders));
       copied = true;
       setTimeout(() => (copied = false), 1200);
     } catch {
@@ -187,7 +199,7 @@
           {#if name && decks.saved[name]}<button onclick={() => decks.remove(name)} title="Delete this saved deck">🗑</button>{/if}
         </div>
         <div class="stats">
-          <span class="big" class:ok={total === 60} class:warn={total < 60}>{total}</span><span class="hint">cards · {lands} lands</span>
+          <span class="big" class:ok={total === size} class:warn={total < size}>{total}</span><span class="hint">{leaders.length ? `of 100 · ♛ ${leaders.join(' & ')} · ` : 'cards · '}{lands} lands</span>
           <span class="grow"></span>
           {#each Object.entries(colorCount).filter(([, v]) => v) as [c, v] (c)}<span class="pip {c}">{c}</span><span class="hint">{v}</span>{/each}
         </div>
@@ -203,6 +215,7 @@
               {@const c = byName.get(n)}
               <div class="line">
                 <button class="pm" onclick={() => add(n, -1)}>−</button><b>{k}</b><button class="pm" onclick={() => add(n, 1)}>+</button>
+                {#if c?.commander || leaders.includes(n)}<button class="pm crown" class:on={leaders.includes(n)} onclick={() => lead(n)} title={leaders.includes(n) ? 'Not the commander' : 'Make it the commander'}>♛</button>{/if}
                 <span class="nm" class:bad={!c && !BASIC_NAMES.has(n)}>{n}</span>
                 <span class="cost">{#each pips(c?.cost ?? '') as p, i (i)}<span class="pip {/^\d+$/.test(p) ? 'N' : p}">{p}</span>{/each}</span>
               </div>
@@ -212,8 +225,8 @@
           {/each}
         </div>
         <div class="actions">
-          <button onclick={fillBasics} title="Fill to 60 with basic lands, in proportion to the colored mana symbols">Auto basics</button>
-          <button onclick={() => (deck = new Map())}>Clear</button>
+          <button onclick={fillBasics} title="Fill to {size} with basic lands, in proportion to the colored mana symbols">Auto basics</button>
+          <button onclick={() => { deck = new Map(); chosen = []; }}>Clear</button>
           <button onclick={copy}>{copied ? 'Copied ✓' : 'Copy list'}</button>
           <span class="grow"></span>
           <button class="go" onclick={use}>Use for Player {seat + 1}</button>
@@ -470,6 +483,14 @@
   .pm {
     padding: 0 6px;
     line-height: 16px;
+  }
+  .crown {
+    opacity: 0.4;
+  }
+  .crown.on {
+    opacity: 1;
+    color: var(--pick);
+    border-color: var(--pick);
   }
   .nm {
     flex: 1;

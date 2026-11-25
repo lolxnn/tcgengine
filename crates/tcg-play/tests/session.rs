@@ -407,8 +407,9 @@ fn web_presets_load_and_play() {
     assert!(presets.len() >= 7, "{}", presets.len());
     let mut s = Session::new(pool());
     for (name, list) in &presets {
-        let count: u32 = list.lines().map(|l| l.split(' ').next().unwrap().parse::<u32>().unwrap()).sum();
-        assert_eq!(count, 60, "{name}");
+        // (A commander's line is one card.)
+        let count: u32 = list.lines().map(|l| l.split(' ').next().unwrap().parse::<u32>().unwrap_or(1)).sum();
+        assert_eq!(count, if list.contains("Commander:") { 100 } else { 60 }, "{name}");
         let r = s.command(&format!("new 7\n{list}\n---\n{list}"));
         assert!(!r.contains("\"error\""), "{name}: {r}");
         let r = s.command("agent 3000");
@@ -558,4 +559,55 @@ fn a_seat_sees_and_answers_only_its_own() {
         assert!(!r.contains("\"error\""), "{r}");
     }
     assert_eq!(t.command("hash"), end);
+}
+
+/// A deck list that names a commander makes a Commander game: 40 life, the commander in the command zone and
+/// shown there, castable from it, and the tax afterwards; the same through a replay.
+#[test]
+fn a_commander_game() {
+    let mut s = Session::new(pool());
+    // As deck sites export it, the commander also listed with the rest.
+    let list = |n: &str| format!("Commander\n1 {n}\n\nDeck\n1 {n}\n99 Plains\n");
+    let d0 = list("Isamaru, Hound of Konda");
+    let d1 = "Commander: Isamaru, Hound of Konda\n99 Plains".to_string();
+    let r = s.command(&format!("new 3\n{d0}\n---\n{d1}"));
+    assert!(r.contains("\"life\":40"), "{r}");
+    assert_eq!(r.matches("\"commanders\":[[").count(), 2, "{r}");
+    assert_eq!(r.matches("\"Isamaru, Hound of Konda\",0,[]").count(), 2, "{r}");
+    let mut cast = false;
+    for _ in 0..400 {
+        let st = s.command("state");
+        let option = |label: &str| {
+            st.split("{\"i\":")
+                .skip(1)
+                .find(|o| o.contains(&format!("\"label\":\"{label}")))
+                .and_then(|o| o.split(',').next().and_then(|n| n.parse::<u32>().ok()))
+        };
+        let i = option("Cast Isamaru").or_else(|| option("Play Plains")).unwrap_or(0);
+        cast |= option("Cast Isamaru").is_some();
+        // The first mana ability or payment, and auto-pay for the rest.
+        s.command(&format!("respond {i}"));
+        s.command("auto-pay");
+        if s.command("state").contains("\"Isamaru, Hound of Konda\",2,[]") {
+            break;
+        }
+    }
+    assert!(cast, "offered from the command zone");
+    assert!(s.command("state all").contains("\"Isamaru, Hound of Konda\",2,[]"), "cast once: a tax of {{2}}");
+    let replay = s.replay_text();
+    let mut s2 = Session::new(pool());
+    s2.load_replay(&replay).expect("replays");
+    assert_eq!(s2.state("all").unwrap(), s.state("all").unwrap());
+
+    let e = s.command(&format!("new 3\n{d0}\n---\n60 Plains"));
+    assert!(e.contains("Player 2's deck has no commander"), "{e}");
+    let e = s.command(&format!("new 3\n{d0}\n---\nCommander: Isamaru, Hound of Konda\n60 Plains"));
+    assert!(e.contains("903.5a"), "{e}");
+    for seed in 0..20 {
+        let r = s.command(&format!("random-deck {seed} commander"));
+        let start = r.find("\"deck\":\"").expect("a deck") + 8;
+        let d = r[start..r.len() - 2].replace("\\n", "\n").replace("\\\"", "\"");
+        let r = s.command(&format!("new 1\n{d}\n---\n{d1}"));
+        assert!(r.contains("\"life\":40"), "{d}\n{r}");
+    }
 }

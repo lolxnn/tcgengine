@@ -76,6 +76,27 @@ impl CardDb {
         self.back.get(c.0 as usize).copied().flatten()
     }
 
+    /// 903.3, 903.3a: whether a card can be a commander by itself: a legendary creature, Vehicle or
+    /// Spacecraft with a power/toughness box, or a card that says so.
+    pub fn can_be_commander(&self, c: CardId) -> bool {
+        let d = self.def(c);
+        // 722.2b: a station symbol's box is written as a static (Inspirit was refused).
+        let pt_box = || {
+            d.abilities.iter().any(|a| {
+                matches!(a, tcg_ir::Ability::Static { rules, .. } if rules.iter().any(|r| {
+                    matches!(r, tcg_ir::Rule::Affect { set: tcg_ir::Expr::This, mods }
+                        if mods.iter().any(|m| matches!(m, tcg_ir::Mod::SetBasePt(..))))
+                }))
+            })
+        };
+        let is = |t: &str| d.subtypes.iter().any(|s| s == t);
+        let kind = d.has_type(tcg_ir::CardType::Creature)
+            || is("vehicle")
+            || (is("spacecraft") && (d.power.is_some() || pt_box()));
+        (d.supertypes.contains(&tcg_ir::Supertype::Legendary) && kind)
+            || d.abilities.iter().any(|a| matches!(a, tcg_ir::Ability::Keyword(n, _) if n == "can-be-your-commander"))
+    }
+
     /// 903.4: a card's color identity (W U B R G = bits 0..5).
     pub fn color_identity(&self, c: CardId) -> u8 {
         self.identity.get(c.0 as usize).copied().unwrap_or(0)

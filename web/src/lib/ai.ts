@@ -38,7 +38,7 @@ export function chooseFor(state: State, me: Seat, pool: Map<string, PoolCard>, f
     return (
       state.battlefield.find((o) => o.id === id) ??
       state.stack.find((o) => o.id === id) ??
-      state.players.flatMap((pl) => [...pl.hand, ...pl.graveyard]).find((o) => o.id === id)
+      state.players.flatMap((pl) => [...pl.hand, ...pl.graveyard, ...pl.command]).find((o) => o.id === id)
     );
   };
   const mv = (o: Obj | undefined) => (o?.name ? (pool.get(o.name)?.mv ?? 0) : 0);

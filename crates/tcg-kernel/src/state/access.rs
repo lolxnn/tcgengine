@@ -472,6 +472,16 @@ impl State {
         self.core.commander_casts.iter().find(|(x, _)| *x == i).map_or(0, |(_, n)| *n)
     }
 
+    /// 903.3: the commanders' physical cards and their owners.
+    pub fn commander_cards(&self) -> &[(u32, PlayerId)] {
+        &self.core.commanders
+    }
+
+    /// 903.8: the same count by physical card.
+    pub fn commander_casts_of(&self, instance: u32) -> u32 {
+        self.core.commander_casts.iter().find(|(x, _)| *x == instance).map_or(0, |(_, n)| *n)
+    }
+
     /// 903.10a: the combat damage commanders have dealt to players: (commander's physical card,
     /// player, total).
     pub fn commander_damage(&self) -> &[(u32, PlayerId, u32)] {

@@ -39,6 +39,11 @@ export interface Player {
   top: Obj[];
   /** The city's blessing (702.131c). */
   blessed: boolean;
+  /** The command zone: commanders and emblems. */
+  command: Obj[];
+  /** This player's commanders, wherever they are: the card's key, its name, the tax its next cast from
+   * the command zone adds (903.8), and the combat damage it has dealt to each player (903.10a). */
+  commanders: [number, string, number, [Seat, number][]][];
 }
 
 export type OptionCat = 'play' | 'cast' | 'activate' | 'mana' | 'pick' | 'attack' | 'block' | 'pay' | 'pass' | 'done' | 'cancel' | 'other';
@@ -143,6 +148,10 @@ export interface PoolCard {
   types: string;
   subtypes: string;
   pt: string | null;
+  /** It can be a commander by itself (903.3). */
+  commander: boolean;
+  /** Its color identity (903.4), a subset of "WUBRG". */
+  identity: string;
 }
 
 export interface Debug {

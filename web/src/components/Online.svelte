@@ -1,8 +1,9 @@
 <script lang="ts">
   // The online lobby: your name and deck, the room's link, who is here, Start.
   import { renderSVG } from 'uqr';
+  import CommanderPick from './CommanderPick.svelte';
   import { game } from '../lib/game.svelte';
-  import { decks, deckSize, parseDeck } from '../lib/decks.svelte';
+  import { commandersOf, decks, deckSize, parseDeck } from '../lib/decks.svelte';
   import { ui } from '../lib/ui.svelte';
   import { online } from '../net/online.svelte';
 
@@ -52,8 +53,10 @@
           {#each decks.all() as [name] (name)}<option>{name}</option>{/each}
         </select>
         <button onclick={() => (deck = game.randomDeck())}>Random</button>
+        <button onclick={() => (deck = game.randomDeck(true))} title="A random legal Commander deck">♛ Random</button>
       </div>
       <textarea id="online-deck" bind:value={deck}></textarea>
+      <CommanderPick bind:text={deck} />
       <div class="hint">
         {deckSize(parseDeck(deck))} cards{#if unknown.length} · <span class="warn">we can't play: {unknown.join(', ')}</span>{/if}
       </div>
@@ -80,7 +83,7 @@
         {#each online.members as [id, m] (id)}
           <li>
             <span class="dot" class:on={id === online.me || online.connected.has(id)}></span>
-            <b>{m.name}</b>{id === online.me ? ' (you)' : ''} <span class="hint">{deckSize(parseDeck(m.deck))} cards</span>
+            <b>{m.name}</b>{id === online.me ? ' (you)' : ''} <span class="hint">{deckSize(parseDeck(m.deck))} cards{#each commandersOf(m.deck) as c (c)} · ♛ {c}{/each}</span>
           </li>
         {/each}
       </ul>

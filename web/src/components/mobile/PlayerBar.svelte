@@ -13,6 +13,11 @@
   const computer = $derived(game.isComputer(seat));
   const pool = $derived(p.pool.map((n, c) => (n ? { n, c: 'WUBRGC'[c] } : null)).filter((x): x is { n: number; c: string } => !!x));
 
+  // 903.10a: the combat damage each commander has dealt to this player.
+  const taken = $derived(
+    s.players.flatMap((o) => o.commanders.map(([, name, , d]) => [name, d.find(([to]) => to === seat)?.[1] ?? 0] as const)).filter(([, n]) => n > 0),
+  );
+
   function graveyard() {
     ui.menu = null;
     ui.openSheet('card', null);
@@ -35,6 +40,7 @@
     <span data-zone="hand{seat}">✋{p.hand.length}</span>
     <button data-zone="gy{seat}" onclick={graveyard}>🪦{p.graveyard.length}</button>
     {#each pool as x (x.c)}<span class="mana"><span class="pip {x.c}">{x.c === 'C' ? '◇' : x.c}</span>{x.n}</span>{/each}
+    {#each taken as [name, n] (name)}<span class="cmd" title="Combat damage from {name}">♛{n}/21</span>{/each}
     {#each p.counters as [k, n] (k)}<span class:poison={k === 'poison'}>{n} {k}</span>{/each}
   </div>
   {#if p.lost}<span class="lost">LOST</span>{/if}
@@ -121,6 +127,9 @@
   }
   .mana {
     color: var(--pick);
+  }
+  .cmd {
+    color: var(--atk);
   }
   .poison {
     color: #9be36b;

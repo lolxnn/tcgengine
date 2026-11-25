@@ -33,7 +33,7 @@ function zones(root: ParentNode): Record<string, DOMRect> {
 }
 
 interface Place {
-  zone: 'hand' | 'gy' | 'bf' | 'stack' | 'exile';
+  zone: 'hand' | 'gy' | 'bf' | 'stack' | 'exile' | 'cmd';
   player: Seat;
   o: Obj;
 }
@@ -43,6 +43,7 @@ function places(s: State): Map<string, Place> {
   s.players.forEach((p, i) => {
     for (const o of p.hand) m.set(String(o.key), { zone: 'hand', player: i as Seat, o });
     for (const o of p.graveyard) m.set(String(o.key), { zone: 'gy', player: i as Seat, o });
+    for (const o of p.command) m.set(String(o.key), { zone: 'cmd', player: i as Seat, o });
   });
   for (const o of s.battlefield) m.set(String(o.key), { zone: 'bf', player: o.controller, o });
   for (const o of s.stack) m.set(String(o.key), { zone: 'stack', player: o.controller, o });

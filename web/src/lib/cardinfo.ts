@@ -11,7 +11,7 @@ export interface InfoLine {
 }
 
 export function findObj(s: State, id: string): Obj | undefined {
-  return [...s.battlefield, ...s.stack, ...s.exile, ...s.players.flatMap((p) => [...p.hand, ...p.graveyard])].find((x) => x.id === id);
+  return [...s.battlefield, ...s.stack, ...s.exile, ...s.players.flatMap((p) => [...p.hand, ...p.graveyard, ...p.command])].find((x) => x.id === id);
 }
 
 export function cardInfo(s: State, id: string, pool: PoolCard[], options: Option[]): InfoLine[] {
@@ -35,6 +35,8 @@ export function cardInfo(s: State, id: string, pool: PoolCard[], options: Option
   }
   if (o.counters.length) lines.push({ k: 'mod', t: `Counters: ${o.counters.map(([k, n]) => `${n} ${k}`).join(', ')}`, r: '122.1' });
   if (o.damage) lines.push({ k: 'mod', t: `${o.damage} damage marked this turn`, r: '120.3' });
+  const tax = s.players.flatMap((p) => p.commanders).find((c) => String(c[0]) === String(o.key));
+  if (tax) lines.push({ k: 'src', t: tax[2] ? `Commander: costs {${tax[2]}} more from the command zone` : 'Commander', r: '903.8' });
   const why = s.why?.[o.id];
   if (why) {
     const p = s.pending;

@@ -20,6 +20,10 @@
       .map((n, c) => (n ? { n, c: 'WUBRGC'[c] } : null))
       .filter((x): x is { n: number; c: string } => !!x),
   );
+  // 903.10a: the combat damage each commander has dealt to this player.
+  const taken = $derived(
+    s.players.flatMap((o) => o.commanders.map(([, name, , d]) => [name, d.find(([to]) => to === seat)?.[1] ?? 0] as const)).filter(([, n]) => n > 0),
+  );
   // The displayed life counts toward the new total.
   let shown = $state(0);
   let raf = 0;
@@ -85,6 +89,9 @@
   </div>
   <div class="counts extra">
     {#each pool as x (x.c)}<span class="chip mana"><span class="pip {x.c}">{x.c === 'C' ? '◇' : x.c}</span>{x.n}</span>{/each}
+    {#each taken as [name, n] (name)}
+      <span class="chip cmd" title="Combat damage from {name} (21 or more: the player loses, 903.10a)">♛ {n}<small>/21</small></span>
+    {/each}
     {#each p.counters as [k, n] (k)}
       <span class="chip" class:poison={k === 'poison'} title="{k} counters{k === 'poison' ? ' (10 or more: the player loses, 704.5c)' : ''}">{n} {k}</span>
     {/each}
@@ -205,6 +212,10 @@
   }
   .chip.mana {
     color: var(--pick);
+  }
+  .chip.cmd {
+    color: var(--atk);
+    border-color: currentColor;
   }
   .chip.poison {
     color: #9be36b;

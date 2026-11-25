@@ -536,6 +536,50 @@ impl Game {
     }
 }
 
+/// 702.124k: a legendary Background enchantment.
+fn is_background(d: &tcg_ir::CardDef) -> bool {
+    d.supertypes.contains(&tcg_ir::Supertype::Legendary)
+        && d.has_type(tcg_ir::CardType::Enchantment)
+        && d.subtypes.iter().any(|s| s == "background")
+}
+
+/// One player's commander, as the rules track it (903.8, 903.10a).
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct CommanderInfo {
+    pub owner: PlayerId,
+    /// The physical card (`ObjectView::key`).
+    pub key: u32,
+    /// 903.8: how many times it was cast from the command zone (the tax is {2} for each).
+    pub casts: u32,
+    /// 903.10a: the combat damage it dealt to each player.
+    pub damage: Vec<(PlayerId, u32)>,
+}
+
+impl Game {
+    /// 903: the commanders of this game (none outside the variant), in seat order.
+    pub fn commanders(&self) -> Vec<CommanderInfo> {
+        let mut out: Vec<CommanderInfo> = self
+            .state
+            .commander_cards()
+            .iter()
+            .map(|&(key, owner)| CommanderInfo {
+                owner,
+                key,
+                casts: self.state.commander_casts_of(key),
+                damage: self
+                    .state
+                    .commander_damage()
+                    .iter()
+                    .filter(|(i, _, n)| *i == key && *n > 0)
+                    .map(|&(_, p, n)| (p, n))
+                    .collect(),
+            })
+            .collect();
+        out.sort_by_key(|c| c.owner);
+        out
+    }
+}
+
 /// 903.3, 903.5, 702.124: whether a player's commanders and deck are a legal Commander deck.
 fn commander_deck(db: &CardDb, p: &crate::setup::PlayerSetup) -> Result<(), alloc::string::String> {
     use crate::db::CardId;
@@ -543,26 +587,12 @@ fn commander_deck(db: &CardDb, p: &crate::setup::PlayerSetup) -> Result<(), allo
     use tcg_ir::{Ability, CardType, Supertype};
     let has = |c: CardId, k: &str| db.def(c).abilities.iter().any(|a| matches!(a, Ability::Keyword(n, _) if n == k));
     let name = |c: CardId| db.def(c).name.clone();
-    // 722.2b: a station symbol's power/toughness box is written as a static (Inspirit was refused).
-    let pt_box = |d: &tcg_ir::CardDef| {
-        d.abilities.iter().any(|a| {
-            matches!(a, Ability::Static { rules, .. } if rules.iter().any(|r| {
-                matches!(r, tcg_ir::Rule::Affect { set: tcg_ir::Expr::This, mods }
-                    if mods.iter().any(|m| matches!(m, tcg_ir::Mod::SetBasePt(..))))
-            }))
-        })
-    };
     // 903.3, 903.3a: a legendary creature, Vehicle or Spacecraft with P/T, or a card that says so;
     // 702.124k: a legendary Background beside a commander that may choose one.
     let chooses = p.commanders.iter().any(|&c| has(c, "choose-a-background"));
     for &c in &p.commanders {
-        let d = db.def(c);
-        let legendary = d.supertypes.contains(&Supertype::Legendary);
-        let kind = d.has_type(CardType::Creature)
-            || d.subtypes.iter().any(|s| s == "vehicle")
-            || (d.subtypes.iter().any(|s| s == "spacecraft") && (d.power.is_some() || pt_box(d)));
-        let background = chooses && d.has_type(CardType::Enchantment) && d.subtypes.iter().any(|s| s == "background");
-        if !((legendary && (kind || background)) || has(c, "can-be-your-commander")) {
+        let background = chooses && is_background(db.def(c));
+        if !background && !db.can_be_commander(c) {
             return Err(format!("{} can't be a commander (903.3)", name(c)));
         }
     }

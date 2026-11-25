@@ -374,8 +374,8 @@ class Game {
     }
     return r;
   }
-  randomDeck(): string {
-    return call<{ deck: string }>('random-deck ' + Math.floor(Math.random() * 1e9)).deck;
+  randomDeck(commander = false): string {
+    return call<{ deck: string }>(`random-deck ${Math.floor(Math.random() * 1e9)}${commander ? ' commander' : ''}`).deck;
   }
 
   undo(redo = false): void {

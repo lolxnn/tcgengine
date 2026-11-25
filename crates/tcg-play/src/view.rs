@@ -28,7 +28,7 @@ impl Session {
             .to_string();
             let _ = write!(
                 o,
-                "{{\"name\":{},\"img\":{},\"text\":{},\"land\":{},\"cost\":{},\"mv\":{},\"colors\":{},\"types\":{},\"subtypes\":{},\"pt\":{}}}",
+                "{{\"name\":{},\"img\":{},\"text\":{},\"land\":{},\"cost\":{},\"mv\":{},\"colors\":{},\"types\":{},\"subtypes\":{},\"pt\":{},\"commander\":{},\"identity\":{}}}",
                 esc(&d.name),
                 esc(self.pool.image.get(&d.name).map_or("", String::as_str)),
                 esc(self.pool.text.get(&d.name).map_or("", String::as_str)),
@@ -41,7 +41,13 @@ impl Session {
                 match (d.power, d.toughness) {
                     (Some(p), Some(t)) => esc(&format!("{p}/{t}")),
                     _ => "null".into(),
-                }
+                },
+                // 903.3, 903.4
+                self.pool.db.can_be_commander(*c),
+                esc(&(0..5)
+                    .filter(|k| self.pool.db.color_identity(*c) & (1 << k) != 0)
+                    .map(|k| "WUBRG".chars().nth(k).unwrap_or('C'))
+                    .collect::<String>())
             );
         }
         o.push_str("]}");
@@ -291,7 +297,10 @@ impl Session {
                         .iter()
                         .map(|o| o.id)
                         .collect(),
-                    Reason::OpeningHand(o) | Reason::AsThoughUnblocked(o) | Reason::CombatDamageTo(o) => vec![*o],
+                    Reason::OpeningHand(o)
+                    | Reason::AsThoughUnblocked(o)
+                    | Reason::CombatDamageTo(o)
+                    | Reason::CommandZone(o) => vec![*o],
                     Reason::Replacement { sources } | Reason::TriggerEvent { objects: sources } => sources.clone(),
                     Reason::Prevent { source, .. } => vec![*source],
                     Reason::May
@@ -395,6 +404,21 @@ impl Session {
         )
     }
 
+    /// A commander's name, by its physical card (public wherever it is, 903.3).
+    fn commander_name(&self, g: &Game, key: u32) -> String {
+        let v = g.view(Audience::Omniscient);
+        v.battlefield
+            .iter()
+            .chain(&v.stack)
+            .chain(&v.exile)
+            .chain(&v.command)
+            .chain(v.players.iter().flat_map(|p| p.hand.iter().chain(&p.graveyard)))
+            .find(|x| x.key == key)
+            .and_then(|x| x.card)
+            .and_then(|c| g.db().get(c))
+            .map_or_else(|| "commander".into(), |d| d.name.clone())
+    }
+
     /// The state as an audience sees it: `all`, `p1`/`p2`, or (default) whoever decides now.
     pub fn state(&self, view: &str) -> Result<String, String> {
         trace::doing(|| {
@@ -448,9 +472,23 @@ impl Session {
                 o.push(',');
             }
             let pool: Vec<String> = g.pool(PlayerId(i as u8)).iter().map(u32::to_string).collect();
+            // The command zone's cards (commanders, emblems), and this player's commanders wherever they
+            // are: [key, name, tax, [[player, combat damage dealt to them]…]] (903.8, 903.10a).
+            let seat = PlayerId(i as u8);
+            let command: Vec<ObjectView> = v.command.iter().filter(|x| x.controller == seat).cloned().collect();
+            let commanders: Vec<String> = g
+                .commanders()
+                .into_iter()
+                .filter(|c| c.owner == seat)
+                .map(|c| {
+                    let damage: Vec<String> = c.damage.iter().map(|(p, n)| format!("[{},{n}]", p.0)).collect();
+                    let name = self.commander_name(g, c.key);
+                    format!("[{},{},{},[{}]]", c.key, esc(&name), 2 * c.casts, damage.join(","))
+                })
+                .collect();
             let _ = write!(
                 o,
-                "{{\"life\":{},\"library\":{},\"lost\":{},\"pool\":[{}],\"counters\":[{}],\"hand\":[{}],\"graveyard\":[{}],\"top\":[{}],\"blessed\":{}}}",
+                "{{\"life\":{},\"library\":{},\"lost\":{},\"pool\":[{}],\"counters\":[{}],\"hand\":[{}],\"graveyard\":[{}],\"top\":[{}],\"blessed\":{},\"command\":[{}],\"commanders\":[{}]}}",
                 p.life,
                 p.library,
                 p.lost,
@@ -459,7 +497,9 @@ impl Session {
                 objs(&p.hand),
                 objs(&p.graveyard),
                 objs(p.top.as_slice()),
-                p.blessed
+                p.blessed,
+                objs(&command),
+                commanders.join(",")
             );
         }
         let _ = write!(
@@ -524,6 +564,7 @@ impl Session {
                     .battlefield
                     .iter()
                     .chain(&v.stack)
+                    .chain(&v.command)
                     .chain(v.players.iter().flat_map(|pl| pl.hand.iter().filter(|x| x.card.is_some())))
                     .map(|x| x.id)
                     .collect();

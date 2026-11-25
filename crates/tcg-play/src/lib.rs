@@ -133,18 +133,54 @@ impl Pool {
     }
 }
 
-/// A deck list: lines of `N Name` (or `Name`); `#` comments.
-pub fn parse_deck(pool: &Pool, text: &str) -> Result<Vec<CardId>, String> {
-    let mut out = Vec::new();
-    for line in text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
-        let (n, name) = match line.split_once(' ') {
+/// A deck list: lines of `N Name` (or `Name`); `#` comments. `Commander: Name` designates a commander
+/// (903.3; two for partners), as does a line under a `Commander` heading (ended by a blank line or another
+/// heading), as deck sites export it.
+pub struct DeckList {
+    pub deck: Vec<CardId>,
+    pub commanders: Vec<CardId>,
+}
+
+pub fn parse_deck(pool: &Pool, text: &str) -> Result<DeckList, String> {
+    let mut out = DeckList { deck: Vec::new(), commanders: Vec::new() };
+    let mut heading = false;
+    for line in text.lines().map(str::trim).filter(|l| !l.starts_with('#')) {
+        if line.is_empty() {
+            heading = false;
+            continue;
+        }
+        let word = line.trim_end_matches(':').to_ascii_lowercase();
+        match word.as_str() {
+            "commander" | "commanders" => {
+                heading = true;
+                continue;
+            }
+            "deck" | "main" | "mainboard" | "maindeck" => {
+                heading = false;
+                continue;
+            }
+            _ => {}
+        }
+        let named = line.split_once(':').filter(|(k, _)| k.trim().eq_ignore_ascii_case("commander"));
+        let (commander, entry) = match named {
+            Some((_, name)) => (true, name.trim()),
+            None => (heading, line),
+        };
+        let (n, name) = match entry.split_once(' ') {
             Some((n, rest)) if n.parse::<u32>().is_ok() => (n.parse::<u32>().unwrap(), rest.trim()),
-            _ => (1, line),
+            _ => (1, entry),
         };
         let id = pool.find(name).ok_or_else(|| format!("not a playable card: {name}"))?;
-        out.extend((0..n).map(|_| id));
+        let to = if commander { &mut out.commanders } else { &mut out.deck };
+        to.extend((0..n).map(|_| id));
     }
-    if out.is_empty() {
+    // A commander also listed with the others is one card (903.5b).
+    for c in out.commanders.clone() {
+        if let Some(i) = out.deck.iter().position(|d| *d == c) {
+            out.deck.remove(i);
+        }
+    }
+    if out.deck.is_empty() {
         return Err("empty deck".into());
     }
     Ok(out)
@@ -268,7 +304,15 @@ impl Session {
         let (head, rest) = cmd.split_once(|c: char| c.is_whitespace()).unwrap_or((cmd, ""));
         let r = match head {
             "pool" => Ok(self.pool_json()),
-            "random-deck" => Ok(self.random_deck(rest.trim().parse().unwrap_or(1))),
+            // `random-deck SEED [commander]`
+            "random-deck" => {
+                let mut f = rest.split_whitespace();
+                let seed = f.next().and_then(|x| x.parse().ok()).unwrap_or(1);
+                match f.next() {
+                    Some("commander") => self.random_commander_deck(seed),
+                    _ => Ok(self.random_deck(seed)),
+                }
+            }
             "new" => self.new_game(rest),
             "state" => self.state(rest.trim()),
             "mark" => {

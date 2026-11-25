@@ -9,6 +9,42 @@ impl Session {
         format!("{{\"deck\":{}}}", esc(&deck_text(&self.pool, &s.players[0].deck)))
     }
 
+    /// A random legal Commander deck: a legendary creature, 99 cards within its color identity (37 of them
+    /// basic lands), singleton.
+    pub(super) fn random_commander_deck(&self, seed: u64) -> Result<String, String> {
+        const BASICS: [&str; 5] = ["Plains", "Island", "Swamp", "Mountain", "Forest"];
+        let db = &self.pool.db;
+        let mut rng = Pcg64::new(u128::from(seed), 0xc0d);
+        let all = self.pool.playable();
+        let basics: Vec<CardId> = BASICS.iter().filter_map(|n| self.pool.find(n)).collect();
+        let is = |c: CardId, t| db.get(c).is_some_and(|d| d.has_type(t));
+        let leaders: Vec<CardId> = all
+            .iter()
+            .copied()
+            .filter(|&c| is(c, CardType::Creature) && db.can_be_commander(c) && db.color_identity(c) != 0)
+            .collect();
+        if leaders.is_empty() || basics.len() < 5 {
+            return Err("the pool has no commander".into());
+        }
+        let leader = leaders[rng.below(leaders.len() as u64) as usize];
+        let identity = db.color_identity(leader);
+        let mut cards: Vec<CardId> = all
+            .into_iter()
+            .filter(|&c| c != leader && !is(c, CardType::Land) && db.color_identity(c) & !identity == 0)
+            .collect();
+        let mut deck: Vec<CardId> = Vec::new();
+        while deck.len() < 62 && !cards.is_empty() {
+            deck.push(cards.swap_remove(rng.below(cards.len() as u64) as usize));
+        }
+        let colors: Vec<CardId> = (0..5).filter(|k| identity & (1 << k) != 0).map(|k| basics[k]).collect();
+        for i in 0..99 - deck.len() {
+            deck.push(colors[i % colors.len()]);
+        }
+        let name = &db.get(leader).expect("card").name;
+        let text = format!("Commander: {name}\n{}", deck_text(&self.pool, &deck));
+        Ok(format!("{{\"deck\":{}}}", esc(&text)))
+    }
+
     /// `new SEED` then a line `---` between the two deck lists.
     pub(super) fn new_game(&mut self, rest: &str) -> Result<String, String> {
         let (seed, decks) = rest.split_once('\n').ok_or("new SEED\\nDECK0\\n---\\nDECK1")?;
@@ -20,13 +56,24 @@ impl Session {
 
     pub(super) fn start(&mut self, seed: u64, d0: &str, d1: &str) -> Result<(), String> {
         let decks = [parse_deck(&self.pool, d0)?, parse_deck(&self.pool, d1)?];
+        // 903: a deck with a commander makes it a Commander game (40 life, deck construction checked).
+        let commander = decks.iter().any(|d| !d.commanders.is_empty());
+        if let Some(i) = decks.iter().position(|d| commander && d.commanders.is_empty()) {
+            return Err(format!("Player {}'s deck has no commander: choose one, or a Commander deck", i + 1));
+        }
         let setup = Setup {
-            players: decks.iter().map(|d| PlayerSetup::deck(d.clone())).collect(),
+            players: decks
+                .iter()
+                .map(|d| PlayerSetup { commanders: d.commanders.clone(), ..PlayerSetup::deck(d.deck.clone()) })
+                .collect(),
             seed,
             limits: Limits::default(),
-            options: Options::default(),
+            options: Options { commander: commander.then(tcg_kernel::CommanderOptions::default), ..Options::default() },
         };
-        let g = Game::new(self.pool.db.clone(), setup).map_err(|e| format!("{e:?}"))?;
+        let g = Game::new(self.pool.db.clone(), setup).map_err(|e| match e {
+            SetupError::Commander(e) => format!("Not a legal Commander deck: {e}"),
+            e => format!("{e:?}"),
+        })?;
         self.game = Some(g);
         self.seed = seed;
         self.decks = [d0.to_string(), d1.to_string()];
@@ -191,6 +238,7 @@ impl Session {
             .iter()
             .chain(&v.stack)
             .chain(&v.exile)
+            .chain(&v.command)
             .chain(v.players.iter().flat_map(|p| p.hand.iter().chain(&p.graveyard)));
         for o in all {
             if let Some(n) = self.obj_name(g, o) {
