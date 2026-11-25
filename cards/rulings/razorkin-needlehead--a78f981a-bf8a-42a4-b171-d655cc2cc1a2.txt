@@ -1,0 +1,5 @@
+name: Razorkin Needlehead
+oracle_id: a78f981a-bf8a-42a4-b171-d655cc2cc1a2
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): If a spell or ability causes an opponent to put cards into their hand without specifically using the word "draw," it's not a card drawn.

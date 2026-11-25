@@ -1,0 +1,10 @@
+(card "Nightscape Familiar"
+  (oracle-id "57296ea3-3c0d-49b7-bc08-0d0d8414e9ad")
+  (cost {1}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 1 1)
+  ; Blue spells and red spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (or (color blue) (color red)) (controlled-by you)) 1))
+  ; {1}{B}: Regenerate this creature.
+  (activated (cost {1}{B}) (regenerate this)))

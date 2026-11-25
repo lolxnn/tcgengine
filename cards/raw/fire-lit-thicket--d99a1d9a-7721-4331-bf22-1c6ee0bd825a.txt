@@ -1,0 +1,8 @@
+name: Fire-Lit Thicket
+oracle_id: d99a1d9a-7721-4331-bf22-1c6ee0bd825a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {R/G}, {T}: Add {R}{R}, {R}{G}, or {G}{G}.

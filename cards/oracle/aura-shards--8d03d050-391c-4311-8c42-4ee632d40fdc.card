@@ -1,0 +1,8 @@
+(card "Aura Shards"
+  (oracle-id "8d03d050-391c-4311-8c42-4ee632d40fdc")
+  (cost {1}{G}{W})
+  (types enchantment)
+  ; Whenever a creature you control enters, you may destroy target artifact or enchantment.
+  (triggered (enters x (and creature (controlled-by you)))
+    (target t (permanents (or artifact enchantment)))
+    (may :by you (destroy t))))

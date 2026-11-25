@@ -1,0 +1,8 @@
+name: Herd Heirloom
+oracle_id: 78b6dd40-c182-4037-a4d3-9fd012b2c584
+layout: normal
+mana_cost: {1}{G}
+type_line: Artifact
+oracle_text:
+  {T}: Add one mana of any color. Spend this mana only to cast a creature spell.
+  {T}: Until end of turn, target creature you control with power 4 or greater gains trample and "Whenever this creature deals combat damage to a player, draw a card."

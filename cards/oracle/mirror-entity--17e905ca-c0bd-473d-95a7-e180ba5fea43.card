@@ -1,0 +1,12 @@
+(card "Mirror Entity"
+  (oracle-id "17e905ca-c0bd-473d-95a7-e180ba5fea43")
+  (cost {2}{W})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 1 1)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; {X}: Until end of turn, creatures you control have base power and toughness X/X and gain all creature types.
+  (activated (cost {X})
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (set-base-pt x x) (all-creature-types)))))

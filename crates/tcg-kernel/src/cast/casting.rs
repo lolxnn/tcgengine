@@ -348,7 +348,9 @@ impl Game {
                     let delve = if has("delve") { self.state.player(c.player).graveyard.len() as u32 } else { 0 };
                     let max = max.max(self.mana_potential(c.player)) + convoke + delve;
                     // 601.2f: reductions may pay part of it (targets are chosen after: the best ones).
-                    let reduced = c.object.filter(|_| c.ability.is_none()).map_or(0, |o| {
+                    let less =
+                        if c.ability.is_some() { (-self.ability_cost_change(c.from).0).max(0) as u32 } else { 0 };
+                    let reduced = c.object.filter(|_| c.ability.is_none()).map_or(less, |o| {
                         self.casting_probe.set(Some(o));
                         self.target_pricing.set(Some(c.player));
                         let n = self.cost_change(o);
@@ -482,6 +484,7 @@ impl Game {
             // 601.2f–h: total cost, then pay it.
             3 => {
                 let object = c.object.expect("on the stack");
+                let mut activation = false;
                 let cost = match c.ability {
                     None => {
                         let mut cost = self
@@ -540,11 +543,13 @@ impl Game {
                         {
                             let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
                             let ctx = Ctx { this: c.from, you: c.player, it: None };
-                            let cost = if opts.special { cost.clone() } else { self.ability_cost(c.from, cost) };
-                            self.fix_cost(ctx, &env, cost)
+                            activation = !opts.special;
+                            self.fix_cost(ctx, &env, cost.clone())
                         }
-                        Ability::Activated { cost, opts, .. } if opts.special => cost.clone(),
-                        Ability::Activated { cost, .. } => self.ability_cost(c.from, cost),
+                        Ability::Activated { cost, opts, .. } => {
+                            activation = !opts.special;
+                            cost.clone()
+                        }
                         _ => Cost::default(),
                     },
                 };
@@ -602,6 +607,10 @@ impl Game {
                         m.add(&c);
                         cost.mana = Some(m);
                     }
+                }
+                // 601.2f: reductions apply to the whole cost, what was announced for {X} included.
+                if activation {
+                    cost = self.ability_cost(c.from, &cost);
                 }
                 let mut pay = PayFrame::new(c.player, Some(object), ctx, &cost, true, false);
                 // 702.51a: convoke applies to a spell's total cost (702.51b), not to an ability's.

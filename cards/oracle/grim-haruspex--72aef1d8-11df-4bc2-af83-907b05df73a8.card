@@ -1,0 +1,10 @@
+(card "Grim Haruspex"
+  (oracle-id "72aef1d8-11df-4bc2-af83-907b05df73a8")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 2)
+  ; Morph {B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {B})
+  ; Whenever another nontoken creature you control dies, draw a card.
+  (triggered (dies x (and creature other (not token) (controlled-by you))) (draw you 1)))

@@ -1,0 +1,9 @@
+(card "Fire-Lit Thicket"
+  (oracle-id "d99a1d9a-7721-4331-bf22-1c6ee0bd825a")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {R/G}, {T}: Add {R}{R}, {R}{G}, or {G}{G}.
+  (activated (cost {R/G} (tap))
+    (add-mana you (one-of R G))
+    (add-mana you (one-of R G))))

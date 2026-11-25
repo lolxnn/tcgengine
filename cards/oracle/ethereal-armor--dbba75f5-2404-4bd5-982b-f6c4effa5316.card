@@ -1,0 +1,13 @@
+(card "Ethereal Armor"
+  (oracle-id "dbba75f5-2404-4bd5-982b-f6c4effa5316")
+  (cost {W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1 for each enchantment you control and has first strike.
+  (static
+    (affect (enchanted)
+      (modify-pt (count (permanents (and enchantment (controlled-by you))))
+                 (count (permanents (and enchantment (controlled-by you)))))
+      (add-ability (keyword first-strike)))))

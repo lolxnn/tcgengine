@@ -1,0 +1,10 @@
+name: Arasta of the Endless Web
+oracle_id: 695eea46-1535-48c5-bbb6-0b8379e77bfc
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Legendary Enchantment Creature — Spider
+power/toughness: 3/5
+oracle_text:
+  Reach
+  Whenever an opponent casts an instant or sorcery spell, create a 1/2 green Spider creature token with reach.
+keywords: Reach

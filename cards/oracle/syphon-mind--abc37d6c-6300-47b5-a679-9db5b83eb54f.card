@@ -1,0 +1,12 @@
+(card "Syphon Mind"
+  (oracle-id "abc37d6c-6300-47b5-a679-9db5b83eb54f")
+  (cost {3}{B})
+  (types sorcery)
+  ; Each other player discards a card. You draw a card for each card discarded this way.
+  (spell
+    (as ds
+      (together
+        (for-each p (except (players) you)
+          (choose d (cards-in p hand) :by p :hidden)
+          (discard d))))
+    (draw you (count ds))))

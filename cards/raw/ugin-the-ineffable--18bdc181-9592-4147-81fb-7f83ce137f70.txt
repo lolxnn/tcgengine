@@ -1,0 +1,10 @@
+name: Ugin, the Ineffable
+oracle_id: 18bdc181-9592-4147-81fb-7f83ce137f70
+layout: normal
+mana_cost: {6}
+type_line: Legendary Planeswalker — Ugin
+loyalty: 4
+oracle_text:
+  Colorless spells you cast cost {2} less to cast.
+  +1: Exile the top card of your library face down and look at it. Create a 2/2 colorless Spirit creature token. When that token leaves the battlefield, put the exiled card into your hand.
+  −3: Destroy target permanent that's one or more colors.

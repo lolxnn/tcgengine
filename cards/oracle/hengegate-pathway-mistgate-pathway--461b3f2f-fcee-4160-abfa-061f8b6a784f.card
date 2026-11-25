@@ -1,0 +1,10 @@
+(card "Hengegate Pathway"
+  (oracle-id "461b3f2f-fcee-4160-abfa-061f8b6a784f")
+  (layout modal-dfc)
+  (types land)
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  (back-face "Mistgate Pathway"
+    (types land)
+    ; {T}: Add {U}.
+    (activated (cost (tap)) (add-mana you {U}))))

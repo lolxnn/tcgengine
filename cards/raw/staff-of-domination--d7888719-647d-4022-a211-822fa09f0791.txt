@@ -1,0 +1,11 @@
+name: Staff of Domination
+oracle_id: d7888719-647d-4022-a211-822fa09f0791
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {1}: Untap this artifact.
+  {2}, {T}: You gain 1 life.
+  {3}, {T}: Untap target creature.
+  {4}, {T}: Tap target creature.
+  {5}, {T}: Draw a card.

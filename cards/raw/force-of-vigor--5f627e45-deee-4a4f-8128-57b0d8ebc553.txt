@@ -1,0 +1,8 @@
+name: Force of Vigor
+oracle_id: 5f627e45-deee-4a4f-8128-57b0d8ebc553
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Instant
+oracle_text:
+  If it's not your turn, you may exile a green card from your hand rather than pay this spell's mana cost.
+  Destroy up to two target artifacts and/or enchantments.

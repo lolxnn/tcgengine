@@ -1,0 +1,6 @@
+name: Plumb the Forbidden
+oracle_id: b099fc54-cdbc-46cb-b4e4-7c2ca77b115b
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If you copy Plumb the Forbidden multiple times, each magecraft ability of a creature you control will trigger that many times.
+- 2021-04-16 (wotc): If you sacrifice a creature with a magecraft ability to cast Plumb the Forbidden, that creature's ability will not trigger.

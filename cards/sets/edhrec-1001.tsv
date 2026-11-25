@@ -1,0 +1,101 @@
+# n	oracle_id	name
+1	dba35ac5-7ad3-488a-a006-6b9a1d54eea5	Loxodon Warhammer
+2	75e09ac6-d789-4c4d-9aca-845d68f3899f	Windborn Muse
+3	583cdebe-0195-45be-bd2e-5765f07cb902	Mines of Moria
+4	bc14356c-3a1a-47af-9a6e-2b449de0331f	Kardur, Doomscourge
+5	63e596a2-9126-4af6-8782-c38687d664ad	Heliod, Sun-Crowned
+6	370c37f7-2484-40e8-8fd9-c10cf6f5d5f2	Manifold Key
+7	27ad3e00-6ffb-48f7-8469-8868d066d1e2	Serra Ascendant
+8	a4e5693f-12a0-451e-818d-d6efc7b4ed25	Decimate
+9	8c3495bf-02e7-4ad9-949d-92eb3d2b662a	Torbran, Thane of Red Fell
+10	68639a3d-2192-4921-8298-c76bb0cd6b02	Moldervine Reclamation
+11	69fc70b8-b143-4662-ac95-e2743037239d	Thriving Isle
+12	17e905ca-c0bd-473d-95a7-e180ba5fea43	Mirror Entity
+13	ace8e88e-ca6a-4bdf-8c6d-1b914fc00259	Monologue Tax
+14	5f627e45-deee-4a4f-8128-57b0d8ebc553	Force of Vigor
+15	d9abda7e-6ca2-42ea-ab24-c542e57014f1	Steelshaper's Gift
+16	bb27bfdf-fe8d-45bd-ad62-8118dce06eda	Rewind
+17	30ac68e6-160a-41f9-9f0f-0e0eef383150	Arcane Lighthouse
+18	04c7f4fe-2098-4311-866d-6733c08d5178	Nettlecyst
+19	2550099d-b3e2-4eb6-9f36-0fc412828ca6	Rivendell
+20	a78f981a-bf8a-42a4-b171-d655cc2cc1a2	Razorkin Needlehead
+21	695eea46-1535-48c5-bbb6-0b8379e77bfc	Arasta of the Endless Web
+22	3494a575-f68e-4e78-9f6b-142cd8a0edea	Combustible Gearhulk
+23	b3f2265b-dd65-4b74-8b74-35ee0b147617	Managorger Hydra
+24	7c777a41-e40a-4b40-96bf-8ddd5c12924c	Dictate of Erebos
+25	a77b5be2-f361-4135-ba25-670a74d268ac	Noxious Gearhulk
+26	8de3eabe-9a8f-4865-beef-a4888c081d39	Training Grounds
+27	cdf41cf4-4e77-453d-be5b-0abbbd358934	Castle Vantress
+28	fdba89eb-1cf5-46e6-9d09-1adb9bc40fcd	Yahenni, Undying Partisan
+29	d7888719-647d-4022-a211-822fa09f0791	Staff of Domination
+30	1b704798-0c69-4c18-ac7e-42933ce90028	Pest Infestation
+31	4b508087-99da-4eb1-8b12-29162f2ec85d	Swarmyard
+32	abc37d6c-6300-47b5-a679-9db5b83eb54f	Syphon Mind
+33	d9a10971-f32b-4978-952d-fed0a5bc9e36	Krosan Verge
+34	366a218e-84d3-4cf9-bbc8-f2f8ecce92a3	Herald of Secret Streams
+35	0fc64fd6-f057-4056-9dca-47accb7ff036	Sythis, Harvest's Hand
+36	3bc13640-03f8-4b19-b0a4-7e7cb5271c0c	Hour of Reckoning
+37	795b096a-2bce-4588-a2c9-abc5ea40dc0c	Enchantress's Presence
+38	78b6dd40-c182-4037-a4d3-9fd012b2c584	Herd Heirloom
+39	9575d7ce-f26d-4b90-87a3-6329e9799572	Abandoned Air Temple
+40	5ade11c0-41dd-4b6a-9f5b-c5903a3a0d7f	Elesh Norn, Mother of Machines
+41	7dd189f8-a23f-4b43-b0ef-fb174a9664ba	Destiny Spinner
+42	65d63518-3261-40b5-87b8-19c152b29ee3	Roiling Regrowth
+43	15fef45d-f1a9-49b2-abaa-fe77bb9d1afd	Lathliss, Dragon Queen
+44	e38b8ecb-e7ae-474d-b6a4-29cc1aa8ccd9	Unwind
+45	0370afa0-07d3-4787-8a5b-10272cb3a486	Oketra's Monument
+46	0452be2a-e97a-4269-a9e3-b616265ecb2e	Vivi Ornitier
+47	df4b5f7b-9d83-49b1-bd5e-77d0652eb34c	Jhoira's Familiar
+48	301d1d8e-d3fc-4010-8b29-4724fa0b31cd	Portal to Phyrexia
+49	3dcc35f3-74dc-46a8-8aa9-3411189f0547	Charismatic Conqueror
+50	47a785ed-8095-4685-8daa-02c4e2b0ffcd	Spellseeker
+51	8d03d050-391c-4311-8c42-4ee632d40fdc	Aura Shards
+52	38513660-260f-4663-b199-6473fa004a3b	Setessan Champion
+53	5277a68e-1ceb-4b40-8e10-3d0564f5d7be	Jace, Wielder of Mysteries
+54	b8f16311-be5a-4648-b024-849a61dff0bc	Ghalta, Stampede Tyrant
+55	9b6d3dcf-aa5a-4516-bd48-a0723e86bfd1	Door of Destinies
+56	82506e51-3fe1-446f-83c9-69e67583cefc	Slip Out the Back
+57	68418069-f615-40ef-ae0d-764192acae00	Krenko, Mob Boss
+58	358789f9-7d87-411d-919e-d597da665cbd	Stoneforge Mystic
+59	22f0dbbb-9d8d-42bc-8903-fc0b65e00952	Marvin, Murderous Mimic
+60	03efb4f3-b8e2-4441-824f-886dc40712c4	Mesmeric Orb
+61	34b90d3e-f48c-41ff-b3e4-5cab7a9cd597	Secret Rendezvous
+62	18bdc181-9592-4147-81fb-7f83ce137f70	Ugin, the Ineffable
+63	d1946630-e224-40db-8f0d-388b09622288	Thriving Heath
+64	63afc3d1-7653-476e-838f-fc18d4a62a21	Mishra's Bauble
+65	91fbb25b-8521-483f-88b0-77778d25f7fd	Castle Embereth
+66	660f370a-b25b-4ea5-b765-7abf96899c1c	The Darkness Crystal
+67	355ed7ef-bfa6-4538-99fb-a2d203eb7005	Damning Verdict
+68	380c367f-73ea-485f-a37b-5af0ba160893	Not Dead After All
+69	0eb11b2d-a397-48da-a0f3-9f0f83f42282	Tezzeret, Cruel Captain
+70	060deaff-44d6-4f03-9568-bcb7add80255	Drakuseth, Maw of Flames
+71	b0394cf2-12a0-4d4f-87e0-fe8937e6faff	Well of Lost Dreams
+72	05551d91-50c6-46d1-86a4-cd3d177d0923	Anim Pakal, Thousandth Moon
+73	97a84e9d-bfc4-4ca2-b1e8-908dba56ccdb	Lumra, Bellow of the Woods
+74	dbba75f5-2404-4bd5-982b-f6c4effa5316	Ethereal Armor
+75	ae7604bb-4818-45a3-960c-cf3d83f15964	Teferi, Time Raveler
+76	a0c47ab6-dfb4-46ee-a3f7-9e1521b4bb4b	Shalai, Voice of Plenty
+77	c45e96cb-2539-4e00-9fff-782a182c2f4b	Nezahal, Primal Tide
+78	7c209753-121b-4859-944b-4e33f885e777	Vilis, Broker of Blood
+79	727ca426-f4cc-4218-8ae5-8c427af2e816	Cragcrown Pathway // Timbercrown Pathway
+80	acc9c16a-5e72-43bd-87e1-56a16aa892f5	Haven of the Spirit Dragon
+81	f161111d-9747-47b3-bb10-3c8bded32e21	City of Traitors
+82	2251e34e-4ce8-4452-9dc6-d8cce8583996	Stock Up
+83	217062f5-96f1-454c-9507-17f34ef37070	Sheoldred's Edict
+84	b099fc54-cdbc-46cb-b4e4-7c2ca77b115b	Plumb the Forbidden
+85	050f5733-7c0b-4991-9a6c-7ea12ccf0ca9	Up the Beanstalk
+86	273f5483-b67e-4dd6-bba8-c0a047fa34d7	Crackle with Power
+87	7bd36106-04fe-481f-b16e-e076dcbb183b	Kalonian Hydra
+88	d99a1d9a-7721-4331-bf22-1c6ee0bd825a	Fire-Lit Thicket
+89	1b26a54f-6c27-4940-b77e-2a66175c5eff	Grasp of Fate
+90	f586ecb8-310c-4f40-a766-6a7ca46a254d	Flare of Duplication
+91	97db6c39-e690-49b6-93a6-e51b8dfad10b	Spore Frog
+92	64df560a-905f-45d1-bc70-14d99e3112d3	Windcrag Siege
+93	28c7c816-07e7-42fb-923c-bf149ba28b38	Luminous Broodmoth
+94	b3de29cb-7d7d-4566-b5bf-37e571bd5d78	Enduring Courage
+95	c178953c-3888-4edd-9d0c-265bd82b1d24	Glasspool Mimic // Glasspool Shore
+96	57296ea3-3c0d-49b7-bc08-0d0d8414e9ad	Nightscape Familiar
+97	79a71fe5-38ce-4bb5-aea0-c9b9a856d397	Mirrormade
+98	72aef1d8-11df-4bc2-af83-907b05df73a8	Grim Haruspex
+99	dc600c06-8239-409e-b53d-20f813a3f5e7	Grand Crescendo
+100	461b3f2f-fcee-4160-abfa-061f8b6a784f	Hengegate Pathway // Mistgate Pathway

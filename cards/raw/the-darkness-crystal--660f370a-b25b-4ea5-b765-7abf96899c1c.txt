@@ -1,0 +1,9 @@
+name: The Darkness Crystal
+oracle_id: 660f370a-b25b-4ea5-b765-7abf96899c1c
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Artifact
+oracle_text:
+  Black spells you cast cost {1} less to cast.
+  If a nontoken creature an opponent controls would die, instead exile it and you gain 2 life.
+  {4}{B}{B}, {T}: Put target creature card exiled with The Darkness Crystal onto the battlefield tapped under your control with two additional +1/+1 counters on it.

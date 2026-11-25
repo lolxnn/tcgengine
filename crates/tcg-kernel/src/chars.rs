@@ -1582,6 +1582,27 @@ impl Game {
     /// 602.2b, 601.2f: an activated ability's cost with the changes to its source's abilities
     /// applied to the generic part (not below {0}; with a min-one change, the mana not below one).
     pub(crate) fn ability_cost(&self, source: ObjectId, cost: &tcg_ir::Cost) -> tcg_ir::Cost {
+        let mut c = cost.clone();
+        let (n, min_one) = self.ability_cost_change(source);
+        if n != 0
+            && let Some(m) = c.mana.as_mut()
+        {
+            let others = m.colored.iter().sum::<u32>()
+                + m.colorless
+                + m.phyrexian.iter().sum::<u32>()
+                + m.hybrid.iter().chain(&m.twobrid).map(|&k| u32::from(k)).sum::<u32>();
+            let before = m.generic + others;
+            m.generic = m.generic.saturating_add_signed(n);
+            if min_one && before >= 1 && m.generic + others == 0 {
+                m.generic = 1;
+            }
+        }
+        c
+    }
+
+    /// The change to the generic part of the activation costs of `source`'s abilities, and whether it
+    /// can't take the mana below one.
+    pub(crate) fn ability_cost_change(&self, source: ObjectId) -> (i32, bool) {
         let changes = self.with_projection(|p| p.ability_cost_changes.clone());
         let mut n = 0i32;
         let mut min_one = false;
@@ -1591,18 +1612,7 @@ impl Game {
                 min_one |= *one;
             }
         }
-        let mut c = cost.clone();
-        if n != 0
-            && let Some(m) = c.mana.as_mut()
-        {
-            let before = m.generic + m.colored.iter().sum::<u32>();
-            m.generic = m.generic.saturating_add_signed(n);
-            let after = m.generic + m.colored.iter().sum::<u32>();
-            if min_one && before >= 1 && after == 0 {
-                m.generic = 1;
-            }
-        }
-        c
+        (n, min_one)
     }
 
     /// `Forbid` and replacement rules from the projection.

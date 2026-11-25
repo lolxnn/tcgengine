@@ -1,0 +1,11 @@
+name: Elesh Norn, Mother of Machines
+oracle_id: 5ade11c0-41dd-4b6a-9f5b-c5903a3a0d7f
+layout: normal
+mana_cost: {4}{W}
+type_line: Legendary Creature — Phyrexian Praetor
+power/toughness: 4/7
+oracle_text:
+  Vigilance
+  If a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  Permanents entering don't cause abilities of permanents your opponents control to trigger.
+keywords: Vigilance

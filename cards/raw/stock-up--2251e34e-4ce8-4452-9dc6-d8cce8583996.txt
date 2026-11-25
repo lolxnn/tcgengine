@@ -1,0 +1,7 @@
+name: Stock Up
+oracle_id: 2251e34e-4ce8-4452-9dc6-d8cce8583996
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Look at the top five cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.

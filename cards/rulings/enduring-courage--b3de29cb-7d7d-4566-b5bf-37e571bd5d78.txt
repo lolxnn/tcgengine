@@ -1,0 +1,7 @@
+name: Enduring Courage
+oracle_id: b3de29cb-7d7d-4566-b5bf-37e571bd5d78
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): A token that's a copy of Enduring Courage won't return to the battlefield when its last ability resolves.
+- 2024-09-20 (wotc): Dog and Glimmer are both creature types. Enduring Courage won't have those creature types when its last ability returns it to the battlefield because it won't be a creature.
+- 2024-09-20 (wotc): If a nontoken permanent that's a copy of Enduring Courage dies while it's a creature, it will return to the battlefield as an enchantment when its last ability resolves. It won't have any card types other than enchantment.

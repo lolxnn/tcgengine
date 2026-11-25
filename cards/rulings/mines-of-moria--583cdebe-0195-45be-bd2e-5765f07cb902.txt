@@ -1,0 +1,5 @@
+name: Mines of Moria
+oracle_id: 583cdebe-0195-45be-bd2e-5765f07cb902
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): The legendary creature must already be on the battlefield as the land enters the battlefield. If it enters the battlefield at the same time, the land will enter tapped.

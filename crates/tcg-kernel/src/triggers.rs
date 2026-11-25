@@ -150,6 +150,7 @@ fn kernel_only(e: &Event) -> bool {
         e,
         Event::AbilityTriggered { .. }
             | Event::TriggerStacked { .. }
+            | Event::ManaActivated { .. }
             | Event::TriggerEventChosen { .. }
             | Event::EndEffect { .. }
             | Event::Link { .. }

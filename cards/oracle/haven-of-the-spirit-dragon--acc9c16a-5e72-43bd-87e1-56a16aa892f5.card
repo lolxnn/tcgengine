@@ -1,0 +1,12 @@
+(card "Haven of the Spirit Dragon"
+  (oracle-id "acc9c16a-5e72-43bd-87e1-56a16aa892f5")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a Dragon creature spell.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :only (and spell creature (subtype dragon))))
+  ; {2}, {T}, Sacrifice this land: Return target Dragon creature card or Ugin planeswalker card from your graveyard to your hand.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+    (target t (cards-in you graveyard
+      (or (and creature (subtype dragon)) (and planeswalker (subtype ugin)))))
+    (move t :to hand)))

@@ -1,0 +1,9 @@
+name: Loxodon Warhammer
+oracle_id: dba35ac5-7ad3-488a-a006-6b9a1d54eea5
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +3/+0 and has trample and lifelink.
+  Equip {3}
+keywords: Equip

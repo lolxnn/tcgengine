@@ -1,0 +1,12 @@
+(card "Castle Vantress"
+  (oracle-id "cdf41cf4-4e77-453d-be5b-0abbbd358934")
+  (types land)
+  ; This land enters tapped unless you control an Island.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and (controlled-by you) (subtype island)))))
+      (modify tapped)))
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; {2}{U}{U}, {T}: Scry 2.
+  (activated (cost {2}{U}{U} (tap)) (scry you 2)))

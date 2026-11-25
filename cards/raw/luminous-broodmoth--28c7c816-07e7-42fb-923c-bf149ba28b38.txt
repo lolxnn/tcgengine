@@ -1,0 +1,10 @@
+name: Luminous Broodmoth
+oracle_id: 28c7c816-07e7-42fb-923c-bf149ba28b38
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Insect
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Whenever a creature you control without flying dies, return it to the battlefield under its owner's control with a flying counter on it.
+keywords: Flying

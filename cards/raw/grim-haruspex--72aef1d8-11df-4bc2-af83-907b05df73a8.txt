@@ -1,0 +1,10 @@
+name: Grim Haruspex
+oracle_id: 72aef1d8-11df-4bc2-af83-907b05df73a8
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Wizard
+power/toughness: 3/2
+oracle_text:
+  Morph {B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  Whenever another nontoken creature you control dies, draw a card.
+keywords: Morph

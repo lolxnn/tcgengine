@@ -1,0 +1,10 @@
+(card "Setessan Champion"
+  (oracle-id "38513660-260f-4663-b199-6473fa004a3b")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 1 3)
+  ; Constellation — Whenever an enchantment you control enters, put a +1/+1 counter on this creature and draw a card.
+  (triggered (enters x (and enchantment (controlled-by you)))
+    (put-counters this +1/+1 1)
+    (draw you 1)))

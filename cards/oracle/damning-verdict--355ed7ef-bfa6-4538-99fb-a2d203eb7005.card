@@ -1,0 +1,6 @@
+(card "Damning Verdict"
+  (oracle-id "355ed7ef-bfa6-4538-99fb-a2d203eb7005")
+  (cost {3}{W}{W})
+  (types sorcery)
+  ; Destroy all creatures with no counters on them.
+  (spell (destroy (permanents (and creature (not (counters any >= 1)))))))

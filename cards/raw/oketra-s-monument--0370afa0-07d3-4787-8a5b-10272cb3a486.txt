@@ -1,0 +1,8 @@
+name: Oketra's Monument
+oracle_id: 0370afa0-07d3-4787-8a5b-10272cb3a486
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact
+oracle_text:
+  White creature spells you cast cost {1} less to cast.
+  Whenever you cast a creature spell, create a 1/1 white Warrior creature token with vigilance.

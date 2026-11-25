@@ -1,0 +1,8 @@
+name: Anim Pakal, Thousandth Moon
+oracle_id: 05551d91-50c6-46d1-86a4-cd3d177d0923
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 1/2
+oracle_text:
+  Whenever you attack with one or more non-Gnome creatures, put a +1/+1 counter on Anim Pakal, then create X 1/1 colorless Gnome artifact creature tokens that are tapped and attacking, where X is the number of +1/+1 counters on Anim Pakal.

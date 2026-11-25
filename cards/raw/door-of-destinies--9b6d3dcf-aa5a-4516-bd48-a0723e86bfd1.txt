@@ -1,0 +1,9 @@
+name: Door of Destinies
+oracle_id: 9b6d3dcf-aa5a-4516-bd48-a0723e86bfd1
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  As this artifact enters, choose a creature type.
+  Whenever you cast a spell of the chosen type, put a charge counter on this artifact.
+  Creatures you control of the chosen type get +1/+1 for each charge counter on this artifact.

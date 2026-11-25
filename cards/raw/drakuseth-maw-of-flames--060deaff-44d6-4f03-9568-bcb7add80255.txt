@@ -1,0 +1,10 @@
+name: Drakuseth, Maw of Flames
+oracle_id: 060deaff-44d6-4f03-9568-bcb7add80255
+layout: normal
+mana_cost: {4}{R}{R}{R}
+type_line: Legendary Creature — Dragon
+power/toughness: 7/7
+oracle_text:
+  Flying
+  Whenever Drakuseth attacks, Drakuseth deals 4 damage to any target and 3 damage to each of up to two other targets.
+keywords: Flying

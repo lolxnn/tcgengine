@@ -1,0 +1,13 @@
+(card "Stock Up"
+  (oracle-id "2251e34e-4ce8-4452-9dc6-d8cce8583996")
+  (cost {2}{U})
+  (types sorcery)
+  ; Look at the top five cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.
+  (spell
+    (let top (top-of-library you 5))
+    (look-at you top)
+    (choose c top :by you :count 2 :hidden)
+    (move c :to hand)
+    (let rest (objects library (is top)))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom)))

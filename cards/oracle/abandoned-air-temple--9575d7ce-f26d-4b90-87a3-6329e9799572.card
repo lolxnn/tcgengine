@@ -1,0 +1,13 @@
+(card "Abandoned Air Temple"
+  (oracle-id "9575d7ce-f26d-4b90-87a3-6329e9799572")
+  (types land)
+  ; This land enters tapped unless you control a basic land.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and land (supertype basic) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  ; {3}{W}, {T}: Put a +1/+1 counter on each creature you control.
+  (activated (cost {3}{W} (tap))
+    (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))

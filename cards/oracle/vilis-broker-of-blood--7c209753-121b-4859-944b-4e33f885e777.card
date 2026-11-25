@@ -1,0 +1,15 @@
+(card "Vilis, Broker of Blood"
+  (oracle-id "7c209753-121b-4859-944b-4e33f885e777")
+  (cost {5}{B}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes demon)
+  (pt 8 8)
+  ; Flying
+  (keyword flying)
+  ; {B}, Pay 2 life: Target creature gets -1/-1 until end of turn.
+  (activated (cost {B} (pay-life 2))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -1 -1))))
+  ; Whenever you lose life, draw that many cards. (Damage causes loss of life.)
+  (triggered (loses-life q you :amount n) (draw you n)))

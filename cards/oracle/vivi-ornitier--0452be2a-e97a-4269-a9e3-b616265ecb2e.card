@@ -1,0 +1,14 @@
+(card "Vivi Ornitier"
+  (oracle-id "0452be2a-e97a-4269-a9e3-b616265ecb2e")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes wizard)
+  (pt 0 3)
+  ; {0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.
+  (activated (cost {0}) :your-turn :once-each-turn
+    (for-each i (power this) (add-mana you (one-of U R))))
+  ; Whenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent.
+  (triggered (casts s (not creature) :by you)
+    (put-counters this +1/+1 1)
+    (together (for-each p (opponents) (damage this 1 p)))))

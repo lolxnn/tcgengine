@@ -1,0 +1,17 @@
+(card "Charismatic Conqueror"
+  (oracle-id "3dcc35f3-74dc-46a8-8aa9-3411189f0547")
+  (cost {1}{W})
+  (types creature)
+  (subtypes vampire soldier)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever an artifact or creature an opponent controls enters untapped, they may tap that permanent. If they don't, you create a 1/1 white Vampire creature token with lifelink.
+  ; (A permanent that is tapped or gone can't be tapped, so the token is created: ruling.)
+  (triggered (enters x (and (or artifact creature) (not tapped)) :under (p (opponents)))
+    (if (holds x (not tapped))
+      (as t (may :by p (tap x)))
+      (if (not t)
+        (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors white) (pt 1 1) (keyword lifelink))))
+      :else
+      (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors white) (pt 1 1) (keyword lifelink))))))

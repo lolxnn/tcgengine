@@ -1,0 +1,7 @@
+name: Up the Beanstalk
+oracle_id: 050f5733-7c0b-4991-9a6c-7ea12ccf0ca9
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters and whenever you cast a spell with mana value 5 or greater, draw a card.

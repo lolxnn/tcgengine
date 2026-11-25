@@ -1,0 +1,10 @@
+(card "Oketra's Monument"
+  (oracle-id "0370afa0-07d3-4787-8a5b-10272cb3a486")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  ; White creature spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell creature (color white) (controlled-by you)) 1))
+  ; Whenever you cast a creature spell, create a 1/1 white Warrior creature token with vigilance.
+  (triggered (casts s creature :by you)
+    (create-tokens 1 (token "Warrior" (types creature) (subtypes warrior) (colors white) (pt 1 1) (keyword vigilance)))))

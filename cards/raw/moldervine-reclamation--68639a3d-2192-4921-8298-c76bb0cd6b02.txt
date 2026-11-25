@@ -1,0 +1,7 @@
+name: Moldervine Reclamation
+oracle_id: 68639a3d-2192-4921-8298-c76bb0cd6b02
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control dies, you gain 1 life and draw a card.

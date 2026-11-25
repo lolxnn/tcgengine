@@ -1,0 +1,9 @@
+(card "Slip Out the Back"
+  (oracle-id "82506e51-3fe1-446f-83c9-69e67583cefc")
+  (cost {U})
+  (types instant)
+  ; Put a +1/+1 counter on target creature. It phases out. (Treat it and anything attached to it as though they don't exist until its controller's next turn.)
+  (spell
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (phase-out t)))

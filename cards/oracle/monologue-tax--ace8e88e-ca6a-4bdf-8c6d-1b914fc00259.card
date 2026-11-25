@@ -1,0 +1,6 @@
+(card "Monologue Tax"
+  (oracle-id "ace8e88e-ca6a-4bdf-8c6d-1b914fc00259")
+  (cost {2}{W})
+  (types enchantment)
+  ; Whenever an opponent casts their second spell each turn, you create a Treasure token.
+  (triggered (casts s any :by (opponents)) :nth 2 (create-treasures 1)))

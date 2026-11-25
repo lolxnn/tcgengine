@@ -1,0 +1,8 @@
+(card "Hour of Reckoning"
+  (oracle-id "3bc13640-03f8-4b19-b0a4-7e7cb5271c0c")
+  (cost {4}{W}{W}{W})
+  (types sorcery)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Destroy all nontoken creatures.
+  (spell (destroy (permanents (and creature (not token))))))

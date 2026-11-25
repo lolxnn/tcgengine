@@ -1,0 +1,15 @@
+(card "Combustible Gearhulk"
+  (oracle-id "3494a575-f68e-4e78-9f6b-142cd8a0edea")
+  (cost {4}{R}{R})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 6 6)
+  ; First strike
+  (keyword first-strike)
+  ; When this creature enters, target opponent may have you draw three cards. If the player doesn't, you mill three cards, then this creature deals damage to that player equal to the total mana value of those cards.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (as did (may :by p (draw you 3)))
+    (if (not did)
+      (as m (mill you 3))
+      (damage this (sum-over c m (mana-value c)) p))))

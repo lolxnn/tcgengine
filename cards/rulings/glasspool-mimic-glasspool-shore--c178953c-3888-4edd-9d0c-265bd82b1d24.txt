@@ -1,0 +1,21 @@
+name: Glasspool Mimic // Glasspool Shore
+oracle_id: c178953c-3888-4edd-9d0c-265bd82b1d24
+source: Scryfall rulings API
+
+- 2020-09-25 (wotc): A modal double-faced card can't be transformed or be put onto the battlefield transformed. Ignore any instruction to transform a modal double-faced card or to put one onto the battlefield transformed.
+- 2020-09-25 (wotc): Any enters-the-battlefield abilities of the copied creature will trigger when Glasspool Mimic enters the battlefield. Any "as [this creature] enters the battlefield" or "[this creature] enters the battlefield with" abilities of the chosen creature will also work.
+- 2020-09-25 (wotc): Glasspool Mimic copies exactly what was printed on the original creature (unless that creature is copying something else or is a token; see below), except that it's also a Shapeshifter Rogue. It doesn't copy whether that creature is tapped or untapped, whether it has any counters on it or any Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, or so on. Most notably, if it copies a creature that's not normally a creature, it won't be a creature.
+- 2020-09-25 (wotc): If Glasspool Mimic isn't a creature, most likely because it copied a creature that was only temporarily a creature, it won't be a Shapeshifter Rogue, even if it becomes a creature later.
+- 2020-09-25 (wotc): If Glasspool Mimic somehow enters the battlefield at the same time as another creature, it can't become a copy of that creature. You may choose only a creature that's already on the battlefield.
+- 2020-09-25 (wotc): If an effect allows you to play a land or cast a spell from among a group of cards, you may play or cast a modal double-faced card with any face that fits the criteria of that effect.
+- 2020-09-25 (wotc): If an effect allows you to play a specific modal double-faced card, you may cast it as a spell or play it as a land, as determined by which face you choose to play. If an effect allows you to cast (rather than "play") a specific modal double-faced card, you can't play it as a land.
+- 2020-09-25 (wotc): If an effect instructs a player to choose a card name, the name of either face may be chosen. If that effect or a linked ability refers to a spell with the chosen name being cast and/or a land with the chosen name being played, it considers only the chosen name, not the other face's name.
+- 2020-09-25 (wotc): If an effect puts a double-faced card onto the battlefield, it enters with its front face up. If that front face can't be put onto the battlefield, it doesn't enter the battlefield.
+- 2020-09-25 (wotc): If another creature becomes a copy of Glasspool Mimic, that creature is also a Shapeshifter Rogue.
+- 2020-09-25 (wotc): If the chosen creature is a token, Glasspool Mimic copies the original characteristics of that token as stated by the effect that put the token onto the battlefield. Glasspool Mimic doesn't become a token in this case.
+- 2020-09-25 (wotc): If the chosen creature is copying something else (for example, if the chosen creature is another Glasspool Mimic), then Glasspool Mimic enters the battlefield as whatever the chosen creature copied.
+- 2020-09-25 (wotc): If the copied creature has {X} in its mana cost, X is considered to be 0.
+- 2020-09-25 (wotc): In the Commander variant, a double-faced card's color identity is determined by the mana costs and mana symbols in the rules text of both faces combined. If either face has a color indicator or basic land type, those are also considered.
+- 2020-09-25 (wotc): The mana value of a modal double-faced card is based on the characteristics of the face that's being considered. On the stack and battlefield, consider whichever face is up. In all other zones, consider only the front face. This is different than how the mana value of a transforming double-faced card is determined.
+- 2020-09-25 (wotc): There is a single triangle icon in the top left corner of the front face. There is a double triangle icon in the top left corner of the back face.
+- 2020-09-25 (wotc): To determine whether it is legal to play a modal double-faced card, consider only the characteristics of the face you're playing and ignore the other face's characteristics.

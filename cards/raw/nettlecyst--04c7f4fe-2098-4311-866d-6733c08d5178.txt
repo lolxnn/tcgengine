@@ -1,0 +1,10 @@
+name: Nettlecyst
+oracle_id: 04c7f4fe-2098-4311-866d-6733c08d5178
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  Equipped creature gets +1/+1 for each artifact and/or enchantment you control.
+  Equip {2}
+keywords: Equip, Living weapon

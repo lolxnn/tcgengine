@@ -1,0 +1,6 @@
+name: Drakuseth, Maw of Flames
+oracle_id: 060deaff-44d6-4f03-9568-bcb7add80255
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): You can't choose the same target multiple times to have it be dealt 6, 7, or 10 damage.
+- 2023-07-28 (wotc): If Drakuseth attacks a planeswalker and that planeswalker is reduced to 0 loyalty from the damage caused by Drakuseth's ability, Drakuseth continues to attack. It can be blocked, and it won't deal any combat damage if it's not blocked. The same is true if Drakuseth attacks a battle and that battle is reduced to 0 defense from the damage caused by Drakuseth's ability.

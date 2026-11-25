@@ -1,0 +1,14 @@
+(card "Staff of Domination"
+  (oracle-id "d7888719-647d-4022-a211-822fa09f0791")
+  (cost {3})
+  (types artifact)
+  ; {1}: Untap this artifact.
+  (activated (cost {1}) (untap this))
+  ; {2}, {T}: You gain 1 life.
+  (activated (cost {2} (tap)) (gain-life you 1))
+  ; {3}, {T}: Untap target creature.
+  (activated (cost {3} (tap)) (target t creature-permanent) (untap t))
+  ; {4}, {T}: Tap target creature.
+  (activated (cost {4} (tap)) (target t creature-permanent) (tap t))
+  ; {5}, {T}: Draw a card.
+  (activated (cost {5} (tap)) (draw you 1)))

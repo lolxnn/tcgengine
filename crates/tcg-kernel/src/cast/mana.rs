@@ -170,7 +170,7 @@ impl Game {
                         0 => 0x3f,
                         m => m,
                     };
-                    sources.push((cost.mana, made));
+                    sources.push((cost.mana.and_then(|_| self.ability_cost(q, cost).mana), made));
                 }
             }
         }
@@ -231,18 +231,21 @@ impl Game {
                     && is_mana_ability(program)
                     && !opts.loyalty
                     && (can_tap || !cost.parts.contains(&CostPart::Tap))
+                    // 602.5b: "activate only during your turn", "only once each turn".
+                    && !(opts.your_turn && p != st.active())
+                    && !(opts.once_each_turn && st.activated_this_turn(o, i))
                     // 605.3a: its other costs must be payable (no mana: no recursion). A mana cost is
                     // bounded without recursion: the pool and the other untapped sources that cost no
                     // mana must cover its amount (Mossfire Valley's {1} with nothing to pay it:
                     // census r2, the simulator's session test).
-                    && cost.mana.as_ref().is_none_or(|m| {
+                    && cost.mana.and_then(|_| self.ability_cost(o, cost).mana).is_none_or(|m| {
                         let need = m.generic + m.colored.iter().sum::<u32>();
                         (need == 0 || self.mana_on_hand(p, o) >= need)
                             // 107.4e: a filter land's hybrid symbol takes mana of its colors (two
                             // filter lands and no such mana were offered and cancelled forever).
                             && (m.hybrid.iter().all(|&n| n == 0)
                                 || self.wild_mana(p, Some(o)) > 0
-                                || Self::symbols_in(m, self.colors_on_hand(p, o)))
+                                || Self::symbols_in(&m, self.colors_on_hand(p, o)))
                     })
                     && (cost.mana.is_some()
                         || cost.parts.iter().all(|x| matches!(x, CostPart::Tap))
@@ -260,12 +263,12 @@ impl Game {
     }
 
     /// A mana ability's cost (an intrinsic one is {T}, 305.6).
-    pub(super) fn mana_ability_cost(&self, a: ManaAbility) -> Cost {
+    pub(super) fn mana_ability_cost(&self, source: ObjectId, a: ManaAbility) -> Cost {
         match a {
             ManaAbility::Intrinsic(_) => Cost { mana: None, parts: alloc::vec![CostPart::Tap] },
             ManaAbility::Printed { card, ability } => {
                 match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
-                    Some(Ability::Activated { cost, .. }) => cost.clone(),
+                    Some(Ability::Activated { cost, .. }) => self.ability_cost(source, cost),
                     _ => Cost::default(),
                 }
             }
@@ -767,7 +770,7 @@ impl Game {
                     unknown = true;
                 }
             }
-            let cost = self.mana_ability_cost(a);
+            let cost = self.mana_ability_cost(o, a);
             if !cost.parts.contains(&CostPart::Tap) {
                 // It can be activated as long as its cost can be paid (605.3a; Urza taps each
                 // artifact): how often isn't known, unless it sacrifices itself.

@@ -387,6 +387,7 @@ cost/adventure/AdventureCardsTest.java::testCastTreatsToShare
 cost/adventure/AdventureCardsTest.java::testCastTreatsToShareAndCounter
 cost/adventure/AdventureCardsTest.java::testCastTreatsToShareAndCuriousPair
 cost/adventure/AdventureCardsTest.java::testCastTreatsToShareWithMelek
+cost/adventure/AdventureCardsTest.java::testCastTreatsToShareWithTeferiTimeRaveler
 cost/adventure/AdventureCardsTest.java::testMultipleAdventures
 cost/adventure/AdventureCardsTest.java::test_Cascade_CuriousPair
 cost/adventure/AdventureCardsTest.java::test_Cascade_FlaxenIntruder
@@ -408,6 +409,7 @@ cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ExileAsSecondSideAndR
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ManaValue_MDFC_TargetingWithManaValueFilter_FrontSide
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_PlayFromNonHand_GraveyardByFlashback
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Playable_AsLand
+cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Single_GlasspoolMimic_NormalPlay
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Single_MalakirRebirth
 cost/modification/CostModificationTest.java::AnimarSoulOfElementsTest
 cost/modification/CostModificationTest.java::testCostReductionWithManaSourceRestrictionWorking
@@ -665,6 +667,7 @@ single/eld/DoomForetoldTest.java::test_Simple_OpponentCantSacrifice
 single/eld/DoomForetoldTest.java::test_Simple_Sac_It
 single/eld/RobberOfTheRichTest.java::testRobber
 single/eld/RobberOfTheRichTest.java::testRobberWithOtherRogue
+single/eld/TorbranThaneOfRedFellTest.java::basicTest
 single/ema/DeathriteShamanTest.java::manaAbility
 single/emn/TreeOfPerditionTest.java::testTreeOfPerditionBouncedAndReplayed
 single/emn/TreeOfPerditionTest.java::testTreeOfPerditionOnlyGainsToughnessEqualToLife
@@ -982,6 +985,8 @@ single/ogw/ThoughtKnotSeerTest.java::testThoughtKnotSeerBouncedReflectorMage
 single/ogw/ThoughtKnotSeerTest.java::testThoughtKnotSeerBouncedUnsummon
 single/ogw/ThoughtKnotSeerTest.java::testThoughtKnotSeerDestroyed
 single/ogw/ThoughtKnotSeerTest.java::testThoughtKnotSeerExiled
+single/one/EleshNornMotherOfMachinesTest.java::test_EleshNorn_DoNotStopBloodghast
+single/one/EleshNornMotherOfMachinesTest.java::test_EleshNorn_PreventEtb
 single/ons/GratuitousViolenceTest.java::testDoublesDamageFromCreatures
 single/ons/GratuitousViolenceTest.java::testIgnoresInstants
 single/ons/GratuitousViolenceTest.java::testIgnoresNonCreatures

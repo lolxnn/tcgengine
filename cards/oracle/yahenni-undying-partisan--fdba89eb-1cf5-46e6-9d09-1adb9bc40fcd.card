@@ -1,0 +1,14 @@
+(card "Yahenni, Undying Partisan"
+  (oracle-id "fdba89eb-1cf5-46e6-9d09-1adb9bc40fcd")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes aetherborn vampire)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Whenever a creature an opponent controls dies, put a +1/+1 counter on Yahenni.
+  (triggered (dies x (and creature (controlled-by (opponents)))) (put-counters this +1/+1 1))
+  ; Sacrifice another creature: Yahenni gains indestructible until end of turn.
+  (activated (cost (sacrifice s (permanents (and creature other (controlled-by you)))))
+    (effect :end-of-turn (affect this (add-ability (keyword indestructible))))))

@@ -1,0 +1,11 @@
+name: Yahenni, Undying Partisan
+oracle_id: fdba89eb-1cf5-46e6-9d09-1adb9bc40fcd
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Aetherborn Vampire
+power/toughness: 2/2
+oracle_text:
+  Haste
+  Whenever a creature an opponent controls dies, put a +1/+1 counter on Yahenni.
+  Sacrifice another creature: Yahenni gains indestructible until end of turn.
+keywords: Haste

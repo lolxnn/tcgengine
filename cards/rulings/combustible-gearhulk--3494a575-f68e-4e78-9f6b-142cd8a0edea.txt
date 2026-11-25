@@ -1,0 +1,7 @@
+name: Combustible Gearhulk
+oracle_id: 3494a575-f68e-4e78-9f6b-142cd8a0edea
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): If any of the cards put into your graveyard have {X} in their mana cost, X is considered to be 0.
+- 2016-09-20 (wotc): If you have fewer than three cards in your library, the opponent may choose to have you draw three cards. If so, you'll lose the game as state-based actions are performed.
+- 2016-09-20 (wotc): While Combustible Gearhulk's triggered ability is resolving, no player may take any actions other than those specified by the Gearhulk. Once the opponent makes a choice, players can't cast spells or activate abilities until after the cards are drawn or put into the graveyard and damage has been dealt (if applicable).

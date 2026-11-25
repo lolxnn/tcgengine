@@ -1,0 +1,10 @@
+name: Serra Ascendant
+oracle_id: 27ad3e00-6ffb-48f7-8469-8868d066d1e2
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Monk
+power/toughness: 1/1
+oracle_text:
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  As long as you have 30 or more life, this creature gets +5/+5 and has flying.
+keywords: Lifelink

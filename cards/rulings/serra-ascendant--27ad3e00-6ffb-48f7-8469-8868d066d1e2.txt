@@ -1,0 +1,6 @@
+name: Serra Ascendant
+oracle_id: 27ad3e00-6ffb-48f7-8469-8868d066d1e2
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If Serra Ascendant is dealt damage at the same time that you gain life (most likely because it dealt combat damage to a creature blocking or blocked by it), and your life total becomes 30 or greater, apply its last effect before considering whether or not the damage dealt to it is lethal.
+- 2017-11-17 (wotc): In a Two-Headed Giant game, anything that cares about your life total checks your team’s life total. Serra Ascendant gets +5/+5 and has flying as long as your team has 30 or more life.

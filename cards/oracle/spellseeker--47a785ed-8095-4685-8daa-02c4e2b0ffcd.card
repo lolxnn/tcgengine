@@ -1,0 +1,13 @@
+(card "Spellseeker"
+  (oracle-id "47a785ed-8095-4685-8daa-02c4e2b0ffcd")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; When this creature enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (and (or instant sorcery) (mana-value <= 2)) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

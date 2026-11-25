@@ -1,0 +1,7 @@
+name: Marvin, Murderous Mimic
+oracle_id: 22f0dbbb-9d8d-42bc-8903-fc0b65e00952
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): If an activated ability of a creature you control that doesn't have the same name as Marvin references the card it's printed on by name, treat Marvin's version of that ability as though it referenced Marvin instead. For example, say you control Marvin as well as Floodpits Drowner (which has the ability "{1}{U}, {T}: Shuffle Floodpits Drowner and target creature with a stun counter on it into their owners' libraries."). You would treat Marvin's version of the ability as though it said "{1}{U}, {T}: Shuffle Marvin, Murderous Mimic and target creature with a stun counter on it into their owners' libraries."
+- 2024-09-20 (wotc): Marvin gains only activated abilities. It doesn't gain triggered abilities or static abilities. Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keywords are activated abilities and may have colons in their reminder text.
+- 2024-09-20 (wotc): Once one of Marvin's abilities has been activated, it doesn't matter if the other creature you control with that ability leaves the battlefield; the ability still resolves.

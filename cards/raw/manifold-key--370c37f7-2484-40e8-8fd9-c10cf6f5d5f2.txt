@@ -1,0 +1,8 @@
+name: Manifold Key
+oracle_id: 370c37f7-2484-40e8-8fd9-c10cf6f5d5f2
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Untap another target artifact.
+  {3}, {T}: Target creature can't be blocked this turn.

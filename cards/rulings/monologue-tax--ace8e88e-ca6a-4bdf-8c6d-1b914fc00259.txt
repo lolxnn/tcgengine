@@ -1,0 +1,7 @@
+name: Monologue Tax
+oracle_id: ace8e88e-ca6a-4bdf-8c6d-1b914fc00259
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): It doesn't matter if Monologue Tax was on the battlefield for the first spell. It also doesn't matter if that first spell resolved or not.
+- 2021-04-16 (wotc): Nothing special happens on the third spell, fourth spell, and so on.
+- 2021-04-16 (wotc): The ability can trigger once each turn for each opponent.

@@ -1,0 +1,5 @@
+name: Rivendell
+oracle_id: 2550099d-b3e2-4eb6-9f36-0fc412828ca6
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): The legendary creature must already be on the battlefield as the land enters the battlefield. If it enters the battlefield at the same time, the land will enter tapped.

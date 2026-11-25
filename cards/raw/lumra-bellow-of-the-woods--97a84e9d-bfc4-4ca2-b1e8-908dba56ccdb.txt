@@ -1,0 +1,11 @@
+name: Lumra, Bellow of the Woods
+oracle_id: 97a84e9d-bfc4-4ca2-b1e8-908dba56ccdb
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Legendary Creature — Elemental Bear
+power/toughness: */*
+oracle_text:
+  Reach, vigilance
+  Lumra's power and toughness are each equal to the number of lands you control.
+  When Lumra enters, mill four cards. Then return all land cards from your graveyard to the battlefield tapped.
+keywords: Reach, Vigilance, Mill

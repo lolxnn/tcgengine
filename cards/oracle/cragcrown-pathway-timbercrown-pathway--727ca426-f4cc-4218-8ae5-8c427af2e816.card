@@ -1,0 +1,10 @@
+(card "Cragcrown Pathway"
+  (oracle-id "727ca426-f4cc-4218-8ae5-8c427af2e816")
+  (layout modal-dfc)
+  (types land)
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  (back-face "Timbercrown Pathway"
+    (types land)
+    ; {T}: Add {G}.
+    (activated (cost (tap)) (add-mana you {G}))))

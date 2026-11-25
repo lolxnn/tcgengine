@@ -98,6 +98,8 @@ pub(crate) struct ProposeFrame {
     after: Vec<Additional>,
     /// The `instead` programs whose move is part of this batch, to go on once it is applied.
     later: Vec<ProgFrame>,
+    /// 702.15e: per source with lifelink, the life its damage of this batch gains: one event.
+    gains: Vec<(ObjectId, PlayerId, u32, Cause)>,
 }
 
 /// 615.5: one prevention effect's additional effect. The effect is applied once to all the
@@ -132,7 +134,7 @@ impl ProposeFrame {
                 aura_asked: false,
             })
             .collect();
-        ProposeFrame { queue, done: Vec::new(), wait: None, after: Vec::new(), later: Vec::new() }
+        ProposeFrame { queue, done: Vec::new(), wait: None, after: Vec::new(), later: Vec::new(), gains: Vec::new() }
     }
 }
 
@@ -301,6 +303,13 @@ impl Game {
         loop {
             if self.state.outcome().is_some() {
                 return Next::Pop;
+            }
+            // 120.3f, 702.15e: once all the batch's damage is settled, what each source with lifelink
+            // gains (to its blocker and the player it tramples over: one event, 119.9).
+            if !f.gains.is_empty() && !f.queue.iter().any(|p| matches!(p.event, Event::Damage { .. })) {
+                for (_, player, amount, cause) in core::mem::take(&mut f.gains) {
+                    f.queue.push(Pend::new(cause, Event::LifeGain { player, amount }));
+                }
             }
             if !f.after.is_empty() && !f.queue.iter().any(|p| matches!(p.event, Event::Damage { .. })) {
                 let a = f.after.remove(0);
@@ -559,6 +568,17 @@ impl Game {
                     let p = f.queue.remove(0);
                     // 120.3: damage's results join the batch and go through this step too.
                     let mut results = self.damage_results(&p.event);
+                    // 120.3f: damage from a source with lifelink causes its controller to gain that
+                    // much life. 608.2h: a source that left is read as it last existed.
+                    if let Event::Damage { source, amount, .. } = p.event
+                        && let Some(c) = self.chars_or_lki(source)
+                        && c.has("lifelink")
+                    {
+                        match f.gains.iter_mut().find(|g| g.0 == source) {
+                            Some(g) => g.2 += amount,
+                            None => f.gains.push((source, c.controller, amount, p.cause)),
+                        }
+                    }
                     // 306.5b: a planeswalker enters with loyalty counters (a replaceable companion).
                     // 712.11a: entering transformed, the back face's (Grist; found by XMage: it read
                     // the front's, none, and the planeswalker died). A copy has what it copies' (707.2).
@@ -1360,12 +1380,7 @@ impl Game {
                 amount: *amount,
             });
         }
-        // 120.3f: damage from a source with lifelink causes its controller to gain that much life.
-        // 608.2h: a source that left the battlefield is read as it last existed.
-        let lifelink = self.chars_or_lki(*source).map(|c| (c.has("lifelink"), c.controller));
-        if let Some((true, controller)) = lifelink {
-            out.push(Event::LifeGain { player: controller, amount: *amount });
-        }
+        // (Lifelink's gain, 120.3f: `step_propose`, once for the batch.)
         out
     }
 }

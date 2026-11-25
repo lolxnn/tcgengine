@@ -1,0 +1,12 @@
+(card "Torbran, Thane of Red Fell"
+  (oracle-id "8c3495bf-02e7-4ad9-949d-92eb3d2b662a")
+  (cost {1}{R}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dwarf noble)
+  (pt 2 4)
+  ; If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.
+  (static (replace (dealt-damage :source (s (and (color red) (controlled-by you))) :to-player (p (opponents)) :amount n)
+    (modify (amount (+ n 2)))))
+  (static (replace (dealt-damage :source (s (and (color red) (controlled-by you))) :to-object (o (controlled-by (opponents))) :amount n)
+    (modify (amount (+ n 2))))))

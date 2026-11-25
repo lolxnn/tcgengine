@@ -1,0 +1,17 @@
+(card "Lathliss, Dragon Queen"
+  (oracle-id "15fef45d-f1a9-49b2-abaa-fe77bb9d1afd")
+  (cost {4}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; Whenever another nontoken Dragon you control enters, create a 5/5 red Dragon creature token with flying.
+  (triggered (enters x (and (subtype dragon) other (not token) (controlled-by you)))
+    (create-tokens 1
+      (token "Dragon" (types creature) (subtypes dragon) (colors red) (pt 5 5) (keyword flying))))
+  ; {1}{R}: Dragons you control get +1/+0 until end of turn.
+  (activated (cost {1}{R})
+    (effect :end-of-turn
+      (affect (permanents (and (subtype dragon) (controlled-by you))) (modify-pt 1 0)))))

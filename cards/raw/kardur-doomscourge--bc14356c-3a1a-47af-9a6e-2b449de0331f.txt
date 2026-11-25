@@ -1,0 +1,9 @@
+name: Kardur, Doomscourge
+oracle_id: bc14356c-3a1a-47af-9a6e-2b449de0331f
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Legendary Creature — Demon Berserker
+power/toughness: 4/3
+oracle_text:
+  When Kardur enters, until your next turn, creatures your opponents control attack each combat if able and attack a player other than you if able.
+  Whenever an attacking creature dies, each opponent loses 1 life and you gain 1 life.

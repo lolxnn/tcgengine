@@ -1,0 +1,11 @@
+(card "Krenko, Mob Boss"
+  (oracle-id "68418069-f615-40ef-ae0d-764192acae00")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 3 3)
+  ; {T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control.
+  (activated (cost (tap))
+    (create-tokens (count (permanents (and (subtype goblin) (controlled-by you))))
+      (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

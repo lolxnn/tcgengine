@@ -1,0 +1,16 @@
+(card "Destiny Spinner"
+  (oracle-id "7dd189f8-a23f-4b43-b0ef-fb174a9664ba")
+  (cost {1}{G})
+  (types enchantment creature)
+  (subtypes human)
+  (pt 2 3)
+  ; Creature and enchantment spells you control can't be countered.
+  (static (affect (spells (and (or creature enchantment) (controlled-by you))) (cant-be-countered)))
+  ; {3}{G}: Target land you control becomes an X/X Elemental creature with trample and haste until end of turn, where X is the number of enchantments you control. It's still a land.
+  ; (X is fixed as the ability resolves, ruling.)
+  (activated (cost {3}{G})
+    (target t (permanents (and land (controlled-by you))))
+    (let n (count (permanents (and enchantment (controlled-by you)))))
+    (effect :end-of-turn
+      (affect t (add-types creature) (add-subtypes elemental) (set-base-pt n n)
+        (add-ability (keyword trample)) (add-ability (keyword haste))))))

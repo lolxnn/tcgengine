@@ -1,0 +1,5 @@
+name: Kalonian Hydra
+oracle_id: 7bd36106-04fe-481f-b16e-e076dcbb183b
+source: Scryfall rulings API
+
+- 2013-07-01 (wotc): To double the number of +1/+1 counters on a creature, determine how many +1/+1 counters are on the creature and put that many more on it. Effects that interact with counters (such as the one created by Corpsejack Menace's ability) may change the number of counters ultimately put on the creature.

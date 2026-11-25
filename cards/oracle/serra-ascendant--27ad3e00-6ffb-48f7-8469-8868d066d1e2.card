@@ -1,0 +1,11 @@
+(card "Serra Ascendant"
+  (oracle-id "27ad3e00-6ffb-48f7-8469-8868d066d1e2")
+  (cost {W})
+  (types creature)
+  (subtypes human monk)
+  (pt 1 1)
+  ; Lifelink
+  (keyword lifelink)
+  ; As long as you have 30 or more life, this creature gets +5/+5 and has flying.
+  (static :if (>= (life you) 30)
+    (affect this (modify-pt 5 5) (add-ability (keyword flying)))))

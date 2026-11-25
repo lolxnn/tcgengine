@@ -1,0 +1,7 @@
+name: Setessan Champion
+oracle_id: 38513660-260f-4663-b199-6473fa004a3b
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): A constellation ability triggers whenever an enchantment enters the battlefield under your control for any reason. Enchantments with other card types, such as enchantment creatures, will also cause constellation abilities to trigger.
+- 2020-01-24 (wotc): An Aura spell that has an illegal target when it tries to resolve doesn't resolve and is instead put into its owner's graveyard. It doesn't enter the battlefield, so constellation abilities don't trigger.
+- 2020-01-24 (wotc): If Setessan Champion leaves the battlefield after its ability has triggered, you still draw a card even though you won't put a +1/+1 counter on Setessan Champion.

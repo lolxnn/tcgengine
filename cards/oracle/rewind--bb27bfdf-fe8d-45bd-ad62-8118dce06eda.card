@@ -1,0 +1,10 @@
+(card "Rewind"
+  (oracle-id "bb27bfdf-fe8d-45bd-ad62-8118dce06eda")
+  (cost {2}{U}{U})
+  (types instant)
+  ; Counter target spell. Untap up to four lands.
+  (spell
+    (target t (spells any))
+    (counter t)
+    (choose ls (permanents land) :by you :up-to 4)
+    (untap ls)))

@@ -1,0 +1,6 @@
+name: Noxious Gearhulk
+oracle_id: a77b5be2-f361-4135-ba25-670a74d268ac
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): If the target creature has indestructible, it isn't destroyed this way and you won't gain life. If it is destroyed but put into a zone other than a graveyard, you'll gain life.
+- 2016-09-20 (wotc): Use the toughness of the creature as it last existed on the battlefield to determine how much life to gain.

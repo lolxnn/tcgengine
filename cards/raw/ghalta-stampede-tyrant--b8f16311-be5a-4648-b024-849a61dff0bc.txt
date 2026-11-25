@@ -1,0 +1,10 @@
+name: Ghalta, Stampede Tyrant
+oracle_id: b8f16311-be5a-4648-b024-849a61dff0bc
+layout: normal
+mana_cost: {5}{G}{G}{G}
+type_line: Legendary Creature — Elder Dinosaur
+power/toughness: 12/12
+oracle_text:
+  Trample
+  When Ghalta enters, put any number of creature cards from your hand onto the battlefield.
+keywords: Trample

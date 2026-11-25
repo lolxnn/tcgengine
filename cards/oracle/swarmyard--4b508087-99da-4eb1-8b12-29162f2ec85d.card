@@ -1,0 +1,9 @@
+(card "Swarmyard"
+  (oracle-id "4b508087-99da-4eb1-8b12-29162f2ec85d")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Regenerate target Insect, Rat, Spider, or Squirrel.
+  (activated (cost (tap))
+    (target t (permanents (or (subtype insect) (subtype rat) (subtype spider) (subtype squirrel))))
+    (regenerate t)))

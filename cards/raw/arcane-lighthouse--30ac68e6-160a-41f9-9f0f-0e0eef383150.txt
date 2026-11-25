@@ -1,0 +1,8 @@
+name: Arcane Lighthouse
+oracle_id: 30ac68e6-160a-41f9-9f0f-0e0eef383150
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Until end of turn, creatures your opponents control lose hexproof and shroud and can't have hexproof or shroud.

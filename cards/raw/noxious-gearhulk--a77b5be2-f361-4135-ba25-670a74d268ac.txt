@@ -1,0 +1,10 @@
+name: Noxious Gearhulk
+oracle_id: a77b5be2-f361-4135-ba25-670a74d268ac
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Artifact Creature — Construct
+power/toughness: 5/4
+oracle_text:
+  Menace
+  When this creature enters, you may destroy another target creature. If a creature is destroyed this way, you gain life equal to its toughness.
+keywords: Menace

@@ -1,0 +1,16 @@
+(card "Thriving Isle"
+  (oracle-id "69fc70b8-b143-4662-ac95-e2743037239d")
+  (types land)
+  ; This land enters tapped. As it enters, choose a color other than blue.
+  ; (The choice is a number, 0 white, 1 black, 2 red, 3 green; remembered plus one, so that 0
+  ; means no color was chosen.)
+  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters h (is this)) (as-enters (choose-number k :by you :max 3) (remember (+ k 1)))))
+  ; {T}: Add {U} or one mana of the chosen color.
+  ; (With no color chosen, only {U}.)
+  (activated (cost (tap))
+    (if (= (chosen) 1) (add-mana you (one-of U W))
+      :else (if (= (chosen) 2) (add-mana you (one-of U B))
+        :else (if (= (chosen) 3) (add-mana you (one-of U R))
+          :else (if (= (chosen) 4) (add-mana you (one-of U G))
+            :else (add-mana you {U})))))))

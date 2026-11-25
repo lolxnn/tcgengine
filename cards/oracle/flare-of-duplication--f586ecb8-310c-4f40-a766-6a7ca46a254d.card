@@ -1,0 +1,15 @@
+(card "Flare of Duplication"
+  (oracle-id "f586ecb8-310c-4f40-a766-6a7ca46a254d")
+  (cost {1}{R}{R})
+  (types instant)
+  ; You may sacrifice a nontoken red creature rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (sacrifice s (permanents (and creature (color red) (not token) (controlled-by you))))))))
+  ; Copy target instant or sorcery spell. You may choose new targets for the copy.
+  (spell
+    (target t (spells (or instant sorcery)))
+    (as c (copy-spell t))
+    (choose-new-targets c)))

@@ -1,0 +1,5 @@
+name: Lumra, Bellow of the Woods
+oracle_id: 97a84e9d-bfc4-4ca2-b1e8-908dba56ccdb
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): The ability that defines Lumra's power and toughness functions in all zones, not just the battlefield.

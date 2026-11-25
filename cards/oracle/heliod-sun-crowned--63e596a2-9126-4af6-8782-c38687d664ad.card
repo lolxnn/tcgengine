@@ -1,0 +1,19 @@
+(card "Heliod, Sun-Crowned"
+  (oracle-id "63e596a2-9126-4af6-8782-c38687d664ad")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 5 5)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to white is less than five, Heliod isn't a creature.
+  (static :if (< (devotion you white) 5) (affect this (remove-types creature)))
+  ; Whenever you gain life, put a +1/+1 counter on target creature or enchantment you control.
+  (triggered (gains-life p you)
+    (target t (permanents (and (or creature enchantment) (controlled-by you))))
+    (put-counters t +1/+1 1))
+  ; {1}{W}: Another target creature gains lifelink until end of turn.
+  (activated (cost {1}{W})
+    (target t (permanents (and creature other)))
+    (effect :end-of-turn (affect t (add-ability (keyword lifelink))))))

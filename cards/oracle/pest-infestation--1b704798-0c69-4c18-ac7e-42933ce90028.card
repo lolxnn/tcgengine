@@ -1,0 +1,11 @@
+(card "Pest Infestation"
+  (oracle-id "1b704798-0c69-4c18-ac7e-42933ce90028")
+  (cost {X}{X}{G})
+  (types sorcery)
+  ; Destroy up to X target artifacts and/or enchantments. Create twice X 1/1 black and green Pest creature tokens with "When this token dies, you gain 1 life."
+  (spell
+    (target ts (permanents (or artifact enchantment)) :up-to x)
+    (destroy ts)
+    (create-tokens (* 2 x)
+      (token "Pest" (types creature) (subtypes pest) (colors black green) (pt 1 1)
+        (triggered (dies x (is this)) (gain-life you 1))))))

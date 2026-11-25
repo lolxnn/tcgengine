@@ -1,0 +1,10 @@
+(card "Grand Crescendo"
+  (oracle-id "dc600c06-8239-409e-b53d-20f813a3f5e7")
+  (cost {X}{W}{W})
+  (types instant)
+  ; Create X 1/1 green and white Citizen creature tokens. Creatures you control gain indestructible until end of turn.
+  (spell
+    (create-tokens x
+      (token "Citizen" (types creature) (subtypes citizen) (colors green white) (pt 1 1)))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword indestructible))))))

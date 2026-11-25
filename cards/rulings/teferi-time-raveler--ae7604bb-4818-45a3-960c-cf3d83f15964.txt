@@ -1,0 +1,6 @@
+name: Teferi, Time Raveler
+oracle_id: ae7604bb-4818-45a3-960c-cf3d83f15964
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): If an effect allows opponents to cast a spell as though it had flash (for example, if your opponent also controls a Teferi, Time Raveler and activates his +1 loyalty ability), the restriction of Teferi's first ability takes precedence over that permission.
+- 2024-01-12 (wotc): You may activate Teferi's last ability without choosing any target. You'll just draw a card. However, if you do choose a target and the target permanent is an illegal target by the time Teferi's last ability tries to resolve, the ability doesn't resolve. You don't draw a card.

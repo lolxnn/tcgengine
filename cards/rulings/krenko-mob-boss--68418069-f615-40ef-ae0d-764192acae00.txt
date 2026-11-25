@@ -1,0 +1,5 @@
+name: Krenko, Mob Boss
+oracle_id: 68418069-f615-40ef-ae0d-764192acae00
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): The ability counts each Goblin you control, including Krenko itself, not just the tokens it creates.

@@ -1,0 +1,15 @@
+(card "Jace, Wielder of Mysteries"
+  (oracle-id "5277a68e-1ceb-4b40-8e10-3d0564f5d7be")
+  (cost {1}{U}{U}{U})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes jace)
+  (loyalty 4)
+  ; If you would draw a card while your library has no cards in it, you win the game instead.
+  (static (replace (draws p you) :if (= (count (cards-in you library)) 0) (instead (win-game you))))
+  ; +1: Target player mills two cards. Draw a card.
+  (loyalty-ability +1 (target p (players)) (mill p 2) (draw you 1))
+  ; −8: Draw seven cards. Then if your library has no cards in it, you win the game.
+  (loyalty-ability -8
+    (draw you 7)
+    (if (= (count (cards-in you library)) 0) (win-game you))))

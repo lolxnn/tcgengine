@@ -1,0 +1,9 @@
+name: Razorkin Needlehead
+oracle_id: a78f981a-bf8a-42a4-b171-d655cc2cc1a2
+layout: normal
+mana_cost: {R}{R}
+type_line: Creature — Human Assassin
+power/toughness: 2/2
+oracle_text:
+  This creature has first strike during your turn.
+  Whenever an opponent draws a card, this creature deals 1 damage to them.

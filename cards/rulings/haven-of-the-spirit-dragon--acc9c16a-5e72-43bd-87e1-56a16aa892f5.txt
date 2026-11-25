@@ -1,0 +1,5 @@
+name: Haven of the Spirit Dragon
+oracle_id: acc9c16a-5e72-43bd-87e1-56a16aa892f5
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): The mana produced by Haven of the Spirit Dragon's second ability can be used to pay for any additional or alternative costs (such as dash costs) involved in casting a Dragon creature spell.

@@ -1,0 +1,16 @@
+name: Glasspool Mimic // Glasspool Shore
+oracle_id: c178953c-3888-4edd-9d0c-265bd82b1d24
+layout: modal_dfc
+faces: 2
+face 1: Glasspool Mimic
+  mana_cost: {2}{U}
+  type_line: Creature — Shapeshifter Rogue
+  power/toughness: 0/0
+  oracle_text:
+    You may have this creature enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types.
+face 2: Glasspool Shore
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {U}.

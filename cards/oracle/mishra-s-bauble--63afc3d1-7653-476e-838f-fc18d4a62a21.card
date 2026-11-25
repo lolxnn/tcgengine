@@ -1,0 +1,9 @@
+(card "Mishra's Bauble"
+  (oracle-id "63afc3d1-7653-476e-838f-fc18d4a62a21")
+  (cost {0})
+  (types artifact)
+  ; {T}, Sacrifice this artifact: Look at the top card of target player's library. Draw a card at the beginning of the next turn's upkeep.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (target p (players))
+    (look-at you (top-of-library p 1))
+    (delayed (step-begins upkeep) :next-turn (draw you 1))))

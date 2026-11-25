@@ -1,0 +1,18 @@
+(card "Lumra, Bellow of the Woods"
+  (oracle-id "97a84e9d-bfc4-4ca2-b1e8-908dba56ccdb")
+  (cost {4}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental bear)
+  ; Reach, vigilance
+  (keyword reach)
+  (keyword vigilance)
+  ; Lumra's power and toughness are each equal to the number of lands you control.
+  (static
+    (affect this
+      (cda-pt (count (permanents (and land (controlled-by you))))
+        (count (permanents (and land (controlled-by you)))))))
+  ; When Lumra enters, mill four cards. Then return all land cards from your graveyard to the battlefield tapped.
+  (triggered (enters x (is this))
+    (mill you 4)
+    (move (cards-in you graveyard land) :to battlefield :tapped)))

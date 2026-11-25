@@ -1,0 +1,11 @@
+name: Nezahal, Primal Tide
+oracle_id: c45e96cb-2539-4e00-9fff-782a182c2f4b
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Legendary Creature — Elder Dinosaur
+power/toughness: 7/7
+oracle_text:
+  This spell can't be countered.
+  You have no maximum hand size.
+  Whenever an opponent casts a noncreature spell, draw a card.
+  Discard three cards: Exile Nezahal. Return it to the battlefield tapped under its owner's control at the beginning of the next end step.

@@ -1,0 +1,7 @@
+name: Damning Verdict
+oracle_id: 355ed7ef-bfa6-4538-99fb-a2d203eb7005
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures with no counters on them.

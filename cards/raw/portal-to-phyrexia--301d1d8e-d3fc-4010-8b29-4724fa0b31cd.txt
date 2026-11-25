@@ -1,0 +1,8 @@
+name: Portal to Phyrexia
+oracle_id: 301d1d8e-d3fc-4010-8b29-4724fa0b31cd
+layout: normal
+mana_cost: {9}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, each opponent sacrifices three creatures of their choice.
+  At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control. It's a Phyrexian in addition to its other types.

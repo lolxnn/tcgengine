@@ -1,0 +1,5 @@
+name: Managorger Hydra
+oracle_id: b3f2265b-dd65-4b74-8b74-35ee0b147617
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): Managorger Hydra's last ability will resolve before the spell that caused it to trigger.

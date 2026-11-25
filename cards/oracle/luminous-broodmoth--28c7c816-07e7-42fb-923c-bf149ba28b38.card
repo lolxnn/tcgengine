@@ -1,0 +1,13 @@
+(card "Luminous Broodmoth"
+  (oracle-id "28c7c816-07e7-42fb-923c-bf149ba28b38")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes insect)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever a creature you control without flying dies, return it to the battlefield under its owner's control with a flying counter on it.
+  (triggered (dies x (and creature (controlled-by you) (not (has flying))))
+    (let card (new-object x))
+    (if (holds card (in-zone graveyard))
+      (move card :to battlefield :under (owner-of card) :with-counters flying 1))))

@@ -1,0 +1,5 @@
+name: Up the Beanstalk
+oracle_id: 050f5733-7c0b-4991-9a6c-7ea12ccf0ca9
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If a spell has {X} in its mana cost, use the value chosen for that X to determine the mana value of that spell.

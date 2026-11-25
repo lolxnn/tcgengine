@@ -1,0 +1,6 @@
+(card "Enchantress's Presence"
+  (oracle-id "795b096a-2bce-4588-a2c9-abc5ea40dc0c")
+  (cost {2}{G})
+  (types enchantment)
+  ; Whenever you cast an enchantment spell, draw a card.
+  (triggered (casts s enchantment :by you) (draw you 1)))

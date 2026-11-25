@@ -1,0 +1,9 @@
+name: Destiny Spinner
+oracle_id: 7dd189f8-a23f-4b43-b0ef-fb174a9664ba
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment Creature — Human
+power/toughness: 2/3
+oracle_text:
+  Creature and enchantment spells you control can't be countered.
+  {3}{G}: Target land you control becomes an X/X Elemental creature with trample and haste until end of turn, where X is the number of enchantments you control. It's still a land.

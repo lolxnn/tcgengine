@@ -1,0 +1,11 @@
+name: Kalonian Hydra
+oracle_id: 7bd36106-04fe-481f-b16e-e076dcbb183b
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Hydra
+power/toughness: 0/0
+oracle_text:
+  Trample
+  This creature enters with four +1/+1 counters on it.
+  Whenever this creature attacks, double the number of +1/+1 counters on each creature you control.
+keywords: Trample, Double

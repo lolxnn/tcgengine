@@ -1,0 +1,11 @@
+name: Jace, Wielder of Mysteries
+oracle_id: 5277a68e-1ceb-4b40-8e10-3d0564f5d7be
+layout: normal
+mana_cost: {1}{U}{U}{U}
+type_line: Legendary Planeswalker — Jace
+loyalty: 4
+oracle_text:
+  If you would draw a card while your library has no cards in it, you win the game instead.
+  +1: Target player mills two cards. Draw a card.
+  −8: Draw seven cards. Then if your library has no cards in it, you win the game.
+keywords: Mill

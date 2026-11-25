@@ -1,0 +1,7 @@
+name: Roiling Regrowth
+oracle_id: 65d63518-3261-40b5-87b8-19c152b29ee3
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Sacrifice a land. Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.

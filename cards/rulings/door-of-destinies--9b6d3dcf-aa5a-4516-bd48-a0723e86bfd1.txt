@@ -1,0 +1,6 @@
+name: Door of Destinies
+oracle_id: 9b6d3dcf-aa5a-4516-bd48-a0723e86bfd1
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): If you cast a creature spell of the chosen type, Door of Destinies will get a charge counter before the creature enters. The creature will enter with the additional boost to its power and toughness.
+- 2013-07-01 (wotc): Creature types, such as Human or Sliver, appear after the dash on the type line of creatures. Notably, artifact is not a creature type. A creature may have more than one creature type, such as Goblin Warrior. Such a creature would benefit from Door of Destinies if the chosen creature type was Goblin or Warrior.

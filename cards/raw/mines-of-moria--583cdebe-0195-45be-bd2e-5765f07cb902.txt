@@ -1,0 +1,10 @@
+name: Mines of Moria
+oracle_id: 583cdebe-0195-45be-bd2e-5765f07cb902
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  Mines of Moria enters tapped unless you control a legendary creature.
+  {T}: Add {R}.
+  {3}{R}, {T}, Exile three cards from your graveyard: Create two Treasure tokens.
+keywords: Treasure

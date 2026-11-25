@@ -1,0 +1,6 @@
+name: Castle Vantress
+oracle_id: cdf41cf4-4e77-453d-be5b-0abbbd358934
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Although the common lands have basic land types, they aren't basic lands.
+- 2019-10-04 (wotc): Once the common lands (such as Mystic Sanctuary) enter the battlefield tapped, there's no way to untap them with a spell or ability to make their last ability trigger.

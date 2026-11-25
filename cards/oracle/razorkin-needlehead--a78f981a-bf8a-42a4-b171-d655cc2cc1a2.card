@@ -1,0 +1,10 @@
+(card "Razorkin Needlehead"
+  (oracle-id "a78f981a-bf8a-42a4-b171-d655cc2cc1a2")
+  (cost {R}{R})
+  (types creature)
+  (subtypes human assassin)
+  (pt 2 2)
+  ; This creature has first strike during your turn.
+  (static :if (your-turn) (affect this (add-ability (keyword first-strike))))
+  ; Whenever an opponent draws a card, this creature deals 1 damage to them.
+  (triggered (draws p (opponents)) (damage this 1 p)))

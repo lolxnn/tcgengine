@@ -1,0 +1,20 @@
+(card "Glasspool Mimic"
+  (oracle-id "c178953c-3888-4edd-9d0c-265bd82b1d24")
+  (layout modal-dfc)
+  (cost {2}{U})
+  (types creature)
+  (subtypes shapeshifter rogue)
+  (pt 0 0)
+  ; You may have this creature enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (and creature (controlled-by you))) :by you)
+          (effect :forever (affect this (copy-of c :except (add-subtypes shapeshifter rogue))))))))
+  (back-face "Glasspool Shore"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters h (is this)) (modify tapped)))
+    ; {T}: Add {U}.
+    (activated (cost (tap)) (add-mana you {U}))))

@@ -1,0 +1,12 @@
+(card "Jhoira's Familiar"
+  (oracle-id "df4b5f7b-9d83-49b1-bd5e-77d0652eb34c")
+  (cost {4})
+  (types artifact creature)
+  (subtypes bird)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Historic spells you cast cost {1} less to cast.
+  ; (700.6: historic is artifact, legendary or Saga.)
+  (static
+    (cost-reduction (and spell (or artifact (supertype legendary) (subtype saga)) (controlled-by you)) 1)))

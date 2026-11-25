@@ -1,0 +1,9 @@
+name: Castle Embereth
+oracle_id: 91fbb25b-8521-483f-88b0-77778d25f7fd
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Mountain.
+  {T}: Add {R}.
+  {1}{R}{R}, {T}: Creatures you control get +1/+0 until end of turn.

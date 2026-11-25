@@ -1,0 +1,10 @@
+name: Windborn Muse
+oracle_id: 75e09ac6-d789-4c4d-9aca-845d68f3899f
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Spirit
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.
+keywords: Flying

@@ -1,0 +1,5 @@
+name: Charismatic Conqueror
+oracle_id: 3dcc35f3-74dc-46a8-8aa9-3411189f0547
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If the permanent is tapped as the ability resolves, the opponent can't choose to tap it, so you'll create a Vampire token. Similarly, if it's no longer on the battlefield as the ability resolves, they can't choose to tap it, and you'll create a Vampire token.

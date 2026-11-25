@@ -1,0 +1,5 @@
+name: Windborn Muse
+oracle_id: 75e09ac6-d789-4c4d-9aca-845d68f3899f
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Creatures may still attack planeswalkers you control without their controller paying a cost.

@@ -1,0 +1,6 @@
+name: City of Traitors
+oracle_id: f161111d-9747-47b3-bb10-3c8bded32e21
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): City of Traitors does not trigger on itself being played.
+- 2004-10-04 (wotc): City of Traitors does not trigger on lands that are put onto the battlefield without playing them.

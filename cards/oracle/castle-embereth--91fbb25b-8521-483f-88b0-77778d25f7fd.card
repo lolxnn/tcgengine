@@ -1,0 +1,13 @@
+(card "Castle Embereth"
+  (oracle-id "91fbb25b-8521-483f-88b0-77778d25f7fd")
+  (types land)
+  ; This land enters tapped unless you control a Mountain.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and (subtype mountain) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; {1}{R}{R}, {T}: Creatures you control get +1/+0 until end of turn.
+  (activated (cost {1}{R}{R} (tap))
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0)))))

@@ -1,0 +1,17 @@
+(card "Stoneforge Mystic"
+  (oracle-id "358789f9-7d87-411d-919e-d597da665cbd")
+  (cost {1}{W})
+  (types creature)
+  (subtypes kor artificer)
+  (pt 1 2)
+  ; When this creature enters, you may search your library for an Equipment card, reveal it, put it into your hand, then shuffle.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (subtype equipment) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you)))
+  ; {1}{W}, {T}: You may put an Equipment card from your hand onto the battlefield.
+  (activated (cost {1}{W} (tap))
+    (choose c (cards-in you hand (subtype equipment)) :by you :up-to 1)
+    (move c :to battlefield)))

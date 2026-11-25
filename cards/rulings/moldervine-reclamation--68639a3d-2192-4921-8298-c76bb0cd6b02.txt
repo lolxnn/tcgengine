@@ -1,0 +1,6 @@
+name: Moldervine Reclamation
+oracle_id: 68639a3d-2192-4921-8298-c76bb0cd6b02
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): If Moldervine Reclamation leaves the battlefield at the same time that one or more creatures you control die, its ability triggers for each of those creatures.
+- 2019-07-12 (wotc): If a creature you control dies at the same time that your life total becomes 0 or less, you lose the game before Moldervine Reclamation's ability can save you.

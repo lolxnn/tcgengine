@@ -1,0 +1,10 @@
+name: Jhoira's Familiar
+oracle_id: df4b5f7b-9d83-49b1-bd5e-77d0652eb34c
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Bird
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Historic spells you cast cost {1} less to cast. (Artifacts, legendaries, and Sagas are historic.)
+keywords: Flying

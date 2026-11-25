@@ -1,0 +1,5 @@
+name: Spellseeker
+oracle_id: 47a785ed-8095-4685-8daa-02c4e2b0ffcd
+source: Scryfall rulings API
+
+- 2018-06-08 (wotc): If the mana cost of a card in your library includes {X}, X is considered to be 0.

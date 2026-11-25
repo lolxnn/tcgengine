@@ -1,0 +1,5 @@
+name: Herd Heirloom
+oracle_id: 78b6dd40-c182-4037-a4d3-9fd012b2c584
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): Once Herd Heirloom’s last ability has resolved, lowering the affected creature’s power below 4 won’t cause it to lose those abilities.

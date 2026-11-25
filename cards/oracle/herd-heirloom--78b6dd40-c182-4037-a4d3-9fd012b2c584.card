@@ -1,0 +1,16 @@
+(card "Herd Heirloom"
+  (oracle-id "78b6dd40-c182-4037-a4d3-9fd012b2c584")
+  (cost {1}{G})
+  (types artifact)
+  ; {T}: Add one mana of any color. Spend this mana only to cast a creature spell.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :only (and spell creature)))
+  ; {T}: Until end of turn, target creature you control with power 4 or greater gains trample and "Whenever this creature deals combat damage to a player, draw a card."
+  (activated (cost (tap))
+    (target t (permanents (and creature (controlled-by you) (power >= 4))))
+    (effect :end-of-turn
+      (affect t
+        (add-ability (keyword trample))
+        (add-ability
+          (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+            (draw you 1)))))))

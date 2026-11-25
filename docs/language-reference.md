@@ -229,7 +229,7 @@ Compiled in `crates/tcg-lang/src/compile/abilities.rs` (`fn rule`).
 
 `(ability-cost-reduction PRED N [:min-one])`
 
-Activated abilities of sources matching PRED cost {N} less to activate (602.2b, 601.2f): only the generic part is reduced, and not below {0} (118.7a). `:min-one`: "this effect can't reduce the mana in that cost to less than one mana".
+Activated abilities of sources matching PRED cost {N} less to activate (602.2b, 601.2f): only the generic part is reduced, the announced {X} included, and not below {0} (118.7a); mana abilities' costs too. `:min-one`: "this effect can't reduce the mana in that cost to less than one mana".
 
 ### `affect`
 

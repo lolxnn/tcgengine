@@ -1,0 +1,8 @@
+name: Not Dead After All
+oracle_id: 380c367f-73ea-485f-a37b-5af0ba160893
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Until end of turn, target creature you control gains "When this creature dies, return it to the battlefield tapped under its owner's control, then create a Wicked Role token attached to it." (Enchanted creature gets +1/+1. When this token is put into a graveyard, each opponent loses 1 life.)
+keywords: Role token

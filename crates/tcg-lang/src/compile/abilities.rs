@@ -343,8 +343,8 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         }
         //: (ability-cost-reduction PRED N [:min-one])
         //: Activated abilities of sources matching PRED cost {N} less to activate (602.2b, 601.2f): only the
-        //: generic part is reduced, and not below {0} (118.7a). `:min-one`: "this effect can't reduce the mana
-        //: in that cost to less than one mana".
+        //: generic part is reduced, the announced {X} included, and not below {0} (118.7a); mana abilities'
+        //: costs too. `:min-one`: "this effect can't reduce the mana in that cost to less than one mana".
         "ability-cost-reduction" => {
             let p = pred(
                 l.get(1).ok_or_else(|| Error { message: "(ability-cost-reduction PRED N)".into(), span: x.span() })?,

@@ -111,7 +111,11 @@ the engine can express far more cards than are written.
    1,703 converted cards again from the other cards' lines: 1,700 compile the same, 3 differ harmlessly (an ability
    order, `:hidden` on a discard, an empty spell). 1,832 cards written, 212 of them of the top 5,000; run it again after
    batches, which teach it lines. The tests it made runnable found that a card exiled from a hand "until" something
-   returned to the battlefield (610.3). Then batches in rank order, as for the top 1,000.
+   returned to the battlefield (610.3). Then batches in rank order, as for the top 1,000. Ranks 1,001–1,167
+   (`edhrec-1001`): 91 of 100; conversion 653,000 tokens, blind check of 14 180,000 (no mistake; one card moved to the
+   second form), 60 scenarios 332,000. Kernel bugs found: mana abilities' "only once each turn" and "only during your
+   turn" weren't checked (602.5b); cost reductions of activated abilities left {X} and mana abilities out (601.2f);
+   lifelink gained once per recipient, not per source (702.15e).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

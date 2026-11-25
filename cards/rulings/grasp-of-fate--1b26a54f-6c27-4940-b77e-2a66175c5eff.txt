@@ -1,0 +1,9 @@
+name: Grasp of Fate
+oracle_id: 1b26a54f-6c27-4940-b77e-2a66175c5eff
+source: Scryfall rulings API
+
+- 2015-11-04 (wotc): Auras attached to exiled nonland permanents will be put into their owners' graveyards. Equipment attached to exiled creatures will become unattached and remain on the battlefield. Any counters on exiled nonland permanents will cease to exist.
+- 2015-11-04 (wotc): If Grasp of Fate leaves the battlefield before its triggered ability resolves, no nonland permanents will be exiled.
+- 2015-11-04 (wotc): If a token is exiled, it ceases to exist. It won't be returned to the battlefield.
+- 2015-11-04 (wotc): In a multiplayer game, if Grasp of Fate's owner leaves the game, the exiled cards will return to the battlefield. Because the one-shot effect that returns the cards isn't an ability that goes on the stack, it won't cease to exist along with the leaving player's spells and abilities on the stack.
+- 2015-11-04 (wotc): The exiled cards return to the battlefield immediately after Grasp of Fate leaves the battlefield. Nothing happens between the two events, including state-based actions.

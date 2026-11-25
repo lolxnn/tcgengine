@@ -15,6 +15,7 @@ single/m21/AlchemistsGiftTest.java::giveLifelink	runner: a keyword chosen by nam
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Cascade_CosimaGodOfTheVoyage	runner: a back face's name isn't mapped to the face chosen on a free cast (712.8b)
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_SramsExpertise_CosimaGodOfTheVoyage	runner: a back face's name isn't mapped to the face chosen on a free cast (712.8b)
 single/cmr/AlenaKessigTrapperTest.java::test_alena	engine: a spell is offered (and rolled back) while a computed amount of mana is zero: `amount_reads_cost` takes max-over's binding for a cost's
+single/fin/ViviOrnitierTest.java::test_NoPower	engine: a spell is offered (and rolled back) while a computed amount of mana is zero (as in test_alena)
 triggers/AbattoirGhoulTest.java::testAbattoirGhoulEffect	runner: the attacker's combat damage division between two blockers (510.1c) isn't scripted
 single/m21/AlpineHoundmasterTest.java::searchCur	runner: the script's targets are for one search of two names; ours are two searches, in the text's order
 prevention/TestOfFaithTest.java::testOneAttackerTwoBlockerOneUsingFaith	runner: the attacker's combat damage division between two blockers (510.1c) isn't scripted; XMage's AI divides differently

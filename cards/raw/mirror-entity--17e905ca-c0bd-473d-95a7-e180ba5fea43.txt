@@ -1,0 +1,10 @@
+name: Mirror Entity
+oracle_id: 17e905ca-c0bd-473d-95a7-e180ba5fea43
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Shapeshifter
+power/toughness: 1/1
+oracle_text:
+  Changeling (This card is every creature type.)
+  {X}: Until end of turn, creatures you control have base power and toughness X/X and gain all creature types.
+keywords: Changeling

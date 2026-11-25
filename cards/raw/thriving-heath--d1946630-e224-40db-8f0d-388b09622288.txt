@@ -1,0 +1,8 @@
+name: Thriving Heath
+oracle_id: d1946630-e224-40db-8f0d-388b09622288
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped. As it enters, choose a color other than white.
+  {T}: Add {W} or one mana of the chosen color.

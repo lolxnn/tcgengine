@@ -1,0 +1,6 @@
+(card "Mesmeric Orb"
+  (oracle-id "03efb4f3-b8e2-4441-824f-886dc40712c4")
+  (cost {2})
+  (types artifact)
+  ; Whenever a permanent becomes untapped, that permanent's controller mills a card.
+  (triggered (untaps u any) (mill (controller-of u) 1)))

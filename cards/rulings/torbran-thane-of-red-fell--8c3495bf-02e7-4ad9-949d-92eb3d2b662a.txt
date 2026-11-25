@@ -1,0 +1,7 @@
+name: Torbran, Thane of Red Fell
+oracle_id: 8c3495bf-02e7-4ad9-949d-92eb3d2b662a
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): If another effect modifies how much damage your red source would deal, including preventing some of it, the player being dealt damage or the controller of the permanent being dealt damage chooses an order in which to apply those effects. If all of the damage is prevented, Torbran's effect no longer applies.
+- 2019-10-04 (wotc): If damage dealt by a source you control is being divided or assigned among multiple permanents an opponent controls or among an opponent and one or more permanents they control, divide the original amount before adding 2. For example, if you attack with a 5/5 red creature with trample and your opponent blocks with a 2/2 creature, you can assign 2 damage to the blocker and 3 damage to the defending player. These amounts are then modified to 4 and 5, respectively.
+- 2019-10-04 (wotc): The additional 2 damage is dealt by the same source as the original source of damage. The damage isn't dealt by Torbran unless Torbran is the original source of damage.

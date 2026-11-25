@@ -21,19 +21,35 @@ impl Game {
                 ],
             )),
             (ManaAbility::Printed { card, ability: i }, 0) => {
-                let cost = match self.db.def(card).abilities.get(i as usize).map(Ability::unhidden) {
-                    Some(Ability::Activated { cost, .. }) => cost.clone(),
-                    _ => Cost::default(),
-                };
+                let cost = self.mana_ability_cost(source, ability);
+                // 602.5b: "only once each turn" is remembered before its cost is paid (it can't pay
+                // for itself), in the payment's scope (a cancelled one is undone).
+                let once = matches!(self.db.def(card).abilities.get(i as usize).map(Ability::unhidden),
+                    Some(Ability::Activated { opts, .. }) if opts.once_each_turn);
+                let used = Event::ManaActivated { source, ability: i };
                 if cost.mana.is_none() && cost.parts == [CostPart::Tap] {
+                    let mut events = vec![Event::Tap { object: source }];
+                    if once {
+                        events.push(used);
+                    }
                     return Next::Call(
                         Frame::ManaAbility { player, source, ability, stage: 1 },
-                        propose(Cause::TapForMana, vec![Event::Tap { object: source }]),
+                        propose(Cause::TapForMana, events),
                     );
                 }
                 // 605.3: any other cost is paid like a cost, in its own scope (a failed payment
                 // is rolled back); then the ability's effect.
                 self.state.open_scope();
+                if once {
+                    return Next::Call(
+                        Frame::ManaAbility { player, source, ability, stage: 3 },
+                        propose(Cause::Procedure, vec![used]),
+                    );
+                }
+                self.step_mana_ability(player, source, ability, 3)
+            }
+            (ManaAbility::Printed { .. }, 3) => {
+                let cost = self.mana_ability_cost(source, ability);
                 let mut pay =
                     PayFrame::new(player, None, Ctx { this: source, you: player, it: None }, &cost, true, true);
                 pay.subject = Some(source);

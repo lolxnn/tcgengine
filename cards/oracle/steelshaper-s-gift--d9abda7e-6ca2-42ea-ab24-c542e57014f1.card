@@ -1,0 +1,10 @@
+(card "Steelshaper's Gift"
+  (oracle-id "d9abda7e-6ca2-42ea-ab24-c542e57014f1")
+  (cost {W})
+  (types sorcery)
+  ; Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle.
+  (spell
+    (search c you library (subtype equipment) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

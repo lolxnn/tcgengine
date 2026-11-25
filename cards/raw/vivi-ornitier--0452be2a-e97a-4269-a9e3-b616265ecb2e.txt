@@ -1,0 +1,9 @@
+name: Vivi Ornitier
+oracle_id: 0452be2a-e97a-4269-a9e3-b616265ecb2e
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Legendary Creature — Wizard
+power/toughness: 0/3
+oracle_text:
+  {0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.
+  Whenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent.

@@ -1,0 +1,12 @@
+(card "Dictate of Erebos"
+  (oracle-id "7c777a41-e40a-4b40-96bf-8ddd5c12924c")
+  (cost {3}{B}{B})
+  (types enchantment)
+  ; Flash
+  (keyword flash)
+  ; Whenever a creature you control dies, each opponent sacrifices a creature of their choice.
+  (triggered (dies x (and creature (controlled-by you)))
+    (together
+      (for-each p (opponents)
+        (choose c (permanents (and creature (controlled-by p))) :by p)
+        (sacrifice c)))))

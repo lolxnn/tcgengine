@@ -1,0 +1,7 @@
+name: Mirrormade
+oracle_id: 79a71fe5-38ce-4bb5-aea0-c9b9a856d397
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Enchantment
+oracle_text:
+  You may have this enchantment enter as a copy of any artifact or enchantment on the battlefield.

@@ -1,0 +1,7 @@
+name: Grand Crescendo
+oracle_id: dc600c06-8239-409e-b53d-20f813a3f5e7
+layout: normal
+mana_cost: {X}{W}{W}
+type_line: Instant
+oracle_text:
+  Create X 1/1 green and white Citizen creature tokens. Creatures you control gain indestructible until end of turn.

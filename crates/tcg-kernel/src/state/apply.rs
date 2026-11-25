@@ -1064,6 +1064,7 @@ impl State {
                     self.core.activated.push(a);
                 }
             }
+            Event::ManaActivated { source, ability } => self.core.activated.push((*source, *ability)),
             Event::Cast { .. } | Event::RolledBack => {}
             Event::LoseGame { player, reason } => {
                 let p = &mut self.core.players[player.0 as usize];

@@ -1,0 +1,14 @@
+(card "Force of Vigor"
+  (oracle-id "5f627e45-deee-4a4f-8128-57b0d8ebc553")
+  (cost {2}{G}{G})
+  (types instant)
+  ; If it's not your turn, you may exile a green card from your hand rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any :if (not (your-turn))
+    (affect you
+      (alternative-cost (is this)
+        (cost (exile-from c (cards-in you hand (and (color green) (not (is this)))))))))
+  ; Destroy up to two target artifacts and/or enchantments.
+  (spell
+    (target ts (permanents (or artifact enchantment)) :up-to 2)
+    (destroy ts)))

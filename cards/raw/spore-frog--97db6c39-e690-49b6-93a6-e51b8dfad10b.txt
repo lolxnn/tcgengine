@@ -1,0 +1,8 @@
+name: Spore Frog
+oracle_id: 97db6c39-e690-49b6-93a6-e51b8dfad10b
+layout: normal
+mana_cost: {G}
+type_line: Creature — Frog
+power/toughness: 1/1
+oracle_text:
+  Sacrifice this creature: Prevent all combat damage that would be dealt this turn.

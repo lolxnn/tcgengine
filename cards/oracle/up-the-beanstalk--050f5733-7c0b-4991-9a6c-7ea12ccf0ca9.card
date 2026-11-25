@@ -1,0 +1,7 @@
+(card "Up the Beanstalk"
+  (oracle-id "050f5733-7c0b-4991-9a6c-7ea12ccf0ca9")
+  (cost {1}{G})
+  (types enchantment)
+  ; When this enchantment enters and whenever you cast a spell with mana value 5 or greater, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  (triggered (casts s (mana-value >= 5) :by you) (draw you 1)))

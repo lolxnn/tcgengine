@@ -1,0 +1,12 @@
+(card "Decimate"
+  (oracle-id "a4e5693f-12a0-451e-818d-d6efc7b4ed25")
+  (cost {2}{R}{G})
+  (types sorcery)
+  ; Destroy target artifact, target creature, target enchantment, and target land. (You can't cast this spell unless you have legal choices for all its targets.)
+  ; (Ruling: one permanent may be chosen for more than one of the targets.)
+  (spell
+    (target a (permanents artifact))
+    (target c (permanents creature))
+    (target e (permanents enchantment))
+    (target l (permanents land))
+    (destroy (permanents (or (is a) (is c) (is e) (is l))))))

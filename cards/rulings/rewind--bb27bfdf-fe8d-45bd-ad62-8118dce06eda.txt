@@ -1,0 +1,7 @@
+name: Rewind
+oracle_id: bb27bfdf-fe8d-45bd-ad62-8118dce06eda
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If the spell is an illegal target when Rewind tries to resolve, perhaps because it was countered by another spell or ability, Rewind won't resolve and none of its effects will happen. You won't untap any lands.
+- 2020-06-23 (wotc): Rewind targets only a spell. It doesn't target any lands. The lands are chosen as Rewind resolves.
+- 2020-06-23 (wotc): You can choose up to four lands, no matter who controls any of them. Those lands untap once. You can't choose one land and have it untap four times, for example.

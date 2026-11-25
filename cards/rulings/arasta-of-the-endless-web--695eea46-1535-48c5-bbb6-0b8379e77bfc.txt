@@ -1,0 +1,5 @@
+name: Arasta of the Endless Web
+oracle_id: 695eea46-1535-48c5-bbb6-0b8379e77bfc
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

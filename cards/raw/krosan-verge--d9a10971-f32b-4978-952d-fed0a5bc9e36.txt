@@ -1,0 +1,9 @@
+name: Krosan Verge
+oracle_id: d9a10971-f32b-4978-952d-fed0a5bc9e36
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {C}.
+  {2}, {T}, Sacrifice this land: Search your library for a Forest card and a Plains card, put them onto the battlefield tapped, then shuffle.

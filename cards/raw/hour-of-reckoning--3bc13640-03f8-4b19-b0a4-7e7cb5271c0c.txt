@@ -1,0 +1,9 @@
+name: Hour of Reckoning
+oracle_id: 3bc13640-03f8-4b19-b0a4-7e7cb5271c0c
+layout: normal
+mana_cost: {4}{W}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Destroy all nontoken creatures.
+keywords: Convoke

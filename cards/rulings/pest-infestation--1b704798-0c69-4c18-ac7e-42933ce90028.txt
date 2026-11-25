@@ -1,0 +1,6 @@
+name: Pest Infestation
+oracle_id: 1b704798-0c69-4c18-ac7e-42933ce90028
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If any artifacts or enchantments were chosen as targets, and all of them are illegal targets as Pest Infestation tries to resolve, it won't resolve and none of its effects will happen. No Pests will be created.
+- 2021-04-16 (wotc): The number of Pests created is equal to twice the chosen value of X, no matter how many artifacts and enchantments were destroyed.

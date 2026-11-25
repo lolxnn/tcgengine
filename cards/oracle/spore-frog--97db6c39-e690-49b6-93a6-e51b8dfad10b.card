@@ -1,0 +1,9 @@
+(card "Spore Frog"
+  (oracle-id "97db6c39-e690-49b6-93a6-e51b8dfad10b")
+  (cost {G})
+  (types creature)
+  (subtypes frog)
+  (pt 1 1)
+  ; Sacrifice this creature: Prevent all combat damage that would be dealt this turn.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (effect :end-of-turn (prevent (dealt-damage :combat)))))

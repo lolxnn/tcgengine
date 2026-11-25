@@ -1,0 +1,16 @@
+(card "Thriving Heath"
+  (oracle-id "d1946630-e224-40db-8f0d-388b09622288")
+  (types land)
+  ; This land enters tapped. As it enters, choose a color other than white.
+  ; (The choice is a number, 0 blue, 1 black, 2 red, 3 green; remembered plus one, so that 0
+  ; means no color was chosen.)
+  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters h (is this)) (as-enters (choose-number k :by you :max 3) (remember (+ k 1)))))
+  ; {T}: Add {W} or one mana of the chosen color.
+  ; (With no color chosen, only {W}.)
+  (activated (cost (tap))
+    (if (= (chosen) 1) (add-mana you (one-of W U))
+      :else (if (= (chosen) 2) (add-mana you (one-of W B))
+        :else (if (= (chosen) 3) (add-mana you (one-of W R))
+          :else (if (= (chosen) 4) (add-mana you (one-of W G))
+            :else (add-mana you {W})))))))

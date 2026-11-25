@@ -1,0 +1,6 @@
+name: Jhoira's Familiar
+oracle_id: df4b5f7b-9d83-49b1-bd5e-77d0652eb34c
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): A spell is historic if it has the legendary supertype, the artifact card type, or the Saga enchantment subtype. Having two of those qualities doesn't make a spell more historic than another or provide an additional bonus—a spell either is historic or it isn't.
+- 2020-08-07 (wotc): The last ability of Jhoira's Familiar doesn't reduce its own cost while you're casting it.

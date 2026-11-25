@@ -1,0 +1,8 @@
+name: Torbran, Thane of Red Fell
+oracle_id: 8c3495bf-02e7-4ad9-949d-92eb3d2b662a
+layout: normal
+mana_cost: {1}{R}{R}{R}
+type_line: Legendary Creature — Dwarf Noble
+power/toughness: 2/4
+oracle_text:
+  If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.

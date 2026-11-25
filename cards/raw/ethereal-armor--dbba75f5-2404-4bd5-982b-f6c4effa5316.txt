@@ -1,0 +1,9 @@
+name: Ethereal Armor
+oracle_id: dbba75f5-2404-4bd5-982b-f6c4effa5316
+layout: normal
+mana_cost: {W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1 for each enchantment you control and has first strike.
+keywords: Enchant

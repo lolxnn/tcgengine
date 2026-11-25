@@ -1,0 +1,5 @@
+name: Decimate
+oracle_id: a4e5693f-12a0-451e-818d-d6efc7b4ed25
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): You must choose a legal target for each target required by Decimate. However, if a permanent has multiple card types, it may be chosen as the target for more than one instance of the word "target." For example, you could cast Decimate targeting an artifact creature, an enchantment, and a land.

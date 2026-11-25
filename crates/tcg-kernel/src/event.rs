@@ -279,6 +279,11 @@ pub enum Event {
     Activated {
         ability: ObjectId,
     },
+    /// 602.5b: a mana ability that can be activated only once each turn was activated (kernel-only).
+    ManaActivated {
+        source: ObjectId,
+        ability: u16,
+    },
     /// 734: an illegal or cancelled action was reversed; the rules state is as before it.
     RolledBack,
     /// 611.2: a recorded continuous effect begins; `id` is filled in when applied.

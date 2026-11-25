@@ -1,0 +1,8 @@
+name: Marvin, Murderous Mimic
+oracle_id: 22f0dbbb-9d8d-42bc-8903-fc0b65e00952
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact Creature — Toy
+power/toughness: 2/2
+oracle_text:
+  Marvin has all activated abilities of creatures you control that don't have the same name as this creature.

@@ -1,0 +1,12 @@
+(card "Manifold Key"
+  (oracle-id "370c37f7-2484-40e8-8fd9-c10cf6f5d5f2")
+  (cost {1})
+  (types artifact)
+  ; {1}, {T}: Untap another target artifact.
+  (activated (cost {1} (tap))
+    (target t (permanents (and artifact other)))
+    (untap t))
+  ; {3}, {T}: Target creature can't be blocked this turn.
+  (activated (cost {3} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (unblockable)))))

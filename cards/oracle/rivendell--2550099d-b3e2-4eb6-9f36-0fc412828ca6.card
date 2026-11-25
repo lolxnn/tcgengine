@@ -1,0 +1,15 @@
+(card "Rivendell"
+  (oracle-id "2550099d-b3e2-4eb6-9f36-0fc412828ca6")
+  (supertypes legendary)
+  (types land)
+  ; Rivendell enters tapped unless you control a legendary creature.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and creature (supertype legendary) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; {1}{U}, {T}: Scry 2. Activate only if you control a legendary creature.
+  (activated (cost {1}{U} (tap))
+    :if (exists (permanents (and creature (supertype legendary) (controlled-by you))))
+    (scry you 2)))

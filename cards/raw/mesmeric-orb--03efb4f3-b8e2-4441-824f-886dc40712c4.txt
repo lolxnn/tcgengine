@@ -1,0 +1,8 @@
+name: Mesmeric Orb
+oracle_id: 03efb4f3-b8e2-4441-824f-886dc40712c4
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever a permanent becomes untapped, that permanent's controller mills a card.
+keywords: Mill

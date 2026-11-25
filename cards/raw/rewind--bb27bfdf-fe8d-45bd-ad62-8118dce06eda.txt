@@ -1,0 +1,7 @@
+name: Rewind
+oracle_id: bb27bfdf-fe8d-45bd-ad62-8118dce06eda
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. Untap up to four lands.

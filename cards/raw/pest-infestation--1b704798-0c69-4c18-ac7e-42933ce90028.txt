@@ -1,0 +1,7 @@
+name: Pest Infestation
+oracle_id: 1b704798-0c69-4c18-ac7e-42933ce90028
+layout: normal
+mana_cost: {X}{X}{G}
+type_line: Sorcery
+oracle_text:
+  Destroy up to X target artifacts and/or enchantments. Create twice X 1/1 black and green Pest creature tokens with "When this token dies, you gain 1 life."

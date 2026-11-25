@@ -1,0 +1,14 @@
+name: Nightscape Familiar
+oracle_id: 57296ea3-3c0d-49b7-bc08-0d0d8414e9ad
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Can never affect the colored part of the cost.
+- 2004-10-04 (wotc): If this card is sacrificed to pay part of a spell's cost, the cost reduction still applies.
+- 2004-10-04 (wotc): The effect is cumulative.
+- 2004-10-04 (wotc): The generic X cost is still considered generic even if there is a requirement that a specific color be used for it. For example, “only black mana can be spent this way”. This distinction is important for effects which reduce the generic portion of a spell's cost.
+- 2004-10-04 (wotc): The lower cost is not optional like with some other cost reducers.
+- 2004-10-04 (wotc): This can lower the cost to zero, but not below zero.
+- 2022-12-08 (wotc): A spell you cast that’s blue and red costs {1} less, not {2} less.
+- 2022-12-08 (wotc): Activating the ability creates a replacement effect that acts like a shield, replacing the next time Nightscape Familiar would be destroyed that turn. This shield works against effects that try to destroy Nightscape Familiar or lethal damage that would be dealt to Nightscape Familiar.
+- 2022-12-08 (wotc): Nightscape Familiar can regenerate even if it isn’t in combat, it’s already tapped, or it’s undamaged.
+- 2022-12-08 (wotc): You can activate the regeneration ability even if Nightscape Familiar isn’t at risk of being destroyed.

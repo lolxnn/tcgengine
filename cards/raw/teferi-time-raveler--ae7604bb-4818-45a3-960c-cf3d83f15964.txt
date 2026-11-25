@@ -1,0 +1,10 @@
+name: Teferi, Time Raveler
+oracle_id: ae7604bb-4818-45a3-960c-cf3d83f15964
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Legendary Planeswalker — Teferi
+loyalty: 4
+oracle_text:
+  Each opponent can cast spells only any time they could cast a sorcery.
+  +1: Until your next turn, you may cast sorcery spells as though they had flash.
+  −3: Return up to one target artifact, creature, or enchantment to its owner's hand. Draw a card.

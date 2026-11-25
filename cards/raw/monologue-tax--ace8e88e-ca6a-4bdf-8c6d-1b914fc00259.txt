@@ -1,0 +1,8 @@
+name: Monologue Tax
+oracle_id: ace8e88e-ca6a-4bdf-8c6d-1b914fc00259
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent casts their second spell each turn, you create a Treasure token.
+keywords: Treasure

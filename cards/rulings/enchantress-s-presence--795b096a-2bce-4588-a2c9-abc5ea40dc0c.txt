@@ -1,0 +1,6 @@
+name: Enchantress's Presence
+oracle_id: 795b096a-2bce-4588-a2c9-abc5ea40dc0c
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): The ability is independent from the spell that caused it to trigger. Notably, if the enchantment spell is countered or doesn't resolve for any other reason, you'll still draw a card (unless something specifically counters the triggered ability).
+- 2021-06-18 (wotc): The triggered ability will resolve before the spell that caused it to trigger.

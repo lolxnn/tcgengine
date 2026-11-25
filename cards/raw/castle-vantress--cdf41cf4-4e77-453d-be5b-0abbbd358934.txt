@@ -1,0 +1,10 @@
+name: Castle Vantress
+oracle_id: cdf41cf4-4e77-453d-be5b-0abbbd358934
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control an Island.
+  {T}: Add {U}.
+  {2}{U}{U}, {T}: Scry 2.
+keywords: Scry

@@ -1,0 +1,15 @@
+(card "Noxious Gearhulk"
+  (oracle-id "a77b5be2-f361-4135-ba25-670a74d268ac")
+  (cost {4}{B}{B})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 5 4)
+  ; Menace
+  (keyword menace)
+  ; When this creature enters, you may destroy another target creature. If a creature is destroyed this way, you gain life equal to its toughness.
+  ; (Its toughness as it last existed on the battlefield: ruling.)
+  (triggered (enters x (is this))
+    (target t (permanents (and creature other)))
+    (may :by you
+      (as d (destroy t))
+      (if (exists d) (gain-life you (toughness t))))))

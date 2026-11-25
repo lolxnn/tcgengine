@@ -1,0 +1,7 @@
+name: Steelshaper's Gift
+oracle_id: d9abda7e-6ca2-42ea-ab24-c542e57014f1
+layout: normal
+mana_cost: {W}
+type_line: Sorcery
+oracle_text:
+  Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle.

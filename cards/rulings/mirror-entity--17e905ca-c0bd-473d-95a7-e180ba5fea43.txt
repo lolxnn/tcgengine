@@ -1,0 +1,7 @@
+name: Mirror Entity
+oracle_id: 17e905ca-c0bd-473d-95a7-e180ba5fea43
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Activating the ability with X = 0 will cause all creatures you control to become 0/0 and be put into the graveyard.
+- 2021-03-19 (wotc): Changeling applies in all zones, not just the battlefield.
+- 2021-03-19 (wotc): Mirror Entity's ability overwrites any effects that previously set a creature's base power and/or toughness. Any existing effects or counters that raise or lower a creature's power and/or toughness continue to apply to the creature's newly-set power and toughness.

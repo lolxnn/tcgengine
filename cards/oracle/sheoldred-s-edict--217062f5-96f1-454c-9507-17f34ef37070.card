@@ -1,0 +1,25 @@
+(card "Sheoldred's Edict"
+  (oracle-id "217062f5-96f1-454c-9507-17f34ef37070")
+  (cost {1}{B})
+  (types instant)
+  ; Choose one —
+  ; • Each opponent sacrifices a nontoken creature of their choice.
+  ; • Each opponent sacrifices a creature token of their choice.
+  ; • Each opponent sacrifices a planeswalker of their choice.
+  (spell
+    (choose-one
+      (mode
+        (together
+          (for-each p (opponents)
+            (choose c (permanents (and creature (not token) (controlled-by p))) :by p)
+            (sacrifice c))))
+      (mode
+        (together
+          (for-each p (opponents)
+            (choose c (permanents (and creature token (controlled-by p))) :by p)
+            (sacrifice c))))
+      (mode
+        (together
+          (for-each p (opponents)
+            (choose c (permanents (and planeswalker (controlled-by p))) :by p)
+            (sacrifice c)))))))
