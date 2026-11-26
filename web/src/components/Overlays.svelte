@@ -116,7 +116,7 @@
   .il {
     padding: 2px 6px;
     border-radius: 5px;
-    background: #0d1211;
+    background: var(--surface-sunken);
   }
   .il.tgt {
     color: var(--pick);

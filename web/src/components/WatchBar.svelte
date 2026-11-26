@@ -3,12 +3,16 @@
   // Opening the report dialog pauses it, so what you saw is still there.
   import { untrack } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
+  import Button from '#lib/kit/Button.svelte';
   import Icon from '#lib/kit/Icon.svelte';
+  import IconButton from '#lib/kit/IconButton.svelte';
+  import Select from '#lib/kit/Select.svelte';
   import { saved } from '../lib/store/saved.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
   import { outcomeText } from '../lib/format';
 
+  const SPEEDS: [string, string][] = ['0.5', '1', '2', '4', '10'].map((x) => [x, `${x}×`]);
   const w = $derived(game.watch!);
   const s = $derived(game.state);
   $effect(() => {
@@ -17,8 +21,8 @@
 </script>
 
 <div class="watchbar" class:crash={!!w.crash}>
-  <button class="iconbtn play" onclick={() => game.pauseWatch(!w.paused)} disabled={!!w.crash} title="Pause / go on (Space)"><Icon name={w.paused ? 'play' : 'pause'} /></button>
-  <button class="iconbtn" onclick={() => game.stepWatch()} disabled={!s?.pending || !!w.crash} title="One decision (→)"><Icon name="forward" /></button>
+  <IconButton label="Pause / go on (Space)" onclick={() => game.pauseWatch(!w.paused)} disabled={!!w.crash}><Icon name={w.paused ? 'play' : 'pause'} /></IconButton>
+  <IconButton label="One decision (→)" onclick={() => game.stepWatch()} disabled={!s?.pending || !!w.crash}><Icon name="forward" /></IconButton>
   <span class="label">
     {#if w.crash}
       <b>The engine stopped:</b> {w.crash}
@@ -28,33 +32,28 @@
       <b>Game {w.games}</b> · turn {s?.turn} · Player {(s?.pending?.decider ?? 0) + 1}: {game.aiIntent && game.aiSeat === s?.pending?.decider ? game.aiIntent : (s?.pending?.kind ?? '')}
     {/if}
   </span>
-  <select value={String(w.speed)} onchange={(e) => (w.speed = +e.currentTarget.value)} title="Speed">
-    <option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="10">10×</option>
-  </select>
-  <button class="iconbtn" onclick={() => (ui.report = true)} title="Something looks wrong: save it with the game (R)"><Icon name="report" /></button>
-  <button class="iconbtn" onclick={() => game.enterHistory()} title="Step back through this game (H)"><Icon name="history" /></button>
-  <button onclick={() => saved.keep()} disabled={!!saved.header?.kept} title={m.watch_keep_title()}>{saved.header?.kept ? m.watch_kept() : m.watch_keep()}</button>
-  <button onclick={() => game.nextWatched()} title="Another game (N)">Next game</button>
-  <button onclick={() => game.stopWatch()} title="Take over from here (Esc)">Stop watching</button>
+  <Select value={String(w.speed)} onchange={(e) => (w.speed = +e.currentTarget.value)} title="Speed" options={SPEEDS} />
+  <IconButton label="Something looks wrong: save it with the game (R)" onclick={() => (ui.report = true)}><Icon name="report" /></IconButton>
+  <IconButton label="Step back through this game (H)" onclick={() => game.enterHistory()}><Icon name="history" /></IconButton>
+  <Button size="s" onclick={() => saved.keep()} disabled={!!saved.header?.kept} title={m.watch_keep_title()}>{saved.header?.kept ? m.watch_kept() : m.watch_keep()}</Button>
+  <Button size="s" onclick={() => game.nextWatched()} title="Another game (N)">Next game</Button>
+  <Button size="s" variant="primary" onclick={() => game.stopWatch()} title="Take over from here (Esc)">Stop watching</Button>
 </div>
 
 <style>
   .watchbar {
     position: fixed;
-    left: var(--left-w);
-    right: var(--right-w);
+    left: 0;
+    right: 0;
     bottom: 0;
     z-index: 29;
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
-    min-height: 60px;
+    height: 64px;
+    padding: 0 14px;
     background: var(--surface-1);
-    border-top: 2px solid var(--pick);
-  }
-  .watchbar.crash {
-    border-color: var(--atk);
+    border-top: 1px solid var(--line);
   }
   .label {
     flex: 1;
@@ -62,31 +61,20 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: var(--text-muted);
   }
   .label b {
-    color: var(--pick);
+    color: var(--text);
+    font-weight: 600;
   }
   .crash .label b {
-    color: var(--atk);
-  }
-  button:not(.iconbtn),
-  select {
-    height: 34px;
-    white-space: nowrap;
-  }
-  .play {
-    background: #4d3c17;
-    border-color: var(--pick);
-  }
-  @media (max-width: 1180px) {
-    .watchbar {
-      right: 0;
-    }
+    color: var(--danger);
   }
   @media (max-width: 760px), (max-height: 520px) {
     .watchbar {
-      left: 0;
       flex-wrap: wrap;
+      height: auto;
+      padding: 8px;
     }
     .label {
       order: -1;

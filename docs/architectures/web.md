@@ -470,7 +470,10 @@ The game screen on a wide window is `components/table/`: the whole window is the
   middle; identical lands pile with a count.
 - **Cards**: counters as a list on the art (an icon for +1/+1, −1/−1 and charge, the kind's name for
   others), loyalty as a badge in the corner, P/T, damage. What you can play is outlined in the accent;
-  in the hand it is also raised.
+  in the hand (fanned, overlapping only when it must) it is also raised. A token shows Scryfall's art for
+  a token with its name, type line, P/T and colors, when every such Scryfall token has one rules text
+  (`cards/token-images.tsv`, `scripts/scryfall-token-images.py`); otherwise its face is drawn. An
+  ability on the stack shows its source's art with an "Ability" tag.
 - **The stack** (`StackPanel`): docked at the right of your pane while not empty, the top first, each with
   its controller and targets, then the order priority goes round (117.3d).
 - **The ask bar** (`AskBar`), right of the hand: the question, its hint, then the answers, the main one on

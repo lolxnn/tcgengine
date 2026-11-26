@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fill in card image URLs for every card in cards/raw, from Scryfall's bulk file (no API request
+"""Fill in card image URLs for every card in cards/raw and cards/oracle, from Scryfall's bulk file (no API request
 per card; scryfall_bulk caches the file in target/scryfall).
 
 Writes cards/images.tsv: oracle_id <TAB> name <TAB> image URL (image_uris.normal, e.g.
@@ -27,6 +27,13 @@ for f in sorted(glob.glob(os.path.join(root, 'cards/raw/*.txt'))):
     oid = re.search(r'^oracle_id: (.+)$', t, re.M).group(1).strip()
     if oid not in rows:
         wanted[oid] = re.search(r'^name: (.+)$', t, re.M).group(1).strip()
+# Cards converted without a raw file (written by hand, e.g. Command Tower) need one too.
+for f in sorted(glob.glob(os.path.join(root, 'cards/oracle/*.card'))):
+    t = open(f).read()
+    m = re.search(r'\(oracle-id "([^"]+)"', t)
+    n = re.search(r'^\(card "((?:[^"\\]|\\.)*)"', t, re.M)
+    if m and n and m.group(1) not in rows:
+        wanted.setdefault(m.group(1), n.group(1))
 
 for c in scryfall_bulk.records('oracle_cards'):
     oid = c.get('oracle_id') or (c.get('card_faces') or [{}])[0].get('oracle_id')

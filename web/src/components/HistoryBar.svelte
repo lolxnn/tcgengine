@@ -1,12 +1,16 @@
 <script lang="ts">
   // History mode's play bar: step, play/pause, seek, speed; the board animates both ways.
+  import Button from '#lib/kit/Button.svelte';
   import Icon from '#lib/kit/Icon.svelte';
+  import IconButton from '#lib/kit/IconButton.svelte';
+  import Select from '#lib/kit/Select.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
 
   /** In the page's flow (phones) instead of fixed over the board. */
   let { inline = false }: { inline?: boolean } = $props();
 
+  const SPEEDS: [string, string][] = ['0.5', '1', '2', '4'].map((x) => [x, `${x}×`]);
   const h = $derived(game.history!);
   const node = $derived(h.nodes[h.steps[h.pos]]);
   // Turn markers on the seek bar.
@@ -25,11 +29,11 @@
 </script>
 
 <div class="playbar" class:inline>
-  <button class="iconbtn" onclick={() => game.seek(0)} title="Start (Home)"><Icon name="start" /></button>
-  <button class="iconbtn" onclick={() => game.step(-1)} title="Back (←)"><Icon name="back" /></button>
-  <button class="iconbtn play" onclick={() => game.play(ui.speed)} title="Play / pause (Space)"><Icon name={game.playing ? 'pause' : 'play'} /></button>
-  <button class="iconbtn" onclick={() => game.step(1)} title="Forward (→)"><Icon name="forward" /></button>
-  <button class="iconbtn" onclick={() => game.seek(h.steps.length - 1)} title="Now (End)"><Icon name="end" /></button>
+  <IconButton label="Start (Home)" onclick={() => game.seek(0)}><Icon name="start" /></IconButton>
+  <IconButton label="Back (←)" onclick={() => game.step(-1)}><Icon name="back" /></IconButton>
+  <IconButton label="Play / pause (Space)" onclick={() => game.play(ui.speed)}><Icon name={game.playing ? 'pause' : 'play'} /></IconButton>
+  <IconButton label="Forward (→)" onclick={() => game.step(1)}><Icon name="forward" /></IconButton>
+  <IconButton label="Now (End)" onclick={() => game.seek(h.steps.length - 1)}><Icon name="end" /></IconButton>
   <div class="track">
     <input type="range" min="0" max={h.steps.length - 1} value={h.pos} oninput={(e) => game.seek(+e.currentTarget.value, true)} />
     <div class="marks">
@@ -37,65 +41,35 @@
     </div>
     <div class="label"><b>{h.pos}/{h.steps.length - 1}</b> · {h.pos ? `T${node[1]} · P${node[2] + 1}: ` : ''}{node[4]}</div>
   </div>
-  <select value={String(ui.speed)} onchange={setSpeed} title="Speed">
-    <option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
-  </select>
-  <button class="exit" onclick={() => game.exitHistory()} title="Back to the game (Esc)">Back to the game</button>
+  <Select value={String(ui.speed)} onchange={setSpeed} title="Speed" options={SPEEDS} />
+  <Button size="s" variant="primary" kbd="Esc" onclick={() => game.exitHistory()} title="Back to the game (Esc)">Back to the game</Button>
 </div>
 
 <style>
   .playbar {
     position: fixed;
-    left: var(--left-w);
-    right: var(--right-w);
+    left: 0;
+    right: 0;
     bottom: 0;
     z-index: 29;
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
+    height: 64px;
+    padding: 0 14px;
     background: var(--surface-1);
-    border-top: 2px solid var(--pick);
+    border-top: 1px solid var(--line);
   }
   .playbar.inline {
     position: static;
-    overflow: hidden;
+    height: auto;
     flex-wrap: wrap;
     gap: 6px;
     padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
-    border-top: 2px solid var(--pick);
-    box-shadow: none;
-  }
-  .inline button {
-    flex: 1;
-    min-height: 44px;
-    min-width: 0;
-    padding: 4px;
   }
   .inline .track {
     order: -1;
     flex-basis: 100%;
-  }
-  .inline select {
-    min-height: 44px;
-    flex: 1;
-    min-width: 0;
-  }
-  .inline .exit {
-    flex-basis: 100%;
-    font-weight: 700;
-    border-color: var(--pick);
-  }
-  .exit {
-    height: 34px;
-    white-space: nowrap;
-  }
-  select {
-    height: 34px;
-  }
-  .play {
-    background: #4d3c17;
-    border-color: var(--pick);
   }
   .track {
     flex: 1;
@@ -106,7 +80,7 @@
     display: block;
     width: 100%;
     margin: 0;
-    accent-color: var(--pick);
+    accent-color: var(--accent);
   }
   .marks {
     position: absolute;
@@ -120,19 +94,21 @@
     position: absolute;
     width: 2px;
     height: 6px;
-    background: var(--muted);
+    background: var(--text-muted);
     opacity: 0.6;
   }
   /* Under the track, taking no width from it: it must not resize under the pointer while seeking. */
   .label {
-    font-size: 12px;
+    font-size: var(--fs-s);
     line-height: 16px;
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: var(--text-muted);
   }
   .label b {
-    color: var(--pick);
+    color: var(--text);
+    font-weight: 600;
   }
 </style>

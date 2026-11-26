@@ -525,3 +525,23 @@ pub(super) fn cost_text(c: &tcg_ir::Cost) -> String {
     }));
     if out.is_empty() { "nothing".into() } else { out.join(", ") }
 }
+
+/// What the token art table is keyed by (cards/token-images.tsv, scripts/scryfall-token-images.py):
+/// the name, the type line's words (lower case, sorted), "P/T" or "-", the colors as W U B R G.
+pub(super) fn token_key(c: &Chars) -> String {
+    let mut words: Vec<String> = c
+        .supertypes
+        .iter()
+        .map(|t| t.name().to_lowercase())
+        .chain(c.types.iter().map(|t| t.name().to_lowercase()))
+        .chain(c.subtypes.iter().flat_map(|s| s.split_whitespace().map(str::to_lowercase).collect::<Vec<_>>()))
+        .collect();
+    words.sort();
+    let pt = match (c.power, c.toughness) {
+        (Some(p), Some(t)) => format!("{p}/{t}"),
+        _ => "-".into(),
+    };
+    let colors: String =
+        "WUBRG".chars().enumerate().filter(|(i, _)| c.colors & (1 << i) != 0).map(|(_, l)| l).collect();
+    format!("{}|{}|{pt}|{colors}", c.name, words.join(" "))
+}

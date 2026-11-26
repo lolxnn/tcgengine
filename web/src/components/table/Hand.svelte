@@ -1,18 +1,24 @@
 <script lang="ts">
-  // The hand in its pane: a row of cards sized from the pane (as tall as it allows, narrower as
-  // the hand grows, never wrapping). What you can play now is raised and outlined; what you can't
-  // is dimmed (hover says why). Cards are dragged from here onto the battlefield to play them.
+  // The hand in its pane, fanned like cards held in a hand: each card turned a little about a point
+  // below it and dropped toward the ends. Cards are as tall as the pane allows; side by side while
+  // they fit, overlapping more as the hand grows (never wrapping). What you can play now is raised
+  // and outlined; what you can't is dimmed (hover says why). Hovering a card lifts it out of the fan.
+  // Cards are dragged from here onto the battlefield to play them.
   import Card from '../Card.svelte';
   import { game } from '../../lib/game.svelte';
   import type { Seat } from '../../lib/types';
 
   let { seat, last }: { seat: Seat; last: Set<string> } = $props();
   const hand = $derived(game.state!.players[seat].hand);
+  const mid = $derived((hand.length - 1) / 2);
 </script>
 
-<div class="handstrip" data-seat="bottom" style:--n={Math.max(7, hand.length)}>
-  {#each hand as o (o.key)}
-    <div class="slot"><Card {o} hand last={last.has(o.id)} /></div>
+<div class="handstrip" data-seat="bottom" style:--k={Math.max(1, hand.length)}>
+  {#each hand as o, i (o.key)}
+    {@const d = i - mid}
+    <div class="slot" style:--rot="{d * Math.min(3, 24 / hand.length)}deg" style:--drop="{Math.abs(d) ** 1.6 * 1.6}px">
+      <Card {o} hand last={last.has(o.id)} />
+    </div>
   {/each}
 </div>
 
@@ -23,26 +29,36 @@
     height: 100%;
     display: flex;
     justify-content: center;
-    align-items: flex-end;
-    padding-top: 14px;
+    align-items: center;
   }
   .slot {
-    --card-w: min(calc((100cqh - 14px) * 0.716), calc((100cqw + (var(--n) - 1) * 12px) / var(--n)), 190px);
+    /* Room above and below for the raise, the hover and the fan's droop. */
+    --card-w: min(calc((100cqh - 40px) * 0.716), 190px);
     --card-h: calc(var(--card-w) * 1.396);
-    margin: 0 -6px;
-    transition: translate 0.12s;
+    position: relative;
+    rotate: var(--rot);
+    translate: 0 var(--drop);
+    transform-origin: 50% 120%;
+    transition: rotate 0.15s, translate 0.15s, scale 0.15s;
   }
-  .slot:hover {
-    z-index: 3;
+  /* Side by side with a small gap while they fit; then overlapping just enough. */
+  .slot + .slot {
+    margin-left: min(6px, calc((100cqw - var(--k) * var(--card-w)) / (var(--k) - 1)));
   }
   /* What you can play now: raised, outlined in the accent. */
   .slot:has(:global(.card.act)),
   .slot:has(:global(.card.pick)) {
-    translate: 0 -12px;
+    translate: 0 calc(var(--drop) - 12px);
   }
   .slot :global(.card.act) {
     box-shadow: none;
     outline: 2px solid var(--accent);
     outline-offset: 1px;
+  }
+  .slot:hover {
+    rotate: 0deg;
+    translate: 0 -16px;
+    scale: 1.12;
+    z-index: 5;
   }
 </style>

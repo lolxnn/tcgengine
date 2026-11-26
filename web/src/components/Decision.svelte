@@ -187,7 +187,7 @@
     gap: 4px;
     padding: 7px 8px;
     border-radius: 8px;
-    background: #0d1211;
+    background: var(--surface-sunken);
     border: 1px dashed var(--pick);
   }
   .lbl {

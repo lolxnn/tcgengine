@@ -36,38 +36,44 @@ pub struct Pool {
     image: BTreeMap<String, String>,
     /// A double-faced card's other face, both ways (for "transforms into").
     faces: BTreeMap<String, String>,
+    /// Token art by `labels::token_key` (cards/token-images.tsv).
+    tokens: BTreeMap<String, String>,
 }
 
 impl Pool {
-    /// Build from a bundle written by `tcg bundle`: `%%PRELUDE`, `%%CARD`, `%%RAW` and `%%IMAGES`
-    /// sections.
+    /// Build from a bundle written by `tcg bundle`: `%%PRELUDE`, `%%CARD`, `%%RAW`, `%%IMAGES` and
+    /// `%%TOKENS` sections.
     pub fn from_bundle(bundle: &str) -> Result<Pool, String> {
         let mut prelude = String::new();
         let mut cards: Vec<String> = Vec::new();
         let mut raws: Vec<String> = Vec::new();
         let mut images = String::new();
+        let mut tokens = String::new();
         let mut cur: Option<(&str, String)> = None;
         let flush = |cur: &mut Option<(&str, String)>,
                      prelude: &mut String,
                      cards: &mut Vec<String>,
                      raws: &mut Vec<String>,
-                     images: &mut String| {
+                     images: &mut String,
+                     tokens: &mut String| {
             if let Some((k, t)) = cur.take() {
                 match k {
                     "PRELUDE" => *prelude = t,
                     "CARD" => cards.push(t),
                     "RAW" => raws.push(t),
+                    "TOKENS" => *tokens = t,
                     _ => *images = t,
                 }
             }
         };
         for line in bundle.lines() {
             if let Some(k) = line.strip_prefix("%%") {
-                flush(&mut cur, &mut prelude, &mut cards, &mut raws, &mut images);
+                flush(&mut cur, &mut prelude, &mut cards, &mut raws, &mut images, &mut tokens);
                 let k = match k.trim() {
                     "PRELUDE" => "PRELUDE",
                     "CARD" => "CARD",
                     "RAW" => "RAW",
+                    "TOKENS" => "TOKENS",
                     _ => "IMAGES",
                 };
                 cur = Some((k, String::new()));
@@ -76,7 +82,7 @@ impl Pool {
                 t.push('\n');
             }
         }
-        flush(&mut cur, &mut prelude, &mut cards, &mut raws, &mut images);
+        flush(&mut cur, &mut prelude, &mut cards, &mut raws, &mut images, &mut tokens);
         let p = tcg_lang::load_prelude(&prelude).map_err(|e| format!("prelude: {e:?}"))?;
         let keywords = p.keywords().map_err(|e| format!("keywords: {e:?}"))?;
         let mut defs: Vec<CardDef> = Vec::new();
@@ -116,8 +122,14 @@ impl Pool {
                 }
             }
         }
+        let tokens = tokens
+            .lines()
+            .filter(|l| !l.starts_with('#'))
+            .filter_map(|l| l.split_once('\t'))
+            .map(|(k, u)| (k.to_string(), u.to_string()))
+            .collect();
         let db = CardDb::with_keywords(defs, keywords).map_err(|e| format!("{e:?}"))?;
-        Ok(Pool { db: Arc::new(db), text, image, faces })
+        Ok(Pool { db: Arc::new(db), text, image, faces, tokens })
     }
 
     /// Playable cards (the capability gate), by name.
@@ -477,6 +489,8 @@ pub fn bundle(root: &std::path::Path) -> String {
     }
     out.push_str("%%IMAGES\n");
     out.push_str(&read(root.join("cards/images.tsv")));
+    out.push_str("%%TOKENS\n");
+    out.push_str(&read(root.join("cards/token-images.tsv")));
     out
 }
 

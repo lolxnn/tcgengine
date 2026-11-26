@@ -32,8 +32,8 @@
   --block: #5aa0ff;
 
   /* Seats, as many as a format allows (Commander: four; the engine is n-player). */
-  --seat-0: #e2b45a;
-  --seat-1: #7fa8d8;
+  --seat-0: #b8a3e0;
+  --seat-1: #6fc2b8;
   --seat-2: #c98fd8;
   --seat-3: #7fd6a8;
   --seat-4: #e8906c;
@@ -88,7 +88,7 @@
   /* The names the page used before the kit (app.css and the components), kept as aliases until
      each screen is rebuilt on the kit. */
   --bg: var(--surface-0);
-  --bg2: #0f1513;
+  --bg2: #0e0e0e;
   --panel: var(--surface-1);
   --panel2: var(--surface-2);
   --muted: var(--text-muted);

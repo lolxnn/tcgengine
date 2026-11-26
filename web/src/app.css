@@ -30,7 +30,7 @@ body {
   overflow: hidden;
 }
 button {
-  background: #22302a;
+  background: var(--control);
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 7px;
@@ -40,7 +40,7 @@ button {
   transition: background 0.12s, border-color 0.12s, transform 0.08s;
 }
 button:hover {
-  background: #2c3d36;
+  background: var(--control-hover);
 }
 button:active {
   transform: translateY(1px);
@@ -52,7 +52,7 @@ button:disabled {
 select,
 input,
 textarea {
-  background: #090c0b;
+  background: var(--surface-sunken);
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -83,7 +83,7 @@ textarea {
 }
 .chip {
   color: var(--muted);
-  background: #090c0b;
+  background: var(--surface-sunken);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 1px 8px;
@@ -114,19 +114,11 @@ textarea {
   flex: none;
   transition: box-shadow 0.12s, filter 0.12s, translate 0.12s;
 }
-.card img,
-.card .noimg {
+.card img {
   width: 100%;
   height: 100%;
-  border-radius: 7px;
+  border-radius: 4.8% / 3.45%;
   display: block;
-}
-.card .noimg {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  padding: 6px;
-  font-size: 11px;
-  overflow: hidden;
 }
 /* Turned sideways (701.26a): as wide as the card is tall. */
 .card.tapped {
@@ -307,7 +299,7 @@ body.zoomcards .card.pick:hover {
   height: 9px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a3632;
+  background: var(--line-strong);
   border-radius: 6px;
 }
 ::-webkit-scrollbar-track {

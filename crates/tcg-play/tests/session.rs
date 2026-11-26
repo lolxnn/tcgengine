@@ -444,6 +444,42 @@ fn transformed_permanents_show_their_back_face() {
     panic!("no Gatstaf Shepherd transformed");
 }
 
+/// A token shows Scryfall's art for a token like it (cards/token-images.tsv); an ability on the
+/// stack shows its source's.
+#[test]
+fn tokens_and_abilities_have_art() {
+    let mut s = Session::new(pool());
+    let r = s.command("new 7\n24 Prosperous Innkeeper\n36 Forest\n---\n60 Forest");
+    assert!(!r.contains("\"error\""), "{r}");
+    let img_of = |st: &str, at: usize| {
+        let obj = &st[st[..at].rfind('{').unwrap()..];
+        obj.split("\"img\":\"").nth(1).unwrap().split('"').next().unwrap().to_string()
+    };
+    let (mut token, mut ability) = (None, None);
+    // The agent answers at random: it gets there, slowly.
+    for _ in 0..5000 {
+        let st = s.command("agent 1");
+        if let Some(at) = st.find("\"name\":\"Treasure\"") {
+            token.get_or_insert_with(|| img_of(&st, at));
+        }
+        if let Some(at) = st.find("\"name\":\"Prosperous Innkeeper (ability)\"") {
+            ability.get_or_insert_with(|| img_of(&st, at));
+        }
+        if token.is_some() && ability.is_some() {
+            break;
+        }
+        assert!(st.contains("\"pending\":{"), "the game ended first");
+    }
+    let treasure = std::fs::read_to_string(tcg_harness::repo_root().join("cards/token-images.tsv")).unwrap();
+    let want = treasure
+        .lines()
+        .find_map(|l| l.strip_prefix("Treasure|artifact treasure|-|\t"))
+        .expect("Treasure art in the table");
+    assert_eq!(token.as_deref(), Some(want), "the Treasure token's art");
+    let innkeeper = ability.expect("the Innkeeper's trigger on the stack");
+    assert!(innkeeper.starts_with("https://"), "{innkeeper}");
+}
+
 /// The log reads as sentences (no raw event names), with kinds and rules; cards that can't be
 /// played say why; a cost being paid says what's still owed.
 #[test]

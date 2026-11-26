@@ -117,7 +117,13 @@
     {#if o.img}
       <img bind:this={img} draggable="false" loading="lazy" src={o.img} alt={o.name} />
     {:else}
-      <div class="noimg"><b>{o.name}</b><br /><span class="hint">{o.types}</span><br />{o.text.slice(0, 160)}</div>
+      <!-- No art (a token Scryfall has no single picture of): its face, drawn. -->
+      <div class="face">
+        <b class="fn">{o.name}</b>
+        <span class="art"></span>
+        <span class="ft">{o.token ? 'Token' : ''} {o.types}</span>
+        {#if o.text}<span class="fx">{o.text}</span>{/if}
+      </div>
     {/if}
     {#if counters.length}
       <span class="ctrs">
@@ -250,16 +256,56 @@
   .tapped .count {
     rotate: -90deg;
   }
+  /* An ability on the stack: its source's art, tagged. */
   .abl {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 22%;
-    text-align: center;
-    background: rgb(13 13 13 / 0.9);
-    color: var(--text);
-    font-weight: 600;
+    z-index: 2;
+    left: 3px;
+    bottom: 3px;
+    padding: 0 5px;
+    border-radius: 3px;
+    background: var(--text);
+    color: var(--surface-0);
+    font-weight: 700;
+    line-height: 1.45;
     pointer-events: none;
+  }
+  .face {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4%;
+    padding: 6%;
+    border-radius: 4.8% / 3.45%;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    overflow: hidden;
+  }
+  .fn {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .art {
+    flex: 1;
+    min-height: 0;
+    border-radius: 3px;
+    background: var(--surface-0);
+  }
+  .ft {
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fx {
+    font-size: 0.9em;
+    line-height: 1.25;
+    max-height: 30%;
+    overflow: hidden;
   }
   .lbl {
     position: absolute;
