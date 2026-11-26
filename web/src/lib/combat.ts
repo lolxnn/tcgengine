@@ -14,7 +14,7 @@ import type { State } from './types';
  * (kept in this browser, and copied out as code to paste here). */
 export const TUNE_DEFAULTS = {
   /** The wind-up before a charge. */
-  windup: 140,
+  windup: 430,
   /** The first charge, from the wind-up to the impact. */
   charge: 380,
   /** The hit-stop: held still against what it hit. */
@@ -30,23 +30,23 @@ export const TUNE_DEFAULTS = {
   /** Between attackers' flights. */
   stagger: 170,
   /** How far it winds back (share of the card). */
-  windupBack: 0.12,
+  windupBack: 0.51,
   /** How much a charge bows to the side (share of its length). */
-  bow: 0.14,
+  bow: 0.27,
   /** How high it flies on a charge (extra size). */
   lift: 0.08,
   /** How high it rises on the long way home (extra size at the top). */
-  loopLift: 0.18,
+  loopLift: 0.56,
   /** How far beyond the window's edge the long way goes (share of the window's height). */
-  loopOut: 0.22,
+  loopOut: 0.7,
   /** Squashed while held against what it hit (share). */
   squash: 0.16,
   /** Stretched with speed, at most (share). */
   stretch: 0.12,
   /** The landing's bounce (how hard it drops into the table). */
-  bounce: 1.4,
+  bounce: 3.8,
   /** The table's shake on an impact, px (more for bigger blows). */
-  shake: 6,
+  shake: 15,
   /** How far the target recoils, px. */
   recoil: 16,
   /** Sparks per impact, besides one per point of damage. */
