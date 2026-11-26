@@ -21,6 +21,9 @@ const BACK = 380;
 const LOOP = 1400;
 const STAGGER = 170;
 
+/** A fight resolving where it happened, before anything moves on: what died dissolves (ms). */
+const RESOLVE = 560;
+
 export interface Blow {
   source: string;
   key: string;
@@ -31,34 +34,68 @@ export interface Blow {
   at: number;
   /** When its creature's flight starts. */
   start: number;
+  /** A creature died in this exchange (the target, or the source if this was its last blow and it
+   * died): the fight resolves where it happened before the striker moves on. */
+  resolve: boolean;
+  /** Its creature dies of the combat (it dissolves where it last struck). */
+  dies: boolean;
 }
 
-/** The blows the session reported (the state's combat damage), sources found in `before`; their
- * order: creatures in the order they dealt damage, each one's creature targets before players. */
-export function blows(before: State, after: State): Blow[] {
-  const keyOf = new Map(before.battlefield.map((o) => [o.id, String(o.key)]));
+/** When every blow lands. Attackers go first, in the order they dealt damage, staggered; each one's
+ * creature targets before players (trample: the blocker, then the player). A creature that struck
+ * back at one that struck it (a blocker and its attacker) is timed to meet it: its flight starts
+ * so that its blow lands with the other's. An exchange that killed a creature resolves (RESOLVE)
+ * before the striker charges on or goes home. `alive`: whether an object is still on the
+ * battlefield after the damage; `attacking`: whether it is an attacker. */
+function schedule(hits: [string, string, number][], alive: (id: string) => boolean, attacking: (id: string) => boolean) {
   const bySource = new Map<string, { target: string; amount: number }[]>();
-  for (const [source, target, amount] of after.hits ?? []) {
-    if (!keyOf.has(source) || amount <= 0) continue;
+  for (const [source, target, amount] of hits) {
+    if (amount <= 0) continue;
     const l = bySource.get(source) ?? [];
     const same = l.find((x) => x.target === target);
     if (same) same.amount += amount;
     else l.push({ target, amount });
     bySource.set(source, l);
   }
-  const out: Blow[] = [];
-  [...bySource].forEach(([source, l], i) => {
+  const sources = [...bySource.keys()].sort((a, b) => Number(attacking(b)) - Number(attacking(a)));
+  const out: Omit<Blow, 'key'>[] = [];
+  let slot = 0;
+  for (const source of sources) {
+    const l = bySource.get(source)!;
     l.sort((a, b) => Number(a.target.startsWith('p')) - Number(b.target.startsWith('p')));
-    const start = i * STAGGER;
-    l.forEach((x, j) => out.push({ source, key: keyOf.get(source)!, target: x.target, amount: x.amount, start, at: start + IMPACT + j * (HOLD + NEXT) }));
-  });
+    // Meeting a creature already in the air that strikes this one: land together.
+    const meet = out.find((o) => o.source === l[0].target && o.target === source);
+    const start = meet ? meet.at - IMPACT : slot++ * STAGGER;
+    const dies = !alive(source);
+    let at = start + IMPACT;
+    l.forEach((x, j) => {
+      const last = j === l.length - 1;
+      const resolve = (!x.target.startsWith('p') && !alive(x.target)) || (last && dies);
+      out.push({ source, target: x.target, amount: x.amount, start, at, resolve, dies });
+      at += HOLD + (resolve ? RESOLVE : 0) + NEXT;
+    });
+  }
   return out;
+}
+
+/** The blows the session reported (the state's combat damage): who died is who is gone after. */
+export function blows(before: State, after: State): Blow[] {
+  const keyOf = new Map(before.battlefield.map((o) => [o.id, String(o.key)]));
+  const live = new Set(after.battlefield.map((o) => o.id));
+  const att = new Set(before.battlefield.filter((o) => o.attacking).map((o) => o.id));
+  return schedule(after.hits ?? [], (id) => live.has(id), (id) => att.has(id))
+    .filter((b) => keyOf.has(b.source))
+    .map((b) => ({ ...b, key: keyOf.get(b.source)! }));
 }
 
 /** How long a player's life total waits before it changes: until the first blow at them lands. */
 export function lifeDelay(s: State | null, seat: number): number {
   if (!s?.hits?.length) return 0;
-  const at = blows(s, s).filter((b) => b.target === `p${seat}`).map((b) => b.at);
+  const live = new Set(s.battlefield.map((o) => o.id));
+  const att = new Set(s.battlefield.filter((o) => o.attacking).map((o) => o.id));
+  const at = schedule(s.hits, (id) => live.has(id), (id) => att.has(id))
+    .filter((b) => b.target === `p${seat}`)
+    .map((b) => b.at);
   return at.length ? Math.min(...at) : 0;
 }
 
@@ -133,6 +170,12 @@ interface Leg {
   z: (u: number) => number;
   /** It ends with an impact. */
   impact?: boolean;
+  /** The impact killed a creature: the fight resolves there first (RESOLVE); `dissolve`: this one,
+   * which then doesn't move on. */
+  resolve?: boolean;
+  dissolve?: boolean;
+  /** The direction it struck in. */
+  dir?: P;
 }
 
 const add = (a: P, b: P, k = 1): P => ({ x: a.x + b.x * k, y: a.y + b.y * k });
@@ -202,7 +245,7 @@ function flight(blowsOf: { at: P; dir: P; b: Blow }[], rot0: number, home: P, di
   let pos: P = { x: 0, y: 0 };
   let angle = rot0;
 
-  blowsOf.forEach(({ at, dir }, i) => {
+  blowsOf.forEach(({ at, dir, b }, i) => {
     const side = i % 2 ? -1 : 1;
     if (i === 0) {
       // The wind-up: back a little and up, turning to face the target (a tapped card stands up).
@@ -219,7 +262,19 @@ function flight(blowsOf: { at: P; dir: P; b: Blow }[], rot0: number, home: P, di
     const mid = add(add(pos, d, 0.5), perp, side * L * 0.14);
     const c = i === 0 ? curve(pos, mid, at) : curve(pos, add(pos, blowsOf[i - 1].dir, -size * 0.7), add(mid, perp, side * L * 0.08), at);
     angle = along(d, angle);
-    legs.push({ at: c, ms: i === 0 ? CHARGE : NEXT, ease: easeInQuad, angle, turn: 0.45, z: (u) => 1.08 + 0.04 * Math.sin(Math.PI * u), impact: true });
+    const lastBlow = i === blowsOf.length - 1;
+    legs.push({
+      at: c,
+      ms: i === 0 ? CHARGE : NEXT,
+      ease: easeInQuad,
+      angle,
+      turn: 0.45,
+      z: (u) => 1.08 + 0.04 * Math.sin(Math.PI * u),
+      impact: true,
+      resolve: b.resolve,
+      dissolve: lastBlow && dies,
+      dir,
+    });
     pos = at;
   });
 
@@ -248,6 +303,27 @@ function flight(blowsOf: { at: P; dir: P; b: Blow }[], rot0: number, home: P, di
       frames.push({ t: t + HOLD * 0.3, x: end.x, y: end.y, r, sx: lift, sy: lift, b: 1.3 });
       frames.push({ t: t + HOLD, x: end.x, y: end.y, r, sx: lift, sy: lift, b: 1 });
       t += HOLD;
+      if (leg.dissolve) {
+        // It lost: it dissolves where it struck, easing out (larger, fainter, blurred).
+        const n = Math.round(RESOLVE / 10);
+        for (let k = 1; k <= n; k++) {
+          const u = easeInOutCubic(k / n);
+          frames.push({ t: t + (RESOLVE * k) / n, x: end.x, y: end.y, r, sx: lift * (1 + 0.3 * u), sy: lift * (1 + 0.3 * u), o: 1 - u, b: 1 + 1.6 * u, blur: 8 * u });
+        }
+        t += RESOLVE;
+      } else if (leg.resolve) {
+        // It won: it stays where it struck, easing back a little from the contact, while the loser
+        // dissolves; then it moves on.
+        const back = add(end, leg.dir ?? { x: 0, y: 0 }, -size * 0.1);
+        const n = Math.round(RESOLVE / 10);
+        for (let k = 1; k <= n; k++) {
+          const u = easeOutCubic(k / n);
+          frames.push({ t: t + (RESOLVE * k) / n, x: end.x + (back.x - end.x) * u, y: end.y + (back.y - end.y) * u, r, sx: lift, sy: lift, b: 1 });
+        }
+        t += RESOLVE;
+        pos = back;
+        return;
+      }
     }
     pos = end;
   };
@@ -255,13 +331,8 @@ function flight(blowsOf: { at: P; dir: P; b: Blow }[], rot0: number, home: P, di
   pos = { x: 0, y: 0 };
   for (const leg of legs) run(leg);
 
-  if (dies) {
-    // It doesn't come back: it falls back a little and bursts.
-    const back = add(pos, last.dir, -size * 0.3);
-    run({ at: curve(pos, add(pos, back, 0.5), back), ms: 160, ease: easeOutCubic, angle: r, turn: 1, z: () => lift });
-    frames.push({ t: t + 380, x: back.x, y: back.y, r, sx: lift * 1.4, sy: lift * 1.4, o: 0, b: 3, blur: 8 });
-    return body(frames, impacts, false);
-  }
+  // It died: it dissolved where it last struck.
+  if (dies) return body(frames, impacts, false);
   const home0 = { x: 0, y: 0 };
   const settle = near(rot0, r);
   if (last.b.target.startsWith('p') || len(pos) > innerHeight * 0.45) {
@@ -444,9 +515,9 @@ export function strike(
       const dead = was.get(targetKey);
       if (dead) {
         const d = ghostOf(dead);
-        d.animate([{ scale: 1, opacity: 1, filter: 'none' }, { scale: 1.25, opacity: 0, filter: 'brightness(3) blur(8px)' }], {
-          duration: dur(480),
-          easing: 'ease-out',
+        d.animate([{ scale: 1, opacity: 1, filter: 'brightness(1) blur(0)' }, { scale: 1.3, opacity: 0, filter: 'brightness(2.6) blur(8px)' }], {
+          duration: dur(RESOLVE),
+          easing: 'cubic-bezier(.65,0,.35,1)',
         }).onfinish = () => d.remove();
       }
     }

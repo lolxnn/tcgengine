@@ -101,8 +101,9 @@
       el.removeAttribute('data-id');
       el.style.visibility = 'hidden';
     }
-    const before = { battlefield: CARDS.map((o) => ({ id: o.id, key: o.key })) } as unknown as State;
-    const after = { hits: c.hits } as unknown as State;
+    // The attackers are the case's tapped creatures; the dead are gone after the damage.
+    const before = { battlefield: CARDS.map((o) => ({ id: o.id, key: o.key, attacking: c.tapped.includes(o.id) })) } as unknown as State;
+    const after = { hits: c.hits, battlefield: CARDS.filter((o) => !c.dead.includes(o.id)).map((o) => ({ id: o.id, key: o.key })) } as unknown as State;
     const list = blows(before, after);
     const speed = settings.animSpeed;
     strike(document, list, was, before, (ms) => ms / speed, (at, text) => fx.float(at, text, 'dmg'));

@@ -491,7 +491,11 @@ The game screen on a wide window is `components/table/`: the whole window is the
   lay on the way home; it turns fast as the leg begins and eases in, never chasing the curve. On
   top, its body on springs: it lifts (a shadow under it), stretches with speed, squashes while held
   against what it hit (a hit-stop; sparks fly, the target recoils, the table shakes) and lands with
-  one soft bounce. A card moving into place elsewhere settles with a slight overshoot (a spring as a CSS `linear()` easing); one that hit several things
+  one soft bounce. Fights resolve before anything moves on, Arena-style: a blocker's flight is
+  timed to meet its attacker (both land together, in the middle); when an exchange kills a creature,
+  the loser dissolves where it struck (eased) while the winner holds there, and only then does the
+  winner charge on (trample: to the player) or go home. The schedule (who strikes when, who waits)
+  is computed once from the state, so the life totals still change on the impact. A card moving into place elsewhere settles with a slight overshoot (a spring as a CSS `linear()` easing); one that hit several things
   (trample past a blocker) strikes them in turn; two that fought meet in the middle. From a player it
   goes home the long way, out of the window through the edge beyond that player (the top for yours,
   the bottom for an opponent's) and back into its place from that side; from a creature, a short way
