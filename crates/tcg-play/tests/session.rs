@@ -508,6 +508,31 @@ fn tokens_and_abilities_have_art() {
     assert!(innkeeper.starts_with("https://"), "{innkeeper}");
 }
 
+/// A token with no abilities whose kind Scryfall also prints with abilities (a white 1/1 Soldier)
+/// gets the art of a printing with no rules text (the table's "|vanilla" key), not a drawn face.
+#[test]
+fn a_vanilla_token_has_a_vanilla_printings_art() {
+    let mut s = Session::new(pool());
+    let r = s.command("new 3\n36 Raise the Alarm\n24 Plains\n---\n60 Plains");
+    assert!(!r.contains("\"error\""), "{r}");
+    let table = std::fs::read_to_string(tcg_harness::repo_root().join("cards/token-images.tsv")).unwrap();
+    let want = table
+        .lines()
+        .find_map(|l| l.strip_prefix("Soldier|creature soldier|1/1|W|vanilla\t"))
+        .expect("a vanilla white 1/1 Soldier in the table");
+    for _ in 0..5000 {
+        let st = s.command("agent 1");
+        if let Some(at) = st.find("\"name\":\"Soldier\"") {
+            let obj = &st[st[..at].rfind('{').unwrap()..];
+            let img = obj.split("\"img\":\"").nth(1).unwrap().split('"').next().unwrap();
+            assert_eq!(img, want, "the Soldier token's art");
+            return;
+        }
+        assert!(st.contains("\"pending\":{"), "the game ended first");
+    }
+    panic!("no Soldier token was made");
+}
+
 /// The log reads as sentences (no raw event names), with kinds and rules; cards that can't be
 /// played say why; a cost being paid says what's still owed.
 #[test]

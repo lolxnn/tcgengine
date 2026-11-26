@@ -467,12 +467,17 @@ The game screen on a wide window is `components/table/`: the whole window is the
   counters; else the commander), mana pool, the zones as `ZoneButton`s (library, hand, graveyard, the
   player's exile, the command zone with its tax), life. An opponent's header is at the top of their
   pane, yours at the bottom of yours. Lands are the back row, the other permanents the one toward the
-  middle; identical lands pile with a count.
+  middle; identical permanents pile with a count, the top three cards fanned a fifth of a card apart
+  and the rest under them, so a pile of seventy tokens is four cards wide. What a pile is and how wide
+  it is come from one place (`lib/pile.ts`) for drawing and for sizing the rows: when they disagreed,
+  piled tokens were counted card by card and shrank the whole side to slivers.
 - **Cards**: counters as a list on the art (an icon for +1/+1, −1/−1 and charge, the kind's name for
   others), loyalty as a badge in the corner, P/T, damage. What you can play is outlined in the accent;
   in the hand (fanned, overlapping only when it must) it is also raised. A token shows Scryfall's art for
   a token with its name, type line, P/T and colors, when every such Scryfall token has one rules text
-  (`cards/token-images.tsv`, `scripts/scryfall-token-images.py`); otherwise its face is drawn. An
+  (`cards/token-images.tsv`, `scripts/scryfall-token-images.py`); a token with no abilities, else, the
+  art of a printing with no rules text (the `|vanilla` keys: a white 1/1 Soldier); otherwise its face
+  is drawn, its name large where the art would be, sized by the card. An
   ability on the stack shows its source's art with an "Ability" tag.
 - **The stack** (`StackPanel`): while not empty, at the right of the table on the line between the players;
   the top large (what resolves first), the rest listed under it, each with its controller and targets,

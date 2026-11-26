@@ -1,4 +1,4 @@
-# key (name|type words|P/T|colors; tcg-play token_key)	image (Scryfall token, one rules text; scripts/scryfall-token-images.py)
+# key (name|type words|P/T|colors; tcg-play token_key; "|vanilla": for a token with no abilities)	image (Scryfall token, one rules text; scripts/scryfall-token-images.py)
 1997 World Championships Ad|card|-|	https://cards.scryfall.io/normal/front/4/0/40b9dcb9-05c1-4a2e-b0cb-6554483ca5c9.jpg?1783946707
 1998 World Championships Ad|card|-|	https://cards.scryfall.io/normal/front/2/5/25e228f1-8619-4a9a-a01f-727c50abf733.jpg?1783946413
 1999 World Championships Ad|card|-|	https://cards.scryfall.io/normal/front/8/6/8635dea0-985a-4c02-a02b-8b08d96fb2dd.jpg?1783946012
@@ -803,3 +803,48 @@ Zombie|creature zombie|*/*|B	https://cards.scryfall.io/normal/front/a/e/ae290b7e
 Zombie|creature zombie|*/*|U	https://cards.scryfall.io/normal/front/f/7/f7ee09ec-0d88-469d-b61c-976f3be47766.jpg?1783915257
 Zombie|creature zombie|*/*|UB	https://cards.scryfall.io/normal/front/e/b/eb5fb489-6e46-4359-9c3c-ef1702526e5a.jpg?1783925219
 Zombie|creature zombie|1/1|W	https://cards.scryfall.io/normal/front/4/d/4d6a4ed0-50ce-4556-a2c3-cbd7501635ec.jpg?1783907674
+Beast|beast creature|4/4|G|vanilla	https://cards.scryfall.io/normal/front/e/b/eb243b20-85e6-4eba-9403-42272975e8a5.jpg?1783905790
+Cat|cat creature|1/1|W|vanilla	https://cards.scryfall.io/normal/front/2/8/2885d54c-9fb2-4f01-8937-54f8ac1ce5bc.jpg?1783908593
+Cat|cat creature|2/2|G|vanilla	https://cards.scryfall.io/normal/front/2/1/21450a75-26ec-4344-bebc-d55c2cf3fc1c.jpg?1783909753
+Cat|cat creature|2/2|W|vanilla	https://cards.scryfall.io/normal/front/7/d/7d400b41-813d-4a63-848f-5eb4db4bf3bb.jpg?1783903575
+Centaur|centaur creature|3/3|G|vanilla	https://cards.scryfall.io/normal/front/5/f/5f657b65-67fc-4b7d-bc9e-840190f69362.jpg?1783913155
+Construct|artifact construct creature|1/1||vanilla	https://cards.scryfall.io/normal/front/3/f/3f695aef-e30a-4289-a9b8-24b5495c344e.jpg?1783915232
+Construct|artifact construct creature|4/4||vanilla	https://cards.scryfall.io/normal/front/0/b/0bf43942-6814-4b31-9705-fd16336ed5ef.jpg?1783907672
+Dinosaur|creature dinosaur|3/3|G|vanilla	https://cards.scryfall.io/normal/front/2/b/2bbb7151-cf71-49bc-8d99-b0230d5465e5.jpg?1783913607
+Elemental|creature elemental|*/*|R|vanilla	https://cards.scryfall.io/normal/front/f/d/fd0c9fb3-5f4c-47f9-a9b3-369d4936de60.jpg?1783941946
+Elemental|creature elemental|1/1|R|vanilla	https://cards.scryfall.io/normal/front/4/0/40116092-622d-4dbb-9f32-6ccebbd9559b.jpg?1793708206
+Elemental|creature elemental|3/1|R|vanilla	https://cards.scryfall.io/normal/front/9/d/9d952cde-4b40-4a05-833e-029da3554c6d.jpg?1783931101
+Fish|creature fish|1/1|U|vanilla	https://cards.scryfall.io/normal/front/c/5/c5a8b2c9-c933-4b91-afc0-b211145a348e.jpg?1783903469
+Goblin|creature goblin|1/1|R|vanilla	https://cards.scryfall.io/normal/front/0/c/0c7f299e-4774-4e8b-bb0e-db27d57d2621.jpg?1789737534
+Goblin|creature goblin|2/1|R|vanilla	https://cards.scryfall.io/normal/front/7/2/72230a1b-90ba-4564-9164-90cffdf34b93.jpg?1783933512
+Golem|artifact creature golem|*/*||vanilla	https://cards.scryfall.io/normal/front/4/7/474c8cfe-71ce-46c7-8cf4-dfeae3c0e73b.jpg?1783919909
+Golem|artifact creature golem|3/3||vanilla	https://cards.scryfall.io/normal/front/b/c/bc1c56b2-69f3-42d9-81f4-3dbd40dd8f5d.jpg?1783905789
+Human|creature human|1/1|W|vanilla	https://cards.scryfall.io/normal/front/5/0/5054bb15-ddd5-4e5e-a9fd-6bdf255f7fd3.jpg?1783906807
+Illusion|creature illusion|1/1|U|vanilla	https://cards.scryfall.io/normal/front/7/b/7bda0b63-fd0f-495d-9eb0-20057571c0ee.jpg?1787952525
+Illusion|creature illusion|2/2|U|vanilla	https://cards.scryfall.io/normal/front/5/d/5dcbf662-7263-414a-b64b-ccf9aab20faa.jpg?1783942179
+Insect|creature insect|1/1|B|vanilla	https://cards.scryfall.io/normal/front/2/4/242c381e-df58-4365-a68c-add1127a83cc.jpg?1783936411
+Insect|creature insect|1/1|BG|vanilla	https://cards.scryfall.io/normal/front/f/1/f120bca2-9ecf-429a-bc01-ba29729e19c9.jpg?1783909269
+Insect|creature insect|1/1|G|vanilla	https://cards.scryfall.io/normal/front/6/2/627d71a5-cacb-4dbb-a804-83a24be1dd9f.jpg?1793363355
+Knight|creature knight|2/2|W|vanilla	https://cards.scryfall.io/normal/front/a/7/a7758a0b-9e85-4b4a-bf1c-ffcc6761dbad.jpg?1783906135
+Kraken|creature kraken|8/8|U|vanilla	https://cards.scryfall.io/normal/front/c/a/ca17c7b2-180a-4bd1-9ab2-152f8f656dba.jpg?1783930947
+Merfolk|creature merfolk|1/1|U|vanilla	https://cards.scryfall.io/normal/front/7/f/7f7a4f95-f12b-4c28-a6f7-f3c64364abba.jpg?1783902797
+Ooze|creature ooze|2/2|G|vanilla	https://cards.scryfall.io/normal/front/c/2/c2fc764f-d5fe-452a-8474-5ad380048faf.jpg?1783904019
+Rat|creature rat|1/1|B|vanilla	https://cards.scryfall.io/normal/front/3/b/3b69ac36-617d-4e55-a625-0e6f0d0dfbd3.jpg?1783904004
+Robot|artifact creature robot|1/1||vanilla	https://cards.scryfall.io/normal/front/0/8/08497fc5-1c0e-4c3c-a356-bf4b34bd4c45.jpg?1783904001
+Rogue|creature rogue|2/2|B|vanilla	https://cards.scryfall.io/normal/front/0/5/0526330e-40eb-4c5f-b0f5-5489839e5f44.jpg?1789737431
+Satyr|creature satyr|2/2|RG|vanilla	https://cards.scryfall.io/normal/front/b/a/baa93038-2849-4c26-ab4f-1d50d276659f.jpg?1783939699
+Skeleton|creature skeleton|1/1|B|vanilla	https://cards.scryfall.io/normal/front/b/6/b63b11cd-4a96-49d5-aee1-b0ff02ef49bb.jpg?1783919204
+Snake|creature snake|1/1|G|vanilla	https://cards.scryfall.io/normal/front/4/b/4bfc751d-af71-49ff-a8b2-0d3a20eb136a.jpg?1783907688
+Soldier|creature soldier|1/1|W|vanilla	https://cards.scryfall.io/normal/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.jpg?1789737284
+Soldier|creature soldier|1/1|WR|vanilla	https://cards.scryfall.io/normal/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.jpg?1783936579
+Soldier|creature soldier|2/2|R|vanilla	https://cards.scryfall.io/normal/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.jpg?1783904740
+Soldier|creature soldier|2/2|W|vanilla	https://cards.scryfall.io/normal/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.jpg?1783906788
+Spirit|creature spirit|1/1||vanilla	https://cards.scryfall.io/normal/front/3/e/3e55bca3-43a3-44a8-b673-b1d0cf3f203f.jpg?1783908450
+Spirit|creature spirit|1/1|W|vanilla	https://cards.scryfall.io/normal/front/f/2/f22410b3-5c0b-4282-9b0b-5ba61229b6e7.jpg?1783906786
+Spirit|creature spirit|2/2|W|vanilla	https://cards.scryfall.io/normal/front/b/8/b83a7343-9f5f-4b79-8929-c84011de401c.jpg?1783906785
+Spirit|creature spirit|3/3|W|vanilla	https://cards.scryfall.io/normal/front/9/9/997edcc4-6021-4443-9470-3fd7f7595cc6.jpg?1783906785
+Treefolk|creature treefolk|*/*|G|vanilla	https://cards.scryfall.io/normal/front/b/f/bf661b43-53eb-4e51-8152-420f6d8c925f.jpg?1783916059
+Vampire|creature vampire|1/1|B|vanilla	https://cards.scryfall.io/normal/front/7/3/73690930-4b00-4f35-aa6f-bbfeeb711330.jpg?1783907970
+Warrior|creature warrior|1/1|W|vanilla	https://cards.scryfall.io/normal/front/2/d/2dde64e7-dff3-4495-9649-d4b1e91f1cf3.jpg?1789737362
+Wurm|creature wurm|5/5|G|vanilla	https://cards.scryfall.io/normal/front/6/4/6476a5e8-938d-4ca8-bb45-725ab1bd4a38.jpg?1795005419
+Zombie|creature zombie|2/2|B|vanilla	https://cards.scryfall.io/normal/front/5/e/5e16386a-d478-475b-8e9b-edef62cae02b.jpg?1791637181

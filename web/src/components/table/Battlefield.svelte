@@ -5,6 +5,7 @@
   // never wraps. Identical permanents pile (Permanents.svelte).
   import Permanents from '../Permanents.svelte';
   import { game } from '../../lib/game.svelte';
+  import { pilesOf, widthOf } from '../../lib/pile';
   import type { Obj, Seat } from '../../lib/types';
 
   let { seat, back, last }: { seat: Seat; back: 'top' | 'bottom'; last: Set<string> } = $props();
@@ -16,35 +17,18 @@
   const lands = $derived(mine.filter(isLand));
   const perms = $derived(mine.filter((o) => !isLand(o)));
 
-  // How many card widths a row needs: lands pile by name and state; a tapped card is wider; a
-  // card with something attached shows a part of it.
-  const hosts = $derived(new Set(s.battlefield.map((o) => o.attached).filter(Boolean)));
-  /** A pile's fan: each card past the first shows this share of a card (Permanents.svelte). */
-  const FAN = 0.2;
-  const width = (row: Obj[], piled: boolean) => {
-    const piles = new Map<string, Obj[]>();
-    for (const o of row) {
-      const k = piled ? `${o.name}|${o.tapped}|${o.counters.length}` : o.id;
-      piles.set(k, [...(piles.get(k) ?? []), o]);
-    }
-    return Math.max(
-      1,
-      [...piles.values()].reduce((n, p) => {
-        const o = p[0];
-        const one = o.tapped ? 1.4 : 1;
-        return n + one + (p.length - 1) * FAN * one + (hosts.has(o.id) ? 0.3 : 0);
-      }, 0),
-    );
-  };
+  // How many card widths a row needs: its piles side by side, counted as Permanents draws them.
+  const cats = (o: Obj) => game.byObj[o.id]?.map((x) => x.cat).join() ?? '';
+  const width = (row: Obj[]) => widthOf(pilesOf(row, s.battlefield, cats), s.battlefield);
 </script>
 
 <div class="bf half" data-seat={back}>
   {#if back === 'top'}
-    <div class="r" style:--n={width(lands, true)}><Permanents list={lands} {last} /></div>
-    <div class="r" style:--n={width(perms, false)}><Permanents list={perms} {last} /></div>
+    <div class="r" style:--n={width(lands)}><Permanents list={lands} {last} /></div>
+    <div class="r" style:--n={width(perms)}><Permanents list={perms} {last} /></div>
   {:else}
-    <div class="r" style:--n={width(perms, false)}><Permanents list={perms} {last} /></div>
-    <div class="r" style:--n={width(lands, true)}><Permanents list={lands} {last} /></div>
+    <div class="r" style:--n={width(perms)}><Permanents list={perms} {last} /></div>
+    <div class="r" style:--n={width(lands)}><Permanents list={lands} {last} /></div>
   {/if}
 </div>
 

@@ -5,30 +5,14 @@
   // behind their host.
   import Card from './Card.svelte';
   import { game } from '../lib/game.svelte';
+  import { pilesOf } from '../lib/pile';
   import type { Obj } from '../lib/types';
 
   let { list, last }: { list: Obj[]; last: Set<string> } = $props();
 
   const all = $derived(game.state?.battlefield ?? []);
-  const attachedHere = (o: Obj) => !!o.attached && all.some((h) => h.id === o.attached);
-  const hosts = $derived(new Set(all.map((o) => o.attached).filter((x): x is string => !!x)));
-  const signature = (o: Obj) =>
-    hosts.has(o.id) || o.attacking || o.blocking.length || o.targets.length
-      ? `solo:${o.id}`
-      : [o.name, o.tapped, o.power, o.toughness, o.damage, o.token, JSON.stringify(o.counters), game.byObj[o.id]?.map((x) => x.cat).join()].join('|');
-
-  // Piles in first-seen order; keyed by their first card (a card changing state leaves its pile).
-  const piles = $derived.by(() => {
-    const m = new Map<string, Obj[]>();
-    for (const o of list) {
-      if (attachedHere(o)) continue;
-      const k = signature(o);
-      const p = m.get(k);
-      if (p) p.push(o);
-      else m.set(k, [o]);
-    }
-    return [...m.values()];
-  });
+  // The piles (lib/pile.ts, which the row's size is counted from too).
+  const piles = $derived(pilesOf(list, all, (o) => game.byObj[o.id]?.map((x) => x.cat).join() ?? ''));
 </script>
 
 <div class="row">
@@ -66,11 +50,18 @@
     align-items: flex-start;
     margin-right: 6px;
   }
-  /* A pile is fanned like cards laid one on another: each card a fifth of a card to the right of
-     the one under it, so every card's edge shows and the pile reads as so many cards
-     (Battlefield.svelte counts that width: `FAN`). */
+  /* A pile is fanned like cards laid one on another (lib/pile.ts): its top three cards each a fifth
+     of a card right of the one under it, the others exactly under (--fan 0), so a big pile is as
+     wide as four cards. */
   .pile {
     --fan: 0.2;
+  }
+  .pile > :global(.card:not(:nth-last-child(-n + 3))) {
+    --fan: 0;
+  }
+  /* The cards are the same: only the top one says what they are (its P/T, Token tag, count). */
+  .pile > :global(.card:not(:last-child) :is(.pt, .tok, .loy, .ctrs, .dmg)) {
+    display: none;
   }
   .pile > :global(.card + .card) {
     margin-left: calc(var(--card-w) * (var(--fan) - 1));

@@ -132,10 +132,10 @@
     {#if o.img}
       <img bind:this={img} draggable="false" loading="lazy" src={o.img} alt={o.name} />
     {:else}
-      <!-- No art (a token Scryfall has no single picture of): its face, drawn. -->
+      <!-- No art (a token Scryfall has no single picture of): its face, drawn, its name where the
+           art would be. Everything in it is sized by the card (readable at any size). -->
       <div class="face">
-        <b class="fn">{o.name}</b>
-        <span class="art"></span>
+        <span class="art"><b class="fn">{o.name}</b></span>
         <span class="ft">{o.token ? 'Token' : ''} {o.types}</span>
         {#if o.text}<span class="fx"><SymbolText text={o.text} /></span>{/if}
       </div>
@@ -285,7 +285,10 @@
     line-height: 1.45;
     pointer-events: none;
   }
+  /* A container: its text is sized by the card's width (cqi), whatever the card's size on the
+     table; too small to read, the type line and rules text go and the name stays. */
   .face {
+    container-type: inline-size;
     width: 100%;
     height: 100%;
     display: flex;
@@ -298,17 +301,31 @@
     color: var(--text);
     overflow: hidden;
   }
-  .fn {
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
   .art {
     flex: 1;
     min-height: 0;
+    display: grid;
+    place-items: center;
+    padding: 4%;
     border-radius: 3px;
     background: var(--surface-0);
+    text-align: center;
+  }
+  .fn {
+    font-size: max(9px, 15cqi);
+    font-weight: 700;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .ft,
+  .fx {
+    font-size: max(8px, 8.5cqi);
+  }
+  @container (inline-size < 5rem) {
+    .ft,
+    .fx {
+      display: none;
+    }
   }
   .ft {
     color: var(--text-muted);
@@ -317,7 +334,6 @@
     text-overflow: ellipsis;
   }
   .fx {
-    font-size: 0.9em;
     line-height: 1.25;
     max-height: 30%;
     overflow: hidden;

@@ -143,9 +143,16 @@ impl Session {
         // The face shown now (a transformed permanent has its back face's name, 712.6d), else the
         // card's own image.
         // A token (or an ability of one, which has its source's characteristics): Scryfall's art for
-        // a token like it (same name, type line, P/T and colors); else, a copy of a card, that card's.
-        let token_art =
-            g.chars(o.id).filter(|_| o.token || o.ability).and_then(|c| self.pool.tokens.get(&token_key(&c)));
+        // a token like it (same name, type line, P/T and colors); for a token with no abilities,
+        // else a printing of it with no rules text ("|vanilla": scripts/scryfall-token-images.py);
+        // else, a copy of a card, that card's.
+        let token_art = g.chars(o.id).filter(|_| o.token || o.ability).and_then(|c| {
+            let key = token_key(&c);
+            self.pool
+                .tokens
+                .get(&key)
+                .or_else(|| c.abilities.is_empty().then(|| self.pool.tokens.get(&format!("{key}|vanilla"))).flatten())
+        });
         let img = token_art
             .or_else(|| g.chars(o.id).filter(|_| o.card.is_some()).and_then(|c| self.pool.image.get(&c.name)))
             .or_else(|| card_name.as_ref().and_then(|n| self.pool.image.get(n)))
