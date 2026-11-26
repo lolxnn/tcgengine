@@ -52,6 +52,7 @@
     token: false,
     ability: false,
     attacking: false,
+    attacks: null,
     blocking: [],
     targets: [],
   });

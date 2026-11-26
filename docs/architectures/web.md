@@ -507,6 +507,22 @@ The game screen on a wide window is `components/table/`: the whole window is the
   the dev server, and copied out as code for `TUNE_DEFAULTS`.
   Ghosts of cards (a blow, a card leaving the board) are the card itself, upright, turned by `rotate`
   when it was tapped, never its sideways bounding box.
+  **In a real game the table moves on under a fight** (rows re-center when a creature dies, an attacker
+  is tapped, a header changes): a flight lands where its card is now, lying as it lies now (tapped or
+  not) and at its size now (`Landing`, measured from the card when the blows start, its own transitions
+  finished), so the hand-over is seamless; the card makes no move of its own (the board's FLIP skips a
+  creature that flies). Sizes come from layout boxes (`offsetWidth`), never from boxes on screen, which
+  are wrong mid-turn. And the game waits for the blows: the computer's next answer and auto-pass wait
+  until the last flight has landed (`game.holdFor`), so no new state arrives under a flight. Measured in
+  live games: every flight ends within 2 px of its card, at its size and angle.
+- **Declaring attackers and blockers** (`lib/declare.svelte.ts`, 2026-11-26), Arena's way: click a creature of
+  yours, then what it attacks (a player's header or life, a planeswalker) or the attacker it blocks; a creature
+  with one possible aim declares at once. The chosen creature is lifted and ringed, its aims ringed, a dashed
+  arrow follows the pointer to the aim under it; a click elsewhere, the creature again or Escape puts it down.
+  Each declaration answer carries its aim (`Option.to`: "pN", a planeswalker's or the blocked attacker's id),
+  and each attacking object says whom it attacks (`attacks`, the kernel's `ObjectView::attacks`, 508.1b), so
+  an attacker's arrow goes to its own defender in a game of any size. When confirming isn't offered yet (a
+  creature must attack or block, 508.1d, 509.1c), the confirm button shows disabled and the hint says why.
 - **Arrows**: from the source's edge (a dot) on an arc into the target's center, with a dark outline.
 - The log and the settings open in a `Panel` (Log, Menu).
 

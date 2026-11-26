@@ -17,8 +17,8 @@ const PRIMARY: Record<string, string> = {
 };
 const HINT: Record<string, string> = {
   priority: 'Click a highlighted card to play it, or pass.',
-  attackers: 'Click creatures to attack with them, then confirm.',
-  blockers: 'Click a creature to block with it, then confirm.',
+  attackers: 'Click a creature, then the player or planeswalker it attacks. Confirm when done.',
+  blockers: 'Click a creature of yours, then the attacker it blocks. Confirm when done.',
   mana: 'Click lands to tap them for mana, then Done. Auto-pay does this for you.',
   pay: 'Choose how to pay.',
   target: 'Click a highlighted card or life total.',
@@ -34,8 +34,10 @@ export class Ask {
   s = $derived(game.state);
   p = $derived(this.s?.pending ?? null);
   primary = $derived(this.p?.options.find((o) => o.cat === 'pass' || o.cat === 'done'));
-  /** The main answer's words. */
-  primaryLabel = $derived(this.p && this.primary ? (PRIMARY[this.p.type] ?? this.primary.label) : '');
+  /** The main answer's words (also when it isn't offered yet: `mustFirst`). */
+  primaryLabel = $derived(this.p ? (PRIMARY[this.p.type] ?? this.primary?.label ?? '') : '');
+  /** Declaring attackers or blockers with no confirm offered: a requirement comes first. */
+  mustFirst = $derived(!!this.p && !this.primary && (this.p.type === 'attackers' || this.p.type === 'blockers'));
   // Cards the board doesn't show (a library looked at, a graveyard, exile) come with a picker.
   #pickIds = $derived(new Set((this.p?.cards ?? []).map((c) => c.id)));
   pickOpts = $derived(this.p ? this.p.options.filter((o) => o.obj && this.#pickIds.has(o.obj)) : []);
@@ -62,9 +64,14 @@ export class Ask {
       h = this.responding ? `Nothing to respond with. Pass to let Player ${s.active + 1} continue.` : 'Nothing you can play right now. Pass to continue the turn.';
     else if (s.paying && settings.autoPay && (p.type === 'mana' || p.type === 'pay'))
       h = "Auto-pay can't pay this cost with the mana available: Cancel, or tap other sources.";
+    // A creature chosen to attack or block (lib/declare): what to click next.
+    else if (ui.declaring) h = ui.declaring.kind === 'attack' ? 'Now click the player or planeswalker it attacks (click it again to put it down).' : 'Now click the attacker it blocks (click it again to put it down).';
     else if (this.responding) h = `Respond during Player ${s.active + 1}'s turn, or pass.`;
     else if (p.cards?.length && p.type !== 'priority') h = 'Choose among these cards:';
     else if (p.type === 'choose' && !this.boardActs.length) h = 'Choose:';
+    // 508.1d, 509.1c: a requirement isn't met yet (a creature that must attack or block), so
+    // confirming isn't offered until it is.
+    else if (this.mustFirst) h = p.type === 'attackers' ? 'Some creatures must attack: declare them, then confirm.' : 'Some creatures must block: declare them, then confirm.';
     else h = HINT[p.type] ?? '';
     // Phones are tapped, not clicked.
     return ui.touch || ui.compact ? h.replace(/\bClick\b/g, 'Tap').replace(/\bclick\b/g, 'tap') : h;

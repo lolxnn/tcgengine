@@ -163,7 +163,7 @@ impl Session {
             .unwrap_or_default();
         let counters: Vec<String> = o.counters.iter().map(|(k, n)| format!("[{},{n}]", esc(k))).collect();
         format!(
-            "{{\"id\":{},\"key\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"tapped\":{},\"damage\":{},\"power\":{},\"toughness\":{},\"controller\":{},\"counters\":[{}],\"attached\":{},\"token\":{},\"ability\":{},\"attacking\":{},\"blocking\":[{}],\"targets\":[{}]}}",
+            "{{\"id\":{},\"key\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"tapped\":{},\"damage\":{},\"power\":{},\"toughness\":{},\"controller\":{},\"counters\":[{}],\"attached\":{},\"token\":{},\"ability\":{},\"attacking\":{},\"attacks\":{},\"blocking\":[{}],\"targets\":[{}]}}",
             esc(&oid(o.id)),
             // A stable key: the card's instance; an ability's (none) falls back to its id.
             if o.ability { esc(&format!("a{}", oid(o.id))) } else { o.key.to_string() },
@@ -185,6 +185,11 @@ impl Session {
             o.token,
             o.ability,
             o.attacking,
+            // 508.1b: what it attacks: the planeswalker, else the player ("pN").
+            o.attacks_planeswalker
+                .map(|pw| esc(&oid(pw)))
+                .or_else(|| o.attacks.map(|p| esc(&format!("p{}", p.0))))
+                .unwrap_or_else(|| "null".into()),
             o.blocking.iter().map(|b| esc(&oid(*b))).collect::<Vec<_>>().join(","),
             targets.get(&o.id).map_or(String::new(), |t| t.iter().map(|x| esc(x)).collect::<Vec<_>>().join(",")),
         )
@@ -586,8 +591,17 @@ impl Session {
                             Response::Number(n) => n.to_string(),
                             _ => "null".into(),
                         };
+                        // What an attack or a block is aimed at (508.1b, 509.1a): the player
+                        // ("pN") or planeswalker attacked, the attacker blocked. The page declares
+                        // them by clicking the creature, then that.
+                        let to = match r {
+                            Response::Attack { defender, .. } => esc(&format!("p{}", defender.0)),
+                            Response::AttackPlaneswalker { planeswalker, .. } => esc(&oid(*planeswalker)),
+                            Response::Block { attacker, .. } => esc(&oid(*attacker)),
+                            _ => "null".into(),
+                        };
                         format!(
-                            "{{\"i\":{i},\"label\":{},\"cat\":\"{cat}\",\"obj\":{obj},\"num\":{num}}}",
+                            "{{\"i\":{i},\"label\":{},\"cat\":\"{cat}\",\"obj\":{obj},\"num\":{num},\"to\":{to}}}",
                             esc(&self.label(g, &p.kind, r))
                         )
                     })

@@ -33,6 +33,9 @@ pub struct ObjectView {
     pub ability: bool,
     /// 508.1k: an attacking creature.
     pub attacking: bool,
+    /// 508.1b: the player it attacks (or whose planeswalker it attacks), and that planeswalker.
+    pub attacks: Option<PlayerId>,
+    pub attacks_planeswalker: Option<ObjectId>,
     /// The attackers this creature blocks (509.1).
     pub blocking: Vec<ObjectId>,
 }
@@ -73,12 +76,21 @@ impl Game {
         let viewer = self.viewer(a);
         let combat = self.state.combat();
         // 508.1 / 509.1: a declaration in progress is public too.
-        let (decl_attackers, decl_blocks): (Vec<ObjectId>, Vec<(ObjectId, ObjectId)>) = match self.frames.last() {
-            Some(crate::frames::Frame::Attackers { declared, .. }) => {
-                (declared.iter().map(|d| d.0).collect(), Vec::new())
-            }
-            Some(crate::frames::Frame::Blockers { declared, .. }) => (Vec::new(), declared.clone()),
-            _ => (Vec::new(), Vec::new()),
+        type Decl = (Vec<(ObjectId, PlayerId)>, Vec<(ObjectId, ObjectId)>, Vec<(ObjectId, ObjectId)>);
+        let (decl_attackers, decl_at, decl_blocks): Decl = match self.frames.last() {
+            Some(crate::frames::Frame::Attackers { declared, at }) => (declared.clone(), at.clone(), Vec::new()),
+            Some(crate::frames::Frame::Blockers { declared, .. }) => (Vec::new(), Vec::new(), declared.clone()),
+            _ => (Vec::new(), Vec::new(), Vec::new()),
+        };
+        // 508.1b: whom each attacker attacks, declared or in combat.
+        let attacks = |id: ObjectId| -> (Option<PlayerId>, Option<ObjectId>) {
+            let p = combat
+                .and_then(|c| c.attackers.iter().find(|a| a.0 == id).map(|a| a.1))
+                .or_else(|| decl_attackers.iter().find(|a| a.0 == id).map(|a| a.1));
+            let pw = combat
+                .and_then(|c| c.at_planeswalker.iter().find(|a| a.0 == id).map(|a| a.1))
+                .or_else(|| decl_at.iter().find(|a| a.0 == id).map(|a| a.1));
+            (p, pw)
         };
         let object = |id: ObjectId| {
             let o = self.state.object(id).expect("listed object");
@@ -102,8 +114,9 @@ impl Game {
                 attached_player: o.attached_player,
                 token: o.token,
                 ability: o.instance == crate::state::NO_INSTANCE,
-                attacking: combat.is_some_and(|c| c.attackers.iter().any(|a| a.0 == id))
-                    || decl_attackers.contains(&id),
+                attacking: attacks(id).0.is_some(),
+                attacks: attacks(id).0,
+                attacks_planeswalker: attacks(id).1,
                 blocking: combat
                     .map_or(&[][..], |c| &c.blocks[..])
                     .iter()

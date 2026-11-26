@@ -77,6 +77,9 @@
         {/if}
         {#if a.primary}
           <Button variant="primary" kbd="Space" onclick={() => game.respond(a.primary!.i)}>{p.type === 'priority' && s.stack.length ? 'Let it resolve' : a.primaryLabel}</Button>
+        {:else if a.mustFirst}
+          <!-- Shown, not offered yet: the hint says what comes first. -->
+          <Button variant="primary" disabled title={a.hint}>{a.primaryLabel}</Button>
         {/if}
       </div>
     {/if}

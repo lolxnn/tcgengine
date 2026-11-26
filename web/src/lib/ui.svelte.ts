@@ -45,6 +45,9 @@ class Ui {
   dragging = $state(false);
 
   menu = $state<MenuState | null>(null);
+  /** Declaring an attack or a block, Arena-style (lib/declare.svelte.ts): the creature chosen,
+   * waiting for what it attacks or blocks to be clicked. */
+  declaring = $state<{ source: string; kind: 'attack' | 'block' } | null>(null);
   /** The card under the pointer (for the preview). */
   /** The card preview: beside the left or right column, or at `x` (px from the left: in a
    * dialog, next to the hovered card). `el`: a card on the board, which CardZoom can enlarge. */
@@ -69,8 +72,11 @@ class Ui {
   /** Bumped when an animation should play the phase sweep. */
   speed = $state(1);
 
+  /** Closes the menu, and puts down a creature chosen to attack or block (a click elsewhere,
+   * Escape). */
   closeMenu(): void {
     this.menu = null;
+    this.declaring = null;
   }
 }
 

@@ -2,6 +2,7 @@
   // One card: its image (or text), status badges, and the glow of what can be done with it.
   import Icon from '#lib/kit/Icon.svelte';
   import SymbolText from '#lib/kit/SymbolText.svelte';
+  import { declare } from '../lib/declare.svelte';
   import { dropOptions, press } from '../lib/drag';
   import { game } from '../lib/game.svelte';
   import { settings, reducedMotion } from '../lib/settings.svelte';
@@ -53,7 +54,10 @@
     if (o.tapped) c += ' tapped';
     if (o.attacking) c += ' attacking';
     if (o.blocking.length) c += ' blocking';
-    if (opts.some((x) => x.cat === 'pick')) c += ' pick';
+    // Declaring (lib/declare): the chosen creature, and what it can attack or block.
+    if (ui.declaring?.source === o.id) c += ' chosen';
+    if (declare.targets.has(o.id)) c += ' pick';
+    else if (opts.some((x) => x.cat === 'pick')) c += ' pick';
     else if (opts.some((x) => x.cat !== 'mana')) c += ' act';
     else if (opts.length) c += ' mana-only';
     if (last) c += ' last';
@@ -72,21 +76,31 @@
 
   function click(ev: MouseEvent) {
     ev.stopPropagation();
+    // Declaring attackers and blockers (lib/declare): this card is what the chosen creature
+    // attacks or blocks; or it is a creature to choose (then click what it attacks or blocks).
+    if (declare.aim(o.id) || declare.choose(o.id, opts)) return;
     // Touch and small screens: a tap shows the card with its actions, except for choices made
-    // on the board (a target, an attacker, a blocker), which a tap makes at once.
+    // on the board (a target), which a tap makes at once.
     if (ui.touch || ui.compact) {
-      if (opts.length === 1 && ['pick', 'attack', 'block'].includes(opts[0].cat)) return game.respond(opts[0].i);
+      if (opts.length === 1 && opts[0].cat === 'pick') return game.respond(opts[0].i);
       if (o.name) ui.openSheet('card', o.id);
       return;
     }
     if (!opts.length) return;
     if (opts.length === 1) return game.respond(opts[0].i);
-    // Several things this card can do: a small menu (non-mana actions first).
+    // Several things this card can do: a small menu (non-mana actions first), titled with the card's
+    // name, so the answers needn't repeat it ("Attacks Player 3", not "Bane of Hanweir attacks …").
     const sorted = [...opts].sort((a, b) => Number(a.cat === 'mana') - Number(b.cat === 'mana'));
-    ui.menu = { x: ev.clientX, y: ev.clientY, options: sorted };
+    const short = (label: string) => {
+      const rest = o.name && label.startsWith(`${o.name} `) ? label.slice(o.name.length + 1) : label;
+      return rest.charAt(0).toUpperCase() + rest.slice(1);
+    };
+    ui.menu = { x: ev.clientX, y: ev.clientY, title: o.name ?? undefined, options: sorted.map((x) => ({ ...x, label: short(x.label) })) };
   }
   function enter() {
-    if (opts.some((x) => x.cat === 'pick')) ui.hoverTarget = o.id;
+    // A target under the pointer: a dashed arrow to it (Arrows.svelte), from the spell or from
+    // the creature chosen to attack or block.
+    if (opts.some((x) => x.cat === 'pick') || declare.targets.has(o.id)) ui.hoverTarget = o.id;
   }
   function leave() {
     if (ui.hoverTarget === o.id) ui.hoverTarget = null;

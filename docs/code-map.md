@@ -184,7 +184,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/value.rs`** (163 lines): Runtime values of program bindings (ir-v2 §6.2).
   - types: `Value`
   - fns: `objects`, `players`, `int`, `truthy`, `canon`, `canon_target`
-- **`src/view.rs`** (153 lines): Per-audience views (P8, v0.5 §6): what an audience may know, and nothing more.
+- **`src/view.rs`** (166 lines): Per-audience views (P8, v0.5 §6): what an audience may know, and nothing more.
   - types: `ObjectView`, `PlayerView`, `View`
   - fns: `view`
 
@@ -231,5 +231,5 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `replay_text`, `load_replay`
 - **`src/trace.rs`** (73 lines): Instrumentation: with `TCG_TRACE=1`, a watcher thread prints every second which work counters grew (the kernel's and the session's) and what the session is doing, so a slow or …
   - fns: `enabled`, `doing`, `snapshot`, `watch`
-- **`src/view.rs`** (687 lines): The state the page renders (JSON): players, zones, objects, cards, the pending decision and its options, the debug view.
+- **`src/view.rs`** (701 lines): The state the page renders (JSON): players, zones, objects, cards, the pending decision and its options, the debug view.
   - fns: `pool_json`, `debug_json`, `inspect`, `obj_json`, `frame_json`, `frame_context`, `frame_body`, `pick_prompt`, `card_json`, `kinds_json`, `commander_name`, `state`

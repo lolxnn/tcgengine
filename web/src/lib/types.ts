@@ -23,6 +23,8 @@ export interface Obj {
   token: boolean;
   ability: boolean;
   attacking: boolean;
+  /** 508.1b: what it attacks: a player ("pN") or a planeswalker's id; null when not attacking. */
+  attacks: string | null;
   blocking: string[];
   targets: string[];
 }
@@ -56,6 +58,8 @@ export interface Option {
   obj: string | null;
   /** A number answer's value (modes, trigger order), else null. */
   num: number | null;
+  /** An attack's or a block's aim (508.1b, 509.1a): the player ("pN") or planeswalker attacked, the attacker blocked. */
+  to: string | null;
 }
 
 /** A decision the page shows as a dialog (crates/tcg-play `frame_json`): what it's part of

@@ -8,6 +8,7 @@
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
   import { inFx } from '../lib/fx';
+  import { declare } from '../lib/declare.svelte';
 
   let layer: SVGGElement;
 
@@ -58,12 +59,15 @@
         const blocked = new Set(s.battlefield.flatMap((o) => o.blocking));
         for (const o of s.battlefield) {
           for (const a of o.blocking) out.push(arrow(o.id, a, 'b'));
-          // Whom it attacks isn't in the state: with one opponent, them.
-          const others = s.players.map((_, i) => i).filter((i) => i !== o.controller && !s.players[i].lost);
-          if (o.attacking && !blocked.has(o.id) && others.length === 1) out.push(arrow(o.id, 'p' + others[0], 'a', true));
+          // 508.1b: to the player or planeswalker it attacks (dashed until it is blocked or not).
+          if (o.attacking && !blocked.has(o.id) && o.attacks) out.push(arrow(o.id, o.attacks, 'a', true));
         }
         if (ui.hoverTarget && s.pending?.type === 'target' && s.stack.length)
           out.push(arrow(s.stack[s.stack.length - 1].id, ui.hoverTarget, 't', true));
+        // A creature chosen to attack or block (lib/declare): to the aim under the pointer.
+        const d = ui.declaring;
+        if (d && ui.hoverTarget && declare.targets.has(ui.hoverTarget))
+          out.push(arrow(d.source, ui.hoverTarget, d.kind === 'block' ? 'b' : 'a', true));
       }
       const html = out.join('');
       if (html !== last) {

@@ -261,7 +261,7 @@ class Game {
     }
     setTimeout(() => {
       if (this.passTurn === pt && this.state === s) this.respond(pass.i);
-    }, 60);
+    }, Math.max(60, this.#holdUntil - performance.now()));
   }
 
   /** A new game: the seats in turn order, each a deck list and who plays it (two to eight). */
@@ -417,19 +417,32 @@ class Game {
 
   // ---- the opponent ----
 
+  /** Until when the board is still showing the last change (combat's blows in the air): the
+   * computer doesn't answer before, so the game never moves on under a flight (a creature that
+   * lands where the board has since changed). */
+  #holdUntil = 0;
+
+  /** The board shows the last change for `ms` more (lib/animate's blows): the computer waits. */
+  holdFor(ms: number): void {
+    if (ms <= 0) return;
+    this.#holdUntil = Math.max(this.#holdUntil, performance.now() + ms);
+    this.#scheduleComputer();
+  }
+
   #scheduleComputer(): void {
     clearTimeout(this.#aiTimer);
     this.aiThinking = false;
     if (this.remote) return;
     const w = this.watch;
     if (w && (w.paused || this.history)) return;
+    const held = Math.max(0, this.#holdUntil - performance.now());
     if (w && this.state && !this.state.pending) {
-      this.#aiTimer = setTimeout(() => this.nextWatched(), 4000);
+      this.#aiTimer = setTimeout(() => this.nextWatched(), Math.max(4000, held));
       return;
     }
     if (!this.computerDecides) return;
     this.aiThinking = true;
-    this.#aiTimer = setTimeout(() => this.#computerMoves(), w ? this.#watchDelay(w.speed) : settings.aiDelay);
+    this.#aiTimer = setTimeout(() => this.#computerMoves(), Math.max(held, w ? this.#watchDelay(w.speed) : settings.aiDelay));
   }
 
   /** Watching, routine answers go by quickly and what changes the board slowly. */

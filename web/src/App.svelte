@@ -38,7 +38,8 @@
   $effect(() => {
     const s = game.state;
     untrack(() => {
-      if (snap && prev && s && prev !== s) animate(document, snap, prev, s, (game.history ? ui.speed : 1) * settings.animSpeed, fx);
+      // The computer waits for the blows to land before it answers again (game.holdFor).
+      if (snap && prev && s && prev !== s) game.holdFor(animate(document, snap, prev, s, (game.history ? ui.speed : 1) * settings.animSpeed, fx));
       snap = null;
       prev = s;
     });

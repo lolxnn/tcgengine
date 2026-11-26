@@ -10,9 +10,13 @@ import { droppedRect } from './flight';
 import type { Obj, Seat, State } from './types';
 
 interface CardSnap {
+  /** Where it was on screen (its center is what counts: a card mid-turn has a turned box). */
   r: DOMRect;
   html: string;
   tapped: boolean;
+  /** Its own size, upright (its layout box: no rotation, no scale, whatever is animating). */
+  w: number;
+  h: number;
 }
 export interface Snapshot {
   cards: Map<string, CardSnap>;
@@ -39,7 +43,13 @@ function springEasing(zeta: number, w: number): string {
 export function snapshot(root: ParentNode): Snapshot {
   const cards = new Map<string, CardSnap>();
   for (const el of root.querySelectorAll<HTMLElement>('[data-board] [data-key]'))
-    cards.set(el.dataset.key!, { r: droppedRect(el.dataset.key!) ?? el.getBoundingClientRect(), html: el.outerHTML, tapped: el.classList.contains('tapped') });
+    cards.set(el.dataset.key!, {
+      r: droppedRect(el.dataset.key!) ?? el.getBoundingClientRect(),
+      html: el.outerHTML,
+      tapped: el.classList.contains('tapped'),
+      w: el.offsetWidth,
+      h: el.offsetHeight,
+    });
   return { cards, zones: zones(root) };
 }
 
@@ -85,7 +95,8 @@ export interface Effects {
   banner(text: string): void;
 }
 
-export function animate(root: ParentNode, snap: Snapshot, before: State, after: State, speed: number, fx: Effects): void {
+/** Animates the change; returns how long the blows fly (ms), which the game waits for. */
+export function animate(root: ParentNode, snap: Snapshot, before: State, after: State, speed: number, fx: Effects): number {
   const dur = (ms: number) => ms / Math.max(speed, 0.1);
   const old = places(before);
   const now = places(after);
@@ -102,10 +113,14 @@ export function animate(root: ParentNode, snap: Snapshot, before: State, after: 
     const was = snap.cards.get(k);
     const tapped = el.classList.contains('tapped');
     const rot = tapped ? '90deg' : '0deg';
+    // A creature that strikes moves in its blow's flight (combat.ts): it flies home to this place,
+    // lying as it does here; no second move of its own.
+    if (was && blown.keys.has(k)) continue;
     if (was) {
       const dx = center(was.r).x - center(r).x;
       const dy = center(was.r).y - center(r).y;
-      const s0 = (was.tapped ? was.r.height : was.r.width) / ((tapped ? r.height : r.width) || 1);
+      // Sizes from the layout boxes (upright, unscaled): a box read mid-turn is no size at all.
+      const s0 = was.w / (el.offsetWidth || 1);
       const rot0 = was.tapped ? '90deg' : '0deg';
       if (Math.abs(dx) + Math.abs(dy) > 1 || rot0 !== rot || Math.abs(s0 - 1) > 0.02)
         el.animate(
@@ -195,9 +210,10 @@ export function animate(root: ParentNode, snap: Snapshot, before: State, after: 
     if (poison(p) > poison(q)) fx.float({ x: c.x + 40, y: c.y + 30 }, `+${poison(p) - poison(q)} poison`, 'poison');
   });
 
-  strike(root, hits, snap.cards, before, dur, (at, text) => fx.float(at, text, 'dmg'));
+  const busy = strike(root, hits, snap.cards, before, dur, (at, text) => fx.float(at, text, 'dmg'));
 
   if (after.turn !== before.turn && after.turn > 0)
     fx.banner(`Turn ${after.turn} · Player ${after.active + 1}`);
   if (!after.pending && before.pending) fx.banner('Game over');
+  return busy;
 }

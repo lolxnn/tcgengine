@@ -145,6 +145,38 @@ fn defending_player_is_the_one_each_creature_attacks() {
     );
 }
 
+/// The view says whom each attacker attacks, while the declaration is being made and once it is
+/// (a page draws an arrow to that player, and declares by clicking the creature, then the player).
+/// CR: 508.1b, 802.2
+#[test]
+fn the_view_shows_whom_each_attacker_attacks() {
+    let mut d = three(
+        vec!["Glissa's Courier", "Runeclaw Bear"],
+        vec!["Mountain", "Siege Mastodon"],
+        vec!["Walking Corpse"],
+        AttackOption::Multiple,
+    );
+    let courier = d.find(P0, "Glissa's Courier", true);
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    let attacks = |d: &Driver, id: ObjectId| {
+        let v = d.game.view(Audience::Omniscient);
+        let o =
+            v.battlefield.iter().find(|o| o.id == id).unwrap_or_else(|| {
+                panic!("{id:?} not in {:?}", v.battlefield.iter().map(|o| o.id).collect::<Vec<_>>())
+            });
+        (o.attacking, o.attacks, o.attacks_planeswalker)
+    };
+    to_attackers(&mut d);
+    assert_eq!(attacks(&d, bear), (false, None, None));
+    d.answer(Response::Attack { attacker: bear, defender: P1 });
+    assert_eq!(attacks(&d, bear), (true, Some(P1), None), "while declaring");
+    d.answer(Response::Attack { attacker: courier, defender: P2 });
+    done(&mut d);
+    to_blockers(&mut d);
+    assert_eq!(attacks(&d, bear), (true, Some(P1), None), "in combat");
+    assert_eq!(attacks(&d, courier), (true, Some(P2), None), "in combat");
+}
+
 /// The starting player skips their first draw only in a two-player game.
 /// CR: 103.8a, 103.8c
 #[test]

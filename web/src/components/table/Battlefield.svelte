@@ -19,9 +19,22 @@
   // How many card widths a row needs: lands pile by name and state; a tapped card is wider; a
   // card with something attached shows a part of it.
   const hosts = $derived(new Set(s.battlefield.map((o) => o.attached).filter(Boolean)));
+  /** A pile's fan: each card past the first shows this share of a card (Permanents.svelte). */
+  const FAN = 0.2;
   const width = (row: Obj[], piled: boolean) => {
-    const keys = piled ? [...new Map(row.map((o) => [`${o.name}|${o.tapped}|${o.counters.length}`, o])).values()] : row;
-    return Math.max(1, keys.reduce((n, o) => n + (o.tapped ? 1.4 : 1) + (hosts.has(o.id) ? 0.3 : 0), 0));
+    const piles = new Map<string, Obj[]>();
+    for (const o of row) {
+      const k = piled ? `${o.name}|${o.tapped}|${o.counters.length}` : o.id;
+      piles.set(k, [...(piles.get(k) ?? []), o]);
+    }
+    return Math.max(
+      1,
+      [...piles.values()].reduce((n, p) => {
+        const o = p[0];
+        const one = o.tapped ? 1.4 : 1;
+        return n + one + (p.length - 1) * FAN * one + (hosts.has(o.id) ? 0.3 : 0);
+      }, 0),
+    );
   };
 </script>
 

@@ -6,6 +6,7 @@
   import { game } from '../../lib/game.svelte';
   import { settings } from '../../lib/settings.svelte';
   import { ui } from '../../lib/ui.svelte';
+  import { declare } from '../../lib/declare.svelte';
   import type { Seat } from '../../lib/types';
 
   let { seat }: { seat: Seat } = $props();
@@ -32,8 +33,12 @@
     return () => cancelAnimationFrame(raf);
   });
 
+  // A target of the spell, or what a creature chosen to attack aims at (lib/declare).
+  const aimed = $derived(declare.targets.has('p' + seat));
+
   function click(ev: MouseEvent) {
     ev.stopPropagation();
+    if (declare.aim('p' + seat)) return;
     if (opts.length === 1) game.respond(opts[0].i);
   }
 </script>
@@ -41,12 +46,12 @@
 <button
   type="button"
   class="life"
-  class:pick={opts.length > 0}
+  class:pick={opts.length > 0 || aimed}
   data-life={seat}
   data-id="p{seat}"
   title="Life"
   onclick={click}
-  onmouseenter={() => opts.length && (ui.hoverTarget = 'p' + seat)}
+  onmouseenter={() => (opts.length || aimed) && (ui.hoverTarget = 'p' + seat)}
   onmouseleave={() => (ui.hoverTarget = null)}>{shown}</button
 >
 

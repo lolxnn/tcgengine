@@ -9,6 +9,7 @@
   import Life from './Life.svelte';
   import { game } from '../../lib/game.svelte';
   import { ui } from '../../lib/ui.svelte';
+  import { declare } from '../../lib/declare.svelte';
   import { online } from '../../net/online.svelte';
   import type { Obj, Seat } from '../../lib/types';
 
@@ -20,6 +21,7 @@
   const deciding = $derived(s.pending?.decider === seat);
   const name = $derived(game.remote ? online.nameOf(seat) : m.seat_player({ n: seat + 1 }));
   const exile = $derived(s.exile.filter((o) => o.controller === seat));
+  const aimed = $derived(declare.targets.has('p' + seat));
 
   // 903.10a: the combat damage each commander has dealt to this player.
   const taken = $derived(
@@ -52,7 +54,19 @@
   }
 </script>
 
-<header class="ph" class:deciding class:active={s.active === seat} class:lost={p.lost}>
+<!-- A creature chosen to attack aims at this player (lib/declare): the whole header takes the click
+     (the life total is the keyboard's way to it). -->
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+<header
+  class="ph"
+  class:deciding
+  class:active={s.active === seat}
+  class:lost={p.lost}
+  class:aimed
+  onclick={(e) => declare.aim('p' + seat) && e.stopPropagation()}
+  onmouseenter={() => aimed && (ui.hoverTarget = 'p' + seat)}
+  onmouseleave={() => ui.hoverTarget === 'p' + seat && (ui.hoverTarget = null)}
+>
   <div class="who">
     <Avatar {name} initial={game.remote ? '' : String(seat + 1)} />
     <div class="ident">
@@ -129,6 +143,12 @@
     line-height: 1.15;
     white-space: nowrap;
   }
+  /* A player a chosen creature can attack: ringed like any target, the pointer says so. */
+  .ph.aimed {
+    border-radius: var(--radius-m);
+    box-shadow: 0 0 0 2px var(--pick);
+    cursor: pointer;
+  }
   .lost .n {
     color: var(--text-muted);
     text-decoration: line-through;
@@ -194,6 +214,12 @@
     }
   }
   @container pane (aspect-ratio > 3) {
+    /* Its width is the zones' (and the life's), never the name's or the second line's: what the
+       computer says it is doing changes all the time, and the battlefield beside the header (its
+       cards' size) must not change with it. The text is cut short instead. */
+    .who {
+      contain: inline-size;
+    }
     .ph {
       grid-template:
         'who  life' auto

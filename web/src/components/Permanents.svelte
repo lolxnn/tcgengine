@@ -66,13 +66,19 @@
     align-items: flex-start;
     margin-right: 6px;
   }
+  /* A pile is fanned like cards laid one on another: each card a fifth of a card to the right of
+     the one under it, so every card's edge shows and the pile reads as so many cards
+     (Battlefield.svelte counts that width: `FAN`). */
+  .pile {
+    --fan: 0.2;
+  }
   .pile > :global(.card + .card) {
-    margin-left: calc(4px - var(--card-w));
+    margin-left: calc(var(--card-w) * (var(--fan) - 1));
   }
   /* A tapped card's box is as wide as the card (it is turned by `rotate`), with margins making room
-     for its turned width: the next one starts 4px after where the first one's box starts. */
+     for its turned width (a card's height): the next one starts a fifth of that further. */
   .pile.tapped > :global(.card + .card) {
-    margin-left: calc(4px - var(--card-w) * (88 / 63 + 1) / 2);
+    margin-left: calc(var(--card-w) * 88 / 63 * var(--fan) - var(--card-w) * (88 / 63 + 1) / 2);
   }
   .group {
     display: flex;

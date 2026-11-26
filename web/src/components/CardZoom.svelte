@@ -22,7 +22,9 @@
 
   type Shown = NonNullable<typeof ui.zoom> & { el: HTMLElement };
   const motion = $derived(settings.animations && !reducedMotion);
-  const wanted = $derived(settings.zoomCards && ui.zoom?.el && !ui.dragging ? (ui.zoom as Shown) : null);
+  // Not while a menu is open, nor while a creature is chosen to attack or block: the zoom would
+  // cover the answers, or the creatures and the arrow between them.
+  const wanted = $derived(settings.zoomCards && ui.zoom?.el && !ui.dragging && !ui.menu && !ui.declaring ? (ui.zoom as Shown) : null);
 
   let shown = $state.raw<Shown | null>(null);
   let from = $state.raw<DOMRect>(new DOMRect());

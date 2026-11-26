@@ -148,6 +148,13 @@ textarea {
 .card.blocking {
   box-shadow: 0 0 0 3px var(--block);
 }
+/* The creature chosen to attack or block (lib/declare.svelte.ts), waiting for its aim: lifted,
+   ringed in the text color (its aims are ringed in `pick`). */
+.card.chosen {
+  box-shadow: 0 0 0 3px var(--text);
+  translate: 0 -6px;
+  cursor: pointer;
+}
 .card.act:hover,
 .card.pick:hover {
   filter: brightness(1.15);

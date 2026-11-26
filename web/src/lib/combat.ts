@@ -165,15 +165,16 @@ export function plan(list: Blow[]): Strike {
 
 /** A card's snapshot as a ghost: upright and card-shaped, centered where it was. A tapped card's
  * box on screen is its sideways bounding box; the ghost is the card itself, turned by `rotate`. */
-export function ghostOf(was: { r: DOMRect; html: string; tapped: boolean }, cls = 'ghost'): HTMLElement {
+export function ghostOf(was: { r: DOMRect; html: string; tapped: boolean; w?: number; h?: number }, cls = 'ghost'): HTMLElement {
   const g = document.createElement('div');
   g.className = cls;
   g.innerHTML = was.html;
   const card = g.firstElementChild as HTMLElement | null;
   card?.classList.remove('act', 'pick', 'mana-only', 'last', 'draggable', 'tapped', 'attacking', 'blocking');
   if (card) card.style.cssText = '';
-  const w = was.tapped ? was.r.height : was.r.width;
-  const h = was.tapped ? was.r.width : was.r.height;
+  // Its upright size: the card's own (layout) size when known, else from its box on screen.
+  const w = was.w ?? (was.tapped ? was.r.height : was.r.width);
+  const h = was.h ?? (was.tapped ? was.r.width : was.r.height);
   const c = center(was.r);
   Object.assign(g.style, { left: `${c.x - w / 2}px`, top: `${c.y - h / 2}px`, width: `${w}px`, height: `${h}px` });
   if (was.tapped) g.style.rotate = '90deg';
@@ -295,9 +296,18 @@ function along(d: P, from: number): number {
   return Math.abs(a - from) <= Math.abs(b - from) ? a : b;
 }
 
+/** Where a flight ends: the card's place on the table now (px from where it started: the board may
+ * have moved meanwhile, a row re-centered), how it lies there (90: tapped) and its size there (as a
+ * share of the size it started at). It lands exactly as the card it hands over to. */
+export interface Landing {
+  at: P;
+  rot: number;
+  scale: number;
+}
+
 /** The keyframes of one creature's flight. `legs`: its blows in order (the impact point `at`, in px
- * from home, and the direction it hits in); `size`: the card's long side. */
-function flight(blowsOf: { at: P; dir: P; b: Blow }[], rot0: number, home: P, dies: boolean, size: number): Frame[] {
+ * from home, and the direction it hits in); `size`: the card's long side; `land`: where it ends. */
+function flight(blowsOf: { at: P; dir: P; b: Blow }[], rot0: number, home: P, dies: boolean, size: number, land: Landing): Frame[] {
   const legs: Leg[] = [];
   let pos: P = { x: 0, y: 0 };
   let angle = rot0;
@@ -390,23 +400,26 @@ function flight(blowsOf: { at: P; dir: P; b: Blow }[], rot0: number, home: P, di
 
   // It died: it dissolved where it last struck.
   if (dies) return body(frames, impacts, false);
-  const home0 = { x: 0, y: 0 };
-  const settle = near(rot0, r);
+  // Home is where the card is now, lying as it lies now (tapped or not) and at its size now: the
+  // card it hands over to is exactly there, so nothing jumps or turns when it does.
+  const home0 = land.at;
+  const settle = near(land.rot, r);
+  const grow = (u: number) => 1 + (land.scale - 1) * u;
   if (last.b.target.startsWith('p') || len(pos) > innerHeight * 0.45) {
     // The long way home: back off the way it came, on past the player out of the window (the top
     // when it struck upward, the bottom when it struck down), across, and back into its place from
-    // that side, slowing as it arrives; it lies as it was by the time it lands.
+    // that side, slowing as it arrives; it lies as it does there by the time it lands.
     const up = pos.y < 0;
     const edge = up ? -home.y - innerHeight * tune.loopOut : innerHeight - home.y + innerHeight * tune.loopOut;
     const c1 = { x: pos.x - last.dir.x * size, y: edge };
-    const c2 = { x: 0, y: edge };
-    run({ at: curve(pos, c1, c2, home0), ms: tune.loop, ease: easeInOutCubic, angle: settle, turn: 1, z: (u) => 1 + tune.lift + tune.loopLift * Math.sin(Math.PI * u) - tune.lift * u });
+    const c2 = { x: home0.x, y: edge };
+    run({ at: curve(pos, c1, c2, home0), ms: tune.loop, ease: easeInOutCubic, angle: settle, turn: 1, z: (u) => (1 + tune.lift + tune.loopLift * Math.sin(Math.PI * u) - tune.lift * u) * grow(u) });
   } else {
     // The short way: back off the way it came, bending round into its place, slowing.
-    run({ at: curve(pos, add(pos, last.dir, -size * 0.8), home0), ms: tune.back, ease: easeOutCubic, angle: settle, turn: 0.8, z: (u) => 1 + tune.lift - tune.lift * u });
+    run({ at: curve(pos, add(pos, last.dir, -size * 0.8), home0), ms: tune.back, ease: easeOutCubic, angle: settle, turn: 0.8, z: (u) => (1 + tune.lift - tune.lift * u) * grow(u) });
   }
   // It touches down, and settles.
-  for (let k = 1; k <= 60; k++) frames.push({ t: t + k * 7, x: 0, y: 0, r: settle, sx: 1, sy: 1, b: 1 });
+  for (let k = 1; k <= 60; k++) frames.push({ t: t + k * 7, x: home0.x, y: home0.y, r: settle, sx: land.scale, sy: land.scale, b: 1 });
   return body(frames, impacts, true);
 }
 
@@ -467,12 +480,14 @@ function sparks(at: P, dir: P, amount: number, dur: (ms: number) => number): voi
 export function strike(
   root: ParentNode,
   list: Blow[],
-  was: Map<string, { r: DOMRect; html: string; tapped: boolean }>,
+  was: Map<string, { r: DOMRect; html: string; tapped: boolean; w?: number; h?: number }>,
   before: State,
   dur: (ms: number) => number,
   float: (at: { x: number; y: number }, text: string) => void,
-): void {
+): number {
   const keyOf = new Map(before.battlefield.map((o) => [o.id, String(o.key)]));
+  /** When the last flight lands (ms from now): the game waits for it (game.holdFor). */
+  let busy = 0;
   const struck = new Set<string>();
   const board = root.querySelector<HTMLElement>('[data-board]');
   const sources = [...new Set(list.map((b) => b.source))];
@@ -501,7 +516,7 @@ export function strike(
         const d = { x: t.x - home.x, y: t.y - home.y };
         const dist = Math.hypot(d.x, d.y) || 1;
         const mutual = list.some((o) => o.source === b.target && o.target === b.source);
-        const short = Math.max(from.r.width, from.r.height) * 0.42;
+        const short = (from.h ?? Math.max(from.r.width, from.r.height)) * 0.42;
         const f = Math.max(0.15, mutual ? 0.5 - short / 2 / dist : 1 - short / dist);
         const dir = { x: d.x / dist, y: d.y / dist };
         // Where the blow is felt: at the target, or where two fighting creatures meet.
@@ -511,7 +526,23 @@ export function strike(
       .filter((x): x is NonNullable<typeof x> => !!x);
     if (!legs.length) continue;
 
-    const frames = flight(legs, rot0, home, dies, Math.max(from.r.width, from.r.height));
+    // Where it lands: the card's place now. The page has already moved on to the state after the
+    // damage (a row re-centered, a creature gone, the attacker tapped by now): the flight ends
+    // exactly where, as and as large as the card it hands over to. Its own move there (the board's
+    // FLIP, lib/animate) isn't made: the flight is that move.
+    let landing: Landing = { at: { x: 0, y: 0 }, rot: rot0, scale: 1 };
+    if (live) {
+      // Its own CSS transitions (an attacker's lift toward its target) to their end: where it will
+      // be, not where it is a frame into getting there (it is hidden while it flies anyway).
+      for (const a of live.getAnimations()) a.finish();
+      const now = live.getBoundingClientRect();
+      const tapped = live.classList.contains('tapped');
+      const c = center(now);
+      // Sizes from the layout boxes (upright, unscaled), not from boxes on screen (turned).
+      const wasW = from.w ?? (from.tapped ? from.r.height : from.r.width);
+      landing = { at: { x: c.x - home.x, y: c.y - home.y }, rot: tapped ? 90 : 0, scale: live.offsetWidth / Math.max(1, wasW) };
+    }
+    const frames = flight(legs, rot0, home, dies, from.h ?? Math.max(from.r.width, from.r.height), landing);
     const total = frames[frames.length - 1].t;
 
     const g = ghostOf(from, 'ghost flyer');
@@ -533,11 +564,13 @@ export function strike(
     };
     anim.onfinish = end;
     anim.oncancel = end;
+    busy = Math.max(busy, dur(mine[0].start + total));
 
     for (const leg of legs) {
       setTimeout(() => land(leg), dur(leg.b.at));
     }
   }
+  return busy;
 
   function land(leg: { b: Blow; t: P; hitAt: P; lifeEl: HTMLElement | null; targetEl: HTMLElement | null; targetKey?: string; dir: P }) {
     const { b, t, lifeEl, targetEl, targetKey, dir } = leg;
