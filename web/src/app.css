@@ -265,6 +265,17 @@ body.zoomcards .card.pick:hover {
 .half[data-seat='top'] .card.attacking {
   translate: 0 22px;
 }
+/* A spark where a blow lands (combat.ts). */
+.spark {
+  position: fixed;
+  z-index: 59;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #fff3cf;
+  pointer-events: none;
+  transform-origin: 50% 0;
+}
 .ghost > .card {
   margin: 0 !important;
   width: 100%;

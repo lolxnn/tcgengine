@@ -481,9 +481,13 @@ The game screen on a wide window is `components/table/`: the whole window is the
   Space, and auto-pass to the end of the turn (or holding Space) or to your next turn; auto-pass stops
   for anything on the stack and any decision but priority. Its logic (`lib/ask.svelte.ts`) is shared
   with the phones' decision box. It never shows a scrollbar.
-- **Combat damage** (`lib/combat.ts`): each creature that dealt damage flies once, turning to face its
-  target along a curve and landing with an impact (the target recoils, the table shakes); one that hit
-  several things (trample past a blocker) strikes them in turn; two that fought meet in the middle.
+- **Combat damage** (`lib/combat.ts`): each creature that dealt damage flies once, on a path worked out
+  from where things are on screen (cubic legs; the card turns the way it travels and grows with its
+  height, a shadow under it): it charges on a curve, accelerating, and stops dead at the impact (it
+  holds a beat, sparks fly, the target recoils, the table shakes); one that hit several things
+  (trample past a blocker) strikes them in turn; two that fought meet in the middle. From a player it
+  goes home the long way, looping out over the top of the window and dropping into its place; from a
+  creature, a short way back.
   Ghosts of cards (a blow, a card leaving the board) are the card itself, upright, turned by `rotate`
   when it was tapped, never its sideways bounding box.
 - **Arrows**: from the source's edge (a dot) on an arc into the target's center, with a dark outline.

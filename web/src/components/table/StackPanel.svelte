@@ -31,6 +31,8 @@
 </script>
 
 {#if items.length}
+  <!-- The band between the opponents' headers and yours: the panel never covers a life total. -->
+  <div class="dock">
   <aside class="stack">
     <h3>{m.stack_title()} · {items.length}</h3>
     <div class="top">
@@ -50,17 +52,25 @@
     {/if}
     {#if order}<div class="order">{m.stack_next({ order })}</div>{/if}
   </aside>
+  </div>
 {/if}
 
 <style>
-  .stack {
+  .dock {
     position: absolute;
     z-index: 6;
     right: 16px;
-    top: 50%;
-    translate: 0 -50%;
+    top: 56px;
+    bottom: 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .stack {
+    pointer-events: auto;
     width: clamp(200px, 19vw, 280px);
-    max-height: calc(100% - 24px);
+    max-height: 100%;
     overflow-y: auto;
     scrollbar-width: none;
     padding: 12px;
@@ -90,7 +100,7 @@
     margin-bottom: 6px;
   }
   .big :global(.card) {
-    --card-w: min(26vh, 200px);
+    --card-w: min(22vh, 200px);
     --card-h: calc(var(--card-w) * 1.396);
   }
   .top b {
