@@ -1,13 +1,15 @@
 <script lang="ts">
   // A person: their picture, or their initial in a disc until they have one.
   //
+  // `initial` replaces the name's first letter (a seat number for "Player 2").
+  //
   //   <Avatar name="Ana" />            <Avatar name="Bo" src={url} size={44} />
-  let { name, src = '', size = 36 }: { name: string; src?: string; size?: number } = $props();
-  const initial = $derived(name.trim().charAt(0).toUpperCase() || '?');
+  let { name, src = '', size = 36, initial = '' }: { name: string; src?: string; size?: number; initial?: string } = $props();
+  const shown = $derived(initial || name.trim().charAt(0).toUpperCase() || '?');
 </script>
 
 <span class="avatar" style:--size="{size}px" title={name}>
-  {#if src}<img {src} alt={name} />{:else}<span aria-hidden="true">{initial}</span>{/if}
+  {#if src}<img {src} alt={name} />{:else}<span aria-hidden="true">{shown}</span>{/if}
 </span>
 
 <style>

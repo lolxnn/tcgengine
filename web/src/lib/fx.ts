@@ -20,22 +20,21 @@ export function makeFx(speed: () => number): Effects {
         { duration: dur(1300), easing: 'ease-out' },
       ).onfinish = () => f.remove();
     },
-    banner(text, color) {
+    banner(text) {
       const b = document.getElementById('banner');
       if (!b) return;
       b.innerHTML = '';
       const span = document.createElement('span');
       span.textContent = text;
-      span.style.color = color;
       b.appendChild(span);
       b.style.display = 'block';
       b.getAnimations().forEach((a) => a.cancel());
       b.animate(
         [
-          { opacity: 0, translate: '-80px 0', letterSpacing: '.5em' },
-          { opacity: 1, translate: '0 0', letterSpacing: '.22em', offset: 0.25 },
-          { opacity: 1, offset: 0.75 },
-          { opacity: 0, translate: '80px 0' },
+          { opacity: 0, translate: '0 8px' },
+          { opacity: 1, translate: '0 0', offset: 0.2 },
+          { opacity: 1, offset: 0.8 },
+          { opacity: 0, translate: '0 -8px' },
         ],
         { duration: dur(1500), easing: 'ease-in-out' },
       );

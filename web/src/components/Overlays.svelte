@@ -143,21 +143,23 @@
   }
   :global(#banner) {
     position: fixed;
-    left: var(--left-w);
-    right: var(--right-w);
+    left: 0;
+    right: 0;
     top: 42%;
     z-index: 26;
     pointer-events: none;
     text-align: center;
     display: none;
-    font-size: 40px;
-    font-weight: 900;
+    font-size: 20px;
+    font-weight: 600;
   }
   :global(#banner span) {
-    padding: 10px 40px;
-    border-radius: 12px;
-    background: var(--surface-1);
-    border: 2px solid currentColor;
+    padding: 10px 28px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
   }
   .error.notice {
     background: var(--surface-2);

@@ -12,6 +12,8 @@
     label,
     count,
     thumb,
+    active = false,
+    zone,
     ...rest
   }: HTMLButtonAttributes & {
     icon: IconName;
@@ -19,10 +21,14 @@
     count: number | string;
     /** The top card's image; '' for an empty slot; undefined for a zone that shows none (a library). */
     thumb?: string;
+    /** You can act from it now (a commander to cast): outlined in the accent. */
+    active?: boolean;
+    /** Where cards fly to and from it (`data-zone`, for the animations). */
+    zone?: string;
   } = $props();
 </script>
 
-<button type="button" {...rest} class="zb" title={label} aria-label="{label}: {count}">
+<button type="button" {...rest} class="zb" class:active data-zone={zone} title={label} aria-label="{label}: {count}">
   <Icon name={icon} size={16} />
   {#if thumb !== undefined}
     {#if thumb}<img class="thumb" src={thumb} alt="" loading="lazy" />{:else}<span class="thumb none"></span>{/if}
@@ -48,6 +54,10 @@
   }
   .zb:hover {
     border-color: var(--line-strong);
+    color: var(--text);
+  }
+  .active {
+    border-color: var(--accent);
     color: var(--text);
   }
   .zb:focus-visible {

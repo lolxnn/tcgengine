@@ -7,6 +7,9 @@
     forward: 'M6 5v14l9-7zM16 5h2.5v14H16z',
     start: 'M20 5v14l-8-7zM12 5v14l-8-7zM2.5 5h2v14h-2z',
     end: 'M4 5v14l8-7zM12 5v14l8-7zM19.5 5h2v14h-2z',
+    up: 'M12 3l8 9h-5v9H9v-9H4z',
+    down: 'M12 21l8-9h-5V3H9v9H4z',
+    bolt: 'M13.5 2 4 13.5h7L10 22l10-12h-7z',
   };
   const LINES = {
     history: 'M12 7v5l3.5 2M3.5 12a8.5 8.5 0 1 0 2.8-6.3M3 4v4h4',

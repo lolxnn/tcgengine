@@ -59,13 +59,15 @@ function anchor(p: Place | undefined, z: Record<string, DOMRect>): DOMRect | und
   if (!p) return undefined;
   if (p.zone === 'gy') return z['gy' + p.player];
   if (p.zone === 'hand') return z['hand' + p.player];
-  if (p.zone === 'exile') return z.exile;
+  // Each player's exile on the table; one shared exile on phones.
+  if (p.zone === 'exile') return z['exile' + p.player] ?? z.exile;
+  if (p.zone === 'cmd') return z['cmd' + p.player];
   return undefined;
 }
 
 export interface Effects {
   float(at: { x: number; y: number }, text: string, kind: 'dmg' | 'gain' | 'ctr' | 'poison'): void;
-  banner(text: string, color: string): void;
+  banner(text: string): void;
 }
 
 export function animate(root: ParentNode, snap: Snapshot, before: State, after: State, speed: number, fx: Effects): void {
@@ -187,6 +189,6 @@ export function animate(root: ParentNode, snap: Snapshot, before: State, after: 
   strike(root, hits, snap.cards, before, dur, (at, text) => fx.float(at, text, 'dmg'));
 
   if (after.turn !== before.turn && after.turn > 0)
-    fx.banner(`Player ${after.active + 1} · turn ${after.turn}`, after.active ? 'var(--p1)' : 'var(--p0)');
-  if (!after.pending && before.pending) fx.banner('Game over', 'var(--pick)');
+    fx.banner(`Turn ${after.turn} · Player ${after.active + 1}`);
+  if (!after.pending && before.pending) fx.banner('Game over');
 }

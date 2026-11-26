@@ -444,7 +444,47 @@ popovers, dialogs, toasts) and motion (durations and easings, all scaled by the 
 
 Built in phase 2 (2026-11-26): the tokens, Button, IconButton, Checkbox (with its toggle form), Select,
 TextInput (with its search form), NumberInput, TextArea, Field, Dialog, Panel, Toast; in phase 3: Page,
-ListRow, EmptyState. The others come with the screens that need them.
+ListRow, EmptyState. The others come with the screens that need them. With the table (§6.3,
+2026-11-26): ManaSymbol, ManaCost and ManaPool (the SVGs in `static/icons/mana`; a symbol without a
+file, {C} or {E}, is drawn as its letters), Icon, Avatar, ZoneButton, Splitter. The palette is neutral
+grays with one blue accent (what you can do now), yellow for a choice, red for a target or an attack.
+
+### 6.3 The table (as built, 2026-11-26)
+
+The game screen on a wide window is `components/table/`: the whole window is the table.
+
+- **Top bar** (`TopBar`): the turn and the phase bar on the left, the last event in the middle, Undo, Log
+  and Menu on the right. Three grid columns, `minmax(max-content, 1fr) minmax(0, max-content)
+  minmax(max-content, 1fr)`: the message is at the window's center while there is room, an opened phase
+  pushes it right, and with no room it is cut short. No script measures anything.
+- **Phase bar** (`PhaseBar`): the five phases (500.1); the current one opens to its steps, a hovered one
+  too; a main phase is a solid pill; a dot marks an auto-pass stop (a step clicked toggles it).
+- **Panes** (`Seat`): the opponents side by side across the top, you below, the hand and the ask bar at
+  the bottom. Every border is a `Splitter`; the sizes are kept per browser (`lib/table.svelte.ts`, the
+  opponents' shares per number of opponents). A pane is a size container: its cards are as tall as half
+  its height allows and narrower when a row is full, so rows never wrap and nothing measures in script.
+- **A player** (`PlayerHeader`): avatar, name and a second line (commander damage taken, poison, other
+  counters; else the commander), mana pool, the zones as `ZoneButton`s (library, hand, graveyard, the
+  player's exile, the command zone with its tax), life. An opponent's header is at the top of their
+  pane, yours at the bottom of yours. Lands are the back row, the other permanents the one toward the
+  middle; identical lands pile with a count.
+- **Cards**: counters as a list on the art (an icon for +1/+1, −1/−1 and charge, the kind's name for
+  others), loyalty as a badge in the corner, P/T, damage. What you can play is outlined in the accent;
+  in the hand it is also raised.
+- **The stack** (`StackPanel`): docked at the right of your pane while not empty, the top first, each with
+  its controller and targets, then the order priority goes round (117.3d).
+- **The ask bar** (`AskBar`), right of the hand: the question, its hint, then the answers, the main one on
+  Space. Its logic (`lib/ask.svelte.ts`) is shared with the phones' decision box.
+- **Arrows**: from the source's edge (a dot) on an arc into the target's center, with a dark outline.
+- The log and the settings open in a `Panel` (Log, Menu).
+
+The data attributes the effects rely on are kept: `[data-board]` around the table (`#board` for
+dragging), `[data-key]`/`[data-id]` on cards, `[data-zone]` on the zone buttons (`exile{seat}` and
+`cmd{seat}` per player), `[data-life]` on life totals, `.handstrip` around the hand. The hand shows
+the decider's at a shared screen (hot seat), yours otherwise.
+
+Not yet: the phone layout is still `components/mobile/` (restyled by the tokens only); the history and
+watch bars, the new-game dialog and the deck builder keep their old look until their phases.
 
 **Class names.** Until `app.css` is gone (phase 6), its global classes (`.badge`, `.hint`, `.card`,
 `.chip`, `.pip`, …) apply to any element with the same class, a kit component's included: a kit

@@ -1,0 +1,77 @@
+<script lang="ts">
+  // A player's life total: counts toward a new total (as a blow lands, lib/combat), and is a
+  // target when the decision offers this player (outlined; click it).
+  import { untrack } from 'svelte';
+  import { lifeDelay } from '../../lib/combat';
+  import { game } from '../../lib/game.svelte';
+  import { settings } from '../../lib/settings.svelte';
+  import { ui } from '../../lib/ui.svelte';
+  import type { Seat } from '../../lib/types';
+
+  let { seat }: { seat: Seat } = $props();
+  const life = $derived(game.state!.players[seat].life);
+  const opts = $derived(game.byObj['p' + seat] ?? []);
+
+  let shown = $state(0);
+  let raf = 0;
+  $effect(() => {
+    const target = life;
+    const from = untrack(() => shown);
+    if (!untrack(() => settings.animations) || from === 0) {
+      shown = target;
+      return;
+    }
+    const t0 = performance.now() + untrack(() => (game.history ? 0 : lifeDelay(game.state, seat)));
+    cancelAnimationFrame(raf);
+    const step = (t: number) => {
+      const k = Math.max(0, Math.min(1, (t - t0) / 500));
+      shown = Math.round(from + (target - from) * k);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  });
+
+  function click(ev: MouseEvent) {
+    ev.stopPropagation();
+    if (opts.length === 1) game.respond(opts[0].i);
+  }
+</script>
+
+<button
+  type="button"
+  class="life"
+  class:pick={opts.length > 0}
+  data-life={seat}
+  data-id="p{seat}"
+  title="Life"
+  onclick={click}
+  onmouseenter={() => opts.length && (ui.hoverTarget = 'p' + seat)}
+  onmouseleave={() => (ui.hoverTarget = null)}>{shown}</button
+>
+
+<style>
+  .life {
+    flex: none;
+    min-width: 44px;
+    height: 36px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 28px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    cursor: default;
+  }
+  .pick {
+    border-color: var(--pick);
+    cursor: pointer;
+  }
+  .pick:hover {
+    background: var(--surface-2);
+  }
+</style>

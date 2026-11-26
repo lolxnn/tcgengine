@@ -128,9 +128,10 @@ textarea {
   font-size: 11px;
   overflow: hidden;
 }
+/* Turned sideways (701.26a): as wide as the card is tall. */
 .card.tapped {
   rotate: 90deg;
-  margin: 0 18px;
+  margin: 0 calc((var(--card-h) - var(--card-w)) / 2);
 }
 /* A card face down: a flat back, its edge a line. */
 .card.back {
@@ -160,85 +161,6 @@ textarea {
 .card.pick:hover {
   filter: brightness(1.15);
   translate: 0 -4px;
-}
-.badge {
-  position: absolute;
-  background: rgba(0, 0, 0, 0.85);
-  color: #fff;
-  border-radius: 4px;
-  padding: 0 4px;
-  font-size: 11px;
-  font-weight: 700;
-  pointer-events: none;
-}
-.badge.pt {
-  right: 3px;
-  bottom: 3px;
-  font-size: 13px;
-}
-.badge.pt.up {
-  color: #7ee08a;
-}
-.badge.pt.down {
-  color: #ff8a7a;
-}
-.badge.dmg {
-  left: 3px;
-  bottom: 3px;
-  background: #a3241b;
-}
-.badge.ctr {
-  left: 3px;
-  top: 3px;
-  background: #285c8a;
-}
-.badge.tok {
-  right: 3px;
-  top: 3px;
-  background: #555;
-}
-.badge.cbt {
-  left: 3px;
-  top: 22px;
-  background: var(--atk);
-}
-.badge.cbt.b {
-  background: var(--blk);
-}
-.badge.abl {
-  left: 0;
-  right: 0;
-  bottom: 24px;
-  text-align: center;
-  background: #6b4ea0;
-  border-radius: 0;
-}
-.stacklbl {
-  font-size: 10px;
-  font-weight: 800;
-  color: #111;
-  background: var(--pick);
-  border-radius: 3px;
-  padding: 0 4px;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  top: -9px;
-  z-index: 6;
-}
-.badge.count {
-  right: -6px;
-  top: 50%;
-  translate: 0 -50%;
-  font-size: 13px;
-  background: var(--pick);
-  color: #111;
-  border-radius: 10px;
-  padding: 1px 6px;
-  z-index: 3;
-}
-.card.tapped .badge.count {
-  rotate: -90deg;
 }
 .card.dim {
   filter: grayscale(0.55) brightness(0.62);

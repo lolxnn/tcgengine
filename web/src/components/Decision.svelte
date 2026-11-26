@@ -1,6 +1,6 @@
 <script lang="ts">
-  // The decision box: always in the same place; its color says who decides. Board actions are
-  // made by clicking the glowing cards; the rest are buttons here.
+  // The decision box on phones (the table has the ask bar): its color says who decides. Board
+  // actions are made by clicking the cards; the rest are buttons here. The logic is lib/ask.
   import { game } from '../lib/game.svelte';
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -9,66 +9,18 @@
   import ManaCost from '#lib/kit/ManaCost.svelte';
   import Picker from './Picker.svelte';
   import { outcomeText } from '../lib/format';
+  import { Ask, LONG } from '../lib/ask.svelte';
 
-  const PRIMARY: Record<string, string> = {
-    priority: 'Pass priority',
-    attackers: 'Confirm attackers',
-    blockers: 'Confirm blockers',
-    mana: 'Done with mana',
-    pay: 'Done',
-    target: 'Done choosing targets',
-    choose: 'Done',
-  };
-  const HINT: Record<string, string> = {
-    priority: 'Click a glowing card to play it, or pass.',
-    attackers: 'Click creatures to attack with them, then confirm.',
-    blockers: 'Click a creature to block with it, then confirm.',
-    mana: 'Click lands to tap them for mana, then Done. Auto-pay does this for you.',
-    pay: 'Choose how to pay.',
-    target: 'Click a highlighted card or life total.',
-    choose: 'Click a highlighted card or choose here.',
-  };
-
-  const s = $derived(game.state);
-  const p = $derived(s?.pending ?? null);
-  const primary = $derived(p?.options.find((o) => o.cat === 'pass' || o.cat === 'done'));
-  // Cards the board doesn't show (a library looked at, a graveyard, exile) come with a picker.
-  const pickIds = $derived(new Set((p?.cards ?? []).map((c) => c.id)));
-  const pickOpts = $derived(p ? p.options.filter((o) => o.obj && pickIds.has(o.obj)) : []);
-  const loose = $derived(p ? p.options.filter((o) => !game.onBoard(o) && o !== primary && !(o.obj && pickIds.has(o.obj))) : []);
-  // Long lists (a card name, a creature type) get a search box.
-  let search = $state('');
-  const LONG = 12;
-  const shownLoose = $derived.by(() => {
-    if (loose.length <= LONG) return loose;
-    const q = search.trim().toLowerCase();
-    const matches = q ? loose.filter((o) => o.label.toLowerCase().includes(q) || o.cat === 'cancel') : loose;
-    return matches.slice(0, 60);
-  });
-  $effect(() => {
-    void p?.kind;
-    search = '';
-  });
-  const boardActs = $derived(p ? p.options.filter((o) => game.onBoard(o) && o.cat !== 'mana') : []);
-  const responding = $derived(!!p && !!s && p.type === 'priority' && p.decider !== s.active);
-  const idle = $derived(!!p && p.type === 'priority' && p.options.every((o) => o.cat === 'pass' || o.cat === 'mana'));
-  const hint = $derived.by(() => {
-    if (!p || !s) return '';
-    if (idle)
-      return responding ? `Nothing to respond with. Pass to let Player ${s.active + 1} continue.` : 'Nothing you can play right now. Pass to continue the turn.';
-    if (s.paying && settings.autoPay && (p.type === 'mana' || p.type === 'pay'))
-      return "Auto-pay can't pay this cost with the mana available: Cancel, or tap other sources.";
-    if (responding) return `Respond during Player ${s.active + 1}'s turn, or pass.`;
-    if (p.cards?.length && p.type !== 'priority') return 'Choose among these cards:';
-    if (p.type === 'choose' && !boardActs.length) return 'Choose:';
-    return HINT[p.type] ?? '';
-  });
-  // Phones are tapped, not clicked.
-  const shownHint = $derived(ui.touch || ui.compact ? hint.replace(/\bClick\b/g, 'Tap').replace(/\bclick\b/g, 'tap') : hint);
-  // The decider's mana pool as symbols ("{G}{G}{R}").
-  const pool = $derived(s && p ? s.players[p.decider].pool.map((n, c) => `{${'WUBRGC'[c]}}`.repeat(n)).join('') : '');
-  const sources = $derived(p ? p.options.filter((o) => o.cat === 'mana').length : 0);
-  const canPassTurn = $derived(!!p && p.type === 'priority' && !!primary && !s?.stack.length);
+  const a = new Ask();
+  const s = $derived(a.s);
+  const p = $derived(a.p);
+  const primary = $derived(a.primary);
+  const loose = $derived(a.loose);
+  const shownLoose = $derived(a.shownLoose);
+  const responding = $derived(a.responding);
+  const pool = $derived(a.pool);
+  const sources = $derived(a.sources);
+  const canPassTurn = $derived(a.canPassTurn);
 </script>
 
 {#if game.history}
@@ -114,8 +66,8 @@
     <div class="who c{p.decider}">
       Player {p.decider + 1}{responding ? ' · responding' : ''}{p.for !== p.decider ? ` (for Player ${p.for + 1})` : ''}
     </div>
-    <div class="q">{p.type === 'priority' ? (responding ? 'Respond?' : 'Your move') : p.kind}</div>
-    <div class="hint">{shownHint}</div>
+    <div class="q">{a.question}</div>
+    <div class="hint">{a.hint}</div>
     {#if p.frame}
       <!-- Shown in the choice dialog (ChoiceDialog.svelte). -->
       <button class="primary" onclick={() => (ui.dialogHidden = null)}><span>Show the choice</span></button>
@@ -129,10 +81,10 @@
     {/if}
     {#if p.cards?.length}
       {#if p.type === 'priority'}<div class="sub">Also playable from other zones:</div>{/if}
-      <Picker cards={p.cards} options={pickOpts} />
+      <Picker cards={p.cards} options={a.pickOpts} />
     {/if}
     {#if loose.length > LONG}
-      <input class="search" placeholder="Search {loose.length} choices…" bind:value={search} />
+      <input class="search" placeholder="Search {loose.length} choices…" bind:value={a.search} />
     {/if}
     {#if shownLoose.length}
       <div class="opts">
@@ -140,11 +92,11 @@
         {#if loose.length > LONG && shownLoose.length === 60}<span class="hint">Type to narrow the list.</span>{/if}
       </div>
     {:else if loose.length > LONG}
-      <div class="hint">Nothing matches "{search}".</div>
+      <div class="hint">Nothing matches "{a.search}".</div>
     {/if}
     {#if primary}
       <button class="primary" onclick={() => game.respond(primary.i)} title="Space">
-        <span>{PRIMARY[p.type] ?? primary.label}</span><span class="key">SPACE</span>
+        <span>{a.primaryLabel}</span><span class="key">SPACE</span>
       </button>
     {/if}
     {/if}

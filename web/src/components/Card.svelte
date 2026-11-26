@@ -1,5 +1,6 @@
 <script lang="ts">
   // One card: its image (or text), status badges, and the glow of what can be done with it.
+  import Icon from '#lib/kit/Icon.svelte';
   import { dropOptions, press } from '../lib/drag';
   import { game } from '../lib/game.svelte';
   import { settings, reducedMotion } from '../lib/settings.svelte';
@@ -61,6 +62,11 @@
     return `${c} ${extra}`;
   });
   // P/T against the printed values (the text's "N/N" isn't available; counters and damage are).
+  // Counters on the artwork: an icon for the common ones (122.1), the kind's name for the others;
+  // a planeswalker's loyalty in its corner instead of a P/T.
+  const ICON: Record<string, 'p1' | 'm1' | 'ch'> = { '+1/+1': 'p1', '-1/-1': 'm1', charge: 'ch' };
+  const counters = $derived(o.counters.filter(([k]) => k !== 'loyalty'));
+  const loyalty = $derived(o.counters.find(([k]) => k === 'loyalty')?.[1] ?? null);
   const ptClass = $derived(o.counters.some(([k]) => k === '+1/+1') ? 'up' : o.counters.some(([k]) => k === '-1/-1') ? 'down' : '');
 
   function click(ev: MouseEvent) {
@@ -113,14 +119,160 @@
     {:else}
       <div class="noimg"><b>{o.name}</b><br /><span class="hint">{o.types}</span><br />{o.text.slice(0, 160)}</div>
     {/if}
-    {#if o.power !== null}<span class="badge pt {ptClass}">{o.power}/{o.toughness}</span>{/if}
-    {#if o.damage}<span class="badge dmg">{o.damage}</span>{/if}
-    {#if o.counters.length}<span class="badge ctr">{o.counters.map(([k, n]) => `${n} ${k}`).join(', ')}</span>{/if}
-    {#if o.token}<span class="badge tok">token</span>{/if}
-    {#if o.attacking}<span class="badge cbt">attacking</span>{/if}
-    {#if o.blocking.length}<span class="badge cbt b">blocking</span>{/if}
-    {#if o.ability}<span class="badge abl">ability</span>{/if}
-    {#if label}<span class="stacklbl">{label}</span>{/if}
-    {#if count > 1}<span class="badge count">×{count}</span>{/if}
+    {#if counters.length}
+      <span class="ctrs">
+        {#each counters as [k, n] (k)}
+          {@const icon = ICON[k]}
+          <span class="cl {icon ?? ''}" title="{n} {k} counter{n > 1 ? 's' : ''}">
+            {#if icon}<Icon name={icon === 'm1' ? 'down' : icon === 'p1' ? 'up' : 'bolt'} size={12} />{:else}<span class="kind">{k[0].toUpperCase() + k.slice(1)}</span>{/if}{n}
+          </span>
+        {/each}
+      </span>
+    {/if}
+    {#if loyalty !== null}<span class="loy" title="Loyalty">{loyalty}</span>
+    {:else if o.power !== null}<span class="pt {ptClass}">{o.power}/{o.toughness}</span>{/if}
+    {#if o.damage}<span class="dmg" title="Damage">{o.damage}</span>{/if}
+    {#if o.token}<span class="tok">Token</span>{/if}
+    {#if o.ability}<span class="abl">Ability</span>{/if}
+    {#if label}<span class="lbl">{label}</span>{/if}
+    {#if count > 1}<span class="count" title="{count} of them">×{count}</span>{/if}
   </div>
 {/if}
+
+<style>
+  /* Everything on a card is sized from it (--card-w), from a hand's thumbnail to a big pane. */
+  .card {
+    --fs: clamp(9px, calc(var(--card-w) * 0.105), 13px);
+    font-size: var(--fs);
+  }
+  .ctrs {
+    position: absolute;
+    z-index: 2;
+    left: 6%;
+    top: 13%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    pointer-events: none;
+  }
+  .cl {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: max(15px, calc(var(--card-w) * 0.16));
+    padding: 0 5px 0 4px;
+    border-radius: 4px;
+    background: rgb(13 13 13 / 0.88);
+    color: #fff;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .cl :global(svg) {
+    width: 1.05em;
+    height: 1.05em;
+  }
+  .cl.p1 :global(svg) {
+    color: #5fc46f;
+  }
+  .cl.m1 :global(svg) {
+    color: #e5675f;
+  }
+  .cl.ch :global(svg) {
+    color: #e8d36a;
+  }
+  .kind {
+    font-weight: 600;
+  }
+  .loy {
+    position: absolute;
+    z-index: 2;
+    right: 4%;
+    bottom: 3%;
+    min-width: 28%;
+    height: 17%;
+    padding: 0 4px;
+    display: grid;
+    place-items: center;
+    background: #0d0d0d;
+    border: 1.5px solid var(--text);
+    border-radius: 4px 4px 45% 45%;
+    color: #fff;
+    font-size: calc(var(--fs) * 1.25);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+  .pt,
+  .dmg,
+  .tok,
+  .count {
+    position: absolute;
+    z-index: 2;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: rgb(13 13 13 / 0.9);
+    color: #fff;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    line-height: 1.45;
+  }
+  .pt {
+    right: 3px;
+    bottom: 3px;
+    font-size: calc(var(--fs) * 1.1);
+  }
+  .pt.up {
+    color: #7ee08a;
+  }
+  .pt.down {
+    color: #ff8a7a;
+  }
+  .dmg {
+    left: 3px;
+    bottom: 3px;
+    background: var(--danger);
+  }
+  .tok {
+    right: 3px;
+    top: 3px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .count {
+    right: 3px;
+    top: 50%;
+    translate: 0 -50%;
+    font-size: calc(var(--fs) * 1.15);
+  }
+  .tapped .count {
+    rotate: -90deg;
+  }
+  .abl {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22%;
+    text-align: center;
+    background: rgb(13 13 13 / 0.9);
+    color: var(--text);
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .lbl {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    top: -9px;
+    translate: -50% 0;
+    padding: 0 5px;
+    border-radius: 3px;
+    background: var(--text);
+    color: var(--surface-0);
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+</style>

@@ -1,28 +1,22 @@
 <script lang="ts">
-  // The page: player panels and the decision on the left, the board in the middle, turn, phases
-  // and log on the right; panels and dialogs on top. Every state change animates (FLIP).
+  // The game page: the table (components/table/; phones: the mobile shell), with panels and
+  // dialogs on top. Every state change animates (FLIP).
   import { untrack } from 'svelte';
   import Arrows from './components/Arrows.svelte';
-  import Board from './components/Board.svelte';
-  import Decision from './components/Decision.svelte';
   import DeckBuilder from './components/DeckBuilder.svelte';
   import EnginePanel from './components/EnginePanel.svelte';
   import Help from './components/Help.svelte';
   import HistoryBar from './components/HistoryBar.svelte';
-  import LifeChart from './components/LifeChart.svelte';
-  import Log from './components/Log.svelte';
   import NewGame from './components/NewGame.svelte';
   import Online from './components/Online.svelte';
   import OnlineBar from './components/OnlineBar.svelte';
   import Overlays from './components/Overlays.svelte';
   import ChoiceDialog from './components/ChoiceDialog.svelte';
   import Report from './components/Report.svelte';
-  import PlayerPanel from './components/PlayerPanel.svelte';
-  import Settings from './components/Settings.svelte';
   import Summary from './components/Summary.svelte';
-  import TurnPanel from './components/TurnPanel.svelte';
   import WatchBar from './components/WatchBar.svelte';
   import MobileShell from './components/mobile/MobileShell.svelte';
+  import Table from './components/table/Table.svelte';
   import { useKeys } from '#lib/kit/keys.svelte.ts';
   import { m } from '#lib/paraglide/messages.js';
   import { animate, snapshot, type Snapshot } from './lib/animate';
@@ -185,37 +179,7 @@
 {#if ui.compact}
   <MobileShell />
 {:else}
-<div id="app-grid">
-  <aside id="left">
-    {#if game.state}
-      <PlayerPanel seat={game.top} top />
-      <div class="decide"><Decision /></div>
-      <PlayerPanel seat={game.bottom} top={false} />
-    {:else}
-      <Decision />
-      <div class="grow"></div>
-    {/if}
-    <Settings />
-  </aside>
-  <Board />
-  <aside id="right" class:open={ui.rightOpen}>
-    {#if game.state}
-      <TurnPanel />
-      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-      <div class="spark" title="Life totals (S for the full chart)" onclick={() => (ui.summary = true)}>
-        <LifeChart points={game.life} width={196} height={46} />
-      </div>
-      <Log />
-    {/if}
-  </aside>
-</div>
-
-{/if}
-
-{#if game.state && !ui.compact}
-  <button class="drawer" class:open={ui.rightOpen} onclick={(e) => { e.stopPropagation(); ui.rightOpen = !ui.rightOpen; }} title="Turn, phases and log">
-    {ui.rightOpen ? '✕' : `T${game.state.turn} ☰`}
-  </button>
+<Table />
 {/if}
 
 <Arrows />
@@ -231,81 +195,3 @@
 {#if ui.deckBuilder}<DeckBuilder />{/if}
 {#if ui.summary}<Summary />{/if}
 {#if ui.help}<Help />{/if}
-
-<style>
-  #app-grid {
-    display: grid;
-    grid-template-columns: var(--left-w) 1fr var(--right-w);
-    height: 100vh;
-  }
-  aside {
-    background: var(--panel);
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    min-width: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    scrollbar-width: none;
-  }
-  #left > :global(*:not(.decide)) {
-    flex-shrink: 0;
-  }
-  #left {
-    border-right: 1px solid var(--line);
-  }
-  #right {
-    border-left: 1px solid var(--line);
-  }
-  .grow {
-    flex: 1;
-  }
-  /* The space between the two players, whatever the decision needs: it scrolls inside. */
-  .decide {
-    flex: 1 1 0;
-    min-height: 190px;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    scrollbar-width: none;
-  }
-  .decide > :global(*) {
-    flex-shrink: 0;
-  }
-  .drawer {
-    display: none;
-  }
-  @media (max-width: 1180px) {
-    #right {
-      position: fixed;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      width: 260px;
-      z-index: 35;
-      translate: 100% 0;
-      transition: translate 0.2s ease;
-      box-shadow: var(--shadow);
-    }
-    #right.open {
-      translate: 0 0;
-    }
-    .drawer.open {
-      right: 270px;
-    }
-    .drawer {
-      display: block;
-      position: fixed;
-      right: 10px;
-      top: 10px;
-      transition: right 0.2s ease;
-      z-index: 36;
-      font-weight: 700;
-      border-color: var(--pick);
-    }
-  }
-  .spark {
-    margin: 10px 12px 0;
-    cursor: pointer;
-  }
-</style>

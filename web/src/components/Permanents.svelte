@@ -67,10 +67,10 @@
     margin-right: 6px;
   }
   .pile > :global(.card + .card) {
-    margin-left: calc(7px - var(--card-w));
+    margin-left: calc(4px - var(--card-w));
   }
   .pile.tapped > :global(.card + .card) {
-    margin-left: calc(7px - var(--card-w) - 18px);
+    margin-left: calc(4px - var(--card-h));
   }
   .group {
     display: flex;
