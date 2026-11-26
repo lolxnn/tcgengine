@@ -61,6 +61,21 @@ the computer player. Their interfaces are kept; section 7 says what changes arou
    public relays.
 8. **Every word a new screen shows is a message** (section 11), so translating is added later without
    touching components. English only for now.
+9. **Commander is native, not an afterthought.** It is the format the group plays (`multiplayer.md`:
+   "Commander first"), and every screen is designed for it from its first version, Constructed being the
+   simpler case:
+   - **Decks:** a deck has a commander slot (one, or two where 702.124 allows it) at the top of the editor;
+     the gallery can be filtered to the commander's color identity (903.4); the checker judges 903.5
+     (100 cards, singleton and its exceptions, identity); the library's tiles show the commander.
+   - **The setup:** Commander as a format with its own seat count (four by default, drawn as four even
+     while the session offers two) and its starting life.
+   - **The board and the panels:** the command zone, commander tax (903.8) and commander damage from each
+     opponent's commander (903.10a) have a place in every layout, the compact one included, designed for
+     four players, not added beside a two-player board.
+   - **The landing and the lists:** a game or deck shows its commander first.
+
+   The engine already plays it (`docs/architectures/commander.md`); the page's job is not to treat it as an
+   option.
 
 ## 2. Platform
 
