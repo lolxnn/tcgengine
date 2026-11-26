@@ -12,7 +12,7 @@
 <style>
   .input {
     width: 9em;
-    min-height: 34px;
+    min-height: var(--control-h);
     padding: 0 var(--sp-2);
     border: 1px solid var(--line);
     border-radius: var(--radius-s);
@@ -26,9 +26,9 @@
     outline: none;
     border-color: var(--accent);
   }
-  @media (max-width: 760px), (max-height: 520px) {
+  /* Under a finger, 16px text: a phone zooms the page into a field with smaller text. */
+  @media (pointer: coarse) {
     .input {
-      min-height: 44px;
       font-size: var(--fs-l);
     }
   }

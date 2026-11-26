@@ -3,15 +3,19 @@ import { PRESETS } from './presets';
 import type { Obj, Option } from './types';
 
 export interface MenuState {
+  /** The point it opens at (its anchor), px from the window's top left. */
   x: number;
   y: number;
+  /** It opens upward from the point (a zone of yours, at the bottom), unless there is no room. */
+  above?: boolean;
   title?: string;
   options?: Option[];
   cards?: Obj[];
 }
 
-/** Phones and other small screens: a one-column layout with sheets instead of side panels. */
-const COMPACT = '(max-width: 760px), (max-height: 520px)';
+/** A finger, not a mouse: a tap opens the card's sheet instead of a menu, hints say "tap". What
+ * the device is, not how big its window is: the layout adapts by itself (web.md §6.4). */
+const COMPACT = '(pointer: coarse)';
 
 export type Sheet = 'menu' | 'log' | 'card' | null;
 

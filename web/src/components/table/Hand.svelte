@@ -23,18 +23,20 @@
 </div>
 
 <style>
+  /* A size container: the hand's cards are as tall as most of it (the rest is room for the raise,
+     the hover and the fan's droop), never wider than a readable maximum; they overlap when the
+     row is full (below). */
   .handstrip {
     container-type: size;
-    min-width: 0;
-    height: 100%;
+    min-inline-size: 0;
+    block-size: 100%;
+    padding-inline: var(--sp-2);
     display: flex;
     justify-content: center;
     align-items: center;
   }
   .slot {
-    /* Room above and below for the raise, the hover and the fan's droop. */
-    --card-w: min(calc((100cqh - 52px) * 0.716), 190px);
-    --card-h: calc(var(--card-w) * 1.396);
+    --card-w: min(calc(78cqb * 63 / 88), 12rem);
     position: relative;
     rotate: var(--rot);
     translate: 0 var(--drop);
@@ -43,12 +45,12 @@
   }
   /* Side by side with a small gap while they fit; then overlapping just enough. */
   .slot + .slot {
-    margin-left: min(6px, calc((100cqw - var(--k) * var(--card-w)) / (var(--k) - 1)));
+    margin-inline-start: min(var(--sp-1), calc((100cqi - var(--k) * var(--card-w)) / (var(--k) - 1)));
   }
-  /* What you can play now: raised, outlined in the accent. */
+  /* What you can play now: raised (a tenth of a card), outlined in the accent. */
   .slot:has(:global(.card.act)),
   .slot:has(:global(.card.pick)) {
-    translate: 0 calc(var(--drop) - 12px);
+    translate: 0 calc(var(--drop) - var(--card-w) * 0.1);
   }
   .slot :global(.card.act) {
     box-shadow: none;
@@ -57,7 +59,7 @@
   }
   .slot:hover {
     rotate: 0deg;
-    translate: 0 -16px;
+    translate: 0 calc(var(--card-w) * -0.14);
     scale: 1.12;
     z-index: 5;
   }

@@ -72,7 +72,7 @@
   /* A tapped card's box is as wide as the card (it is turned by `rotate`), with margins making room
      for its turned width: the next one starts 4px after where the first one's box starts. */
   .pile.tapped > :global(.card + .card) {
-    margin-left: calc(4px - (var(--card-h) + var(--card-w)) / 2);
+    margin-left: calc(4px - var(--card-w) * (88 / 63 + 1) / 2);
   }
   .group {
     display: flex;
@@ -80,7 +80,7 @@
   }
   .group :global(.card.attachment) {
     margin-left: calc(22px - var(--card-w));
-    margin-top: calc(var(--card-h) * 0.14);
+    margin-top: calc(var(--card-w) * 88 / 63 * 0.14);
     z-index: 0;
   }
   .group :global(.card.host) {

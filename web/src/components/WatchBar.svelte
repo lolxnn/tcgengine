@@ -41,22 +41,26 @@
 </div>
 
 <style>
+  /* The game's bar row (Table.svelte, the `bar` container): one line, as tall as its controls.
+     When the controls don't fit, it scrolls sideways (snapping control to control) rather than
+     taking a second line from the board; the text goes first (the ask bar says who decides). */
   .watchbar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 29;
     display: flex;
     align-items: center;
-    gap: 8px;
-    height: 64px;
-    padding: 0 14px;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
     background: var(--surface-1);
     border-top: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .watchbar > :global(*) {
+    flex: none;
+    scroll-snap-align: start;
   }
   .label {
-    flex: 1;
+    flex: 1 1 0;
     min-width: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -70,15 +74,9 @@
   .crash .label b {
     color: var(--danger);
   }
-  @media (max-width: 760px), (max-height: 520px) {
-    .watchbar {
-      flex-wrap: wrap;
-      height: auto;
-      padding: 8px;
-    }
+  @container bar (inline-size < 48rem) {
     .label {
-      order: -1;
-      flex-basis: 100%;
+      display: none;
     }
   }
 </style>

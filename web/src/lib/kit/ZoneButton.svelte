@@ -40,10 +40,10 @@
   .zb {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--sp-1);
     flex: none;
-    height: 36px;
-    padding: 0 9px 0 7px;
+    block-size: var(--control-h);
+    padding: 0 var(--sp-2) 0 var(--sp-1);
     border: 1px solid var(--line);
     border-radius: 7px;
     background: var(--surface-2);
@@ -64,9 +64,10 @@
     outline: 2px solid var(--accent);
     outline-offset: 1px;
   }
+  /* A small card: the button's height less a margin, the card's shape. */
   .thumb {
-    width: 22px;
-    height: 30px;
+    block-size: calc(100% - var(--sp-1));
+    aspect-ratio: var(--card-ratio);
     border-radius: 3px;
     object-fit: cover;
     object-position: top;
@@ -83,7 +84,8 @@
     min-width: 1ch;
   }
   /* A narrow container (a pane): no thumbnails. */
-  @container (max-width: 480px) {
+  /* A narrow container (a pane that stacks its header: PlayerHeader.svelte): icon and count only. */
+  @container (inline-size < 34rem) {
     .thumb {
       display: none;
     }

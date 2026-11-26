@@ -215,12 +215,21 @@
   <Dialog title="Over" size="s" align="center" onclose={() => (inner = false)}><p>The one on top.</p></Dialog>
 {/if}
 {#if panel}
-  <Panel title="A panel" onclose={() => (panel = false)}>
-    <p>The page beside it stays live: type in a field, press keys.</p>
-  </Panel>
+  <!-- A panel docks where its parent puts it (the game gives it a column of its grid). -->
+  <div class="dock">
+    <Panel title="A panel" onclose={() => (panel = false)}>
+      <p>The page beside it stays live: type in a field, press keys.</p>
+    </Panel>
+  </div>
 {/if}
 
 <style>
+  .dock {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: grid;
+  }
   main {
     max-width: 980px;
     margin: 0 auto;

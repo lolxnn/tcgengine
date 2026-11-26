@@ -131,7 +131,7 @@
     width: min(var(--w), calc(100vw - 2 * var(--sp-4)));
     max-width: none;
     max-height: calc(100dvh - 2 * var(--sp-5));
-    margin: 36px auto auto;
+    margin: clamp(var(--sp-4), 5dvh, var(--sp-6)) auto auto;
     overflow: hidden;
   }
   .dialog.center {
@@ -146,19 +146,19 @@
     background: var(--backdrop);
   }
   .s {
-    --w: 420px;
+    --w: 26rem;
   }
   .m {
-    --w: 620px;
+    --w: 38rem;
   }
   .l {
-    --w: 900px;
+    --w: 56rem;
   }
   .xl {
-    --w: 1060px;
+    --w: 66rem;
   }
   .wide {
-    --w: 1400px;
+    --w: 88rem;
   }
   .frame {
     display: flex;
@@ -184,8 +184,8 @@
     display: grid;
     place-items: center;
     flex: none;
-    width: 34px;
-    height: 34px;
+    block-size: var(--control-h);
+    aspect-ratio: 1;
     padding: 0;
     border: 1px solid transparent;
     border-radius: var(--radius-s);
@@ -197,7 +197,10 @@
     color: var(--text);
     border-color: var(--line);
   }
+  /* The body is a container (`dialog`): what a dialog holds lays itself out by the dialog's width
+     (web.md §6.4), never by the window's. */
   .body {
+    container: dialog / inline-size;
     flex: 1;
     min-height: 0;
     overflow: auto;
@@ -216,8 +219,10 @@
     display: none;
   }
 
-  /* Phones (the same query as ui.compact): a bottom sheet, or the whole screen. */
-  @media (max-width: 760px), (max-height: 520px) {
+  /* A dialog is placed against the window (the top layer), so the window is what it asks: one
+     narrower than a phone held sideways, or shorter than a small laptop's, gets a bottom sheet (or
+     the whole screen) instead of a box. The only width query of the kit (web.md §6.4). */
+  @media (width < 47.5rem), (height < 32.5rem) {
     .dialog,
     .dialog.center {
       width: 100vw;
@@ -261,9 +266,6 @@
     }
     footer {
       padding: var(--sp-2) var(--sp-3) var(--sp-3);
-    }
-    footer :global(button) {
-      min-height: 44px;
     }
   }
 </style>

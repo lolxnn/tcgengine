@@ -633,7 +633,7 @@
   .search {
     margin-bottom: var(--sp-3);
   }
-  @media (max-width: 640px) {
+  @container dialog (inline-size < 40rem) {
     .head {
       gap: var(--sp-2);
     }

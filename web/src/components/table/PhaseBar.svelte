@@ -94,13 +94,16 @@
   .phases {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--sp-1);
+    /* A phase's steps open to their own width, animated (interpolate-size; elsewhere they open
+       at once). */
+    interpolate-size: allow-keywords;
   }
   .phase {
     display: inline-flex;
     align-items: center;
-    height: 30px;
-    padding: 0 4px;
+    min-block-size: var(--control-h-s);
+    padding: 0 var(--sp-1);
     border: none;
     border-radius: 8px;
     background: none;
@@ -120,12 +123,12 @@
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    max-width: 0;
+    inline-size: 0;
     overflow: hidden;
-    transition: max-width 0.2s ease;
+    transition: inline-size var(--dur) var(--ease);
   }
   .st button {
-    height: 22px;
+    block-size: calc(var(--control-h-s) - 2 * var(--sp-1));
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -147,8 +150,16 @@
   }
   .phase.now .st,
   .phase:hover .st {
-    max-width: 520px;
+    inline-size: auto;
     padding-right: 2px;
+  }
+  /* A narrow top bar (TopBar.svelte's container): the current phase alone, with its current step
+     (the other phases' stops are set where there is room for them). */
+  @container topbar (inline-size < 46rem) {
+    .phase:not(.now),
+    .st button:not(.now) {
+      display: none;
+    }
   }
   .phase.now .pn {
     color: var(--text);

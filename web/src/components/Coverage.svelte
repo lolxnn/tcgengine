@@ -328,10 +328,12 @@
     line-height: 1.45;
     color: var(--ink);
     background: var(--plane);
-    height: 100vh;
+    block-size: 100dvh;
     overflow-y: auto;
     box-sizing: border-box;
-    padding: 32px 16px 64px;
+    padding: clamp(20px, 4vi, 32px) 16px clamp(48px, 6vi, 64px);
+    /* A container (`coverage`): its tables lay out by the page's width (web.md §6.4). */
+    container: coverage / inline-size;
   }
   .page > * {
     max-width: 1080px;
@@ -798,10 +800,7 @@
     background-color: var(--none);
   }
 
-  @media (max-width: 720px) {
-    .page {
-      padding: 20px 16px 48px;
-    }
+  @container coverage (inline-size < 45rem) {
     .hero {
       font-size: 40px;
     }

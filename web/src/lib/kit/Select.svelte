@@ -20,7 +20,7 @@
 
 <style>
   .select {
-    min-height: 34px;
+    min-height: var(--control-h);
     max-width: 100%;
     padding: 0 var(--sp-2);
     border: 1px solid var(--line);
@@ -34,10 +34,5 @@
   .select:focus-visible {
     outline: none;
     border-color: var(--accent);
-  }
-  @media (max-width: 760px), (max-height: 520px) {
-    .select {
-      min-height: 44px;
-    }
   }
 </style>

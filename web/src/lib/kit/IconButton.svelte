@@ -28,8 +28,8 @@
     display: inline-grid;
     place-items: center;
     flex: none;
-    width: 34px;
-    height: 34px;
+    block-size: var(--control-h);
+    aspect-ratio: 1;
     padding: 0;
     border: 1px solid var(--line);
     border-radius: var(--radius-s);
@@ -52,11 +52,5 @@
   .on {
     border-color: var(--accent);
     color: var(--accent-text);
-  }
-  @media (max-width: 760px), (max-height: 520px) {
-    .ibtn {
-      width: 44px;
-      height: 44px;
-    }
   }
 </style>

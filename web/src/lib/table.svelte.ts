@@ -5,22 +5,23 @@
 const KEY = 'tcg-table';
 
 interface Saved {
-  v: 1;
+  v: 2;
   /** The opponents' row, as a share of the board's height (the rest is yours). */
   opp: number;
-  /** The hand pane's height, px. */
+  /** The hand's height, as a share of the game's (web.md §6.4: every window keeps the board and
+   * the hand in proportion). */
   hand: number;
   /** Each opponent's share of their row, by the number of opponents. */
   cols: Record<string, number[]>;
 }
 
-const DEFAULTS: Saved = { v: 1, opp: 0.46, hand: 176, cols: {} };
+const DEFAULTS: Saved = { v: 2, opp: 0.46, hand: 0.2, cols: {} };
 
 function load(): Saved {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null');
     // Another version's layout (or none): the defaults.
-    if (raw?.v === 1) return { ...DEFAULTS, ...raw };
+    if (raw?.v === 2) return { ...DEFAULTS, ...raw };
   } catch {
     // No storage.
   }
@@ -56,13 +57,14 @@ class Table {
     this.opp = Math.max(0.18, Math.min(0.72, this.opp + dy / height));
   }
 
-  moveHand(dy: number): void {
-    this.hand = Math.max(110, Math.min(380, this.hand - dy));
+  /** The hand's handle moved by `dy` px, the game being `height` px tall. */
+  moveHand(dy: number, height: number): void {
+    this.hand = Math.max(0.1, Math.min(0.45, this.hand - dy / height));
   }
 
   save(): void {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ v: 1, opp: this.opp, hand: this.hand, cols: this.cols } satisfies Saved));
+      localStorage.setItem(KEY, JSON.stringify({ v: 2, opp: this.opp, hand: this.hand, cols: this.cols } satisfies Saved));
     } catch {
       // Not saved.
     }

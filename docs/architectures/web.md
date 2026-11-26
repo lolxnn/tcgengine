@@ -515,8 +515,9 @@ dragging), `[data-key]`/`[data-id]` on cards, `[data-zone]` on the zone buttons 
 `cmd{seat}` per player), `[data-life]` on life totals, `.handstrip` around the hand. The hand shows
 the decider's at a shared screen (hot seat), yours otherwise.
 
-Not yet: the phone layout is still `components/mobile/` (restyled by the tokens only); the history and
-watch bars, the new-game dialog and the deck builder keep their old look until their phases.
+The table is the game screen at every window size and on every device (§6.4); the phone shell
+`components/mobile/` is gone (2026-11-26). Not yet: the history and watch bars (rows of the game's
+grid now), the new-game dialog and the deck builder keep their old look until their phases.
 
 **Class names.** Until `app.css` is gone (phase 6), its global classes (`.badge`, `.hint`, `.card`,
 `.chip`, `.pip`, …) apply to any element with the same class, a kit component's included: a kit
@@ -544,9 +545,153 @@ server answers 404 for them (`hooks.server.ts`; a page's own `load` couldn't, si
 rendering the shell is sent before any `load` runs). Their labels are English, not messages (§11).
 `/dev/kit?dialog=m` opens a dialog at once, for a link to a state or a screenshot.
 
-**Phones.** Every kit component adapts to a narrow screen itself. The game page alone has two layouts (the
-wide one with side panels, the compact one in one column), both made of the same pieces; the separate
-`components/mobile/` shell goes.
+**Phones.** Every kit component adapts to its container itself; the game page is one layout at every
+size (§6.4), and the separate `components/mobile/` shell is gone.
+
+**Developers' check of sizes:** `/dev/sizes` (§6.4).
+
+### 6.4 The layout system (2026-11-26)
+
+**Built** (2026-11-26): the game's grid (`components/table/Table.svelte`: the table, a docked side
+panel beside all of it, the bar row, the engine area), the top bar's order of dropping, the panes'
+header beside or above by shape, headers that wrap, cards sized by their containers and
+`--card-ratio`, the hand and the question wrapping by themselves, control heights from tokens (bigger
+for `pointer: coarse`), the card menu as an anchored popover, the dialog body, panel, bars and engine
+as containers, `app.css` in a `legacy` layer, `ui.compact` asking the pointer. The one width query left
+is the Dialog's. **Not yet:** the opponents' row scrolling one per view on a narrow board (needs a
+startable n-player game to check), the card zoom and the rule and coverage tips anchored (still placed
+by script), the motion layer (the effects keep their `z-index` values), the online bar in the top
+bar, `Page` and the other pages, the deck builder's height (`100dvh - 150px`) until its phase.
+
+How every screen sizes and places itself, at every window size and on every input. It replaces the
+per-screen fixes: no screen gets a rule of its own for "small"; each part follows these. Written for the
+current versions of Chrome, Edge, Firefox and Safari; a feature one of them lacks is used with the
+fallback named next to it, never as the only way something works.
+
+#### Principles
+
+1. **Intrinsic first, then the container, never the device.** A thing is as big as its content needs,
+   within what its container gives it. Where it must change shape, it asks its own container
+   (`container-type`, container queries, `cqi`/`cqb` units), so a pane, a panel or a dialog adapts the same
+   way whether the window is a phone, a split screen or a Commander table of five. The viewport is asked
+   only by what is placed against the viewport (the top layer: dialogs, sheets, menus, toasts) and for
+   what the device is, not how big it is: `pointer`, `hover`, `prefers-reduced-motion`,
+   `prefers-contrast`, `display-mode`.
+2. **One scale, fluid.** Space, type, control sizes and radii are tokens on one scale; the steps that
+   should grow with the room are `clamp()`s of container units, so a bigger pane gets bigger type and
+   cards without a breakpoint. No length in a component that isn't a token or derived from its container.
+   Touch makes controls bigger by token (`@media (pointer: coarse)`), not by width.
+3. **The card is the table's unit.** A card is a width and `aspect-ratio: 63 / 88`; everything on the table
+   (piles, attachments, the stack, zone thumbnails, menus of cards) is sized in cards, and a card's width
+   comes from the pane it is in.
+4. **What floats is in the top layer.** Dialogs (`<dialog>`), menus and previews (the Popover API),
+   toasts: placed by CSS anchor positioning with fallbacks (`position-try`), never clamped by script; no
+   `z-index` contest outside the board.
+5. **Motion explains change.** Layout changes animate by the platform (`@starting-style`, `transition-behavior:
+   allow-discrete`, `interpolate-size: allow-keywords`, view transitions for a panel docking or a phase
+   changing); the game's own motion (blows, cards between zones, FLIP) stays in script. All of it scales by
+   the animation setting and stops for reduced motion.
+6. **CSS in layers.** `@layer reset, tokens, kit, game, page`: an app rule never needs `!important` to beat
+   a kit rule; `app.css`'s global classes (`.card`, `.badge`, …) are scoped to the game (`@scope`) until
+   they become components.
+
+#### The game screen
+
+One grid, named areas, the window's size (`100dvh`, safe-area insets as padding):
+
+```
+"top   top"            the top bar
+"board side"           the board; a docked panel (log, settings) when one is open
+"hand  side"           your hand and the ask bar
+"bar   bar"            history's or watching's bar, when open
+```
+
+- **The side area** is `auto`: closed, it is nothing; open, the panel docks there and the board gives it
+  room (its cards shrink by their containers), so you can play with the log open. When the screen can't
+  spare the width (the game's container under about two panels wide), the same panel opens as a bottom
+  sheet instead: one component, two placements, chosen by a container query on the game grid.
+- **The top bar** is a container. Its parts drop in order as it narrows, each by a container query on the
+  bar: the last event goes first (it is in the log), then the phases collapse to the current phase and
+  step, then the buttons to icons. Its height is its controls' height plus padding, never a number.
+- **The board** holds the opponents' row and yours, split by handles (kept per browser, as shares). Each
+  player's pane is a size container:
+  - Its **shape** decides where the player's header goes: above the battlefield in a pane taller than
+    wide-and-short; beside it, as a column, in a long thin pane (`@container pane (aspect-ratio > 3)`):
+    a phone held sideways, a short window, a wide opponent's row alike.
+  - The **header** wraps by itself (flex with wrapping groups: who they are and their life always
+    together, the zones a group that moves to its own line when it must), never clipped.
+  - The **battlefield**'s two rows (lands at the back) each take half its height; a card's width is the
+    smaller of what the row's height allows and the row's width over its cards; past a minimum card
+    size, cards overlap instead of shrinking (as the hand does).
+  - **Opponents** are a row of panes. When there isn't room for every opponent at a usable card size
+    (a phone with three opponents), the row scrolls with snapping, one opponent per view
+    (`scroll-snap`), with markers to jump between them (`::scroll-marker`; without it, the panes
+    simply scroll).
+- **The hand row** puts the hand and the ask bar side by side while both have room for their content's
+  minimum, and the ask bar under the hand when not: intrinsic wrapping (flex bases), no query. The hand's
+  height is a share of the game's height (a handle, kept as a share).
+- **The ask bar** is a container: its buttons share a line and wrap when they don't fit; key hints only
+  with a fine pointer and hover (`@media (hover: hover) and (pointer: fine)`).
+- **The stack** is a panel at the board's edge sized in cards of the board's container; with no room
+  beside the battlefield it overlays it, translucent edge, never covering the ask bar.
+- **History's and watching's bars** are the grid's last row (never fixed over it); their controls share a
+  line and scroll sideways when they must.
+
+#### What floats
+
+- **Menus** (a card's actions, a zone's cards): popovers anchored to what opened them, placed below or
+  above and flipped to stay on screen (`position-area`, `position-try-fallbacks: flip-block,
+  flip-inline`); light dismiss by the platform. Fallback without anchor positioning: today's script.
+- **The card zoom** follows the same anchoring to the hovered card (beside it, flipping sides), hover
+  intent by the platform where it exists (`interestfor`), the current hover script otherwise. On touch:
+  the card sheet.
+- **Dialogs** are `<dialog>` with `closedby`; centered on a wide viewport, a bottom sheet on a narrow one
+  (the viewport is their container), opening and closing animated with `@starting-style`. Their content
+  is a container, so a choice of cards lays its cards out by the dialog's size (`auto-fill` grids).
+- **Toasts** and the banner: manual popovers, stacked by the platform. A rule's hover card in the log
+  and the coverage page's tips are anchored popovers too (today: absolutely placed, and placed by script
+  with numbers of their own).
+
+#### The game's motion layer
+
+What the animations draw over the table (ghosts of cards, a blow's flyer and sparks, floating numbers,
+the targeting arrows, a dragged card) shares one layer of the game screen, a fixed box the size of the
+viewport (`dvh`) with its own stacking order inside, instead of today's thirteen `z-index` values from 20
+to 60 spread over the files. It sits over the game and under the top layer, so a dialog always covers
+it. The engine panel and the online bar stop being fixed overlays: the engine panel is an area of the
+game grid (under the hand, the board giving it room, as the side panel does), the online bar a part of
+the top bar.
+
+#### What it removes
+
+Measured on 2026-11-26: the phone breakpoint `(max-width: 760px), (max-height: 520px)` written in 19
+places (and `ui.compact` in script), two other widths (640, 720), the card's size in eight places and its
+ratio written three ways, control heights of 28 to 44 px in a dozen variants, bar heights (44, 64, an
+offset of 60 that was meant to match 64), `--chrome`, panel widths of 290 to 400 px in CSS and their
+copies in script (306, 400), `100vh` beside `dvh`, the JS that clamps menus, previews and tips into the
+window, and `bind:clientWidth` used only to size a chart (an SVG with a `viewBox` scales by itself).
+`ui.compact` stays only where behaviour, not layout, differs (a tap opens the card sheet), and asks the
+pointer, not the width.
+
+#### Pages outside the game
+
+The `Page` component: a centered column (`max-inline-size` in `ch`, padding from the safe area), lists
+and galleries as `auto-fill` grids of `minmax(min(100%, …), 1fr)`, headers whose actions wrap under the
+title by themselves. The setup, decks and coverage pages use only this.
+
+#### The kit's part
+
+Controls take their height from `--control-h` (bigger with a coarse pointer), their width from their
+content; an icon-only button is square (`aspect-ratio: 1`). A group of controls wraps; a toolbar that must
+stay one line scrolls (`overflow-x: auto`, snap). Every kit component is a container where its content
+reflows (a panel's body, a dialog's body, a list row), so it lays out the same wherever it is placed.
+
+#### How it is checked
+
+`/dev/sizes` shows a page at many window sizes at once (each frame is its own viewport): every size from
+a small phone upright and sideways to an ultrawide, a two-player game and, once the page can start one,
+a four-player one, with "Find overflow" listing anything outside the window, cut off by a parent, or
+squeezed. A layout change is looked at there, at full scale, before it is committed.
 
 ## 7. What moves as it is, and what changes
 

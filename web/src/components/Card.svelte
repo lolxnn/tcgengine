@@ -82,7 +82,7 @@
     if (opts.length === 1) return game.respond(opts[0].i);
     // Several things this card can do: a small menu (non-mana actions first).
     const sorted = [...opts].sort((a, b) => Number(a.cat === 'mana') - Number(b.cat === 'mana'));
-    ui.menu = { x: Math.min(ev.clientX, innerWidth - 390), y: ev.clientY, options: sorted };
+    ui.menu = { x: ev.clientX, y: ev.clientY, options: sorted };
   }
   function enter() {
     if (opts.some((x) => x.cat === 'pick')) ui.hoverTarget = o.id;

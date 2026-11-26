@@ -109,24 +109,28 @@
     color: var(--text-muted);
     margin-right: 4px;
   }
+  /* The answers share a line while they fit, each at least its own words, and wrap when they
+     don't (the main one, widest, to a line of its own first): never out of the bar. */
   .btns {
     display: flex;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
   }
   .btns > :global(*) {
-    flex: 1 1 auto;
-    height: 40px;
+    flex: 1 1 max-content;
+    min-block-size: var(--control-h-l);
     white-space: nowrap;
   }
-  /* The main answer takes the room left. */
   .btns > :global(.primary) {
-    flex: 2 1 auto;
+    flex: 2 1 max-content;
   }
+  /* Lists that can be long: at most a share of the game's height (cqb: the game is the
+     container), then they scroll. */
   .opts {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    max-height: 120px;
+    gap: var(--sp-1);
+    max-block-size: 22cqb;
     overflow-y: auto;
     scrollbar-width: none;
   }
@@ -146,7 +150,7 @@
     margin: 0;
   }
   .pick {
-    max-height: 150px;
+    max-block-size: 28cqb;
     overflow-y: auto;
     scrollbar-width: none;
   }

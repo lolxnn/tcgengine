@@ -1,7 +1,8 @@
 <script lang="ts">
-  // A panel docked at a side of the window, over the page but not modal: the page stays live
-  // beside it (a choice made while looking at the board, an inspector). Escape closes it when no
-  // dialog is open. On a phone it takes the bottom of the screen.
+  // A panel docked beside the page, not modal: the page stays live beside it (the log, the
+  // settings, an inspector). Its parent places it (a column of a grid: it fills it); its
+  // container, if too narrow to share, makes it a bottom sheet over it (web.md §6.4). Escape
+  // closes it when no dialog is open.
   //
   //   <Panel title={m.engine_title()} side="right" onclose={() => (ui.engineOpen = false)}>…</Panel>
   import type { Snippet } from 'svelte';
@@ -13,14 +14,15 @@
   let {
     title = '',
     side = 'right',
-    width = 360,
+    width = '22rem',
     onclose,
     footer,
     children,
   }: {
     title?: string;
     side?: 'left' | 'right';
-    width?: number;
+    /** Its width when docked, a CSS length (a third of its container at most). */
+    width?: string;
     onclose?: () => void;
     footer?: Snippet;
     children: Snippet;
@@ -37,7 +39,7 @@
 
 <aside
   class="panel {side}"
-  style:--w="{width}px"
+  style:--w={width}
   aria-label={title || undefined}
   transition:fly|global={{ x: side === 'right' ? 24 : -24, duration: duration('--dur-fast') }}
 >
@@ -58,25 +60,22 @@
 </aside>
 
 <style>
+  /* Docked: it fills the area its parent gives it (web.md §6.4: a column of the game's grid), as
+     wide as `width` but never more than a third of its container, a line on the board's side. */
   .panel {
-    position: fixed;
-    top: var(--sp-3);
-    bottom: var(--sp-3);
-    z-index: var(--z-panel);
-    width: min(var(--w), calc(100vw - 2 * var(--sp-3)));
+    inline-size: min(var(--w), 34cqi);
+    block-size: 100%;
+    min-block-size: 0;
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-l);
     background: var(--surface-1);
     color: var(--text);
-    box-shadow: var(--shadow-float);
   }
   .right {
-    right: var(--sp-3);
+    border-inline-start: 1px solid var(--line);
   }
   .left {
-    left: var(--sp-3);
+    border-inline-end: 1px solid var(--line);
   }
   header {
     display: flex;
@@ -92,8 +91,8 @@
   .close {
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    block-size: var(--control-h);
+    aspect-ratio: 1;
     padding: 0;
     border: 1px solid transparent;
     border-radius: var(--radius-s);
@@ -117,19 +116,22 @@
     padding: var(--sp-3) var(--sp-4);
     border-top: 1px solid var(--line);
   }
-  @media (max-width: 760px), (max-height: 520px) {
-    .panel,
-    .left,
-    .right {
-      top: auto;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100vw;
-      max-height: 60dvh;
+  /* A container too narrow to share (it couldn't keep three panels' width beside the panel): a
+     bottom sheet over it instead, floating, the whole width. Its container decides, not the
+     window: the same panel docks on a wide phone sideways and is a sheet in a narrow window. */
+  @container (inline-size < 66rem) {
+    .panel {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: var(--z-panel);
+      inline-size: auto;
+      block-size: auto;
+      max-block-size: 60cqb;
+      border: 1px solid var(--line);
       border-width: 1px 0 0;
       border-radius: var(--radius-l) var(--radius-l) 0 0;
-      padding-bottom: env(safe-area-inset-bottom);
+      box-shadow: var(--shadow-float);
+      padding-block-end: env(safe-area-inset-bottom);
     }
   }
 </style>

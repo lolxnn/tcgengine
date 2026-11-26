@@ -130,40 +130,31 @@
     flex: 1;
     accent-color: var(--p1);
   }
+  /* The actions: a grid of equal buttons filling the panel's width, as many across as fit. */
   .row2 {
-    display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
-    margin-top: 4px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+    gap: var(--sp-1);
+    margin-top: var(--sp-1);
   }
   .row2 button {
-    padding: 3px 8px;
-    font-size: 12px;
+    min-height: var(--control-h);
+    padding: 0 var(--sp-2);
+    font-size: var(--fs-s);
   }
-  @media (max-width: 760px), (max-height: 520px) {
+  /* A finger: thumb-sized rows and boxes (the controls' own heights come from the tokens). */
+  @media (pointer: coarse) {
     .settings {
-      padding: 0;
-      gap: 8px;
-      font-size: 15px;
+      gap: var(--sp-2);
+      font-size: var(--fs-l);
     }
-    label {
-      min-height: 40px;
+    label,
+    select {
+      min-height: var(--control-h);
     }
     input[type='checkbox'] {
-      width: 22px;
-      height: 22px;
-    }
-    select {
-      min-height: 40px;
-    }
-    .row2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .row2 button {
-      min-height: 44px;
-      font-size: 14px;
+      inline-size: 1.375rem;
+      block-size: 1.375rem;
     }
   }
   .gold {

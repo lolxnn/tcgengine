@@ -48,20 +48,21 @@
       return;
     }
     const r = (ev.currentTarget as HTMLElement).getBoundingClientRect();
-    ui.menu = { x: Math.min(r.left, innerWidth - 400), y: below ? Math.max(12, r.top - 320) : r.bottom + 6, title, cards };
+    ui.menu = { x: r.left, y: below ? r.top : r.bottom, above: below, title, cards };
   }
 </script>
 
 <header class="ph" class:deciding class:active={s.active === seat} class:lost={p.lost}>
-  <Avatar {name} initial={game.remote ? '' : String(seat + 1)} />
-  <div class="ident">
-    <span class="n">{name}{#if deciding}<i class="dot" title={m.seat_deciding()}></i>{/if}{#if p.lost}<em>{m.seat_lost()}</em>{/if}</span>
-    <span class="c" title={second || marks.map((x) => x.title || x.text).join(', ')}>
-      {#if second}{second}{:else}{#each marks as mk, i (i)}{#if i}{' · '}{/if}<span class="mk" class:poison={mk.poison} title={mk.title}>{mk.text}</span>{/each}{/if}
-    </span>
+  <div class="who">
+    <Avatar {name} initial={game.remote ? '' : String(seat + 1)} />
+    <div class="ident">
+      <span class="n">{name}{#if deciding}<i class="dot" title={m.seat_deciding()}></i>{/if}{#if p.lost}<em>{m.seat_lost()}</em>{/if}</span>
+      <span class="c" title={second || marks.map((x) => x.title || x.text).join(', ')}>
+        {#if second}{second}{:else}{#each marks as mk, i (i)}{#if i}{' · '}{/if}<span class="mk" class:poison={mk.poison} title={mk.title}>{mk.text}</span>{/each}{/if}
+      </span>
+    </div>
   </div>
-  <span class="grow"></span>
-  <ManaPool pool={p.pool} size="20px" />
+  <ManaPool pool={p.pool} size="1.25rem" />
   <div class="zones">
     <ZoneButton
       icon="library"
@@ -90,17 +91,33 @@
 </header>
 
 <style>
+  /* The pane (Seat.svelte) is the container. Wide: one line, who they are on the left, then the
+     mana, the zones and the life. A pane narrower than the line's content: who they are and their
+     life on the first line, the zones under them (and wrapping, if even that is too wide). Beside
+     the battlefield (a long thin pane): a column as wide as the zones in a line. */
   .ph {
+    display: grid;
+    grid-template: 'who pool zones life' auto / minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-3);
+    min-inline-size: 0;
+    flex: none;
+  }
+  .who {
+    grid-area: who;
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-width: 0;
-    flex: none;
-    height: 36px;
+    gap: var(--sp-2);
+    min-inline-size: 0;
+  }
+  .ph > :global(.pool) {
+    grid-area: pool;
+  }
+  .ph > :global(.life) {
+    grid-area: life;
   }
   .ident {
-    min-width: 72px;
-    flex: 0 1 auto;
+    min-inline-size: 0;
     overflow: hidden;
   }
   .n {
@@ -108,8 +125,8 @@
     align-items: center;
     gap: 6px;
     font-weight: 600;
-    font-size: 14px;
-    line-height: 18px;
+    font-size: var(--fs-l);
+    line-height: 1.15;
     white-space: nowrap;
   }
   .lost .n {
@@ -143,31 +160,31 @@
   .mk.poison {
     color: #6fcf6f;
   }
-  .grow {
-    flex: 1 1 0;
-    min-width: 0;
-  }
   .zones {
+    grid-area: zones;
     display: flex;
-    gap: 4px;
-    flex: none;
+    flex-wrap: wrap;
+    gap: var(--sp-1);
   }
-  /* A narrow pane: the zones on a line of their own. */
-  @container (max-width: 340px) {
+  @container pane (inline-size < 34rem) {
     .ph {
-      flex-wrap: wrap;
-      height: auto;
-      row-gap: 6px;
+      grid-template:
+        'who  life' auto
+        'pool pool' auto
+        'zones zones' auto / minmax(0, 1fr) auto;
+      row-gap: var(--sp-1);
     }
-    .zones {
-      order: 5;
-      width: 100%;
-    }
-    .grow {
-      display: none;
-    }
-    .ident {
-      flex: 1;
+  }
+  @container pane (aspect-ratio > 3) {
+    .ph {
+      grid-template:
+        'who  life' auto
+        'pool pool' auto
+        'zones zones' auto / minmax(0, 1fr) auto;
+      align-content: center;
+      inline-size: max-content;
+      max-inline-size: 45cqi;
+      row-gap: var(--sp-1);
     }
   }
 </style>

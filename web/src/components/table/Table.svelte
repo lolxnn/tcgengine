@@ -17,6 +17,9 @@
   import LifeChart from '../LifeChart.svelte';
   import Log from '../Log.svelte';
   import Settings from '../Settings.svelte';
+  import HistoryBar from '../HistoryBar.svelte';
+  import WatchBar from '../WatchBar.svelte';
+  import EnginePanel from '../EnginePanel.svelte';
   import { game } from '../../lib/game.svelte';
   import { table } from '../../lib/table.svelte';
   import { ui } from '../../lib/ui.svelte';
@@ -28,30 +31,32 @@
   const me = $derived(game.bottom);
   const opponents = $derived(s ? (s.players.map((_, i) => i as SeatN).filter((i) => i !== me)) : []);
   const shares = $derived(table.shares(opponents.length));
-  const columns = $derived(shares.map((x) => `minmax(0, ${x}fr)`).join(' 6px '));
+  const columns = $derived(shares.map((x) => `minmax(0, ${x}fr)`).join(' var(--handle) '));
   // The hand shown: yours; at a shared screen, the one of whoever decides now.
   const handSeat = $derived<SeatN>(
     !s || game.remote ? me : s.pending && !game.isComputer(s.pending.decider) ? s.pending.decider : me,
   );
 
+  let height = $state(0);
   let field = $state<HTMLElement>();
   let opps = $state<HTMLElement>();
   let side = $state<'log' | 'menu' | null>(null);
   const toggle = (k: 'log' | 'menu') => (side = side === k ? null : k);
 </script>
 
+<!-- The game's grid (web.md §6.4): the top bar; the board, and a docked panel beside it when one is
+     open; the hand's handle and row; history's or watching's bar; the engine. Only the board gives
+     way. The grid is a size container: everything in it sizes from it, not from the window. -->
+<div class="game" class:docked={!!side && !!s} style:--hand={table.hand} bind:clientHeight={height}>
 <section
   id="board"
   class="table"
   data-board
   class:paying={!!s?.owed}
-  class:bars={!!game.history || (!!game.watch && !game.history)}
-  class:engine={ui.engineOpen}
-  style:--hand="{table.hand}px"
 >
   {#if s}
     <TopBar onlog={() => toggle('log')} onmenu={() => toggle('menu')} />
-    <div class="field" bind:this={field} style:grid-template-rows="minmax(0, {table.opp}fr) 6px minmax(0, {1 - table.opp}fr)">
+    <div class="field" bind:this={field} style:grid-template-rows="minmax(0, {table.opp}fr) var(--handle) minmax(0, {1 - table.opp}fr)">
       <div class="opps" bind:this={opps} style:grid-template-columns={columns}>
         {#each opponents as seat, i (seat)}
           {#if i}
@@ -71,10 +76,12 @@
       </div>
       <StackPanel {last} />
     </div>
-    <Splitter axis="y" label={m.table_resize_hand()} onmove={(d) => table.moveHand(d)} ondone={() => table.save()} />
+    <Splitter axis="y" label={m.table_resize_hand()} onmove={(d) => table.moveHand(d, height || 800)} ondone={() => table.save()} />
+    <!-- The hand and the question side by side while both have room for their content, the
+         question under the hand when not: the row wraps by itself. -->
     <div class="handrow">
-      <Hand seat={handSeat} {last} />
-      <AskBar />
+      <div class="hand"><Hand seat={handSeat} {last} /></div>
+      <div class="ask"><AskBar /></div>
     </div>
   {:else if game.loading}
     <div class="empty"><div class="spinner"></div><p>Loading the engine…</p></div>
@@ -84,36 +91,76 @@
 </section>
 
 {#if side && s}
-  <Panel title={side === 'log' ? m.sheet_tab_log() : m.sheet_tab_menu()} onclose={() => (side = null)} width={340}>
-    {#if side === 'log'}
-      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-      <div class="spark" title="Life totals (S for the full chart)" onclick={() => (ui.summary = true)}>
-        <LifeChart points={game.life} width={300} height={46} />
-      </div>
-      <Log />
-    {:else}
-      <Settings />
-    {/if}
-  </Panel>
+  <div class="side">
+    <Panel title={side === 'log' ? m.sheet_tab_log() : m.sheet_tab_menu()} onclose={() => (side = null)}>
+      {#if side === 'log'}
+        <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+        <div class="spark" title="Life totals (S for the full chart)" onclick={() => (ui.summary = true)}>
+          <LifeChart points={game.life} height={46} />
+        </div>
+        <Log />
+      {:else}
+        <Settings />
+      {/if}
+    </Panel>
+  </div>
 {/if}
 
+<!-- History's and watching's bars, and the engine: rows of the grid, never over it. -->
+{#if s && game.history}
+  <div class="bar"><HistoryBar /></div>
+{:else if s && game.watch}
+  <div class="bar"><WatchBar /></div>
+{/if}
+{#if ui.engineOpen && s && !game.history}
+  <div class="engine"><EnginePanel /></div>
+{/if}
+</div>
+
 <style>
-  .table {
+  /* The window, less the device's unsafe edges. A size container named `game`: what is inside
+     sizes from it (cqi, cqb, container queries), never from the window. */
+  .game {
+    container: game / size;
+    block-size: 100dvh;
     display: grid;
-    grid-template-rows: 44px minmax(0, 1fr) 6px var(--hand);
-    height: 100vh;
-    height: 100dvh;
+    grid-template:
+      'table side' minmax(0, 1fr)
+      'bar   bar' auto
+      'engine engine' auto
+      / minmax(0, 1fr) auto;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     background: var(--surface-0);
     overflow: hidden;
   }
-  /* The history or watch bar is fixed at the bottom: the table ends above it. */
-  .table.bars {
-    height: calc(100dvh - 64px);
+  /* The top bar, the board (it gives way), the hand's handle and row (as tall as the hand's share
+     of the game, more if the question wraps under it). */
+  .table {
+    grid-area: table;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    min-block-size: 0;
+    min-inline-size: 0;
   }
-  .table.engine {
-    height: 56dvh;
+  /* A docked panel: beside the table, the table giving it room (its cards shrink by their own
+     containers). Where the game is too narrow to share, the panel is a bottom sheet instead
+     (kit/Panel.svelte asks its container). */
+  .side {
+    grid-area: side;
+    display: grid;
+    min-block-size: 0;
   }
+  .bar {
+    grid-area: bar;
+    container: bar / inline-size;
+  }
+  .engine {
+    grid-area: engine;
+    block-size: 44cqb;
+  }
+  /* The board: a size container (`board`) for what floats on it (the stack). */
   .field {
+    container: board / size;
     position: relative;
     display: grid;
     min-height: 0;
@@ -127,15 +174,30 @@
     display: grid;
     min-height: 0;
   }
+  /* The hand takes what the question leaves; when the row can't hold both at their content's
+     least (the hand's few cards, the question's longest button), the question wraps under the
+     hand, the whole width. The hand is a share of the game's height (its handle). */
   .handrow {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
-    padding: 0 14px 0 14px;
+    justify-content: center;
+    gap: var(--sp-2) var(--sp-4);
+    padding: var(--sp-2) var(--sp-3) var(--sp-2);
     background: var(--surface-1);
-    min-height: 0;
+    min-block-size: 0;
     overflow: hidden;
+  }
+  /* The question keeps its own width (room for its answers on one line); the hand takes the rest,
+     down to a few cards' width, below which the question goes under it. */
+  .hand {
+    flex: 1 1 18rem;
+    min-inline-size: 0;
+    block-size: max(5.5rem, var(--hand) * 100cqb);
+  }
+  .ask {
+    flex: 0 1 26rem;
+    min-inline-size: 0;
   }
   /* Paying a cost: the mana sources outlined. */
   .paying :global(.card.mana-only) {
@@ -144,7 +206,7 @@
   .empty {
     grid-row: 1 / -1;
     margin: auto;
-    width: 340px;
+    inline-size: min(22rem, 100% - 2 * var(--sp-4));
     text-align: center;
     color: var(--text-muted);
   }

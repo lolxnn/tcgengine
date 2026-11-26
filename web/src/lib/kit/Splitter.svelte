@@ -73,7 +73,7 @@
     background: var(--line);
   }
   .y {
-    height: 6px;
+    height: var(--handle);
     cursor: row-resize;
   }
   .y::after {
@@ -83,7 +83,7 @@
     height: 2px;
   }
   .x {
-    width: 6px;
+    width: var(--handle);
     cursor: col-resize;
   }
   .x::after {

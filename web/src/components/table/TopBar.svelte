@@ -19,7 +19,7 @@
   const message = $derived(s.pending ? (recent.at(-1)?.text ?? '') : outcomeText(s.outcome));
 </script>
 
-<div class="top">
+<div class="bar"><div class="top">
   <div class="lhs">
     <span class="turn">{m.table_turn({ turn: s.turn, player: who(s.active) })}</span>
     <PhaseBar />
@@ -27,39 +27,81 @@
   <div class="msg" title={message}>{message}</div>
   <div class="rhs">
     {#if !game.history}
-      <Button size="s" onclick={() => game.undo()} disabled={!s.answers} title="Undo your last decision (Ctrl+Z)"><Icon name="undo" size={15} />{m.table_undo()}</Button>
+      <Button size="s" onclick={() => game.undo()} disabled={!s.answers} title="Undo your last decision (Ctrl+Z)" aria-label={m.table_undo()}><Icon name="undo" size={15} /><span class="lbl">{m.table_undo()}</span></Button>
     {/if}
-    <Button size="s" onclick={onlog} title="The game's log"><Icon name="log" size={15} />{m.table_log()}</Button>
-    <Button size="s" onclick={onmenu} title="Settings, the engine, a new game"><Icon name="menu" size={15} />{m.table_menu()}</Button>
+    <Button size="s" onclick={onlog} title="The game's log" aria-label={m.table_log()}><Icon name="log" size={15} /><span class="lbl">{m.table_log()}</span></Button>
+    <Button size="s" onclick={onmenu} title="Settings, the engine, a new game" aria-label={m.table_menu()}><Icon name="menu" size={15} /><span class="lbl">{m.table_menu()}</span></Button>
   </div>
-</div>
+</div></div>
 
 <style>
+  /* A container (`topbar`): as it narrows, it drops what matters least, in order, each by its own
+     width (web.md §6.4): the last event (it is in the log), then the phases other than the current
+     one (PhaseBar.svelte), then the buttons' words. As tall as its buttons and its padding. */
+  .bar {
+    container: topbar / inline-size;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-0);
+  }
   .top {
     display: grid;
     grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
     align-items: center;
-    column-gap: 16px;
-    height: 44px;
-    padding: 0 12px;
-    border-bottom: 1px solid var(--line);
-    background: var(--surface-0);
+    column-gap: var(--sp-4);
+    padding: var(--sp-2) var(--sp-3);
   }
   .lhs {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: var(--sp-4);
     justify-self: start;
+    min-inline-size: 0;
   }
   .rhs {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--sp-2);
     justify-self: end;
   }
   .turn {
     color: var(--text-muted);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-inline-size: 0;
+  }
+  /* A short game (a phone sideways): a slimmer bar, the board needs the height. */
+  @container game (block-size < 30rem) {
+    .top {
+      padding-block: var(--sp-1);
+    }
+  }
+  @container topbar (inline-size < 62rem) {
+    .top {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .msg {
+      display: none;
+    }
+  }
+  @container topbar (inline-size < 34rem) {
+    .top {
+      column-gap: var(--sp-2);
+      padding-inline: var(--sp-2);
+    }
+    .lhs {
+      gap: var(--sp-2);
+    }
+    .rhs {
+      gap: var(--sp-1);
+    }
+    .lbl {
+      display: none;
+    }
+    .rhs > :global(.btn) {
+      aspect-ratio: 1;
+      padding: 0;
+    }
   }
   .msg {
     min-width: 0;

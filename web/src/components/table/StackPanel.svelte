@@ -56,12 +56,15 @@
 {/if}
 
 <style>
+  /* At the board's right edge (the board is the `board` container: Table.svelte), between the
+     opponents' headers and yours: its insets are a header's height (a control and the pane's
+     padding), so it never covers a life total. */
   .dock {
+    --clear: calc(var(--control-h) + 3 * var(--sp-2));
     position: absolute;
     z-index: 6;
-    right: 16px;
-    top: 56px;
-    bottom: 56px;
+    inset-inline-end: var(--sp-3);
+    inset-block: var(--clear);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -69,15 +72,15 @@
   }
   .stack {
     pointer-events: auto;
-    width: clamp(200px, 19vw, 280px);
-    max-height: 100%;
+    inline-size: clamp(11rem, 24cqi, 17.5rem);
+    max-block-size: 100%;
     overflow-y: auto;
     scrollbar-width: none;
-    padding: 12px;
+    padding: var(--sp-3);
     border: 1px solid var(--line-strong);
-    border-radius: 10px;
+    border-radius: var(--radius-m);
     background: var(--surface-2);
-    box-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
+    box-shadow: var(--shadow-float);
   }
   h3 {
     margin: 0 0 10px;
@@ -99,9 +102,9 @@
     justify-content: center;
     margin-bottom: 6px;
   }
+  /* The top object: the panel's width, or a third of the board's height, whichever is less. */
   .big :global(.card) {
-    --card-w: min(22vh, 200px);
-    --card-h: calc(var(--card-w) * 1.396);
+    --card-w: min(100%, 33cqb * 63 / 88);
   }
   .top b {
     font-size: 15px;
@@ -126,8 +129,7 @@
     align-items: center;
   }
   .small {
-    --card-w: 44px;
-    --card-h: 61px;
+    --card-w: 2.75rem;
     flex: none;
   }
   .t {

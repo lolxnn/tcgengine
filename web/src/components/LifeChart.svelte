@@ -15,11 +15,19 @@
   const turns = $derived(points.map((p, i) => ({ i, t: p.turn })).filter((p, i, a) => i === 0 || p.t !== a[i - 1].t));
 </script>
 
-<svg {width} {height} viewBox="0 0 {width} {height}" class="chart" role="img" aria-label="Life totals over the game">
-  <defs>
-    <linearGradient id="g0" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--p0)" stop-opacity=".35" /><stop offset="1" stop-color="var(--p0)" stop-opacity="0" /></linearGradient>
-    <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--p1)" stop-opacity=".35" /><stop offset="1" stop-color="var(--p1)" stop-opacity="0" /></linearGradient>
-  </defs>
+<!-- Without axes (a sparkline) it stretches to its container's width: the drawing scales, its lines
+     don't (non-scaling strokes); with no change yet it draws nothing. With axes (labels that must
+     not stretch) it keeps its width. -->
+{#if axes || points.length > 1}
+<svg
+  width={axes ? width : '100%'}
+  {height}
+  viewBox="0 0 {width} {height}"
+  preserveAspectRatio={axes ? 'xMidYMid meet' : 'none'}
+  class="chart"
+  role="img"
+  aria-label="Life totals over the game"
+>
   {#if axes}
     {#each [0, 10, 20, max > 20 ? max : null].filter((v): v is number => v !== null) as v (v)}
       <line x1={pad} x2={width - 4} y1={y(v)} y2={y(v)} stroke="var(--line)" stroke-dasharray="3 4" />
@@ -31,14 +39,16 @@
     {/each}
   {/if}
   {#if points.length > 1}
-    <path d={area(0)} fill="url(#g0)" />
-    <path d={area(1)} fill="url(#g1)" />
-    <path d={path(0)} fill="none" stroke="var(--p0)" stroke-width="2" />
-    <path d={path(1)} fill="none" stroke="var(--p1)" stroke-width="2" />
+    <!-- Flat fills (no gradient: web.md §6.1). -->
+    <path d={area(0)} fill="var(--p0)" fill-opacity="0.14" />
+    <path d={area(1)} fill="var(--p1)" fill-opacity="0.14" />
+    <path d={path(0)} fill="none" stroke="var(--p0)" stroke-width="2" vector-effect="non-scaling-stroke" />
+    <path d={path(1)} fill="none" stroke="var(--p1)" stroke-width="2" vector-effect="non-scaling-stroke" />
   {:else}
     <text x={width / 2} y={height / 2} text-anchor="middle" class="ax">No life changes yet</text>
   {/if}
 </svg>
+{/if}
 
 <style>
   .chart {

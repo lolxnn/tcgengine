@@ -40,7 +40,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--sp-2);
-    min-height: 34px;
+    min-height: var(--control-h);
     padding: 0 var(--sp-3);
     border: 1px solid var(--line);
     border-radius: var(--radius-s);
@@ -66,12 +66,12 @@
     cursor: default;
   }
   .s {
-    min-height: 28px;
+    min-height: var(--control-h-s);
     padding: 0 var(--sp-2);
     font-size: var(--fs-s);
   }
   .l {
-    min-height: 42px;
+    min-height: var(--control-h-l);
     padding: 0 var(--sp-5);
     font-size: var(--fs-l);
   }
@@ -113,10 +113,10 @@
     padding: 0 5px;
     opacity: 0.75;
   }
-  /* Phones: thumb-sized. */
-  @media (max-width: 760px), (max-height: 520px) {
-    .btn {
-      min-height: 44px;
+  /* Key hints only where there is a keyboard to speak of: a fine pointer that hovers. */
+  @media not ((hover: hover) and (pointer: fine)) {
+    .kbd {
+      display: none;
     }
   }
 </style>

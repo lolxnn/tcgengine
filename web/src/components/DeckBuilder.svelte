@@ -278,7 +278,7 @@
   .tabs {
     display: none;
   }
-  @media (max-width: 760px), (max-height: 520px) {
+  @container dialog (inline-size < 44rem) {
     .builder {
       height: 100%;
     }
@@ -292,7 +292,7 @@
       min-width: 0;
       flex-basis: 100%;
       order: -1;
-      min-height: 40px;
+      min-height: var(--control-h);
     }
     .tabs {
       display: flex;
@@ -301,7 +301,7 @@
     }
     .tabs button {
       flex: 1;
-      min-height: 40px;
+      min-height: var(--control-h);
     }
     .tabs button.on {
       border-color: var(--pick);
@@ -318,11 +318,11 @@
       grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important;
     }
     .pm {
-      min-width: 36px;
-      min-height: 32px;
+      min-inline-size: var(--control-h);
+      min-height: var(--control-h-s);
     }
     .actions button {
-      min-height: 42px;
+      min-height: var(--control-h-l);
     }
   }
   .body {

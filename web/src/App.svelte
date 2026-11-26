@@ -4,9 +4,7 @@
   import { untrack } from 'svelte';
   import Arrows from './components/Arrows.svelte';
   import DeckBuilder from './components/DeckBuilder.svelte';
-  import EnginePanel from './components/EnginePanel.svelte';
   import Help from './components/Help.svelte';
-  import HistoryBar from './components/HistoryBar.svelte';
   import NewGame from './components/NewGame.svelte';
   import Online from './components/Online.svelte';
   import OnlineBar from './components/OnlineBar.svelte';
@@ -14,8 +12,7 @@
   import ChoiceDialog from './components/ChoiceDialog.svelte';
   import Report from './components/Report.svelte';
   import Summary from './components/Summary.svelte';
-  import WatchBar from './components/WatchBar.svelte';
-  import MobileShell from './components/mobile/MobileShell.svelte';
+  import CardSheet from './components/CardSheet.svelte';
   import Table from './components/table/Table.svelte';
   import { useKeys } from '#lib/kit/keys.svelte.ts';
   import { m } from '#lib/paraglide/messages.js';
@@ -177,19 +174,15 @@
 
 <svelte:window onclick={() => ui.closeMenu()} />
 
-{#if ui.compact}
-  <MobileShell />
-{:else}
+<!-- One table at every size (components/table/): it adapts to the window itself. -->
 <Table />
-{/if}
 
 <Arrows />
 <Overlays />
 <ChoiceDialog />
+<!-- A tapped card up close (a touch screen, or a phone): its actions as big buttons. -->
+{#if ui.sheet === 'card'}<CardSheet />{/if}
 {#if ui.report}<Report />{/if}
-{#if ui.engineOpen && game.state && !game.history}<EnginePanel />{/if}
-{#if game.history && !ui.compact}<HistoryBar />{/if}
-{#if game.watch && !game.history}<WatchBar />{/if}
 {#if ui.newGame}<NewGame />{/if}
 {#if ui.online}<Online />{/if}
 <OnlineBar />

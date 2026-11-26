@@ -223,7 +223,7 @@ function drag(el: HTMLElement, o: Obj, first: PointerEvent, x0: number, y0: numb
       cancel();
       if (ui.touch || ui.compact) ui.openSheet('card', o.id);
       else {
-        const at = { x: Math.min(u.clientX, innerWidth - 390), y: u.clientY, options };
+        const at = { x: u.clientX, y: u.clientY, options };
         // After the release's own events, which close menus.
         setTimeout(() => (ui.menu = at), 0);
       }

@@ -61,7 +61,7 @@
   };
 </script>
 
-<div class="engine" class:watching={!!game.watch}>
+<div class="engine">
   <div class="bar">
     <b>ENGINE</b>
     {#if debug}
@@ -127,43 +127,14 @@
 </div>
 
 <style>
+  /* It fills the game grid's engine area (Table.svelte): the board above gives it room. */
   .engine {
-    position: fixed;
-    left: var(--left-w);
-    right: var(--right-w);
-    bottom: 0;
-    height: 44vh;
-    z-index: 28;
+    block-size: 100%;
     display: flex;
     flex-direction: column;
     background: var(--surface-sunken);
     border-top: 1px solid var(--line-strong);
-    font-size: 12px;
-  }
-  /* Above the watch bar. */
-  .engine.watching {
-    bottom: 60px;
-  }
-  /* Phones: the whole screen, one column. */
-  @media (max-width: 760px), (max-height: 520px) {
-    .engine {
-      top: 0;
-      height: auto;
-      z-index: 60;
-    }
-    .cols {
-      grid-template-columns: 1fr;
-      overflow-y: auto;
-    }
-    .col {
-      max-height: none;
-      overflow: visible;
-      border-right: none;
-      border-bottom: 1px solid #1f2622;
-    }
-    .bar button {
-      min-height: 40px;
-    }
+    font-size: var(--fs-s);
   }
   .bar {
     display: flex;
@@ -184,11 +155,15 @@
   .grow {
     flex: 1;
   }
+  /* Four columns while each has room to read, fewer as the panel narrows (they wrap, and the
+     panel scrolls): no breakpoint. */
   .cols {
     flex: 1;
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1.5fr 1.2fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    grid-auto-rows: minmax(100%, auto);
     min-height: 0;
+    overflow-y: auto;
   }
   .col {
     overflow: auto;

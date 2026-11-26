@@ -65,14 +65,16 @@
 </Dialog>
 
 <style>
+  /* The two decks side by side while each has room for a deck line, one above the other when not:
+     no query. */
   .cols {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--sp-3);
   }
   textarea {
     width: 100%;
-    height: 320px;
+    block-size: 18lh;
     resize: vertical;
     font: 12px/1.45 ui-monospace, monospace;
   }
@@ -99,16 +101,13 @@
     font-weight: 700;
     padding: 7px 18px;
   }
-  @media (max-width: 760px), (max-height: 520px) {
-    .cols {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
+  /* A narrow dialog (the decks one above the other): shorter lists, the buttons always in reach. */
+  @container dialog (inline-size < 44rem) {
     textarea {
-      height: 130px;
+      block-size: 7lh;
     }
     .foot button {
-      min-height: 44px;
+      min-height: var(--control-h-l);
     }
     /* Start and Cancel stay in reach however tall the deck lists are. */
     .foot {

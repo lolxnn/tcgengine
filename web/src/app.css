@@ -1,18 +1,14 @@
 /* The game screen's shared styles: cards and badges (also used by animation ghosts, which are
    copies of card markup outside any component), overlays. Colors and sizes come from the kit's
-   tokens (lib/kit/tokens.css, loaded first); layout lives in the components. */
+   tokens (lib/kit/tokens.css, loaded first); layout lives in the components.
+
+   All in the `legacy` layer (web.md §6.4): any component's rule wins over these globals without
+   `!important`, until they become components themselves. */
+@layer legacy {
+/* A card is a width and the card's shape (--card-ratio). This width is for a card nothing sizes
+   (a ghost); every container of cards sets its own from its room. */
 :root {
   --card-w: 92px;
-  --card-h: 128px;
-  --left-w: 230px;
-  --right-w: 220px;
-}
-/* Narrow screens: a slimmer left panel; the right panel (turn, phases, log) becomes a drawer. */
-@media (max-width: 1180px) {
-  :root {
-    --left-w: 200px;
-    --right-w: 0px;
-  }
 }
 
 * {
@@ -109,7 +105,7 @@ textarea {
   user-select: none;
   position: relative;
   width: var(--card-w);
-  height: var(--card-h);
+  aspect-ratio: var(--card-ratio);
   border-radius: 7px;
   flex: none;
   transition: box-shadow 0.12s, filter 0.12s, translate 0.12s;
@@ -120,10 +116,10 @@ textarea {
   border-radius: 4.8% / 3.45%;
   display: block;
 }
-/* Turned sideways (701.26a): as wide as the card is tall. */
+/* Turned sideways (701.26a): as wide as the card is tall (its margins make room for the turn). */
 .card.tapped {
   rotate: 90deg;
-  margin: 0 calc((var(--card-h) - var(--card-w)) / 2);
+  margin-inline: calc(var(--card-w) * (88 / 63 - 1) / 2);
 }
 /* A card face down: a flat back, its edge a line. */
 .card.back {
@@ -286,7 +282,7 @@ body.zoomcards .card.pick:hover {
   z-index: 27;
   pointer-events: none;
   font-weight: 900;
-  font-size: 26px;
+  font-size: clamp(var(--fs-xl), 1rem + 1.5vmin, var(--fs-2xl));
   /* Numbers floating over cards: an outline to stay readable, no glow. */
   text-shadow: 0 0 2px var(--surface-0), 0 0 2px var(--surface-0), 0 1px 0 var(--surface-0);
   transform: translate(-50%, -50%);
@@ -299,11 +295,11 @@ body.zoomcards .card.pick:hover {
 }
 .float.f-ctr {
   color: #8ec5ff;
-  font-size: 18px;
+  font-size: clamp(var(--fs-l), 0.75rem + 1vmin, var(--fs-xl));
 }
 .float.f-poison {
   color: #9be36b;
-  font-size: 18px;
+  font-size: clamp(var(--fs-l), 0.75rem + 1vmin, var(--fs-xl));
 }
 ::-webkit-scrollbar {
   width: 9px;
@@ -317,27 +313,11 @@ body.zoomcards .card.pick:hover {
   background: transparent;
 }
 
-/* Phones (the same query as ui.compact): no side panels (dialogs are sheets: lib/kit/Dialog.svelte).
-   Last in the file, so it wins over the base styles above. */
-@media (max-width: 760px), (max-height: 520px) {
-  :root {
-    --left-w: 0px !important;
-    --right-w: 0px !important;
-    --card-w: 64px;
-    --card-h: 89px;
-  }
-  #banner {
-    font-size: 20px !important;
-  }
-  .float {
-    font-size: 20px;
-  }
-}
-
 /* Card images (Scryfall's) are rectangles with the card's rounded corners printed inside, the
    corners outside the curve light: round every card image at a real card's corner (about 3 mm
    on 63 × 88 mm), so nothing light shows around any card, whatever its container does. */
 img[src*='scryfall.io'] {
   /* important: components round their containers in pixels, smaller than a big card's corner. */
   border-radius: 4.8% / 3.45% !important;
+}
 }

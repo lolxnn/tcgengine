@@ -1,5 +1,5 @@
-// What the pending decision asks of you, worked out once for whatever shows it: the table's ask
-// bar (components/table/AskBar.svelte) and the phone's decision box (components/Decision.svelte).
+// What the pending decision asks of you, worked out for the table's ask bar
+// (components/table/AskBar.svelte), at every window size.
 // Board actions are made by clicking the cards; this is the rest: the main answer, the loose
 // options, the cards offered from hidden zones, the cost still owed.
 import { game } from './game.svelte';

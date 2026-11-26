@@ -62,6 +62,17 @@
   --radius-m: 10px;
   --radius-l: 14px;
 
+  /* Controls (web.md §6.4): one height per size, bigger under a finger (below), never by the
+     window's width. Every control, bar and row of controls takes its height from these. */
+  --control-h-s: 1.75rem;
+  --control-h: 2.125rem;
+  --control-h-l: 2.625rem;
+
+  /* The card, the table's unit: a width (from its container) and this shape (63 × 88 mm). */
+  --card-ratio: 63 / 88;
+  /* A handle between panes (kit/Splitter.svelte). */
+  --handle: 6px;
+
   /* Type: one family, a short scale; emphasis by weight. */
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -99,6 +110,15 @@
   --blk: var(--block);
   --radius: var(--radius-m);
   --shadow: var(--shadow-float);
+}
+
+/* A finger, not a mouse: thumb-sized controls (what the device is, not how wide it is). */
+@media (pointer: coarse) {
+  :root {
+    --control-h-s: 2.25rem;
+    --control-h: 2.75rem;
+    --control-h-l: 3rem;
+  }
 }
 
 :root.no-motion {

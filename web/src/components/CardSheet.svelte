@@ -4,9 +4,9 @@
   // graveyard, exile): tap one to see it.
   import Dialog from '#lib/kit/Dialog.svelte';
   import { m } from '#lib/paraglide/messages.js';
-  import { cardInfo, findObj } from '../../lib/cardinfo';
-  import { game } from '../../lib/game.svelte';
-  import { ui } from '../../lib/ui.svelte';
+  import { cardInfo, findObj } from '../lib/cardinfo';
+  import { game } from '../lib/game.svelte';
+  import { ui } from '../lib/ui.svelte';
 
   const o = $derived(game.state && ui.sheetCard ? findObj(game.state, ui.sheetCard) : undefined);
   const opts = $derived(ui.sheetCard ? (game.byObj[ui.sheetCard] ?? []) : []);

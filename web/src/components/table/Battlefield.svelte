@@ -36,20 +36,24 @@
 </div>
 
 <style>
-  /* The pane is the container (Seat.svelte): 100cqh and 100cqw are its size, less its header. */
+  /* Its own size container: 100cqb and 100cqi are the room the header leaves it, beside or above,
+     whatever the header's size. Each row is half its height; a card is as tall as its row allows,
+     narrower when the row's cards need it (--n: the row's width in cards), never wider than a
+     readable maximum. */
   .bf {
+    container-type: size;
     flex: 1;
-    min-height: 0;
+    min-block-size: 0;
+    min-inline-size: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 10px;
-    border-radius: 6px;
+    gap: var(--sp-2);
+    border-radius: var(--radius-s);
   }
   .r {
-    --h: calc((100cqh - var(--chrome, 82px)) / 2);
-    --card-w: min(calc(var(--h) * 0.716), calc((100cqw - 24px) / var(--n) - 8px), 200px);
-    --card-h: calc(var(--card-w) * 1.396);
+    --h: calc((100cqb - var(--sp-2)) / 2);
+    --card-w: min(calc(var(--h) * 63 / 88), calc(100cqi / var(--n) - var(--sp-2)), 12.5rem);
     /* As tall as a card, empty or not: the lands stay at the back. */
     height: var(--h);
     display: flex;

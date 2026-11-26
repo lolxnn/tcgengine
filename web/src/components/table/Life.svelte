@@ -51,17 +51,18 @@
 >
 
 <style>
+  /* As tall as a control; its number grows with the pane it is in (cqb: the pane's height). */
   .life {
     flex: none;
-    min-width: 44px;
-    height: 36px;
-    padding: 0 6px;
+    min-inline-size: 2ch;
+    block-size: var(--control-h);
+    padding: 0 var(--sp-1);
     border: 1px solid transparent;
-    border-radius: 7px;
+    border-radius: var(--radius-s);
     background: none;
     color: var(--text);
     font: inherit;
-    font-size: 28px;
+    font-size: clamp(var(--fs-xl), 9cqb, 1.75rem);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     line-height: 1;

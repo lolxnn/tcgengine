@@ -7,8 +7,6 @@
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
 
-  /** In the page's flow (phones) instead of fixed over the board. */
-  let { inline = false }: { inline?: boolean } = $props();
 
   const SPEEDS: [string, string][] = ['0.5', '1', '2', '4'].map((x) => [x, `${x}×`]);
   const h = $derived(game.history!);
@@ -28,7 +26,7 @@
   }
 </script>
 
-<div class="playbar" class:inline>
+<div class="playbar">
   <IconButton label="Start (Home)" onclick={() => game.seek(0)}><Icon name="start" /></IconButton>
   <IconButton label="Back (←)" onclick={() => game.step(-1)}><Icon name="back" /></IconButton>
   <IconButton label="Play / pause (Space)" onclick={() => game.play(ui.speed)}><Icon name={game.playing ? 'pause' : 'play'} /></IconButton>
@@ -46,30 +44,22 @@
 </div>
 
 <style>
+  /* The game's bar row (Table.svelte, the `bar` container): the controls and the seek track on one
+     line, as tall as the controls; a narrow bar puts the track on a line of its own above them. */
   .playbar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 29;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    height: 64px;
-    padding: 0 14px;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
     background: var(--surface-1);
     border-top: 1px solid var(--line);
   }
-  .playbar.inline {
-    position: static;
-    height: auto;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
-  }
-  .inline .track {
-    order: -1;
-    flex-basis: 100%;
+  @container bar (inline-size < 40rem) {
+    .track {
+      order: -1;
+      flex-basis: 100%;
+    }
   }
   .track {
     flex: 1;

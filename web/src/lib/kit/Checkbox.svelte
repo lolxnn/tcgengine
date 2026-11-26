@@ -24,7 +24,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--sp-2);
-    min-height: 28px;
+    min-height: var(--control-h-s);
     cursor: pointer;
     font-size: var(--fs-m);
   }
@@ -69,10 +69,5 @@
   .toggle input:checked::after {
     transform: translateX(12px);
     background: var(--accent-text);
-  }
-  @media (max-width: 760px), (max-height: 520px) {
-    .check {
-      min-height: 44px;
-    }
   }
 </style>
