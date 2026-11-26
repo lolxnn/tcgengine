@@ -1,6 +1,7 @@
-// Online play (docs/architectures/multiplayer.md, a prototype for two seats): keeps this page's
-// engine at the shared history, and writes to it what this player does. The history is the game;
-// the engine can be thrown away and rebuilt from it at any time.
+// Online play (docs/architectures/multiplayer.md): keeps this page's engine at the shared history,
+// and writes to it what this player does. The history is the game; the engine can be thrown away
+// and rebuilt from it at any time. Two to six seats: the players in the order they joined (those
+// who chose to watch, and any past the sixth, watch); the room leader starts the game.
 import { goto } from '$app/navigation';
 import { resolve } from '$app/paths';
 import { call, EnginePanic, isError, reloadEngine, engineVersion } from '../lib/engine';
@@ -16,6 +17,8 @@ interface Applied {
 }
 
 const NAME = 'tcg-online-name';
+/** Seats at most (multiplayer.md section 1: up to six in the protocol). */
+const MAX_SEATS = 6;
 
 class Online {
   roomId = $state('');
@@ -83,23 +86,43 @@ class Online {
 
   /** Why the game can't start yet ("" when it can). */
   get blocked(): string {
-    const players = this.#players();
-    if (players.length < 2) return 'Waiting for the other player: send them the link.';
-    const [a, b] = players.map((x) => x[1]);
-    if (a.version !== b.version) return `${a.name} and ${b.name} have different versions: reload both pages.`;
+    const players = this.players;
+    if (players.length < 2) return 'Waiting for players: send them the link.';
+    const other = players.find((x) => x[1].version !== players[0][1].version);
+    if (other) return `${players[0][1].name} and ${other[1].name} have different versions: reload both pages.`;
     const none = players.find((x) => !x[1].deck.trim());
     return none ? `${none[1].name} has no deck.` : '';
   }
 
-  /** Two seats in this prototype: the two who joined first. */
-  #players(): [string, Member][] {
-    return [...this.members].sort((a, b) => a[1].joined - b[1].joined || (a[0] < b[0] ? -1 : 1)).slice(0, 2);
+  /** The members here now (this page, and the peers connected to it), in the order they joined. */
+  get present(): [string, Member][] {
+    return [...this.members]
+      .filter(([id]) => id === this.me || this.connected.has(id))
+      .sort((a, b) => a[1].joined - b[1].joined || (a[0] < b[0] ? -1 : 1));
+  }
+
+  /** The seats of the next game, in turn order: who is here and plays, the first six. */
+  get players(): [string, Member][] {
+    return this.present.filter(([, m]) => !m.watch).slice(0, MAX_SEATS);
+  }
+
+  /** Section 1: the room leader (the first to have joined who is still here) starts the game. */
+  get leader(): string {
+    return this.present[0]?.[0] ?? '';
+  }
+
+  /** This player watches instead of playing (in the next game). */
+  setWatch(watch: boolean): void {
+    const r = this.#room;
+    const m = r?.members().get(this.me);
+    if (!r || !m) return;
+    r.setMember({ ...m, watch });
   }
 
   start(): void {
     const r = this.#room;
-    if (!r || this.blocked) return;
-    const players = this.#players();
+    if (!r || this.blocked || this.leader !== this.me) return;
+    const players = this.players;
     r.write({
       id: newId(),
       parent: null,
@@ -162,7 +185,7 @@ class Online {
     const fresh = this.#applied[0] !== start.id;
     let now: Applied;
     if (fresh) {
-      const g = call<State>(`new ${start.seed}\n${start.decks![0]}\n---\n${start.decks![1]}`);
+      const g = call<State>(`new ${start.seed}\n${start.decks!.join('\n---\n')}`);
       if (isError(g)) throw new Error(g.error);
       this.#applied = [start.id];
       this.seats = start.seats!;

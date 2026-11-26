@@ -1,7 +1,9 @@
 # Online play for friends: peers with the same engine and the same history
 
-Status: design, 2026-11-25. A two-seat prototype is in `web/src/net/` (no Commander, no concession, no
-votes; `scripts/online-e2e.mjs` plays it in two browsers with injected faults). The order of work is in `docs/ROADMAP.md`.
+Status: design, 2026-11-25. Built in `web/src/net/`: two to six seats (2026-11-26: the players present
+in the order they joined, those who chose to watch and any past the sixth watching; the room leader, the
+first present, starts; no concession, no votes). `scripts/online-e2e.mjs` plays two browsers with
+injected faults, and with `SEATS=4` four browsers in one room. The order of work is in `docs/ROADMAP.md`.
 
 **Scope.** A group of friends playing (Commander first). Information is hidden by the UI only: every
 browser has every deck, the seed and the whole history. Play against untrusted opponents is a later,

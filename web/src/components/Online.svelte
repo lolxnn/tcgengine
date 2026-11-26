@@ -3,6 +3,7 @@
   // becomes the setup's in docs/architectures/web.md phase 5.)
   import { renderSVG } from 'uqr';
   import Button from '#lib/kit/Button.svelte';
+  import Checkbox from '#lib/kit/Checkbox.svelte';
   import Dialog from '#lib/kit/Dialog.svelte';
   import Field from '#lib/kit/Field.svelte';
   import Select from '#lib/kit/Select.svelte';
@@ -77,9 +78,12 @@
     </Button>
     <Button variant="quiet" onclick={close}>{m.common_cancel()}</Button>
   {:else}
-    <Button id="online-start" variant="primary" disabled={!!online.blocked} onclick={() => online.start()}>
-      {online.stage === 'playing' ? m.online_start_another() : m.online_start()}
-    </Button>
+    <!-- Only the room leader starts (multiplayer.md section 1); the others are told whom they wait for. -->
+    {#if online.leader === online.me}
+      <Button id="online-start" variant="primary" disabled={!!online.blocked} onclick={() => online.start()}>
+        {online.stage === 'playing' ? m.online_start_another() : m.online_start()}
+      </Button>
+    {/if}
     <Button onclick={close}>{m.common_close()}</Button>
     <Button variant="danger" onclick={() => online.leave()}>{m.online_leave()}</Button>
   {/if}
@@ -113,16 +117,28 @@
     </div>
     <!-- (Until someone has joined.) -->
     {#if online.members.length < 2}<div class="qr" role="img" aria-label={m.online_qr()}>{@html qr}</div>{/if}
+    <!-- The seats of the next game in turn order, then who watches, then who is away. -->
     <ul>
-      {#each online.members as [id, mem] (id)}
+      {#each [...online.present, ...online.members.filter(([id]) => !online.present.some(([p]) => p === id))] as [id, mem] (id)}
+        {@const seat = online.players.findIndex(([p]) => p === id)}
+        {@const here = online.present.some(([p]) => p === id)}
         <li>
-          <span class="dot" class:on={id === online.me || online.connected.has(id)}></span>
+          <span class="dot" class:on={here}></span>
+          <span class="seat c{Math.max(0, seat)}">{seat >= 0 ? m.online_seat({ n: seat + 1 }) : here ? m.online_watching() : m.online_away()}</span>
           <b>{id === online.me ? m.online_you({ name: mem.name }) : mem.name}</b>
+          {#if id === online.leader}<span class="hint">· {m.online_leader()}</span>{/if}
           <span class="hint">{m.online_cards({ count: deckSize(parseDeck(mem.deck)) })}{#each commandersOf(mem.deck) as c (c)} · ♛ {c}{/each}</span>
         </li>
       {/each}
     </ul>
-    {#if online.blocked}<p class="hint">{online.blocked}</p>{/if}
+    <Checkbox
+      checked={!!online.members.find(([id]) => id === online.me)?.[1].watch}
+      onchange={(e) => online.setWatch(e.currentTarget.checked)}
+      label={m.online_watch()}
+    />
+    <p class="hint">{m.online_seats_hint()}</p>
+    {#if online.blocked}<p class="hint">{online.blocked}</p>
+    {:else if online.leader !== online.me}<p class="hint">{m.online_wait_leader({ name: online.present[0]?.[1].name ?? '' })}</p>{/if}
   {/if}
 </Dialog>
 
@@ -178,5 +194,14 @@
   }
   .dot.on {
     background: var(--ok);
+  }
+  /* The seat, in its color, a fixed width so the names line up. */
+  .seat {
+    min-inline-size: 5.5rem;
+    font-size: var(--fs-s);
+    font-weight: 600;
+  }
+  li {
+    flex-wrap: wrap;
   }
 </style>

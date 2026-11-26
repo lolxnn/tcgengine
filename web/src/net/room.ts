@@ -9,6 +9,8 @@ export interface Member {
   deck: string;
   version: string;
   joined: number;
+  /** Watches instead of playing (a seat is never theirs). */
+  watch?: boolean;
 }
 
 export interface Room {

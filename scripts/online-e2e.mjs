@@ -1,4 +1,4 @@
-// Two browsers play a game over WebRTC on this machine (a local relay, nothing outside), with faults
+// Two browsers (SEATS=4: four) play a game over WebRTC on this machine (a local relay, nothing outside), with faults
 // injected: a reload, a killed browser, racing rewinds, engine traps, wrong hashes. Not in the gate.
 //   scripts/web.sh build && timeout 290 node scripts/online-e2e.mjs      (SHOTS=DIR: screenshots; URL=http://127.0.0.1:8080/play/room: a running server)
 import { spawn } from 'node:child_process'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'
@@ -68,5 +68,32 @@ const main=async()=>{
  await A.ev('window.__corrupt=0'); await A.ev('tcg.online.rewindBy(2)'); await sleep(1500); await same('after the rewind, both agree'); const ee=(await A.info()).entries; console.log('moves',await play(30)); ok((await A.info()).entries>ee+5,'and play on'); await same('end')
  console.log('errors',(await A.info()).errs,(await B.info()).errs, 'ui',(await A.info()).uierr,(await B.info()).uierr)
 }
-const to=setTimeout(()=>{console.log('TIMEOUT');A.kill();B.kill();process.exit(2)},230000)
-try{ await main() }catch(e){ console.log('ERROR',e.message); fails++ } finally { clearTimeout(to);A.kill();B.kill(); web?.kill(); if(process.env.SHOTS) console.log('shots in',process.env.SHOTS); await sleep(800); fs.rmSync(S,{recursive:true,force:true}); console.log(fails?`${fails} FAILED`:'ALL PASS'); process.exit(fails?1:0) }
+// SEATS=4: four browsers in one room (multiplayer.md section 1): four seats in join order, the
+// leader alone starts, all four engines stay identical through random play from every seat, one
+// page answers at a time, no page sees another's hand, and a player who chooses to watch has no seat.
+const C=new Page('C',9883), D=new Page('D',9884)
+async function sameAll(ps,what,ms=30000){ const t=Date.now(); while(Date.now()-t<ms){ const hs=await Promise.all(ps.map(p=>p.hash().catch(()=>Math.random()))); const is=await Promise.all(ps.map(p=>p.info().catch(()=>({})))); if(hs.every(h=>h===hs[0])&&is.every(i=>i.answers===is[0].answers&&!i.trouble)){ ok(true,`${what} (answers ${is[0].answers}, turn ${is[0].turn})`); return } await sleep(200)} console.log(...await Promise.all(ps.map(p=>p.info().catch(()=>0)))); ok(false,what) }
+const four=async()=>{
+ const ps=[A,B,C,D]
+ for(const p of ps){ await p.launch(); await p.go(U) }
+ await A.ev(`(async()=>{tcg.online.name='Ann'; await tcg.online.create(tcg.game.randomDeck())})()`)
+ const room=await A.ev('tcg.online.roomId')
+ for(const [p,n] of [[B,'Bob'],[C,'Cat'],[D,'Dan']]){ await p.ev(`(async()=>{tcg.online.name='${n}'; await tcg.online.join('${room}',tcg.game.randomDeck())})()`); await sleep(300) }
+ await A.until('tcg.online.players.length===4&&!tcg.online.blocked',60000,'four players'); ok(true,'four players in the room over WebRTC')
+ ok((await A.ev('tcg.online.leader===tcg.online.me'))===true,'the first to join leads')
+ await B.ev('tcg.online.start()'); await sleep(1500); ok((await B.info()).stage==='lobby','a player who doesn\'t lead can\'t start')
+ // D watches: three seats; then plays again: four.
+ await D.ev('tcg.online.setWatch(true)'); await A.until('tcg.online.players.length===3',20000,'D watches'); ok(true,'a player who watches has no seat')
+ await D.ev('tcg.online.setWatch(false)'); await A.until('tcg.online.players.length===4',20000,'D plays'); ok(true,'and takes one again')
+ await A.ev('tcg.online.start()'); for(const p of ps) await p.until("tcg.online.stage==='playing'",20000,'playing')
+ ok((await A.ev('tcg.game.state.players.length'))===4,'four players on the board')
+ const seats=await Promise.all(ps.map(p=>p.ev('tcg.game.remote.seat'))); ok(new Set(seats).size===4,'each page has its own seat: '+seats.join(','))
+ await sameAll(ps,'all four the same at the start')
+ for(const p of ps){ const leak=await p.ev(`(()=>{const s=tcg.game.state,me=tcg.game.remote.seat; return s.players.filter((_,i)=>i!==me).reduce((n,q)=>n+q.hand.filter(c=>c.name).length,0)})()`); ok(leak===0,p.n+' sees no other hand') }
+ const open=(await Promise.all(ps.map(p=>p.info()))).filter(x=>!x.locked).length; ok(open===1,'exactly one page may answer')
+ console.log('moves',await play(120,ps)); await sameAll(ps,'after 120 random moves from every seat')
+ await A.shot('four.png')
+ console.log('errors',...await Promise.all(ps.map(async p=>(await p.info()).errs)))
+}
+const to=setTimeout(()=>{console.log('TIMEOUT');for(const p of [A,B,C,D]) p.proc?.kill();process.exit(2)},230000)
+try{ await (process.env.SEATS==='4'?four():main()) }catch(e){ console.log('ERROR',e.message); fails++ } finally { clearTimeout(to);for(const p of [A,B,C,D]) p.proc?.kill(); web?.kill(); if(process.env.SHOTS) console.log('shots in',process.env.SHOTS); await sleep(800); fs.rmSync(S,{recursive:true,force:true}); console.log(fails?`${fails} FAILED`:'ALL PASS'); process.exit(fails?1:0) }

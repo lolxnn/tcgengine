@@ -358,5 +358,13 @@
   "setup_start": "Start the game",
   "setup_online": "Play online instead…",
   "setup_hint": "Turn order is top to bottom. A Commander deck plays only against Commander decks.",
-  "setup_missing": "Player {n}'s deck isn't in the library any more: pick another."
+  "setup_missing": "Player {n}'s deck isn't in the library any more: pick another.",
+
+  "online_seat": "Player {n}",
+  "online_watching": "Watching",
+  "online_away": "Away",
+  "online_leader": "starts the game",
+  "online_watch": "Watch instead of playing",
+  "online_wait_leader": "Waiting for {name} to start the game.",
+  "online_seats_hint": "Up to six players, in the order they joined; the first starts the game."
 }

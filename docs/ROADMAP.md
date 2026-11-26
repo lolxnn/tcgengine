@@ -220,7 +220,9 @@ board move as they are. Each phase ends with the gate green and the simulator as
    Local games done 2026-11-26: the session (`tcg-play`) takes two to eight decks (`new`, `pN` views), its replay is
    version 2 for more than two seats (`deck0` … `deckN`; two-player games stay version 1), the page plays any number
    of seats (who plays each, kept in the game's header; the computer picks the living opponent with the least life);
-   `a_four_player_game_plays_and_replays`. Left: online (two seats), the replay's database hash and build.
+   `a_four_player_game_plays_and_replays`. Online done 2026-11-26: two to six seats in join order, watchers, the
+   leader starts (`multiplayer.md` §1); `SEATS=4 node scripts/online-e2e.mjs` passes (four browsers, one room).
+   Left: the replay's database hash and build; the leader arranging seats; a computer at an online seat.
 8. Offline: a service worker for the page, the engine and the catalogue (`web.md` §10).
 
 Not a phase yet: translating (other languages, the session's English as message ids: `web.md` §11, "Later").
