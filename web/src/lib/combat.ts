@@ -9,20 +9,70 @@
 // the damage killed it. The life totals, the damage numbers and the deaths wait for the impacts.
 import type { State } from './types';
 
-/** From the start of a creature's flight to its first impact; each further impact; between
- * creatures; the way back (ms, at speed 1). */
-const WINDUP = 140;
-const CHARGE = 380;
-const IMPACT = WINDUP + CHARGE;
-const HOLD = 70;
-const NEXT = 420;
-const BACK = 380;
-/** The long way home, over the top of the window. */
-const LOOP = 1400;
-const STAGGER = 170;
-
-/** A fight resolving where it happened, before anything moves on: what died dissolves (ms). */
-const RESOLVE = 560;
+/** Everything that sets how a blow moves: times in ms at speed 1, sizes as shares of the card's
+ * long side or of the window. The defaults are below; on the dev server, /dev/blows tunes them live
+ * (kept in this browser, and copied out as code to paste here). */
+export const TUNE_DEFAULTS = {
+  /** The wind-up before a charge. */
+  windup: 140,
+  /** The first charge, from the wind-up to the impact. */
+  charge: 380,
+  /** The hit-stop: held still against what it hit. */
+  hold: 70,
+  /** Each further charge (trample on to the player, a second blocker). */
+  next: 420,
+  /** A fight resolving: the loser dissolves, the winner waits. */
+  resolve: 560,
+  /** The short way home (from a creature). */
+  back: 380,
+  /** The long way home, out of the window and back (from a player). */
+  loop: 1400,
+  /** Between attackers' flights. */
+  stagger: 170,
+  /** How far it winds back (share of the card). */
+  windupBack: 0.12,
+  /** How much a charge bows to the side (share of its length). */
+  bow: 0.14,
+  /** How high it flies on a charge (extra size). */
+  lift: 0.08,
+  /** How high it rises on the long way home (extra size at the top). */
+  loopLift: 0.18,
+  /** How far beyond the window's edge the long way goes (share of the window's height). */
+  loopOut: 0.22,
+  /** Squashed while held against what it hit (share). */
+  squash: 0.16,
+  /** Stretched with speed, at most (share). */
+  stretch: 0.12,
+  /** The landing's bounce (how hard it drops into the table). */
+  bounce: 1.4,
+  /** The table's shake on an impact, px (more for bigger blows). */
+  shake: 6,
+  /** How far the target recoils, px. */
+  recoil: 16,
+  /** Sparks per impact, besides one per point of damage. */
+  sparks: 7,
+};
+export type Tune = typeof TUNE_DEFAULTS;
+/** The values in use (the dev page changes them). */
+export const tune: Tune = { ...TUNE_DEFAULTS };
+const TUNE_KEY = 'tcg-dev-blow-tune';
+// On the dev server, the values tuned on /dev/blows apply to games too.
+if (import.meta.env?.DEV) {
+  try {
+    Object.assign(tune, JSON.parse(localStorage.getItem(TUNE_KEY) ?? '{}'));
+  } catch {
+    // None kept.
+  }
+}
+/** Keep the values in use (the dev page, after a change). */
+export function saveTune(): void {
+  try {
+    localStorage.setItem(TUNE_KEY, JSON.stringify(tune));
+  } catch {
+    // Not kept.
+  }
+}
+const impactAt = () => tune.windup + tune.charge;
 
 export interface Blow {
   source: string;
@@ -44,7 +94,7 @@ export interface Blow {
 /** When every blow lands. Attackers go first, in the order they dealt damage, staggered; each one's
  * creature targets before players (trample: the blocker, then the player). A creature that struck
  * back at one that struck it (a blocker and its attacker) is timed to meet it: its flight starts
- * so that its blow lands with the other's. An exchange that killed a creature resolves (RESOLVE)
+ * so that its blow lands with the other's. An exchange that killed a creature resolves (tune.resolve)
  * before the striker charges on or goes home. `alive`: whether an object is still on the
  * battlefield after the damage; `attacking`: whether it is an attacker. */
 function schedule(hits: [string, string, number][], alive: (id: string) => boolean, attacking: (id: string) => boolean) {
@@ -65,14 +115,14 @@ function schedule(hits: [string, string, number][], alive: (id: string) => boole
     l.sort((a, b) => Number(a.target.startsWith('p')) - Number(b.target.startsWith('p')));
     // Meeting a creature already in the air that strikes this one: land together.
     const meet = out.find((o) => o.source === l[0].target && o.target === source);
-    const start = meet ? meet.at - IMPACT : slot++ * STAGGER;
+    const start = meet ? meet.at - impactAt() : slot++ * tune.stagger;
     const dies = !alive(source);
-    let at = start + IMPACT;
+    let at = start + impactAt();
     l.forEach((x, j) => {
       const last = j === l.length - 1;
       const resolve = (!x.target.startsWith('p') && !alive(x.target)) || (last && dies);
       out.push({ source, target: x.target, amount: x.amount, start, at, resolve, dies });
-      at += HOLD + (resolve ? RESOLVE : 0) + NEXT;
+      at += tune.hold + (resolve ? tune.resolve : 0) + tune.next;
     });
   }
   return out;
@@ -170,7 +220,7 @@ interface Leg {
   z: (u: number) => number;
   /** It ends with an impact. */
   impact?: boolean;
-  /** The impact killed a creature: the fight resolves there first (RESOLVE); `dissolve`: this one,
+  /** The impact killed a creature: the fight resolves there first (tune.resolve); `dissolve`: this one,
    * which then doesn't move on. */
   resolve?: boolean;
   dissolve?: boolean;
@@ -235,6 +285,12 @@ function near(a: number, from: number): number {
 function along(d: P, from: number): number {
   const a = near((Math.atan2(d.y, d.x) * 180) / Math.PI + 90, from);
   const b = near(a + 180, from);
+  // About the same turn either way (a tapped card charging straight up or down): upright, not upside
+  // down.
+  if (Math.abs(Math.abs(a - from) - Math.abs(b - from)) < 15) {
+    const tilt = (x: number) => Math.abs(((x % 360) + 540) % 360 - 180);
+    return tilt(a) <= tilt(b) ? a : b;
+  }
   return Math.abs(a - from) <= Math.abs(b - from) ? a : b;
 }
 
@@ -249,9 +305,9 @@ function flight(blowsOf: { at: P; dir: P; b: Blow }[], rot0: number, home: P, di
     const side = i % 2 ? -1 : 1;
     if (i === 0) {
       // The wind-up: back a little and up, turning to face the target (a tapped card stands up).
-      const w = add(pos, dir, -size * 0.12);
+      const w = add(pos, dir, -size * tune.windupBack);
       angle = along({ x: at.x - w.x, y: at.y - w.y }, angle);
-      legs.push({ at: curve(pos, add(pos, w, 0.5), w), ms: WINDUP, ease: easeInOutCubic, angle, turn: 1, z: (u) => 1 + 0.08 * u });
+      legs.push({ at: curve(pos, add(pos, w, 0.5), w), ms: tune.windup, ease: easeInOutCubic, angle, turn: 1, z: (u) => 1 + tune.lift * u });
       pos = w;
     }
     // The charge: a gentle arc at the target, accelerating. After an impact, the curve leaves the
@@ -259,17 +315,17 @@ function flight(blowsOf: { at: P; dir: P; b: Blow }[], rot0: number, home: P, di
     const d = { x: at.x - pos.x, y: at.y - pos.y };
     const L = len(d);
     const perp = { x: -d.y / (L || 1), y: d.x / (L || 1) };
-    const mid = add(add(pos, d, 0.5), perp, side * L * 0.14);
-    const c = i === 0 ? curve(pos, mid, at) : curve(pos, add(pos, blowsOf[i - 1].dir, -size * 0.7), add(mid, perp, side * L * 0.08), at);
+    const mid = add(add(pos, d, 0.5), perp, side * L * tune.bow);
+    const c = i === 0 ? curve(pos, mid, at) : curve(pos, add(pos, blowsOf[i - 1].dir, -size * 0.7), add(mid, perp, side * L * tune.bow * 0.6), at);
     angle = along(d, angle);
     const lastBlow = i === blowsOf.length - 1;
     legs.push({
       at: c,
-      ms: i === 0 ? CHARGE : NEXT,
+      ms: i === 0 ? tune.charge : tune.next,
       ease: easeInQuad,
       angle,
       turn: 0.45,
-      z: (u) => 1.08 + 0.04 * Math.sin(Math.PI * u),
+      z: (u) => 1 + tune.lift + tune.lift * 0.5 * Math.sin(Math.PI * u),
       impact: true,
       resolve: b.resolve,
       dissolve: lastBlow && dies,
@@ -300,27 +356,27 @@ function flight(blowsOf: { at: P; dir: P; b: Blow }[], rot0: number, home: P, di
       impacts.push(t);
       // The hit: a quick pulse, and a beat held still.
       frames[frames.length - 1].b = 1.6;
-      frames.push({ t: t + HOLD * 0.3, x: end.x, y: end.y, r, sx: lift, sy: lift, b: 1.3 });
-      frames.push({ t: t + HOLD, x: end.x, y: end.y, r, sx: lift, sy: lift, b: 1 });
-      t += HOLD;
+      frames.push({ t: t + tune.hold * 0.3, x: end.x, y: end.y, r, sx: lift, sy: lift, b: 1.3 });
+      frames.push({ t: t + tune.hold, x: end.x, y: end.y, r, sx: lift, sy: lift, b: 1 });
+      t += tune.hold;
       if (leg.dissolve) {
         // It lost: it dissolves where it struck, easing out (larger, fainter, blurred).
-        const n = Math.round(RESOLVE / 10);
+        const n = Math.round(tune.resolve / 10);
         for (let k = 1; k <= n; k++) {
           const u = easeInOutCubic(k / n);
-          frames.push({ t: t + (RESOLVE * k) / n, x: end.x, y: end.y, r, sx: lift * (1 + 0.3 * u), sy: lift * (1 + 0.3 * u), o: 1 - u, b: 1 + 1.6 * u, blur: 8 * u });
+          frames.push({ t: t + (tune.resolve * k) / n, x: end.x, y: end.y, r, sx: lift * (1 + 0.3 * u), sy: lift * (1 + 0.3 * u), o: 1 - u, b: 1 + 1.6 * u, blur: 8 * u });
         }
-        t += RESOLVE;
+        t += tune.resolve;
       } else if (leg.resolve) {
         // It won: it stays where it struck, easing back a little from the contact, while the loser
         // dissolves; then it moves on.
         const back = add(end, leg.dir ?? { x: 0, y: 0 }, -size * 0.1);
-        const n = Math.round(RESOLVE / 10);
+        const n = Math.round(tune.resolve / 10);
         for (let k = 1; k <= n; k++) {
           const u = easeOutCubic(k / n);
-          frames.push({ t: t + (RESOLVE * k) / n, x: end.x + (back.x - end.x) * u, y: end.y + (back.y - end.y) * u, r, sx: lift, sy: lift, b: 1 });
+          frames.push({ t: t + (tune.resolve * k) / n, x: end.x + (back.x - end.x) * u, y: end.y + (back.y - end.y) * u, r, sx: lift, sy: lift, b: 1 });
         }
-        t += RESOLVE;
+        t += tune.resolve;
         pos = back;
         return;
       }
@@ -340,13 +396,13 @@ function flight(blowsOf: { at: P; dir: P; b: Blow }[], rot0: number, home: P, di
     // when it struck upward, the bottom when it struck down), across, and back into its place from
     // that side, slowing as it arrives; it lies as it was by the time it lands.
     const up = pos.y < 0;
-    const edge = up ? -home.y - innerHeight * 0.22 : innerHeight - home.y + innerHeight * 0.22;
+    const edge = up ? -home.y - innerHeight * tune.loopOut : innerHeight - home.y + innerHeight * tune.loopOut;
     const c1 = { x: pos.x - last.dir.x * size, y: edge };
     const c2 = { x: 0, y: edge };
-    run({ at: curve(pos, c1, c2, home0), ms: LOOP, ease: easeInOutCubic, angle: settle, turn: 1, z: (u) => 1.08 + 0.18 * Math.sin(Math.PI * u) - 0.08 * u });
+    run({ at: curve(pos, c1, c2, home0), ms: tune.loop, ease: easeInOutCubic, angle: settle, turn: 1, z: (u) => 1 + tune.lift + tune.loopLift * Math.sin(Math.PI * u) - tune.lift * u });
   } else {
     // The short way: back off the way it came, bending round into its place, slowing.
-    run({ at: curve(pos, add(pos, last.dir, -size * 0.8), home0), ms: BACK, ease: easeOutCubic, angle: settle, turn: 0.8, z: (u) => 1.08 - 0.08 * u });
+    run({ at: curve(pos, add(pos, last.dir, -size * 0.8), home0), ms: tune.back, ease: easeOutCubic, angle: settle, turn: 0.8, z: (u) => 1 + tune.lift - tune.lift * u });
   }
   // It touches down, and settles.
   for (let k = 1; k <= 60; k++) frames.push({ t: t + k * 7, x: 0, y: 0, r: settle, sx: 1, sy: 1, b: 1 });
@@ -367,12 +423,12 @@ function body(frames: Frame[], impacts: number[], lands: boolean): Frame[] {
     const p = frames[i - 1];
     const dt = Math.max(1, f.t - p.t);
     const speed = Math.hypot(f.x - p.x, f.y - p.y) / dt;
-    const held = impacts.some((at) => f.t >= at && f.t <= at + HOLD);
-    if (lands && p.t < landAt && f.t >= landAt) zv = -0.0014;
+    const held = impacts.some((at) => f.t >= at && f.t <= at + tune.hold);
+    if (lands && p.t < landAt && f.t >= landAt) zv = -0.001 * tune.bounce;
     for (let s = 0; s < dt; s += 3) {
       const h = Math.min(3, dt - s);
       [z, zv] = spring(z, zv, f.sx, (2 * Math.PI) / 320, 0.6, h);
-      [q, qv] = spring(q, qv, held ? -0.16 : Math.min(0.12, speed * 0.05), (2 * Math.PI) / 160, 0.55, h);
+      [q, qv] = spring(q, qv, held ? -tune.squash : Math.min(tune.stretch, speed * 0.05), (2 * Math.PI) / 160, 0.55, h);
     }
     if (f.o === undefined) {
       f.sx = z / Math.sqrt(1 + q);
@@ -385,7 +441,7 @@ function body(frames: Frame[], impacts: number[], lands: boolean): Frame[] {
 /** Sparks where a blow lands: short streaks thrown back the way it came and to the sides, more for
  * a bigger blow. */
 function sparks(at: P, dir: P, amount: number, dur: (ms: number) => number): void {
-  const n = Math.min(16, 7 + amount);
+  const n = Math.min(24, tune.sparks + amount);
   const base = Math.atan2(-dir.y, -dir.x);
   for (let i = 0; i < n; i++) {
     const a = base + (Math.random() - 0.5) * Math.PI * 1.5;
@@ -491,7 +547,7 @@ export function strike(
     board?.animate(
       [
         { translate: '0 0' },
-        { translate: `${dir.x * (4 + 6 * k)}px ${dir.y * (4 + 6 * k)}px` },
+        { translate: `${dir.x * tune.shake * (0.6 + k)}px ${dir.y * tune.shake * (0.6 + k)}px` },
         { translate: `${-dir.x * 3}px ${-dir.y * 3}px` },
         { translate: '0 0' },
       ],
@@ -501,7 +557,7 @@ export function strike(
       targetEl.animate(
         [
           { translate: '0 0', scale: 1, filter: 'none' },
-          { translate: `${dir.x * 16}px ${dir.y * 16}px`, scale: lifeEl ? 1.5 : 0.94, filter: 'brightness(2) sepia(1) hue-rotate(-40deg) saturate(4)', offset: 0.15 },
+          { translate: `${dir.x * tune.recoil}px ${dir.y * tune.recoil}px`, scale: lifeEl ? 1.5 : 0.94, filter: 'brightness(2) sepia(1) hue-rotate(-40deg) saturate(4)', offset: 0.15 },
           { translate: `${-dir.x * 7}px ${-dir.y * 7}px`, offset: 0.4 },
           { translate: `${dir.x * 3}px ${dir.y * 3}px`, offset: 0.65 },
           { translate: '0 0', scale: 1, filter: 'none' },
@@ -516,7 +572,7 @@ export function strike(
       if (dead) {
         const d = ghostOf(dead);
         d.animate([{ scale: 1, opacity: 1, filter: 'brightness(1) blur(0)' }, { scale: 1.3, opacity: 0, filter: 'brightness(2.6) blur(8px)' }], {
-          duration: dur(RESOLVE),
+          duration: dur(tune.resolve),
           easing: 'cubic-bezier(.65,0,.35,1)',
         }).onfinish = () => d.remove();
       }

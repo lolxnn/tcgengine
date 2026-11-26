@@ -500,8 +500,11 @@ The game screen on a wide window is `components/table/`: the whole window is the
   goes home the long way, out of the window through the edge beyond that player (the top for yours,
   the bottom for an opponent's) and back into its place from that side; from a creature, a short way
   back. A setting slows every animation down (Animation speed: half, a quarter, a tenth). `/dev/blows`
-  plays each case (unblocked either way, blocked, trample over a blocker and not, two attackers) on a
-  mock table with the real code.
+  plays combat scenarios on a mock table with the real code (two and four players: unblocked either way,
+  blocker or attacker or both dying, chump blocks, a wall, trample over a blocker and not, a double
+  block, deathtouch, first strike's two damage steps, alpha strikes either way) and tunes every timing
+  and motion value of a blow (`tune` in `lib/combat.ts`): live, kept in the browser, applied to games on
+  the dev server, and copied out as code for `TUNE_DEFAULTS`.
   Ghosts of cards (a blow, a card leaving the board) are the card itself, upright, turned by `rotate`
   when it was tapped, never its sideways bounding box.
 - **Arrows**: from the source's edge (a dot) on an arc into the target's center, with a dark outline.
