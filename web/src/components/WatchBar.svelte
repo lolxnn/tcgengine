@@ -2,7 +2,9 @@
   // Watch mode's bar: the computer plays both seats with random decks, one game after another.
   // Opening the report dialog pauses it, so what you saw is still there.
   import { untrack } from 'svelte';
+  import { m } from '#lib/paraglide/messages.js';
   import Icon from './Icon.svelte';
+  import { saved } from '../lib/store/saved.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
   import { outcomeText } from '../lib/format';
@@ -31,6 +33,7 @@
   </select>
   <button class="iconbtn" onclick={() => (ui.report = true)} title="Something looks wrong: save it with the game (R)"><Icon name="report" /></button>
   <button class="iconbtn" onclick={() => game.enterHistory()} title="Step back through this game (H)"><Icon name="history" /></button>
+  <button onclick={() => saved.keep()} disabled={!!saved.header?.kept} title={m.watch_keep_title()}>{saved.header?.kept ? m.watch_kept() : m.watch_keep()}</button>
   <button onclick={() => game.nextWatched()} title="Another game (N)">Next game</button>
   <button onclick={() => game.stopWatch()} title="Take over from here (Esc)">Stop watching</button>
 </div>

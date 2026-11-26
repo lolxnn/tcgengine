@@ -26,7 +26,7 @@
 <div class="field" class:inline>
   <label for={id || undefined}>{label}</label>
   <div class="control">{@render children()}</div>
-  {#if error}<p class="error" role="alert">{error}</p>{:else if hint}<p class="hint">{hint}</p>{/if}
+  {#if error}<p class="error" role="alert">{error}</p>{:else if hint}<p class="note">{hint}</p>{/if}
 </div>
 
 <style>
@@ -40,7 +40,7 @@
     align-items: center;
     column-gap: var(--sp-2);
   }
-  .inline .hint,
+  .inline .note,
   .inline .error {
     grid-column: 1 / -1;
   }
@@ -55,7 +55,7 @@
     margin: 0;
     font-size: var(--fs-s);
   }
-  .hint {
+  .note {
     color: var(--text-muted);
   }
   .error {

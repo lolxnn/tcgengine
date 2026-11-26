@@ -13,7 +13,13 @@
   let { children }: { children: Snippet } = $props();
 
   const old = location.pathname === resolve('/') ? location.hash : '';
-  const moved = /^#(replay|room)=/.test(old) ? resolve('/play') + old : old === '#coverage' ? resolve('/coverage') : null;
+  const moved = /^#replay=/.test(old)
+    ? resolve('/play/replay') + old
+    : /^#room=/.test(old)
+      ? resolve('/play/room') + location.search + old
+      : old === '#coverage'
+        ? resolve('/coverage')
+        : null;
   if (moved) location.replace(moved);
   document.documentElement.lang = getLocale();
   // The animation setting scales the kit's motion tokens to nothing.

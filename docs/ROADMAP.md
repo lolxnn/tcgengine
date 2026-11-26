@@ -191,7 +191,10 @@ board move as they are. Each phase ends with the gate green and the simulator as
 3. The game store and real game URLs: headers and answers in IndexedDB (the guarded write, additive schema), the
    build id, `/play/g/[id]` with its lock, turn hashes and the summary, the resume list, the landing. Done: a reload,
    a new tab or a killed browser reopens the same game at its last answer; two tabs answering at once never fork it;
-   a game of a build that is gone is shown, not played.
+   a game of a build that is gone is shown, not played. Built 2026-11-26 (`web.md` §5.2 "As built"): `/play` lists
+   the games (New game is still the dialog), `/play/g/[id]`, `/play/watch`, `/play/room`, `/play/replay`, the landing's
+   Continue; checked in Chrome (reload, a second tab taking over and back, an undo, a replay link opened twice and
+   played on from, watch mode across a reload, a game of another build, delete).
 4. Decks: `cards.json` and the deck checker (`tcg_deck.wasm`, the kernel's deck rules reading deck data), `/decks`
    and the editor, import and export (one deck, the whole library), presets, `tcg-decks` imported. Done: a deck made
    in the editor is picked in a new game without typing, and the editor and the engine judge every preset and a

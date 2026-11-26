@@ -2,6 +2,7 @@
 // engine at the shared history, and writes to it what this player does. The history is the game;
 // the engine can be thrown away and rebuilt from it at any time.
 import { goto } from '$app/navigation';
+import { resolve } from '$app/paths';
 import { call, EnginePanic, isError, reloadEngine, engineVersion } from '../lib/engine';
 import { game } from '../lib/game.svelte';
 import type { Seat, State } from '../lib/types';
@@ -40,10 +41,10 @@ class Online {
   #careful = false;
   #rebuiltAt = '';
 
+  /** The room's link: always /play/room (a game's own page is this browser's only), with the
+   * query kept (`?relay=…`). The id stays in the fragment, which reaches no server. */
   get link(): string {
-    const u = new URL(location.href);
-    u.hash = `room=${this.roomId}`;
-    return u.toString();
+    return `${location.origin}${resolve('/play/room')}${location.search}#room=${this.roomId}`;
   }
 
   async join(roomId: string, deck: string): Promise<void> {
@@ -60,7 +61,10 @@ class Online {
     }
     this.roomId = roomId;
     this.me = this.#room.me;
-    void goto(`#room=${roomId}`, { shallow: true, replace: true });
+    // The room's own page (from a game's page, or /play): /play/room#room=….
+    const here = resolve('/play/room');
+    if (location.pathname === here) void goto(`#room=${roomId}`, { shallow: true, replace: true });
+    else void goto(`${here}${location.search}#room=${roomId}`);
     const was = this.#room.members().get(this.me);
     this.#room.setMember({
       name: this.name || 'Player',
@@ -120,11 +124,9 @@ class Online {
     this.trouble = '';
     this.#applied = [];
     game.remote = null;
-    // Awaited: the reload below must not find the room still in the URL.
-    await goto(location.pathname + location.search, { shallow: true, replace: true });
     await r?.leave();
-    // The lock on the room goes with the page.
-    location.reload();
+    // Back to the games, loading the page anew: the lock on the room goes with the page.
+    location.replace(`${resolve('/play')}${location.search}`);
   }
 
   #changed(): void {

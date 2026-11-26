@@ -332,6 +332,22 @@ interface Game {
 - A room's game is the room's own Yjs document (`net/room.ts`, IndexedDB `tcg-room-<id>`); the game store
   keeps a header pointing at it so it is listed with the others.
 
+**As built in phase 3** (2026-11-26; `lib/store/`: `db.ts`, `games.svelte.ts`, `saved.svelte.ts`):
+- The header keeps `head`, the replay text before its `answers` line (seed and decks as the engine wrote
+  them): a game is rebuilt from `head` and its answer records, exactly. The answers are the replay's
+  tokens (`*` first for an automatic one).
+- The answer list isn't only appended to: undo, redo and jumps make it shorter or different, and one click
+  can add several answers (the automations run after it). So each write, after every answer, replaces what
+  differs from the last write (the common start stays), guarded by the count last written (`expected`):
+  `games.write(id, expected, from, records, patch)`. The guard is checked in the same transaction.
+- On reopening, the state's hash after the last answer is compared with the header's (`hash`): a
+  difference within one build is an engine bug, shown as one. The turn hashes on the answer records are
+  written, not yet checked: they are for finding where two replays part.
+- Until phase 5 keeps the previous build, a game of any other build is shown, not played.
+- The session (`game.svelte.ts`) tells the store through two hooks, `onStart` (a new, watched or loaded
+  game) and `onAnswer`; `openSaved` loads a saved game without telling it. Online play isn't saved here
+  (its room is its own document); the header pointing at a room comes with the lobby (phase 5).
+
 ### 5.3 Settings
 
 Per-browser preferences stay in `localStorage` (`lib/settings.svelte.ts`). The opponent moves out of the
@@ -427,8 +443,12 @@ popovers, dialogs, toasts) and motion (durations and easings, all scaled by the 
 | Cards | CardImage (the image, the text when there's none, sizes, `use:zoomable`), CardGrid (a large gallery, windowed), CardRow, ManaCost, DeckTile, ColorPips, RuleChip |
 
 Built in phase 2 (2026-11-26): the tokens, Button, IconButton, Checkbox (with its toggle form), Select,
-TextInput (with its search form), NumberInput, TextArea, Field, Dialog, Panel, Toast. The others come
-with the screens that need them.
+TextInput (with its search form), NumberInput, TextArea, Field, Dialog, Panel, Toast; in phase 3: Page,
+ListRow, EmptyState. The others come with the screens that need them.
+
+**Class names.** Until `app.css` is gone (phase 6), its global classes (`.badge`, `.hint`, `.card`,
+`.chip`, `.pip`, …) apply to any element with the same class, a kit component's included: a kit
+component doesn't use them (ListRow's tag is `.tag`, not `.badge`, which `app.css` positions absolutely).
 
 **Dialogs are the browser's `<dialog>`**, opened with `showModal()` when `Dialog` mounts: the page behind
 is inert, focus stays inside and goes back where it was, dialogs stack in the top layer, and Escape is

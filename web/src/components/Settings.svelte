@@ -1,6 +1,5 @@
 <script lang="ts">
   // Automations, view, opponent, and the game buttons.
-  import { goto } from '$app/navigation';
   import { game } from '../lib/game.svelte';
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -35,8 +34,7 @@
       linkCopied = true;
       setTimeout(() => (linkCopied = false), 1500);
     } catch {
-      game.showError('The clipboard is blocked here; the link is in the address bar.');
-      void goto(url, { shallow: true, replace: true });
+      game.showError('The clipboard is blocked here: use "Save replay" instead.');
     }
   }
   async function loadReplay() {

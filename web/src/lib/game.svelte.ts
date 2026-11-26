@@ -3,7 +3,6 @@
 import { call, EnginePanic, isError, loadEngine } from './engine';
 import { settings } from './settings.svelte';
 import { chooseFor } from './ai';
-import { replayFromLink } from './share';
 import type { Debug, Inspect, Option, PathNode, PoolCard, Recent, Seat, State, TreeNode } from './types';
 
 const REWIND = /^(undo|redo|jump|before)\b/;
@@ -91,6 +90,19 @@ class Game {
   /** Passing to the end of the turn (hold Space): for this seat, during this turn. */
   passTurn = $state<{ seat: Seat; turn: number } | null>(null);
 
+  /** Resolved once the engine and the pool are loaded (or failed to). */
+  ready: Promise<void>;
+  #ready: () => void = () => {};
+  /** Told when a game starts here (a new one, a watched one, a replay loaded): the game store
+   * (lib/store/saved.svelte.ts) saves it. Not for a saved game reopened (`openSaved`). */
+  onStart: ((kind: 'new' | 'watch' | 'replay') => void) | null = null;
+  /** Told after each answer (or rewind) made here, not online: the game store writes it. */
+  onAnswer: (() => void) | null = null;
+
+  constructor() {
+    this.ready = new Promise((done) => (this.#ready = done));
+  }
+
   #errTimer: ReturnType<typeof setTimeout> | undefined;
   #playTimer: ReturnType<typeof setInterval> | undefined;
   #aiTimer: ReturnType<typeof setTimeout> | undefined;
@@ -155,43 +167,12 @@ class Game {
       this.pool = call<{ cards: PoolCard[] }>('pool').cards;
       this.#poolByName = new Map(this.pool.map((c) => [c.name, c]));
       this.loading = false;
-      // A reload keeps the game (the replay survives in sessionStorage).
-      let saved: string | null = null;
-      try {
-        saved = sessionStorage.getItem('tcg-replay');
-      } catch {
-        // No storage.
-      }
-      // A shared link opens its game in history mode, at the start; else the last game.
-      addEventListener('hashchange', () => void this.#openLink());
-      if (await this.#openLink()) {
-        // Opened.
-      } else if (saved) {
-        const g = call<State>('load-replay ' + saved);
-        if (!isError(g)) this.#set(this.#viewed(g), true);
-      }
-      addEventListener('beforeunload', () => {
-        try {
-          if (this.state && !this.remote) sessionStorage.setItem('tcg-replay', this.replayText());
-        } catch {
-          // Not saved.
-        }
-      });
+      // Which game is shown is the route's to say (/play/g/[id] opens a saved one): nothing here.
     } catch (e) {
       this.loading = false;
       this.showError(`Failed to start: ${e instanceof Error ? e.message : e}`);
     }
-  }
-
-  /** Open the replay in the page's link (if any) in history mode, at its start. */
-  async #openLink(): Promise<boolean> {
-    const linked = await replayFromLink();
-    if (!linked) return false;
-    this.exitHistory();
-    if (!this.loadReplay(linked)) return false;
-    this.enterHistory();
-    this.seek(0);
-    return true;
+    this.#ready();
   }
 
   #view(): string {
@@ -271,10 +252,20 @@ class Game {
     this.recent = [];
     this.aiIntent = '';
     this.#set(this.#viewed(r), true);
+    this.onStart?.(watched ? 'watch' : 'new');
     return true;
   }
 
-  loadReplay(text: string): boolean {
+  /** A replay (a file, a link) as a game of its own: a replay (kept as it is), or a game to play on. */
+  loadReplay(text: string, as: 'replay' | 'new' = 'replay'): boolean {
+    if (!this.openSaved(text)) return false;
+    this.onStart?.(as);
+    return true;
+  }
+
+  /** A game rebuilt from its replay text (a saved one reopened: the store already has it). */
+  openSaved(text: string): boolean {
+    this.exitHistory();
     this.stopWatch();
     const r = call<State>('load-replay ' + text);
     if (isError(r)) {
@@ -323,6 +314,7 @@ class Game {
     else if (r.recent?.length) this.recent = [...this.recent, ...r.recent].slice(-12);
     if (r.steps?.length > 1 && !rewind) this.sweep = r.steps;
     this.#set(v);
+    if (!remote) this.onAnswer?.();
   }
 
   /** Online: the engine is at the shared history again; draw it, after this player's automations. */
@@ -477,6 +469,13 @@ class Game {
     w.crash = '';
     w.games++;
     this.newGame(1 + Math.floor(Math.random() * 1e6), this.randomDeck(), this.randomDeck(), true);
+  }
+
+  /** Watching again the game on the board (a watched game reopened), paused at its next decision. */
+  resumeWatch(): void {
+    if (this.remote) return;
+    this.watch = { paused: true, games: 1, speed: 1, crash: '' };
+    this.#scheduleComputer();
   }
 
   stopWatch(): void {
