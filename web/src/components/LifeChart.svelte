@@ -4,13 +4,14 @@
 
   let { points, width = 200, height = 70, axes = false }: { points: LifePoint[]; width?: number; height?: number; axes?: boolean } = $props();
 
+  const seats = $derived(points[0]?.lives.map((_, i) => i) ?? []);
   const pad = $derived(axes ? 26 : 4);
   const max = $derived(Math.max(20, ...points.flatMap((p) => p.lives)));
   const min = $derived(Math.min(0, ...points.flatMap((p) => p.lives)));
   const x = (i: number) => pad + (i / Math.max(1, points.length - 1)) * (width - pad - 4);
   const y = (v: number) => 4 + (1 - (v - min) / Math.max(1, max - min)) * (height - 8 - (axes ? 14 : 0));
-  const path = (seat: 0 | 1) => points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.lives[seat]).toFixed(1)}`).join(' ');
-  const area = (seat: 0 | 1) =>
+  const path = (seat: number) => points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.lives[seat]).toFixed(1)}`).join(' ');
+  const area = (seat: number) =>
     points.length > 1 ? `${path(seat)} L${x(points.length - 1).toFixed(1)},${y(min).toFixed(1)} L${x(0).toFixed(1)},${y(min).toFixed(1)} Z` : '';
   const turns = $derived(points.map((p, i) => ({ i, t: p.turn })).filter((p, i, a) => i === 0 || p.t !== a[i - 1].t));
 </script>
@@ -40,10 +41,13 @@
   {/if}
   {#if points.length > 1}
     <!-- Flat fills (no gradient: web.md §6.1). -->
-    <path d={area(0)} fill="var(--p0)" fill-opacity="0.14" />
-    <path d={area(1)} fill="var(--p1)" fill-opacity="0.14" />
-    <path d={path(0)} fill="none" stroke="var(--p0)" stroke-width="2" vector-effect="non-scaling-stroke" />
-    <path d={path(1)} fill="none" stroke="var(--p1)" stroke-width="2" vector-effect="non-scaling-stroke" />
+    <!-- Each seat in its color: the areas only with two (more would cover each other). -->
+    {#each seats as i (i)}
+      {#if seats.length === 2}<path d={area(i)} fill="var(--seat-{i})" fill-opacity="0.14" />{/if}
+    {/each}
+    {#each seats as i (i)}
+      <path d={path(i)} fill="none" stroke="var(--seat-{i})" stroke-width="2" vector-effect="non-scaling-stroke" />
+    {/each}
   {:else}
     <text x={width / 2} y={height / 2} text-anchor="middle" class="ax">No life changes yet</text>
   {/if}

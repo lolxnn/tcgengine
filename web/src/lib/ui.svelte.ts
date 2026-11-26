@@ -1,5 +1,4 @@
 // Page-level UI state that isn't the game: popovers, the hovered card, panels and dialogs.
-import { PRESETS } from './presets';
 import type { Obj, Option } from './types';
 
 export interface MenuState {
@@ -59,9 +58,6 @@ class Ui {
   engineOpen = $state(false);
   inspecting = $state<string | null>(null);
   newGame = $state(false);
-  deckBuilder = $state<null | { seat: 0 | 1 }>(null);
-  /** The two deck lists of the next game (shared by the new-game dialog and the deck builder). */
-  decks = $state<[string, string]>([PRESETS['ISD: Red-Green Werewolves'], PRESETS['ISD: Blue-Black self-mill Zombies']]);
   help = $state(false);
   /** The online lobby. */
   online = $state(false);

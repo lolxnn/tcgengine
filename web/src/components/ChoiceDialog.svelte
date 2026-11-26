@@ -4,6 +4,7 @@
   // the order of cards (401.4) or of triggered abilities (603.3b). Decisions made on the board
   // (priority, targets, attackers, blockers, mana) stay in the decision box. The engine asks one
   // pick at a time; the dialog collects them and sends them in order (game.answerSequence).
+  import SymbolText from '#lib/kit/SymbolText.svelte';
   import Button from '#lib/kit/Button.svelte';
   import Dialog from '#lib/kit/Dialog.svelte';
   import TextInput from '#lib/kit/TextInput.svelte';
@@ -184,7 +185,10 @@
     const q = search.trim().toLowerCase();
     return (q ? choices.filter((o) => o.label.toLowerCase().includes(q)) : choices).slice(0, 60);
   });
-  const yesNo = $derived(choices.length === 2 && choices.every((o) => o.label === 'Yes' || o.label === 'No'));
+  // A two-way answer, as buttons in the footer; the main one is the usual answer (yes; keeping a
+  // hand rather than a mulligan).
+  const TWO_WAY: Record<string, boolean> = { Yes: true, No: false, 'Keep this hand': true, Mulligan: false };
+  const yesNo = $derived(choices.length === 2 && choices.every((o) => o.label in TWO_WAY));
 
   // --- The footer's main button ----------------------------------------------------------------
   const confirm = $derived.by((): { ok: boolean; go: () => void } | null => {
@@ -259,7 +263,7 @@
     {#if cancel}<Button onclick={() => game.respond(cancel.i)}>{m.common_cancel()}</Button>{/if}
     {#if skip}<Button onclick={() => game.respond(skip.i)}>{frame.kind === 'order' ? m.choice_none() : m.choice_skip()}</Button>{/if}
     {#if frame.kind === 'options' && yesNo}
-      {#each choices as o (o.i)}<Button variant={o.label === 'Yes' ? 'primary' : 'secondary'} onclick={() => game.respond(o.i)}>{o.label}</Button>{/each}
+      {#each [...choices].sort((a, b) => Number(TWO_WAY[a.label]) - Number(TWO_WAY[b.label])) as o (o.i)}<Button variant={TWO_WAY[o.label] ? 'primary' : 'secondary'} onclick={() => game.respond(o.i)}><SymbolText text={o.label} /></Button>{/each}
     {/if}
     {#if confirm}
       <Button variant="primary" size="l" kbd={m.key_space()} disabled={!confirm.ok} onclick={confirm.go}>
@@ -326,7 +330,7 @@
                 {/if}
               {/each}
               {#if !frame.modes.length}
-                {#each numbered as o (o.i)}<button class="mode" onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
+                {#each numbered as o (o.i)}<button class="mode" onclick={() => game.respond(o.i)}><SymbolText text={o.label} /></button>{/each}
               {/if}
             </div>
           </div>
@@ -362,7 +366,7 @@
                 <div class="mini small" role="img" use:zoomable={t?.card ?? null}>
                   {@render face(t?.card ?? null, '')}
                 </div>
-                <div class="ttext"><b>{t?.card.name}</b><br />{t?.text}</div>
+                <div class="ttext"><b>{t?.card.name}</b><br /><SymbolText text={t?.text ?? ''} /></div>
                 <div class="arrows">
                   <button onclick={() => (tseq = move(tseq, i, -1))} disabled={i === 0} aria-label={m.choice_earlier()}>▲</button>
                   <button onclick={() => (tseq = move(tseq, i, 1))} disabled={i === tseq.length - 1} aria-label={m.choice_later()}>▼</button>
@@ -381,7 +385,7 @@
           {#if !yesNo}
             {#if choices.length > LONG}<div class="search"><TextInput search placeholder={m.choice_search({ count: choices.length })} bind:value={search} /></div>{/if}
             <div class="olist" class:wide={choices.length > 6}>
-              {#each shown as o (o.i)}<button class="opt" onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
+              {#each shown as o (o.i)}<button class="opt" onclick={() => game.respond(o.i)}><SymbolText text={o.label} /></button>{/each}
             </div>
             {#if choices.length > LONG && shown.length === 60}<p class="hint">{m.choice_narrow()}</p>{/if}
           {/if}

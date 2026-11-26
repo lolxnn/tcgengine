@@ -45,17 +45,21 @@ impl Session {
         Ok(format!("{{\"deck\":{}}}", esc(&text)))
     }
 
-    /// `new SEED` then a line `---` between the two deck lists.
+    /// `new SEED` then the decks in seat order, a line `---` between two (two to eight seats: the
+    /// engine is n-player; multiplayer options are setup data).
     pub(super) fn new_game(&mut self, rest: &str) -> Result<String, String> {
-        let (seed, decks) = rest.split_once('\n').ok_or("new SEED\\nDECK0\\n---\\nDECK1")?;
+        let (seed, decks) = rest.split_once('\n').ok_or("new SEED\\nDECK0\\n---\\nDECK1[\\n---\\nDECK2…]")?;
         let seed: u64 = seed.trim().parse().map_err(|_| "seed must be a number")?;
-        let (d0, d1) = decks.split_once("\n---\n").ok_or("two deck lists separated by ---")?;
-        self.start(seed, d0, d1)?;
+        let lists: Vec<&str> = decks.split("\n---\n").collect();
+        if !(2..=8).contains(&lists.len()) {
+            return Err(format!("two to eight deck lists separated by --- (got {})", lists.len()));
+        }
+        self.start(seed, &lists)?;
         self.state("")
     }
 
-    pub(super) fn start(&mut self, seed: u64, d0: &str, d1: &str) -> Result<(), String> {
-        let decks = [parse_deck(&self.pool, d0)?, parse_deck(&self.pool, d1)?];
+    pub(super) fn start(&mut self, seed: u64, lists: &[&str]) -> Result<(), String> {
+        let decks = lists.iter().map(|d| parse_deck(&self.pool, d)).collect::<Result<Vec<_>, _>>()?;
         // 903: a deck with a commander makes it a Commander game (40 life, deck construction checked).
         let commander = decks.iter().any(|d| !d.commanders.is_empty());
         if let Some(i) = decks.iter().position(|d| commander && d.commanders.is_empty()) {
@@ -80,7 +84,7 @@ impl Session {
         })?;
         self.game = Some(g);
         self.seed = seed;
-        self.decks = [d0.to_string(), d1.to_string()];
+        self.decks = lists.iter().map(|d| d.to_string()).collect();
         self.answers.clear();
         self.nodes = vec![Node {
             parent: 0,

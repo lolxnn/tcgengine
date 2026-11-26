@@ -244,7 +244,8 @@ pub struct Session {
     pub pool: Pool,
     game: Option<Game>,
     seed: u64,
-    decks: [String; 2],
+    /// The deck lists, in seat order (two to eight).
+    decks: Vec<String>,
     /// The answers on the current path (the replay).
     answers: Vec<u32>,
     /// The decision tree (node 0 is the start), the current path of node ids (`path[k]` is the
@@ -310,7 +311,7 @@ impl Session {
             pool,
             game: None,
             seed: 0,
-            decks: [String::new(), String::new()],
+            decks: Vec::new(),
             answers: Vec::new(),
             nodes: Vec::new(),
             path: Vec::new(),

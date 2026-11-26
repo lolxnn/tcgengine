@@ -1,6 +1,6 @@
 // Deck lists ("4 Shock" lines; "Commander: Name", or lines under a "Commander" heading, for
-// the commanders: crates/tcg-play `parse_deck`) and the decks saved in this browser.
-import { PRESETS } from './presets';
+// the commanders: crates/tcg-play `parse_deck`). The decks themselves are the library's
+// (store/library.svelte.ts).
 
 export type DeckList = Map<string, number>;
 
@@ -63,43 +63,3 @@ export function formatDeck(d: DeckList, commanders: string[] = []): string {
 }
 
 export const deckSize = (d: DeckList) => [...d.values()].reduce((a, b) => a + b, 0);
-
-const KEY = 'tcg-decks';
-
-class Decks {
-  saved = $state<Record<string, string>>({});
-
-  constructor() {
-    try {
-      this.saved = JSON.parse(localStorage.getItem(KEY) ?? '{}');
-    } catch {
-      this.saved = {};
-    }
-  }
-
-  #persist(): void {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(this.saved));
-    } catch {
-      // Not saved.
-    }
-  }
-
-  save(name: string, text: string): void {
-    this.saved = { ...this.saved, [name]: text };
-    this.#persist();
-  }
-
-  remove(name: string): void {
-    const { [name]: _, ...rest } = this.saved;
-    this.saved = rest;
-    this.#persist();
-  }
-
-  /** Presets first, then the player's own decks. */
-  all(): [string, string][] {
-    return [...Object.entries(PRESETS), ...Object.entries(this.saved).map(([k, v]) => [`★ ${k}`, v] as [string, string])];
-  }
-}
-
-export const decks = new Decks();

@@ -2,8 +2,9 @@
   // The game page: the table (components/table/; phones: the mobile shell), with panels and
   // dialogs on top. Every state change animates (FLIP).
   import { untrack } from 'svelte';
+  import { goto } from '$app/navigation';
+  import { resolve } from '$app/paths';
   import Arrows from './components/Arrows.svelte';
-  import DeckBuilder from './components/DeckBuilder.svelte';
   import Help from './components/Help.svelte';
   import NewGame from './components/NewGame.svelte';
   import Online from './components/Online.svelte';
@@ -56,9 +57,9 @@
   $effect(() => {
     if (!game.loading && /^#room=/.test(location.hash)) untrack(() => (ui.online = true));
   });
-  // One dialog at a time: opening the new-game dialog or the deck builder closes the others.
+  // One dialog at a time: opening the new-game dialog closes the others.
   $effect(() => {
-    if (ui.newGame || ui.deckBuilder)
+    if (ui.newGame)
       untrack(() => {
         ui.summary = false;
         ui.help = false;
@@ -138,7 +139,7 @@
         ui.report = true;
         return true;
       case 'b':
-        ui.deckBuilder = { seat: 0 };
+        void goto(resolve('/decks'));
         return true;
       case 's':
         if (game.state) ui.summary = true;
@@ -184,6 +185,5 @@
 {#if ui.report}<Report />{/if}
 {#if ui.newGame}<NewGame />{/if}
 {#if ui.online}<Online />{/if}
-{#if ui.deckBuilder}<DeckBuilder />{/if}
 {#if ui.summary}<Summary />{/if}
 {#if ui.help}<Help />{/if}

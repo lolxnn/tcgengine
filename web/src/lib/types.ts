@@ -1,7 +1,8 @@
 // The JSON the session (crates/tcg-play) answers with. Every rule is the engine's; the page
 // only draws this and sends back the index of the chosen option.
 
-export type Seat = 0 | 1;
+/** A seat, 0-based, in turn order from the first player (two to eight: the engine is n-player). */
+export type Seat = number;
 
 export interface Obj {
   id: string;
@@ -127,7 +128,7 @@ export interface State {
   active: Seat;
   step: string | null;
   outcome: string | null;
-  players: [Player, Player];
+  players: Player[];
   battlefield: Obj[];
   stack: Obj[];
   exile: Obj[];

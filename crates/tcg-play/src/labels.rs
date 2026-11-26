@@ -160,6 +160,10 @@ impl Session {
             Response::Pass => "Pass priority".into(),
             Response::Done => "Done".into(),
             Response::Cancel => "Cancel".into(),
+            // 103.5: a mulligan's answers say what they do (keeping is the usual answer).
+            Response::Bool(b) if matches!(kind, DecisionKind::YesNo { reason: Reason::Mulligan }) => {
+                (if *b { "Mulligan" } else { "Keep this hand" }).into()
+            }
             Response::Bool(b) => (if *b { "Yes" } else { "No" }).into(),
             Response::Player(p) => format!("Player {}", p.0 + 1),
             Response::Object(o) => self.name_now(g, *o),

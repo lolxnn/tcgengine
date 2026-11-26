@@ -199,10 +199,17 @@ board move as they are. Each phase ends with the gate green and the simulator as
    and the editor, import and export (one deck, the whole library), presets, `tcg-decks` imported. Done: a deck made
    in the editor is picked in a new game without typing, and the editor and the engine judge every preset and a
    Relentless Rats deck alike.
+   Built 2026-11-26 without the checker and `cards.json`: `/decks` (your decks as tiles, the presets with Copy,
+   import a list, search), `/decks/[id]` (the editor as a page: the pool's gallery, the list by type or as text,
+   curve and colors, basic lands, the commander; it saves as it changes), decks in IndexedDB
+   (`lib/store/library.svelte.ts`), `tcg-decks` moved there once; the setup picks from the library. Left: the
+   checker (the engine still judges a deck when its game starts), export of one deck and of the library.
 5. The setup on `/play`, n seats drawn and two offered; the lobby at `/play/room#<id>`; the previous build kept, for
    rooms and local games (two builds per deploy, both mounted; a joiner moved to the room's build). Done: every mode
    starts from the one screen; a room and a local game survive an engine-changing deploy until their game ends, and
    a page-only deploy ends nothing.
+   Started 2026-11-26: New game is the setup (still a dialog): two to six seats in turn order, each with who plays it
+   (you, the computer, random moves) and a library deck or a random one, kept in this browser (`lib/setup.svelte.ts`).
 6. The game screen on the kit: the rest of `web.md` §7's "rebuilt", choices on Dialog or Panel, the compact layout,
    `mobile/` gone. Done: no component outside `kit/` styles a control, and no component has text of its own.
    Started 2026-11-26: the wide layout is the table (`web.md` §6.3, from the accepted mockup) on the kit's new
@@ -210,6 +217,10 @@ board move as they are. Each phase ends with the gate green and the simulator as
    gone, checked on `/dev/sizes` and `/dev/table`. Left: the history and watch bars' look, the log's own look.
 7. n seats on the board, with online play's phases A and D, and the replay format's version 2 (seats, the card
    database's hash, the build: `web.md` §7).
+   Local games done 2026-11-26: the session (`tcg-play`) takes two to eight decks (`new`, `pN` views), its replay is
+   version 2 for more than two seats (`deck0` … `deckN`; two-player games stay version 1), the page plays any number
+   of seats (who plays each, kept in the game's header; the computer picks the living opponent with the least life);
+   `a_four_player_game_plays_and_replays`. Left: online (two seats), the replay's database hash and build.
 8. Offline: a service worker for the page, the engine and the catalogue (`web.md` §10).
 
 Not a phase yet: translating (other languages, the session's English as message ids: `web.md` §11, "Later").

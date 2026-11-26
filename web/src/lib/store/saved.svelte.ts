@@ -16,10 +16,11 @@ import type { GameHeader, GameMode, Seat } from './types';
 
 type Opened = 'ok' | 'missing' | 'busy' | 'stale';
 
-function deckTexts(head: string): [string, string] {
-  const d0 = /\ndeck0\n([\s\S]*?)\ndeck1\n/.exec(head)?.[1] ?? '';
-  const d1 = /\ndeck1\n([\s\S]*)$/.exec(head)?.[1]?.replace(/\n$/, '') ?? '';
-  return [d0, d1];
+/** The deck lists in a replay's head, in seat order (`deck0` … `deckN`, versions 1 and 2). */
+function deckTexts(head: string): string[] {
+  const parts = head.split(/\ndeck\d+\n/);
+  parts.shift();
+  return parts.map((d, i) => (i === parts.length - 1 ? d.replace(/\n$/, '') : d));
 }
 
 function summaryOf(s: State): GameHeader['summary'] {
@@ -43,9 +44,23 @@ class Saved {
   /** The next game started doesn't change the page (a quiet import). */
   quiet = false;
 
+  /** For the next game started here: the library deck each seat was picked from (its id), so the
+   * game's header remembers it. */
+  nextDecks: string[] = [];
+
   constructor() {
     game.onStart = (kind) => this.#started(kind);
     game.onAnswer = () => this.#changed();
+    // Who plays a seat changed mid-game: the header keeps it (a reopened game plays on the same way).
+    game.onWho = () => {
+      const h = this.header;
+      if (!h || !this.id || game.remote) return;
+      const seats = h.seats.map((x, i) => ({ ...x, who: game.who[i] ?? x.who }));
+      const mode: GameMode = h.mode === 'watch' || h.mode === 'replay' ? h.mode : seats.every((x) => x.who === 'local') ? 'hotseat' : 'computer';
+      this.header = { ...h, seats, mode };
+      const id = this.id;
+      this.#then(() => games.patch(id, { seats, mode }));
+    };
     void game.ready.then(async () => {
       if (!game.loading && !game.error) this.build = await engineVersion();
     });
@@ -85,10 +100,17 @@ class Saved {
   #started(kind: 'new' | 'watch' | 'replay'): void {
     if (game.remote || !game.state) return;
     const { head, answers } = splitReplay(game.replayText());
-    const mode: GameMode = kind === 'watch' ? 'watch' : kind === 'replay' ? 'replay' : settings.opponent === 'human' ? 'hotseat' : 'computer';
+    const who = game.who;
+    const mode: GameMode =
+      kind === 'watch' ? 'watch' : kind === 'replay' ? 'replay' : who.every((w) => w === 'local') ? 'hotseat' : 'computer';
     const decks = deckTexts(head);
-    const opponent: Seat['who'] = mode === 'watch' ? 'computer' : mode === 'hotseat' || mode === 'replay' ? 'local' : settings.opponent === 'ai' ? 'computer' : 'random';
-    const seats: Seat[] = decks.map((deckText, i) => ({ who: i === 0 ? (mode === 'watch' ? 'computer' : 'local') : opponent, name: `Player ${i + 1}`, deckText }));
+    const seats: Seat[] = decks.map((deckText, i) => ({
+      who: mode === 'watch' ? 'computer' : mode === 'replay' ? 'local' : (who[i] ?? 'local'),
+      name: `Player ${i + 1}`,
+      deckText,
+      deck: this.nextDecks[i] || undefined,
+    }));
+    this.nextDecks = [];
     const previous = this.header;
     const s = game.state;
     const h: GameHeader = {
@@ -179,7 +201,7 @@ class Saved {
       return 'stale';
     }
     const answers = (await games.answers(id)).map((r) => r.a);
-    if (!game.openSaved(joinReplay(h.head, answers))) return 'stale';
+    if (!game.openSaved(joinReplay(h.head, answers), h.seats.map((x) => x.who))) return 'stale';
     this.#answers = answers;
     // The same build replays a game to the same state: a difference is an engine bug.
     const now = call<{ hash: string }>('hash');

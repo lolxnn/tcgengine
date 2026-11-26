@@ -10,8 +10,13 @@ const REWIND = /^(undo|redo|jump|before)\b/;
 export interface LifePoint {
   answer: number;
   turn: number;
-  lives: [number, number];
+  /** Each seat's life, in seat order. */
+  lives: number[];
 }
+
+/** Who plays a seat (the game store's `Seat['who']`): a person at this screen, the computer, random
+ * moves, or a player online. */
+export type Who = 'local' | 'computer' | 'random' | 'remote';
 
 interface History {
   nodes: PathNode[];
@@ -25,20 +30,20 @@ interface History {
 /** The life totals over a loaded game, rebuilt from its log's life changes (the log's recent part,
  * so a long game starts mid-way). */
 function lifeFromLog(s: State): LifePoint[] {
-  const changes: { turn: number; seat: 0 | 1; d: number }[] = [];
+  const changes: { turn: number; seat: Seat; d: number }[] = [];
   let turn = 0;
   for (const l of s.log) {
     if (l.k === 'turn') turn = parseInt(/Turn (\d+)/.exec(l.t)?.[1] ?? `${turn}`);
-    const m = l.r === '119.3' ? /^Player ([12]) (loses|gains) (\d+) life/.exec(l.t) : null;
-    if (m) changes.push({ turn, seat: (+m[1] - 1) as 0 | 1, d: (m[2] === 'loses' ? -1 : 1) * +m[3] });
+    const m = l.r === '119.3' ? /^Player (\d+) (loses|gains) (\d+) life/.exec(l.t) : null;
+    if (m) changes.push({ turn, seat: +m[1] - 1, d: (m[2] === 'loses' ? -1 : 1) * +m[3] });
   }
   if (!changes.length) return [];
-  const lives: [number, number] = [s.players[0].life, s.players[1].life];
+  const lives = s.players.map((p) => p.life);
   for (const c of changes) lives[c.seat] -= c.d;
-  const out: LifePoint[] = [{ answer: 0, turn: changes[0].turn, lives: [...lives] as [number, number] }];
+  const out: LifePoint[] = [{ answer: 0, turn: changes[0].turn, lives: [...lives] }];
   for (const c of changes) {
     lives[c.seat] += c.d;
-    out.push({ answer: 0, turn: c.turn, lives: [...lives] as [number, number] });
+    out.push({ answer: 0, turn: c.turn, lives: [...lives] });
   }
   return out;
 }
@@ -117,9 +122,14 @@ class Game {
     return m;
   });
 
-  /** The seat drawn at the bottom. */
-  bottom = $derived<Seat>(this.remote ? this.remote.seat : settings.flip && this.state ? this.state.active : 0);
-  top = $derived<Seat>(this.bottom === 0 ? 1 : 0);
+  /** Who plays each seat (set when a game starts or reopens; watch mode: the computer everywhere). */
+  who = $state<Who[]>(['local', 'computer']);
+
+  /** The seat drawn at the bottom (yours): online, your seat; else the first person's at this
+   * screen, or with "flip", the active player's. */
+  bottom = $derived<Seat>(
+    this.remote ? this.remote.seat : settings.flip && this.state ? this.state.active : Math.max(0, this.who.indexOf('local')),
+  );
 
   /** Whether the pending decision is the computer's to make. */
   computerDecides = $derived(
@@ -136,8 +146,19 @@ class Game {
   /** Watch mode: the computer plays both seats, game after game. */
   watch = $state<{ paused: boolean; games: number; speed: number; crash: string } | null>(null);
 
+  /** Told when who plays a seat changes in a game (the game store keeps it). */
+  onWho: (() => void) | null = null;
+
+  /** Who plays `seat` from now on (a person here, the computer, random moves). */
+  setWho(seat: Seat, w: Who): void {
+    if (this.who[seat] === w) return;
+    this.who = this.who.map((x, i) => (i === seat ? w : x));
+    this.onWho?.();
+    this.#scheduleComputer();
+  }
+
   isComputer(seat: Seat): boolean {
-    return !this.remote && (!!this.watch || (seat === 1 && settings.opponent !== 'human'));
+    return !this.remote && (!!this.watch || this.who[seat] === 'computer' || this.who[seat] === 'random');
   }
 
   /** Players are clicked on the board only as targets; other player choices are buttons. */
@@ -191,9 +212,9 @@ class Game {
       this.recent = s.recent ?? [];
     }
     this.state = s;
-    const lives: [number, number] = [s.players[0].life, s.players[1].life];
+    const lives = s.players.map((p) => p.life);
     const last = this.life[this.life.length - 1];
-    if (!this.history && (!last || last.lives[0] !== lives[0] || last.lives[1] !== lives[1] || last.turn !== s.turn))
+    if (!this.history && (!last || last.lives.some((l, i) => l !== lives[i]) || last.turn !== s.turn))
       this.life = [...this.life, { answer: s.answers, turn: s.turn, lives }].slice(-600);
     this.tick++;
     this.#scheduleComputer();
@@ -243,14 +264,16 @@ class Game {
     }, 60);
   }
 
-  newGame(seed: number, deck0: string, deck1: string, watched = false): boolean {
+  /** A new game: the seats in turn order, each a deck list and who plays it (two to eight). */
+  newGame(seed: number, seats: { deck: string; who: Who }[], watched = false): boolean {
     if (!watched) this.stopWatch();
     this.#aiFailed.clear();
-    const r = call<State>(`new ${seed}\n${deck0}\n---\n${deck1}`);
+    const r = call<State>(`new ${seed}\n${seats.map((x) => x.deck).join('\n---\n')}`);
     if (isError(r)) {
       this.showError(r.error);
       return false;
     }
+    this.who = seats.map((x) => (watched ? 'computer' : x.who));
     this.showError('');
     this.recent = [];
     this.aiIntent = '';
@@ -267,7 +290,8 @@ class Game {
   }
 
   /** A game rebuilt from its replay text (a saved one reopened: the store already has it). */
-  openSaved(text: string): boolean {
+  /** `who`: who plays each seat (a saved game's); a replay without it: a person at every seat. */
+  openSaved(text: string, who?: Who[]): boolean {
     this.exitHistory();
     this.stopWatch();
     const r = call<State>('load-replay ' + text);
@@ -275,6 +299,7 @@ class Game {
       this.showError(r.error);
       return false;
     }
+    this.who = who?.length === r.players.length ? who : r.players.map(() => 'local');
     this.#set(this.#viewed(r), true);
     return true;
   }
@@ -432,7 +457,7 @@ class Game {
 
   #computerAnswers(s: State): void {
     const p = s.pending!;
-    if (!this.watch && settings.opponent === 'random') return this.run('agent 1');
+    if (!this.watch && this.who[p.decider] === 'random') return this.run('agent 1');
     const step = `${s.turn}|${s.step}`;
     // A backstop for loops the heuristics don't foresee: past 150 decisions in one step, the
     // random agent answers (it always moves the game on eventually).
@@ -473,7 +498,8 @@ class Game {
     w.paused = false;
     w.crash = '';
     w.games++;
-    this.newGame(1 + Math.floor(Math.random() * 1e6), this.randomDeck(), this.randomDeck(), true);
+    const seat = () => ({ deck: this.randomDeck(), who: 'computer' as const });
+    this.newGame(1 + Math.floor(Math.random() * 1e6), [seat(), seat()], true);
   }
 
   /** Watching again the game on the board (a watched game reopened), paused at its next decision. */

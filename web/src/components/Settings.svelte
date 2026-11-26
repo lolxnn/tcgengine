@@ -5,6 +5,11 @@
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
   import { replayLink } from '../lib/share';
+  import { resolve } from '$app/paths';
+  import type { Who } from '../lib/game.svelte';
+
+  /** The seats of the game on the board. */
+  const seats = $derived(game.state ? game.state.players.map((_, i) => i) : [0, 1]);
 
   let file: HTMLInputElement;
   const SPEEDS: [string, string][] = [['1', 'Normal'], ['0.5', 'Half'], ['0.25', 'Quarter'], ['0.1', 'A tenth']];
@@ -13,10 +18,6 @@
     settings.save();
   }
   function changeView() {
-    settings.save();
-    game.refresh();
-  }
-  function changeOpponent() {
     settings.save();
     game.refresh();
   }
@@ -69,20 +70,22 @@
     ><input type="checkbox" bind:checked={settings.rewinds} onchange={save} /> Allow rewinds (Ctrl+Z)</label>
   <label>Show
     <select bind:value={settings.view} onchange={changeView}>
-      <option value="all">both hands</option>
+      <option value="all">every hand</option>
       <option value="">deciding player's view</option>
-      <option value="p1">Player 1's view</option>
-      <option value="p2">Player 2's view</option>
+      {#each seats as i (i)}<option value="p{i + 1}">Player {i + 1}'s view</option>{/each}
     </select>
   </label>
-  <label title="Who plays Player 2">Player 2
-    <select bind:value={settings.opponent} onchange={changeOpponent}>
-      <option value="human">you (hot seat)</option>
-      <option value="ai">the computer</option>
-      <option value="random">random moves</option>
-    </select>
-  </label>
-  {#if settings.opponent !== 'human'}
+  <!-- Who plays each seat of the game on the board (a new game's are chosen in its setup). -->
+  {#each seats as i (i)}
+    <label title="Who plays Player {i + 1}">Player {i + 1}
+      <select value={game.who[i] ?? 'local'} onchange={(e) => game.setWho(i, e.currentTarget.value as Who)} disabled={!!game.remote || !!game.watch}>
+        <option value="local">you (at this screen)</option>
+        <option value="computer">the computer</option>
+        <option value="random">random moves</option>
+      </select>
+    </label>
+  {/each}
+  {#if game.who.some((w) => w === 'computer' || w === 'random')}
     <label title="How long the computer thinks per decision">Speed
       <input type="range" min="0" max="1200" step="50" bind:value={settings.aiDelay} onchange={save} />
     </label>
@@ -91,7 +94,7 @@
   <div class="row2">
     <button onclick={() => (ui.newGame = true)}>New game</button>
     <button class="gold" onclick={() => game.startWatch()} disabled={game.loading} title="The computer plays both sides with random decks, one game after another (W)">Watch games</button>
-    <button onclick={() => (ui.deckBuilder = { seat: 0 })} title="Build a deck from the card pool">Deck builder</button>
+    <a class="btnlink" href={resolve('/decks')} title="Your decks and the presets (B)">Decks</a>
     <button onclick={downloadReplay} disabled={!game.state} title="Save this game as a replay file (send it with bug reports)">Save replay</button>
     <button onclick={() => file.click()}>Load replay</button>
     <button onclick={copyLink} disabled={!game.state} title="Copy a link that opens this game in history mode">{linkCopied ? 'Link copied' : 'Share link'}</button>
@@ -137,10 +140,24 @@
     gap: var(--sp-1);
     margin-top: var(--sp-1);
   }
-  .row2 button {
+  .row2 button,
+  .btnlink {
     min-height: var(--control-h);
     padding: 0 var(--sp-2);
     font-size: var(--fs-s);
+  }
+  /* A link among the buttons, looking like them (it goes to another page). */
+  .btnlink {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--control);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .btnlink:hover {
+    background: var(--control-hover);
   }
   /* A finger: thumb-sized rows and boxes (the controls' own heights come from the tokens). */
   @media (pointer: coarse) {

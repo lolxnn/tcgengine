@@ -473,7 +473,8 @@ impl Session {
                 Event::GameOver { outcome } => Some(("head", format!("Game over: {outcome:?}"), "104", vec![])),
                 Event::RolledBack => {
                     tapped.clear();
-                    Some(("detail", "Cancelled (rolled back)".into(), "734", vec![]))
+                    // Quiet: an attempt taken back (a cost not paid, a choice cancelled) is bookkeeping.
+                    Some(("quiet", "Cancelled (rolled back)".into(), "734", vec![]))
                 }
                 Event::DamageRemoved { object } => {
                     Some(("quiet", format!("Damage wears off {}", n(object)), "514.2", vec![]))

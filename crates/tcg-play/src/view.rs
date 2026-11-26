@@ -467,8 +467,10 @@ impl Session {
         let g = self.game()?;
         let audience = match view {
             "all" => Audience::Omniscient,
-            "p1" => Audience::Player(PlayerId(0)),
-            "p2" => Audience::Player(PlayerId(1)),
+            // `pN`: player N's view (1-based, as the page names them), for any number of seats.
+            v if v.len() > 1 && v.starts_with('p') && v[1..].parse::<u8>().is_ok_and(|n| n > 0) => {
+                Audience::Player(PlayerId(v[1..].parse::<u8>().map_err(|_| "pN")? - 1))
+            }
             // Online play: this player's own view, without another's decision.
             v if v.starts_with("seat") => {
                 let p = v[4..].parse::<u8>().map_err(|_| "seatN")?;

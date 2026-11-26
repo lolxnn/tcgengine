@@ -71,12 +71,15 @@ textarea {
   color: var(--muted);
   font-size: 12px;
 }
-.c0 {
-  color: var(--p0);
-}
-.c1 {
-  color: var(--p1);
-}
+/* A seat's color (`c0` … `c7`: the tokens' eight seat colors). */
+.c0 { color: var(--seat-0); }
+.c1 { color: var(--seat-1); }
+.c2 { color: var(--seat-2); }
+.c3 { color: var(--seat-3); }
+.c4 { color: var(--seat-4); }
+.c5 { color: var(--seat-5); }
+.c6 { color: var(--seat-6); }
+.c7 { color: var(--seat-7); }
 .chip {
   color: var(--muted);
   background: var(--surface-sunken);

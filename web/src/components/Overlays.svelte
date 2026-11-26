@@ -1,6 +1,7 @@
 <script lang="ts">
   // The popover menu (several actions of one card, a graveyard or exile), the card preview, the
   // banner and errors.
+  import SymbolText from '#lib/kit/SymbolText.svelte';
   import { topLayer } from '#lib/kit/topLayer.ts';
   import Card from './Card.svelte';
   import CardZoom from './CardZoom.svelte';
@@ -47,7 +48,7 @@
         onclick={() => {
           ui.closeMenu();
           game.respond(o.i);
-        }}>{o.label}</button
+        }}><SymbolText text={o.label} /></button
       >
     {/each}
     {#if ui.menu.cards}
@@ -71,10 +72,10 @@
     {#if ui.zoom.img}<img src={ui.zoom.img} alt={ui.zoom.name} />{:else}<b>{ui.zoom.name}</b>{/if}
     {#if info?.length}
       <div class="info">
-        {#each info as l, i (i)}<div class="il {l.k}">{l.t}{#if l.r}<span class="r">§{l.r}</span>{/if}</div>{/each}
+        {#each info as l, i (i)}<div class="il {l.k}"><SymbolText text={l.t} />{#if l.r}<span class="r">§{l.r}</span>{/if}</div>{/each}
       </div>
     {/if}
-    {#if ui.zoom.text}<pre>{ui.zoom.text}</pre>{/if}
+    {#if ui.zoom.text}<pre><SymbolText text={ui.zoom.text} /></pre>{/if}
   </div>
 {/if}
 

@@ -1,7 +1,8 @@
 // Per-browser preferences (localStorage). Read and written through `settings`, a runes object:
 // components read `settings.autoPay`, write `settings.autoPay = false`, and it's saved.
 
-export type ViewMode = 'all' | '' | 'p1' | 'p2';
+/** Every hand, the deciding player's view, or one player's (`p1` … `p8`). */
+export type ViewMode = 'all' | '' | `p${number}`;
 export type Opponent = 'human' | 'ai' | 'random';
 
 interface Saved {

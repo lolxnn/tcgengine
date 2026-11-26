@@ -43,6 +43,25 @@ export interface GameHeader {
   kept?: true;
 }
 
+/** A deck of the library (docs/architectures/web.md §5.1). The text list ("4 Shock",
+ * "Commander: Name") stays the format for import, export and the engine; presets are decks in the
+ * code (lib/presets.ts), never stored. */
+export interface Deck {
+  /** A random id (decks from two devices merge without clashes); a preset's is `preset:<name>`. */
+  id: string;
+  name: string;
+  format: 'constructed' | 'commander';
+  /** Card names, also counted in `cards` (903.5b). */
+  commanders: string[];
+  cards: [name: string, count: number][];
+  created: number;
+  updated: number;
+  /** A soft delete: only the id and dates are kept, so a sync can't bring it back. */
+  deleted?: number;
+  /** The preset it was copied from. */
+  from?: string;
+}
+
 export interface AnswerRecord {
   game: string;
   i: number;

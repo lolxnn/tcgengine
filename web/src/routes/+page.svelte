@@ -18,6 +18,7 @@
     <p class="tagline">{m.landing_tagline()}</p>
     <nav>
       <a class="go" href={resolve('/play')}><b>{m.landing_play()}</b><span>{m.landing_play_hint()}</span></a>
+      <a href={resolve('/decks')}><b>{m.home_decks()}</b><span>{m.home_decks_hint()}</span></a>
       <a href={resolve('/coverage')}><b>{m.landing_coverage()}</b><span>{m.landing_coverage_hint()}</span></a>
     </nav>
     {#if recent.length}
@@ -27,7 +28,6 @@
       </ul>
       <a class="all" href={resolve('/play')}>{m.landing_all_games()} →</a>
     {/if}
-    <p class="soon">{m.landing_decks_soon()}</p>
   </main>
 </div>
 
@@ -49,8 +49,7 @@
     margin: var(--sp-5) 0 var(--sp-2);
     font-size: var(--fs-l);
   }
-  .tagline,
-  .soon {
+  .tagline {
     color: var(--text-muted);
   }
   /* Side by side while each has room for its line, stacked when not. */

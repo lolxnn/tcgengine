@@ -3,6 +3,7 @@
   // (mana, untaps, triggers going on the stack) folded away until the group is opened. Turns
   // rewind on click; every line can show the rule it follows; hovering a line lights up the
   // objects it concerns.
+  import SymbolText from '#lib/kit/SymbolText.svelte';
   import RuleChip from './RuleChip.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -93,7 +94,7 @@
   <div class="log" bind:this={box}>
     {#each groups as g (g.key)}
       {#if g.turn}
-        <button class="turn {/Player 1/.test(g.turn.t) ? 'c0' : 'c1'}" title="Rewind to the start of this turn" onclick={() => rewindTurn(g.turn!.t)}>
+        <button class="turn c{Math.max(0, +(/Player (\d+)/.exec(g.turn.t)?.[1] ?? 1) - 1)}" title="Rewind to the start of this turn" onclick={() => rewindTurn(g.turn!.t)}>
           {g.turn.t}
         </button>
       {:else if g.step}
@@ -109,11 +110,11 @@
             {#if rules}<RuleChip rule={g.head.r} />{/if}
           {/if}
           {#each fold(g.lines) as { l, n }, i (i)}
-            <div class="ev">{l.t}{#if n > 1} <span class="hint">×{n}</span>{/if}{#if rules}<RuleChip rule={l.r} />{/if}</div>
+            <div class="ev"><SymbolText text={l.t} />{#if n > 1} <span class="hint">×{n}</span>{/if}{#if rules}<RuleChip rule={l.r} />{/if}</div>
           {/each}
           {#if open.has(g.key)}
             {#each fold(g.quiet) as { l, n }, i (i)}
-              <div class="ev quiet">{l.t}{#if n > 1} <span class="hint">×{n}</span>{/if}{#if rules}<RuleChip rule={l.r} />{/if}</div>
+              <div class="ev quiet"><SymbolText text={l.t} />{#if n > 1} <span class="hint">×{n}</span>{/if}{#if rules}<RuleChip rule={l.r} />{/if}</div>
             {/each}
           {/if}
         </div>

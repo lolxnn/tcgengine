@@ -3,6 +3,7 @@
   // effect of simeydotme's hover-tilt). The zoomed copy takes no pointer events: where the cursor is
   // over the card's own place on the board decides what's zoomed and how it leans, so the copy can't
   // keep itself open or hide its neighbors from the cursor.
+  import SymbolText from '#lib/kit/SymbolText.svelte';
   import { untrack } from 'svelte';
   import { Spring } from 'svelte/motion';
   import { topLayer } from '#lib/kit/topLayer.ts';
@@ -32,15 +33,25 @@
   const open = new Spring(0, { stiffness: 0.2, damping: 0.72 });
   const pointer = new Spring({ x: 0.5, y: 0.5 }, { stiffness: 0.14, damping: 0.55 });
 
-  const h = $derived(Math.min(560, ih * 0.5));
+  /** The dialog the card is in, if any: the zoom goes beside it, never over its buttons. */
+  let box = $state.raw<DOMRect | null>(null);
+  /** Beside a dialog: the wider side's room (a smaller zoom there beats one over the dialog). */
+  const side = $derived(box ? Math.max(box.left, iw - box.right) - GAP - EDGE : Infinity);
+  const h = $derived(Math.min(560, ih * 0.5, side >= 150 ? (side * 88) / 63 : Infinity));
   const w = $derived((h * 63) / 88);
   const info = $derived(shown && game.state ? cardInfo(game.state, shown.id, game.pool, game.byObj[shown.id] ?? []) : []);
 
-  // Beside the card's own place, never over it: above, below, or to a side, where it fits.
+  // Beside the card's own place, never over it: above, below, or to a side, where it fits. A card
+  // in a dialog: beside the dialog, where there is room (else as any card).
   const place = $derived.by(() => {
     const total = h + (infoH ? infoH + 6 : 0);
     const cx = Math.max(EDGE + w / 2, Math.min(iw - EDGE - w / 2, from.left + from.width / 2));
     const clampY = (y: number) => Math.max(EDGE, Math.min(ih - EDGE - total, y));
+    if (box) {
+      const y = clampY(from.top + from.height / 2 - total / 2);
+      if (box.right + GAP + w + EDGE <= iw) return { x: box.right + GAP + w / 2, y };
+      if (box.left - GAP - w - EDGE >= 0) return { x: box.left - GAP - w / 2, y };
+    }
     if (from.top - GAP - total >= EDGE) return { x: cx, y: from.top - GAP - total };
     if (from.bottom + GAP + total <= ih - EDGE) return { x: cx, y: from.bottom + GAP };
     const right = from.right + GAP + w / 2;
@@ -69,6 +80,7 @@
         // (It may have left the board meanwhile.)
         if (!z.el.isConnected) return;
         from = z.el.getBoundingClientRect();
+        box = z.el.closest('dialog')?.getBoundingClientRect() ?? null;
         shown = z;
         void open.set(1, { instant: !motion });
         follow(lastX, lastY, first);
@@ -138,12 +150,12 @@
       style:--sx="{lean.y * 1.4}px"
       style:--sy="{18 - lean.x * 1.2}px"
     >
-      {#if shown.img}<img src={shown.img} alt={shown.name} />{:else}<div class="text"><b>{shown.name}</b><pre>{shown.text}</pre></div>{/if}
+      {#if shown.img}<img src={shown.img} alt={shown.name} />{:else}<div class="text"><b>{shown.name}</b><pre><SymbolText text={shown.text} /></pre></div>{/if}
       {#if motion}<div class="glare"></div>{/if}
     </div>
     {#if info.length}
       <div class="info" bind:offsetHeight={infoH}>
-        {#each info as l, i (i)}<div class="il {l.k}">{l.t}{#if l.r}<span class="r">§{l.r}</span>{/if}</div>{/each}
+        {#each info as l, i (i)}<div class="il {l.k}"><SymbolText text={l.t} />{#if l.r}<span class="r">§{l.r}</span>{/if}</div>{/each}
       </div>
     {/if}
   </div>

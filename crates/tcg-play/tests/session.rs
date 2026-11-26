@@ -48,6 +48,34 @@ fn a_game_plays_and_replays() {
     let _ = last;
 }
 
+/// Four seats (the engine is n-player): the state lists four players, each seat's view is its own
+/// (`pN`), the game plays, and its replay (version 2, four deck lists) reproduces it.
+#[test]
+fn a_four_player_game_plays_and_replays() {
+    let mut s = Session::new(pool());
+    let decks: Vec<String> = (1..=4).map(|k| deck(&mut s, k)).collect();
+    let r = s.command(&format!("new 7\n{}", decks.join("\n---\n")));
+    assert!(r.contains("\"pending\""), "{r}");
+    let st = s.state("all").unwrap();
+    assert_eq!(st.matches("\"life\":").count(), 4, "four players: {st}");
+    for p in 1..=4 {
+        let v = s.state(&format!("p{p}")).unwrap();
+        assert!(!v.contains("\"error\""), "p{p}: {v}");
+    }
+    for _ in 0..120 {
+        let r = s.command("agent 10");
+        assert!(!r.contains("\"error\""), "{r}");
+    }
+    let replay = s.replay_text();
+    assert!(replay.starts_with("tcg-replay 2\n") && replay.contains("\ndeck3\n"), "{replay}");
+    let mut s2 = Session::new(pool());
+    s2.load_replay(&replay).expect("replays");
+    assert_eq!(s2.state("all").unwrap(), s.state("all").unwrap(), "same game");
+    // A two-player game is still version 1 (every saved game's reader keeps working).
+    s.command(&format!("new 7\n{}\n---\n{}", decks[0], decks[1]));
+    assert!(s.replay_text().starts_with("tcg-replay 1\n"));
+}
+
 /// Auto-pay pays the colors a spell needs: with a player who casts whatever they can, auto-pay
 /// never stops in the middle of a payment while a mana ability could still be activated.
 #[test]

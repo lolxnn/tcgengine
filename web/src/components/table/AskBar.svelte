@@ -2,6 +2,7 @@
   // Beside the hand: what is asked now, and its answers. Cards are clicked on the table; the rest
   // is here (the main answer on Space, passing to the end of the turn, loose options, cards from
   // hidden zones, the cost still owed). The logic is lib/ask.
+  import SymbolText from '#lib/kit/SymbolText.svelte';
   import Button from '#lib/kit/Button.svelte';
   import ManaCost from '#lib/kit/ManaCost.svelte';
   import TextInput from '#lib/kit/TextInput.svelte';
@@ -43,7 +44,7 @@
   {:else}
     <p>
       {#if a.responding || p.for !== p.decider}<span class="for">{who(p.decider)}{p.for !== p.decider ? ` (for ${who(p.for)})` : ''}:</span>{/if}
-      {a.question}<small>{a.hint}</small>
+      <SymbolText text={a.question} /><small><SymbolText text={a.hint} /></small>
     </p>
     {#if p.frame}
       <!-- Shown in the choice dialog (ChoiceDialog.svelte). -->
@@ -64,7 +65,7 @@
       {/if}
       {#if a.shownLoose.length}
         <div class="opts">
-          {#each a.shownLoose as o (o.i)}<Button size="s" onclick={() => game.respond(o.i)}>{o.label}</Button>{/each}
+          {#each a.shownLoose as o (o.i)}<Button size="s" onclick={() => game.respond(o.i)}><SymbolText text={o.label} /></Button>{/each}
         </div>
       {:else if a.loose.length > LONG}
         <small>Nothing matches "{a.search}".</small>

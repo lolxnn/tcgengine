@@ -2,6 +2,7 @@
   // Cards to choose among that the board doesn't show: the top of a library (Forbidden Alchemy,
   // Ponder), a graveyard (flashback, a target there), exile. Each card with what can be done
   // with it; a card with a single choice is chosen by clicking it.
+  import SymbolText from '#lib/kit/SymbolText.svelte';
   import { game } from '../lib/game.svelte';
   import { zoomable } from '../lib/zoom';
   import type { Option, PickCard } from '../lib/types';
@@ -24,9 +25,9 @@
         {#if c.img}<img src={c.img} alt={c.name} draggable="false" />{:else}<span class="noimg"><b>{c.name}</b><br />{c.types}</span>{/if}
       </button>
       {#if opts.length > 1}
-        {#each opts as o (o.i)}<button class="act" onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
+        {#each opts as o (o.i)}<button class="act" onclick={() => game.respond(o.i)}><SymbolText text={o.label} /></button>{/each}
       {:else if opts.length === 1}
-        <span class="lbl" title={opts[0].label}>{opts[0].label}</span>
+        <span class="lbl" title={opts[0].label}><SymbolText text={opts[0].label} /></span>
       {/if}
     </div>
   {/each}

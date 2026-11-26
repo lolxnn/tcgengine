@@ -15,6 +15,7 @@
   import TextInput from '#lib/kit/TextInput.svelte';
   import Avatar from '#lib/kit/Avatar.svelte';
   import ManaCost from '#lib/kit/ManaCost.svelte';
+  import SymbolText from '#lib/kit/SymbolText.svelte';
   import ManaPool from '#lib/kit/ManaPool.svelte';
   import ManaSymbol from '#lib/kit/ManaSymbol.svelte';
   import Splitter from '#lib/kit/Splitter.svelte';
@@ -153,6 +154,12 @@
     <div class="row">
       <ManaCost cost={'{2}{G}{G}'} /> <ManaCost cost={'{X}{U}{U}{R/P}'} size="20px" />
       <span>Pool: <ManaPool pool={[0, 0, 0, 0, 2, 0]} /> <ManaPool pool={[1, 0, 0, 5, 0, 2]} /></span>
+    </div>
+    <h3>SymbolText</h3>
+    <div class="row">
+      <span><SymbolText text={'Tap Forest for {G}'} /></span>
+      <Button size="s"><SymbolText text={'{2}{U}, {T}: Draw a card.'} /></Button>
+      <span><SymbolText text={'{T}: Add {C}{C}. {Q}: Untap. Pay {W/P} or 2 life.'} /></span>
     </div>
   </section>
 

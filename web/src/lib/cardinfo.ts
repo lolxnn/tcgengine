@@ -17,7 +17,7 @@ export function findObj(s: State, id: string): Obj | undefined {
 export function cardInfo(s: State, id: string, pool: PoolCard[], options: Option[]): InfoLine[] {
   const o = findObj(s, id);
   if (!o) return [];
-  const nameOf = (t: string) => (t === 'p0' || t === 'p1' ? `Player ${+t[1] + 1}` : (findObj(s, t)?.name ?? 'something'));
+  const nameOf = (t: string) => (/^p\d+$/.test(t) ? `Player ${+t.slice(1) + 1}` : (findObj(s, t)?.name ?? 'something'));
   const lines: InfoLine[] = [];
   if (s.stack.some((x) => x.id === o.id)) {
     if (o.ability) lines.push({ k: 'src', t: `An ability of ${o.name?.replace(/ \(ability\)$/, '')}` });

@@ -3,6 +3,7 @@
   // middle, Undo, the log and the menu on the right. Three columns: the sides equal but never
   // narrower than their content, so the message sits at the window's center while there is room;
   // a phase that opens pushes it right; with no room left, the message is cut short.
+  import SymbolText from '#lib/kit/SymbolText.svelte';
   import { m } from '#lib/paraglide/messages.js';
   import Button from '#lib/kit/Button.svelte';
   import Icon from '#lib/kit/Icon.svelte';
@@ -25,7 +26,7 @@
     <span class="turn">{m.table_turn({ turn: s.turn, player: who(s.active) })}</span>
     <PhaseBar />
   </div>
-  <div class="msg" title={message}>{message}</div>
+  <div class="msg" title={message}><SymbolText text={message} /></div>
   <div class="rhs">
     {#if !game.history}
       <Button size="s" onclick={() => game.undo()} disabled={!s.answers} title="Undo your last decision (Ctrl+Z)" aria-label={m.table_undo()}><Icon name="undo" size={15} /><span class="lbl">{m.table_undo()}</span></Button>

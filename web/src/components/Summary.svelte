@@ -13,7 +13,7 @@
   const stats = $derived.by(() => {
     const log = s?.log ?? [];
     // Life lost and gained, from the life totals over the game (damage and life loss alike).
-    const per = [0, 1].map((i) => {
+    const per = (s?.players ?? []).map((_, i) => {
       let lost = 0;
       let gained = 0;
       game.life.forEach((p, k) => {

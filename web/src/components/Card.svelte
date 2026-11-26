@@ -1,6 +1,7 @@
 <script lang="ts">
   // One card: its image (or text), status badges, and the glow of what can be done with it.
   import Icon from '#lib/kit/Icon.svelte';
+  import SymbolText from '#lib/kit/SymbolText.svelte';
   import { dropOptions, press } from '../lib/drag';
   import { game } from '../lib/game.svelte';
   import { settings, reducedMotion } from '../lib/settings.svelte';
@@ -122,7 +123,7 @@
         <b class="fn">{o.name}</b>
         <span class="art"></span>
         <span class="ft">{o.token ? 'Token' : ''} {o.types}</span>
-        {#if o.text}<span class="fx">{o.text}</span>{/if}
+        {#if o.text}<span class="fx"><SymbolText text={o.text} /></span>{/if}
       </div>
     {/if}
     {#if counters.length}

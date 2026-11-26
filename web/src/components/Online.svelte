@@ -11,12 +11,22 @@
   import { m } from '#lib/paraglide/messages.js';
   import CommanderPick from './CommanderPick.svelte';
   import { game } from '../lib/game.svelte';
-  import { commandersOf, decks, deckSize, parseDeck } from '../lib/decks.svelte';
+  import { commandersOf, deckSize, parseDeck } from '../lib/decks.svelte';
+  import { library, PRESET_DECKS, textOf } from '../lib/store/library.svelte';
   import { ui } from '../lib/ui.svelte';
   import { online } from '../net/online.svelte';
 
   const invited = $derived(/^#room=([\w-]+)$/.exec(location.hash)?.[1] ?? '');
-  let deck = $state(ui.decks[0]);
+  // The deck: the library's newest of yours, else the first preset; another picked from the library
+  // (docs/architectures/web.md §4.2), or random, or typed.
+  let deck = $state(textOf(PRESET_DECKS[0]));
+  void library.refresh().then(() => {
+    if (library.list[0] && deck === textOf(PRESET_DECKS[0])) deck = textOf(library.list[0]);
+  });
+  const deckOptions = $derived<[string, string][]>([
+    ...library.list.map((d): [string, string] => [d.id, m.setup_yours({ name: d.name })]),
+    ...PRESET_DECKS.map((d): [string, string] => [d.id, m.setup_preset({ name: d.name })]),
+  ]);
   let copied = $state(false);
   const known = $derived(new Set(game.pool.map((c) => c.name)));
   const unknown = $derived(
@@ -28,9 +38,11 @@
 
   let preset = $state('');
   $effect(() => {
-    if (!preset) return;
-    const found = decks.all().find(([k]) => k === preset);
-    if (found) deck = found[1];
+    const id = preset;
+    if (!id) return;
+    void library.get(id).then((d) => {
+      if (d) deck = textOf(d);
+    });
     preset = '';
   });
   async function copy() {
@@ -81,7 +93,7 @@
       </Field>
     </div>
     <div class="row">
-      <Select bind:value={preset} placeholder={m.online_deck_pick()} options={decks.all().map(([name]) => [name, name])} />
+      <Select bind:value={preset} placeholder={m.online_deck_pick()} options={deckOptions} />
       <Button size="s" onclick={() => (deck = game.randomDeck())}>{m.online_random()}</Button>
       <Button size="s" title={m.online_random_commander_title()} onclick={() => (deck = game.randomDeck(true))}>{m.online_random_commander()}</Button>
     </div>

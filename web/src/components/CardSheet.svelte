@@ -2,6 +2,7 @@
   // A card up close (phones): the image large, what's going on with it (targets, layers, why it
   // can't be played), and everything it can do now as big buttons. Or a zone's cards (a
   // graveyard, exile): tap one to see it.
+  import SymbolText from '#lib/kit/SymbolText.svelte';
   import Dialog from '#lib/kit/Dialog.svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { cardInfo, findObj } from '../lib/cardinfo';
@@ -38,17 +39,17 @@
 {:else if o}
   <Dialog title={o.name ?? m.sheet_hidden_card()} size="s" onclose={close}>
     <div class="card-up">
-      {#if o.img}<img src={o.img} alt={o.name} />{:else}<pre>{o.text}</pre>{/if}
+      {#if o.img}<img src={o.img} alt={o.name} />{:else}<pre><SymbolText text={o.text} /></pre>{/if}
     </div>
     {#if info.length}
       <div class="info">
-        {#each info as l, i (i)}<div class="il {l.k}">{l.t}{#if l.r}<span class="r">§{l.r}</span>{/if}</div>{/each}
+        {#each info as l, i (i)}<div class="il {l.k}"><SymbolText text={l.t} />{#if l.r}<span class="r">§{l.r}</span>{/if}</div>{/each}
       </div>
     {/if}
     {#if sorted.length}
       <div class="acts">
         {#each sorted as a (a.i)}
-          <button class:mana={a.cat === 'mana'} class:main={a.cat !== 'mana'} onclick={() => act(a.i)}>{a.label}</button>
+          <button class:mana={a.cat === 'mana'} class:main={a.cat !== 'mana'} onclick={() => act(a.i)}><SymbolText text={a.label} /></button>
         {/each}
       </div>
     {/if}

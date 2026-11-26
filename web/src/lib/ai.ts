@@ -19,7 +19,19 @@ export interface Choice {
 
 const power = (o: Obj) => o.power ?? 0;
 const toughness = (o: Obj) => (o.toughness ?? 0) - o.damage;
-const opp = (s: Seat): Seat => (s === 0 ? 1 : 0);
+/** The opponent it plays against (n players): the living one with the least life (finishing one
+ * player beats spreading damage), ties to the next in turn order. */
+const target = (state: State, me: Seat): Seat => {
+  const n = state.players.length;
+  let best = (me + 1) % n;
+  for (let k = 1; k < n; k++) {
+    const s = (me + k) % n;
+    const p = state.players[s];
+    if (p.lost) continue;
+    if (state.players[best].lost || p.life < state.players[best].life) best = s;
+  }
+  return best;
+};
 const isCreature = (o: Obj) => /Creature/.test(o.types);
 
 const FRIENDLY = /gets \+|gains? (flying|indestructible|hexproof|trample|first strike|lifelink)|untap|regenerate|\+1\/\+1 counter|return .* to its owner's hand.*you control/i;
@@ -48,8 +60,9 @@ export function chooseFor(state: State, me: Seat, pool: Map<string, PoolCard>, f
   const mine = (o: Obj) => o.controller === me;
   const theirs = state.battlefield.filter((o) => !mine(o) && isCreature(o));
   const ours = state.battlefield.filter((o) => mine(o) && isCreature(o));
+  const foe = target(state, me);
   const myLife = state.players[me].life;
-  const theirLife = state.players[opp(me)].life;
+  const theirLife = state.players[foe].life;
   const damageOf = (o: Obj | undefined) => parseInt(/deals (\d+) damage/i.exec(o?.text ?? '')?.[1] ?? '0');
 
   switch (p.type) {
@@ -154,21 +167,21 @@ export function chooseFor(state: State, me: Seat, pool: Map<string, PoolCard>, f
       const picks = opts.filter((o) => o.cat === 'pick');
       const ownerOf = (o: Option): Seat | null => {
         if (!o.obj) return null;
-        if (o.obj === 'p0' || o.obj === 'p1') return Number(o.obj[1]) as Seat;
+        if (/^p\d+$/.test(o.obj)) return Number(o.obj.slice(1)) as Seat;
         return find(o.obj)?.controller ?? null;
       };
-      const want = friendly ? me : opp(me);
+      const want = friendly ? me : foe;
       const side = picks.filter((o) => ownerOf(o) === want);
-      const name = (o: Option) => (o.obj === 'p0' || o.obj === 'p1' ? `Player ${+o.obj[1] + 1}` : (find(o.obj)?.name ?? 'it'));
+      const name = (o: Option) => (o.obj && /^p\d+$/.test(o.obj) ? `Player ${+o.obj.slice(1) + 1}` : (find(o.obj)?.name ?? 'it'));
       // Damage: face when lethal; else the best creature it kills; else face.
       if (dmg && !friendly) {
-        const face = side.find((o) => o.obj === `p${opp(me)}`);
-        if (face && dmg >= theirLife) return { i: face.i, why: `Aiming at Player ${opp(me) + 1} for the win` };
+        const face = side.find((o) => o.obj === `p${foe}`);
+        if (face && dmg >= theirLife) return { i: face.i, why: `Aiming at Player ${foe + 1} for the win` };
         const kill = side
           .filter((o) => { const c = find(o.obj); return c && isCreature(c) && toughness(c) <= dmg; })
           .sort((a, b) => worth(find(b.obj)) - worth(find(a.obj)))[0];
         if (kill) return { i: kill.i, why: `Aiming at ${name(kill)}` };
-        if (face) return { i: face.i, why: `Aiming at Player ${opp(me) + 1}` };
+        if (face) return { i: face.i, why: `Aiming at Player ${foe + 1}` };
       }
       const ranked = side.sort((a, b) => worth(find(b.obj)) - worth(find(a.obj)));
       const pick = ranked[0] ?? picks[0];
