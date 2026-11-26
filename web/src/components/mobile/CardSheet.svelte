@@ -2,7 +2,8 @@
   // A card up close (phones): the image large, what's going on with it (targets, layers, why it
   // can't be played), and everything it can do now as big buttons. Or a zone's cards (a
   // graveyard, exile): tap one to see it.
-  import Sheet from './Sheet.svelte';
+  import Dialog from '#lib/kit/Dialog.svelte';
+  import { m } from '#lib/paraglide/messages.js';
   import { cardInfo, findObj } from '../../lib/cardinfo';
   import { game } from '../../lib/game.svelte';
   import { ui } from '../../lib/ui.svelte';
@@ -23,19 +24,19 @@
 </script>
 
 {#if ui.sheetCards && !ui.sheetCard}
-  <Sheet title={ui.sheetCards.title} onclose={close}>
+  <Dialog title={ui.sheetCards.title} size="s" onclose={close}>
     <div class="grid">
       {#each ui.sheetCards.cards as c (c.key)}
         <button class="thumb" onclick={() => { const list = ui.sheetCards; ui.sheetCard = c.id; ui.sheetCards = list; }}>
           {#if c.img}<img src={c.img} alt={c.name} loading="lazy" />{:else}<span>{c.name}</span>{/if}
         </button>
       {:else}
-        <p class="hint">Empty.</p>
+        <p class="hint">{m.sheet_empty()}</p>
       {/each}
     </div>
-  </Sheet>
+  </Dialog>
 {:else if o}
-  <Sheet title={o.name ?? 'Hidden card'} onclose={close}>
+  <Dialog title={o.name ?? m.sheet_hidden_card()} size="s" onclose={close}>
     <div class="card-up">
       {#if o.img}<img src={o.img} alt={o.name} />{:else}<pre>{o.text}</pre>{/if}
     </div>
@@ -54,7 +55,7 @@
     {#if ui.sheetCards}
       <button class="back" onclick={() => (ui.sheetCard = null)}>← {ui.sheetCards.title}</button>
     {/if}
-  </Sheet>
+  </Dialog>
 {/if}
 
 <style>

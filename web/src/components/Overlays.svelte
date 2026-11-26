@@ -1,6 +1,7 @@
 <script lang="ts">
   // The popover menu (several actions of one card, a graveyard or exile), the card preview, the
   // banner and errors.
+  import { topLayer } from '#lib/kit/topLayer.ts';
   import Card from './Card.svelte';
   import CardZoom from './CardZoom.svelte';
   import { settings } from '../lib/settings.svelte';
@@ -37,6 +38,7 @@
 
 {#if ui.zoom && !(settings.zoomCards && ui.zoom.el)}
   <div
+    use:topLayer={ui.zoom.id}
     class="zoom"
     bind:this={zoomEl}
     style:left={ui.zoom.x !== undefined ? `${ui.zoom.x}px` : ui.zoom.left ? 'auto' : 'calc(var(--left-w) + 10px)'}
@@ -58,7 +60,7 @@
 <div id="banner"></div>
 
 {#if game.error}
-  <button class="error" class:notice={game.notice} onclick={() => game.showError('')}>{game.error}</button>
+  <button use:topLayer={game.error} class="error" class:notice={game.notice} onclick={() => game.showError('')}>{game.error}</button>
 {/if}
 
 <style>
@@ -91,8 +93,7 @@
   .zoom {
     position: fixed;
     pointer-events: none;
-    /* Above the dialogs (.modal is 50): a card hovered in a choice is previewed over it. */
-    z-index: 55;
+    /* In the top layer (use:topLayer): a card hovered in a dialog is previewed over it. */
     width: 290px;
     background: var(--panel);
     border: 1px solid var(--line);

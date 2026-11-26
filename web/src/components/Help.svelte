@@ -1,66 +1,89 @@
 <script lang="ts">
-  // Keyboard shortcuts and a short how-to.
+  // How to play, and the keyboard: the shortcuts the screens in force declare (lib/kit/keys.svelte.ts).
+  import Dialog from '#lib/kit/Dialog.svelte';
+  import { keys } from '#lib/kit/keys.svelte.ts';
+  import { m } from '#lib/paraglide/messages.js';
   import { ui } from '../lib/ui.svelte';
 
-  const KEYS: [string, string][] = [
-    ['Space', 'Pass priority / confirm (the big button)'],
-    ['Ctrl+Z / Ctrl+Shift+Z', 'Undo / redo your last decision (when rewinds are on)'],
-    ['H', 'History mode: watch the game so far'],
-    ['← →  Home End', 'In history: step, start, now'],
-    ['Space', 'In history: play / pause'],
-    ['D', 'Engine panel (timeline, continuation stack, trace, inspector)'],
-    ['N', 'New game'],
-    ['B', 'Deck builder'],
-    ['S', 'Game statistics'],
-    ['?', 'This help'],
-    ['Esc', 'Close a dialog, leave history'],
-  ];
+  const shortcuts = keys.shortcuts();
 </script>
 
-<svelte:window onkeydown={(e) => e.key === 'Escape' && (ui.help = false)} />
-
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="modal" onclick={() => (ui.help = false)}>
-  <div class="box help" onclick={(e) => e.stopPropagation()}>
-    <h2>How to play</h2>
-    <p>Glowing cards can be played: <span class="g">green</span> for actions, <span class="y">yellow</span> for targets and choices. Click one; if it can do several things a menu opens. Right-click any card to inspect its printed and projected (613 layers) definition.</p>
-    <p>Arrows: <span class="y">yellow</span> targets, <span class="r">red</span> attacks, <span class="b">blue</span> blocks. Click a step on the phase track to make auto-pass stop there.</p>
-    <table>
-      <tbody>
-        {#each KEYS as [k, d], i (i)}<tr><td><span class="key">{k}</span></td><td>{d}</td></tr>{/each}
-      </tbody>
-    </table>
-  </div>
-</div>
+<Dialog title={m.help_title()} size="m" onclose={() => (ui.help = false)}>
+  <p>{m.help_glow()}</p>
+  <dl class="legend">
+    <dt>{m.help_legend_glow()}</dt>
+    <dd><span class="sw act"></span>{m.help_legend_action()}</dd>
+    <dd><span class="sw pick"></span>{m.help_legend_target()}</dd>
+    <dt>{m.help_legend_arrows()}</dt>
+    <dd><span class="sw pick"></span>{m.help_legend_target()}</dd>
+    <dd><span class="sw atk"></span>{m.help_legend_attack()}</dd>
+    <dd><span class="sw blk"></span>{m.help_legend_block()}</dd>
+  </dl>
+  <p>{m.help_stops()}</p>
+  <h3>{m.help_keys()}</h3>
+  <table>
+    <tbody>
+      {#each shortcuts as s, i (i)}<tr><td><kbd>{s.keys}</kbd></td><td>{s.label}</td></tr>{/each}
+    </tbody>
+  </table>
+</Dialog>
 
 <style>
-  .help {
-    width: min(620px, 95vw);
-  }
   p {
-    color: var(--muted);
+    margin: 0 0 var(--sp-3);
+    color: var(--text-muted);
+  }
+  h3 {
+    margin: var(--sp-4) 0 var(--sp-2);
+    font-size: var(--fs-l);
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: auto repeat(3, auto) 1fr;
+    align-items: center;
+    gap: var(--sp-1) var(--sp-4);
+    margin: 0 0 var(--sp-3);
+  }
+  dt {
+    grid-column: 1;
+    color: var(--text-muted);
+  }
+  dd {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin: 0;
+  }
+  .sw {
+    width: 14px;
+    height: 4px;
+    border-radius: 2px;
+  }
+  .act {
+    background: var(--ok);
+  }
+  .pick {
+    background: var(--pick);
+  }
+  .atk {
+    background: var(--danger);
+  }
+  .blk {
+    background: var(--block);
   }
   td {
-    padding: 4px 8px;
+    padding: var(--sp-1) var(--sp-2);
+    vertical-align: top;
   }
   td:first-child {
     text-align: right;
     white-space: nowrap;
   }
-  .key {
-    font-size: 12px;
-    padding: 2px 6px;
-  }
-  .g {
-    color: var(--act);
-  }
-  .y {
-    color: var(--pick);
-  }
-  .r {
-    color: var(--atk);
-  }
-  .b {
-    color: var(--blk);
+  kbd {
+    font: inherit;
+    font-size: var(--fs-s);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    padding: 1px 6px;
   }
 </style>

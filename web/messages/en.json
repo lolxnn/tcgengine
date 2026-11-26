@@ -6,5 +6,212 @@
   "landing_play_hint": "Hot seat, against the computer, or online with friends",
   "landing_coverage": "Coverage",
   "landing_coverage_hint": "Which cards and rules the engine plays today",
-  "landing_decks_soon": "Decks, saved games and a new setup screen are on the way."
+  "landing_decks_soon": "Decks, saved games and a new setup screen are on the way.",
+
+  "kit_close": "Close",
+  "kit_dismiss": "Dismiss",
+
+  "common_cancel": "Cancel",
+  "common_close": "Close",
+  "player_n": "Player {n}",
+  "key_space": "Space",
+  "key_esc": "Esc",
+  "key_home_end": "Home End",
+
+  "help_title": "How to play",
+  "help_glow": "Glowing cards can be played. Click one; if it can do several things, a menu opens. Right-click any card to inspect its printed and projected definition (the 613 layers).",
+  "help_legend_glow": "Glows",
+  "help_legend_action": "Actions",
+  "help_legend_target": "Targets and choices",
+  "help_legend_arrows": "Arrows",
+  "help_legend_attack": "Attacks",
+  "help_legend_block": "Blocks",
+  "help_stops": "Click a step on the phase track to make auto-pass stop there.",
+  "help_keys": "Keyboard",
+  "help_key_pass": "Pass priority, or confirm (the big button); hold to pass the turn",
+  "help_key_undo": "Undo / redo your last decision (when rewinds are on)",
+  "help_key_history": "History mode: watch the game so far",
+  "help_key_history_nav": "In history: step, start, now",
+  "help_key_history_play": "In history: play / pause",
+  "help_key_watch": "Watch mode: the computer plays both seats",
+  "help_key_engine": "Engine panel (timeline, continuation stack, trace, inspector)",
+  "help_key_newgame": "New game",
+  "help_key_deckbuilder": "Deck builder",
+  "help_key_stats": "Game statistics",
+  "help_key_report": "Report a problem",
+  "help_key_help": "This help",
+  "help_key_esc": "Close a dialog, leave history",
+
+  "summary_title": "Game statistics",
+  "summary_over": "Game over: {outcome}",
+  "summary_turns": "turns",
+  "summary_decisions": "decisions",
+  "summary_casts": "spells cast",
+  "summary_attackers": "attackers declared",
+  "summary_deaths": "permanents died",
+  "summary_life_lost": "life lost by Player {n}",
+  "summary_life_gained": "life gained by Player {n}",
+  "summary_new_game": "New game",
+  "summary_watch_again": "Watch it again (history)",
+
+  "report_title": "Report a problem",
+  "report_intro": "What doesn't work? The game so far (to replay it) and the decision on screen are attached.",
+  "report_intro_card": "What doesn't work? The game so far (to replay it), the decision on screen and {card} are attached.",
+  "report_the_card": "the card you were looking at",
+  "report_placeholder": "e.g. Ghost Quarter: after paying, only Cancel is left",
+  "report_send": "Send",
+  "report_sending": "Sending…",
+  "report_shortcut": "Ctrl/⌘ + Enter sends",
+  "report_saved": "Thanks: saved as {file}. It has the game, so it can be replayed to this exact moment.",
+  "report_downloaded": "Thanks: downloaded as a file (this server doesn't keep reports). It has the game, so it can be replayed to this exact moment.",
+
+  "online_title": "Play online",
+  "online_name": "Your name",
+  "online_deck_pick": "Deck…",
+  "online_random": "Random",
+  "online_random_commander": "♛ Random",
+  "online_random_commander_title": "A random legal Commander deck",
+  "online_deck": "Deck list",
+  "online_cards": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} card",
+        "countPlural=*": "{count} cards"
+      }
+    }
+  ],
+  "online_cant_play": "We can't play: {cards}",
+  "online_connecting": "Connecting…",
+  "online_join": "Join the room",
+  "online_create": "Create a room",
+  "online_privacy": "Players connect directly to each other, so they see each other's IP address. Hands are hidden by the page only.",
+  "online_link": "The room's link",
+  "online_copy": "Copy link",
+  "online_copied": "Copied",
+  "online_copy_blocked": "The clipboard is blocked here: copy the address bar.",
+  "online_qr": "QR code of the room's link",
+  "online_you": "{name} (you)",
+  "online_start": "Start the game",
+  "online_start_another": "Start another game",
+  "online_leave": "Leave the room",
+
+  "choice_hide": "Hide",
+  "choice_hide_title": "Look at the board (Esc); the decision box brings this back",
+  "choice_decides": "Player {n} decides",
+  "choice_modes_one": "Choose one",
+  "choice_modes_any": "Choose one or more",
+  "choice_triggers": "These trigger at the same time: order them",
+  "choice_counters": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Remove {count} counter",
+        "countPlural=*": "Remove {count} counters"
+      }
+    }
+  ],
+  "choice_counters_one": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Remove {count} counter, all from one permanent",
+        "countPlural=*": "Remove {count} counters, all from one permanent"
+      }
+    }
+  ],
+  "choice_amounts": "How many of {card}'s counters?",
+  "choice_order_top": "Put the cards back on top of the library in any order",
+  "choice_order_bottom": "Put the cards on the bottom of the library in any order",
+  "choice_order_bottom_upto": "Put any number of the cards on the bottom of the library in any order",
+  "choice_order_any": "Choose the cards in order",
+  "choice_order_hint_top": [
+    {
+      "declarations": ["input device"],
+      "selectors": ["device"],
+      "match": {
+        "device=touch": "Tap the cards in order, top card first.",
+        "device=*": "Click the cards in order, top card first."
+      }
+    }
+  ],
+  "choice_order_hint_bottom": [
+    {
+      "declarations": ["input device"],
+      "selectors": ["device"],
+      "match": {
+        "device=touch": "Tap the cards in order; the last one goes to the very bottom.",
+        "device=*": "Click the cards in order; the last one goes to the very bottom."
+      }
+    }
+  ],
+  "choice_order_hint_any": [
+    {
+      "declarations": ["input device"],
+      "selectors": ["device"],
+      "match": {
+        "device=touch": "Tap the cards in order.",
+        "device=*": "Click the cards in order."
+      }
+    }
+  ],
+  "choice_group_yours": "Yours",
+  "choice_group_others": "Others",
+  "choice_group_player": "Player {n}'s",
+  "choice_slot_top": "Top",
+  "choice_slot_bottom": "Bottom",
+  "choice_slot_from_top": [
+    {
+      "declarations": ["input n", "local nth = n: plural type=ordinal"],
+      "selectors": ["nth"],
+      "match": {
+        "nth=one": "{n}st from top",
+        "nth=two": "{n}nd from top",
+        "nth=few": "{n}rd from top",
+        "nth=*": "{n}th from top"
+      }
+    }
+  ],
+  "choice_slot_from_bottom": [
+    {
+      "declarations": ["input n", "local nth = n: plural type=ordinal"],
+      "selectors": ["nth"],
+      "match": {
+        "nth=one": "{n}st from bottom",
+        "nth=two": "{n}nd from bottom",
+        "nth=few": "{n}rd from bottom",
+        "nth=*": "{n}th from bottom"
+      }
+    }
+  ],
+  "choice_earlier": "Earlier",
+  "choice_later": "Later",
+  "choice_fewer": "Fewer",
+  "choice_more": "More",
+  "choice_of": "of {have}",
+  "choice_cant_choose": "Can't be chosen now",
+  "choice_triggers_hint": "Arrange them: the first resolves first (it goes on the stack last).",
+  "choice_resolves_first": "Resolves first",
+  "choice_resolves_last": "Resolves last",
+  "choice_search": "Search {count} choices…",
+  "choice_narrow": "Type to narrow the list.",
+  "choice_counters_count": "{taken} / {count} counters",
+  "choice_selected": "{n} / {count} selected",
+  "choice_reset": "Reset",
+  "choice_skip": "Skip",
+  "choice_none": "None",
+  "choice_confirm": "Confirm",
+  "choice_confirm_more": "Confirm ({n} more)",
+
+  "newgame_title": "New game",
+  "deckbuilder_title": "Deck builder",
+
+  "sheet_menu": "Menu",
+  "sheet_turn": "Turn {turn}",
+  "sheet_phases": "Phases and auto-pass stops",
+  "sheet_empty": "Empty.",
+  "sheet_hidden_card": "Hidden card"
 }

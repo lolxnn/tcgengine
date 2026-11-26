@@ -4,6 +4,10 @@
   // /api/report keeps it (src/routes/api/report/+server.ts: in reports/ under `vite dev`, on a
   // deployed server only when it's configured to); otherwise it's downloaded as a file instead.
   import { resolve } from '$app/paths';
+  import Button from '#lib/kit/Button.svelte';
+  import Dialog from '#lib/kit/Dialog.svelte';
+  import TextArea from '#lib/kit/TextArea.svelte';
+  import { m } from '#lib/paraglide/messages.js';
   import { game } from '../lib/game.svelte';
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -14,7 +18,10 @@
   // The card under the pointer when the report was opened (it's often what the report is about).
   const card = ui.zoom ? { id: ui.zoom.id, name: ui.zoom.name } : ui.sheetCard ? { id: ui.sheetCard, name: '' } : null;
   let area: HTMLTextAreaElement | undefined = $state();
-  $effect(() => area?.focus());
+  // After the dialog has opened (and placed its own focus).
+  $effect(() => {
+    if (area) requestAnimationFrame(() => area?.focus());
+  });
 
   function build() {
     const s = game.state;
@@ -73,58 +80,42 @@
   function close() {
     ui.report = false;
   }
-  function onKey(e: KeyboardEvent) {
-    if (e.key === 'Escape') close();
-    else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) send();
+  // Ctrl/⌘ + Enter sends, from the text area too.
+  function onkey(e: KeyboardEvent) {
+    if (e.key !== 'Enter' || !(e.metaKey || e.ctrlKey) || status) return false;
+    void send();
+    return true;
   }
+  const done = $derived(status === 'saved' || status === 'downloaded');
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="modal report" onclick={close} onkeydown={onKey}>
-  <div class="box" role="dialog" tabindex="-1" aria-label="Report a problem" onclick={(e) => e.stopPropagation()}>
-    <h2>🐞 Report a problem</h2>
-    {#if status === 'saved' || status === 'downloaded'}
-      <p>
-        Thanks: {status === 'saved' ? 'saved as' : 'downloaded as a file (this server doesn\'t keep reports)'}
-        {#if where}<code>{where}</code>{/if}. It has the game, so it can be replayed to this exact moment.
-      </p>
-      <div class="foot"><button class="go" onclick={close}>Close</button></div>
-    {:else}
-      <p class="hint">What doesn't work? The game so far (to replay it), the decision on screen{card ? `, and ${card.name || 'the card you were looking at'}` : ''} are attached.</p>
-      <textarea bind:this={area} bind:value={text} placeholder="e.g. Ghost Quarter: after paying, only Cancel is left" rows="6"></textarea>
-      <div class="foot">
-        <button class="go" disabled={!text.trim() || status === 'sending'} onclick={send}>{status === 'sending' ? 'Sending…' : 'Send'}</button>
-        <button onclick={close}>Cancel</button>
-        <span class="hint">Ctrl/⌘ + Enter sends</span>
-      </div>
-    {/if}
-  </div>
-</div>
+{#snippet footer()}
+  {#if done}
+    <Button variant="primary" onclick={close}>{m.common_close()}</Button>
+  {:else}
+    <Button variant="primary" busy={status === 'sending'} disabled={!text.trim()} onclick={send}>
+      {status === 'sending' ? m.report_sending() : m.report_send()}
+    </Button>
+    <Button variant="quiet" onclick={close}>{m.common_cancel()}</Button>
+    <span class="hint">{m.report_shortcut()}</span>
+  {/if}
+{/snippet}
+
+<Dialog title={m.report_title()} size="m" onclose={close} {onkey} {footer}>
+  {#if done}
+    <p>{status === 'saved' ? m.report_saved({ file: where }) : m.report_downloaded()}</p>
+  {:else}
+    <p class="hint">{card ? m.report_intro_card({ card: card.name || m.report_the_card() }) : m.report_intro()}</p>
+    <TextArea bind:element={area} bind:value={text} placeholder={m.report_placeholder()} rows={6} />
+  {/if}
+</Dialog>
 
 <style>
-  .report .box {
-    width: min(620px, 94vw);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  p {
+    margin: 0 0 var(--sp-3);
   }
-  textarea {
-    width: 100%;
-    font: inherit;
-    min-height: 120px;
-  }
-  .foot {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .go {
-    font-weight: 800;
-    background: #4d3c17;
-    border-color: var(--pick);
-  }
-  code {
-    font-size: 12px;
+  .hint {
+    color: var(--text-muted);
+    font-size: var(--fs-s);
   }
 </style>

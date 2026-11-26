@@ -1,0 +1,245 @@
+<script lang="ts">
+  // Every kit component in every state (docs/architectures/web.md §6): where a new component, or a
+  // change to one, is looked at, in the dark theme and at phone width. Development only (a built
+  // server answers 404: hooks.server.ts); its labels are for developers and stay English.
+  import Button from '#lib/kit/Button.svelte';
+  import Checkbox from '#lib/kit/Checkbox.svelte';
+  import Dialog from '#lib/kit/Dialog.svelte';
+  import Field from '#lib/kit/Field.svelte';
+  import IconButton from '#lib/kit/IconButton.svelte';
+  import { keys, useKeys } from '#lib/kit/keys.svelte.ts';
+  import NumberInput from '#lib/kit/NumberInput.svelte';
+  import Panel from '#lib/kit/Panel.svelte';
+  import Select from '#lib/kit/Select.svelte';
+  import TextArea from '#lib/kit/TextArea.svelte';
+  import TextInput from '#lib/kit/TextInput.svelte';
+  import { toast } from '#lib/kit/toast.svelte.ts';
+
+  const COLORS = [
+    ['Surfaces', ['--surface-0', '--surface-1', '--surface-2', '--surface-sunken', '--control', '--control-hover']],
+    ['Lines and text', ['--line', '--line-strong', '--text', '--text-muted']],
+    ['Accent and states', ['--accent', '--accent-surface', '--accent-text', '--ok', '--pick', '--danger', '--danger-surface', '--block']],
+    ['Seats', ['--seat-0', '--seat-1', '--seat-2', '--seat-3', '--seat-4', '--seat-5', '--seat-6', '--seat-7']],
+    ['Mana', ['--mana-w', '--mana-u', '--mana-b', '--mana-r', '--mana-g', '--mana-c']],
+  ] as const;
+
+  let text = $state('');
+  let search = $state('');
+  let num = $state<number | null>(7);
+  let area = $state('4 Shock\n20 Mountain');
+  let choice = $state('ai');
+  let on = $state(true);
+  let box = $state(false);
+  let pressed = $state(false);
+  type Shown = '' | 's' | 'm' | 'l' | 'full' | 'stack' | 'blocking';
+  // `?dialog=m` opens one at once (a link to a state, and screenshots without clicks).
+  let dialog = $state<Shown>((new URLSearchParams(location.search).get('dialog') ?? '') as Shown);
+  let inner = $state(false);
+  let panel = $state(false);
+  let lastKey = $state('');
+
+  // The page's own layer: shows which key reached it (none while a dialog is open).
+  useKeys({
+    down: (e: KeyboardEvent) => {
+      lastKey = e.key;
+      return false;
+    },
+    help: () => [{ keys: 'any', label: 'Shown under "Keyboard" on this page' }],
+  });
+</script>
+
+<svelte:head><title>Kit</title></svelte:head>
+
+<main>
+  <h1>Kit</h1>
+  <p class="muted">Every component of <code>src/lib/kit/</code>, in every state. Resize to phone width (760 px) for the compact forms.</p>
+
+  <section>
+    <h2>Tokens</h2>
+    {#each COLORS as [group, names] (group)}
+      <h3>{group}</h3>
+      <div class="swatches">
+        {#each names as n (n)}<div class="swatch"><span style:background="var({n})"></span><code>{n}</code></div>{/each}
+      </div>
+    {/each}
+    <h3>Type</h3>
+    {#each ['--fs-xs', '--fs-s', '--fs-m', '--fs-l', '--fs-xl', '--fs-2xl'] as f (f)}
+      <div style:font-size="var({f})">{f}: The quick brown fox casts Lightning Bolt</div>
+    {/each}
+    <h3>Spacing</h3>
+    <div class="spaces">
+      {#each ['--sp-1', '--sp-2', '--sp-3', '--sp-4', '--sp-5', '--sp-6'] as s (s)}<div><span style:width="var({s})"></span><code>{s}</code></div>{/each}
+    </div>
+  </section>
+
+  <section>
+    <h2>Button</h2>
+    <div class="row">
+      <Button variant="primary">Primary</Button>
+      <Button>Secondary</Button>
+      <Button variant="quiet">Quiet</Button>
+      <Button variant="danger">Danger</Button>
+      <Button variant="primary" kbd="Space">With a key</Button>
+      <Button busy>Busy</Button>
+      <Button disabled>Disabled</Button>
+    </div>
+    <div class="row">
+      <Button size="s">Small</Button>
+      <Button size="l" variant="primary">Large</Button>
+    </div>
+    <div class="narrow"><Button wide variant="primary">Wide</Button></div>
+    <h3>IconButton</h3>
+    <div class="row">
+      <IconButton label="Play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor" /></svg></IconButton>
+      <IconButton label="Toggle" pressed={pressed} onclick={() => (pressed = !pressed)}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor" /></svg></IconButton>
+      <IconButton label="Disabled" disabled><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" /></svg></IconButton>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fields</h2>
+    <div class="grid">
+      <Field label="TextInput" id="k-text" hint="A hint under it"><TextInput id="k-text" bind:value={text} placeholder="Type here" /></Field>
+      <Field label="Search" id="k-search" hint="Escape clears it"><TextInput id="k-search" search bind:value={search} placeholder="Search cards" /></Field>
+      <Field label="NumberInput" id="k-num"><NumberInput id="k-num" bind:value={num} min={0} /></Field>
+      <Field label="Select" id="k-sel"><Select id="k-sel" bind:value={choice} options={[['human', 'A person'], ['ai', 'The computer'], ['random', 'Random moves']]} /></Field>
+      <Field label="With an error" id="k-err" error="Not a playable card: Black Lotus"><TextInput id="k-err" value="Black Lotus" /></Field>
+      <Field label="Inline" id="k-inl" inline><NumberInput id="k-inl" value={3} /></Field>
+    </div>
+    <Field label="TextArea (mono)" id="k-area"><TextArea id="k-area" mono rows={4} bind:value={area} /></Field>
+    <div class="row">
+      <Checkbox bind:checked={on} toggle label="A toggle (applies at once)" />
+      <Checkbox bind:checked={box} label="A checkbox (part of a form)" />
+    </div>
+  </section>
+
+  <section>
+    <h2>Dialog</h2>
+    <div class="row">
+      <Button onclick={() => (dialog = 's')}>Small</Button>
+      <Button onclick={() => (dialog = 'm')}>Medium, with a footer</Button>
+      <Button onclick={() => (dialog = 'l')}>Large, centered</Button>
+      <Button onclick={() => (dialog = 'full')}>Full on a phone</Button>
+      <Button onclick={() => (dialog = 'stack')}>Stacked</Button>
+      <Button onclick={() => (dialog = 'blocking')}>Not dismissable</Button>
+    </div>
+    <p class="muted">The last key the page itself received: <code>{lastKey || '—'}</code> (a dialog holds it back; {keys.blocked ? 'blocked now' : 'not blocked now'}).</p>
+    <h2>Panel</h2>
+    <Button onclick={() => (panel = !panel)}>{panel ? 'Close' : 'Open'} the panel</Button>
+    <h2>Toast</h2>
+    <div class="row">
+      <Button onclick={() => toast.show('Deck saved')}>A notice</Button>
+      <Button variant="danger" onclick={() => toast.error('The engine stopped: the game is kept, reload to play on.')}>An error</Button>
+    </div>
+  </section>
+</main>
+
+{#snippet footer()}
+  <Button variant="primary" onclick={() => (dialog = '')}>Confirm</Button>
+  <Button variant="quiet" onclick={() => (dialog = '')}>Cancel</Button>
+{/snippet}
+
+{#if dialog === 's'}
+  <Dialog title="A small dialog" size="s" onclose={() => (dialog = '')}><p>Escape, the backdrop or ✕ closes it.</p></Dialog>
+{:else if dialog === 'm'}
+  <Dialog title="With a footer" size="m" onclose={() => (dialog = '')} {footer}>
+    {#each Array(12) as _, i (i)}<p>A line of content, number {i + 1}: the body scrolls, the footer stays.</p>{/each}
+  </Dialog>
+{:else if dialog === 'l'}
+  <Dialog title="Large and centered" size="l" align="center" onclose={() => (dialog = '')}><p>For a question that stands on its own.</p></Dialog>
+{:else if dialog === 'full'}
+  <Dialog title="The whole screen on a phone" size="xl" full onclose={() => (dialog = '')} {footer}><p>On a large screen, an extra-large dialog.</p></Dialog>
+{:else if dialog === 'stack'}
+  <Dialog title="Under" size="m" onclose={() => (dialog = '')}>
+    <p>Open another over it; Escape closes the top one first.</p>
+    <Button onclick={() => (inner = true)}>Open another</Button>
+    <Button onclick={() => toast.show('A toast over two dialogs')}>A toast over it</Button>
+  </Dialog>
+{:else if dialog === 'blocking'}
+  <Dialog title="Not dismissable" size="s" dismiss={false} onclose={() => (dialog = '')} {footer}>
+    <p>No ✕ and no backdrop: its buttons decide (Escape still calls onclose, which may put it aside).</p>
+  </Dialog>
+{/if}
+{#if inner}
+  <Dialog title="Over" size="s" align="center" onclose={() => (inner = false)}><p>The one on top.</p></Dialog>
+{/if}
+{#if panel}
+  <Panel title="A panel" onclose={() => (panel = false)}>
+    <p>The page beside it stays live: type in a field, press keys.</p>
+  </Panel>
+{/if}
+
+<style>
+  main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: var(--sp-5) var(--sp-4) 120px;
+    height: 100vh;
+    overflow: auto;
+  }
+  section {
+    margin: var(--sp-6) 0;
+  }
+  h1 {
+    font-size: var(--fs-2xl);
+  }
+  h2 {
+    font-size: var(--fs-xl);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: var(--sp-2);
+  }
+  h3 {
+    font-size: var(--fs-m);
+    color: var(--text-muted);
+    margin: var(--sp-4) 0 var(--sp-2);
+  }
+  .muted {
+    color: var(--text-muted);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+    margin: var(--sp-2) 0;
+  }
+  .narrow {
+    max-width: 280px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-4);
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--sp-2);
+  }
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+  .swatch span {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+  }
+  .spaces div {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin: var(--sp-1) 0;
+  }
+  .spaces span {
+    height: 12px;
+    background: var(--accent);
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: var(--fs-s);
+  }
+</style>

@@ -5,6 +5,7 @@
   // keep itself open or hide its neighbors from the cursor.
   import { untrack } from 'svelte';
   import { Spring } from 'svelte/motion';
+  import { topLayer } from '#lib/kit/topLayer.ts';
   import { cardInfo } from '../lib/cardinfo';
   import { game } from '../lib/game.svelte';
   import { reducedMotion, settings } from '../lib/settings.svelte';
@@ -127,7 +128,7 @@
 <svelte:window bind:innerWidth={iw} bind:innerHeight={ih} onpointermove={move} onblur={() => (ui.zoom = null)} />
 
 {#if shown}
-  <div class="cardzoom" style:left="{at.current.x - w / 2}px" style:top="{at.current.y}px" style:width="{w}px" style:opacity={Math.min(1, o * 2)}>
+  <div class="cardzoom" use:topLayer={shown.id} style:left="{at.current.x - w / 2}px" style:top="{at.current.y}px" style:width="{w}px" style:opacity={Math.min(1, o * 2)}>
     <div
       class="face"
       style:height="{h}px"
@@ -151,8 +152,7 @@
 <style>
   .cardzoom {
     position: fixed;
-    /* Above the dialogs and menus, and never in the cursor's way. */
-    z-index: 55;
+    /* In the top layer (use:topLayer), over any dialog, and never in the cursor's way. */
     pointer-events: none;
   }
   .face {

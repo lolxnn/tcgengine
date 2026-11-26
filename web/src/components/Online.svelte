@@ -1,6 +1,14 @@
 <script lang="ts">
-  // The online lobby: your name and deck, the room's link, who is here, Start.
+  // The online lobby: your name and deck, the room's link, who is here, Start. (Its deck choice
+  // becomes the setup's in docs/architectures/web.md phase 5.)
   import { renderSVG } from 'uqr';
+  import Button from '#lib/kit/Button.svelte';
+  import Dialog from '#lib/kit/Dialog.svelte';
+  import Field from '#lib/kit/Field.svelte';
+  import Select from '#lib/kit/Select.svelte';
+  import TextArea from '#lib/kit/TextArea.svelte';
+  import TextInput from '#lib/kit/TextInput.svelte';
+  import { m } from '#lib/paraglide/messages.js';
   import CommanderPick from './CommanderPick.svelte';
   import { game } from '../lib/game.svelte';
   import { commandersOf, decks, deckSize, parseDeck } from '../lib/decks.svelte';
@@ -18,19 +26,20 @@
   // The room's link, to scan with the other player's phone.
   const qr = $derived(online.roomId ? renderSVG(online.link, { border: 3 }) : '');
 
-  function pick(e: Event) {
-    const sel = e.currentTarget as HTMLSelectElement;
-    const found = decks.all().find(([k]) => k === sel.value);
+  let preset = $state('');
+  $effect(() => {
+    if (!preset) return;
+    const found = decks.all().find(([k]) => k === preset);
     if (found) deck = found[1];
-    sel.value = '';
-  }
+    preset = '';
+  });
   async function copy() {
     try {
       await navigator.clipboard.writeText(online.link);
       copied = true;
       setTimeout(() => (copied = false), 1500);
     } catch {
-      game.showError('The clipboard is blocked here: copy the address bar.');
+      game.showError(m.online_copy_blocked());
     }
   }
   // The board takes over when the game starts.
@@ -39,87 +48,98 @@
     if (online.stage === 'playing' && was !== 'playing') ui.online = false;
     was = online.stage;
   });
+  const close = () => (ui.online = false);
+  const choosing = $derived(online.stage === 'off' || online.stage === 'joining');
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="modal" onclick={() => (ui.online = false)}>
-  <div class="box" onclick={(e) => e.stopPropagation()}>
-    <h2>Play online</h2>
-    {#if online.stage === 'off' || online.stage === 'joining'}
-      <div class="row">
-        <label>Your name <input id="online-name" bind:value={online.name} maxlength="24" /></label>
-        <select onchange={pick}>
-          <option value="">Deck…</option>
-          {#each decks.all() as [name] (name)}<option>{name}</option>{/each}
-        </select>
-        <button onclick={() => (deck = game.randomDeck())}>Random</button>
-        <button onclick={() => (deck = game.randomDeck(true))} title="A random legal Commander deck">♛ Random</button>
-      </div>
-      <textarea id="online-deck" bind:value={deck}></textarea>
-      <CommanderPick bind:text={deck} />
-      <div class="hint">
-        {deckSize(parseDeck(deck))} cards{#if unknown.length} · <span class="warn">we can't play: {unknown.join(', ')}</span>{/if}
-      </div>
-      {#if online.error}<div class="warn">{online.error}</div>{/if}
-      <div class="row">
-        <button
-          id="online-go"
-          class="go"
-          disabled={online.stage === 'joining' || game.loading || !!unknown.length}
-          onclick={() => (invited ? online.join(invited, deck) : online.create(deck))}
-        >
-          {online.stage === 'joining' ? 'Connecting…' : invited ? 'Join the room' : 'Create a room'}
-        </button>
-        <button onclick={() => (ui.online = false)}>Cancel</button>
-      </div>
-      <div class="hint">
-        Players connect directly to each other, so they see each other's IP address. Hands are hidden by the page only.
-      </div>
-    {:else}
-      <div class="row"><input class="link" readonly value={online.link} /><button onclick={copy}>{copied ? 'Copied' : 'Copy link'}</button></div>
-      <!-- (Until someone has joined.) -->
-      {#if online.members.length < 2}<div class="qr" role="img" aria-label="QR code of the room's link">{@html qr}</div>{/if}
-      <ul>
-        {#each online.members as [id, m] (id)}
-          <li>
-            <span class="dot" class:on={id === online.me || online.connected.has(id)}></span>
-            <b>{m.name}</b>{id === online.me ? ' (you)' : ''} <span class="hint">{deckSize(parseDeck(m.deck))} cards{#each commandersOf(m.deck) as c (c)} · ♛ {c}{/each}</span>
-          </li>
-        {/each}
-      </ul>
-      {#if online.blocked}<div class="hint">{online.blocked}</div>{/if}
-      <div class="row">
-        <button id="online-start" class="go" disabled={!!online.blocked} onclick={() => online.start()}>
-          {online.stage === 'playing' ? 'Start another game' : 'Start the game'}
-        </button>
-        <button onclick={() => (ui.online = false)}>Close</button>
-        <button onclick={() => online.leave()}>Leave the room</button>
-      </div>
-    {/if}
-  </div>
-</div>
+{#snippet footer()}
+  {#if choosing}
+    <Button
+      id="online-go"
+      variant="primary"
+      busy={online.stage === 'joining'}
+      disabled={game.loading || !!unknown.length}
+      onclick={() => (invited ? online.join(invited, deck) : online.create(deck))}
+    >
+      {online.stage === 'joining' ? m.online_connecting() : invited ? m.online_join() : m.online_create()}
+    </Button>
+    <Button variant="quiet" onclick={close}>{m.common_cancel()}</Button>
+  {:else}
+    <Button id="online-start" variant="primary" disabled={!!online.blocked} onclick={() => online.start()}>
+      {online.stage === 'playing' ? m.online_start_another() : m.online_start()}
+    </Button>
+    <Button onclick={close}>{m.common_close()}</Button>
+    <Button variant="danger" onclick={() => online.leave()}>{m.online_leave()}</Button>
+  {/if}
+{/snippet}
+
+<Dialog title={m.online_title()} size="m" full onclose={close} {footer}>
+  {#if choosing}
+    <div class="row">
+      <Field label={m.online_name()} id="online-name">
+        <TextInput id="online-name" bind:value={online.name} maxlength={24} />
+      </Field>
+    </div>
+    <div class="row">
+      <Select bind:value={preset} placeholder={m.online_deck_pick()} options={decks.all().map(([name]) => [name, name])} />
+      <Button size="s" onclick={() => (deck = game.randomDeck())}>{m.online_random()}</Button>
+      <Button size="s" title={m.online_random_commander_title()} onclick={() => (deck = game.randomDeck(true))}>{m.online_random_commander()}</Button>
+    </div>
+    <Field label={m.online_deck()} id="online-deck">
+      <TextArea id="online-deck" mono rows={10} bind:value={deck} />
+    </Field>
+    <CommanderPick bind:text={deck} />
+    <p class="hint">
+      {m.online_cards({ count: deckSize(parseDeck(deck)) })}{#if unknown.length} · <span class="warn">{m.online_cant_play({ cards: unknown.join(', ') })}</span>{/if}
+    </p>
+    {#if online.error}<p class="warn">{online.error}</p>{/if}
+    <p class="hint">{m.online_privacy()}</p>
+  {:else}
+    <div class="row">
+      <TextInput readonly value={online.link} aria-label={m.online_link()} />
+      <Button onclick={copy}>{copied ? m.online_copied() : m.online_copy()}</Button>
+    </div>
+    <!-- (Until someone has joined.) -->
+    {#if online.members.length < 2}<div class="qr" role="img" aria-label={m.online_qr()}>{@html qr}</div>{/if}
+    <ul>
+      {#each online.members as [id, mem] (id)}
+        <li>
+          <span class="dot" class:on={id === online.me || online.connected.has(id)}></span>
+          <b>{id === online.me ? m.online_you({ name: mem.name }) : mem.name}</b>
+          <span class="hint">{m.online_cards({ count: deckSize(parseDeck(mem.deck)) })}{#each commandersOf(mem.deck) as c (c)} · ♛ {c}{/each}</span>
+        </li>
+      {/each}
+    </ul>
+    {#if online.blocked}<p class="hint">{online.blocked}</p>{/if}
+  {/if}
+</Dialog>
 
 <style>
   .row {
     display: flex;
-    gap: 8px;
-    align-items: center;
+    gap: var(--sp-2);
+    align-items: end;
     flex-wrap: wrap;
-    margin: 8px 0;
+    margin: 0 0 var(--sp-3);
   }
-  textarea {
-    width: 100%;
-    height: 220px;
-    font: 12px/1.45 ui-monospace, monospace;
-  }
-  .link {
+  .row > :global(:first-child) {
     flex: 1;
     min-width: 200px;
   }
+  p {
+    margin: var(--sp-2) 0;
+  }
+  .hint {
+    color: var(--text-muted);
+    font-size: var(--fs-s);
+  }
+  .warn {
+    color: var(--danger);
+  }
   .qr {
     width: min(220px, 55vh, 70vw);
-    margin: 8px auto;
-    border-radius: 8px;
+    margin: var(--sp-2) auto;
+    border-radius: var(--radius-m);
     overflow: hidden;
   }
   .qr > :global(svg) {
@@ -127,31 +147,24 @@
     width: 100%;
     height: auto;
   }
-  .go {
-    background: #4d3c17;
-    border-color: var(--p0);
-    font-weight: 700;
-    padding: 7px 18px;
-  }
   ul {
     list-style: none;
     padding: 0;
+    margin: var(--sp-3) 0;
   }
   li {
-    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-1) 0;
   }
   .dot {
-    display: inline-block;
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #666;
-    margin-right: 6px;
+    background: var(--line-strong);
   }
   .dot.on {
-    background: #5fbf6a;
-  }
-  .warn {
-    color: var(--atk);
+    background: var(--ok);
   }
 </style>

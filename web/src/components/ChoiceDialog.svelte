@@ -4,6 +4,10 @@
   // the order of cards (401.4) or of triggered abilities (603.3b). Decisions made on the board
   // (priority, targets, attackers, blockers, mana) stay in the decision box. The engine asks one
   // pick at a time; the dialog collects them and sends them in order (game.answerSequence).
+  import Button from '#lib/kit/Button.svelte';
+  import Dialog from '#lib/kit/Dialog.svelte';
+  import TextInput from '#lib/kit/TextInput.svelte';
+  import { m } from '#lib/paraglide/messages.js';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
   import { zoomable } from '../lib/zoom';
@@ -13,13 +17,10 @@
   const p = $derived(s?.pending ?? null);
   const frame = $derived(p?.frame ?? null);
   const open = $derived(!!frame && !!s && !game.history && !game.locked && !game.passTurn && ui.dialogHidden !== s.answers);
-  $effect(() => {
-    ui.choiceOpen = open;
-  });
   const cancel = $derived(p?.options.find((o) => o.cat === 'cancel'));
   const done = $derived(p?.options.find((o) => o.cat === 'done'));
   // Phones are tapped, not clicked.
-  const verb = $derived(ui.touch || ui.compact ? 'Tap' : 'Click');
+  const device = $derived(ui.touch || ui.compact ? 'touch' : 'mouse');
 
   // The instruction under the source's name.
   const prompt = $derived.by(() => {
@@ -29,19 +30,21 @@
       case 'options':
         return frame.prompt;
       case 'modes':
-        return frame.any ? 'Choose one or more' : 'Choose one';
+        return frame.any ? m.choice_modes_any() : m.choice_modes_one();
       case 'triggers':
-        return 'These trigger at the same time: order them';
+        return m.choice_triggers();
       case 'counters':
-        return `Remove ${frame.count} counter${frame.count === 1 ? '' : 's'}${frame.one ? ', all from one permanent' : ''}`;
+        return frame.one ? m.choice_counters_one({ count: frame.count }) : m.choice_counters({ count: frame.count });
       case 'amounts':
-        return `How many of ${frame.card.name}'s counters?`;
+        return m.choice_amounts({ card: frame.card.name });
       case 'order':
         return frame.place === 'top'
-          ? 'Put the cards back on top of the library in any order'
+          ? m.choice_order_top()
           : frame.place === 'bottom'
-            ? `Put ${frame.upto ? 'any number of the cards' : 'the cards'} on the bottom of the library in any order`
-            : 'Choose the cards in order';
+            ? frame.upto
+              ? m.choice_order_bottom_upto()
+              : m.choice_order_bottom()
+            : m.choice_order_any();
     }
   });
 
@@ -114,7 +117,7 @@
     const me = p.decider;
     const order = [...seats].sort((a, b) => (a === me ? -1 : b === me ? 1 : (a ?? 9) - (b ?? 9)));
     return order.map((seat) => ({
-      title: seat === me ? 'Yours' : seat === null ? 'Others' : `Player ${seat + 1}'s`,
+      title: seat === me ? m.choice_group_yours() : seat === null ? m.choice_group_others() : m.choice_group_player({ n: seat + 1 }),
       tiles: tiles.filter((t) => (t.card?.controller ?? null) === seat),
     }));
   });
@@ -135,9 +138,8 @@
     return out;
   }
   function slot(f: Extract<Frame, { kind: 'order' }>, i: number, n: number): string {
-    const nth = (k: number) => `${k}${['', 'st', 'nd', 'rd'][k] ?? 'th'}`;
-    if (f.place === 'top') return i === 0 ? 'Top' : `${nth(i + 1)} from top`;
-    if (f.place === 'bottom') return i === n - 1 ? 'Bottom' : `${nth(n - i)} from bottom`;
+    if (f.place === 'top') return i === 0 ? m.choice_slot_top() : m.choice_slot_from_top({ n: i + 1 });
+    if (f.place === 'bottom') return i === n - 1 ? m.choice_slot_bottom() : m.choice_slot_from_bottom({ n: n - i });
     return `${i + 1}`;
   }
   const byObj = (id: string) => (st: State) => st.pending?.options.find((o) => o.obj === id);
@@ -185,20 +187,20 @@
   const yesNo = $derived(choices.length === 2 && choices.every((o) => o.label === 'Yes' || o.label === 'No'));
 
   // --- The footer's main button ----------------------------------------------------------------
-  const confirm = $derived.by((): { label: string; ok: boolean; go: () => void } | null => {
+  const confirm = $derived.by((): { ok: boolean; go: () => void } | null => {
     if (!frame) return null;
     switch (frame.kind) {
       case 'pick':
       case 'order':
-        return { label: 'Confirm', ok: seq.length >= needed && seq.length > 0, go: confirmCards };
+        return {ok: seq.length >= needed && seq.length > 0, go: confirmCards };
       case 'modes':
-        return frame.any ? { label: 'Confirm', ok: !!maskOpt, go: () => maskOpt && game.respond(maskOpt.i) } : null;
+        return frame.any ? {ok: !!maskOpt, go: () => maskOpt && game.respond(maskOpt.i) } : null;
       case 'triggers':
-        return { label: 'Confirm', ok: true, go: confirmTriggers };
+        return {ok: true, go: confirmTriggers };
       case 'counters':
-        return { label: 'Confirm', ok: taken === frame.count, go: confirmCounters };
+        return {ok: taken === frame.count, go: confirmCounters };
       case 'amounts':
-        return { label: 'Confirm', ok: true, go: confirmAmounts };
+        return {ok: true, go: confirmAmounts };
       default:
         return null;
     }
@@ -212,52 +214,69 @@
   function hide() {
     if (s) ui.dialogHidden = s.answers;
   }
-  function onKey(e: KeyboardEvent) {
-    if (!open) return;
+  // Space confirms (not while typing in the search field); Escape puts the dialog aside (Dialog's onclose).
+  function onkey(e: KeyboardEvent): boolean {
     const t = e.target as HTMLElement;
-    if (t.tagName === 'INPUT' && (t as HTMLInputElement).type !== 'checkbox') return;
-    if (e.key === ' ' && confirm?.ok) {
-      e.preventDefault();
-      confirm.go();
-    } else if (e.key === 'Escape') {
-      e.preventDefault();
-      hide();
-    }
+    if (t.tagName === 'INPUT' && (t as HTMLInputElement).type !== 'checkbox') return false;
+    if (e.key !== ' ' || !confirm?.ok) return false;
+    confirm.go();
+    return true;
   }
 </script>
-
-<svelte:window onkeydown={onKey} />
 
 {#snippet face(c: PickCard | null, label: string)}
   {#if c?.img}<img src={c.img} alt={c.name} draggable="false" />{:else}<span class="noimg"><b>{c?.name ?? label}</b><br />{c?.types ?? ''}</span>{/if}
 {/snippet}
 
-{#if open && frame && p}
-  <div class="modal choice">
-    <div class="box" role="dialog" aria-label={prompt}>
-      <header>
-        <button class="hide" onclick={hide} title="Look at the board (Esc); the decision box brings this back">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2" />
-            <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2" />
-          </svg>
-          Hide
-        </button>
-        <div class="titles">
-          {#if frame.context}<div class="ctx">{frame.context}</div>{/if}
-          {#if frame.source}<div class="src">{frame.source}</div>{/if}
-          <div class="prompt">{prompt}</div>
-          {#if s && p.decider !== s.active}<div class="who c{p.decider}">Player {p.decider + 1} decides</div>{/if}
-        </div>
-      </header>
+{#snippet head()}
+  {#if frame && p}
+    <div class="head">
+      <div class="titles">
+        {#if frame.context}<div class="ctx">{frame.context}</div>{/if}
+        {#if frame.source}<div class="src">{frame.source}</div>{/if}
+        <div class="prompt">{prompt}</div>
+        {#if s && p.decider !== s.active}<div class="who" style:--seat="var(--seat-{p.decider})">{m.choice_decides({ n: p.decider + 1 })}</div>{/if}
+      </div>
+      <Button variant="quiet" onclick={hide} title={m.choice_hide_title()}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2" />
+          <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+        {m.choice_hide()}
+      </Button>
+    </div>
+  {/if}
+{/snippet}
 
-      <div class="body">
+{#snippet foot()}
+  {#if frame && p}
+    {#if frame.kind === 'counters'}<span class="count">{m.choice_counters_count({ taken, count: frame.count })}</span>{/if}
+    {#if frame.kind === 'pick'}<span class="count">{m.choice_selected({ n: seq.length, count })}</span>{/if}
+    {#if frame.kind === 'order' && seq.length}
+      <Button variant="quiet" onclick={() => (seq = [])}>{m.choice_reset()}</Button>
+    {/if}
+    <span class="grow"></span>
+    {#if cancel}<Button onclick={() => game.respond(cancel.i)}>{m.common_cancel()}</Button>{/if}
+    {#if skip}<Button onclick={() => game.respond(skip.i)}>{frame.kind === 'order' ? m.choice_none() : m.choice_skip()}</Button>{/if}
+    {#if frame.kind === 'options' && yesNo}
+      {#each choices as o (o.i)}<Button variant={o.label === 'Yes' ? 'primary' : 'secondary'} onclick={() => game.respond(o.i)}>{o.label}</Button>{/each}
+    {/if}
+    {#if confirm}
+      <Button variant="primary" size="l" kbd={m.key_space()} disabled={!confirm.ok} onclick={confirm.go}>
+        {frame.kind !== 'triggers' && needed && seq.length < needed ? m.choice_confirm_more({ n: needed - seq.length }) : m.choice_confirm()}
+      </Button>
+    {/if}
+  {/if}
+{/snippet}
+
+{#if open && frame && p}
+  <Dialog label={prompt} size="l" align="center" full dismiss={false} onclose={hide} {onkey} header={head} footer={hasFooter || frame.kind === 'counters' || frame.kind === 'pick' ? foot : undefined}>
         {#if frame.kind === 'pick' || frame.kind === 'order'}
           {#if frame.kind === 'order'}
             <p class="hint">
-              {#if frame.place === 'top'}{verb} the cards in order, <b>top card first</b>.
-              {:else if frame.place === 'bottom'}{verb} the cards in order; <b>the last one goes to the very bottom</b>.
-              {:else}{verb} the cards in order.{/if}
+              {#if frame.place === 'top'}{m.choice_order_hint_top({ device })}
+              {:else if frame.place === 'bottom'}{m.choice_order_hint_bottom({ device })}
+              {:else}{m.choice_order_hint_any({ device })}{/if}
             </p>
           {/if}
           {#each groups as grp (grp.title)}
@@ -287,8 +306,8 @@
                   <span class="pos">{slot(frame, i, seq.length)}</span>
                   <div class="mini" use:zoomable={t?.card ?? null}>{@render face(t?.card ?? null, t?.label ?? '')}</div>
                   <div class="arrows">
-                    <button onclick={() => (seq = move(seq, i, -1))} disabled={i === 0} aria-label="Earlier">◀</button>
-                    <button onclick={() => (seq = move(seq, i, 1))} disabled={i === seq.length - 1} aria-label="Later">▶</button>
+                    <button onclick={() => (seq = move(seq, i, -1))} disabled={i === 0} aria-label={m.choice_earlier()}>◀</button>
+                    <button onclick={() => (seq = move(seq, i, 1))} disabled={i === seq.length - 1} aria-label={m.choice_later()}>▶</button>
                   </div>
                 </div>
               {/each}
@@ -298,12 +317,12 @@
           <div class="modes">
             {#if frame.img}<img class="spell" src={frame.img} alt={frame.name} use:zoomable={{ id: frame.name, name: frame.name, img: frame.img, text: '' }} />{/if}
             <div class="mlist">
-              {#each frame.modes as m, i (i)}
+              {#each frame.modes as mode, i (i)}
                 {#if frame.any}
-                  <label class="mode"><input type="checkbox" checked={(mask & (1 << i)) !== 0} onchange={() => (mask ^= 1 << i)} /> {m}</label>
+                  <label class="mode"><input type="checkbox" checked={(mask & (1 << i)) !== 0} onchange={() => (mask ^= 1 << i)} /> {mode}</label>
                 {:else}
                   {@const o = singleOpt(i)}
-                  <button class="mode" disabled={!o} onclick={() => o && game.respond(o.i)} title={o ? '' : "Can't be chosen now"}>{m}</button>
+                  <button class="mode" disabled={!o} onclick={() => o && game.respond(o.i)} title={o ? '' : m.choice_cant_choose()}>{mode}</button>
                 {/if}
               {/each}
               {#if !frame.modes.length}
@@ -323,10 +342,10 @@
                   {#each it.kinds as [k, have] (k)}
                     {@const n = take[at(it.card.id, k)] ?? 0}
                     <div class="kind">
-                      <button onclick={() => bump(it.card.id, k, have, -1)} disabled={n === 0} aria-label="Fewer">−</button>
+                      <button onclick={() => bump(it.card.id, k, have, -1)} disabled={n === 0} aria-label={m.choice_fewer()}>−</button>
                       <span class="n">{n}</span>
-                      <button onclick={() => bump(it.card.id, k, have, 1)} disabled={n >= have || off || (frame.kind === 'counters' && taken >= frame.count)} aria-label="More">+</button>
-                      <span>{k} <span class="hint">of {have}</span></span>
+                      <button onclick={() => bump(it.card.id, k, have, 1)} disabled={n >= have || off || (frame.kind === 'counters' && taken >= frame.count)} aria-label={m.choice_more()}>+</button>
+                      <span>{k} <span class="hint">{m.choice_of({ have })}</span></span>
                     </div>
                   {/each}
                 </div>
@@ -334,19 +353,19 @@
             {/each}
           </div>
         {:else if frame.kind === 'triggers'}
-          <p class="hint">Arrange them: <b>the first resolves first</b> (it goes on the stack last).</p>
+          <p class="hint">{m.choice_triggers_hint()}</p>
           <div class="lane col">
             {#each tseq as n, i (n)}
               {@const t = itemOf(n)}
               <div class="trig">
-                <span class="pos">{i === 0 ? 'Resolves first' : i === tseq.length - 1 ? 'Resolves last' : `${i + 1}`}</span>
+                <span class="pos">{i === 0 ? m.choice_resolves_first() : i === tseq.length - 1 ? m.choice_resolves_last() : `${i + 1}`}</span>
                 <div class="mini small" role="img" use:zoomable={t?.card ?? null}>
                   {@render face(t?.card ?? null, '')}
                 </div>
                 <div class="ttext"><b>{t?.card.name}</b><br />{t?.text}</div>
                 <div class="arrows">
-                  <button onclick={() => (tseq = move(tseq, i, -1))} disabled={i === 0} aria-label="Earlier">▲</button>
-                  <button onclick={() => (tseq = move(tseq, i, 1))} disabled={i === tseq.length - 1} aria-label="Later">▼</button>
+                  <button onclick={() => (tseq = move(tseq, i, -1))} disabled={i === 0} aria-label={m.choice_earlier()}>▲</button>
+                  <button onclick={() => (tseq = move(tseq, i, 1))} disabled={i === tseq.length - 1} aria-label={m.choice_later()}>▼</button>
                 </div>
               </div>
             {/each}
@@ -360,73 +379,24 @@
             </div>
           {/if}
           {#if !yesNo}
-            {#if choices.length > LONG}<input class="search" placeholder="Search {choices.length} choices…" bind:value={search} />{/if}
+            {#if choices.length > LONG}<div class="search"><TextInput search placeholder={m.choice_search({ count: choices.length })} bind:value={search} /></div>{/if}
             <div class="olist" class:wide={choices.length > 6}>
               {#each shown as o (o.i)}<button class="opt" onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
             </div>
-            {#if choices.length > LONG && shown.length === 60}<p class="hint">Type to narrow the list.</p>{/if}
+            {#if choices.length > LONG && shown.length === 60}<p class="hint">{m.choice_narrow()}</p>{/if}
           {/if}
         {/if}
-      </div>
-
-      {#if frame.kind === 'counters'}<div class="count">{taken} / {frame.count} counters</div>{/if}
-      {#if frame.kind === 'pick'}<div class="count">{seq.length} / {count} selected</div>{/if}
-      {#if hasFooter}
-      <footer>
-        {#if frame.kind === 'order' && seq.length}
-          <button class="alt" onclick={() => (seq = [])}>Reset</button>
-        {/if}
-        <span class="grow"></span>
-        {#if cancel}<button class="alt" onclick={() => game.respond(cancel.i)}>Cancel</button>{/if}
-        {#if skip}<button class="alt" onclick={() => game.respond(skip.i)}>{frame.kind === 'order' ? 'None' : 'Skip'}</button>{/if}
-        {#if frame.kind === 'options' && yesNo}
-          {#each choices as o (o.i)}<button class={o.label === 'Yes' ? 'go' : 'alt'} onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
-        {/if}
-        {#if confirm}
-          <button class="go" disabled={!confirm.ok} onclick={confirm.go}>
-            {confirm.label}{frame.kind !== 'triggers' && needed && seq.length < needed ? ` (${needed - seq.length} more)` : ''}
-            <span class="key">Space</span>
-          </button>
-        {/if}
-      </footer>
-      {/if}
-    </div>
-  </div>
+  </Dialog>
 {/if}
 
 <style>
-  .choice {
-    align-items: center;
-    padding: 24px 16px;
-  }
-  .choice .box {
-    width: min(900px, 96vw);
-    max-height: calc(100dvh - 48px);
+  .head {
     display: flex;
-    flex-direction: column;
-    padding: 0;
-    overflow: hidden;
-    border: 1px solid #6b5422;
-    background: linear-gradient(180deg, #221c12, #17130c);
-  }
-  header {
-    display: flex;
-    gap: 22px;
+    gap: var(--sp-4);
     align-items: flex-start;
-    padding: 22px 26px 16px;
-    border-bottom: 1px solid #3a2f1b;
-  }
-  .hide {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    font-weight: 700;
-    border: 1px solid #6b5422;
-    background: #1a150d;
-    flex: none;
   }
   .titles {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -434,85 +404,39 @@
   }
   .ctx {
     color: var(--pick);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.32em;
+    font-size: var(--fs-s);
+    font-weight: 700;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
   }
   .src {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-style: italic;
-    font-size: 26px;
-    color: #f3e6c4;
+    font-size: var(--fs-2xl);
+    font-weight: 700;
     line-height: 1.15;
   }
   .prompt {
-    font-size: 17px;
-    color: #d8cdb2;
-    margin-top: 4px;
+    font-size: var(--fs-l);
+    color: var(--text-muted);
+    margin-top: var(--sp-1);
   }
   .who {
-    font-size: 11px;
-    font-weight: 800;
+    color: var(--seat);
+    font-size: var(--fs-xs);
+    font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    margin-top: 6px;
-  }
-  .body {
-    padding: 16px 26px;
-    overflow-y: auto;
-    flex: 1;
-    min-height: 0;
-  }
-  footer {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 26px 20px;
-    border-top: 1px solid #3a2f1b;
-    flex-wrap: wrap;
+    margin-top: var(--sp-1);
   }
   .grow {
     flex: 1;
   }
   .count {
-    font-family: ui-monospace, Menlo, monospace;
-    color: #b9ad90;
-    text-align: right;
-    padding: 8px 26px 10px;
-  }
-  .alt {
-    padding: 10px 18px;
-    font-size: 15px;
-    border: 1px solid #6b5422;
-    background: #1a150d;
-  }
-  .go {
-    padding: 10px 18px;
-    font-size: 16px;
-    font-weight: 800;
-    color: #1a1406;
-    background: var(--pick);
-    border-color: var(--pick);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .go:disabled {
-    opacity: 0.45;
-  }
-  .key {
-    font-family: ui-monospace, Menlo, monospace;
-    font-size: 11px;
-    font-weight: 700;
-    color: #f3e6c4;
-    background: #1a150d;
-    border-radius: 6px;
-    padding: 3px 7px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
   }
   .hint {
-    color: #b9ad90;
-    margin: 0 0 12px;
+    color: var(--text-muted);
+    margin: 0 0 var(--sp-3);
   }
   .group {
     font-size: 11px;
@@ -577,7 +501,7 @@
   }
   .tile.sel {
     border-color: var(--pick);
-    box-shadow: 0 0 14px rgba(244, 208, 111, 0.55);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--pick) 55%, transparent);
   }
   .tile.full {
     opacity: 0.45;
@@ -592,7 +516,7 @@
     top: 6px;
     right: 6px;
     background: var(--pick);
-    color: #1a1406;
+    color: var(--surface-0);
     font-weight: 800;
     border-radius: 50%;
     width: 28px;
@@ -629,7 +553,7 @@
   }
   .pos {
     font-size: 11px;
-    color: #b9ad90;
+    color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     white-space: nowrap;
@@ -697,9 +621,10 @@
     display: flex;
     gap: 9px;
     align-items: flex-start;
-    border: 1px solid #4a3c22;
-    border-radius: 8px;
-    background: #1d1810;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+    color: var(--text);
   }
   .mode:not(:disabled):hover,
   .opt:hover {
@@ -715,37 +640,17 @@
     width: 120px;
   }
   .search {
-    width: 100%;
-    min-height: 36px;
-    margin-bottom: 10px;
+    margin-bottom: var(--sp-3);
   }
   @media (max-width: 640px) {
-    .choice {
-      padding: 0;
-      align-items: stretch;
-    }
-    .choice .box {
-      width: 100vw;
-      max-height: 100dvh;
-      border-radius: 0;
-    }
-    header {
-      padding: 14px 16px 12px;
-      gap: 12px;
-      flex-direction: row-reverse;
-      justify-content: space-between;
+    .head {
+      gap: var(--sp-2);
     }
     .src {
-      font-size: 21px;
+      font-size: var(--fs-xl);
     }
     .prompt {
-      font-size: 15px;
-    }
-    .body {
-      padding: 12px 16px;
-    }
-    footer {
-      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+      font-size: var(--fs-m);
     }
     .grid {
       grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));

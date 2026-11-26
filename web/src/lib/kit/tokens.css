@@ -1,0 +1,126 @@
+/* The design tokens (docs/architectures/web.md §6): every color, size and duration the kit uses,
+   and the only place a color value is written. Style: flat surfaces, lines before shadows, a shadow
+   only on what floats over the page, color only with a meaning (§6.1). */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, from the page down to what is raised on it; `sunken` is for inputs. */
+  --surface-0: #0b0f0e;
+  --surface-1: #131a17;
+  --surface-2: #1a2320;
+  --surface-sunken: #090c0b;
+  --control: #22302a;
+  --control-hover: #2c3d36;
+  --backdrop: rgb(0 0 0 / 0.62);
+
+  --line: #2a3632;
+  --line-strong: #44544e;
+  --text: #ece8df;
+  --text-muted: #8f9a94;
+
+  /* The one accent: the main action of a screen. */
+  --accent: #e2b45a;
+  --accent-surface: #4d3c17;
+  --accent-text: #f6e7c4;
+
+  /* States. */
+  --ok: #5ee07a;
+  --pick: #f4d06f;
+  --danger: #ff5a4a;
+  --danger-surface: #4a1d18;
+  --block: #5aa0ff;
+
+  /* Seats, as many as a format allows (Commander: four; the engine is n-player). */
+  --seat-0: #e2b45a;
+  --seat-1: #7fa8d8;
+  --seat-2: #c98fd8;
+  --seat-3: #7fd6a8;
+  --seat-4: #e8906c;
+  --seat-5: #a3a9ff;
+  --seat-6: #d6cf6a;
+  --seat-7: #6acfd6;
+
+  /* The five colors of mana, and colorless. Only for mana. */
+  --mana-w: #f8f1d4;
+  --mana-u: #a9d3f1;
+  --mana-b: #b9aeb0;
+  --mana-r: #f3a487;
+  --mana-g: #9bd3ae;
+  --mana-c: #cbc4bd;
+  --mana-ink: #1a1a1a;
+
+  /* Spacing, a 4 px scale. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+
+  /* Type: one family, a short scale; emphasis by weight. */
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --fs-xs: 11px;
+  --fs-s: 12px;
+  --fs-m: 13px;
+  --fs-l: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+
+  /* Only what floats over the page has a shadow. */
+  --shadow-float: 0 10px 30px rgb(0 0 0 / 0.45);
+
+  /* Layers below the top layer (dialogs, toasts and the card zoom are in the browser's top layer). */
+  --z-board: 0;
+  --z-panel: 20;
+  --z-popover: 40;
+
+  /* Motion, scaled by the animation setting (`.no-motion` on the root) and the system's. */
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* The names the page used before the kit (app.css and the components), kept as aliases until
+     each screen is rebuilt on the kit. */
+  --bg: var(--surface-0);
+  --bg2: #0f1513;
+  --panel: var(--surface-1);
+  --panel2: var(--surface-2);
+  --muted: var(--text-muted);
+  --p0: var(--seat-0);
+  --p1: var(--seat-1);
+  --act: var(--ok);
+  --atk: var(--danger);
+  --blk: var(--block);
+  --radius: var(--radius-m);
+  --shadow: var(--shadow-float);
+}
+
+:root.no-motion {
+  --dur-fast: 0ms;
+  --dur: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+  }
+}
+
+/* Elements raised into the top layer as manual popovers (kit/topLayer.ts): no browser styles,
+   so their own place and look apply. Zero specificity: any rule of theirs wins. */
+:where([popover].toplayer) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  inset: auto;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
+}

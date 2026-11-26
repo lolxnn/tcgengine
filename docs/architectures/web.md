@@ -426,9 +426,31 @@ popovers, dialogs, toasts) and motion (durations and easings, all scaled by the 
 | Structure | AppHeader, Page (title, actions, content), Tabs, Drawer, List and ListRow, EmptyState, Progress (the engine loading) |
 | Cards | CardImage (the image, the text when there's none, sizes, `use:zoomable`), CardGrid (a large gallery, windowed), CardRow, ManaCost, DeckTile, ColorPips, RuleChip |
 
-**Keyboard.** One registry of shortcuts: each page registers its own while it is shown; an open dialog
-takes the keyboard and the page's shortcuts wait. It replaces `dialogOpen()` and the window listeners of
-`App.svelte`, `NewGame.svelte` and the dialogs. Help lists what is registered.
+Built in phase 2 (2026-11-26): the tokens, Button, IconButton, Checkbox (with its toggle form), Select,
+TextInput (with its search form), NumberInput, TextArea, Field, Dialog, Panel, Toast. The others come
+with the screens that need them.
+
+**Dialogs are the browser's `<dialog>`**, opened with `showModal()` when `Dialog` mounts: the page behind
+is inert, focus stays inside and goes back where it was, dialogs stack in the top layer, and Escape is
+the browser's `cancel` (it calls `onclose`; the owner unmounts the dialog). The backdrop closes it only
+for a click that also started on it (a text selection dragged out doesn't). On a phone it is a bottom
+sheet (`tall`: most of the screen; `full`: all of it) with a handle. The top layer is above any
+`z-index`, so what must show over a dialog joins it as a manual popover (`kit/topLayer.ts`,
+`use:topLayer`): the card zoom and the side preview, the error notice, the toasts. Raised again when
+their parameter changes, the newest is on top. They take no pointer events, so the inert page behind
+doesn't matter to them.
+
+**Keyboard.** One registry of shortcuts (`kit/keys.svelte.ts`): each screen pushes a layer while it is
+shown (`useKeys`); an open dialog pushes a modal one, and the keys of the layers under it wait. Keys typed
+into a field aren't offered to layers unless a layer asks (a dialog's own `onkey` does, and decides).
+It replaced `dialogOpen()`, `ui.choiceOpen` and the window listeners of `App.svelte` and the dialogs.
+Help lists what the layers declare. (The layer list is a plain array, not state: layers are pushed from
+effects, which must not come to depend on the list they change; only `blocked` is state.)
+
+**Developers' pages** (`/dev/…`, the kit's showcase at `/dev/kit`) exist under `vite dev` only: a built
+server answers 404 for them (`hooks.server.ts`; a page's own `load` couldn't, since without server
+rendering the shell is sent before any `load` runs). Their labels are English, not messages (§11).
+`/dev/kit?dialog=m` opens a dialog at once, for a link to a state or a screenshot.
 
 **Phones.** Every kit component adapts to a narrow screen itself. The game page alone has two layouts (the
 wide one with side panels, the compact one in one column), both made of the same pieces; the separate

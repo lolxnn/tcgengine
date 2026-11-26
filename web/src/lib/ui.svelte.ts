@@ -63,8 +63,6 @@ class Ui {
   online = $state(false);
   /** The choice dialog put aside (to look at the board) for the decision after this many answers. */
   dialogHidden = $state<number | null>(null);
-  /** The choice dialog is open: it has the keyboard (Space confirms it, Esc hides it). */
-  choiceOpen = $state(false);
   /** The bug report dialog. */
   report = $state(false);
   summary = $state(false);

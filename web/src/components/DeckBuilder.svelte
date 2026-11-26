@@ -1,6 +1,8 @@
 <script lang="ts">
   // Build a deck from the playable card pool: search and filter the gallery, click to add, see
   // the curve and colors, fill with basic lands, save it in this browser, use it in a game.
+  import Dialog from '#lib/kit/Dialog.svelte';
+  import { m } from '#lib/paraglide/messages.js';
   import { commandersOf, decks, deckSize, formatDeck, parseDeck, type DeckList } from '../lib/decks.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -143,18 +145,16 @@
   function pips(cost: string) {
     return [...cost.matchAll(/\{([^}]+)\}/g)].map((m) => m[1]);
   }
-  function close(e?: KeyboardEvent) {
-    if (!e || e.key === 'Escape') ui.deckBuilder = null;
+  function close() {
+    ui.deckBuilder = null;
   }
 </script>
 
-<svelte:window onkeydown={close} />
-
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="modal" onclick={() => close()}>
-  <div class="box builder" onclick={(e) => e.stopPropagation()}>
+<!-- Replaced by the deck editor at /decks/[id] (docs/architectures/web.md §4.2, phase 4); only its
+     frame is the kit's. -->
+{#snippet head()}
     <header>
-      <h2>Deck builder</h2>
+      <h2>{m.deckbuilder_title()}</h2>
       <input class="search" placeholder="Search names, types, rules text…" bind:value={query} />
       <div class="colors">
         {#each ['W', 'U', 'B', 'R', 'G', 'C'] as c (c)}
@@ -169,8 +169,11 @@
       <select bind:value={sort} title="Sort">
         <option value="mv">by mana value</option><option value="color">by color</option><option value="name">by name</option>
       </select>
-      <button onclick={() => close()}>Close</button>
     </header>
+{/snippet}
+
+<Dialog label={m.deckbuilder_title()} size="wide" full onclose={close} header={head}>
+  <div class="builder">
     <div class="tabs">
       <button class:on={tab === 'cards'} onclick={() => (tab = 'cards')}>Cards ({pool.length})</button>
       <button class:on={tab === 'deck'} onclick={() => (tab = 'deck')}>Deck ({total})</button>
@@ -235,12 +238,11 @@
       </aside>
     </div>
   </div>
-</div>
+</Dialog>
 
 <style>
   .builder {
-    width: min(1400px, 97vw);
-    height: calc(100vh - 60px);
+    height: calc(100dvh - 150px);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -250,10 +252,10 @@
     gap: 8px;
     align-items: center;
     flex-wrap: wrap;
-    margin-bottom: 10px;
   }
   header h2 {
     margin: 0 8px 0 0;
+    font-size: var(--fs-xl);
   }
   .search {
     flex: 1;
@@ -279,7 +281,7 @@
   }
   @media (max-width: 760px), (max-height: 520px) {
     .builder {
-      height: 100dvh;
+      height: 100%;
     }
     header {
       gap: 6px;

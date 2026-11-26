@@ -184,7 +184,10 @@ board move as they are. Each phase ends with the gate green and the simulator as
    (SvelteKit 3.4: `web.md` §2 says what differs from 2.x); `online-e2e.mjs` passes against `node server.mjs`.
 2. The kit's foundations: tokens, the controls, Dialog and Panel, Toast, the keyboard registry, `/dev/kit`; today's
    dialogs move onto them, their words into messages. From here every screen built or rebuilt has no text of its
-   own. Done: no `.modal` left.
+   own. Done: no `.modal` left. Built 2026-11-26: the controls, Dialog (the browser's `<dialog>`), Panel, Toast, the
+   registry, `/dev/kit`; Help, Summary, Report, the lobby, the choice dialog and the phone sheets on the kit with their
+   words in messages; New game and the deck builder only in the kit's frame, their words left to phases 4 and 5
+   that replace them.
 3. The game store and real game URLs: headers and answers in IndexedDB (the guarded write, additive schema), the
    build id, `/play/g/[id]` with its lock, turn hashes and the summary, the resume list, the landing. Done: a reload,
    a new tab or a killed browser reopens the same game at its last answer; two tabs answering at once never fork it;

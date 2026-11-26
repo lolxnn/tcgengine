@@ -1,6 +1,8 @@
 <script lang="ts">
   // A new game: two deck lists (presets, your saved decks, random, or typed), the seed, and who
   // plays Player 2.
+  import Dialog from '#lib/kit/Dialog.svelte';
+  import { m } from '#lib/paraglide/messages.js';
   import CommanderPick from './CommanderPick.svelte';
   import { game } from '../lib/game.svelte';
   import { commandersOf, decks, deckSize, parseDeck } from '../lib/decks.svelte';
@@ -21,17 +23,10 @@
   function start() {
     if (game.newGame(seed || 1, ui.decks[0], ui.decks[1])) ui.newGame = false;
   }
-  function onKey(e: KeyboardEvent) {
-    if (e.key === 'Escape') ui.newGame = false;
-  }
 </script>
 
-<svelte:window onkeydown={onKey} />
-
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="modal" onclick={() => (ui.newGame = false)}>
-  <div class="box" onclick={(e) => e.stopPropagation()}>
-    <h2>New game</h2>
+<!-- Replaced by the setup on /play (docs/architectures/web.md §4.3, phase 5); only its frame is the kit's. -->
+<Dialog title={m.newgame_title()} size="xl" full onclose={() => (ui.newGame = false)}>
     <div class="cols">
       {#each [0, 1] as const as seat (seat)}
         <div>
@@ -67,8 +62,7 @@
       </label>
       <span class="hint">{game.pool.length} playable cards. Deck lines look like "4 Shock"; "Commander: Name" makes it a Commander deck (both players need one).</span>
     </div>
-  </div>
-</div>
+</Dialog>
 
 <style>
   .cols {
@@ -119,10 +113,10 @@
     /* Start and Cancel stay in reach however tall the deck lists are. */
     .foot {
       position: sticky;
-      bottom: calc(-12px - env(safe-area-inset-bottom));
-      background: var(--panel);
-      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
-      margin-bottom: calc(-12px - env(safe-area-inset-bottom));
+      bottom: calc(-1 * var(--sp-3));
+      background: var(--surface-1);
+      padding: var(--sp-2) 0;
+      margin-bottom: calc(-1 * var(--sp-3));
       border-top: 1px solid var(--line);
     }
     .go {

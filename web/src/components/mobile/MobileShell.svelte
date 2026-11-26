@@ -10,7 +10,8 @@
   import TurnPanel from '../TurnPanel.svelte';
   import CardSheet from './CardSheet.svelte';
   import PlayerBar from './PlayerBar.svelte';
-  import Sheet from './Sheet.svelte';
+  import Dialog from '#lib/kit/Dialog.svelte';
+  import { m } from '#lib/paraglide/messages.js';
   import { game } from '../../lib/game.svelte';
   import { ui } from '../../lib/ui.svelte';
 
@@ -47,19 +48,19 @@
 </div>
 
 {#if ui.sheet === 'menu'}
-  <Sheet title="Menu" onclose={() => ui.openSheet(null)}>
+  <Dialog title={m.sheet_menu()} size="s" onclose={() => ui.openSheet(null)}>
     <Settings />
-  </Sheet>
+  </Dialog>
 {:else if ui.sheet === 'log' && s}
-  <Sheet title="Turn {s.turn}" onclose={() => ui.openSheet(null)} tall>
+  <Dialog title={m.sheet_turn({ turn: s.turn })} size="m" tall onclose={() => ui.openSheet(null)}>
     <div class="logsheet">
       <details>
-        <summary>Phases and auto-pass stops</summary>
+        <summary>{m.sheet_phases()}</summary>
         <TurnPanel />
       </details>
       <Log />
     </div>
-  </Sheet>
+  </Dialog>
 {:else if ui.sheet === 'card'}
   <CardSheet />
 {/if}

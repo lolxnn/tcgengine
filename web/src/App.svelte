@@ -23,6 +23,8 @@
   import TurnPanel from './components/TurnPanel.svelte';
   import WatchBar from './components/WatchBar.svelte';
   import MobileShell from './components/mobile/MobileShell.svelte';
+  import { useKeys } from '#lib/kit/keys.svelte.ts';
+  import { m } from '#lib/paraglide/messages.js';
   import { animate, snapshot, type Snapshot } from './lib/animate';
   import { makeFx } from './lib/fx';
   import { game } from './lib/game.svelte';
@@ -72,26 +74,20 @@
       });
   });
 
+  // The game's keys (lib/kit/keys.svelte.ts): they wait while a dialog is open, and aren't offered
+  // what is typed into a field. Help lists them.
   let spaceTimer: ReturnType<typeof setTimeout> | undefined;
-  function onKeyUp(e: KeyboardEvent) {
-    if (e.key !== ' ' || ui.choiceOpen) return;
-    if (spaceTimer) {
-      clearTimeout(spaceTimer);
-      spaceTimer = undefined;
-      const p = game.state?.pending;
-      const o = p?.options.find((x) => x.cat === 'pass' || x.cat === 'done');
-      if (o && !game.locked && !game.history) game.respond(o.i);
-    }
+  function up(e: KeyboardEvent): boolean {
+    if (e.key !== ' ' || !spaceTimer) return false;
+    clearTimeout(spaceTimer);
+    spaceTimer = undefined;
+    const p = game.state?.pending;
+    const o = p?.options.find((x) => x.cat === 'pass' || x.cat === 'done');
+    if (o && !game.locked && !game.history) game.respond(o.i);
+    return true;
   }
 
-  function typing(e: KeyboardEvent) {
-    const t = e.target as HTMLElement;
-    return t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable;
-  }
-  const dialogOpen = () => ui.newGame || ui.online || !!ui.deckBuilder || ui.help || ui.summary || ui.choiceOpen || ui.report;
-
-  function onKey(e: KeyboardEvent) {
-    if (typing(e) || dialogOpen()) return;
+  function down(e: KeyboardEvent): boolean {
     const h = game.history;
     if (h) {
       if (e.key === 'ArrowLeft') game.step(-1);
@@ -100,33 +96,30 @@
       else if (e.key === 'End') game.seek(h.steps.length - 1);
       else if (e.key === ' ') game.play(ui.speed);
       else if (e.key === 'Escape' || e.key === 'h') game.exitHistory();
-      else return;
-      e.preventDefault();
-      return;
+      else return false;
+      return true;
     }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
-      e.preventDefault();
       game.undo(e.shiftKey);
-      return;
+      return true;
     }
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return false;
     if (game.watch) {
-      const keys: Record<string, () => void> = {
+      const watchKeys: Record<string, () => void> = {
         ' ': () => game.pauseWatch(!game.watch!.paused),
         ArrowRight: () => game.stepWatch(),
         n: () => game.nextWatched(),
         Escape: () => game.stopWatch(),
       };
-      if (keys[e.key]) {
-        keys[e.key]();
-        e.preventDefault();
-        return;
+      if (watchKeys[e.key]) {
+        watchKeys[e.key]();
+        return true;
       }
     }
     switch (e.key) {
       case 'w':
         if (!game.loading && !game.watch) game.startWatch();
-        break;
+        return true;
       case ' ':
         // A tap passes (or confirms) once; holding passes to the end of the turn (on key up,
         // so the hold can be told apart).
@@ -136,41 +129,58 @@
             game.startPassTurn();
           }, 450);
         }
-        break;
+        return true;
       case 'Escape':
         if (ui.menu) ui.closeMenu();
         else ui.engineOpen = false;
-        break;
+        return true;
       case 'd':
         ui.engineOpen = !ui.engineOpen;
-        break;
+        return true;
       case 'h':
         game.enterHistory();
-        break;
+        return true;
       case 'n':
         ui.newGame = true;
-        break;
+        return true;
       case 'r':
         ui.report = true;
-        e.preventDefault();
-        break;
+        return true;
       case 'b':
         ui.deckBuilder = { seat: 0 };
-        break;
+        return true;
       case 's':
         if (game.state) ui.summary = true;
-        break;
+        return true;
       case '?':
         ui.help = true;
-        break;
-      default:
-        return;
+        return true;
     }
-    e.preventDefault();
+    return false;
   }
+
+  useKeys({
+    down,
+    up,
+    help: () => [
+      { keys: m.key_space(), label: m.help_key_pass() },
+      { keys: 'Ctrl+Z / Ctrl+Shift+Z', label: m.help_key_undo() },
+      { keys: 'H', label: m.help_key_history() },
+      { keys: `← →  ${m.key_home_end()}`, label: m.help_key_history_nav() },
+      { keys: m.key_space(), label: m.help_key_history_play() },
+      { keys: 'W', label: m.help_key_watch() },
+      { keys: 'D', label: m.help_key_engine() },
+      { keys: 'N', label: m.help_key_newgame() },
+      { keys: 'B', label: m.help_key_deckbuilder() },
+      { keys: 'S', label: m.help_key_stats() },
+      { keys: 'R', label: m.help_key_report() },
+      { keys: '?', label: m.help_key_help() },
+      { keys: m.key_esc(), label: m.help_key_esc() },
+    ],
+  });
 </script>
 
-<svelte:window onkeydown={onKey} onkeyup={onKeyUp} onclick={() => ui.closeMenu()} />
+<svelte:window onclick={() => ui.closeMenu()} />
 
 {#if ui.compact}
   <MobileShell />

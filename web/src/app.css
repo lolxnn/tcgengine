@@ -1,26 +1,11 @@
-/* Shared design: tokens, cards and badges (also used by animation ghosts, which are copies of
-   card markup outside any component), overlays. Layout lives in the components. */
+/* The game screen's shared styles: cards and badges (also used by animation ghosts, which are
+   copies of card markup outside any component), overlays. Colors and sizes come from the kit's
+   tokens (lib/kit/tokens.css, loaded first); layout lives in the components. */
 :root {
-  --bg: #0b0f0e;
-  --bg2: #0f1513;
-  --panel: #131a17;
-  --panel2: #1a2320;
-  --line: #2a3632;
-  --text: #ece8df;
-  --muted: #8f9a94;
-  --p0: #e2b45a;
-  --p1: #7fa8d8;
-  --act: #5ee07a;
-  --pick: #f4d06f;
-  --atk: #ff5a4a;
-  --blk: #5aa0ff;
-  --radius: 10px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   --card-w: 92px;
   --card-h: 128px;
   --left-w: 230px;
   --right-w: 220px;
-  color-scheme: dark;
 }
 /* Narrow screens: a slimmer left panel; the right panel (turn, phases, log) becomes a drawer. */
 @media (max-width: 1180px) {
@@ -326,8 +311,8 @@ body.zoomcards .handstrip.hidden .slot:hover {
 body.zoomcards .handstrip.hidden .slot:hover {
   rotate: 0deg;
 }
-body.zoomcards .modal .pc:hover,
-body.zoomcards .modal .tile:hover {
+body.zoomcards dialog .pc:hover,
+body.zoomcards dialog .tile:hover {
   transform: none;
   translate: none;
 }
@@ -432,31 +417,6 @@ body.zoomcards .card.pick:hover {
   color: #9be36b;
   font-size: 18px;
 }
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.62);
-  backdrop-filter: blur(3px);
-  z-index: 50;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 36px;
-}
-.modal .box {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 16px;
-  width: min(1060px, 95vw);
-  max-height: calc(100vh - 60px);
-  overflow: auto;
-  box-shadow: var(--shadow);
-}
-.modal h2 {
-  margin: 0 0 12px;
-  font-size: 18px;
-}
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
@@ -469,25 +429,14 @@ body.zoomcards .card.pick:hover {
   background: transparent;
 }
 
-/* Phones (the same query as ui.compact): no side panels; dialogs take the whole screen. Last in
-   the file, so it wins over the base styles above. */
+/* Phones (the same query as ui.compact): no side panels (dialogs are sheets: lib/kit/Dialog.svelte).
+   Last in the file, so it wins over the base styles above. */
 @media (max-width: 760px), (max-height: 520px) {
   :root {
     --left-w: 0px !important;
     --right-w: 0px !important;
     --card-w: 64px;
     --card-h: 89px;
-  }
-  .modal {
-    padding: 0;
-  }
-  .modal .box {
-    width: 100vw;
-    max-height: 100dvh;
-    height: 100dvh;
-    border-radius: 0;
-    border: none;
-    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
   }
   #banner {
     font-size: 20px !important;

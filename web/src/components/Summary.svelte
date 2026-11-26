@@ -1,5 +1,8 @@
 <script lang="ts">
   // The game so far in numbers: life totals over time, and counts read from the log (its recent part).
+  import Button from '#lib/kit/Button.svelte';
+  import Dialog from '#lib/kit/Dialog.svelte';
+  import { m } from '#lib/paraglide/messages.js';
   import LifeChart from './LifeChart.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -28,74 +31,72 @@
   });
 </script>
 
-<svelte:window onkeydown={(e) => e.key === 'Escape' && (ui.summary = false)} />
+{#snippet footer()}
+  {#if s && !s.pending}
+    <Button variant="primary" onclick={() => { ui.summary = false; ui.newGame = true; }}>{m.summary_new_game()}</Button>
+  {/if}
+  <Button onclick={() => { ui.summary = false; game.enterHistory(); }}>{m.summary_watch_again()}</Button>
+  <Button variant="quiet" onclick={() => (ui.summary = false)}>{m.common_close()}</Button>
+{/snippet}
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="modal" onclick={() => (ui.summary = false)}>
-  <div class="box" onclick={(e) => e.stopPropagation()}>
-    <h2>{s && !s.pending ? `Game over — ${outcomeText(s.outcome)}` : 'Game statistics'}</h2>
-    <div class="chart" bind:clientWidth={chartW}><LifeChart points={game.life} width={Math.max(260, chartW)} height={ui.compact ? 160 : 220} axes /></div>
-    <div class="legend"><span class="c0">━ Player 1</span><span class="c1">━ Player 2</span></div>
-    <div class="grid">
-      <div class="tile"><b>{stats.turns}</b><span>turns</span></div>
-      <div class="tile"><b>{stats.answers}</b><span>decisions</span></div>
-      <div class="tile"><b>{stats.casts}</b><span>spells cast</span></div>
-      <div class="tile"><b>{stats.attacks}</b><span>attackers declared</span></div>
-      <div class="tile"><b>{stats.deaths}</b><span>permanents died</span></div>
-      {#each stats.per as p, i (i)}
-        <div class="tile c{i}"><b>{p.lost}</b><span>life lost by Player {i + 1}</span></div>
-        <div class="tile c{i}"><b>{p.gained}</b><span>life gained by Player {i + 1}</span></div>
-      {/each}
-    </div>
-    <div class="foot">
-      {#if s && !s.pending}<button class="go" onclick={() => { ui.summary = false; ui.newGame = true; }}>New game</button>{/if}
-      <button onclick={() => { ui.summary = false; game.enterHistory(); }}>Watch it again (history)</button>
-      <button onclick={() => (ui.summary = false)}>Close</button>
-    </div>
+<Dialog title={s && !s.pending ? m.summary_over({ outcome: outcomeText(s.outcome) }) : m.summary_title()} size="xl" tall onclose={() => (ui.summary = false)} {footer}>
+  <div class="chart" bind:clientWidth={chartW}><LifeChart points={game.life} width={Math.max(260, chartW)} height={ui.compact ? 160 : 220} axes /></div>
+  <div class="legend">
+    {#each stats.per as _, i (i)}<span class="seat" style:--seat="var(--seat-{i})">{m.player_n({ n: i + 1 })}</span>{/each}
   </div>
-</div>
+  <div class="grid">
+    <div class="tile"><b>{stats.turns}</b><span>{m.summary_turns()}</span></div>
+    <div class="tile"><b>{stats.answers}</b><span>{m.summary_decisions()}</span></div>
+    <div class="tile"><b>{stats.casts}</b><span>{m.summary_casts()}</span></div>
+    <div class="tile"><b>{stats.attacks}</b><span>{m.summary_attackers()}</span></div>
+    <div class="tile"><b>{stats.deaths}</b><span>{m.summary_deaths()}</span></div>
+    {#each stats.per as p, i (i)}
+      <div class="tile seat" style:--seat="var(--seat-{i})"><b>{p.lost}</b><span>{m.summary_life_lost({ n: i + 1 })}</span></div>
+      <div class="tile seat" style:--seat="var(--seat-{i})"><b>{p.gained}</b><span>{m.summary_life_gained({ n: i + 1 })}</span></div>
+    {/each}
+  </div>
+</Dialog>
 
 <style>
   .chart {
     width: 100%;
   }
-  .foot button {
-    min-height: 40px;
-  }
   .legend {
     display: flex;
-    gap: 16px;
-    margin: 6px 0 12px;
+    gap: var(--sp-4);
+    margin: var(--sp-2) 0 var(--sp-3);
     font-weight: 700;
+  }
+  .legend .seat::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 3px;
+    margin-right: var(--sp-2);
+    vertical-align: middle;
+    background: var(--seat);
   }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 8px;
+    gap: var(--sp-2);
   }
   .tile {
-    background: var(--panel2);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px;
     display: flex;
     flex-direction: column;
+    padding: var(--sp-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    background: var(--surface-2);
   }
   .tile b {
-    font-size: 26px;
+    font-size: var(--fs-2xl);
+  }
+  .tile.seat b {
+    color: var(--seat);
   }
   .tile span {
-    color: var(--muted);
-    font-size: 12px;
-  }
-  .foot {
-    display: flex;
-    gap: 8px;
-    margin-top: 14px;
-  }
-  .go {
-    background: #4d3c17;
-    border-color: var(--pick);
-    font-weight: 700;
+    color: var(--text-muted);
+    font-size: var(--fs-s);
   }
 </style>
