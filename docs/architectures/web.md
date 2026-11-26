@@ -481,15 +481,17 @@ The game screen on a wide window is `components/table/`: the whole window is the
   Space, and auto-pass to the end of the turn (or holding Space) or to your next turn; auto-pass stops
   for anything on the stack and any decision but priority. Its logic (`lib/ask.svelte.ts`) is shared
   with the phones' decision box. It never shows a scrollbar.
-- **Combat damage** (`lib/combat.ts`): each creature that dealt damage flies once, in two layers. The
-  path: Hermite legs worked out from where things are on screen, each leaving with the velocity the
-  last ended with, so the only corners are the impacts. The body, on damped springs sampled into
-  keyframes: it tilts gently into its motion (never more than 20° from how it lay: it never spins
-  or turns upside down; a tapped card flies sideways), grows with its height (a shadow under it),
-  stretches with speed and squashes on impact keeping its area, and lands with one soft bounce. It
-  winds up (anticipation), charges on an arc, accelerating, and stops dead at the impact (a
-  hit-stop; sparks fly, the target recoils, the table shakes); a card moving into place elsewhere
-  settles with a slight overshoot (a spring as a CSS `linear()` easing); one that hit several things
+- **Combat damage** (`lib/combat.ts`): each creature that dealt damage flies once. The path is a few
+  legs (the wind-up, a charge at each thing it hit, the way home), each one plain curve (a gentle
+  arc) travelled at an eased speed measured along the curve (Béziers reparametrized by arc length),
+  so a charge speeds up evenly into its target and the way home slows evenly into its place. Each
+  leg has one fixed angle the card turns to: lined up with the way from the leg's start to its end
+  (leading with whichever end is the smaller turn, so no card turns more than a quarter turn: a
+  tapped attacker stands up to attack, an upright blocker striking down stays upright), or how it
+  lay on the way home; it turns fast as the leg begins and eases in, never chasing the curve. On
+  top, its body on springs: it lifts (a shadow under it), stretches with speed, squashes while held
+  against what it hit (a hit-stop; sparks fly, the target recoils, the table shakes) and lands with
+  one soft bounce. A card moving into place elsewhere settles with a slight overshoot (a spring as a CSS `linear()` easing); one that hit several things
   (trample past a blocker) strikes them in turn; two that fought meet in the middle. From a player it
   goes home the long way, out of the window through the edge beyond that player (the top for yours,
   the bottom for an opponent's) and back into its place from that side; from a creature, a short way
