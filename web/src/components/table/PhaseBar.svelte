@@ -125,7 +125,12 @@
     gap: 2px;
     inline-size: 0;
     overflow: hidden;
-    transition: inline-size var(--dur) var(--ease);
+    /* Closed, its steps are hidden from the keyboard too (not only clipped); the visibility flips
+       with the width's transition (a discrete transition). */
+    visibility: hidden;
+    transition:
+      inline-size var(--dur) var(--ease),
+      visibility var(--dur) allow-discrete;
   }
   .st button {
     block-size: calc(var(--control-h-s) - 2 * var(--sp-1));
@@ -149,8 +154,10 @@
     background: var(--surface-2);
   }
   .phase.now .st,
-  .phase:hover .st {
+  .phase:hover .st,
+  .phase:focus-within .st {
     inline-size: auto;
+    visibility: visible;
     padding-right: 2px;
   }
   /* A narrow top bar (TopBar.svelte's container): the current phase alone, with its current step

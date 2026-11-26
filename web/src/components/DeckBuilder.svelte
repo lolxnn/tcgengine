@@ -171,7 +171,7 @@
     </header>
 {/snippet}
 
-<Dialog label={m.deckbuilder_title()} size="wide" full onclose={close} header={head}>
+<Dialog label={m.deckbuilder_title()} size="wide" full fill onclose={close} header={head}>
   <div class="builder">
     <div class="tabs">
       <button class:on={tab === 'cards'} onclick={() => (tab = 'cards')}>Cards ({pool.length})</button>
@@ -241,7 +241,8 @@
 
 <style>
   .builder {
-    height: calc(100dvh - 150px);
+    /* The dialog's body, whole (Dialog `fill`). */
+    block-size: 100%;
     display: flex;
     flex-direction: column;
     overflow: hidden;

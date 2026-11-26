@@ -7,6 +7,7 @@
 // out over the top of the window and dropping back into its place; from a creature, a short way.
 // It lands and settles as it was (a tapped attacker lies down again), or bursts where it struck if
 // the damage killed it. The life totals, the damage numbers and the deaths wait for the impacts.
+import { fxLayer } from './fx';
 import type { State } from './types';
 
 /** Everything that sets how a blow moves: times in ms at speed 1, sizes as shares of the card's
@@ -176,7 +177,7 @@ export function ghostOf(was: { r: DOMRect; html: string; tapped: boolean }, cls 
   const c = center(was.r);
   Object.assign(g.style, { left: `${c.x - w / 2}px`, top: `${c.y - h / 2}px`, width: `${w}px`, height: `${h}px` });
   if (was.tapped) g.style.rotate = '90deg';
-  document.body.appendChild(g);
+  fxLayer().appendChild(g);
   return g;
 }
 
@@ -451,7 +452,7 @@ function sparks(at: P, dir: P, amount: number, dur: (ms: number) => number): voi
     s.className = 'spark';
     Object.assign(s.style, { left: `${at.x}px`, top: `${at.y}px`, height: `${len}px`, rotate: `${(a * 180) / Math.PI + 90}deg` });
     if (i % 3 === 0) s.style.background = 'var(--danger)';
-    document.body.appendChild(s);
+    fxLayer().appendChild(s);
     s.animate(
       [
         { translate: '0 0', scale: '1 1', opacity: 1 },

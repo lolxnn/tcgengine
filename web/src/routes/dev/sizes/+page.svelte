@@ -45,9 +45,17 @@
       };
       const all = [...d.querySelectorAll('body *')].filter(shown);
       const out: string[] = [];
+      // Inside something that scrolls (a row of opponents, a list): reached by scrolling, not lost.
+      const scrolled = (e: Element) => {
+        for (let a = e.parentElement; a && a !== d.body; a = a.parentElement) {
+          const cs = w.getComputedStyle(a);
+          if (/auto|scroll/.test(cs.overflowX + cs.overflowY) && (a.scrollWidth > a.clientWidth || a.scrollHeight > a.clientHeight)) return true;
+        }
+        return false;
+      };
       const past = all.filter((e) => {
         const r = e.getBoundingClientRect();
-        return r.right > w.innerWidth + 1 || r.left < -1 || r.bottom > w.innerHeight + 1;
+        return (r.right > w.innerWidth + 1 || r.left < -1 || r.bottom > w.innerHeight + 1) && !scrolled(e);
       });
       for (const e of past.filter((e) => !past.includes(e.parentElement!))) out.push(`out of the window: ${name(e)}`);
       for (const e of all.filter((e) => e.matches('button, select, input, a, [role=button]'))) {

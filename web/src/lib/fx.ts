@@ -1,6 +1,27 @@
 // Floating numbers and the banner: imperative overlays (they live for an animation only).
 import type { Effects } from './animate';
 
+/** The game's motion layer (web.md §6.4): one box over the game, under the top layer (a dialog
+ * covers it), holding everything the animations draw over the table: ghosts of cards, a blow's
+ * flyer and sparks, the arrows, the banner, floating numbers, a dragged card. Their order inside
+ * it is app.css's (`#fx > …`), small numbers in their own stacking context, not a contest with the
+ * page's. Made on first use. */
+export function fxLayer(): HTMLElement {
+  let el = document.getElementById('fx');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'fx';
+    document.body.append(el);
+  }
+  return el;
+}
+
+/** An attachment: the element lives in the motion layer (a Svelte element drawn over the table). */
+export function inFx(el: HTMLElement | SVGElement): () => void {
+  fxLayer().append(el);
+  return () => el.remove();
+}
+
 export function makeFx(speed: () => number): Effects {
   const dur = (ms: number) => ms / Math.max(speed(), 0.1);
   let bannerTimer: ReturnType<typeof setTimeout> | undefined;
@@ -10,7 +31,7 @@ export function makeFx(speed: () => number): Effects {
       f.className = `float f-${kind}`;
       f.textContent = text;
       Object.assign(f.style, { left: `${at.x}px`, top: `${at.y}px` });
-      document.body.appendChild(f);
+      fxLayer().appendChild(f);
       f.animate(
         [
           { translate: '0 6px', opacity: 0, scale: 0.6 },

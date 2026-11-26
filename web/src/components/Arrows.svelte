@@ -7,6 +7,7 @@
   import { onMount } from 'svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
+  import { inFx } from '../lib/fx';
 
   let layer: SVGGElement;
 
@@ -76,7 +77,7 @@
   });
 </script>
 
-<svg class="arrows">
+<svg class="arrows" {@attach inFx}>
   <defs>
     {#each Object.entries(COLOR) as [k, c] (k)}
       <marker id="ah-{k}" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
@@ -88,14 +89,14 @@
 </svg>
 
 <style>
+  /* In the motion layer (lib/fx.ts, `inFx`), the whole of it: over the ghosts, under the rest. */
   .arrows {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 100vw;
-    height: 100vh;
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
     pointer-events: none;
-    z-index: 25;
+    z-index: 2;
     overflow: visible;
   }
 </style>

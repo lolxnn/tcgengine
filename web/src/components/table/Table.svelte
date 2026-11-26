@@ -31,7 +31,9 @@
   const me = $derived(game.bottom);
   const opponents = $derived(s ? (s.players.map((_, i) => i as SeatN).filter((i) => i !== me)) : []);
   const shares = $derived(table.shares(opponents.length));
-  const columns = $derived(shares.map((x) => `minmax(0, ${x}fr)`).join(' var(--handle) '));
+  // Each opponent's share of the row (its handles), but never narrower than a readable pane: when
+  // they can't all have that, the row scrolls, one opponent per view (web.md §6.4).
+  const columns = $derived(shares.map((x) => `minmax(min(100%, 22rem), ${x}fr)`).join(' var(--handle) '));
   // The hand shown: yours; at a shared screen, the one of whoever decides now.
   const handSeat = $derived<SeatN>(
     !s || game.remote ? me : s.pending && !game.isComputer(s.pending.decider) ? s.pending.decider : me,
@@ -57,7 +59,7 @@
   {#if s}
     <TopBar onlog={() => toggle('log')} onmenu={() => toggle('menu')} />
     <div class="field" bind:this={field} style:grid-template-rows="minmax(0, {table.opp}fr) var(--handle) minmax(0, {1 - table.opp}fr)">
-      <div class="opps" bind:this={opps} style:grid-template-columns={columns}>
+      <div class="opps" class:many={opponents.length > 1} bind:this={opps} style:grid-template-columns={columns}>
         {#each opponents as seat, i (seat)}
           {#if i}
             <Splitter
@@ -165,9 +167,59 @@
     display: grid;
     min-height: 0;
   }
+  /* The opponents side by side; when the board can't give each a readable pane, the row scrolls
+     sideways, snapping one opponent into view at a time, with a dot per opponent where the browser
+     draws scroll markers (`::scroll-marker`; elsewhere the row simply scrolls). */
   .opps {
     display: grid;
     min-height: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .opps > :global(.pane) {
+    scroll-snap-align: start;
+  }
+  .opps.many {
+    scroll-marker-group: after;
+    anchor-name: --opps;
+  }
+  /* The dots along the bottom edge of the opponents' row (anchored to it). */
+  .opps.many::scroll-marker-group {
+    position: absolute;
+    position-anchor: --opps;
+    left: anchor(left);
+    right: anchor(right);
+    bottom: anchor(bottom);
+    display: flex;
+    justify-content: center;
+    gap: var(--sp-2);
+    padding-block: var(--sp-1);
+    pointer-events: none;
+  }
+  /* A dot per opponent only while the row scrolls (a scroll-state container query: every opponent
+     in view needs no dots). */
+  .opps.many {
+    container-type: scroll-state;
+  }
+  .opps.many > :global(.pane)::scroll-marker {
+    content: none;
+  }
+  @container scroll-state(scrollable: inline) {
+    .opps.many > :global(.pane)::scroll-marker {
+      content: '';
+    }
+  }
+  .opps.many > :global(.pane)::scroll-marker {
+    inline-size: var(--sp-2);
+    block-size: var(--sp-2);
+    border-radius: 50%;
+    background: var(--text-muted);
+    pointer-events: auto;
+  }
+  .opps.many > :global(.pane)::scroll-marker:target-current {
+    background: var(--accent);
   }
   .mine {
     position: relative;

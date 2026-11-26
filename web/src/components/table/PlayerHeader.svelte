@@ -166,13 +166,31 @@
     flex-wrap: wrap;
     gap: var(--sp-1);
   }
+  /* A narrow pane (a phone): one line that wraps by itself, the name and life first, the zones after
+     them and on a line of their own only when they don't fit; no avatar (the name says who). The
+     battlefield keeps every row it can. */
   @container pane (inline-size < 34rem) {
     .ph {
-      grid-template:
-        'who  life' auto
-        'pool pool' auto
-        'zones zones' auto / minmax(0, 1fr) auto;
-      row-gap: var(--sp-1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-1) var(--sp-2);
+    }
+    .who {
+      flex: 1 1 auto;
+    }
+    .who > :global(.avatar) {
+      display: none;
+    }
+    .ph > :global(.life) {
+      order: 1;
+    }
+    .ph > :global(.pool) {
+      order: 2;
+    }
+    .zones {
+      order: 3;
+      gap: 2px;
     }
   }
   @container pane (aspect-ratio > 3) {

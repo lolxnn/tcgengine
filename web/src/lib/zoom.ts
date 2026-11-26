@@ -10,7 +10,8 @@ export interface ZoomCard {
   text: string;
 }
 
-const PREVIEW = 306;
+/** The preview's width (Overlays.svelte's `.zoom`: 18rem) and its margin, for the fallback. */
+const PREVIEW = 18 * 16 + 2 * 8;
 
 /** Where the side preview goes: beside the dialog the card is in where there's room, else beside the card;
  * on the board, over the opposite column. */
@@ -25,14 +26,27 @@ function side(el: HTMLElement): { left: boolean; top: number; x?: number } {
   return { left: false, top: r.top, x };
 }
 
+/** What the side preview is anchored to (web.md §6.4): the dialog the card is in, so the preview
+ * sits beside the dialog rather than over it, else the card itself. CSS places it and flips it to
+ * the side with room (Overlays.svelte); `side()` is the fallback where anchor positioning isn't. */
+let anchored: HTMLElement | null = null;
+function anchor(el: HTMLElement | null): void {
+  anchored?.style.removeProperty('anchor-name');
+  anchored = el;
+  el?.style.setProperty('anchor-name', '--zoom-at');
+}
+
 export function zoomable(el: HTMLElement, card: ZoomCard | null) {
   let c = card;
   function enter(): void {
     if (!c?.name || ui.touch || ui.compact || ui.dragging) return;
+    anchor(el.closest('dialog') ?? el);
     ui.zoom = { id: c.id, name: c.name, img: c.img, text: c.text, ...side(el), el };
   }
   function leave(): void {
-    if (ui.zoom?.el === el) ui.zoom = null;
+    if (ui.zoom?.el !== el) return;
+    ui.zoom = null;
+    anchor(null);
   }
   el.addEventListener('mouseenter', enter);
   el.addEventListener('mouseleave', leave);

@@ -38,13 +38,17 @@
     height: 100dvh;
     overflow-y: auto;
   }
+  /* A centered column, padded more as the window grows and never into a device's unsafe edges; a
+     container (`page`), so what it holds lays out by the column's width (web.md §6.4). */
   .page {
-    max-width: 860px;
+    container: page / inline-size;
+    max-inline-size: 54rem;
     margin: 0 auto;
-    padding: var(--sp-5) var(--sp-4) var(--sp-6);
+    padding-block: clamp(var(--sp-4), 4vi, var(--sp-5)) var(--sp-6);
+    padding-inline: max(var(--sp-4), env(safe-area-inset-left), env(safe-area-inset-right));
   }
   .wide {
-    max-width: 1280px;
+    max-inline-size: 80rem;
   }
   .back {
     display: inline-block;

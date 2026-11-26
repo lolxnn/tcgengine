@@ -20,6 +20,7 @@
     align = 'top',
     tall = false,
     full = false,
+    fill = false,
     dismiss = true,
     onkey,
     header,
@@ -31,7 +32,7 @@
     /** The accessible name when there's no title. */
     label?: string;
     onclose: () => void;
-    /** Its width on a large screen: s 420, m 620, l 900, xl 1060, wide 1400 px. */
+    /** Its width on a large screen: s 26, m 38, l 56, xl 66, wide 88 rem (less the window's margins). */
     size?: 's' | 'm' | 'l' | 'xl' | 'wide';
     /** Near the top (forms), or in the middle (a question). */
     align?: 'top' | 'center';
@@ -39,6 +40,9 @@
     tall?: boolean;
     /** On a phone: the whole screen (a large form, a card choice). */
     full?: boolean;
+    /** Everywhere: as tall as the window allows, its body a definite height that what it holds can
+     * fill (`block-size: 100%`: a builder, an editor). */
+    fill?: boolean;
     /** Closed by the backdrop and a close button; Escape always calls `onclose`. */
     dismiss?: boolean;
     /** Keys while it's open, before anything else: true if used. */
@@ -89,6 +93,7 @@
   class:center={align === 'center'}
   class:tall
   class:full
+  class:fill
   aria-label={title || label || undefined}
   oncancel={cancel}
   onclose={closed}
@@ -164,6 +169,13 @@
     display: flex;
     flex-direction: column;
     max-height: inherit;
+  }
+  /* As tall as it may be: its frame and body definite, for content that fills them. */
+  .dialog.fill {
+    height: calc(100dvh - 2 * var(--sp-5));
+  }
+  .dialog.fill .frame {
+    height: 100%;
   }
   header {
     display: flex;

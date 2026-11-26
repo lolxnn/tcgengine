@@ -30,7 +30,6 @@
     container-type: size;
     min-inline-size: 0;
     block-size: 100%;
-    padding-inline: var(--sp-2);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -44,8 +43,19 @@
     transition: rotate 0.15s, translate 0.15s, scale 0.15s;
   }
   /* Side by side with a small gap while they fit; then overlapping just enough. */
+  /* The fan's outer cards lean out by up to a fifth of a card: room for them at both ends, counted
+     in what the cards may take. */
+  .slot {
+    --lean: calc(var(--card-w) * 0.22);
+  }
+  .slot:first-child {
+    margin-inline-start: var(--lean);
+  }
+  .slot:last-child {
+    margin-inline-end: var(--lean);
+  }
   .slot + .slot {
-    margin-inline-start: min(var(--sp-1), calc((100cqi - var(--k) * var(--card-w)) / (var(--k) - 1)));
+    margin-inline-start: min(var(--sp-1), calc((100cqi - 2 * var(--lean) - var(--k) * var(--card-w)) / (var(--k) - 1)));
   }
   /* What you can play now: raised (a tenth of a card), outlined in the accent. */
   .slot:has(:global(.card.act)),

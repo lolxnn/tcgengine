@@ -37,9 +37,10 @@
     overflow-y: auto;
   }
   main {
-    max-width: 40rem;
+    max-inline-size: 40rem;
     margin: 0 auto;
-    padding: 12vh var(--sp-4) var(--sp-6);
+    padding-block: clamp(var(--sp-5), 12dvh, 8rem) var(--sp-6);
+    padding-inline: max(var(--sp-4), env(safe-area-inset-left), env(safe-area-inset-right));
   }
   h1 {
     margin: 0 0 var(--sp-2);
@@ -52,8 +53,10 @@
   .soon {
     color: var(--text-muted);
   }
+  /* Side by side while each has room for its line, stacked when not. */
   nav {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: var(--sp-2);
     margin: var(--sp-5) 0;
   }

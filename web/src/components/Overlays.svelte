@@ -8,6 +8,7 @@
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
   import { cardInfo } from '../lib/cardinfo';
+  import { inFx } from '../lib/fx';
 
   let zoomEl = $state<HTMLDivElement>();
 
@@ -63,9 +64,9 @@
     use:topLayer={ui.zoom.id}
     class="zoom"
     bind:this={zoomEl}
-    style:left={ui.zoom.x !== undefined ? `${ui.zoom.x}px` : ui.zoom.left ? 'auto' : 'var(--sp-3)'}
-    style:right={ui.zoom.x !== undefined ? 'auto' : ui.zoom.left ? 'var(--sp-3)' : 'auto'}
-    style:top="{zoomTop}px"
+    style:--fb-left={ui.zoom.x !== undefined ? `${ui.zoom.x}px` : ui.zoom.left ? 'auto' : 'var(--sp-3)'}
+    style:--fb-right={ui.zoom.x !== undefined ? 'auto' : ui.zoom.left ? 'var(--sp-3)' : 'auto'}
+    style:--fb-top="{zoomTop}px"
   >
     {#if ui.zoom.img}<img src={ui.zoom.img} alt={ui.zoom.name} />{:else}<b>{ui.zoom.name}</b>{/if}
     {#if info?.length}
@@ -79,7 +80,7 @@
 
 <CardZoom />
 
-<div id="banner"></div>
+<div id="banner" {@attach inFx}></div>
 
 {#if game.error}
   <button use:topLayer={game.error} class="error" class:notice={game.notice} onclick={() => game.showError('')}>{game.error}</button>
@@ -147,16 +148,34 @@
     /* Four cards across at most, fewer when the window is narrower. */
     inline-size: min(calc(4 * var(--card-w) + 3 * var(--sp-2)), calc(100vw - 2 * var(--edge) - 2 * var(--sp-2)));
   }
+  /* In the top layer (use:topLayer): over a dialog too. Anchored (lib/zoom.ts) beside the card, or
+     beside the dialog it is in, on whichever side has the room, never past the window's height. */
   .zoom {
     position: fixed;
     pointer-events: none;
-    /* In the top layer (use:topLayer): a card hovered in a dialog is previewed over it. */
-    width: 290px;
+    inline-size: 18rem;
+    max-block-size: calc(100dvh - 2 * var(--sp-2));
+    overflow: hidden;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 6px;
+    border-radius: var(--radius-l);
+    padding: var(--sp-1);
     box-shadow: var(--shadow);
+    /* Without anchor positioning: where lib/zoom.ts worked it out. */
+    left: var(--fb-left);
+    right: var(--fb-right);
+    top: var(--fb-top);
+  }
+  @supports (position-anchor: --a) {
+    .zoom {
+      left: auto;
+      right: auto;
+      top: auto;
+      position-anchor: --zoom-at;
+      position-area: inline-end span-block-end;
+      position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+      margin: var(--sp-2);
+    }
   }
   .zoom img {
     width: 100%;
@@ -198,16 +217,17 @@
     margin: 6px 2px 2px;
     font: 12px/1.4 system-ui, sans-serif;
   }
+  /* In the motion layer (lib/fx.ts), over the arrows. */
   :global(#banner) {
     position: fixed;
     left: 0;
     right: 0;
     top: 42%;
-    z-index: 26;
+    z-index: 3;
     pointer-events: none;
     text-align: center;
     display: none;
-    font-size: 20px;
+    font-size: clamp(var(--fs-l), 0.75rem + 1.2vmin, var(--fs-xl));
     font-weight: 600;
   }
   :global(#banner span) {
@@ -233,7 +253,6 @@
     color: var(--text);
     padding: 8px 14px;
     border-radius: 8px;
-    z-index: 60;
     max-width: 80vw;
   }
 </style>

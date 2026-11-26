@@ -3,6 +3,7 @@
 // sends that option, as a click does. The card follows the pointer on a spring and leans in 3D into
 // its movement (the tilt is itself a spring, so it overshoots a little when the card stops).
 import { clearDropped, setDropped } from './flight';
+import { fxLayer } from './fx';
 import { game } from './game.svelte';
 import { reducedMotion, settings } from './settings.svelte';
 import { ui } from './ui.svelte';
@@ -92,7 +93,7 @@ function drag(el: HTMLElement, o: Obj, first: PointerEvent, x0: number, y0: numb
   const glare = document.createElement('div');
   glare.className = 'glare';
   layer.append(glare);
-  document.body.append(layer);
+  fxLayer().append(layer);
   el.style.visibility = 'hidden';
   document.body.classList.add('dragging');
   const board = document.getElementById('board');

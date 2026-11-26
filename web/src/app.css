@@ -172,7 +172,7 @@ body.dragging * {
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 60;
+  z-index: 7;
   pointer-events: none;
   will-change: transform, filter;
   border-radius: 7px;
@@ -243,15 +243,25 @@ body.zoomcards .card.pick:hover {
   animation: pulse 1.6s ease-out 2;
 }
 
+/* ---- the motion layer (lib/fx.ts: one box over the game, under the top layer) ----
+   Its own stacking order, bottom to top: ghosts of cards 1, the arrows 2, the banner 3, floating
+   numbers 4, a blow's flyer 5, its sparks 6, a dragged card 7. */
+#fx {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-fx);
+  pointer-events: none;
+  isolation: isolate;
+}
 /* ---- overlays ---- */
 .ghost {
   position: fixed;
-  z-index: 24;
+  z-index: 1;
   pointer-events: none;
 }
 /* A creature striking (combat.ts): over the panels, in its own 3D. */
 .ghost.flyer {
-  z-index: 58;
+  z-index: 5;
   will-change: transform;
 }
 /* An attacking creature stands out of its row, toward the player it attacks. */
@@ -264,7 +274,7 @@ body.zoomcards .card.pick:hover {
 /* A spark where a blow lands (combat.ts). */
 .spark {
   position: fixed;
-  z-index: 59;
+  z-index: 6;
   width: 3px;
   margin-left: -1.5px;
   border-radius: 2px;
@@ -279,7 +289,7 @@ body.zoomcards .card.pick:hover {
 }
 .float {
   position: fixed;
-  z-index: 27;
+  z-index: 4;
   pointer-events: none;
   font-weight: 900;
   font-size: clamp(var(--fs-xl), 1rem + 1.5vmin, var(--fs-2xl));

@@ -294,13 +294,11 @@
   {/if}
 
   {#if tip}
-    <div
-      class="tip"
-      class:withimg={tip.img}
-      style:left="{tip.x + 16 + (tip.img ? 260 : 340) > innerWidth ? tip.x - 16 - (tip.img ? 260 : 340) : tip.x + 16}px"
-      style:top="{Math.max(8, Math.min(tip.y + 16, innerHeight - (tip.img ? 420 : 200)))}px"
-    >
-      {#if tip.img}<img src={tip.img} alt={tip.title} width="244" height="340" />{/if}
+    <!-- The cursor's point: the tip is anchored to it, below and right, flipped to stay on screen
+         (web.md §6.4); without anchor positioning, moved back inside the window by its own size. -->
+    <div class="tipat" style:--x="{tip.x}px" style:--y="{tip.y}px"></div>
+    <div class="tip" class:withimg={tip.img} style:--x="{tip.x}px" style:--y="{tip.y}px">
+      {#if tip.img}<img src={tip.img} alt={tip.title} />{/if}
       <span class="tip-title">{tip.title}</span>
       {#if tip.rule}<span class="tip-rule">{tip.rule.replace(/^\S+\s/, '')}</span>{/if}
       <span class="tip-state"><i class="sw s-{tip.state}"></i>{label(tip.state)}</span>
@@ -336,7 +334,7 @@
     container: coverage / inline-size;
   }
   .page > * {
-    max-width: 1080px;
+    max-inline-size: 68rem;
     margin-left: auto;
     margin-right: auto;
   }
@@ -721,11 +719,22 @@
     font-size: 13px;
   }
 
+  .tipat {
+    position: fixed;
+    left: var(--x);
+    top: var(--y);
+    anchor-name: --tip-at;
+    pointer-events: none;
+  }
   .tip {
+    --gap: var(--sp-4);
     position: fixed;
     z-index: 50;
+    left: calc(var(--x) + var(--gap));
+    top: calc(var(--y) + var(--gap));
+    translate: min(0px, calc(100vw - var(--x) - var(--gap) - 100% - var(--sp-2))) min(0px, calc(100dvh - var(--y) - var(--gap) - 100% - var(--sp-2)));
     width: max-content;
-    max-width: 320px;
+    max-width: min(20rem, calc(100vw - 2 * var(--sp-2)));
     background: var(--raise);
     border: 1px solid var(--hair);
     border-radius: 8px;
@@ -736,14 +745,26 @@
     gap: 4px;
     pointer-events: none;
   }
+  @supports (position-anchor: --a) {
+    .tip {
+      left: auto;
+      top: auto;
+      translate: none;
+      position-anchor: --tip-at;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+      margin: var(--gap);
+    }
+  }
+  /* A card's tip: the card at a readable size (a card's shape), its caption under it. */
   .tip.withimg {
-    width: 260px;
+    width: 16rem;
   }
   .tip img {
     display: block;
-    width: 244px;
+    width: 100%;
     height: auto;
-    aspect-ratio: 488 / 680;
+    aspect-ratio: var(--card-ratio);
     border-radius: 10px;
     background: var(--plane);
   }

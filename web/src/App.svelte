@@ -7,7 +7,6 @@
   import Help from './components/Help.svelte';
   import NewGame from './components/NewGame.svelte';
   import Online from './components/Online.svelte';
-  import OnlineBar from './components/OnlineBar.svelte';
   import Overlays from './components/Overlays.svelte';
   import ChoiceDialog from './components/ChoiceDialog.svelte';
   import Report from './components/Report.svelte';
@@ -185,7 +184,6 @@
 {#if ui.report}<Report />{/if}
 {#if ui.newGame}<NewGame />{/if}
 {#if ui.online}<Online />{/if}
-<OnlineBar />
 {#if ui.deckBuilder}<DeckBuilder />{/if}
 {#if ui.summary}<Summary />{/if}
 {#if ui.help}<Help />{/if}

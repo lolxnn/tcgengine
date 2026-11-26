@@ -89,7 +89,8 @@
   /* Layers below the top layer (dialogs, toasts and the card zoom are in the browser's top layer). */
   --z-board: 0;
   --z-panel: 20;
-  --z-popover: 40;
+  /* The game's motion layer (lib/fx.ts): over a panel, under the top layer. */
+  --z-fx: 30;
 
   /* Motion, scaled by the animation setting (`.no-motion` on the root) and the system's. */
   --dur-fast: 120ms;

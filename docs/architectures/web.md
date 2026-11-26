@@ -540,7 +540,7 @@ It replaced `dialogOpen()`, `ui.choiceOpen` and the window listeners of `App.sve
 Help lists what the layers declare. (The layer list is a plain array, not state: layers are pushed from
 effects, which must not come to depend on the list they change; only `blocked` is state.)
 
-**Developers' pages** (`/dev/…`, the kit's showcase at `/dev/kit`) exist under `vite dev` only: a built
+**Developers' pages** (`/dev/…`: the kit's showcase at `/dev/kit`, the blows at `/dev/blows`, window sizes at `/dev/sizes`, a made-up table at `/dev/table`) exist under `vite dev` only: a built
 server answers 404 for them (`hooks.server.ts`; a page's own `load` couldn't, since without server
 rendering the shell is sent before any `load` runs). Their labels are English, not messages (§11).
 `/dev/kit?dialog=m` opens a dialog at once, for a link to a state or a screenshot.
@@ -552,16 +552,23 @@ size (§6.4), and the separate `components/mobile/` shell is gone.
 
 ### 6.4 The layout system (2026-11-26)
 
-**Built** (2026-11-26): the game's grid (`components/table/Table.svelte`: the table, a docked side
-panel beside all of it, the bar row, the engine area), the top bar's order of dropping, the panes'
-header beside or above by shape, headers that wrap, cards sized by their containers and
-`--card-ratio`, the hand and the question wrapping by themselves, control heights from tokens (bigger
-for `pointer: coarse`), the card menu as an anchored popover, the dialog body, panel, bars and engine
-as containers, `app.css` in a `legacy` layer, `ui.compact` asking the pointer. The one width query left
-is the Dialog's. **Not yet:** the opponents' row scrolling one per view on a narrow board (needs a
-startable n-player game to check), the card zoom and the rule and coverage tips anchored (still placed
-by script), the motion layer (the effects keep their `z-index` values), the online bar in the top
-bar, `Page` and the other pages, the deck builder's height (`100dvh - 150px`) until its phase.
+**Built** (2026-11-26), all of what follows: the game's grid (`components/table/Table.svelte`: the
+table, a docked side panel beside all of it, the bar row, the engine area), the top bar dropping its
+parts in order (the online bar a line of it), the panes' header beside or above by shape and one
+wrapping line on a narrow pane, cards sized by their containers and `--card-ratio`, the hand and the
+question wrapping by themselves, the opponents' row scrolling one per view with scroll markers shown
+only while it scrolls (a `scroll-state` query), control heights from tokens (bigger for `pointer:
+coarse`), anchored popovers for the card menu, the side preview, the rule chip and the coverage tips
+(each with a CSS fallback), the motion layer (`#fx`, `lib/fx.ts`), the dialog body, panel, bars,
+engine and `Page` as containers, the deck builder filling a `fill` dialog, `app.css` in a `legacy`
+layer, `ui.compact` asking the pointer. The one width query left is the Dialog's. The hovered card's
+zoom (`CardZoom.svelte`) keeps its placement in script: it is the game's motion (it rises out of the
+card and glides between cards on springs), per principle 5. **Checked** on `/dev/sizes` with
+`/dev/table` (below) for two to six seats, and with live games.
+
+`/dev/table?seats=4&perms=6&lands=5&commander=1` renders the real table on a made-up state of up to six
+seats, without the engine: the page can't start an n-player game yet (§7, item 7 of the roadmap), and
+its layout is checked there.
 
 How every screen sizes and places itself, at every window size and on every input. It replaces the
 per-screen fixes: no screen gets a rule of its own for "small"; each part follows these. Written for the

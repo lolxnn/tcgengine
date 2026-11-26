@@ -7,6 +7,7 @@
   import Button from '#lib/kit/Button.svelte';
   import Icon from '#lib/kit/Icon.svelte';
   import PhaseBar from './PhaseBar.svelte';
+  import OnlineBar from '../OnlineBar.svelte';
   import { outcomeText } from '../../lib/format';
   import { game } from '../../lib/game.svelte';
   import { online } from '../../net/online.svelte';
@@ -32,7 +33,10 @@
     <Button size="s" onclick={onlog} title="The game's log" aria-label={m.table_log()}><Icon name="log" size={15} /><span class="lbl">{m.table_log()}</span></Button>
     <Button size="s" onclick={onmenu} title="Settings, the engine, a new game" aria-label={m.table_menu()}><Icon name="menu" size={15} /><span class="lbl">{m.table_menu()}</span></Button>
   </div>
-</div></div>
+</div>
+  <!-- Online: who is connected, and the room's trouble, as a line of the bar. -->
+  <OnlineBar />
+</div>
 
 <style>
   /* A container (`topbar`): as it narrows, it drops what matters least, in order, each by its own

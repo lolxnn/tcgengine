@@ -206,9 +206,8 @@ board move as they are. Each phase ends with the gate green and the simulator as
 6. The game screen on the kit: the rest of `web.md` §7's "rebuilt", choices on Dialog or Panel, the compact layout,
    `mobile/` gone. Done: no component outside `kit/` styles a control, and no component has text of its own.
    Started 2026-11-26: the wide layout is the table (`web.md` §6.3, from the accepted mockup) on the kit's new
-   pieces. The layout system (`web.md` §6.4) built 2026-11-26: one table at every size, `mobile/` gone, checked
-   on `/dev/sizes`; its "not yet" list is what is left of the compact layout. Also left: the history and watch
-   bars' look, the log's own look.
+   pieces. The layout system (`web.md` §6.4) built 2026-11-26: one table at every size and seat count, `mobile/`
+   gone, checked on `/dev/sizes` and `/dev/table`. Left: the history and watch bars' look, the log's own look.
 7. n seats on the board, with online play's phases A and D, and the replay format's version 2 (seats, the card
    database's hash, the build: `web.md` §7).
 8. Offline: a service worker for the page, the engine and the catalogue (`web.md` §10).

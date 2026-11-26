@@ -25,22 +25,20 @@
 {/if}
 
 <style>
+  /* A line of the top bar (TopBar.svelte), in flow under it: it wraps, it covers nothing. */
   .bar {
-    position: fixed;
-    left: 50%;
-    top: 6px;
-    translate: -50% 0;
-    z-index: 40;
     display: flex;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-2);
     align-items: center;
-    font-size: 12px;
+    justify-content: center;
+    padding: var(--sp-1) var(--sp-3);
+    font-size: var(--fs-s);
     background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 2px 8px;
+    border-top: 1px solid var(--line);
   }
   .bar.bad {
-    border-color: var(--atk);
+    background: var(--danger-surface);
+    border-top-color: var(--atk);
   }
 </style>
