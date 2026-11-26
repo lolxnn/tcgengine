@@ -180,7 +180,8 @@ board move as they are. Each phase ends with the gate green and the simulator as
    engine's files imported with hashed names (`web.md` §2); the custom server with `/relay` and `/api/report`, and
    the relay in `vite dev`; old `#` links redirected; Dockerfile, `scripts/web.sh`, the gate's page check and
    `scripts/online-e2e.mjs` (against `node server.mjs`) updated; Paraglide set up with `en.json` and its locale
-   strategy (§11). Done: `online-e2e.mjs` passes, the Docker image plays a game online.
+   strategy (§11). Done: `online-e2e.mjs` passes, the Docker image plays a game online. Built 2026-11-26
+   (SvelteKit 3.4: `web.md` §2 says what differs from 2.x); `online-e2e.mjs` passes against `node server.mjs`.
 2. The kit's foundations: tokens, the controls, Dialog and Panel, Toast, the keyboard registry, `/dev/kit`; today's
    dialogs move onto them, their words into messages. From here every screen built or rebuilt has no text of its
    own. Done: no `.modal` left.

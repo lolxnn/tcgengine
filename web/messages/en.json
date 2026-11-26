@@ -1,0 +1,10 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "app_name": "tcg-engine",
+  "landing_tagline": "A Magic: The Gathering rules engine that knows the rules and no card. Every card is data; every game replays exactly.",
+  "landing_play": "Play",
+  "landing_play_hint": "Hot seat, against the computer, or online with friends",
+  "landing_coverage": "Coverage",
+  "landing_coverage_hint": "Which cards and rules the engine plays today",
+  "landing_decks_soon": "Decks, saved games and a new setup screen are on the way."
+}

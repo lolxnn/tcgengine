@@ -1,5 +1,9 @@
 // The engine runs in this page: crates/tcg-play compiled to wasm, with a text-command interface
 // (`alloc`/`call`/`dealloc`). Commands go in as text; answers come back as JSON.
+// The wasm and the card pool are written into src/lib/assets/ by scripts/web.sh and imported by URL,
+// so their names carry their content's hash: cached for good, never mixed with another build's.
+import bundleUrl from './assets/pool.bundle?url';
+import wasmUrl from './assets/tcg_play.wasm?url';
 
 interface Exports {
   memory: WebAssembly.Memory;
@@ -22,13 +26,12 @@ async function instantiate(): Promise<void> {
 }
 
 export async function loadEngine(): Promise<{ bundle: string }> {
-  const base = import.meta.env.BASE_URL;
   const [bytes, bundle] = await Promise.all([
-    fetch(`${base}tcg_play.wasm`, { cache: 'no-cache' }).then((r) => {
+    fetch(wasmUrl).then((r) => {
       if (!r.ok) throw new Error('tcg_play.wasm not found: run scripts/web.sh');
       return r.arrayBuffer();
     }),
-    fetch(`${base}pool.bundle`, { cache: 'no-cache' }).then((r) => {
+    fetch(bundleUrl).then((r) => {
       if (!r.ok) throw new Error('pool.bundle not found: run scripts/web.sh');
       return r.text();
     }),

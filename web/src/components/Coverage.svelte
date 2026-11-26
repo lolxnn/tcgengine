@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { asset, resolve } from '$app/paths';
   import { ruleMap } from '../lib/rules';
-  // The coverage map as a page (#coverage): docs/coverage.svg's four panels, browsable.
-  // Data: public/coverage.json, written by scripts/coverage-map.py.
+  // The coverage map as a page (/coverage): docs/coverage.svg's four panels, browsable.
+  // Data: static/coverage.json, written by scripts/coverage-map.py (not part of a build: a page
+  // without it says so).
   //
   // Each level is a list of sections, one row each: its name, a thin segmented bar of its
   // states, the share done and the counts; a row opens the section. The bottom level shows the
@@ -26,7 +28,7 @@
   let panel = $state(0);
   let path = $state<number[]>([]);
   let tip = $state<{ title: string; state: string; detail?: string; img?: string; rule?: string; x: number; y: number } | null>(null);
-  // The Comprehensive Rules text by number (public/cr.txt), loaded with the rules panel.
+  // The Comprehensive Rules text by number (lib/rules.ts), loaded with the rules panel.
   let rulesText = $state<Map<string, string> | null>(null);
   $effect(() => {
     if (data?.panels[panel]?.title.startsWith('Comprehensive') && !rulesText) void ruleMap().then((m) => (rulesText = m));
@@ -37,10 +39,10 @@
   let query = $state('');
   let only = $state<string | null>(null);
 
-  fetch('./coverage.json')
+  fetch(asset('coverage.json'))
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`coverage.json: ${r.status}`))))
     .then((d: Data) => (data = d))
-    .catch((e) => (error = `${e}. Run scripts/coverage-map.py to write web/public/coverage.json.`));
+    .catch((e) => (error = `${e}. Run scripts/coverage-map.py to write web/static/coverage.json.`));
 
   const isLeaf = (x: Node | Leaf): x is Leaf => !('c' in x);
   function counts(x: Node | Leaf, out: Record<string, number> = {}): Record<string, number> {
@@ -126,7 +128,7 @@
       <h1>Coverage</h1>
       <p class="sub">What the engine plays and follows{data ? ` · generated ${data.generated}` : ''}</p>
     </div>
-    <a class="btn" href="./">Back to the simulator</a>
+    <a class="btn" href={resolve('/play')}>Back to the simulator</a>
   </header>
 
   {#if error}

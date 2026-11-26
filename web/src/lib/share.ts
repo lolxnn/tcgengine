@@ -1,6 +1,7 @@
 // Replays as links: the replay text (seed, deck lists, answers), deflated and base64url-encoded
 // into the URL's fragment (#replay=…). The fragment never leaves the browser, so the page can be
 // served anywhere.
+import { goto } from '$app/navigation';
 
 async function pipe(bytes: Uint8Array, stream: CompressionStream | DecompressionStream): Promise<Uint8Array> {
   const out = new Blob([bytes as BlobPart]).stream().pipeThrough(stream);
@@ -29,7 +30,7 @@ export async function replayLink(replay: string): Promise<string> {
 export async function replayFromLink(): Promise<string | null> {
   const m = /^#replay=([\w-]+)$/.exec(location.hash);
   if (!m) return null;
-  history.replaceState(null, '', location.pathname + location.search);
+  void goto(location.pathname + location.search, { shallow: true, replace: true });
   try {
     const bytes = await pipe(fromBase64Url(m[1]), new DecompressionStream('deflate-raw'));
     return new TextDecoder().decode(bytes);

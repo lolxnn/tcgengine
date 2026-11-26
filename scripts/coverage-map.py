@@ -465,7 +465,7 @@ def main():
     web_data(named_cards, named_rules, registry, kws, top)
 
 
-WEB = os.path.join(ROOT, 'web/public/coverage.json')
+WEB = os.path.join(ROOT, 'web/static/coverage.json')
 
 
 def web_data(cards, rules, registry, kws, top):

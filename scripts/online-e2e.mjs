@@ -1,12 +1,13 @@
 // Two browsers play a game over WebRTC on this machine (a local relay, nothing outside), with faults
 // injected: a reload, a killed browser, racing rewinds, engine traps, wrong hashes. Not in the gate.
-//   scripts/web.sh build && timeout 290 node scripts/online-e2e.mjs      (SHOTS=DIR: screenshots; URL=http://127.0.0.1:8080/: a running server)
+//   scripts/web.sh build && timeout 290 node scripts/online-e2e.mjs      (SHOTS=DIR: screenshots; URL=http://127.0.0.1:8080/play: a running server)
 import { spawn } from 'node:child_process'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'
 const ROOT=path.resolve(import.meta.dirname,'../web'), S=fs.mkdtempSync(path.join(os.tmpdir(),'tcg-online-')), CHROME=process.env.CHROME||'/usr/bin/chromium'
 const { createWsRelayServer } = await import(ROOT+'/node_modules/@trystero-p2p/ws-relay/dist/server.mjs')
 const relay=createWsRelayServer({port:9871,host:'127.0.0.1',maxMessagesPerSecond:500,maxBurstMessages:1000}); await relay.ready
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.wasm':'application/wasm'}
-const web=http.createServer((q,r)=>{let f=path.join(ROOT,'dist',decodeURIComponent(q.url.split('?')[0])); if(f.endsWith('/'))f+='index.html'; fs.readFile(f,(e,b)=>{ if(e){r.statusCode=404;return r.end()} r.setHeader('content-type',types[path.extname(f)]||'text/plain'); r.end(b)})}).listen(9872,'127.0.0.1')
+// The built page served as the Docker image serves it (web/server.mjs, on web/build).
+const web=process.env.URL?null:spawn(process.execPath,[ROOT+'/server.mjs'],{env:{...process.env,PORT:'9872',HOST:'127.0.0.1'},stdio:'ignore'})
+for(let i=0;i<50&&web;i++){ try{ if((await fetch('http://127.0.0.1:9872/healthz')).ok) break }catch{} await new Promise(r=>setTimeout(r,100)) }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)); let nid=0
 const FAULTS=`(()=>{const o=WebAssembly.instantiate; WebAssembly.instantiate=async function(...a){const m=await o.apply(this,a); const ex=m.instance.exports; const w={memory:ex.memory,alloc:ex.alloc,dealloc:ex.dealloc,call(p,l){ const cmd=new TextDecoder().decode(new Uint8Array(ex.memory.buffer,p,Math.min(l,40))); if(window.__panic&&cmd.startsWith('respond')){window.__panic=false;window.__panics=(window.__panics||0)+1;throw new WebAssembly.RuntimeError('unreachable (injected)')} const out=ex.call(p,l); if(window.__corrupt&&cmd.startsWith('answer ')){window.__corrupt--; const n=new DataView(ex.memory.buffer).getUint32(out,true); const b=new Uint8Array(ex.memory.buffer,out+4,n); b[9]=b[9]===48?49:48;} return out}}; return {instance:{exports:w},module:m.module}}; window.onerror=e=>{(window.__errs=window.__errs||[]).push(String(e))}; addEventListener('unhandledrejection',e=>{(window.__errs=window.__errs||[]).push(String(e.reason&&e.reason.stack||e.reason))})})()`
 class Page{ constructor(n,port){this.n=n;this.port=port;this.dir=`${S}/prof-${n}-${process.pid}`}
@@ -25,7 +26,7 @@ class Page{ constructor(n,port){this.n=n;this.port=port;this.dir=`${S}/prof-${n}
  move(){return this.ev(`(()=>{const g=tcg.game,s=g.state; if(!s?.pending||g.locked||g.history) return 0; const o=s.pending.options.filter(x=>x.cat!=='cancel'); const n=o.filter(x=>x.cat!=='pass'&&x.cat!=='mana'); const l=n.length&&Math.random()<.7?n:(o.length?o:s.pending.options); g.respond(l[Math.floor(Math.random()*l.length)].i); return 1})()`)}
  kill(){this.proc.kill('SIGKILL')} }
 // URL=…: a server that is already running, with its own relay.
-const U=process.env.URL||'http://127.0.0.1:9872/?relay=ws://127.0.0.1:9871'
+const U=process.env.URL||'http://127.0.0.1:9872/play?relay=ws://127.0.0.1:9871'
 const A=new Page('A',9881), B=new Page('B',9882); let fails=0
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m); if(!c)fails++}
 async function play(n,ps=[A,B]){ let k=0,idle=0; while(k<n&&idle<200){ let m=0; for(const p of ps){ try{ m+=await p.move()||0 }catch(e){console.log('move error',e.message)} } k+=m; if(m) idle=0; else{idle++; await sleep(40)} if(await A.ev('!tcg.game.state?.pending').catch(()=>0)) break } return k }
@@ -68,4 +69,4 @@ const main=async()=>{
  console.log('errors',(await A.info()).errs,(await B.info()).errs, 'ui',(await A.info()).uierr,(await B.info()).uierr)
 }
 const to=setTimeout(()=>{console.log('TIMEOUT');A.kill();B.kill();process.exit(2)},230000)
-try{ await main() }catch(e){ console.log('ERROR',e.message); fails++ } finally { clearTimeout(to);A.kill();B.kill(); web.close(); if(process.env.SHOTS) console.log('shots in',process.env.SHOTS); await sleep(800); fs.rmSync(S,{recursive:true,force:true}); console.log(fails?`${fails} FAILED`:'ALL PASS'); process.exit(fails?1:0) }
+try{ await main() }catch(e){ console.log('ERROR',e.message); fails++ } finally { clearTimeout(to);A.kill();B.kill(); web?.kill(); if(process.env.SHOTS) console.log('shots in',process.env.SHOTS); await sleep(800); fs.rmSync(S,{recursive:true,force:true}); console.log(fails?`${fails} FAILED`:'ALL PASS'); process.exit(fails?1:0) }

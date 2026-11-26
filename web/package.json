@@ -3,16 +3,25 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "The tcg-engine simulator: the engine runs in the page (wasm); Svelte 5 draws it.",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "description": "The tcg-engine simulator: SvelteKit, client-rendered; the engine runs in the page (wasm). Design: docs/architectures/web.md.",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./tsconfig.json"
+    "start": "node server.mjs",
+    "messages": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy localStorage preferredLanguage baseLocale --silent",
+    "check": "npm run messages && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "devDependencies": {
+    "@inlang/paraglide-js": "3.2.2",
+    "@inlang/plugin-message-format": "4.6.2",
+    "@sveltejs/adapter-node": "6.0.6",
+    "@sveltejs/kit": "3.4.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "@tsconfig/svelte": "^5.0.9",
+    "@types/node": "^26",
     "svelte": "^5.57.3",
     "svelte-check": "^4.7.8",
     "typescript": "~6.0.3",

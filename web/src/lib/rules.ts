@@ -1,9 +1,11 @@
-// The Comprehensive Rules text (public/cr.txt, copied from docs/cr by scripts/web.sh), fetched
-// once when a rule reference is first opened.
+// The Comprehensive Rules text (src/lib/assets/cr.txt, copied from docs/cr by scripts/web.sh),
+// fetched once when a rule reference is first opened.
+import crUrl from './assets/cr.txt?url';
+
 let rules: Promise<Map<string, string>> | null = null;
 
 function load(): Promise<Map<string, string>> {
-  rules ??= fetch(`${import.meta.env.BASE_URL}cr.txt`)
+  rules ??= fetch(crUrl)
     .then((r) => (r.ok ? r.text() : ''))
     .then((t) => {
       const m = new Map<string, string>();

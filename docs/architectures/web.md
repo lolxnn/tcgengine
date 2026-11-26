@@ -46,7 +46,7 @@ the computer player. Their interfaces are kept; section 7 says what changes arou
    5.4).
 3. **Navigating writes nothing.** No `load` function writes to a store or starts loading the engine:
    SvelteKit preloads a link's `load` when the pointer rests on it (`data-sveltekit-preload-data`).
-   Creating something is a click handler (`put`, then `goto(…, { replaceState: true })`). The one
+   Creating something is a click handler (`put`, then `goto(…, { replace: true })`). The one
    exception is opening a shared replay link (section 3, "Replays"): links from outside aren't preloaded,
    and opening the same one twice finds the same game. Reading is allowed anywhere: a page outside `/play`
    may load the catalogue and the deck checker (4.2), which aren't the engine.
@@ -91,19 +91,29 @@ Routes with parameters (`/play/g/[id]`, `/decks/[id]`) can't be listed at build 
 `prerender = false` and the Node server answers them with the same client-rendered shell.
 
 **Assets with hashed names.** SvelteKit copies `static/` as it is, without hashing. So the engine's files
-don't go there: `scripts/web.sh` writes `tcg_play.wasm`, `tcg_deck.wasm`, `pool.bundle`, `cards.json`,
-`cr.txt` and `coverage.json` into `web/src/lib/assets/` (not committed), and the code imports each one's
-URL (`import wasmUrl from '$lib/assets/tcg_play.wasm?url'`). Vite emits them under `_app/immutable/` with
-a hash in the name, served compressed and cached for good (today's `compress.mjs` and the hand-written
-file server in `server.mjs` go). Only the icons and the manifest stay in `static/`. The hashed names are
-what lets two builds share an origin (5.6) and a later service worker (10) cache files without pairing a
-page with another build's engine.
+don't go there: `scripts/web.sh` and `tcg bundle` write `tcg_play.wasm`, `pool.bundle`, `cr.txt` (and
+later `tcg_deck.wasm`, `cards.json`) into `web/src/lib/assets/` (not committed), and the code imports each
+one's URL (`import wasmUrl from './assets/tcg_play.wasm?url'` in `lib/engine.ts`). Vite emits them under
+`_app/immutable/` with a hash in the name; adapter-node serves them compressed and cached for good. The
+hashed names are what lets two builds share an origin (5.6) and a later service worker (10) cache files
+without pairing a page with another build's engine. `static/` keeps the icons, the manifest and
+`coverage.json`, which `scripts/coverage-map.py` writes and no build needs (the coverage page says when it
+is missing).
+
+**SvelteKit 3** (3.4, checked 2026-11-26) differs from the 2.x most write-ups describe: its options are
+passed to the `sveltekit()` Vite plugin (no `svelte.config.js`); `$lib` is gone, replaced by subpath
+imports (`#lib/*` in `package.json`); `dev` and `browser` come from `$app/env`; `$app/paths` has
+`resolve()` and `asset()` and no `base`. A server route that needs an environment variable reads
+`process.env`, the server being Node.
 
 **The server** is a custom one, `web/server.mjs`: `adapter-node`'s `build/handler.js` mounted on a Node
 `http` server, which also takes the WebSocket `upgrade` for `/relay` (Trystero's relay,
-`@trystero-p2p/ws-relay/server`, as today). About twenty lines, on stable APIs; SvelteKit's own WebSocket
-support (experimental at the time of writing) can replace it later. It mounts two builds, the current one
-at `/` and the previous one under `/b/<id>/` (5.6).
+`@trystero-p2p/ws-relay/server`, attached by `web/relay.mjs`). About twenty lines, on stable APIs;
+SvelteKit's own WebSocket support (experimental at the time of writing) can replace it later. The relay
+takes only `/relay`'s upgrades (`noServer`): a `ws` server attached with `server` answers every other
+path's upgrade with a 400, which would cut Vite's hot-reload socket in dev. The server raises
+adapter-node's body limit to 4 MB for reports (`BODY_SIZE_LIMIT`). From phase 5 it mounts two builds, the
+current one at `/` and the previous one under `/b/<id>/` (5.6).
 
 **Server routes.**
 - `/api/report` (`src/routes/api/report/+server.ts`): today's `reports()` plugin in `vite.config.ts`.
@@ -112,15 +122,21 @@ at `/` and the previous one under `/b/<id>/` (5.6).
   page downloads the report as a file, as a static build does today.
 - Later: `/api/auth/*`, `/api/decks`, `/api/games` (5.5).
 
-**Dev and build.** `scripts/web.sh` keeps building the wasm files and the bundle (into
-`web/src/lib/assets/`), then runs `vite dev` or `vite build`. The gate's page step becomes
-`svelte-kit sync && svelte-check`. The Dockerfile builds the page twice (5.6) and its last stage runs
-`node server.mjs`.
-- **The relay in dev:** a Vite plugin attaches it to the dev server's `upgrade`, as `reports()` attaches
-  the reports today, so `vite dev` plays online through `/relay` as production does.
+**Dev and build.** `scripts/web.sh` builds the wasm and the bundle (into `web/src/lib/assets/`), compiles
+the messages (`npm run messages`), then runs `vite dev`, or `build`, `preview`, `serve` (the build behind
+`server.mjs`, as in Docker). The gate's page step, when the page changed, compiles the messages and runs
+`svelte-kit sync && svelte-check`. The Dockerfile's last stage runs `node server.mjs`; from phase 5 it
+builds the page twice (5.6).
+- **The relay in dev:** a Vite plugin (`vite.config.ts`) attaches `web/relay.mjs` to the dev and preview
+  servers, so `vite dev` plays online through `/relay` as production does. Reports are a server route
+  (`src/routes/api/report/+server.ts`) in dev and production alike.
 - **Tests:** `window.tcg` (the hook `scripts/online-e2e.mjs` drives) stays, set when the engine starts.
-  `online-e2e.mjs` keeps starting its own relay, and runs against the built server (`node server.mjs`)
-  instead of serving `dist/` itself.
+  `online-e2e.mjs` keeps starting its own relay, and runs against the built server (`node server.mjs`,
+  `/play`).
+- **Messages** (11) compile with the npm package of inlang's message-format plugin, named by path in
+  `project.inlang/settings.json`, so neither the gate nor the Docker build fetches plugins from a CDN. A
+  plugin that fails to load still reports "Successfully compiled", with no messages: the type check is
+  what catches it.
 
 **Why not stay on plain Vite.** Svelte 5 has no maintained router of its own; a hand-written one would
 work, but layouts (one shell for the site, one for `/play`), per-route loading, server routes and a place
@@ -155,8 +171,9 @@ already loads lazily.
   leaving one room and joining the other.
 - **In-game panels are not routes.** The log, the engine panel, the summary, help and the report dialog
   belong to the game page. Which one is open goes in the query (`?panel=log`), written with
-  `goto(url, { replaceState: true, noScroll: true, keepFocus: true })`, so a reload keeps it and closing
-  one is not a Back. (Shallow routing's `page.state` is empty after a reload, so it can't hold this.)
+  `goto(url, { shallow: true, replace: true })` (which leaves scroll and focus alone), so a reload keeps
+  it and closing one is not a Back. (`page.state` is empty after a reload, so it can't hold this; and
+  SvelteKit 3 deprecates `replaceState()` for this same `goto`.)
 - **Replays.** Opening a replay link saves it as a game of mode "replay" with `source` set to the replay's
   hash, and replaces the URL with that game's; opening the same link again finds that game by `source`
   instead of copying it; if that game was deleted, it makes a new one. A replay never changes: "play on from

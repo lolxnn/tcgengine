@@ -1,8 +1,9 @@
 <script lang="ts">
   // Report something that doesn't work: what you write, with the game (its replay: seed, decks,
   // every answer), the decision on screen, the last log lines and the card you're looking at.
-  // The dev server saves it in reports/ (web/vite.config.ts); without one (a static build) it's
-  // downloaded as a file instead.
+  // /api/report keeps it (src/routes/api/report/+server.ts: in reports/ under `vite dev`, on a
+  // deployed server only when it's configured to); otherwise it's downloaded as a file instead.
+  import { resolve } from '$app/paths';
   import { game } from '../lib/game.svelte';
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -54,12 +55,12 @@
     status = 'sending';
     const report = build();
     try {
-      const r = await fetch('api/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(report) });
+      const r = await fetch(resolve('/api/report'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(report) });
       if (!r.ok) throw new Error(String(r.status));
       where = (await r.json()).file ?? '';
       status = 'saved';
     } catch {
-      // No dev server (a static build): keep it as a file.
+      // Not kept by this server: keep it as a file.
       const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -84,7 +85,7 @@
     <h2>🐞 Report a problem</h2>
     {#if status === 'saved' || status === 'downloaded'}
       <p>
-        Thanks: {status === 'saved' ? 'saved as' : 'downloaded as a file (no dev server to save it)'}
+        Thanks: {status === 'saved' ? 'saved as' : 'downloaded as a file (this server doesn\'t keep reports)'}
         {#if where}<code>{where}</code>{/if}. It has the game, so it can be replayed to this exact moment.
       </p>
       <div class="foot"><button class="go" onclick={close}>Close</button></div>

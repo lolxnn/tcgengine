@@ -1,6 +1,13 @@
 node_modules
-dist
-public/tcg_play.wasm
-public/pool.bundle
-public/cr.txt
-public/coverage.json
+# The build (adapter-node) and SvelteKit's generated files.
+/build
+/.svelte-kit
+vite.config.ts.timestamp-*
+# Written by scripts/web.sh and tcg bundle, imported with `?url`; coverage.json by scripts/coverage-map.py.
+/src/lib/assets/tcg_play.wasm
+/src/lib/assets/pool.bundle
+/src/lib/assets/cr.txt
+/static/coverage.json
+# Compiled from messages/ by Paraglide.
+/src/lib/paraglide
+project.inlang/cache/

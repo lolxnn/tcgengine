@@ -28,8 +28,8 @@ which makes games replayable, rewindable and testable bit for bit.
 ![Coverage map: cards playable, rules implemented, missing pieces, keywords](docs/coverage.svg)
 
 To browse it, with every card, rule and missing piece zoomable and named on hover: run the
-simulator (`scripts/web.sh`) and open `http://localhost:8000/#coverage`. Its data,
-`web/public/coverage.json`, is written by `scripts/coverage-map.py` with the picture.
+simulator (`scripts/web.sh`) and open `http://localhost:8000/coverage`. Its data,
+`web/static/coverage.json`, is written by `scripts/coverage-map.py` with the picture.
 
 Each small cell is one item, coloured by its state:
 - **Cards:** every card in scope, grouped by when it was first printed.
@@ -74,11 +74,11 @@ by rustup, with the `wasm32-unknown-unknown` target) and, for the simulator, Nod
 
 ```sh
 scripts/web.sh            # build the engine as wasm and the card pool, then run the dev server
-scripts/web.sh build      # or: a static build in web/dist (any web server can serve it)
-scripts/web.sh preview    # or: build and serve the static build
+scripts/web.sh build      # or: the production build in web/build (run it with `node web/server.mjs`)
+scripts/web.sh serve      # or: build it and serve it as the Docker image does, on port 8080
 ```
 
-Open http://localhost:8000. The simulator runs the engine in the page: choose two decks (presets,
+Open http://localhost:8000 and choose Play. The simulator runs the engine in the page: choose two decks (presets,
 your own from the deck builder, or random), then play both sides, or let the computer play
 Player 2. Press `?` in the page for the keyboard shortcuts. Highlights:
 

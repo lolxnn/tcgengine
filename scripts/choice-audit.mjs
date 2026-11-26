@@ -8,7 +8,7 @@
 // It also prints every distinct prompt with a sample of its options, to read for sanity.
 //
 //   node scripts/choice-audit.mjs [GAMES] [DECISIONS_PER_GAME]
-// Needs web/public/tcg_play.wasm and web/public/pool.bundle (scripts/web.sh builds them).
+// Needs web/src/lib/assets/tcg_play.wasm and pool.bundle (scripts/web.sh builds them).
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const games = +(process.argv[2] ?? 120);
 const perGame = +(process.argv[3] ?? 600);
-const wasm = (await WebAssembly.instantiate(readFileSync(join(root, 'web/public/tcg_play.wasm')), {})).instance.exports;
+const wasm = (await WebAssembly.instantiate(readFileSync(join(root, 'web/src/lib/assets/tcg_play.wasm')), {})).instance.exports;
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 const call = (text) => {
@@ -28,7 +28,7 @@ const call = (text) => {
   const len = new DataView(wasm.memory.buffer).getUint32(out, true);
   return JSON.parse(dec.decode(new Uint8Array(wasm.memory.buffer, out + 4, len)));
 };
-const init = call('init\n' + readFileSync(join(root, 'web/public/pool.bundle'), 'utf8'));
+const init = call('init\n' + readFileSync(join(root, 'web/src/lib/assets/pool.bundle'), 'utf8'));
 if (init.error) throw new Error(init.error);
 
 const PLACEHOLDER = /^(Mode \d+|Way \d+|Alternative \d+|Pay cost part \d+|ability \d+)$/;

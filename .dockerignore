@@ -6,9 +6,11 @@
 !docs/cr/cr.txt
 !web
 web/node_modules
-web/dist
-web/public/tcg_play.wasm
-web/public/pool.bundle
-web/public/cr.txt
-web/public/coverage.json
+web/build
+web/.svelte-kit
+web/src/lib/paraglide
+web/src/lib/assets/tcg_play.wasm
+web/src/lib/assets/pool.bundle
+web/src/lib/assets/cr.txt
+web/static/coverage.json
 web/package-lock.json

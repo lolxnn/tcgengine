@@ -104,8 +104,9 @@ case "${1:-quick}" in
     step fmt 60 cargo fmt --all
     step clippy 400 cargo clippy -q --release --workspace --all-targets -- -D warnings
     # The page's types, when it changed.
-    if [ -x web/node_modules/.bin/svelte-check ] && [ -n "$(git status --porcelain -- web/src)" ]; then
-      step "page types" 120 sh -c 'cd web && node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --output machine'
+    if [ -x web/node_modules/.bin/svelte-check ] && [ -n "$(git status --porcelain -- web/src web/messages web/vite.config.ts web/package.json)" ]; then
+      # The messages are compiled and SvelteKit's types generated first (docs/architectures/web.md).
+      step "page types" 120 sh -c 'cd web && npm run -s messages && node_modules/.bin/svelte-kit sync && node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --output machine'
     fi
     # cargo-nextest when installed (.config/nextest.toml: every test in parallel, a stuck one
     # killed after 60 s); plain cargo test otherwise.

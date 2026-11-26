@@ -14,7 +14,7 @@ usage:
   tcg ir FILE...                   the compiled IR of card files (names of bindings and prelude
                                    definitions gone: two files with the same IR mean the same)
   tcg set NAME                     a set's status: writes cards/sets/NAME.md
-  tcg bundle                       write web/public/pool.bundle (the card pool for the simulator)
+  tcg bundle                       write web/src/lib/assets/pool.bundle (the simulator's card pool)
   tcg replay FILE                  replay a simulator replay file; print the final state (JSON)
   tcg run [--seed N] [--log]       play one random game; --log prints the omniscient event log
   tcg bench [--games N] [--pool F] random games per second and decisions per second (--pool:
@@ -207,8 +207,9 @@ fn main() -> ExitCode {
         }
         Some("bundle") => {
             let root = tcg_harness::repo_root();
-            let out = root.join("web/public/pool.bundle");
-            std::fs::create_dir_all(root.join("web/public")).expect("web/public");
+            // Imported by the page with `?url` (web/src/lib/engine.ts), so it gets a hashed name.
+            let out = root.join("web/src/lib/assets/pool.bundle");
+            std::fs::create_dir_all(root.join("web/src/lib/assets")).expect("web/src/lib/assets");
             std::fs::write(&out, tcg_play::bundle(&root)).expect("write bundle");
             println!("wrote {}", out.display());
         }

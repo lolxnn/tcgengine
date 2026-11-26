@@ -1,6 +1,7 @@
 // Online play (docs/architectures/multiplayer.md, a prototype for two seats): keeps this page's
 // engine at the shared history, and writes to it what this player does. The history is the game;
 // the engine can be thrown away and rebuilt from it at any time.
+import { goto } from '$app/navigation';
 import { call, EnginePanic, isError, reloadEngine, engineVersion } from '../lib/engine';
 import { game } from '../lib/game.svelte';
 import type { Seat, State } from '../lib/types';
@@ -59,7 +60,7 @@ class Online {
     }
     this.roomId = roomId;
     this.me = this.#room.me;
-    history.replaceState(null, '', `#room=${roomId}`);
+    void goto(`#room=${roomId}`, { shallow: true, replace: true });
     const was = this.#room.members().get(this.me);
     this.#room.setMember({
       name: this.name || 'Player',
@@ -119,7 +120,8 @@ class Online {
     this.trouble = '';
     this.#applied = [];
     game.remote = null;
-    history.replaceState(null, '', location.pathname + location.search);
+    // Awaited: the reload below must not find the room still in the URL.
+    await goto(location.pathname + location.search, { shallow: true, replace: true });
     await r?.leave();
     // The lock on the room goes with the page.
     location.reload();
