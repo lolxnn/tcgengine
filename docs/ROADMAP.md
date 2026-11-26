@@ -173,6 +173,37 @@ makes it done:
   a game.
 - E. The history tree and rewinds in the page, play through another peer's engine, TURN if needed. Done: an evening without losing a game.
 
+**The simulator as a web app** (adopted 2026-11-26; design: `docs/architectures/web.md`). The page's shell is rebuilt:
+routes, saved decks and games, one setup screen, one component kit; the session, the engine bridge, `net/` and the
+board move as they are. Each phase ends with the gate green and the simulator as playable as before it:
+1. SvelteKit, nothing else: `adapter-node`, client-rendered; today's screen is `/play`; `/` a placeholder; the
+   engine's files imported with hashed names (`web.md` §2); the custom server with `/relay` and `/api/report`, and
+   the relay in `vite dev`; old `#` links redirected; Dockerfile, `scripts/web.sh`, the gate's page check and
+   `scripts/online-e2e.mjs` (against `node server.mjs`) updated; Paraglide set up with `en.json` and its locale
+   strategy (§11). Done: `online-e2e.mjs` passes, the Docker image plays a game online.
+2. The kit's foundations: tokens, the controls, Dialog and Panel, Toast, the keyboard registry, `/dev/kit`; today's
+   dialogs move onto them, their words into messages. From here every screen built or rebuilt has no text of its
+   own. Done: no `.modal` left.
+3. The game store and real game URLs: headers and answers in IndexedDB (the guarded write, additive schema), the
+   build id, `/play/g/[id]` with its lock, turn hashes and the summary, the resume list, the landing. Done: a reload,
+   a new tab or a killed browser reopens the same game at its last answer; two tabs answering at once never fork it;
+   a game of a build that is gone is shown, not played.
+4. Decks: `cards.json` and the deck checker (`tcg_deck.wasm`, the kernel's deck rules reading deck data), `/decks`
+   and the editor, import and export (one deck, the whole library), presets, `tcg-decks` imported. Done: a deck made
+   in the editor is picked in a new game without typing, and the editor and the engine judge every preset and a
+   Relentless Rats deck alike.
+5. The setup on `/play`, n seats drawn and two offered; the lobby at `/play/room#<id>`; the previous build kept, for
+   rooms and local games (two builds per deploy, both mounted; a joiner moved to the room's build). Done: every mode
+   starts from the one screen; a room and a local game survive an engine-changing deploy until their game ends, and
+   a page-only deploy ends nothing.
+6. The game screen on the kit: the rest of `web.md` §7's "rebuilt", choices on Dialog or Panel, the compact layout,
+   `mobile/` gone. Done: no component outside `kit/` styles a control, and no component has text of its own.
+7. n seats on the board, with online play's phases A and D, and the replay format's version 2 (seats, the card
+   database's hash, the build: `web.md` §7).
+8. Offline: a service worker for the page, the engine and the catalogue (`web.md` §10).
+
+Not a phase yet: translating (other languages, the session's English as message ids: `web.md` §11, "Later").
+
 **Open rules cases** (2026-11-24): 104.3f; 506.3a for `(move … :attacking)` and tokens; 506.4d; `some-player` over
 players who left, and 800.4i's "last turn" limit (Mindbreak Trap); an `instead`'s other events are batches of their
 own; an as-enters `choose` offers the entering object (614.13a); `:while (holds …)` and phasing (702.26f); `except`

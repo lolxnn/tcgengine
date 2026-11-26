@@ -83,7 +83,11 @@ Ours: what an entry is, which branch is current (section 4), `allowed` (section 
 ## 3. The same client
 
 The link names the build, so everyone who opens it loads the same files; the static host keeps old
-builds. At join, peers compare:
+builds. (Amended 2026-11-26, `docs/architectures/web.md` §5.6: the server keeps the current build and one
+previous build, a build being the engine: the hash of the wasm and the bundle. A room, or a local game, on
+the previous build finishes its game there; its next game is on the current one. Links are
+`/play/room#<id>`, or `/b/<build>/play/room#<id>` for the previous build.)
+At join, peers compare:
 
 1. the build;
 2. the card database's hash (the card compiler uses hash maps, so equal sources aren't enough);

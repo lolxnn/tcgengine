@@ -19,6 +19,7 @@ the rules but no card.
 | What blocks which cards | `cards/gaps.tsv` (`scripts/gaps.py`) |
 | Cards left out on purpose | `docs/corpus/problematic-cards.md` |
 | Granted abilities, the Commander variant, the stress catalog | `docs/architectures/granting-abilities.md`, `commander.md`, `stress-catalog.md` |
+| The simulator as a web app (routes, data, the component kit); online play | `docs/architectures/web.md`, `multiplayer.md` |
 | What happened in a past session | `docs/reports/` (dated records) |
 
 `docs/archive/` holds superseded plans, drafts, opinions and old reports. They are records:

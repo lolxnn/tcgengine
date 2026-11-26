@@ -1,0 +1,518 @@
+# The simulator as a web app: routes, pages, data and one component kit
+
+Status: design, 2026-11-26. Nothing of it is built. The page in `web/` today is a single Svelte 5 + Vite
+screen; this is what replaces its shell. The order of work is in `docs/ROADMAP.md` ("The simulator as a
+web app"). Online play's own design is `docs/architectures/multiplayer.md`; section 5.6 changes its
+builds rule (amended there too).
+
+Decided by the owner on 2026-11-26: the server keeps the current build and one previous build, where
+rooms and local games made with it finish, a build being the engine (5.6); a game of an older build is
+not played, its summary shown (5.2); the translation infrastructure from the start, English only for now
+(11); deck checks outside `/play` come from a small wasm of their own (4.2); offline play is a later
+phase (10); watch mode keeps only its last game (5.2); bug reports are downloaded by default (2); the
+style rules are written, not checked by the gate (6.1). Two reviews of the design (2026-11-26) are
+folded in.
+
+**Why.** The page grew one feature at a time, and it shows:
+
+- No routing. The fragment means three unrelated things, each read in its own place (`#replay=` in
+  `lib/share.ts`, read then deleted; `#room=` in an effect of `App.svelte`; `#coverage` reloads the page
+  from `main.ts`). Every other screen is a boolean on `ui` (`newGame`, `deckBuilder`, `online`, `help`,
+  `summary`, `report`), kept to one at a time by an effect that closes the others, and the keyboard is
+  switched off by a hand-kept `dialogOpen()` list.
+- A reload keeps the game by luck: one replay in `sessionStorage`, written on `beforeunload`. Another tab,
+  or a crash before unload, loses it. There is no list of games to go back to.
+- Decks aren't objects. A saved deck is a name and a text in `localStorage`, reached only from a
+  "Deck…" dropdown in the new-game dialog (marked ★). The deck builder is a dialog over the game, and the
+  new-game dialog is two raw text areas, for exactly two seats.
+- No shared components. Each dialog has its own `.modal`/`.box`, its own Escape handling and its own
+  styles; buttons, selects and lists are styled where they're used; 91 distinct hex colors, 21 gradients
+  and 41 shadows are spread over the components; phones have a second shell (`components/mobile/`).
+- The landing page is the game: opening the site downloads and starts the engine (`tcg_play.wasm`,
+  3.7 MB, and `pool.bundle`, 8.4 MB) before anything else can be done.
+
+What works and stays: the session and the engine bridge (`lib/game.svelte.ts`, `lib/engine.ts`), online
+play (`net/`), the board's drawing and its animations (FLIP, combat blows, drag to cast, card zoom),
+the computer player. Their interfaces are kept; section 7 says what changes around them.
+
+## 1. Principles
+
+1. **The engine runs only under `/play`.** Every way of playing (hot seat, against the computer, watch
+   mode, online, a replay) is a page under `/play`, and only there is the engine loaded. The landing page,
+   the decks, the coverage map and the settings never load it. (The deck checker, 4.2, is not the
+   engine.)
+2. **Every URL is a place.** A reload, a bookmark, Back and Forward show what the URL names, and only
+   that: `/play/g/ab12…` is that game, at its last answer, on any reload, in any tab (one tab at a time:
+   5.4).
+3. **Navigating writes nothing.** No `load` function writes to a store or starts loading the engine:
+   SvelteKit preloads a link's `load` when the pointer rests on it (`data-sveltekit-preload-data`).
+   Creating something is a click handler (`put`, then `goto(…, { replaceState: true })`). The one
+   exception is opening a shared replay link (section 3, "Replays"): links from outside aren't preloaded,
+   and opening the same one twice finds the same game. Reading is allowed anywhere: a page outside `/play`
+   may load the catalogue and the deck checker (4.2), which aren't the engine.
+4. **Every screen is built from the kit (section 6).** A page writes layout and nothing else: no
+   page-local button, dialog, input or list styles. What the kit lacks is added to the kit first.
+5. **Nothing is lost.** Decks and games are written as they change, each answer as it is made, not on
+   unload; deleting is a soft delete (5.1); the whole library exports to one file.
+6. **n seats.** No screen assumes two players (the standing rule): seats are a list, seat colors are
+   tokens for as many seats as a format allows, setups take a number of seats.
+7. **No feature needs our server except the ones that are about it:** keeping bug reports when
+   configured, our own signalling relay (`/relay`), and, later, accounts. Online play still works with the
+   public relays.
+8. **Every word a new screen shows is a message** (section 11), so translating is added later without
+   touching components. English only for now.
+
+## 2. Platform
+
+**SvelteKit with `@sveltejs/adapter-node`, client-rendered.** The root `src/routes/+layout.ts`:
+
+```ts
+export const ssr = false;      // pages render in the browser only: the engine is wasm, and nothing
+                               // about a game can be rendered on a server anyway
+export const prerender = true; // each route's HTML shell is built once, served as a static file
+```
+
+Routes with parameters (`/play/g/[id]`, `/decks/[id]`) can't be listed at build time: they set
+`prerender = false` and the Node server answers them with the same client-rendered shell.
+
+**Assets with hashed names.** SvelteKit copies `static/` as it is, without hashing. So the engine's files
+don't go there: `scripts/web.sh` writes `tcg_play.wasm`, `tcg_deck.wasm`, `pool.bundle`, `cards.json`,
+`cr.txt` and `coverage.json` into `web/src/lib/assets/` (not committed), and the code imports each one's
+URL (`import wasmUrl from '$lib/assets/tcg_play.wasm?url'`). Vite emits them under `_app/immutable/` with
+a hash in the name, served compressed and cached for good (today's `compress.mjs` and the hand-written
+file server in `server.mjs` go). Only the icons and the manifest stay in `static/`. The hashed names are
+what lets two builds share an origin (5.6) and a later service worker (10) cache files without pairing a
+page with another build's engine.
+
+**The server** is a custom one, `web/server.mjs`: `adapter-node`'s `build/handler.js` mounted on a Node
+`http` server, which also takes the WebSocket `upgrade` for `/relay` (Trystero's relay,
+`@trystero-p2p/ws-relay/server`, as today). About twenty lines, on stable APIs; SvelteKit's own WebSocket
+support (experimental at the time of writing) can replace it later. It mounts two builds, the current one
+at `/` and the previous one under `/b/<id>/` (5.6).
+
+**Server routes.**
+- `/api/report` (`src/routes/api/report/+server.ts`): today's `reports()` plugin in `vite.config.ts`.
+  The dev server saves reports in `reports/`, as today. A deployed server saves them only when it is
+  configured to (a directory, a size limit, a rate limit); otherwise it answers that it doesn't, and the
+  page downloads the report as a file, as a static build does today.
+- Later: `/api/auth/*`, `/api/decks`, `/api/games` (5.5).
+
+**Dev and build.** `scripts/web.sh` keeps building the wasm files and the bundle (into
+`web/src/lib/assets/`), then runs `vite dev` or `vite build`. The gate's page step becomes
+`svelte-kit sync && svelte-check`. The Dockerfile builds the page twice (5.6) and its last stage runs
+`node server.mjs`.
+- **The relay in dev:** a Vite plugin attaches it to the dev server's `upgrade`, as `reports()` attaches
+  the reports today, so `vite dev` plays online through `/relay` as production does.
+- **Tests:** `window.tcg` (the hook `scripts/online-e2e.mjs` drives) stays, set when the engine starts.
+  `online-e2e.mjs` keeps starting its own relay, and runs against the built server (`node server.mjs`)
+  instead of serving `dist/` itself.
+
+**Why not stay on plain Vite.** Svelte 5 has no maintained router of its own; a hand-written one would
+work, but layouts (one shell for the site, one for `/play`), per-route loading, server routes and a place
+for accounts are what SvelteKit is. Its costs here are small: no SSR to keep working, and the engine
+already loads lazily.
+
+## 3. Routes
+
+| Route | What it is | The engine | A reload |
+|---|---|---|---|
+| `/` | The landing: what this is, Play, Decks; your games to resume; the coverage numbers | no | the same |
+| `/decks` | Your deck library and the presets; import a list; new deck | no | the same |
+| `/decks/[id]` | The deck editor (4.2) | no | the same deck, as saved |
+| `/play` | The games: resume one (a list), start one (the setup, 4.3), join a room | starts loading | the same |
+| `/play/g/[id]` | A local game: hot seat, against the computer, or a replay | waits for it | that game at its last answer |
+| `/play/room#<id>` | An online room: the lobby, then its game | waits for it | the room (its history is in IndexedDB) |
+| `/play/watch` | Watch mode: the computer plays every seat, one game after another | waits for it | the last watched game, paused at its next decision |
+| `/play/replay#r=…` | Opens a shared replay link: saves it as a game and goes to `/play/g/[id]` | waits for it | see "Replays" |
+| `/coverage` | The coverage map (today's `#coverage`) | no | the same |
+| `/settings` | Preferences: automations, view, animations, sound, the computer's speed | no | the same |
+
+- **Secrets stay in the fragment.** A room's id is what lets anyone join it, so it stays where
+  `multiplayer.md` §2 put it, in the fragment, which never reaches a server or its logs; a replay too (it
+  holds every deck and answer). Paths carry only what may be logged: the route, a local game's id.
+- **Loading the engine.** `/play`'s layout component (not a `load` function: principle 3) starts loading
+  the engine when it is first shown; navigation never waits for it. The pages that play (`g`, `room`,
+  `watch`, `replay`) wait for it and show its progress meanwhile.
+- **Load reads only route parameters.** A game page's `load` reads `params.id`, nothing from the URL's
+  query or fragment, so changing either doesn't reopen the game. The page reads them from `page.url`.
+  The other side of this: a navigation that changes only the fragment (`/play/room#a` to `/play/room#b`)
+  neither remounts the page nor runs `load` again, so the room page follows `page.url.hash` itself,
+  leaving one room and joining the other.
+- **In-game panels are not routes.** The log, the engine panel, the summary, help and the report dialog
+  belong to the game page. Which one is open goes in the query (`?panel=log`), written with
+  `goto(url, { replaceState: true, noScroll: true, keepFocus: true })`, so a reload keeps it and closing
+  one is not a Back. (Shallow routing's `page.state` is empty after a reload, so it can't hold this.)
+- **Replays.** Opening a replay link saves it as a game of mode "replay" with `source` set to the replay's
+  hash, and replaces the URL with that game's; opening the same link again finds that game by `source`
+  instead of copying it; if that game was deleted, it makes a new one. A replay never changes: "play on from
+  here" makes a new game from its answers up to that point.
+- **Old links** keep working: `/#replay=…`, `/#room=…` and `/#coverage` are redirected by the root layout
+  in the browser, before the landing is drawn (the fragment never reaches the server).
+- **Navigation.** One header on every page outside a game (Play, Decks, Coverage, Settings); a game
+  takes the whole window, with a way back to `/play`. In a game of the previous build (under `/b/<id>/`,
+  5.6) every way out leads to the current build's pages, not that build's.
+
+**What lives across navigation.** The engine instance and an open room's connection live as long as the
+tab: going from a game to `/decks` and back neither reinstantiates the wasm nor rejoins the room. A room
+is left only by Leave, or by opening another room. (Instantiating the wasm and decoding the bundle are
+what cost, not the download, which the HTTP cache keeps.)
+
+## 4. Pages
+
+### 4.1 The landing (`/`)
+
+Small and fast: no engine, no catalogue. What this is in two lines; two big actions, Play and Decks;
+"Continue" with the last few games (headers only, 5.2: mode, players, decks, turn, who must act, when);
+a room you're in; the headline coverage numbers with a link to `/coverage`.
+
+### 4.2 Decks (`/decks`, `/decks/[id]`)
+
+The library: your decks as tiles (name, format, commander or colors, card count, legal or what's wrong:
+the deck's stored check, 5.1, so the tiles need neither the catalogue nor the checker), the presets below them (read-only; "Copy" makes one yours), search, sort by updated or name. "New deck"
+creates one in its click handler and opens it. Import: paste a list or drop a file; it becomes a new deck
+and opens in the editor. Export: one deck as its text list; the whole library (decks and games) as one file,
+with its import, because "clear site data" empties IndexedDB and per-deck exports aren't a backup.
+
+The editor is today's deck builder as a page, rebuilt from the kit: the gallery of the playable pool
+(search and filters), the list with counts, the curve and colors, basic lands, the commander chosen among
+the cards that can be one (903.3), the deck's text list in a side tab for those who prefer typing it,
+random decks. It saves as you edit (undo within the session, no versions).
+
+**The deck checker** is a second, small wasm, `tcg_deck.wasm`, built from the engine's own deck rules: it
+parses a list, checks it for its format and makes random decks. One implementation of those rules, used
+by the editor, the library's tiles and the setup; the engine's check when a game starts stays (it is the
+same code, so they can't disagree), and its message is shown there. The rules today read compiled card
+definitions (`tcg-kernel/src/game.rs`, the Commander checks of 903.3 and 903.5, copy limits from
+`deck-any-number` and `deck-up-to`), which come with the 8.4 MB bundle; the checker gets them from
+`cards.json` instead (below), so those checks are rewritten to read a card's deck data rather than its
+definition, in one place both builds use.
+
+**The catalogue**, `cards.json`: every playable card's printed data (`PoolCard`: name, image, text, cost,
+colors, types, P/T) and its deck data (copy limit, color identity, basic land types, can be a commander),
+written by `tcg bundle` from the same compiled pool as `pool.bundle`, so the two can't disagree. Today
+this is only known after the engine starts (the session's `pool` command). With the whole paper pool it
+will be several MB, so only the editor and the setup load it; it is measured in phase 4, and split (deck
+data apart from text) if that's too much.
+
+### 4.3 Play (`/play`)
+
+The engine starts loading as the page is shown (with its progress), while the player sets up.
+
+- **Resume:** the game store's games, newest first, with their state (your turn, finished, a room
+  waiting for a player, made with an earlier engine). Delete, export (a replay file or link).
+- **New game, one screen for every mode.** A format (Constructed, Commander), then the seats: as many as
+  the format allows, each with who plays it (a person at this screen, the computer, random moves, a
+  friend online) and its deck, picked from the library as a tile (or a random deck, or a random legal
+  Commander deck, from the checker). Pasting a list is "Import" in the deck picker, never a text area
+  here. Advanced, folded: the seed, who starts. Start makes a game (5.2) in its click handler and goes to
+  `/play/g/[id]`; a seat for a friend makes a room and goes to the lobby, where the friends' seats fill.
+- **Join a room** by its link.
+- Watch mode.
+
+Until the engine's n-seat session (ROADMAP, online play phase A) the setup offers two seats; it is drawn
+for n from the start.
+
+### 4.4 A game (`/play/g/[id]`, `/play/room#<id>`)
+
+Today's game screen, on the kit: the board, the panels, the decision, the dialogs. Section 7 says what
+moves as it is and what changes. History mode (stepping through the game) stays a mode of the game page.
+
+**Choices and the board.** Choices made on the board (targets, attackers, blockers, mana, and any choice
+of permanents) stay on the board, with the decision box saying what is asked; the board stays live, hover
+and zoom included. A choice that stands on its own (a number, a color, a name, a mode, yes or no, an order)
+is a dialog, and even then the board can still be looked at: the dialog can be put aside, as today
+(`ui.dialogHidden`), and a card in it zooms. The kit has both forms (6.2): the modal Dialog and the
+non-modal Panel docked beside the board.
+
+## 5. Data
+
+### 5.1 Decks
+
+```ts
+interface Deck {
+  id: string;            // a random UUID: decks from two devices or an account merge without clashes
+  name: string;
+  format: 'constructed' | 'commander';
+  commanders: string[];  // card names, also counted in `cards` (a rule kept in lib/store/ only)
+  cards: [name: string, count: number][];
+  created: number;
+  updated: number;
+  deleted?: number;      // a soft delete: only { id, updated, deleted } is kept, so a sync can't bring it back
+  from?: string;         // the preset it was copied from
+  check?: { build: string; problems: string[] };  // the checker's verdict, for that build; redone when
+                         // the deck changes or the build is another
+}
+```
+
+The text list stays the format for import, export and the engine (`Commander: Name`, a `Commander`
+heading, `4 Shock` lines), read and written by the checker. Presets are decks in the code, never stored;
+the user's are in IndexedDB.
+
+### 5.2 Games
+
+Two object stores: the header, small and read by every list, and the answers, which only grow.
+
+```ts
+interface Game {
+  id: string;
+  mode: 'hotseat' | 'computer' | 'watch' | 'replay' | 'room';
+  created: number;
+  updated: number;
+  deleted?: number;
+  seats: { who: 'local' | 'computer' | 'random' | 'remote'; name: string; deck?: string; deckText: string }[];
+  seed: string;          // the engine's seed is a u64: a JS number loses it above 2^53
+  build: string;         // the build (5.6) the game is played with
+  answers: number;       // how many answers it has
+  turn: number;
+  pending?: number;      // the seat that must act; none when the game is over
+  result?: string;
+  summary: { turn: number; life: number[]; lines: string[] };  // kept up as it is played: what is shown
+                         // of a game no build here can replay
+  source?: string;       // mode 'replay': the hash of the replay it was opened from (indexed)
+  room?: string;         // mode 'room': the room's id; its history is the room's own document
+  kept?: true;           // mode 'watch': kept by the player, listed with the others
+}
+// answers: keyed [gameId, i]: { answer, hash? }, one small record per answer, written as it is made;
+// `hash` is the state's hash (the session's `hash`) on the answer that starts a turn.
+```
+
+- `seats[].who` is `local` for every person at this screen (hot seat is several `local` seats); the one
+  drawn at the bottom is the one deciding, as today. `deck` is the library deck it was picked from, if
+  any, and may since have changed or gone: `deckText`, the list as it was when the game started, is what
+  counts.
+- **Writing.** Each answer is one `put` of its record and the header's counters, in one transaction, as the
+  answer is made: no debounce, nothing left for `beforeunload`, and a write per answer that doesn't grow
+  with the game. The replay text is put together only for an export or a bug report.
+- **No fork, with or without locks.** Answer `i` is written only if the header says `answers === i`,
+  checked in the same transaction that writes it; otherwise the write is refused and the page reloads the
+  game. The tab lock (5.4) is for the player's sake; this check is what keeps a game from forking (a
+  Web Lock is released asynchronously, and a computer player can answer in between).
+- **Deleting** a game removes its answers and keeps the header as its tombstone (`deleted`).
+- **Watch mode** keeps only its current game, not listed in "Resume" or "Continue": the next watched game
+  replaces it. "Keep this game" sets `kept`; a kept watch game is listed, and opening it watches it again
+  from where it was.
+- **A game of another build.** A game is opened in its own build: the current one, or the previous one
+  (5.6), where it plays on. A game whose build is neither is not replayed: answers are indices into lists
+  of choices, so a changed engine wouldn't fail on them, it would play another game. It is listed as made
+  with an earlier engine, its `summary` and decks shown, exportable, not playable. Nothing is deleted.
+  (The turn hashes on the answers are checked on every replay all the same: a mismatch within one build is
+  an engine bug, reported as one.)
+- A room's game is the room's own Yjs document (`net/room.ts`, IndexedDB `tcg-room-<id>`); the game store
+  keeps a header pointing at it so it is listed with the others.
+
+### 5.3 Settings
+
+Per-browser preferences stay in `localStorage` (`lib/settings.svelte.ts`). The opponent moves out of the
+settings into each game's seats.
+
+### 5.4 Storage
+
+IndexedDB through one module (`lib/store/`, on the `idb` library), the only one that knows it. Its comment
+says the trap: a transaction commits by itself when the code awaits anything that isn't IndexedDB, so a
+transaction never spans a fetch, an engine call or a timer.
+
+- **Two builds share it** (5.6), so a schema change only ever adds (new stores, new indexes, new optional
+  fields), never renames or removes; a build opens the database without asking for a version (an older
+  build asking for its own lower one fails with `VersionError`) and touches only the stores it knows. The
+  upgrade that adds a store is run by the build that needs it.
+- **Other tabs** are told of every change (a `BroadcastChannel`), so two tabs show the same library. Its
+  messages, like the settings in `localStorage`, carry a version, and a build ignores what it doesn't know.
+- **One tab per game.** A game page takes a Web Lock (`navigator.locks.request('tcg-game-<id>',
+  { ifAvailable: true }, …)`, as `net/room.ts` already does for rooms); a second tab opening the same game
+  shows "open in another tab" with "Take over" (`steal: true`), and the first tab, losing the lock, stops
+  and says so. A deck open in two editors works the same way.
+- **Persistent storage** (`navigator.storage.persist()`, a prompt in some browsers) is asked when the
+  first deck or game is saved, not on the first visit.
+
+### 5.5 Accounts, later
+
+The stores are interfaces (`DeckStore`, `GameStore`: list, get, put, remove, watch) with an IndexedDB
+implementation. Accounts add a server one behind `/api` and sync between the two: UUIDs, `updated` and
+soft deletes make the merge simple (the newest wins per deck; a game is written in one place at a time,
+5.4). Nothing in the pages changes for it.
+
+### 5.6 Builds
+
+The server serves the current build at `/` and **one previous build** under `/b/<id>/`, nothing older.
+
+- **A build is the engine.** Its id is the hash of `tcg_play.wasm` and `pool.bundle` together (a rules
+  change in the wasm breaks replays as surely as a card change). A deploy that changes only the page (its
+  code, its style) replaces the current page under the same id and moves nothing to "previous"; only a
+  deploy that changes the engine makes the old current build the previous one. `Game.build`, the decks'
+  `check.build` and `multiplayer.md` §3's build comparison at join are this id.
+- **Built twice.** SvelteKit compiles its base path in (`kit.paths.base`), so a build made for `/` doesn't
+  route under `/b/<id>/`. Each deploy builds the page twice from the same sources: for `/`, and with
+  `base: '/b/<id>'`, which is kept to become the previous build at the next engine-changing deploy. The
+  server mounts the two `handler.js`. Assets are content-hashed (2), so the two builds' files can't be
+  mistaken for each other.
+- **Rooms.** A room started on the previous build stays on it until its game ends; its next game starts on
+  the current build. A peer joining learns the room's build from the room and, if it isn't the one it runs,
+  reloads into that build's `/play/room#<id>` (or `/b/<id>/play/room#<id>`); if that build is gone, joining
+  fails with a message that says so.
+- **Local games** of the previous build are opened in it the same way and play on; a new game always starts
+  on the current build. A game whose build is gone is shown, not played (5.2).
+- **Shared storage.** Both builds use the same IndexedDB, `BroadcastChannel` and `localStorage`; 5.4 says
+  how they stay compatible.
+
+This replaces `multiplayer.md` §3's "the static host keeps old builds" (amended there); the rest of §3
+(peers compare the build, the card database's hash and the golden game's hash at join) is unchanged.
+
+## 6. The component kit
+
+`src/lib/kit/`: every visual element of the app, each a component with its options documented above it.
+A page may arrange kit components; it may not style its own controls. A dev-only route, `/dev/kit`,
+shows every component in every state, in both themes and at phone width: that page is where a new
+component is reviewed.
+
+### 6.1 Style
+
+Minimal. The cards' art is the color and the interest of the screen; everything around it is quiet.
+
+- **Flat surfaces:** two or three levels (page, panel, raised), each a solid color. No gradients.
+- **Lines before shadows:** a 1px line separates; a shadow marks only what floats over the page (a dialog,
+  a menu, a dragged or zoomed card).
+- **Color only with a meaning:** one accent for the main action; seat colors only for seats; the five
+  colors of mana only for mana; red for danger and attacks. Every color is a token: no color value outside
+  `kit/tokens.css`.
+- **Type:** one typeface, a short scale; emphasis by weight, not by size and color at once.
+- **Effects only where they tell you about the game:** the glow of what can be played, target and combat
+  arrows, the blows, cards moving between zones. These are the game's feel and stay; decoration that says
+  nothing goes. The board's table may be tinted by whose turn it is, flat.
+
+These rules are reviewed on `/dev/kit` and in review, not checked by the gate.
+
+### 6.2 Tokens and components
+
+**Tokens** (`kit/tokens.css`): colors (surfaces, text, lines, the accent, states), seat colors for up to
+eight seats, the five colors of mana, spacing, radii, type scale, shadows, layers (the board, panels,
+popovers, dialogs, toasts) and motion (durations and easings, all scaled by the animation setting).
+
+| Group | Components |
+|---|---|
+| Controls | Button (primary, secondary, quiet, danger; with an icon; busy), IconButton, Toggle, Checkbox, Segmented, Select, TextInput, NumberInput, Slider, SearchField, Field (a label, a hint, an error around any control) |
+| Overlays | Dialog (modal: one stack for the whole app, Escape, focus kept inside; on a phone a bottom sheet, the same component), Panel (non-modal, docked beside the board, which stays live), Popover, Menu, Tooltip, Toast |
+| Structure | AppHeader, Page (title, actions, content), Tabs, Drawer, List and ListRow, EmptyState, Progress (the engine loading) |
+| Cards | CardImage (the image, the text when there's none, sizes, `use:zoomable`), CardGrid (a large gallery, windowed), CardRow, ManaCost, DeckTile, ColorPips, RuleChip |
+
+**Keyboard.** One registry of shortcuts: each page registers its own while it is shown; an open dialog
+takes the keyboard and the page's shortcuts wait. It replaces `dialogOpen()` and the window listeners of
+`App.svelte`, `NewGame.svelte` and the dialogs. Help lists what is registered.
+
+**Phones.** Every kit component adapts to a narrow screen itself. The game page alone has two layouts (the
+wide one with side panels, the compact one in one column), both made of the same pieces; the separate
+`components/mobile/` shell goes.
+
+## 7. What moves as it is, and what changes
+
+**As it is** (moved under `src/lib/play/`, restyled with tokens only): the engine bridge (`engine.ts`),
+the session (`game.svelte.ts`), online play (`net/`), the computer (`ai.ts`), the animations (`animate.ts`,
+`combat.ts`, `drag.ts`, `flight.ts`, `fx.ts`, `zoom.ts`), the board (`Board`, `BoardHalf`, `Permanents`,
+`Card`, `HandStrip`, `Middle`, `Arrows`, `CommandZone`, `CardZoom`), `Log`, `TurnPanel`, `EnginePanel`,
+`LifeChart`.
+
+**Changes in the session** (its interface otherwise kept):
+- `init()` loads the engine only; it no longer reads `sessionStorage` or the URL. The route gives it a
+  game (`open(game, answers)`), and the session writes each answer to the game store as it is made, with
+  the state's hash on the answer that starts a turn and the header's `summary` (5.2).
+- `newGame(seed, deck0, deck1)` takes a setup with a list of seats; `aiSeat` becomes the seats' `who`;
+  `top`/`bottom` become "this seat" and "the others, in turn order"; `Seat` is a number. (ROADMAP,
+  online play phases A and D.)
+- **The replay format** (`crates/tcg-play/src/replay.rs`, `tcg-replay 1`) has exactly two decks
+  (`deck0`, `deck1`) and no card database hash (the kernel's own `Replay` has one, and refuses a replay
+  made with another database). With n seats it needs a version 2 anyway: a list of seats, the card
+  database's hash and the build id. The page's exports and the game store's replay text use it. Engine
+  work, with online play's phase A.
+- `randomDeck()` moves to the checker (4.2).
+
+**Rebuilt on the kit:** `ChoiceDialog` (split into one component per kind of choice, each on Dialog or
+Panel, 4.4), `Decision`, `Picker`, `PlayerPanel` (and the phone `PlayerBar`, as its compact form),
+`Overlays` (the card menu as a kit Menu, errors as Toasts), `HistoryBar`, `WatchBar`, `OnlineBar`,
+`Summary`, `Report`, `Help`, `Settings` (a page, and the same form in a game's panel), `Online` (the
+lobby).
+
+**Replaced by pages:** `NewGame` (the setup on `/play`), `DeckBuilder` (`/decks/[id]`), `CommanderPick`
+(part of the editor), `Coverage` (`/coverage`, rebuilt on the kit; its data stays `coverage.json`),
+`mobile/MobileShell` and `mobile/Sheet` (the compact layout and the kit's Dialog).
+
+## 8. Inventory of today's page
+
+Everything the page does on 2026-11-26, so nothing is lost on the way. Each row: where it goes.
+
+| Today | Does | Goes to |
+|---|---|---|
+| `App.svelte` | the three-column game screen, FLIP around every state change, the game-over summary, keyboard | the game page's layout; keyboard to the registry |
+| `NewGame` | two deck text areas, presets and saved decks, random, random Commander, edit, seed, who plays Player 2, online | `/play` setup (4.3) |
+| `DeckBuilder` | gallery with search and filters, curve and colors, basic lands, save in this browser | `/decks/[id]` (4.2) |
+| `CommanderPick` | the commander chosen from the list or the pool | the editor |
+| `Online`, `OnlineBar` | the lobby (name, deck, link, QR code, who's here, start); who's connected, trouble | `/play/room#<id>` |
+| `Settings` | automations, stops, flip, animations, zoom, rewinds, view, the computer's delay, game buttons | `/settings` and a game panel; the opponent to the seats |
+| `Decision` | the decision box: prompt, buttons, who decides; report | rebuilt on the kit |
+| `ChoiceDialog` | every effect's choice (cards, yes/no, number, color, name, mode, order, counters); put aside to look at the board | one component per kind, on Dialog or Panel (4.4) |
+| `Picker` | cards the board doesn't show (library top, graveyard, exile) | rebuilt on the kit |
+| `Overlays` | the card menu, side preview, banner, errors | Menu, CardZoom, Toast |
+| `PlayerPanel`, `mobile/PlayerBar` | life, library, hand, graveyard, mana pool, counters, badges, the computer's intent, commander damage | one component, two forms |
+| `TurnPanel` | whose turn, priority, the phase track and its stops | as it is |
+| `Log` | grouped log, rule chips, rewind on click, hover lights objects | as it is |
+| `EnginePanel` | the debugger: timeline, continuation stack, events, inspector | as it is |
+| `HistoryBar`, `WatchBar` | replay transport; watch mode's bar | rebuilt on the kit |
+| `Summary`, `LifeChart` | the game in numbers; life over time | rebuilt; the chart as it is |
+| `Report` | a bug report with the replay, sent to `/api/report` or downloaded | rebuilt on Dialog; `+server.ts` (2) |
+| `Help` | shortcuts and how-to | rebuilt; reads the registry |
+| `Coverage` | the coverage map | `/coverage` |
+| board components | see section 7 | as they are |
+| `mobile/MobileShell`, `Sheet`, `CardSheet` | the phone layout, bottom sheets, a card up close with its actions | compact layout; Dialog; `CardSheet` rebuilt on Dialog |
+| `lib/share.ts` | replay links in the fragment | `/play/replay` |
+| `lib/decks.svelte.ts` | deck text parsing; saved decks in `localStorage` | the checker (4.2); the store (5.1), with a one-time import of `tcg-decks` |
+| `sessionStorage` `tcg-replay` | the one game a reload keeps | the game store (5.2), imported once |
+| `window.tcg` | the hook tests drive | kept, set when the engine starts |
+
+## 9. Phases
+
+The phases, each with what makes it done, are in `docs/ROADMAP.md` ("The simulator as a web app"). Each
+ends with the gate green and the simulator as playable as before it.
+
+## 10. Later, and open
+
+- **Offline** (a later phase, after the decks and the setup): a service worker caching the page, the
+  wasm files, the bundle and `cards.json` by their hashed names, so `/play` works without a connection.
+  Card images too, only if their host sends CORS headers: a cached response without them (opaque) is
+  counted against the storage quota at a padded size of several MB each in Chrome. Until then card images
+  are the browser's HTTP cache's (URLs from the bundle, `pool.image`).
+- Accounts (5.5).
+- **Playing on across engine changes.** Today a game whose build is gone is shown, not played (5.2). To
+  replay some of those safely, the turn hashes would have to cover a canonical projection of the game
+  (zones and their objects by card and characteristics, life, counters, turn and step, priority, the
+  random generator's position) instead of the whole encoded state: `Game::state_hash`
+  (`tcg-kernel/src/game.rs`) encodes everything, so any change to the state's layout changes it, even
+  when the game replays the same. That projection would be a contract kept stable across engine
+  versions; not designed yet.
+
+## 11. Languages
+
+Only the infrastructure now: the page is written so that translating it later is adding message files,
+not touching components. English is the only language, and the fallback for any message another
+language will lack. Translating (other languages, a locale setting, material for translators, the
+engine's text) is later (below).
+
+**The library: Paraglide JS** (inlang; SvelteKit's `sv add paraglide`), set up in phase 1. Messages are
+compiled into typed functions (`m.deck_count({ count })`), so a missing or misspelled key is a type error
+the gate's `svelte-check` already catches, and a page bundles only the messages it uses. Its message
+format, plurals included, is to be checked against its current documentation then. Its locale strategy
+is set explicitly, without `url` or `cookie` (for instance `['localStorage', 'preferredLanguage',
+'baseLocale']`): its defaults and `sv add paraglide` can put the locale in the URL, and here it never is.
+
+What every screen built or rebuilt does from then on:
+- **Its words are messages** in `web/messages/en.json`, named for what they say (`deck_delete_confirm`,
+  not `dialog2_text`). The kit has no words of its own but its fixed ones (a dialog's Close), which are
+  messages too. Screens moved as they are keep their English until they are rebuilt.
+- **Whole sentences with named placeholders,** never strings joined in code; plurals as the message's
+  plural forms, never `n === 1 ? … : …`; numbers and dates through `Intl` with the locale; no text inside
+  images or icons.
+- **Layout that tolerates longer words** (kit components wrap or truncate with a tooltip), and CSS
+  logical properties (`margin-inline-start`, not `margin-left`).
+
+**Later.** Other languages (`web/messages/<locale>.json`, made by giving the English pack to a language
+model, with a note per key on where it is shown and a glossary asking for each language's official Magic
+terms); the locale chosen in the settings or from the browser, never in the URL; the session's own
+English (prompts, option labels, the log, errors, made in `crates/tcg-play/src/view.rs`) as message ids
+with arguments. Card names, Oracle text and the rules stay English.
