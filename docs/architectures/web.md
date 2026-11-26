@@ -481,10 +481,15 @@ The game screen on a wide window is `components/table/`: the whole window is the
   Space, and auto-pass to the end of the turn (or holding Space) or to your next turn; auto-pass stops
   for anything on the stack and any decision but priority. Its logic (`lib/ask.svelte.ts`) is shared
   with the phones' decision box. It never shows a scrollbar.
-- **Combat damage** (`lib/combat.ts`): each creature that dealt damage flies once, on a path worked out
-  from where things are on screen (cubic legs; the card turns the way it travels and grows with its
-  height, a shadow under it): it charges on a curve, accelerating, and stops dead at the impact (it
-  holds a beat, sparks fly, the target recoils, the table shakes); one that hit several things
+- **Combat damage** (`lib/combat.ts`): each creature that dealt damage flies once, in two layers. The
+  path: Hermite legs worked out from where things are on screen, each leaving with the velocity the
+  last ended with, so the only corners are the impacts. The body, on damped springs sampled into
+  keyframes: it tilts gently into its motion (never more than 20° from how it lay: it never spins
+  or turns upside down; a tapped card flies sideways), grows with its height (a shadow under it),
+  stretches with speed and squashes on impact keeping its area, and lands with one soft bounce. It
+  winds up (anticipation), charges on an arc, accelerating, and stops dead at the impact (a
+  hit-stop; sparks fly, the target recoils, the table shakes); a card moving into place elsewhere
+  settles with a slight overshoot (a spring as a CSS `linear()` easing); one that hit several things
   (trample past a blocker) strikes them in turn; two that fought meet in the middle. From a player it
   goes home the long way, out of the window through the edge beyond that player (the top for yours,
   the bottom for an opponent's) and back into its place from that side; from a creature, a short way

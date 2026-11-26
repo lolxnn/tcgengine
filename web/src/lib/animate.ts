@@ -19,7 +19,22 @@ export interface Snapshot {
   zones: Record<string, DOMRect>;
 }
 
-const EASE = 'cubic-bezier(.22,.9,.25,1)';
+/** A card arriving: a damped spring's response (it overshoots its place by a hair and settles, so it
+ * lands with weight), as a CSS `linear()` easing; the old curve where `linear()` isn't supported. */
+const EASE = springEasing(0.72, 9);
+
+function springEasing(zeta: number, w: number): string {
+  if (typeof CSS === 'undefined' || !CSS.supports('animation-timing-function', 'linear(0, 1)')) return 'cubic-bezier(.22,.9,.25,1)';
+  // x(t) for a unit step, t in [0, 1] (w in rad per unit time), underdamped.
+  const wd = w * Math.sqrt(1 - zeta * zeta);
+  const pts: string[] = [];
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40;
+    const x = 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + ((zeta * w) / wd) * Math.sin(wd * t));
+    pts.push((i === 40 ? 1 : x).toFixed(4));
+  }
+  return `linear(${pts.join(', ')})`;
+}
 
 export function snapshot(root: ParentNode): Snapshot {
   const cards = new Map<string, CardSnap>();

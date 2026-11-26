@@ -12,14 +12,16 @@ import type { State } from './types';
 /** From the start of a creature's flight to its first impact; each further impact; between
  * creatures; the way back (ms, at speed 1). */
 const WINDUP = 140;
-const CHARGE = 300;
+const CHARGE = 380;
 const IMPACT = WINDUP + CHARGE;
 const HOLD = 70;
-const NEXT = 300;
+const NEXT = 420;
 const BACK = 380;
 /** The long way home, over the top of the window. */
-const LOOP = 1000;
+const LOOP = 1400;
 const STAGGER = 170;
+/** How far a flying card leans into its motion, at most (degrees from upright). */
+const LEAN = 20;
 
 export interface Blow {
   source: string;
@@ -102,16 +104,22 @@ function heading(d: P, from: number): number {
   return a;
 }
 
-// ---- the flight's path ----------------------------------------------------------------------
+// ---- the flight ------------------------------------------------------------------------------
 //
-// A creature's flight is a chain of legs, each a cubic curve worked out from where things are on
-// the screen now. Its position along a leg follows an easing (a charge accelerates into the
-// impact; a return decelerates into its place); its heading follows the curve, so the card turns
-// the way it travels; its size is its height above the table (a shadow under it says so). An
-// impact is a corner in the path, as a crash is: the card stops dead, holds a beat, rebounds. A
-// creature that hit a player goes home the long way: it loops out of the window through the edge
-// beyond that player (the top for yours striking up, the bottom for an opponent's striking down)
-// and comes back into its place from that side.
+// Two layers, as an animator would draw it. The path is where the card's center goes: Hermite
+// curves through the key points, each leg starting with the velocity the last one ended with, so
+// the card never stops in mid-air: the only corners are the impacts, where a crash is a corner.
+// A charge leaves sideways (an arc) and arrives fast (it accelerates); a rebound leaves at a
+// fraction of the arrival speed (restitution); the way home slows into its place.
+//
+// The body rides the path on springs, simulated in small steps: it tilts gently into the direction
+// it travels (never more than LEAN degrees: a card tossed across a table stays upright, it doesn't
+// spin), easing into and out of the tilt without swinging (follow-through), its height chases the
+// leg's (the shadow says how high; a landing overshoots into a bounce: weight), and it stretches
+// with speed and squashes on impact, keeping its area (squash and stretch), wobbling back. The
+// wind-up turns it to face its target and lifts it before it goes (anticipation); an impact
+// freezes it for a beat (a hit-stop) before the rebound. Everything is sampled every few
+// milliseconds into keyframes, so the browser plays it smoothly at any frame rate and speed.
 
 interface Frame {
   t: number;
@@ -124,142 +132,193 @@ interface Frame {
   b?: number;
   blur?: number;
 }
-interface Leg {
-  /** A cubic curve, in px from home. */
-  c: [P, P, P, P];
-  ms: number;
-  ease: (u: number) => number;
-  /** Scale along the leg (s: how far along it is). */
-  size: (s: number) => number;
-  /** Turn toward the curve's heading (else keep the last). */
-  steer?: boolean;
-  /** The heading it ends with, blended in over its last part (to lie down at home). */
-  settle?: number;
+
+/** A leg of the path: from `p0` at `t0` to `p1` at `t1`, leaving with velocity `v0` and arriving
+ * with `v1` (px/ms); `z`: how high the card is carried along it (by how far along it is). */
+interface Seg {
+  t0: number;
+  t1: number;
+  p0: P;
+  p1: P;
+  v0: P;
+  v1: P;
+  z: (u: number) => number;
+  /** It ends with an impact (or a landing). */
+  hit?: 'impact' | 'land';
 }
 
-const bez = (c: [P, P, P, P], s: number): P => {
-  const u = 1 - s;
-  const k = [u * u * u, 3 * u * u * s, 3 * u * s * s, s * s * s];
-  return { x: k[0] * c[0].x + k[1] * c[1].x + k[2] * c[2].x + k[3] * c[3].x, y: k[0] * c[0].y + k[1] * c[1].y + k[2] * c[2].y + k[3] * c[3].y };
-};
 const add = (a: P, b: P, k = 1): P => ({ x: a.x + b.x * k, y: a.y + b.y * k });
-const easeIn = (u: number) => u * u * (0.5 + 0.5 * u);
-const easeOut = (u: number) => 1 - (1 - u) ** 3;
-const easeInOut = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2);
+const len = (a: P) => Math.hypot(a.x, a.y);
+const unit = (a: P): P => {
+  const l = len(a) || 1;
+  return { x: a.x / l, y: a.y / l };
+};
+
+/** Position and velocity on a Hermite leg at time t. */
+function hermite(s: Seg, t: number): { p: P; v: P } {
+  const d = s.t1 - s.t0;
+  const u = Math.max(0, Math.min(1, (t - s.t0) / d));
+  const u2 = u * u;
+  const u3 = u2 * u;
+  const h = [2 * u3 - 3 * u2 + 1, u3 - 2 * u2 + u, -2 * u3 + 3 * u2, u3 - u2];
+  const dh = [6 * u2 - 6 * u, 3 * u2 - 4 * u + 1, -6 * u2 + 6 * u, 3 * u2 - 2 * u];
+  const m0 = { x: s.v0.x * d, y: s.v0.y * d };
+  const m1 = { x: s.v1.x * d, y: s.v1.y * d };
+  return {
+    p: { x: h[0] * s.p0.x + h[1] * m0.x + h[2] * s.p1.x + h[3] * m1.x, y: h[0] * s.p0.y + h[1] * m0.y + h[2] * s.p1.y + h[3] * m1.y },
+    v: { x: (dh[0] * s.p0.x + dh[1] * m0.x + dh[2] * s.p1.x + dh[3] * m1.x) / d, y: (dh[0] * s.p0.y + dh[1] * m0.y + dh[2] * s.p1.y + dh[3] * m1.y) / d },
+  };
+}
+
+/** A damped spring's step (semi-implicit Euler): `w` its angular frequency (rad/ms), `zeta` its
+ * damping ratio (below 1 it overshoots). */
+function spring(x: number, v: number, goal: number, w: number, zeta: number, dt: number): [number, number] {
+  const a = -w * w * (x - goal) - 2 * zeta * w * v;
+  const nv = v + a * dt;
+  return [x + nv * dt, nv];
+}
 
 /** The keyframes of one creature's flight. `legs`: its blows in order (the impact point `at`, in px
  * from home, and the direction it hits in); `size`: the card's long side. */
 function flight(legs: { at: P; dir: P; b: Blow }[], rot0: number, home: P, dies: boolean, size: number): Frame[] {
-  const frames: Frame[] = [{ t: 0, x: 0, y: 0, r: rot0, sx: 1, sy: 1 }];
+  const segs: Seg[] = [];
+  const impacts: number[] = [];
   let t = 0;
   let pos: P = { x: 0, y: 0 };
-  let face = rot0;
-  const run = (leg: Leg) => {
-    const n = Math.max(4, Math.ceil(leg.ms / 14));
-    for (let k = 1; k <= n; k++) {
-      const u = k / n;
-      const s = leg.ease(u);
-      const p = bez(leg.c, s);
-      if (leg.steer) {
-        const q = bez(leg.c, Math.min(1, s + 0.02));
-        const d = Math.hypot(q.x - p.x, q.y - p.y) > 0.5 ? { x: q.x - p.x, y: q.y - p.y } : null;
-        if (d) face = heading(d, face);
-      }
-      let r = face;
-      if (leg.settle !== undefined && u > 0.6) {
-        // The nearest turn that lies it down as it was.
-        let goal = leg.settle;
-        while (goal - face > 180) goal -= 360;
-        while (goal - face < -180) goal += 360;
-        r = face + (goal - face) * easeOut((u - 0.6) / 0.4);
-        if (k === n) face = r;
-      }
-      const z = leg.size(s);
-      frames.push({ t: t + leg.ms * u, x: p.x, y: p.y, r, sx: z, sy: z });
-    }
-    t += leg.ms;
-    pos = leg.c[3];
+  let vel: P = { x: 0, y: 0 };
+  const go = (p1: P, v1: P, ms: number, z: (u: number) => number, hit?: Seg['hit']) => {
+    segs.push({ t0: t, t1: t + ms, p0: pos, p1, v0: vel, v1, z, hit });
+    t += ms;
+    pos = p1;
+    vel = v1;
+    if (hit === 'impact') impacts.push(t);
+  };
+  const hold = (ms: number) => {
+    segs.push({ t0: t, t1: t + ms, p0: pos, p1: pos, v0: { x: 0, y: 0 }, v1: { x: 0, y: 0 }, z: () => 1.2 });
+    t += ms;
+    vel = { x: 0, y: 0 };
   };
 
   legs.forEach(({ at, dir }, i) => {
-    const perp = { x: -dir.y, y: dir.x };
     const side = i % 2 ? -1 : 1;
-    if (i === 0) {
-      // Wind up: back a little, rising, turning to face the target.
-      const w = add(pos, dir, -size * 0.18);
-      run({ c: [pos, add(pos, dir, -size * 0.06), w, w], ms: WINDUP, ease: easeOut, size: (s) => 1 + 0.1 * s, steer: false });
-      face = heading(dir, rot0);
-      frames[frames.length - 1].r = face;
-    } else {
-      // Rebound from the last impact, then on to the next target.
-      const back = add(add(pos, dir, -size * 0.35), perp, side * size * 0.2);
-      run({ c: [pos, add(pos, dir, -size * 0.25), back, back], ms: NEXT * 0.4, ease: easeOut, size: () => 1.14 });
-    }
-    // The charge: a curve bowed to one side, accelerating into the target.
-    const L = Math.hypot(at.x - pos.x, at.y - pos.y);
-    const toward = L ? { x: (at.x - pos.x) / L, y: (at.y - pos.y) / L } : dir;
-    const tperp = { x: -toward.y, y: toward.x };
-    run({
-      c: [pos, add(add(pos, tperp, side * L * 0.32), toward, L * 0.1), add(at, toward, -L * 0.3), at],
-      ms: i === 0 ? CHARGE : NEXT * 0.6,
-      ease: easeIn,
-      size: (s) => 1.12 + 0.1 * s,
-      steer: true,
-    });
-    // Impact: it stops dead, squashed against what it hit, and holds a beat.
-    const hit = frames[frames.length - 1];
-    hit.sx = 1.34;
-    hit.sy = 1.02;
-    hit.b = 1.7;
-    t += HOLD;
-    frames.push({ t, x: at.x - dir.x * 4, y: at.y - dir.y * 4, r: face, sx: 1.22, sy: 1.18, b: 1.1 });
-    pos = frames[frames.length - 1];
+    // Where it gathers before the charge: back a little (anticipation) or, after an impact, where
+    // it rebounds to.
+    const from = i === 0 ? add(pos, dir, -size * 0.16) : add(add(pos, dir, -size * 0.4), { x: -dir.y, y: dir.x }, side * size * 0.25);
+    const d = { x: at.x - from.x, y: at.y - from.y };
+    const L = len(d);
+    const toward = unit(d);
+    const ms = i === 0 ? CHARGE : NEXT * 0.6;
+    // The launch: it is already easing sideways as the gathering ends (the arc begins), so the
+    // release has no jolt.
+    const launch = { x: -toward.y * side * (L / ms) * 0.9, y: toward.x * side * (L / ms) * 0.9 };
+    if (i === 0) go(from, { x: launch.x * 0.6, y: launch.y * 0.6 }, WINDUP, (u) => 1 + 0.1 * u);
+    else go(from, { x: launch.x * 0.6, y: launch.y * 0.6 }, NEXT * 0.4, () => 1.16);
+    // The charge: the arc, accelerating into the target.
+    vel = { x: launch.x * 0.6, y: launch.y * 0.6 };
+    go(at, { x: toward.x * (L / ms) * 1.7, y: toward.y * (L / ms) * 1.7 }, ms, (u) => 1.12 + 0.08 * u, 'impact');
+    // The hit-stop.
+    hold(HOLD);
+    // It leaves the impact moving back at a third of the speed it came in with.
+    vel = { x: -toward.x * (L / ms) * 0.75, y: -toward.y * (L / ms) * 0.75 };
   });
 
   const last = legs[legs.length - 1];
-  const perp = { x: -last.dir.y, y: last.dir.x };
-  const rebound = add(add(pos, last.dir, -size * 0.45), perp, size * 0.15);
+  const reach = len(pos);
+  let deathAt = -1;
   if (dies) {
-    // It doesn't come back: it bursts where it struck.
-    run({ c: [pos, add(pos, last.dir, -size * 0.2), rebound, rebound], ms: 160, ease: easeOut, size: (s) => 1.2 + 0.1 * s });
+    // It doesn't come back: it bursts after the rebound.
+    go(add(pos, last.dir, -size * 0.35), { x: 0, y: 0 }, 160, () => 1.25);
+    deathAt = t;
     t += 380;
-    frames.push({ t, x: rebound.x, y: rebound.y, r: face, sx: 1.5, sy: 1.5, o: 0, b: 3, blur: 8 });
-    return frames;
-  }
-  run({ c: [pos, add(pos, last.dir, -size * 0.2), rebound, rebound], ms: 170, ease: easeOut, size: () => 1.18, steer: false });
-  const farBlow = last.b.target.startsWith('p') || Math.hypot(pos.x, pos.y) > innerHeight * 0.45;
-  if (farBlow) {
+  } else if (last.b.target.startsWith('p') || reach > innerHeight * 0.45) {
     // The long way home: on past the player it hit and out of the window through that edge (the
-    // top when it struck upward, the bottom when it struck down), round, and back into its place
-    // from that side.
+    // top when it struck upward, the bottom when it struck down), across, and back into its place
+    // from that side, slowing as it lands.
     const up = pos.y < 0;
-    const edge = up ? -home.y - innerHeight * 0.32 : innerHeight - home.y + innerHeight * 0.32;
-    const out = rebound.x >= 0 ? 1 : -1;
-    run({
-      c: [rebound, { x: rebound.x + out * innerWidth * 0.1, y: edge }, { x: -out * innerWidth * 0.12, y: edge }, { x: 0, y: (up ? -1 : 1) * size * 0.15 }],
-      ms: LOOP,
-      ease: easeInOut,
-      size: (s) => 1.18 + 0.55 * Math.sin(Math.PI * s),
-      steer: true,
-      settle: rot0,
-    });
+    const edge = up ? -home.y - innerHeight * 0.3 : innerHeight - home.y + innerHeight * 0.3;
+    const out = pos.x >= 0 ? 1 : -1;
+    const apex = { x: pos.x * 0.35 + out * innerWidth * 0.08, y: edge };
+    const span = Math.abs(apex.x) + innerWidth * 0.1;
+    // Up and out, the rebound turning into the climb.
+    go(apex, { x: (-out * span) / (LOOP * 0.5), y: 0 }, LOOP * 0.5, (u) => 1.2 + 0.45 * Math.sin((Math.PI / 2) * u));
+    // Across and down into its place, arriving gently.
+    go({ x: 0, y: 0 }, { x: 0, y: (up ? 1 : -1) * 0.12 }, LOOP * 0.5, (u) => 1.2 + 0.45 * Math.cos((Math.PI / 2) * u) - 0.2 * u, 'land');
   } else {
-    // A short way back, decelerating.
-    const L = Math.hypot(rebound.x, rebound.y);
-    run({
-      c: [rebound, add(rebound, perp, L * 0.25), { x: 0, y: -size * 0.12 }, { x: 0, y: -size * 0.04 }],
-      ms: BACK,
-      ease: easeOut,
-      size: (s) => 1.18 - 0.16 * s,
-      steer: false,
-      settle: rot0,
-    });
+    // A short way back, slowing into its place.
+    go({ x: 0, y: 0 }, { x: 0, y: 0 }, BACK, (u) => 1.16 - 0.14 * u, 'land');
   }
-  // Landing: it touches down, squashes, settles.
-  t += 90;
-  frames.push({ t, x: 0, y: 0, r: rot0 + Math.round((face - rot0) / 360) * 360, sx: 1.08, sy: 0.92 });
-  t += 140;
-  frames.push({ t, x: 0, y: 0, r: rot0 + Math.round((face - rot0) / 360) * 360, sx: 1, sy: 1 });
+  const pathEnd = t;
+
+  // The body, on springs, sampled every DT ms; a little time after the path ends to settle.
+  const DT = 6;
+  const end = dies ? t : pathEnd + 420;
+  const frames: Frame[] = [];
+  let r = rot0;
+  let rv = 0;
+  let z = 1;
+  let zv = 0;
+  let q = 0; // stretch (+) or squash (-) along the direction of travel
+  let qv = 0;
+  let k = 0;
+  let face = rot0;
+  frames.push({ t: 0, x: 0, y: 0, r: rot0, sx: 1, sy: 1, b: 1 });
+  for (let now = DT; now <= end + 1e-6; now += DT) {
+    while (k < segs.length - 1 && now > segs[k].t1) {
+      // Leaving a leg that ended in an impact or a landing: a squash kicked in.
+      if (segs[k].hit === 'impact') qv = -0.012;
+      if (segs[k].hit === 'land') zv = -0.0016;
+      k++;
+    }
+    const s = segs[k];
+    const { p, v } = now <= pathEnd ? hermite(s, now) : { p: { x: 0, y: 0 }, v: { x: 0, y: 0 } };
+    const u = Math.max(0, Math.min(1, (now - s.t0) / (s.t1 - s.t0)));
+    const speed = len(v);
+    const holding = impacts.some((i) => now >= i && now <= i + HOLD);
+    // Where it faces: its direction of travel when it moves (the target during the wind-up), then
+    // as it was, lying down again if tapped, over the last part of the way home.
+    if (k === 0) face = heading(legs[0].dir, face);
+    else if (speed > 0.15 && !holding) {
+      // It turns the way it travels, but doesn't turn round to back off: moving backward (a
+      // rebound) it keeps facing what it hit, and turns as the path curves away.
+      const h = heading(v, face);
+      if (Math.abs(h - face) < 110) face = h;
+    }
+    // It tilts into its motion rather than turning to point: the direction it travels, as a tilt
+    // of at most LEAN degrees from how it lay (a tapped card flies sideways, as it lies). Moving
+    // straight up or down it barely tilts; sideways, fully.
+    let lean = face % 360;
+    if (lean > 180) lean -= 360;
+    if (lean < -180) lean += 360;
+    // The heading's sideways part, as a tilt: right is clockwise.
+    const side = Math.sin((lean * Math.PI) / 180);
+    let goal = rot0 + LEAN * side * Math.min(1, speed / 1.2);
+    const homing = now > pathEnd - 260 && !dies;
+    if (homing) {
+      goal = rot0;
+      while (goal - r > 180) goal -= 360;
+      while (goal - r < -180) goal += 360;
+    }
+    if (!holding) [r, rv] = spring(r, rv, goal, (2 * Math.PI) / 380, 0.9, DT);
+    // Height: the leg's, on a bouncy spring (landing overshoots into the table and back).
+    const zGoal = now <= pathEnd ? s.z(u) : 1;
+    [z, zv] = spring(z, zv, zGoal, (2 * Math.PI) / 320, 0.6, DT);
+    // Stretch with speed; squashed while held against what it hit; wobbling back.
+    const qGoal = holding ? -0.16 : Math.min(0.12, speed * 0.05);
+    [q, qv] = spring(q, qv, qGoal, (2 * Math.PI) / 160, 0.55, DT);
+    const impactAge = Math.min(...impacts.map((i) => (now >= i ? now - i : Infinity)));
+    const f: Frame = { t: now, x: p.x, y: p.y, r, sx: z / Math.sqrt(1 + q), sy: z * Math.sqrt(1 + q), b: 1 + 0.9 * Math.exp(-impactAge / 70) };
+    if (deathAt >= 0 && now > deathAt) {
+      const d = Math.min(1, (now - deathAt) / 380);
+      f.sx *= 1 + 0.35 * d;
+      f.sy *= 1 + 0.35 * d;
+      f.o = 1 - d;
+      f.b = 1 + 2 * d;
+      f.blur = 8 * d;
+    }
+    frames.push(f);
+  }
+  // It ends exactly as it was (the card itself takes over).
+  if (!dies) frames.push({ t: end + DT, x: 0, y: 0, r: rot0 + Math.round((r - rot0) / 360) * 360, sx: 1, sy: 1, b: 1 });
   return frames;
 }
 
