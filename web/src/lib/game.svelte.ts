@@ -332,8 +332,10 @@ class Game {
     }
     if (jumped) this.recent = [];
     else if (r.recent?.length) this.recent = [...this.recent, ...r.recent].slice(-12);
+    // The seat's view before the mark: its steps and combat damage (the blows) are since the mark.
+    const v = this.#viewed(r);
     call('mark');
-    this.#set(this.#viewed(r), jumped);
+    this.#set(v, jumped);
   }
 
   respond = (i: number): void => this.run('respond ' + i);
