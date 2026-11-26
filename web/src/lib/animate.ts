@@ -5,7 +5,7 @@
 // ability); one that left flies to its new zone or dissolves. Damage, life and counters float
 // up, attacks lunge, a new turn gets a banner. Cards are matched by `key` (the card's instance:
 // the object changes when it changes zones, the card doesn't).
-import { blows, plan, strike } from './combat';
+import { blows, ghostOf, plan, strike } from './combat';
 import { droppedRect } from './flight';
 import type { Obj, Seat, State } from './types';
 
@@ -148,13 +148,7 @@ export function animate(root: ParentNode, snap: Snapshot, before: State, after: 
   // Cards that left the board: a ghost flies to where they went, or dissolves.
   for (const [k, was] of snap.cards) {
     if (seen.has(k) || blown.keys.has(k) || hits.some((b) => before.battlefield.some((o) => o.id === b.target && String(o.key) === k))) continue;
-    const g = document.createElement('div');
-    g.className = 'ghost';
-    g.innerHTML = was.html;
-    const card = g.firstElementChild as HTMLElement | null;
-    card?.classList.remove('act', 'pick', 'mana-only', 'last');
-    document.body.appendChild(g);
-    Object.assign(g.style, { left: `${was.r.left}px`, top: `${was.r.top}px`, width: `${was.r.width}px`, height: `${was.r.height}px` });
+    const g = ghostOf(was);
     const a = anchor(now.get(k), z);
     const anim = a
       ? g.animate(

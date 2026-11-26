@@ -1,8 +1,8 @@
 <script lang="ts">
-  // The stack, docked at the right of your pane while it isn't empty: the top (resolving first,
-  // 405.5) first, each with who controls it and what it targets; then who is answering next.
-  // Priority passes in turn order from the player who holds it (117.3d); when all pass in
-  // succession, the top resolves (117.4).
+  // The stack, while it isn't empty: at the right of the table, centered on the line between the
+  // players. What resolves first (the top, 405.5) is shown large, with who controls it and what it
+  // targets; what is under it in a list, top first. Then the order priority goes round: from the
+  // player who holds it, in turn order (117.3d); when all pass in succession, the top resolves (117.4).
   import { m } from '#lib/paraglide/messages.js';
   import Card from '../Card.svelte';
   import { game } from '../../lib/game.svelte';
@@ -30,17 +30,24 @@
   });
 </script>
 
-{#if s.stack.length}
+{#if items.length}
   <aside class="stack">
-    <h3>{m.stack_title()}</h3>
-    <ol>
-      {#each items as o, k (o.key)}
-        <li class:top={k === 0}>
-          <span class="c"><Card {o} last={last.has(o.id)} /></span>
-          <span class="t"><b>{o.name}</b><span>{by(o)}</span></span>
-        </li>
-      {/each}
-    </ol>
+    <h3>{m.stack_title()} · {items.length}</h3>
+    <div class="top">
+      <span class="big"><Card o={items[0]} last={last.has(items[0].id)} /></span>
+      <b>{items[0].name}</b>
+      <span class="by">{by(items[0])}</span>
+    </div>
+    {#if items.length > 1}
+      <ol>
+        {#each items.slice(1) as o (o.key)}
+          <li>
+            <span class="small"><Card {o} last={last.has(o.id)} /></span>
+            <span class="t"><b>{o.name}</b><span class="by">{by(o)}</span></span>
+          </li>
+        {/each}
+      </ol>
+    {/if}
     {#if order}<div class="order">{m.stack_next({ order })}</div>{/if}
   </aside>
 {/if}
@@ -49,27 +56,56 @@
   .stack {
     position: absolute;
     z-index: 6;
-    right: 12px;
-    bottom: 58px;
-    width: 290px;
-    max-height: calc(100% - 70px);
+    right: 16px;
+    top: 50%;
+    translate: 0 -50%;
+    width: clamp(200px, 19vw, 280px);
+    max-height: calc(100% - 24px);
     overflow-y: auto;
-    padding: 10px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
+    scrollbar-width: none;
+    padding: 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
     background: var(--surface-2);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
   }
   h3 {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     font-size: var(--fs-s);
     font-weight: 600;
     color: var(--text-muted);
   }
+  .top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+  /* The top object: as large as the panel and the window allow. */
+  .big {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+  .big :global(.card) {
+    --card-w: min(26vh, 200px);
+    --card-h: calc(var(--card-w) * 1.396);
+  }
+  .top b {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .by {
+    color: var(--text-muted);
+    font-size: var(--fs-s);
+  }
   ol {
     list-style: none;
-    margin: 0;
-    padding: 0;
+    margin: 12px 0 0;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--line);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -79,25 +115,19 @@
     gap: 10px;
     align-items: center;
   }
-  .c {
-    --card-w: 54px;
-    --card-h: 75px;
+  .small {
+    --card-w: 44px;
+    --card-h: 61px;
     flex: none;
   }
   .t {
     min-width: 0;
-  }
-  b {
-    display: block;
-    font-weight: 600;
-  }
-  .t span {
-    color: var(--text-muted);
-    font-size: var(--fs-s);
+    display: flex;
+    flex-direction: column;
   }
   .order {
-    margin-top: 8px;
-    padding-top: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
     border-top: 1px solid var(--line);
     color: var(--text-muted);
     font-size: var(--fs-s);

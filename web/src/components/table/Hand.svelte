@@ -33,7 +33,7 @@
   }
   .slot {
     /* Room above and below for the raise, the hover and the fan's droop. */
-    --card-w: min(calc((100cqh - 40px) * 0.716), 190px);
+    --card-w: min(calc((100cqh - 52px) * 0.716), 190px);
     --card-h: calc(var(--card-w) * 1.396);
     position: relative;
     rotate: var(--rot);

@@ -87,8 +87,9 @@ class Game {
   #aiStarted = '';
   #aiStep = '';
   #aiCount = 0;
-  /** Passing to the end of the turn (hold Space): for this seat, during this turn. */
-  passTurn = $state<{ seat: Seat; turn: number } | null>(null);
+  /** Auto-passing for this seat, from this turn: to its end (`end`, also holding Space) or to the
+   * seat's next turn (`mine`). It stops for anything on the stack and any decision but priority. */
+  passTurn = $state<{ seat: Seat; turn: number; until: 'end' | 'mine' } | null>(null);
 
   /** Resolved once the engine and the pool are loaded (or failed to). */
   ready: Promise<void>;
@@ -200,7 +201,7 @@ class Game {
   }
 
   /** Pass priority until the turn ends or something goes on the stack (Arena's F6). */
-  startPassTurn(): void {
+  startPassTurn(until: 'end' | 'mine' = 'end'): void {
     const s = this.state;
     if (!s?.pending || this.history || this.locked) return;
     if (s.stack.length) {
@@ -209,7 +210,7 @@ class Game {
       if (pass) this.respond(pass.i);
       return;
     }
-    this.passTurn = { seat: s.pending.decider, turn: s.turn };
+    this.passTurn = { seat: s.pending.decider, turn: s.turn, until };
     this.#continuePassTurn();
   }
 
@@ -218,9 +219,11 @@ class Game {
     const s = this.state;
     if (!pt || !s) return;
     const p = s.pending;
-    // It ends with the turn, at game over, when anything is on the stack (to respond to it),
-    // and at a decision other than priority (blocks, choices); declaring no attackers is a pass.
-    if (!p || s.turn !== pt.turn || s.stack.length || this.history) {
+    // It ends with the turn (or when the seat's next turn begins), at game over, when anything is
+    // on the stack (to respond to it), and at a decision other than priority (blocks, choices);
+    // declaring no attackers is a pass.
+    const over = pt.until === 'end' ? s.turn !== pt.turn : s.turn !== pt.turn && s.active === pt.seat;
+    if (!p || over || s.stack.length || this.history) {
       this.passTurn = null;
       return;
     }

@@ -218,7 +218,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/auto.rs`** (333 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
   - types: `Produces`
   - fns: `auto`, `pass_until`, `auto_pay`, `agent_moves`, `pay_pick`, `pay_pick_with`, `greedy_finishes`
-- **`src/labels.rs`** (547 lines): Wording: every option, decision, cost and amount of mana as the page shows it.
+- **`src/labels.rs`** (548 lines): Wording: every option, decision, cost and amount of mana as the page shows it.
   - fns: `option_meta`, `obj_name`, `name_now`, `name`, `target`, `mode_info`, `trigger_text`, `modes_of`, `ability_text`, `oracle_line`, `label`, `kind_text`, `unplayable_text`, `mana_text`, `part_text`, `cost_text`, `token_key`
 - **`src/lib.rs`** (554 lines): A play session for the simulator (`web/`): one human plays both players through the public protocol, following the rules like any host would.
   - types: `Pool`, `DeckList`, `Node`, `Session`
@@ -231,5 +231,5 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `replay_text`, `load_replay`
 - **`src/trace.rs`** (73 lines): Instrumentation: with `TCG_TRACE=1`, a watcher thread prints every second which work counters grew (the kernel's and the session's) and what the session is doing, so a slow or …
   - fns: `enabled`, `doing`, `snapshot`, `watch`
-- **`src/view.rs`** (684 lines): The state the page renders (JSON): players, zones, objects, cards, the pending decision and its options, the debug view.
+- **`src/view.rs`** (685 lines): The state the page renders (JSON): players, zones, objects, cards, the pending decision and its options, the debug view.
   - fns: `pool_json`, `debug_json`, `inspect`, `obj_json`, `frame_json`, `frame_context`, `frame_body`, `pick_prompt`, `card_json`, `kinds_json`, `commander_name`, `state`

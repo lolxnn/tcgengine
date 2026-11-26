@@ -474,10 +474,18 @@ The game screen on a wide window is `components/table/`: the whole window is the
   a token with its name, type line, P/T and colors, when every such Scryfall token has one rules text
   (`cards/token-images.tsv`, `scripts/scryfall-token-images.py`); otherwise its face is drawn. An
   ability on the stack shows its source's art with an "Ability" tag.
-- **The stack** (`StackPanel`): docked at the right of your pane while not empty, the top first, each with
-  its controller and targets, then the order priority goes round (117.3d).
+- **The stack** (`StackPanel`): while not empty, at the right of the table on the line between the players;
+  the top large (what resolves first), the rest listed under it, each with its controller and targets,
+  then the order priority goes round (117.3d).
 - **The ask bar** (`AskBar`), right of the hand: the question, its hint, then the answers, the main one on
-  Space. Its logic (`lib/ask.svelte.ts`) is shared with the phones' decision box.
+  Space, and auto-pass to the end of the turn (or holding Space) or to your next turn; auto-pass stops
+  for anything on the stack and any decision but priority. Its logic (`lib/ask.svelte.ts`) is shared
+  with the phones' decision box. It never shows a scrollbar.
+- **Combat damage** (`lib/combat.ts`): each creature that dealt damage flies once, turning to face its
+  target along a curve and landing with an impact (the target recoils, the table shakes); one that hit
+  several things (trample past a blocker) strikes them in turn; two that fought meet in the middle.
+  Ghosts of cards (a blow, a card leaving the board) are the card itself, upright, turned by `rotate`
+  when it was tapped, never its sideways bounding box.
 - **Arrows**: from the source's edge (a dot) on an arc into the target's center, with a dark outline.
 - The log and the settings open in a `Panel` (Log, Menu).
 

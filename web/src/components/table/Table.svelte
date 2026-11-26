@@ -68,8 +68,8 @@
       <Splitter axis="y" label={m.table_resize_rows()} onmove={(d) => table.moveOpponents(d, field?.clientHeight ?? 800)} ondone={() => table.save()} />
       <div class="mine">
         <Seat seat={me} mine {last} />
-        <StackPanel {last} />
       </div>
+      <StackPanel {last} />
     </div>
     <Splitter axis="y" label={m.table_resize_hand()} onmove={(d) => table.moveHand(d)} ondone={() => table.save()} />
     <div class="handrow">
@@ -114,6 +114,7 @@
     height: 56dvh;
   }
   .field {
+    position: relative;
     display: grid;
     min-height: 0;
   }
@@ -135,9 +136,6 @@
     background: var(--surface-1);
     min-height: 0;
     overflow: hidden;
-  }
-  .handrow > :global(.handstrip) {
-    padding-bottom: 8px;
   }
   /* Paying a cost: the mana sources outlined. */
   .paying :global(.card.mana-only) {

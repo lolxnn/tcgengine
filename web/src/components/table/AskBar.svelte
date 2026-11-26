@@ -15,6 +15,7 @@
   const a = new Ask();
   const s = $derived(a.s);
   const p = $derived(a.p);
+  const passing = $derived(game.passTurn?.until === 'mine' ? 'Passing to your next turn' : 'Passing to the end of the turn');
   const who = (seat: number) => (game.remote ? online.nameOf(seat) : `Player ${seat + 1}`);
 </script>
 
@@ -31,13 +32,14 @@
       <Button variant="primary" kbd="N" onclick={() => (ui.newGame = true)}>New game</Button>
     </div>
   {:else if game.passTurn && p.decider === game.passTurn.seat}
-    <p>Passing to the end of the turn…<small>Stops if anything goes on the stack or you need to decide something.</small></p>
-    <div class="btns"><Button onclick={() => (game.passTurn = null)}>Stop passing</Button></div>
+    <p>{passing}…<small>Stops if anything goes on the stack or you need to decide something.</small></p>
+    <div class="btns"><Button onclick={() => (game.passTurn = null)}>Stop</Button></div>
   {:else if game.othersDecide || game.computerDecides}
     <p class="wait">
       {who(p.decider)} is deciding<span class="dots"><i>.</i><i>.</i><i>.</i></span>
       <small>{game.computerDecides && game.aiIntent && game.aiSeat === p.decider ? game.aiIntent : p.kind}</small>
     </p>
+    {#if game.passTurn}<div class="btns"><Button size="s" onclick={() => (game.passTurn = null)}>{passing}: stop</Button></div>{/if}
   {:else}
     <p>
       {#if a.responding || p.for !== p.decider}<span class="for">{who(p.decider)}{p.for !== p.decider ? ` (for ${who(p.for)})` : ''}:</span>{/if}
@@ -68,8 +70,9 @@
         <small>Nothing matches "{a.search}".</small>
       {/if}
       <div class="btns">
-        {#if a.canPassTurn}
-          <Button onclick={() => game.startPassTurn()} disabled={game.locked || !!game.passTurn} title="Pass until the end of the turn; stops if anything goes on the stack (hold Space)">End of turn</Button>
+        {#if p.type === 'priority'}
+          <Button onclick={() => game.startPassTurn('end')} disabled={!a.canPassTurn || game.locked} title={a.canPassTurn ? 'Pass until the end of this turn; stops if anything goes on the stack or you must decide (hold Space)' : 'Answer what is on the stack first'}>End of turn</Button>
+          <Button onclick={() => game.startPassTurn('mine')} disabled={!a.canPassTurn || game.locked} title={a.canPassTurn ? 'Pass until your next turn; stops if anything goes on the stack or you must decide' : 'Answer what is on the stack first'}>My turn</Button>
         {/if}
         {#if a.primary}
           <Button variant="primary" kbd="Space" onclick={() => game.respond(a.primary!.i)}>{p.type === 'priority' && s.stack.length ? 'Let it resolve' : a.primaryLabel}</Button>
@@ -80,6 +83,7 @@
 </div>
 
 <style>
+  /* It never shows a scrollbar: what doesn't fit scrolls with the wheel (a long list of options). */
   .ask {
     display: flex;
     flex-direction: column;
@@ -88,7 +92,7 @@
     min-height: 0;
     max-height: 100%;
     overflow-y: auto;
-    scrollbar-width: thin;
+    scrollbar-width: none;
   }
   p {
     margin: 0;
@@ -110,8 +114,13 @@
     gap: 8px;
   }
   .btns > :global(*) {
-    flex: 1;
+    flex: 1 1 auto;
     height: 40px;
+    white-space: nowrap;
+  }
+  /* The main answer takes the room left. */
+  .btns > :global(.primary) {
+    flex: 2 1 auto;
   }
   .opts {
     display: flex;
@@ -119,6 +128,7 @@
     gap: 4px;
     max-height: 120px;
     overflow-y: auto;
+    scrollbar-width: none;
   }
   .cost {
     display: flex;
@@ -138,6 +148,7 @@
   .pick {
     max-height: 150px;
     overflow-y: auto;
+    scrollbar-width: none;
   }
   .dots i {
     font-style: normal;
