@@ -1,6 +1,6 @@
 <script lang="ts">
   // History mode's play bar: step, play/pause, seek, speed; the board animates both ways.
-  import Icon from './Icon.svelte';
+  import Icon from '#lib/kit/Icon.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
 

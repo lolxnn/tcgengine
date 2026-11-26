@@ -4,30 +4,31 @@
 :root {
   color-scheme: dark;
 
-  /* Surfaces, from the page down to what is raised on it; `sunken` is for inputs. */
-  --surface-0: #0b0f0e;
-  --surface-1: #131a17;
-  --surface-2: #1a2320;
-  --surface-sunken: #090c0b;
-  --control: #22302a;
-  --control-hover: #2c3d36;
+  /* Neutral grays: the cards' art is the color of the screen. Surfaces from the page up to what is
+     raised on it (a pane, a control); `sunken` is for inputs. */
+  --surface-0: #121212;
+  --surface-1: #151515;
+  --surface-2: #1d1d1d;
+  --surface-sunken: #0e0e0e;
+  --control: #1d1d1d;
+  --control-hover: #262626;
   --backdrop: rgb(0 0 0 / 0.62);
 
-  --line: #2a3632;
-  --line-strong: #44544e;
-  --text: #ece8df;
-  --text-muted: #8f9a94;
+  --line: #2b2b2b;
+  --line-strong: #3a3a3a;
+  --text: #ededed;
+  --text-muted: #9b9b9b;
 
-  /* The one accent: the main action of a screen. */
-  --accent: #e2b45a;
-  --accent-surface: #4d3c17;
-  --accent-text: #f6e7c4;
+  /* The one accent: what you can do now (the main button, a playable card). */
+  --accent: #3d8bfd;
+  --accent-surface: #3d8bfd;
+  --accent-text: #ffffff;
 
-  /* States. */
-  --ok: #5ee07a;
-  --pick: #f4d06f;
-  --danger: #ff5a4a;
-  --danger-surface: #4a1d18;
+  /* States: you can act (blue), choose (yellow), targeted or attacking (red), blocking (blue). */
+  --ok: #3d8bfd;
+  --pick: #e9c75f;
+  --danger: #e5484d;
+  --danger-surface: #3d1a1b;
   --block: #5aa0ff;
 
   /* Seats, as many as a format allows (Commander: four; the engine is n-player). */

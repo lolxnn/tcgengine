@@ -4,9 +4,9 @@
   import { game } from '../lib/game.svelte';
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
-  import Icon from './Icon.svelte';
+  import Icon from '#lib/kit/Icon.svelte';
   import { online } from '../net/online.svelte';
-  import Mana from './Mana.svelte';
+  import ManaCost from '#lib/kit/ManaCost.svelte';
   import Picker from './Picker.svelte';
   import { outcomeText } from '../lib/format';
 
@@ -122,8 +122,8 @@
     {:else}
     {#if s.owed}
       <div class="cost">
-        <div><span class="lbl">Still to pay</span> <Mana cost={s.owed} /></div>
-        {#if pool}<div><span class="lbl">In your pool</span> <Mana cost={pool} /></div>{/if}
+        <div><span class="lbl">Still to pay</span> <ManaCost cost={s.owed} /></div>
+        {#if pool}<div><span class="lbl">In your pool</span> <ManaCost cost={pool} /></div>{/if}
         {#if sources}<div class="hint">{sources} mana source{sources > 1 ? 's' : ''} can still help: they glow on the board.</div>{/if}
       </div>
     {/if}

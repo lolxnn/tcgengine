@@ -333,40 +333,6 @@ body.zoomcards .card.pick:hover {
   animation: pulse 1.6s ease-out 2;
 }
 
-/* ---- mana symbols ---- */
-.pip {
-  display: inline-grid;
-  place-items: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  font-size: 10px;
-  font-weight: 800;
-  color: #111;
-  margin: 0 1px;
-  vertical-align: middle;
-}
-.pip.W {
-  background: #f8f1d4;
-}
-.pip.U {
-  background: #a9d3f1;
-}
-.pip.B {
-  background: #b9aeb0;
-}
-.pip.R {
-  background: #f3a487;
-}
-.pip.G {
-  background: #9bd3ae;
-}
-.pip.N,
-.pip.C,
-.pip.X {
-  background: #cbc4bd;
-}
-
 /* ---- overlays ---- */
 .ghost {
   position: fixed;

@@ -2,7 +2,8 @@
   // A player: life (a target when it glows), library, hand, graveyard, mana pool, counters, and
   // the turn and priority badges.
   import { untrack } from 'svelte';
-  import Icon from './Icon.svelte';
+  import Icon from '#lib/kit/Icon.svelte';
+  import ManaPool from '#lib/kit/ManaPool.svelte';
   import { lifeDelay } from '../lib/combat';
   import { game } from '../lib/game.svelte';
   import { settings } from '../lib/settings.svelte';
@@ -90,7 +91,7 @@
     <button class="chip click" data-zone="gy{seat}" onclick={showZone} title="Graveyard"><Icon name="grave" size={14} /> {p.graveyard.length}</button>
   </div>
   <div class="counts extra">
-    {#each pool as x (x.c)}<span class="chip mana"><span class="pip {x.c}">{x.c === 'C' ? '◇' : x.c}</span>{x.n}</span>{/each}
+    {#if pool.length}<span class="chip mana" title="Mana pool"><ManaPool pool={p.pool} /></span>{/if}
     {#each taken as [name, n] (name)}
       <span class="chip cmd" title="Combat damage from {name} (21 or more: the player loses, 903.10a)">♛ {n}<small>/21</small></span>
     {/each}

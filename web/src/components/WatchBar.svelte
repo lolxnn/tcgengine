@@ -3,7 +3,7 @@
   // Opening the report dialog pauses it, so what you saw is still there.
   import { untrack } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
-  import Icon from './Icon.svelte';
+  import Icon from '#lib/kit/Icon.svelte';
   import { saved } from '../lib/store/saved.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';

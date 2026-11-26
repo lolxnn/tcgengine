@@ -1,6 +1,7 @@
 <script lang="ts">
   // A player in one line (phones): name and badges, life (a target when it glows), library,
   // hand, graveyard (tap to see it), mana pool and counters, and what the computer is doing.
+  import ManaPool from '#lib/kit/ManaPool.svelte';
   import { game } from '../../lib/game.svelte';
   import { settings } from '../../lib/settings.svelte';
   import { ui } from '../../lib/ui.svelte';
@@ -39,7 +40,7 @@
     {#if p.blessed}<span title="The city's blessing">⛲</span>{/if}
     <span data-zone="hand{seat}">✋{p.hand.length}</span>
     <button data-zone="gy{seat}" onclick={graveyard}>🪦{p.graveyard.length}</button>
-    {#each pool as x (x.c)}<span class="mana"><span class="pip {x.c}">{x.c === 'C' ? '◇' : x.c}</span>{x.n}</span>{/each}
+    {#if pool.length}<span class="mana" title="Mana pool"><ManaPool pool={p.pool} /></span>{/if}
     {#each taken as [name, n] (name)}<span class="cmd" title="Combat damage from {name}">♛{n}/21</span>{/each}
     {#each p.counters as [k, n] (k)}<span class:poison={k === 'poison'}>{n} {k}</span>{/each}
   </div>

@@ -2,6 +2,8 @@
   // Build a deck from the playable card pool: search and filter the gallery, click to add, see
   // the curve and colors, fill with basic lands, save it in this browser, use it in a game.
   import Dialog from '#lib/kit/Dialog.svelte';
+  import ManaCost from '#lib/kit/ManaCost.svelte';
+  import ManaSymbol from '#lib/kit/ManaSymbol.svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { commandersOf, decks, deckSize, formatDeck, parseDeck, type DeckList } from '../lib/decks.svelte';
   import { game } from '../lib/game.svelte';
@@ -142,9 +144,6 @@
     s.has(c) ? s.delete(c) : s.add(c);
     colors = s;
   }
-  function pips(cost: string) {
-    return [...cost.matchAll(/\{([^}]+)\}/g)].map((m) => m[1]);
-  }
   function close() {
     ui.deckBuilder = null;
   }
@@ -158,7 +157,7 @@
       <input class="search" placeholder="Search names, types, rules text…" bind:value={query} />
       <div class="colors">
         {#each ['W', 'U', 'B', 'R', 'G', 'C'] as c (c)}
-          <button class="pipbtn" class:on={colors.has(c)} onclick={() => toggleColor(c)} title={c === 'C' ? 'Colorless' : c}><span class="pip {c}">{c === 'C' ? '◇' : c}</span></button>
+          <button class="pipbtn" class:on={colors.has(c)} onclick={() => toggleColor(c)} title={c === 'C' ? 'Colorless' : c}><ManaSymbol sym={c} size="18px" /></button>
         {/each}
       </div>
       <select bind:value={type}>
@@ -205,7 +204,7 @@
         <div class="stats">
           <span class="big" class:ok={total === size} class:warn={total < size}>{total}</span><span class="hint">{leaders.length ? `of 100 · ♛ ${leaders.join(' & ')} · ` : 'cards · '}{lands} lands</span>
           <span class="grow"></span>
-          {#each Object.entries(colorCount).filter(([, v]) => v) as [c, v] (c)}<span class="pip {c}">{c}</span><span class="hint">{v}</span>{/each}
+          {#each Object.entries(colorCount).filter(([, v]) => v) as [c, v] (c)}<ManaSymbol sym={c} /><span class="hint">{v}</span>{/each}
         </div>
         <div class="curve" title="Mana curve (spells)">
           {#each curve as v, i (i)}
@@ -221,7 +220,7 @@
                 <button class="pm" onclick={() => add(n, -1)}>−</button><b>{k}</b><button class="pm" onclick={() => add(n, 1)}>+</button>
                 {#if c?.commander || leaders.includes(n)}<button class="pm crown" class:on={leaders.includes(n)} onclick={() => lead(n)} title={leaders.includes(n) ? 'Not the commander' : 'Make it the commander'}>♛</button>{/if}
                 <span class="nm" class:bad={!c && !BASIC_NAMES.has(n)} use:zoomable={c ? { id: c.name, name: c.name, img: c.img, text: c.text } : null}>{n}</span>
-                <span class="cost">{#each pips(c?.cost ?? '') as p, i (i)}<span class="pip {/^\d+$/.test(p) ? 'N' : p}">{p}</span>{/each}</span>
+                <span class="cost"><ManaCost cost={c?.cost ?? ''} /></span>
               </div>
             {/each}
           {:else}

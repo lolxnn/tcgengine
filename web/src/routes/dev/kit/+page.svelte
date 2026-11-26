@@ -13,6 +13,12 @@
   import Select from '#lib/kit/Select.svelte';
   import TextArea from '#lib/kit/TextArea.svelte';
   import TextInput from '#lib/kit/TextInput.svelte';
+  import Avatar from '#lib/kit/Avatar.svelte';
+  import ManaCost from '#lib/kit/ManaCost.svelte';
+  import ManaPool from '#lib/kit/ManaPool.svelte';
+  import ManaSymbol from '#lib/kit/ManaSymbol.svelte';
+  import Splitter from '#lib/kit/Splitter.svelte';
+  import ZoneButton from '#lib/kit/ZoneButton.svelte';
   import { toast } from '#lib/kit/toast.svelte.ts';
 
   const COLORS = [
@@ -36,6 +42,8 @@
   let dialog = $state<Shown>((new URLSearchParams(location.search).get('dialog') ?? '') as Shown);
   let inner = $state(false);
   let panel = $state(false);
+  let paneTop = $state(120);
+  let paneLeft = $state(260);
   let lastKey = $state('');
 
   // The page's own layer: shows which key reached it (none while a dialog is open).
@@ -130,6 +138,49 @@
     <div class="row">
       <Button onclick={() => toast.show('Deck saved')}>A notice</Button>
       <Button variant="danger" onclick={() => toast.error('The engine stopped: the game is kept, reload to play on.')}>An error</Button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mana</h2>
+    <h3>ManaSymbol: every file, then a few without one (drawn)</h3>
+    <div class="row wrap">
+      {#each ['W', 'U', 'B', 'R', 'G', '0', '1', '2', '10', '20', 'X', 'W/U', 'U/W', '2/G', 'G/P', 'P', 'S', 'T', 'Q', '½', '∞', 'C', 'E', 'G/W/P'] as s (s)}
+        <span class="sym"><ManaSymbol sym={s} size="22px" /><code>{s}</code></span>
+      {/each}
+    </div>
+    <h3>ManaCost and ManaPool</h3>
+    <div class="row">
+      <ManaCost cost={'{2}{G}{G}'} /> <ManaCost cost={'{X}{U}{U}{R/P}'} size="20px" />
+      <span>Pool: <ManaPool pool={[0, 0, 0, 0, 2, 0]} /> <ManaPool pool={[1, 0, 0, 5, 0, 2]} /></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Avatar, ZoneButton</h2>
+    <div class="row">
+      <Avatar name="Ana" /><Avatar name="Bo" size={44} /><Avatar name="cy" size={28} />
+    </div>
+    <div class="row">
+      <ZoneButton icon="library" label="Library" count={64} />
+      <ZoneButton icon="hand" label="Hand" count={7} />
+      <ZoneButton icon="grave" label="Graveyard" count={9} thumb="https://cards.scryfall.io/normal/front/7/6/7673784e-db4b-43a1-8d55-1bb9fc1e284f.jpg?1783903008" />
+      <ZoneButton icon="exile" label="Exile" count={0} thumb="" />
+      <ZoneButton icon="command" label="Command zone · tax 2" count="+2" thumb="https://cards.scryfall.io/normal/front/8/2/824b2d73-2151-4e5e-9f05-8f63e2bdcaa9.jpg?1783909065" />
+    </div>
+  </section>
+
+  <section>
+    <h2>Splitter</h2>
+    <p class="muted">Drag the handles, or focus one and use the arrow keys.</p>
+    <div class="panes" style:--top="{paneTop}px" style:--left="{paneLeft}px">
+      <div class="pane">top {Math.round(paneTop)}px</div>
+      <Splitter axis="y" label="Resize the top pane" onmove={(d) => (paneTop = Math.max(40, Math.min(260, paneTop + d)))} />
+      <div class="bottom">
+        <div class="pane">left {Math.round(paneLeft)}px</div>
+        <Splitter axis="x" label="Resize the left pane" onmove={(d) => (paneLeft = Math.max(80, Math.min(600, paneLeft + d)))} />
+        <div class="pane">right</div>
+      </div>
     </div>
   </section>
 </main>
@@ -237,6 +288,41 @@
   .spaces span {
     height: 12px;
     background: var(--accent);
+  }
+  .wrap {
+    flex-wrap: wrap;
+  }
+  .sym {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 44px;
+  }
+  .panes {
+    display: flex;
+    flex-direction: column;
+    height: 320px;
+    border: 1px solid var(--line);
+  }
+  .panes > .pane {
+    height: var(--top);
+  }
+  .bottom {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+  }
+  .bottom > .pane:first-child {
+    width: var(--left);
+  }
+  .bottom > .pane:last-child {
+    flex: 1;
+  }
+  .pane {
+    padding: var(--sp-2);
+    background: var(--surface-1);
+    color: var(--text-muted);
   }
   code {
     font-family: var(--font-mono);
