@@ -26,7 +26,8 @@
   import { ui } from './lib/ui.svelte';
   import type { State } from './lib/types';
 
-  const fx = makeFx(() => (game.history ? ui.speed : 1));
+  // The speed of every animation: history's playback speed, times the setting.
+  const fx = makeFx(() => (game.history ? ui.speed : 1) * settings.animSpeed);
   let snap: Snapshot | null = null;
   let prev: State | null = null;
 
@@ -40,7 +41,7 @@
   $effect(() => {
     const s = game.state;
     untrack(() => {
-      if (snap && prev && s && prev !== s) animate(document, snap, prev, s, game.history ? ui.speed : 1, fx);
+      if (snap && prev && s && prev !== s) animate(document, snap, prev, s, (game.history ? ui.speed : 1) * settings.animSpeed, fx);
       snap = null;
       prev = s;
     });

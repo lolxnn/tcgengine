@@ -1,11 +1,13 @@
 <script lang="ts">
   // Automations, view, opponent, and the game buttons.
+  import Select from '#lib/kit/Select.svelte';
   import { game } from '../lib/game.svelte';
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
   import { replayLink } from '../lib/share';
 
   let file: HTMLInputElement;
+  const SPEEDS: [string, string][] = [['1', 'Normal'], ['0.5', 'Half'], ['0.25', 'Quarter'], ['0.1', 'A tenth']];
 
   function save() {
     settings.save();
@@ -54,6 +56,12 @@
     ><input type="checkbox" bind:checked={settings.autoPass} onchange={save} /> Auto-pass (stops: ● on phases)</label>
   <label title="Put the active player at the bottom (flips once per turn)"><input type="checkbox" bind:checked={settings.flip} onchange={save} /> Active player at bottom</label>
   <label title="Animate cards moving, damage, life changes and turns"><input type="checkbox" bind:checked={settings.animations} onchange={save} /> Animations</label>
+  {#if settings.animations}
+    <label class="speed" title="How fast animations play (slow them down to look at them)">
+      Animation speed
+      <Select value={String(settings.animSpeed)} onchange={(e) => { settings.animSpeed = +e.currentTarget.value; save(); }} options={SPEEDS} />
+    </label>
+  {/if}
   {#if !ui.compact && !ui.touch}
     <label title="Hovering a card enlarges it where it is; off, it's shown at the side"><input type="checkbox" bind:checked={settings.zoomCards} onchange={save} /> Zoom cards in place</label>
   {/if}

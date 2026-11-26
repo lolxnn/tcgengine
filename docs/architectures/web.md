@@ -486,8 +486,11 @@ The game screen on a wide window is `components/table/`: the whole window is the
   height, a shadow under it): it charges on a curve, accelerating, and stops dead at the impact (it
   holds a beat, sparks fly, the target recoils, the table shakes); one that hit several things
   (trample past a blocker) strikes them in turn; two that fought meet in the middle. From a player it
-  goes home the long way, looping out over the top of the window and dropping into its place; from a
-  creature, a short way back.
+  goes home the long way, out of the window through the edge beyond that player (the top for yours,
+  the bottom for an opponent's) and back into its place from that side; from a creature, a short way
+  back. A setting slows every animation down (Animation speed: half, a quarter, a tenth). `/dev/blows`
+  plays each case (unblocked either way, blocked, trample over a blocker and not, two attackers) on a
+  mock table with the real code.
   Ghosts of cards (a blow, a card leaving the board) are the card itself, upright, turned by `rotate`
   when it was tapped, never its sideways bounding box.
 - **Arrows**: from the source's edge (a dot) on an arc into the target's center, with a dark outline.

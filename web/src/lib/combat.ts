@@ -109,8 +109,9 @@ function heading(d: P, from: number): number {
 // impact; a return decelerates into its place); its heading follows the curve, so the card turns
 // the way it travels; its size is its height above the table (a shadow under it says so). An
 // impact is a corner in the path, as a crash is: the card stops dead, holds a beat, rebounds. A
-// creature that hit a player goes home the long way: it loops out over the top of the window,
-// past the edge of the screen, and drops back into its place from above.
+// creature that hit a player goes home the long way: it loops out of the window through the edge
+// beyond that player (the top for yours striking up, the bottom for an opponent's striking down)
+// and comes back into its place from that side.
 
 interface Frame {
   t: number;
@@ -228,11 +229,14 @@ function flight(legs: { at: P; dir: P; b: Blow }[], rot0: number, home: P, dies:
   run({ c: [pos, add(pos, last.dir, -size * 0.2), rebound, rebound], ms: 170, ease: easeOut, size: () => 1.18, steer: false });
   const farBlow = last.b.target.startsWith('p') || Math.hypot(pos.x, pos.y) > innerHeight * 0.45;
   if (farBlow) {
-    // The long way home: up and out over the top of the window, and down into its place.
-    const top = -home.y - innerHeight * 0.32;
+    // The long way home: on past the player it hit and out of the window through that edge (the
+    // top when it struck upward, the bottom when it struck down), round, and back into its place
+    // from that side.
+    const up = pos.y < 0;
+    const edge = up ? -home.y - innerHeight * 0.32 : innerHeight - home.y + innerHeight * 0.32;
     const out = rebound.x >= 0 ? 1 : -1;
     run({
-      c: [rebound, { x: rebound.x + out * innerWidth * 0.1, y: top }, { x: -out * innerWidth * 0.12, y: top }, { x: 0, y: -size * 0.15 }],
+      c: [rebound, { x: rebound.x + out * innerWidth * 0.1, y: edge }, { x: -out * innerWidth * 0.12, y: edge }, { x: 0, y: (up ? -1 : 1) * size * 0.15 }],
       ms: LOOP,
       ease: easeInOut,
       size: (s) => 1.18 + 0.55 * Math.sin(Math.PI * s),
@@ -296,6 +300,8 @@ export function strike(
   const struck = new Set<string>();
   const board = root.querySelector<HTMLElement>('[data-board]');
   const sources = [...new Set(list.map((b) => b.source))];
+  // A creature that dies while it strikes bursts in its own flight: not again where it stood.
+  for (const b of list) if (!root.querySelector(`[data-board] [data-key="${b.key}"]`)) struck.add(b.key);
 
   for (const source of sources) {
     const mine = list.filter((b) => b.source === source);
@@ -321,7 +327,10 @@ export function strike(
         const mutual = list.some((o) => o.source === b.target && o.target === b.source);
         const short = Math.max(from.r.width, from.r.height) * 0.42;
         const f = Math.max(0.15, mutual ? 0.5 - short / 2 / dist : 1 - short / dist);
-        return { b, t, lifeEl, targetEl, targetKey, at: { x: d.x * f, y: d.y * f }, dir: { x: d.x / dist, y: d.y / dist } };
+        const dir = { x: d.x / dist, y: d.y / dist };
+        // Where the blow is felt: at the target, or where two fighting creatures meet.
+        const hitAt = mutual ? { x: home.x + d.x / 2, y: home.y + d.y / 2 } : { x: t.x - dir.x * 16, y: t.y - dir.y * 16 };
+        return { b, t, hitAt, lifeEl, targetEl, targetKey, at: { x: d.x * f, y: d.y * f }, dir };
       })
       .filter((x): x is NonNullable<typeof x> => !!x);
     if (!legs.length) continue;
@@ -354,10 +363,10 @@ export function strike(
     }
   }
 
-  function land(leg: { b: Blow; t: P; lifeEl: HTMLElement | null; targetEl: HTMLElement | null; targetKey?: string; dir: P }) {
+  function land(leg: { b: Blow; t: P; hitAt: P; lifeEl: HTMLElement | null; targetEl: HTMLElement | null; targetKey?: string; dir: P }) {
     const { b, t, lifeEl, targetEl, targetKey, dir } = leg;
-    float({ x: t.x + (lifeEl ? 40 : 0), y: t.y }, `-${b.amount}`);
-    sparks({ x: t.x - dir.x * 16, y: t.y - dir.y * 16 }, dir, b.amount, dur);
+    float(lifeEl ? { x: t.x + 40, y: t.y } : leg.hitAt, `-${b.amount}`);
+    sparks(leg.hitAt, dir, b.amount, dur);
     // The table takes the hit, a little, harder for bigger blows.
     const k = Math.min(1, b.amount / 6);
     board?.animate(

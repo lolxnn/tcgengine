@@ -2,7 +2,7 @@
 import type { Effects } from './animate';
 
 export function makeFx(speed: () => number): Effects {
-  const dur = (ms: number) => ms / Math.max(speed(), 0.5);
+  const dur = (ms: number) => ms / Math.max(speed(), 0.1);
   let bannerTimer: ReturnType<typeof setTimeout> | undefined;
   return {
     float(at, text, kind) {

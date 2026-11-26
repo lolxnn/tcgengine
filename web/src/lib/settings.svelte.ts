@@ -10,6 +10,8 @@ interface Saved {
   flip: boolean;
   rewinds: boolean;
   animations: boolean;
+  /** How fast animations play: 1 normal, 0.5 half speed, 0.25 a quarter (to look at them). */
+  animSpeed: number;
   /** Hovering a card enlarges it in place (off: the preview at the side). */
   zoomCards: boolean;
   view: ViewMode;
@@ -25,6 +27,7 @@ const DEFAULTS: Saved = {
   flip: false,
   rewinds: false,
   animations: true,
+  animSpeed: 1,
   zoomCards: true,
   view: 'all',
   stops: [],
@@ -51,6 +54,7 @@ class Settings {
   flip = $state(DEFAULTS.flip);
   rewinds = $state(DEFAULTS.rewinds);
   animations = $state(DEFAULTS.animations);
+  animSpeed = $state(DEFAULTS.animSpeed);
   zoomCards = $state(DEFAULTS.zoomCards);
   view = $state<ViewMode>(DEFAULTS.view);
   stops = $state<string[]>(DEFAULTS.stops);
@@ -71,6 +75,7 @@ class Settings {
       flip: this.flip,
       rewinds: this.rewinds,
       animations: this.animations,
+      animSpeed: this.animSpeed,
       zoomCards: this.zoomCards,
       view: this.view,
       stops: this.stops,

@@ -71,7 +71,7 @@ export interface Effects {
 }
 
 export function animate(root: ParentNode, snap: Snapshot, before: State, after: State, speed: number, fx: Effects): void {
-  const dur = (ms: number) => ms / Math.max(speed, 0.5);
+  const dur = (ms: number) => ms / Math.max(speed, 0.1);
   const old = places(before);
   const now = places(after);
   const z = zones(root);

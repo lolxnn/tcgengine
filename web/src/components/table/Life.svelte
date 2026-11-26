@@ -21,10 +21,10 @@
       shown = target;
       return;
     }
-    const t0 = performance.now() + untrack(() => (game.history ? 0 : lifeDelay(game.state, seat)));
+    const t0 = performance.now() + untrack(() => (game.history ? 0 : lifeDelay(game.state, seat) / settings.animSpeed));
     cancelAnimationFrame(raf);
     const step = (t: number) => {
-      const k = Math.max(0, Math.min(1, (t - t0) / 500));
+      const k = Math.max(0, Math.min(1, (t - t0) / (500 / settings.animSpeed)));
       shown = Math.round(from + (target - from) * k);
       if (k < 1) raf = requestAnimationFrame(step);
     };
