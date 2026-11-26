@@ -24,7 +24,7 @@ body {
 }
 body {
   margin: 0;
-  background: radial-gradient(ellipse at 50% 40%, #121a17 0%, var(--bg) 70%);
+  background: var(--surface-0);
   color: var(--text);
   font: 13px/1.35 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   overflow: hidden;
@@ -113,7 +113,6 @@ textarea {
   border-radius: 7px;
   flex: none;
   transition: box-shadow 0.12s, filter 0.12s, translate 0.12s;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
 }
 .card img,
 .card .noimg {
@@ -123,7 +122,7 @@ textarea {
   display: block;
 }
 .card .noimg {
-  background: linear-gradient(160deg, #2a3530, #1d2522);
+  background: var(--surface-2);
   border: 1px solid var(--line);
   padding: 6px;
   font-size: 11px;
@@ -133,28 +132,29 @@ textarea {
   rotate: 90deg;
   margin: 0 18px;
 }
+/* A card face down: a flat back, its edge a line. */
 .card.back {
-  background: radial-gradient(circle at 50% 45%, #6b4e2c 0 14%, transparent 15%),
-    repeating-linear-gradient(45deg, #3a2a1a 0 6px, #4a3622 6px 12px);
-  border: 2px solid #6b4e2c;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
 }
+/* What can be done with a card: a solid ring in the color of its meaning, no halo (flat). */
 .card.act {
-  box-shadow: 0 0 0 3px var(--act), 0 0 16px var(--act);
+  box-shadow: 0 0 0 3px var(--ok);
   cursor: pointer;
 }
 .card.pick {
-  box-shadow: 0 0 0 3px var(--pick), 0 0 16px var(--pick);
+  box-shadow: 0 0 0 3px var(--pick);
   cursor: pointer;
 }
 .card.mana-only {
-  box-shadow: 0 0 0 2px #7aa88a;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ok) 45%, var(--surface-0));
   cursor: pointer;
 }
 .card.attacking {
-  box-shadow: 0 0 0 3px var(--atk), 0 0 18px rgba(255, 90, 74, 0.5);
+  box-shadow: 0 0 0 3px var(--danger);
 }
 .card.blocking {
-  box-shadow: 0 0 0 3px var(--blk), 0 0 18px rgba(90, 160, 255, 0.5);
+  box-shadow: 0 0 0 3px var(--block);
 }
 .card.act:hover,
 .card.pick:hover {
@@ -235,7 +235,6 @@ textarea {
   color: #111;
   border-radius: 10px;
   padding: 1px 6px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
   z-index: 3;
 }
 .card.tapped .badge.count {
@@ -276,22 +275,19 @@ body.dragging * {
   transition: none;
   animation: none;
 }
+/* (A dragged card has no glare: flat.) */
 .dragged .glare {
-  position: absolute;
-  inset: 0;
-  border-radius: 7px;
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.12) 22%, transparent 40%);
-  background-size: 260% 260%;
-  mix-blend-mode: soft-light;
+  display: none;
 }
 #board .half {
   transition: box-shadow 0.18s;
 }
+/* Where a dragged card can be dropped: a line, solid once it is over it. */
 #board[data-drop] .half {
-  box-shadow: inset 0 0 0 2px rgba(126, 224, 138, 0.22);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ok) 30%, transparent);
 }
 #board[data-drop='over'] .half {
-  box-shadow: inset 0 0 0 2px rgba(126, 224, 138, 0.75), inset 0 0 60px rgba(126, 224, 138, 0.14);
+  box-shadow: inset 0 0 0 2px var(--ok);
 }
 /* ---- the hovered card enlarged (CardZoom.svelte) ---- */
 body.zoomcards .handstrip .slot:hover {
@@ -321,15 +317,16 @@ body.zoomcards .card.pick:hover {
   translate: none;
 }
 .card.lit {
-  box-shadow: 0 0 0 3px #fff, 0 0 22px rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 3px var(--text);
   z-index: 4;
 }
+/* What just changed: a ring that fades out. */
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 3px #fff, 0 0 18px #fff;
+    box-shadow: 0 0 0 3px var(--text);
   }
   100% {
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0);
+    box-shadow: 0 0 0 3px transparent;
   }
 }
 .card.last {
@@ -347,7 +344,6 @@ body.zoomcards .card.pick:hover {
   font-weight: 800;
   color: #111;
   margin: 0 1px;
-  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
   vertical-align: middle;
 }
 .pip.W {
@@ -400,7 +396,8 @@ body.zoomcards .card.pick:hover {
   pointer-events: none;
   font-weight: 900;
   font-size: 26px;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 0 14px currentColor;
+  /* Numbers floating over cards: an outline to stay readable, no glow. */
+  text-shadow: 0 0 2px var(--surface-0), 0 0 2px var(--surface-0), 0 1px 0 var(--surface-0);
   transform: translate(-50%, -50%);
 }
 .float.f-dmg {

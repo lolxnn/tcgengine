@@ -126,9 +126,9 @@
     z-index: 6;
     padding: 8px 12px;
     border-radius: 12px;
-    background: rgba(12, 17, 15, 0.82);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow);
+    background: var(--surface-1);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-float);
     pointer-events: none;
   }
   .stack.over :global(.card) {
@@ -143,7 +143,7 @@
     margin-left: -44px;
   }
   .pile :global(.card.top) {
-    box-shadow: 0 0 0 3px var(--pick), 0 0 16px var(--pick);
+    box-shadow: 0 0 0 3px var(--pick);
     z-index: 5;
   }
 </style>

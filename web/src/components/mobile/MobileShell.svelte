@@ -106,8 +106,6 @@
     flex: 1;
     text-align: center;
     font-weight: 800;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
   }
   .board {
     flex: 1;

@@ -171,7 +171,7 @@
   .text {
     box-sizing: border-box;
     padding: 14px;
-    background: linear-gradient(160deg, #2a3530, #1d2522);
+    background: var(--surface-2);
     border: 1px solid var(--line);
     overflow: hidden;
   }
@@ -179,13 +179,9 @@
     white-space: pre-wrap;
     font: 13px/1.4 system-ui, sans-serif;
   }
+  /* No holographic sheen: flat (the card leans, its art stays as printed). */
   .glare {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(farthest-corner circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1) 30%, rgba(0, 0, 0, 0.28) 95%);
-    mix-blend-mode: overlay;
-    opacity: 0.7;
+    display: none;
   }
   .info {
     margin-top: 6px;

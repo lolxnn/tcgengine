@@ -52,14 +52,9 @@
     min-width: 0;
     max-width: 100%;
   }
+  /* Paying a cost: the mana sources ring solid (flat, no pulse). */
   #board.paying :global(.card.mana-only) {
-    box-shadow: 0 0 0 3px #7ee08a, 0 0 18px rgba(126, 224, 138, 0.7);
-    animation: srcglow 1s ease-in-out infinite alternate;
-  }
-  @keyframes srcglow {
-    to {
-      box-shadow: 0 0 0 3px #7ee08a, 0 0 6px rgba(126, 224, 138, 0.3);
-    }
+    box-shadow: 0 0 0 3px var(--ok);
   }
   /* The engine panel takes the bottom 44% of the screen: the board scrolls above it. */
   #board.engine {
@@ -81,14 +76,9 @@
     gap: 10px;
   }
   h1 {
-    font-size: 40px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-size: var(--fs-2xl);
     margin: 0;
-    background: linear-gradient(90deg, var(--p0), var(--p1));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--text);
   }
   .big {
     font-size: 16px;

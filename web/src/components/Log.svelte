@@ -165,7 +165,6 @@
     border: none;
     padding: 0;
     text-align: left;
-    letter-spacing: 0.04em;
   }
   .turn:hover {
     text-decoration: underline;
@@ -173,8 +172,6 @@
   .step {
     color: #5f6b66;
     font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     margin-top: 4px;
   }
   .group {

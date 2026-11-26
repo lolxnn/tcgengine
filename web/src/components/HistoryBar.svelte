@@ -54,9 +54,8 @@
     align-items: center;
     gap: 8px;
     padding: 8px 14px;
-    background: linear-gradient(to top, #0b0f0e, #121a17);
+    background: var(--surface-1);
     border-top: 2px solid var(--pick);
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
   }
   .playbar.inline {
     position: static;

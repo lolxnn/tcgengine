@@ -136,9 +136,8 @@
     z-index: 28;
     display: flex;
     flex-direction: column;
-    background: #0a0d0c;
-    border-top: 2px solid #6b4ea0;
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+    background: var(--surface-sunken);
+    border-top: 1px solid var(--line-strong);
     font-size: 12px;
   }
   /* Above the watch bar. */
@@ -178,7 +177,6 @@
   }
   .bar b {
     color: #c9b6ff;
-    letter-spacing: 0.08em;
   }
   .bar code {
     color: var(--text);
@@ -201,8 +199,6 @@
   h4 {
     margin: 0 0 5px;
     font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
     color: #9d8ad8;
     position: sticky;
     top: -6px;
@@ -279,7 +275,6 @@
     background: #121816;
     color: var(--muted);
     font-size: 10px;
-    letter-spacing: 0.1em;
   }
   .ev {
     display: block;

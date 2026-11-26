@@ -451,7 +451,7 @@
   }
   .fill {
     width: 100%;
-    background: linear-gradient(to top, var(--p1), var(--p0));
+    background: var(--accent);
     border-radius: 3px 3px 0 0;
     min-height: 1px;
     transition: height 0.2s;
@@ -472,8 +472,6 @@
   .gh {
     font-weight: 800;
     font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
     color: var(--muted);
     margin: 8px 0 3px;
   }

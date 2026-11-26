@@ -152,29 +152,26 @@
     display: none;
     font-size: 40px;
     font-weight: 900;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
   }
   :global(#banner span) {
     padding: 10px 40px;
     border-radius: 12px;
-    background: rgba(8, 10, 10, 0.85);
-    box-shadow: 0 0 40px currentColor;
+    background: var(--surface-1);
     border: 2px solid currentColor;
   }
   .error.notice {
-    background: #1d2a3a;
-    border-color: var(--p1);
-    color: #dbe8f7;
+    background: var(--surface-2);
+    border-color: var(--line-strong);
+    color: var(--text);
   }
   .error {
     position: fixed;
     left: 50%;
     top: 12px;
     transform: translateX(-50%);
-    background: #5c1d17;
-    border: 1px solid #c0493d;
-    color: #ffd9d4;
+    background: var(--danger-surface);
+    border: 1px solid var(--danger);
+    color: var(--text);
     padding: 8px 14px;
     border-radius: 8px;
     z-index: 60;

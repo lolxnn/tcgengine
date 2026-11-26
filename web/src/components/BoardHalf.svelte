@@ -73,16 +73,11 @@
     flex: 1 0 0;
     transition: background 0.4s;
   }
+  /* The active player's half: tinted flat in their seat's color. */
   .half.active.s0 {
-    background: linear-gradient(to top, rgba(226, 180, 90, 0.14), rgba(226, 180, 90, 0.02));
+    background: color-mix(in srgb, var(--seat-0) 6%, transparent);
   }
   .half.active.s1 {
-    background: linear-gradient(to bottom, rgba(127, 168, 216, 0.14), rgba(127, 168, 216, 0.02));
-  }
-  .half.top.active.s0 {
-    background: linear-gradient(to bottom, rgba(226, 180, 90, 0.14), rgba(226, 180, 90, 0.02));
-  }
-  .half:not(.top).active.s1 {
-    background: linear-gradient(to top, rgba(127, 168, 216, 0.14), rgba(127, 168, 216, 0.02));
+    background: color-mix(in srgb, var(--seat-1) 6%, transparent);
   }
 </style>

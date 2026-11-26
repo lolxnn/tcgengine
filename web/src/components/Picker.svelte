@@ -59,11 +59,10 @@
   }
   .img.one {
     border-color: var(--pick);
-    box-shadow: 0 0 10px rgba(244, 208, 111, 0.4);
   }
   .img.one:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 16px rgba(244, 208, 111, 0.7);
+    box-shadow: 0 0 0 2px var(--pick);
   }
   .img img {
     width: 100%;

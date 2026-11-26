@@ -406,8 +406,6 @@
     color: var(--pick);
     font-size: var(--fs-s);
     font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
   }
   .src {
     font-size: var(--fs-2xl);
@@ -423,8 +421,6 @@
     color: var(--seat);
     font-size: var(--fs-xs);
     font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
     margin-top: var(--sp-1);
   }
   .grow {
@@ -441,8 +437,6 @@
   .group {
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
     color: var(--muted);
     margin: 10px 0 6px;
   }
@@ -501,7 +495,6 @@
   }
   .tile.sel {
     border-color: var(--pick);
-    box-shadow: 0 0 14px color-mix(in srgb, var(--pick) 55%, transparent);
   }
   .tile.full {
     opacity: 0.45;
@@ -554,8 +547,6 @@
   .pos {
     font-size: 11px;
     color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
     white-space: nowrap;
   }
   .trig .pos {

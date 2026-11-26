@@ -113,11 +113,12 @@
     border-top: none;
     border-bottom: 1px solid var(--line);
   }
+  /* The player who decides: a flat tint of their seat's color. */
   .pinfo.deciding.p0 {
-    background: linear-gradient(90deg, rgba(226, 180, 90, 0.09), transparent);
+    background: color-mix(in srgb, var(--seat-0) 8%, transparent);
   }
   .pinfo.deciding.p1 {
-    background: linear-gradient(90deg, rgba(127, 168, 216, 0.09), transparent);
+    background: color-mix(in srgb, var(--seat-1) 8%, transparent);
   }
   .name {
     font-size: 15px;
@@ -167,20 +168,13 @@
   .life small {
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.15em;
     color: var(--muted);
     margin-left: 4px;
   }
   .life.pick {
     outline: 3px solid var(--pick);
     cursor: pointer;
-    background: rgba(244, 208, 111, 0.12);
-    animation: glow 1.2s ease-in-out infinite alternate;
-  }
-  @keyframes glow {
-    to {
-      box-shadow: 0 0 18px rgba(244, 208, 111, 0.6);
-    }
+    background: color-mix(in srgb, var(--pick) 12%, transparent);
   }
   .intent {
     font-size: 12px;
@@ -227,7 +221,6 @@
   .badge-prio {
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.12em;
     border-radius: 4px;
     padding: 1px 6px;
   }

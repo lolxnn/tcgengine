@@ -76,24 +76,20 @@
   .turnbox {
     margin: 10px;
     padding: 10px;
-    border-radius: 10px;
+    border-radius: var(--radius-m);
     text-align: center;
-    border: 2px solid var(--line);
-    background: var(--panel2);
+    border: 1px solid var(--line);
+    background: var(--surface-2);
   }
   .turnbox.t0 {
-    border-color: var(--p0);
-    box-shadow: 0 0 20px rgba(226, 180, 90, 0.15);
+    border-color: var(--seat-0);
   }
   .turnbox.t1 {
-    border-color: var(--p1);
-    box-shadow: 0 0 20px rgba(127, 168, 216, 0.15);
+    border-color: var(--seat-1);
   }
   .t {
     font-size: 15px;
     font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
   .n {
     color: var(--muted);
@@ -105,9 +101,7 @@
     text-align: center;
     font-weight: 800;
     font-size: 11px;
-    letter-spacing: 0.14em;
     border: 1px solid currentColor;
-    text-transform: uppercase;
     /* One line, always: it must not push the phases and the log down. */
     white-space: nowrap;
     overflow: hidden;
@@ -125,8 +119,6 @@
     color: var(--muted);
     background: #0b0f0e;
     font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
     text-align: center;
     position: relative;
     border: none;

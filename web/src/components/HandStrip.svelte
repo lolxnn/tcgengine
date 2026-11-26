@@ -50,7 +50,7 @@
     padding: 10px 14px 20px;
     box-sizing: border-box;
     height: 142px;
-    background: linear-gradient(to top, rgba(5, 7, 7, 0.85), rgba(5, 7, 7, 0.55));
+    background: var(--surface-sunken);
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -73,7 +73,7 @@
     border-bottom: 1px solid var(--line);
     padding: 6px 14px 10px;
     height: 128px;
-    background: linear-gradient(to bottom, rgba(5, 7, 7, 0.85), rgba(5, 7, 7, 0.55));
+    background: var(--surface-sunken);
     align-items: flex-end;
   }
   :global(.compact-shell) .handstrip {

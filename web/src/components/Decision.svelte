@@ -168,14 +168,13 @@
 <style>
   .decision {
     margin: 10px;
-    border-radius: 12px;
+    border-radius: var(--radius-m);
     padding: 11px;
     display: flex;
     flex-direction: column;
     gap: 7px;
-    border: 2px solid var(--line);
-    background: var(--panel2);
-    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    background: var(--surface-2);
   }
   .decision.d0 {
     border-color: var(--p0);
@@ -190,8 +189,6 @@
   .who {
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
   .q {
     font-size: 16px;
@@ -210,9 +207,7 @@
   .primary {
     font-size: 14px;
     font-weight: 800;
-    letter-spacing: 0.06em;
     padding: 9px;
-    text-transform: uppercase;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -230,8 +225,6 @@
   .sub {
     font-size: 11px;
     color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
   }
   .search {
     min-height: 34px;
@@ -248,8 +241,6 @@
   .lbl {
     color: var(--muted);
     font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     margin-right: 4px;
   }
   /* Two lines, always: the computer's decisions change several times a second. */

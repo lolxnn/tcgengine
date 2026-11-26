@@ -60,10 +60,10 @@
     border-bottom: 1px solid var(--line);
   }
   .bar.deciding.p0 {
-    background: linear-gradient(90deg, rgba(226, 180, 90, 0.16), var(--panel) 60%);
+    background: color-mix(in srgb, var(--seat-0) 10%, var(--surface-1));
   }
   .bar.deciding.p1 {
-    background: linear-gradient(90deg, rgba(127, 168, 216, 0.16), var(--panel) 60%);
+    background: color-mix(in srgb, var(--seat-1) 10%, var(--surface-1));
   }
   .who {
     font-weight: 800;
@@ -80,7 +80,6 @@
   }
   .tag {
     font-size: 9px;
-    letter-spacing: 0.1em;
     color: #111;
     background: currentColor;
     border-radius: 3px;
@@ -105,8 +104,7 @@
   }
   .life.pick {
     border-color: var(--pick);
-    background: rgba(244, 208, 111, 0.14);
-    box-shadow: 0 0 14px rgba(244, 208, 111, 0.5);
+    background: color-mix(in srgb, var(--pick) 14%, transparent);
   }
   .counts {
     display: flex;
