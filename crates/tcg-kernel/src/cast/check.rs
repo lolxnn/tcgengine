@@ -886,6 +886,32 @@ impl Game {
         out
     }
 
+    /// 601.2f: the mana `o` costs cast this way by `p`, with `added` (optional costs) and the cost
+    /// changes that apply: an alternative cost's too, judged on the card as the spell it would
+    /// become ("red spells cost {1} less" for a dash cost; found by XMage), a named one being the way
+    /// it's cast ("blitz costs you pay cost {1} less" is `(cast-via blitz)`, Henzie).
+    pub(crate) fn mode_mana(&self, p: PlayerId, o: ObjectId, mode: &CastMode, added: &ManaCost) -> ManaCost {
+        match &mode.alt {
+            Some(alt) => {
+                let mut m = alt.mana.unwrap_or_default();
+                m.add(added);
+                let saved = self.optional_probe.borrow().clone();
+                if let Some(l) = &mode.label {
+                    let mut ls = saved.clone().map(|(_, ls)| ls).unwrap_or_default();
+                    ls.push(l.clone());
+                    *self.optional_probe.borrow_mut() = Some((o, ls));
+                }
+                let probing = self.casting_probe.replace(Some(o));
+                let change = self.cost_change(o);
+                self.casting_probe.set(probing);
+                *self.optional_probe.borrow_mut() = saved;
+                m.generic = m.generic.saturating_add_signed(change);
+                m
+            }
+            None => self.prospective_mana_cost(o, p, added),
+        }
+    }
+
     fn payable_modes_with(
         &self,
         p: PlayerId,
@@ -912,32 +938,10 @@ impl Game {
                         added.add(om);
                     }
                 }
-                let mut m = match &mode.alt {
-                    // 601.2f: the alternative cost plus increases.
-                    Some(alt) => {
-                        let mut m = alt.mana.unwrap_or_default();
-                        m.add(&added);
-                        // 601.2f: cost changes apply to an alternative cost too, judged on the card
-                        // as the spell it would become ("red spells cost {1} less" for a dash cost;
-                        // it read the card in hand, not a spell; found by XMage).
-                        // A named one is the way it's cast while priced: "blitz costs you pay cost
-                        // {1} less" is `(cast-via blitz)` (Henzie).
-                        let saved = self.optional_probe.borrow().clone();
-                        if let Some(l) = &mode.label {
-                            let mut ls = saved.clone().map(|(_, ls)| ls).unwrap_or_default();
-                            ls.push(l.clone());
-                            *self.optional_probe.borrow_mut() = Some((o, ls));
-                        }
-                        self.casting_probe.set(Some(o));
-                        let change = self.cost_change(o);
-                        self.casting_probe.set(None);
-                        *self.optional_probe.borrow_mut() = saved;
-                        m.generic = m.generic.saturating_add_signed(change);
-                        cost.parts.extend(alt.parts.iter().cloned());
-                        m
-                    }
-                    None => self.prospective_mana_cost(o, p, &added),
-                };
+                let mut m = self.mode_mana(p, o, mode, &added);
+                if let Some(alt) = &mode.alt {
+                    cost.parts.extend(alt.parts.iter().cloned());
+                }
                 m.x = 0;
                 // 702.66a: a spell with delve may exile graveyard cards for its generic mana.
                 if self.chars(o).is_some_and(|c| c.has("delve")) {

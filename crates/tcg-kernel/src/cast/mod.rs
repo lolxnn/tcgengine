@@ -180,7 +180,13 @@ impl CastFrame {
             ability: self.ability,
             ways: self.modes.iter().map(|m| (m.alt.as_ref(), m.exile)).collect(),
             faces: self.modes.iter().map(|m| m.face).collect(),
+            labels: self.modes.iter().map(|m| m.label.as_deref()).collect(),
         }
+    }
+
+    pub(crate) fn way_costs(&self, g: &crate::game::Game) -> Vec<tcg_ir::ManaCost> {
+        let card = self.object.unwrap_or(self.from);
+        self.modes.iter().map(|m| g.mode_mana(self.player, card, m, &tcg_ir::ManaCost::default())).collect()
     }
 }
 

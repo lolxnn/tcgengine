@@ -700,3 +700,24 @@ fn a_commander_game() {
         assert!(r.contains("\"life\":40"), "{d}\n{r}");
     }
 }
+
+/// The ways to cast a card are named for their alternative cost, at what they cost now: "Cast it
+/// with dash for {2}{R}" (Goblin Heelcutter), not an unnamed "for … instead".
+#[test]
+fn casting_ways_are_named() {
+    let mut s = Session::new(pool());
+    let r = s.command("new 3\n24 Goblin Heelcutter\n36 Mountain\n---\n60 Forest");
+    assert!(!r.contains("\"error\""), "{r}");
+    for _ in 0..3000 {
+        let st = s.command("agent 1");
+        if st.contains("Cast it with dash for {2}{R}") {
+            assert!(st.contains("Cast it for its mana cost"), "{st}");
+            return;
+        }
+        assert!(!st.contains("instead\""), "an unnamed alternative cost: {st}");
+        if !st.contains("\"pending\":{") {
+            break;
+        }
+    }
+    panic!("Goblin Heelcutter's ways were never asked");
+}

@@ -60,6 +60,8 @@ pub enum DecisionContext<'a> {
         ability: Option<u16>,
         ways: Vec<(Option<&'a tcg_ir::Cost>, bool)>,
         faces: Vec<crate::cast::CastFace>,
+        /// Each way's name, when it has one (118.9: "blitz", "dash", "evoke", …).
+        labels: Vec<Option<&'a str>>,
     },
     /// A cost being paid: its non-mana components still to pay (`Response::PayPart(index)`),
     /// and what it's for (the spell, or the source of the ability).
@@ -440,6 +442,20 @@ impl Game {
     }
     /// What the pending decision is about, for hosts describing its options (read-only): the
     /// innermost spell or ability being cast or activated, or the cost being paid.
+    /// 601.2f: the mana each way of casting the card being cast would cost now, cost changes
+    /// included (a host shows "blitz for {4}{G}{G}" after Henzie's reduction), in the order
+    /// `Reason::CastingCost` numbers them.
+    pub fn way_costs(&self) -> Vec<tcg_ir::ManaCost> {
+        self.frames
+            .iter()
+            .rev()
+            .find_map(|f| match f {
+                Frame::Cast(c) => Some(c.way_costs(self)),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
     pub fn decision_context(&self) -> Option<DecisionContext<'_>> {
         self.frames.iter().rev().find_map(|f| match f {
             Frame::Pay(p) => Some(DecisionContext::Pay { parts: p.parts(), source: p.source() }),

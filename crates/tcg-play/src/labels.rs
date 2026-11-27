@@ -304,8 +304,11 @@ impl Session {
                 }
                 // 601.2b: how it's cast: for its mana cost, or an alternative cost (flashback, …).
                 DecisionKind::ChooseNumber { reason: Reason::CastingCost, .. } => match g.decision_context() {
-                    Some(DecisionContext::Cast { card, ways, faces, .. }) => {
+                    Some(DecisionContext::Cast { card, ways, faces, labels, .. }) => {
                         let def = g.db().get(card);
+                        // 601.2f: what this way costs now (Henzie's blitz reduction included).
+                        let now = g.way_costs().get(*n as usize).map(mana_text);
+                        let label = labels.get(*n as usize).copied().flatten();
                         let printed = def.and_then(|d| d.mana_cost.as_ref().map(mana_text)).unwrap_or_default();
                         let adventure = def.and_then(|d| d.adventure.as_ref());
                         match ways.get(*n as usize) {
@@ -321,9 +324,18 @@ impl Session {
                             Some((Some(c), _)) if faces.get(*n as usize) == Some(&tcg_kernel::CastFace::Bestow) => {
                                 format!("Cast it bestowed for {}", cost_text(c))
                             }
-                            Some((None, _)) => format!("Cast it for its mana cost {printed}"),
+                            Some((None, _)) => match now {
+                                Some(m) if m != printed => format!("Cast it for its mana cost, now {m}"),
+                                _ => format!("Cast it for its mana cost {printed}"),
+                            },
                             Some((Some(c), true)) => format!("Flashback: {} (then exile it)", cost_text(c)),
-                            Some((Some(c), false)) => format!("Cast it for {} instead", cost_text(c)),
+                            // A named alternative cost: "Cast it with blitz for {4}{G}{G}".
+                            Some((Some(c), false)) => match (label, now) {
+                                (Some(l), Some(m)) if c.parts.is_empty() => format!("Cast it with {l} for {m}"),
+                                (Some(l), _) => format!("Cast it with {l} for {}", cost_text(c)),
+                                (None, Some(m)) if c.parts.is_empty() => format!("Cast it for {m} instead"),
+                                (None, _) => format!("Cast it for {} instead", cost_text(c)),
+                            },
                             None => format!("Way {}", n + 1),
                         }
                     }
