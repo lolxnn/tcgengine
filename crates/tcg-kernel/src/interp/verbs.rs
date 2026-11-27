@@ -1181,6 +1181,17 @@ impl Game {
                             return Some(self.ask_wait(f));
                         }
                     }
+                    // "Any type that land produced": what its latest tap for mana added (the mana
+                    // ability's own mana, not triggered mana; 106.1b: colorless is a type).
+                    ManaSpec::TappedFor(of) => {
+                        let colors = ev(self, of).objects().first().map_or(Vec::new(), |&o| self.tapped_for(o));
+                        if colors.is_empty() || k == 0 {
+                            (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)
+                        } else {
+                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction });
+                            return Some(self.ask_wait(f));
+                        }
+                    }
                     // 903.4, 903.4f: a color of the commanders' identity; none without one.
                     ManaSpec::Identity(_) if k == 0 => {
                         (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)
@@ -1219,5 +1230,27 @@ impl Game {
             f.wait = Some(Wait::Child { bind: b, kind, log_from: self.state.log().len(), of });
         }
         Some(Next::Call(Frame::Program(f.clone()), f.propose(cause, events)))
+    }
+}
+
+impl Game {
+    /// The types of mana (W U B R G C as 0..5) the latest tap of `o` for mana produced: the
+    /// mana its sources' events added since it became tapped (not triggered mana, 106.12b).
+    pub(crate) fn tapped_for(&self, o: ObjectId) -> Vec<u8> {
+        let log = self.state.log();
+        let Some(at) = log.iter().rposition(|e| matches!(e.env.event, Event::Tap { object } if object == o)) else {
+            return Vec::new();
+        };
+        let mut out: Vec<u8> = log[at..]
+            .iter()
+            .filter(|e| !e.undone && e.env.cause != Cause::TriggeredMana)
+            .filter_map(|e| match &e.env.event {
+                Event::AddMana { color, amount, source: Some(s), .. } if s.object == o && *amount > 0 => Some(*color),
+                _ => None,
+            })
+            .collect();
+        out.sort();
+        out.dedup();
+        out
     }
 }

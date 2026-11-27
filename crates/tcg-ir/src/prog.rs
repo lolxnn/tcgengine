@@ -473,6 +473,9 @@ pub enum ManaSpec {
         of: Expr,
         colors: bool,
     },
+    /// "Add one mana of any type that land produced" (Mana Flare, Roxanne): a type the
+    /// permanent's latest tap for mana produced (106.1b, 605.4a: the mana ability has resolved).
+    TappedFor(Expr),
 }
 
 /// ir-v2 §6.3: core verbs, one event kind each.

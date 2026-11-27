@@ -1,0 +1,6 @@
+name: Zendikar Resurgent
+oracle_id: a0af158b-f42a-4022-a438-e0a2e1fd6d9e
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): If the land’s mana ability produces more than one type of mana, choose one of those types to determine what mana Zendikar Resurgent produces.
+- 2016-01-22 (wotc): The last ability will resolve before the creature spell that caused it to trigger.

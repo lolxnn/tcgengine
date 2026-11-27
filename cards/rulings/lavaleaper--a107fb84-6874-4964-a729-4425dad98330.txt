@@ -1,0 +1,5 @@
+name: Lavaleaper
+oracle_id: a107fb84-6874-4964-a729-4425dad98330
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): Lavaleaper's last ability is a mana ability. It doesn't use the stack and can't be responded to.

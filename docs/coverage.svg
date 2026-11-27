@@ -195,7 +195,7 @@
 <text x="16.0" y="36.0" class="h" font-size="20" text-anchor="start">tcg-engine: what the engine plays and follows</text>
 <text x="984.0" y="36.0" class="m" font-size="11" text-anchor="end">generated 2026-11-27 by scripts/coverage-map.py</text>
 <text x="16.0" y="60.0" class="m" font-size="12" text-anchor="start">Each small cell is one item. Green: done; yellow: blocked by a known missing piece; grey: not attempted or not reviewed yet.</text>
-<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 27.5% (8,949 of 32,495)</text>
+<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 27.6% (8,964 of 32,495)</text>
 <text x="16.0" y="111.0" class="m" font-size="12" text-anchor="start">Every card legal in Commander or Vintage, by era of first printing. Grey cards have not been attempted; a sampled estimate says about half of them need nothing new.</text>
 <rect x="18.0" y="141.0" width="269.6" height="3.4" class="s-good"/>
 <rect x="18.0" y="144.4" width="269.6" height="3.4" class="s-good"/>
@@ -210,13 +210,13 @@
 <rect x="18.0" y="175.0" width="269.6" height="3.4" class="s-good"/>
 <rect x="18.0" y="178.5" width="269.6" height="3.4" class="s-good"/>
 <rect x="18.0" y="181.9" width="269.6" height="3.4" class="s-good"/>
-<rect x="18.0" y="185.3" width="87.6" height="3.4" class="s-good"/>
-<rect x="105.6" y="185.3" width="182.0" height="3.4" class="s-warning"/>
+<rect x="18.0" y="185.3" width="94.4" height="3.4" class="s-good"/>
+<rect x="112.4" y="185.3" width="175.3" height="3.4" class="s-warning"/>
 <rect x="18.0" y="188.7" width="269.6" height="3.4" class="s-warning"/>
 <rect x="18.0" y="192.1" width="269.6" height="3.4" class="s-warning"/>
 <rect x="18.0" y="195.5" width="269.6" height="3.4" class="s-warning"/>
-<rect x="18.0" y="198.9" width="111.2" height="3.4" class="s-warning"/>
-<rect x="129.2" y="198.9" width="158.4" height="3.4" class="s-none"/>
+<rect x="18.0" y="198.9" width="114.6" height="3.4" class="s-warning"/>
+<rect x="132.6" y="198.9" width="155.0" height="3.4" class="s-none"/>
 <rect x="18.0" y="202.3" width="269.6" height="3.4" class="s-none"/>
 <rect x="18.0" y="205.7" width="269.6" height="3.4" class="s-none"/>
 <rect x="18.0" y="209.1" width="269.6" height="3.4" class="s-none"/>
@@ -321,10 +321,9 @@
 <rect x="289.6" y="305.1" width="38.7" height="3.4" class="s-good"/>
 <rect x="289.6" y="308.4" width="38.7" height="3.4" class="s-good"/>
 <rect x="289.6" y="311.8" width="38.7" height="3.4" class="s-good"/>
-<rect x="289.6" y="315.2" width="25.8" height="3.4" class="s-good"/>
-<rect x="315.4" y="315.2" width="12.9" height="3.4" class="s-warning"/>
-<rect x="289.6" y="318.5" width="35.4" height="3.4" class="s-warning"/>
-<rect x="325.1" y="318.5" width="3.2" height="3.4" class="s-none"/>
+<rect x="289.6" y="315.2" width="29.0" height="3.4" class="s-good"/>
+<rect x="318.6" y="315.2" width="9.7" height="3.4" class="s-warning"/>
+<rect x="289.6" y="318.5" width="38.7" height="3.4" class="s-warning"/>
 <rect x="289.6" y="321.9" width="38.7" height="3.4" class="s-none"/>
 <rect x="289.6" y="325.3" width="38.7" height="3.4" class="s-none"/>
 <rect x="289.6" y="328.6" width="38.7" height="3.4" class="s-none"/>
@@ -343,7 +342,7 @@
 <text x="292.6" y="152.0" class="bl" font-size="10" text-anchor="start">Othe…</text>
 <text x="292.6" y="292.5" class="bl" font-size="10" text-anchor="start">Core…</text>
 <rect x="16.0" y="122.0" width="314.3" height="242.3" class="frame"/>
-<text x="19.0" y="135.0" class="bl" font-size="12" text-anchor="start">1993-2002: 24% (1,403/5,945)</text>
+<text x="19.0" y="135.0" class="bl" font-size="12" text-anchor="start">1993-2002: 24% (1,406/5,945)</text>
 <rect x="18.0" y="383.3" width="294.2" height="3.3" class="s-good"/>
 <rect x="18.0" y="386.6" width="294.2" height="3.3" class="s-good"/>
 <rect x="18.0" y="390.0" width="294.2" height="3.3" class="s-good"/>
@@ -356,15 +355,15 @@
 <rect x="18.0" y="413.3" width="294.2" height="3.3" class="s-good"/>
 <rect x="18.0" y="416.6" width="294.2" height="3.3" class="s-good"/>
 <rect x="18.0" y="420.0" width="294.2" height="3.3" class="s-good"/>
-<rect x="18.0" y="423.3" width="287.6" height="3.3" class="s-good"/>
-<rect x="305.6" y="423.3" width="6.6" height="3.3" class="s-warning"/>
-<rect x="18.0" y="426.6" width="294.2" height="3.3" class="s-warning"/>
+<rect x="18.0" y="423.3" width="294.2" height="3.3" class="s-good"/>
+<rect x="18.0" y="426.6" width="3.3" height="3.3" class="s-good"/>
+<rect x="21.3" y="426.6" width="290.9" height="3.3" class="s-warning"/>
 <rect x="18.0" y="430.0" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="433.3" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="436.6" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="440.0" width="294.2" height="3.3" class="s-warning"/>
-<rect x="18.0" y="443.3" width="165.3" height="3.3" class="s-warning"/>
-<rect x="183.3" y="443.3" width="128.9" height="3.3" class="s-none"/>
+<rect x="18.0" y="443.3" width="171.9" height="3.3" class="s-warning"/>
+<rect x="189.9" y="443.3" width="122.3" height="3.3" class="s-none"/>
 <rect x="18.0" y="446.7" width="294.2" height="3.3" class="s-none"/>
 <rect x="18.0" y="450.0" width="294.2" height="3.3" class="s-none"/>
 <rect x="18.0" y="453.3" width="294.2" height="3.3" class="s-none"/>
@@ -450,9 +449,9 @@
 <rect x="314.2" y="539.8" width="14.1" height="3.4" class="s-none"/>
 <rect x="314.2" y="543.2" width="14.1" height="3.4" class="s-none"/>
 <rect x="314.2" y="546.6" width="8.4" height="3.4" class="s-none"/>
-<text x="21.0" y="394.3" class="bl" font-size="10" text-anchor="start">Expansions 26%</text>
+<text x="21.0" y="394.3" class="bl" font-size="10" text-anchor="start">Expansions 27%</text>
 <rect x="16.0" y="364.3" width="314.3" height="187.7" class="frame"/>
-<text x="19.0" y="377.3" class="bl" font-size="12" text-anchor="start">2003-2009: 27% (1,243/4,605)</text>
+<text x="19.0" y="377.3" class="bl" font-size="12" text-anchor="start">2003-2009: 27% (1,246/4,605)</text>
 <rect x="332.3" y="141.0" width="188.3" height="3.4" class="s-good"/>
 <rect x="332.3" y="144.4" width="188.3" height="3.4" class="s-good"/>
 <rect x="332.3" y="147.7" width="188.3" height="3.4" class="s-good"/>
@@ -476,14 +475,14 @@
 <rect x="332.3" y="208.1" width="188.3" height="3.4" class="s-good"/>
 <rect x="332.3" y="211.5" width="188.3" height="3.4" class="s-good"/>
 <rect x="332.3" y="214.8" width="188.3" height="3.4" class="s-good"/>
-<rect x="332.3" y="218.2" width="148.7" height="3.4" class="s-good"/>
-<rect x="481.0" y="218.2" width="39.6" height="3.4" class="s-warning"/>
+<rect x="332.3" y="218.2" width="158.6" height="3.4" class="s-good"/>
+<rect x="490.9" y="218.2" width="29.7" height="3.4" class="s-warning"/>
 <rect x="332.3" y="221.5" width="188.3" height="3.4" class="s-warning"/>
 <rect x="332.3" y="224.9" width="188.3" height="3.4" class="s-warning"/>
 <rect x="332.3" y="228.2" width="188.3" height="3.4" class="s-warning"/>
-<rect x="332.3" y="231.6" width="125.6" height="3.4" class="s-warning"/>
-<rect x="457.8" y="231.6" width="6.6" height="3.4" class="s-critical"/>
-<rect x="464.4" y="231.6" width="56.2" height="3.4" class="s-none"/>
+<rect x="332.3" y="231.6" width="132.2" height="3.4" class="s-warning"/>
+<rect x="464.4" y="231.6" width="6.6" height="3.4" class="s-critical"/>
+<rect x="471.0" y="231.6" width="49.6" height="3.4" class="s-none"/>
 <rect x="332.3" y="234.9" width="188.3" height="3.4" class="s-none"/>
 <rect x="332.3" y="238.3" width="188.3" height="3.4" class="s-none"/>
 <rect x="332.3" y="241.7" width="188.3" height="3.4" class="s-none"/>
@@ -584,7 +583,7 @@
 <text x="525.6" y="242.6" class="bl" font-size="10" text-anchor="start">Other pro…</text>
 <text x="525.6" y="278.0" class="bl" font-size="10" text-anchor="start">Comman…</text>
 <rect x="330.3" y="122.0" width="258.5" height="182.0" class="frame"/>
-<text x="333.3" y="135.0" class="bl" font-size="12" text-anchor="start">2010-2014: 47% (1,739/3,673)</text>
+<text x="333.3" y="135.0" class="bl" font-size="12" text-anchor="start">2010-2014: 47% (1,742/3,673)</text>
 <rect x="332.3" y="323.0" width="161.2" height="3.4" class="s-good"/>
 <rect x="332.3" y="326.4" width="161.2" height="3.4" class="s-good"/>
 <rect x="332.3" y="329.8" width="161.2" height="3.4" class="s-good"/>
@@ -605,8 +604,8 @@
 <rect x="332.3" y="380.6" width="161.2" height="3.4" class="s-good"/>
 <rect x="332.3" y="384.0" width="161.2" height="3.4" class="s-good"/>
 <rect x="332.3" y="387.4" width="161.2" height="3.4" class="s-good"/>
-<rect x="332.3" y="390.8" width="94.0" height="3.4" class="s-good"/>
-<rect x="426.3" y="390.8" width="67.2" height="3.4" class="s-warning"/>
+<rect x="332.3" y="390.8" width="100.8" height="3.4" class="s-good"/>
+<rect x="433.0" y="390.8" width="60.5" height="3.4" class="s-warning"/>
 <rect x="332.3" y="394.2" width="161.2" height="3.4" class="s-warning"/>
 <rect x="332.3" y="397.6" width="161.2" height="3.4" class="s-warning"/>
 <rect x="332.3" y="401.0" width="161.2" height="3.4" class="s-warning"/>
@@ -763,7 +762,7 @@
 <text x="498.5" y="483.2" class="bl" font-size="10" text-anchor="start">Draft …</text>
 <text x="549.7" y="483.2" class="bl" font-size="10" text-anchor="start">Comma…</text>
 <rect x="330.3" y="304.0" width="258.5" height="248.0" class="frame"/>
-<text x="333.3" y="317.0" class="bl" font-size="12" text-anchor="start">2015-2019: 31% (1,547/5,003)</text>
+<text x="333.3" y="317.0" class="bl" font-size="12" text-anchor="start">2015-2019: 31% (1,549/5,003)</text>
 <rect x="590.7" y="141.0" width="391.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="144.5" width="391.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="147.9" width="391.3" height="3.5" class="s-good"/>
@@ -777,8 +776,8 @@
 <rect x="590.7" y="175.7" width="391.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="179.2" width="391.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="182.7" width="391.3" height="3.5" class="s-good"/>
-<rect x="590.7" y="186.2" width="106.4" height="3.5" class="s-good"/>
-<rect x="697.1" y="186.2" width="284.9" height="3.5" class="s-warning"/>
+<rect x="590.7" y="186.2" width="116.7" height="3.5" class="s-good"/>
+<rect x="707.4" y="186.2" width="274.6" height="3.5" class="s-warning"/>
 <rect x="590.7" y="189.6" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="193.1" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="196.6" width="391.3" height="3.5" class="s-warning"/>
@@ -846,8 +845,8 @@
 <rect x="590.7" y="400.2" width="158.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="403.7" width="158.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="407.2" width="158.3" height="3.5" class="s-good"/>
-<rect x="590.7" y="410.7" width="47.2" height="3.5" class="s-good"/>
-<rect x="637.9" y="410.7" width="111.1" height="3.5" class="s-warning"/>
+<rect x="590.7" y="410.7" width="50.5" height="3.5" class="s-good"/>
+<rect x="641.2" y="410.7" width="107.8" height="3.5" class="s-warning"/>
 <rect x="590.7" y="414.1" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="417.6" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="421.1" width="158.3" height="3.5" class="s-warning"/>
@@ -856,9 +855,9 @@
 <rect x="590.7" y="431.6" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="435.0" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="438.5" width="158.3" height="3.5" class="s-warning"/>
-<rect x="590.7" y="442.0" width="111.1" height="3.5" class="s-warning"/>
-<rect x="701.9" y="442.0" width="16.8" height="3.5" class="s-critical"/>
-<rect x="718.7" y="442.0" width="30.3" height="3.5" class="s-none"/>
+<rect x="590.7" y="442.0" width="114.5" height="3.5" class="s-warning"/>
+<rect x="705.2" y="442.0" width="16.8" height="3.5" class="s-critical"/>
+<rect x="722.1" y="442.0" width="26.9" height="3.5" class="s-none"/>
 <rect x="590.7" y="445.5" width="158.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="449.0" width="158.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="452.5" width="158.3" height="3.5" class="s-none"/>
@@ -1008,12 +1007,12 @@
 <rect x="866.8" y="522.2" width="115.2" height="24.4" class="grid" fill="url(#g17)"/>
 <rect x="866.8" y="546.5" width="112.0" height="3.5" class="grid" fill="url(#g17)"/>
 <text x="593.7" y="152.0" class="bl" font-size="10" text-anchor="start">Expansions 20%</text>
-<text x="593.7" y="383.3" class="bl" font-size="10" text-anchor="start">Commander products 22%</text>
+<text x="593.7" y="383.3" class="bl" font-size="10" text-anchor="start">Commander products 23%</text>
 <text x="754.0" y="383.3" class="bl" font-size="10" text-anchor="start">Other products 24%</text>
 <text x="869.8" y="383.3" class="bl" font-size="10" text-anchor="start">Draft products 33%</text>
 <text x="869.8" y="533.2" class="bl" font-size="10" text-anchor="start">Core sets 26%</text>
 <rect x="588.7" y="122.0" width="395.3" height="430.0" class="frame"/>
-<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 23% (3,017/13,269)</text>
+<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 23% (3,021/13,269)</text>
 <rect x="16.0" y="556.0" width="12.0" height="12.0" class="s-good"/>
 <text x="33.0" y="566.0" class="t" font-size="12" text-anchor="start">playable</text>
 <rect x="103.8" y="556.0" width="12.0" height="12.0" class="s-warning"/>
@@ -2024,7 +2023,7 @@
 <text x="501.0" y="1014.0" class="t" font-size="12" text-anchor="start">known missing</text>
 <rect x="604.8" y="1004.0" width="12.0" height="12.0" class="s-none"/>
 <text x="621.8" y="1014.0" class="t" font-size="12" text-anchor="start">not reviewed yet</text>
-<text x="16.0" y="1058.0" class="h" font-size="15" text-anchor="start">Missing pieces: 588 open, 184 built, 9 quarantined</text>
+<text x="16.0" y="1058.0" class="h" font-size="15" text-anchor="start">Missing pieces: 587 open, 185 built, 9 quarantined</text>
 <text x="16.0" y="1077.0" class="m" font-size="12" text-anchor="start">Each piece the engine lacks, sized by how many cards use it (a card can need several).</text>
 <rect x="17.5" y="1106.5" width="93.4" height="169.0" class="s-good"><title>cost increases on free cast: 556 cards</title></rect>
 <text x="20.0" y="1117.0" class="bl" font-size="10" text-anchor="start">cost increases…</text>
@@ -2336,177 +2335,177 @@
 <rect x="625.5" y="1363.9" width="6.3" height="6.9" class="s-warning"><title>spend one color as though: 2 cards</title></rect>
 <rect x="625.5" y="1371.8" width="6.3" height="6.9" class="s-warning"><title>tapped by attack declaration: 2 cards</title></rect>
 <rect x="625.5" y="1379.6" width="6.3" height="6.9" class="s-warning"><title>trigger on either event: 2 cards</title></rect>
-<rect x="632.8" y="1293.1" width="4.5" height="4.3" class="s-good"><title>must attack player other than: 1 cards</title></rect>
-<rect x="638.3" y="1293.1" width="4.5" height="4.3" class="s-good"><title>position nth from top: 1 cards</title></rect>
-<rect x="643.8" y="1293.1" width="4.5" height="4.3" class="s-good"><title>spells have alternative cost keyword: 1 cards</title></rect>
-<rect x="649.2" y="1293.1" width="4.5" height="4.3" class="s-good"><title>targets total mana value: 1 cards</title></rect>
-<rect x="654.7" y="1293.1" width="4.5" height="4.3" class="s-good"><title>turn order starting with player: 1 cards</title></rect>
-<rect x="660.2" y="1293.1" width="4.5" height="4.3" class="s-good"><title>copy values fixed when copied: 1 cards</title></rect>
-<rect x="665.7" y="1293.1" width="4.5" height="4.3" class="s-good"><title>mana cost is: 1 cards</title></rect>
-<rect x="671.2" y="1293.1" width="4.5" height="4.3" class="s-good"><title>move any number of counters: 1 cards</title></rect>
-<rect x="676.7" y="1293.1" width="4.5" height="4.3" class="s-good"><title>objects given counters this way: 1 cards</title></rect>
-<rect x="682.2" y="1293.1" width="4.5" height="4.3" class="s-good"><title>play lands from graveyard: 1 cards</title></rect>
-<rect x="687.7" y="1293.1" width="4.5" height="4.3" class="s-good"><title>play with top revealed: 1 cards</title></rect>
-<rect x="693.1" y="1293.1" width="4.5" height="4.3" class="s-good"><title>put another objects counters: 1 cards</title></rect>
-<rect x="698.6" y="1293.1" width="4.5" height="4.3" class="s-good"><title>untap step of player: 1 cards</title></rect>
-<rect x="704.1" y="1293.1" width="4.5" height="4.3" class="s-good"><title>combat damage cant be prevented: 1 cards</title></rect>
-<rect x="709.6" y="1293.1" width="4.5" height="4.3" class="s-good"><title>choose with total power: 1 cards</title></rect>
-<rect x="715.1" y="1293.1" width="4.5" height="4.3" class="s-good"><title>choose with total mana value: 1 cards</title></rect>
-<rect x="632.8" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>ability resolutions this turn: 1 cards</title></rect>
-<rect x="638.3" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>activate abilities as though haste: 1 cards</title></rect>
-<rect x="643.8" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>activate by opponents: 1 cards</title></rect>
-<rect x="649.2" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>activate only as an instant: 1 cards</title></rect>
-<rect x="654.7" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>activated ability cost increase: 1 cards</title></rect>
-<rect x="660.2" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>activation by non controller: 1 cards</title></rect>
-<rect x="665.7" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>activation cost has tap symbol: 1 cards</title></rect>
-<rect x="671.2" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>add chosen color: 1 cards</title></rect>
-<rect x="676.7" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>add mana of chosen color: 1 cards</title></rect>
-<rect x="682.2" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>add supertype modification: 1 cards</title></rect>
-<rect x="687.7" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>additional cost exile linked: 1 cards</title></rect>
-<rect x="693.1" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>additional phases after a named phase: 1 cards</title></rect>
-<rect x="698.6" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>additional step: 1 cards</title></rect>
-<rect x="704.1" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>alternative activation cost: 1 cards</title></rect>
-<rect x="709.6" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>amount of color mana spent on x: 1 cards</title></rect>
-<rect x="715.1" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>as enters choice copiable: 1 cards</title></rect>
-<rect x="632.8" y="1303.7" width="4.5" height="4.2" class="s-warning"><title>as enters result decides counters: 1 cards</title></rect>
-<rect x="632.8" y="1308.9" width="4.5" height="4.2" class="s-warning"><title>as transforms replacement: 1 cards</title></rect>
-<rect x="632.8" y="1314.1" width="4.5" height="4.2" class="s-warning"><title>as turned face up replacement: 1 cards</title></rect>
-<rect x="632.8" y="1319.4" width="4.5" height="4.2" class="s-warning"><title>attack batch attacked players: 1 cards</title></rect>
-<rect x="632.8" y="1324.6" width="4.5" height="4.2" class="s-warning"><title>attack batch total power: 1 cards</title></rect>
-<rect x="632.8" y="1329.9" width="4.5" height="4.2" class="s-warning"><title>attack cost computed: 1 cards</title></rect>
-<rect x="632.8" y="1335.1" width="4.5" height="4.2" class="s-warning"><title>attack tax player only: 1 cards</title></rect>
-<rect x="632.8" y="1340.3" width="4.5" height="4.2" class="s-warning"><title>attacking or blocking alone: 1 cards</title></rect>
-<rect x="632.8" y="1345.6" width="4.5" height="4.2" class="s-warning"><title>aura attached to player on transform: 1 cards</title></rect>
-<rect x="632.8" y="1350.8" width="4.5" height="4.2" class="s-warning"><title>base power query: 1 cards</title></rect>
-<rect x="632.8" y="1356.1" width="4.5" height="4.2" class="s-warning"><title>batch pattern in delayed: 1 cards</title></rect>
-<rect x="632.8" y="1361.3" width="4.5" height="4.2" class="s-warning"><title>batch trigger objects: 1 cards</title></rect>
-<rect x="632.8" y="1366.5" width="4.5" height="4.2" class="s-warning"><title>batch trigger once per source: 1 cards</title></rect>
-<rect x="632.8" y="1371.8" width="4.5" height="4.2" class="s-warning"><title>battalion batch: 1 cards</title></rect>
-<rect x="632.8" y="1377.0" width="4.5" height="4.2" class="s-warning"><title>becomes monarch trigger: 1 cards</title></rect>
-<rect x="632.8" y="1382.3" width="4.5" height="4.2" class="s-warning"><title>block as though untapped: 1 cards</title></rect>
-<rect x="638.3" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>block cost: 1 cards</title></rect>
-<rect x="643.8" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>blocked or was blocked by this turn: 1 cards</title></rect>
-<rect x="649.3" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant activate loyalty abilities: 1 cards</title></rect>
-<rect x="654.8" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant attack player only: 1 cards</title></rect>
-<rect x="660.2" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant be attacked: 1 cards</title></rect>
-<rect x="665.7" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant be sacrificed: 1 cards</title></rect>
-<rect x="671.2" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant have ability: 1 cards</title></rect>
-<rect x="676.7" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant phase out: 1 cards</title></rect>
-<rect x="682.2" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant spend mana to cast: 1 cards</title></rect>
-<rect x="687.7" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cards exiled by cost linked: 1 cards</title></rect>
-<rect x="693.1" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cast before filtered: 1 cards</title></rect>
-<rect x="698.6" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cast count this game: 1 cards</title></rect>
-<rect x="704.1" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cast from among linked: 1 cards</title></rect>
-<rect x="709.6" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cast limit each turn: 1 cards</title></rect>
-<rect x="715.1" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cast limit this turn: 1 cards</title></rect>
-<rect x="638.3" y="1308.9" width="4.5" height="4.2" class="s-warning"><title>cast one per card type: 1 cards</title></rect>
-<rect x="638.3" y="1314.2" width="4.5" height="4.2" class="s-warning"><title>cast permission once per permanent type: 1 cards</title></rect>
-<rect x="638.3" y="1319.4" width="4.5" height="4.2" class="s-warning"><title>cast permission using keyword cost: 1 cards</title></rect>
-<rect x="638.3" y="1324.6" width="4.5" height="4.2" class="s-warning"><title>cast spells with total mana value: 1 cards</title></rect>
-<rect x="638.3" y="1329.9" width="4.5" height="4.2" class="s-warning"><title>cast without mana cost permission for player: 1 cards</title></rect>
-<rect x="638.3" y="1335.1" width="4.5" height="4.2" class="s-warning"><title>cda every creature type: 1 cards</title></rect>
-<rect x="638.3" y="1340.4" width="4.5" height="4.2" class="s-warning"><title>cda every nonbasic land type: 1 cards</title></rect>
-<rect x="638.3" y="1345.6" width="4.5" height="4.2" class="s-warning"><title>change the target: 1 cards</title></rect>
-<rect x="638.3" y="1350.8" width="4.5" height="4.2" class="s-warning"><title>choose among listed colors: 1 cards</title></rect>
-<rect x="638.3" y="1356.1" width="4.5" height="4.2" class="s-warning"><title>choose among what this aura can enchant: 1 cards</title></rect>
-<rect x="638.3" y="1361.3" width="4.5" height="4.2" class="s-warning"><title>choose basic land type: 1 cards</title></rect>
-<rect x="638.3" y="1366.5" width="4.5" height="4.2" class="s-warning"><title>choose blocks for other players: 1 cards</title></rect>
-<rect x="638.3" y="1371.8" width="4.5" height="4.2" class="s-warning"><title>choose card able to enter battlefield: 1 cards</title></rect>
-<rect x="638.3" y="1377.0" width="4.5" height="4.2" class="s-warning"><title>choose card type: 1 cards</title></rect>
-<rect x="638.3" y="1382.3" width="4.5" height="4.2" class="s-warning"><title>choose new targets by copy controller: 1 cards</title></rect>
-<rect x="643.8" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>choose number at random: 1 cards</title></rect>
-<rect x="649.3" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>choose planeswalker type: 1 cards</title></rect>
-<rect x="654.8" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>choose subtype of object: 1 cards</title></rect>
-<rect x="660.3" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>choose up to modes: 1 cards</title></rect>
-<rect x="665.7" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>chosen object: 1 cards</title></rect>
-<rect x="671.2" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>coin flip heads tails: 1 cards</title></rect>
-<rect x="676.7" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>colored cost reduction: 1 cards</title></rect>
-<rect x="682.2" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>commander tax alternative payment: 1 cards</title></rect>
-<rect x="687.7" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>commits a crime: 1 cards</title></rect>
-<rect x="693.2" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>connive replacement: 1 cards</title></rect>
-<rect x="698.6" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>control of spell: 1 cards</title></rect>
-<rect x="704.1" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>control player while searching: 1 cards</title></rect>
-<rect x="709.6" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>copy enters as aura: 1 cards</title></rect>
-<rect x="715.1" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>copy exception name: 1 cards</title></rect>
-<rect x="643.8" y="1314.2" width="4.5" height="4.2" class="s-warning"><title>copy exception replaces all subtypes: 1 cards</title></rect>
-<rect x="643.8" y="1319.4" width="4.5" height="4.2" class="s-warning"><title>copy exception set type line: 1 cards</title></rect>
-<rect x="643.8" y="1324.7" width="4.5" height="4.2" class="s-warning"><title>copy exception set types and ability: 1 cards</title></rect>
-<rect x="643.8" y="1329.9" width="4.5" height="4.2" class="s-warning"><title>copy spell additional time replacement: 1 cards</title></rect>
-<rect x="643.8" y="1335.1" width="4.5" height="4.2" class="s-warning"><title>copy spell with exceptions: 1 cards</title></rect>
-<rect x="643.8" y="1340.4" width="4.5" height="4.2" class="s-warning"><title>cost per additional target: 1 cards</title></rect>
-<rect x="643.8" y="1345.6" width="4.5" height="4.2" class="s-warning"><title>could enchant predicate: 1 cards</title></rect>
-<rect x="643.8" y="1350.8" width="4.5" height="4.2" class="s-warning"><title>could produce predicate: 1 cards</title></rect>
-<rect x="643.8" y="1356.1" width="4.5" height="4.2" class="s-warning"><title>countered spell to battlefield under control: 1 cards</title></rect>
-<rect x="643.8" y="1361.3" width="4.5" height="4.2" class="s-warning"><title>counters in previous zone: 1 cards</title></rect>
-<rect x="643.8" y="1366.6" width="4.5" height="4.2" class="s-warning"><title>counters removed by player: 1 cards</title></rect>
-<rect x="643.8" y="1371.8" width="4.5" height="4.2" class="s-warning"><title>counters retained across zones: 1 cards</title></rect>
-<rect x="643.8" y="1377.0" width="4.5" height="4.2" class="s-warning"><title>counters spell trigger: 1 cards</title></rect>
-<rect x="643.8" y="1382.3" width="4.5" height="4.2" class="s-warning"><title>creature types among: 1 cards</title></rect>
-<rect x="649.3" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>creatures it blocked: 1 cards</title></rect>
-<rect x="654.8" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>creatures that convoked: 1 cards</title></rect>
-<rect x="660.3" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>cycle trigger x of cycling cost: 1 cards</title></rect>
-<rect x="665.8" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>damage life loss replacement: 1 cards</title></rect>
-<rect x="671.2" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>damage loyalty removal replacement: 1 cards</title></rect>
-<rect x="676.7" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>damage prevented trigger: 1 cards</title></rect>
-<rect x="682.2" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>dealt damage by source matching: 1 cards</title></rect>
-<rect x="687.7" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>dealt damage trigger once per recipient: 1 cards</title></rect>
-<rect x="693.2" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>delayed trigger either event: 1 cards</title></rect>
-<rect x="698.6" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>delayed trigger in players next turn: 1 cards</title></rect>
-<rect x="704.1" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>delayed triggered mana ability: 1 cards</title></rect>
-<rect x="709.6" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>distinct attackers this turn: 1 cards</title></rect>
-<rect x="715.1" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>distinct mana costs among: 1 cards</title></rect>
-<rect x="649.3" y="1319.5" width="4.5" height="4.2" class="s-warning"><title>double x: 1 cards</title></rect>
-<rect x="649.3" y="1324.7" width="4.5" height="4.2" class="s-warning"><title>draw limit each turn: 1 cards</title></rect>
-<rect x="649.3" y="1329.9" width="4.5" height="4.2" class="s-warning"><title>draw n or more replacement: 1 cards</title></rect>
-<rect x="649.3" y="1335.2" width="4.5" height="4.2" class="s-warning"><title>duration this combat: 1 cards</title></rect>
-<rect x="649.3" y="1340.4" width="4.5" height="4.2" class="s-warning"><title>duration until a players next turn: 1 cards</title></rect>
-<rect x="649.3" y="1345.6" width="4.5" height="4.2" class="s-warning"><title>each players last turn history: 1 cards</title></rect>
-<rect x="649.3" y="1350.9" width="4.5" height="4.2" class="s-warning"><title>echo cost paid trigger: 1 cards</title></rect>
-<rect x="649.3" y="1356.1" width="4.5" height="4.2" class="s-warning"><title>emblem linked to source: 1 cards</title></rect>
-<rect x="649.3" y="1361.3" width="4.5" height="4.2" class="s-warning"><title>end goad: 1 cards</title></rect>
-<rect x="649.3" y="1366.6" width="4.5" height="4.2" class="s-warning"><title>enters as copiable characteristics: 1 cards</title></rect>
-<rect x="649.3" y="1371.8" width="4.5" height="4.2" class="s-warning"><title>enters untapped replacement: 1 cards</title></rect>
-<rect x="649.3" y="1377.0" width="4.5" height="4.2" class="s-warning"><title>equip ability timing permission: 1 cards</title></rect>
-<rect x="649.3" y="1382.3" width="4.5" height="4.2" class="s-warning"><title>equipment attach restriction: 1 cards</title></rect>
-<rect x="654.8" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>equipped predicate: 1 cards</title></rect>
-<rect x="660.3" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>events this game: 1 cards</title></rect>
-<rect x="665.8" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>every land type: 1 cards</title></rect>
-<rect x="671.3" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>extra turn begun: 1 cards</title></rect>
-<rect x="676.7" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>face down exiled card characteristics: 1 cards</title></rect>
-<rect x="682.2" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>filtered player targets: 1 cards</title></rect>
-<rect x="687.7" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>flash with alternative cost: 1 cards</title></rect>
-<rect x="693.2" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>foretell trigger: 1 cards</title></rect>
-<rect x="698.7" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>free cast limited by spell mana value: 1 cards</title></rect>
-<rect x="704.1" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>full text of card: 1 cards</title></rect>
-<rect x="709.6" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>gain abilities of card fixed: 1 cards</title></rect>
-<rect x="715.1" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>gain activated abilities except loyalty: 1 cards</title></rect>
-<rect x="654.8" y="1324.7" width="4.5" height="4.2" class="s-warning"><title>gain activated abilities except mana: 1 cards</title></rect>
-<rect x="654.8" y="1330.0" width="4.5" height="4.2" class="s-warning"><title>goaded predicate: 1 cards</title></rect>
-<rect x="654.8" y="1335.2" width="4.5" height="4.2" class="s-warning"><title>grant keyword to top card: 1 cards</title></rect>
-<rect x="654.8" y="1340.4" width="4.5" height="4.2" class="s-warning"><title>granted cast ability follows spell: 1 cards</title></rect>
-<rect x="654.8" y="1345.6" width="4.5" height="4.2" class="s-warning"><title>granted cast cost of the face cast: 1 cards</title></rect>
-<rect x="654.8" y="1350.9" width="4.5" height="4.2" class="s-warning"><title>has adventure predicate: 1 cards</title></rect>
-<rect x="654.8" y="1356.1" width="4.5" height="4.2" class="s-warning"><title>has attachment predicate: 1 cards</title></rect>
-<rect x="654.8" y="1361.3" width="4.5" height="4.2" class="s-warning"><title>has mana ability: 1 cards</title></rect>
-<rect x="654.8" y="1366.6" width="4.5" height="4.2" class="s-warning"><title>has protection predicate: 1 cards</title></rect>
-<rect x="654.8" y="1371.8" width="4.5" height="4.2" class="s-warning"><title>hone counter: 1 cards</title></rect>
-<rect x="654.8" y="1377.0" width="4.5" height="4.2" class="s-warning"><title>ignore effect on object by its controller: 1 cards</title></rect>
-<rect x="654.8" y="1382.3" width="4.5" height="4.2" class="s-warning"><title>investigate event pattern: 1 cards</title></rect>
-<rect x="660.3" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>kicked spell predicate: 1 cards</title></rect>
-<rect x="665.8" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>kinds of counters put: 1 cards</title></rect>
-<rect x="671.3" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>leaves without dying: 1 cards</title></rect>
-<rect x="676.8" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>lethal damage by power: 1 cards</title></rect>
-<rect x="682.2" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>library searched trigger: 1 cards</title></rect>
-<rect x="687.7" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>library until count: 1 cards</title></rect>
-<rect x="693.2" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>lose all land types: 1 cards</title></rect>
-<rect x="698.7" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>loyalty ability activated this turn: 1 cards</title></rect>
-<rect x="704.1" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>loyalty cost modification: 1 cards</title></rect>
-<rect x="709.6" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>loyalty minus x: 1 cards</title></rect>
-<rect x="715.1" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>mana ability outside battlefield: 1 cards</title></rect>
-<rect x="660.3" y="1330.0" width="4.5" height="4.2" class="s-warning"><title>mana added trigger: 1 cards</title></rect>
-<rect x="660.3" y="1335.2" width="4.5" height="4.2" class="s-warning"><title>mana burn: 1 cards</title></rect>
-<rect x="660.3" y="1340.4" width="4.5" height="4.2" class="s-warning"><title>mana of a color among objects: 1 cards</title></rect>
-<rect x="660.3" y="1345.7" width="4.5" height="4.2" class="s-warning"><title>mana of type produced: 1 cards</title></rect>
+<rect x="632.8" y="1293.1" width="4.5" height="4.3" class="s-good"><title>mana of type produced: 1 cards</title></rect>
+<rect x="638.3" y="1293.1" width="4.5" height="4.3" class="s-good"><title>must attack player other than: 1 cards</title></rect>
+<rect x="643.8" y="1293.1" width="4.5" height="4.3" class="s-good"><title>position nth from top: 1 cards</title></rect>
+<rect x="649.2" y="1293.1" width="4.5" height="4.3" class="s-good"><title>spells have alternative cost keyword: 1 cards</title></rect>
+<rect x="654.7" y="1293.1" width="4.5" height="4.3" class="s-good"><title>targets total mana value: 1 cards</title></rect>
+<rect x="660.2" y="1293.1" width="4.5" height="4.3" class="s-good"><title>turn order starting with player: 1 cards</title></rect>
+<rect x="665.7" y="1293.1" width="4.5" height="4.3" class="s-good"><title>copy values fixed when copied: 1 cards</title></rect>
+<rect x="671.2" y="1293.1" width="4.5" height="4.3" class="s-good"><title>mana cost is: 1 cards</title></rect>
+<rect x="676.7" y="1293.1" width="4.5" height="4.3" class="s-good"><title>move any number of counters: 1 cards</title></rect>
+<rect x="682.2" y="1293.1" width="4.5" height="4.3" class="s-good"><title>objects given counters this way: 1 cards</title></rect>
+<rect x="687.7" y="1293.1" width="4.5" height="4.3" class="s-good"><title>play lands from graveyard: 1 cards</title></rect>
+<rect x="693.1" y="1293.1" width="4.5" height="4.3" class="s-good"><title>play with top revealed: 1 cards</title></rect>
+<rect x="698.6" y="1293.1" width="4.5" height="4.3" class="s-good"><title>put another objects counters: 1 cards</title></rect>
+<rect x="704.1" y="1293.1" width="4.5" height="4.3" class="s-good"><title>untap step of player: 1 cards</title></rect>
+<rect x="709.6" y="1293.1" width="4.5" height="4.3" class="s-good"><title>combat damage cant be prevented: 1 cards</title></rect>
+<rect x="715.1" y="1293.1" width="4.5" height="4.3" class="s-good"><title>choose with total power: 1 cards</title></rect>
+<rect x="632.8" y="1298.4" width="4.5" height="4.3" class="s-good"><title>choose with total mana value: 1 cards</title></rect>
+<rect x="638.3" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>ability resolutions this turn: 1 cards</title></rect>
+<rect x="643.8" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>activate abilities as though haste: 1 cards</title></rect>
+<rect x="649.2" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>activate by opponents: 1 cards</title></rect>
+<rect x="654.7" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>activate only as an instant: 1 cards</title></rect>
+<rect x="660.2" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>activated ability cost increase: 1 cards</title></rect>
+<rect x="665.7" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>activation by non controller: 1 cards</title></rect>
+<rect x="671.2" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>activation cost has tap symbol: 1 cards</title></rect>
+<rect x="676.7" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>add chosen color: 1 cards</title></rect>
+<rect x="682.2" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>add mana of chosen color: 1 cards</title></rect>
+<rect x="687.7" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>add supertype modification: 1 cards</title></rect>
+<rect x="693.1" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>additional cost exile linked: 1 cards</title></rect>
+<rect x="698.6" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>additional phases after a named phase: 1 cards</title></rect>
+<rect x="704.1" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>additional step: 1 cards</title></rect>
+<rect x="709.6" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>alternative activation cost: 1 cards</title></rect>
+<rect x="715.1" y="1298.4" width="4.5" height="4.3" class="s-warning"><title>amount of color mana spent on x: 1 cards</title></rect>
+<rect x="632.8" y="1303.7" width="4.5" height="4.2" class="s-warning"><title>as enters choice copiable: 1 cards</title></rect>
+<rect x="632.8" y="1308.9" width="4.5" height="4.2" class="s-warning"><title>as enters result decides counters: 1 cards</title></rect>
+<rect x="632.8" y="1314.1" width="4.5" height="4.2" class="s-warning"><title>as transforms replacement: 1 cards</title></rect>
+<rect x="632.8" y="1319.4" width="4.5" height="4.2" class="s-warning"><title>as turned face up replacement: 1 cards</title></rect>
+<rect x="632.8" y="1324.6" width="4.5" height="4.2" class="s-warning"><title>attack batch attacked players: 1 cards</title></rect>
+<rect x="632.8" y="1329.9" width="4.5" height="4.2" class="s-warning"><title>attack batch total power: 1 cards</title></rect>
+<rect x="632.8" y="1335.1" width="4.5" height="4.2" class="s-warning"><title>attack cost computed: 1 cards</title></rect>
+<rect x="632.8" y="1340.3" width="4.5" height="4.2" class="s-warning"><title>attack tax player only: 1 cards</title></rect>
+<rect x="632.8" y="1345.6" width="4.5" height="4.2" class="s-warning"><title>attacking or blocking alone: 1 cards</title></rect>
+<rect x="632.8" y="1350.8" width="4.5" height="4.2" class="s-warning"><title>aura attached to player on transform: 1 cards</title></rect>
+<rect x="632.8" y="1356.1" width="4.5" height="4.2" class="s-warning"><title>base power query: 1 cards</title></rect>
+<rect x="632.8" y="1361.3" width="4.5" height="4.2" class="s-warning"><title>batch pattern in delayed: 1 cards</title></rect>
+<rect x="632.8" y="1366.5" width="4.5" height="4.2" class="s-warning"><title>batch trigger objects: 1 cards</title></rect>
+<rect x="632.8" y="1371.8" width="4.5" height="4.2" class="s-warning"><title>batch trigger once per source: 1 cards</title></rect>
+<rect x="632.8" y="1377.0" width="4.5" height="4.2" class="s-warning"><title>battalion batch: 1 cards</title></rect>
+<rect x="632.8" y="1382.3" width="4.5" height="4.2" class="s-warning"><title>becomes monarch trigger: 1 cards</title></rect>
+<rect x="638.3" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>block as though untapped: 1 cards</title></rect>
+<rect x="643.8" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>block cost: 1 cards</title></rect>
+<rect x="649.3" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>blocked or was blocked by this turn: 1 cards</title></rect>
+<rect x="654.8" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant activate loyalty abilities: 1 cards</title></rect>
+<rect x="660.2" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant attack player only: 1 cards</title></rect>
+<rect x="665.7" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant be attacked: 1 cards</title></rect>
+<rect x="671.2" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant be sacrificed: 1 cards</title></rect>
+<rect x="676.7" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant have ability: 1 cards</title></rect>
+<rect x="682.2" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant phase out: 1 cards</title></rect>
+<rect x="687.7" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cant spend mana to cast: 1 cards</title></rect>
+<rect x="693.1" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cards exiled by cost linked: 1 cards</title></rect>
+<rect x="698.6" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cast before filtered: 1 cards</title></rect>
+<rect x="704.1" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cast count this game: 1 cards</title></rect>
+<rect x="709.6" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cast from among linked: 1 cards</title></rect>
+<rect x="715.1" y="1303.7" width="4.5" height="4.3" class="s-warning"><title>cast limit each turn: 1 cards</title></rect>
+<rect x="638.3" y="1308.9" width="4.5" height="4.2" class="s-warning"><title>cast limit this turn: 1 cards</title></rect>
+<rect x="638.3" y="1314.2" width="4.5" height="4.2" class="s-warning"><title>cast one per card type: 1 cards</title></rect>
+<rect x="638.3" y="1319.4" width="4.5" height="4.2" class="s-warning"><title>cast permission once per permanent type: 1 cards</title></rect>
+<rect x="638.3" y="1324.6" width="4.5" height="4.2" class="s-warning"><title>cast permission using keyword cost: 1 cards</title></rect>
+<rect x="638.3" y="1329.9" width="4.5" height="4.2" class="s-warning"><title>cast spells with total mana value: 1 cards</title></rect>
+<rect x="638.3" y="1335.1" width="4.5" height="4.2" class="s-warning"><title>cast without mana cost permission for player: 1 cards</title></rect>
+<rect x="638.3" y="1340.4" width="4.5" height="4.2" class="s-warning"><title>cda every creature type: 1 cards</title></rect>
+<rect x="638.3" y="1345.6" width="4.5" height="4.2" class="s-warning"><title>cda every nonbasic land type: 1 cards</title></rect>
+<rect x="638.3" y="1350.8" width="4.5" height="4.2" class="s-warning"><title>change the target: 1 cards</title></rect>
+<rect x="638.3" y="1356.1" width="4.5" height="4.2" class="s-warning"><title>choose among listed colors: 1 cards</title></rect>
+<rect x="638.3" y="1361.3" width="4.5" height="4.2" class="s-warning"><title>choose among what this aura can enchant: 1 cards</title></rect>
+<rect x="638.3" y="1366.5" width="4.5" height="4.2" class="s-warning"><title>choose basic land type: 1 cards</title></rect>
+<rect x="638.3" y="1371.8" width="4.5" height="4.2" class="s-warning"><title>choose blocks for other players: 1 cards</title></rect>
+<rect x="638.3" y="1377.0" width="4.5" height="4.2" class="s-warning"><title>choose card able to enter battlefield: 1 cards</title></rect>
+<rect x="638.3" y="1382.3" width="4.5" height="4.2" class="s-warning"><title>choose card type: 1 cards</title></rect>
+<rect x="643.8" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>choose new targets by copy controller: 1 cards</title></rect>
+<rect x="649.3" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>choose number at random: 1 cards</title></rect>
+<rect x="654.8" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>choose planeswalker type: 1 cards</title></rect>
+<rect x="660.3" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>choose subtype of object: 1 cards</title></rect>
+<rect x="665.7" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>choose up to modes: 1 cards</title></rect>
+<rect x="671.2" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>chosen object: 1 cards</title></rect>
+<rect x="676.7" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>coin flip heads tails: 1 cards</title></rect>
+<rect x="682.2" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>colored cost reduction: 1 cards</title></rect>
+<rect x="687.7" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>commander tax alternative payment: 1 cards</title></rect>
+<rect x="693.2" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>commits a crime: 1 cards</title></rect>
+<rect x="698.6" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>connive replacement: 1 cards</title></rect>
+<rect x="704.1" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>control of spell: 1 cards</title></rect>
+<rect x="709.6" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>control player while searching: 1 cards</title></rect>
+<rect x="715.1" y="1308.9" width="4.5" height="4.3" class="s-warning"><title>copy enters as aura: 1 cards</title></rect>
+<rect x="643.8" y="1314.2" width="4.5" height="4.2" class="s-warning"><title>copy exception name: 1 cards</title></rect>
+<rect x="643.8" y="1319.4" width="4.5" height="4.2" class="s-warning"><title>copy exception replaces all subtypes: 1 cards</title></rect>
+<rect x="643.8" y="1324.7" width="4.5" height="4.2" class="s-warning"><title>copy exception set type line: 1 cards</title></rect>
+<rect x="643.8" y="1329.9" width="4.5" height="4.2" class="s-warning"><title>copy exception set types and ability: 1 cards</title></rect>
+<rect x="643.8" y="1335.1" width="4.5" height="4.2" class="s-warning"><title>copy spell additional time replacement: 1 cards</title></rect>
+<rect x="643.8" y="1340.4" width="4.5" height="4.2" class="s-warning"><title>copy spell with exceptions: 1 cards</title></rect>
+<rect x="643.8" y="1345.6" width="4.5" height="4.2" class="s-warning"><title>cost per additional target: 1 cards</title></rect>
+<rect x="643.8" y="1350.8" width="4.5" height="4.2" class="s-warning"><title>could enchant predicate: 1 cards</title></rect>
+<rect x="643.8" y="1356.1" width="4.5" height="4.2" class="s-warning"><title>could produce predicate: 1 cards</title></rect>
+<rect x="643.8" y="1361.3" width="4.5" height="4.2" class="s-warning"><title>countered spell to battlefield under control: 1 cards</title></rect>
+<rect x="643.8" y="1366.6" width="4.5" height="4.2" class="s-warning"><title>counters in previous zone: 1 cards</title></rect>
+<rect x="643.8" y="1371.8" width="4.5" height="4.2" class="s-warning"><title>counters removed by player: 1 cards</title></rect>
+<rect x="643.8" y="1377.0" width="4.5" height="4.2" class="s-warning"><title>counters retained across zones: 1 cards</title></rect>
+<rect x="643.8" y="1382.3" width="4.5" height="4.2" class="s-warning"><title>counters spell trigger: 1 cards</title></rect>
+<rect x="649.3" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>creature types among: 1 cards</title></rect>
+<rect x="654.8" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>creatures it blocked: 1 cards</title></rect>
+<rect x="660.3" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>creatures that convoked: 1 cards</title></rect>
+<rect x="665.8" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>cycle trigger x of cycling cost: 1 cards</title></rect>
+<rect x="671.2" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>damage life loss replacement: 1 cards</title></rect>
+<rect x="676.7" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>damage loyalty removal replacement: 1 cards</title></rect>
+<rect x="682.2" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>damage prevented trigger: 1 cards</title></rect>
+<rect x="687.7" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>dealt damage by source matching: 1 cards</title></rect>
+<rect x="693.2" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>dealt damage trigger once per recipient: 1 cards</title></rect>
+<rect x="698.6" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>delayed trigger either event: 1 cards</title></rect>
+<rect x="704.1" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>delayed trigger in players next turn: 1 cards</title></rect>
+<rect x="709.6" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>delayed triggered mana ability: 1 cards</title></rect>
+<rect x="715.1" y="1314.2" width="4.5" height="4.3" class="s-warning"><title>distinct attackers this turn: 1 cards</title></rect>
+<rect x="649.3" y="1319.5" width="4.5" height="4.2" class="s-warning"><title>distinct mana costs among: 1 cards</title></rect>
+<rect x="649.3" y="1324.7" width="4.5" height="4.2" class="s-warning"><title>double x: 1 cards</title></rect>
+<rect x="649.3" y="1329.9" width="4.5" height="4.2" class="s-warning"><title>draw limit each turn: 1 cards</title></rect>
+<rect x="649.3" y="1335.2" width="4.5" height="4.2" class="s-warning"><title>draw n or more replacement: 1 cards</title></rect>
+<rect x="649.3" y="1340.4" width="4.5" height="4.2" class="s-warning"><title>duration this combat: 1 cards</title></rect>
+<rect x="649.3" y="1345.6" width="4.5" height="4.2" class="s-warning"><title>duration until a players next turn: 1 cards</title></rect>
+<rect x="649.3" y="1350.9" width="4.5" height="4.2" class="s-warning"><title>each players last turn history: 1 cards</title></rect>
+<rect x="649.3" y="1356.1" width="4.5" height="4.2" class="s-warning"><title>echo cost paid trigger: 1 cards</title></rect>
+<rect x="649.3" y="1361.3" width="4.5" height="4.2" class="s-warning"><title>emblem linked to source: 1 cards</title></rect>
+<rect x="649.3" y="1366.6" width="4.5" height="4.2" class="s-warning"><title>end goad: 1 cards</title></rect>
+<rect x="649.3" y="1371.8" width="4.5" height="4.2" class="s-warning"><title>enters as copiable characteristics: 1 cards</title></rect>
+<rect x="649.3" y="1377.0" width="4.5" height="4.2" class="s-warning"><title>enters untapped replacement: 1 cards</title></rect>
+<rect x="649.3" y="1382.3" width="4.5" height="4.2" class="s-warning"><title>equip ability timing permission: 1 cards</title></rect>
+<rect x="654.8" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>equipment attach restriction: 1 cards</title></rect>
+<rect x="660.3" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>equipped predicate: 1 cards</title></rect>
+<rect x="665.8" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>events this game: 1 cards</title></rect>
+<rect x="671.3" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>every land type: 1 cards</title></rect>
+<rect x="676.7" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>extra turn begun: 1 cards</title></rect>
+<rect x="682.2" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>face down exiled card characteristics: 1 cards</title></rect>
+<rect x="687.7" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>filtered player targets: 1 cards</title></rect>
+<rect x="693.2" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>flash with alternative cost: 1 cards</title></rect>
+<rect x="698.7" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>foretell trigger: 1 cards</title></rect>
+<rect x="704.1" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>free cast limited by spell mana value: 1 cards</title></rect>
+<rect x="709.6" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>full text of card: 1 cards</title></rect>
+<rect x="715.1" y="1319.5" width="4.5" height="4.3" class="s-warning"><title>gain abilities of card fixed: 1 cards</title></rect>
+<rect x="654.8" y="1324.7" width="4.5" height="4.2" class="s-warning"><title>gain activated abilities except loyalty: 1 cards</title></rect>
+<rect x="654.8" y="1330.0" width="4.5" height="4.2" class="s-warning"><title>gain activated abilities except mana: 1 cards</title></rect>
+<rect x="654.8" y="1335.2" width="4.5" height="4.2" class="s-warning"><title>goaded predicate: 1 cards</title></rect>
+<rect x="654.8" y="1340.4" width="4.5" height="4.2" class="s-warning"><title>grant keyword to top card: 1 cards</title></rect>
+<rect x="654.8" y="1345.6" width="4.5" height="4.2" class="s-warning"><title>granted cast ability follows spell: 1 cards</title></rect>
+<rect x="654.8" y="1350.9" width="4.5" height="4.2" class="s-warning"><title>granted cast cost of the face cast: 1 cards</title></rect>
+<rect x="654.8" y="1356.1" width="4.5" height="4.2" class="s-warning"><title>has adventure predicate: 1 cards</title></rect>
+<rect x="654.8" y="1361.3" width="4.5" height="4.2" class="s-warning"><title>has attachment predicate: 1 cards</title></rect>
+<rect x="654.8" y="1366.6" width="4.5" height="4.2" class="s-warning"><title>has mana ability: 1 cards</title></rect>
+<rect x="654.8" y="1371.8" width="4.5" height="4.2" class="s-warning"><title>has protection predicate: 1 cards</title></rect>
+<rect x="654.8" y="1377.0" width="4.5" height="4.2" class="s-warning"><title>hone counter: 1 cards</title></rect>
+<rect x="654.8" y="1382.3" width="4.5" height="4.2" class="s-warning"><title>ignore effect on object by its controller: 1 cards</title></rect>
+<rect x="660.3" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>investigate event pattern: 1 cards</title></rect>
+<rect x="665.8" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>kicked spell predicate: 1 cards</title></rect>
+<rect x="671.3" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>kinds of counters put: 1 cards</title></rect>
+<rect x="676.8" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>leaves without dying: 1 cards</title></rect>
+<rect x="682.2" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>lethal damage by power: 1 cards</title></rect>
+<rect x="687.7" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>library searched trigger: 1 cards</title></rect>
+<rect x="693.2" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>library until count: 1 cards</title></rect>
+<rect x="698.7" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>lose all land types: 1 cards</title></rect>
+<rect x="704.1" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>loyalty ability activated this turn: 1 cards</title></rect>
+<rect x="709.6" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>loyalty cost modification: 1 cards</title></rect>
+<rect x="715.1" y="1324.7" width="4.5" height="4.3" class="s-warning"><title>loyalty minus x: 1 cards</title></rect>
+<rect x="660.3" y="1330.0" width="4.5" height="4.2" class="s-warning"><title>mana ability outside battlefield: 1 cards</title></rect>
+<rect x="660.3" y="1335.2" width="4.5" height="4.2" class="s-warning"><title>mana added trigger: 1 cards</title></rect>
+<rect x="660.3" y="1340.4" width="4.5" height="4.2" class="s-warning"><title>mana burn: 1 cards</title></rect>
+<rect x="660.3" y="1345.7" width="4.5" height="4.2" class="s-warning"><title>mana of a color among objects: 1 cards</title></rect>
 <rect x="660.3" y="1350.9" width="4.5" height="4.2" class="s-warning"><title>mana spent from object: 1 cards</title></rect>
 <rect x="660.3" y="1356.1" width="4.5" height="4.2" class="s-warning"><title>mana value parity: 1 cards</title></rect>
 <rect x="660.3" y="1361.4" width="4.5" height="4.2" class="s-warning"><title>manifest by player: 1 cards</title></rect>

@@ -1,0 +1,9 @@
+name: Nikya of the Old Ways
+oracle_id: ebf3fd80-9574-489b-9428-f4251834bdc4
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Legendary Creature — Centaur Druid
+power/toughness: 5/5
+oracle_text:
+  You can't cast noncreature spells.
+  Whenever you tap a land for mana, add one mana of any type that land produced.

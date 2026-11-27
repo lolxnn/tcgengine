@@ -1,0 +1,11 @@
+(card "Lavaleaper"
+  (oracle-id "a107fb84-6874-4964-a729-4425dad98330")
+  (cost {3}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 4)
+  ; All creatures have haste.
+  (static (affect (permanents creature) (add-ability (keyword haste))))
+  ; Whenever a player taps a basic land for mana, that player adds one mana of any type that land produced.
+  (triggered (becomes-tapped x (and land (supertype basic)) :for-mana :by (p (players)))
+    (add-mana p (one-of-tapped-for x))))

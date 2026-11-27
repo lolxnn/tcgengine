@@ -1,0 +1,9 @@
+(card "Overabundance"
+  (oracle-id "b1ee0503-be92-4a06-89cd-5dfa937930d3")
+  (cost {1}{R}{G})
+  (types enchantment)
+  ; Whenever a player taps a land for mana, that player adds one mana of any type that land produced, and this enchantment deals 1 damage to the player.
+  ; (A mana ability: the damage is dealt even if the land produced no mana, rulings.)
+  (triggered (becomes-tapped x land :for-mana :by (p (players)))
+    (add-mana p (one-of-tapped-for x))
+    (damage this 1 p)))

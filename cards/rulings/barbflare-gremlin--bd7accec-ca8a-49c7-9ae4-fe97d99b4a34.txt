@@ -1,0 +1,5 @@
+name: Barbflare Gremlin
+oracle_id: bd7accec-ca8a-49c7-9ae4-fe97d99b4a34
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Barbflare Gremlin's last ability is a mana ability. It doesn't use the stack and can't be responded to.

@@ -124,6 +124,9 @@ pub struct Game {
     pub(crate) follow_up: Vec<Event>,
     /// 605.4a: triggered mana abilities waiting to resolve where they triggered.
     pub(crate) immediate: Vec<crate::interp::ProgFrame>,
+    /// 605.4a: mana abilities being activated: the triggered mana abilities they trigger wait for
+    /// them to resolve ("add one mana of any type that land produced" sees what it produced).
+    pub(crate) mana_activations: u32,
 }
 
 impl Game {
@@ -230,6 +233,7 @@ impl Game {
             legal_cache: RefCell::new(None),
             follow_up: Vec::new(),
             immediate: Vec::new(),
+            mana_activations: 0,
         };
         game.run();
         Ok(game)

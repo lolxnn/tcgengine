@@ -340,6 +340,7 @@ impl Game {
                         _ if none => 0,
                         ManaSpec::OneOf(cs) => cs.iter().fold(0, |m, c| m | 1 << c),
                         ManaSpec::Identity(who) => self.commander_identity(&self.eval(ctx, &[], who).players()),
+                        ManaSpec::TappedFor(_) => 0,
                         ManaSpec::CouldProduce { of, colors } => {
                             let of = self.eval(ctx, &[], of).objects();
                             let mask = of.iter().fold(0, |m, &x| m | *found.entry(x).or_insert(0));
@@ -453,6 +454,8 @@ impl Game {
                                     units += k;
                                 }
                             }
+                            // (Only in a triggered mana ability: no activation produces it.)
+                            ManaSpec::TappedFor(_) => {}
                             // 903.4f: none without a commander.
                             ManaSpec::Identity(who) => {
                                 let you = self.chars(source).map_or(PlayerId(0), |c| c.controller);

@@ -1,0 +1,9 @@
+(card "Zendikar Resurgent"
+  (oracle-id "a0af158b-f42a-4022-a438-e0a2e1fd6d9e")
+  (cost {5}{G}{G})
+  (types enchantment)
+  ; Whenever you tap a land for mana, add one mana of any type that land produced.
+  (triggered (becomes-tapped x land :for-mana :by (p you))
+    (add-mana you (one-of-tapped-for x)))
+  ; Whenever you cast a creature spell, draw a card.
+  (triggered (casts s creature :by you) (draw you 1)))

@@ -1,0 +1,8 @@
+name: Zendikar Resurgent
+oracle_id: a0af158b-f42a-4022-a438-e0a2e1fd6d9e
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever you tap a land for mana, add one mana of any type that land produced. (The types of mana are white, blue, black, red, green, and colorless.)
+  Whenever you cast a creature spell, draw a card.

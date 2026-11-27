@@ -1,0 +1,7 @@
+name: Mana Flare
+oracle_id: 97159138-c34b-416e-b079-5c952383a243
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a player taps a land for mana, that player adds one mana of any type that land produced.

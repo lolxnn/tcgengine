@@ -207,6 +207,8 @@ pub(crate) struct PayFrame {
     /// 106.6: the spell being cast or the source of the ability being activated, which
     /// restricted mana is tested against (None: a payment during resolution).
     subject: Option<ObjectId>,
+    /// 106.12: the cost of a mana ability: its {T} taps the permanent for mana.
+    for_mana: bool,
     /// The bindings the cost reads (the spell's or ability's, its arguments included).
     pub(crate) env: Vec<Value>,
     /// 400.7j: cards a cost just moved to a public zone (discarded, exiled): rebound to the
@@ -291,6 +293,7 @@ impl PayFrame {
             own_scope,
             choosing: None,
             subject: None,
+            for_mana: false,
             env: Vec::new(),
             rebind: None,
             bound: Vec::new(),

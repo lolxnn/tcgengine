@@ -1,7 +1,7 @@
 # id	status	rule	cost	cards	sole	blocked	pattern	description  (scripts/gaps.py; docs/archive/plans/k8-corpus-analysis.md)
 layout/mutate	open	702.140	card-model	34	34	0a766368-c982-4cba-9638-c7a56978c240,1cadb1e1-19b6-4ce5-8eb5-7851cec7dfa3		the mutate layout (card model)
 layout/leveler	open	711	card-model	25	25	11332981-f06a-48c7-a7b4-fce68e629e82		the leveler layout (card model)
-layout/flip	open	710	card-model	20	20			the flip layout (card model)
+layout/flip	open	710	card-model	20	20	f07f3bf0-e1c8-4a24-87c7-1d6d0b5bd242		the flip layout (card model)
 layout/meld	open	713	card-model	20	20	7cb29569-48e1-4782-9906-fad155ebfafe,42bccda5-1754-4619-b94f-7a72f934a718		the meld layout (card model)
 layout/case	open	720	card-model	13	12	8c612741-2b30-43b3-bd3f-7df19662d298		the case layout (card model)
 layout/omen	open	721		1	2	23cda76b-6e47-4922-a38d-93f7aae1eb00,ff812a78-3fe7-47bc-9984-1c2380cff5b1		
@@ -459,7 +459,7 @@ prose/mana-ability-outside-battlefield	open	113.6m, 605.1a, 605.3a		1	2	44e0ffa3
 prose/mana-added-trigger	open	106.12a		1	3	09b895ff-e729-48d1-bfc1-ea5fd7adda6a,1182591d-8660-4a2e-8d77-2fc544b02b66,7777fab1-df3f-467f-b9e2-46dd2bd2166e	causes you to add one or more mana of the chosen color	additional mana when a land's ability adds a chosen color (106.12a)
 prose/mana-burn	open	106.4, 500.5		1	1	7baaf462-b0e6-4e21-86a7-73a883c4c9f7	losing unspent mana|mana burn	a static ability that makes a player lose life equal to the unspent mana they lose as their mana pool empties (the turn-based action of 500.5 / 106.4), at the same time, without the stack; one instance per event no matter how many sources say it (ruling)
 prose/mana-of-a-color-among-objects	open	106.1a, 106.3, 202.2		1	4	ec3d4466-547c-4e02-b1b5-a156ec4637e9,7a43bd27-fdd8-41f0-9bc4-92568f3408f1,9c58d241-4d9f-4b46-b8ee-f4587f9acfd6,a1a9695e-073b-4a65-b3ec-2cfddc23202a		{T}: Add one mana of any of the exiled card's colors.
-prose/mana-of-type-produced	open	106.12a		1	2	e48f9fc7-72cf-4c3a-b3b3-d237edc01310,8d11aa49-d4cd-48b1-aa0f-8548fa733416,11765eaf-87a1-48bd-90c1-7a5f21be5918		Whenever a land with the same name as the exiled card is tapped for mana, its controller adds one mana of any type that land produced.
+prose/mana-of-type-produced	built	106.12a		1	2			Whenever a land with the same name as the exiled card is tapped for mana, its controller adds one mana of any type that land produced.
 prose/mana-spent-from-object	open	106.3, 601.2h		1	0	af1553eb-4f9f-4335-9078-56649bd8d8fc,32af5f7b-a970-484a-9aff-226749551d32		Whenever you cast a permanent spell using mana produced by Tecutlan, discover X, where X is that spell's mana value.
 prose/mana-value-parity	open	202.3		1	1	70ac902e-1eb5-4f83-a5a6-00ac89cfe50f		Your opponents can't cast spells with even mana values. (Zero is even.) / Your opponents can't block with creatures with even mana values.
 prose/manifest-by-player	open	701.40a		1	1	70dc830e-d05b-4fc7-88dd-879e140b3fbf,39f4bf0e-47d5-4ae8-a504-71acda849850		
@@ -557,7 +557,7 @@ prose/type-condition-ignoring-own-effect	open	613.1d, 613.4b, 613.8		1	1	2dd7a4d
 prose/unbounded-number-choice	open	107.1c		1	0	10aff3f6-8347-4e1b-b8e7-c204c9e46657		Each player secretly chooses a number 0 or greater
 prose/until-your-next-upkeep	open	611.2a		1	0	711cd80d-c58d-4c2a-87db-d2e4c75f60d3		{U}: Until your next upkeep, this creature can't phase out.
 prose/ward-doesnt-trigger	open	702.21a		1	0	da82ca96-a613-4d00-9e6b-1fece4fc23d0		Ward abilities of those creatures don't trigger.
-prose/world-rule	open	704.5k		1	1	ff01b408-6d17-40a3-9efd-a1b341ec1307		World Enchantment
+prose/world-rule	open	704.5k		1	1	ff01b408-6d17-40a3-9efd-a1b341ec1307,e4f73802-b639-47ab-a6c6-f761afa4e00e		World Enchantment
 prose/x-payable-with-two-colors	open	107.3		1	0	063b0f5d-af27-4681-87b9-b553f6887061	spend only \w+ and/or \w+ mana on x	X restricted to mana of two colors (black and/or red); (x-color COLOR) takes a single color
 prose/zone-change-by-cycling	open	702.29c, 702.29f		1	1	a051dee0-60c8-4f58-84cb-55460c097115		If a card that has a cycling ability would be put into your graveyard from anywhere and it wasn't cycled, exile it instead.
 prose/zone-change-caused-by-this-ability	open	603.2, 603.6a		1	1	cb1afab6-b9c8-4b9c-840b-24106523a783	(if|unless) (it|that \w+) (wasn't|was|weren't) (put onto the battlefield|created|cast) (with|by|due to) (this|that) (ability|effect|way)	a cause filter on an enters event pattern: whether the permanent was put onto the battlefield by this same ability (event cause = a resolution of this ability); patterns have :cause only for sacrifice/discard/or-planeswalkers. The rest composes: scratch target/census-scratch/c3-01/kodama-of-the-east-tree--cb1afab6-b9c8-4b9c-840b-24106523a783.card (playable): (enters x (and other (controlled-by you))), (let n (mana-value x)), choose :up-to 1 a permanent card with (mana-value <= n) from hand and move it onto the battlefield.
@@ -780,3 +780,4 @@ prose/copy-exception-set-colors	open	707.9b		1		55bceb83-bbba-477f-98ce-6e0a80b9
 prose/trigger-on-either-event	open	603.1, 603.2h		2		242c39b4-5ef0-469a-a852-738f79d93bd6,f89d093d-c815-4df7-a348-2005aa227586		Whenever a permanent you control transforms or a permanent you control enters transformed, you may draw a card. Do this only once each turn.
 prose/entered-without-being-played	open	305.1, 305.4		1		d4e3440d-4e34-40d7-8a42-c673225c0332		Mold Earth — Whenever one or more lands enter under an opponent's control without being played, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle. Do this
 prose/die-roll-result-modifier	open	706.2		1		d758fd82-7ccb-441d-a948-0abaf0311892		After you roll a die, you may pay 1 life. If you do, increase or decrease the result by 1. Do this only once each turn.
+cost/reveal-hand	open	701.20a, 602.1a		1		f07f3bf0-e1c8-4a24-87c7-1d6d0b5bd242		Reveal your hand: If you have seven or more land cards in your hand, flip Sasaya.

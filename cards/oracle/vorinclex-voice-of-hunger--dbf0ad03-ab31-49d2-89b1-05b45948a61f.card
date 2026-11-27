@@ -1,0 +1,16 @@
+(card "Vorinclex, Voice of Hunger"
+  (oracle-id "dbf0ad03-ab31-49d2-89b1-05b45948a61f")
+  (cost {6}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian praetor)
+  (pt 7 6)
+  ; Trample
+  (keyword trample)
+  ; Whenever you tap a land for mana, add one mana of any type that land produced.
+  (triggered (becomes-tapped x land :for-mana :by (p you))
+    (add-mana you (one-of-tapped-for x)))
+  ; Whenever an opponent taps a land for mana, that land doesn't untap during its controller's next untap step.
+  ; (Not a mana ability: it uses the stack, and resolves even if Vorinclex has left, rulings.)
+  (triggered (becomes-tapped x land :for-mana :by (p (opponents)))
+    (effect (:through-next-untap-of (controller-of x)) (forbid (untaps u (is x) :untap-step)))))

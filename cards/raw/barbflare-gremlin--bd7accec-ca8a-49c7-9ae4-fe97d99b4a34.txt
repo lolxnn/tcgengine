@@ -1,0 +1,10 @@
+name: Barbflare Gremlin
+oracle_id: bd7accec-ca8a-49c7-9ae4-fe97d99b4a34
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Gremlin
+power/toughness: 3/2
+oracle_text:
+  First strike, haste
+  Whenever a player taps a land for mana, if this creature is tapped, that player adds one mana of any type that land produced. Then that land deals 1 damage to that player.
+keywords: First strike, Haste

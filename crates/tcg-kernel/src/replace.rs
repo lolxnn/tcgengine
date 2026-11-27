@@ -324,7 +324,7 @@ impl Game {
                     self.apply_events(done.into_iter().map(|p| (p.cause, p.event, p.lineage)).collect());
                 }
                 // 605.4a: triggered mana abilities resolve immediately, where they triggered.
-                if !self.immediate.is_empty() && self.state.outcome().is_none() {
+                if !self.immediate.is_empty() && self.mana_activations == 0 && self.state.outcome().is_none() {
                     let pf = self.immediate.remove(0);
                     return Next::Call(Frame::Propose(f), Frame::Program(Box::new(pf)));
                 }

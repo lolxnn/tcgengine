@@ -21,6 +21,8 @@ impl Game {
                 ],
             )),
             (ManaAbility::Printed { card, ability: i }, 0) => {
+                // 605.4a: what it triggers resolves once it has (stage 4).
+                self.mana_activations += 1;
                 let cost = self.mana_ability_cost(source, ability);
                 // 602.5b: "only once each turn" is remembered before its cost is paid (it can't pay
                 // for itself), in the payment's scope (a cancelled one is undone).
@@ -53,13 +55,31 @@ impl Game {
                 let mut pay =
                     PayFrame::new(player, None, Ctx { this: source, you: player, it: None }, &cost, true, true);
                 pay.subject = Some(source);
+                pay.for_mana = true;
                 pay.wild = self.wild_mana(player, Some(source));
                 self.last_pay = None;
                 Next::Call(Frame::ManaAbility { player, source, ability, stage: 2 }, Frame::Pay(Box::new(pay)))
             }
-            (ManaAbility::Printed { .. }, 2) if self.last_pay.take() != Some(true) => Next::Pop,
+            (ManaAbility::Printed { .. }, 2) if self.last_pay.take() != Some(true) => {
+                self.mana_activations = self.mana_activations.saturating_sub(1);
+                Next::Pop
+            }
+            // 605.4a: it has resolved: the triggered mana abilities it triggered resolve now.
+            (ManaAbility::Printed { .. }, 4) => {
+                if self.mana_activations == 1 && !self.immediate.is_empty() && self.state.outcome().is_none() {
+                    let pf = self.immediate.remove(0);
+                    return Next::Call(
+                        Frame::ManaAbility { player, source, ability, stage: 4 },
+                        Frame::Program(Box::new(pf)),
+                    );
+                }
+                self.mana_activations = self.mana_activations.saturating_sub(1);
+                Next::Pop
+            }
             (ManaAbility::Printed { card, ability: i }, _) => {
-                let tapped_for_mana = stage == 1;
+                // 106.12: a {T} in its cost, paid alone (stage 1) or with others (stage 2).
+                let tapped_for_mana = stage == 1
+                    || (stage == 2 && self.mana_ability_cost(source, ability).parts.contains(&CostPart::Tap));
                 // 113.7a: the ability exists independently of its source: a Treasure sacrificed
                 // to pay for it still adds its mana (it was dropped when the source was gone).
                 let key = ProgKey { card, ability: i };
@@ -80,7 +100,7 @@ impl Game {
                 if tapped_for_mana {
                     pf.mana_cause = Some(Cause::TapForMana);
                 }
-                Next::Then(Frame::Program(Box::new(pf)))
+                Next::Call(Frame::ManaAbility { player, source, ability, stage: 4 }, Frame::Program(Box::new(pf)))
             }
         }
     }

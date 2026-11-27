@@ -437,3 +437,17 @@
   (action 1 precombat-main A wait)
   (assert permanents A "Isamaru, Hound of Konda" 0)
   (stop 1 end))
+
+; Roxanne: mana of a type a tap produced, in a triggered mana ability resolving after the mana ability (605.4a).
+(test "Roxanne, Starfall Savant: a Meteorite tapped for black makes Roxanne add another black (BB for the Dragon)"
+  (player A (hand "Roxanne, Starfall Savant" "Ancient Brass Dragon") (battlefield "Mountain" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Roxanne, Starfall Savant" ())
+  (target A B)
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert permanents A "Meteorite" 1))
+  (check 1 postcombat-main A (assert life B 18))
+  (action 3 precombat-main A cast "Ancient Brass Dragon" ())
+  (action 3 precombat-main A wait)
+  (assert permanents A "Ancient Brass Dragon" 1)
+  (stop 3 end))

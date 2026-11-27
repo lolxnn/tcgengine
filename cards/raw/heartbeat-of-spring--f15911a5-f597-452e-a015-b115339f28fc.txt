@@ -1,0 +1,7 @@
+name: Heartbeat of Spring
+oracle_id: f15911a5-f597-452e-a015-b115339f28fc
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a player taps a land for mana, that player adds one mana of any type that land produced.

@@ -1,0 +1,7 @@
+name: Overabundance
+oracle_id: b1ee0503-be92-4a06-89cd-5dfa937930d3
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a player taps a land for mana, that player adds one mana of any type that land produced, and this enchantment deals 1 damage to the player.

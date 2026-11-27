@@ -1,0 +1,12 @@
+name: Sasaya, Orochi Ascendant // Sasaya's Essence
+oracle_id: f07f3bf0-e1c8-4a24-87c7-1d6d0b5bd242
+source: Scryfall rulings API
+
+- 2005-06-01 (wotc): Each Ascendant is legendary in both its unflipped and flipped forms. This means that effects that look for legendary creature cards, such as Time of Need and Captain Sisay, can find an Ascendant.
+- 2005-06-01 (wotc): If Sasaya's Essence's controller has four Forests and taps one of them for {G}, the Essence will add {G}{G}{G} for a total of {G}{G}{G}{G}.
+- 2005-06-01 (wotc): If Sasaya's Essence's controller has four Mossfire Valley and taps one of them for {R}{G}, the Essence will add three mana (one for each other Mossfire Valley) of any combination of {R} and/or {G}.
+- 2005-06-01 (wotc): If Sasaya's Essence's controller has two Brushlands and taps one of them for {W}, Sasaya's Essence adds another {W}. It won't produce {G} or {C} unless the land was tapped for {G} or {C} instead.
+- 2005-06-01 (wotc): Sasaya's Essence has a triggered mana ability. Like activated mana abilities, the triggered mana ability doesn't use the stack.
+- 2005-06-01 (wotc): The triggered mana ability counts the number of other lands with that same name and adds that much mana. The type (that is, the color of mana or colorless mana) is the same as the mana the land just produced.
+- 2005-06-01 (wotc): You don't need to have seven lands in hand to reveal your hand. You leave your hand revealed until the ability resolves. If you don't have seven or more land cards in your hand at that time, the effect does nothing.
+- 2005-06-01 (wotc): You don't need to tap Sasaya to use its ability, so you can activate the ability on the turn Sasaya comes under your control.

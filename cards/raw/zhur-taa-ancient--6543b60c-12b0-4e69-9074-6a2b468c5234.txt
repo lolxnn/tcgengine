@@ -1,0 +1,8 @@
+name: Zhur-Taa Ancient
+oracle_id: 6543b60c-12b0-4e69-9074-6a2b468c5234
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Creature — Beast
+power/toughness: 7/5
+oracle_text:
+  Whenever a player taps a land for mana, that player adds one mana of any type that land produced.

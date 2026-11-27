@@ -1,0 +1,8 @@
+name: Mirari's Wake
+oracle_id: 852657c0-18a4-4b28-b9ae-7728acdb5044
+layout: normal
+mana_cost: {3}{G}{W}
+type_line: Enchantment
+oracle_text:
+  Creatures you control get +1/+1.
+  Whenever you tap a land for mana, add one mana of any type that land produced.

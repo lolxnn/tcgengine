@@ -556,7 +556,10 @@ impl Game {
                     CostPart::Tap => {
                         f.parts.retain(|(j, _)| *j != i);
                         let object = f.ctx.this;
-                        Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::Tap { object }]))
+                        // 106.12: a mana ability with {T} in its cost taps its permanent for mana
+                        // (Golden Egg's "{1}, {T}, Sacrifice": Kinnan, Wild Growth see it).
+                        let cause = if f.for_mana { Cause::TapForMana } else { Cause::Cost };
+                        Next::Call(Frame::Pay(f), propose(cause, vec![Event::Tap { object }]))
                     }
                     // 701.43a: "Exert this": the source.
                     CostPart::Exert => {

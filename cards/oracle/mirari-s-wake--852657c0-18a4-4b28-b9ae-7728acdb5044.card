@@ -1,0 +1,9 @@
+(card "Mirari's Wake"
+  (oracle-id "852657c0-18a4-4b28-b9ae-7728acdb5044")
+  (cost {3}{G}{W})
+  (types enchantment)
+  ; Creatures you control get +1/+1.
+  (static (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))
+  ; Whenever you tap a land for mana, add one mana of any type that land produced.
+  (triggered (becomes-tapped x land :for-mana :by (p you))
+    (add-mana you (one-of-tapped-for x))))

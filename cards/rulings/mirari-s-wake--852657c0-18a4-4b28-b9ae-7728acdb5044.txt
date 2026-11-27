@@ -1,0 +1,8 @@
+name: Mirari's Wake
+oracle_id: 852657c0-18a4-4b28-b9ae-7728acdb5044
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Because damage remains marked on a creature until the cleanup step or an effect removes that damage, nonlethal damage dealt to creatures you control may become lethal if Mirari's Wake leaves the battlefield.
+- 2021-06-18 (wotc): If tapping a land produces more than one type of mana, you choose one type that was produced and add one mana of that type.
+- 2021-06-18 (wotc): If the mana produced by the land has any additional restrictions or riders, those restrictions or riders don't apply to the mana added by Mirari's Wake. You just get one mana of the appropriate type.
+- 2021-06-18 (wotc): The types of mana are white, blue, black, red, green, and colorless.

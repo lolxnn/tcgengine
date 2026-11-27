@@ -1,0 +1,7 @@
+name: Mana Flare
+oracle_id: 97159138-c34b-416e-b079-5c952383a243
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If you tap a land for more than one mana, you choose one type that was produced and add one mana of that type.
+- 2023-09-01 (wotc): Mana Flare doesn't care about any restrictions or riders your lands put on the mana they produce, such as those of Unclaimed Territory and Cavern of Souls. It just produces one mana of the appropriate type, with no restrictions or riders.
+- 2023-09-01 (wotc): The types of mana are white, blue, black, red, green, and colorless.

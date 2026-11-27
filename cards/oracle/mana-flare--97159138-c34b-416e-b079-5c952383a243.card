@@ -1,0 +1,8 @@
+(card "Mana Flare"
+  (oracle-id "97159138-c34b-416e-b079-5c952383a243")
+  (cost {2}{R})
+  (types enchantment)
+  ; Whenever a player taps a land for mana, that player adds one mana of any type that land produced.
+  ; (One type of those it produced, without the land mana's restrictions or riders, rulings.)
+  (triggered (becomes-tapped x land :for-mana :by (p (players)))
+    (add-mana p (one-of-tapped-for x))))

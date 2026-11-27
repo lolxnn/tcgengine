@@ -550,7 +550,9 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)])
         //: Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one
         //: mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one
-        //: mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7). `:times`
+        //: mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or
+        //: `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land
+        //: produced"; in a `(becomes-tapped x … :for-mana)` trigger, which resolves after that mana ability, 605.4a). `:times`
         //: adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching
         //: PRED it's spent on gets the modifications (106.6: "and that spell can't be countered").
         "add-mana" => {
@@ -567,6 +569,15 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                     ManaSpec::Identity(e)
                 }
                 // (one-of-produced OBJECTS [:colors]): 106.7.
+                // (one-of-tapped-for OBJECT): a type that permanent's tap for mana just produced.
+                Some("one-of-tapped-for") => {
+                    let a = list(m, "(one-of-tapped-for OBJECT)")?
+                        .get(1)
+                        .ok_or_else(|| Error { message: "(one-of-tapped-for OBJECT)".into(), span: m.span() })?;
+                    let (e, t) = expr(a, cx)?;
+                    expect(a, t, &[Ty::Object], "an object")?;
+                    ManaSpec::TappedFor(e)
+                }
                 Some("one-of-produced") => {
                     let ml = list(m, "(one-of-produced OBJECTS [:colors])")?;
                     let a = ml.get(1).ok_or_else(|| Error {

@@ -1,0 +1,9 @@
+name: Lavaleaper
+oracle_id: a107fb84-6874-4964-a729-4425dad98330
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Elemental
+power/toughness: 4/4
+oracle_text:
+  All creatures have haste.
+  Whenever a player taps a basic land for mana, that player adds one mana of any type that land produced.

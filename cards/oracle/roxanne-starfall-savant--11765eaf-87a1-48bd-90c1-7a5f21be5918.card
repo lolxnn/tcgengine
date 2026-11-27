@@ -1,0 +1,24 @@
+(card "Roxanne, Starfall Savant"
+  (oracle-id "11765eaf-87a1-48bd-90c1-7a5f21be5918")
+  (cost {3}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes cat druid)
+  (pt 4 3)
+  ; Whenever Roxanne enters or attacks, create a tapped colorless artifact token named Meteorite with "When this token enters, it deals 2 damage to any target" and "{T}: Add one mana of any color."
+  (triggered (enters x (is this))
+    (create-tokens 1
+      (token "Meteorite" (types artifact)
+        (triggered (enters y (is this)) (target t any-target) (damage this 2 t))
+        (activated (cost (tap)) (add-mana you (one-of W U B R G))))
+      :tapped))
+  (triggered (attacks x (is this))
+    (create-tokens 1
+      (token "Meteorite" (types artifact)
+        (triggered (enters y (is this)) (target t any-target) (damage this 2 t))
+        (activated (cost (tap)) (add-mana you (one-of W U B R G))))
+      :tapped))
+  ; Whenever you tap an artifact token for mana, add one mana of any type that artifact token produced.
+  ; (Produced by Roxanne, without the token mana's restrictions or riders, rulings.)
+  (triggered (becomes-tapped a (and artifact token) :for-mana :by (p you))
+    (add-mana you (one-of-tapped-for a))))

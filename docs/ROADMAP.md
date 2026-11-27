@@ -205,7 +205,7 @@ the engine can express far more cards than are written.
    distinct targets across modes, exchanging text boxes, "entered from a graveyard" on a batch, searches an opponent's
    own effects cause.
    **The owner's Henzie deck** (2026-11-27; `cards/sets/henzie-deck.tsv`): 70 of its 90 cards were playable; now
-   all but Roxanne, Starfall Savant (mana of the type an artifact token produced: `prose/mana-of-type-produced`). Its
+   all 90 (Roxanne, Starfall Savant last: below). Its
    10 unattempted cards: 9 written. Built for it, each general: 400.7b and 611.3d, the abilities static abilities grant
    a permanent spell follow the permanent for the rest of the game (Henzie's blitz keeps its haste and draw); `it` in
    an alternative cost is the card cast; a named alternative cost is the way the spell is cast while it's priced, so
@@ -222,6 +222,11 @@ the engine can express far more cards than are written.
    embalm and eternalize 23 of 24 (41; XMage 5 more), once each turn 19 of 32 (37; `DoThisOnlyOnceEachTurnTest` 4
    of 4). The runner reads "with Blitz", "with Dash" and "with Impending". Not yet: the runner casting a modal
    double-faced card's back face by name (JenniferWaltersTest).
+   Then Roxanne, and its 16 siblings ("add one mana of any type that land produced"; `mana-produced`, 14 of 16, 29
+   scenarios): `(one-of-tapped-for X)`, the types X's latest tap for mana produced; triggered mana abilities now
+   resolve once the mana ability that triggered them has (605.4a: they ran between its cost and its effect, before its
+   mana existed); a mana ability whose cost has {T} with other parts taps its permanent for mana too (106.12: Golden
+   Egg's "{1}, {T}, Sacrifice" didn't trigger Kinnan or Wild Growth; XMage's `testSacrificedPermanent`).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

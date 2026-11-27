@@ -1,0 +1,323 @@
+; "Add one mana of any type that [permanent] produced" (106.1b, 106.12, 605.1b, 605.4a). Written from the
+; Oracle text, the rulings and the rules: the extra mana is one of the types the tap produced (colorless
+; counts), chosen when it produced two; "a player taps" includes an opponent's land on their turn and
+; "you tap" doesn't; the trigger is a mana ability, so the mana is there before the spell is paid for.
+; Each positive case casts a spell that only the extra mana of the right type pays for; each negative
+; case pumps Nantuko Shade twice after tapping one land, so a second land is tapped only if no extra
+; mana came.
+
+; Mana Flare
+(test "Mana Flare: a Swamp tapped for B adds another B (BB for Nantuko Shade from one land)"
+  (player A (hand "Nantuko Shade") (battlefield "Mana Flare" "Swamp"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A cast "Nantuko Shade" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Nantuko Shade" 1)
+  (stop 1 postcombat-main))
+(test "Mana Flare: an opponent's land tapped on their turn gives that player the extra mana"
+  (player A (battlefield "Mana Flare"))
+  (player B (hand "Nantuko Shade") (battlefield "Swamp"))
+  (action 2 precombat-main B activate "{T}: Add {B}" ())
+  (action 2 precombat-main B cast "Nantuko Shade" ())
+  (action 2 precombat-main B wait)
+  (assert permanents B "Nantuko Shade" 1)
+  (stop 2 postcombat-main))
+(test "Mana Flare: colorless is a type: two Wastes make CCCC for Inversion Behemoth"
+  (player A (hand "Inversion Behemoth") (battlefield "Mana Flare" "Wastes" "Wastes"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {C}" ())
+  (action 1 precombat-main A activate "{T}: Add {C}" ())
+  (action 1 precombat-main A cast "Inversion Behemoth" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Inversion Behemoth" 1)
+  (stop 1 postcombat-main))
+(test "Mana Flare: Azorius Chancery taps for WU, the extra is the chosen Blue (UU for Lord of the Unreal)"
+  (player A (hand "Lord of the Unreal") (battlefield "Mana Flare" "Azorius Chancery"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {W}{U}" ())
+  (choice A "Blue")
+  (action 1 precombat-main A cast "Lord of the Unreal" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Lord of the Unreal" 1)
+  (stop 1 postcombat-main))
+(test "Mana Flare: one Swamp pays both pumps of Nantuko Shade, the second Swamp stays untapped"
+  (player A (battlefield "Mana Flare" "Swamp" "Swamp" "Nantuko Shade"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A activate "{B}:" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{B}:" ())
+  (action 1 precombat-main A wait)
+  (assert tapped-count "Swamp" yes 1)
+  (assert pt A "Nantuko Shade" 4 3)
+  (stop 1 postcombat-main))
+(test "Mana Flare and Heartbeat of Spring: two such permanents, one Swamp makes BBB for Phyrexian Arena"
+  (player A (hand "Phyrexian Arena") (battlefield "Mana Flare" "Heartbeat of Spring" "Swamp"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A cast "Phyrexian Arena" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Phyrexian Arena" 1)
+  (stop 1 postcombat-main))
+
+; Heartbeat of Spring
+(test "Heartbeat of Spring: Simic Growth Chamber taps for GU, Green chosen: GG for Garruk's Companion"
+  (player A (hand "Garruk's Companion") (battlefield "Heartbeat of Spring" "Simic Growth Chamber"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {G}{U}" ())
+  (choice A "Green")
+  (action 1 precombat-main A cast "Garruk's Companion" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Garruk's Companion" 1)
+  (stop 1 postcombat-main))
+
+; Zhur-Taa Ancient
+(test "Zhur-Taa Ancient: a Mountain makes RR for Goblin Wardriver"
+  (player A (hand "Goblin Wardriver") (battlefield "Zhur-Taa Ancient" "Mountain"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {R}" ())
+  (action 1 precombat-main A cast "Goblin Wardriver" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Goblin Wardriver" 1)
+  (stop 1 postcombat-main))
+
+; Dictate of Karametra
+(test "Dictate of Karametra: the opponent's Plains makes WW for Knight of the White Orchid"
+  (player A (battlefield "Dictate of Karametra"))
+  (player B (hand "Knight of the White Orchid") (battlefield "Plains"))
+  (action 2 precombat-main B activate "{T}: Add {W}" ())
+  (action 2 precombat-main B cast "Knight of the White Orchid" ())
+  (action 2 precombat-main B wait)
+  (assert permanents B "Knight of the White Orchid" 1)
+  (stop 2 postcombat-main))
+
+; Keeper of Progenitus
+(test "Keeper of Progenitus: a Plains makes WW for Knight of the White Orchid"
+  (player A (hand "Knight of the White Orchid") (battlefield "Keeper of Progenitus" "Plains"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {W}" ())
+  (action 1 precombat-main A cast "Knight of the White Orchid" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Knight of the White Orchid" 1)
+  (stop 1 postcombat-main))
+(test "Keeper of Progenitus: a Swamp isn't a Mountain, Forest or Plains: no extra mana"
+  (player A (battlefield "Keeper of Progenitus" "Swamp" "Swamp" "Nantuko Shade"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A activate "{B}:" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{B}:" ())
+  (action 1 precombat-main A wait)
+  (assert tapped-count "Swamp" yes 2)
+  (assert pt A "Nantuko Shade" 4 3)
+  (stop 1 postcombat-main))
+
+; Lavaleaper
+(test "Lavaleaper: a basic Swamp makes BB, and the Shade has haste and attacks"
+  (player A (hand "Nantuko Shade") (battlefield "Lavaleaper" "Swamp"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A cast "Nantuko Shade" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Nantuko Shade")
+  (assert permanents A "Nantuko Shade" 1)
+  (assert life B 18)
+  (stop 1 postcombat-main))
+(test "Lavaleaper: a nonbasic Watery Grave adds no extra mana"
+  (player A (battlefield "Lavaleaper" "Watery Grave" "Watery Grave" "Nantuko Shade"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A activate "{B}:" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{B}:" ())
+  (action 1 precombat-main A wait)
+  (assert tapped-count "Watery Grave" yes 2)
+  (assert pt A "Nantuko Shade" 4 3)
+  (stop 1 postcombat-main))
+
+; Mirari's Wake
+(test "Mirari's Wake: your Swamp makes BB, and the Shade gets +1/+1"
+  (player A (hand "Nantuko Shade") (battlefield "Mirari's Wake" "Swamp"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A cast "Nantuko Shade" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Nantuko Shade" 1)
+  (assert pt A "Nantuko Shade" 3 2)
+  (stop 1 postcombat-main))
+(test "Mirari's Wake: an opponent tapping their land gets no extra mana"
+  (player A (battlefield "Mirari's Wake"))
+  (player B (battlefield "Swamp" "Swamp" "Nantuko Shade"))
+  (action 2 precombat-main B activate "{T}: Add {B}" ())
+  (action 2 precombat-main B activate "{B}:" ())
+  (action 2 precombat-main B wait)
+  (action 2 precombat-main B activate "{B}:" ())
+  (action 2 precombat-main B wait)
+  (assert tapped-count "Swamp" yes 2)
+  (assert pt B "Nantuko Shade" 4 3)
+  (stop 2 postcombat-main))
+
+; Nikya of the Old Ways
+(test "Nikya of the Old Ways: a Forest makes GG for Garruk's Companion"
+  (player A (hand "Garruk's Companion") (battlefield "Nikya of the Old Ways" "Forest"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {G}" ())
+  (action 1 precombat-main A cast "Garruk's Companion" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Garruk's Companion" 1)
+  (stop 1 postcombat-main))
+
+; Zendikar Resurgent
+(test "Zendikar Resurgent: a Swamp makes BB for Nantuko Shade, and casting it draws a card"
+  (player A (hand "Nantuko Shade") (battlefield "Zendikar Resurgent" "Swamp") (library "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A cast "Nantuko Shade" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Nantuko Shade" 1)
+  (assert hand A - 1)
+  (stop 1 postcombat-main))
+(test "Zendikar Resurgent and Mirari's Wake: two such permanents, one Swamp makes BBB for Phyrexian Arena"
+  (player A (hand "Phyrexian Arena") (battlefield "Zendikar Resurgent" "Mirari's Wake" "Swamp"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A cast "Phyrexian Arena" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Phyrexian Arena" 1)
+  (stop 1 postcombat-main))
+
+; Overabundance
+(test "Overabundance: a Swamp makes BB for Nantuko Shade, and the player who tapped it takes 1"
+  (player A (hand "Nantuko Shade") (battlefield "Overabundance" "Swamp"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A cast "Nantuko Shade" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Nantuko Shade" 1)
+  (assert life A 19)
+  (assert life B 20)
+  (stop 1 postcombat-main))
+(test "Overabundance: the opponent tapping their land gets the mana and the damage"
+  (player A (battlefield "Overabundance"))
+  (player B (hand "Nantuko Shade") (battlefield "Swamp"))
+  (action 2 precombat-main B activate "{T}: Add {B}" ())
+  (action 2 precombat-main B cast "Nantuko Shade" ())
+  (action 2 precombat-main B wait)
+  (assert permanents B "Nantuko Shade" 1)
+  (assert life B 19)
+  (assert life A 20)
+  (stop 2 postcombat-main))
+
+; Barbflare Gremlin
+(test "Barbflare Gremlin: untapped, it adds nothing and deals no damage"
+  (player A (battlefield "Barbflare Gremlin" "Swamp" "Swamp" "Nantuko Shade"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A activate "{B}:" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{B}:" ())
+  (action 1 precombat-main A wait)
+  (assert tapped-count "Swamp" yes 2)
+  (assert life A 20)
+  (stop 1 postcombat-main))
+(test "Barbflare Gremlin: tapped after attacking, a Swamp makes BB and deals 1 damage to its tapper"
+  (player A (hand "Nantuko Shade") (battlefield "Barbflare Gremlin" "Swamp"))
+  (player B)
+  (action 1 declare-attackers A attack "Barbflare Gremlin")
+  (action 1 postcombat-main A activate "{T}: Add {B}" ())
+  (action 1 postcombat-main A cast "Nantuko Shade" ())
+  (action 1 postcombat-main A wait)
+  (assert permanents A "Nantuko Shade" 1)
+  (assert life B 17)
+  (assert life A 19)
+  (stop 1 end))
+
+; Kinnan, Bonder Prodigy
+(test "Kinnan, Bonder Prodigy: Llanowar Elves tapped for G adds another G (GG for Garruk's Companion)"
+  (player A (hand "Garruk's Companion") (battlefield "Kinnan, Bonder Prodigy" "Llanowar Elves"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {G}" ())
+  (action 1 precombat-main A cast "Garruk's Companion" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Garruk's Companion" 1)
+  (stop 1 postcombat-main))
+(test "Kinnan, Bonder Prodigy: two Mind Stones make CCCC for Inversion Behemoth"
+  (player A (hand "Inversion Behemoth") (battlefield "Kinnan, Bonder Prodigy" "Mind Stone" "Mind Stone"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {C}" ())
+  (action 1 precombat-main A activate "{T}: Add {C}" ())
+  (action 1 precombat-main A cast "Inversion Behemoth" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Inversion Behemoth" 1)
+  (stop 1 postcombat-main))
+(test "Kinnan, Bonder Prodigy: a land tapped for mana adds nothing"
+  (player A (battlefield "Kinnan, Bonder Prodigy" "Swamp" "Swamp" "Nantuko Shade"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A activate "{B}:" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{B}:" ())
+  (action 1 precombat-main A wait)
+  (assert tapped-count "Swamp" yes 2)
+  (assert pt A "Nantuko Shade" 4 3)
+  (stop 1 postcombat-main))
+; Vorinclex, Voice of Hunger
+(test "Vorinclex, Voice of Hunger: your Swamp makes BB for Nantuko Shade"
+  (player A (hand "Nantuko Shade") (battlefield "Vorinclex, Voice of Hunger" "Swamp"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {B}" ())
+  (action 1 precombat-main A cast "Nantuko Shade" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Nantuko Shade" 1)
+  (stop 1 postcombat-main))
+(test "Vorinclex, Voice of Hunger: an opponent's land tapped for mana stays tapped through their next untap step"
+  (player A (battlefield "Vorinclex, Voice of Hunger"))
+  (player B (battlefield "Swamp" "Plains"))
+  (action 2 precombat-main B activate "{T}: Add {B}" ())
+  (action 2 precombat-main B wait)
+  (check 4 precombat-main B (assert tapped - "Swamp" yes))
+  (check 4 precombat-main B (assert tapped - "Plains" no))
+  (assert tapped - "Swamp" no)
+  (stop 6 precombat-main))
+
+; Extraplanar Lens
+(test "Extraplanar Lens: a Forest imprinted, another Forest makes GG for Garruk's Companion"
+  (player A (hand "Extraplanar Lens" "Garruk's Companion") (battlefield "Plains" "Plains" "Plains" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A activate "{T}: Add {W}" ())
+  (action 1 precombat-main A activate "{T}: Add {W}" ())
+  (action 1 precombat-main A activate "{T}: Add {W}" ())
+  (action 1 precombat-main A cast "Extraplanar Lens" ())
+  (target A "Forest")
+  (choice A yes)
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert exile A "Forest" 1))
+  (action 1 postcombat-main A activate "{T}: Add {G}" ())
+  (action 1 postcombat-main A cast "Garruk's Companion" ())
+  (action 1 postcombat-main A wait)
+  (assert permanents A "Garruk's Companion" 1)
+  (stop 1 end))
+(test "Extraplanar Lens: the opponent's Forest of the same name gives its controller the extra G"
+  (player A (hand "Extraplanar Lens") (battlefield "Plains" "Plains" "Plains" "Forest"))
+  (player B (hand "Garruk's Companion") (battlefield "Forest"))
+  (action 1 precombat-main A cast "Extraplanar Lens" ())
+  (target A "Forest")
+  (choice A yes)
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main B activate "{T}: Add {G}" ())
+  (action 2 precombat-main B cast "Garruk's Companion" ())
+  (action 2 precombat-main B wait)
+  (assert permanents B "Garruk's Companion" 1)
+  (stop 2 postcombat-main))
+
+(test "Kinnan, Bonder Prodigy: Golden Egg sacrificed as it's tapped for R still gives another R (Hovermyr)"
+  (player A (hand "Hovermyr") (battlefield "Kinnan, Bonder Prodigy" "Golden Egg" "Forest"))
+  (player B)
+  (action 1 precombat-main A activate "{1}," ())
+  (choice A "Red")
+  (action 1 precombat-main A cast "Hovermyr" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Hovermyr" 1)
+  (assert graveyard A "Golden Egg" 1)
+  (stop 1 postcombat-main))

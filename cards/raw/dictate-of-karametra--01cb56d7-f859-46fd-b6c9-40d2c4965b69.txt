@@ -1,0 +1,9 @@
+name: Dictate of Karametra
+oracle_id: 01cb56d7-f859-46fd-b6c9-40d2c4965b69
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Flash
+  Whenever a player taps a land for mana, that player adds one mana of any type that land produced.
+keywords: Flash

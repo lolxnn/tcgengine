@@ -1,0 +1,8 @@
+(card "Heartbeat of Spring"
+  (oracle-id "f15911a5-f597-452e-a015-b115339f28fc")
+  (cost {2}{G})
+  (types enchantment)
+  ; Whenever a player taps a land for mana, that player adds one mana of any type that land produced.
+  ; (One type of those it produced, without the land mana's restrictions or riders, rulings.)
+  (triggered (becomes-tapped x land :for-mana :by (p (players)))
+    (add-mana p (one-of-tapped-for x))))
