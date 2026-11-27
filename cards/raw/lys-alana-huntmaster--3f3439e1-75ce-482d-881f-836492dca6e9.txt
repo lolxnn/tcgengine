@@ -1,0 +1,8 @@
+name: Lys Alana Huntmaster
+oracle_id: 3f3439e1-75ce-482d-881f-836492dca6e9
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 3/3
+oracle_text:
+  Whenever you cast an Elf spell, you may create a 1/1 green Elf Warrior creature token.

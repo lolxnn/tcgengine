@@ -1,0 +1,5 @@
+name: Ichormoon Gauntlet
+oracle_id: 9fc7aba7-eda2-4134-9c10-31ee35201b72
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): Only one loyalty ability of each planeswalker may be activated per turn, no matter how many it has gained.

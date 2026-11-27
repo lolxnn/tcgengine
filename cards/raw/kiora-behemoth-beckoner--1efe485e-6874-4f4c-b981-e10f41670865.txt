@@ -1,0 +1,9 @@
+name: Kiora, Behemoth Beckoner
+oracle_id: 1efe485e-6874-4f4c-b981-e10f41670865
+layout: normal
+mana_cost: {2}{G/U}
+type_line: Legendary Planeswalker — Kiora
+loyalty: 7
+oracle_text:
+  Whenever a creature you control with power 4 or greater enters, draw a card.
+  −1: Untap target permanent.

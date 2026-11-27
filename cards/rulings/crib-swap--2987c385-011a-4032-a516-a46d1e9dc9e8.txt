@@ -1,0 +1,16 @@
+name: Crib Swap
+oracle_id: 2987c385-011a-4032-a516-a46d1e9dc9e8
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Changeling applies in all zones, not just the battlefield.
+- 2020-08-07 (wotc): If the target creature is an illegal target by the time Crib Swap tries to resolve, the spell won't resolve. No player will create a Shapeshifter token.
+- 2020-08-07 (wotc): Kindred is a card type (like creature or instant), not a supertype (like legendary).
+- 2024-06-07 (wotc): Kindred is a card type that allows noncreature cards to have creature types. For example, Echoes of Eternity is an Eldrazi (although not a creature) while on the battlefield and an Eldrazi card (although not a creature card) in zones other than the battlefield.
+- 2024-06-07 (wotc): This card was originally printed with the "tribal" card type. That card type has been replaced with "kindred". This change does not affect the gameplay function of this card.
+- 2025-11-17 (wotc): Changeling is a characteristic-defining ability. It functions in all zones, not only while a card that has it is on the battlefield.
+- 2025-11-17 (wotc): If an effect causes a creature with changeling to become a new creature type, it will be only that new creature type (unless the effect says "in addition" or similar). It will still have changeling; the effect making it all creature types will simply be overwritten.
+- 2025-11-17 (wotc): If an effect causes a creature with changeling to lose all abilities, it will remain all creature types, even though it will no longer have changeling. This is because changeling applies before the effect that removes it.
+- 2025-11-17 (wotc): Kindred is a card type that allows noncreature cards to have creature types. For example, Morcant's Eyes is an Elf (although not a creature) while on the battlefield and an Elf card (although not a creature card) in zones other than the battlefield.
+- 2025-11-17 (wotc): Some older cards were originally printed with the "tribal" card type. That card type has been replaced with "kindred." This change does not affect the gameplay function of these cards.
+- 2025-11-17 (wotc): The subtype Shapeshifter that appears on the type line is mostly there to reinforce the flavor. A creature card with changeling is just as much a Kithkin, a Goblin, a Merfolk, and a Brushwagg as it is a Shapeshifter.
+- 2025-11-17 (wotc): While it appears only on cards that already have other card types, kindred is a card type and will be counted by effects that refer to the number of card types among cards in a zone.

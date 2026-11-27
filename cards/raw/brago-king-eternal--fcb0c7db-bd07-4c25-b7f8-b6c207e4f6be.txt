@@ -1,0 +1,10 @@
+name: Brago, King Eternal
+oracle_id: fcb0c7db-bd07-4c25-b7f8-b6c207e4f6be
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Legendary Creature — Spirit Noble
+power/toughness: 2/4
+oracle_text:
+  Flying
+  Whenever Brago deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control.
+keywords: Flying

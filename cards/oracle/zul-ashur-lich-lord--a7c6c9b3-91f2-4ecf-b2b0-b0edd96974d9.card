@@ -1,0 +1,13 @@
+(card "Zul Ashur, Lich Lord"
+  (oracle-id "a7c6c9b3-91f2-4ecf-b2b0-b0edd96974d9")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie warlock)
+  (pt 2 2)
+  ; Ward—Pay 2 life.
+  (keyword ward (cost (pay-life 2)))
+  ; {T}: You may cast target Zombie creature card from your graveyard this turn.
+  (activated (cost (tap))
+    (target c (cards-in you graveyard (and creature (subtype zombie))))
+    (effect :end-of-turn (affect c (may-cast :from graveyard)))))

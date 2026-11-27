@@ -1,0 +1,7 @@
+(card "Liliana's Caress"
+  (oracle-id "a4aec0d6-13fa-4709-b1a9-2f483f032744")
+  (cost {1}{B})
+  (types enchantment)
+  ; Whenever an opponent discards a card, that player loses 2 life.
+  (triggered (discarded d (owned-by (opponents)))
+    (lose-life (owner-of d) 2)))

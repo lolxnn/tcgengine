@@ -1,0 +1,8 @@
+name: Gogo, Mysterious Mime
+oracle_id: 6fdcb563-9279-4365-8a78-26e75fbfd917
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Wizard
+power/toughness: 2/2
+oracle_text:
+  At the beginning of combat on your turn, you may have Gogo become a copy of another target creature you control until end of turn, except its name is Gogo, Mysterious Mime. If you do, Gogo and that creature each get +2/+0 and gain haste until end of turn and attack this turn if able.

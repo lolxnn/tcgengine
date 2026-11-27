@@ -1,0 +1,19 @@
+name: Dowsing Dagger // Lost Vale
+oracle_id: df34a6ad-ae1c-4470-8c9e-49815bba1973
+layout: transform
+faces: 2
+face 1: Dowsing Dagger
+  mana_cost: {2}
+  type_line: Artifact — Equipment
+  oracle_text:
+    When this Equipment enters, target opponent creates two 0/2 green Plant creature tokens with defender.
+    Equipped creature gets +2/+1.
+    Whenever equipped creature deals combat damage to a player, you may transform this Equipment.
+    Equip {2}
+face 2: Lost Vale
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    (Transforms from Dowsing Dagger.)
+    {T}: Add three mana of any one color.
+keywords: Transform, Equip

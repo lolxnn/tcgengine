@@ -1,0 +1,20 @@
+(card "Hazel's Brewmaster"
+  (oracle-id "e8180024-1979-4677-9a0d-e08d4b7c825a")
+  (cost {3}{B})
+  (types creature)
+  (subtypes squirrel warlock)
+  (pt 3 4)
+  ; Menace
+  (keyword menace)
+  ; Whenever this creature enters or attacks, exile up to one target card from a graveyard and create a Food token.
+  (triggered (enters x (is this))
+    (target t (cards-in (players) graveyard any) :up-to 1)
+    (exile-linked t)
+    (create-food 1))
+  (triggered (attacks x (is this))
+    (target t (cards-in (players) graveyard any) :up-to 1)
+    (exile-linked t)
+    (create-food 1))
+  ; Foods you control have all activated abilities of all creature cards exiled with this creature.
+  (static (affect (permanents (and (subtype food) (controlled-by you)))
+    (activated-abilities-of (objects exile (and (is (linked)) creature))))))

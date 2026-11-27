@@ -1,0 +1,15 @@
+(card "Kiora, Behemoth Beckoner"
+  (oracle-id "1efe485e-6874-4f4c-b981-e10f41670865")
+  (cost {2}{G/U})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes kiora)
+  (loyalty 7)
+  ; Whenever a creature you control with power 4 or greater enters, draw a card.
+  ; (Its power as it enters: ruling.)
+  (triggered (enters x (and creature (controlled-by you) (power >= 4)))
+    (draw you 1))
+  ; −1: Untap target permanent.
+  (loyalty-ability -1
+    (target t (permanents any))
+    (untap t)))

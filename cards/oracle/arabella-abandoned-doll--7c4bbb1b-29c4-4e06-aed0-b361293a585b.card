@@ -1,0 +1,13 @@
+(card "Arabella, Abandoned Doll"
+  (oracle-id "7c4bbb1b-29c4-4e06-aed0-b361293a585b")
+  (cost {R}{W})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes toy)
+  (pt 1 3)
+  ; Whenever Arabella attacks, it deals X damage to each opponent and you gain X life, where X is the number of creatures you control with power 2 or less.
+  ; (X is fixed once, on resolution: ruling.)
+  (triggered (attacks x (is this))
+    (let n (count (permanents (and creature (controlled-by you) (power <= 2)))))
+    (together (for-each p (opponents) (damage this n p)))
+    (gain-life you n)))

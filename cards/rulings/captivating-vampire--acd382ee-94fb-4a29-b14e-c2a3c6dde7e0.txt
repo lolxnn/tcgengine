@@ -1,0 +1,7 @@
+name: Captivating Vampire
+oracle_id: acd382ee-94fb-4a29-b14e-c2a3c6dde7e0
+source: Scryfall rulings API
+
+- 2010-08-15 (wotc): Gaining control of a creature doesn’t cause you gain control of any Auras or Equipment attached to it.
+- 2010-08-15 (wotc): Since Captivating Vampire’s activated ability doesn’t have a tap symbol in its cost, you can tap a Vampire (including Captivating Vampire itself) that hasn’t been under your control since your most recent turn began to pay the cost.
+- 2010-08-15 (wotc): The effect of Captivating Vampire’s activated ability has no duration. You retain control of the affected creature until the game ends, the creature leaves the battlefield, or a later effect causes someone else to gain control of it. It doesn’t matter whether Captivating Vampire remains on the battlefield. Similarly, the affected creature remains a Vampire in addition to its other types until the game ends, the creature leaves the battlefield, or a later effect changes its types or subtypes.

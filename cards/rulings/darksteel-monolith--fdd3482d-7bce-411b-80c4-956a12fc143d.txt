@@ -1,0 +1,6 @@
+name: Darksteel Monolith
+oracle_id: fdd3482d-7bce-411b-80c4-956a12fc143d
+source: Scryfall rulings API
+
+- 2023-07-28 (wotc): If you cast a card for an alternative cost of {0}, you can't pay any other alternative costs. You can, however, pay additional costs like kicker. If the card has any mandatory additional costs, you must pay those.
+- 2023-07-28 (wotc): You must still follow any relevant timing rules for the colorless spell you cast from your hand.

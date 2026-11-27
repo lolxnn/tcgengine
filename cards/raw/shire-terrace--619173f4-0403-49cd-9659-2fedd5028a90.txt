@@ -1,0 +1,8 @@
+name: Shire Terrace
+oracle_id: 619173f4-0403-49cd-9659-2fedd5028a90
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.

@@ -1,0 +1,10 @@
+(card "Codex Shredder"
+  (oracle-id "ef7b11ab-24e7-4e7c-91a7-920bade6e60b")
+  (cost {1})
+  (types artifact)
+  ; {T}: Target player mills a card.
+  (activated (cost (tap)) (target p (players)) (mill p 1))
+  ; {5}, {T}, Sacrifice this artifact: Return target card from your graveyard to your hand.
+  (activated (cost {5} (tap) (sacrifice s (permanents (is this))))
+    (target t (cards-in you graveyard))
+    (move t :to hand)))

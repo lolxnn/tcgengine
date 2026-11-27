@@ -1,0 +1,9 @@
+name: Saheeli, Sublime Artificer
+oracle_id: ab655810-f67e-4576-9174-35b16f5e3235
+layout: normal
+mana_cost: {1}{U/R}{U/R}
+type_line: Legendary Planeswalker — Saheeli
+loyalty: 5
+oracle_text:
+  Whenever you cast a noncreature spell, create a 1/1 colorless Servo artifact creature token.
+  −2: Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's an artifact in addition to its other types.

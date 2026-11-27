@@ -1,0 +1,11 @@
+(card "Blur"
+  (oracle-id "00b36996-43c6-42a5-892c-c7c8864cf973")
+  (cost {2}{U})
+  (types instant)
+  ; Exile target creature you control, then return that card to the battlefield under its owner's control.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (as e (exile t))
+    (move e :to battlefield)
+    (draw you 1)))

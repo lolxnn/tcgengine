@@ -1,0 +1,14 @@
+(card "Diregraf Captain"
+  (oracle-id "70de24d9-c585-4bf6-ac2c-c5b4b7aa298c")
+  (cost {1}{U}{B})
+  (types creature)
+  (subtypes zombie soldier)
+  (pt 2 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Other Zombie creatures you control get +1/+1.
+  (static (affect (permanents (and creature (subtype zombie) (controlled-by you) other)) (modify-pt 1 1)))
+  ; Whenever another Zombie you control dies, target opponent loses 1 life.
+  (triggered (dies x (and (subtype zombie) other (controlled-by you)))
+    (target p (opponents))
+    (lose-life p 1)))

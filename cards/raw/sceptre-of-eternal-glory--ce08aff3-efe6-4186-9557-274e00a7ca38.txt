@@ -1,0 +1,8 @@
+name: Sceptre of Eternal Glory
+oracle_id: ce08aff3-efe6-4186-9557-274e00a7ca38
+layout: normal
+mana_cost: {4}
+type_line: Legendary Artifact
+oracle_text:
+  {T}: Add one mana of any color.
+  {T}: Add three mana of any one color. Activate only if you control three or more lands with the same name.

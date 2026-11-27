@@ -1,0 +1,11 @@
+name: Y'shtola, Night's Blessed
+oracle_id: 3268251a-8292-44f9-9267-c961b182f739
+layout: normal
+mana_cost: {1}{W}{U}{B}
+type_line: Legendary Creature — Cat Warlock
+power/toughness: 2/4
+oracle_text:
+  Vigilance
+  At the beginning of each end step, if a player lost 4 or more life this turn, you draw a card.
+  Whenever you cast a noncreature spell with mana value 3 or greater, Y'shtola deals 2 damage to each opponent and you gain 2 life.
+keywords: Vigilance

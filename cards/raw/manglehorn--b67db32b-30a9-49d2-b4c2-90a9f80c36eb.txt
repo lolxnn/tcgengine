@@ -1,0 +1,9 @@
+name: Manglehorn
+oracle_id: b67db32b-30a9-49d2-b4c2-90a9f80c36eb
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Beast
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, you may destroy target artifact.
+  Artifacts your opponents control enter tapped.

@@ -1,0 +1,15 @@
+(card "Ioreth of the Healing House"
+  (oracle-id "af6e4c3e-0276-4f72-9a70-25868fe8bba5")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 4)
+  ; {T}: Untap another target permanent.
+  (activated (cost (tap))
+    (target t (permanents other))
+    (untap t))
+  ; {T}: Untap two other target legendary creatures.
+  (activated (cost (tap))
+    (target ts (permanents (and creature (supertype legendary) other)) :count 2)
+    (untap ts)))

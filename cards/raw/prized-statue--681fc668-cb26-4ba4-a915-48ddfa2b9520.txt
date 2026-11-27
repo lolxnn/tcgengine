@@ -1,0 +1,8 @@
+name: Prized Statue
+oracle_id: 681fc668-cb26-4ba4-a915-48ddfa2b9520
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  When this artifact enters or is put into a graveyard from the battlefield, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

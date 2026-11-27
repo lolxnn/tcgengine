@@ -1,0 +1,15 @@
+(card "Saheeli, Sublime Artificer"
+  (oracle-id "ab655810-f67e-4576-9174-35b16f5e3235")
+  (cost {1}{U/R}{U/R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes saheeli)
+  (loyalty 5)
+  ; Whenever you cast a noncreature spell, create a 1/1 colorless Servo artifact creature token.
+  (triggered (casts s (not creature) :by you)
+    (create-tokens 1 (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1))))
+  ; −2: Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's an artifact in addition to its other types.
+  (loyalty-ability -2
+    (target a (permanents (and artifact (controlled-by you))))
+    (target b (permanents (and (or artifact creature) (controlled-by you))) :other-than a)
+    (effect :end-of-turn (affect a (copy-of b :except (add-types artifact))))))

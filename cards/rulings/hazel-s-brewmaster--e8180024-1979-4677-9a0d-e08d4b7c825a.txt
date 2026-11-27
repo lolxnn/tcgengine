@@ -1,0 +1,12 @@
+name: Hazel's Brewmaster
+oracle_id: e8180024-1979-4677-9a0d-e08d4b7c825a
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keyword abilities are activated abilities; those will often have colons in their reminder text.
+- 2024-07-26 (wotc): Hazel's Brewmaster's last ability grants only activated abilities. It doesn't grant keyword abilities (unless those keyword abilities are activated), triggered abilities, or static abilities.
+- 2024-07-26 (wotc): The granted abilities effectively use "this permanent" rather than "[that card's name]," so you treat the abilities as though they were printed on the permanent that gained the ability. For example, say you exiled the card Argothian Sprite with Hazel's Brewmaster. Argothian Sprite has the ability "{7}: Put two +1/+1 counters on Argothian Sprite." If you controlled a Gingerbrute (an Artifact Creature – Food Golem), you'd treat it as though it had the ability "{7}: Put two +1/+1 counters on Gingerbrute."
+- 2024-07-26 (wotc): You don't have to choose a target for Hazel's Brewmaster's second ability. However, if you do, and that target is illegal as the ability tries to resolve, it won't resolve and none of its effects will happen. You won't create a Food token.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): If an effect refers to a Food, it means any Food artifact, not just a Food artifact token. For example, you can sacrifice Tough Cookie (an Artifact Creature — Food Golem) to activate Maraleaf Rider's ability (an ability with "Sacrifice a Food" in its cost).
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

@@ -1,0 +1,10 @@
+name: Earthshaker Dreadmaw
+oracle_id: 454cbc6a-b7f0-445e-842c-5db267917a18
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 6/6
+oracle_text:
+  Trample
+  When this creature enters, draw a card for each other Dinosaur you control.
+keywords: Trample

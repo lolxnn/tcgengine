@@ -1,0 +1,11 @@
+(card "Pyrohemia"
+  (oracle-id "9ac57a10-3402-4656-9079-f713884cde35")
+  (cost {2}{R}{R})
+  (types enchantment)
+  ; At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.
+  (triggered (step-begins end) :if (not (exists (permanents creature))) (sacrifice this))
+  ; {R}: This enchantment deals 1 damage to each creature and each player.
+  (activated (cost {R})
+    (together
+      (for-each c (permanents creature) (damage this 1 c))
+      (for-each p (players) (damage this 1 p)))))

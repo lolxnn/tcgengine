@@ -1,0 +1,8 @@
+name: Escape to the Wilds
+oracle_id: 45a8c126-5396-4736-a37e-460a50706a98
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Casting an exiled card causes it to leave exile. You can't cast it multiple times.
+- 2019-10-04 (wotc): Escape to the Wilds doesn't change when you can play the exiled cards. For example, if you exile a sorcery card, you can cast it only during your main phase when the stack is empty. If you exile a land card, you can play it only during your main phase and only if you have an available land play remaining.
+- 2019-10-04 (wotc): If you don't play a card exiled this way, it remains in exile.
+- 2019-10-04 (wotc): The additional land that you play doesn't have to be from among the exiled cards.

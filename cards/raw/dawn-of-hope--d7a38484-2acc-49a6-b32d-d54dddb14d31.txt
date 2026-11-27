@@ -1,0 +1,8 @@
+name: Dawn of Hope
+oracle_id: d7a38484-2acc-49a6-b32d-d54dddb14d31
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever you gain life, you may pay {2}. If you do, draw a card.
+  {3}{W}: Create a 1/1 white Soldier creature token with lifelink.

@@ -1,0 +1,9 @@
+name: Lord Skitter, Sewer King
+oracle_id: f5bed085-bb7a-4250-9599-b2a8a95e6b6f
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Rat Noble
+power/toughness: 3/3
+oracle_text:
+  Whenever another Rat you control enters, exile up to one target card from an opponent's graveyard.
+  At the beginning of combat on your turn, create a 1/1 black Rat creature token with "This token can't block."

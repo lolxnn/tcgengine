@@ -1,0 +1,6 @@
+name: Displace
+oracle_id: 334e2147-5944-4558-b2bc-2f2bfb96dfa5
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): After each creature returns to the battlefield, it will be a new object with no connection to the creature that was exiled. It won’t be in combat or have any additional abilities it may have had when it was exiled. Any counters on it cease to exist; Auras attached to it are put into their owner’s graveyards; and any Equipment will become unattached.
+- 2016-07-13 (wotc): If a creature token is exiled this way, it will cease to exist and will not return to the battlefield.

@@ -1,0 +1,9 @@
+name: Bruenor Battlehammer
+oracle_id: ea7de96f-db69-421d-a951-ffaeac140379
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Legendary Creature — Dwarf Warrior
+power/toughness: 5/3
+oracle_text:
+  Each creature you control gets +2/+0 for each Equipment attached to it.
+  You may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.

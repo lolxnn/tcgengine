@@ -840,7 +840,7 @@ impl Game {
                     match (&mut f.queue[0].event, c) {
                         (Event::Move { to, position, .. }, Change::To(z, place)) => {
                             *to = zone_of(*z);
-                            *position = if *place == tcg_ir::Place::Bottom { Position::Bottom } else { Position::Top };
+                            *position = Position::of(*place);
                         }
                         (Event::Move { tapped, .. }, Change::Tapped) => *tapped = true,
                         (

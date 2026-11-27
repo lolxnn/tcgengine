@@ -1,0 +1,5 @@
+name: Zealous Conscripts
+oracle_id: 1dae6f39-2cbd-485c-b190-017a26401fd4
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): The triggered ability can target any permanent, including one that's untapped or one that you already control.

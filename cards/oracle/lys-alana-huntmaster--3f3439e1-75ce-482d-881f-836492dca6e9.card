@@ -1,0 +1,10 @@
+(card "Lys Alana Huntmaster"
+  (oracle-id "3f3439e1-75ce-482d-881f-836492dca6e9")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 3 3)
+  ; Whenever you cast an Elf spell, you may create a 1/1 green Elf Warrior creature token.
+  (triggered (casts s (subtype elf) :by you)
+    (may :by you
+      (create-tokens 1 (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))))))

@@ -1,0 +1,10 @@
+(card "Crimson Wisps"
+  (oracle-id "e699d140-eb13-4f15-aecb-85c76e8b1b14")
+  (cost {R})
+  (types instant)
+  ; Target creature becomes red and gains haste until end of turn.
+  ; Draw a card.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (set-colors red) (add-ability (keyword haste))))
+    (draw you 1)))

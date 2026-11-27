@@ -184,6 +184,15 @@ the engine can express far more cards than are written.
    Commander Data and Tayam written (`counters-from-among`). New rows: doubling a player's counters, an additional
    beginning phase, combat damage that can't be prevented, crewing as though power were greater, a granted ability
    working in exile (Delay: suspend granted to a card in exile isn't heard, 113.6).
+   **Ranks 2,323–2,489** (`edhrec-2323`, 2026-11-27): 86 of 100; conversion 522,000 tokens, blind check of 14 160,000,
+   146 scenarios of 82 cards 227,000 (no bug). The blind check found God-Eternal Oketra's "third from the top" written
+   as moves of the library's top cards back onto it, as Bury in Books, Isolation at Orthanc and Chronostutter had it
+   for "second from the top": moves that don't happen (400.5, 400.7). Built: `(move X :to library :position N)`, Nth
+   from the top or the bottom of a shorter library (401; closes `prose/position-nth-from-top`), the four rewritten,
+   and `(this-game PATTERN)`, a count of the game's events (`this_game_counts_earlier_turns`): Approach of the Second
+   Sun and Trickster's Stratagem written (`position-from-top`). The XMage runner no longer spends a scripted card name
+   on a slot only players can fill (Oblivion Sower). New rows: choosing creatures with a total power, the first
+   activation of a kind each turn, an ability triggering as an event, a counter of a chosen kind.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

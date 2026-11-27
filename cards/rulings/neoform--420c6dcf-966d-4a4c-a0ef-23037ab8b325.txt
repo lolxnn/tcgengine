@@ -1,0 +1,9 @@
+name: Neoform
+oracle_id: 420c6dcf-966d-4a4c-a0ef-23037ab8b325
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): A creature put onto the battlefield this way enters the battlefield with one +1/+1 counter if it would otherwise enter with no +1/+1 counters.
+- 2019-05-03 (wotc): If a creature or a creature card in your library has {X} in its mana cost, X is considered to be 0.
+- 2019-05-03 (wotc): Players can respond to Neoform only after it's been cast and all its costs have been paid. No one can try to destroy the creature you sacrificed to stop you from casting this spell.
+- 2019-05-03 (wotc): Tokens that aren't a copy of something else don't have a mana cost. Anything without a mana cost normally has a mana value of 0.
+- 2019-05-03 (wotc): You must sacrifice exactly one creature to cast this spell; you can't cast it without sacrificing one, and you can't sacrifice additional creatures.

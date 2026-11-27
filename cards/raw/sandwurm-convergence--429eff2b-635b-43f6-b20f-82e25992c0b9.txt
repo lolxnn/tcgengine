@@ -1,0 +1,8 @@
+name: Sandwurm Convergence
+oracle_id: 429eff2b-635b-43f6-b20f-82e25992c0b9
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Creatures with flying can't attack you or planeswalkers you control.
+  At the beginning of your end step, create a 5/5 green Wurm creature token.

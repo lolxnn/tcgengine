@@ -1,0 +1,22 @@
+(card "Dowsing Dagger"
+  (oracle-id "df34a6ad-ae1c-4470-8c9e-49815bba1973")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, target opponent creates two 0/2 green Plant creature tokens with defender.
+  (triggered (enters x (is this))
+    (target o (opponents))
+    (create-tokens 2
+      (token "Plant" (types creature) (subtypes plant) (colors green) (pt 0 2) (keyword defender))
+      :under o))
+  ; Equipped creature gets +2/+1.
+  (static (affect (enchanted) (modify-pt 2 1)))
+  ; Whenever equipped creature deals combat damage to a player, you may transform this Equipment.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+    (may :by you (transform this)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  (back-face "Lost Vale"
+    (types land)
+    ; {T}: Add three mana of any one color.
+    (activated (cost (tap)) (add-mana you (one-of W U B R G) :times 3))))

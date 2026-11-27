@@ -1,0 +1,8 @@
+name: Y'shtola Rhul
+oracle_id: a6a7bf77-0560-4572-a826-3bc9df1f78d1
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Legendary Creature — Cat Druid
+power/toughness: 3/5
+oracle_text:
+  At the beginning of your end step, exile target creature you control, then return it to the battlefield under its owner's control. Then if it's the first end step of the turn, there is an additional end step after this step.

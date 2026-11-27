@@ -1,0 +1,8 @@
+name: Sanctum Seeker
+oracle_id: afb71560-0fc9-4ea5-9d52-d93c17d72519
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Vampire Knight
+power/toughness: 3/4
+oracle_text:
+  Whenever a Vampire you control attacks, each opponent loses 1 life and you gain 1 life.

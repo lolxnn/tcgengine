@@ -1,0 +1,12 @@
+name: The Indomitable
+oracle_id: 276dc5c8-c8cf-4b9c-ad75-31876e6e040a
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Artifact — Vehicle
+power/toughness: 6/6
+oracle_text:
+  Trample
+  Whenever a creature you control deals combat damage to a player, draw a card.
+  Crew 3
+  You may cast this card from your graveyard as long as you control three or more tapped Pirates and/or Vehicles.
+keywords: Crew, Trample

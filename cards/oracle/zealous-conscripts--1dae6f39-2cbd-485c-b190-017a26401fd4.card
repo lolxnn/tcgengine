@@ -1,0 +1,14 @@
+(card "Zealous Conscripts"
+  (oracle-id "1dae6f39-2cbd-485c-b190-017a26401fd4")
+  (cost {4}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 3)
+  ; Haste
+  (keyword haste)
+  ; When this creature enters, gain control of target permanent until end of turn. Untap that permanent. It gains haste until end of turn.
+  (triggered (enters x (is this))
+    (target t (permanents any))
+    (effect :end-of-turn (affect t (control you)))
+    (untap t)
+    (effect :end-of-turn (affect t (add-ability (keyword haste))))))

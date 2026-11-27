@@ -1,0 +1,5 @@
+name: Manglehorn
+oracle_id: b67db32b-30a9-49d2-b4c2-90a9f80c36eb
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): If an artifact enters the battlefield under an opponent’s control at the same time that Manglehorn enters the battlefield under your control, that artifact won’t enter tapped.

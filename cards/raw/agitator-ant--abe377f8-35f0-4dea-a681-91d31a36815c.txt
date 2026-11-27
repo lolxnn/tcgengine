@@ -1,0 +1,9 @@
+name: Agitator Ant
+oracle_id: abe377f8-35f0-4dea-a681-91d31a36815c
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Insect
+power/toughness: 2/2
+oracle_text:
+  At the beginning of your end step, each player may put two +1/+1 counters on a creature they control. Goad each creature that had counters put on it this way. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)
+keywords: Goad

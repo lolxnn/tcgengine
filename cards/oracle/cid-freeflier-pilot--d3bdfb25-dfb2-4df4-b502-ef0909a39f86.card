@@ -1,0 +1,15 @@
+(card "Cid, Freeflier Pilot"
+  (oracle-id "d3bdfb25-dfb2-4df4-b502-ef0909a39f86")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior pilot)
+  (pt 2 2)
+  ; Equipment and Vehicle spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (or (subtype equipment) (subtype vehicle)) (controlled-by you)) 1))
+  ; Jump — During your turn, Cid has flying.
+  (static :if (your-turn) (affect this (add-ability (keyword flying))))
+  ; {2}, {T}: Return target Equipment or Vehicle card from your graveyard to your hand.
+  (activated (cost {2} (tap))
+    (target t (cards-in you graveyard (or (subtype equipment) (subtype vehicle))))
+    (move t :to hand)))

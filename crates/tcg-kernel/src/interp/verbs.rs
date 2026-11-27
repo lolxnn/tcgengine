@@ -24,7 +24,7 @@ impl Game {
             card: None,
             from: to,
             to,
-            position: if place == Place::Bottom { Position::Bottom } else { Position::Top },
+            position: Position::of(place),
             tapped,
             controller,
             new: None,

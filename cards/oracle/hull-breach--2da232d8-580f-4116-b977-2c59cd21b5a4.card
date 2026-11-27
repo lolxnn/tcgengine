@@ -1,0 +1,17 @@
+(card "Hull Breach"
+  (oracle-id "2da232d8-580f-4116-b977-2c59cd21b5a4")
+  (cost {R}{G})
+  (types sorcery)
+  ; Choose one —
+  ; • Destroy target artifact.
+  ; • Destroy target enchantment.
+  ; • Destroy target artifact and target enchantment.
+  (spell
+    (choose-one
+      (mode (target t (permanents artifact)) (destroy t))
+      (mode (target t (permanents enchantment)) (destroy t))
+      (mode
+        (target a (permanents artifact))
+        (target e (permanents enchantment))
+        (destroy a)
+        (destroy e)))))

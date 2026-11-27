@@ -1,0 +1,11 @@
+(card "Resonating Lute"
+  (oracle-id "9263287d-f782-4318-9ab8-e2e5f8107f5e")
+  (cost {2}{U}{R})
+  (types artifact)
+  ; Lands you control have "{T}: Add two mana of any one color. Spend this mana only to cast instant and sorcery spells."
+  (static (affect (permanents (and land (controlled-by you)))
+    (add-ability (activated (cost (tap))
+      (add-mana you (one-of W U B R G) :times 2 :only (and spell (or instant sorcery)))))))
+  ; {T}: Draw a card. Activate only if you have seven or more cards in your hand.
+  (activated (cost (tap)) :if (>= (count (cards-in you hand)) 7)
+    (draw you 1)))

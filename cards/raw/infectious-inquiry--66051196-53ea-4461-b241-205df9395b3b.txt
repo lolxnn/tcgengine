@@ -1,0 +1,7 @@
+name: Infectious Inquiry
+oracle_id: 66051196-53ea-4461-b241-205df9395b3b
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  You draw two cards and you lose 2 life. Each opponent gets a poison counter.

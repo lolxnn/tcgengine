@@ -1,0 +1,9 @@
+name: Harmonized Crescendo
+oracle_id: b93cd38a-1d0c-40e6-aaf1-621a2c88bf46
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Instant
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Choose a creature type. Draw a card for each permanent you control of that type.
+keywords: Convoke

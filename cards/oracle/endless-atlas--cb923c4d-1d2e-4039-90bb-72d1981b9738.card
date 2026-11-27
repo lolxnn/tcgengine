@@ -1,0 +1,10 @@
+(card "Endless Atlas"
+  (oracle-id "cb923c4d-1d2e-4039-90bb-72d1981b9738")
+  (cost {2})
+  (types artifact)
+  ; {2}, {T}: Draw a card. Activate only if you control three or more lands with the same name.
+  (activated (cost {2} (tap))
+    :if (>= (max-over l (permanents (and land (controlled-by you)))
+              (count (permanents (and land (controlled-by you) (same-name-as l)))))
+            3)
+    (draw you 1)))

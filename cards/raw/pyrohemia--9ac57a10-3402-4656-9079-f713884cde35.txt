@@ -1,0 +1,8 @@
+name: Pyrohemia
+oracle_id: 9ac57a10-3402-4656-9079-f713884cde35
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Enchantment
+oracle_text:
+  At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.
+  {R}: This enchantment deals 1 damage to each creature and each player.

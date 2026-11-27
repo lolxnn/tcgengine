@@ -1,0 +1,5 @@
+name: Winds of Change
+oracle_id: f525cf10-e24c-4c46-9a13-6f8579d09d50
+source: Scryfall rulings API
+
+- 2007-09-16 (wotc): Each player draws a number of cards equal to the number of cards they shuffled into their own library.

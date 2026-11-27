@@ -131,13 +131,14 @@ impl Game {
                     })
                     .collect(),
             ),
-            Expr::ThisTurn(p) | Expr::LastTurn(p) => {
+            Expr::ThisTurn(p) | Expr::LastTurn(p) | Expr::ThisGame(p) => {
                 let _departed = self.with_departed();
                 let log = self.state.log();
                 let began =
                     |before: usize| log[..before].iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. }));
                 let (start, end) = match e {
                     Expr::ThisTurn(_) => (began(log.len()).map_or(0, |i| i + 1), log.len()),
+                    Expr::ThisGame(_) => (0, log.len()),
                     // The previous turn: between the last two turn beginnings (none on turn 1).
                     // On the first turn there is no previous turn: the value is none, and a
                     // comparison with it is false ("if no spells were cast last turn" doesn't hold

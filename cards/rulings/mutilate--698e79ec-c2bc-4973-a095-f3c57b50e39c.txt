@@ -1,0 +1,5 @@
+name: Mutilate
+oracle_id: 698e79ec-c2bc-4973-a095-f3c57b50e39c
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): The effect is based on the number of Swamps you control when Mutilate resolves. Only creatures on the battlefield at that time will be affected. The effect won't change later in the turn, even if the number of Swamps you control changes.

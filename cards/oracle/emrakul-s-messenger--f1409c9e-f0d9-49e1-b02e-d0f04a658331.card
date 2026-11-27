@@ -1,0 +1,15 @@
+(card "Emrakul's Messenger"
+  (oracle-id "f1409c9e-f0d9-49e1-b02e-d0f04a658331")
+  (cost {1}{U})
+  (types creature)
+  (subtypes eldrazi faerie rogue)
+  (pt 2 1)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Flying
+  (keyword flying)
+  ; Whenever you draw your second card each turn, create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
+  (triggered (draws you) :nth 2
+    (create-tokens 1
+      (token "Eldrazi Spawn" (types creature) (subtypes eldrazi spawn) (pt 0 1)
+        (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {C}))))))

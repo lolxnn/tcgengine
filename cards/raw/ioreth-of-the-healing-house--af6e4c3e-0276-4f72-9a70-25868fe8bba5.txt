@@ -1,0 +1,9 @@
+name: Ioreth of the Healing House
+oracle_id: af6e4c3e-0276-4f72-9a70-25868fe8bba5
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Human Cleric
+power/toughness: 1/4
+oracle_text:
+  {T}: Untap another target permanent.
+  {T}: Untap two other target legendary creatures.

@@ -1,0 +1,9 @@
+name: Conduit of Ruin
+oracle_id: cd3d79e9-c72e-4321-bca1-54505d51331a
+layout: normal
+mana_cost: {6}
+type_line: Creature — Eldrazi
+power/toughness: 5/5
+oracle_text:
+  When you cast this spell, you may search your library for a colorless creature card with mana value 7 or greater, reveal it, then shuffle and put that card on top.
+  The first creature spell you cast each turn costs {2} less to cast.

@@ -1,0 +1,8 @@
+name: Encroaching Dragonstorm
+oracle_id: 1e95c273-7fec-4f8d-8be9-e21ad4b93717
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+  When a Dragon you control enters, return this enchantment to its owner's hand.

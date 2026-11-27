@@ -1,0 +1,6 @@
+name: Consuming Corruption
+oracle_id: 3bc0bd36-70be-4180-9fb3-b10ce054107b
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): If the target creature or planeswalker is an illegal target as Consuming Corruption tries to resolve, it won't resolve and none of its effects will happen. You won't gain life.
+- 2024-06-07 (wotc): The value of X is calculated only once, as Consuming Corruption resolves.

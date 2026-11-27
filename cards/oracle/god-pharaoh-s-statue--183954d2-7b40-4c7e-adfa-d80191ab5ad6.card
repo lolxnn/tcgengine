@@ -1,0 +1,10 @@
+(card "God-Pharaoh's Statue"
+  (oracle-id "183954d2-7b40-4c7e-adfa-d80191ab5ad6")
+  (cost {6})
+  (supertypes legendary)
+  (types artifact)
+  ; Spells your opponents cast cost {2} more to cast.
+  (static (cost-increase (and spell (controlled-by (opponents))) 2))
+  ; At the beginning of your end step, each opponent loses 1 life.
+  (triggered (step-begins end :of you)
+    (together (for-each p (opponents) (lose-life p 1)))))

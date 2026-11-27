@@ -16,7 +16,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Statements: targets, choices, control flow | 23 | 0 |
 | Verbs: statements that change the game | 60 | 0 |
 | Cost parts | 16 | 0 |
-| Expressions | 85 | 0 |
+| Expressions | 86 | 0 |
 | Predicates | 70 | 0 |
 | Modifications: what an `affect` or an effect changes | 78 | 0 |
 | Event patterns: what triggers and replacements match | 37 | 0 |
@@ -637,9 +637,9 @@ Put each onto the battlefield face down as a 2/2 creature (701.40a).
 
 ### `move`
 
-`(move OBJECTS :to ZONE [:position top|bottom] [:under P] [:tapped] [:attacking] [:attacks TARGET] [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile|mill])`
+`(move OBJECTS :to ZONE [:position top|bottom|N] [:under P] [:tapped] [:attacking] [:attacks TARGET] [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile|mill])`
 
-Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4; `:attacking` and `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). `as` binds the objects they became.
+Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4; `:attacking` and `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library, `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the top"): no other card moves (400.5). `as` binds the objects they became.
 
 ### `pair`
 
@@ -1338,6 +1338,12 @@ The sum of EXPR over a set of players or objects, each bound to NAME in turn. Yi
 `(this)`
 
 Atom: the object the ability is on: this card, spell or permanent. Yields an object.
+
+### `this-game`
+
+`(this-game PATTERN)`
+
+The number of this game's events matching the event pattern, from its first turn ("you've cast another spell named … this game"); the names it binds are local to it. Yields a number.
 
 ### `this-turn`
 

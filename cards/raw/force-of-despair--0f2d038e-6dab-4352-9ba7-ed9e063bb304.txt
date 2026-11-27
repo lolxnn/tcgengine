@@ -1,0 +1,8 @@
+name: Force of Despair
+oracle_id: 0f2d038e-6dab-4352-9ba7-ed9e063bb304
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Instant
+oracle_text:
+  If it's not your turn, you may exile a black card from your hand rather than pay this spell's mana cost.
+  Destroy all creatures that entered this turn.

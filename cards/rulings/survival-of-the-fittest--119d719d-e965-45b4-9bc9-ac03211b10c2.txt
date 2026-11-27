@@ -1,0 +1,5 @@
+name: Survival of the Fittest
+oracle_id: 119d719d-e965-45b4-9bc9-ac03211b10c2
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the “search” requires you to find a card with certain characteristics, you don’t have to find the card if you don’t want to.

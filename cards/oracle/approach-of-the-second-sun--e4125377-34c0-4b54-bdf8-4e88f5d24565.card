@@ -1,0 +1,13 @@
+(card "Approach of the Second Sun"
+  (oracle-id "e4125377-34c0-4b54-bdf8-4e88f5d24565")
+  (cost {6}{W})
+  (types sorcery)
+  ; If this spell was cast from your hand and you've cast another spell named Approach of the Second Sun this game, you win the game. Otherwise, put Approach of the Second Sun into its owner's library seventh from the top and you gain 7 life.
+  ; (The same card cast on an earlier turn was another spell, 400.7, ruling; a copy isn't cast.)
+  (spell
+    (if (and (holds this (cast-from hand))
+             (>= (this-game (casts s (and (same-name-as this) (not (is this))) :by you)) 1))
+      (win-game you)
+      :else
+      (move this :to library :position 7)
+      (gain-life you 7))))

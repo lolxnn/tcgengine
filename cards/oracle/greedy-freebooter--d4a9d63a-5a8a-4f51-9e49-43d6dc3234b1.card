@@ -1,0 +1,10 @@
+(card "Greedy Freebooter"
+  (oracle-id "d4a9d63a-5a8a-4f51-9e49-43d6dc3234b1")
+  (cost {B})
+  (types creature)
+  (subtypes human pirate)
+  (pt 1 1)
+  ; When this creature dies, scry 1 and create a Treasure token.
+  (triggered (dies x (is this))
+    (scry you 1)
+    (create-treasures 1)))

@@ -1,0 +1,5 @@
+name: Nexus of Fate
+oracle_id: 6c1d22d4-f28e-4041-a9b6-1575e8929b61
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Nexus of Fate’s last ability applies if it would be put into a graveyard in any way, including while it’s resolving.

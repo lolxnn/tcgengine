@@ -1,0 +1,8 @@
+name: Spiteful Visions
+oracle_id: 922cf963-2b1b-43ad-819e-6e49133e6aae
+layout: normal
+mana_cost: {2}{B/R}{B/R}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each player's draw step, that player draws an additional card.
+  Whenever a player draws a card, this enchantment deals 1 damage to that player.

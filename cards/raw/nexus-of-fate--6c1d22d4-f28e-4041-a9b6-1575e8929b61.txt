@@ -1,0 +1,8 @@
+name: Nexus of Fate
+oracle_id: 6c1d22d4-f28e-4041-a9b6-1575e8929b61
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Instant
+oracle_text:
+  Take an extra turn after this one.
+  If Nexus of Fate would be put into a graveyard from anywhere, reveal Nexus of Fate and shuffle it into its owner's library instead.

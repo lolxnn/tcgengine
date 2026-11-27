@@ -1,0 +1,6 @@
+name: Disdainful Stroke
+oracle_id: 11e02134-7b1a-46a4-a89e-7539dd1efada
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): If a spell has {X} in its mana cost, use the value chosen for X when determining the spell's mana value.
+- 2021-03-19 (wotc): A face-down spell has mana value 0 and can't be targeted by Disdainful Stroke.

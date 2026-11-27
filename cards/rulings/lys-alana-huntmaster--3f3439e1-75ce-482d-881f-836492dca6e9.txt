@@ -1,0 +1,5 @@
+name: Lys Alana Huntmaster
+oracle_id: 3f3439e1-75ce-482d-881f-836492dca6e9
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): Lys Alana Huntmaster’s ability will resolve before the Elf spell that caused it to trigger.

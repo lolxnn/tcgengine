@@ -1,0 +1,10 @@
+(card "Manglehorn"
+  (oracle-id "b67db32b-30a9-49d2-b4c2-90a9f80c36eb")
+  (cost {2}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 2 2)
+  ; When this creature enters, you may destroy target artifact.
+  (triggered (enters x (is this)) (target t (permanents artifact)) (may :by you (destroy t)))
+  ; Artifacts your opponents control enter tapped.
+  (static (replace (enters h (and artifact (controlled-by (opponents)))) (modify tapped))))

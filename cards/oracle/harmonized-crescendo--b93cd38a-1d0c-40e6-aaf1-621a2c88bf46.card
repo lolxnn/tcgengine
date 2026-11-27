@@ -1,0 +1,10 @@
+(card "Harmonized Crescendo"
+  (oracle-id "b93cd38a-1d0c-40e6-aaf1-621a2c88bf46")
+  (cost {4}{U}{U})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Choose a creature type. Draw a card for each permanent you control of that type.
+  (spell
+    (choose-creature-type ct :by you)
+    (draw you (count (permanents (and (subtype-value ct) (controlled-by you)))))))

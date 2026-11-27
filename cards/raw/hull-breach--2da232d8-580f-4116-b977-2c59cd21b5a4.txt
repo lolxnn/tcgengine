@@ -1,0 +1,10 @@
+name: Hull Breach
+oracle_id: 2da232d8-580f-4116-b977-2c59cd21b5a4
+layout: normal
+mana_cost: {R}{G}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Destroy target artifact.
+  • Destroy target enchantment.
+  • Destroy target artifact and target enchantment.

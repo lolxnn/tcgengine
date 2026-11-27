@@ -1,0 +1,7 @@
+name: Y'shtola, Night's Blessed
+oracle_id: 3268251a-8292-44f9-9267-c961b182f739
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): For spells on the stack with {X} in their mana costs, use the value chosen for X to determine the spell's mana value.
+- 2025-06-06 (wotc): Y'shtola's last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.
+- 2025-06-06 (wotc): Y'shtola's second ability checks at the moment it would trigger to see if a player lost 4 or more life this turn. If none did, the ability won't trigger at all. Once an end step begins, it's too late to cause a player to lose life in order to cause this ability to trigger.

@@ -1,0 +1,8 @@
+(card "Greater Auramancy"
+  (oracle-id "e6e888ea-9935-4df2-a344-c54637e55f43")
+  (cost {1}{W})
+  (types enchantment)
+  ; Other enchantments you control have shroud.
+  (static (affect (permanents (and enchantment other (controlled-by you))) (add-ability (keyword shroud))))
+  ; Enchanted creatures you control have shroud.
+  (static (affect (permanents (and creature enchanted (controlled-by you))) (add-ability (keyword shroud)))))

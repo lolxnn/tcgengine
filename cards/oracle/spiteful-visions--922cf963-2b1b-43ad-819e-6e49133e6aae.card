@@ -1,0 +1,8 @@
+(card "Spiteful Visions"
+  (oracle-id "922cf963-2b1b-43ad-819e-6e49133e6aae")
+  (cost {2}{B/R}{B/R})
+  (types enchantment)
+  ; At the beginning of each player's draw step, that player draws an additional card.
+  (triggered (step-begins draw) (draw (active-player) 1))
+  ; Whenever a player draws a card, this enchantment deals 1 damage to that player.
+  (triggered (draws p (players)) (damage this 1 p)))

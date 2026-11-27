@@ -1,0 +1,8 @@
+name: Greater Auramancy
+oracle_id: e6e888ea-9935-4df2-a344-c54637e55f43
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  Other enchantments you control have shroud. (A permanent with shroud can't be the target of spells or abilities.)
+  Enchanted creatures you control have shroud.

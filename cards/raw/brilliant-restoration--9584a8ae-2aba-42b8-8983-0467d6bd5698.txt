@@ -1,0 +1,7 @@
+name: Brilliant Restoration
+oracle_id: 9584a8ae-2aba-42b8-8983-0467d6bd5698
+layout: normal
+mana_cost: {3}{W}{W}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Return all artifact and enchantment cards from your graveyard to the battlefield.

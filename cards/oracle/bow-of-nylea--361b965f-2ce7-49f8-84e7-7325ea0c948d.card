@@ -1,0 +1,21 @@
+(card "Bow of Nylea"
+  (oracle-id "361b965f-2ce7-49f8-84e7-7325ea0c948d")
+  (cost {1}{G}{G})
+  (supertypes legendary)
+  (types enchantment artifact)
+  ; Attacking creatures you control have deathtouch.
+  (static (affect (permanents (and creature attacking (controlled-by you))) (add-ability (keyword deathtouch))))
+  ; {1}{G}, {T}: Choose one —
+  ; • Put a +1/+1 counter on target creature.
+  ; • Bow of Nylea deals 2 damage to target creature with flying.
+  ; • You gain 3 life.
+  ; • Put up to four target cards from your graveyard on the bottom of your library in any order.
+  (activated (cost {1}{G} (tap))
+    (choose-one
+      (mode (target t (permanents creature)) (put-counters t +1/+1 1))
+      (mode (target t (permanents (and creature (has flying)))) (damage this 2 t))
+      (mode (gain-life you 3))
+      (mode
+        (target t (cards-in you graveyard) :up-to 4)
+        (choose order t :by you :count (count t) :in-order)
+        (move order :to library :position bottom)))))

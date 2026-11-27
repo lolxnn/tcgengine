@@ -1,0 +1,16 @@
+(card "Your Temple Is Under Attack"
+  (oracle-id "f48f69c0-cca8-4f44-84cc-71e7cbbb9208")
+  (cost {2}{W})
+  (types instant)
+  ; Choose one —
+  ; • Pray for Protection — Creatures you control gain indestructible until end of turn.
+  ; • Strike a Deal — You and target opponent each draw two cards.
+  ; (In turn order, the active player first, 121.2c.)
+  (spell
+    (choose-one
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you))) (add-ability (keyword indestructible)))))
+      (mode
+        (target o (opponents))
+        (together (for-each p (except (players) (except (opponents) o)) (draw p 2)))))))

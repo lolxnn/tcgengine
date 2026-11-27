@@ -1,0 +1,10 @@
+name: Samwise Gamgee
+oracle_id: 7ce37c26-91ea-493f-bfc3-a890d4538bc1
+layout: normal
+mana_cost: {G}{W}
+type_line: Legendary Creature — Halfling Peasant
+power/toughness: 2/2
+oracle_text:
+  Whenever another nontoken creature you control enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Sacrifice three Foods: Return target historic card from your graveyard to your hand. (Artifacts, legendaries, and Sagas are historic.)
+keywords: Food

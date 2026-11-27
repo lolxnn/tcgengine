@@ -1,0 +1,5 @@
+name: Worldspine Wurm
+oracle_id: 254f87cc-e0c2-484d-b5e8-1ea8c366990c
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): Worldspine Wurm's last ability is a triggered ability, not a replacement ability. Players can respond to this ability, for example, by trying to exile Worldspine Wurm from the graveyard before it's shuffled into a library.

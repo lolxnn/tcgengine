@@ -899,7 +899,12 @@ fn kinds_looked_back_at(abilities: &[tcg_ir::Ability], out: &mut alloc::collecti
         }
     }
     let text = alloc::format!("{abilities:?}");
-    for head in ["ThisTurn(EventPattern { kind: ", "LastTurn(EventPattern { kind: ", "nth: Some("] {
+    for head in [
+        "ThisTurn(EventPattern { kind: ",
+        "LastTurn(EventPattern { kind: ",
+        "ThisGame(EventPattern { kind: ",
+        "nth: Some(",
+    ] {
         for (i, _) in text.match_indices(head) {
             if head.starts_with("nth") {
                 // An `:nth` trigger inside a granted ability: its pattern isn't at hand, so all kinds.

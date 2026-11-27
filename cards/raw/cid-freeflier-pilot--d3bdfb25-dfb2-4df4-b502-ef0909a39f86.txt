@@ -1,0 +1,11 @@
+name: Cid, Freeflier Pilot
+oracle_id: d3bdfb25-dfb2-4df4-b502-ef0909a39f86
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Human Warrior Pilot
+power/toughness: 2/2
+oracle_text:
+  Equipment and Vehicle spells you cast cost {1} less to cast.
+  Jump — During your turn, Cid has flying.
+  {2}, {T}: Return target Equipment or Vehicle card from your graveyard to your hand.
+keywords: Jump

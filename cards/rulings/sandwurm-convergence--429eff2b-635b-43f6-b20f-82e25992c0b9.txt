@@ -1,0 +1,5 @@
+name: Sandwurm Convergence
+oracle_id: 429eff2b-635b-43f6-b20f-82e25992c0b9
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Once a creature has attacked you or a planeswalker you control, it will remain in combat even if it gains flying. Similarly, if a creature with flying enters the battlefield attacking, Sandwurm Convergence's first ability can't undo that attack.

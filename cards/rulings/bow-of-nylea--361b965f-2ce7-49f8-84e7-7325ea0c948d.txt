@@ -1,0 +1,5 @@
+name: Bow of Nylea
+oracle_id: 361b965f-2ce7-49f8-84e7-7325ea0c948d
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): You choose which mode you're using as you activate the ability.

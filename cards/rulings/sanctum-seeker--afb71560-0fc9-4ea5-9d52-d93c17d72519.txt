@@ -1,0 +1,5 @@
+name: Sanctum Seeker
+oracle_id: afb71560-0fc9-4ea5-9d52-d93c17d72519
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): In a Two-Headed Giant game, Sanctum Seeker's ability causes the opposing team to lose 2 life and you to gain 1 life.

@@ -1,0 +1,8 @@
+name: Resonating Lute
+oracle_id: 9263287d-f782-4318-9ab8-e2e5f8107f5e
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Artifact
+oracle_text:
+  Lands you control have "{T}: Add two mana of any one color. Spend this mana only to cast instant and sorcery spells."
+  {T}: Draw a card. Activate only if you have seven or more cards in your hand.

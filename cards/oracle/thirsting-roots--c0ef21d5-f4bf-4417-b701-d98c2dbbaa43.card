@@ -1,0 +1,15 @@
+(card "Thirsting Roots"
+  (oracle-id "c0ef21d5-f4bf-4417-b701-d98c2dbbaa43")
+  (cost {G})
+  (types sorcery)
+  ; Choose one —
+  ; • Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  ; • Proliferate.
+  (spell
+    (choose-one
+      (mode
+        (search c you library (and land (supertype basic)) 1)
+        (reveal c)
+        (move c :to hand)
+        (shuffle you))
+      (mode (proliferate you)))))

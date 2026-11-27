@@ -1,0 +1,8 @@
+name: Wirewood Lodge
+oracle_id: 1275653f-de4e-4fe9-aad8-88555fa11680
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {G}, {T}: Untap target Elf.

@@ -1,0 +1,7 @@
+name: Slaughter the Strong
+oracle_id: 7a3569a0-a55f-40c9-9588-92db35e26567
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Each player chooses any number of creatures they control with total power 4 or less, then sacrifices all other creatures they control.

@@ -1,0 +1,5 @@
+name: Liliana's Caress
+oracle_id: a4aec0d6-13fa-4709-b1a9-2f483f032744
+source: Scryfall rulings API
+
+- 2010-08-15 (wotc): If an opponent discards multiple cards (due to a spell, an ability, or the action of discarding down to the maximum hand size during their cleanup step), Liliana’s Caress’s ability triggers that many times.

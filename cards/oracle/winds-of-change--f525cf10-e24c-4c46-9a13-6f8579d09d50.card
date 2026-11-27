@@ -1,0 +1,9 @@
+(card "Winds of Change"
+  (oracle-id "f525cf10-e24c-4c46-9a13-6f8579d09d50")
+  (cost {R})
+  (types sorcery)
+  ; Each player shuffles the cards from their hand into their library, then draws that many cards.
+  (spell
+    (as ms (together (for-each p (players) (move (cards-in p hand) :to library))))
+    (together (for-each p (players) (shuffle p)))
+    (for-each p (players) (draw p (count (objects library (and (is ms) (owned-by p))))))))

@@ -1,0 +1,11 @@
+name: Thieving Skydiver
+oracle_id: f509ac02-f22e-4d1a-9fe1-afa96dd7806d
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Rogue
+power/toughness: 2/1
+oracle_text:
+  Kicker {X}. X can't be 0. (You may pay an additional {X} as you cast this spell.)
+  Flying
+  When this creature enters, if it was kicked, gain control of target artifact with mana value X or less. If that artifact is an Equipment, attach it to this creature.
+keywords: Kicker, Flying

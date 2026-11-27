@@ -1,0 +1,10 @@
+name: Kozilek, the Broken Reality
+oracle_id: 39f4bf0e-47d5-4ae8-a504-71acda849850
+layout: normal
+mana_cost: {9}
+type_line: Legendary Creature — Eldrazi
+power/toughness: 9/9
+oracle_text:
+  When you cast this spell, up to two target players each manifest two cards from their hands. For each card manifested this way, you draw a card. (To manifest a card, put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)
+  Other colorless creatures you control get +3/+2.
+keywords: Manifest

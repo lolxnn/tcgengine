@@ -1,0 +1,5 @@
+name: Trophy Mage
+oracle_id: 08afc0d7-192f-4ab6-b6a0-c4265cf5e225
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): Trophy Mage's ability finds an artifact card with mana value exactly 3.

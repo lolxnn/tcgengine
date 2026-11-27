@@ -1,0 +1,7 @@
+name: Disdainful Stroke
+oracle_id: 11e02134-7b1a-46a4-a89e-7539dd1efada
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell with mana value 4 or greater.

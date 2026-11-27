@@ -1,0 +1,5 @@
+name: Arabella, Abandoned Doll
+oracle_id: 7c4bbb1b-29c4-4e06-aed0-b361293a585b
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): The value of X is determined only once, as Arabella's ability resolves.

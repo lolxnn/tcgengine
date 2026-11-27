@@ -18,6 +18,19 @@ use crate::value::Value;
 pub enum Position {
     Top,
     Bottom,
+    /// 401: Nth from the top (N >= 2), or the bottom if the zone has fewer than N - 1 objects.
+    FromTop(u8),
+}
+
+impl Position {
+    /// Where an object put at `place` goes.
+    pub fn of(place: tcg_ir::Place) -> Position {
+        match place {
+            tcg_ir::Place::Top => Position::Top,
+            tcg_ir::Place::Bottom => Position::Bottom,
+            tcg_ir::Place::FromTop(n) => Position::FromTop(n),
+        }
+    }
 }
 
 /// Why an event happens (v0.5 §5.3.3; S10). Keyword actions are moves with their cause
@@ -749,7 +762,14 @@ pub struct LogEntry {
 
 impl Canon for Position {
     fn canon<S: Sink>(&self, s: &mut S) {
-        s.u8(*self as u8);
+        match self {
+            Position::Top => s.u8(0),
+            Position::Bottom => s.u8(1),
+            Position::FromTop(n) => {
+                s.u8(2);
+                s.u8(*n);
+            }
+        }
     }
 }
 

@@ -1,0 +1,10 @@
+name: Zealous Conscripts
+oracle_id: 1dae6f39-2cbd-485c-b190-017a26401fd4
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  Haste
+  When this creature enters, gain control of target permanent until end of turn. Untap that permanent. It gains haste until end of turn.
+keywords: Haste

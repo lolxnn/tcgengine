@@ -1,0 +1,9 @@
+name: Codex Shredder
+oracle_id: ef7b11ab-24e7-4e7c-91a7-920bade6e60b
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {T}: Target player mills a card. (They put the top card of their library into their graveyard.)
+  {5}, {T}, Sacrifice this artifact: Return target card from your graveyard to your hand.
+keywords: Mill

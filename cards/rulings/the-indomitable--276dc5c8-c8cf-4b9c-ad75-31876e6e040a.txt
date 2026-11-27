@@ -1,0 +1,10 @@
+name: The Indomitable
+oracle_id: 276dc5c8-c8cf-4b9c-ad75-31876e6e040a
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If The Indomitable is countered or dies after being cast from your graveyard, it returns to the graveyard. It may be cast this way again later.
+- 2023-11-10 (wotc): Once you begin casting a spell from your graveyard, it immediately moves to the stack. Players can't take any actions until you've finished casting the spell.
+- 2023-11-10 (wotc): Only tapped Pirates and tapped Vehicles count toward the casting permission from The Indomitable's last ability.
+- 2023-11-10 (wotc): The Indomitable checks if you control three or more tapped Pirates and/or Vehicles only as you begin to cast it. Once you begin to cast The Indomitable from your graveyard, it doesn't matter what happens to the tapped Pirates and/or Vehicles you control.
+- 2023-11-10 (wotc): The casting permission granted by The Indomitable's last ability doesn't change when you may cast it from your graveyard.
+- 2023-11-10 (wotc): You still pay The Indomitable's costs when casting it from your graveyard.

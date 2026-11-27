@@ -1,0 +1,7 @@
+name: Crimson Wisps
+oracle_id: e699d140-eb13-4f15-aecb-85c76e8b1b14
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): An effect that changes a permanent's colors overwrites all its old colors unless it specifically says "in addition to its other colors." For example, after Cerulean Wisps resolves, the affected creature will just be blue. It doesn't matter what colors it used to be (even if, for example, it used to be blue and black).
+- 2008-05-01 (wotc): Changing a permanent's color won't change its text. If you turn Wilt-Leaf Liege blue, it will still affect green creatures and white creatures.
+- 2008-05-01 (wotc): Colorless is not a color.

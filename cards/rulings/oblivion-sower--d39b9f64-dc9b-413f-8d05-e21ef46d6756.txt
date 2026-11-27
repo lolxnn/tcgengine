@@ -1,0 +1,6 @@
+name: Oblivion Sower
+oracle_id: d39b9f64-dc9b-413f-8d05-e21ef46d6756
+source: Scryfall rulings API
+
+- 2015-08-25 (wotc): Cards that are face down in exile have no characteristics. Such cards can't be put onto the battlefield with Oblivion Sower's ability.
+- 2015-08-25 (wotc): Oblivion Sower's ability allows you to put any land cards the player owns from exile onto the battlefield, regardless of how those cards were exiled.

@@ -1,0 +1,9 @@
+(card "Wirewood Lodge"
+  (oracle-id "1275653f-de4e-4fe9-aad8-88555fa11680")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {G}, {T}: Untap target Elf.
+  (activated (cost {G} (tap))
+    (target t (permanents (subtype elf)))
+    (untap t)))

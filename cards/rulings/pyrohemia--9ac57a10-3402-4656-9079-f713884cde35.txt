@@ -1,0 +1,7 @@
+name: Pyrohemia
+oracle_id: 9ac57a10-3402-4656-9079-f713884cde35
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Each activation is considered a new damage effect. An activation can only be 1 point of damage.
+- 2011-06-01 (wotc): It will stay on the battlefield if there is a creature that is put into the graveyard during the end step. This is because this ability will not trigger at all if there is at least one creature on the battlefield as the end step begins.
+- 2011-06-01 (wotc): Note that "until end of turn" effects wear off after "at the beginning of the end step" triggered abilities, so an artifact that animates until end of turn can keep this on the battlefield.

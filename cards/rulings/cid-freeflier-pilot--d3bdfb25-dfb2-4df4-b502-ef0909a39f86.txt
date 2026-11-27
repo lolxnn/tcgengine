@@ -1,0 +1,6 @@
+name: Cid, Freeflier Pilot
+oracle_id: d3bdfb25-dfb2-4df4-b502-ef0909a39f86
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): The cost reduction applies only to generic mana in the total cost of Equipment and Vehicle spells you cast.
+- 2025-06-06 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying (such as a flashback cost), add any cost increases (such as kicker costs), then apply any cost reductions (such as that of Cid's first ability). The mana value of the spell is determined by only its mana cost, no matter what the total cost to cast that spell was.

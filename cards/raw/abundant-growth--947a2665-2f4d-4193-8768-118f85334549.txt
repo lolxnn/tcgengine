@@ -1,0 +1,10 @@
+name: Abundant Growth
+oracle_id: 947a2665-2f4d-4193-8768-118f85334549
+layout: normal
+mana_cost: {G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  When this Aura enters, draw a card.
+  Enchanted land has "{T}: Add one mana of any color."
+keywords: Enchant

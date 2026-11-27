@@ -1,0 +1,11 @@
+(card "Earthshaker Dreadmaw"
+  (oracle-id "454cbc6a-b7f0-445e-842c-5db267917a18")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, draw a card for each other Dinosaur you control.
+  (triggered (enters x (is this))
+    (draw you (count (permanents (and (subtype dinosaur) other (controlled-by you)))))))

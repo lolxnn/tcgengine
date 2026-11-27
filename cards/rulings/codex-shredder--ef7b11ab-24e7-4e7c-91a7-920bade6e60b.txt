@@ -1,0 +1,5 @@
+name: Codex Shredder
+oracle_id: ef7b11ab-24e7-4e7c-91a7-920bade6e60b
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): You choose the target of Codex Shredder's last ability before paying its costs, so you can't return Codex Shredder to your hand this way.

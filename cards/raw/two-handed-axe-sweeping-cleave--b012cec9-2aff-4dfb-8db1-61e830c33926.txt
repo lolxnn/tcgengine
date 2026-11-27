@@ -1,0 +1,16 @@
+name: Two-Handed Axe // Sweeping Cleave
+oracle_id: b012cec9-2aff-4dfb-8db1-61e830c33926
+layout: adventure
+faces: 2
+face 1: Two-Handed Axe
+  mana_cost: {2}{R}
+  type_line: Artifact — Equipment
+  oracle_text:
+    Whenever equipped creature attacks, double its power until end of turn.
+    Equip {1}{R}
+face 2: Sweeping Cleave
+  mana_cost: {1}{R}
+  type_line: Instant — Adventure
+  oracle_text:
+    Target creature you control gains double strike until end of turn. (Then exile this card. You may cast the artifact later from exile.)
+keywords: Equip, Double

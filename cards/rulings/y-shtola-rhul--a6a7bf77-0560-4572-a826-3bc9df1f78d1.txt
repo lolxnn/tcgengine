@@ -1,0 +1,8 @@
+name: Y'shtola Rhul
+oracle_id: a6a7bf77-0560-4572-a826-3bc9df1f78d1
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Abilities that trigger "at the beginning of [your/the] end step" will trigger at the beginning of each of your additional end steps as well.
+- 2025-06-06 (wotc): Additional end steps don't come with any other additional steps (such as cleanup). Damage marked on permanents won't be removed until you actually get to the cleanup step (which will happen after your second end step), and "until end of turn" and "this turn" effects won't end until the cleanup step either.
+- 2025-06-06 (wotc): If a permanent with an ability that triggers "at the beginning of the end step" enters during your first end step, that ability won't trigger during that end step, but it will trigger during your second end step. Likewise, if a delayed triggered ability that triggers "at the beginning of the next end step" is created during your first end step, that ability will trigger during your second end step.
+- 2025-06-06 (wotc): If the target creature is an illegal target as Y'shtola Rhul's ability tries to resolve, it won't resolve and none of its effects will happen. There won't be an additional end step.

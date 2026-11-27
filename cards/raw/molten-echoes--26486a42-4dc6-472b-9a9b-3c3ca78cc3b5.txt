@@ -1,0 +1,8 @@
+name: Molten Echoes
+oracle_id: 26486a42-4dc6-472b-9a9b-3c3ca78cc3b5
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose a creature type.
+  Whenever a nontoken creature you control of the chosen type enters, create a token that's a copy of that creature. That token gains haste. Exile it at the beginning of the next end step.

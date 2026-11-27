@@ -1,0 +1,9 @@
+(card "Mutilate"
+  (oracle-id "698e79ec-c2bc-4973-a095-f3c57b50e39c")
+  (cost {2}{B}{B})
+  (types sorcery)
+  ; All creatures get -1/-1 until end of turn for each Swamp you control.
+  ; (Counted once on resolution; only the creatures there then are affected: ruling, 611.2c.)
+  (spell
+    (let n (count (permanents (and (subtype swamp) (controlled-by you)))))
+    (effect :end-of-turn (affect (permanents creature) (modify-pt (- 0 n) (- 0 n))))))

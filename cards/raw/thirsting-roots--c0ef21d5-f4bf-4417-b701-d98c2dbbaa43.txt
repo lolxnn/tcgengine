@@ -1,0 +1,10 @@
+name: Thirsting Roots
+oracle_id: c0ef21d5-f4bf-4417-b701-d98c2dbbaa43
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  • Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate

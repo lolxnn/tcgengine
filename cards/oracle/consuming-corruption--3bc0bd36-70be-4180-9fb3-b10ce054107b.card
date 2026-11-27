@@ -1,0 +1,10 @@
+(card "Consuming Corruption"
+  (oracle-id "3bc0bd36-70be-4180-9fb3-b10ce054107b")
+  (cost {B}{B})
+  (types instant)
+  ; Consuming Corruption deals X damage to target creature or planeswalker and you gain X life, where X is the number of Swamps you control.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (let n (count (permanents (and (subtype swamp) (controlled-by you)))))
+    (damage this n t)
+    (gain-life you n)))

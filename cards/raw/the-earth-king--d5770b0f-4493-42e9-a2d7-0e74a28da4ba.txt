@@ -1,0 +1,9 @@
+name: The Earth King
+oracle_id: d5770b0f-4493-42e9-a2d7-0e74a28da4ba
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Human Noble Ally
+power/toughness: 2/2
+oracle_text:
+  When The Earth King enters, create a 4/4 green Bear creature token.
+  Whenever one or more creatures you control with power 4 or greater attack, search your library for up to that many basic land cards, put them onto the battlefield tapped, then shuffle.

@@ -1,0 +1,21 @@
+(card "Outpost Siege"
+  (oracle-id "ebb24fc7-dc71-4712-8c2a-b5920f78e55d")
+  (cost {3}{R})
+  (types enchantment)
+  ; As this enchantment enters, choose Khans or Dragons.
+  ; (The anchor word is remembered as a number: 1 Khans, 2 Dragons; 614.12c.)
+  (static (replace (enters h (is this))
+    (as-enters (choose-number k :by you :max 1) (remember (+ k 1)))))
+  ; • Khans — At the beginning of your upkeep, exile the top card of your library. Until end of turn, you may play that card.
+  ; (614.12c: as long as Khans was chosen, this permanent has the ability.)
+  (hidden khans
+    (triggered (step-begins upkeep :of you)
+      (as e (exile (top-of-library you 1)))
+      (effect :end-of-turn (affect e (may-play)))))
+  (static :if (= (chosen) 1) (affect this (grant-own khans)))
+  ; • Dragons — Whenever a creature you control leaves the battlefield, this enchantment deals 1 damage to any target.
+  (hidden dragons
+    (triggered (moves x (and creature (controlled-by you)) :from battlefield)
+      (target t any-target)
+      (damage this 1 t)))
+  (static :if (= (chosen) 2) (affect this (grant-own dragons))))

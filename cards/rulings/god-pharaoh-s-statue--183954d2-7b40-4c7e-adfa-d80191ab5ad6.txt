@@ -1,0 +1,6 @@
+name: God-Pharaoh's Statue
+oracle_id: 183954d2-7b40-4c7e-adfa-d80191ab5ad6
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): In a Two-Headed Giant game, the last ability of God-Pharaoh's Statue causes the opposing team to lose 2 life.
+- 2019-05-03 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases (such as that of God-Pharaoh's Statue's first ability), then apply any cost reductions. The mana value of the spell remains unchanged, no matter what the total cost to cast it was.

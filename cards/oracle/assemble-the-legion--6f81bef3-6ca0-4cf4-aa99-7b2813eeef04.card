@@ -1,0 +1,10 @@
+(card "Assemble the Legion"
+  (oracle-id "6f81bef3-6ca0-4cf4-aa99-7b2813eeef04")
+  (cost {3}{R}{W})
+  (types enchantment)
+  ; At the beginning of your upkeep, put a muster counter on this enchantment. Then create a 1/1 red and white Soldier creature token with haste for each muster counter on this enchantment.
+  ; (Ruling: if it has left, the counters it had as it last existed, 608.2h.)
+  (triggered (step-begins upkeep :of you)
+    (put-counters this muster 1)
+    (create-tokens (counters this muster)
+      (token "Soldier" (types creature) (subtypes soldier) (colors red white) (pt 1 1) (keyword haste)))))

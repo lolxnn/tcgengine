@@ -1,0 +1,14 @@
+(card "Brago, King Eternal"
+  (oracle-id "fcb0c7db-bd07-4c25-b7f8-b6c207e4f6be")
+  (cost {2}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit noble)
+  (pt 2 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever Brago deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (target t (permanents (and (not land) (controlled-by you))) :any-number)
+    (as e (exile t))
+    (move e :to battlefield)))

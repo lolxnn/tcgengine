@@ -1,0 +1,5 @@
+name: Manamorphose
+oracle_id: 89c83a6d-f6c8-4984-a888-0db62dfb93b1
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): You choose which color or colors of mana to add before you draw a card.

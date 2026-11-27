@@ -1,0 +1,23 @@
+(card "God-Eternal Oketra"
+  (oracle-id "3b03358d-f87e-4939-afc9-5ee3f044146a")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie god)
+  (pt 3 6)
+  ; Double strike
+  (keyword double-strike)
+  ; Whenever you cast a creature spell, create a 4/4 black Zombie Warrior creature token with vigilance.
+  (triggered (casts s creature :by you)
+    (create-tokens 1 (token "Zombie Warrior" (types creature) (subtypes zombie warrior) (colors black) (pt 4 4) (keyword vigilance))))
+  ; When God-Eternal Oketra dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.
+  ; (Only if it's still where it went: a card that left that zone is a new object, 400.7, ruling.
+  ; With fewer than two cards in the library it goes on the bottom, ruling.)
+  (triggered (dies x (is this))
+    (let card (new-object x))
+    (if (holds card (in-zone graveyard))
+      (may :by you (move card :to library :position 3))))
+  (triggered (moves x (is this) :from battlefield :to exile)
+    (let card (new-object x))
+    (if (holds card (in-zone exile))
+      (may :by you (move card :to library :position 3)))))

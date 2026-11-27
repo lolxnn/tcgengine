@@ -224,7 +224,9 @@ gift itself is written out: first in the `(spell …)`, or an enters trigger. Se
 targets that depend on it are computed `:count`s (Galadriel's Dismissal). **Ascend** (702.131):
 `(keyword ascend)` on a permanent, `(ascend)` first in the `(spell …)` of an instant or sorcery; "if you
 have the city's blessing" is `(has-city-blessing you)`. **Discover N** is `(discover N)`. The top of the
-library: `look-at-top`, `reveal-top`, `cast-from-top PRED`, `lands-from-top`, all on players.
+library: `look-at-top`, `reveal-top`, `cast-from-top PRED`, `lands-from-top`, all on players. "Nth from the top" is
+`(move X :to library :position N)`: never move the top cards off and back (400.5). "This game" counts: `(this-game PATTERN)`.
+`(was X …)` has last known information only for what left the battlefield, the stack, a graveyard or exile.
 **Improvise**, **sunburst**, **vanishing N**, **melee** are `(keyword …)`; **multikicker** is
 `(keyword multikicker {2})` with `(times-kicked)`; **converge** is `(colors-spent this)`. "Whenever/if
 you put counters" is `:by you` on `counters-put` and `player-counters-put`; once per permanent with the

@@ -1,0 +1,9 @@
+(card "Manamorphose"
+  (oracle-id "89c83a6d-f6c8-4984-a888-0db62dfb93b1")
+  (cost {1}{R/G})
+  (types instant)
+  ; Add two mana in any combination of colors.
+  ; Draw a card.
+  (spell
+    (for-each i 2 (add-mana you (one-of W U B R G)))
+    (draw you 1)))

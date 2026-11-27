@@ -1,0 +1,12 @@
+(card "Conclave Mentor"
+  (oracle-id "a2fe5937-212c-4e71-8d6e-f408b38100aa")
+  (cost {G}{W})
+  (types creature)
+  (subtypes centaur cleric)
+  (pt 2 2)
+  ; If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on that creature instead.
+  (static (replace (counters-put x (and creature (controlled-by you)) :kind +1/+1 :amount n)
+            (modify (amount (+ n 1)))))
+  ; When this creature dies, you gain life equal to its power.
+  ; (Its power as it last existed on the battlefield: ruling.)
+  (triggered (dies x (is this)) (gain-life you (power x))))

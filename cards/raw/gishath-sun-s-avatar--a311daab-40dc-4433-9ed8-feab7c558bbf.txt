@@ -1,0 +1,10 @@
+name: Gishath, Sun's Avatar
+oracle_id: a311daab-40dc-4433-9ed8-feab7c558bbf
+layout: normal
+mana_cost: {5}{R}{G}{W}
+type_line: Legendary Creature — Dinosaur Avatar
+power/toughness: 7/6
+oracle_text:
+  Vigilance, trample, haste
+  Whenever Gishath deals combat damage to a player, reveal that many cards from the top of your library. Put any number of Dinosaur creature cards from among them onto the battlefield and the rest on the bottom of your library in a random order.
+keywords: Vigilance, Haste, Trample

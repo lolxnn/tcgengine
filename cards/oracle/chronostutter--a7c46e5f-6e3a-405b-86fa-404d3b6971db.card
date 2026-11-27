@@ -5,7 +5,4 @@
   ; Put target creature into its owner's library second from the top.
   (spell
     (target t (permanents creature))
-    ; (Put on top, then the card that was on top is put above it: with no other card it stays on top.)
-    (let above (top-of-library (owner-of t) 1))
-    (move t :to library)
-    (move above :to library)))
+    (move t :to library :position 2)))

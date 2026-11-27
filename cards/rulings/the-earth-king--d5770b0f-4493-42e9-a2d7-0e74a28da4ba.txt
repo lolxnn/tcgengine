@@ -1,0 +1,5 @@
+name: The Earth King
+oracle_id: d5770b0f-4493-42e9-a2d7-0e74a28da4ba
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): The Earth King's second ability counts the number of creatures with power 4 or greater you attack with when the ability triggers. Even if some or all of those creatures are no longer attacking or no longer have power 4 or greater when the ability resolves, they still count towards how many lands you can search for.

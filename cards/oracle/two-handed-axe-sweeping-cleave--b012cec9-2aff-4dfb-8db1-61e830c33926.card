@@ -1,0 +1,20 @@
+(card "Two-Handed Axe"
+  (oracle-id "b012cec9-2aff-4dfb-8db1-61e830c33926")
+  (cost {2}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature attacks, double its power until end of turn.
+  (triggered (attacks x (is (enchanted)))
+    (let n (power x))
+    (effect :end-of-turn (affect x (modify-pt n 0))))
+  ; Equip {1}{R}
+  (activated (cost {1}{R}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  ; Sweeping Cleave {1}{R} — Instant — Adventure
+  (adventure "Sweeping Cleave"
+    (cost {1}{R})
+    (types instant)
+    (subtypes adventure)
+    ; Target creature you control gains double strike until end of turn. (Then exile this card. You may cast the artifact later from exile.)
+    (spell
+      (target t (permanents (and creature (controlled-by you))))
+      (effect :end-of-turn (affect t (add-ability (keyword double-strike)))))))

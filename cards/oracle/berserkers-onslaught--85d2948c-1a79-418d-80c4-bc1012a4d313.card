@@ -1,0 +1,8 @@
+(card "Berserkers' Onslaught"
+  (oracle-id "85d2948c-1a79-418d-80c4-bc1012a4d313")
+  (cost {3}{R}{R})
+  (types enchantment)
+  ; Attacking creatures you control have double strike.
+  (static
+    (affect (permanents (and creature attacking (controlled-by you)))
+      (add-ability (keyword double-strike)))))

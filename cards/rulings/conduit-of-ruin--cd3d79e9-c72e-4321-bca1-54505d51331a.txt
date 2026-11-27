@@ -1,0 +1,13 @@
+name: Conduit of Ruin
+oracle_id: cd3d79e9-c72e-4321-bca1-54505d51331a
+source: Scryfall rulings API
+
+- 2015-08-25 (wotc): Conduit of Ruin's last ability can't reduce the amount of colored mana you pay for a spell. It reduces only the generic component of that mana cost.
+- 2015-08-25 (wotc): Conduit of Ruin's last ability doesn't change the mana cost or mana value of any spell. It changes only the total cost you actually pay.
+- 2015-08-25 (wotc): Conduit of Ruin's last ability will look at the entire turn, even if Conduit of Ruin wasn't on the battlefield for some of it. Notably, if you cast Conduit of Ruin in a turn, then no other creature spell you cast that turn can be your first.
+- 2015-08-25 (wotc): If the first creature spell you cast in a turn has converge, you can't ignore the cost reduction of Conduit of Ruin's last ability in order to spend more colors of mana.
+- 2015-08-25 (wotc): If the first creature spell you cast in a turn has {X} in its mana cost, you choose the value of X before calculating the spell's total cost. For example, if the first creature spell you cast in a turn has a mana cost of {X}{G}, you could choose 2 as the value of X and pay {G} to cast the spell.
+- 2015-08-25 (wotc): If there are additional costs to cast a spell, or if the cost to cast a spell is increased by an effect, apply those increases before applying cost reductions.
+- 2015-08-25 (wotc): If you control more than one Conduit of Ruin, the last ability of each of them applies only to the first creature spell you cast each turn, not to different spells; the first creature spell you cast each turn will cost {4} less.
+- 2015-08-25 (wotc): The cost reduction can apply to alternative costs (such as dash costs).
+- 2015-08-25 (wotc): The first creature spell you cast each turn doesn't necessarily have to be the first spell you cast. You could cast a sorcery spell and then cast a creature spell that would get the discount.

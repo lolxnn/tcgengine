@@ -1,0 +1,5 @@
+name: Force of Despair
+oracle_id: 0f2d038e-6dab-4352-9ba7-ed9e063bb304
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): Force of Despair destroys all permanents that entered the battlefield this turn and are currently creatures. It doesn’t matter whether they were creatures as they entered the battlefield.

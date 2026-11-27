@@ -1,0 +1,7 @@
+name: Vraska's Fall
+oracle_id: 33fd9192-3e9b-4d3a-92aa-06de29d449df
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Each opponent sacrifices a creature or planeswalker of their choice and gets a poison counter.

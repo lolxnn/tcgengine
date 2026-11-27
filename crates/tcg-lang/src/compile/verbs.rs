@@ -35,12 +35,13 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         Ok(e)
     };
     Ok(match head {
-        //: (move OBJECTS :to ZONE [:position top|bottom] [:under P] [:tapped] [:attacking] [:attacks TARGET]
+        //: (move OBJECTS :to ZONE [:position top|bottom|N] [:under P] [:tapped] [:attacking] [:attacks TARGET]
         //:   [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile|mill])
         //: Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4; `:attacking` and
         //: `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too
-        //: (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). `as` binds the
-        //: objects they became.
+        //: (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library,
+        //: `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the
+        //: top"): no other card moves (400.5). `as` binds the objects they became.
         "move" => {
             let to = zone(
                 named
@@ -56,7 +57,10 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 Some(v) => match v.atom() {
                     Some("top") => Place::Top,
                     Some("bottom") => Place::Bottom,
-                    _ => return err(v, ":position top or :position bottom"),
+                    Some(n) if to == ZoneName::Library && n.parse::<u8>().is_ok_and(|n| n >= 2) => {
+                        Place::FromTop(n.parse().unwrap_or(2))
+                    }
+                    _ => return err(v, ":position top, bottom, or N >= 2 (Nth from the top of a library)"),
                 },
             };
             let under = match named.get("under").copied().flatten() {

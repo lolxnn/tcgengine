@@ -1,0 +1,15 @@
+(card "Animist's Awakening"
+  (oracle-id "6f1bfe50-b61a-4fdd-963c-40d59117bdf4")
+  (cost {X}{G})
+  (types sorcery)
+  ; Reveal the top X cards of your library. Put all land cards from among them onto the battlefield tapped and the rest on the bottom of your library in a random order.
+  ; Spell mastery — If there are two or more instant and/or sorcery cards in your graveyard, untap those lands.
+  (spell
+    (let top (top-of-library you x))
+    (reveal top)
+    (as ls (move (objects library (and (is top) land)) :to battlefield :tapped))
+    (let rest (objects library (and (is top) (not land))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)
+    (if (>= (count (cards-in you graveyard (or instant sorcery))) 2)
+      (untap ls))))

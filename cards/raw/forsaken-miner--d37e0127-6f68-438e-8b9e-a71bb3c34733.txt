@@ -1,0 +1,9 @@
+name: Forsaken Miner
+oracle_id: d37e0127-6f68-438e-8b9e-a71bb3c34733
+layout: normal
+mana_cost: {B}
+type_line: Creature — Skeleton Rogue
+power/toughness: 2/2
+oracle_text:
+  This creature can't block.
+  Whenever you commit a crime, you may pay {B}. If you do, return this card from your graveyard to the battlefield. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)

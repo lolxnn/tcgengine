@@ -1,0 +1,5 @@
+name: Greater Auramancy
+oracle_id: e6e888ea-9935-4df2-a344-c54637e55f43
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): If you have two on the battlefield, they’ll each grant the other one shroud.

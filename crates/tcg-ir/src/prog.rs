@@ -325,6 +325,9 @@ pub enum Expr {
     ThisTurn(Box<EventPattern>),
     /// How many events matching the pattern happened during the previous turn (Werewolves).
     LastTurn(Box<EventPattern>),
+    /// How many events matching the pattern happened this game ("you've cast another spell named
+    /// Approach of the Second Sun this game").
+    ThisGame(Box<EventPattern>),
     /// 506.2: the defending player: the player an attacking `this` attacks (or whose planeswalker
     /// it attacks); otherwise the only defending player (two players, attack left or right).
     DefendingPlayer,
@@ -439,6 +442,8 @@ pub enum Expr {
 pub enum Place {
     Top,
     Bottom,
+    /// 401: Nth from the top of a library (N >= 2); on the bottom if it has fewer than N - 1 cards.
+    FromTop(u8),
 }
 
 /// Why a move happens, when the CR distinguishes it (v0.5 §5.3.1: keyword actions are lowered to

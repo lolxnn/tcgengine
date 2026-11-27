@@ -1,0 +1,11 @@
+name: Hazel's Brewmaster
+oracle_id: e8180024-1979-4677-9a0d-e08d4b7c825a
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Squirrel Warlock
+power/toughness: 3/4
+oracle_text:
+  Menace
+  Whenever this creature enters or attacks, exile up to one target card from a graveyard and create a Food token.
+  Foods you control have all activated abilities of all creature cards exiled with this creature.
+keywords: Food, Menace

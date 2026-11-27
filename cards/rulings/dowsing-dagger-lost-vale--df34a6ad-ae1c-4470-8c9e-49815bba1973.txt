@@ -1,0 +1,5 @@
+name: Dowsing Dagger // Lost Vale
+oracle_id: df34a6ad-ae1c-4470-8c9e-49815bba1973
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Attacking with an equipped creature doesn't cause Equipment attached to it to become tapped. Dowsing Dagger will normally be untapped when it transforms into Lost Vale.

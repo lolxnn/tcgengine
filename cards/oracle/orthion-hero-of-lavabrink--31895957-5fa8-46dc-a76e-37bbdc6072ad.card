@@ -1,0 +1,19 @@
+(card "Orthion, Hero of Lavabrink"
+  (oracle-id "31895957-5fa8-46dc-a76e-37bbdc6072ad")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 3)
+  ; {1}{R}, {T}: Create a token that's a copy of another target creature you control. It gains haste. Sacrifice it at the beginning of the next end step. Activate only as a sorcery.
+  (activated (cost {1}{R} (tap)) :sorcery
+    (target c (permanents (and creature (controlled-by you) other)))
+    (as t (create-token-copy c))
+    (effect :forever (affect t (add-ability (keyword haste))))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you))))))
+  ; {6}{R}{R}{R}, {T}: Create five tokens that are copies of another target creature you control. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.
+  (activated (cost {6}{R}{R}{R} (tap)) :sorcery
+    (target c (permanents (and creature (controlled-by you) other)))
+    (as t (create-token-copy c :count 5))
+    (effect :forever (affect t (add-ability (keyword haste))))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you)))))))

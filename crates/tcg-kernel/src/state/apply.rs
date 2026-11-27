@@ -1311,6 +1311,8 @@ impl State {
         match position {
             Position::Top => list.push(new_id),
             Position::Bottom => list.insert(0, new_id),
+            // (The top is the end of the list.)
+            Position::FromTop(n) => list.insert(list.len().saturating_sub(usize::from(n.max(1)) - 1), new_id),
         }
         Ok(new_id)
     }

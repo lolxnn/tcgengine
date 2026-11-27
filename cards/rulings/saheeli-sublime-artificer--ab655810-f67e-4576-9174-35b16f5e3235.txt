@@ -1,0 +1,12 @@
+name: Saheeli, Sublime Artificer
+oracle_id: ab655810-f67e-4576-9174-35b16f5e3235
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): If an effect begins to apply to the target artifact before it becomes a copy of another permanent, that effect will continue to apply.
+- 2019-05-03 (wotc): If the target artifact becomes a creature the same turn it enters the battlefield, you can't attack with it or use any of its {T} abilities unless it has haste.
+- 2019-05-03 (wotc): If the target artifact copies a permanent that's copying something else, it will become whatever the target is copying.
+- 2019-05-03 (wotc): If the target artifact is an Equipment attached to a creature and it becomes a copy of a non-Equipment permanent, it becomes unattached. If it becomes a copy of an Equipment, it remains attached.
+- 2019-05-03 (wotc): If the target artifact isn't an Equipment and becomes a copy of an Equipment, it'll become unattached when it becomes a non-Equipment artifact again.
+- 2019-05-03 (wotc): Saheeli's first ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2019-05-03 (wotc): Saheeli's loyalty ability causes the target artifact to copy the printed values of the target permanent, plus any copy effects that have been applied to it. It won't copy counters on that permanent or effects that have changed its power, toughness, types, color, or so on. Notably, it won't copy effects that made the target permanent become a creature.
+- 2019-05-03 (wotc): The target artifact is an artifact in addition to whatever types the second target has, and this exception is copiable. If something else copies the artifact later in the turn, that copy also will be an artifact.

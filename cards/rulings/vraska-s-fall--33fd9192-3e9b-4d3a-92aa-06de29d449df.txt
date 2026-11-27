@@ -1,0 +1,5 @@
+name: Vraska's Fall
+oracle_id: 33fd9192-3e9b-4d3a-92aa-06de29d449df
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): Each opponent gets a poison counter even if they can't sacrifice any permanents.

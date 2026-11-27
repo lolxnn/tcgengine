@@ -47,6 +47,7 @@ abilities/keywords/BargainTest.java::testCantBargainOn7ManaGlutton
 abilities/keywords/BargainTest.java::testCantBargainWithRestriction
 abilities/keywords/BargainTest.java::testNoBargainOn7ManaGlutton
 abilities/keywords/BattleCryTest.java::testBoostDurationNotNextTurn
+abilities/keywords/BestowTest.java::bestowCheckForCorrectCMC
 abilities/keywords/BestowTest.java::bestowEnchantmentBecomesCreature
 abilities/keywords/BestowTest.java::bestowMogissWarhound
 abilities/keywords/BestowTest.java::bestowStaysEnchantment
@@ -96,6 +97,7 @@ abilities/keywords/FlashbackTest.java::testFlashbackAncestralVision
 abilities/keywords/FlashbackTest.java::testFlashbackReturnToHandAndCastAgain
 abilities/keywords/FlashbackTest.java::testSnapcasterMageWithBlaze
 abilities/keywords/FlashbackTest.java::testSnapcasterMageWithBuyback
+abilities/keywords/FlashbackTest.java::testSnapcasterMageWithFracturingGust
 abilities/keywords/FlashbackTest.java::testSnapcasterMageWithRepeal
 abilities/keywords/ForetellTest.java::testForetellKeyword
 abilities/keywords/ForetellTest.java::testForetoldCastSameTurnAsForetold
@@ -250,6 +252,7 @@ abilities/oneshot/destroy/UnlicensedDisintegrationTest.java::testDestroyCreature
 abilities/oneshot/exile/CelestialPurgeTest.java::testExileWorks
 abilities/oneshot/exile/FiendHunterTest.java::testExileAndReturnWorks
 abilities/oneshot/exile/FiendHunterTest.java::testExileWorks
+abilities/oneshot/exile/OblivionSowerTest.java::testPlayLandsFromExile
 abilities/oneshot/sacrifice/ProtectionSacrificeTest.java::gethVerdictVersusProtectionFromBlack
 abilities/optional/IdentityThiefTests.java::shouldExileIfAbilityChosen
 abilities/optional/IdentityThiefTests.java::shouldntExileIfAbilityDeclined
@@ -331,6 +334,7 @@ continuous/MarchOfTheMachinesTest.java::testArtifactsRevertBack
 continuous/MarchOfTheMachinesTest.java::testLiquimetalCoatingLandIsDestroyed
 continuous/MarchOfTheMachinesTest.java::testNonCreatureArtifactsBecomeCreatures
 continuous/MarchOfTheMachinesTest.java::testZeroCostIsDestroyed
+continuous/MasterOfThePearlTridentTest.java::testLooseAndGainControl
 continuous/MasterOfThePearlTridentTest.java::testLordAbility
 continuous/MasterOfThePearlTridentTest.java::testLordAbilityGone
 continuous/MasterOfThePearlTridentTest.java::testTurnToFrog
@@ -710,6 +714,7 @@ single/eld/BarteredCowTest.java::testDiscardTrigger
 single/eld/BarteredCowTest.java::testDiscardTriggerWithTorturedExistence
 single/eld/DoomForetoldTest.java::test_Simple_OpponentCantSacrifice
 single/eld/DoomForetoldTest.java::test_Simple_Sac_It
+single/eld/EscapeToTheWildsTest.java::test_MayPlayUntilEndOfYourNextTurn_AndAdditionalLand
 single/eld/RobberOfTheRichTest.java::testRobber
 single/eld/RobberOfTheRichTest.java::testRobberWithOtherRogue
 single/eld/TorbranThaneOfRedFellTest.java::basicTest
@@ -873,6 +878,8 @@ single/m21/ChandrasPyrelingTest.java::boostAndGetDoubleStrike
 single/m21/ChromeReplicatorTest.java::controlTwoSameLands
 single/m21/ChromeReplicatorTest.java::controlTwoSameNonTokens
 single/m21/ChromeReplicatorTest.java::controlTwoSameTokens
+single/m21/ConclaveMentorTest.java::diesTrigger
+single/m21/ConclaveMentorTest.java::testIncreaseCounters
 single/m21/CrashThroughTest.java::crashThrough
 single/m21/DaybreakChargerTest.java::etbTrigger
 single/m21/ElderGargarothTest.java::createToken
@@ -1212,6 +1219,7 @@ single/uds/UrzasIncubatorTest.java::testEldraziCostReductionWastesRequirement
 single/ulg/NoMercyTest.java::testDamageTrigger
 single/usg/PlanarVoidTest.java::doesntTriggerForItself
 single/usg/PlanarVoidTest.java::triggersForOthers
+single/war/KioraTest.java::kioraUntapLand
 single/who/TraverseEternityTest.java::test_greatest_3
 single/who/WeepingAngelTests.java::testCreatureTypeRegain
 single/woe/AshPartyCrasherTest.java::celebrationBearThenItself

@@ -1054,12 +1054,20 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     }
                     _ => None,
                 };
-                let want = casting.pop_front().or_else(|| targets[pl.0 as usize].pop_front()).or_else(|| {
-                    if from_choice.is_some() {
-                        choices[pl.0 as usize].pop_front();
-                    }
-                    from_choice
-                });
+                // A scripted card name isn't spent on a slot only players can fill: XMage asks
+                // "target opponent" unscripted, and the names are for a later choice (Oblivion
+                // Sower's lands, scripted with addTarget).
+                let players_only = legal.iter().all(|r| !matches!(r, Response::Target(TargetChoice::Object(_))));
+                let keep = players_only && matches!(targets[pl.0 as usize].front(), Some(Tgt::Card(_)));
+                let want = casting
+                    .pop_front()
+                    .or_else(|| if keep { None } else { targets[pl.0 as usize].pop_front() })
+                    .or_else(|| {
+                        if from_choice.is_some() {
+                            choices[pl.0 as usize].pop_front();
+                        }
+                        from_choice
+                    });
                 // A skip for a slot we don't ask (an "any number" slot with no candidates, which
                 // XMage asks anyway: Graceful Takedown with no enchanted creature): when the next
                 // scripted target is legal here, the skip was that slot's.

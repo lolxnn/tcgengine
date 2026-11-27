@@ -1,0 +1,7 @@
+name: Mutilate
+oracle_id: 698e79ec-c2bc-4973-a095-f3c57b50e39c
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Sorcery
+oracle_text:
+  All creatures get -1/-1 until end of turn for each Swamp you control.

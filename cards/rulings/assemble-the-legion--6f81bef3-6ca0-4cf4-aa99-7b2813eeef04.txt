@@ -1,0 +1,5 @@
+name: Assemble the Legion
+oracle_id: 6f81bef3-6ca0-4cf4-aa99-7b2813eeef04
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): If Assemble the Legion isn't on the battlefield when its ability resolves, use the number of muster counters it had when it was last on the battlefield to determine how many Soldier tokens to create.

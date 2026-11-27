@@ -1,0 +1,5 @@
+name: Abundant Growth
+oracle_id: 947a2665-2f4d-4193-8768-118f85334549
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): The enchanted land retains any other abilities it has. Activating one of the land's activated abilities won't cause the other(s) to be activated.

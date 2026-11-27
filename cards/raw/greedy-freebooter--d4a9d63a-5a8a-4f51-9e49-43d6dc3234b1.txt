@@ -1,0 +1,9 @@
+name: Greedy Freebooter
+oracle_id: d4a9d63a-5a8a-4f51-9e49-43d6dc3234b1
+layout: normal
+mana_cost: {B}
+type_line: Creature — Human Pirate
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, scry 1 and create a Treasure token. (To scry 1, look at the top card of your library. You may put that card on the bottom. A Treasure token is an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure, Scry

@@ -1,0 +1,11 @@
+name: Diregraf Captain
+oracle_id: 70de24d9-c585-4bf6-ac2c-c5b4b7aa298c
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Creature — Zombie Soldier
+power/toughness: 2/2
+oracle_text:
+  Deathtouch
+  Other Zombie creatures you control get +1/+1.
+  Whenever another Zombie you control dies, target opponent loses 1 life.
+keywords: Deathtouch

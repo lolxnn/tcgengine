@@ -1,0 +1,5 @@
+name: Gishath, Sun's Avatar
+oracle_id: a311daab-40dc-4433-9ed8-feab7c558bbf
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If you have fewer cards in your library than the amount of damage Gishath deals, you reveal the cards you have. Because you're not drawing cards, you don't lose the game.

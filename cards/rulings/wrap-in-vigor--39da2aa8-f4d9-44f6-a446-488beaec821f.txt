@@ -1,0 +1,5 @@
+name: Wrap in Vigor
+oracle_id: 39da2aa8-f4d9-44f6-a446-488beaec821f
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): Wrap in Vigor sets up a separate regeneration shield on each creature you control at the time it resolves.

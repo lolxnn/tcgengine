@@ -1,0 +1,6 @@
+(card "Brilliant Restoration"
+  (oracle-id "9584a8ae-2aba-42b8-8983-0467d6bd5698")
+  (cost {3}{W}{W}{W}{W})
+  (types sorcery)
+  ; Return all artifact and enchantment cards from your graveyard to the battlefield.
+  (spell (move (cards-in you graveyard (or artifact enchantment)) :to battlefield)))

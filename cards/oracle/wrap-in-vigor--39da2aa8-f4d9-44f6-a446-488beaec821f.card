@@ -1,0 +1,6 @@
+(card "Wrap in Vigor"
+  (oracle-id "39da2aa8-f4d9-44f6-a446-488beaec821f")
+  (cost {1}{G})
+  (types instant)
+  ; Regenerate each creature you control.
+  (spell (for-each c (permanents (and creature (controlled-by you))) (regenerate c))))

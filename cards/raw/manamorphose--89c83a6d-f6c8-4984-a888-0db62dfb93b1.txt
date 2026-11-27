@@ -1,0 +1,8 @@
+name: Manamorphose
+oracle_id: 89c83a6d-f6c8-4984-a888-0db62dfb93b1
+layout: normal
+mana_cost: {1}{R/G}
+type_line: Instant
+oracle_text:
+  Add two mana in any combination of colors.
+  Draw a card.

@@ -1,0 +1,8 @@
+name: Wrap in Vigor
+oracle_id: 39da2aa8-f4d9-44f6-a446-488beaec821f
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Regenerate each creature you control.
+keywords: Regenerate

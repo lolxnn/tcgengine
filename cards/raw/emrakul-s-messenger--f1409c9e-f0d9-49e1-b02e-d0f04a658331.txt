@@ -1,0 +1,11 @@
+name: Emrakul's Messenger
+oracle_id: f1409c9e-f0d9-49e1-b02e-d0f04a658331
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Eldrazi Faerie Rogue
+power/toughness: 2/1
+oracle_text:
+  Devoid (This card has no color.)
+  Flying
+  Whenever you draw your second card each turn, create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
+keywords: Flying, Devoid

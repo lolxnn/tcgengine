@@ -1,0 +1,10 @@
+(card "Nexus of Fate"
+  (oracle-id "6c1d22d4-f28e-4041-a9b6-1575e8929b61")
+  (cost {5}{U}{U})
+  (types instant)
+  ; Take an extra turn after this one.
+  (spell (extra-turn you))
+  ; If Nexus of Fate would be put into a graveyard from anywhere, reveal Nexus of Fate and shuffle it into its owner's library instead.
+  (static :zone any
+    (replace (moves h (is this) :to graveyard)
+      (instead (let o (owner-of h)) (reveal h) (move h :to library) (shuffle o)))))

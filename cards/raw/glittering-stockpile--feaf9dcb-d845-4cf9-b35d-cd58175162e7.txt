@@ -1,0 +1,8 @@
+name: Glittering Stockpile
+oracle_id: feaf9dcb-d845-4cf9-b35d-cd58175162e7
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact — Treasure
+oracle_text:
+  {T}: Add {R}. Put a stash counter on this artifact.
+  {T}, Sacrifice this artifact: Add X mana of any one color, where X is the number of stash counters on this artifact.

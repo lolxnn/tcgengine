@@ -1,0 +1,7 @@
+name: Berserkers' Onslaught
+oracle_id: 85d2948c-1a79-418d-80c4-bc1012a4d313
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Enchantment
+oracle_text:
+  Attacking creatures you control have double strike.

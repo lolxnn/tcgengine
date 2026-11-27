@@ -1,0 +1,6 @@
+name: Spiteful Visions
+oracle_id: 922cf963-2b1b-43ad-819e-6e49133e6aae
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): Spiteful Visions's second ability triggers any time any player draws a card, not just when a player draws a card as a result of its first ability.
+- 2013-04-15 (wotc): The triggered ability is put onto the stack after you have already drawn your card for the turn.

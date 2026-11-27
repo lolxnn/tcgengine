@@ -1,0 +1,7 @@
+name: Survival of the Fittest
+oracle_id: 119d719d-e965-45b4-9bc9-ac03211b10c2
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  {G}, Discard a creature card: Search your library for a creature card, reveal that card, put it into your hand, then shuffle.

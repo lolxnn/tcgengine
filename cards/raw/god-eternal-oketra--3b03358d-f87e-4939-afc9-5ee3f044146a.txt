@@ -1,0 +1,11 @@
+name: God-Eternal Oketra
+oracle_id: 3b03358d-f87e-4939-afc9-5ee3f044146a
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Creature — Zombie God
+power/toughness: 3/6
+oracle_text:
+  Double strike
+  Whenever you cast a creature spell, create a 4/4 black Zombie Warrior creature token with vigilance.
+  When God-Eternal Oketra dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.
+keywords: Double strike

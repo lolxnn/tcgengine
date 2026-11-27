@@ -1,0 +1,5 @@
+name: Zul Ashur, Lich Lord
+oracle_id: a7c6c9b3-91f2-4ecf-b2b0-b0edd96974d9
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): You pay all costs and follow all normal timing rules for Zombie creature cards cast with the permission granted by Zul Ashur's last ability.

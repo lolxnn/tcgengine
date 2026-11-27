@@ -1,0 +1,7 @@
+name: Endless Atlas
+oracle_id: cb923c4d-1d2e-4039-90bb-72d1981b9738
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {2}, {T}: Draw a card. Activate only if you control three or more lands with the same name.

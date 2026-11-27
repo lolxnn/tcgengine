@@ -1,0 +1,11 @@
+name: Worldspine Wurm
+oracle_id: 254f87cc-e0c2-484d-b5e8-1ea8c366990c
+layout: normal
+mana_cost: {8}{G}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 15/15
+oracle_text:
+  Trample
+  When this creature dies, create three 5/5 green Wurm creature tokens with trample.
+  When Worldspine Wurm is put into a graveyard from anywhere, shuffle it into its owner's library.
+keywords: Trample

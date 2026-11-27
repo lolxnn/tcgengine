@@ -1,0 +1,7 @@
+(card "Prized Statue"
+  (oracle-id "681fc668-cb26-4ba4-a915-48ddfa2b9520")
+  (cost {2})
+  (types artifact)
+  ; When this artifact enters or is put into a graveyard from the battlefield, create a Treasure token.
+  (triggered (enters x (is this)) (create-treasures 1))
+  (triggered (moves x (is this) :from battlefield :to graveyard) (create-treasures 1)))

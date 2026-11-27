@@ -2305,3 +2305,19 @@ fn delayed_once_for_the_chosen_event() {
         assert_eq!(d.game.life(P0), life);
     }
 }
+
+/// `(this-game PATTERN)`: this game's events, earlier turns included ("you've cast another spell
+/// named … this game", Approach of the Second Sun): the second cast, two turns later, counts the first.
+/// CR: 608.2c
+#[test]
+fn this_game_counts_earlier_turns() {
+    let src = instant("Sun", "(if (>= (this-game (casts s (and instant (not (is this))) :by you)) 1) (win-game you))");
+    // (A library of Suns: one is in hand on turn 3 whatever the cleanup discarded.)
+    let suns = Spec { library: Some(vec!["Test Sun"; 20]), ..Spec::default() };
+    let mut d = two(&src, suns, side(vec![], vec![]));
+    cast(&mut d, P0, "Test Sun", &[]);
+    assert!(d.game.outcome().is_none(), "the first cast: no other one yet");
+    to_main(&mut d, 3, P0);
+    cast(&mut d, P0, "Test Sun", &[]);
+    assert_eq!(format!("{:?}", d.game.outcome()), format!("{:?}", Some(Outcome::Win(P0))));
+}

@@ -1,0 +1,19 @@
+(card "The Regalia"
+  (oracle-id "27a7610e-acbe-4a2b-9f61-81b383eb20a5")
+  (cost {4})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes vehicle)
+  (pt 4 4)
+  ; Haste
+  (keyword haste)
+  ; Whenever The Regalia attacks, reveal cards from the top of your library until you reveal a land card. Put that card onto the battlefield tapped and the rest on the bottom of your library in a random order.
+  (triggered (attacks x (is this))
+    (let cs (library-until you land))
+    (reveal cs)
+    (move (objects library (and (is cs) land)) :to battlefield :tapped)
+    (let rest (objects library (and (is cs) (not land))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom))
+  ; Crew 1
+  (keyword crew 1))

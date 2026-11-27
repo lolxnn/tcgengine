@@ -398,6 +398,14 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             let p = cx.scoped(|cx| pattern(pat, cx))?;
             (Expr::ThisTurn(Box::new(p)), Ty::Int)
         }
+        //: (this-game PATTERN)
+        //: The number of this game's events matching the event pattern, from its first turn ("you've cast
+        //: another spell named … this game"); the names it binds are local to it. Yields a number.
+        "this-game" => {
+            let pat = l.get(1).ok_or_else(|| Error { message: "(this-game PATTERN)".into(), span: x.span() })?;
+            let p = cx.scoped(|cx| pattern(pat, cx))?;
+            (Expr::ThisGame(Box::new(p)), Ty::Int)
+        }
         //: (last-turn PATTERN)
         //: The number of the previous turn's events matching the event pattern; the names it binds are local to
         //: it. Yields a number. On the first turn there is no previous turn: a comparison with it is false.

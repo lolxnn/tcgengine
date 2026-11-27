@@ -1,0 +1,7 @@
+name: Assemble the Legion
+oracle_id: 6f81bef3-6ca0-4cf4-aa99-7b2813eeef04
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, put a muster counter on this enchantment. Then create a 1/1 red and white Soldier creature token with haste for each muster counter on this enchantment.

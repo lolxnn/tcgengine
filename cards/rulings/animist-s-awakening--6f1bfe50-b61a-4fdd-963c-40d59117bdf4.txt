@@ -1,0 +1,8 @@
+name: Animist's Awakening
+oracle_id: 6f1bfe50-b61a-4fdd-963c-40d59117bdf4
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): Check to see if there are two or more instant and/or sorcery cards in your graveyard as the spell resolves to determine whether the spell mastery ability applies. The spell itself won't count because it's still on the stack as you make this check.
+- 2015-06-22 (wotc): If the spell mastery ability applies, you untap only the lands put onto the battlefield with Animist's Awakening.
+- 2015-06-22 (wotc): If you have X or less cards in your library, you'll reveal all the cards from your library, put all land cards from among them onto the battlefield tapped, and then put the rest of the cards back in your library in a random order. (This is effectively the same as shuffling your library, although it's still not technically a shuffle.)
+- 2015-06-22 (wotc): No player will know the order of the cards put on the bottom of your library. Practically speaking, the cards should be shuffled (although this is not the game action of "shuffling").
