@@ -551,6 +551,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one
         //: mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one
         //: mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or
+        //: `(color-mana ARG…)`: of a color among ARG… (a mana symbol, part of the color identity, or a color
+        //: index 0..5 W U B R G C, which isn't: "mana of the chosen color", 903.4), the player choosing; or
         //: `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land
         //: produced"; in a `(becomes-tapped x … :for-mana)` trigger, which resolves after that mana ability, 605.4a). `:times`
         //: adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching
@@ -569,6 +571,20 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                     ManaSpec::Identity(e)
                 }
                 // (one-of-produced OBJECTS [:colors]): 106.7.
+                // (color-mana ARG…): one mana of a color among the args, symbols or color indexes.
+                Some("color-mana") => {
+                    let ml = list(m, "(color-mana ARG…)")?;
+                    if ml.len() < 2 {
+                        return err(m, "(color-mana ARG…): a mana symbol or a color index (0..5 W U B R G C)");
+                    }
+                    let mut args = Vec::new();
+                    for a in &ml[1..] {
+                        let (e, t) = expr(a, cx)?;
+                        expect(a, t, &[Ty::Int, Ty::Mana], "a mana symbol or a color index")?;
+                        args.push(e);
+                    }
+                    ManaSpec::Colors(args)
+                }
                 // (one-of-tapped-for OBJECT): a type that permanent's tap for mana just produced.
                 Some("one-of-tapped-for") => {
                     let a = list(m, "(one-of-tapped-for OBJECT)")?

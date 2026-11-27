@@ -78,7 +78,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (714 lines): Runs games: the card pool (vanilla cards from `cards/raw/`, everything else compiled from `cards/oracle/` with the prelude), a deterministic random agent, random setups, and a …
   - types: `Skip`, `Driver`, `Spec`, `SetCard`
   - fns: `repo_root`, `parse_raw`, `vanilla_pool`, `oracle_pool`, `oracle_pool_skipping`, `pool`, `slug`, `named_pool`, `scenario_pool`, `keywords`, `db_skipping`, `db`, `random_setup`, `random_setup_n`, `random_commander_setup`, `pool_of`, `random_setup_among`, `random_response`, `par_seeds`, `par_seeds_on`, `play_out`, `start`, `pending`, `decider`, `answer`, `pass_until`, `find`, `pay`, `owed`, `cast`, `activate`, `tap_for_mana`, `scenario_start`, `scenario_start_n`, `scenario_with`, `scenario_with_n`, `scenario_start_db`, `scenario`, `scenario_n`, `set_status`
-- **`src/xmage.rs`** (1799 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
+- **`src/xmage.rs`** (1801 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
   - types: `Outcome`, `Tgt`, `Act`, `Action`, `Choice`, `Assert`
   - fns: `items`, `text`, `who`, `step`, `order`, `num`, `name_opt`, `names_match`, `unlock_text`, `land_named`, `adventure_named`, `norm`, `mana_text`, `cost_text`, `phyrexian_part`, `entwined_spell`, `ability_matches`, `mana_specs`, `spec_mask`, `adds_mana_of`, `same_cost`, `fold`, `spelled`, `test_name`, `run`, `parse_assert`, `eval_assert`
 
@@ -88,7 +88,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (377 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
   - types: `CardType`, `Supertype`, `ManaCost`, `CardDef`
   - fns: `parse`, `name`, `is_permanent`, `add`, `color_bits`, `mana_value`, `has_type`, `normalize`, `canon`, `mana_costs`, `type_names`
-- **`src/prog.rs`** (1803 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
+- **`src/prog.rs`** (1807 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
   - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `TotalOf`, `ValueDomain`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `PhaseName`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
   - fns: `unbound`, `binds_of`, `fmt`, `unhidden`, `new`
 
@@ -102,8 +102,8 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `modes_single`, `step_cast`, `finish_slot`, `abandon_cast`, `handle_cast`, `optional_costs`, `chooses_opponent`, `gift_opponents`, `kicker_cost`, `multikicker`, `untapped_artifacts`, `kicked`, `times_kicked`, `once_permission`
 - **`src/cast/check.rs`** (1227 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
   - fns: `spell_program`, `via_program`, `castable`, `castable_from_top`, `cast_check`, `begin_check`, `way_check`, `targets_possible`, `some_mode_possible`, `mode_targets_possible`, `may_play_land`, `permissions`, `foretell_cost`, `plot_timing`, `mod_permissions`, `commander_identity`, `commander_tax`, `unlockable_doors`, `turnable_face_up`, `morph_cost`, `morph`, `face_up_cost`, `prepare_caster`, `cast_modes`, `payable_modes`, `target_priced`, `could_target_matching`, `payable_modes_priced`, `payable_modes_with`, `fix_cost`, `prospective_mana_cost`, `card_optional_costs`, `total_from`, `activation_forbidden`, `activatable`
-- **`src/cast/mana.rs`** (996 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
-  - fns: `sources_matter`, `spend_only_from`, `mana_can_grow`, `mana_potential`, `mana_on_hand`, `colors_on_hand`, `symbols_in`, `mana_abilities`, `mana_ability_cost`, `restricted_producer`, `could_produce`, `types_of`, `types_added`, `identity_only`, `amount_reads_cost`, `only_adds_mana`, `fixed_mana`, `produces`, `wild_mana`, `wild_for`, `afford`, `afford_env`, `hall`, `one_of_ways`, `removable_counters`
+- **`src/cast/mana.rs`** (1019 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
+  - fns: `sources_matter`, `spend_only_from`, `mana_can_grow`, `mana_potential`, `mana_on_hand`, `colors_on_hand`, `symbols_in`, `mana_abilities`, `mana_ability_cost`, `restricted_producer`, `could_produce`, `types_of`, `types_added`, `identity_only`, `amount_reads_cost`, `only_adds_mana`, `fixed_mana`, `produces`, `wild_mana`, `wild_for`, `afford`, `afford_env`, `hall`, `one_of_ways`, `removable_counters`, `colors_mask`
 - **`src/cast/mod.rs`** (461 lines): Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118), resolving (608), and what `legal()` offers at priority (117.1a, v0.5 §5.8.3).
   - types: `Unplayable`, `Afford`, `Dividing`, `CastFrame`, `CastMode`, `CastFace`, `PayFrame`
   - fns: `rule`, `mode_applies`, `is_trigger`, `context`, `owed`, `parts`, `source`, `new`, `hybrid_masks`, `flexible_fit`, `source_from`, `m`, `same_kind`, `unit_from`, `is_mana_ability`, `library`, `adds`, `matching_not_greedy`, `twobrid`
@@ -117,7 +117,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/combat.rs`** (212 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
   - types: `Choice`
   - fns: `block_choices`, `subsets`, `choose`, `enumerate`
-- **`src/db.rs`** (929 lines): The card database and the capability gate (v0.5 B.12).
+- **`src/db.rs`** (965 lines): The card database and the capability gate (v0.5 B.12).
   - types: `CardId`, `DbError`, `CardDb`
   - fns: `canon`, `has_spend_rule`, `has_library_rule`, `back_of`, `can_be_commander`, `color_identity`, `halves_of`, `prepare_of`, `prototype_of`, `bestow_of`, `bestow_base`, `adventure_of`, `is_generated`, `new`, `with_keywords`, `looks_back`, `creature_types`, `is_creature_type`, `token_id`, `is_cycling_holder`, `blank`, `keyword_holder`, `exile_triggers`, `keyword`, `len`, `is_empty`, `get`, `def`, `find`, `support`, `hash`, `gate`, `walk`, `programs`, `nested_programs`, `rules`, `program`, `walk_ref`, `token_defs`, `strip_tokens`, `list`, `kinds_looked_back_at`
 - **`src/event.rs`** (801 lines): Events: the only way the game changes (v0.5 §5.3).
@@ -152,7 +152,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/interp/mod.rs`** (472 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Acted`, `Prog`, `ProgFrame`
   - fns: `of`, `add`, `new`, `rule`, `with_inherit`, `propose`, `propose_mixed`, `replaced`, `joined`, `prog_of`, `program_of`, `block_at`, `child`, `unwrap_as`, `cmp`, `zone_of`, `target_candidates`, `count_kind`, `def_matches`, `constant`
-- **`src/interp/verbs.rs`** (1257 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
+- **`src/interp/verbs.rs`** (1288 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
   - fns: `verb`, `tapped_for`
 - **`src/lib.rs`** (51 lines): The rules kernel (`docs/architectures/v0.5.md` §5).
 - **`src/protocol.rs`** (284 lines): The decision protocol (v0.5 §5.10): one pending decision at a time, a small closed set of kinds, atomic choices (combinatorial choices are sequences of small ones).
@@ -205,7 +205,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
 - **`src/compile/programs.rs`** (1041 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`, `total_option`
-- **`src/compile/verbs.rs`** (658 lines): The verbs (ir-v2 §6): each verb form and its options.
+- **`src/compile/verbs.rs`** (674 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `verb`
 - **`src/lib.rs`** (54 lines): The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.
   - fns: `load_prelude`, `compile_source`, `alloc_debug_has_renamed_word`, `line_col`

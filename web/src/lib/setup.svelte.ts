@@ -17,9 +17,10 @@ const KEY = 'tcg-setup';
 export const MIN_SEATS = 2;
 export const MAX_SEATS = 6;
 
+// The owner's Henzie deck against the Inspirit deck: a Commander game.
 const DEFAULTS: SeatSetup[] = [
-  { who: 'local', deck: 'preset:ISD: Red-Green Werewolves' },
-  { who: 'computer', deck: 'preset:ISD: Blue-Black self-mill Zombies' },
+  { who: 'local', deck: 'preset:Commander: Henzie' },
+  { who: 'computer', deck: 'preset:Commander: Inspirit' },
 ];
 
 function load(): SeatSetup[] {

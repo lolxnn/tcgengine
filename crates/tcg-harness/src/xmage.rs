@@ -387,7 +387,9 @@ fn spec_mask(m: &tcg_ir::ManaSpec) -> u8 {
         }
         tcg_ir::ManaSpec::OneOf(cs) => cs.iter().fold(0, |a, c| a | 1 << c),
         tcg_ir::ManaSpec::Identity(_) => 0b11111,
-        tcg_ir::ManaSpec::CouldProduce { .. } | tcg_ir::ManaSpec::TappedFor(_) => 0b111111,
+        tcg_ir::ManaSpec::CouldProduce { .. } | tcg_ir::ManaSpec::TappedFor(_) | tcg_ir::ManaSpec::Colors(_) => {
+            0b111111
+        }
     }
 }
 

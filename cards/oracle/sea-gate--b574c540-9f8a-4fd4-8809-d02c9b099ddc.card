@@ -11,8 +11,8 @@
   ; {T}: Add {U} or one mana of the chosen color.
   ; (With no color chosen, only {U}.)
   (activated (cost (tap))
-    (if (= (chosen) 1) (add-mana you (one-of U W))
-      :else (if (= (chosen) 2) (add-mana you (one-of U B))
-        :else (if (= (chosen) 3) (add-mana you (one-of U R))
-          :else (if (= (chosen) 4) (add-mana you (one-of U G))
+    (if (= (chosen) 1) (add-mana you (color-mana {U} 0))
+      :else (if (= (chosen) 2) (add-mana you (color-mana {U} 2))
+        :else (if (= (chosen) 3) (add-mana you (color-mana {U} 3))
+          :else (if (= (chosen) 4) (add-mana you (color-mana {U} 4))
             :else (add-mana you {U})))))))

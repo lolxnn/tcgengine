@@ -863,7 +863,43 @@ pub(crate) fn color_identity(c: &CardDef) -> u8 {
             }
         }
     }
+    // "If {R}{W} was spent to cast it" (Mythos of Vadrok, Court Hussar): the symbols are printed in its
+    // text; `(mana-spent X COLOR)` is how they're written. ("Three white mana" has none, but such a
+    // card is of that color already: adamant.)
+    // (All five colors named is no symbol printed: "three mana of the same color", Clockwork Servant.)
+    let mut spent = 0u8;
+    for (i, _) in text.match_indices("ManaSpent(") {
+        // The color is the second argument: after the first, at depth 0.
+        let t = &text[i + "ManaSpent(".len()..];
+        let mut depth = 0i32;
+        let second = t.char_indices().find_map(|(k, ch)| match ch {
+            '(' | '[' | '{' => {
+                depth += 1;
+                None
+            }
+            ')' | ']' | '}' => {
+                depth -= 1;
+                None
+            }
+            ',' if depth == 0 => Some(k + 1),
+            _ => None,
+        });
+        if let Some(k) = second
+            && let Some(n) = t[k..].trim_start().strip_prefix("Some(").and_then(|r| r.split(')').next())
+            && let Ok(c) = n.trim().parse::<u32>()
+            && c < 5
+        {
+            spent |= 1 << c;
+        }
+    }
+    if spent.count_ones() < 5 {
+        bits |= spent;
+    }
     for (i, _) in text.match_indices("OneOf([") {
+        // (A mana choice lists color numbers; a cost's `one-of` lists costs: Gavel of the Righteous.)
+        if !text[i + "OneOf([".len()..].starts_with(|ch: char| ch.is_ascii_digit()) {
+            continue;
+        }
         let colors = list(&text[i..], "OneOf([");
         if colors.len() < 5 {
             for k in colors {

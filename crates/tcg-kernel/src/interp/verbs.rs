@@ -1181,6 +1181,37 @@ impl Game {
                             return Some(self.ask_wait(f));
                         }
                     }
+                    // One mana of a color among these (a symbol's, or an index computed).
+                    ManaSpec::Colors(args) => {
+                        let mut colors: Vec<u8> = args
+                            .iter()
+                            .filter_map(|a| match ev(self, a) {
+                                Value::Int(i) if (0..6).contains(&i) => Some(i as u8),
+                                Value::Mana(m) => (0..5u8)
+                                    .find(|&c| m.colored[c as usize] > 0)
+                                    .or_else(|| (m.generic > 0 || m.colorless > 0).then_some(5)),
+                                _ => None,
+                            })
+                            .collect();
+                        colors.sort();
+                        colors.dedup();
+                        if colors.is_empty() || k == 0 {
+                            (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)
+                        } else if let [c] = colors[..] {
+                            let source = self.mana_source(ctx.this);
+                            let e = alloc::vec![Event::AddMana {
+                                player: p,
+                                color: c,
+                                amount: k,
+                                source,
+                                only: restriction
+                            }];
+                            (f.mana_cause.unwrap_or(Cause::Effect), e, Capture::Moved)
+                        } else {
+                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction });
+                            return Some(self.ask_wait(f));
+                        }
+                    }
                     // "Any type that land produced": what its latest tap for mana added (the mana
                     // ability's own mana, not triggered mana; 106.1b: colorless is a type).
                     ManaSpec::TappedFor(of) => {

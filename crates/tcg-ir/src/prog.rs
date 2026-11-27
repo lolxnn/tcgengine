@@ -476,6 +476,10 @@ pub enum ManaSpec {
     /// "Add one mana of any type that land produced" (Mana Flare, Roxanne): a type the
     /// permanent's latest tap for mana produced (106.1b, 605.4a: the mana ability has resolved).
     TappedFor(Expr),
+    /// One mana of a color among these (chosen if several): a printed symbol (`{U}`, part of the
+    /// card's color identity, 903.4) or a color index computed (0..5 W U B R G C: "mana of the
+    /// chosen color", "of that color": no symbol is printed).
+    Colors(Vec<Expr>),
 }
 
 /// ir-v2 §6.3: core verbs, one event kind each.

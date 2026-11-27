@@ -341,6 +341,7 @@ impl Game {
                         ManaSpec::OneOf(cs) => cs.iter().fold(0, |m, c| m | 1 << c),
                         ManaSpec::Identity(who) => self.commander_identity(&self.eval(ctx, &[], who).players()),
                         ManaSpec::TappedFor(_) => 0,
+                        ManaSpec::Colors(args) => self.colors_mask(ctx, args),
                         ManaSpec::CouldProduce { of, colors } => {
                             let of = self.eval(ctx, &[], of).objects();
                             let mask = of.iter().fold(0, |m, &x| m | *found.entry(x).or_insert(0));
@@ -456,6 +457,14 @@ impl Game {
                             }
                             // (Only in a triggered mana ability: no activation produces it.)
                             ManaSpec::TappedFor(_) => {}
+                            ManaSpec::Colors(args) => {
+                                let you = self.chars(source).map_or(PlayerId(0), |c| c.controller);
+                                let bits = self.colors_mask(Ctx { this: source, you, it: None }, args);
+                                if bits != 0 {
+                                    mask |= bits;
+                                    units += k;
+                                }
+                            }
                             // 903.4f: none without a commander.
                             ManaSpec::Identity(who) => {
                                 let you = self.chars(source).map_or(PlayerId(0), |c| c.controller);
@@ -991,5 +1000,19 @@ impl Game {
             .filter_map(|o| self.state.object(o).filter(|x| x.zone == Zone::Battlefield))
             .map(|o| o.counters.iter().map(|c| c.1).sum::<u32>());
         if one { on.max().unwrap_or(0) } else { on.sum() }
+    }
+}
+
+impl Game {
+    /// The colors `(color-mana ARG…)` could add (W U B R G C as bits 0..5).
+    fn colors_mask(&self, ctx: Ctx, args: &[tcg_ir::Expr]) -> u8 {
+        args.iter().fold(0u8, |m, a| match self.eval(ctx, &[], a) {
+            crate::value::Value::Int(i) if (0..6).contains(&i) => m | 1 << i,
+            crate::value::Value::Mana(c) => {
+                let colored = (0..5).filter(|&k| c.colored[k] > 0).fold(0u8, |x, k| x | 1 << k);
+                m | colored | if colored == 0 && (c.generic > 0 || c.colorless > 0) { 1 << 5 } else { 0 }
+            }
+            _ => m,
+        })
     }
 }

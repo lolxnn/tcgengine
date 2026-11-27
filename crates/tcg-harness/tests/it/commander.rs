@@ -899,3 +899,27 @@ fn blitz_cost_reduced_by_commander_casts() {
         .count();
     assert_eq!(untapped, 0, "{{4}}{{G}}{{G}} less {{1}}: five Forests");
 }
+
+/// 903.4: color identity is the printed symbols: Bloom Tender's "one mana of that color" adds none
+/// (`color-mana` by index), Mythos of Vadrok's "if {W}{U} was spent" does (`mana-spent`), a
+/// cost's `one-of` of costs isn't a mana choice (Gavel), and "three mana of the same color" names
+/// no color (Clockwork Servant).
+/// CR: 903.4, 903.4c
+#[test]
+fn color_identity_is_the_printed_symbols() {
+    let db = tcg_harness::db();
+    let id = |name: &str| {
+        let c = (0..db.len()).map(CardId).find(|&c| db.get(c).is_some_and(|d| d.name == name)).expect(name);
+        db.color_identity(c)
+    };
+    const W: u8 = 1;
+    const U: u8 = 2;
+    const R: u8 = 8;
+    const G: u8 = 16;
+    assert_eq!(id("Bloom Tender"), G);
+    assert_eq!(id("Coldsteel Heart"), 0);
+    assert_eq!(id("Thriving Isle"), U);
+    assert_eq!(id("Mythos of Vadrok"), R | W | U);
+    assert_eq!(id("Gavel of the Righteous"), 0);
+    assert_eq!(id("Clockwork Servant"), 0);
+}
