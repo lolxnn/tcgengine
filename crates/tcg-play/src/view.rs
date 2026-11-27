@@ -460,6 +460,8 @@ impl Session {
             Reason::DiscardToHandSize => format!("Discard {count}"),
             Reason::Cost => format!("Choose {count} to pay the cost"),
             Reason::LegendRule => "Choose the legendary permanent to keep".into(),
+            // "Discard 2 cards", "Sacrifice a permanent" (what the effect then does with them).
+            Reason::For(p) => format!("{} {count}", super::labels::capitalized(super::labels::purpose_verb(*p))),
             _ => match one_zone {
                 Some(("battlefield", _)) => format!("Choose {count}"),
                 Some(("exile", _)) => format!("Choose {count} in exile"),

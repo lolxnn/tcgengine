@@ -398,6 +398,31 @@ pub(super) fn block(items: &[Sx], cx: &mut Cx) -> Result<Vec<Stmt>, Error> {
     for x in items {
         stmt(x, cx, &mut out)?;
     }
+    // What the next statement does with a choice's objects: the question says it ("Discard 2
+    // cards", "Sacrifice a permanent").
+    for i in 1..out.len() {
+        let on = |e: &Expr| match e {
+            Expr::Var(b) => Some(*b),
+            _ => None,
+        };
+        let done = match &out[i] {
+            Stmt::Verb(Verb::Discard(e)) => on(e).map(|b| (b, tcg_ir::Purpose::Discard)),
+            Stmt::Verb(Verb::Sacrifice(e)) => on(e).map(|b| (b, tcg_ir::Purpose::Sacrifice)),
+            Stmt::Verb(Verb::Destroy { objs, .. }) => on(objs).map(|b| (b, tcg_ir::Purpose::Destroy)),
+            Stmt::Verb(Verb::ExileLinked { objs, .. }) => on(objs).map(|b| (b, tcg_ir::Purpose::Exile)),
+            Stmt::Verb(Verb::Move { objs, to: ZoneName::Exile, .. }) => on(objs).map(|b| (b, tcg_ir::Purpose::Exile)),
+            Stmt::Verb(Verb::Move { objs, to, .. }) => on(objs).map(|b| (b, tcg_ir::Purpose::PutInto(*to))),
+            Stmt::Verb(Verb::Tap(e)) => on(e).map(|b| (b, tcg_ir::Purpose::Tap)),
+            Stmt::Verb(Verb::Untap(e)) => on(e).map(|b| (b, tcg_ir::Purpose::Untap)),
+            Stmt::Verb(Verb::Reveal(e)) => on(e).map(|b| (b, tcg_ir::Purpose::Reveal)),
+            _ => None,
+        };
+        if let (Some((b, what)), Stmt::Choose { bind, purpose, .. }) = (done, &mut out[i - 1])
+            && *bind == b
+        {
+            *purpose = Some(what);
+        }
+    }
     // 401.4: an ordered choice whose objects the next statement puts onto a library records
     // which end (the player is shown the order as it will be).
     for i in 1..out.len() {
@@ -582,6 +607,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 ordered: named.contains_key("in-order"),
                 onto: None,
                 total,
+                purpose: None,
             }
         }
         //: (may :by P BODY…)

@@ -769,6 +769,9 @@ pub enum Stmt {
         onto: Option<Place>,
         /// "Any number of … with total mana value (power) N or less".
         total: Option<(TotalOf, Expr)>,
+        /// What the next statement does with the chosen objects ("discard two cards"), for the
+        /// question's words; `None`: something else.
+        purpose: Option<Purpose>,
     },
     /// P chooses yes or no; the body runs on yes. Result: whether it ran.
     May {
@@ -983,6 +986,20 @@ pub struct Target {
     /// "Any number of target … with total mana value N or less": the targets' total stays at
     /// most N.
     pub total: Option<(TotalOf, Expr)>,
+}
+
+/// What is done with objects chosen (the statement after a `choose`), for the question's words.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Purpose {
+    Discard,
+    Sacrifice,
+    Destroy,
+    Exile,
+    /// Put into this zone.
+    PutInto(ZoneName),
+    Tap,
+    Untap,
+    Reveal,
 }
 
 /// What a total of chosen objects adds up ("with total mana value 6 or less", "with total power 4

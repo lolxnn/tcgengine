@@ -127,7 +127,7 @@ impl Game {
                 None
             }
             Stmt::As { bind, stmt } => self.exec(f, stmt, at, Some(bind.0)),
-            Stmt::Choose { bind, from, by, count, ordered, onto, total, .. } => {
+            Stmt::Choose { bind, from, by, count, ordered, onto, total, purpose, .. } => {
                 let total = total.as_ref().map(|(k, e)| (*k, self.eval(ctx, &env, e).int()));
                 let from = self.eval(ctx, &env, from).objects();
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
@@ -161,6 +161,7 @@ impl Game {
                     one,
                     order,
                     total,
+                    purpose: *purpose,
                 });
                 Some(self.ask_wait(f))
             }
@@ -590,7 +591,7 @@ impl Game {
 
     pub(super) fn ask_wait(&self, f: &mut Box<ProgFrame>) -> Next {
         match f.wait.clone() {
-            Some(Wait::Choose { from, chosen, remaining, can_stop, by, order, total, .. }) => {
+            Some(Wait::Choose { from, chosen, remaining, can_stop, by, order, total, purpose, .. }) => {
                 let mut left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
                 // "With total … N or less": only what can still keep the total within N (counting
                 // the negative powers still to choose, 107.1b); done only while it is.
@@ -602,9 +603,10 @@ impl Game {
                     left.retain(|o| sum + v(o) + (negative - v(o).min(0)) <= cap);
                     can_stop &= sum <= cap;
                 }
-                let reason = match order {
-                    Some(bottom) => Reason::Order { bottom },
-                    None => Reason::Effect,
+                let reason = match (order, purpose) {
+                    (Some(bottom), _) => Reason::Order { bottom },
+                    (None, Some(p)) => Reason::For(p),
+                    (None, None) => Reason::Effect,
                 };
                 let kind = DecisionKind::ChooseObject { reason, from: left, remaining, can_stop };
                 Next::Ask(Frame::Program(f.clone()), by, kind)
@@ -846,7 +848,7 @@ impl Game {
     pub(crate) fn handle_program(&mut self, mut f: Box<ProgFrame>, r: Response) -> Next {
         match (f.wait.take(), r) {
             (
-                Some(Wait::Choose { bind, from, mut chosen, remaining, can_stop, by, one, order, total }),
+                Some(Wait::Choose { bind, from, mut chosen, remaining, can_stop, by, one, order, total, purpose }),
                 Response::Object(o),
             ) => {
                 chosen.push(o);
@@ -862,6 +864,7 @@ impl Game {
                         one,
                         order,
                         total,
+                        purpose,
                     });
                     return self.ask_wait(&mut f);
                 }

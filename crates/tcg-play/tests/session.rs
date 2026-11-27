@@ -594,7 +594,7 @@ fn off_board_choices_carry_their_cards() {
         if !st.contains("\"pending\":{") {
             break;
         }
-        if alchemy.is_none() && st.contains("\"kind\":\"Forbidden Alchemy: choose") {
+        if alchemy.is_none() && st.contains("\"kind\":\"Forbidden Alchemy: put into the hand") {
             alchemy = Some(st.clone());
         }
         let pick = st.find("\"label\":\"Cast Forbidden Alchemy\"").filter(|_| alchemy.is_none()).map(|at| {
@@ -768,6 +768,7 @@ fn choices_of_table_cards_are_made_on_the_table() {
             if sel.contains("\"place\":\"top\"") && sel.contains("\"count\":2") {
                 top = true;
             } else if sel.contains("\"place\":null") && sel.contains("\"count\":2") {
+                assert!(sel.contains("\"prompt\":\"Discard 2"), "the discard says so: {sel}");
                 discard = true;
             }
         }
@@ -779,4 +780,30 @@ fn choices_of_table_cards_are_made_on_the_table() {
         }
     }
     panic!("not seen: discard {discard}, Brainstorm's top {top}");
+}
+
+/// A card keeps its own image when another card has a face of that name (Careful Study, and
+/// Spellbook Seeker's Adventure "Careful Study"); an Adventure's name isn't a back face.
+#[test]
+fn a_card_named_like_another_cards_face_has_its_own_image() {
+    let images = std::fs::read_to_string(tcg_harness::repo_root().join("cards/images.tsv")).expect("images");
+    let own = images
+        .lines()
+        .find(|l| l.split('\t').nth(1) == Some("Careful Study"))
+        .and_then(|l| l.split('\t').nth(2))
+        .expect("Careful Study's image")
+        .to_string();
+    let mut s = Session::new(pool());
+    let r = s.command("new 2\n60 Careful Study\n---\n60 Forest");
+    assert!(!r.contains("\"error\""), "{r}");
+    let mut st = s.command("state seat0");
+    for _ in 0..10 {
+        if st.contains("\"name\":\"Careful Study\"") {
+            break;
+        }
+        s.command("agent 1");
+        st = s.command("state seat0");
+    }
+    assert!(st.contains(&format!("\"img\":\"{own}\"")), "Careful Study shows {own}");
+    assert!(!st.contains("/back/"), "no back face for a card without one");
 }

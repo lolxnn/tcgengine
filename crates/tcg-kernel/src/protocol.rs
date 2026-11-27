@@ -36,6 +36,9 @@ pub enum Reason {
     CombatDamageTo(ObjectId),
     /// A choice an effect asks for (ir-v2 `choose`, `search`).
     Effect,
+    /// The same, of objects the effect then does this with ("discard two cards", "sacrifice a
+    /// creature"): for the question's words.
+    For(tcg_ir::Purpose),
     /// 401.4: objects chosen one by one because their order matters ("in any order"); `onto`:
     /// they're then put onto the top (`Some(false)`) or bottom (`Some(true)`) of a library, each
     /// after the previous one, so the last chosen ends outermost.

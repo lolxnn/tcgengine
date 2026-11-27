@@ -396,6 +396,11 @@ impl Session {
                 Reason::CommandZone(o) => format!("Put {} into the command zone?", self.name_now(g, *o)),
                 Reason::CombatDamageTo(o) => format!("Combat damage to {}", self.name(*o)),
                 Reason::Effect => resolving.as_ref().map_or_else(|| "Choose".into(), |n| format!("{n}: choose")),
+                // What is then done with them: "Careful Study: discard".
+                Reason::For(p) => {
+                    let v = purpose_verb(*p);
+                    resolving.as_ref().map_or_else(|| capitalized(v), |n| format!("{n}: {v}"))
+                }
                 Reason::Cost => resolving
                     .as_ref()
                     .or(casting.as_ref())
@@ -578,4 +583,29 @@ pub(super) fn token_key(c: &Chars) -> String {
     let colors: String =
         "WUBRG".chars().enumerate().filter(|(i, _)| c.colors & (1 << i) != 0).map(|(_, l)| l).collect();
     format!("{}|{}|{pt}|{colors}", c.name, words.join(" "))
+}
+
+/// The words for what is done with objects chosen (`Reason::For`): "discard", "sacrifice", "put
+/// into your hand"…
+pub(super) fn purpose_verb(p: tcg_ir::Purpose) -> &'static str {
+    use tcg_ir::{Purpose, ZoneName};
+    match p {
+        Purpose::Discard => "discard",
+        Purpose::Sacrifice => "sacrifice",
+        Purpose::Destroy => "destroy",
+        Purpose::Exile => "exile",
+        Purpose::PutInto(ZoneName::Hand) => "put into the hand",
+        Purpose::PutInto(ZoneName::Battlefield) => "put onto the battlefield",
+        Purpose::PutInto(ZoneName::Graveyard) => "put into the graveyard",
+        Purpose::PutInto(ZoneName::Library) => "put into the library",
+        Purpose::PutInto(_) => "move",
+        Purpose::Tap => "tap",
+        Purpose::Untap => "untap",
+        Purpose::Reveal => "reveal",
+    }
+}
+
+pub(super) fn capitalized(s: &str) -> String {
+    let mut c = s.chars();
+    c.next().map_or_else(String::new, |f| f.to_uppercase().collect::<String>() + c.as_str())
 }

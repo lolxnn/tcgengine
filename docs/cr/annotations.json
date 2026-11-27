@@ -71,7 +71,7 @@
     {
       "rule": "103.5",
       "status": "implemented",
-      "reasoning": "London mulligan: declarations in turn order from the starting player, simultaneous mulligans, bottom choices one card at a time in APNAP order; no mulligan once the hand would be zero. 103.5c (multiplayer) not reachable: K1 is two-player.",
+      "reasoning": "London mulligan: declarations in turn order from the starting player, simultaneous mulligans, bottom choices one card at a time in APNAP order as part of each mulligan; no mulligan once the hand would be zero. 103.5c: in a game of more than two players the first mulligan isn't counted (StartFrame::counted_mulligans).",
       "code": [
         "crates/tcg-kernel/src/frames/mod.rs",
         "crates/tcg-kernel/src/frames/start.rs"

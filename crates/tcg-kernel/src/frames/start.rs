@@ -102,6 +102,7 @@ impl Game {
 
     /// 103.5, 103.5c: the mulligans that count toward the cards put on the bottom and toward the
     /// limit: all of them, but the first in a multiplayer game (more than two players, 102.1).
+    /// (103.5c also frees it in any Brawl game: Brawl isn't a variant here yet, commander.md.)
     fn counted_mulligans(&self, p: PlayerId) -> u32 {
         let free = u32::from(self.state.players() > 2);
         self.state.player(p).mulligans.saturating_sub(free)

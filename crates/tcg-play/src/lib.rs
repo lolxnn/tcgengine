@@ -108,19 +108,34 @@ impl Pool {
         defs.dedup_by(|a, b| a.name == b.name);
         let mut image = BTreeMap::new();
         let mut faces = BTreeMap::new();
+        // The cards with a back face (712): only theirs is served under `back/`; an Adventure's
+        // or a split card's second name is printed on the front ("Spellbook Seeker // Careful
+        // Study").
+        let two_faced: std::collections::BTreeSet<&str> =
+            defs.iter().filter(|d| d.back.is_some()).map(|d| d.name.as_str()).collect();
+        let mut by_face: Vec<(String, String)> = Vec::new();
         for l in images.lines().filter(|l| !l.starts_with('#')) {
             let f: Vec<&str> = l.split('\t').collect();
             if f.len() >= 3 {
                 image.insert(f[1].to_string(), f[2].to_string());
-                // A double-faced card's faces, by their own names: Scryfall serves the back face
-                // at the same path under `back/`.
+                // A card's faces, by their own names: a back face at the same path under `back/`.
                 if let Some((front, back)) = f[1].split_once(" // ") {
-                    image.insert(front.to_string(), f[2].to_string());
-                    image.insert(back.to_string(), f[2].replacen("/front/", "/back/", 1));
+                    by_face.push((front.to_string(), f[2].to_string()));
+                    let back_img = if two_faced.contains(front) {
+                        f[2].replacen("/front/", "/back/", 1)
+                    } else {
+                        f[2].to_string()
+                    };
+                    by_face.push((back.to_string(), back_img));
                     faces.insert(front.to_string(), back.to_string());
                     faces.insert(back.to_string(), front.to_string());
                 }
             }
+        }
+        // A card of that very name keeps its own image (Careful Study, not Spellbook Seeker's
+        // Adventure of that name).
+        for (name, img) in by_face {
+            image.entry(name).or_insert(img);
         }
         let tokens = tokens
             .lines()

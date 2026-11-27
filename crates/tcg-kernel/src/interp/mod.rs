@@ -87,6 +87,8 @@ enum Wait {
         order: Option<Option<bool>>,
         /// "With total mana value (power) N or less": what adds up, and N.
         total: Option<(tcg_ir::TotalOf, i64)>,
+        /// What is then done with them (the question's words).
+        purpose: Option<tcg_ir::Purpose>,
     },
     May {
         at: Path,
