@@ -1,0 +1,9 @@
+(card "End the Festivities"
+  (oracle-id "09618da4-6e2d-4047-96d7-0576c0754e7d")
+  (cost {R})
+  (types sorcery)
+  ; End the Festivities deals 1 damage to each opponent and each creature and planeswalker they control.
+  (spell
+    (together
+      (for-each p (opponents) (damage this 1 p))
+      (for-each c (permanents (and (or creature planeswalker) (controlled-by (opponents)))) (damage this 1 c)))))

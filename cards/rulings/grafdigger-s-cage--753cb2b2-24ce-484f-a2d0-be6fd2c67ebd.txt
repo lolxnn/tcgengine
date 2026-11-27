@@ -1,0 +1,8 @@
+name: Grafdigger's Cage
+oracle_id: 753cb2b2-24ce-484f-a2d0-be6fd2c67ebd
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): If an effect exiles a card from a library and allows a player to cast it, that player may do so. The spell is cast from exile, not a library.
+- 2019-07-12 (wotc): Look at the card as it exists in your graveyard to determine whether it can enter the battlefield. For example, Sculpting Steel can be put onto the battlefield as a copy of a creature, but Phyrexian Metamorph can't be put onto the battlefield, even if it would copy a noncreature artifact.
+- 2019-07-12 (wotc): Manifesting a card from a graveyard or library is an impossible action while Grafdigger's Cage is on the battlefield.
+- 2019-07-12 (wotc): Players can still play lands from graveyards or libraries if an effect allows them to do so.

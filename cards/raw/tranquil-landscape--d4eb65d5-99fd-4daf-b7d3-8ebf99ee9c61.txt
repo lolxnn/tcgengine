@@ -1,0 +1,10 @@
+name: Tranquil Landscape
+oracle_id: d4eb65d5-99fd-4daf-b7d3-8ebf99ee9c61
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Sacrifice this land: Search your library for a basic Forest, Plains, or Island card, put it onto the battlefield tapped, then shuffle.
+  Cycling {G}{W}{U} ({G}{W}{U}, Discard this card: Draw a card.)
+keywords: Cycling

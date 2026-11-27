@@ -1,0 +1,9 @@
+name: Comet Storm
+oracle_id: 9c2b262b-53c0-41a1-8f1a-0c336453d4bf
+layout: normal
+mana_cost: {X}{R}{R}
+type_line: Instant
+oracle_text:
+  Multikicker {1} (You may pay an additional {1} any number of times as you cast this spell.)
+  Choose any target, then choose another target for each time this spell was kicked. Comet Storm deals X damage to each of them.
+keywords: Multikicker

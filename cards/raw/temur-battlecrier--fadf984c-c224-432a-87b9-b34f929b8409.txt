@@ -1,0 +1,8 @@
+name: Temur Battlecrier
+oracle_id: fadf984c-c224-432a-87b9-b34f929b8409
+layout: normal
+mana_cost: {G}{U}{R}
+type_line: Creature — Orc Ranger
+power/toughness: 4/3
+oracle_text:
+  During your turn, spells you cast cost {1} less to cast for each creature you control with power 4 or greater.

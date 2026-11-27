@@ -1,0 +1,11 @@
+(card "Lier, Disciple of the Drowned"
+  (oracle-id "f224db3d-cdd2-43f2-b625-4b861efa6449")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 4)
+  ; Spells can't be countered.
+  (static (affect (spells any) (cant-be-countered)))
+  ; Each instant and sorcery card in your graveyard has flashback. The flashback cost is equal to that card's mana cost.
+  (static (affect (cards-in you graveyard (or instant sorcery)) (add-ability (keyword flashback (mana-cost-of it))))))

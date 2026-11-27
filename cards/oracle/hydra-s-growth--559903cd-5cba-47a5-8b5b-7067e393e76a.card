@@ -1,0 +1,11 @@
+(card "Hydra's Growth"
+  (oracle-id "559903cd-5cba-47a5-8b5b-7067e393e76a")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, put a +1/+1 counter on enchanted creature.
+  (triggered (enters x (is this)) (put-counters (enchanted) +1/+1 1))
+  ; At the beginning of your upkeep, double the number of +1/+1 counters on enchanted creature.
+  (triggered (step-begins upkeep :of you) (double-counters (enchanted) +1/+1)))

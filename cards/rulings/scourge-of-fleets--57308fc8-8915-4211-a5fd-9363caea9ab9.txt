@@ -1,0 +1,5 @@
+name: Scourge of Fleets
+oracle_id: 57308fc8-8915-4211-a5fd-9363caea9ab9
+source: Scryfall rulings API
+
+- 2014-04-26 (wotc): The value of X is determined as the ability resolves.

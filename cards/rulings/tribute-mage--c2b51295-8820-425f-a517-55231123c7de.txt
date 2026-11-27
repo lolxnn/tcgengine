@@ -1,0 +1,5 @@
+name: Tribute Mage
+oracle_id: c2b51295-8820-425f-a517-55231123c7de
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If a card in your library has X in its mana cost, X is considered to be 0.

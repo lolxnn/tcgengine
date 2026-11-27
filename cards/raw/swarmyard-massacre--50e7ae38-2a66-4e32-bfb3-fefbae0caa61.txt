@@ -1,0 +1,7 @@
+name: Swarmyard Massacre
+oracle_id: 50e7ae38-2a66-4e32-bfb3-fefbae0caa61
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Create two 1/1 green Squirrel creature tokens. Then each creature that isn't an Insect, Rat, Spider, or Squirrel gets -1/-1 until end of turn for each creature you control that's an Insect, Rat, Spider, or Squirrel.

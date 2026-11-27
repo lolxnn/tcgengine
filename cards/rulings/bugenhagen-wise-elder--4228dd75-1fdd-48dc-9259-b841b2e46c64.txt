@@ -1,0 +1,5 @@
+name: Bugenhagen, Wise Elder
+oracle_id: 4228dd75-1fdd-48dc-9259-b841b2e46c64
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Bugenhagen's second ability checks at the moment it would trigger to see if you control a creature with power 7 or greater. If you don't, the ability won't trigger at all. If it does trigger, the ability will check again as it tries to resolve. If you don't control a creature with power 7 or greater at that time, the ability won't resolve and none of its effects will happen.

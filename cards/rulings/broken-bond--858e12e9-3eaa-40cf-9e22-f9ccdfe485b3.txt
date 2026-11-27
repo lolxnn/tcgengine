@@ -1,0 +1,7 @@
+name: Broken Bond
+oracle_id: 858e12e9-3eaa-40cf-9e22-f9ccdfe485b3
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): Broken Bond’s effect doesn’t count as playing a land. It can put a land card onto the battlefield even if you’ve already played your land for the turn.
+- 2018-04-27 (wotc): If the target artifact or enchantment is an illegal target by the time Broken Bond tries to resolve, the spell doesn’t resolve. You won’t put a land card onto the battlefield.
+- 2018-04-27 (wotc): You can’t cast Broken Bond unless you choose an artifact or enchantment as a target.

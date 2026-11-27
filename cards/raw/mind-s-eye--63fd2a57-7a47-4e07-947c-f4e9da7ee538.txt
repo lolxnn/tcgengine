@@ -1,0 +1,7 @@
+name: Mind's Eye
+oracle_id: 63fd2a57-7a47-4e07-947c-f4e9da7ee538
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  Whenever an opponent draws a card, you may pay {1}. If you do, draw a card.

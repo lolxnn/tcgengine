@@ -1,0 +1,9 @@
+name: Bloodthirsty Blade
+oracle_id: b2747459-05ec-42a6-81be-e97e182bc778
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+0 and is goaded. (It attacks each combat if able and attacks a player other than you if able.)
+  {1}: Attach this Equipment to target creature an opponent controls. Activate only as a sorcery.
+keywords: Goad

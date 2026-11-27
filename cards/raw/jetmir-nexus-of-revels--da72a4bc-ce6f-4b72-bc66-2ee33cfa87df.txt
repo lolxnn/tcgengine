@@ -1,0 +1,10 @@
+name: Jetmir, Nexus of Revels
+oracle_id: da72a4bc-ce6f-4b72-bc66-2ee33cfa87df
+layout: normal
+mana_cost: {1}{R}{G}{W}
+type_line: Legendary Creature — Cat Demon
+power/toughness: 5/4
+oracle_text:
+  Creatures you control get +1/+0 and have vigilance as long as you control three or more creatures.
+  Creatures you control also get +1/+0 and have trample as long as you control six or more creatures.
+  Creatures you control also get +1/+0 and have double strike as long as you control nine or more creatures.

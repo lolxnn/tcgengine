@@ -1,0 +1,11 @@
+name: Aetheric Amplifier
+oracle_id: 295cd8e1-0830-46c1-9957-556afd4bcee6
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add one mana of any color.
+  {4}, {T}: Choose one. Activate only as a sorcery.
+  • Double the number of each kind of counter on target permanent.
+  • Double the number of each kind of counter you have.
+keywords: Double

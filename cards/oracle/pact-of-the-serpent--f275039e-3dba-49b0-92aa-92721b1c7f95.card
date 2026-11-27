@@ -1,0 +1,12 @@
+(card "Pact of the Serpent"
+  (oracle-id "f275039e-3dba-49b0-92aa-92721b1c7f95")
+  (cost {1}{B}{B})
+  (types sorcery)
+  ; Choose a creature type. Target player draws X cards and loses X life, where X is the number of creatures they control of the chosen type.
+  ; (The type is chosen and X counted as it resolves, rulings.)
+  (spell
+    (target p (players))
+    (choose-creature-type ct :by you)
+    (let n (count (permanents (and creature (subtype-value ct) (controlled-by p)))))
+    (draw p n)
+    (lose-life p n)))

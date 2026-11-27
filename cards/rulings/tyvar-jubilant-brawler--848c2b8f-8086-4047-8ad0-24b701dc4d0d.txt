@@ -1,0 +1,7 @@
+name: Tyvar, Jubilant Brawler
+oracle_id: 848c2b8f-8086-4047-8ad0-24b701dc4d0d
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keywords are activated abilities; they have colons in their reminder text.
+- 2023-02-04 (wotc): For Tyvar's last ability, you may return any creature card with mana value 2 or less from your graveyard to the battlefield, even if it wasn't one of the three cards milled as the ability resolved.
+- 2023-02-04 (wotc): Tyvar's first ability doesn't grant haste to any creatures, nor does it allow you to attack with creatures as though they had haste. However, you will be able to activate abilities with {T} in their activation costs as soon as creatures with such abilities come under your control.

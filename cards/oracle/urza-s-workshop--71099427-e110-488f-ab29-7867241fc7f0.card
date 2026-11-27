@@ -1,0 +1,9 @@
+(card "Urza's Workshop"
+  (oracle-id "71099427-e110-488f-ab29-7867241fc7f0")
+  (types land)
+  (subtypes urzas)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; Metalcraft — {T}: Add {C} for each Urza's land you control. Activate only if you control three or more artifacts.
+  (activated (cost (tap)) :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (add-mana you {C} :times (count (permanents (and land (subtype urzas) (controlled-by you)))))))

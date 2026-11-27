@@ -1,0 +1,19 @@
+(card "Flare of Cultivation"
+  (oracle-id "1766f1f4-0924-4436-8379-94030adcccc5")
+  (cost {1}{G}{G})
+  (types sorcery)
+  ; You may sacrifice a nontoken green creature rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (sacrifice s (permanents (and creature (not token) (color green) (controlled-by you))))))))
+  ; Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.
+  (spell
+    (search cs you library (and land (supertype basic)) 2)
+    (reveal cs)
+    (choose b cs :by you)
+    (together
+      (move b :to battlefield :tapped)
+      (move (objects library (and (is cs) (not (is b)))) :to hand))
+    (shuffle you)))

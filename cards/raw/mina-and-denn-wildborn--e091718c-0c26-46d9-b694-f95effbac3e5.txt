@@ -1,0 +1,9 @@
+name: Mina and Denn, Wildborn
+oracle_id: e091718c-0c26-46d9-b694-f95effbac3e5
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Legendary Creature — Elf Ally
+power/toughness: 4/4
+oracle_text:
+  You may play an additional land on each of your turns.
+  {R}{G}, Return a land you control to its owner's hand: Target creature gains trample until end of turn.

@@ -384,11 +384,12 @@ impl Game {
                     // 614.12, 708.2: turned face down before its move is proposed, so the
                     // replacements of how it enters see the 2/2 with no text that will enter, not
                     // the card (audit S2; as the modal double-faced land path does).
+                    let before = self.state.object(object).map_or(crate::ids::PlayerSet::EMPTY, |o| o.known_to);
                     let batch = self.state.new_batch();
                     let env =
                         self.state.envelope(batch, Cause::Effect, Event::TurnFace { object, down: true, known, how });
                     let _ = self.state.apply(&self.db, env);
-                    e.push(Event::Move {
+                    let enter = Event::Move {
                         object,
                         card: None,
                         from: Zone::Library,
@@ -397,7 +398,17 @@ impl Game {
                         tapped: false,
                         controller: Some(ctx.you),
                         new: None,
-                    });
+                    };
+                    // 701.40f, 701.58: if the face-down object can't enter (a 2/2 creature card in a
+                    // library: Grafdigger's Cage's ruling), the card isn't manifested: it stays where
+                    // it was, face up as it was.
+                    if self.forbidden(&enter, Cause::Effect) {
+                        let up = Event::TurnFace { object, down: false, known: before, how };
+                        let env = self.state.envelope(batch, Cause::Effect, up);
+                        let _ = self.state.apply(&self.db, env);
+                        continue;
+                    }
+                    e.push(enter);
                 }
                 (Cause::Effect, e, Capture::Moved)
             }

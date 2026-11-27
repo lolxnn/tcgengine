@@ -1,0 +1,9 @@
+name: Bloodline Bidding
+oracle_id: bdb9e933-f679-4930-b669-0d123db09d16
+layout: normal
+mana_cost: {6}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Choose a creature type. Return all creature cards of the chosen type from your graveyard to the battlefield.
+keywords: Convoke

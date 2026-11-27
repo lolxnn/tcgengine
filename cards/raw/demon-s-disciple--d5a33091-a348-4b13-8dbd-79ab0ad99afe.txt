@@ -1,0 +1,8 @@
+name: Demon's Disciple
+oracle_id: d5a33091-a348-4b13-8dbd-79ab0ad99afe
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Cleric
+power/toughness: 3/1
+oracle_text:
+  When this creature enters, each player sacrifices a creature or planeswalker of their choice.

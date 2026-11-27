@@ -636,7 +636,9 @@ impl State {
                     // 613.7f: a permanent that turns face up or face down gets a new timestamp.
                     let turned = o.zone == Zone::Battlefield && o.face_down != *down;
                     o.face_down = *down;
-                    o.known_to = if *down { *known } else { all };
+                    // Face up in a hidden zone (a manifest that didn't happen, 701.40f): known to whom
+                    // `known` says, as before it was turned face down.
+                    o.known_to = if *down || !o.zone.is_public() { *known } else { all };
                     if turned {
                         let ts = self.timestamp();
                         self.object_mut(id).timestamp = ts;

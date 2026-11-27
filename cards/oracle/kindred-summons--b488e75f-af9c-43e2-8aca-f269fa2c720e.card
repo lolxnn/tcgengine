@@ -1,0 +1,16 @@
+(card "Kindred Summons"
+  (oracle-id "b488e75f-af9c-43e2-8aca-f269fa2c720e")
+  (cost {5}{G}{G})
+  (types instant)
+  ; Choose a creature type. Reveal cards from the top of your library until you reveal X creature cards of the chosen type, where X is the number of creatures you control of that type. Put those cards onto the battlefield, then shuffle the rest of the revealed cards into your library.
+  ; The cards revealed: each card of the library with fewer than X matching cards above it (so,
+  ; down to and including the Xth; the whole library if it has fewer, ruling).
+  (spell
+    (choose-creature-type ct :by you)
+    (let n (count (permanents (and creature (subtype-value ct) (controlled-by you)))))
+    (as cs (for-each c (cards-in you library)
+      (let upto (library-until you (is c)))
+      (if (< (count (objects library (and creature (subtype-value ct) (not (is c)) (is upto)))) n) (yield c))))
+    (reveal cs)
+    (move (objects library (and (is cs) creature (subtype-value ct))) :to battlefield)
+    (shuffle you)))

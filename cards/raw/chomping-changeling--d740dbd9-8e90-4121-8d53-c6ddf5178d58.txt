@@ -1,0 +1,10 @@
+name: Chomping Changeling
+oracle_id: d740dbd9-8e90-4121-8d53-c6ddf5178d58
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Shapeshifter
+power/toughness: 1/2
+oracle_text:
+  Changeling (This card is every creature type.)
+  When this creature enters, destroy up to one target artifact or enchantment.
+keywords: Changeling

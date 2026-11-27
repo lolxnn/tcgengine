@@ -1,0 +1,5 @@
+name: Combat Research
+oracle_id: fbfd7f38-be9a-49bf-8769-79e1e7e8dfdc
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Because the card-draw ability is granted to the creature, if an opponent takes control of the enchanted creature and it deals combat damage while they control it, that opponent will draw a card.

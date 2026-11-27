@@ -1,0 +1,5 @@
+name: Song of Totentanz
+oracle_id: 5f4d0c87-7d59-41d5-9910-86765a0c144b
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): Only creatures you control at the time Song of Totentanz resolves, including the Rat tokens it creates, will gain haste. Creatures you begin to control later in the turn won't be affected.

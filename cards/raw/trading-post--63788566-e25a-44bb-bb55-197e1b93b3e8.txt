@@ -1,0 +1,10 @@
+name: Trading Post
+oracle_id: 63788566-e25a-44bb-bb55-197e1b93b3e8
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {1}, {T}, Discard a card: You gain 4 life.
+  {1}, {T}, Pay 1 life: Create a 0/1 white Goat creature token.
+  {1}, {T}, Sacrifice a creature: Return target artifact card from your graveyard to your hand.
+  {1}, {T}, Sacrifice an artifact: Draw a card.

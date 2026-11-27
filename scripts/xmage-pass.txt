@@ -70,6 +70,7 @@ abilities/keywords/ConniveTest.java::test_LKI_Source_Normal
 abilities/keywords/ConniveTest.java::test_OnCreatureDiscard
 abilities/keywords/ConniveTest.java::test_OnLandDiscard
 abilities/keywords/ConstellationTest.java::test_DaxosGotBoostWithLoseFly
+abilities/keywords/ConvergeTest.java::testWithArtifactManaSources
 abilities/keywords/CrewTest.java::crewBasicTest
 abilities/keywords/CumulativeUpkeepTest.java::basicTest
 abilities/keywords/CyclingTest.java::cycleAndTriggerTest
@@ -559,6 +560,7 @@ replacement/entersBattlefield/UnbreathingHordeTest.java::testCountersAdded
 replacement/prevent/DolmenGateTest.java::testDontPreventForBlockingCreature
 replacement/prevent/DolmenGateTest.java::testPreventForAttackingCreature
 replacement/prevent/MalignusNoPreventDamageTest.java::testBlockAnotherWithProRed
+replacement/prevent/TheMindskinnerTest.java::testPreventionAndMill
 requirement/AttackRequirementTest.java::testSimpleAttackRequirement
 requirement/AttackRequirementTest.java::testSimpleAttackRequirementBerserkersofBloodRidge
 requirement/AttackRequirementTest.java::test_SpecificDefender
@@ -646,6 +648,10 @@ single/clb/IngeniousArtilleristTest.java::test_CurseOfOpulence_YouAttack
 single/clb/IngeniousArtilleristTest.java::test_NonArtifactEnter_NoTrigger
 single/clb/IngeniousArtilleristTest.java::test_OpponentArtifactsEnter_NoTrigger
 single/clb/IngeniousArtilleristTest.java::test_TwoArtifactsEnter_ThatMuchDamage
+single/clb/LaezelVlaakithsChampionTest.java::testExtraCounterOnMyStuff
+single/clb/LaezelVlaakithsChampionTest.java::testNoExtraCounterOnTheirStuff
+single/clb/LaezelVlaakithsChampionTest.java::testTheyPutCountersOnMyStuff
+single/clb/LaezelVlaakithsChampionTest.java::testTheyPutCountersOnTheirStuff
 single/clu/SludgeTitanTest.java::testBoth_ChooseTwo
 single/clu/SludgeTitanTest.java::testBoth_ChooseTwo_DryadArbor
 single/clu/SludgeTitanTest.java::testCreatureOnly_ChooseOne
@@ -668,6 +674,7 @@ single/dka/DungeonGeistsTest.java::testWithBlink
 single/dka/FiendOfTheShadowsTest.java::testCard
 single/dka/FiendOfTheShadowsTest.java::testCardExile1
 single/dka/FiendOfTheShadowsTest.java::testCardExile2
+single/dka/GrafdiggersCageTest.java::testFlashback
 single/dka/GravecrawlerTest.java::testCantBlockAbilityAfterChangeZone
 single/dka/GravecrawlerTest.java::testCopiedCantBlockAbilityWorks
 single/dka/GravecrawlerTest.java::testShouldNotBeCastable
@@ -786,6 +793,10 @@ single/khm/KingNarfisBetrayalTest.java::test_SimplePlay
 single/khm/MaskwoodNexusTest.java::magdaSearch
 single/khm/RuneOfFlightTest.java::testGivesFlying
 single/khm/RuneOfFlightTest.java::testGivesFlying2
+single/khm/VorinclexMonstrousRaiderTest.java::testIDoubleCountersOnMyStuff
+single/khm/VorinclexMonstrousRaiderTest.java::testIDoubleCountersOnTheirStuff
+single/khm/VorinclexMonstrousRaiderTest.java::testTheyHalveCountersOnMyStuff
+single/khm/VorinclexMonstrousRaiderTest.java::testTheyHalveCountersOnTheirStuff
 single/ktk/KinTreeInvocationTest.java::test_no_creature
 single/ktk/KinTreeInvocationTest.java::test_varied_creatures
 single/ktk/MeanderingTowershellTest.java::test_Simple
@@ -825,6 +836,7 @@ single/m12/AegisAngelTest.java::testKeepsAbility
 single/m12/TurnToFrogTest.java::testCard3
 single/m13/FaithsRewardTest.java::testCard
 single/m13/RingOfEvosIsleTest.java::test_Hexproof
+single/m20/RisenReefTest.java::croakingCounterPartCountsForTrigger
 single/m21/AdherentOfHopeTest.java::test_no_basri_in_play_controllerturn
 single/m21/AlchemistsGiftTest.java::giveDeathTouch
 single/m21/AlpineHoundmasterTest.java::attack
@@ -885,6 +897,7 @@ single/mh1/SaddledRimestagTest.java::test_DetectSelf
 single/mh1/SaddledRimestagTest.java::test_DetectToken
 single/mh2/DauthiVoidwalkerTest.java::test_FromBattlefield
 single/mh2/DauthiVoidwalkerTest.java::test_MakeSureNoTriggerInWrongZones
+single/mh2/GristTheHungerTideTest.java::testGristFromStackToBattlefield
 single/mh2/UrzasSagaTest.java::test_SimplePlay
 single/mh3/ArgentDaisTest.java::test_Activate_On_Opponent_Creature
 single/mh3/ArgentDaisTest.java::test_Activate_On_Own_Creature

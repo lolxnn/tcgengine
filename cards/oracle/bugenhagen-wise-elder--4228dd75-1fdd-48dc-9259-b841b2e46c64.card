@@ -1,0 +1,15 @@
+(card "Bugenhagen, Wise Elder"
+  (oracle-id "4228dd75-1fdd-48dc-9259-b841b2e46c64")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human shaman)
+  (pt 1 3)
+  ; Reach
+  (keyword reach)
+  ; At the beginning of your upkeep, if you control a creature with power 7 or greater, draw a card.
+  (triggered (step-begins upkeep :of you)
+    :if (exists (permanents (and creature (controlled-by you) (power >= 7))))
+    (draw you 1))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

@@ -1,0 +1,17 @@
+(card "Circle of Power"
+  (oracle-id "2d41fd1f-4a98-45dd-a3c5-f7c5e0152109")
+  (cost {3}{B})
+  (types sorcery)
+  ; You draw two cards and you lose 2 life. Create a 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent."
+  ; Wizards you control get +1/+0 and gain lifelink until end of turn.
+  (spell
+    (draw you 2)
+    (lose-life you 2)
+    (create-tokens 1
+      (token "Wizard" (types creature) (subtypes wizard) (colors black) (pt 0 1)
+        (triggered (casts s (not creature) :by you)
+          (together (for-each p (opponents) (damage this 1 p))))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (subtype wizard) (controlled-by you)))
+        (modify-pt 1 0)
+        (add-ability (keyword lifelink))))))

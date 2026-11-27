@@ -1,0 +1,10 @@
+(card "Verdant Sun's Avatar"
+  (oracle-id "6ee71432-a44d-495e-86ea-d495d891c331")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes dinosaur avatar)
+  (pt 5 5)
+  ; Whenever this creature or another creature you control enters, you gain life equal to that creature's toughness.
+  ; (Toughness read on resolution, last known if it left; ruling 2017-09-29.)
+  (triggered (enters x (and creature (controlled-by you)))
+    (gain-life you (toughness x))))

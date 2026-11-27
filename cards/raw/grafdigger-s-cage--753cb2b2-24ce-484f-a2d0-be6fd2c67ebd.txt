@@ -1,0 +1,8 @@
+name: Grafdigger's Cage
+oracle_id: 753cb2b2-24ce-484f-a2d0-be6fd2c67ebd
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  Creature cards in graveyards and libraries can't enter the battlefield.
+  Players can't cast spells from graveyards or libraries.

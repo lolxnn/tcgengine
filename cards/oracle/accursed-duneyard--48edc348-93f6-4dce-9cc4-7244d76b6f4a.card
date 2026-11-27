@@ -1,0 +1,9 @@
+(card "Accursed Duneyard"
+  (oracle-id "48edc348-93f6-4dce-9cc4-7244d76b6f4a")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Regenerate target Shade, Skeleton, Specter, Spirit, Vampire, Wraith, or Zombie.
+  (activated (cost {2} (tap))
+    (target t (permanents (or (subtype shade) (subtype skeleton) (subtype specter) (subtype spirit) (subtype vampire) (subtype wraith) (subtype zombie))))
+    (regenerate t)))

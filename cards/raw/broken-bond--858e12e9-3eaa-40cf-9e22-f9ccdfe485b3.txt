@@ -1,0 +1,7 @@
+name: Broken Bond
+oracle_id: 858e12e9-3eaa-40cf-9e22-f9ccdfe485b3
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Destroy target artifact or enchantment. You may put a land card from your hand onto the battlefield.

@@ -1,0 +1,11 @@
+name: Quilled Greatwurm
+oracle_id: 01635d21-aeda-4754-9d94-68fcd0cd6556
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 7/7
+oracle_text:
+  Trample
+  Whenever a creature you control deals combat damage during your turn, put that many +1/+1 counters on it. (It must survive to get the counters.)
+  You may cast this card from your graveyard by removing six counters from among creatures you control in addition to paying its other costs.
+keywords: Trample

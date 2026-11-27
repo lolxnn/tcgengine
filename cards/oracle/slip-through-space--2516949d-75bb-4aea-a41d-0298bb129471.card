@@ -1,0 +1,12 @@
+(card "Slip Through Space"
+  (oracle-id "2516949d-75bb-4aea-a41d-0298bb129471")
+  (cost {U})
+  (types sorcery)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Target creature can't be blocked this turn.
+  ; Draw a card.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (unblockable)))
+    (draw you 1)))

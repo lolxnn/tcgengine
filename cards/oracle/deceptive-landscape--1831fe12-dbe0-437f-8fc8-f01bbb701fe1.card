@@ -1,0 +1,12 @@
+(card "Deceptive Landscape"
+  (oracle-id "1831fe12-dbe0-437f-8fc8-f01bbb701fe1")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Sacrifice this land: Search your library for a basic Plains, Swamp, or Forest card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (search c you library (and (supertype basic) (or (subtype plains) (subtype swamp) (subtype forest))) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you))
+  ; Cycling {W}{B}{G}
+  (keyword cycling {W}{B}{G}))

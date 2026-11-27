@@ -1,0 +1,7 @@
+(card "Deathreap Ritual"
+  (oracle-id "b26e3596-5b28-4eb6-b3e2-03f63d8c6d49")
+  (cost {2}{B}{G})
+  (types enchantment)
+  ; Morbid — At the beginning of each end step, if a creature died this turn, you may draw a card.
+  (triggered (step-begins end) :if (> (this-turn (dies x creature)) 0)
+    (may :by you (draw you 1))))

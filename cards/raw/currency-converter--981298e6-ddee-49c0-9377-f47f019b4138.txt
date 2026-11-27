@@ -1,0 +1,10 @@
+name: Currency Converter
+oracle_id: 981298e6-ddee-49c0-9377-f47f019b4138
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  Whenever you discard a card, you may exile that card from your graveyard.
+  {2}, {T}: Draw a card, then discard a card.
+  {T}: Put a card exiled with this artifact into its owner's graveyard. If it's a land card, create a Treasure token. If it's a nonland card, create a 2/2 black Rogue creature token.
+keywords: Treasure

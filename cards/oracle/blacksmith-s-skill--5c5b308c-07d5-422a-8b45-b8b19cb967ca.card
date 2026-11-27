@@ -1,0 +1,11 @@
+(card "Blacksmith's Skill"
+  (oracle-id "5c5b308c-07d5-422a-8b45-b8b19cb967ca")
+  (cost {W})
+  (types instant)
+  ; Target permanent gains hexproof and indestructible until end of turn. If it's an artifact creature, it gets +2/+2 until end of turn.
+  ; (Whether it's an artifact creature is checked as the spell resolves, ruling.)
+  (spell
+    (target t (permanents any))
+    (effect :end-of-turn (affect t (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))
+    (if (holds t (and artifact creature))
+      (effect :end-of-turn (affect t (modify-pt 2 2))))))

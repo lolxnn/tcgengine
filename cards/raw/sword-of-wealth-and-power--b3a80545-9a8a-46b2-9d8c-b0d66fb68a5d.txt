@@ -1,0 +1,10 @@
+name: Sword of Wealth and Power
+oracle_id: b3a80545-9a8a-46b2-9d8c-b0d66fb68a5d
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and has protection from instants and from sorceries.
+  Whenever equipped creature deals combat damage to a player, create a Treasure token. When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+  Equip {2}
+keywords: Treasure, Equip

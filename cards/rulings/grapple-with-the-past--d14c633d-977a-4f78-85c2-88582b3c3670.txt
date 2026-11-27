@@ -1,0 +1,5 @@
+name: Grapple with the Past
+oracle_id: d14c633d-977a-4f78-85c2-88582b3c3670
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): Grapple with the Past doesn't target the card to return to your hand. After putting the top three cards of your library into your graveyard, you may choose from among any creature or land cards there.

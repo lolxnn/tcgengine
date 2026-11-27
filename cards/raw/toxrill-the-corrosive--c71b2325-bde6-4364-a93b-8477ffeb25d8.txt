@@ -1,0 +1,11 @@
+name: Toxrill, the Corrosive
+oracle_id: c71b2325-bde6-4364-a93b-8477ffeb25d8
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Legendary Creature — Slug Horror
+power/toughness: 7/7
+oracle_text:
+  At the beginning of each end step, put a slime counter on each creature you don't control.
+  Creatures you don't control get -1/-1 for each slime counter on them.
+  Whenever a creature you don't control with a slime counter on it dies, create a 1/1 black Slug creature token.
+  {U}{B}, Sacrifice a Slug: Draw a card.

@@ -293,7 +293,8 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         }
         //: (counters-put NAME [PRED] [:by PLAYERS] [:kind KIND] [:amount N])
         //: Counters are put on an object matching PRED, the counters a permanent enters with included (122.6):
-        //: NAME is the object, N the number put on it in that one event. `:kind`: only counters of that kind. `:by`: only
+        //: NAME is the object, N the number put on it in that one event. Under `replace`, an object entering is
+        //: matched as the permanent it will be: "a permanent" is `(in-zone battlefield)` (614.12). `:kind`: only counters of that kind. `:by`: only
         //: put by a player among PLAYERS ("if you would put …"): an effect's or cost's player, the source's
         //: controller for damage (120.3), the controller of a permanent that enters with them (122.6a).
         "counters-put" => {

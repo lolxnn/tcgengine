@@ -1,0 +1,8 @@
+name: Risen Reef
+oracle_id: 2ae71e86-4400-4a30-9077-4d57a43e7395
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Elemental
+power/toughness: 1/1
+oracle_text:
+  Whenever this creature or another Elemental you control enters, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped. If you don't put the card onto the battlefield, put it into your hand.

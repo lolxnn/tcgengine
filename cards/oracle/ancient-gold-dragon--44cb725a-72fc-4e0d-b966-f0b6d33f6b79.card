@@ -1,0 +1,15 @@
+(card "Ancient Gold Dragon"
+  (oracle-id "44cb725a-72fc-4e0d-b966-f0b6d33f6b79")
+  (cost {5}{W}{W})
+  (types creature)
+  (subtypes elder dragon)
+  (pt 7 10)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals combat damage to a player, roll a d20. You create a number of 1/1
+  ; blue Faerie Dragon creature tokens with flying equal to the result.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (as r (roll-die you 20))
+    (create-tokens r
+      (token "Faerie Dragon" (types creature) (subtypes faerie dragon) (colors blue) (pt 1 1)
+        (keyword flying)))))

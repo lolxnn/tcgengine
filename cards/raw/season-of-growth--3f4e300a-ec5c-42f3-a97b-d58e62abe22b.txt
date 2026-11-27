@@ -1,0 +1,9 @@
+name: Season of Growth
+oracle_id: 3f4e300a-ec5c-42f3-a97b-d58e62abe22b
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  Whenever you cast a spell that targets a creature you control, draw a card.
+keywords: Scry

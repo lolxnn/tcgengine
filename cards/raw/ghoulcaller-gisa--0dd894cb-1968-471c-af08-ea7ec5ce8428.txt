@@ -1,0 +1,8 @@
+name: Ghoulcaller Gisa
+oracle_id: 0dd894cb-1968-471c-af08-ea7ec5ce8428
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 3/4
+oracle_text:
+  {B}, {T}, Sacrifice another creature: Create X 2/2 black Zombie creature tokens, where X is the sacrificed creature's power.

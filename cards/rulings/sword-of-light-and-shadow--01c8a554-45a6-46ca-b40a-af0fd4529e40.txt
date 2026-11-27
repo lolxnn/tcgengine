@@ -1,0 +1,6 @@
+name: Sword of Light and Shadow
+oracle_id: 01c8a554-45a6-46ca-b40a-af0fd4529e40
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If you choose a target creature card in your graveyard and that card is an illegal target by the time the triggered ability tries to resolve, the ability won't resolve. You won't gain 3 life. If you don't choose a target at all, you just gain 3 life.
+- 2020-08-07 (wotc): The triggered ability can target a creature card that was put into your graveyard as a result of state-based actions immediately after the combat damage that caused the ability to trigger.

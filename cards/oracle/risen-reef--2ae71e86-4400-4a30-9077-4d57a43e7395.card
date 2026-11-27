@@ -1,0 +1,15 @@
+(card "Risen Reef"
+  (oracle-id "2ae71e86-4400-4a30-9077-4d57a43e7395")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 1 1)
+  ; Whenever this creature or another Elemental you control enters, look at the top card of your
+  ; library. If it's a land card, you may put it onto the battlefield tapped. If you don't put the
+  ; card onto the battlefield, put it into your hand.
+  (triggered (enters x (or (is this) (and (subtype elemental) (controlled-by you) other)))
+    (let top (top-of-library you 1))
+    (look-at you top)
+    (choose c (objects library (and (is top) land)) :by you :up-to 1)
+    (move c :to battlefield :tapped)
+    (move (objects library (is top)) :to hand)))

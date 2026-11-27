@@ -1,0 +1,6 @@
+name: Riot Control
+oracle_id: a189e20f-1072-4608-9e50-da2a9d7a7ee3
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Count the number of creatures your opponents control as Riot Control resolves to determine how much life you gain.
+- 2013-04-15 (wotc): Riot Control doesn't prevent combat damage that would be dealt to planeswalkers you control. It also doesn't prevent damage that would be dealt to creatures you control.

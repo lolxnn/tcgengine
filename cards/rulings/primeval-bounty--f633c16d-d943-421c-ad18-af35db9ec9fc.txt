@@ -1,0 +1,5 @@
+name: Primeval Bounty
+oracle_id: f633c16d-d943-421c-ad18-af35db9ec9fc
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Primeval Bounty's first and second abilities will each resolve before the spell that caused them to trigger. They will resolve even if that spell is countered or otherwise leaves the stack without resolving.

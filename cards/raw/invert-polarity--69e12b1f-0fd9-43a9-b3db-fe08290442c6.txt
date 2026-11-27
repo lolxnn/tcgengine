@@ -1,0 +1,7 @@
+name: Invert Polarity
+oracle_id: 69e12b1f-0fd9-43a9-b3db-fe08290442c6
+layout: normal
+mana_cost: {U}{U}{R}
+type_line: Instant
+oracle_text:
+  Choose target spell, then flip a coin. If you win the flip, gain control of that spell and you may choose new targets for it. If you lose the flip, counter that spell.

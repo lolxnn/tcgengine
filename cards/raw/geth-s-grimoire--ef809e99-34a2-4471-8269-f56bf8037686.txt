@@ -1,0 +1,7 @@
+name: Geth's Grimoire
+oracle_id: ef809e99-34a2-4471-8269-f56bf8037686
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Book
+oracle_text:
+  Whenever an opponent discards a card, you may draw a card.

@@ -1,0 +1,7 @@
+(card "Geth's Grimoire"
+  (oracle-id "ef809e99-34a2-4471-8269-f56bf8037686")
+  (cost {4})
+  (types artifact)
+  (subtypes book)
+  ; Whenever an opponent discards a card, you may draw a card.
+  (triggered (discarded d (owned-by (opponents))) (may :by you (draw you 1))))

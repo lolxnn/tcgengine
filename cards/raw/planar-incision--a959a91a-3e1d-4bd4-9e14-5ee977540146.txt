@@ -1,0 +1,7 @@
+name: Planar Incision
+oracle_id: a959a91a-3e1d-4bd4-9e14-5ee977540146
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Exile target artifact or creature, then return it to the battlefield under its owner's control with a +1/+1 counter on it.

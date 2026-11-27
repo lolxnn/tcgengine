@@ -1,0 +1,5 @@
+name: Aura of Silence
+oracle_id: e7faf8eb-e829-4109-8dfe-42865a23ba86
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Aura of Silence affects all opponents in a multiplayer game.

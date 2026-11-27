@@ -1,0 +1,8 @@
+name: Scourge of Fleets
+oracle_id: 57308fc8-8915-4211-a5fd-9363caea9ab9
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Kraken
+power/toughness: 6/6
+oracle_text:
+  When this creature enters, return each creature your opponents control with toughness X or less to its owner's hand, where X is the number of Islands you control.

@@ -76,7 +76,9 @@ impl Game {
                 _ => continue,
             };
             if let (Some(o), Some(c)) = (self.state.object(id), self.chars(id))
-                && matches!(o.zone, Zone::Battlefield | Zone::Stack)
+                // (And a card leaving a public graveyard or exile: "if it was a creature card",
+                // Cling to Dust. Not a hidden zone's: a discarded card is the card it became.)
+                && matches!(o.zone, Zone::Battlefield | Zone::Stack | Zone::Graveyard | Zone::Exile)
             {
                 let lki = crate::state::Lki {
                     chars: c.clone(),

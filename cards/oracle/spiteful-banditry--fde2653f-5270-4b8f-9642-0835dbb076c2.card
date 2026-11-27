@@ -1,0 +1,10 @@
+(card "Spiteful Banditry"
+  (oracle-id "fde2653f-5270-4b8f-9642-0835dbb076c2")
+  (cost {X}{R}{R})
+  (types enchantment)
+  ; When this enchantment enters, it deals X damage to each creature.
+  (triggered (enters e (is this))
+    (together (for-each c (permanents creature) (damage this x c))))
+  ; Whenever one or more creatures your opponents control die, you create a Treasure token. This ability triggers only once each turn.
+  (triggered (one-or-more (dies d (and creature (controlled-by (opponents))))) :once-each-turn
+    (create-treasures 1)))

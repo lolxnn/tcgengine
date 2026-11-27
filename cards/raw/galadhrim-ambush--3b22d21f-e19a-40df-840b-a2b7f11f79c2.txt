@@ -1,0 +1,8 @@
+name: Galadhrim Ambush
+oracle_id: 3b22d21f-e19a-40df-840b-a2b7f11f79c2
+layout: normal
+mana_cost: {3}{G}
+type_line: Instant
+oracle_text:
+  Create X 1/1 green Elf Warrior creature tokens, where X is the number of attacking creatures.
+  Prevent all combat damage that would be dealt this turn by non-Elf creatures.

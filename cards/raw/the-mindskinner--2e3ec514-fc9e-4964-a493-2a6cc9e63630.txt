@@ -1,0 +1,10 @@
+name: The Mindskinner
+oracle_id: 2e3ec514-fc9e-4964-a493-2a6cc9e63630
+layout: normal
+mana_cost: {U}{U}{U}
+type_line: Legendary Enchantment Creature — Nightmare
+power/toughness: 10/1
+oracle_text:
+  The Mindskinner can't be blocked.
+  If a source you control would deal damage to an opponent, prevent that damage and each opponent mills that many cards.
+keywords: Mill

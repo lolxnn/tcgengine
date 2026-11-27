@@ -1,0 +1,9 @@
+name: The Key to the Vault
+oracle_id: 7a75d565-b0a7-46bf-94a0-c9255c8abd6d
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Whenever equipped creature deals combat damage to a player, look at that many cards from the top of your library. You may exile a nonland card from among them. Put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost.
+  Equip {2}{U}
+keywords: Equip

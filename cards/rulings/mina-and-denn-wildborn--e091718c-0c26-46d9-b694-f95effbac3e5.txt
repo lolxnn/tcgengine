@@ -1,0 +1,5 @@
+name: Mina and Denn, Wildborn
+oracle_id: e091718c-0c26-46d9-b694-f95effbac3e5
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): Once you announce that you’re activating the last ability, it’s too late for anyone to interrupt you by trying to remove the land you returned.

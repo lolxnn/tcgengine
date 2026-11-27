@@ -1,0 +1,10 @@
+name: Sphinx of the Second Sun
+oracle_id: 516101be-be39-4d84-8fee-d8a79930dd0a
+layout: normal
+mana_cost: {6}{U}{U}
+type_line: Creature — Sphinx
+power/toughness: 6/6
+oracle_text:
+  Flying
+  At the beginning of each of your postcombat main phases, there is an additional beginning phase after this phase. (The beginning phase includes the untap, upkeep, and draw steps.)
+keywords: Flying

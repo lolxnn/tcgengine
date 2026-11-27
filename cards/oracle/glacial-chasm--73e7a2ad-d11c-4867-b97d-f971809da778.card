@@ -1,0 +1,16 @@
+(card "Glacial Chasm"
+  (oracle-id "73e7a2ad-d11c-4867-b97d-f971809da778")
+  (types land)
+  ; Cumulative upkeep—Pay 2 life. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  (triggered (step-begins upkeep :of you)
+    (put-counters this age 1)
+    (as paid (pay (cost (pay-life (* 2 (counters this age)))) :by you :optional))
+    (if (not paid) (sacrifice this)))
+  ; When this land enters, sacrifice a land.
+  (triggered (enters x (is this))
+    (choose c (permanents (and land (controlled-by you))) :by you)
+    (sacrifice c))
+  ; Creatures you control can't attack.
+  (static (affect (permanents (and creature (controlled-by you))) (cant-attack)))
+  ; Prevent all damage that would be dealt to you.
+  (static (prevent (dealt-damage :to-player (p you)))))

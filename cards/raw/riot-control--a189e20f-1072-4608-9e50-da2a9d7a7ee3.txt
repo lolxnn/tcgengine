@@ -1,0 +1,7 @@
+name: Riot Control
+oracle_id: a189e20f-1072-4608-9e50-da2a9d7a7ee3
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  You gain 1 life for each creature your opponents control. Prevent all damage that would be dealt to you this turn.

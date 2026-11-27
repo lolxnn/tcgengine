@@ -1,0 +1,5 @@
+name: Fierce Empath
+oracle_id: 5104053a-d394-4b00-82a4-60fd9f051a6e
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If a card in a player's library has {X} in its mana cost, X is 0 for the purpose of determining its mana value.

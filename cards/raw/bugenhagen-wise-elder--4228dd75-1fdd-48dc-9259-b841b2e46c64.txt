@@ -1,0 +1,11 @@
+name: Bugenhagen, Wise Elder
+oracle_id: 4228dd75-1fdd-48dc-9259-b841b2e46c64
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Human Shaman
+power/toughness: 1/3
+oracle_text:
+  Reach
+  At the beginning of your upkeep, if you control a creature with power 7 or greater, draw a card.
+  {T}: Add one mana of any color.
+keywords: Reach

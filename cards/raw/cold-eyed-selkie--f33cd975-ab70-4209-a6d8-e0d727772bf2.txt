@@ -1,0 +1,10 @@
+name: Cold-Eyed Selkie
+oracle_id: f33cd975-ab70-4209-a6d8-e0d727772bf2
+layout: normal
+mana_cost: {1}{G/U}{G/U}
+type_line: Creature — Merfolk Rogue
+power/toughness: 1/1
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  Whenever this creature deals combat damage to a player, you may draw that many cards.
+keywords: Landwalk, Islandwalk

@@ -1,0 +1,10 @@
+(card "Painful Truths"
+  (oracle-id "58a2d15f-1b4b-4303-b524-8cc0d1b3e7d2")
+  (cost {2}{B})
+  (types sorcery)
+  ; Converge — You draw X cards and lose X life, where X is the number of colors of mana spent to
+  ; cast this spell.
+  (spell
+    (let n (colors-spent this))
+    (draw you n)
+    (lose-life you n)))

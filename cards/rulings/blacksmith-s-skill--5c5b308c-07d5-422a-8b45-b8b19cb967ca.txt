@@ -1,0 +1,5 @@
+name: Blacksmith's Skill
+oracle_id: 5c5b308c-07d5-422a-8b45-b8b19cb967ca
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Blacksmith's Skill checks whether the permanent is an artifact creature when it resolves. If the target isn't an artifact creature when the spell is cast but becomes one before the spell resolves, it will get +2/+2.

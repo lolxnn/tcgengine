@@ -1,0 +1,11 @@
+name: Glacial Chasm
+oracle_id: 73e7a2ad-d11c-4867-b97d-f971809da778
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  Cumulative upkeep—Pay 2 life. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  When this land enters, sacrifice a land.
+  Creatures you control can't attack.
+  Prevent all damage that would be dealt to you.
+keywords: Cumulative upkeep

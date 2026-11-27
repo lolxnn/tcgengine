@@ -1,0 +1,15 @@
+(card "Agna Qel'a"
+  (oracle-id "22d0a848-2126-48f0-9050-38daaf93b1d0")
+  (types land)
+  ; This land enters tapped unless you control a basic land.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and land (supertype basic) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; {2}{U}, {T}: Draw a card, then discard a card.
+  (activated (cost {2}{U} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

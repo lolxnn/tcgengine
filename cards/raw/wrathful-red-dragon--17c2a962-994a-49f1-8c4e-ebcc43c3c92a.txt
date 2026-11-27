@@ -1,0 +1,10 @@
+name: Wrathful Red Dragon
+oracle_id: 17c2a962-994a-49f1-8c4e-ebcc43c3c92a
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Whenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon.
+keywords: Flying

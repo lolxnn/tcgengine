@@ -1,0 +1,9 @@
+name: Explorer's Scope
+oracle_id: a563ede9-b92f-4285-88f8-abcbdd017742
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Whenever equipped creature attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

@@ -1,0 +1,10 @@
+(card "Desolate Lighthouse"
+  (oracle-id "aa6dbdf2-2379-4ff5-8a6c-70258784dc35")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}{U}{R}, {T}: Draw a card, then discard a card.
+  (activated (cost {1}{U}{R} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

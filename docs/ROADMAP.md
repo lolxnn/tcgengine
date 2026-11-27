@@ -173,6 +173,17 @@ the engine can express far more cards than are written.
    in its owner's untap step once back under their control (701.43a: the exerting player's untap step). Fixed with
    `(untaps x PRED :untap-step-of P)`, the untap step of one player whoever controls the permanent, which also writes
    Blinding Beam ("creatures don't untap during target player's next untap step"; `untap_step_of_a_player`).
+   **Ranks 2,174–2,322** (`edhrec-2174`, 2026-11-27; with the 8 earlier cards `delayed … :if` reopened): 88 of 100;
+   conversion 557,000 tokens, blind check of 14 200,000, 118 scenarios of 76 cards 215,000. Found and fixed in the
+   kernel: what replaces putting counters on a permanent didn't see the counters a permanent enters with (122.6,
+   614.12: the entering object is now matched as the permanent it will be; Vorinclex, already in the pool, and
+   Innkeeper's Talent); a manifested card is a 2/2 face-down creature card before it enters, so Grafdigger's Cage
+   stops it and it stays face up where it was (701.40a, 701.40f; ruling); a card leaving a graveyard or exile has last
+   known information (608.2h: Cling to Dust, already in the pool, always drew). Currency Converter's land test is
+   made before the move. The row `prose/remove-counters-from-among-cost` was built already (Inspirit): Lieutenant
+   Commander Data and Tayam written (`counters-from-among`). New rows: doubling a player's counters, an additional
+   beginning phase, combat damage that can't be prevented, crewing as though power were greater, a granted ability
+   working in exile (Delay: suspend granted to a card in exile isn't heard, 113.6).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

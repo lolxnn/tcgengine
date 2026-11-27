@@ -1,0 +1,7 @@
+name: End the Festivities
+oracle_id: 09618da4-6e2d-4047-96d7-0576c0754e7d
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  End the Festivities deals 1 damage to each opponent and each creature and planeswalker they control.

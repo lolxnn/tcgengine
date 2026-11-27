@@ -1,0 +1,10 @@
+name: Triplicate Titan
+oracle_id: 56e05b17-aa1d-483d-857c-4cab4f12aa8a
+layout: normal
+mana_cost: {9}
+type_line: Artifact Creature — Golem
+power/toughness: 9/9
+oracle_text:
+  Flying, vigilance, trample
+  When this creature dies, create a 3/3 colorless Golem artifact creature token with flying, a 3/3 colorless Golem artifact creature token with vigilance, and a 3/3 colorless Golem artifact creature token with trample.
+keywords: Flying, Vigilance, Trample

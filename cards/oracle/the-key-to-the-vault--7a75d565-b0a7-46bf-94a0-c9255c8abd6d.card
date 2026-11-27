@@ -1,0 +1,19 @@
+(card "The Key to the Vault"
+  (oracle-id "7a75d565-b0a7-46bf-94a0-c9255c8abd6d")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature deals combat damage to a player, look at that many cards from the top of your library. You may exile a nonland card from among them. Put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost.
+  ; (The card is cast, if at all, as the ability resolves; ruling 2024-04-12.)
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat :amount n)
+    (let top (top-of-library you n))
+    (look-at you top)
+    (choose c (objects library (and (is top) (not land))) :by you :up-to 1)
+    (as e (exile c))
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)
+    (for-each o (objects exile (is e)) (may :by you (play-free o))))
+  ; Equip {2}{U}
+  (activated (cost {2}{U}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

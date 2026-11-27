@@ -1,0 +1,5 @@
+name: The Mindskinner
+oracle_id: 2e3ec514-fc9e-4964-a493-2a6cc9e63630
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): If you somehow control more than one of The Mindskinner, the multiple replacement effects will have no effect. Damage dealt to an opponent by a source you control will be replaced only once with that opponent milling that many cards.

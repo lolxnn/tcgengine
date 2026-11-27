@@ -1,0 +1,7 @@
+name: Pact of the Serpent
+oracle_id: f275039e-3dba-49b0-92aa-92721b1c7f95
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Choose a creature type. Target player draws X cards and loses X life, where X is the number of creatures they control of the chosen type.

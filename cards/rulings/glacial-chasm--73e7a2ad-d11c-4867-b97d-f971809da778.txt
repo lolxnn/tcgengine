@@ -1,0 +1,5 @@
+name: Glacial Chasm
+oracle_id: 73e7a2ad-d11c-4867-b97d-f971809da778
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): When Glacial Chasm's "enters" ability resolves, if you don't control any other lands, you must sacrifice Glacial Chasm itself.

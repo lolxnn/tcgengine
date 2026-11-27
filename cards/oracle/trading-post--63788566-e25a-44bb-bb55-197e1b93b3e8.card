@@ -1,0 +1,16 @@
+(card "Trading Post"
+  (oracle-id "63788566-e25a-44bb-bb55-197e1b93b3e8")
+  (cost {4})
+  (types artifact)
+  ; {1}, {T}, Discard a card: You gain 4 life.
+  (activated (cost {1} (tap) (discard d (cards-in you hand))) (gain-life you 4))
+  ; {1}, {T}, Pay 1 life: Create a 0/1 white Goat creature token.
+  (activated (cost {1} (tap) (pay-life 1))
+    (create-tokens 1 (token "Goat" (types creature) (subtypes goat) (colors white) (pt 0 1))))
+  ; {1}, {T}, Sacrifice a creature: Return target artifact card from your graveyard to your hand.
+  (activated (cost {1} (tap) (sacrifice s (permanents (and creature (controlled-by you)))))
+    (target t (cards-in you graveyard artifact))
+    (move t :to hand))
+  ; {1}, {T}, Sacrifice an artifact: Draw a card.
+  (activated (cost {1} (tap) (sacrifice s (permanents (and artifact (controlled-by you)))))
+    (draw you 1)))

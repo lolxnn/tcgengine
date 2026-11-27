@@ -555,7 +555,22 @@ impl Game {
                     Event::RemoveCounters { object, kind: alloc::string::String::from("stun"), amount: 1 };
             }
             let pend = &f.queue[0];
-            let mut cands = self.replacements(pend, pend.cause);
+            // 122.6: counters an object is given as it enters are put on the permanent it becomes,
+            // so what replaces putting counters on a permanent sees it there (Vorinclex).
+            let entering = match pend.event {
+                Event::PutCounters { object, .. }
+                    if self.state.object(object).is_some_and(|o| o.zone != Zone::Battlefield) =>
+                {
+                    f.done.iter().find_map(|p| match p.event {
+                        Event::Move { object: o, to: Zone::Battlefield, controller, .. } if o == object => {
+                            Some((object, controller.or_else(|| self.state.object(object).map(|x| x.owner))?))
+                        }
+                        _ => None,
+                    })
+                }
+                _ => None,
+            };
+            let mut cands = self.replacements(pend, pend.cause, entering);
             // 616.1c: an effect that makes it enter as a copy is chosen before the others.
             if cands.len() > 1 && cands.iter().any(|(r, _)| enters_as_copy(&r.rule)) {
                 cands.retain(|(r, _)| enters_as_copy(&r.rule));
@@ -1098,7 +1113,23 @@ impl Game {
     }
 
     /// The replacement rules that would apply to this event now, with their bindings.
-    fn replacements(&self, pend: &Pend, cause: Cause) -> Vec<(EventRule, Vec<Value>)> {
+    /// `entering`: the event puts counters on an object entering the battlefield in this batch,
+    /// under that controller (122.6).
+    fn replacements(
+        &self,
+        pend: &Pend,
+        cause: Cause,
+        entering: Option<(ObjectId, PlayerId)>,
+    ) -> Vec<(EventRule, Vec<Value>)> {
+        // 122.6, 614.12: the counters an object enters with go on the permanent as it would exist
+        // on the battlefield; it is matched there (`in-zone battlefield`, its characteristics).
+        if let Some((object, controller)) = entering {
+            let hyp = self.project_hypothetical(object, controller).chars;
+            self.hypothetical.set(Some(object));
+            let out = self.matching_replacements(pend, cause, self.event_rules(), Some(&hyp));
+            self.hypothetical.set(None);
+            return out;
+        }
         // 614.12: replacements of how a permanent enters come from it as it would exist there.
         // The rules, and the characteristics the patterns are matched against: for a permanent
         // entering, both as it would exist on the battlefield (a face-down 2/2, a back face; audit
@@ -1123,6 +1154,18 @@ impl Game {
             },
             _ => (self.event_rules(), None),
         };
+        self.matching_replacements(pend, cause, rules, hyp.as_ref())
+    }
+
+    /// Of `rules`, the replacements whose pattern and condition match the event, with bindings;
+    /// object predicates read through `hyp` where it has them.
+    fn matching_replacements(
+        &self,
+        pend: &Pend,
+        cause: Cause,
+        rules: Vec<EventRule>,
+        hyp: Option<&alloc::collections::BTreeMap<ObjectId, crate::chars::Chars>>,
+    ) -> Vec<(EventRule, Vec<Value>)> {
         let mut out = Vec::new();
         for r in rules {
             let Rule::Replace { pattern, cond, .. } = &r.rule else { continue };
@@ -1138,7 +1181,7 @@ impl Game {
             {
                 continue;
             }
-            let Some(env) = self.pattern_env_in(pattern, &r, &pend.event, cause, hyp.as_ref()) else { continue };
+            let Some(env) = self.pattern_env_in(pattern, &r, &pend.event, cause, hyp) else { continue };
             if let Some(c) = cond
                 && !self.eval(r.ctx, &env, c).truthy()
             {

@@ -1,0 +1,11 @@
+name: Poison Dart Frog
+oracle_id: e88a2b71-c90d-4e16-99a3-93d11fe7a968
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Frog
+power/toughness: 1/1
+oracle_text:
+  Reach
+  {T}: Add one mana of any color.
+  {2}: This creature gains deathtouch until end of turn.
+keywords: Reach

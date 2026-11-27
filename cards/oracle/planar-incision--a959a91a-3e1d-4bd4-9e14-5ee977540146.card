@@ -1,0 +1,9 @@
+(card "Planar Incision"
+  (oracle-id "a959a91a-3e1d-4bd4-9e14-5ee977540146")
+  (cost {1}{U})
+  (types instant)
+  ; Exile target artifact or creature, then return it to the battlefield under its owner's control with a +1/+1 counter on it.
+  (spell
+    (target t (permanents (or artifact creature)))
+    (as e (exile t))
+    (move e :to battlefield :with-counters +1/+1 1)))

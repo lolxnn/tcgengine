@@ -1,0 +1,10 @@
+(card "Broken Bond"
+  (oracle-id "858e12e9-3eaa-40cf-9e22-f9ccdfe485b3")
+  (cost {1}{G})
+  (types sorcery)
+  ; Destroy target artifact or enchantment. You may put a land card from your hand onto the battlefield.
+  (spell
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)
+    (choose c (cards-in you hand land) :by you :up-to 1)
+    (move c :to battlefield)))

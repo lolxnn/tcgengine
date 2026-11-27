@@ -1,0 +1,7 @@
+name: Season of Growth
+oracle_id: 3f4e300a-ec5c-42f3-a97b-d58e62abe22b
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): If multiple creatures enter the battlefield under your control simultaneously, you’ll scry 1 for each of those creatures. You won’t look at more than one card from your library at once.
+- 2019-07-12 (wotc): Season of Growth’s last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2019-07-12 (wotc): Season of Growth’s last ability triggers when you cast a spell that has multiple targets, as long as at least one of those targets is a creature you control. It doesn’t trigger multiple times if you cast a spell that targets a creature you control multiple times or that targets multiple creatures you control.

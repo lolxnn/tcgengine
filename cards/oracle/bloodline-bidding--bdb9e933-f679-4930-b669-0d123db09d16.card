@@ -1,0 +1,10 @@
+(card "Bloodline Bidding"
+  (oracle-id "bdb9e933-f679-4930-b669-0d123db09d16")
+  (cost {6}{B}{B})
+  (types sorcery)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Choose a creature type. Return all creature cards of the chosen type from your graveyard to the battlefield.
+  (spell
+    (choose-creature-type ct :by you)
+    (move (cards-in you graveyard (and creature (subtype-value ct))) :to battlefield)))

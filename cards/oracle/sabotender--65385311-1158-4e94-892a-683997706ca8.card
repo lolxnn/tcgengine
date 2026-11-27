@@ -1,0 +1,11 @@
+(card "Sabotender"
+  (oracle-id "65385311-1158-4e94-892a-683997706ca8")
+  (cost {1}{R})
+  (types creature)
+  (subtypes plant)
+  (pt 2 1)
+  ; Reach
+  (keyword reach)
+  ; Landfall — Whenever a land you control enters, this creature deals 1 damage to each opponent.
+  (triggered (enters x (and land (controlled-by you)))
+    (together (for-each p (opponents) (damage this 1 p)))))

@@ -1,0 +1,23 @@
+(card "Vorinclex, Monstrous Raider"
+  (oracle-id "5a3fdf5a-bff8-4896-b288-3f43f9a72d9b")
+  (cost {4}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian praetor)
+  (pt 6 6)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; If you would put one or more counters on a permanent or player, put twice that many of each of
+  ; those kinds of counters on that permanent or player instead.
+  ; (Each event puts counters of one kind, so "of each of those kinds" doubles each event.)
+  (static (replace (counters-put x (in-zone battlefield) :by you :amount n)
+    (modify (amount (* 2 n)))))
+  (static (replace (player-counters-put p (players) :by you :amount n)
+    (modify (amount (* 2 n)))))
+  ; If an opponent would put one or more counters on a permanent or player, they put half that many
+  ; of each of those kinds of counters on that permanent or player instead, rounded down.
+  (static (replace (counters-put x (in-zone battlefield) :by (opponents) :amount n)
+    (modify (amount (/ n 2)))))
+  (static (replace (player-counters-put p (players) :by (opponents) :amount n)
+    (modify (amount (/ n 2))))))

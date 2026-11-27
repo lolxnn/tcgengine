@@ -1,0 +1,10 @@
+name: Tayam, Luminous Enigma
+oracle_id: 84be8354-0bfa-4df1-868a-13197bd49191
+layout: normal
+mana_cost: {1}{W}{B}{G}
+type_line: Legendary Creature — Nightmare Beast
+power/toughness: 3/3
+oracle_text:
+  Each other creature you control enters with an additional vigilance counter on it.
+  {3}, Remove three counters from among creatures you control: Mill three cards, then return a permanent card with mana value 3 or less from your graveyard to the battlefield.
+keywords: Mill

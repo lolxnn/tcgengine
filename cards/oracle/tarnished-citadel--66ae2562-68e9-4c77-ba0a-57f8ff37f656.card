@@ -1,0 +1,7 @@
+(card "Tarnished Citadel"
+  (oracle-id "66ae2562-68e9-4c77-ba0a-57f8ff37f656")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. This land deals 3 damage to you.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)) (damage this 3 you)))

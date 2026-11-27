@@ -1,0 +1,8 @@
+name: Tarnished Citadel
+oracle_id: 66ae2562-68e9-4c77-ba0a-57f8ff37f656
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add one mana of any color. This land deals 3 damage to you.

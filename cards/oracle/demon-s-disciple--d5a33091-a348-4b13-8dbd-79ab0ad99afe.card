@@ -1,0 +1,13 @@
+(card "Demon's Disciple"
+  (oracle-id "d5a33091-a348-4b13-8dbd-79ab0ad99afe")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human cleric)
+  (pt 3 1)
+  ; When this creature enters, each player sacrifices a creature or planeswalker of their choice.
+  ; (Ruling: each player chooses in turn order, then all are sacrificed at once.)
+  (triggered (enters x (is this))
+    (together
+      (for-each p (players)
+        (choose c (permanents (and (or creature planeswalker) (controlled-by p))) :by p)
+        (sacrifice c)))))

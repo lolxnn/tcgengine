@@ -1,0 +1,8 @@
+name: Dance of the Dead
+oracle_id: 15d5b198-edbe-40f3-87e2-d72f7f0c58ab
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If more than one Dance of the Dead ends up on a creature, each contributes a +1/+1. But you only have to pay the untap cost once. You may pay for each one, however, and untap the card more than once during upkeep.
+- 2008-04-01 (wotc): If the creature card put onto the battlefield has protection from black (or anything that prevents this from legally being attached), this won't be able to attach to it. Then this will go to the graveyard as a state-based action, causing the creature to be sacrificed.
+- 2008-04-01 (wotc): Once the creature is returned to the battlefield, Dance of the Dead can't be attached to anything other than it (unless Dance of the Dead somehow manages to put a different creature onto the battlefield). Attempting to move Dance of the Dead to another creature won't work.
+- 2008-04-01 (wotc): This is a new wording. Dance of the Dead is now an Aura. You target a creature card in a graveyard when you cast it. It enters attached to that card. Then it returns that card to the battlefield, and attaches itself to that card again (since the card is treated as a new object on the battlefield).

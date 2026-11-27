@@ -1,0 +1,7 @@
+name: Quirion Ranger
+oracle_id: 3ecaefc8-ead2-47a3-a7ea-b030faab65a7
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Returning the Forest you control to its owner's hand is the cost to activate the ability. Once you activate the ability, no one can try to do anything to the Forest to stop you from activating the ability.
+- 2021-06-18 (wotc): You can target any creature with Quirion Ranger's ability, not just a tapped creature.
+- 2021-06-18 (wotc): You may return any land you control with the subtype Forest. It doesn't have to be one named Forest.

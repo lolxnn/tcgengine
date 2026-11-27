@@ -1,0 +1,8 @@
+name: Tribute Mage
+oracle_id: c2b51295-8820-425f-a517-55231123c7de
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, you may search your library for an artifact card with mana value 2, reveal that card, put it into your hand, then shuffle.

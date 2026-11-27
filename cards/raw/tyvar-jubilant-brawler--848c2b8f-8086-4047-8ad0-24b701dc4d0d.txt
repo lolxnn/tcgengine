@@ -1,0 +1,11 @@
+name: Tyvar, Jubilant Brawler
+oracle_id: 848c2b8f-8086-4047-8ad0-24b701dc4d0d
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Legendary Planeswalker — Tyvar
+loyalty: 3
+oracle_text:
+  You may activate abilities of creatures you control as though those creatures had haste.
+  +1: Untap up to one target creature.
+  −2: Mill three cards, then you may return a creature card with mana value 2 or less from your graveyard to the battlefield.
+keywords: Mill

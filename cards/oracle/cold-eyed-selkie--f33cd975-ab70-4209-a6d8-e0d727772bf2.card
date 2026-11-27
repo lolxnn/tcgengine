@@ -1,0 +1,11 @@
+(card "Cold-Eyed Selkie"
+  (oracle-id "f33cd975-ab70-4209-a6d8-e0d727772bf2")
+  (cost {1}{G/U}{G/U})
+  (types creature)
+  (subtypes merfolk rogue)
+  (pt 1 1)
+  ; Islandwalk
+  (keyword islandwalk)
+  ; Whenever this creature deals combat damage to a player, you may draw that many cards.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+    (may :by you (draw you n))))

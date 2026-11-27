@@ -1,0 +1,10 @@
+name: Qarsi Revenant
+oracle_id: bbea79bc-71d4-4100-92f4-783c2c4b46da
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Vampire
+power/toughness: 3/3
+oracle_text:
+  Flying, deathtouch, lifelink
+  Renew — {2}{B}, Exile this card from your graveyard: Put a flying counter, a deathtouch counter, and a lifelink counter on target creature. Activate only as a sorcery.
+keywords: Deathtouch, Flying, Lifelink, Renew

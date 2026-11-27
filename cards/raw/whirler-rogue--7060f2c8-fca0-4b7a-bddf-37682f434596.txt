@@ -1,0 +1,9 @@
+name: Whirler Rogue
+oracle_id: 7060f2c8-fca0-4b7a-bddf-37682f434596
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Human Rogue Artificer
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, create two 1/1 colorless Thopter artifact creature tokens with flying.
+  Tap two untapped artifacts you control: Target creature can't be blocked this turn.

@@ -1,0 +1,8 @@
+(card "Mind's Eye"
+  (oracle-id "63fd2a57-7a47-4e07-947c-f4e9da7ee538")
+  (cost {5})
+  (types artifact)
+  ; Whenever an opponent draws a card, you may pay {1}. If you do, draw a card.
+  (triggered (draws p (opponents))
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid (draw you 1))))

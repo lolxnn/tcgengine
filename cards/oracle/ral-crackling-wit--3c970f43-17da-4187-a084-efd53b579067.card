@@ -1,0 +1,23 @@
+(card "Ral, Crackling Wit"
+  (oracle-id "3c970f43-17da-4187-a084-efd53b579067")
+  (cost {2}{U}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes ral)
+  (loyalty 4)
+  ; Whenever you cast a noncreature spell, put a loyalty counter on Ral.
+  (triggered (casts s (not creature) :by you) (put-counters this loyalty 1))
+  ; +1: Create a 1/1 blue and red Otter creature token with prowess.
+  (loyalty-ability +1
+    (create-tokens 1 (token "Otter" (types creature) (subtypes otter) (colors blue red) (pt 1 1) (keyword prowess))))
+  ; −3: Draw three cards, then discard two cards.
+  (loyalty-ability -3
+    (draw you 3)
+    (choose ds (cards-in you hand) :by you :count 2 :hidden)
+    (discard ds))
+  ; −10: Draw three cards. You get an emblem with "Instant and sorcery spells you cast have storm."
+  (loyalty-ability -10
+    (draw you 3)
+    (create-emblem
+      (emblem "Ral Emblem"
+        (static (affect (spells (and (or instant sorcery) (controlled-by you))) (add-ability (keyword storm))))))))

@@ -1,0 +1,8 @@
+name: Deathreap Ritual
+oracle_id: b26e3596-5b28-4eb6-b3e2-03f63d8c6d49
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Enchantment
+oracle_text:
+  Morbid — At the beginning of each end step, if a creature died this turn, you may draw a card.
+keywords: Morbid

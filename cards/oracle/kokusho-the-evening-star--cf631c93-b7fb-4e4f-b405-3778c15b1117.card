@@ -1,0 +1,14 @@
+(card "Kokusho, the Evening Star"
+  (oracle-id "cf631c93-b7fb-4e4f-b405-3778c15b1117")
+  (cost {4}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon spirit)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; When Kokusho dies, each opponent loses 5 life. You gain life equal to the life lost this way.
+  (triggered (dies x (is this))
+    (let before (sum-over p (opponents) (life p)))
+    (together (for-each p (opponents) (lose-life p 5)))
+    (gain-life you (- before (sum-over p (opponents) (life p))))))

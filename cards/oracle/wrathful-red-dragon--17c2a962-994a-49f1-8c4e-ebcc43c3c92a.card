@@ -1,0 +1,12 @@
+(card "Wrathful Red Dragon"
+  (oracle-id "17c2a962-994a-49f1-8c4e-ebcc43c3c92a")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon.
+  (triggered (dealt-damage :to-object (o (and (subtype dragon) (controlled-by you))) :amount n)
+    (target t (players-or (permanents (and (or creature planeswalker battle) (not (subtype dragon))))))
+    (damage o n t)))

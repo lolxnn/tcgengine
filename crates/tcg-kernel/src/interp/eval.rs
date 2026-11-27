@@ -941,6 +941,8 @@ impl Game {
             }
             Pred::DamagedThisTurn => self.state.damaged_object_this_turn(id),
             Pred::DealtDamageBy(o) => ev(o).objects().first().is_some_and(|&src| self.state.dealt_damage(src, id)),
+            // 614.12: the object of a hypothetical projection is judged as being on the battlefield.
+            Pred::InZone(z) if self.hypothetical.get() == Some(id) => zone_of(*z) == Zone::Battlefield,
             Pred::InZone(z) => self.state.object(id).is_some_and(|x| x.zone == zone_of(*z)),
             Pred::Spell => {
                 self.casting_probe.get() == Some(id)

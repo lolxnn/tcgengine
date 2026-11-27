@@ -1,0 +1,14 @@
+(card "Fierce Empath"
+  (oracle-id "5104053a-d394-4b00-82a4-60fd9f051a6e")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf)
+  (pt 1 1)
+  ; When this creature enters, you may search your library for a creature card with mana value 6
+  ; or greater, reveal it, put it into your hand, then shuffle.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (and creature (mana-value >= 6)) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

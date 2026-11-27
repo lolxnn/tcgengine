@@ -1,0 +1,9 @@
+name: Urza's Workshop
+oracle_id: 71099427-e110-488f-ab29-7867241fc7f0
+layout: normal
+mana_cost: 
+type_line: Land — Urza's
+oracle_text:
+  {T}: Add {C}.
+  Metalcraft — {T}: Add {C} for each Urza's land you control. Activate only if you control three or more artifacts.
+keywords: Metalcraft

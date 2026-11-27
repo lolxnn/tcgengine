@@ -1,0 +1,13 @@
+(card "Ondu Inversion"
+  (oracle-id "15fc4e74-300e-4c2d-8ed7-004553b2f7c2")
+  (layout modal-dfc)
+  (cost {6}{W}{W})
+  (types sorcery)
+  ; Destroy all nonland permanents.
+  (spell (destroy (permanents (not land))))
+  (back-face "Ondu Skyruins"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {W}.
+    (activated (cost (tap)) (add-mana you {W}))))

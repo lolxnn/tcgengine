@@ -1,0 +1,16 @@
+(card "Jetmir, Nexus of Revels"
+  (oracle-id "da72a4bc-ce6f-4b72-bc66-2ee33cfa87df")
+  (cost {1}{R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes cat demon)
+  (pt 5 4)
+  ; Creatures you control get +1/+0 and have vigilance as long as you control three or more creatures.
+  (static :if (>= (count (permanents (and creature (controlled-by you)))) 3)
+    (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0) (add-ability (keyword vigilance))))
+  ; Creatures you control also get +1/+0 and have trample as long as you control six or more creatures.
+  (static :if (>= (count (permanents (and creature (controlled-by you)))) 6)
+    (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0) (add-ability (keyword trample))))
+  ; Creatures you control also get +1/+0 and have double strike as long as you control nine or more creatures.
+  (static :if (>= (count (permanents (and creature (controlled-by you)))) 9)
+    (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0) (add-ability (keyword double-strike)))))

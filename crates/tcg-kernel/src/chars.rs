@@ -406,7 +406,10 @@ impl Game {
         // permanent is a 2/2 creature with no text, no name, no subtypes and no mana cost (its
         // copiable values: other effects apply on top).
         if o.face_down {
-            let two = matches!(o.zone, Zone::Stack | Zone::Battlefield);
+            // 701.40a, 701.58a: a card manifested or cloaked is a 2/2 face-down creature card as soon
+            // as it is turned face down, before it is put onto the battlefield (Grafdigger's Cage's
+            // ruling: a creature card in a library that can't enter).
+            let two = matches!(o.zone, Zone::Stack | Zone::Battlefield) || o.down_as.by_mana_cost();
             return Some(Chars {
                 card: o.card,
                 name: String::new(),

@@ -1,0 +1,6 @@
+name: Bubbling Muck
+oracle_id: 3c7f2b29-9f42-41ab-a2d4-7a450fb0242d
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Affects lands tapped for rest of turn, not just swamps on the battlefield at the time it resolves. This is because it affects players and not the lands themselves.
+- 2004-10-04 (wotc): Affects lands with type Swamp, not lands that are named “Swamp.”

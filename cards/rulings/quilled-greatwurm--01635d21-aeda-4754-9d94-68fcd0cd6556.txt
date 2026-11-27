@@ -1,0 +1,5 @@
+name: Quilled Greatwurm
+oracle_id: 01635d21-aeda-4754-9d94-68fcd0cd6556
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): You must follow all normal timing rules when casting Quilled Greatwurm from your graveyard with the permission granted by its last ability.

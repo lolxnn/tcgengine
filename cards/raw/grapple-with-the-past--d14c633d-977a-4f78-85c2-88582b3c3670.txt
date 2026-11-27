@@ -1,0 +1,8 @@
+name: Grapple with the Past
+oracle_id: d14c633d-977a-4f78-85c2-88582b3c3670
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Mill three cards, then you may return a creature or land card from your graveyard to your hand. (To mill three cards, put the top three cards of your library into your graveyard.)
+keywords: Mill

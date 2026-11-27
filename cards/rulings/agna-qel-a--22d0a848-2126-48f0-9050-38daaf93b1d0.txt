@@ -1,0 +1,5 @@
+name: Agna Qel'a
+oracle_id: 22d0a848-2126-48f0-9050-38daaf93b1d0
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): If one of these lands enters at the same time as any number of basic lands, those other lands are not counted when determining if this land enters tapped or untapped.

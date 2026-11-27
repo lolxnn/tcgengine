@@ -1,0 +1,11 @@
+(card "Galadhrim Ambush"
+  (oracle-id "3b22d21f-e19a-40df-840b-a2b7f11f79c2")
+  (cost {3}{G})
+  (types instant)
+  ; Create X 1/1 green Elf Warrior creature tokens, where X is the number of attacking creatures.
+  ; Prevent all combat damage that would be dealt this turn by non-Elf creatures.
+  (spell
+    (create-tokens (count (permanents (and creature attacking)))
+      (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))
+    (effect :end-of-turn
+      (prevent (dealt-damage :source (s (and creature (not (subtype elf)))) :combat)))))

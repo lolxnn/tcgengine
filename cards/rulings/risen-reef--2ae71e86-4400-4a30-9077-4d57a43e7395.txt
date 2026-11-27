@@ -1,0 +1,5 @@
+name: Risen Reef
+oracle_id: 2ae71e86-4400-4a30-9077-4d57a43e7395
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): If you put the card into your hand, you don't have to reveal it. You also don't have to tell your opponent whether it's a nonland card or a land card you decided not to put onto the battlefield tapped.

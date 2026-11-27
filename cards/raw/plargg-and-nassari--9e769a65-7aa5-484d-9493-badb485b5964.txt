@@ -1,0 +1,8 @@
+name: Plargg and Nassari
+oracle_id: 9e769a65-7aa5-484d-9493-badb485b5964
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Legendary Creature — Orc Efreet
+power/toughness: 5/4
+oracle_text:
+  At the beginning of your upkeep, each player exiles cards from the top of their library until they exile a nonland card. An opponent chooses a nonland card exiled this way. You may cast up to two spells from among the other cards exiled this way without paying their mana costs.

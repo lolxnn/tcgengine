@@ -1,0 +1,9 @@
+name: Ral, Crackling Wit
+oracle_id: 3c970f43-17da-4187-a084-efd53b579067
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): A copy of a spell can be countered like any other spell, but it must be countered individually. Countering a spell with storm won't affect the copies.
+- 2024-07-26 (wotc): If a spell has multiple instances of storm, each will trigger separately.
+- 2024-07-26 (wotc): Ral's first ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2024-07-26 (wotc): Spells cast from zones other than a player's hand and spells that were countered or otherwise failed to resolve are counted by the storm ability.
+- 2024-07-26 (wotc): The copies of instant and sorcery spells you cast created by the storm ability are put directly onto the stack. They aren't cast and won't be counted by other spells with storm cast later in the turn.

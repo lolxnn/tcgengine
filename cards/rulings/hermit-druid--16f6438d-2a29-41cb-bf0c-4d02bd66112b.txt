@@ -1,0 +1,5 @@
+name: Hermit Druid
+oracle_id: 16f6438d-2a29-41cb-bf0c-4d02bd66112b
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): If you reveal all of the cards in your library without revealing any basic land cards, you’ll put all of the revealed cards into your graveyard. (Yes, that’s your whole library. Hopefully you have a plan.)

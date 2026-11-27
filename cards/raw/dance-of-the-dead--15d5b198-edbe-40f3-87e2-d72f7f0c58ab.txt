@@ -1,0 +1,11 @@
+name: Dance of the Dead
+oracle_id: 15d5b198-edbe-40f3-87e2-d72f7f0c58ab
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature card in a graveyard
+  When this Aura enters, if it's on the battlefield, it loses "enchant creature card in a graveyard" and gains "enchant creature put onto the battlefield with this Aura." Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.
+  Enchanted creature gets +1/+1 and doesn't untap during its controller's untap step.
+  At the beginning of the upkeep of enchanted creature's controller, that player may pay {1}{B}. If the player does, untap that creature.
+keywords: Enchant

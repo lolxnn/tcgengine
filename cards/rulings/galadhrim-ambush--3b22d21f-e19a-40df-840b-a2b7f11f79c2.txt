@@ -1,0 +1,5 @@
+name: Galadhrim Ambush
+oracle_id: 3b22d21f-e19a-40df-840b-a2b7f11f79c2
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Galadhrim Ambush counts all attacking creatures no matter which player, planeswalker, or battle they're attacking, including attacking creatures you control if Galadhrim Ambush is cast during your combat phase.

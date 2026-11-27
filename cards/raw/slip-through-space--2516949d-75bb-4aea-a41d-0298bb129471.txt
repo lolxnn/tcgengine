@@ -1,0 +1,10 @@
+name: Slip Through Space
+oracle_id: 2516949d-75bb-4aea-a41d-0298bb129471
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Devoid (This card has no color.)
+  Target creature can't be blocked this turn.
+  Draw a card.
+keywords: Devoid

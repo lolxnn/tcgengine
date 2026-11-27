@@ -1,0 +1,7 @@
+name: Kindred Summons
+oracle_id: b488e75f-af9c-43e2-8aca-f269fa2c720e
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Instant
+oracle_text:
+  Choose a creature type. Reveal cards from the top of your library until you reveal X creature cards of the chosen type, where X is the number of creatures you control of that type. Put those cards onto the battlefield, then shuffle the rest of the revealed cards into your library.

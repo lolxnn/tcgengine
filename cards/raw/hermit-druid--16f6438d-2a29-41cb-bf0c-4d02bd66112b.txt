@@ -1,0 +1,8 @@
+name: Hermit Druid
+oracle_id: 16f6438d-2a29-41cb-bf0c-4d02bd66112b
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Druid
+power/toughness: 1/1
+oracle_text:
+  {G}, {T}: Reveal cards from the top of your library until you reveal a basic land card. Put that card into your hand and all other cards revealed this way into your graveyard.

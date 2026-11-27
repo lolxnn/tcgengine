@@ -1,0 +1,5 @@
+name: Font of Mythos
+oracle_id: 7194a262-5e7a-4c12-b271-2bc5e0799477
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): The triggered ability is put onto the stack after you have already drawn your card for the turn.

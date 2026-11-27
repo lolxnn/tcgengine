@@ -1,0 +1,9 @@
+name: Circuit Mender
+oracle_id: 1665ca9f-176d-40f1-a4e9-42da4f1236e9
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Insect
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, you gain 2 life.
+  When this creature leaves the battlefield, draw a card.

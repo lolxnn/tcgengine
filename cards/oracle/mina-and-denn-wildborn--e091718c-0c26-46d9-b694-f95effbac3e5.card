@@ -1,0 +1,13 @@
+(card "Mina and Denn, Wildborn"
+  (oracle-id "e091718c-0c26-46d9-b694-f95effbac3e5")
+  (cost {2}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf ally)
+  (pt 4 4)
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1)))
+  ; {R}{G}, Return a land you control to its owner's hand: Target creature gains trample until end of turn.
+  (activated (cost {R}{G} (return-to-hand r (permanents (and land (controlled-by you)))))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword trample))))))

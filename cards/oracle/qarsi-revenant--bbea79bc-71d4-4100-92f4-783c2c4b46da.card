@@ -1,0 +1,16 @@
+(card "Qarsi Revenant"
+  (oracle-id "bbea79bc-71d4-4100-92f4-783c2c4b46da")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 3 3)
+  ; Flying, deathtouch, lifelink
+  (keyword flying)
+  (keyword deathtouch)
+  (keyword lifelink)
+  ; Renew — {2}{B}, Exile this card from your graveyard: Put a flying counter, a deathtouch counter, and a lifelink counter on target creature. Activate only as a sorcery.
+  (activated (cost {2}{B} (exile-from e (cards-in you graveyard (is this)))) :zone graveyard :sorcery
+    (target t (permanents creature))
+    (put-counters t flying 1)
+    (put-counters t deathtouch 1)
+    (put-counters t lifelink 1)))

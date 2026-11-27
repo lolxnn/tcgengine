@@ -1,0 +1,9 @@
+name: Lier, Disciple of the Drowned
+oracle_id: f224db3d-cdd2-43f2-b625-4b861efa6449
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 3/4
+oracle_text:
+  Spells can't be countered.
+  Each instant and sorcery card in your graveyard has flashback. The flashback cost is equal to that card's mana cost.

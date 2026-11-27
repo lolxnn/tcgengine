@@ -1,0 +1,7 @@
+name: Song of Totentanz
+oracle_id: 5f4d0c87-7d59-41d5-9910-86765a0c144b
+layout: normal
+mana_cost: {X}{R}
+type_line: Sorcery
+oracle_text:
+  Create X 1/1 black Rat creature tokens with "This token can't block." Creatures you control gain haste until end of turn.

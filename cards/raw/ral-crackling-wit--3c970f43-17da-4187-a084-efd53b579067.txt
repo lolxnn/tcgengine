@@ -1,0 +1,11 @@
+name: Ral, Crackling Wit
+oracle_id: 3c970f43-17da-4187-a084-efd53b579067
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Legendary Planeswalker — Ral
+loyalty: 4
+oracle_text:
+  Whenever you cast a noncreature spell, put a loyalty counter on Ral.
+  +1: Create a 1/1 blue and red Otter creature token with prowess.
+  −3: Draw three cards, then discard two cards.
+  −10: Draw three cards. You get an emblem with "Instant and sorcery spells you cast have storm." (Whenever you cast an instant or sorcery spell, copy it for each spell cast before it this turn.)

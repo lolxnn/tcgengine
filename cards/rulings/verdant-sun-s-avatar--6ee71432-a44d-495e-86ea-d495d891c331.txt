@@ -1,0 +1,5 @@
+name: Verdant Sun's Avatar
+oracle_id: 6ee71432-a44d-495e-86ea-d495d891c331
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): The entering creature's toughness is determined as the ability of Verdant Sun's Avatar resolves. If that creature has left the battlefield, use its toughness as it last existed on the battlefield. If the creature's toughness was less than 0, your life total won't change.

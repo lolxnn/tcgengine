@@ -1,0 +1,12 @@
+(card "Chomping Changeling"
+  (oracle-id "d740dbd9-8e90-4121-8d53-c6ddf5178d58")
+  (cost {2}{G})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 1 2)
+  ; Changeling
+  (keyword changeling)
+  ; When this creature enters, destroy up to one target artifact or enchantment.
+  (triggered (enters x (is this))
+    (target t (permanents (or artifact enchantment)) :up-to 1)
+    (destroy t)))

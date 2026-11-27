@@ -1,0 +1,11 @@
+name: Exemplar of Light
+oracle_id: 9ad730b5-8950-4215-9319-387e2970dd22
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Angel
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Whenever you gain life, put a +1/+1 counter on this creature.
+  Whenever you put one or more +1/+1 counters on this creature, draw a card. This ability triggers only once each turn.
+keywords: Flying

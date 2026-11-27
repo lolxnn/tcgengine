@@ -1,0 +1,9 @@
+(card "Grapple with the Past"
+  (oracle-id "d14c633d-977a-4f78-85c2-88582b3c3670")
+  (cost {1}{G})
+  (types instant)
+  ; Mill three cards, then you may return a creature or land card from your graveyard to your hand.
+  (spell
+    (mill you 3)
+    (choose c (cards-in you graveyard (or creature land)) :by you :up-to 1)
+    (move c :to hand)))

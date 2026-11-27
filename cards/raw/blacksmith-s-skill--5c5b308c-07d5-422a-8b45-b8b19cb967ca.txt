@@ -1,0 +1,7 @@
+name: Blacksmith's Skill
+oracle_id: 5c5b308c-07d5-422a-8b45-b8b19cb967ca
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Target permanent gains hexproof and indestructible until end of turn. If it's an artifact creature, it gets +2/+2 until end of turn.

@@ -1,0 +1,6 @@
+(card "Font of Mythos"
+  (oracle-id "7194a262-5e7a-4c12-b271-2bc5e0799477")
+  (cost {4})
+  (types artifact)
+  ; At the beginning of each player's draw step, that player draws two additional cards.
+  (triggered (step-begins draw) (draw (active-player) 2)))

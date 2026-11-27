@@ -1,0 +1,6 @@
+name: Deathreap Ritual
+oracle_id: b26e3596-5b28-4eb6-b3e2-03f63d8c6d49
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If a creature didn't die before a turn's end step begins, Deathreap Ritual's ability doesn't trigger at all. The creature may have died before Deathreap Ritual entered the battlefield, however.
+- 2020-08-07 (wotc): You draw one card when the ability resolves, not one card per creature that died during the turn.

@@ -1,0 +1,8 @@
+name: Quirion Ranger
+oracle_id: 3ecaefc8-ead2-47a3-a7ea-b030faab65a7
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Ranger
+power/toughness: 1/1
+oracle_text:
+  Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.

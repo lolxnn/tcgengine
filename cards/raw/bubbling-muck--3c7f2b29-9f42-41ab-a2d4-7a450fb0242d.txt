@@ -1,0 +1,7 @@
+name: Bubbling Muck
+oracle_id: 3c7f2b29-9f42-41ab-a2d4-7a450fb0242d
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Until end of turn, whenever a player taps a Swamp for mana, that player adds an additional {B}.

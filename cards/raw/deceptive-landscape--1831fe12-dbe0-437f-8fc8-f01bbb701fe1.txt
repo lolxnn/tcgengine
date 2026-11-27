@@ -1,0 +1,10 @@
+name: Deceptive Landscape
+oracle_id: 1831fe12-dbe0-437f-8fc8-f01bbb701fe1
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Sacrifice this land: Search your library for a basic Plains, Swamp, or Forest card, put it onto the battlefield tapped, then shuffle.
+  Cycling {W}{B}{G} ({W}{B}{G}, Discard this card: Draw a card.)
+keywords: Cycling

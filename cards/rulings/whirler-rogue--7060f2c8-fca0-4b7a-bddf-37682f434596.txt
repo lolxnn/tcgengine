@@ -1,0 +1,6 @@
+name: Whirler Rogue
+oracle_id: 7060f2c8-fca0-4b7a-bddf-37682f434596
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): Activating the second ability of Whirler Rogue after a creature has become blocked won't cause it to become unblocked.
+- 2015-06-22 (wotc): You may tap any two untapped artifacts you control, including artifact creatures that haven't been under your control continuously since the beginning of your most recent turn.

@@ -1,0 +1,10 @@
+name: Primeval Bounty
+oracle_id: f633c16d-d943-421c-ad18-af35db9ec9fc
+layout: normal
+mana_cost: {5}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast a creature spell, create a 3/3 green Beast creature token.
+  Whenever you cast a noncreature spell, put three +1/+1 counters on target creature you control.
+  Landfall — Whenever a land you control enters, you gain 3 life.
+keywords: Landfall

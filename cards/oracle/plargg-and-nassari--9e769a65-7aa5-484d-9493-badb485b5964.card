@@ -1,0 +1,18 @@
+(card "Plargg and Nassari"
+  (oracle-id "9e769a65-7aa5-484d-9493-badb485b5964")
+  (cost {3}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes orc efreet)
+  (pt 5 4)
+  ; At the beginning of your upkeep, each player exiles cards from the top of their library until they exile a nonland card. An opponent chooses a nonland card exiled this way. You may cast up to two spells from among the other cards exiled this way without paying their mana costs.
+  ; (In multiplayer you choose the opponent who chooses, ruling. The spells are cast one at a time
+  ; during the resolution, in any order, each among the cards still in exile; a land is never
+  ; played, rulings.)
+  (triggered (step-begins upkeep :of you)
+    (as ex (together (for-each p (players) (exile (library-until p (not land))))))
+    (choose-player o (opponents) :by you)
+    (choose ch (objects exile (and (is ex) (not land))) :by o :count 1)
+    (for-each i 2
+      (choose c (objects exile (and (is ex) (not (is ch)) (as-spell any))) :by you :up-to 1)
+      (for-each s c (play-free s :as-spell any)))))

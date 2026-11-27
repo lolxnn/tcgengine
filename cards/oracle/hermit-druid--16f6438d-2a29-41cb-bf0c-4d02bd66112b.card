@@ -1,0 +1,16 @@
+(card "Hermit Druid"
+  (oracle-id "16f6438d-2a29-41cb-bf0c-4d02bd66112b")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 1 1)
+  ; {G}, {T}: Reveal cards from the top of your library until you reveal a basic land card. Put that card into your hand and all other cards revealed this way into your graveyard.
+  ; (Ruling: with no basic land card, every revealed card goes to the graveyard.)
+  (activated (cost {G} (tap))
+    (let cs (library-until you (and land (supertype basic))))
+    (reveal cs)
+    (let found (objects library (and (is cs) land (supertype basic))))
+    (let rest (objects library (and (is cs) (not (and land (supertype basic))))))
+    (together
+      (move found :to hand)
+      (move rest :to graveyard))))

@@ -1,0 +1,15 @@
+(card "Sword of Wealth and Power"
+  (oracle-id "b3a80545-9a8a-46b2-9d8c-b0d66fb68a5d")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and has protection from instants and from sorceries.
+  (static (affect (enchanted) (modify-pt 2 2) (protection instant) (protection sorcery)))
+  ; Whenever equipped creature deals combat damage to a player, create a Treasure token. When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+    (create-treasures 1)
+    (delayed (casts c (or instant sorcery) :by you) :once :this-turn
+      (as cp (copy-spell c))
+      (choose-new-targets cp)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

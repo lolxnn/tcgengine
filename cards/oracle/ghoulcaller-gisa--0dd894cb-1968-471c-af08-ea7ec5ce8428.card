@@ -1,0 +1,11 @@
+(card "Ghoulcaller Gisa"
+  (oracle-id "0dd894cb-1968-471c-af08-ea7ec5ce8428")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 4)
+  ; {B}, {T}, Sacrifice another creature: Create X 2/2 black Zombie creature tokens, where X is the sacrificed creature's power.
+  ; (Its power as it last existed on the battlefield, 608.2h.)
+  (activated (cost {B} (tap) (sacrifice c (permanents (and creature other (controlled-by you)))))
+    (create-tokens (power c) (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

@@ -1,0 +1,6 @@
+name: Imposter Mech
+oracle_id: f434e266-d9d6-4058-96ff-a1bd4029d8dc
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If Imposter Mech enters the battlefield as a copy of a creature that was also a planeswalker, it loses both the planeswalker and creature card types. Its controller may activate any loyalty abilities it now has as normal, but it notably cannot be attacked and it does not lose loyalty counters when it is dealt damage.
+- 2022-02-18 (wotc): Imposter Mech does not copy any subtypes related to a card type that it lost. For example, if Imposter Mech enters the battlefield as a copy of a 1/1 Human Soldier token, it is neither a Human nor a Soldier. It won't gain those subtypes if it is later crewed.

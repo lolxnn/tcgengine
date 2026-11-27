@@ -1,0 +1,8 @@
+name: Invert Polarity
+oracle_id: 69e12b1f-0fd9-43a9-b3db-fe08290442c6
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): If the target spell has a variable number of targets, you can't change how many targets it has.
+- 2024-06-07 (wotc): If the target spell has damage divided as it was cast, the division can't be changed although the targets receiving that damage still can. The same is true of spells that distribute counters.
+- 2024-06-07 (wotc): If you choose new targets for the target spell, the new targets must be legal.
+- 2024-06-07 (wotc): You don't make any decisions about new targets for the spell until you win the flip.

@@ -1,0 +1,11 @@
+(card "Bloodthirsty Blade"
+  (oracle-id "b2747459-05ec-42a6-81be-e97e182bc778")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+0 and is goaded. (It attacks each combat if able and attacks a player other than you if able.)
+  (static (affect (enchanted) (modify-pt 2 0) (goaded you)))
+  ; {1}: Attach this Equipment to target creature an opponent controls. Activate only as a sorcery.
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (attach this t)))

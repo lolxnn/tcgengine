@@ -1,0 +1,16 @@
+(card "Lae'zel, Vlaakith's Champion"
+  (oracle-id "c066f921-e349-45d1-8ec3-0955d10bbf19")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes gith warrior)
+  (pt 3 3)
+  ; If you would put one or more counters on a creature or planeswalker you control or on yourself,
+  ; put that many plus one of each of those kinds of counters on that permanent or player instead.
+  ; (Each event puts counters of one kind, so "of each of those kinds" is one more per event.)
+  (static (replace (counters-put x (and (or creature planeswalker) (controlled-by you)) :by you :amount n)
+    (modify (amount (+ n 1)))))
+  (static (replace (player-counters-put you :by you :amount n)
+    (modify (amount (+ n 1)))))
+  ; Choose a Background
+  (keyword choose-a-background))

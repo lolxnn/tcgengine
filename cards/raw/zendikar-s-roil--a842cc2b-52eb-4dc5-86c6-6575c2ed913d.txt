@@ -1,0 +1,8 @@
+name: Zendikar's Roil
+oracle_id: a842cc2b-52eb-4dc5-86c6-6575c2ed913d
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Landfall — Whenever a land you control enters, create a 2/2 green Elemental creature token.
+keywords: Landfall

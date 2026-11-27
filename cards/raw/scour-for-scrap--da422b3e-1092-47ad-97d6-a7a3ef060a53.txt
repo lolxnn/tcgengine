@@ -1,0 +1,9 @@
+name: Scour for Scrap
+oracle_id: da422b3e-1092-47ad-97d6-a7a3ef060a53
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Choose one or both —
+  • Search your library for an artifact card, reveal it, put it into your hand, then shuffle.
+  • Return target artifact card from your graveyard to your hand.

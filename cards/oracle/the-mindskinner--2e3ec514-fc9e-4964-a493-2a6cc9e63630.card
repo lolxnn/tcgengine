@@ -1,0 +1,13 @@
+(card "The Mindskinner"
+  (oracle-id "2e3ec514-fc9e-4964-a493-2a6cc9e63630")
+  (cost {U}{U}{U})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes nightmare)
+  (pt 10 1)
+  ; The Mindskinner can't be blocked.
+  (static (affect this (unblockable)))
+  ; If a source you control would deal damage to an opponent, prevent that damage and each opponent mills that many cards.
+  ; ("That many" is the damage that would be dealt, 615.12: the mill happens even if it can't be prevented.)
+  (static (prevent (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :amount n)
+    :then (together (for-each o (opponents) (mill o n))))))

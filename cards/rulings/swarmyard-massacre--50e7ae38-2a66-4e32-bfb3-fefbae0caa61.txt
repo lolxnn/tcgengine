@@ -1,0 +1,5 @@
+name: Swarmyard Massacre
+oracle_id: 50e7ae38-2a66-4e32-bfb3-fefbae0caa61
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If you control a creature that has more than one of the listed types (for example, Daggerfang Duo, which is a Rat Squirrel), it's only counted once for Swarmyard Massacre.
