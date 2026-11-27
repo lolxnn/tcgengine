@@ -1,0 +1,10 @@
+name: Bringer of the Last Gift
+oracle_id: 0fb9a8a2-4331-4259-9460-a37397554962
+layout: normal
+mana_cost: {6}{B}{B}
+type_line: Creature — Vampire Demon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  When this creature enters, if you cast it, each player sacrifices all other creatures they control. Then each player returns all creature cards from their graveyard that weren't put there this way to the battlefield.
+keywords: Flying

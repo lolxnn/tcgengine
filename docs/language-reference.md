@@ -1903,7 +1903,7 @@ Objects: they are every creature type (205.3m), in addition to their other subty
 
 `(alternative-cost PRED (cost …) [:as NAME])`
 
-Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9). `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes.
+Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9). `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes. In the cost, `it` is the card cast: `(cost (mana (mana-cost-of it)))` is "equal to its mana cost".
 
 ### `ascends`
 

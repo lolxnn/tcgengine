@@ -597,7 +597,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         }
         //: (alternative-cost PRED (cost …) [:as NAME])
         //: Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9).
-        //: `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes.
+        //: `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes. In the
+        //: cost, `it` is the card cast: `(cost (mana (mana-cost-of it)))` is "equal to its mana cost".
         "alternative-cost" => {
             let p = l
                 .get(1)
@@ -605,12 +606,17 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             let c = l
                 .get(2)
                 .ok_or_else(|| Error { message: "(alternative-cost PRED (cost …))".into(), span: x.span() })?;
+            // In the cost, `it` is the spell cast ("the blitz cost is equal to its mana cost").
+            let saved = cx.it.replace(Ty::Object);
+            let the_cost = cost(c, cx);
+            cx.it = saved;
+            let the_cost = the_cost?;
             // (alternative-cost PRED (cost …) :as NAME): a named alternative cost (118.9).
             match (l.get(3).and_then(Sx::atom), l.get(4).and_then(Sx::atom)) {
                 (Some(":as"), Some(name)) => {
-                    Mod::AltCostNamed { spells: pred(p, cx)?, cost: cost(c, cx)?, label: name.to_string() }
+                    Mod::AltCostNamed { spells: pred(p, cx)?, cost: the_cost, label: name.to_string() }
                 }
-                (None, _) => Mod::AltCost { spells: pred(p, cx)?, cost: cost(c, cx)? },
+                (None, _) => Mod::AltCost { spells: pred(p, cx)?, cost: the_cost },
                 _ => return err(x, "(alternative-cost PRED (cost …) [:as NAME])"),
             }
         }

@@ -598,7 +598,9 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                             .trim_end_matches(" using Prototype")
                             .trim_end_matches(" using bestow")
                             .trim_end_matches(" with overload")
-                            .trim_end_matches(" with Warp"))
+                            .trim_end_matches(" with Warp")
+                            .trim_end_matches(" with Blitz")
+                            .trim_end_matches(" with Dash"))
                         {
                             return o;
                         }
@@ -820,9 +822,14 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                 Some((c, "bestow")) => (c, tcg_kernel::CastFace::Bestow),
                                 _ => (card.as_str(), tcg_kernel::CastFace::Front),
                             };
-                            // "Vandalblast with overload", "Starwinder with Warp": for its alternative cost (702.96a,
-                            // 702.185a).
-                            let card = match card.strip_suffix(" with overload").or(card.strip_suffix(" with Warp")) {
+                            // "Vandalblast with overload", "Starwinder with Warp", "Riveteers Decoy with Blitz": for its
+                            // alternative cost (702.96a, 702.185a, 702.152a).
+                            let card = match card
+                                .strip_suffix(" with overload")
+                                .or(card.strip_suffix(" with Warp"))
+                                .or(card.strip_suffix(" with Blitz"))
+                                .or(card.strip_suffix(" with Dash"))
+                            {
                                 Some(c) => {
                                     choices[pl.0 as usize]
                                         .push_front(Choice::Name("Cast with alternative cost".into()));

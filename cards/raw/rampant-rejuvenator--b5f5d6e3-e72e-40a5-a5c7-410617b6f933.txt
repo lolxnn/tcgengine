@@ -1,0 +1,9 @@
+name: Rampant Rejuvenator
+oracle_id: b5f5d6e3-e72e-40a5-a5c7-410617b6f933
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Plant Hydra
+power/toughness: 0/0
+oracle_text:
+  This creature enters with two +1/+1 counters on it.
+  When this creature dies, search your library for up to X basic land cards, where X is this creature's power, put them onto the battlefield, then shuffle.

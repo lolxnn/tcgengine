@@ -84,7 +84,8 @@ impl Game {
                 // 608.3c: it enters attached to what it was targeting (a companion in the batch, so
                 // enters triggers see it attached). The stack data has the target, for a copy too
                 // (707.10).
-                let mut events = vec![e];
+                let mut events = self.inherited_grants(object, controller);
+                events.push(e);
                 events.extend(data.targets.first().copied().flatten().map(|t| match t {
                     TargetChoice::Object(to) => Event::Attach { object, to, from: None },
                     TargetChoice::Player(to) => Event::AttachPlayer { object, to },
@@ -92,7 +93,9 @@ impl Game {
                 return Next::Then(propose(Cause::Resolve, events));
             }
             // 608.3: a permanent spell enters the battlefield under its controller's control.
-            let mut events = vec![Event::Move {
+            // 400.7b, 611.3d: with the abilities static abilities grant it (first: they follow it).
+            let mut events = self.inherited_grants(object, controller);
+            events.push(Event::Move {
                 object,
                 card: None,
                 from: Zone::Stack,
@@ -101,7 +104,7 @@ impl Game {
                 tapped: false,
                 controller: Some(controller),
                 new: None,
-            }];
+            });
             // 709.5d: a Room enters with the half that was cast unlocked (709.5h: that unlocks it).
             if data.half != 0
                 && let Some((l, r)) = self.db.halves_of(card)
@@ -210,5 +213,54 @@ impl Game {
             pf.while_regained = conds.iter().all(|c| self.eval(ctx, &pf.env, c).truthy());
         }
         Next::Call(Frame::Resolve { object, stage: 1 }, Frame::Program(Box::new(pf)))
+    }
+}
+
+impl Game {
+    /// 400.7b, 611.3d: the abilities static abilities grant a permanent spell as it resolves keep
+    /// applying to the permanent it becomes ("Each creature spell you cast … has blitz", Henzie;
+    /// no duration is stated: until the end of the game). One effect each, its set the spell
+    /// (it follows the spell onto the battlefield, 400.7a), its arguments fixed as they are now.
+    pub(crate) fn inherited_grants(&self, spell: ObjectId, controller: PlayerId) -> Vec<Event> {
+        use crate::chars::{AbilityRef, Provenance};
+        let Some(c) = self.chars(spell) else { return Vec::new() };
+        c.abilities
+            .iter()
+            .filter_map(|a| {
+                // (A static ability's grant, key 0; not the spell's own, nor an effect's, which
+                // follows it already.)
+                let Provenance::Granted { source, key } = a.provenance else { return None };
+                if key.0 != 0 || source == spell {
+                    return None;
+                }
+                let (m, card) = match &a.def {
+                    AbilityRef::Keyword(k) => (
+                        tcg_ir::Mod::AddAbility(alloc::boxed::Box::new(tcg_ir::Ability::Keyword(
+                            k.clone(),
+                            Vec::new(),
+                        ))),
+                        None,
+                    ),
+                    AbilityRef::Card { card, index } => {
+                        (tcg_ir::Mod::Grant { index: *index, args: Vec::new() }, Some(*card))
+                    }
+                };
+                Some(Event::CreateEffect {
+                    source,
+                    card,
+                    controller,
+                    duration: tcg_ir::Duration::Forever,
+                    rules: alloc::vec![tcg_ir::Rule::Affect { set: tcg_ir::Expr::This, mods: alloc::vec![m] }],
+                    sets: alloc::vec![alloc::vec![spell]],
+                    players: alloc::vec![Vec::new()],
+                    env: Vec::new(),
+                    x: 0,
+                    grant_args: alloc::vec![(0, 0, spell, a.args.clone())],
+                    follows: None,
+                    id: None,
+                    copied: None,
+                })
+            })
+            .collect()
     }
 }

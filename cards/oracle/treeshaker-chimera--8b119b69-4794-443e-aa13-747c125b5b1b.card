@@ -1,0 +1,10 @@
+(card "Treeshaker Chimera"
+  (oracle-id "8b119b69-4794-443e-aa13-747c125b5b1b")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes chimera)
+  (pt 8 5)
+  ; All creatures able to block this creature do so.
+  (static (affect this (lure)))
+  ; When this creature dies, draw three cards.
+  (triggered (dies x (is this)) (draw you 3)))

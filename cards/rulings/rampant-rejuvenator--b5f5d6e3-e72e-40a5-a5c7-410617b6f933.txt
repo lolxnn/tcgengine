@@ -1,0 +1,5 @@
+name: Rampant Rejuvenator
+oracle_id: b5f5d6e3-e72e-40a5-a5c7-410617b6f933
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): Use Rampant Rejuvenator's power as it last existed on the battlefield to determine the value of X for its last ability.

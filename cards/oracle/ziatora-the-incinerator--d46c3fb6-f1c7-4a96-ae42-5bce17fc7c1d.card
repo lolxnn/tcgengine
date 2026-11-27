@@ -1,0 +1,17 @@
+(card "Ziatora, the Incinerator"
+  (oracle-id "d46c3fb6-f1c7-4a96-ae42-5bce17fc7c1d")
+  (cost {3}{B}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes demon dragon)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your end step, you may sacrifice another creature. When you do, Ziatora deals damage equal to that creature's power to any target and you create three Treasure tokens.
+  ; (That creature's power as it last existed on the battlefield: ruling, 608.2h.)
+  (triggered (step-begins end :of you)
+    (as paid (pay (cost (sacrifice s (permanents (and creature other (controlled-by you))))) :by you :optional))
+    (if paid
+      (reflexive (target t any-target)
+        (damage this (power s) t)
+        (create-treasures 3)))))

@@ -52,6 +52,9 @@ abilities/keywords/BestowTest.java::bestowEnchantmentBecomesCreature
 abilities/keywords/BestowTest.java::bestowMogissWarhound
 abilities/keywords/BestowTest.java::bestowStaysEnchantment
 abilities/keywords/BestowTest.java::testCastBestowFlash
+abilities/keywords/BlitzTest.java::testBlitzClone
+abilities/keywords/BlitzTest.java::testBlitzSacrificed
+abilities/keywords/BlitzTest.java::testTenaciousUnderdogSTP
 abilities/keywords/BloodthirstTest.java::testNormal
 abilities/keywords/BolsterTest.java::Basic1Test
 abilities/keywords/BolsterTest.java::Basic2Test
@@ -80,6 +83,7 @@ abilities/keywords/DashTest.java::testDash
 abilities/keywords/DashTest.java::testDashedCreatureDiesInCombat
 abilities/keywords/DashTest.java::testDashedCreatureDiesInCombatAndIsLaterRecast
 abilities/keywords/DashTest.java::testRegularCostReduction
+abilities/keywords/DashTest.java::testWarbringerCostReduction
 abilities/keywords/DeathtouchTest.java::simpleDeathtouchDuringCombat
 abilities/keywords/DecayedTest.java::decayedPermanent
 abilities/keywords/DiscardTest.java::testRestInPeaceAndCycle
@@ -1335,6 +1339,7 @@ triggers/dies/OmnathLocusOfRageTest.java::testDiesTriggeredAbilityOnlyIfPresent
 triggers/dies/PutIntoGraveTest.java::testDiesTriggeredAbility
 triggers/dies/RotcrownGhoulTest.java::testDiesTriggeredAbility
 triggers/dies/RotcrownGhoulTest.java::testDiesTriggeredAbilityForTwoCopies
+triggers/dies/SacrificeDiesTriggerTest.java::test_DiesTriggerWhileMultiStepsEffect_ShortLKI
 triggers/dies/SacrificeDiesTriggerTest.java::test_DiesTrigger_ResponseOfSacrifice
 triggers/dies/SacrificeDiesTriggerTest.java::test_SuChi_SageOfLatNam
 triggers/dies/SacrificeDiesTriggerTest.java::test_SuChi_SageOfLatNam_BlinkBefore

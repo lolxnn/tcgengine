@@ -1,0 +1,11 @@
+name: Primaris Eliminator
+oracle_id: 7d679591-f8ea-4c4c-ab98-7b9e3438cf57
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Astartes Warrior
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, choose one —
+  • Executioner Round — Destroy target creature.
+  • Hyperfrag Round — Creatures target player controls get -2/-2 until end of turn.
+keywords: Executioner Round, Hyperfrag Round

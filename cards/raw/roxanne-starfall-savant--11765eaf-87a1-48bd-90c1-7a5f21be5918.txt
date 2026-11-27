@@ -1,0 +1,9 @@
+name: Roxanne, Starfall Savant
+oracle_id: 11765eaf-87a1-48bd-90c1-7a5f21be5918
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Legendary Creature — Cat Druid
+power/toughness: 4/3
+oracle_text:
+  Whenever Roxanne enters or attacks, create a tapped colorless artifact token named Meteorite with "When this token enters, it deals 2 damage to any target" and "{T}: Add one mana of any color."
+  Whenever you tap an artifact token for mana, add one mana of any type that artifact token produced.

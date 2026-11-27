@@ -592,15 +592,16 @@ impl Game {
 
     pub(crate) fn cast_modes(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
         let Some(obj) = self.state.object(o) else { return Vec::new() };
+        // (`it` in the cost: the card cast, "the blitz cost is equal to its mana cost", Henzie.)
         let alts: Vec<(Cost, Option<alloc::string::String>)> = self
             .legal_mods_env(Subject::Player(p))
             .into_iter()
             .filter_map(|(m, ctx, env)| match m {
                 Mod::AltCost { spells, cost } if self.matches(ctx, &env, o, &spells) => {
-                    Some((self.fix_cost(ctx, &env, cost), None))
+                    Some((self.fix_cost(Ctx { it: Some(o), ..ctx }, &env, cost), None))
                 }
                 Mod::AltCostNamed { spells, cost, label } if self.matches(ctx, &env, o, &spells) => {
-                    Some((self.fix_cost(ctx, &env, cost), Some(label)))
+                    Some((self.fix_cost(Ctx { it: Some(o), ..ctx }, &env, cost), Some(label)))
                 }
                 _ => None,
             })
@@ -919,9 +920,18 @@ impl Game {
                         // 601.2f: cost changes apply to an alternative cost too, judged on the card
                         // as the spell it would become ("red spells cost {1} less" for a dash cost;
                         // it read the card in hand, not a spell; found by XMage).
+                        // A named one is the way it's cast while priced: "blitz costs you pay cost
+                        // {1} less" is `(cast-via blitz)` (Henzie).
+                        let saved = self.optional_probe.borrow().clone();
+                        if let Some(l) = &mode.label {
+                            let mut ls = saved.clone().map(|(_, ls)| ls).unwrap_or_default();
+                            ls.push(l.clone());
+                            *self.optional_probe.borrow_mut() = Some((o, ls));
+                        }
                         self.casting_probe.set(Some(o));
                         let change = self.cost_change(o);
                         self.casting_probe.set(None);
+                        *self.optional_probe.borrow_mut() = saved;
                         m.generic = m.generic.saturating_add_signed(change);
                         cost.parts.extend(alt.parts.iter().cloned());
                         m

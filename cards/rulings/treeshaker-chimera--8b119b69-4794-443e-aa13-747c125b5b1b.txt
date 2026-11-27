@@ -1,0 +1,6 @@
+name: Treeshaker Chimera
+oracle_id: 8b119b69-4794-443e-aa13-747c125b5b1b
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): If a creature can't block Treeshaker Chimera for any reason (such as being tapped), then it doesn't block. If there's a cost associated with having it block, the player isn't forced to pay that cost, so it doesn't have to block in that case either. If there's a cost associated with having it block Treeshaker Chimera, but not to block other attacking creatures, that creature is free to block one of those other creatures or to not block at all.
+- 2020-01-24 (wotc): If a creature is required to block two or more different creatures, its controller chooses which one that creature blocks.

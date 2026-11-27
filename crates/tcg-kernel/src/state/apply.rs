@@ -1264,6 +1264,12 @@ impl State {
                         }
                     }
                 }
+                // (And its grants' fixed arguments, per object: 400.7b's inherited grants.)
+                for g in &mut e.grant_args {
+                    if g.2 == id {
+                        g.2 = new_id;
+                    }
+                }
             }
         }
         // 701.37b: designations end as the object leaves (400.7).

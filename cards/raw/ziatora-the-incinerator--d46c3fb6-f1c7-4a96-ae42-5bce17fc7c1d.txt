@@ -1,0 +1,10 @@
+name: Ziatora, the Incinerator
+oracle_id: d46c3fb6-f1c7-4a96-ae42-5bce17fc7c1d
+layout: normal
+mana_cost: {3}{B}{R}{G}
+type_line: Legendary Creature — Demon Dragon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  At the beginning of your end step, you may sacrifice another creature. When you do, Ziatora deals damage equal to that creature's power to any target and you create three Treasure tokens.
+keywords: Flying, Treasure

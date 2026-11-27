@@ -1,0 +1,8 @@
+name: Roxanne, Starfall Savant
+oracle_id: 11765eaf-87a1-48bd-90c1-7a5f21be5918
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Roxanne doesn't care about any restrictions or riders the artifact token put on the mana it produced. The additional mana Roxanne produces won't have any restrictions or riders.
+- 2024-04-12 (wotc): The additional mana is produced by Roxanne, not by the artifact token that you tapped for mana.
+- 2024-04-12 (wotc): The types of mana are white, blue, black, red, green, and colorless.
+- 2024-04-12 (wotc): You're tapping an artifact token for mana only if you're activating a mana ability of that token that includes the tap symbol ({T}) in its cost. A mana ability produces mana as part of its effect.

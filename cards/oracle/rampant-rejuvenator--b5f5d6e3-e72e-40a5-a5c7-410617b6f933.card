@@ -1,0 +1,15 @@
+(card "Rampant Rejuvenator"
+  (oracle-id "b5f5d6e3-e72e-40a5-a5c7-410617b6f933")
+  (cost {3}{G})
+  (types creature)
+  (subtypes plant hydra)
+  (pt 0 0)
+  ; This creature enters with two +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 2))))
+  ; When this creature dies, search your library for up to X basic land cards, where X is this creature's power, put them onto the battlefield, then shuffle.
+  ; (Its power as it last existed on the battlefield: ruling, 608.2h.)
+  (triggered (dies x (is this))
+    (let n (power x))
+    (search c you library (and land (supertype basic)) n)
+    (move c :to battlefield)
+    (shuffle you)))

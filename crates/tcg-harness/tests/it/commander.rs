@@ -855,3 +855,47 @@ fn a_whole_real_deck() {
     });
     assert!(decisions.iter().all(|&n| n > 100), "{decisions:?}");
 }
+
+/// Henzie "Toolbox" Torre: a creature spell of mana value 4 or more has blitz for its mana cost,
+/// and blitz costs cost {1} less for each time you've cast your commander from the command zone:
+/// after one cast, Craw Wurm ({4}{G}{G}) is blitzed for five mana, which its mana cost can't be.
+/// CR: 702.152a, 118.9, 601.2f, 903.8
+#[test]
+fn blitz_cost_reduced_by_commander_casts() {
+    let mut lands = vec!["Swamp", "Mountain"];
+    lands.extend(vec!["Forest"; 6]);
+    let mut d = tcg_harness::scenario_with_n(
+        cards(""),
+        vec![
+            Spec {
+                battlefield: lands,
+                hand: vec!["Craw Wurm"],
+                commanders: vec!["Henzie \"Toolbox\" Torre"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        ],
+        commander_game(),
+    );
+    let henzie = d.game.view(Audience::Omniscient).command.iter().map(|o| o.id).next().expect("903.6");
+    d.answer(Response::Cast(henzie));
+    d.pay(vec![]);
+    idle(&mut d);
+    // Five Forests left: the Wurm's mana cost is six.
+    let wurm = d.find(P0, "Craw Wurm", false);
+    // (Only blitz can be paid: the way it's cast isn't asked.)
+    assert!(legal(&d).contains(&Response::Cast(wurm)), "castable for its reduced blitz cost");
+    d.answer(Response::Cast(wurm));
+    d.pay(vec![]);
+    idle(&mut d);
+    let on = d.find(P0, "Craw Wurm", true);
+    assert!(d.game.chars(on).is_some_and(|c| c.has("haste")), "blitzed: haste");
+    let untapped = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .filter(|o| !o.tapped && d.game.chars(o.id).is_some_and(|c| c.is(tcg_ir::CardType::Land)))
+        .count();
+    assert_eq!(untapped, 0, "{{4}}{{G}}{{G}} less {{1}}: five Forests");
+}

@@ -1,0 +1,10 @@
+name: Primeval Herald
+oracle_id: 495348d7-bc11-4209-8b0f-72db2e6c6993
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Scout
+power/toughness: 3/1
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  Whenever this creature enters or attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+keywords: Trample

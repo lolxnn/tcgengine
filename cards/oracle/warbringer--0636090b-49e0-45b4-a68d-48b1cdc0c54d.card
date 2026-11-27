@@ -1,0 +1,10 @@
+(card "Warbringer"
+  (oracle-id "0636090b-49e0-45b4-a68d-48b1cdc0c54d")
+  (cost {3}{R})
+  (types creature)
+  (subtypes orc berserker)
+  (pt 3 3)
+  ; Dash costs you pay cost {2} less (as long as this creature is on the battlefield).
+  (static (cost-reduction (and (cast-via dash) (controlled-by you)) 2))
+  ; Dash {2}{R}
+  (keyword dash {2}{R}))

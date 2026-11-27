@@ -1,0 +1,15 @@
+(card "Bringer of the Last Gift"
+  (oracle-id "0fb9a8a2-4331-4259-9460-a37397554962")
+  (cost {6}{B}{B})
+  (types creature)
+  (subtypes vampire demon)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, if you cast it, each player sacrifices all other creatures they control. Then each player returns all creature cards from their graveyard that weren't put there this way to the battlefield.
+  ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3; a token
+  ; entering from the stack is a copy of a spell, which wasn't cast, 707.10. Ruling: cast from
+  ; any zone.)
+  (triggered (enters x (and (is this) (not token)) :from stack)
+    (as d (sacrifice (permanents (and creature other))))
+    (move (cards-in (players) graveyard (and creature (not (is d)))) :to battlefield)))

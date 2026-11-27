@@ -1,0 +1,5 @@
+name: Ziatora, the Incinerator
+oracle_id: d46c3fb6-f1c7-4a96-ae42-5bce17fc7c1d
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): Use the creature's power as it last existed on the battlefield to determine how much damage Ziatora deals.

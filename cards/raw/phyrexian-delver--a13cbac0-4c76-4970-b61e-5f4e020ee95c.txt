@@ -1,0 +1,8 @@
+name: Phyrexian Delver
+oracle_id: a13cbac0-4c76-4970-b61e-5f4e020ee95c
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Phyrexian Zombie
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, return target creature card from your graveyard to the battlefield. You lose life equal to that card's mana value.

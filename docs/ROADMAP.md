@@ -204,6 +204,16 @@ the engine can express far more cards than are written.
    (`unpreventable-combat`; XMage's `ConditionalPreventionTest` 2 of 2). New rows: total mana value of a choice,
    distinct targets across modes, exchanging text boxes, "entered from a graveyard" on a batch, searches an opponent's
    own effects cause.
+   **The owner's Henzie deck** (2026-11-27, in progress; `cards/sets/henzie-deck.tsv`): 70 of its 90 cards were
+   playable. Its 10 unattempted cards: 9 written, 19 scenarios (Roxanne: mana of the type produced, a row). Built for
+   its commander: 400.7b and 611.3d, the abilities static abilities grant a permanent spell follow the permanent it
+   becomes, for the rest of the game (Henzie's blitz keeps its haste and draw after Henzie leaves); `it` in an
+   alternative cost is the card cast ("the blitz cost is equal to its mana cost"); a named alternative cost is the way
+   the spell is cast while it's priced, so `(cost-reduction (cast-via blitz) N)` reduces it (Warbringer's dash too;
+   `blitz_cost_reduced_by_commander_casts`). The runner reads "with Blitz" and "with Dash" (XMage's `BlitzTest`: 5
+   more). To build for its other 11 blocked cards: once each turn, backup, eternalize, a mana-spent rider, demonstrate,
+   impending, a one-shot cast permission, a total mana value choice, "starting with you", attacking a player other
+   than you.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 
