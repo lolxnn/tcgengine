@@ -3,6 +3,8 @@
   // below it and dropped toward the ends. Cards are as tall as the pane allows; side by side while
   // they fit, overlapping more as the hand grows (never wrapping). What you can play now is raised
   // and outlined; what you can't is dimmed (hover says why). Hovering a card lifts it out of the fan.
+  // Choosing cards of the hand (a discard, a mulligan's bottom, a cost: web.md §6.5), what can be
+  // chosen is raised and ringed, what is chosen raised higher, the rest dimmed.
   // Cards are dragged from here onto the battlefield to play them.
   import Card from '../Card.svelte';
   import { game } from '../../lib/game.svelte';
@@ -61,6 +63,10 @@
   .slot:has(:global(.card.act)),
   .slot:has(:global(.card.pick)) {
     translate: 0 calc(var(--drop) - var(--card-w) * 0.1);
+  }
+  /* Chosen for a choice of cards (lib/select): raised higher than what can be played or chosen. */
+  .slot:has(:global(.card.chosen)) {
+    translate: 0 calc(var(--drop) - var(--card-w) * 0.24);
   }
   .slot :global(.card.act) {
     box-shadow: none;

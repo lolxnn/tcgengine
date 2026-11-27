@@ -9,6 +9,7 @@
   import NewGame from './components/NewGame.svelte';
   import Online from './components/Online.svelte';
   import Overlays from './components/Overlays.svelte';
+  import { confirmTableChoice, usualAnswer } from './lib/select.svelte';
   import ChoiceDialog from './components/ChoiceDialog.svelte';
   import Report from './components/Report.svelte';
   import Summary from './components/Summary.svelte';
@@ -16,7 +17,7 @@
   import Table from './components/table/Table.svelte';
   import { useKeys } from '#lib/kit/keys.svelte.ts';
   import { m } from '#lib/paraglide/messages.js';
-  import { animate, snapshot, type Snapshot } from './lib/animate';
+  import { animate, chances, snapshot, type Snapshot } from './lib/animate';
   import { makeFx } from './lib/fx';
   import { game } from './lib/game.svelte';
   import { reducedMotion, settings } from './lib/settings.svelte';
@@ -40,6 +41,8 @@
     untrack(() => {
       // The computer waits for the blows to land before it answers again (game.holdFor).
       if (snap && prev && s && prev !== s) game.holdFor(animate(document, snap, prev, s, (game.history ? ui.speed : 1) * settings.animSpeed, fx));
+      // A new game's first state: who chance picked to choose who goes first (103.1).
+      else if (!prev && s && s.answers === 0 && s.chance.length && settings.animations && !reducedMotion) game.holdFor(chances(s, fx));
       snap = null;
       prev = s;
     });
@@ -75,8 +78,15 @@
     clearTimeout(spaceTimer);
     spaceTimer = undefined;
     const p = game.state?.pending;
-    const o = p?.options.find((x) => x.cat === 'pass' || x.cat === 'done');
-    if (o && !game.locked && !game.history) game.respond(o.i);
+    if (game.locked || game.history) return true;
+    // A choice of cards on the table (lib/select): confirms it; a yes or no about cards on the
+    // table: its usual answer (as the decision box shows them).
+    if (p?.select) {
+      confirmTableChoice();
+      return true;
+    }
+    const o = p?.about.length ? usualAnswer(p.options) : p?.options.find((x) => x.cat === 'pass' || x.cat === 'done');
+    if (o) game.respond(o.i);
     return true;
   }
 

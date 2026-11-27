@@ -148,12 +148,17 @@ textarea {
 .card.blocking {
   box-shadow: 0 0 0 3px var(--block);
 }
-/* The creature chosen to attack or block (lib/declare.svelte.ts), waiting for its aim: lifted,
-   ringed in the text color (its aims are ringed in `pick`). */
+/* Chosen: the creature chosen to attack or block (lib/declare.svelte.ts), waiting for its aim; a
+   card chosen on the table for a choice of cards (lib/select.svelte.ts, its place on a badge).
+   Lifted, ringed in the text color (what can still be chosen is ringed in `pick`). */
 .card.chosen {
   box-shadow: 0 0 0 3px var(--text);
   translate: 0 -6px;
   cursor: pointer;
+}
+/* What a yes or no on the table is about (keep this hand): outlined, not clickable. */
+.card.about {
+  box-shadow: 0 0 0 2px var(--pick);
 }
 .card.act:hover,
 .card.pick:hover {
@@ -340,4 +345,58 @@ img[src*='scryfall.io'] {
   /* important: components round their containers in pixels, smaller than a big card's corner. */
   border-radius: 4.8% / 3.45% !important;
 }
+}
+/* ---- chance (lib/fx.ts `chance`): a die, a coin, who goes first ----
+   In the motion layer, over the ghosts and under a blow's flyer: 4, as the floating numbers. */
+.chance {
+  position: fixed;
+  z-index: 4;
+  width: clamp(56px, 3rem + 3vmin, 84px);
+  aspect-ratio: 1;
+  margin: calc(clamp(56px, 3rem + 3vmin, 84px) / -2) 0 0 calc(clamp(56px, 3rem + 3vmin, 84px) / -2);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.chance > b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--text);
+  color: var(--surface-0);
+  font-size: clamp(var(--fs-xl), 1rem + 1.5vmin, var(--fs-2xl));
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+/* A d6 is a rounded square; another die a hexagon (a d20's outline); a coin a disc. */
+.chance.d6 > b {
+  border-radius: 18%;
+}
+.chance.dn > b {
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+.chance.coin > b {
+  border-radius: 50%;
+  background: #e8d36a;
+  font-size: var(--fs-l);
+}
+.chance-cap {
+  position: absolute;
+  top: calc(100% + 10px);
+  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-m);
+  font-weight: 600;
+}
+/* Who goes first: a ring jumping between the players' life totals. */
+.chance-ring {
+  position: fixed;
+  z-index: 4;
+  border: 3px solid var(--pick);
+  border-radius: 10px;
+  pointer-events: none;
 }

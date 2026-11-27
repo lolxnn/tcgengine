@@ -721,3 +721,62 @@ fn casting_ways_are_named() {
     }
     panic!("Goblin Heelcutter's ways were never asked");
 }
+
+/// A choice made where its subject is (web.md §6.5): the mulligan is a yes or no about the hand
+/// (`about`, no dialog); a discard of two from the hand and Brainstorm's two cards put back on top
+/// (in order) are chosen in the hand (`select`), not in a dialog (`frame` null).
+#[test]
+fn choices_of_table_cards_are_made_on_the_table() {
+    let field = |st: &str, key: &str| -> String {
+        let at = st.find(&format!("\"{key}\":")).expect(key) + key.len() + 3;
+        let rest = &st[at..];
+        let end = if rest.starts_with('{') {
+            let mut d = 0;
+            rest.char_indices().find_map(|(i, c)| {
+                match c {
+                    '{' => d += 1,
+                    '}' => d -= 1,
+                    _ => {}
+                }
+                (d == 0).then_some(i + 1)
+            })
+        } else {
+            rest.find([',', '}'])
+        };
+        rest[..end.unwrap_or(rest.len())].to_string()
+    };
+    let mut s = Session::new(pool());
+    let r = s.command("new 11\n12 Brainstorm\n12 Careful Study\n36 Island\n---\n60 Forest");
+    assert!(!r.contains("\"error\""), "{r}");
+    let mut st = s.command("state seat0");
+    for _ in 0..10 {
+        if st.contains("Take a mulligan") && st.contains("\"decider\":0") {
+            break;
+        }
+        s.command("agent 1");
+        st = s.command("state seat0");
+    }
+    assert!(st.contains("Take a mulligan"), "{st}");
+    assert_eq!(field(&st, "frame"), "null", "the mulligan isn't a dialog");
+    assert_ne!(field(&st, "about"), "[]", "the hand it's about");
+    let (mut discard, mut top) = (false, false);
+    for _ in 0..4000 {
+        let st = s.command("agent 1");
+        if st.contains("\"select\":{") {
+            let sel = field(&st, "select");
+            assert_eq!(field(&st, "frame"), "null", "{sel}");
+            if sel.contains("\"place\":\"top\"") && sel.contains("\"count\":2") {
+                top = true;
+            } else if sel.contains("\"place\":null") && sel.contains("\"count\":2") {
+                discard = true;
+            }
+        }
+        if discard && top {
+            return;
+        }
+        if !st.contains("\"pending\":{") {
+            break;
+        }
+    }
+    panic!("not seen: discard {discard}, Brainstorm's top {top}");
+}

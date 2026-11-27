@@ -67,6 +67,15 @@ export class Ask {
     // A creature chosen to attack or block (lib/declare): what to click next.
     else if (ui.declaring) h = ui.declaring.kind === 'attack' ? 'Now click the player or planeswalker it attacks (click it again to put it down).' : 'Now click the attacker it blocks (click it again to put it down).';
     else if (this.responding) h = `Respond during Player ${s.active + 1}'s turn, or pass.`;
+    // A choice of cards on the table (lib/select): its prompt, and how.
+    else if (p.select)
+      h =
+        p.select.count === 1 && !p.select.upto && p.select.place === null
+          ? 'Click it where it is.'
+          : p.select.count === 1
+            ? 'Click it where it is, then confirm.'
+            : 'Click them where they are, then confirm.';
+    else if (p.about.length) h = 'The cards it is about are outlined.';
     else if (p.cards?.length && p.type !== 'priority') h = 'Choose among these cards:';
     else if (p.type === 'choose' && !this.boardActs.length) h = 'Choose:';
     // 508.1d, 509.1c: a requirement isn't met yet (a creature that must attack or block), so

@@ -1,9 +1,10 @@
 <script lang="ts">
-  // Every effect's choice as a dialog in the middle of the window: choosing cards or permanents
-  // (a search, a discard, a sacrifice for a cost), yes or no, a number, a color, a name, a mode,
-  // the order of cards (401.4) or of triggered abilities (603.3b). Decisions made on the board
-  // (priority, targets, attackers, blockers, mana) stay in the decision box. The engine asks one
-  // pick at a time; the dialog collects them and sends them in order (game.answerSequence).
+  // A choice whose subject the table doesn't show, as a dialog in the middle of the window (web.md
+  // §6.5): cards in a library, a graveyard or exile (a search, cards looked at), yes or no about
+  // them, a number, a color, a name, a mode, the order of triggered abilities (603.3b), counters.
+  // A choice of cards on the table (a discard, a sacrifice, the mulligan's bottom) is made there,
+  // and a yes or no about them in the decision box. The engine asks one pick at a time; the choice
+  // is gathered (lib/select, shared with the table) and sent in order (game.answerSequence).
   import SymbolText from '#lib/kit/SymbolText.svelte';
   import Button from '#lib/kit/Button.svelte';
   import Dialog from '#lib/kit/Dialog.svelte';
@@ -12,6 +13,7 @@
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
   import { zoomable } from '../lib/zoom';
+  import { selection } from '../lib/select.svelte';
   import type { Frame, Option, PickCard, State } from '../lib/types';
 
   const s = $derived(game.state);
@@ -50,13 +52,13 @@
   });
 
   // Selections, reset with each new decision (all triggers in the offered order: one Confirm).
-  let seq = $state<string[]>([]);
+  // The cards chosen: the selection shared with the table (lib/select).
+  const seq = $derived(selection.ids);
   let tseq = $state<number[]>([]);
   let mask = $state(0);
   let search = $state('');
   $effect(() => {
     void s?.answers;
-    seq = [];
     mask = 0;
     search = '';
     tseq = frame?.kind === 'triggers' ? frame.items.map((t) => t.num) : [];
@@ -127,9 +129,7 @@
   // Exactly `count` (or the cards there are), unless "up to".
   const needed = $derived(upto ? 0 : Math.min(count, tiles.length));
   function toggle(id: string) {
-    if (seq.includes(id)) seq = seq.filter((x) => x !== id);
-    else if (count === 1) seq = [id];
-    else if (seq.length < count) seq = [...seq, id];
+    selection.toggle(id, count);
   }
   function move<T>(list: T[], i: number, d: number): T[] {
     const j = i + d;
@@ -143,16 +143,9 @@
     if (f.place === 'bottom') return i === n - 1 ? m.choice_slot_bottom() : m.choice_slot_from_bottom({ n: n - i });
     return `${i + 1}`;
   }
-  const byObj = (id: string) => (st: State) => st.pending?.options.find((o) => o.obj === id);
-  const thenDone = (st: State) => st.pending?.options.find((o) => o.cat === 'done');
   function confirmCards() {
     if (!frame || (frame.kind !== 'order' && frame.kind !== 'pick')) return;
-    // An arrangement: each card is placed after the previous one, so the last pick ends
-    // outermost (on top, the top card is picked last; at the bottom, the very bottom one).
-    const picks = frame.kind === 'order' && frame.place === 'top' ? [...seq].reverse() : [...seq];
-    const steps = picks.map(byObj);
-    if (upto && seq.length < count) steps.push(thenDone);
-    game.answerSequence(steps);
+    selection.confirm(count, upto, frame.kind === 'order' ? frame.place : null);
   }
 
   // --- Modes (700.2) -----------------------------------------------------------------------------
@@ -257,7 +250,7 @@
     {#if frame.kind === 'counters'}<span class="count">{m.choice_counters_count({ taken, count: frame.count })}</span>{/if}
     {#if frame.kind === 'pick'}<span class="count">{m.choice_selected({ n: seq.length, count })}</span>{/if}
     {#if frame.kind === 'order' && seq.length}
-      <Button variant="quiet" onclick={() => (seq = [])}>{m.choice_reset()}</Button>
+      <Button variant="quiet" onclick={() => selection.clear()}>{m.choice_reset()}</Button>
     {/if}
     <span class="grow"></span>
     {#if cancel}<Button onclick={() => game.respond(cancel.i)}>{m.common_cancel()}</Button>{/if}
@@ -310,8 +303,8 @@
                   <span class="pos">{slot(frame, i, seq.length)}</span>
                   <div class="mini" use:zoomable={t?.card ?? null}>{@render face(t?.card ?? null, t?.label ?? '')}</div>
                   <div class="arrows">
-                    <button onclick={() => (seq = move(seq, i, -1))} disabled={i === 0} aria-label={m.choice_earlier()}>◀</button>
-                    <button onclick={() => (seq = move(seq, i, 1))} disabled={i === seq.length - 1} aria-label={m.choice_later()}>▶</button>
+                    <button onclick={() => selection.move(i, -1)} disabled={i === 0} aria-label={m.choice_earlier()}>◀</button>
+                    <button onclick={() => selection.move(i, 1)} disabled={i === seq.length - 1} aria-label={m.choice_later()}>▶</button>
                   </div>
                 </div>
               {/each}

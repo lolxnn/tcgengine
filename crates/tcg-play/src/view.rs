@@ -207,6 +207,10 @@ impl Session {
     /// What a decision that the page shows as a dialog needs, or `null`: arranging cards in
     /// order (401.4), choosing modes (700.2), ordering triggered abilities (603.3b).
     fn frame_json(&self, g: &Game, kind: &DecisionKind) -> String {
+        // A choice made where its subject is (web.md §6.5): on the table, no dialog.
+        if self.select_json(g, kind) != "null" || !self.about_on_table(g, kind).is_empty() {
+            return "null".into();
+        }
         let body = self.frame_body(g, kind);
         if body == "null" {
             return body;
@@ -214,6 +218,59 @@ impl Session {
         // Every dialog's header: what the choice is part of, and its source.
         let (context, source) = self.frame_context(g, kind);
         format!("{{\"context\":{},\"source\":{},{}", esc(&context), esc(&source), &body[1..])
+    }
+
+    /// Whether `o` is shown on the table to the decider: a permanent, a spell or ability on the
+    /// stack, a card in the command zone, or a card in the decider's own hand (web.md §6.5).
+    fn on_table(&self, g: &Game, o: ObjectId) -> bool {
+        let decider = g.pending().map_or(PlayerId(0), |p| p.decider);
+        let v = g.view(Audience::Player(decider));
+        v.battlefield.iter().chain(&v.stack).chain(&v.command).any(|x| x.id == o)
+            || v.players[decider.0 as usize].hand.iter().any(|x| x.id == o && x.card.is_some())
+    }
+
+    /// A choice of objects all shown on the table is made there (web.md §6.5): how many, whether
+    /// fewer may be chosen, the order's place for an arrangement (401.4), the prompt. `null`
+    /// otherwise (a dialog: cards in a library, a graveyard, exile; counters for a cost).
+    fn select_json(&self, g: &Game, kind: &DecisionKind) -> String {
+        let DecisionKind::ChooseObject { reason, from, remaining, can_stop } = kind else { return "null".into() };
+        if matches!(reason, Reason::CounterCost { .. }) || from.is_empty() || !from.iter().all(|&o| self.on_table(g, o))
+        {
+            return "null".into();
+        }
+        let (prompt, place) = match reason {
+            Reason::Order { bottom } => (
+                match bottom {
+                    Some(false) => "Choose their order: the first one chosen ends on top".to_string(),
+                    Some(true) => "Choose their order: the last one chosen ends at the very bottom".to_string(),
+                    None => "Choose their order".to_string(),
+                },
+                match bottom {
+                    Some(false) => "\"top\"",
+                    Some(true) => "\"bottom\"",
+                    None => "\"\"",
+                },
+            ),
+            // 103.5: put on the bottom "in any order": the order chosen is theirs.
+            Reason::MulliganBottom => (self.pick_prompt(g, reason, from, *remaining, *can_stop), "\"bottom\""),
+            _ => (self.pick_prompt(g, reason, from, *remaining, *can_stop), "null"),
+        };
+        format!("{{\"count\":{remaining},\"upto\":{can_stop},\"place\":{place},\"prompt\":{}}}", esc(&prompt))
+    }
+
+    /// A yes or no about objects all shown on the table (keep this hand, exert this creature): they
+    /// are outlined there and the answers are the decision box's buttons (web.md §6.5).
+    fn about_on_table(&self, g: &Game, kind: &DecisionKind) -> Vec<ObjectId> {
+        let DecisionKind::YesNo { reason } = kind else { return Vec::new() };
+        let decider = g.pending().map_or(PlayerId(0), |p| p.decider);
+        let about: Vec<ObjectId> = match reason {
+            Reason::Mulligan => {
+                g.view(Audience::Player(decider)).players[decider.0 as usize].hand.iter().map(|o| o.id).collect()
+            }
+            Reason::Exert(o) | Reason::AsThoughUnblocked(o) | Reason::CommandZone(o) => vec![*o],
+            _ => Vec::new(),
+        };
+        if !about.is_empty() && about.iter().all(|&o| self.on_table(g, o)) { about } else { Vec::new() }
     }
 
     /// What a dialog's choice is part of ("Resolving", "Casting", "Paying for", …) and the name
@@ -583,7 +640,7 @@ impl Session {
             Some(p) if view.starts_with("seat") && audience != Audience::Player(p.decider) => {
                 let _ = write!(
                     o,
-                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":\"\",\"type\":\"waiting\",\"cards\":[],\"options\":[],\"frame\":null}},",
+                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":\"\",\"type\":\"waiting\",\"cards\":[],\"options\":[],\"frame\":null,\"select\":null,\"about\":[]}},",
                     p.decider.0, p.for_player.0
                 );
             }
@@ -648,7 +705,7 @@ impl Session {
                 }
                 let _ = write!(
                     o,
-                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":{},\"type\":\"{}\",\"cards\":[{}],\"options\":[{}],\"frame\":{}}},",
+                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":{},\"type\":\"{}\",\"cards\":[{}],\"options\":[{}],\"frame\":{},\"select\":{},\"about\":[{}]}},",
                     p.decider.0,
                     p.for_player.0,
                     esc(&self.kind_text(g, &p.kind)),
@@ -663,14 +720,16 @@ impl Session {
                     },
                     cards.join(","),
                     opts.join(","),
-                    self.frame_json(g, &p.kind)
+                    self.frame_json(g, &p.kind),
+                    self.select_json(g, &p.kind),
+                    self.about_on_table(g, &p.kind).iter().map(|o| esc(&oid(*o))).collect::<Vec<_>>().join(",")
                 );
             }
         }
         let log = self.log_lines(g, audience);
         let _ = write!(
             o,
-            "\"log\":[{}],\"recent\":[{}],\"steps\":[{}],\"hits\":[{}],\"answers\":{},\"paying\":{}}}",
+            "\"log\":[{}],\"recent\":[{}],\"steps\":[{}],\"hits\":[{}],\"chance\":[{}],\"answers\":{},\"paying\":{}}}",
             log.join(","),
             self.recent(g, &all_events).join(","),
             // The steps begun since the mark, for the page to show what auto-pass went through.
@@ -697,6 +756,25 @@ impl Session {
                             DamageTarget::Object(o) => oid(*o),
                         })
                     )),
+                    _ => None,
+                })
+                .collect::<Vec<_>>()
+                .join(","),
+            // What chance decided since the mark (103.1 who chooses who goes first, and who does;
+            // 706 dice; 705 coins), for the page to show it happen on the table.
+            all_events
+                .iter()
+                .skip(self.mark.min(all_events.len()))
+                .filter_map(|e| match e {
+                    Event::ChooserDetermined { player } =>
+                        Some(format!("{{\"kind\":\"chooser\",\"player\":{}}}", player.0)),
+                    Event::StartingPlayer { player } => Some(format!("{{\"kind\":\"first\",\"player\":{}}}", player.0)),
+                    Event::DieRoll { player, sides, result: Some(r) } => {
+                        Some(format!("{{\"kind\":\"die\",\"player\":{},\"sides\":{sides},\"result\":{r}}}", player.0))
+                    }
+                    Event::CoinFlip { player, won: Some(w) } => {
+                        Some(format!("{{\"kind\":\"coin\",\"player\":{},\"won\":{w}}}", player.0))
+                    }
                     _ => None,
                 })
                 .collect::<Vec<_>>()

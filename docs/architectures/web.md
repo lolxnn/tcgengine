@@ -721,6 +721,32 @@ a small phone upright and sideways to an ultrawide, a two-player game and, once 
 a four-player one, with "Find overflow" listing anything outside the window, cut off by a parent, or
 squeezed. A layout change is looked at there, at full scale, before it is committed.
 
+### 6.5 Choices (2026-11-27)
+
+**A choice is made where its subject is.** One rule for every decision, so the hand and the battlefield
+behave one way whatever asks:
+
+| The decision is about | Made | How |
+|---|---|---|
+| Cards on the table: permanents, the stack, the command zone, your own hand (a discard, a sacrifice, a cost, the mulligan's bottom, proliferate…) | On the table | What can be chosen is ringed (`pick`), in a hand the rest dims; a click (a tap) chooses or unchooses: chosen cards are lifted and ringed in the text color (`chosen`), with their place in the order on a badge for an arrangement (401.4), a check mark otherwise. The decision box shows the question, "2 of 3 chosen", Clear and Confirm (Space). One card, in no order, is chosen by the click itself, as a target is. |
+| A yes or no about cards on the table (keep this hand, exert it) | In the decision box | Its answers as buttons, the usual one the main button (Space); the cards it is about outlined (`about`). |
+| Cards the table doesn't show (a library searched or looked at, a graveyard, exile, a revealed hand) | The choice dialog | As before (`ChoiceDialog`). |
+| No cards: modes, the order of triggers, a number, a color, a name, counters | The choice dialog | As before. |
+
+The engine's view decides which (`tcg-play`'s `select_json` and `about_on_table`): a choice of objects all
+on the table comes as `pending.select` (how many, whether fewer may be chosen, the order's place, the
+prompt) with no dialog `frame`; a yes or no about such objects as `pending.about`. The page gathers a
+choice and sends it as one sequence of answers (`lib/select.svelte.ts`, which the dialog's choices of cards
+use too), so it is one step to undo. Checked by `tcg-play`'s `choices_of_table_cards_are_made_on_the_table`
+(the mulligan, a discard of two, Brainstorm's two cards put back in order) and in the browser.
+
+**What chance decides is shown on the table** (`lib/fx.ts` `chance`): who chance picked to choose who goes
+first (103.1: a ring jumps between the players' life totals and settles on them, then a banner), a die
+roll (706: the die tumbles out of the roller's life total to the board's middle, its numbers flickering,
+and lands on the result with a caption), a coin flip (705: the same, the coin landing on won or lost).
+The view sends them as `chance`, the events since the page's last answer; the game waits for them as for
+the blows. `/dev/chance` plays each on a mock table.
+
 ## 7. What moves as it is, and what changes
 
 **As it is** (moved under `src/lib/play/`, restyled with tokens only): the engine bridge (`engine.ts`),

@@ -1,5 +1,6 @@
 // Floating numbers and the banner: imperative overlays (they live for an animation only).
 import type { Effects } from './animate';
+import type { Chance } from './types';
 
 /** The game's motion layer (web.md §6.4): one box over the game, under the top layer (a dialog
  * covers it), holding everything the animations draw over the table: ghosts of cards, a blow's
@@ -25,7 +26,107 @@ export function inFx(el: HTMLElement | SVGElement): () => void {
 export function makeFx(speed: () => number): Effects {
   const dur = (ms: number) => ms / Math.max(speed(), 0.1);
   let bannerTimer: ReturnType<typeof setTimeout> | undefined;
+  const later = (ms: number, f: () => void) => (ms > 0 ? setTimeout(f, dur(ms)) : f());
+  const lifeOf = (seat: number) => document.querySelector<HTMLElement>(`[data-life="${seat}"]`)?.getBoundingClientRect();
+  const board = () => document.querySelector<HTMLElement>('[data-board]')?.getBoundingClientRect();
+  const mid = (r: DOMRect) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
   return {
+    chance(c: Chance, delay: number): number {
+      const who = `Player ${c.player + 1}`;
+      // Who goes first (103.1): a ring jumps between the players' life totals and settles on the
+      // one chance picked; then the banner says what they do.
+      if (c.kind === 'chooser' || c.kind === 'first') {
+        const text = c.kind === 'chooser' ? `${who} chooses who plays first` : `${who} plays first`;
+        if (c.kind === 'first') {
+          later(delay, () => this.banner(text));
+          return 1200;
+        }
+        const seats = [...document.querySelectorAll<HTMLElement>('[data-life]')]
+          .map((el) => Number(el.dataset.life))
+          .sort((a, b) => a - b);
+        const rects = seats.map(lifeOf);
+        const at = seats.indexOf(c.player);
+        if (seats.length < 2 || at < 0 || rects.some((r) => !r)) {
+          later(delay, () => this.banner(text));
+          return 1200;
+        }
+        // Two rounds, slowing down, ending on the chooser.
+        const hops = [...Array(seats.length * 2 + at + 1).keys()].map((i) => rects[i % seats.length]!);
+        const ring = document.createElement('div');
+        ring.className = 'chance-ring';
+        fxLayer().append(ring);
+        const frames = hops.map((r, i) => ({
+          left: `${r.left - 8}px`,
+          top: `${r.top - 6}px`,
+          width: `${r.width + 16}px`,
+          height: `${r.height + 12}px`,
+          offset: (i / hops.length) ** 0.6 * 0.75,
+          opacity: 1,
+          // Each hop holds until the next (a jump, not a glide).
+          easing: 'steps(1, end)',
+        }));
+        const last = frames[frames.length - 1];
+        frames.push({ ...last, offset: 1, opacity: 0 });
+
+        const total = 2600;
+        ring.animate(frames, { duration: dur(total), delay: dur(delay), fill: 'backwards' }).onfinish = () => ring.remove();
+        later(delay + total * 0.75, () => this.banner(text));
+        return total;
+      }
+      if (c.kind !== 'die' && c.kind !== 'coin') return 0;
+      // A die (706) or a coin (705): out of the player's life total to the middle of the board,
+      // tumbling (the numbers flicker), landing on the result; a caption; then gone.
+      const from = lifeOf(c.player);
+      const to = board();
+      if (!from || !to) {
+        later(delay, () => this.banner(c.kind === 'die' ? `${who} rolls ${c.result}` : `${who} ${c.won ? 'wins' : 'loses'} a coin flip`));
+        return 1500;
+      }
+      const a = mid(from);
+      const b = mid(to);
+      const el = document.createElement('div');
+      el.className = `chance ${c.kind === 'coin' ? 'coin' : c.sides === 6 ? 'd6' : 'dn'}`;
+      const face = document.createElement('b');
+      const cap = document.createElement('span');
+      cap.className = 'chance-cap';
+      const result = c.kind === 'die' ? String(c.result) : c.won ? 'Won' : 'Lost';
+      cap.textContent =
+        c.kind === 'die' ? `${who} rolls ${c.result} on a d${c.sides}` : `${who} ${c.won ? 'wins' : 'loses'} the coin flip`;
+      el.append(face, cap);
+      Object.assign(el.style, { left: `${b.x}px`, top: `${b.y}px` });
+      fxLayer().append(el);
+      const fly = 750;
+      const total = 2300;
+      // The tumbling faces: random ones while it flies, then the result.
+      const faces = c.kind === 'die' ? c.sides : 2;
+      const show = (n: number) => (face.textContent = c.kind === 'die' ? String(n) : n === 1 ? 'Won' : 'Lost');
+      later(delay, () => {
+        show(1 + Math.floor(Math.random() * faces));
+        const flicker = setInterval(() => show(1 + Math.floor(Math.random() * faces)), 70);
+        setTimeout(() => {
+          clearInterval(flicker);
+          face.textContent = result;
+        }, dur(fly));
+      });
+      const spin = c.kind === 'coin' ? 'rotateY' : 'rotate';
+      el.animate(
+        [
+          { translate: `${a.x - b.x}px ${a.y - b.y}px`, transform: `${spin}(0deg) scale(0.4)`, opacity: 0 },
+          { opacity: 1, offset: 0.08 },
+          { translate: '0 0', transform: `${spin}(${c.kind === 'coin' ? 1440 : 760}deg) scale(1.15)`, offset: fly / total, easing: 'cubic-bezier(.2,.7,.3,1)' },
+          { translate: '0 0', transform: `${spin}(${c.kind === 'coin' ? 1440 : 720}deg) scale(1)`, offset: (fly + 180) / total },
+          { translate: '0 0', transform: `${spin}(${c.kind === 'coin' ? 1440 : 720}deg) scale(1)`, opacity: 1, offset: 0.88 },
+          { translate: '0 -12px', transform: `${spin}(${c.kind === 'coin' ? 1440 : 720}deg) scale(0.9)`, opacity: 0 },
+        ],
+        { duration: dur(total), delay: dur(delay), fill: 'backwards' },
+      ).onfinish = () => el.remove();
+      cap.animate([{ opacity: 0 }, { opacity: 0, offset: (fly + 120) / total }, { opacity: 1, offset: (fly + 300) / total }, { opacity: 1 }], {
+        duration: dur(total),
+        delay: dur(delay),
+        fill: 'backwards',
+      });
+      return total;
+    },
     float(at, text, kind) {
       const f = document.createElement('div');
       f.className = `float f-${kind}`;

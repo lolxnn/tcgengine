@@ -100,12 +100,20 @@ impl Game {
         Next::Pop
     }
 
+    /// 103.5, 103.5c: the mulligans that count toward the cards put on the bottom and toward the
+    /// limit: all of them, but the first in a multiplayer game (more than two players, 102.1).
+    fn counted_mulligans(&self, p: PlayerId) -> u32 {
+        let free = u32::from(self.state.players() > 2);
+        self.state.player(p).mulligans.saturating_sub(free)
+    }
+
     /// 103.5: declarations in turn order; all mulligans at the same time; then the bottom cards.
     pub(super) fn step_mulligan(&mut self, mut m: Mulligan) -> Next {
         match m.stage {
             0 => {
-                // A player may mulligan until their opening hand would be zero cards.
-                while m.next < m.open.len() && self.state.player(m.open[m.next]).mulligans >= HAND_SIZE {
+                // A player may mulligan until their opening hand would be zero cards (103.5c: the
+                // first one, in a multiplayer game, isn't counted).
+                while m.next < m.open.len() && self.counted_mulligans(m.open[m.next]) >= HAND_SIZE {
                     m.next += 1;
                 }
                 if m.next < m.open.len() {
@@ -146,7 +154,7 @@ impl Game {
                     .turn_order_from(first)
                     .into_iter()
                     .filter(|p| m.taking.contains(p))
-                    .map(|p| (p, self.state.player(p).mulligans))
+                    .map(|p| (p, self.counted_mulligans(p)))
                     .collect();
                 m.stage = 3;
                 Next::Call(Frame::Mulligan(m), propose(Cause::Mulligan, draws))

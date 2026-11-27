@@ -12,12 +12,18 @@
   import { game } from '../../lib/game.svelte';
   import { ui } from '../../lib/ui.svelte';
   import { online } from '../../net/online.svelte';
+  import { confirmTableChoice, selection, tableChoice, usualAnswer } from '../../lib/select.svelte';
 
   const a = new Ask();
   const s = $derived(a.s);
   const p = $derived(a.p);
   const passing = $derived(game.passTurn?.until === 'mine' ? 'Passing to your next turn' : 'Passing to the end of the turn');
   const who = (seat: number) => (game.remote ? online.nameOf(seat) : `Player ${seat + 1}`);
+  // A choice of cards made on the table (lib/select, web.md §6.5).
+  const choice = $derived(tableChoice());
+  const chosen = $derived(selection.ids.length);
+  // A yes or no about cards on the table (keep this hand): its usual answer is the main button.
+  const usual = $derived(p ? usualAnswer(p.options) : undefined);
 </script>
 
 <div class="ask">
@@ -49,6 +55,28 @@
     {#if p.frame}
       <!-- Shown in the choice dialog (ChoiceDialog.svelte). -->
       <div class="btns"><Button variant="primary" onclick={() => (ui.dialogHidden = null)}>Show the choice</Button></div>
+    {:else if choice && choice.count === 1 && !choice.upto && choice.place === null}
+      <!-- One card, chosen where it is by clicking it (as a target): nothing to confirm. -->
+    {:else if choice}
+      <!-- Cards chosen where they are: clicked on the table, confirmed here (or Space). -->
+      <p class="count">
+        {chosen} of {choice.upto ? `up to ${choice.count}` : Math.min(choice.count, choice.choosable)} chosen{choice.place !== null && chosen > 1 ? ', in the order shown' : ''}
+      </p>
+      <div class="btns">
+        {#if chosen}<Button onclick={() => selection.clear()}>Clear</Button>{/if}
+        <Button variant="primary" kbd="Space" disabled={!choice.ready} onclick={confirmTableChoice}>
+          {choice.upto && !chosen ? 'Choose none' : 'Confirm'}
+        </Button>
+      </div>
+    {:else if p.about.length}
+      <!-- A yes or no about cards on the table (outlined there): its answers. -->
+      <div class="btns">
+        {#each [...p.options].sort((x, y) => Number(x === usual) - Number(y === usual)) as o (o.i)}
+          <Button variant={o === usual ? 'primary' : undefined} kbd={o === usual ? 'Space' : undefined} onclick={() => game.respond(o.i)}>
+            <SymbolText text={o.label} />
+          </Button>
+        {/each}
+      </div>
     {:else}
       {#if s.owed}
         <div class="cost">
@@ -152,6 +180,11 @@
   .cost small {
     width: 100%;
     margin: 0;
+  }
+  .count {
+    font-size: var(--fs-s);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
   }
   .pick {
     max-block-size: 28cqb;

@@ -111,7 +111,17 @@ export interface Pending {
   cards: PickCard[];
   options: Option[];
   frame: Frame | null;
+  /** A choice of objects all on the table, made there (web.md §6.5): how many, whether fewer may
+   * be chosen, the order's place (401.4; `null`: the order doesn't matter), the prompt. */
+  select: { count: number; upto: boolean; place: 'top' | 'bottom' | '' | null; prompt: string } | null;
+  /** A yes or no about these objects on the table (keep this hand): outlined there. */
+  about: string[];
 }
+
+export type Chance =
+  | { kind: 'chooser' | 'first'; player: Seat }
+  | { kind: 'die'; player: Seat; sides: number; result: number }
+  | { kind: 'coin'; player: Seat; won: boolean };
 
 export interface Recent {
   text: string;
@@ -142,6 +152,8 @@ export interface State {
   why: Record<string, [string, string]>;
   /** The mana still owed for the cost being paid ("" when none). */
   owed: string;
+  /** What chance decided since the page's last answer (103.1, 705, 706): shown on the table. */
+  chance: Chance[];
   recent: Recent[];
   steps: string[];
   /** The combat damage since the last answer (510.2): [source, target ("pN": a player), amount]. */

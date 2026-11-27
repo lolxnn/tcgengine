@@ -38,6 +38,9 @@ export function cardInfo(s: State, id: string, pool: PoolCard[], options: Option
   const tax = s.players.flatMap((p) => p.commanders).find((c) => String(c[0]) === String(o.key));
   if (tax) lines.push({ k: 'src', t: tax[2] ? `Commander: costs {${tax[2]}} more from the command zone` : 'Commander', r: '903.8' });
   const why = s.why?.[o.id];
+  // While cards are chosen on the table (a discard, a cost), whether one could be played is beside
+  // the point.
+  if (s.pending?.select) return lines;
   if (why) {
     const p = s.pending;
     const waiting = p && (p.type !== 'priority' || p.decider !== o.controller);

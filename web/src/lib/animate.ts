@@ -7,7 +7,7 @@
 // the object changes when it changes zones, the card doesn't).
 import { blows, ghostOf, plan, strike } from './combat';
 import { droppedRect } from './flight';
-import type { Obj, Seat, State } from './types';
+import type { Chance, Obj, Seat, State } from './types';
 
 interface CardSnap {
   /** Where it was on screen (its center is what counts: a card mid-turn has a turned box). */
@@ -93,6 +93,15 @@ function anchor(p: Place | undefined, z: Record<string, DOMRect>): DOMRect | und
 export interface Effects {
   float(at: { x: number; y: number }, text: string, kind: 'dmg' | 'gain' | 'ctr' | 'poison'): void;
   banner(text: string): void;
+  /** What chance decided (a die, a coin, who chooses who goes first), played on the table from
+   * `delay` ms; how long it takes (ms). */
+  chance(c: Chance, delay: number): number;
+}
+
+/** Each chance event in turn, after `from` ms (the blows), one after another; when the last ends,
+ * which the game waits for. */
+export function chances(after: State, fx: Effects, from = 0): number {
+  return after.chance.reduce((t, c) => t + fx.chance(c, t), from);
 }
 
 /** Animates the change; returns how long the blows fly (ms), which the game waits for. */
@@ -215,5 +224,6 @@ export function animate(root: ParentNode, snap: Snapshot, before: State, after: 
   if (after.turn !== before.turn && after.turn > 0)
     fx.banner(`Turn ${after.turn} · Player ${after.active + 1}`);
   if (!after.pending && before.pending) fx.banner('Game over');
-  return busy;
+  // What chance decided: after the blows, one after another (the game waits for them too).
+  return after.chance.length ? chances(after, fx, busy) : busy;
 }

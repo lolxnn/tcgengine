@@ -353,3 +353,34 @@ fn unsupported_and_unknown_cards_are_rejected_at_setup() {
     let db = Arc::new(CardDb::new(vec![instant]).unwrap());
     assert!(db.support(CardId(0)).unwrap().is_err());
 }
+
+/// In a multiplayer game the first mulligan is free: no card goes on the bottom; the second puts
+/// one there.
+/// CR: 103.5, 103.5c
+#[test]
+fn the_first_multiplayer_mulligan_is_free() {
+    let mut s = setup(3, vec![], vec![]);
+    let third = s.players[1].clone();
+    s.players.push(third);
+    let mut g = Game::new(db(), s).unwrap();
+    let p = g.pending().unwrap().clone();
+    g.respond(p.id, Response::Player(PlayerId(0))).unwrap();
+    // P0 mulligans; P1 and P2 keep.
+    let answer = |g: &mut Game, b: bool| {
+        let p = g.pending().unwrap().clone();
+        assert_eq!(p.kind, DecisionKind::YesNo { reason: Reason::Mulligan });
+        g.respond(p.id, Response::Bool(b)).unwrap();
+    };
+    answer(&mut g, true);
+    answer(&mut g, false);
+    answer(&mut g, false);
+    let p = g.pending().unwrap().clone();
+    assert_eq!(p.kind, DecisionKind::YesNo { reason: Reason::Mulligan }, "no card on the bottom: P0 declares again");
+    assert_eq!(g.view(Audience::Omniscient).players[0].hand.len(), 7);
+    answer(&mut g, true);
+    let p = g.pending().unwrap().clone();
+    assert!(
+        matches!(p.kind, DecisionKind::ChooseObject { reason: Reason::MulliganBottom, remaining: 1, .. }),
+        "the second: one"
+    );
+}

@@ -3,6 +3,7 @@
   import Icon from '#lib/kit/Icon.svelte';
   import SymbolText from '#lib/kit/SymbolText.svelte';
   import { declare } from '../lib/declare.svelte';
+  import { selection, tableChoice } from '../lib/select.svelte';
   import { dropOptions, press } from '../lib/drag';
   import { game } from '../lib/game.svelte';
   import { settings, reducedMotion } from '../lib/settings.svelte';
@@ -39,23 +40,28 @@
     }
     shownName = n;
   });
-  // In a hand, at its owner's priority, a card that can't be played is dimmed (hover says why).
+  const opts = $derived(game.byObj[o.id] ?? []);
+  // A choice of cards made on the table (lib/select, web.md §6.5): whether this one can be chosen,
+  // and its place among those chosen (a number for an arrangement, a check mark otherwise).
+  const choice = $derived(tableChoice());
+  const choosable = $derived(!!choice && opts.some((x) => x.cat === 'pick'));
+  const chosenAt = $derived(choice ? selection.numberOf(o.id) : 0);
+  // In a hand, at its owner's priority, a card that can't be played is dimmed (hover says why);
+  // while choosing cards of a hand, the ones that can't be chosen.
   const dim = $derived(
     hand &&
-      !!game.state?.why?.[o.id] &&
-      game.state.pending?.type === 'priority' &&
-      game.state.pending.decider === o.controller &&
-      !game.history,
+      !game.history &&
+      ((!!game.state?.why?.[o.id] && game.state.pending?.type === 'priority' && game.state.pending.decider === o.controller) ||
+        (!!choice && !choosable)),
   );
-
-  const opts = $derived(game.byObj[o.id] ?? []);
   const cls = $derived.by(() => {
     let c = 'card';
     if (o.tapped) c += ' tapped';
     if (o.attacking) c += ' attacking';
     if (o.blocking.length) c += ' blocking';
     // Declaring (lib/declare): the chosen creature, and what it can attack or block.
-    if (ui.declaring?.source === o.id) c += ' chosen';
+    if (ui.declaring?.source === o.id || chosenAt) c += ' chosen';
+    if (game.state?.pending?.about.includes(o.id)) c += ' about';
     if (declare.targets.has(o.id)) c += ' pick';
     else if (opts.some((x) => x.cat === 'pick')) c += ' pick';
     else if (opts.some((x) => x.cat !== 'mana')) c += ' act';
@@ -79,6 +85,12 @@
     // Declaring attackers and blockers (lib/declare): this card is what the chosen creature
     // attacks or blocks; or it is a creature to choose (then click what it attacks or blocks).
     if (declare.aim(o.id) || declare.choose(o.id, opts)) return;
+    // Choosing cards on the table: one, in no order, is chosen at once (as a target is); else a
+    // click (a tap) adds it to the choice or takes it out, and the decision box confirms.
+    if (choice && choosable) {
+      if (choice.count === 1 && !choice.upto && choice.place === null) return game.respond(opts.find((x) => x.cat === 'pick')!.i);
+      return selection.toggle(o.id, choice.count);
+    }
     // Touch and small screens: a tap shows the card with its actions, except for choices made
     // on the board (a target), which a tap makes at once.
     if (ui.touch || ui.compact) {
@@ -157,6 +169,7 @@
     {#if o.ability}<span class="abl">Ability</span>{/if}
     {#if label}<span class="lbl">{label}</span>{/if}
     {#if count > 1}<span class="count" title="{count} of them">×{count}</span>{/if}
+    {#if chosenAt}<span class="chosen-at" title="Chosen">{choice?.place !== null && choice!.count > 1 ? chosenAt : '✓'}</span>{/if}
   </div>
 {/if}
 
@@ -261,6 +274,26 @@
     top: 3px;
     font-weight: 600;
     color: var(--text-muted);
+  }
+  /* Its place among the cards chosen on the table (lib/select). */
+  .chosen-at {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    min-width: calc(var(--card-w) * 0.34);
+    aspect-ratio: 1;
+    padding: 0 4px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--surface-0);
+    font-size: calc(var(--fs) * 1.6);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
   }
   .count {
     right: 3px;
