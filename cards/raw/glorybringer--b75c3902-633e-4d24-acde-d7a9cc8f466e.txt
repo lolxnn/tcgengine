@@ -1,0 +1,10 @@
+name: Glorybringer
+oracle_id: b75c3902-633e-4d24-acde-d7a9cc8f466e
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying, haste
+  You may exert this creature as it attacks. When you do, it deals 4 damage to target non-Dragon creature an opponent controls. (An exerted creature won't untap during your next untap step.)
+keywords: Flying, Haste, Exert

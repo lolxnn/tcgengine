@@ -1,0 +1,17 @@
+(card "Temporal Cascade"
+  (oracle-id "c65dc9cb-3aad-4d15-a8c0-c0c142058d45")
+  (cost {5}{U}{U})
+  (types sorcery)
+  ; Choose one —
+  ; • Each player shuffles their hand and graveyard into their library.
+  ; • Each player draws seven cards.
+  ; Entwine {2}
+  ; (This spell is on the stack as it resolves, so it isn't shuffled in: ruling 2013-07-01.)
+  (keyword entwine (cost {2}))
+  (spell
+    (choose-one :entwine
+      (mode
+        (for-each p (players)
+          (move (union (cards-in p hand) (cards-in p graveyard)) :to library)
+          (shuffle p)))
+      (mode (for-each p (players) (draw p 7))))))

@@ -1,0 +1,15 @@
+(card "Rude Awakening"
+  (oracle-id "685a7f67-6809-4386-990f-c52d1846a584")
+  (cost {4}{G})
+  (types sorcery)
+  ; Choose one —
+  ; • Untap all lands you control.
+  ; • Until end of turn, lands you control become 2/2 creatures that are still lands.
+  ; Entwine {2}{G}
+  (keyword entwine (cost {2}{G}))
+  (spell
+    (choose-one :entwine
+      (mode (untap (permanents (and land (controlled-by you)))))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and land (controlled-by you))) (add-types creature) (set-base-pt 2 2)))))))

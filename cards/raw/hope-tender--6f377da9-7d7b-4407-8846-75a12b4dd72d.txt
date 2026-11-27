@@ -1,0 +1,10 @@
+name: Hope Tender
+oracle_id: 6f377da9-7d7b-4407-8846-75a12b4dd72d
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Druid
+power/toughness: 2/2
+oracle_text:
+  {1}, {T}: Untap target land.
+  {1}, {T}, Exert this creature: Untap two target lands. (An exerted creature won't untap during your next untap step.)
+keywords: Exert

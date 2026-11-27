@@ -1,0 +1,10 @@
+(card "Hooded Brawler"
+  (oracle-id "4e40a68a-5e0c-4f4f-9757-02f8139797e2")
+  (cost {2}{G})
+  (types creature)
+  (subtypes snake warrior)
+  (pt 3 2)
+  ; You may exert this creature as it attacks. When you do, it gets +2/+2 until end of turn.
+  (static (affect this (may-exert-as-attacks)))
+  (triggered (performs x (is this) :action exert)
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

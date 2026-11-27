@@ -307,6 +307,16 @@ fn phyrexian_part(g: &Game) -> Option<u32> {
     }
 }
 
+/// Whether the spell being cast has entwine's modes (`choose-one :entwine`, 702.42a).
+fn entwined_spell(g: &Game) -> bool {
+    let Some(tcg_kernel::DecisionContext::Cast { card, ability: None, .. }) = g.decision_context() else {
+        return false;
+    };
+    g.db()
+        .get(card)
+        .is_some_and(|d| d.abilities.iter().any(|a| matches!(a, tcg_ir::Ability::Spell(p) if p.header.entwine)))
+}
+
 fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &str) -> bool {
     let Some(d) = db.get(card) else { return false };
     let t = text.trim();
@@ -1364,6 +1374,46 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     _ => None,
                 };
                 i.map(|i| Response::Number(i as u32)).filter(|r| legal.contains(r)).unwrap_or_else(first)
+            }
+            // 702.42a: XMage asks "pay the entwine cost?" apart; ours is the mode choice "all of
+            // them". Its yes is all the modes (the scripted modes, if any, go with it); its no
+            // leaves the modes to the arm below.
+            DecisionKind::ChooseNumber { reason: Reason::Mode, max, .. }
+                if entwined_spell(&g)
+                    && matches!(
+                        // (After the modes, or a named way to cast it that XMage asks first.)
+                        choices[pl.0 as usize].iter().find(|c| !matches!(c, Choice::Name(_))),
+                        Some(Choice::Yes | Choice::No)
+                    ) =>
+            {
+                let queue = &mut choices[pl.0 as usize];
+                let at = queue.iter().position(|c| matches!(c, Choice::Yes | Choice::No)).expect("a yes or no");
+                let yes = matches!(queue.remove(at), Some(Choice::Yes));
+                if yes && legal.contains(&Response::Number(*max)) {
+                    while matches!(queue.front(), Some(Choice::Name(t)) if t.starts_with("mode=")) {
+                        queue.pop_front();
+                    }
+                    Response::Number(*max)
+                } else {
+                    // The scripted modes, as a set ("choose two": both of them).
+                    let ns: Vec<u32> = queue
+                        .iter()
+                        .map_while(|c| match c {
+                            Choice::Name(t) => t.strip_prefix("mode=").and_then(|x| x.parse::<u32>().ok()),
+                            _ => None,
+                        })
+                        .filter(|n| *n > 0)
+                        .collect();
+                    let mask: u32 = ns.iter().map(|n| 1u32 << (n - 1)).sum();
+                    if !ns.is_empty() && legal.contains(&Response::Number(mask)) {
+                        for _ in 0..ns.len() {
+                            queue.pop_front();
+                        }
+                        Response::Number(mask)
+                    } else {
+                        first()
+                    }
+                }
             }
             // Modes by number ("mode=1"); several queued ones make a "one or more" bitmask when
             // this decision takes one (else only the first is used).

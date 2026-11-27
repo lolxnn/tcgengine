@@ -1,0 +1,11 @@
+name: Dream's Grip
+oracle_id: 8b239262-c392-4ec6-9ae1-8b4a076e4bf0
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Tap target permanent.
+  • Untap target permanent.
+  Entwine {1} (Choose both if you pay the entwine cost.)
+keywords: Entwine

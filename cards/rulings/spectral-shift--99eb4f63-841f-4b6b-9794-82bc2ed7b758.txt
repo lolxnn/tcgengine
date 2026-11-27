@@ -1,0 +1,5 @@
+name: Spectral Shift
+oracle_id: 99eb4f63-841f-4b6b-9794-82bc2ed7b758
+source: Scryfall rulings API
+
+- 2005-04-01 (wotc): Because of updated targeting rulings, it’s possible to target the same spell or permanent with both abilities when cast with Entwine.

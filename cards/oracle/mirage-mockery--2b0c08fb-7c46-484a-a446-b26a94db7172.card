@@ -1,0 +1,17 @@
+(card "Mirage Mockery"
+  (oracle-id "2b0c08fb-7c46-484a-a446-b26a94db7172")
+  (cost {2}{U})
+  (types sorcery)
+  ; Entwine {2}{U} (Choose both if you pay the entwine cost.)
+  (keyword entwine (cost {2}{U}))
+  ; Choose one —
+  ; • Create a token that's a copy of target artifact creature you control.
+  ; • Create a token that's a copy of target nonartifact creature you control.
+  (spell
+    (choose-one :entwine
+      (mode
+        (target t (permanents (and artifact creature (controlled-by you))))
+        (create-token-copy t))
+      (mode
+        (target u (permanents (and (not artifact) creature (controlled-by you))))
+        (create-token-copy u)))))

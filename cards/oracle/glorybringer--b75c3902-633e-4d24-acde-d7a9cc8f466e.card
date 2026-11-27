@@ -1,0 +1,15 @@
+(card "Glorybringer"
+  (oracle-id "b75c3902-633e-4d24-acde-d7a9cc8f466e")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; You may exert this creature as it attacks. When you do, it deals 4 damage to target non-Dragon
+  ; creature an opponent controls.
+  (static (affect this (may-exert-as-attacks)))
+  (triggered (performs x (is this) :action exert)
+    (target t (permanents (and creature (not (subtype dragon)) (controlled-by (opponents)))))
+    (damage this 4 t)))

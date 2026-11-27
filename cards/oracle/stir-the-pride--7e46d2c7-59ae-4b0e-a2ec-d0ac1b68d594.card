@@ -1,0 +1,19 @@
+(card "Stir the Pride"
+  (oracle-id "7e46d2c7-59ae-4b0e-a2ec-d0ac1b68d594")
+  (cost {4}{W})
+  (types instant)
+  ; Choose one —
+  ; • Creatures you control get +2/+2 until end of turn.
+  ; • Until end of turn, creatures you control gain "Whenever this creature deals damage, you gain that much life."
+  ; (Only creatures you control as it resolves: ruling 2013-06-07. Not lifelink: a trigger.)
+  ; Entwine {1}{W}
+  (keyword entwine (cost {1}{W}))
+  (spell
+    (choose-one :entwine
+      (mode (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 2))))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you)))
+            (add-ability
+              (triggered (dealt-damage :source (s (is this)) :amount n)
+                (gain-life you n)))))))))

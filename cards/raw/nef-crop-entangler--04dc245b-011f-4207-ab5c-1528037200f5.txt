@@ -1,0 +1,10 @@
+name: Nef-Crop Entangler
+oracle_id: 04dc245b-011f-4207-ab5c-1528037200f5
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Warrior
+power/toughness: 2/1
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  You may exert this creature as it attacks. When you do, it gets +1/+2 until end of turn. (An exerted creature won't untap during your next untap step.)
+keywords: Trample, Exert

@@ -1,0 +1,10 @@
+name: Trueheart Twins
+oracle_id: 5d3be0d2-0940-4904-9f12-de592c990bdb
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Jackal Warrior
+power/toughness: 4/4
+oracle_text:
+  You may exert this creature as it attacks. (It won't untap during your next untap step.)
+  Whenever you exert a creature, creatures you control get +1/+0 until end of turn.
+keywords: Exert

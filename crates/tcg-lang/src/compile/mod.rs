@@ -142,6 +142,8 @@ struct Cx<'p> {
     /// `(choose-one :one-or-more-if COND …)`: the condition for more than one mode.
     modes_any_if: Option<Expr>,
     modes_count: Option<u8>,
+    /// `(choose-one :entwine …)` (702.42a).
+    entwine: bool,
     /// 700.2, 601.2c: target slots of particular modes, added to the header.
     mode_targets: Vec<Target>,
 }
@@ -751,6 +753,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     as_enters: false,
                     modes_any_if: None,
                     modes_count: None,
+                    entwine: false,
                     it: None,
                     hidden: HashMap::new(),
                     shares: Vec::new(),

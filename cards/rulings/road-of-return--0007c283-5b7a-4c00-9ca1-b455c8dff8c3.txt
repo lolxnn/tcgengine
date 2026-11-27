@@ -1,0 +1,7 @@
+name: Road of Return
+oracle_id: 0007c283-5b7a-4c00-9ca1-b455c8dff8c3
+source: Scryfall rulings API
+
+- 2019-08-23 (wotc): Certain cards in other sets with the partner keyword may allow you to have more than one commander. If you have two commanders in the command zone, Road of Return’s second mode puts one of your choice into your hand, not both.
+- 2019-08-23 (wotc): If your commander isn’t in the command zone (or if you’re not playing the Commander variant), Road of Return’s second mode does nothing.
+- 2019-08-23 (wotc): The “commander tax” increases based on how many times a commander was cast from the command zone. Casting a commander from your hand doesn’t require that additional cost, and it doesn’t increase what the cost will be the next time you cast that commander from the command zone.

@@ -59,18 +59,26 @@ impl Session {
     /// A modal card's modes in its own words: the Oracle text's "•" lines, in order.
     /// 700.2: the modes being chosen: the card's bullets, whether any set of them may be chosen
     /// (700.2d, a bitmask), and the card.
+    /// The modes being chosen: their bullets, whether the answer is a set of them (a bitmask: also
+    /// with entwine, 702.42a, whose answers are the usual sets or all modes), and the card.
     pub(super) fn mode_info(&self, g: &Game) -> (Vec<String>, bool, Option<CardId>) {
         match g.decision_context() {
             Some(DecisionContext::Cast { card, ability, .. }) => {
-                let any = g.db().get(card).is_some_and(|d| {
+                let header = g.db().get(card).and_then(|d| {
                     let prog = match ability {
                         Some(i) => d.abilities.get(i as usize).map(tcg_ir::Ability::unhidden),
                         None => d.abilities.iter().find(|a| matches!(a, tcg_ir::Ability::Spell(_))),
                     };
-                    matches!(prog, Some(tcg_ir::Ability::Spell(p) | tcg_ir::Ability::Activated { program: p, .. }
-                        | tcg_ir::Ability::Triggered { program: p, .. }) if p.header.modes_any)
+                    match prog {
+                        Some(
+                            tcg_ir::Ability::Spell(p)
+                            | tcg_ir::Ability::Activated { program: p, .. }
+                            | tcg_ir::Ability::Triggered { program: p, .. },
+                        ) => Some(p.header.clone()),
+                        _ => None,
+                    }
                 });
-                (self.modes_of(card), any, Some(card))
+                (self.modes_of(card), header.is_some_and(|h| h.modes_any), Some(card))
             }
             _ => (Vec::new(), false, None),
         }
@@ -163,6 +171,10 @@ impl Session {
             // 103.5: a mulligan's answers say what they do (keeping is the usual answer).
             Response::Bool(b) if matches!(kind, DecisionKind::YesNo { reason: Reason::Mulligan }) => {
                 (if *b { "Mulligan" } else { "Keep this hand" }).into()
+            }
+            // 701.43d: exerting says what it costs.
+            Response::Bool(b) if matches!(kind, DecisionKind::YesNo { reason: Reason::Exert(_) }) => {
+                (if *b { "Exert it" } else { "Don't exert" }).into()
             }
             Response::Bool(b) => (if *b { "Yes" } else { "No" }).into(),
             Response::Player(p) => format!("Player {}", p.0 + 1),
@@ -361,6 +373,12 @@ impl Session {
                 Reason::OpeningHand(o) => format!("Reveal {} from your opening hand?", self.name_now(g, *o)),
                 Reason::AsThoughUnblocked(o) => {
                     format!("Have {} assign its combat damage as though it weren't blocked?", self.name_now(g, *o))
+                }
+                Reason::Exert(o) => {
+                    format!(
+                        "Exert {} as it attacks? (It won't untap during your next untap step.)",
+                        self.name_now(g, *o)
+                    )
                 }
                 Reason::DiscardToHandSize => "Discard down to seven cards".into(),
                 Reason::CommandZone(o) => format!("Put {} into the command zone?", self.name_now(g, *o)),

@@ -1,0 +1,11 @@
+name: Rude Awakening
+oracle_id: 685a7f67-6809-4386-990f-c52d1846a584
+layout: normal
+mana_cost: {4}{G}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Untap all lands you control.
+  • Until end of turn, lands you control become 2/2 creatures that are still lands.
+  Entwine {2}{G} (Choose both if you pay the entwine cost.)
+keywords: Entwine

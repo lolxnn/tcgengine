@@ -1,0 +1,11 @@
+name: Shriveling Rot
+oracle_id: 9ce8691a-d9e2-45b2-bda0-2c3891b55307
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Until end of turn, whenever a creature is dealt damage, destroy it.
+  • Until end of turn, whenever a creature dies, that creature's controller loses life equal to its toughness.
+  Entwine {2}{B} (Choose both if you pay the entwine cost.)
+keywords: Entwine

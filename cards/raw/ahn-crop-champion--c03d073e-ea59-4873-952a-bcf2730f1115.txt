@@ -1,0 +1,9 @@
+name: Ahn-Crop Champion
+oracle_id: c03d073e-ea59-4873-952a-bcf2730f1115
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Creature — Human Warrior
+power/toughness: 4/4
+oracle_text:
+  You may exert this creature as it attacks. When you do, untap all other creatures you control. (An exerted creature won't untap during your next untap step.)
+keywords: Exert

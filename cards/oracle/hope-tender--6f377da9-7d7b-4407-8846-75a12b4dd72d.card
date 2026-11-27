@@ -1,0 +1,12 @@
+(card "Hope Tender"
+  (oracle-id "6f377da9-7d7b-4407-8846-75a12b4dd72d")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 2 2)
+  ; {1}, {T}: Untap target land.
+  (activated (cost {1} (tap)) (target t (permanents land)) (untap t))
+  ; {1}, {T}, Exert this creature: Untap two target lands.
+  (activated (cost {1} (tap) (exert))
+    (target t (permanents land) :count 2)
+    (for-each u t (untap u))))

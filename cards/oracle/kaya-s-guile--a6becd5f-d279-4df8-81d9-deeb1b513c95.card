@@ -1,0 +1,26 @@
+(card "Kaya's Guile"
+  (oracle-id "a6becd5f-d279-4df8-81d9-deeb1b513c95")
+  (cost {1}{W}{B})
+  (types instant)
+  ; Entwine {3} (Choose all if you pay the entwine cost.)
+  (keyword entwine (cost {3}))
+  ; Choose two —
+  ; • Each opponent sacrifices a creature of their choice.
+  ; • Exile all opponents' graveyards.
+  ; • Create a 1/1 white and black Spirit creature token with flying.
+  ; • You gain 4 life.
+  ; (Rulings: the opponents choose in turn order, then sacrifice at once; the modes run in order, so a
+  ; creature sacrificed by the first is exiled by the second.)
+  (spell
+    (choose-one :count 2 :entwine
+      (mode
+        (together
+          (for-each p (opponents)
+            (choose c (permanents (and creature (controlled-by p))) :by p)
+            (sacrifice c))))
+      (mode (exile (cards-in (opponents) graveyard)))
+      (mode
+        (create-tokens 1
+          (token "Spirit" (types creature) (subtypes spirit) (colors white black) (pt 1 1)
+            (keyword flying))))
+      (mode (gain-life you 4)))))

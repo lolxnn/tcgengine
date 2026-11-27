@@ -1,0 +1,18 @@
+(card "Twisted Reflection"
+  (oracle-id "57fdf496-c31e-4a3b-a8a6-4f053b808267")
+  (cost {1}{U})
+  (types instant)
+  ; Choose one —
+  ; • Target creature gets -6/-0 until end of turn.
+  ; • Switch target creature's power and toughness until end of turn.
+  ; Entwine {B}
+  ; (Entwined, the two modes may target the same creature or two: ruling 2019-06-14.)
+  (keyword entwine (cost {B}))
+  (spell
+    (choose-one :entwine
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (modify-pt -6 0))))
+      (mode
+        (target u creature-permanent)
+        (effect :end-of-turn (affect u (switch-pt)))))))

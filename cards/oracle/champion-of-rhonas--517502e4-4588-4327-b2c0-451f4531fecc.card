@@ -1,0 +1,12 @@
+(card "Champion of Rhonas"
+  (oracle-id "517502e4-4588-4327-b2c0-451f4531fecc")
+  (cost {3}{G})
+  (types creature)
+  (subtypes jackal warrior)
+  (pt 3 3)
+  ; You may exert this creature as it attacks. When you do, you may put a creature card from your
+  ; hand onto the battlefield.
+  (static (affect this (may-exert-as-attacks)))
+  (triggered (performs x (is this) :action exert)
+    (choose c (cards-in you hand creature) :by you :up-to 1)
+    (move c :to battlefield)))

@@ -1,0 +1,11 @@
+name: Themberchaud
+oracle_id: a422a5b0-1aff-4d07-bcc5-edfbda09dc44
+layout: normal
+mana_cost: {4}{R}{R}{R}
+type_line: Legendary Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Trample
+  When Themberchaud enters, he deals X damage to each other creature without flying and each player, where X is the number of Mountains you control.
+  You may exert Themberchaud as he attacks. When you do, he gains flying until end of turn. (An exerted creature won't untap during your next untap step.)
+keywords: Trample, Exert

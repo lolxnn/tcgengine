@@ -842,6 +842,9 @@ pub enum Stmt {
 pub enum CostPart {
     /// {T} (107.5)
     Tap,
+    /// 701.43a: exert the source ("{T}, Exert this creature:"): it doesn't untap during its
+    /// controller's next untap step.
+    Exert,
     Sacrifice {
         bind: Bind,
         from: Expr,
@@ -1039,6 +1042,9 @@ pub struct Header {
     /// 603.4, 603.7: a delayed triggered ability's intervening "if": it triggers only if this
     /// holds when its event happens, and does nothing if it doesn't as it resolves.
     pub cond: Option<Expr>,
+    /// 702.42a: entwine: one mode (`modes_any`, a single bit) or all of them, paying the spell's
+    /// optional cost named "entwine".
+    pub entwine: bool,
 }
 
 // The derived text without `modes_any_if` when it is unset: abilities are hashed through their
@@ -1064,6 +1070,9 @@ impl core::fmt::Debug for Header {
         }
         if let Some(c) = &self.cond {
             d.field("cond", c);
+        }
+        if self.entwine {
+            d.field("entwine", &self.entwine);
         }
         d.finish()
     }
@@ -1225,6 +1234,9 @@ pub enum Mod {
     /// "You may have this creature assign its combat damage as though it weren't blocked": its
     /// controller may assign it as an unblocked creature does (510.1b instead of 510.1c).
     AssignAsThoughUnblocked,
+    /// 701.43d, 508.1g: "You may exert this creature as it attacks": an optional cost to attack,
+    /// chosen as it is declared an attacker.
+    MayExertAsAttacks,
     /// 508.1h: attacking `player` (or a planeswalker they control) costs `cost` for this creature
     /// ("creatures can't attack you unless their controller pays … for each").
     AttackTax {

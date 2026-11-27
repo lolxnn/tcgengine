@@ -1,0 +1,13 @@
+(card "Rain of Rust"
+  (oracle-id "074e467e-f574-4b44-b5a3-798b592a5a87")
+  (cost {3}{R}{R})
+  (types instant)
+  ; Entwine {3}{R} (Choose both if you pay the entwine cost.)
+  (keyword entwine (cost {3}{R}))
+  ; Choose one —
+  ; • Destroy target artifact.
+  ; • Destroy target land.
+  (spell
+    (choose-one :entwine
+      (mode (target t (permanents artifact)) (destroy t))
+      (mode (target u (permanents land)) (destroy u)))))

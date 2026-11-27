@@ -1,0 +1,8 @@
+name: Bitterblade Warrior
+oracle_id: 55b308b2-6e5b-438e-afee-d9b7d4960322
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): All cards in the Amonkhet set that let you exert a creature let you do so as you declare it as an attacking creature, as do some of the cards in the Hour of Devastation set. You can’t do so later in combat, and creatures put onto the battlefield attacking can’t be exerted. Any abilities that trigger on exerting an attacking creature will resolve before blockers are declared.
+- 2017-04-18 (wotc): If an exerted creature is already untapped during your next untap step (most likely because it had vigilance or an effect untapped it), exert’s effect preventing it from untapping expires without having done anything.
+- 2017-04-18 (wotc): If you gain control of another player’s creature until end of turn and exert it, it will untap during that player’s untap step.
+- 2017-04-18 (wotc): You can’t exert a creature unless an effect allows you to do so. Similar effects that “tap and freeze” a creature (such as that of Decision Paralysis) don’t exert that creature.

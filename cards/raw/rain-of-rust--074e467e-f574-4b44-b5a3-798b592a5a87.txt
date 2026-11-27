@@ -1,0 +1,11 @@
+name: Rain of Rust
+oracle_id: 074e467e-f574-4b44-b5a3-798b592a5a87
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Destroy target artifact.
+  • Destroy target land.
+  Entwine {3}{R} (Choose both if you pay the entwine cost.)
+keywords: Entwine

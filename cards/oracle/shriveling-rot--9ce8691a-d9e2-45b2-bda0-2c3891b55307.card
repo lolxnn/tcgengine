@@ -1,0 +1,13 @@
+(card "Shriveling Rot"
+  (oracle-id "9ce8691a-d9e2-45b2-bda0-2c3891b55307")
+  (cost {2}{B}{B})
+  (types instant)
+  ; Choose one —
+  ; • Until end of turn, whenever a creature is dealt damage, destroy it.
+  ; • Until end of turn, whenever a creature dies, that creature's controller loses life equal to its toughness.
+  ; Entwine {2}{B}
+  (keyword entwine (cost {2}{B}))
+  (spell
+    (choose-one :entwine
+      (mode (delayed (dealt-damage :to-object (c creature)) :this-turn (destroy c)))
+      (mode (delayed (dies c creature) :this-turn (lose-life (controller-of c) (toughness c)))))))

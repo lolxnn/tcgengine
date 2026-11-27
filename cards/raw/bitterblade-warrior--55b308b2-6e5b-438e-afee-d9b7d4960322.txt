@@ -1,0 +1,9 @@
+name: Bitterblade Warrior
+oracle_id: 55b308b2-6e5b-438e-afee-d9b7d4960322
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Jackal Warrior
+power/toughness: 2/2
+oracle_text:
+  You may exert this creature as it attacks. When you do, it gets +1/+0 and gains deathtouch until end of turn. (An exerted creature won't untap during your next untap step.)
+keywords: Exert

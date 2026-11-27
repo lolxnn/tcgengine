@@ -1,0 +1,11 @@
+name: Road of Return
+oracle_id: 0007c283-5b7a-4c00-9ca1-b455c8dff8c3
+layout: normal
+mana_cost: {G}{G}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Return target permanent card from your graveyard to your hand.
+  • Put your commander into your hand from the command zone.
+  Entwine {2} (Choose both if you pay the entwine cost.)
+keywords: Entwine

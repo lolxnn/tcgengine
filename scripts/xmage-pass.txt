@@ -81,6 +81,10 @@ abilities/keywords/DashTest.java::testRegularCostReduction
 abilities/keywords/DeathtouchTest.java::simpleDeathtouchDuringCombat
 abilities/keywords/DecayedTest.java::decayedPermanent
 abilities/keywords/DiscardTest.java::testRestInPeaceAndCycle
+abilities/keywords/EntwineTest.java::test_CastEntwine_FreeFromHand
+abilities/keywords/EntwineTest.java::test_CastEntwine_Normal
+abilities/keywords/EntwineTest.java::test_CastWithoutEntwine
+abilities/keywords/EntwineTest.java::test_ToothAndNail
 abilities/keywords/ExaltedTest.java::test_OwnAndGainAbilities
 abilities/keywords/ExaltedTest.java::test_StackedAbilityCounters
 abilities/keywords/FadingTest.java::testFadesAway

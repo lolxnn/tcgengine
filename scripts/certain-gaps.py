@@ -64,6 +64,9 @@ def defined_keywords(cards):
     status = registry_status()
     have |= {k['rule'] for c in cards if c['ours'] for k in c['keywords']
              if status.get('keyword/' + k['rule']) != 'open'}
+    # A keyword whose row is built is had, before any card carries it (exert: a cost part and a
+    # mod, no defkeyword).
+    have |= {i.split('/', 1)[1] for i, s in status.items() if i.startswith('keyword/') and s == 'built'}
     # A landwalk keyword in the prelude defines landwalk for the corpus's other land types only
     # as far as the prelude goes; keep the variant names it has.
     return have

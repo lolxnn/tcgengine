@@ -1,0 +1,11 @@
+name: Grab the Reins
+oracle_id: 3ceda405-8175-416a-beda-9a95f5acc60c
+layout: normal
+mana_cost: {3}{R}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Until end of turn, you gain control of target creature and it gains haste.
+  • Sacrifice a creature. Grab the Reins deals damage equal to that creature's power to any target.
+  Entwine {2}{R} (Choose both if you pay the entwine cost.)
+keywords: Entwine

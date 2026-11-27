@@ -423,6 +423,14 @@ paying: `(play-free X)`.
 
 **Mana**: `(add-mana P MANA)`; `(add-mana P MANA :only PRED)` is a spending restriction.
 
+**Exert** (701.43): "{T}, Exert this creature: …" is the cost part `(exert)`. "You may exert this
+creature as it attacks. When you do, …" is `(static (affect this (may-exert-as-attacks)))` and
+`(triggered (performs x (is this) :action exert) …)` (the linked "when you do", 607.2h); "If this
+creature hasn't been exerted this turn, you may exert it as it attacks" puts
+`:if (= (this-turn (performs x (is this) :action exert)) 0)` on that static. "Whenever you exert a
+creature" is `(triggered (performs x (and creature (controlled-by you)) :action exert) …)`, the
+exerted creature bound to `x`.
+
 **Turn structure**: `(extra-turn you)`.
 
 **Keyword actions in the prelude**: `(explore this)`, `(amass you orc 2)`, `(bolster N)`, and
@@ -469,6 +477,7 @@ the exiled card.
 | cumulative upkeep | `(keyword cumulative-upkeep {1}{G})` (mana costs) |
 | dash | `(keyword dash {R})` |
 | delve | `(keyword delve)` |
+| entwine | `(keyword entwine (cost {2}))` with `(spell (choose-one :entwine (mode …) (mode …)))`; "if the entwine cost was paid": `(holds this (cast-via entwine))` |
 | escape | `(keyword escape (cost {R}{R} (exile-from e (cards-in you graveyard (not (is this))) :count 2)))` |
 | evoke | `(keyword evoke {1}{R})` |
 | fear, persist, undying, storm | `(keyword fear)`, `(keyword persist)`, `(keyword undying)`, `(keyword storm)` |

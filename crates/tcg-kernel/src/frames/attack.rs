@@ -68,27 +68,89 @@ impl Game {
         any.then_some(total)
     }
 
+    /// 508.1g: the optional costs to attack the active player will pay, asked attacker by attacker
+    /// ("you may exert this creature as it attacks", 701.43d); then 508.1h–j.
+    pub(super) fn attack_options(
+        &mut self,
+        declared: Vec<(ObjectId, PlayerId)>,
+        at: Vec<(ObjectId, ObjectId)>,
+        exert: Vec<(ObjectId, bool)>,
+    ) -> Next {
+        let next = declared.iter().map(|d| d.0).find(|&a| {
+            !exert.iter().any(|e| e.0 == a)
+                && self.legal_mods(Subject::Object(a)).iter().any(|(m, _)| *m == Mod::MayExertAsAttacks)
+        });
+        if let Some(attacker) = next {
+            let active = self.state.active();
+            let kind = DecisionKind::YesNo { reason: Reason::Exert(attacker) };
+            return Next::Ask(Frame::AttackOptions { declared, at, exert }, active, kind);
+        }
+        let exert = exert.into_iter().filter(|e| e.1).map(|e| e.0).collect();
+        self.pay_to_attack(declared, at, exert)
+    }
+
     /// 508.1h–j: pay the cost to attack, if any, then declare.
-    pub(super) fn pay_to_attack(&mut self, declared: Vec<(ObjectId, PlayerId)>, at: Vec<(ObjectId, ObjectId)>) -> Next {
-        let Some(cost) = self.attack_cost(&declared) else { return self.finish_attackers(declared, at) };
+    pub(super) fn pay_to_attack(
+        &mut self,
+        declared: Vec<(ObjectId, PlayerId)>,
+        at: Vec<(ObjectId, ObjectId)>,
+        exert: Vec<ObjectId>,
+    ) -> Next {
+        let Some(cost) = self.attack_cost(&declared) else { return self.finish_attackers(declared, at, exert) };
         let active = self.state.active();
         self.state.open_scope();
         let ctx = crate::interp::Ctx { this: declared[0].0, you: active, it: None };
         let mut pay = PayFrame::new(active, None, ctx, &cost, true, true);
         pay.wild = self.wild_mana(active, None);
         self.last_pay = None;
-        Next::Call(Frame::AttackTax { declared, at }, Frame::Pay(Box::new(pay)))
+        Next::Call(Frame::AttackTax { declared, at, exert }, Frame::Pay(Box::new(pay)))
+    }
+
+    /// 701.43a: exerting a permanent: it doesn't untap during `player`'s next untap step (the same
+    /// effect as "doesn't untap during your next untap step"; exerted again, both end at that step,
+    /// 701.43b); "whenever you exert" sees the keyword action. 701.43c: only on the battlefield.
+    pub(crate) fn exert_events(&self, object: ObjectId, player: PlayerId) -> Vec<Event> {
+        if !self.state.battlefield().contains(&object) {
+            return Vec::new();
+        }
+        let mut untaps = tcg_ir::EventPattern::new(tcg_ir::EventKind::Untap);
+        untaps.object = Some(tcg_ir::Bind(0));
+        untaps.object_pred = Some(tcg_ir::Pred::Is(Box::new(tcg_ir::Expr::This)));
+        untaps.cause = Some(tcg_ir::PatCause::UntapStep);
+        // "your next untap step": the exerting player's, whoever controls it then.
+        untaps.players = Some(tcg_ir::Expr::You);
+        vec![
+            Event::CreateEffect {
+                source: object,
+                card: None,
+                controller: player,
+                duration: tcg_ir::Duration::ThroughNextUntapOf(tcg_ir::Expr::You),
+                rules: vec![tcg_ir::Rule::Forbid(untaps)],
+                sets: vec![Vec::new()],
+                players: vec![Vec::new()],
+                env: vec![crate::value::Value::None],
+                x: 0,
+                grant_args: Vec::new(),
+                follows: None,
+                id: None,
+                copied: None,
+            },
+            Event::KeywordAction { player, action: "exert".into(), object: Some(object) },
+        ]
     }
 
     pub(super) fn finish_attackers(
         &mut self,
         declared: Vec<(ObjectId, PlayerId)>,
         at: Vec<(ObjectId, ObjectId)>,
+        exert: Vec<ObjectId>,
     ) -> Next {
         if declared.is_empty() {
             return Next::Pop;
         }
-        let mut events = Vec::new();
+        // 508.1g–j: the optional costs chosen are paid (exerting the attackers), then 508.1k.
+        let active = self.state.active();
+        let mut events: Vec<Event> = exert.iter().flat_map(|&a| self.exert_events(a, active)).collect();
         for &(attacker, defender) in &declared {
             let planeswalker = at.iter().find(|x| x.0 == attacker).map(|x| x.1);
             events.push(Event::AttackerDeclared { attacker, defender, planeswalker });

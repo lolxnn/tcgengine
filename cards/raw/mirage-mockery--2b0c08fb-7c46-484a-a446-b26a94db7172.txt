@@ -1,0 +1,11 @@
+name: Mirage Mockery
+oracle_id: 2b0c08fb-7c46-484a-a446-b26a94db7172
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Create a token that's a copy of target artifact creature you control.
+  • Create a token that's a copy of target nonartifact creature you control.
+  Entwine {2}{U} (Choose both if you pay the entwine cost.)
+keywords: Entwine

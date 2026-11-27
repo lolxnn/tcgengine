@@ -1,0 +1,13 @@
+(card "Solar Tide"
+  (oracle-id "0f7a7348-3081-4fbb-9386-719a4ae7fa57")
+  (cost {4}{W}{W})
+  (types sorcery)
+  ; Choose one —
+  ; • Destroy all creatures with power 2 or less.
+  ; • Destroy all creatures with power 3 or greater.
+  ; Entwine—Sacrifice two lands.
+  (keyword entwine (cost (sacrifice s (permanents (and land (controlled-by you))) :count 2)))
+  (spell
+    (choose-one :entwine
+      (mode (destroy (permanents (and creature (power <= 2)))))
+      (mode (destroy (permanents (and creature (power >= 3))))))))

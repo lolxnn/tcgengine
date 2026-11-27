@@ -1,0 +1,10 @@
+name: Ahn-Crop Crasher
+oracle_id: 5b3ef91a-5804-43cc-a947-f25f33b7b88c
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Minotaur Warrior
+power/toughness: 3/2
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  You may exert this creature as it attacks. When you do, target creature can't block this turn. (An exerted creature won't untap during your next untap step.)
+keywords: Haste, Exert

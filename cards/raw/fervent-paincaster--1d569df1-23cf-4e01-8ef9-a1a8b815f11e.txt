@@ -1,0 +1,10 @@
+name: Fervent Paincaster
+oracle_id: 1d569df1-23cf-4e01-8ef9-a1a8b815f11e
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Wizard
+power/toughness: 3/1
+oracle_text:
+  {T}: This creature deals 1 damage to target player or planeswalker.
+  {T}, Exert this creature: It deals 1 damage to target creature. (An exerted creature won't untap during your next untap step.)
+keywords: Exert

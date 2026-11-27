@@ -390,14 +390,22 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: A card matching PRED becomes plotted, by the plot action or by an effect (702.170a, 702.170c); NAME
         //: is the card in exile. Triggers only.
         "becomes-plotted" => object_kind(EventPattern::new(EventKind::Plotted), cx)?,
-        //: (untaps NAME [PRED] [:untap-step])
+        //: (untaps NAME [PRED] [:untap-step | :untap-step-of PLAYERS])
         //: A permanent matching PRED untaps, bound as NAME. `:untap-step` is for `forbid` and `replace`: only
         //: the untapping of the untap step of the permanent's controller (502.3: "doesn't untap during its
-        //: controller's untap step"); a trigger doesn't read it.
+        //: controller's untap step"); `:untap-step-of`, of the untap step of one of PLAYERS, whoever controls
+        //: it ("creatures don't untap during target player's next untap step"; an exerted creature, 701.43a,
+        //: under another player's control again, untaps in theirs). A trigger reads neither.
         "untaps" => {
             let mut p = object_kind(EventPattern::new(EventKind::Untap), cx)?;
             if named.contains_key("untap-step") {
                 p.cause = Some(PatCause::UntapStep);
+            }
+            if let Some(f) = named.get("untap-step-of").copied().flatten() {
+                let (e, t) = expr(f, cx)?;
+                expect(f, t, &[Ty::Player, Ty::Players], "players")?;
+                p.cause = Some(PatCause::UntapStep);
+                p.players = Some(e);
             }
             p
         }

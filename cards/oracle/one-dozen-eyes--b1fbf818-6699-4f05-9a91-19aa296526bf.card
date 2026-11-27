@@ -1,0 +1,13 @@
+(card "One Dozen Eyes"
+  (oracle-id "b1fbf818-6699-4f05-9a91-19aa296526bf")
+  (cost {5}{G})
+  (types sorcery)
+  ; Entwine {G}{G}{G} (Choose both if you pay the entwine cost.)
+  (keyword entwine (cost {G}{G}{G}))
+  ; Choose one —
+  ; • Create a 5/5 green Beast creature token.
+  ; • Create five 1/1 green Insect creature tokens.
+  (spell
+    (choose-one :entwine
+      (mode (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 5 5))))
+      (mode (create-tokens 5 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1)))))))

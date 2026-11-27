@@ -21,6 +21,7 @@ pub(super) fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Re
         as_enters: false,
         modes_any_if: None,
         modes_count: None,
+        entwine: false,
         it: None,
         hidden: HashMap::new(),
         shares: Vec::new(),
@@ -161,6 +162,7 @@ pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
         header.modes_any = std::mem::take(&mut cx.modes_any);
         header.modes_any_if = cx.modes_any_if.take();
         header.modes_count = cx.modes_count.take();
+        header.entwine = std::mem::take(&mut cx.entwine);
     }
     Ok(Program { header, body, binds: std::mem::take(&mut cx.kinds) })
 }
@@ -179,6 +181,7 @@ pub(super) fn constant_cost(x: &Sx, prelude: &Prelude) -> Result<Cost, Error> {
         as_enters: false,
         modes_any_if: None,
         modes_count: None,
+        entwine: false,
         it: None,
         hidden: HashMap::new(),
         shares: Vec::new(),
@@ -215,6 +218,11 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
             //: {T}: tap this permanent (107.5). It must be untapped and, if it is a creature without haste,
             //: under its controller's control since their turn began (302.6, 702.10c).
             "tap" => c.parts.push(CostPart::Tap),
+            //: (exert)
+            //: "Exert this creature": exert this permanent (701.43a): it doesn't untap during its controller's
+            //: next untap step, and "whenever you exert" triggers (`(performs x PRED :action exert)`). It may
+            //: be tapped or exerted already (701.43b), but must be on the battlefield (701.43c).
+            "exert" => c.parts.push(CostPart::Exert),
             //: (tap-power NAME SET N)
             //: Tap any number of untapped permanents of SET with total power N or more: the cost of crew
             //: (702.122a). NAME is the ones tapped.
@@ -671,11 +679,13 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
             Stmt::ChooseValue { bind, domain, by, of }
         }
-        //: (choose-one [:one-or-more | :one-or-more-if COND | :count N] (mode (target …)… BODY…) …)
+        //: (choose-one [:one-or-more | :one-or-more-if COND | [:count N] [:entwine]] (mode (target …)… BODY…) …)
         //: A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the
         //: stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d);
         //: `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as
-        //: the modes are chosen, else one. Chosen modes run in the order written. It is the whole body.
+        //: the modes are chosen, else one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`):
+        //: one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)`
+        //: reads. Chosen modes run in the order written (702.42b). It is the whole body.
         "choose-one" => {
             // 700.2: modes are chosen as the spell or ability is put on the stack, so they're the
             // whole body's; a choice made on resolution is a `may` or an `if`, not modes.
@@ -690,6 +700,12 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             // `:one-or-more-if COND`: one or more if COND holds as the modes are chosen, else one
             // ("choose one; if you control a commander, you may choose both instead").
             let cond_any = l.get(1).and_then(Sx::atom) == Some(":one-or-more-if");
+            // `:entwine` (702.42a): one mode, or all of them paying the spell's optional cost named
+            // `entwine` (the prelude's keyword); then each mode runs in the order written (702.42b).
+            let counted = l.get(1).and_then(Sx::atom) == Some(":count");
+            let entwine = l.get(1).and_then(Sx::atom) == Some(":entwine")
+                || counted && l.get(3).and_then(Sx::atom) == Some(":entwine");
+            cx.entwine = entwine;
             // 700.2: (choose-one :count N (mode …) …), "choose two": exactly N different modes.
             let count = (l.get(1).and_then(Sx::atom) == Some(":count"))
                 .then(|| l.get(2).and_then(Sx::atom).and_then(|n| n.parse::<u8>().ok()))
@@ -698,7 +714,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 return err(x, "(choose-one :count N …) with N at least 2");
             }
             cx.modes_count = count;
-            let any = cond_any || count.is_some() || l.get(1).and_then(Sx::atom) == Some(":one-or-more");
+            let any = cond_any || entwine || count.is_some() || l.get(1).and_then(Sx::atom) == Some(":one-or-more");
             if cond_any {
                 let c = l.get(2).ok_or_else(|| Error {
                     message: "(choose-one :one-or-more-if COND (mode …) …)".into(),
@@ -708,7 +724,9 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 expect(c, t, &[Ty::Bool], "a condition")?;
                 cx.modes_any_if = Some(e);
             }
-            let modes = &l[if cond_any || count.is_some() {
+            let modes = &l[if count.is_some() && entwine {
+                4
+            } else if cond_any || count.is_some() {
                 3
             } else if any {
                 2

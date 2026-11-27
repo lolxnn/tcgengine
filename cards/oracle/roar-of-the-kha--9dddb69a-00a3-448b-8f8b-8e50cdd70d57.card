@@ -1,0 +1,13 @@
+(card "Roar of the Kha"
+  (oracle-id "9dddb69a-00a3-448b-8f8b-8e50cdd70d57")
+  (cost {1}{W})
+  (types instant)
+  ; Choose one —
+  ; • Creatures you control get +1/+1 until end of turn.
+  ; • Untap all creatures you control.
+  ; Entwine {1}{W}
+  (keyword entwine (cost {1}{W}))
+  (spell
+    (choose-one :entwine
+      (mode (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1))))
+      (mode (untap (permanents (and creature (controlled-by you))))))))

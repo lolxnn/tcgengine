@@ -1,0 +1,12 @@
+(card "Battlefield Scavenger"
+  (oracle-id "f88b0634-144a-4a33-a369-62df8edf05fe")
+  (cost {1}{R})
+  (types creature)
+  (subtypes jackal rogue)
+  (pt 2 2)
+  ; You may exert this creature as it attacks.
+  (static (affect this (may-exert-as-attacks)))
+  ; Whenever you exert a creature, you may discard a card. If you do, draw a card.
+  (triggered (performs x (and creature (controlled-by you)) :action exert)
+    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1))))

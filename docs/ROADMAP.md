@@ -161,6 +161,18 @@ the engine can express far more cards than are written.
    Betrayal, Grinning Totem and Psychic Theft had the same mistake) and the prelude's `milled-cards` (10 cards
    rewritten); card-lint rules `delayed-if` and a wider `one-at-a-time`. Found from a doubt: a player who can't lose
    life could pay life as a cost for nothing (119.8: now refused, `a_player_who_cant_lose_life_cant_pay_life`).
+   Then (2026-11-27) two of the largest gaps by cards they alone block, built in the kernel: **exert** (701.43: the
+   cost part `(exert)`; `may-exert-as-attacks`, an optional cost to attack asked per attacker as attackers are declared,
+   508.1g, a new `AttackOptions` frame; an exert is the no-untap effect of "doesn't untap during your next untap step"
+   plus the keyword action `exert`, so "when you do" and "whenever you exert" are `performs … :action exert`) and
+   **entwine** (702.42: `(choose-one [:count N] :entwine …)` with the prelude's `(keyword entwine COST)`; the mode
+   question's answers are the usual sets of modes or all of them, which is the entwine cost chosen; XMage's separate
+   "pay entwine?" is read by the runner: `EntwineTest` 4 of 4). The certain-gap classifier now counts a keyword whose
+   row is built as had. Their cards (`exert-entwine`): 66 of 67 written (Spectral Shift: text-changing effects, a new
+   row); blind check of 12 (no mistake); 81 scenarios of 55 cards, which found that an exerted creature stayed tapped
+   in its owner's untap step once back under their control (701.43a: the exerting player's untap step). Fixed with
+   `(untaps x PRED :untap-step-of P)`, the untap step of one player whoever controls the permanent, which also writes
+   Blinding Beam ("creatures don't untap during target player's next untap step"; `untap_step_of_a_player`).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

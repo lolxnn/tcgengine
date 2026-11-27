@@ -88,6 +88,15 @@ pub(crate) enum Frame {
     AttackTax {
         declared: Vec<(ObjectId, PlayerId)>,
         at: Vec<(ObjectId, ObjectId)>,
+        /// 508.1g: the attackers to be exerted.
+        exert: Vec<ObjectId>,
+    },
+    /// 508.1g: the optional costs to attack chosen so far (each attacker that may be exerted, and
+    /// whether it will be).
+    AttackOptions {
+        declared: Vec<(ObjectId, PlayerId)>,
+        at: Vec<(ObjectId, ObjectId)>,
+        exert: Vec<(ObjectId, bool)>,
     },
     /// 509.1, 802.4: the blocks declared so far, by every defending player; `by` indexes the
     /// attacked players in APNAP order (`attacked_players`): the one declaring now.
@@ -180,7 +189,11 @@ impl Game {
         // goes on with its cleanup step.
         if self.state.ending_turn() {
             match &frame {
-                Frame::Priority { .. } | Frame::Attackers { .. } | Frame::Blockers { .. } | Frame::Damage(_) => {
+                Frame::Priority { .. }
+                | Frame::Attackers { .. }
+                | Frame::AttackOptions { .. }
+                | Frame::Blockers { .. }
+                | Frame::Damage(_) => {
                     return Next::Pop;
                 }
                 Frame::Step { step, .. } if *step != Step::Cleanup => return Next::Pop,
@@ -257,16 +270,17 @@ impl Game {
                 },
                 events => Next::Call(Frame::Sba, Frame::Propose(Box::new(ProposeFrame::mixed(events, None)))),
             },
-            Frame::AttackTax { declared, at } => {
+            Frame::AttackOptions { declared, at, exert } => self.attack_options(declared, at, exert),
+            Frame::AttackTax { declared, at, exert } => {
                 if self.last_pay.take() == Some(true) {
-                    self.finish_attackers(declared, at)
+                    self.finish_attackers(declared, at, exert)
                 } else {
                     Next::Keep(Frame::Attackers { declared: Vec::new(), at: Vec::new() })
                 }
             }
             Frame::Attackers { declared, at } => {
                 if self.attack_candidates(&declared).is_empty() {
-                    self.pay_to_attack(declared, at)
+                    self.attack_options(declared, at, Vec::new())
                 } else {
                     let active = self.state.active();
                     Next::Ask(Frame::Attackers { declared, at }, active, DecisionKind::Declare(DeclareKind::Attackers))
@@ -432,7 +446,18 @@ impl Game {
                 at.push((attacker, planeswalker));
                 Next::Keep(Frame::Attackers { declared, at })
             }
-            (Frame::Attackers { declared, at }, Response::Done) => self.pay_to_attack(declared, at),
+            (Frame::Attackers { declared, at }, Response::Done) => self.attack_options(declared, at, Vec::new()),
+            (Frame::AttackOptions { declared, at, mut exert }, Response::Bool(yes)) => {
+                let next = declared.iter().map(|d| d.0).find(|&a| {
+                    !exert.iter().any(|e| e.0 == a)
+                        && self
+                            .legal_mods(crate::chars::Subject::Object(a))
+                            .iter()
+                            .any(|(m, _)| *m == Mod::MayExertAsAttacks)
+                });
+                exert.extend(next.map(|a| (a, yes)));
+                Next::Keep(Frame::AttackOptions { declared, at, exert })
+            }
             // 704.5j: the rest are put into their owners' graveyards.
             (Frame::CommandReturn { object }, Response::Bool(yes)) => {
                 let e =
@@ -517,12 +542,16 @@ impl Game {
                     self.legal_pay(f, out);
                 }
             }
-            // 700.2: "choose two": only sets of exactly that many modes.
+            // 700.2: "choose two": only sets of exactly that many modes; 702.42a, with entwine, as many
+            // as the spell says (one, or N), or all of them.
             DecisionKind::ChooseNumber { reason: Reason::Mode, min, max }
                 if let Frame::Cast(c) = frame
-                    && let Some(n) = self.frame_header(c).and_then(|h| h.modes_count) =>
+                    && let Some(h) = self.frame_header(c)
+                    && (h.modes_count.is_some() || h.entwine) =>
             {
-                let sets: Vec<u32> = (*min..=*max).filter(|m| m.count_ones() == u32::from(n)).collect();
+                let n = u32::from(h.modes_count.unwrap_or(1));
+                let all = (1u32 << h.modes) - 1;
+                let sets: Vec<u32> = (*min..=*max).filter(|&m| m.count_ones() == n || h.entwine && m == all).collect();
                 let ok: Vec<u32> = sets.iter().copied().filter(|&m| self.mode_targets_possible(c, m)).collect();
                 out.extend(if ok.is_empty() { sets } else { ok }.into_iter().map(Response::Number));
             }

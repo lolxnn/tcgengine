@@ -1,0 +1,10 @@
+name: Khenra Scrapper
+oracle_id: 6ab8958b-10a2-4601-a609-7a372a47f36c
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Jackal Warrior
+power/toughness: 2/3
+oracle_text:
+  Menace
+  You may exert this creature as it attacks. When you do, it gets +2/+0 until end of turn. (An exerted creature won't untap during your next untap step.)
+keywords: Menace, Exert

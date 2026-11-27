@@ -1,0 +1,20 @@
+(card "Tooth and Nail"
+  (oracle-id "382b7873-e78d-473b-8346-d92d16e8f634")
+  (cost {5}{G}{G})
+  (types sorcery)
+  ; Choose one —
+  ; • Search your library for up to two creature cards, reveal them, put them into your hand, then shuffle.
+  ; • Put up to two creature cards from your hand onto the battlefield.
+  ; Entwine {2}
+  ; (Entwined, the cards found go to hand first, so they may be put onto the battlefield: 702.42b.)
+  (keyword entwine (cost {2}))
+  (spell
+    (choose-one :entwine
+      (mode
+        (search c you library creature 2)
+        (reveal c)
+        (move c :to hand)
+        (shuffle you))
+      (mode
+        (choose c (cards-in you hand creature) :by you :up-to 2)
+        (move c :to battlefield)))))

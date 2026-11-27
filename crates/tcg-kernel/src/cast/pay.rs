@@ -536,6 +536,12 @@ impl Game {
                         let object = f.ctx.this;
                         Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::Tap { object }]))
                     }
+                    // 701.43a: "Exert this": the source.
+                    CostPart::Exert => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let events = self.exert_events(f.ctx.this, f.player);
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
+                    }
                     // 701.17a: the top N cards into the graveyard.
                     CostPart::Mill(n) => {
                         f.parts.retain(|(j, _)| *j != i);

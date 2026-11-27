@@ -1,0 +1,15 @@
+(card "Anep, Vizier of Hazoret"
+  (oracle-id "0a73289f-0f0b-4316-be21-8edcbb08bd7c")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes jackal warrior)
+  (pt 4 2)
+  ; Trample
+  (keyword trample)
+  ; You may exert Anep as it attacks. When you do, exile the top two cards of your library. Until the
+  ; end of your next turn, you may play those cards.
+  (static (affect this (may-exert-as-attacks)))
+  (triggered (performs x (is this) :action exert)
+    (as e (exile (top-of-library you 2)))
+    (effect :until-end-of-your-next-turn (affect e (may-play)))))

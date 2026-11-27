@@ -1,0 +1,10 @@
+name: Tah-Crop Elite
+oracle_id: 9af1750e-90cc-446a-9ba2-d44e03c9d01b
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Bird Warrior
+power/toughness: 2/2
+oracle_text:
+  Flying
+  You may exert this creature as it attacks. When you do, creatures you control get +1/+1 until end of turn. (An exerted creature won't untap during your next untap step.)
+keywords: Flying, Exert

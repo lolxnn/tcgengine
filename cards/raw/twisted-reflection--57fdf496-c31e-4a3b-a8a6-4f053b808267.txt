@@ -1,0 +1,11 @@
+name: Twisted Reflection
+oracle_id: 57fdf496-c31e-4a3b-a8a6-4f053b808267
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Target creature gets -6/-0 until end of turn.
+  • Switch target creature's power and toughness until end of turn.
+  Entwine {B} (Choose both if you pay the entwine cost.)
+keywords: Entwine

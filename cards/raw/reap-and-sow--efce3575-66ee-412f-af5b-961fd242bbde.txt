@@ -1,0 +1,11 @@
+name: Reap and Sow
+oracle_id: efce3575-66ee-412f-af5b-961fd242bbde
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Destroy target land.
+  • Search your library for a land card, put that card onto the battlefield, then shuffle.
+  Entwine {1}{G} (Choose both if you pay the entwine cost.)
+keywords: Entwine

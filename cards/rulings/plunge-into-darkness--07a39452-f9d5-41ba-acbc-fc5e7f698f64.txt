@@ -1,0 +1,6 @@
+name: Plunge into Darkness
+oracle_id: 07a39452-f9d5-41ba-acbc-fc5e7f698f64
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Assuming the entwine cost has been paid, the effect is (1) sacrifice any number of creatures, (2) gain 3 life for each sacrificed creature, (3) choose X, (4) pay X life, and (5) look at the top X cards of your library, put one into your hand, and exile the rest.
+- 2004-12-01 (wotc): Everything other than the mode/entwine choice (and paying the {1}{B}, of course) is done on resolution.

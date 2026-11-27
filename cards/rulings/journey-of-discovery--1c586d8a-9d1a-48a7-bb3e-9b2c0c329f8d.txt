@@ -1,0 +1,5 @@
+name: Journey of Discovery
+oracle_id: 1c586d8a-9d1a-48a7-bb3e-9b2c0c329f8d
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): If you cast an entwined Journey of Discovery using Vedalken Orrery during an opponent’s turn, you can’t play two lands during that turn.

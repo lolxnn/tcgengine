@@ -1,0 +1,10 @@
+(card "Ahn-Crop Champion"
+  (oracle-id "c03d073e-ea59-4873-952a-bcf2730f1115")
+  (cost {2}{G}{W})
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 4)
+  ; You may exert this creature as it attacks. When you do, untap all other creatures you control.
+  (static (affect this (may-exert-as-attacks)))
+  (triggered (performs x (is this) :action exert)
+    (untap (permanents (and other creature (controlled-by you))))))

@@ -1,0 +1,10 @@
+name: Battlefield Scavenger
+oracle_id: f88b0634-144a-4a33-a369-62df8edf05fe
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Jackal Rogue
+power/toughness: 2/2
+oracle_text:
+  You may exert this creature as it attacks. (It won't untap during your next untap step.)
+  Whenever you exert a creature, you may discard a card. If you do, draw a card.
+keywords: Exert

@@ -1,0 +1,11 @@
+name: Journey of Discovery
+oracle_id: 1c586d8a-9d1a-48a7-bb3e-9b2c0c329f8d
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.
+  • You may play up to two additional lands this turn.
+  Entwine {2}{G} (Choose both if you pay the entwine cost.)
+keywords: Entwine

@@ -1,0 +1,5 @@
+name: Blinding Beam
+oracle_id: 0766cf02-ea55-4271-8c73-213c93b0baac
+source: Scryfall rulings API
+
+- 2013-06-07 (wotc): The second mode affects all creatures during the player’s next untap step, including creatures controlled by other players (who may have untapped because of Seedborn Muse, for example) and creatures that weren’t on the battlefield when Blinding Beam resolved.

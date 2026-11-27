@@ -1,0 +1,18 @@
+(card "Blinding Beam"
+  (oracle-id "0766cf02-ea55-4271-8c73-213c93b0baac")
+  (cost {2}{W})
+  (types instant)
+  ; Entwine {1} (Choose both if you pay the entwine cost.)
+  (keyword entwine (cost {1}))
+  ; Choose one —
+  ; • Tap two target creatures.
+  ; • Creatures don't untap during target player's next untap step.
+  ; (Ruling: every creature in that untap step, whoever controls it, those that arrive later too.)
+  (spell
+    (choose-one :entwine
+      (mode
+        (target t (permanents creature) :count 2)
+        (tap t))
+      (mode
+        (target p (players))
+        (effect (:through-next-untap-of p) (forbid (untaps x creature :untap-step-of p)))))))

@@ -1,0 +1,5 @@
+name: Savage Beating
+oracle_id: 89d1cd45-8148-4396-a9b8-e0f495e94b5b
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): The additional combat phase is directly after the combat phase in which Savage Beating is cast. There isn't a main phase between the two combat phases.

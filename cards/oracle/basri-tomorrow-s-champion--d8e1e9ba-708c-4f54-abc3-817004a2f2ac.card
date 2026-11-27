@@ -1,0 +1,19 @@
+(card "Basri, Tomorrow's Champion"
+  (oracle-id "d8e1e9ba-708c-4f54-abc3-817004a2f2ac")
+  (cost {W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 2 1)
+  ; {W}, {T}, Exert Basri: Create a 1/1 white Cat creature token with lifelink.
+  (activated (cost {W} (tap) (exert))
+    (create-tokens 1
+      (token "Cat" (types creature) (subtypes cat) (colors white) (pt 1 1) (keyword lifelink))))
+  ; Cycling {2}{W}
+  (keyword cycling {2}{W})
+  ; When you cycle this card, Cats you control gain hexproof and indestructible until end of turn.
+  (triggered (cycles x (is this)) :zone graveyard
+    (effect :end-of-turn
+      (affect (permanents (and (subtype cat) (controlled-by you)))
+        (add-ability (keyword hexproof))
+        (add-ability (keyword indestructible))))))

@@ -1,0 +1,11 @@
+name: Incite War
+oracle_id: 8a640369-59ab-4506-b473-1f804721414c
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Creatures target player controls attack this turn if able.
+  • Creatures you control gain first strike until end of turn.
+  Entwine {2} (Choose both if you pay the entwine cost.)
+keywords: Entwine

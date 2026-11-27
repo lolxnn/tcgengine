@@ -1260,13 +1260,18 @@ impl Game {
                 player_ok(&env, *player).then_some(env)
             }
             // 502.3 ("you may choose not to untap"): the untap step's untaps; "doesn't untap during
-            // its controller's (your) untap step": the untap step of the permanent's controller.
+            // its controller's (your) untap step": the untap step of the permanent's controller; with
+            // players (`:untap-step-of`), the untap step of one of them, whoever controls it.
             (EventKind::Untap, Event::Untap { object }) => {
-                if p.cause == Some(PatCause::UntapStep)
-                    && (self.state.step() != Some(crate::state::Step::Untap)
-                        || self.controller(*object) != self.state.active())
-                {
-                    return None;
+                if p.cause == Some(PatCause::UntapStep) {
+                    let active = self.state.active();
+                    let whose = match &p.players {
+                        Some(ps) => self.eval(r.ctx, &env, ps).players().contains(&active),
+                        None => self.controller(*object) == active,
+                    };
+                    if self.state.step() != Some(crate::state::Step::Untap) || !whose {
+                        return None;
+                    }
                 }
                 set(&mut env, p.object, Value::Object(*object));
                 object_ok(&env, *object, &p.object_pred).then_some(env)

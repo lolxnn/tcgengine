@@ -1,0 +1,13 @@
+(card "Flourishing Strike"
+  (oracle-id "98c44298-7b6a-4f98-bcb7-1a63a4c29f87")
+  (cost {1}{G})
+  (types instant)
+  ; Choose one —
+  ; • Flourishing Strike deals 5 damage to target creature with flying.
+  ; • Target creature gets +3/+3 until end of turn.
+  (spell
+    (choose-one :entwine
+      (mode (target t (permanents (and creature (has flying)))) (damage this 5 t))
+      (mode (target u creature-permanent) (effect :end-of-turn (affect u (modify-pt 3 3))))))
+  ; Entwine {2}{G}
+  (keyword entwine (cost {2}{G})))

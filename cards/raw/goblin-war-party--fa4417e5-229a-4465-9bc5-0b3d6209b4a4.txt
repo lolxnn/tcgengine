@@ -1,0 +1,11 @@
+name: Goblin War Party
+oracle_id: fa4417e5-229a-4465-9bc5-0b3d6209b4a4
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Create three 1/1 red Goblin creature tokens.
+  • Creatures you control get +1/+1 and gain haste until end of turn.
+  Entwine {2}{R} (Choose both if you pay the entwine cost.)
+keywords: Entwine

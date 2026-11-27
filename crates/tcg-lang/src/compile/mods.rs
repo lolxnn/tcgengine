@@ -272,6 +272,13 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: Objects: when one of these attackers is blocked, its controller may have it assign its combat damage
         //: as though it weren't blocked, to what it attacks (510.1b) instead of to its blockers (510.1c).
         "assign-as-though-unblocked" => Mod::AssignAsThoughUnblocked,
+        //: (may-exert-as-attacks)
+        //: Objects: "you may exert this creature as it attacks" (701.43d): an optional cost to attack, its
+        //: controller asked as it is declared an attacker (508.1g) and the exert paid with the other costs to
+        //: attack (508.1h-j). "When you do" is `(triggered (performs x (is this) :action exert) …)`, linked to
+        //: it (607.2h): a card with this has no other way to exert itself. "If this creature hasn't been
+        //: exerted this turn, you may …" is a `:if` on its static.
+        "may-exert-as-attacks" => Mod::MayExertAsAttacks,
         //: (untaps-during-others-untap-steps)
         //: Objects: these permanents untap during each other player's untap step too, with that player's
         //: (502.3).

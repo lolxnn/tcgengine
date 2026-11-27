@@ -1,0 +1,13 @@
+(card "Ahn-Crop Crasher"
+  (oracle-id "5b3ef91a-5804-43cc-a947-f25f33b7b88c")
+  (cost {2}{R})
+  (types creature)
+  (subtypes minotaur warrior)
+  (pt 3 2)
+  ; Haste
+  (keyword haste)
+  ; You may exert this creature as it attacks. When you do, target creature can't block this turn.
+  (static (affect this (may-exert-as-attacks)))
+  (triggered (performs x (is this) :action exert)
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-block)))))

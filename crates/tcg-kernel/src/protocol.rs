@@ -28,6 +28,8 @@ pub enum Reason {
     OpeningHand(ObjectId),
     /// 510.1: assign this blocked creature's combat damage as though it weren't blocked?
     AsThoughUnblocked(ObjectId),
+    /// 508.1g, 701.43d: exert this attacker as it attacks?
+    Exert(ObjectId),
     /// 514.1: discard down to maximum hand size, one card at a time.
     DiscardToHandSize,
     /// 510.1c: damage the attacker assigns to this blocker.

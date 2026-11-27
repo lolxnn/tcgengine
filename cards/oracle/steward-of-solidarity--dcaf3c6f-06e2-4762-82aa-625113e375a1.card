@@ -1,0 +1,10 @@
+(card "Steward of Solidarity"
+  (oracle-id "dcaf3c6f-06e2-4762-82aa-625113e375a1")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; {T}, Exert this creature: Create a 1/1 white Warrior creature token with vigilance.
+  (activated (cost (tap) (exert))
+    (create-tokens 1
+      (token "Warrior" (types creature) (subtypes warrior) (colors white) (pt 1 1) (keyword vigilance)))))

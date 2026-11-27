@@ -1,0 +1,9 @@
+name: Gust Walker
+oracle_id: 48bf69ec-0030-44ee-9fbd-6c204b64da7d
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  You may exert this creature as it attacks. When you do, it gets +1/+1 and gains flying until end of turn. (An exerted creature won't untap during your next untap step.)
+keywords: Exert

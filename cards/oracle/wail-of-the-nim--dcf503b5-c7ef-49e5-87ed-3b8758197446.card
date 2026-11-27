@@ -1,0 +1,16 @@
+(card "Wail of the Nim"
+  (oracle-id "dcf503b5-c7ef-49e5-87ed-3b8758197446")
+  (cost {2}{B})
+  (types instant)
+  ; Choose one —
+  ; • Regenerate each creature you control.
+  ; • Wail of the Nim deals 1 damage to each creature and each player.
+  ; Entwine {B}
+  (keyword entwine (cost {B}))
+  (spell
+    (choose-one :entwine
+      (mode (for-each c (permanents (and creature (controlled-by you))) (regenerate c)))
+      (mode
+        (together
+          (for-each c (permanents creature) (damage this 1 c))
+          (for-each p (players) (damage this 1 p)))))))

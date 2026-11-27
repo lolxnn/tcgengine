@@ -1,0 +1,23 @@
+(card "Savage Beating"
+  (oracle-id "89d1cd45-8148-4396-a9b8-e0f495e94b5b")
+  (cost {3}{R}{R})
+  (types instant)
+  ; Cast this spell only during combat on your turn.
+  (static :zone any
+    :if (not (and (your-turn)
+                  (or (during beginning-of-combat) (during declare-attackers) (during declare-blockers)
+                      (during combat-damage) (during end-of-combat))))
+    (affect (players) (cant-cast (is this))))
+  ; Choose one —
+  ; • Creatures you control gain double strike until end of turn.
+  ; • Untap all creatures you control. After this phase, there is an additional combat phase.
+  ; Entwine {1}{R}
+  (keyword entwine (cost {1}{R}))
+  (spell
+    (choose-one :entwine
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you))) (add-ability (keyword double-strike)))))
+      (mode
+        (untap (permanents (and creature (controlled-by you))))
+        (additional-phases combat)))))

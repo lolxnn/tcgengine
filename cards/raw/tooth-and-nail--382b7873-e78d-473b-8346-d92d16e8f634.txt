@@ -1,0 +1,11 @@
+name: Tooth and Nail
+oracle_id: 382b7873-e78d-473b-8346-d92d16e8f634
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Search your library for up to two creature cards, reveal them, put them into your hand, then shuffle.
+  • Put up to two creature cards from your hand onto the battlefield.
+  Entwine {2} (Choose both if you pay the entwine cost.)
+keywords: Entwine

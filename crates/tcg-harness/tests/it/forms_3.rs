@@ -1164,6 +1164,93 @@ fn delayed_lifetimes() {
     assert_eq!(c(&d).2, 3);
 }
 
+// ---------------------------------------------------------------------------------------------
+// Exert
+
+const EXERT: &str = r#"(card "Test Runner" (cost {0}) (types creature) (pt 2 2)
+  (static (affect this (may-exert-as-attacks)))
+  (triggered (performs x (is this) :action exert) (gain-life you 1)))
+(card "Test Watcher" (cost {0}) (types creature) (pt 0 1)
+  (triggered (performs x (and creature (controlled-by you)) :action exert) (put-counters you energy 1)))
+(card "Test Pump" (cost {0}) (types creature) (pt 1 1)
+  (activated (cost (tap) (exert)) (gain-life you 2)))"#;
+
+fn tapped(d: &Driver, o: ObjectId) -> bool {
+    d.game.view(Audience::Omniscient).battlefield.iter().find(|x| x.id == o).is_some_and(|x| x.tapped)
+}
+
+/// "You may exert this creature as it attacks. When you do, …": its controller is asked as it is
+/// declared an attacker; exerted, the linked trigger and "whenever you exert a creature" trigger,
+/// and it doesn't untap during its controller's next untap step, only the one after; not exerted,
+/// nothing triggers and it untaps as usual.
+/// CR: 701.43a, 701.43d, 508.1g, 607.2h
+#[test]
+fn exert_as_it_attacks() {
+    for yes in [true, false] {
+        let mut d = two(EXERT, side(vec!["Test Runner", "Test Watcher"], vec![]), Spec::default());
+        d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+        let runner = perm(&d, "Test Runner");
+        d.answer(Response::Attack { attacker: runner, defender: P1 });
+        d.answer(Response::Done);
+        assert!(
+            matches!(d.game.pending().map(|p| &p.kind), Some(DecisionKind::YesNo { reason: Reason::Exert(o) }) if *o == runner),
+            "asked whether to exert it"
+        );
+        assert_eq!(d.game.pending().map(|p| p.decider), Some(P0));
+        d.answer(Response::Bool(yes));
+        d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
+        assert_eq!(d.game.life(P0), if yes { 21 } else { 20 }, "the linked trigger");
+        assert_eq!(player_counters(&d, "energy")[0], u32::from(yes), "whenever you exert a creature");
+        to_main(&mut d, 3, P0);
+        assert_eq!(tapped(&d, runner), yes, "an exerted creature didn't untap");
+        to_main(&mut d, 5, P0);
+        assert!(!tapped(&d, runner), "it untaps in the untap step after");
+    }
+}
+
+/// "{T}, Exert this creature: …": exerting is part of the cost; the creature stays tapped through
+/// its controller's next untap step.
+/// CR: 701.43a, 701.43b, 118.3
+#[test]
+fn exert_as_a_cost() {
+    let mut d = two(EXERT, side(vec!["Test Pump", "Test Watcher"], vec![]), Spec::default());
+    to_main(&mut d, 1, P0);
+    let pump = perm(&d, "Test Pump");
+    activate(&mut d, P0, pump, &[]);
+    assert_eq!(d.game.life(P0), 22);
+    assert_eq!(player_counters(&d, "energy")[0], 1, "whenever you exert a creature");
+    to_main(&mut d, 3, P0);
+    assert!(tapped(&d, pump), "exerted: not untapped");
+    to_main(&mut d, 5, P0);
+    assert!(!tapped(&d, pump));
+}
+
+/// `(untaps x PRED :untap-step-of P)`: "creatures don't untap during target player's next untap
+/// step": that player's untap step only, whoever controls the creature; another player's creatures
+/// untap in their own.
+/// CR: 502.3, 611.2
+#[test]
+fn untap_step_of_a_player() {
+    let src = instant("Sleep", "(tap (permanents creature))")
+        + &instant(
+            "Beam",
+            "(target p (players)) (effect (:through-next-untap-of p) (forbid (untaps x creature :untap-step-of p)))",
+        );
+    let mut d =
+        two(&src, side(vec!["Runeclaw Bear"], vec!["Test Sleep", "Test Beam"]), side(vec!["Runeclaw Bear"], vec![]));
+    let mine = d.find(P0, "Runeclaw Bear", true);
+    let theirs = d.find(P1, "Runeclaw Bear", true);
+    cast(&mut d, P0, "Test Sleep", &[]);
+    cast(&mut d, P0, "Test Beam", &[TargetChoice::Player(P1)]);
+    assert!(tapped(&d, mine) && tapped(&d, theirs));
+    to_main(&mut d, 2, P1);
+    assert!(tapped(&d, theirs), "not in that player's next untap step");
+    to_main(&mut d, 3, P0);
+    assert!(!tapped(&d, mine), "another player's untap step: untaps");
+    to_main(&mut d, 4, P1);
+    assert!(!tapped(&d, theirs), "the one after: untaps");
+}
+
 /// A delayed ability's intervening "if" (`:if`): when its event happens and the condition is
 /// false, it doesn't trigger at all, so a `:once` ability is still waiting and triggers the next
 /// time the condition holds (an `if` in its body would have triggered, done nothing, and ended).

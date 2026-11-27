@@ -1,0 +1,10 @@
+name: Resolute Survivors
+oracle_id: 3d699db7-cc52-4ee3-947b-0ba291bf037a
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  You may exert this creature as it attacks. (It won't untap during your next untap step.)
+  Whenever you exert a creature, this creature deals 1 damage to each opponent and you gain 1 life.
+keywords: Exert

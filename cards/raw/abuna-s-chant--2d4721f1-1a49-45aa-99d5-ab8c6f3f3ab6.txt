@@ -1,0 +1,11 @@
+name: Abuna's Chant
+oracle_id: 2d4721f1-1a49-45aa-99d5-ab8c6f3f3ab6
+layout: normal
+mana_cost: {3}{W}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • You gain 5 life.
+  • Prevent the next 5 damage that would be dealt to target creature this turn.
+  Entwine {2} (Choose both if you pay the entwine cost.)
+keywords: Entwine

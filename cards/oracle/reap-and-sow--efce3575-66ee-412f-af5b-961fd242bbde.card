@@ -1,0 +1,16 @@
+(card "Reap and Sow"
+  (oracle-id "efce3575-66ee-412f-af5b-961fd242bbde")
+  (cost {3}{G})
+  (types sorcery)
+  ; Entwine {1}{G} (Choose both if you pay the entwine cost.)
+  (keyword entwine (cost {1}{G}))
+  ; Choose one —
+  ; • Destroy target land.
+  ; • Search your library for a land card, put that card onto the battlefield, then shuffle.
+  (spell
+    (choose-one :entwine
+      (mode (target t (permanents land)) (destroy t))
+      (mode
+        (search c you library land 1)
+        (move c :to battlefield)
+        (shuffle you)))))

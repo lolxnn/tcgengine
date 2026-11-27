@@ -78,7 +78,10 @@ impl Game {
         // 508.1 / 509.1: a declaration in progress is public too.
         type Decl = (Vec<(ObjectId, PlayerId)>, Vec<(ObjectId, ObjectId)>, Vec<(ObjectId, ObjectId)>);
         let (decl_attackers, decl_at, decl_blocks): Decl = match self.frames.last() {
-            Some(crate::frames::Frame::Attackers { declared, at }) => (declared.clone(), at.clone(), Vec::new()),
+            Some(
+                crate::frames::Frame::Attackers { declared, at }
+                | crate::frames::Frame::AttackOptions { declared, at, .. },
+            ) => (declared.clone(), at.clone(), Vec::new()),
             Some(crate::frames::Frame::Blockers { declared, .. }) => (Vec::new(), Vec::new(), declared.clone()),
             _ => (Vec::new(), Vec::new(), Vec::new()),
         };

@@ -1483,6 +1483,85 @@ fn choose_two_modes() {
     assert_eq!(d.game.life(P0), 25, "modes 1 and 3");
 }
 
+/// 702.42 Entwine: the mode question offers each mode (a set of one), or all of them; all of
+/// them is the entwine cost chosen, paid with the spell (here 2 life), each mode then running in
+/// the order written, and `(cast-via entwine)` true; one mode costs nothing more. With three modes
+/// and "choose two", the sets of two or all three.
+/// CR: 702.42a, 702.42b, 601.2b, 601.2f
+#[test]
+fn entwine() {
+    let src = r#"(card "Twin Gift" (cost {0}) (types sorcery)
+  (keyword entwine (cost (pay-life 2)))
+  (spell (choose-one :entwine
+    (mode (gain-life you 5))
+    (mode (put-counters you energy 1) (if (holds this (cast-via entwine)) (put-counters you energy 10))))))"#;
+    for (answer, life, energy) in [(1, 25, 0), (2, 20, 1), (3, 23, 11)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { hand: vec!["Twin Gift"], ..Spec::default() },
+            Spec::default(),
+        );
+        let o = d.find(P0, "Twin Gift", false);
+        d.answer(Response::Cast(o));
+        let DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::Mode, .. } = d.pending() else {
+            panic!("modes first")
+        };
+        let numbers: Vec<u32> =
+            legal(&d).iter().filter_map(|r| if let Response::Number(n) = r { Some(*n) } else { None }).collect();
+        assert_eq!(numbers, vec![1, 2, 3], "each mode, or all");
+        d.answer(Response::Number(answer));
+        for _ in 0..20 {
+            match d.pending() {
+                DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+                DecisionKind::Priority => break,
+                DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::OptionalCost(_), .. } => {
+                    panic!("the entwine cost isn't asked again")
+                }
+                _ => {
+                    let l = legal(&d);
+                    d.answer(l[0].clone());
+                }
+            }
+        }
+        let energy_now = d.game.view(Audience::Omniscient).players[0]
+            .counters
+            .iter()
+            .find(|(k, _)| k == "energy")
+            .map_or(0, |c| c.1);
+        assert_eq!((d.game.life(P0), energy_now), (life, energy), "answer {answer}");
+    }
+    let src = r#"(card "Three Gifts" (cost {0}) (types sorcery)
+  (keyword entwine (cost (pay-life 2)))
+  (spell (choose-one :count 2 :entwine
+    (mode (gain-life you 1))
+    (mode (gain-life you 2))
+    (mode (gain-life you 4)))))"#;
+    for (answer, life) in [(6, 26), (7, 25)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { hand: vec!["Three Gifts"], ..Spec::default() },
+            Spec::default(),
+        );
+        let o = d.find(P0, "Three Gifts", false);
+        d.answer(Response::Cast(o));
+        let numbers: Vec<u32> =
+            legal(&d).iter().filter_map(|r| if let Response::Number(n) = r { Some(*n) } else { None }).collect();
+        assert_eq!(numbers, vec![3, 5, 6, 7], "two modes, or all three");
+        d.answer(Response::Number(answer));
+        for _ in 0..20 {
+            match d.pending() {
+                DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+                DecisionKind::Priority => break,
+                _ => {
+                    let l = legal(&d);
+                    d.answer(l[0].clone());
+                }
+            }
+        }
+        assert_eq!(d.game.life(P0), life, "answer {answer}");
+    }
+}
+
 /// 702.74a Evoke, built on a named alternative cost (118.9, `:as evoke`) and `(cast-via evoke)`:
 /// cast for its evoke cost, it enters, its enters trigger happens, and it's sacrificed; cast
 /// normally, it stays.

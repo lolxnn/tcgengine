@@ -1,0 +1,14 @@
+(card "Fervent Paincaster"
+  (oracle-id "1d569df1-23cf-4e01-8ef9-a1a8b815f11e")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 1)
+  ; {T}: This creature deals 1 damage to target player or planeswalker.
+  (activated (cost (tap))
+    (target p (players-or (permanents planeswalker)))
+    (damage this 1 p))
+  ; {T}, Exert this creature: It deals 1 damage to target creature.
+  (activated (cost (tap) (exert))
+    (target t creature-permanent)
+    (damage this 1 t)))

@@ -1,0 +1,9 @@
+name: Hooded Brawler
+oracle_id: 4e40a68a-5e0c-4f4f-9757-02f8139797e2
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Snake Warrior
+power/toughness: 3/2
+oracle_text:
+  You may exert this creature as it attacks. When you do, it gets +2/+2 until end of turn. (An exerted creature won't untap during your next untap step.)
+keywords: Exert

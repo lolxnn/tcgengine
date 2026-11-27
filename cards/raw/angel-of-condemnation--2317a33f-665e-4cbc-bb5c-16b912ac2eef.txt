@@ -1,0 +1,11 @@
+name: Angel of Condemnation
+oracle_id: 2317a33f-665e-4cbc-bb5c-16b912ac2eef
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Angel
+power/toughness: 3/3
+oracle_text:
+  Flying, vigilance
+  {2}{W}, {T}: Exile another target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.
+  {2}{W}, {T}, Exert this creature: Exile another target creature until this creature leaves the battlefield. (An exerted creature won't untap during your next untap step.)
+keywords: Flying, Vigilance, Exert

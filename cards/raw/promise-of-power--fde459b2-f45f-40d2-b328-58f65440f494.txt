@@ -1,0 +1,11 @@
+name: Promise of Power
+oracle_id: fde459b2-f45f-40d2-b328-58f65440f494
+layout: normal
+mana_cost: {2}{B}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • You draw five cards and you lose 5 life.
+  • Create an X/X black Demon creature token with flying, where X is the number of cards in your hand.
+  Entwine {4} (Choose both if you pay the entwine cost.)
+keywords: Entwine

@@ -1,0 +1,9 @@
+name: Champion of Rhonas
+oracle_id: 517502e4-4588-4327-b2c0-451f4531fecc
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Jackal Warrior
+power/toughness: 3/3
+oracle_text:
+  You may exert this creature as it attacks. When you do, you may put a creature card from your hand onto the battlefield. (An exerted creature won't untap during your next untap step.)
+keywords: Exert

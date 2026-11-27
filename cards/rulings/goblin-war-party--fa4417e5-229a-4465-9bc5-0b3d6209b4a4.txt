@@ -1,0 +1,6 @@
+name: Goblin War Party
+oracle_id: fa4417e5-229a-4465-9bc5-0b3d6209b4a4
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): Goblin War Party’s second mode affects only creatures you control at the time the spell resolves. Creatures you begin to control later in the turn won’t get +1/+1 or gain haste.
+- 2019-06-14 (wotc): If Goblin War Party is entwined, its modes are performed in order. The Goblin tokens you create get +1/+1 and gain haste.

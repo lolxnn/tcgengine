@@ -1,0 +1,7 @@
+name: Promise of Power
+oracle_id: fde459b2-f45f-40d2-b328-58f65440f494
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The power/toughness of the token is set when this spell resolves.
+- 2004-12-01 (wotc): If you pay the entwine cost, you draw five cards, then lose five life, then put the Demon token onto the battlefield. The five cards you draw count toward the Demon’s power and toughness.
+- 2004-12-01 (wotc): The power and toughness of the Demon token are set when Promise of Power resolves. They’re unaffected if the number of cards in your hand changes later.

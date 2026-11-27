@@ -1,0 +1,9 @@
+name: Emberhorn Minotaur
+oracle_id: c2d258be-8634-4534-bb09-c064329f0940
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Minotaur Warrior
+power/toughness: 4/3
+oracle_text:
+  You may exert this creature as it attacks. When you do, it gets +1/+1 and gains menace until end of turn. (An exerted creature won't untap during your next untap step. A creature with menace can't be blocked except by two or more creatures.)
+keywords: Exert

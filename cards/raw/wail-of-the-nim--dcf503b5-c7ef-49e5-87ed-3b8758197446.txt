@@ -1,0 +1,11 @@
+name: Wail of the Nim
+oracle_id: dcf503b5-c7ef-49e5-87ed-3b8758197446
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Regenerate each creature you control.
+  • Wail of the Nim deals 1 damage to each creature and each player.
+  Entwine {B} (Choose both if you pay the entwine cost.)
+keywords: Regenerate, Entwine

@@ -1,0 +1,17 @@
+(card "Incite War"
+  (oracle-id "8a640369-59ab-4506-b473-1f804721414c")
+  (cost {2}{R})
+  (types instant)
+  ; Entwine {2} (Choose both if you pay the entwine cost.)
+  (keyword entwine (cost {2}))
+  ; Choose one —
+  ; • Creatures target player controls attack this turn if able.
+  ; • Creatures you control gain first strike until end of turn.
+  (spell
+    (choose-one :entwine
+      (mode
+        (target p (players))
+        (effect :end-of-turn (affect (permanents (and creature (controlled-by p))) (must-attack))))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you))) (add-ability (keyword first-strike))))))))

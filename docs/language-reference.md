@@ -15,10 +15,10 @@ workflow of converting a card, are in the card-conversion skill.
 | Rules of a static ability or an effect | 11 | 0 |
 | Statements: targets, choices, control flow | 23 | 0 |
 | Verbs: statements that change the game | 60 | 0 |
-| Cost parts | 15 | 0 |
+| Cost parts | 16 | 0 |
 | Expressions | 85 | 0 |
 | Predicates | 70 | 0 |
-| Modifications: what an `affect` or an effect changes | 77 | 0 |
+| Modifications: what an `affect` or an effect changes | 78 | 0 |
 | Event patterns: what triggers and replacements match | 37 | 0 |
 
 ## Card fields
@@ -339,9 +339,9 @@ The player chooses a number from 0 to Q, bound to NAME. `:counters-of`: it is a 
 
 ### `choose-one`
 
-`(choose-one [:one-or-more | :one-or-more-if COND | :count N] (mode (target …)… BODY…) …)`
+`(choose-one [:one-or-more | :one-or-more-if COND | [:count N] [:entwine]] (mode (target …)… BODY…) …)`
 
-A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d); `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as the modes are chosen, else one. Chosen modes run in the order written. It is the whole body.
+A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d); `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as the modes are chosen, else one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`): one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)` reads. Chosen modes run in the order written (702.42b). It is the whole body.
 
 ### `choose-permanent-type`
 
@@ -806,6 +806,12 @@ Compiled in `crates/tcg-lang/src/compile/programs.rs` (`fn cost`).
 `(discard NAME SET [:count N])`
 
 Discard N cards (default 1) the payer chooses from SET, cards in a hand (701.9a). NAME is what was discarded.
+
+### `exert`
+
+`(exert)`
+
+"Exert this creature": exert this permanent (701.43a): it doesn't untap during its controller's next untap step, and "whenever you exert" triggers (`(performs x PRED :action exert)`). It may be tapped or exerted already (701.43b), but must be on the battlefield (701.43c).
 
 ### `given`
 
@@ -2133,6 +2139,12 @@ Objects: all creatures able to block one of these attackers do so (a blocking re
 
 Objects (cards): the controller of the effect may cast them from ZONE (601.3). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3).
 
+### `may-exert-as-attacks`
+
+`(may-exert-as-attacks)`
+
+Objects: "you may exert this creature as it attacks" (701.43d): an optional cost to attack, its controller asked as it is declared an attacker (508.1g) and the exert paid with the other costs to attack (508.1h-j). "When you do" is `(triggered (performs x (is this) :action exert) …)`, linked to it (607.2h): a card with this has no other way to exert itself. "If this creature hasn't been exerted this turn, you may …" is a `:if` on its static.
+
 ### `may-play`
 
 `(may-play [:free | :lands])`
@@ -2511,9 +2523,9 @@ An Aura, Equipment or Fortification matching PRED stops being attached to a perm
 
 ### `untaps`
 
-`(untaps NAME [PRED] [:untap-step])`
+`(untaps NAME [PRED] [:untap-step | :untap-step-of PLAYERS])`
 
-A permanent matching PRED untaps, bound as NAME. `:untap-step` is for `forbid` and `replace`: only the untapping of the untap step of the permanent's controller (502.3: "doesn't untap during its controller's untap step"); a trigger doesn't read it.
+A permanent matching PRED untaps, bound as NAME. `:untap-step` is for `forbid` and `replace`: only the untapping of the untap step of the permanent's controller (502.3: "doesn't untap during its controller's untap step"); `:untap-step-of`, of the untap step of one of PLAYERS, whoever controls it ("creatures don't untap during target player's next untap step"; an exerted creature, 701.43a, under another player's control again, untaps in theirs). A trigger reads neither.
 
 ### `wins-game`
 

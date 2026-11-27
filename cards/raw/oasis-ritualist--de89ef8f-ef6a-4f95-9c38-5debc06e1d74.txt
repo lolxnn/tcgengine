@@ -1,0 +1,10 @@
+name: Oasis Ritualist
+oracle_id: de89ef8f-ef6a-4f95-9c38-5debc06e1d74
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Snake Druid
+power/toughness: 2/4
+oracle_text:
+  {T}: Add one mana of any color.
+  {T}, Exert this creature: Add two mana of any one color. (An exerted creature won't untap during your next untap step.)
+keywords: Exert

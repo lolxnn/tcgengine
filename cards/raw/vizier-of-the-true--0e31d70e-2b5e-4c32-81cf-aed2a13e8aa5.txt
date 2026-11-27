@@ -1,0 +1,10 @@
+name: Vizier of the True
+oracle_id: 0e31d70e-2b5e-4c32-81cf-aed2a13e8aa5
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Cleric
+power/toughness: 3/2
+oracle_text:
+  You may exert this creature as it attacks. (It won't untap during your next untap step.)
+  Whenever you exert a creature, tap target creature an opponent controls.
+keywords: Exert

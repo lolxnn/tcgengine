@@ -1,0 +1,10 @@
+name: Anep, Vizier of Hazoret
+oracle_id: 0a73289f-0f0b-4316-be21-8edcbb08bd7c
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Jackal Warrior
+power/toughness: 4/2
+oracle_text:
+  Trample
+  You may exert Anep as it attacks. When you do, exile the top two cards of your library. Until the end of your next turn, you may play those cards. (An exerted creature won't untap during your next untap step.)
+keywords: Trample, Exert

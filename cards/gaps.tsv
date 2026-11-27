@@ -8,13 +8,13 @@ layout/omen	open	721		1	2	23cda76b-6e47-4922-a38d-93f7aae1eb00,ff812a78-3fe7-47b
 keyword/start your engines!	open	702.179		40	6	791b8ac8-8db8-44b4-8c85-fcc9017c17ef		the start your engines! keyword
 keyword/power-up	open	702.193		37	37			the power-up keyword
 keyword/earthbend	open	701.66		36	33			the earthbend keyword
-keyword/exert	open	701.43		36	35	d1597137-5609-4012-93bb-19c49c9cf2c3,63dfe794-5f56-41ec-9883-5523b41cc3e0,c428cbe2-17fd-4bd2-9810-de2561519f14		the exert keyword
+keyword/exert	built	701.43		36	35			the exert keyword
 keyword/exhaust	open	702.177		36	27	48296cc0-0141-47c6-9ec8-ada6171fee6f,88600bd4-4dcc-4788-bba4-78b6cf5ad8f8		the exhaust keyword
 keyword/daybound and nightbound	open	702.145		35	32	1ed2d8e0-462b-468e-8fd3-1f3c6d99fb8a,58bd02ae-2676-4c9c-b24e-2bd51be8bde7,6e0b3317-394d-42cc-a350-cb5ce051787a,73a3b9a1-37a0-469a-9557-8c118a1ee78f,44eb0caa-ba16-49e4-915c-bd5e1ce770e6,7af23925-6d32-407d-9a99-a57b2ebb63ac		the daybound and nightbound keyword
 keyword/empower jace	open	701.71		35	28	3ebd64d2-c178-45a2-a51f-9869754baa0f,89bd056d-8f5b-4d0e-b80a-58a984e21100		the empower jace keyword
 keyword/max speed	open	702.178		34	0	791b8ac8-8db8-44b4-8c85-fcc9017c17ef		the max speed keyword
 keyword/incubate	open	701.53		33	30	7ef6ca6e-a8b8-4ea6-b13d-a08eb847c12d		the incubate keyword
-keyword/entwine	open	702.42		32	32	c77c3618-bc12-46a8-a4ef-073e359ff3f9,f6e1eb52-9f13-425c-8309-1b08ed6557db		the entwine keyword
+keyword/entwine	built	702.42		32	32			the entwine keyword
 keyword/splice	open	702.47		30	30	b377f717-d0c2-4db5-aba2-fa4bfa35de0f		the splice keyword
 keyword/clash	open	701.30		29	29			the clash keyword
 keyword/flanking	open	702.25		29	29	8dfe5fb5-89f1-42be-9038-40d3c71ce59a,a20093c6-b8b4-4051-808f-febd030f7fe4		the flanking keyword
@@ -758,3 +758,5 @@ cost/colorless	built	107.4c		54	49	23a79523-4be0-4d17-80aa-5ea024cb3463,785026c5
 cost/energy	built	107.14		54	51	b3b23c58-0b7a-4fe4-a8e8-5320a7605724,ce8af7dd-49df-4419-9776-4157efc60b0f,df1a8846-b4da-4e9b-8cf3-ee687e4c606b,8d087fe0-d554-4d7c-ba22-32db2cf71887,3ed14ea7-ee62-4604-af3b-deafb00108c3,cfb1a656-0bf1-484d-b099-33087914250b,c63a17b8-d183-48c7-bb04-edbfffba1e03,f3d4f5ab-0ff4-48e1-8cf0-163b290804a5,08d64b16-9221-4532-890c-d5cdbf181e28	\bpay (\{E\})+|\bpay (an amount of|any amount of|one or more|x|\w+) \{E\}	the {energy} symbol in costs (mana cost parser)
 cost/x-in-additional-cost	built	601.2b, 107.3m		1		8222321f-b74d-4f74-9ee7-79455433345a		Kicker {X} (You may pay an additional {X} as you cast this spell.) … create X 1/1 green Saproling creature tokens.
 cost/unattach-equipment	open	701.3d, 602.1a		1		d1421070-a3cc-4af3-bf91-0f97372f4161		{R}{W}, Unattach this Equipment: Search your library for a red or white instant card with mana value 4 or less and cast that card without paying its mana cost. Then shuffle.
+prose/untap-step-of-player	built	502.3		1				Creatures don't untap during target player's next untap step.
+prose/text-changing-effect	open	612.1, 612.2		1		99eb4f63-841f-4b6b-9794-82bc2ed7b758		Change the text of target spell or permanent by replacing all instances of one basic land type with another.

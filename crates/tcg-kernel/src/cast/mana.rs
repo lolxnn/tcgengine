@@ -580,6 +580,13 @@ impl Game {
                     }
                     reserved.extend(source);
                 }
+                // 701.43c: only a permanent on the battlefield can be exerted (it may be tapped,
+                // or exerted already, 701.43b).
+                CostPart::Exert => {
+                    if !source.is_some_and(|s| self.state.battlefield().contains(&s)) {
+                        return Afford::Unpayable;
+                    }
+                }
                 // 701.17b, 118.3: milling N as a cost needs N cards.
                 CostPart::Mill(n) => {
                     if (self.state.player(p).library.len() as u32) < *n {

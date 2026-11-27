@@ -1,0 +1,12 @@
+(card "Khenra Scrapper"
+  (oracle-id "6ab8958b-10a2-4601-a609-7a372a47f36c")
+  (cost {2}{R})
+  (types creature)
+  (subtypes jackal warrior)
+  (pt 2 3)
+  ; Menace
+  (keyword menace)
+  ; You may exert this creature as it attacks. When you do, it gets +2/+0 until end of turn.
+  (static (affect this (may-exert-as-attacks)))
+  (triggered (performs x (is this) :action exert)
+    (effect :end-of-turn (affect this (modify-pt 2 0)))))

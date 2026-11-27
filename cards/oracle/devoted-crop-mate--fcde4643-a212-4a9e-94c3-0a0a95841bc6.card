@@ -1,0 +1,12 @@
+(card "Devoted Crop-Mate"
+  (oracle-id "fcde4643-a212-4a9e-94c3-0a0a95841bc6")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 2)
+  ; You may exert this creature as it attacks. When you do, return target creature card with mana
+  ; value 2 or less from your graveyard to the battlefield.
+  (static (affect this (may-exert-as-attacks)))
+  (triggered (performs x (is this) :action exert)
+    (target c (cards-in you graveyard (and creature (mana-value <= 2))))
+    (move c :to battlefield)))

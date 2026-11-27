@@ -1,0 +1,10 @@
+name: Mirage Mockery
+oracle_id: 2b0c08fb-7c46-484a-a446-b26a94db7172
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): Any enters-the-battlefield abilities of the copied creature will trigger when the token enters the battlefield. Any "as [this creature] enters the battlefield" or "[this creature] enters the battlefield with" abilities of the chosen creature will also work.
+- 2023-02-04 (wotc): If the copied creature has {X} in its mana cost, X is 0.
+- 2023-02-04 (wotc): If the copied creature is a token, the new token that's created copies the original characteristics of that token as stated by the effect that created that token.
+- 2023-02-04 (wotc): If the copied creature is copying something else, then the token enters the battlefield as whatever that creature copied.
+- 2023-02-04 (wotc): If you cast the spell by paying its entwine cost, the tokens don't enter the battlefield at the same time. The token that's a copy of the artifact creature enters the battlefield first, followed by the token that's a copy of the nonartifact creature. Then any abilities that triggered due to either of them entering the battlefield are put on the stack.
+- 2023-02-04 (wotc): The token copies exactly what was printed on the original creature and nothing else (unless that permanent is copying something else or it is a token; see below). It doesn't copy whether that creature is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, and so on.

@@ -244,6 +244,7 @@ impl Session {
             Some(Reason::TriggerOrder { .. }) => ("Triggered abilities".into(), String::new()),
             Some(Reason::LegendRule) => ("Legend rule".into(), String::new()),
             Some(Reason::CombatDamageTo(_) | Reason::AsThoughUnblocked(_)) => ("Combat damage".into(), String::new()),
+            Some(Reason::Exert(_)) => ("Declaring attackers".into(), String::new()),
             Some(Reason::Cost | Reason::CounterCost { .. }) => {
                 ("Paying for".into(), paying.or(casting).or(resolving).unwrap_or_default())
             }
@@ -330,6 +331,7 @@ impl Session {
                         .collect(),
                     Reason::OpeningHand(o)
                     | Reason::AsThoughUnblocked(o)
+                    | Reason::Exert(o)
                     | Reason::CombatDamageTo(o)
                     | Reason::CommandZone(o) => vec![*o],
                     Reason::Replacement { sources } | Reason::TriggerEvent { objects: sources } => sources.clone(),

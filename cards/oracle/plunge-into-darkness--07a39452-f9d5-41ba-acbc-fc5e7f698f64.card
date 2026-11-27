@@ -1,0 +1,28 @@
+(card "Plunge into Darkness"
+  (oracle-id "07a39452-f9d5-41ba-acbc-fc5e7f698f64")
+  (cost {1}{B})
+  (types instant)
+  ; Entwine {B} (Choose both if you pay the entwine cost.)
+  (keyword entwine (cost {B}))
+  ; Choose one —
+  ; • Sacrifice any number of creatures. You gain 3 life for each creature sacrificed this way.
+  ; • Pay any amount of life, then look at that many cards from the top of your library. Put one of those cards into your hand and exile the rest.
+  ; (Ruling: everything but the mode choice is done on resolution. No more than your life total
+  ; can be paid, 119.4.)
+  (spell
+    (choose-one :entwine
+      (mode
+        (choose ss (permanents (and creature (controlled-by you))) :by you
+          :up-to (count (permanents (and creature (controlled-by you)))))
+        (as sac (sacrifice ss))
+        (gain-life you (* 3 (count sac))))
+      (mode
+        (if (> (life you) 0)
+          (choose-number n :by you :max (life you))
+          (as paid (pay (cost (pay-life n)) :by you))
+          (if (and paid (> n 0))
+            (let cs (top-of-library you n))
+            (look-at you cs)
+            (choose kept cs :by you :hidden)
+            (move kept :to hand)
+            (exile (objects library (and (is cs) (not (is kept)))))))))))

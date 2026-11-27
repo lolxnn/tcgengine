@@ -1,0 +1,18 @@
+(card "Road of Return"
+  (oracle-id "0007c283-5b7a-4c00-9ca1-b455c8dff8c3")
+  (cost {G}{G})
+  (types sorcery)
+  ; Choose one —
+  ; • Return target permanent card from your graveyard to your hand.
+  ; • Put your commander into your hand from the command zone.
+  ; (With two commanders there, one of your choice; none there, nothing: rulings 2019-08-23.)
+  ; Entwine {2}
+  (keyword entwine (cost {2}))
+  (spell
+    (choose-one :entwine
+      (mode
+        (target t (cards-in you graveyard (or artifact battle creature enchantment land planeswalker)))
+        (move t :to hand))
+      (mode
+        (choose c (cards-in you command commander) :by you)
+        (move c :to hand)))))

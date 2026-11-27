@@ -1,0 +1,18 @@
+(card "Promise of Power"
+  (oracle-id "fde459b2-f45f-40d2-b328-58f65440f494")
+  (cost {2}{B}{B}{B})
+  (types sorcery)
+  ; Entwine {4} (Choose both if you pay the entwine cost.)
+  (keyword entwine (cost {4}))
+  ; Choose one —
+  ; • You draw five cards and you lose 5 life.
+  ; • Create an X/X black Demon creature token with flying, where X is the number of cards in your hand.
+  ; (Rulings: X is fixed as the spell resolves, after the draw when entwined.)
+  (spell
+    (choose-one :entwine
+      (mode (draw you 5) (lose-life you 5))
+      (mode
+        (let n (count (cards-in you hand)))
+        (create-tokens 1
+          (token "Demon" (types creature) (subtypes demon) (colors black) (keyword flying))
+          :pt (n n))))))

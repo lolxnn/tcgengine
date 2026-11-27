@@ -195,6 +195,16 @@ impl Game {
                 // 601.2b: each optional additional cost (buyback), announced with the way it's cast.
                 if c.ability.is_none() && c.trigger.is_none() {
                     let object = c.object.expect("on the stack");
+                    // 702.42a: the entwine cost is chosen with the modes, not asked again.
+                    let entwine = self.frame_header(&c).is_some_and(|h| h.entwine);
+                    while entwine
+                        && self
+                            .optional_costs(object)
+                            .get(usize::from(c.opt_asked))
+                            .is_some_and(|(label, _)| label == "entwine")
+                    {
+                        c.opt_asked += 1;
+                    }
                     if let Some((label, _)) = self.optional_costs(object).into_iter().nth(usize::from(c.opt_asked)) {
                         c.opt_asked += 1;
                         c.opt_pending = Some(label.clone());
@@ -277,7 +287,12 @@ impl Game {
                     }
                     // 700.2d: one or more modes: any nonempty set of them, as a bitmask; with a
                     // condition that doesn't hold, one mode (its number, made a mask when bound).
-                    let max = if h.modes_any && !self.modes_single(&c, &h) { (1u32 << h.modes) - 1 } else { h.modes };
+                    // 702.42a: with entwine, a set of modes as usual (one, or N), or all of them.
+                    let max = if h.entwine || h.modes_any && !self.modes_single(&c, &h) {
+                        (1u32 << h.modes) - 1
+                    } else {
+                        h.modes
+                    };
                     return Next::Ask(
                         Frame::Cast(c),
                         player,
@@ -834,12 +849,17 @@ impl Game {
                 let object = c.object.expect("on the stack");
                 c.mode_bound = true;
                 let h = self.frame_header(&c).expect("a header");
-                let n = if h.modes_any && self.modes_single(&c, &h) { 1u32 << (n.max(1) - 1) } else { n };
+                // 702.42a: all modes instead of the number specified is the entwine cost chosen
+                // (paid with the others, 601.2f-h).
+                let all = (1u32 << h.modes) - 1;
+                let entwined = h.entwine && n == all && n.count_ones() != u32::from(h.modes_count.unwrap_or(1));
+                let n = if !h.entwine && h.modes_any && self.modes_single(&c, &h) { 1u32 << (n.max(1) - 1) } else { n };
                 let bind = h.mode.expect("mode binding").0;
-                Next::Call(
-                    Frame::Cast(c),
-                    propose(Cause::Cast, vec![Event::Bound { object, slot: bind, value: Value::Int(i64::from(n)) }]),
-                )
+                let mut events = vec![Event::Bound { object, slot: bind, value: Value::Int(i64::from(n)) }];
+                if entwined {
+                    events.push(Event::OptionalCost { object, label: "entwine".into() });
+                }
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, events))
             }
             Response::Number(x) => {
                 let object = c.object.expect("on the stack");

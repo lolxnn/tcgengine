@@ -1,0 +1,12 @@
+(card "Tah-Crop Elite"
+  (oracle-id "9af1750e-90cc-446a-9ba2-d44e03c9d01b")
+  (cost {3}{W})
+  (types creature)
+  (subtypes bird warrior)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; You may exert this creature as it attacks. When you do, creatures you control get +1/+1 until end of turn.
+  (static (affect this (may-exert-as-attacks)))
+  (triggered (performs x (is this) :action exert)
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

@@ -1,0 +1,9 @@
+name: Twisted Reflection
+oracle_id: 57fdf496-c31e-4a3b-a8a6-4f053b808267
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If Twisted Reflection is entwined, its two modes may each target the same creature, or they may target two different creatures.
+- 2019-06-14 (wotc): Twisted Reflection is always a blue spell. It’s not also black if you paid its entwine cost.
+- 2021-03-19 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to a creature may become lethal if you switch its power and toughness during that turn.
+- 2021-03-19 (wotc): Effects that switch a creature’s power and toughness apply after all other effects, regardless of when those effects began to apply. For instance, if you target a 1/2 creature then give it +2/+0 later in the turn, it’s a 2/3 creature, not a 4/1 creature.
+- 2021-03-19 (wotc): Switching a creature’s power and toughness twice (or any even number of times) effectively returns the creature to the power and toughness it had before any switches.

@@ -1,0 +1,20 @@
+(card "Second Sight"
+  (oracle-id "1a4e948a-5a5e-4811-a6af-7ea93a051746")
+  (cost {2}{U})
+  (types instant)
+  ; Choose one —
+  ; • Look at the top five cards of target opponent's library, then put them back in any order.
+  ; • Look at the top five cards of your library, then put them back in any order.
+  ; Entwine {U}
+  (keyword entwine (cost {U}))
+  (spell
+    (choose-one :entwine
+      (mode
+        (target p (opponents))
+        (look-at you (top-of-library p 5))
+        (choose cs (top-of-library p 5) :by you :count 5 :hidden :in-order)
+        (move cs :to library))
+      (mode
+        (look-at you (top-of-library you 5))
+        (choose cs (top-of-library you 5) :by you :count 5 :hidden :in-order)
+        (move cs :to library)))))

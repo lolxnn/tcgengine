@@ -1,0 +1,13 @@
+(card "Dream's Grip"
+  (oracle-id "8b239262-c392-4ec6-9ae1-8b4a076e4bf0")
+  (cost {U})
+  (types instant)
+  ; Choose one —
+  ; • Tap target permanent.
+  ; • Untap target permanent.
+  (spell
+    (choose-one :entwine
+      (mode (target t (permanents)) (tap t))
+      (mode (target u (permanents)) (untap u))))
+  ; Entwine {1}
+  (keyword entwine (cost {1})))
