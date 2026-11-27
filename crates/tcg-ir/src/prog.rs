@@ -232,6 +232,8 @@ pub enum Expr {
     Var(Bind),
     /// All players still in the game, APNAP order.
     Players,
+    /// 101.4: every player in turn order starting with this one ("starting with you, each player …").
+    PlayersFrom(Box<Expr>),
     Opponents(Box<Expr>),
     ControllerOf(Box<Expr>),
     OwnerOf(Box<Expr>),
@@ -688,6 +690,10 @@ pub enum Verb {
         /// 106.6: "Spend this mana only to cast [PRED] spells or activate abilities of [PRED]":
         /// tested on the spell, or on the source of the ability.
         only: Option<Pred>,
+        /// 106.6: "… and that spell can't be countered", "if that mana is spent on [PRED], that
+        /// spell can't be countered": a spell matching it this mana is spent on gets the
+        /// modifications, for as long as it's that object.
+        rider: Option<(Pred, Vec<Mod>)>,
     },
     Tap(Expr),
     Untap(Expr),
@@ -754,6 +760,8 @@ pub enum Stmt {
         /// Where the ordered objects go, when the next statement moves them onto a library (each
         /// placed after the previous one: the last chosen ends outermost). For presentation.
         onto: Option<Place>,
+        /// "Any number of … with total mana value (power) N or less".
+        total: Option<(TotalOf, Expr)>,
     },
     /// P chooses yes or no; the body runs on yes. Result: whether it ran.
     May {
@@ -772,6 +780,9 @@ pub enum Stmt {
     },
     /// Inside `ForEach`: add objects to the collected set bound by the enclosing `As`.
     Yield(Expr),
+    /// 603.2h: the resolving triggered ability's "do this" was done (its `may` accepted): it won't
+    /// trigger again this turn. Placed by the compiler for `:do-once-each-turn`.
+    DidOnce,
     /// 101.4: decisions in order, events in one batch at the end.
     Together(Vec<Stmt>),
     /// Pay a cost during resolution; result: whether it was paid.
@@ -962,6 +973,17 @@ pub struct Target {
     /// 601.2c: "for each player, up to one target … that player controls (or owns)": no two
     /// targets with the same controller (1) or owner (2); 0: no such rule.
     pub one_each: u8,
+    /// "Any number of target … with total mana value N or less": the targets' total stays at
+    /// most N.
+    pub total: Option<(TotalOf, Expr)>,
+}
+
+/// What a total of chosen objects adds up ("with total mana value 6 or less", "with total power 4
+/// or less"; 107.1b: a negative power counts as it is).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum TotalOf {
+    ManaValue,
+    Power,
 }
 
 // The derived text without `count` when it is unset: abilities are hashed through their `Debug`
@@ -1187,6 +1209,9 @@ pub enum Mod {
         index: u16,
         args: Vec<Expr>,
     },
+    /// 707.9b: a copy's exception "it has no mana cost" (embalm, eternalize): part of its
+    /// copiable values; its mana value is then 0 (202.3a).
+    NoManaCost,
     /// Layer 2
     Control(Expr),
     /// Layer 4 (205.1a): replaces card types (instant/sorcery kept).
@@ -1303,6 +1328,9 @@ pub enum Mod {
     /// 701.15b: goaded by these players: it attacks each combat if able, and attacks a player
     /// other than them if able.
     Goaded(Expr),
+    /// 508.1d: "attack each combat if able and attack a player other than you if able" without
+    /// being goaded (Kardur): the same requirements as a goad by those players.
+    MustAttackOtherThan(Expr),
     /// 509.1c: blocks this attacker if able.
     MustBlock(Expr),
     /// 613.1f, grant by query: has the abilities of these kinds that these objects have
@@ -1320,6 +1348,9 @@ pub enum Mod {
         from: ZoneName,
         cost: Option<Cost>,
         exile: bool,
+        /// "You may cast a creature spell from your graveyard this turn": one spell; the effect
+        /// granting it ends as one is cast with it.
+        once: bool,
     },
     /// `MayCast` with a name for its cost (`:as escape`), recorded like a named alternative cost
     /// (118.9: "if it escaped").
@@ -1499,6 +1530,9 @@ pub struct TriggerOpts {
     pub per_batch: bool,
     /// "This ability triggers only once each turn."
     pub once_each_turn: bool,
+    /// 603.2h: "Do this only once each turn": it triggers only if its source's controller hasn't
+    /// taken the indicated action (its `may`, accepted: `Stmt::DidOnce`) this turn.
+    pub do_once: bool,
     /// 603.4: intervening "if": checked when it would trigger and as it resolves.
     pub cond: Option<Expr>,
     /// 113.6: the zone it functions from (`None`: the battlefield).
@@ -1549,6 +1583,9 @@ impl core::fmt::Debug for TriggerOpts {
         }
         if self.each_object {
             d.field("each_object", &true);
+        }
+        if self.do_once {
+            d.field("do_once", &true);
         }
         if let Some(b) = &self.total {
             d.field("total", b);

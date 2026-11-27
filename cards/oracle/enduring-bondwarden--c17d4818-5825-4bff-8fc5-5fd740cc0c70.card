@@ -1,0 +1,13 @@
+(card "Enduring Bondwarden"
+  (oracle-id "c17d4818-5825-4bff-8fc5-5fd740cc0c70")
+  (cost {W})
+  (types creature)
+  (subtypes human scout)
+  (pt 0 1)
+  ; Backup 1
+  ; When this creature dies, put its counters on target creature you control.
+  ; (Every kind of counter it had as it died; none is moved: rulings.)
+  (backup 1
+    (triggered (dies x (is this))
+      (target t (permanents (and creature (controlled-by you))))
+      (put-counters-of x t))))

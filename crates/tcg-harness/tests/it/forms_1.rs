@@ -974,7 +974,10 @@ const GOAD: &str = r#"(card "Test Bear" (cost {1}{G}) (types creature) (pt 2 2))
 (card "Test Must" (cost {0}) (types sorcery)
   (spell (target t (permanents creature)) (target p (players)) (effect :forever (affect t (must-attack p)))))
 (card "Test Moat" (cost {0}) (types enchantment)
-  (static (affect (permanents creature) (attack-tax you (cost (pay-life 2))))))"#;
+  (static (affect (permanents creature) (attack-tax you (cost (pay-life 2))))))
+(card "Test Other" (cost {0}) (types sorcery)
+  (spell (target t (permanents creature)) (target p (players))
+    (effect :forever (affect t (must-attack-other-than p)))))"#;
 
 /// A goaded creature must attack a player other than its goader; attacking that player's
 /// planeswalker isn't attacking a player.
@@ -1716,4 +1719,18 @@ fn creature_types_all_set_none() {
     assert_eq!(subs(&d), vec!["equipment".to_string(), "frog".to_string()]);
     cast(&mut d, P0, "Test None", &[obj(g)]);
     assert_eq!(subs(&d), vec!["equipment".to_string()]);
+}
+
+/// `must-attack-other-than` (Kardur): it attacks, and a player other than that one, as goaded but
+/// not goaded; a requirement besides a goad by the same player is one more.
+/// CR: 508.1d
+#[test]
+fn must_attack_other_than_a_player() {
+    let mut d = game(GOAD, vec![side(&["Test Bear"], &["Test Other"]), Spec::default(), side(&["Test Jace"], &[])]);
+    let b = named(&d, "Test Bear").unwrap();
+    cast(&mut d, P0, "Test Other", &[obj(b), TargetChoice::Player(P1)]);
+    assert!(!d.game.chars(b).is_some_and(|c| c.has("goaded")));
+    to_attackers(&mut d);
+    assert_eq!(attacks_of(&d, b), vec![at(b, P2)], "a player other than P1, not a planeswalker");
+    assert!(!legal(&d).contains(&Response::Done));
 }

@@ -1,0 +1,11 @@
+(card "Labyrinth Guardian"
+  (oracle-id "867ee3e7-88df-4e4b-b199-f441a8460573")
+  (cost {1}{U})
+  (types creature)
+  (subtypes illusion warrior)
+  (pt 2 3)
+  ; When this creature becomes the target of a spell, sacrifice it.
+  (triggered (becomes-target x (is this) :by (s spell))
+    (sacrifice this))
+  ; Embalm {3}{U}
+  (keyword embalm {3}{U}))

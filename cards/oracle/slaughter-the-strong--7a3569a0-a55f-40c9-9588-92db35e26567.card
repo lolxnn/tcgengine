@@ -1,0 +1,14 @@
+(card "Slaughter the Strong"
+  (oracle-id "7a3569a0-a55f-40c9-9588-92db35e26567")
+  (cost {1}{W}{W})
+  (types sorcery)
+  ; Each player chooses any number of creatures they control with total power 4 or less, then sacrifices all other creatures they control.
+  ; (In turn order, each knowing the earlier choices; then all at once; a negative power counts,
+  ; rulings.)
+  (spell
+    (as kept
+      (for-each p (players)
+        (choose k (permanents (and creature (controlled-by p))) :by p
+          :up-to (count (permanents (and creature (controlled-by p)))) :total-power-at-most 4)
+        (yield k)))
+    (sacrifice (permanents (and creature (not (is kept)))))))

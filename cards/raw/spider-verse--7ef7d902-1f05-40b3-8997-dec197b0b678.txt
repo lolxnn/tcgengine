@@ -1,0 +1,8 @@
+name: Spider-Verse
+oracle_id: 7ef7d902-1f05-40b3-8997-dec197b0b678
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Enchantment
+oracle_text:
+  The "legend rule" doesn't apply to Spiders you control.
+  Whenever you cast a spell from anywhere other than your hand, you may copy it. If you do, you may choose new targets for the copy. If the copy is a permanent spell, it gains haste. Do this only once each turn.

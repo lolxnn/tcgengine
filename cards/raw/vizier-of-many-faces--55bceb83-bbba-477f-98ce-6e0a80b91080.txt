@@ -1,0 +1,10 @@
+name: Vizier of Many Faces
+oracle_id: 55bceb83-bbba-477f-98ce-6e0a80b91080
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Shapeshifter Cleric
+power/toughness: 0/0
+oracle_text:
+  You may have this creature enter as a copy of any creature on the battlefield, except if this creature was embalmed, the token has no mana cost, it's white, and it's a Zombie in addition to its other types.
+  Embalm {3}{U}{U}
+keywords: Embalm

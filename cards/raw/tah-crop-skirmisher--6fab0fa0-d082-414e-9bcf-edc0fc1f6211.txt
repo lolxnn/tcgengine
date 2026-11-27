@@ -1,0 +1,9 @@
+name: Tah-Crop Skirmisher
+oracle_id: 6fab0fa0-d082-414e-9bcf-edc0fc1f6211
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Snake Warrior
+power/toughness: 2/1
+oracle_text:
+  Embalm {3}{U} ({3}{U}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Snake Warrior with no mana cost. Embalm only as a sorcery.)
+keywords: Embalm

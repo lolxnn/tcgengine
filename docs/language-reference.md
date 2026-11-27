@@ -16,9 +16,9 @@ workflow of converting a card, are in the card-conversion skill.
 | Statements: targets, choices, control flow | 23 | 0 |
 | Verbs: statements that change the game | 60 | 0 |
 | Cost parts | 16 | 0 |
-| Expressions | 86 | 0 |
+| Expressions | 87 | 0 |
 | Predicates | 70 | 0 |
-| Modifications: what an `affect` or an effect changes | 78 | 0 |
+| Modifications: what an `affect` or an effect changes | 80 | 0 |
 | Event patterns: what triggers and replacements match | 37 | 0 |
 
 ## Card fields
@@ -217,9 +217,9 @@ A static ability (604.1): its rules hold while the object is in the zone the abi
 
 ### `triggered`
 
-`(triggered PATTERN [:once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)`
+`(triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)`
 
-A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the pattern binds; `:count` is how many events matched, `:total` their amounts together. `:once-each-turn`: "this ability triggers only once each turn". `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
+A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the pattern binds; `:count` is how many events matched, `:total` their amounts together. `:once-each-turn`: "this ability triggers only once each turn". `:do-once-each-turn`: "you may …. Do this only once each turn" (603.2h): it triggers only if its `may` hasn't been accepted this turn; declining leaves it free to trigger again. `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
 
 ## Rules of a static ability or an effect
 
@@ -303,9 +303,9 @@ Run the statement and bind its result to NAME. A verb or a `together`: the objec
 
 ### `choose`
 
-`(choose NAME SET :by P [:count N | :up-to N] [:hidden] [:in-order])`
+`(choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:hidden] [:in-order])`
 
-The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. When SET has no more than N, all of them are chosen without asking (609.3). `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden` is recorded; nothing reads it yet.
+The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. When SET has no more than N, all of them are chosen without asking (609.3). `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden` is recorded; nothing reads it yet. `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b).
 
 ### `choose-card-name`
 
@@ -445,9 +445,9 @@ One more counter of each kind each already has: what proliferate does to what wa
 
 ### `add-mana`
 
-`(add-mana P MANA [:times N] [:only PRED])`
+`(add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)])`
 
-Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7). `:times` adds it N times; `:only` restricts what it may be spent on (106.6).
+Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7). `:times` adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching PRED it's spent on gets the modifications (106.6: "and that spell can't be countered").
 
 ### `additional-phases`
 
@@ -1290,6 +1290,12 @@ The permanents (110.1) matching the predicate (default: all). Yields objects.
 `(players)`
 
 Every player still in the game, in turn order from the active player (101.4). Yields players.
+
+### `players-from`
+
+`(players-from P)`
+
+Every player still in the game, in turn order starting with P ("starting with you, each player …", 101.4). Yields players.
 
 ### `players-or`
 
@@ -2141,9 +2147,9 @@ Objects: all creatures able to block one of these attackers do so (a blocking re
 
 ### `may-cast`
 
-`(may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME])`
+`(may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME] [:once])`
 
-Objects (cards): the controller of the effect may cast them from ZONE (601.3). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3).
+Objects (cards): the controller of the effect may cast them from ZONE (601.3). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c).
 
 ### `may-exert-as-attacks`
 
@@ -2175,6 +2181,12 @@ Objects: they get +P/+T; negative numbers for -P/-T. Layer 7c (613.4c).
 
 Objects: these creatures attack each combat if able (508.1d); with an argument, they attack that player or that planeswalker if able. A cost to attack is never paid for it.
 
+### `must-attack-other-than`
+
+`(must-attack-other-than PLAYERS)`
+
+Objects: these creatures attack each combat if able and attack a player other than PLAYERS if able (508.1d), without being goaded (Kardur, Doomscourge). Each such effect is its own requirement.
+
 ### `must-be-blocked`
 
 `(must-be-blocked)`
@@ -2192,6 +2204,12 @@ Objects: these creatures block ATTACKER (an object, or several) if able (509.1c)
 `(no-creature-types)`
 
 Objects: they lose all creature types (205.3m); their other subtypes stay. Layer 4 (613.1d).
+
+### `no-mana-cost`
+
+`(no-mana-cost)`
+
+A copy's exception only (`copy-of :except`, `create-token-copy :except`): it has no mana cost, so its mana value is 0 (707.9b, 202.3a; embalm, eternalize).
 
 ### `no-max-hand-size`
 

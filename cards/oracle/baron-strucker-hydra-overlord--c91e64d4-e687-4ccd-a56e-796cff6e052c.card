@@ -1,0 +1,12 @@
+(card "Baron Strucker, HYDRA Overlord"
+  (oracle-id "c91e64d4-e687-4ccd-a56e-796cff6e052c")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human villain)
+  (pt 2 2)
+  ; Villain spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype villain) (controlled-by you)) 1))
+  ; Whenever another Villain you control enters, you may have it connive. Do this only once each turn.
+  (triggered (enters x (and (subtype villain) other (controlled-by you))) :do-once-each-turn
+    (may :by you (connive x 1))))

@@ -70,6 +70,10 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: (players)
         //: Every player still in the game, in turn order from the active player (101.4). Yields players.
         "players" => (Expr::Players, Ty::Players),
+        //: (players-from P)
+        //: Every player still in the game, in turn order starting with P ("starting with you, each player …",
+        //: 101.4). Yields players.
+        "players-from" => (Expr::PlayersFrom(b(one(cx, &[Ty::Player])?)), Ty::Players),
         //: (defending-players)
         //: Every defending player of this combat, in turn order: one with two players (506.2), each opponent
         //: the active player may attack otherwise (802.2). Yields players.

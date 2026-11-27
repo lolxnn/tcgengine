@@ -1,0 +1,9 @@
+name: Rinoa, Angel Wing
+oracle_id: 47b29cf9-8ef3-4b6a-a9a3-3ab822c5dea4
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Rebel Warlock
+power/toughness: 2/4
+oracle_text:
+  At the beginning of combat on your turn, creatures you control with flying get +1/+1 and gain vigilance until end of turn.
+  Whenever one or more attacking creatures you control die, you may return one of them to the battlefield tapped under its owner's control with a flying counter on it. Do this only once each turn.

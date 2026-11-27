@@ -1,0 +1,5 @@
+name: Irreverent Gremlin
+oracle_id: 44594004-52e7-4ce6-8eb0-61f72fd9c73b
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Irreverent Gremlin's second ability checks the power of the other creature only at the moment that creature enters. If a creature enters with counters, those counters are included. If a creature's power is 2 or less when it enters but becomes greater than 2 while Irreverent Gremlin's second ability is still on the stack, you'll still have the choice to discard a card when the ability resolves.

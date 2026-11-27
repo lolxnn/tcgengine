@@ -1,0 +1,15 @@
+(card "Earthshaker Khenra"
+  (oracle-id "df660a8e-39c2-455d-8860-522e2998a95e")
+  (cost {1}{R})
+  (types creature)
+  (subtypes jackal warrior)
+  (pt 2 1)
+  ; Haste
+  (keyword haste)
+  ; When this creature enters, target creature with power less than or equal to this creature's power can't block this turn.
+  ; (The power comparison is checked as it's targeted and on resolution: ruling, 608.2b.)
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (power <= (power this)))))
+    (effect :end-of-turn (affect t (cant-block))))
+  ; Eternalize {4}{R}{R}
+  (keyword eternalize {4}{R}{R}))

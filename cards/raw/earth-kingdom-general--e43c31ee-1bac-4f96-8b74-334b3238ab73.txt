@@ -1,0 +1,10 @@
+name: Earth Kingdom General
+oracle_id: e43c31ee-1bac-4f96-8b74-334b3238ab73
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Soldier Ally
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+  Whenever you put one or more +1/+1 counters on a creature, you may gain that much life. Do this only once each turn.
+keywords: Earthbend

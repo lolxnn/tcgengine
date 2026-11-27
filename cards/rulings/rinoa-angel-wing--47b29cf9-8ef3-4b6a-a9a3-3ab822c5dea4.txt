@@ -1,0 +1,5 @@
+name: Rinoa, Angel Wing
+oracle_id: 47b29cf9-8ef3-4b6a-a9a3-3ab822c5dea4
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): If you're attacking with Rinoa and one or more other attacking creatures you control die at the same time, Rinoa's last ability will still trigger and see all of those creatures, including Rinoa.

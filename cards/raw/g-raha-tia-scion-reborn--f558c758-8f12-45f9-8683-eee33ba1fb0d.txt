@@ -1,0 +1,10 @@
+name: G'raha Tia, Scion Reborn
+oracle_id: f558c758-8f12-45f9-8683-eee33ba1fb0d
+layout: normal
+mana_cost: {W}{U}{B}
+type_line: Legendary Creature — Cat Wizard
+power/toughness: 2/3
+oracle_text:
+  Lifelink
+  Throw Wide the Gates — Whenever you cast a noncreature spell, you may pay X life, where X is that spell's mana value. If you do, create a 1/1 colorless Hero creature token and put X +1/+1 counters on it. Do this only once each turn.
+keywords: Lifelink, Throw Wide the Gates

@@ -1,0 +1,9 @@
+name: Planetarium of Wan Shi Tong
+oracle_id: f89d093d-c815-4df7-a348-2005aa227586
+layout: normal
+mana_cost: {6}
+type_line: Legendary Artifact
+oracle_text:
+  {1}, {T}: Scry 2.
+  Whenever you scry or surveil, look at the top card of your library. You may cast that card without paying its mana cost. Do this only once each turn. (Look at the card after you scry or surveil.)
+keywords: Scry

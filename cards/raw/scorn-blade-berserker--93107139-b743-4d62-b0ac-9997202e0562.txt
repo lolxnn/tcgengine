@@ -1,0 +1,10 @@
+name: Scorn-Blade Berserker
+oracle_id: 93107139-b743-4d62-b0ac-9997202e0562
+layout: normal
+mana_cost: {B}
+type_line: Creature — Human Berserker
+power/toughness: 0/1
+oracle_text:
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  {1}, Sacrifice this creature: Draw a card.
+keywords: Backup

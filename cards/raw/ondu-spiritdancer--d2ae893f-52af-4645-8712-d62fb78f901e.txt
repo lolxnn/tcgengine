@@ -1,0 +1,8 @@
+name: Ondu Spiritdancer
+oracle_id: d2ae893f-52af-4645-8712-d62fb78f901e
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Kor Cleric
+power/toughness: 3/3
+oracle_text:
+  Whenever an enchantment you control enters, you may create a token that's a copy of it. Do this only once each turn.

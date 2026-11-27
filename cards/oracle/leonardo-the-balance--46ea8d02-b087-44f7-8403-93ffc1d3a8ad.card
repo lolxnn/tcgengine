@@ -1,0 +1,19 @@
+(card "Leonardo, the Balance"
+  (oracle-id "46ea8d02-b087-44f7-8403-93ffc1d3a8ad")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 3 3)
+  ; Whenever a token you control enters, you may put a +1/+1 counter on each creature you control. Do this only once each turn.
+  (triggered (enters x (and token (controlled-by you))) :do-once-each-turn
+    (may :by you (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))
+  ; {W}{U}{B}{R}{G}: Creatures you control gain menace, trample, and lifelink until end of turn.
+  (activated (cost {W}{U}{B}{R}{G})
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (add-ability (keyword menace))
+        (add-ability (keyword trample))
+        (add-ability (keyword lifelink)))))
+  ; Partner—Character select (You can have two commanders if both have this ability.)
+  (keyword partner-character-select))

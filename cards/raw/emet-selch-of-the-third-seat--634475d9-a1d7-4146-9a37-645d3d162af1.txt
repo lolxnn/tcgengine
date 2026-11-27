@@ -1,0 +1,9 @@
+name: Emet-Selch of the Third Seat
+oracle_id: 634475d9-a1d7-4146-9a37-645d3d162af1
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Creature — Elder Wizard
+power/toughness: 3/4
+oracle_text:
+  Spells you cast from your graveyard cost {2} less to cast.
+  Whenever one or more opponents lose life, you may cast target instant or sorcery card from your graveyard. If that spell would be put into your graveyard, exile it instead. Do this only once each turn.

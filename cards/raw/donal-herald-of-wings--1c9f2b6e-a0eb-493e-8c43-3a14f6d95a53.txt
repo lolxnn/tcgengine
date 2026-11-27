@@ -1,0 +1,8 @@
+name: Donal, Herald of Wings
+oracle_id: 1c9f2b6e-a0eb-493e-8c43-3a14f6d95a53
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 3/3
+oracle_text:
+  Whenever you cast a nonlegendary creature spell with flying, you may copy it, except the copy is a 1/1 Spirit in addition to its other types. Do this only once each turn. (The copy becomes a token.)

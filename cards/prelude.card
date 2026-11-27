@@ -548,6 +548,47 @@
     (effect :forever (replace (moves h (is back) :from battlefield) (instead (move h :to exile))))
     (delayed (step-begins end) :once (exile back))))
 
+; 702.176a Impending N—[cost]: "You may choose to pay [cost] rather than pay this spell's mana cost,"
+; "If you chose to pay this permanent's impending cost, it enters with N time counters on it," "As
+; long as this permanent's impending cost was paid and it has a time counter on it, it's not a
+; creature," and "At the beginning of your end step, if this permanent's impending cost was paid and
+; it has a time counter on it, remove a time counter from it."
+(defkeyword impending ((n int) (c mana))
+  (static :zone any (affect (players) (alternative-cost (is this) (cost (mana c)) :as impending)))
+  (static :zone stack
+    (replace (enters h (is this)) :if (holds this (cast-via impending)) (modify (with-counters time n))))
+  (static :if (and (holds this (cast-via impending)) (> (counters this time) 0))
+    (affect this (remove-types creature)))
+  (triggered (step-begins end :of you) :if (and (holds this (cast-via impending)) (> (counters this time) 0))
+    (remove-counters this time 1)))
+
+; 702.144a Demonstrate: "When you cast this spell, you may copy it and you may choose new targets for
+; the copy. If you copy the spell, choose an opponent. That player copies the spell and may choose
+; new targets for that copy." (Each copy's controller chooses its new targets, 707.10c.)
+(defkeyword demonstrate ()
+  (triggered (casts s (is this)) :zone stack
+    (may :by you
+      (as mine (copy-spell s))
+      (choose-new-targets mine)
+      (choose-player o (opponents) :by you)
+      (as theirs (copy-spell s :by o))
+      (choose-new-targets theirs))))
+
+; 702.128a Embalm [cost]: "[Cost], Exile this card from your graveyard: Create a token that's a copy
+; of this card, except it's white, it has no mana cost, and it's a Zombie in addition to its other
+; types. Activate only as a sorcery." (The card is copied as it last existed in the graveyard,
+; 707.2.)
+(defkeyword embalm ((c mana))
+  (activated (cost (mana c) (exile-from e (cards-in you graveyard (is this)))) :zone graveyard :sorcery
+    (create-token-copy this :except ((set-colors white) (no-mana-cost) (add-subtypes zombie)))))
+
+; 702.129a Eternalize [cost]: "[Cost], Exile this card from your graveyard: Create a token that's a
+; copy of this card, except it's black, it's 4/4, it has no mana cost, and it's a Zombie in addition
+; to its other types. Activate only as a sorcery."
+(defkeyword eternalize ((c mana))
+  (activated (cost (mana c) (exile-from e (cards-in you graveyard (is this)))) :zone graveyard :sorcery
+    (create-token-copy this :except ((set-colors black) (set-base-pt 4 4) (no-mana-cost) (add-subtypes zombie)))))
+
 ; 702.49a Ninjutsu [cost]: "[Cost], Reveal this card from your hand, Return an unblocked attacking
 ; creature you control to its owner's hand: Put this card onto the battlefield from your hand
 ; tapped and attacking." It attacks the player or planeswalker the returned creature attacked

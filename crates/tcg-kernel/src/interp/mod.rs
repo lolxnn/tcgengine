@@ -85,6 +85,8 @@ enum Wait {
         one: bool,
         /// 401.4: an ordered choice, and the library end its objects go to.
         order: Option<Option<bool>>,
+        /// "With total mana value (power) N or less": what adds up, and N.
+        total: Option<(tcg_ir::TotalOf, i64)>,
     },
     May {
         at: Path,

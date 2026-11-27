@@ -1,0 +1,12 @@
+(card "Cragsmasher Yeti"
+  (oracle-id "57120486-0316-4591-abca-438ab8283d3f")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes yeti)
+  (pt 4 2)
+  ; Mountaincycling {2}
+  (keyword typecycling (subtype mountain) {2})
+  ; Backup 2
+  ; Trample
+  (backup 2
+    (keyword trample)))

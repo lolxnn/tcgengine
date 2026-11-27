@@ -1,0 +1,15 @@
+(card "Heart-Piercer Manticore"
+  (oracle-id "253bec96-108c-4880-9c04-8bc99ceafa64")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes manticore)
+  (pt 4 3)
+  ; When this creature enters, you may sacrifice another creature. When you do, this creature deals damage equal to that creature's power to any target.
+  ; (A reflexive trigger, 603.12; the sacrificed creature's last known power: ruling, 608.2h.)
+  (triggered (enters x (is this))
+    (as paid (pay (cost (sacrifice s (permanents (and creature other (controlled-by you))))) :by you :optional))
+    (if paid
+      (reflexive (target t any-target)
+        (damage this (power s) t))))
+  ; Embalm {5}{R}
+  (keyword embalm {5}{R}))

@@ -1,0 +1,19 @@
+(card "Emergent Woodwurm"
+  (oracle-id "a74e41b4-6284-453c-a586-d575735dca65")
+  (cost {6}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 4 4)
+  ; Backup 3
+  ; Whenever this creature attacks, look at the top X cards of your library, where X is its power. You may put a permanent card with mana value X or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+  ; (X is its power as the ability resolves, or as it last existed on the battlefield: ruling.)
+  (backup 3
+    (triggered (attacks x (is this))
+      (let n (power this))
+      (let top (top-of-library you n))
+      (look-at you top)
+      (choose c (objects library (and (is top) (or artifact creature enchantment planeswalker battle land) (mana-value <= n))) :by you :up-to 1)
+      (move c :to battlefield)
+      (let rest (objects library (is top)))
+      (choose-random order rest :count (count rest))
+      (move order :to library :position bottom))))

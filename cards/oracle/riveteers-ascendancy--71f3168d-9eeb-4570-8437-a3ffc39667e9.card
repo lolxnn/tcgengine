@@ -1,0 +1,10 @@
+(card "Riveteers Ascendancy"
+  (oracle-id "71f3168d-9eeb-4570-8437-a3ffc39667e9")
+  (cost {B}{R}{G})
+  (types enchantment)
+  ; Whenever you sacrifice a creature, you may return target creature card with lesser mana value from your graveyard to the battlefield tapped. Do this only once each turn.
+  ; (Once a creature is returned, it doesn't trigger again this turn, and other instances on the
+  ; stack do nothing; declining leaves it free to trigger again, rulings.)
+  (triggered (sacrificed x (and creature (controlled-by you))) :do-once-each-turn
+    (target t (cards-in you graveyard (and creature (mana-value < (mana-value x)))))
+    (may :by you (move t :to battlefield :tapped))))

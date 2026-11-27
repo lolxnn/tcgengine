@@ -1,0 +1,11 @@
+name: Aven Wind Guide
+oracle_id: bb813ffa-2615-4177-a7fb-6e0dfb819fc2
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Creature — Bird Warrior
+power/toughness: 2/3
+oracle_text:
+  Flying, vigilance
+  Creature tokens you control have flying and vigilance.
+  Embalm {4}{W}{U} ({4}{W}{U}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Bird Warrior with no mana cost. Embalm only as a sorcery.)
+keywords: Flying, Vigilance, Embalm

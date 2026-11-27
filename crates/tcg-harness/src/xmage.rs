@@ -600,7 +600,8 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                             .trim_end_matches(" with overload")
                             .trim_end_matches(" with Warp")
                             .trim_end_matches(" with Blitz")
-                            .trim_end_matches(" with Dash"))
+                            .trim_end_matches(" with Dash")
+                            .trim_end_matches(" with Impending"))
                         {
                             return o;
                         }
@@ -829,6 +830,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                 .or(card.strip_suffix(" with Warp"))
                                 .or(card.strip_suffix(" with Blitz"))
                                 .or(card.strip_suffix(" with Dash"))
+                                .or(card.strip_suffix(" with Impending"))
                             {
                                 Some(c) => {
                                     choices[pl.0 as usize]

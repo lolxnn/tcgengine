@@ -1,0 +1,6 @@
+name: Night Shift of the Living Dead
+oracle_id: d758fd82-7ccb-441d-a948-0abaf0311892
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): If you roll the planar die in a Planechase game, you can pay 1 life, but you can’t alter the result of the roll. This would still “use up” the ability for the turn.
+- 2022-10-07 (wotc): The first ability can affect only one die, even if you roll multiple dice at the same time. However, you do get to see all the results before deciding whether to use it, and if so, which result to shift.

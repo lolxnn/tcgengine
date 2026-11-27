@@ -1,0 +1,17 @@
+(card "Champion of Wits"
+  (oracle-id "3fd8ba0c-75ec-43ea-8706-f71e6cf1d236")
+  (cost {2}{U})
+  (types creature)
+  (subtypes snake wizard)
+  (pt 2 1)
+  ; When this creature enters, you may draw cards equal to its power. If you do, discard two cards.
+  ; (Its power as the ability resolves, last known if it left; if you use the ability you discard
+  ; two cards however many you drew: rulings.)
+  (triggered (enters x (is this))
+    (may :by you
+      (let n (power this))
+      (if (> n 0) (draw you n))
+      (choose d (cards-in you hand) :by you :count 2)
+      (discard d)))
+  ; Eternalize {5}{U}{U}
+  (keyword eternalize {5}{U}{U}))

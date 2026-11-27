@@ -1,0 +1,8 @@
+name: Planetarium of Wan Shi Tong
+oracle_id: f89d093d-c815-4df7-a348-2005aa227586
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): Once you choose to cast the top card of your library, Planetarium of Wan Shi Tong's ability won't trigger again that turn.
+- 2025-10-02 (wotc): Planetarium of Wan Shi Tong's triggered ability allows you to cast the top card of your library during the resolution of the ability. It doesn't allow you to wait and cast the card later.
+- 2025-10-02 (wotc): You cannot choose to pay the mana cost or any alternate costs for the card if you choose to cast it, and if it has {X} in its mana cost, you must choose 0 as the value of {X}.
+- 2025-10-02 (wotc): You must pay any mandatory additional costs (such as sacrificing a creature) and you may pay any optional additional costs (such as kicker) for the card you cast.

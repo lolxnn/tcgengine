@@ -1,0 +1,10 @@
+name: Iron Man, Bleeding Edge
+oracle_id: fc6e170c-820c-48bb-95c7-ee79fba634de
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Legendary Artifact Creature — Human Hero
+power/toughness: 3/5
+oracle_text:
+  Flying
+  Whenever you cast an artifact spell, you may copy it, except the copy isn't legendary. Do this only once each turn. (The copy becomes a token.)
+keywords: Flying

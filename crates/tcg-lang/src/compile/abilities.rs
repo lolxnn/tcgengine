@@ -147,12 +147,14 @@ pub(super) fn ability_params(
             rest.first().ok_or_else(|| Error { message: "(enchant PRED)".into(), span: f.span() })?,
             &mut cx,
         )?),
-        //: (triggered PATTERN [:once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)
+        //: (triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)
         //: A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go
         //: on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN
         //: [:each-player] [:each-object] [:count NAME] [:total NAME])`, "whenever one or more …": it triggers once for a batch of
         //: simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the
         //: pattern binds; `:count` is how many events matched, `:total` their amounts together. `:once-each-turn`: "this ability triggers only once each turn".
+        //: `:do-once-each-turn`: "you may …. Do this only once each turn" (603.2h): it triggers only if its `may` hasn't been
+        //: accepted this turn; declining leaves it free to trigger again.
         //: `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an
         //: intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions:
         //: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's
@@ -199,6 +201,7 @@ pub(super) fn ability_params(
             while let Some(a) = rest.get(i).and_then(Sx::atom) {
                 match a {
                     ":once-each-turn" => opts.once_each_turn = true,
+                    ":do-once-each-turn" => opts.do_once = true,
                     // "Whenever you cast your second spell each turn": the Nth matching event.
                     ":nth" => {
                         let n = rest
@@ -254,7 +257,16 @@ pub(super) fn ability_params(
                 }
                 i += 1;
             }
-            let program = program_in(&rest[i..], &mut cx)?;
+            let mut program = program_in(&rest[i..], &mut cx)?;
+            // 603.2h: "you may …. Do this only once each turn": accepting the `may` is doing it.
+            if opts.do_once {
+                let Some(tcg_ir::Stmt::May { body, .. }) =
+                    program.body.iter_mut().find(|s| matches!(s, tcg_ir::Stmt::May { .. }))
+                else {
+                    return err(f, ":do-once-each-turn needs the ability's `may` (\"you may …\"), in its body");
+                };
+                body.insert(0, tcg_ir::Stmt::DidOnce);
+            }
             Ability::Triggered { pattern: Box::new(pattern), opts, program }
         }
         //: (keyword NAME ARG…)

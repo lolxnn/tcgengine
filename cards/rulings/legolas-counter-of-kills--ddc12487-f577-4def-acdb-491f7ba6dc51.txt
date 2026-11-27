@@ -1,0 +1,5 @@
+name: Legolas, Counter of Kills
+oracle_id: ddc12487-f577-4def-acdb-491f7ba6dc51
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): "Do this only once each turn" lets you choose whether or not to untap Legolas as the triggered ability resolves. If you don't untap it, the ability will trigger again the next time the condition is met. Once you choose to do so, the ability will no longer trigger for the rest of the turn.

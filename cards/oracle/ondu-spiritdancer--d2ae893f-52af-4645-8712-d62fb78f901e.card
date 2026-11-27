@@ -1,0 +1,9 @@
+(card "Ondu Spiritdancer"
+  (oracle-id "d2ae893f-52af-4645-8712-d62fb78f901e")
+  (cost {4}{W})
+  (types creature)
+  (subtypes kor cleric)
+  (pt 3 3)
+  ; Whenever an enchantment you control enters, you may create a token that's a copy of it. Do this only once each turn.
+  (triggered (enters x (and enchantment (controlled-by you))) :do-once-each-turn
+    (may :by you (create-token-copy x))))

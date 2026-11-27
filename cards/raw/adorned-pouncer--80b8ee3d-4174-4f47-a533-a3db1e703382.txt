@@ -1,0 +1,10 @@
+name: Adorned Pouncer
+oracle_id: 80b8ee3d-4174-4f47-a533-a3db1e703382
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat
+power/toughness: 1/1
+oracle_text:
+  Double strike
+  Eternalize {3}{W}{W} ({3}{W}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie Cat with no mana cost. Eternalize only as a sorcery.)
+keywords: Double strike, Eternalize

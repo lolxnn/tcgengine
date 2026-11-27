@@ -1,0 +1,14 @@
+(card "Lucy MacLean, Positively Armed"
+  (oracle-id "1196a4cb-544c-4e7b-91cd-f0820b21a80d")
+  (cost {4}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human survivor)
+  (pt 3 5)
+  ; Golden Rule — Whenever a token enters, you may have target player other than its controller create a token that's a copy of it, then you draw a card if an opponent created a token this way. Do this only once each turn.
+  (triggered (enters x token) :do-once-each-turn
+    (target q (except (players) (controller-of x)))
+    (may :by you
+      (as k (create-token-copy x :under q))
+      (if (exists (permanents (and (is k) (controlled-by (opponents)))))
+        (draw you 1)))))

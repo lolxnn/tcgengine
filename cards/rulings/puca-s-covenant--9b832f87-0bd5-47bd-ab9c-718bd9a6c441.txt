@@ -1,0 +1,5 @@
+name: Puca's Covenant
+oracle_id: 9b832f87-0bd5-47bd-ab9c-718bd9a6c441
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): If a permanent card in a graveyard has {X} in its mana cost, X is 0 for the purpose of determining its mana value.

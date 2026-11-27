@@ -434,7 +434,7 @@ impl Game {
         self.legal_mods_env(Subject::Object(o))
             .into_iter()
             .filter_map(|(m, ctx, env)| match m {
-                Mod::MayCast { from, cost, exile } if crate::interp::zone_of(from) == zone && ctx.you == p => {
+                Mod::MayCast { from, cost, exile, .. } if crate::interp::zone_of(from) == zone && ctx.you == p => {
                     Some(CastMode {
                         alt: cost.map(|c| self.fix_cost(ctx, &env, c)),
                         exile,
@@ -730,7 +730,7 @@ impl Game {
             ctx.you == p
                 && match m {
                     Mod::MayPlay => true,
-                    Mod::MayCast { from, cost: None, exile: false } => {
+                    Mod::MayCast { from, cost: None, exile: false, .. } => {
                         obj.zone == Zone::Exile && crate::interp::zone_of(*from) == Zone::Exile
                     }
                     _ => false,
@@ -747,7 +747,7 @@ impl Game {
         for (m, ctx, env) in mine {
             let cost = match m {
                 Mod::MayPlayFree if ctx.you == p => Cost::default(),
-                Mod::MayCast { from, cost: Some(c), exile: false }
+                Mod::MayCast { from, cost: Some(c), exile: false, .. }
                     if ctx.you == p && obj.zone == Zone::Exile && crate::interp::zone_of(from) == Zone::Exile =>
                 {
                     self.fix_cost(ctx, &env, c)

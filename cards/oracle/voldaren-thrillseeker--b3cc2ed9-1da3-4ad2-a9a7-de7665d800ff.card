@@ -1,0 +1,13 @@
+(card "Voldaren Thrillseeker"
+  (oracle-id "b3cc2ed9-1da3-4ad2-a9a7-de7665d800ff")
+  (cost {2}{R})
+  (types creature)
+  (subtypes vampire warrior)
+  (pt 1 1)
+  ; Backup 2
+  ; {1}, Sacrifice this creature: It deals damage equal to its power to any target.
+  ; (Its power as it last existed on the battlefield: ruling, 608.2h.)
+  (backup 2
+    (activated (cost {1} (sacrifice s (permanents (is this))))
+      (target t any-target)
+      (damage s (power s) t))))

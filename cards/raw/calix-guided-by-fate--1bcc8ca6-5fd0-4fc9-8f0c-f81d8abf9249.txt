@@ -1,0 +1,10 @@
+name: Calix, Guided by Fate
+oracle_id: 1bcc8ca6-5fd0-4fc9-8f0c-f81d8abf9249
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Enchantment Creature — Human Druid
+power/toughness: 2/2
+oracle_text:
+  Constellation — Whenever Calix or another enchantment you control enters, put a +1/+1 counter on target creature.
+  Whenever Calix or an enchanted creature you control deals combat damage to a player, you may create a token that's a copy of a nonlegendary enchantment you control. Do this only once each turn.
+keywords: Constellation

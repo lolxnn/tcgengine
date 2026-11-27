@@ -1,0 +1,11 @@
+name: Archpriest of Shadows
+oracle_id: 7b03910a-2ca7-40cb-9c71-1c2cc856a287
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Human Warlock
+power/toughness: 4/4
+oracle_text:
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn.)
+  Deathtouch
+  Whenever this creature deals combat damage to a player or battle, return target creature card from your graveyard to the battlefield.
+keywords: Backup, Deathtouch

@@ -1,0 +1,10 @@
+(card "Unwavering Initiate"
+  (oracle-id "e6088c23-a660-4d2c-b633-1c6cb1a59ebe")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; Embalm {4}{W}
+  (keyword embalm {4}{W}))

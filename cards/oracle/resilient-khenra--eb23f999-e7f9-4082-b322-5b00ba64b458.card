@@ -1,0 +1,16 @@
+(card "Resilient Khenra"
+  (oracle-id "eb23f999-e7f9-4082-b322-5b00ba64b458")
+  (cost {1}{G})
+  (types creature)
+  (subtypes jackal wizard)
+  (pt 2 2)
+  ; When this creature enters, you may have target creature get +X/+X until end of turn, where X is this creature's power.
+  ; (X is fixed as the ability resolves, its last known power if it left; a negative power gives 0:
+  ; rulings, 107.1b.)
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (may :by you
+      (let n (power this))
+      (if (> n 0) (effect :end-of-turn (affect t (modify-pt n n))))))
+  ; Eternalize {4}{G}{G}
+  (keyword eternalize {4}{G}{G}))

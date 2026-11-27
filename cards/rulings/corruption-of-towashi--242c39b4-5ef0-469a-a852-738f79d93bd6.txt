@@ -1,0 +1,8 @@
+name: Corruption of Towashi
+oracle_id: 242c39b4-5ef0-469a-a852-738f79d93bd6
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Once you've chosen to draw a card because of the last ability (which is likely as soon as possible, but there may be situations in which you don't want to draw immediately), that ability will stop triggering for the duration of that turn.
+- 2023-04-14 (wotc): Only a transforming double-faced permanent can enter the battlefield "transformed," and only if it enters with its back face up. Notably, melded permanents can't enter transformed, and modal double-faced permanents can't enter transformed, even if they enter with their back faces up.
+- 2023-04-14 (wotc): Similarly, only transforming double-faced permanents (including transforming double-faced cards and Incubator tokens) can transform. A face-up permanent turning face down doesn't count as transforming, nor does a face-down permanent turning face up.
+- 2023-04-14 (wotc): The last ability of Corruption of Towashi will trigger if a permanent you control transforms in either direction, going from front face up to back face up or vice versa.

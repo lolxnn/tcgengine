@@ -1,0 +1,18 @@
+(card "Calix, Guided by Fate"
+  (oracle-id "1bcc8ca6-5fd0-4fc9-8f0c-f81d8abf9249")
+  (cost {1}{G}{W})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes human druid)
+  (pt 2 2)
+  ; Constellation — Whenever Calix or another enchantment you control enters, put a +1/+1 counter on target creature.
+  (triggered (enters x (or (is this) (and enchantment (controlled-by you))))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1))
+  ; Whenever Calix or an enchanted creature you control deals combat damage to a player, you may create a token that's a copy of a nonlegendary enchantment you control. Do this only once each turn.
+  ; (The enchantment is chosen as the ability resolves, not targeted: rulings.)
+  (triggered (dealt-damage :source (s (or (is this) (and creature enchanted (controlled-by you)))) :to-player (p (players)) :combat)
+    :do-once-each-turn
+    (may :by you
+      (choose e (permanents (and enchantment (not (supertype legendary)) (controlled-by you))) :by you)
+      (create-token-copy e))))

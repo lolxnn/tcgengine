@@ -1,0 +1,10 @@
+name: Deep Gnome Terramancer
+oracle_id: d4e3440d-4e34-40d7-8a42-c673225c0332
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Gnome Wizard
+power/toughness: 2/2
+oracle_text:
+  Flash
+  Mold Earth — Whenever one or more lands enter under an opponent's control without being played, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle. Do this only once each turn.
+keywords: Mold Earth, Flash

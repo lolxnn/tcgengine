@@ -291,6 +291,7 @@ impl Game {
                 mode: None,
                 count: None,
                 one_each: 0,
+                total: None,
             }],
             _ => self
                 .enchant_pred(card)
@@ -311,6 +312,7 @@ impl Game {
                         mode: None,
                         count: None,
                         one_each: 0,
+                        total: None,
                     }]
                 })
                 .unwrap_or_default(),

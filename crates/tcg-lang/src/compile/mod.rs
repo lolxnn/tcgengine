@@ -430,9 +430,56 @@ fn desugar_levels(form: &Sx) -> Result<Option<Sx>, Error> {
     Ok(Some(Sx::List(out, form.span())))
 }
 
+/// 702.165a: `(backup N ABILITY…)` is "When this creature enters, put N +1/+1 counters on target
+/// creature. If that's another creature, it also gains the non-backup abilities of this creature
+/// printed below this one until end of turn": ABILITY… are those abilities, which the card has too.
+/// They're granted as the card's own (702.165c: printed ones only; 702.165d: whatever it has lost
+/// since), each as a hidden copy.
+fn desugar_backup(form: &Sx) -> Result<Option<Sx>, Error> {
+    let Some(items) = form.list() else { return Ok(None) };
+    if !items.iter().any(|f| f.head() == Some("backup")) {
+        return Ok(None);
+    }
+    let mut out = Vec::new();
+    for f in items {
+        if f.head() != Some("backup") {
+            out.push(f.clone());
+            continue;
+        }
+        let sp = f.span();
+        let read = |src: String| -> Result<Vec<Sx>, Error> {
+            crate::reader::read(&src).map_err(|e| Error { message: e.message, span: sp })
+        };
+        let fl = list(f, "(backup N ABILITY…)")?;
+        let Some(n) = fl.get(1).and_then(Sx::atom).and_then(|a| a.parse::<u32>().ok()).filter(|n| *n >= 1) else {
+            return err(f, "(backup N ABILITY…), N at least 1");
+        };
+        if fl.len() < 3 {
+            return err(f, "(backup N ABILITY…): the abilities printed below it");
+        }
+        let names: Vec<String> = (0..fl.len() - 2).map(|i| format!("backup-{i}")).collect();
+        let grants: String = names.iter().map(|m| format!(" (grant-own {m})")).collect();
+        out.extend(read(format!(
+            "(triggered (enters x (is this)) (target t (permanents creature)) (put-counters t +1/+1 {n}) \
+             (if (holds t (not (is this))) (effect :end-of-turn (affect t{grants}))))"
+        ))?);
+        for (i, ability) in fl[2..].iter().enumerate() {
+            out.push(ability.clone());
+            let mut h = read(format!("(hidden {} ABILITY)", names[i]))?;
+            if let Sx::List(l, _) = &mut h[0] {
+                l[2] = ability.clone();
+            }
+            out.extend(h);
+        }
+    }
+    Ok(Some(Sx::List(out, form.span())))
+}
+
 pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     let leveled = desugar_levels(form)?;
     let form = leveled.as_ref().unwrap_or(form);
+    let backed = desugar_backup(form)?;
+    let form = backed.as_ref().unwrap_or(form);
     let sugared = desugar_chapters(form)?;
     let form = sugared.as_ref().unwrap_or(form);
     let items = list(form, "(card …)")?;

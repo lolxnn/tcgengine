@@ -1,0 +1,8 @@
+name: Night Shift of the Living Dead
+oracle_id: d758fd82-7ccb-441d-a948-0abaf0311892
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment
+oracle_text:
+  After you roll a die, you may pay 1 life. If you do, increase or decrease the result by 1. Do this only once each turn.
+  Whenever you roll a 6, create a 2/2 black Zombie Employee creature token.

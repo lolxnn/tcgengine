@@ -1,0 +1,16 @@
+(card "Mirror-Style Master"
+  (oracle-id "6a871d70-a46d-4357-8c7d-876f7a004eb7")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 3)
+  ; Backup 1
+  ; Whenever this creature attacks, for each attacking modified creature you control, create a tapped and attacking token that's a copy of that creature. Exile those tokens at end of combat.
+  ; (The tokens enter at the same time: ruling.)
+  (backup 1
+    (triggered (attacks x (is this))
+      (as a
+        (together
+          (for-each k (permanents (and creature attacking modified (controlled-by you)))
+            (create-token-copy k :tapped :attacking))))
+      (delayed (step-begins end-of-combat) :once (exile a)))))

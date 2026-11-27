@@ -1,0 +1,11 @@
+name: Oketra's Attendant
+oracle_id: c45d1df1-92a7-4b36-8e27-1f88c3737bf9
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Bird Soldier
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+  Embalm {3}{W}{W} ({3}{W}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Bird Soldier with no mana cost. Embalm only as a sorcery.)
+keywords: Flying, Cycling, Embalm

@@ -1,0 +1,10 @@
+name: Krile Baldesion
+oracle_id: 546a217a-ac24-4fc0-97a8-424cfe1aafc0
+layout: normal
+mana_cost: {W}{U}
+type_line: Legendary Creature — Dwarf Wizard
+power/toughness: 2/1
+oracle_text:
+  Lifelink
+  Trace Aether — Whenever you cast a noncreature spell, you may return target creature card with mana value equal to that spell's mana value from your graveyard to your hand. Do this only once each turn.
+keywords: Lifelink, Trace Aether

@@ -628,6 +628,13 @@ impl Game {
                         }
                         goaders.sort();
                         goaders.dedup();
+                        // "Attack each combat if able and attack a player other than you if able"
+                        // without goading (Kardur): each such effect is a requirement of its own.
+                        for (m, ctx, env) in &mods {
+                            if let Mod::MustAttackOtherThan(e) = m {
+                                goaders.extend(self.eval(*ctx, env, e).players());
+                            }
+                        }
                         // 701.15b: goaded: it attacks if able, and a player other than that goader if
                         // able (a planeswalker is no player).
                         let obeyed = |r: &Response| {

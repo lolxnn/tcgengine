@@ -204,16 +204,24 @@ the engine can express far more cards than are written.
    (`unpreventable-combat`; XMage's `ConditionalPreventionTest` 2 of 2). New rows: total mana value of a choice,
    distinct targets across modes, exchanging text boxes, "entered from a graveyard" on a batch, searches an opponent's
    own effects cause.
-   **The owner's Henzie deck** (2026-11-27, in progress; `cards/sets/henzie-deck.tsv`): 70 of its 90 cards were
-   playable. Its 10 unattempted cards: 9 written, 19 scenarios (Roxanne: mana of the type produced, a row). Built for
-   its commander: 400.7b and 611.3d, the abilities static abilities grant a permanent spell follow the permanent it
-   becomes, for the rest of the game (Henzie's blitz keeps its haste and draw after Henzie leaves); `it` in an
-   alternative cost is the card cast ("the blitz cost is equal to its mana cost"); a named alternative cost is the way
-   the spell is cast while it's priced, so `(cost-reduction (cast-via blitz) N)` reduces it (Warbringer's dash too;
-   `blitz_cost_reduced_by_commander_casts`). The runner reads "with Blitz" and "with Dash" (XMage's `BlitzTest`: 5
-   more). To build for its other 11 blocked cards: once each turn, backup, eternalize, a mana-spent rider, demonstrate,
-   impending, a one-shot cast permission, a total mana value choice, "starting with you", attacking a player other
-   than you.
+   **The owner's Henzie deck** (2026-11-27; `cards/sets/henzie-deck.tsv`): 70 of its 90 cards were playable; now
+   all but Roxanne, Starfall Savant (mana of the type an artifact token produced: `prose/mana-of-type-produced`). Its
+   10 unattempted cards: 9 written. Built for it, each general: 400.7b and 611.3d, the abilities static abilities grant
+   a permanent spell follow the permanent for the rest of the game (Henzie's blitz keeps its haste and draw); `it` in
+   an alternative cost is the card cast; a named alternative cost is the way the spell is cast while it's priced, so
+   `(cost-reduction (cast-via blitz) N)` reduces it (Warbringer's dash too); "do this only once each turn" (603.2h,
+   `:do-once-each-turn`: the ability's `may` accepted is the action; an instance resolving after does nothing);
+   `(backup N ABILITY…)` (702.165), with `grant-own` granting a hidden keyword as that keyword; eternalize and embalm
+   (702.128a, 702.129a; the copy exception `(no-mana-cost)`); demonstrate (702.144a; each copy's controller chooses its
+   new targets, 707.10c, which `choose-new-targets` asked the ability's controller); impending (702.176a); choices and
+   targets with a total mana value or power (`:total-mana-value-at-most`, `:total-power-at-most`; 107.1b: a negative
+   power counts); `(players-from P)` (101.4: "starting with you"); `(must-attack-other-than PLAYERS)` (Kardur: as
+   goaded, not goaded; `must_attack_other_than_a_player`); a one-spell cast permission, `(may-cast … :once)`, used up
+   as a card it covers is cast (`a_one_spell_permission_is_used_up`); a mana rider, `(add-mana … :rider (PRED MOD…))`
+   (106.6: "and that spell can't be countered"). The cards those unblocked: backup 12 of 13 (25 scenarios),
+   embalm and eternalize 23 of 24 (41; XMage 5 more), once each turn 19 of 32 (37; `DoThisOnlyOnceEachTurnTest` 4
+   of 4). The runner reads "with Blitz", "with Dash" and "with Impending". Not yet: the runner casting a modal
+   double-faced card's back face by name (JenniferWaltersTest).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

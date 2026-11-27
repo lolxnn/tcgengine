@@ -1,0 +1,7 @@
+name: Priority Boarding
+oracle_id: 68a9565e-0000-49c9-8036-bc242d6d465e
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever you roll a die, you may reveal the top card of your library. Do this only once each turn. Whenever you reveal a card with mana value less than the result this way, you may exile it. If you do, you may play it this turn.

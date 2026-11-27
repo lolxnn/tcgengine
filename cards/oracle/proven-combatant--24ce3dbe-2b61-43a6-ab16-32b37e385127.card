@@ -1,0 +1,8 @@
+(card "Proven Combatant"
+  (oracle-id "24ce3dbe-2b61-43a6-ab16-32b37e385127")
+  (cost {U})
+  (types creature)
+  (subtypes human warrior)
+  (pt 1 1)
+  ; Eternalize {4}{U}{U}
+  (keyword eternalize {4}{U}{U}))

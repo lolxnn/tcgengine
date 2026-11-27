@@ -1,0 +1,11 @@
+name: Gloomfang Mauler
+oracle_id: 5437f560-7f61-4326-be8e-15d74bf4e6ec
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Creature — Nightmare
+power/toughness: 5/5
+oracle_text:
+  Swampcycling {2} ({2}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)
+  Backup 2 (When this creature enters, put two +1/+1 counters on target creature. If that's another creature, it gains the following ability until end of turn.)
+  Menace
+keywords: Backup, Landcycling, Menace, Typecycling, Cycling, Swampcycling

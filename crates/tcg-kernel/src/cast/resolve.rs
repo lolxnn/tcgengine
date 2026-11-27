@@ -250,10 +250,13 @@ impl Game {
                     card,
                     controller,
                     duration: tcg_ir::Duration::Forever,
-                    rules: alloc::vec![tcg_ir::Rule::Affect { set: tcg_ir::Expr::This, mods: alloc::vec![m] }],
+                    rules: alloc::vec![tcg_ir::Rule::Affect {
+                        set: tcg_ir::Expr::Var(tcg_ir::Bind(0)),
+                        mods: alloc::vec![m]
+                    }],
                     sets: alloc::vec![alloc::vec![spell]],
                     players: alloc::vec![Vec::new()],
-                    env: Vec::new(),
+                    env: alloc::vec![Value::Object(spell)],
                     x: 0,
                     grant_args: alloc::vec![(0, 0, spell, a.args.clone())],
                     follows: None,

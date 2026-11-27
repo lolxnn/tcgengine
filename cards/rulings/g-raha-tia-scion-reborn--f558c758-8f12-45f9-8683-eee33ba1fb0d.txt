@@ -1,0 +1,7 @@
+name: G'raha Tia, Scion Reborn
+oracle_id: f558c758-8f12-45f9-8683-eee33ba1fb0d
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Alternative costs, additional costs, and cost reductions don't change a spell's mana value. Its mana value is still based on its mana cost.
+- 2025-06-06 (wotc): For spells on the stack with {X} in their mana costs, use the value chosen for X to determine the spell's mana value.
+- 2025-06-06 (wotc): G'raha Tia's last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.

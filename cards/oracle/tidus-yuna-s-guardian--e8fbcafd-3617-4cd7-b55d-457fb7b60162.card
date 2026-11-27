@@ -1,0 +1,19 @@
+(card "Tidus, Yuna's Guardian"
+  (oracle-id "e8fbcafd-3617-4cd7-b55d-457fb7b60162")
+  (cost {G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 3)
+  ; At the beginning of combat on your turn, you may move a counter from target creature you control onto a second target creature you control.
+  ; (The kind of counter is chosen on resolution.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (controlled-by you))) :other-than a)
+    (may :by you (move-counters a b 1)))
+  ; Cheer — Whenever one or more creatures you control with counters on them deal combat damage to a player, you may draw a card and proliferate. Do this only once each turn.
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you) (counters any >= 1))) :to-player (p (players)) :combat) :each-player)
+    :do-once-each-turn
+    (may :by you
+      (draw you 1)
+      (proliferate you))))

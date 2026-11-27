@@ -118,9 +118,10 @@ pub(super) fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Targe
         Some("owner") => 2,
         Some(_) => return err(f, ":one-each controller | owner"),
     };
+    let total = total_option(&named, f, cx)?;
     // An unknown option was once silently dropped (`:if` on Unstable Footing's target).
     named.finish(f)?;
-    Ok(Target { bind, from, min, max, divide, evenly, shares, other_than, mode: None, count, one_each })
+    Ok(Target { bind, from, min, max, divide, evenly, shares, other_than, mode: None, count, one_each, total })
 }
 
 /// Header forms first (targets, additional costs), then the body.
@@ -544,10 +545,12 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind(atom(name, "name")?, ty, kind);
             Stmt::Let { bind, expr }
         }
-        //: (choose NAME SET :by P [:count N | :up-to N] [:hidden] [:in-order])
+        //: (choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:hidden] [:in-order])
         //: The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. When SET has
         //: no more than N, all of them are chosen without asking (609.3). `:in-order` (written last): the order
         //: chosen matters, for cards put on a library (401.4). `:hidden` is recorded; nothing reads it yet.
+        //: `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a
+        //: negative power counts as it is (107.1b).
         "choose" => {
             let [name, set] = pos[..] else { return err(x, "(choose NAME SET :by P [:count N | :up-to N] [:hidden])") };
             let (from, ty) = expr(set, cx)?;
@@ -568,6 +571,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 (None, None) => (Count::Exactly(Expr::Int(1)), true),
                 _ => return err(x, ":count and :up-to are exclusive"),
             };
+            let total = total_option(&named, x, cx)?;
             let bind = cx.bind(atom(name, "name")?, if one { Ty::Object } else { Ty::Objects }, BindKind::Live);
             Stmt::Choose {
                 bind,
@@ -577,6 +581,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 hidden: named.contains_key("hidden"),
                 ordered: named.contains_key("in-order"),
                 onto: None,
+                total,
             }
         }
         //: (may :by P BODY…)
@@ -1016,4 +1021,20 @@ pub(super) fn zone(x: &Sx) -> Result<ZoneName, Error> {
         "command" => ZoneName::Command,
         z => return err(x, format!("unknown zone {z}")),
     })
+}
+
+/// `:total-mana-value-at-most N` / `:total-power-at-most N` of a target slot or a `choose`: "any
+/// number of … with total mana value (power) N or less" (107.1b: a negative power counts).
+fn total_option(named: &Named, at: &Sx, cx: &mut Cx) -> Result<Option<(tcg_ir::TotalOf, Expr)>, Error> {
+    let mv = named.get("total-mana-value-at-most").copied().flatten();
+    let pw = named.get("total-power-at-most").copied().flatten();
+    let (kind, v) = match (mv, pw) {
+        (Some(v), None) => (tcg_ir::TotalOf::ManaValue, v),
+        (None, Some(v)) => (tcg_ir::TotalOf::Power, v),
+        (None, None) => return Ok(None),
+        _ => return err(at, ":total-mana-value-at-most and :total-power-at-most are exclusive"),
+    };
+    let (e, t) = expr(v, cx)?;
+    expect(v, t, &[Ty::Int], "a number")?;
+    Ok(Some((kind, e)))
 }

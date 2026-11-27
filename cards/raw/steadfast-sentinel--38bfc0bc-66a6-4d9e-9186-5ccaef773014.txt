@@ -1,0 +1,10 @@
+name: Steadfast Sentinel
+oracle_id: 38bfc0bc-66a6-4d9e-9186-5ccaef773014
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Cleric
+power/toughness: 2/3
+oracle_text:
+  Vigilance
+  Eternalize {4}{W}{W} ({4}{W}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie Human Cleric with no mana cost. Eternalize only as a sorcery.)
+keywords: Vigilance, Eternalize

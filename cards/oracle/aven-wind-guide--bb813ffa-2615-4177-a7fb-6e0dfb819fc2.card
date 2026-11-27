@@ -1,0 +1,16 @@
+(card "Aven Wind Guide"
+  (oracle-id "bb813ffa-2615-4177-a7fb-6e0dfb819fc2")
+  (cost {2}{W}{U})
+  (types creature)
+  (subtypes bird warrior)
+  (pt 2 3)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Creature tokens you control have flying and vigilance.
+  (static
+    (affect (permanents (and creature token (controlled-by you)))
+      (add-ability (keyword flying))
+      (add-ability (keyword vigilance))))
+  ; Embalm {4}{W}{U}
+  (keyword embalm {4}{W}{U}))

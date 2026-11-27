@@ -1,0 +1,12 @@
+(card "Oketra's Attendant"
+  (oracle-id "c45d1df1-92a7-4b36-8e27-1f88c3737bf9")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes bird soldier)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Cycling {2}
+  (keyword cycling {2})
+  ; Embalm {3}{W}{W}
+  (keyword embalm {3}{W}{W}))

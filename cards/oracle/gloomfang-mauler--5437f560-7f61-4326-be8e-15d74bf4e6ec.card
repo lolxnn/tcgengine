@@ -1,0 +1,12 @@
+(card "Gloomfang Mauler"
+  (oracle-id "5437f560-7f61-4326-be8e-15d74bf4e6ec")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes nightmare)
+  (pt 5 5)
+  ; Swampcycling {2}
+  (keyword typecycling (subtype swamp) {2})
+  ; Backup 2
+  ; Menace
+  (backup 2
+    (keyword menace)))

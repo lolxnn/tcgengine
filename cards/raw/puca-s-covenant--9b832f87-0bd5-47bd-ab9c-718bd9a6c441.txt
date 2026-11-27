@@ -1,0 +1,7 @@
+name: Puca's Covenant
+oracle_id: 9b832f87-0bd5-47bd-ab9c-718bd9a6c441
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control with a counter on it dies, you may return another target permanent card with mana value less than or equal to the number of counters on that creature from your graveyard to your hand. Do this only once each turn.

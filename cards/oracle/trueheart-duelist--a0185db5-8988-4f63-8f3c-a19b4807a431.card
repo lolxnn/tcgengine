@@ -1,0 +1,10 @@
+(card "Trueheart Duelist"
+  (oracle-id "a0185db5-8988-4f63-8f3c-a19b4807a431")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; This creature can block an additional creature each combat.
+  (static (affect this (block-additional 1)))
+  ; Embalm {2}{W}
+  (keyword embalm {2}{W}))

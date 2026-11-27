@@ -1,0 +1,10 @@
+name: Trueheart Duelist
+oracle_id: a0185db5-8988-4f63-8f3c-a19b4807a431
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  This creature can block an additional creature each combat.
+  Embalm {2}{W} ({2}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Human Warrior with no mana cost. Embalm only as a sorcery.)
+keywords: Embalm

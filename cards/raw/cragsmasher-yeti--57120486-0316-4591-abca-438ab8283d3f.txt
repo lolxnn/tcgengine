@@ -1,0 +1,11 @@
+name: Cragsmasher Yeti
+oracle_id: 57120486-0316-4591-abca-438ab8283d3f
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Yeti
+power/toughness: 4/2
+oracle_text:
+  Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+  Backup 2 (When this creature enters, put two +1/+1 counters on target creature. If that's another creature, it gains the following ability until end of turn.)
+  Trample
+keywords: Mountaincycling, Backup, Landcycling, Trample, Typecycling, Cycling

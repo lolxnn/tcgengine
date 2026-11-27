@@ -127,7 +127,8 @@ impl Game {
                 None
             }
             Stmt::As { bind, stmt } => self.exec(f, stmt, at, Some(bind.0)),
-            Stmt::Choose { bind, from, by, count, ordered, onto, .. } => {
+            Stmt::Choose { bind, from, by, count, ordered, onto, total, .. } => {
+                let total = total.as_ref().map(|(k, e)| (*k, self.eval(ctx, &env, e).int()));
                 let from = self.eval(ctx, &env, from).objects();
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
                 let (n, can_stop) = match count {
@@ -159,10 +160,20 @@ impl Game {
                     by,
                     one,
                     order,
+                    total,
                 });
                 Some(self.ask_wait(f))
             }
-            Stmt::May { by, .. } => {
+            Stmt::May { by, body } => {
+                // 603.2h: an instance resolving after the "do this" was done does nothing
+                // (Riveteers Ascendancy's ruling: several on the stack, one returns a creature).
+                if matches!(body.first(), Some(Stmt::DidOnce))
+                    && let Some((source, ability)) =
+                        f.stack.and_then(|s| self.state.stack_data(s)).and_then(|d| d.ability)
+                    && self.did_once_this_turn(source, ability)
+                {
+                    return None;
+                }
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
                 f.wait = Some(Wait::May { at, capture });
                 Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::YesNo { reason: Reason::May }))
@@ -205,6 +216,21 @@ impl Game {
                 }
                 f.work.push(Work::ForEach { at, items, next: 0, acc: capture });
                 None
+            }
+            // 603.2h: the resolving ability's "do this" is done this turn: a keyword action of its
+            // source, named after the ability (read by `once_ok`).
+            Stmt::DidOnce => {
+                let (source, ability) = f.stack.and_then(|s| self.state.stack_data(s)).and_then(|d| d.ability)?;
+                let e = Event::KeywordAction {
+                    player: ctx.you,
+                    action: crate::triggers::did_once(ability),
+                    object: Some(source),
+                };
+                if let Some(buf) = f.together.last_mut() {
+                    buf.push((Cause::Effect, e));
+                    return None;
+                }
+                Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
             }
             Stmt::Yield(e) => {
                 let add = self.eval(ctx, &env, e).objects();
@@ -477,7 +503,9 @@ impl Game {
             }
             Stmt::ChooseNewTargets(v) => {
                 let spell = self.eval(ctx, &env, v).objects().first().copied()?;
-                f.wait = Some(Wait::NewTarget { spell, slot: 0, by: ctx.you });
+                // 707.10c: the copy's controller chooses (demonstrate's opponent's copy).
+                let by = self.state.object(spell).map_or(ctx.you, |o| o.controller);
+                f.wait = Some(Wait::NewTarget { spell, slot: 0, by });
                 self.ask_new_target(f)
             }
             Stmt::Remember(v) => {
@@ -562,8 +590,18 @@ impl Game {
 
     pub(super) fn ask_wait(&self, f: &mut Box<ProgFrame>) -> Next {
         match f.wait.clone() {
-            Some(Wait::Choose { from, chosen, remaining, can_stop, by, order, .. }) => {
-                let left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
+            Some(Wait::Choose { from, chosen, remaining, can_stop, by, order, total, .. }) => {
+                let mut left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
+                // "With total … N or less": only what can still keep the total within N (counting
+                // the negative powers still to choose, 107.1b); done only while it is.
+                let mut can_stop = can_stop;
+                if let Some((kind, cap)) = total {
+                    let v = |o: &ObjectId| self.total_value(kind, *o);
+                    let sum: i64 = chosen.iter().map(v).sum();
+                    let negative: i64 = left.iter().map(v).filter(|n| *n < 0).sum();
+                    left.retain(|o| sum + v(o) + (negative - v(o).min(0)) <= cap);
+                    can_stop &= sum <= cap;
+                }
                 let reason = match order {
                     Some(bottom) => Reason::Order { bottom },
                     None => Reason::Effect,
@@ -794,18 +832,37 @@ impl Game {
         }
     }
 
+    /// What an object adds to a total of chosen objects: its mana value or its power (107.1b: a
+    /// negative power as it is; none counts 0).
+    pub(crate) fn total_value(&self, kind: tcg_ir::TotalOf, o: ObjectId) -> i64 {
+        let c = self.chars(o);
+        match kind {
+            tcg_ir::TotalOf::ManaValue => c.map_or(0, |c| i64::from(c.mana_value)),
+            tcg_ir::TotalOf::Power => c.and_then(|c| c.power).map_or(0, i64::from),
+        }
+    }
+
     /// A response to a decision a program asked.
     pub(crate) fn handle_program(&mut self, mut f: Box<ProgFrame>, r: Response) -> Next {
         match (f.wait.take(), r) {
             (
-                Some(Wait::Choose { bind, from, mut chosen, remaining, can_stop, by, one, order }),
+                Some(Wait::Choose { bind, from, mut chosen, remaining, can_stop, by, one, order, total }),
                 Response::Object(o),
             ) => {
                 chosen.push(o);
                 let left = from.iter().filter(|x| !chosen.contains(x)).count();
                 if remaining > 1 && left > 0 {
-                    f.wait =
-                        Some(Wait::Choose { bind, from, chosen, remaining: remaining - 1, can_stop, by, one, order });
+                    f.wait = Some(Wait::Choose {
+                        bind,
+                        from,
+                        chosen,
+                        remaining: remaining - 1,
+                        can_stop,
+                        by,
+                        one,
+                        order,
+                        total,
+                    });
                     return self.ask_wait(&mut f);
                 }
                 f.env[bind as usize] = if one { Value::Object(o) } else { Value::Objects(chosen) };

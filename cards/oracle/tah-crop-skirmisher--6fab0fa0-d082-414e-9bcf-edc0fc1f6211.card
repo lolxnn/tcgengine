@@ -1,0 +1,8 @@
+(card "Tah-Crop Skirmisher"
+  (oracle-id "6fab0fa0-d082-414e-9bcf-edc0fc1f6211")
+  (cost {1}{U})
+  (types creature)
+  (subtypes snake warrior)
+  (pt 2 1)
+  ; Embalm {3}{U}
+  (keyword embalm {3}{U}))

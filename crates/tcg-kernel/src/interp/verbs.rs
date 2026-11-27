@@ -1126,20 +1126,25 @@ impl Game {
                     .collect(),
                 Capture::Moved,
             ),
-            Verb::AddMana { who, mana, times, only } => {
+            Verb::AddMana { who, mana, times, only, rider } => {
                 let p = player(self, who)?;
                 let k = times.as_ref().map_or(1, |t| ev(self, t).int().max(0) as u32);
-                let restriction =
-                    only.as_ref().map(|o| crate::state::Restriction { only: o.clone(), this: ctx.this, you: ctx.you });
+                // (A rider alone is a restriction to anything, carrying it.)
+                let only = match (only, rider) {
+                    (None, Some(_)) => Some(tcg_ir::Pred::Any),
+                    (o, _) => o.clone(),
+                };
+                let restriction = only.as_ref().map(|o| crate::state::Restriction {
+                    only: o.clone(),
+                    this: ctx.this,
+                    you: ctx.you,
+                    rider: rider.clone(),
+                });
                 match mana {
                     ManaSpec::Exactly(c) => {
                         // 106.3: tagged with what produced it; 106.6: restricted when the ability says.
                         let source = self.mana_source(ctx.this);
-                        let only = only.as_ref().map(|o| crate::state::Restriction {
-                            only: o.clone(),
-                            this: ctx.this,
-                            you: ctx.you,
-                        });
+                        let only = restriction.clone();
                         let add = |color: u8, amount: u32| Event::AddMana {
                             player: p,
                             color,

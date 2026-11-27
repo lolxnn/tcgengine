@@ -1,0 +1,7 @@
+name: Krile Baldesion
+oracle_id: 546a217a-ac24-4fc0-97a8-424cfe1aafc0
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): For spells on the stack with {X} in their mana costs, use the value chosen for X to determine the spell's mana value.
+- 2025-06-06 (wotc): If a card in your graveyard has {X} in its mana cost, X is 0 for the purpose of determining its mana value.
+- 2025-06-06 (wotc): Krile Baldesion's last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.

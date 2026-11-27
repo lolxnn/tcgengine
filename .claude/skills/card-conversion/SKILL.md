@@ -229,6 +229,10 @@ library: `look-at-top`, `reveal-top`, `cast-from-top PRED`, `lands-from-top`, al
 `(was X …)` has last known information only for what left the battlefield, the stack, a graveyard or exile.
 Damage divided among targets is one action: `(together (for-each t ts (damage this (share ts t) t)))` (608.2f).
 "Cast target instant card" judges the card: `(play-free t :as-spell any)`, so either half of a split card (709.3).
+"You may …. Do this only once each turn": `(triggered PATTERN :do-once-each-turn … (may …))`. Backup: `(backup N ABILITY…)`
+with the abilities printed below it. "Any number … with total mana value N or less": `:total-mana-value-at-most N` on
+`choose`/`target`. "Starting with you, each player": `(for-each p (players-from you) …)`. "You may cast a creature spell
+from your graveyard this turn" (one spell): `(may-cast :from graveyard :once)`.
 **Improvise**, **sunburst**, **vanishing N**, **melee** are `(keyword …)`; **multikicker** is
 `(keyword multikicker {2})` with `(times-kicked)`; **converge** is `(colors-spent this)`. "Whenever/if
 you put counters" is `:by you` on `counters-put` and `player-counters-put`; once per permanent with the

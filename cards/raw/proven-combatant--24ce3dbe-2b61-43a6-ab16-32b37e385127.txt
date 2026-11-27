@@ -1,0 +1,9 @@
+name: Proven Combatant
+oracle_id: 24ce3dbe-2b61-43a6-ab16-32b37e385127
+layout: normal
+mana_cost: {U}
+type_line: Creature — Human Warrior
+power/toughness: 1/1
+oracle_text:
+  Eternalize {4}{U}{U} ({4}{U}{U}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie Human Warrior with no mana cost. Eternalize only as a sorcery.)
+keywords: Eternalize

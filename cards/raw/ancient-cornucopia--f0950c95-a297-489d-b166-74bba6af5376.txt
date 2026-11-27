@@ -1,0 +1,8 @@
+name: Ancient Cornucopia
+oracle_id: f0950c95-a297-489d-b166-74bba6af5376
+layout: normal
+mana_cost: {2}{G}
+type_line: Artifact
+oracle_text:
+  Whenever you cast a spell that's one or more colors, you may gain 1 life for each of that spell's colors. Do this only once each turn.
+  {T}: Add one mana of any color.

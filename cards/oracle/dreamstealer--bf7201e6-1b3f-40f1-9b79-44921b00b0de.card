@@ -1,0 +1,14 @@
+(card "Dreamstealer"
+  (oracle-id "bf7201e6-1b3f-40f1-9b79-44921b00b0de")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 2)
+  ; Menace
+  (keyword menace)
+  ; Whenever this creature deals combat damage to a player, that player discards that many cards.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+    (choose d (cards-in p hand) :by p :count n :hidden)
+    (discard d))
+  ; Eternalize {4}{B}{B}
+  (keyword eternalize {4}{B}{B}))

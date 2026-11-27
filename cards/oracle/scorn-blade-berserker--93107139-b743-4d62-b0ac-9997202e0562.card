@@ -1,0 +1,11 @@
+(card "Scorn-Blade Berserker"
+  (oracle-id "93107139-b743-4d62-b0ac-9997202e0562")
+  (cost {B})
+  (types creature)
+  (subtypes human berserker)
+  (pt 0 1)
+  ; Backup 1
+  ; {1}, Sacrifice this creature: Draw a card.
+  (backup 1
+    (activated (cost {1} (sacrifice s (permanents (is this))))
+      (draw you 1))))

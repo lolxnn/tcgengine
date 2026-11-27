@@ -27,3 +27,5 @@ prevention/TestOfFaithTest.java::testOneAttackerTwoBlockerTwoUsingFaith	runner: 
 continuous/EnsoulArtifactTest.java::test_BoostDisappearedOnBlink	runner: a noncreature's P/T is None where XMage asserts 0/0 (208.3)
 asthough/SpendOtherManaTest.java::testUseSpendManaAsThoughWithManaFromPool	runner: "{T}: Add {B}." on a basic land isn't found as an ability to activate; every assertion holds
 triggers/damage/OsseousSticktwisterTest.java::testDiscard	runner: XMage asks "sacrifice or discard" as two yes/no choices; our card asks for a permanent (up to one), then a card: the scripted "yes" chooses the permanent (the card is right: 101.4, the ruling)
+single/msh/JenniferWaltersTest.java::test_DamageGoesToTheChosenTarget	runner: a modal double-faced card's back face cast as a spell by name (The Sensational She-Hulk) isn't mapped to the back face; only a land back face is (712.8b)
+abilities/keywords/PrototypeTest.java::testChainer	engine: a graveyard permission for creature spells (Chainer) reads only the front face, so a prototype isn't offered; 601.3e would judge the face cast against the permission, which its set (fixed on the card) can't

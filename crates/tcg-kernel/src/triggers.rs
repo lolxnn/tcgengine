@@ -29,6 +29,12 @@ use crate::protocol::{DecisionKind, Reason};
 use crate::state::{Step, Zone};
 use crate::value::Value;
 
+/// 603.2h: the keyword action recording that a triggered ability's "do this only once each turn"
+/// was done (`Stmt::DidOnce`).
+pub(crate) fn did_once(ability: u16) -> alloc::string::String {
+    alloc::format!("did-once-{ability}")
+}
+
 /// A triggered ability that listens: its source, the card and index of the ability, its controller.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct Listener {
@@ -988,8 +994,22 @@ impl Game {
     /// "This ability triggers only once each turn": per ability instance (a granted copy from
     /// each source is its own, Dionus's ruling).
     fn once_ok(&self, opts: &TriggerOpts, l: &Listener, fired: &[(ObjectId, u32)]) -> bool {
-        !opts.once_each_turn
-            || (!self.state.triggered_this_turn(l.source, l.instance) && !fired.contains(&(l.source, l.instance)))
+        let once = !opts.once_each_turn
+            || (!self.state.triggered_this_turn(l.source, l.instance) && !fired.contains(&(l.source, l.instance)));
+        // 603.2h: "Do this only once each turn": not if it was done this turn.
+        once && !(opts.do_once && self.did_once_this_turn(l.source, l.ability))
+    }
+
+    /// 603.2h: whether this turn the ability `ability` of `source` had its "do this" done.
+    pub(crate) fn did_once_this_turn(&self, source: ObjectId, ability: u16) -> bool {
+        let log = self.state.log();
+        let start = log.iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
+        let name = did_once(ability);
+        log[start..].iter().any(|e| {
+            !e.undone
+                && matches!(&e.env.event, Event::KeywordAction { action, object: Some(o), .. }
+                    if *o == source && *action == name)
+        })
     }
 
     /// Match a pattern against an applied event, binding its names into `env`.

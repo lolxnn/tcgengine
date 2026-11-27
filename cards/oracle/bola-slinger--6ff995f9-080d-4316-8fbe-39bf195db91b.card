@@ -1,0 +1,12 @@
+(card "Bola Slinger"
+  (oracle-id "6ff995f9-080d-4316-8fbe-39bf195db91b")
+  (cost {3}{W})
+  (types creature)
+  (subtypes cat soldier)
+  (pt 2 2)
+  ; Backup 1
+  ; Whenever this creature attacks, tap target artifact or creature an opponent controls.
+  (backup 1
+    (triggered (attacks x (is this))
+      (target t (permanents (and (or artifact creature) (controlled-by (opponents)))))
+      (tap t))))

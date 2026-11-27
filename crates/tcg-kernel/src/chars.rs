@@ -1372,7 +1372,23 @@ impl Game {
                         }
                     }
                     Mod::GrantOwn(i) => {
-                        if let Some(card) = own_card() {
+                        // A hidden keyword is granted as that keyword (backup's "deathtouch"; a
+                        // card ability wouldn't be read as one).
+                        let keyword = own_card().and_then(|card| match self.db.def(card).abilities.get(*i as usize) {
+                            Some(a) => match a.unhidden() {
+                                Ability::Keyword(k, es) => Some((k.clone(), es.clone())),
+                                _ => None,
+                            },
+                            None => None,
+                        });
+                        if let Some((k, es)) = keyword {
+                            let args = es.iter().map(|e| self.eval(inst.ctx, &inst.env, e)).collect();
+                            c.abilities.push(AbilityInst {
+                                def: AbilityRef::Keyword(k),
+                                args,
+                                provenance: Provenance::Granted { source: inst.ctx.this, key: inst.key },
+                            });
+                        } else if let Some(card) = own_card() {
                             c.abilities.push(AbilityInst {
                                 def: AbilityRef::Card { card, index: *i },
                                 args: Vec::new(),
@@ -1754,6 +1770,11 @@ impl Game {
             }
             if except.iter().any(|m| gains_subtypes(m) || changeling(m)) {
                 own_subtypes(c);
+            }
+            // 707.9b, 202.3a: "it has no mana cost": its mana value is 0.
+            if except.contains(&Mod::NoManaCost) {
+                c.mana_cost = None;
+                c.mana_value = 0;
             }
         }
     }

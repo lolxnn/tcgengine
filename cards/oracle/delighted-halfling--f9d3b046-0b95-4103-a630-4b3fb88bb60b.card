@@ -1,0 +1,11 @@
+(card "Delighted Halfling"
+  (oracle-id "f9d3b046-0b95-4103-a630-4b3fb88bb60b")
+  (cost {G})
+  (types creature)
+  (subtypes halfling citizen)
+  (pt 1 2)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :only (and (supertype legendary) spell) :rider ((and (supertype legendary) spell) (cant-be-countered)))))

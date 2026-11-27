@@ -1,0 +1,5 @@
+name: Amzu, Swarm's Hunger
+oracle_id: 6777863c-e52c-4a7c-b8d2-a16b1438b3d2
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If multiple cards leave your graveyard at the same time, Amzu, Swarm's Hunger's ability will trigger only once.

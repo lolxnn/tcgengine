@@ -1,0 +1,20 @@
+name: Jennifer Walters // The Sensational She-Hulk
+oracle_id: c867a778-97ef-4872-b890-b088b96a1281
+layout: modal_dfc
+faces: 2
+face 1: Jennifer Walters
+  mana_cost: {1}{W}
+  type_line: Legendary Creature — Human Advisor Hero
+  power/toughness: 2/3
+  oracle_text:
+    Your opponents can't cast spells during your turn.
+    {3}{G}{W}{W}: Transform Jennifer Walters. Activate only as a sorcery.
+face 2: The Sensational She-Hulk
+  mana_cost: {3}{G}{W}{W}
+  type_line: Legendary Creature — Gamma Hero
+  power/toughness: 6/6
+  oracle_text:
+    Reach, trample
+    Your opponents can't cast spells during your turn.
+    Whenever a creature you control is dealt damage, you may have The Sensational She-Hulk deal that much damage to any target. Do this only once each turn.
+keywords: Reach, Transform, Trample

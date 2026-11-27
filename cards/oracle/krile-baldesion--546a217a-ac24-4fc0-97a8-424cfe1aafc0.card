@@ -1,0 +1,13 @@
+(card "Krile Baldesion"
+  (oracle-id "546a217a-ac24-4fc0-97a8-424cfe1aafc0")
+  (cost {W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dwarf wizard)
+  (pt 2 1)
+  ; Lifelink
+  (keyword lifelink)
+  ; Trace Aether — Whenever you cast a noncreature spell, you may return target creature card with mana value equal to that spell's mana value from your graveyard to your hand. Do this only once each turn.
+  (triggered (casts s (not creature) :by you) :do-once-each-turn
+    (target t (cards-in you graveyard (and creature (mana-value = (mana-value s)))))
+    (may :by you (move t :to hand))))

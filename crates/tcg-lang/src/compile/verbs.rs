@@ -547,11 +547,12 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (untap OBJECTS)
         //: Untap them (701.26b).
         "untap" => Verb::Untap(objs(0, cx)?),
-        //: (add-mana P MANA [:times N] [:only PRED])
+        //: (add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)])
         //: Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one
         //: mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one
         //: mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7). `:times`
-        //: adds it N times; `:only` restricts what it may be spent on (106.6).
+        //: adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching
+        //: PRED it's spent on gets the modifications (106.6: "and that spell can't be countered").
         "add-mana" => {
             let who = typed(0, &[Ty::Player], cx)?;
             let m = pos.get(1).ok_or_else(|| Error { message: "(add-mana P MANA)".into(), span: x.span() })?;
@@ -623,7 +624,22 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 Some(q) => Some(pred(q, cx)?),
                 None => None,
             };
-            Verb::AddMana { who, mana, times, only }
+            // :rider (PRED MOD…): what a spell matching PRED this mana is spent on gets.
+            let rider = match named.get("rider").copied().flatten() {
+                Some(q) => {
+                    let ql = list(q, ":rider (PRED MOD…)")?;
+                    let (p, ms) = ql
+                        .split_first()
+                        .ok_or_else(|| Error { message: ":rider (PRED MOD…)".into(), span: q.span() })?;
+                    let p = pred(p, cx)?;
+                    let saved = cx.it.replace(Ty::Object);
+                    let mods = ms.iter().map(|m| super::mods::modification(m, cx)).collect::<Result<Vec<_>, _>>();
+                    cx.it = saved;
+                    Some((p, mods?))
+                }
+                None => None,
+            };
+            Verb::AddMana { who, mana, times, only, rider }
         }
         other => return err(x, format!("unknown statement `{other}`")),
     })

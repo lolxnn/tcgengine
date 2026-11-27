@@ -1,0 +1,7 @@
+name: Terrasymbiosis
+oracle_id: 4ac94586-3ac7-4ade-af31-ad0d0e3ffc4a
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever you put one or more +1/+1 counters on a creature you control, you may draw that many cards. Do this only once each turn.

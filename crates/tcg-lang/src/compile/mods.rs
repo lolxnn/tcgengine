@@ -63,7 +63,11 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             // silently dropped (Voq's menace, found by XMage).
             for (m, src) in except.iter().zip(l.get(3..).unwrap_or(&[])) {
                 let ok = match m {
-                    Mod::AddSubtypes(_) | Mod::AddTypes(_) | Mod::RemoveSupertypes(_) | Mod::GrantOwn(_) => true,
+                    Mod::AddSubtypes(_)
+                    | Mod::AddTypes(_)
+                    | Mod::RemoveSupertypes(_)
+                    | Mod::GrantOwn(_)
+                    | Mod::NoManaCost => true,
                     Mod::SetBasePt(Expr::Int(_), Expr::Int(_)) => true,
                     Mod::AddAbility(a) => match a.as_ref() {
                         Ability::Keyword(_, es) => es
@@ -96,6 +100,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             expect(&l[2], t, &[Ty::Int], "a number")?;
             Mod::CopyEntersWith(kind, n, p.map(|p| pred(p, cx)).transpose()?)
         }
+        //: (no-mana-cost)
+        //: A copy's exception only (`copy-of :except`, `create-token-copy :except`): it has no mana cost, so its
+        //: mana value is 0 (707.9b, 202.3a; embalm, eternalize).
+        "no-mana-cost" => Mod::NoManaCost,
         //: (grant-own NAME)
         //: Objects: each gains the ability this card declares as `(hidden NAME …)`, in layer 6 (613.1f).
         "grant-own" => {
@@ -518,6 +526,16 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             expect(a, t, &[Ty::Player, Ty::Players], "the goading player")?;
             Mod::Goaded(e)
         }
+        //: (must-attack-other-than PLAYERS)
+        //: Objects: these creatures attack each combat if able and attack a player other than PLAYERS if able
+        //: (508.1d), without being goaded (Kardur, Doomscourge). Each such effect is its own requirement.
+        "must-attack-other-than" => {
+            let a =
+                l.get(1).ok_or_else(|| Error { message: "(must-attack-other-than PLAYERS)".into(), span: x.span() })?;
+            let (e, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Player, Ty::Players], "players")?;
+            Mod::MustAttackOtherThan(e)
+        }
         //: (abilities-of OBJECTS [:kind activated|triggered|static|all])
         //: Objects: they have the abilities OBJECTS have, of that kind (default: all). Layer 6 (613.1f).
         //: (activated-abilities-of OBJECTS)
@@ -553,13 +571,16 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: Players: they may cast spells matching PRED (default: any) from the top of their library (601.3),
         //: which this doesn't reveal.
         "cast-from-top" => Mod::CastFromTop(pred_opt(l.get(1), cx)?),
-        //: (may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME])
+        //: (may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME] [:once])
         //: Objects (cards): the controller of the effect may cast them from ZONE (601.3). With `:cost`, only by
         //: paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of
         //: putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From
         //: exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3).
+        //: `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as
+        //: a card it covers is cast with it. Its set is read as it's used (611.2c).
         "may-cast" => {
-            let (_, named) = args(&l[1..], &["exile"]);
+            let (_, named) = args(&l[1..], &["exile", "once"]);
+            let once = named.contains_key("once");
             let label =
                 named.get("as").copied().flatten().map(|a| atom(a, "a cost name").map(str::to_string)).transpose()?;
             let from = zone(
@@ -574,8 +595,9 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 None => None,
             };
             match label {
+                Some(_) if once => return err(x, ":once with :as isn't supported"),
                 Some(label) => Mod::MayCastNamed { from, cost, exile: named.contains_key("exile"), label },
-                None => Mod::MayCast { from, cost, exile: named.contains_key("exile") },
+                None => Mod::MayCast { from, cost, exile: named.contains_key("exile"), once },
             }
         }
         //: (optional-cost (cost …) :as NAME [:opponent])

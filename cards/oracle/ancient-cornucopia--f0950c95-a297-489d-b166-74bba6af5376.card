@@ -1,0 +1,10 @@
+(card "Ancient Cornucopia"
+  (oracle-id "f0950c95-a297-489d-b166-74bba6af5376")
+  (cost {2}{G})
+  (types artifact)
+  ; Whenever you cast a spell that's one or more colors, you may gain 1 life for each of that spell's colors. Do this only once each turn.
+  ; (The spell's colors, as it last existed if it was countered: rulings.)
+  (triggered (casts s (not colorless) :by you) :do-once-each-turn
+    (may :by you (gain-life you (colors-among s))))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

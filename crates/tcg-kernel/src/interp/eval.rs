@@ -409,6 +409,16 @@ impl Game {
             Expr::You => Value::Player(ctx.you),
             Expr::Var(b) => env.get(b.0 as usize).cloned().unwrap_or_default(),
             Expr::Players => Value::Players(self.players_now()),
+            // 101.4: turn order, starting with that player.
+            Expr::PlayersFrom(p) => {
+                let mut all = self.players_now();
+                if let Some(&first) = ev(p).players().first()
+                    && let Some(i) = all.iter().position(|q| *q == first)
+                {
+                    all.rotate_left(i);
+                }
+                Value::Players(all)
+            }
             Expr::Opponents(of) => {
                 let me = ev(of).players();
                 Value::Players(self.players_now().into_iter().filter(|p| !me.contains(p)).collect())

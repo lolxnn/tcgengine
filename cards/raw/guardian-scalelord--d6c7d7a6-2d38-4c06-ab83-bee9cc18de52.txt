@@ -1,0 +1,11 @@
+name: Guardian Scalelord
+oracle_id: d6c7d7a6-2d38-4c06-ab83-bee9cc18de52
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Dragon
+power/toughness: 3/4
+oracle_text:
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn.)
+  Flying
+  Whenever this creature attacks, return target nonland permanent card with mana value X or less from your graveyard to the battlefield, where X is this creature's power.
+keywords: Flying, Backup

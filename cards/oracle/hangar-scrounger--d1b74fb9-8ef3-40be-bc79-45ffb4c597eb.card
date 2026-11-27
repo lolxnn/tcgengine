@@ -1,0 +1,12 @@
+(card "Hangar Scrounger"
+  (oracle-id "d1b74fb9-8ef3-40be-bc79-45ffb4c597eb")
+  (cost {2}{R})
+  (types creature)
+  (subtypes dwarf pilot)
+  (pt 2 1)
+  ; Backup 1
+  ; Whenever this creature becomes tapped, you may discard a card. If you do, draw a card.
+  (backup 1
+    (triggered (becomes-tapped x (is this))
+      (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+      (if paid (draw you 1)))))

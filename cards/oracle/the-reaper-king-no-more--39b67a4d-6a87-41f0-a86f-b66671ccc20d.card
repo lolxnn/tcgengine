@@ -1,0 +1,14 @@
+(card "The Reaper, King No More"
+  (oracle-id "39b67a4d-6a87-41f0-a86f-b66671ccc20d")
+  (cost {2/B}{2/R}{2/G})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes scarecrow)
+  (pt 3 3)
+  ; When The Reaper enters, put a -1/-1 counter on each of up to two target creatures.
+  (triggered (enters x (is this))
+    (target ts creature-permanent :up-to 2)
+    (put-counters ts -1/-1 1))
+  ; Whenever a creature an opponent controls with a -1/-1 counter on it dies, you may put that card onto the battlefield under your control. Do this only once each turn.
+  (triggered (dies x (and creature (controlled-by (opponents)) (counters -1/-1 >= 1))) :do-once-each-turn
+    (may :by you (move (new-object x) :to battlefield :under you))))

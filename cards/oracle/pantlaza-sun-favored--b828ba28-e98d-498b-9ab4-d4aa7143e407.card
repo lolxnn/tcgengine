@@ -1,0 +1,11 @@
+(card "Pantlaza, Sun-Favored"
+  (oracle-id "b828ba28-e98d-498b-9ab4-d4aa7143e407")
+  (cost {2}{R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dinosaur)
+  (pt 4 4)
+  ; Whenever Pantlaza or another Dinosaur you control enters, you may discover X, where X is that creature's toughness. Do this only once each turn.
+  ; (X as the ability resolves, as the creature last existed if it has left: ruling.)
+  (triggered (enters x (or (is this) (and (subtype dinosaur) (controlled-by you)))) :do-once-each-turn
+    (may :by you (discover (toughness x)))))

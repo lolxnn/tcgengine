@@ -1,0 +1,8 @@
+name: Chekov and McCoy
+oracle_id: 058a5b8b-08bc-4021-8a8b-8e149941e775
+layout: normal
+mana_cost: {3}{G}{U}
+type_line: Legendary Creature — Human Pilot Doctor
+power/toughness: 3/3
+oracle_text:
+  Whenever you put one or more +1/+1 counters on Chekov and McCoy, you may draw that many cards. Do this only once each turn.

@@ -1,0 +1,11 @@
+name: Angel of Sanctions
+oracle_id: 3c49e98d-d33b-47fa-8b07-b38b367de2c7
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel
+power/toughness: 3/4
+oracle_text:
+  Flying
+  When this creature enters, you may exile target nonland permanent an opponent controls until this creature leaves the battlefield.
+  Embalm {5}{W} ({5}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Angel with no mana cost. Embalm only as a sorcery.)
+keywords: Flying, Embalm

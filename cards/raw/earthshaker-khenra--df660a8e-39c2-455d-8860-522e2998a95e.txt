@@ -1,0 +1,11 @@
+name: Earthshaker Khenra
+oracle_id: df660a8e-39c2-455d-8860-522e2998a95e
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Jackal Warrior
+power/toughness: 2/1
+oracle_text:
+  Haste
+  When this creature enters, target creature with power less than or equal to this creature's power can't block this turn.
+  Eternalize {4}{R}{R} ({4}{R}{R}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie Jackal Warrior with no mana cost. Eternalize only as a sorcery.)
+keywords: Haste, Eternalize

@@ -1,0 +1,11 @@
+(card "Chekov and McCoy"
+  (oracle-id "058a5b8b-08bc-4021-8a8b-8e149941e775")
+  (cost {3}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human pilot doctor)
+  (pt 3 3)
+  ; Whenever you put one or more +1/+1 counters on Chekov and McCoy, you may draw that many cards. Do this only once each turn.
+  (triggered (one-or-more (counters-put x (is this) :by you :kind +1/+1) :each-object :total n)
+    :do-once-each-turn
+    (may :by you (draw you n))))

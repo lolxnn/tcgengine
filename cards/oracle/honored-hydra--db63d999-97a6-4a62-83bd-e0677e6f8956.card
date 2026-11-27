@@ -1,0 +1,10 @@
+(card "Honored Hydra"
+  (oracle-id "db63d999-97a6-4a62-83bd-e0677e6f8956")
+  (cost {5}{G})
+  (types creature)
+  (subtypes snake hydra)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; Embalm {3}{G}
+  (keyword embalm {3}{G}))

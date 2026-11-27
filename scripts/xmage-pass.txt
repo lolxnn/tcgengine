@@ -91,6 +91,8 @@ abilities/keywords/EntwineTest.java::test_CastEntwine_FreeFromHand
 abilities/keywords/EntwineTest.java::test_CastEntwine_Normal
 abilities/keywords/EntwineTest.java::test_CastWithoutEntwine
 abilities/keywords/EntwineTest.java::test_ToothAndNail
+abilities/keywords/EternalizeTest.java::testEternalize
+abilities/keywords/EternalizeTest.java::testEternalizeAndFatalPush
 abilities/keywords/ExaltedTest.java::test_OwnAndGainAbilities
 abilities/keywords/ExaltedTest.java::test_StackedAbilityCounters
 abilities/keywords/FadingTest.java::testFadesAway
@@ -583,6 +585,11 @@ restriction/ReflectorMageTest.java::testReflectorMageAllowsOwnerToCastCreatureRe
 restriction/ReflectorMageTest.java::testReflectorMageRestrictionEffect
 rules/AttachmentTest.java::testAuraMoveFromGraveyardWithNoAttachableObject
 rules/AttachmentTest.java::testCastAuraIllegalTarget
+rules/DoThisOnlyOnceEachTurnTest.java::testAbilityCantTriggerSameTurn
+rules/DoThisOnlyOnceEachTurnTest.java::testAbilityFizzlesSameTurn
+rules/DoThisOnlyOnceEachTurnTest.java::testAbilityRefusedThenTriggers
+rules/DoThisOnlyOnceEachTurnTest.java::testAbilityTriggersNextTurn
+rules/DoThisOnlyOnceEachTurnTest.java::testOnduSpiritdancer
 rules/LegendRuleTest.java::testRegular
 rules/TriggerSourceSacrificedAsCostTest.java::test_CastTrigger_Normal
 rules/TriggerSourceSacrificedAsCostTest.java::test_CastTrigger_SourceSacrificedAsCost
@@ -605,8 +612,13 @@ single/afr/PortableHoleTest.java::opponentsPermanentisExiled
 single/afr/PortableHoleTest.java::opponentsPermanentisReturned
 single/afr/ProsperousInnkeeperTest.java::createTreasureToken
 single/afr/ProsperousInnkeeperTest.java::gainLife
+single/akh/AnnointedProcessionTest.java::createDoubleTokenOnEmbalm
+single/akh/AnnointedProcessionTest.java::createDoubleTokens
+single/akh/AnnointedProcessionTest.java::createTwoDoubleTokens
+single/akh/AnnointedProcessionTest.java::notTriggerWhenNotOwned
 single/akh/DecimatorBeetleTest.java::declineOptionalTargetWithDecimator
 single/akh/DecimatorBeetleTest.java::targetOpponentCreatureWithDecimator
+single/akh/HeartPiercerManticoreTest.java::test_Decline
 single/avr/ChampionOfLambholtTest.java::testThatEffectIsNotTriggeredByOpponentPlayer
 single/avr/ChampionOfLambholtTest.java::testThatEffectIsTriggeredByControllingPlayer
 single/avr/CraterhoofBehemothTest.java::test_simple
@@ -647,7 +659,11 @@ single/c18/TurntimberSowerTest.java::test_NonLandCardsMilled_NoTrigger
 single/c18/TurntimberSowerTest.java::test_OpponentLandCardsMilled_NoTrigger
 single/c18/VarchildBetrayerOfKjeldorTest.java::testGetControlEffect
 single/c18/VarchildBetrayerOfKjeldorTest.java::testOpponentGetsSurvivorTokens
+single/c19/ChainerNightmareAdeptTest.java::testChainer
+single/c19/ChainerNightmareAdeptTest.java::testChainerOpponent
 single/c21/AlibouAncientWitnessTest.java::test_scry2
+single/c21/IncarnationTechniqueTest.java::testCreatureInGraveyard
+single/c21/IncarnationTechniqueTest.java::testCreatureMilled
 single/c21/LivingLoreTest.java::testLivingLoreNotSharingExile
 single/c21/LivingLoreTest.java::testZCC
 single/clb/BattleAngelsOfTyrTest.java::test_MoreLands_CreatesTreasure
@@ -782,6 +798,7 @@ single/hob/AzogMoriasRuinTest.java::test_OnlyYouHaveArmy_OpponentCreatesToken
 single/hob/AzogMoriasRuinTest.java::test_OpponentCreature_OpponentAmasses
 single/hob/AzogMoriasRuinTest.java::test_OwnCreature_YouAmassAndDraw
 single/hob/AzogMoriasRuinTest.java::test_PowerAsItLastExisted
+single/hou/ChampionOfWitsTest.java::testEternalize
 single/ice/OathOfLimDulTest.java::test_1Sacrifice1Discard_NoOther
 single/ice/OathOfLimDulTest.java::test_3Discard
 single/ice/OathOfLimDulTest.java::test_3Sacrifice
@@ -1222,6 +1239,7 @@ single/tsp/PhantomWurmTest.java::test_BlockedByAnotherPhantom_ThenBolt
 single/tsp/PhantomWurmTest.java::test_Blocked_FirstStrike_ThenBolt
 single/tsp/PhantomWurmTest.java::test_Blocked_ThenBolt
 single/tsp/PhantomWurmTest.java::test_Bolt_ThenBolt
+single/tsp/PhantomWurmTest.java::test_DoubleStrike
 single/tsp/WeatherseedTotemTest.java::testCreature
 single/tsp/WeatherseedTotemTest.java::testNonCreature
 single/uds/PhyrexianNegatorTest.java::test_Trigger_Combat
@@ -1245,6 +1263,7 @@ single/woe/GracefulTakedownTest.java::twoCreaturesDealingDamage
 single/woe/HeartflameDuelistTest.java::lifelinkOnPermanent
 single/woe/HeartflameDuelistTest.java::lifelinkOnPlayer
 single/woe/ThePrincessTakesFlightTest.java::test_SimplePlay
+single/woe/ThePrincessTakesFlightTest.java::test_TokenCopy
 single/wth/UrborgStalkerTest.java::test_OpponentUpkeep
 single/wth/UrborgStalkerTest.java::test_YourUpkeep
 single/wwk/TerastodonTest.java::testAmountTokens
@@ -1267,6 +1286,9 @@ triggers/BatwingBrumeTest.java::testOnlyBlackManaWasPaidCard
 triggers/BatwingBrumeTest.java::testWhiteAndBlackManaWasPaidCard
 triggers/BecomesTargetTriggerTest.java::testBattleMammothSameTarget
 triggers/BecomesTargetTriggerTest.java::testBattleMammothSeparateTargets
+triggers/BecomesTargetTriggerTest.java::testGlyphKeeperCountersFirstSpell
+triggers/BecomesTargetTriggerTest.java::testGlyphKeeperCountersFirstSpellButNotSecondSpell
+triggers/BecomesTargetTriggerTest.java::testGlyphKeeperCountersFirstSpellEachTurn
 triggers/BecomesTheTargetTest.java::testWillbreakerAbility
 triggers/BlocksAllTriggeredAbilityTest.java::test_Filter_PerimeterCaptain
 triggers/BonecladNecromancerTest.java::testBonecladNecromancerCanExileCreaturesFromOtherGraveyard
@@ -1294,6 +1316,8 @@ triggers/HoodedAssassinTest.java::testFirstTriggeredAbility
 triggers/JourneyToNowhereTest.java::testTargetGetsExiled
 triggers/JourneyToNowhereTest.java::testTargetGetsExiledAndDoesNeverReturn
 triggers/JourneyToNowhereTest.java::testTargetGetsExiledAndReturns
+triggers/KardurDoomscourgeAndKithkinMourncallerTest.java::testKDRemovedFromCombatViaRegenerateAbility
+triggers/KardurDoomscourgeAndKithkinMourncallerTest.java::testSuccessfulKDTrigger
 triggers/MelekIzzetParagonTest.java::testCopyZenith
 triggers/OblivionRingTest.java::testFirstTriggeredAbility
 triggers/OblivionRingTest.java::testReturningHangarbackWalker

@@ -1,0 +1,16 @@
+(card "Kardur, Doomscourge"
+  (oracle-id "bc14356c-3a1a-47af-9a6e-2b449de0331f")
+  (cost {2}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes demon berserker)
+  (pt 4 3)
+  ; When Kardur enters, until your next turn, creatures your opponents control attack each combat if able and attack a player other than you if able.
+  ; (Not goaded; it applies to creatures that come under their control later too, 611.2c, ruling.)
+  (triggered (enters x (is this))
+    (effect :until-your-next-turn
+      (affect (permanents (and creature (controlled-by (opponents)))) (must-attack-other-than you))))
+  ; Whenever an attacking creature dies, each opponent loses 1 life and you gain 1 life.
+  (triggered (dies x (and creature attacking))
+    (together (for-each o (opponents) (lose-life o 1)))
+    (gain-life you 1)))

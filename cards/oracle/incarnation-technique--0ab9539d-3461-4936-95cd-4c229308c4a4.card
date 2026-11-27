@@ -1,0 +1,12 @@
+(card "Incarnation Technique"
+  (oracle-id "0ab9539d-3461-4936-95cd-4c229308c4a4")
+  (cost {4}{B})
+  (types sorcery)
+  ; Demonstrate
+  (keyword demonstrate)
+  ; Mill five cards, then return a creature card from your graveyard to the battlefield.
+  ; (Any creature card there, not only a milled one, ruling.)
+  (spell
+    (mill you 5)
+    (choose c (cards-in you graveyard creature) :by you)
+    (move c :to battlefield)))

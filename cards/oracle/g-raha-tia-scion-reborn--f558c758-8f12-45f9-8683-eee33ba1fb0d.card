@@ -1,0 +1,19 @@
+(card "G'raha Tia, Scion Reborn"
+  (oracle-id "f558c758-8f12-45f9-8683-eee33ba1fb0d")
+  (cost {W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes cat wizard)
+  (pt 2 3)
+  ; Lifelink
+  (keyword lifelink)
+  ; Throw Wide the Gates — Whenever you cast a noncreature spell, you may pay X life, where X is that spell's mana value. If you do, create a 1/1 colorless Hero creature token and put X +1/+1 counters on it. Do this only once each turn.
+  ; (The `may` around the payment is the "do this"; the spell's mana value as it last existed if it
+  ; has left the stack: rulings.)
+  (triggered (casts s (not creature) :by you) :do-once-each-turn
+    (let n (mana-value s))
+    (may :by you
+      (as paid (pay (cost (pay-life n)) :by you))
+      (if paid
+        (as h (create-tokens 1 (token "Hero" (types creature) (subtypes hero) (pt 1 1))))
+        (put-counters h +1/+1 n)))))

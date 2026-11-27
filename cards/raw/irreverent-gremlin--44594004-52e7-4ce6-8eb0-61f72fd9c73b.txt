@@ -1,0 +1,10 @@
+name: Irreverent Gremlin
+oracle_id: 44594004-52e7-4ce6-8eb0-61f72fd9c73b
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Gremlin
+power/toughness: 2/2
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Whenever another creature you control with power 2 or less enters, you may discard a card. If you do, draw a card. Do this only once each turn.
+keywords: Menace

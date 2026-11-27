@@ -1,0 +1,13 @@
+(card "Protean Hulk"
+  (oracle-id "10180e2f-90c5-4d41-ba44-16b14948f923")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 6 6)
+  ; When this creature dies, search your library for any number of creature cards with total mana value 6 or less, put them onto the battlefield, then shuffle.
+  ; (The search verb, with the total: 701.23; {X} in a mana cost is 0 there, ruling.)
+  (triggered (dies x (is this))
+    (choose c (cards-in (can-search you) library creature) :by you
+      :up-to (count (cards-in you library creature)) :total-mana-value-at-most 6 :hidden)
+    (move c :to battlefield)
+    (shuffle you)))

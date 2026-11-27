@@ -62,6 +62,16 @@ impl Game {
                 }
                 self.state.open_scope();
                 c.stage = 1;
+                // A one-spell permission is used up by casting a card it covers (rolled back with
+                // the cast if it's abandoned).
+                if c.ability.is_none()
+                    && c.trigger.is_none()
+                    && let Some(id) = self.once_permission(c.player, c.from)
+                {
+                    let batch = self.state.new_batch();
+                    let env = self.state.envelope(batch, Cause::Procedure, Event::EndEffect { id });
+                    let _ = self.state.apply(&self.db, env);
+                }
                 let face_down = c.ability.is_none() && c.mode.as_ref().is_some_and(|m| m.face_down);
                 // 716.3b: an Adventure's spell is the Adventure's own; 712.8a: a back face's, its own.
                 let other = match c.mode.as_ref().map(|m| m.face) {
@@ -483,6 +493,17 @@ impl Game {
                         };
                         let taken: Vec<PlayerId> = c.picked.iter().filter_map(whose).collect();
                         among.retain(|x| whose(x).is_none_or(|p| !taken.contains(&p)));
+                    }
+                    // "Any number of target … with total mana value N or less": not one that would
+                    // take the targets' total above N.
+                    if let Some((kind, cap)) = &t.total {
+                        let cap = self.eval(ctx, &env, cap).int();
+                        let v = |x: &TargetChoice| match x {
+                            TargetChoice::Object(o) => self.total_value(*kind, *o),
+                            TargetChoice::Player(_) => 0,
+                        };
+                        let sum: i64 = c.picked.iter().map(v).sum();
+                        among.retain(|x| sum + v(x) <= cap);
                     }
                     // "another target" (115.3): not what the named earlier slots chose.
                     if !t.other_than.is_empty() {
@@ -961,5 +982,26 @@ impl Game {
             }
         }
         0
+    }
+}
+
+impl Game {
+    /// The oldest effect giving `p` a one-spell permission (`may-cast … :once`) to cast `card`
+    /// from where it is (611.2c: its set is read now).
+    fn once_permission(&self, p: PlayerId, card: ObjectId) -> Option<u32> {
+        let zone = self.state.object(card)?.zone;
+        self.state.effects().iter().find_map(|e| {
+            (e.ctx.you == p
+                && e.rules.iter().any(|r| match r {
+                    tcg_ir::Rule::Affect { set, mods } => {
+                        mods.iter().any(|m| {
+                            matches!(m, tcg_ir::Mod::MayCast { from, once: true, .. }
+                                if crate::interp::zone_of(*from) == zone)
+                        }) && self.eval(e.ctx, &e.env, set).objects().contains(&card)
+                    }
+                    _ => false,
+                }))
+            .then_some(e.id)
+        })
     }
 }

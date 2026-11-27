@@ -300,6 +300,9 @@ pub struct Restriction {
     pub only: tcg_ir::Pred,
     pub this: ObjectId,
     pub you: PlayerId,
+    /// 106.6: what a spell matching it that this mana is spent on gets ("that spell can't be
+    /// countered").
+    pub rider: Option<(tcg_ir::Pred, Vec<tcg_ir::Mod>)>,
 }
 
 /// 106.3: what produced a unit of mana (a spell, or an ability's source), as it was then: what

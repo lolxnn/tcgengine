@@ -1,0 +1,12 @@
+(card "Timeless Witness"
+  (oracle-id "a52a06aa-56fc-4845-bbcd-a54f16369b34")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 1)
+  ; When this creature enters, return target card from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard any))
+    (move t :to hand))
+  ; Eternalize {5}{G}{G}
+  (keyword eternalize {5}{G}{G}))

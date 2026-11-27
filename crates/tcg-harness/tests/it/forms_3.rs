@@ -2321,3 +2321,35 @@ fn this_game_counts_earlier_turns() {
     cast(&mut d, P0, "Test Sun", &[]);
     assert_eq!(format!("{:?}", d.game.outcome()), format!("{:?}", Some(Outcome::Win(P0))));
 }
+
+/// `(may-cast :from graveyard :once)`: one spell; casting one ends it, another permission gives
+/// another (Chainer, Nightmare Adept's rulings).
+/// CR: 601.3, 611.2c
+#[test]
+fn a_one_spell_permission_is_used_up() {
+    let src = "(card \"Test Chain\" (cost {0}) (types artifact) (activated (cost) \
+        (effect :end-of-turn (affect (cards-in you graveyard creature) (may-cast :from graveyard :once)))))\n\
+        (card \"Test Bear\" (cost {0}) (types creature) (pt 2 2))";
+    let me = Spec { battlefield: vec!["Test Chain"], graveyard: vec!["Test Bear", "Test Bear"], ..Spec::default() };
+    let mut d = two(src, me, side(vec![], vec![]));
+    let chain = perm(&d, "Test Chain");
+    let bears = |d: &Driver| -> Vec<ObjectId> {
+        d.game.view(Audience::Omniscient).players[0]
+            .graveyard
+            .iter()
+            .filter(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Test Bear"))
+            .map(|o| o.id)
+            .collect()
+    };
+    let castable = |d: &Driver| bears(d).iter().filter(|&&b| legal(d).contains(&Response::Cast(b))).count();
+    assert_eq!(castable(&d), 0);
+    activate(&mut d, P0, chain, &[]);
+    assert_eq!(castable(&d), 2, "either may be cast");
+    let first = bears(&d)[0];
+    d.answer(Response::Cast(first));
+    d.pay(vec![]);
+    d.pass_until(settled);
+    assert_eq!(castable(&d), 0, "the permission is used up");
+    activate(&mut d, P0, chain, &[]);
+    assert_eq!(castable(&d), 1, "another permission, another spell");
+}

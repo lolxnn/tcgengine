@@ -1,0 +1,15 @@
+(card "Druid of Purification"
+  (oracle-id "5bb32efd-9e58-4021-bbda-4ffccfa1d601")
+  (cost {3}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 2 3)
+  ; When this creature enters, starting with you, each player may choose an artifact or enchantment you don't control. Destroy each permanent chosen this way.
+  ; (In turn order from you, each knowing the earlier choices; the same one may be chosen again;
+  ; then destroyed at once, ruling.)
+  (triggered (enters x (is this))
+    (as chosen
+      (for-each p (players-from you)
+        (choose c (permanents (and (or artifact enchantment) (not (controlled-by you)))) :by p :up-to 1)
+        (yield c)))
+    (destroy chosen)))

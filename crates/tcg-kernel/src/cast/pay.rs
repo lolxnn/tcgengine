@@ -490,6 +490,7 @@ impl Game {
                 };
                 let (c, event) = (mana[unit].color, Event::SpendMana { player, unit: unit as u32 });
                 let source = mana[unit].source.clone();
+                let rider = mana[unit].only.as_ref().and_then(|r| r.rider.clone().map(|x| (x, r.this, r.you)));
                 // Colored first, then a Phyrexian symbol of that color (only its color or life
                 // pays it, so this is never worse than paying generic), then generic.
                 let phyrexian = f.parts.iter().position(|(_, p)| match p {
@@ -525,6 +526,27 @@ impl Game {
                         .is_some_and(|o| o.zone == Zone::Stack && o.instance != crate::state::NO_INSTANCE)
                 {
                     events.push(Event::ManaSpentOn { object: spell, color: c, source });
+                    // 106.6: "… and that spell can't be countered": for as long as it's that spell.
+                    if let Some(((when, mods), this, you)) = rider
+                        && self.matches(Ctx { this, you, it: None }, &[], spell, &when)
+                    {
+                        events.push(Event::CreateEffect {
+                            source: this,
+                            card: None,
+                            controller: you,
+                            duration: tcg_ir::Duration::Forever,
+                            // (The set names the spell, bound: a rule effect's set is read again, 611.2c.)
+                            rules: alloc::vec![tcg_ir::Rule::Affect { set: tcg_ir::Expr::Var(tcg_ir::Bind(0)), mods }],
+                            sets: alloc::vec![alloc::vec![spell]],
+                            players: alloc::vec![Vec::new()],
+                            env: alloc::vec![Value::Object(spell)],
+                            x: 0,
+                            grant_args: Vec::new(),
+                            follows: None,
+                            id: None,
+                            copied: None,
+                        });
+                    }
                 }
                 Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
             }

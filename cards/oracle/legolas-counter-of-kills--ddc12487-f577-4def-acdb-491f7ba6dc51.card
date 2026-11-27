@@ -1,0 +1,15 @@
+(card "Legolas, Counter of Kills"
+  (oracle-id "ddc12487-f577-4def-acdb-491f7ba6dc51")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf archer)
+  (pt 2 3)
+  ; Reach
+  (keyword reach)
+  ; Whenever you scry, if Legolas is tapped, you may untap it. Do this only once each turn.
+  (triggered (acts p you :action scry) :if (holds this tapped) :do-once-each-turn
+    (may :by you (untap this)))
+  ; Whenever a creature an opponent controls dies, put a +1/+1 counter on Legolas.
+  (triggered (dies x (and creature (controlled-by (opponents))))
+    (put-counters this +1/+1 1)))

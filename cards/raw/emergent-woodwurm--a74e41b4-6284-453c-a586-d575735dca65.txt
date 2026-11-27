@@ -1,0 +1,10 @@
+name: Emergent Woodwurm
+oracle_id: a74e41b4-6284-453c-a586-d575735dca65
+layout: normal
+mana_cost: {6}{G}
+type_line: Creature — Wurm
+power/toughness: 4/4
+oracle_text:
+  Backup 3 (When this creature enters, put three +1/+1 counters on target creature. If that's another creature, it gains the following ability until end of turn.)
+  Whenever this creature attacks, look at the top X cards of your library, where X is its power. You may put a permanent card with mana value X or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+keywords: Backup

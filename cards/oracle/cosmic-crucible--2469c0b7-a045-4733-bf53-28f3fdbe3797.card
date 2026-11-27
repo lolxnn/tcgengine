@@ -1,0 +1,12 @@
+(card "Cosmic Crucible"
+  (oracle-id "2469c0b7-a045-4733-bf53-28f3fdbe3797")
+  (cost {4}{G}{U})
+  (types enchantment)
+  ; At the beginning of your first main phase, add four mana in any combination of colors.
+  (triggered (step-begins precombat-main :of you)
+    (for-each i 4 (add-mana you (one-of W U B R G))))
+  ; Whenever you cast a noncreature spell, you may copy it. You may choose new targets for the copy. Do this only once each turn.
+  (triggered (casts s (not creature) :by you) :do-once-each-turn
+    (may :by you
+      (as c (copy-spell s))
+      (choose-new-targets c))))
