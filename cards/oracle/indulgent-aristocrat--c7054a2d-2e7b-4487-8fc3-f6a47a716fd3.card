@@ -1,0 +1,11 @@
+(card "Indulgent Aristocrat"
+  (oracle-id "c7054a2d-2e7b-4487-8fc3-f6a47a716fd3")
+  (cost {B})
+  (types creature)
+  (subtypes vampire noble)
+  (pt 1 1)
+  ; Lifelink
+  (keyword lifelink)
+  ; {2}, Sacrifice a creature: Put a +1/+1 counter on each Vampire you control.
+  (activated (cost {2} (sacrifice s (permanents (and creature (controlled-by you)))))
+    (put-counters (permanents (and (subtype vampire) (controlled-by you))) +1/+1 1)))

@@ -1,0 +1,10 @@
+(card "Worldsoul's Rage"
+  (oracle-id "3b6ef144-bb98-4686-9718-204f1c3cf020")
+  (cost {X}{R}{G})
+  (types sorcery)
+  ; Worldsoul's Rage deals X damage to any target. Put up to X land cards from your hand and/or graveyard onto the battlefield tapped.
+  (spell
+    (target t any-target)
+    (damage this x t)
+    (choose ls (union (cards-in you hand land) (cards-in you graveyard land)) :by you :up-to x)
+    (move ls :to battlefield :tapped)))

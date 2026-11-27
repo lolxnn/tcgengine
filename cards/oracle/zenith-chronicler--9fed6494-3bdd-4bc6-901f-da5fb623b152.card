@@ -1,0 +1,9 @@
+(card "Zenith Chronicler"
+  (oracle-id "9fed6494-3bdd-4bc6-901f-da5fb623b152")
+  (cost {2})
+  (types artifact creature)
+  (subtypes phyrexian construct)
+  (pt 3 1)
+  ; Whenever a player casts their first multicolored spell each turn, each other player draws a card.
+  (triggered (casts s multicolored :by (players) :caster q) :nth 1
+    (for-each p (except (players) q) (draw p 1))))

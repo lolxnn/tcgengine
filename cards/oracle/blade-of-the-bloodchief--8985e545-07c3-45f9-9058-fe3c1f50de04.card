@@ -1,0 +1,13 @@
+(card "Blade of the Bloodchief"
+  (oracle-id "8985e545-07c3-45f9-9058-fe3c1f50de04")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever a creature dies, put a +1/+1 counter on equipped creature. If equipped creature is a Vampire, put two +1/+1 counters on it instead.
+  ; (The creature equipped as the ability resolves: ruling.)
+  (triggered (dies x creature)
+    (if (holds (enchanted) (subtype vampire))
+      (put-counters (enchanted) +1/+1 2)
+      :else (put-counters (enchanted) +1/+1 1)))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

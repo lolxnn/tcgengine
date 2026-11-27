@@ -8,4 +8,4 @@
   (triggered (enters x (is this))
     (target ts any-target :any-number :min 1 :divide 4)
     (as paid (pay (cost (sacrifice a (permanents (and artifact (controlled-by you))))) :by you :optional))
-    (if paid (for-each t ts (damage this (share ts t) t)))))
+    (if paid (together (for-each t ts (damage this (share ts t) t))))))

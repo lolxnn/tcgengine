@@ -1,0 +1,9 @@
+name: Teferi's Time Twist
+oracle_id: f5479d4f-bc4b-4452-a944-41be623f8367
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): A creature returned to the battlefield this way enters the battlefield with one +1/+1 counter if it would otherwise enter with no +1/+1 counters.
+- 2019-05-03 (wotc): Auras attached to the exiled permanent will be put into their owners’ graveyards. Equipment attached to the exiled permanent will become unattached and remain on the battlefield. Any counters on the exiled permanent will cease to exist. Once the exiled permanent returns, it’s considered a new object with no relation to the object that it was.
+- 2019-05-03 (wotc): If a token is exiled this way, it will cease to exist and won’t return to the battlefield.
+- 2019-05-03 (wotc): The permanent returns untapped unless another effect causes it to enter the battlefield tapped.
+- 2019-05-03 (wotc): To determine whether the entering permanent is entering as a creature, consider any effects that will modify that permanent’s characteristics once it’s on the battlefield, including that permanent’s own abilities that affect only itself and effects from other objects.

@@ -1,0 +1,10 @@
+name: Beamtown Beatstick
+oracle_id: 035e33ab-adfe-4831-bdbc-52f4ddc7ffe8
+layout: normal
+mana_cost: {R}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+0 and has menace. (It can't be blocked except by two or more creatures.)
+  Whenever equipped creature deals combat damage to a player or battle, create a Treasure token.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Treasure, Equip

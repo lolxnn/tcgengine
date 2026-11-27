@@ -1,0 +1,7 @@
+name: Wrecking Ball Arm
+oracle_id: 9f48cb32-46be-4c47-b558-2ea359efdd9b
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Effects that modify the creature's power and/or toughness without setting base power and/or toughness will apply to the creature no matter when they started to take effect. The same is true for counters that change its power and/or toughness and effects that switch its power and toughness.
+- 2025-06-06 (wotc): Once a creature equipped with Wrecking Ball Arm has been blocked, changing the blocking creature's power to 2 or less won't cause the creature to become unblocked.
+- 2025-06-06 (wotc): Wrecking Ball Arm overwrites all previous effects that set the creature's base power and toughness to specific values. Any power- or toughness-setting effects that start to apply afterward will overwrite this effect.

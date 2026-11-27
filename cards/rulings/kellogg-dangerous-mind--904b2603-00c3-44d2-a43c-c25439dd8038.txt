@@ -1,0 +1,5 @@
+name: Kellogg, Dangerous Mind
+oracle_id: 904b2603-00c3-44d2-a43c-c25439dd8038
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): If you lose control of Kellogg before its last ability resolves, you won't gain control of the target creature at all.

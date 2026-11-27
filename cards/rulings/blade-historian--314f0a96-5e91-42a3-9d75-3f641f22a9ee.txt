@@ -1,0 +1,5 @@
+name: Blade Historian
+oracle_id: 314f0a96-5e91-42a3-9d75-3f641f22a9ee
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If Blade Historian leaves the battlefield after first-strike combat damage has been dealt but before regular combat damage (perhaps because it attacked and was destroyed by first-strike combat damage), attacking creatures you control will lose double strike. A creature without double strike won’t deal regular combat damage if it already dealt first-strike damage that turn.

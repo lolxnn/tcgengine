@@ -1,0 +1,15 @@
+(card "Powerbalance"
+  (oracle-id "8be368dc-6212-4627-989e-077eea78f30d")
+  (cost {R}{R})
+  (types enchantment)
+  ; Whenever an opponent casts a spell, you may reveal the top card of your library. If you do, you may cast that card without paying its mana cost if the two spells have the same mana value.
+  ; (The mana value of the spell that card would become, 601.3e and ruling; the opponent's spell
+  ; as it last existed, 608.2h.)
+  (triggered (casts s any :by (opponents))
+    (let n (mana-value s))
+    (may :by you
+      (let top (top-of-library you 1))
+      (reveal top)
+      (for-each c top
+        (if (holds c (as-spell (mana-value = n)))
+          (may :by you (play-free c :as-spell (mana-value = n))))))))

@@ -1,0 +1,6 @@
+name: Mirri, Weatherlight Duelist
+oracle_id: 60bc9cd2-2e03-4889-b1ef-fdab9a9a6d08
+source: Scryfall rulings API
+
+- 2017-08-25 (wotc): Tapping Mirri after creatures have attacked will not remove creatures from combat.
+- 2023-07-28 (wotc): While Mirri is tapped, there's no restriction on how many creatures can attack planeswalkers you control or battles you protect.

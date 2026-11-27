@@ -1,0 +1,12 @@
+(card "Wrecking Ball Arm"
+  (oracle-id "9f48cb32-46be-4c47-b558-2ea359efdd9b")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has base power and toughness 7/7 and can't be blocked by creatures with power 2 or less.
+  (static (affect (enchanted) (set-base-pt 7 7) (block-restriction (not (power <= 2)))))
+  ; Equip legendary creature {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (supertype legendary) (controlled-by you)))) (attach this t))
+  ; Equip {7}
+  (activated (cost {7}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

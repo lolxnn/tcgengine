@@ -1,0 +1,101 @@
+# n	oracle_id	name
+1	8d571129-9030-47e0-9624-a49fb63e5a1b	Ilharg, the Raze-Boar
+2	c715e525-fc3a-4cab-94a0-04e0a22a5013	Urban Evolution
+3	5bb32efd-9e58-4021-bbda-4ffccfa1d601	Druid of Purification
+4	be668c2d-71ea-4346-8980-1fbf5e4cbed3	Otherworldly Gaze
+5	a5da5ad6-4ed2-4041-a983-76a8c87fa109	Ivy Lane Denizen
+6	8985e545-07c3-45f9-9058-fe3c1f50de04	Blade of the Bloodchief
+7	2b4973cc-83b0-4986-a19e-b4252706527e	Icon of Ancestry
+8	c8cbf0ec-ec98-4cb3-8068-60e92bbd740d	Teval, the Balanced Scale
+9	2143f413-7baa-4fd6-a7ca-32f52bfa553f	Shadrix Silverquill
+10	169a26d2-7bc9-4403-9c92-98d4bd5ca4f3	Temple of the Dragon Queen
+11	46665089-aa3d-44c3-964d-6638dfbb5782	Essence Scatter
+12	904b2603-00c3-44d2-a43c-c25439dd8038	Kellogg, Dangerous Mind
+13	23d3e5fe-3f82-44cf-91a1-6646a12a0255	Echo of Eons
+14	79e69a91-d580-47fb-be76-1e32c50d2fa0	Great Divide Guide
+15	0c4e2c90-c17b-42cc-b4d7-cf75970fbe90	Staff of the Storyteller
+16	44036bb5-f300-40bd-9180-6b246315d886	Haughty Djinn
+17	8be368dc-6212-4627-989e-077eea78f30d	Powerbalance
+18	20591a83-7138-4876-b088-035bd3788be3	Tamiyo's Journal
+19	f249db15-09fa-4a1c-9461-9ae803c219b6	Somberwald Sage
+20	f3654fbd-16a5-4953-84ac-534e8421032f	Champion of the Perished
+21	69aa6809-5468-413a-94c9-562e6de93957	Baird, Steward of Argive
+22	c7054a2d-2e7b-4487-8fc3-f6a47a716fd3	Indulgent Aristocrat
+23	82ea519f-0e14-43d3-bf46-a1c5352e9600	The Jolly Balloon Man
+24	fe8c2b7e-f80d-4acb-a976-edcf436a78a9	Kogla and Yidaro
+25	276eccd6-4a76-46e8-b604-94472e618115	Ghoulish Impetus
+26	10180e2f-90c5-4d41-ba44-16b14948f923	Protean Hulk
+27	c6bb3a58-131a-4d7b-8c07-173a7de23b06	Ghirapur Orrery
+28	19d8937e-23fb-4758-a306-0e7af9bb44c4	Aettir and Priwen
+29	633ad9e2-9f55-4a1c-9248-661ad4b0e1dc	Megrim
+30	a7b12df9-fddd-4cd4-8c09-d54a47867ab6	Diresight
+31	1690a782-9e54-4231-9a72-abae5ed7050c	Dread Presence
+32	ada2f380-bca7-4d64-9587-bab11c776ba8	Pemmin's Aura
+33	6d03971a-8365-449a-8fbe-07b5b9bb42dc	Prosperous Thief
+34	4b96c22a-0d5b-44fd-b326-5f3ffcc3917b	Deadpool, Trading Card
+35	da307ea2-4df7-4d6b-be0f-9dc6ac93db61	Baldur's Gate
+36	8d9bd4cc-564b-4fdf-9462-b4bb30583642	Fangs of Kalonia
+37	3c7ea603-c985-4107-806b-a467b5fcca36	Scholar of New Horizons
+38	fcdfe9d5-2743-4d3e-ab57-bf0f96beaa15	Aclazotz, Deepest Betrayal // Temple of the Dead
+39	eca32dcd-6845-433e-a631-ed1f0ee78f25	Imoti, Celebrant of Bounty
+40	c27e2d6f-498c-42d8-aa1a-ac6402bf3f9a	Gold-Forged Thopteryx
+41	05d7222b-cc08-4f1f-8e35-6058599572ba	Twilight Diviner
+42	2f807301-37df-4724-871a-08e3512b07b3	Burglar Rat
+43	2d4976d4-649c-4d42-ac5a-ada4b46a480c	Angrath's Marauders
+44	c3c802ba-dfbb-4f63-ae9a-e29c2e30013d	Jeskai Ascendancy
+45	035e33ab-adfe-4831-bdbc-52f4ddc7ffe8	Beamtown Beatstick
+46	b574c540-9f8a-4fd4-8809-d02c9b099ddc	Sea Gate
+47	0bb73c07-0220-4ba9-8d85-3c357c223833	Kabira Takedown // Kabira Plateau
+48	e77e8768-3ea8-44f9-aba6-1e023e006946	Artifact Mutation
+49	3f8e5ff1-af89-427e-924c-19a44f9a3788	Retreat to Kazandu
+50	8e1d261d-b8d3-4fb1-922d-47789854b5b3	Giant Adephage
+51	dae4815e-9025-4993-ab46-52a3f1a7219e	Thornbite Staff
+52	4b033a0a-c1ae-44d7-9662-72cbbfda024b	Aether Spellbomb
+53	d4fdacd7-3101-44e2-a880-dde7326137a4	Headless Rider
+54	f93c3468-5b1d-4fa7-a281-1009ea0f2062	Longshot, Rebel Bowman
+55	1ba92b64-d821-4c24-aed6-fc90d0c63c10	Wrathful Raptors
+56	515cee6a-a2e1-4eeb-8e1d-293724313b14	Chandra's Incinerator
+57	4eedf21c-0ad1-48da-a9fe-2ffdbf8371e9	Pain for All
+58	5446c92f-ff22-4e9b-a2f6-e64c8560c1e0	Zombie Master
+59	dde6bce5-8bbe-4866-b5aa-2c05c7d37241	Black Dragon Gate
+60	1869eb1e-7786-4fea-8a92-2bd839de47df	Flesh Duplicate
+61	3b6ef144-bb98-4686-9718-204f1c3cf020	Worldsoul's Rage
+62	5f1fdc23-9af0-41a1-aeba-7288f9642734	Mari, the Killing Quill
+63	ea750169-1f6f-40c2-96e9-55719e103a63	Throne of the God-Pharaoh
+64	a5852994-d816-4e62-8a03-254223714544	Final Parting
+65	62d7ed6e-c386-477e-b155-982c3790f842	Soul's Fire
+66	941a4b14-ea2a-4bd0-8cc2-d609f80df32c	Jwari Disruption // Jwari Ruins
+67	3f661b58-e8ca-412c-bdac-af151162de12	Prologue to Phyresis
+68	ebf7ce9b-9e5e-4557-9e28-76556997f0ee	Chulane, Teller of Tales
+69	f6bd2902-7f8b-419e-bbc7-bcab0c1b7e01	Impulse
+70	8ce74097-97b1-493d-9585-bd1336f95927	Ancient Bronze Dragon
+71	30d0d75f-e94c-460b-b957-9f1d655c0f65	Dwynen, Gilt-Leaf Daen
+72	fc7cda6f-7e5e-4a56-8d67-ffdea7edf269	Bred for the Hunt
+73	a6395447-677d-4c39-8eda-2d57e527c94e	Torrential Gearhulk
+74	93723b12-db34-4047-885e-8606415b1553	Ashiok, Dream Render
+75	6225a704-430a-4f56-ad87-0e8d87f285f5	Cursed Totem
+76	e6af56bf-bd78-4801-8f6e-033cdd68de3d	Undead Warchief
+77	143a269a-b9ee-48ba-bd7b-4aa46eb36778	Rakdos, Lord of Riots
+78	451e8ece-7389-4d52-8bc9-450cb5e53e6a	Ascend from Avernus
+79	b685757b-521e-4353-a233-97052359723d	Questing Beast
+80	314f0a96-5e91-42a3-9d75-3f641f22a9ee	Blade Historian
+81	e26f0fcd-d6d2-4e7b-82dd-711bc0b9dad3	Cryptothrall
+82	60bc9cd2-2e03-4889-b1ef-fdab9a9a6d08	Mirri, Weatherlight Duelist
+83	30367a59-a812-41d4-a451-80d9071dd4a4	Dusk Legion Duelist
+84	4566fb92-448e-4b3f-9045-9d74323c35d1	Wrenn and Realmbreaker
+85	9fed6494-3bdd-4bc6-901f-da5fb623b152	Zenith Chronicler
+86	1e2ee630-9d37-4396-ae18-697c1a3a4e62	Pip-Boy 3000
+87	b11c250c-f191-4c52-ba02-a9176f163447	Emiel the Blessed
+88	bdb94ccd-1bb5-4bb7-9539-e1b1c97c19c5	Pashalik Mons
+89	9f48cb32-46be-4c47-b558-2ea359efdd9b	Wrecking Ball Arm
+90	f5479d4f-bc4b-4452-a944-41be623f8367	Teferi's Time Twist
+91	5b3b5f6a-375e-4479-9384-a942eda83f9b	Gandalf the White
+92	c91b0dd5-4c63-49a5-95bf-c342b6ff2076	Vraska Joins Up
+93	5a73d439-bd78-42e1-90ae-eedd30536881	Nadir Kraken
+94	50b14338-9318-4327-a1dd-c0ef38903cc4	Skysovereign, Consul Flagship
+95	025939a0-424a-41bf-8fc9-2ef9ea5485f7	Fire Covenant
+96	ba11a517-1dbd-4797-9f5e-46ce0f6c77c0	Scene of the Crime
+97	93989dd7-2d3e-46e2-8e92-8d0479796087	Twinferno
+98	d565cd3d-68d4-4039-9e45-7e69e31d0ffb	Ugin's Labyrinth
+99	2a2ea189-b663-4f4a-bb23-ff7a4af25f71	Settle the Wreckage
+100	c4fa89c7-f00d-42ef-bd67-407a288cd054	Step Through

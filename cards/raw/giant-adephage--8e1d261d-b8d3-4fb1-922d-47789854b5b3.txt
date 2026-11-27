@@ -1,0 +1,10 @@
+name: Giant Adephage
+oracle_id: 8e1d261d-b8d3-4fb1-922d-47789854b5b3
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Insect
+power/toughness: 7/7
+oracle_text:
+  Trample
+  Whenever this creature deals combat damage to a player, create a token that's a copy of this creature.
+keywords: Trample

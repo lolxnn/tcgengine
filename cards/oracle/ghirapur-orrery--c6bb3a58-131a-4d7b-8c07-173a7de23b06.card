@@ -1,0 +1,10 @@
+(card "Ghirapur Orrery"
+  (oracle-id "c6bb3a58-131a-4d7b-8c07-173a7de23b06")
+  (cost {4})
+  (types artifact)
+  ; Each player may play an additional land on each of their turns.
+  (static (affect (players) (extra-land-drops 1)))
+  ; At the beginning of each player's upkeep, if that player has no cards in hand, that player draws three cards.
+  (triggered (step-begins upkeep)
+    :if (= (count (cards-in (active-player) hand)) 0)
+    (draw (active-player) 3)))

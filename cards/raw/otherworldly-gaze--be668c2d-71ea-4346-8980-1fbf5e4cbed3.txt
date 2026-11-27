@@ -1,0 +1,9 @@
+name: Otherworldly Gaze
+oracle_id: be668c2d-71ea-4346-8980-1fbf5e4cbed3
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Surveil 3. (Look at the top three cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  Flashback {1}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Surveil, Flashback

@@ -1,0 +1,9 @@
+(card "Prologue to Phyresis"
+  (oracle-id "3f661b58-e8ca-412c-bdac-af151162de12")
+  (cost {1}{U})
+  (types instant)
+  (spell
+    ; Each opponent gets a poison counter.
+    (put-counters (opponents) poison 1)
+    ; Draw a card.
+    (draw you 1)))

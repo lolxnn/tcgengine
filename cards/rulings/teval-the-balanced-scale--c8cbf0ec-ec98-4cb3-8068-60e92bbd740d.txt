@@ -1,0 +1,5 @@
+name: Teval, the Balanced Scale
+oracle_id: c8cbf0ec-ec98-4cb3-8068-60e92bbd740d
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If multiple cards leave your graveyard at the same time, Teval’s last ability will trigger only once.

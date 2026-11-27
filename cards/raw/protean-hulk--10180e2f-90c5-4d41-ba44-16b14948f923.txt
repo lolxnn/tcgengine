@@ -1,0 +1,8 @@
+name: Protean Hulk
+oracle_id: 10180e2f-90c5-4d41-ba44-16b14948f923
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Beast
+power/toughness: 6/6
+oracle_text:
+  When this creature dies, search your library for any number of creature cards with total mana value 6 or less, put them onto the battlefield, then shuffle.

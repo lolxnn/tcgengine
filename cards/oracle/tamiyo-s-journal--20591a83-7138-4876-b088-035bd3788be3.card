@@ -1,0 +1,13 @@
+(card "Tamiyo's Journal"
+  (oracle-id "20591a83-7138-4876-b088-035bd3788be3")
+  (cost {5})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes book)
+  ; At the beginning of your upkeep, investigate.
+  (triggered (step-begins upkeep :of you) (investigate))
+  ; {T}, Sacrifice three Clues: Search your library for a card, put that card into your hand, then shuffle.
+  (activated (cost (tap) (sacrifice s (permanents (and (subtype clue) (controlled-by you))) :count 3))
+    (search-any c you 1)
+    (move c :to hand)
+    (shuffle you)))

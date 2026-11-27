@@ -1,0 +1,10 @@
+name: Retreat to Kazandu
+oracle_id: 3f8e5ff1-af89-427e-924c-19a44f9a3788
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  Landfall — Whenever a land you control enters, choose one —
+  • Put a +1/+1 counter on target creature.
+  • You gain 2 life.
+keywords: Landfall

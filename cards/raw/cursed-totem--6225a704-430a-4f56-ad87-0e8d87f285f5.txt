@@ -1,0 +1,7 @@
+name: Cursed Totem
+oracle_id: 6225a704-430a-4f56-ad87-0e8d87f285f5
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Activated abilities of creatures can't be activated.

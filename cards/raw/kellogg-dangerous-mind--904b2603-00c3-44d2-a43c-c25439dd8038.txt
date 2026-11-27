@@ -1,0 +1,11 @@
+name: Kellogg, Dangerous Mind
+oracle_id: 904b2603-00c3-44d2-a43c-c25439dd8038
+layout: normal
+mana_cost: {1}{B}{R}
+type_line: Legendary Creature — Human Mercenary
+power/toughness: 3/2
+oracle_text:
+  First strike, haste
+  Whenever Kellogg attacks, create a Treasure token.
+  Sacrifice five Treasures: Gain control of target creature for as long as you control Kellogg. Activate only as a sorcery.
+keywords: First strike, Treasure, Haste

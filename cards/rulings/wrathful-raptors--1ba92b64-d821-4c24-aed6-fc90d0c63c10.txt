@@ -1,0 +1,8 @@
+name: Wrathful Raptors
+oracle_id: 1ba92b64-d821-4c24-aed6-fc90d0c63c10
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): "Any target that isn't a Dinosaur" means any non-Dinosaur creature, any planeswalker or battle, or any player (no matter how old they are).
+- 2023-11-10 (wotc): If Wrathful Raptors and one or more other Dinosaurs you control are dealt damage at the same time, Wrathful Raptors's ability triggers for itself and for each of those Dinosaurs, regardless of whether or not Wrathful Raptors was dealt lethal damage.
+- 2023-11-10 (wotc): If lethal damage is dealt to a Dinosaur you control while you control Wrathful Raptors, Wrathful Raptors's last ability still triggers.
+- 2023-11-10 (wotc): If multiple sources deal damage to a Dinosaur you control while you control Wrathful Raptors, most likely because multiple creatures blocked that Dinosaur, Wrathful Raptors's last ability triggers only once.

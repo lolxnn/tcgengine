@@ -1,0 +1,10 @@
+name: Scene of the Crime
+oracle_id: ba11a517-1dbd-4797-9f5e-46ce0f6c77c0
+layout: normal
+mana_cost: 
+type_line: Artifact Land — Clue
+oracle_text:
+  This land enters tapped.
+  {T}: Add {C}.
+  {T}, Tap an untapped creature you control: Add one mana of any color.
+  {2}, Sacrifice this land: Draw a card.

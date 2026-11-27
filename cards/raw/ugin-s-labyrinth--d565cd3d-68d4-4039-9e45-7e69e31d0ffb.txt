@@ -1,0 +1,10 @@
+name: Ugin's Labyrinth
+oracle_id: d565cd3d-68d4-4039-9e45-7e69e31d0ffb
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  Imprint — When this land enters, you may exile a colorless card with mana value 7 or greater from your hand.
+  {T}: Add {C}. If a card is exiled with this land, add {C}{C} instead.
+  {T}: Return the exiled card to its owner's hand.
+keywords: Imprint

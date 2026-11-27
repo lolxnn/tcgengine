@@ -1,0 +1,7 @@
+name: Megrim
+oracle_id: 633ad9e2-9f55-4a1c-9248-661ad4b0e1dc
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent discards a card, this enchantment deals 2 damage to that player.

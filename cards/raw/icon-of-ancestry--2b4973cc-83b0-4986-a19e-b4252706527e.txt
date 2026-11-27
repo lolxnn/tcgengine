@@ -1,0 +1,9 @@
+name: Icon of Ancestry
+oracle_id: 2b4973cc-83b0-4986-a19e-b4252706527e
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  As this artifact enters, choose a creature type.
+  Creatures you control of the chosen type get +1/+1.
+  {3}, {T}: Look at the top three cards of your library. You may reveal a creature card of the chosen type from among them and put it into your hand. Put the rest on the bottom of your library in a random order.

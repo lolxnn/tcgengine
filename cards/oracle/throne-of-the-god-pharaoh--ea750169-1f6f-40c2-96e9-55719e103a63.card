@@ -1,0 +1,10 @@
+(card "Throne of the God-Pharaoh"
+  (oracle-id "ea750169-1f6f-40c2-96e9-55719e103a63")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  ; At the beginning of your end step, each opponent loses life equal to the number of tapped creatures you control.
+  ; (Counted as the ability resolves: ruling 2017-04-18.)
+  (triggered (step-begins end :of you)
+    (let n (count (permanents (and creature tapped (controlled-by you)))))
+    (together (for-each p (opponents) (lose-life p n)))))

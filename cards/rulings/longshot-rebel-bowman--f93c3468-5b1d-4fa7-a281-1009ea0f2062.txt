@@ -1,0 +1,5 @@
+name: Longshot, Rebel Bowman
+oracle_id: f93c3468-5b1d-4fa7-a281-1009ea0f2062
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions. The mana value of the spell remains unchanged, no matter what the total cost to cast it was.

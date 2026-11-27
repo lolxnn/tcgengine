@@ -1,0 +1,7 @@
+name: Soul's Fire
+oracle_id: 62d7ed6e-c386-477e-b155-982c3790f842
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Target creature you control deals damage equal to its power to any target.

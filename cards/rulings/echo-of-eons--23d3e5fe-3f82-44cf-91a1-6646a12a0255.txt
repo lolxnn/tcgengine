@@ -1,0 +1,11 @@
+name: Echo of Eons
+oracle_id: 23d3e5fe-3f82-44cf-91a1-6646a12a0255
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): Echo of Eons won't be put into your graveyard until after it's finished resolving, which means it won't be shuffled into your library as part of its own effect.
+- 2025-06-06 (wotc): "Flashback [cost]" means "You may cast this card from your graveyard if the resulting spell is an instant or sorcery spell by paying [cost] rather than paying its mana cost" and "If the flashback cost was paid, exile this card instead of putting it anywhere else any time it would leave the stack."
+- 2025-06-06 (wotc): A spell cast using flashback will always be exiled afterward, whether it resolves, is countered, or leaves the stack in some other way.
+- 2025-06-06 (wotc): If a card with flashback is put into your graveyard during your turn, you can cast it if it's legal to do so before any other player can take any actions.
+- 2025-06-06 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost (such as a flashback cost) you're paying, add any cost increases, then apply any cost reductions. The mana value of the spell is determined only by its mana cost, no matter what the total cost to cast the spell was.
+- 2025-06-06 (wotc): You can cast a spell using flashback even if it was somehow put into your graveyard without having been cast.
+- 2025-06-06 (wotc): You must still follow any timing restrictions and permissions, including those based on the card's type. For instance, you can cast a sorcery using flashback only when you could normally cast a sorcery.

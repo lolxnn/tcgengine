@@ -1,0 +1,9 @@
+(card "Soul's Fire"
+  (oracle-id "62d7ed6e-c386-477e-b155-982c3790f842")
+  (cost {2}{R})
+  (types instant)
+  ; Target creature you control deals damage equal to its power to any target.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b any-target)
+    (damage a (power a) b)))

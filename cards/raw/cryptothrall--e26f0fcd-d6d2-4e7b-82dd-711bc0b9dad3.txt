@@ -1,0 +1,9 @@
+name: Cryptothrall
+oracle_id: e26f0fcd-d6d2-4e7b-82dd-711bc0b9dad3
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Construct
+power/toughness: 3/3
+oracle_text:
+  Protector — Other artifact creatures you control have hexproof.
+keywords: Protector

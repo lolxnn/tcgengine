@@ -1,0 +1,10 @@
+name: Gold-Forged Thopteryx
+oracle_id: c27e2d6f-498c-42d8-aa1a-ac6402bf3f9a
+layout: normal
+mana_cost: {W}{U}
+type_line: Artifact Creature — Dinosaur Thopter
+power/toughness: 1/3
+oracle_text:
+  Flying, lifelink
+  Each legendary permanent you control has ward {2}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+keywords: Flying, Lifelink

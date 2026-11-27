@@ -1,0 +1,8 @@
+(card "Urban Evolution"
+  (oracle-id "c715e525-fc3a-4cab-94a0-04e0a22a5013")
+  (cost {3}{G}{U})
+  (types sorcery)
+  ; Draw three cards. You may play an additional land this turn.
+  (spell
+    (draw you 3)
+    (effect :end-of-turn (affect you (extra-land-drops 1)))))

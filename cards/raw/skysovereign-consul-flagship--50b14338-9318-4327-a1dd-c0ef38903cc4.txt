@@ -1,0 +1,11 @@
+name: Skysovereign, Consul Flagship
+oracle_id: 50b14338-9318-4327-a1dd-c0ef38903cc4
+layout: normal
+mana_cost: {5}
+type_line: Legendary Artifact — Vehicle
+power/toughness: 6/5
+oracle_text:
+  Flying
+  Whenever Skysovereign enters or attacks, it deals 3 damage to target creature or planeswalker an opponent controls.
+  Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Flying, Crew

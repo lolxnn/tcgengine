@@ -1,0 +1,16 @@
+(card "Dread Presence"
+  (oracle-id "1690a782-9e54-4231-9a72-abae5ed7050c")
+  (cost {3}{B})
+  (types creature)
+  (subtypes nightmare)
+  (pt 3 3)
+  ; Whenever a Swamp you control enters, choose one —
+  ; • You draw a card and you lose 1 life.
+  ; • This creature deals 2 damage to any target and you gain 2 life.
+  (triggered (enters x (and land (subtype swamp) (controlled-by you)))
+    (choose-one
+      (mode (draw you 1) (lose-life you 1))
+      (mode
+        (target t any-target)
+        (damage this 2 t)
+        (gain-life you 2)))))

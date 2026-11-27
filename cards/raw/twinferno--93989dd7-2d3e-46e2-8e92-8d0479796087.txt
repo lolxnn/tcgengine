@@ -1,0 +1,9 @@
+name: Twinferno
+oracle_id: 93989dd7-2d3e-46e2-8e92-8d0479796087
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • When you cast your next instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+  • Target creature you control gains double strike until end of turn. (It deals both first-strike and regular combat damage.)

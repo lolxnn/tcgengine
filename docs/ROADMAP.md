@@ -193,6 +193,17 @@ the engine can express far more cards than are written.
    Sun and Trickster's Stratagem written (`position-from-top`). The XMage runner no longer spends a scripted card name
    on a slot only players can fill (Oblivion Sower). New rows: choosing creatures with a total power, the first
    activation of a kind each turn, an ability triggering as an event, a counter of a chosen kind.
+   **Ranks 2,490–2,729** (`edhrec-2490`, 2026-11-27): 90 of 100; conversion 585,000 tokens, blind check of 14 222,000,
+   149 scenarios of 70 cards (and Spitemare, already in the pool: one trigger for two blockers' damage) 230,000. The
+   blind check found: divided damage dealt target by target, not at once (608.2f: "one or more are dealt damage"
+   triggered twice; Fire Covenant and 8 cards in the pool, now in `together`, card-lint `divided-apart`); Torrential
+   Gearhulk refusing a split card's sorcery half (709.3, the aftermath ruling: `:as-spell any`); Rakdos, Lord of Riots,
+   whose "you" is whoever would cast it (109.5; blocked, a new row); and counters put on a card in exile seen as put on
+   an object (122.6: no more, in the trigger matcher). Built: `(damage-cant-be-prevented [:combat] [:source PRED])`
+   (615.12; closes `prose/combat-damage-cant-be-prevented`): Frenzied Baloth and Questing Beast
+   (`unpreventable-combat`; XMage's `ConditionalPreventionTest` 2 of 2). New rows: total mana value of a choice,
+   distinct targets across modes, exchanging text boxes, "entered from a graveyard" on a batch, searches an opponent's
+   own effects cause.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

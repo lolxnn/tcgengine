@@ -1,0 +1,5 @@
+name: Artifact Mutation
+oracle_id: e77e8768-3ea8-44f9-aba6-1e023e006946
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This spell is countered and you get no Saprolings if the artifact is an illegal target on resolution.

@@ -1,0 +1,12 @@
+name: Wrenn and Realmbreaker
+oracle_id: 4566fb92-448e-4b3f-9045-9d74323c35d1
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Legendary Planeswalker — Wrenn
+loyalty: 4
+oracle_text:
+  Lands you control have "{T}: Add one mana of any color."
+  +1: Up to one target land you control becomes a 3/3 Elemental creature with vigilance, hexproof, and haste until your next turn. It's still a land.
+  −2: Mill three cards. You may put a permanent card from among the milled cards into your hand.
+  −7: You get an emblem with "You may play lands and cast permanent spells from your graveyard."
+keywords: Mill

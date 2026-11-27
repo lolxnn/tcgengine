@@ -1,0 +1,5 @@
+name: Ugin's Labyrinth
+oracle_id: d565cd3d-68d4-4039-9e45-7e69e31d0ffb
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): In the rare case where more than one card is exiled with Ugin's Labyrinth's imprint ability (likely because the triggered ability was copied or the ability triggered a second time), its last ability will return all such cards to their owners' hands.

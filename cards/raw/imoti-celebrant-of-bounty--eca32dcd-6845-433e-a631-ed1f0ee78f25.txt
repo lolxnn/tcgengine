@@ -1,0 +1,10 @@
+name: Imoti, Celebrant of Bounty
+oracle_id: eca32dcd-6845-433e-a631-ed1f0ee78f25
+layout: normal
+mana_cost: {3}{G}{U}
+type_line: Legendary Creature — Snake Druid
+power/toughness: 3/1
+oracle_text:
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  Spells you cast with mana value 6 or greater have cascade.
+keywords: Cascade

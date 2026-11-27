@@ -1,0 +1,7 @@
+name: Final Parting
+oracle_id: a5852994-d816-4e62-8a03-254223714544
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Search your library for two cards. Put one into your hand and the other into your graveyard. Then shuffle.

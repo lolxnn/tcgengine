@@ -1,0 +1,8 @@
+(card "Essence Scatter"
+  (oracle-id "46665089-aa3d-44c3-964d-6638dfbb5782")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target creature spell.
+  (spell
+    (target s (spells creature))
+    (counter s)))

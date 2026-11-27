@@ -1,0 +1,9 @@
+(card "Diresight"
+  (oracle-id "a7b12df9-fddd-4cd4-8c09-d54a47867ab6")
+  (cost {2}{B})
+  (types sorcery)
+  ; Surveil 2, then draw two cards. You lose 2 life.
+  (spell
+    (surveil you 2)
+    (draw you 2)
+    (lose-life you 2)))

@@ -1,0 +1,16 @@
+(card "Twinferno"
+  (oracle-id "93989dd7-2d3e-46e2-8e92-8d0479796087")
+  (cost {1}{R})
+  (types instant)
+  ; Choose one —
+  ; • When you cast your next instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+  ; • Target creature you control gains double strike until end of turn.
+  (spell
+    (choose-one
+      (mode
+        (delayed (casts s (or instant sorcery) :by you) :once :this-turn
+          (as c (copy-spell s))
+          (choose-new-targets c)))
+      (mode
+        (target t (permanents (and creature (controlled-by you))))
+        (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))))

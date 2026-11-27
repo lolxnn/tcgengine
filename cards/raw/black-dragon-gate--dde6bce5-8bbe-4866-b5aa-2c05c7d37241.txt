@@ -1,0 +1,9 @@
+name: Black Dragon Gate
+oracle_id: dde6bce5-8bbe-4866-b5aa-2c05c7d37241
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  This land enters tapped.
+  As this land enters, choose a color other than black.
+  {T}: Add {B} or one mana of the chosen color.

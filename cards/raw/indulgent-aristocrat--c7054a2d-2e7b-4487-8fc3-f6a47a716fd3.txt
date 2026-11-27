@@ -1,0 +1,10 @@
+name: Indulgent Aristocrat
+oracle_id: c7054a2d-2e7b-4487-8fc3-f6a47a716fd3
+layout: normal
+mana_cost: {B}
+type_line: Creature — Vampire Noble
+power/toughness: 1/1
+oracle_text:
+  Lifelink
+  {2}, Sacrifice a creature: Put a +1/+1 counter on each Vampire you control.
+keywords: Lifelink

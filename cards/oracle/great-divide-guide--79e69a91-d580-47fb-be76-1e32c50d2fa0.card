@@ -1,0 +1,10 @@
+(card "Great Divide Guide"
+  (oracle-id "79e69a91-d580-47fb-be76-1e32c50d2fa0")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human scout ally)
+  (pt 2 3)
+  ; Each land and Ally you control has "{T}: Add one mana of any color."
+  (static
+    (affect (permanents (and (or land (subtype ally)) (controlled-by you)))
+      (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G)))))))

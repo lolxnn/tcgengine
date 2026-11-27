@@ -1,0 +1,7 @@
+name: Worldsoul's Rage
+oracle_id: 3b6ef144-bb98-4686-9718-204f1c3cf020
+layout: normal
+mana_cost: {X}{R}{G}
+type_line: Sorcery
+oracle_text:
+  Worldsoul's Rage deals X damage to any target. Put up to X land cards from your hand and/or graveyard onto the battlefield tapped.

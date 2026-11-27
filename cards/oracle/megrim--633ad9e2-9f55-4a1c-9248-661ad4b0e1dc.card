@@ -1,0 +1,7 @@
+(card "Megrim"
+  (oracle-id "633ad9e2-9f55-4a1c-9248-661ad4b0e1dc")
+  (cost {2}{B})
+  (types enchantment)
+  ; Whenever an opponent discards a card, this enchantment deals 2 damage to that player.
+  (triggered (discarded d (owned-by (opponents)))
+    (damage this 2 (owner-of d))))

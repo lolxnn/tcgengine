@@ -1,0 +1,9 @@
+name: Staff of the Storyteller
+oracle_id: 0c4e2c90-c17b-42cc-b4d7-cf75970fbe90
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, create a 1/1 white Spirit creature token with flying.
+  Whenever you create one or more creature tokens, put a story counter on this artifact.
+  {W}, {T}, Remove a story counter from this artifact: Draw a card.

@@ -1,0 +1,11 @@
+(card "Artifact Mutation"
+  (oracle-id "e77e8768-3ea8-44f9-aba6-1e023e006946")
+  (cost {R}{G})
+  (types instant)
+  ; Destroy target artifact. It can't be regenerated. Create X 1/1 green Saproling creature tokens, where X is that artifact's mana value.
+  ; (X is read from the artifact's last known information once it is destroyed, 608.2h.)
+  (spell
+    (target t (permanents artifact))
+    (destroy t :no-regenerate)
+    (create-tokens (mana-value t)
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

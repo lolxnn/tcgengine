@@ -1,0 +1,11 @@
+name: Haughty Djinn
+oracle_id: 44036bb5-f300-40bd-9180-6b246315d886
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Djinn
+power/toughness: */4
+oracle_text:
+  Flying
+  Haughty Djinn's power is equal to the number of instant and sorcery cards in your graveyard.
+  Instant and sorcery spells you cast cost {1} less to cast.
+keywords: Flying

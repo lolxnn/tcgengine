@@ -1,0 +1,15 @@
+(card "Fangs of Kalonia"
+  (oracle-id "8d9bd4cc-564b-4fdf-9462-b4bb30583642")
+  (cost {1}{G})
+  (types sorcery)
+  ; Put a +1/+1 counter on target creature you control, then double the number of +1/+1 counters on each creature that had a +1/+1 counter put on it this way.
+  ; (A creature that got no counter, such as under Vorinclex's halving, isn't doubled.)
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (as g (put-counters t +1/+1 1))
+    (together (for-each c g (double-counters c +1/+1))))
+  ; Overload {4}{G}{G} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {4}{G}{G})
+  (spell :via overload
+    (as g (together (for-each c (permanents (and creature (controlled-by you))) (put-counters c +1/+1 1))))
+    (together (for-each c g (double-counters c +1/+1)))))

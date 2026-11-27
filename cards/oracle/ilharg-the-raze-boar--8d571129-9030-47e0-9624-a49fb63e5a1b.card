@@ -1,0 +1,26 @@
+(card "Ilharg, the Raze-Boar"
+  (oracle-id "8d571129-9030-47e0-9624-a49fb63e5a1b")
+  (cost {3}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes boar god)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; Whenever Ilharg attacks, you may put a creature card from your hand onto the battlefield tapped and attacking. Return that creature to your hand at the beginning of the next end step.
+  ; (If it left the battlefield before then, it stays where it is: ruling.)
+  (triggered (attacks x (is this))
+    (choose c (cards-in you hand creature) :by you :up-to 1)
+    (as m (move c :to battlefield :tapped :attacking))
+    (delayed (step-begins end) :once (move m :to hand)))
+  ; When Ilharg dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.
+  ; (Only if it's still where it went: a card that left that zone is a new object, 400.7, ruling.
+  ; With fewer than two cards in the library it goes on the bottom, ruling.)
+  (triggered (dies x (is this))
+    (let card (new-object x))
+    (if (holds card (in-zone graveyard))
+      (may :by you (move card :to library :position 3))))
+  (triggered (moves x (is this) :from battlefield :to exile)
+    (let card (new-object x))
+    (if (holds card (in-zone exile))
+      (may :by you (move card :to library :position 3)))))

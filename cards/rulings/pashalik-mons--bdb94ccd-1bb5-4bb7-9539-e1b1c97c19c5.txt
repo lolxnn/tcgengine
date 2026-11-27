@@ -1,0 +1,6 @@
+name: Pashalik Mons
+oracle_id: bdb94ccd-1bb5-4bb7-9539-e1b1c97c19c5
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): If Pashalik Mons and one or more other Goblins you control die at the same time, its ability will trigger for each of those creatures.
+- 2022-12-08 (wotc): You can sacrifice Pashalik Mons to pay the cost of its last ability.

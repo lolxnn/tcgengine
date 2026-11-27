@@ -1,0 +1,9 @@
+name: Cursed Totem
+oracle_id: 6225a704-430a-4f56-ad87-0e8d87f285f5
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): Activated abilities contain a colon. They're generally written “[Cost]: [Effect].” Some keywords are activated abilities and will have colons in their reminder text.
+- 2021-06-18 (wotc): Activated abilities of noncreature permanents that would make them become creatures (such as a Vehicle's crew ability) can still be activated. Once they become creatures, any abilities they have cannot be activated.
+- 2021-06-18 (wotc): Cursed Totem doesn't stop players from activating abilities of creature cards that aren't on the battlefield, such as cycling or unearth.
+- 2021-06-18 (wotc): Cursed Totem stops players from activating mana abilities of creatures.
+- 2021-06-18 (wotc): Other abilities of creatures, including static abilities and triggered abilities, are unaffected.

@@ -1,0 +1,6 @@
+name: Impulse
+oracle_id: f6bd2902-7f8b-419e-bbc7-bcab0c1b7e01
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Due to errata, you no longer shuffle your library.
+- 2004-10-04 (wotc): This is not a draw.

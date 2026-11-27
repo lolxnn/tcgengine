@@ -1,0 +1,10 @@
+name: Zombie Master
+oracle_id: 5446c92f-ff22-4e9b-a2f6-e64c8560c1e0
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 2/3
+oracle_text:
+  Other Zombie creatures have swampwalk. (They can't be blocked as long as defending player controls a Swamp.)
+  Other Zombies have "{B}: Regenerate this permanent."
+keywords: Regenerate

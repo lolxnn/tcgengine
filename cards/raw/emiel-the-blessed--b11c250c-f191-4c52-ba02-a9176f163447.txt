@@ -1,0 +1,9 @@
+name: Emiel the Blessed
+oracle_id: b11c250c-f191-4c52-ba02-a9176f163447
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Creature — Unicorn
+power/toughness: 4/4
+oracle_text:
+  {3}: Exile another target creature you control, then return it to the battlefield under its owner's control.
+  Whenever another creature you control enters, you may pay {G/W}. If you do, put a +1/+1 counter on it. If it's a Unicorn, put two +1/+1 counters on it instead. ({G/W} can be paid with either {G} or {W}.)

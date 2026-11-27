@@ -1,0 +1,11 @@
+name: Gandalf the White
+oracle_id: 5b3b5f6a-375e-4479-9384-a942eda83f9b
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Creature — Avatar Wizard
+power/toughness: 4/5
+oracle_text:
+  Flash
+  You may cast legendary spells and artifact spells as though they had flash.
+  If a legendary permanent or an artifact entering or leaving the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+keywords: Flash

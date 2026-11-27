@@ -1,0 +1,5 @@
+name: Aettir and Priwen
+oracle_id: 19d8937e-23fb-4758-a306-0e7af9bb44c4
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): The value of X changes as your life total changes. Since damage remains marked on creatures until the damage is removed as the turn ends, nonlethal damage dealt to the equipped creature may become lethal if your life total decreases during that turn.

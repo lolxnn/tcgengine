@@ -1,0 +1,12 @@
+(card "Nadir Kraken"
+  (oracle-id "5a73d439-bd78-42e1-90ae-eedd30536881")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes kraken)
+  (pt 2 3)
+  ; Whenever you draw a card, you may pay {1}. If you do, put a +1/+1 counter on this creature and create a 1/1 blue Tentacle creature token.
+  (triggered (draws you)
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (put-counters this +1/+1 1)
+      (create-tokens 1 (token "Tentacle" (types creature) (subtypes tentacle) (colors blue) (pt 1 1))))))

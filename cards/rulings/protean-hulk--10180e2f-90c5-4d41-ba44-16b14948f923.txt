@@ -1,0 +1,6 @@
+name: Protean Hulk
+oracle_id: 10180e2f-90c5-4d41-ba44-16b14948f923
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): If a card in your library has {X} in its mana cost, X is considered to be 0.
+- 2018-03-16 (wotc): You can find any number of creature cards, so long as their total mana value is 6 or less. For example, you could find eight creature cards with mana value 0 and three with mana value 2, but you couldn't find two with mana value 4.

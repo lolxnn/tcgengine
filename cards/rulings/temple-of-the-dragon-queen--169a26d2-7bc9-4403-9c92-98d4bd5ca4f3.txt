@@ -1,0 +1,5 @@
+name: Temple of the Dragon Queen
+oracle_id: 169a26d2-7bc9-4403-9c92-98d4bd5ca4f3
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): A Dragon card is a card with the creature type Dragon in its type line. Similarly, a creature on the battlefield is a Dragon if it has the Dragon creature type. A card that has "Dragon" in the name (such as Temple of the Dragon Queen) isn't a Dragon card unless it also has the Dragon creature type.

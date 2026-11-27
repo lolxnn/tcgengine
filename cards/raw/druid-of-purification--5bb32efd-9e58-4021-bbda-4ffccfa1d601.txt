@@ -1,0 +1,8 @@
+name: Druid of Purification
+oracle_id: 5bb32efd-9e58-4021-bbda-4ffccfa1d601
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Druid
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, starting with you, each player may choose an artifact or enchantment you don't control. Destroy each permanent chosen this way.

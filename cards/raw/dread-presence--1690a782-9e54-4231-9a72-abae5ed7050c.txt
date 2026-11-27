@@ -1,0 +1,10 @@
+name: Dread Presence
+oracle_id: 1690a782-9e54-4231-9a72-abae5ed7050c
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Nightmare
+power/toughness: 3/3
+oracle_text:
+  Whenever a Swamp you control enters, choose one —
+  • You draw a card and you lose 1 life.
+  • This creature deals 2 damage to any target and you gain 2 life.

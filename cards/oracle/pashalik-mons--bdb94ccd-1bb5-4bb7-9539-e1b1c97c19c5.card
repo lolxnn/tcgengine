@@ -1,0 +1,14 @@
+(card "Pashalik Mons"
+  (oracle-id "bdb94ccd-1bb5-4bb7-9539-e1b1c97c19c5")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; Whenever Pashalik Mons or another Goblin you control dies, Pashalik Mons deals 1 damage to any target.
+  (triggered (dies x (or (is this) (and (subtype goblin) (controlled-by you))))
+    (target t any-target)
+    (damage this 1 t))
+  ; {3}{R}, Sacrifice a Goblin: Create two 1/1 red Goblin creature tokens.
+  (activated (cost {3}{R} (sacrifice s (permanents (and (subtype goblin) (controlled-by you)))))
+    (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

@@ -1,0 +1,10 @@
+name: Emiel the Blessed
+oracle_id: b11c250c-f191-4c52-ba02-a9176f163447
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Emiel's second ability triggers whenever any creature other than itself enters the battlefield under your control, including those returned by its first ability.
+- 2020-06-23 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2020-06-23 (wotc): If the entering creature is a Unicorn, you still have to pay {G/W} to put two +1/+1 counters on it.
+- 2020-06-23 (wotc): When the card returns to the battlefield, it will be a new object with no connection to the card that was exiled. Auras attached to the exiled creature will be put into their owners' graveyards. Any Equipment will become unattached and remain on the battlefield. Any counters on the exiled creature will cease to exist.
+- 2020-06-23 (wotc): While resolving Emiel's triggered ability, you can't pay {G/W} more than once to put more counters on the creature.
+- 2020-06-23 (wotc): You choose whether to pay for Emiel's triggered ability while it's resolving. If you do, no player may take other actions between the time you pay and the time the creature has one or two +1/+1 counters on it.

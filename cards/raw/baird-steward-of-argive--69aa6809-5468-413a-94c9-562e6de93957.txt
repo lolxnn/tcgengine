@@ -1,0 +1,10 @@
+name: Baird, Steward of Argive
+oracle_id: 69aa6809-5468-413a-94c9-562e6de93957
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 2/4
+oracle_text:
+  Vigilance
+  Creatures can't attack you or planeswalkers you control unless their controller pays {1} for each of those creatures.
+keywords: Vigilance

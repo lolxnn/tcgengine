@@ -1,0 +1,6 @@
+name: Ivy Lane Denizen
+oracle_id: a5da5ad6-4ed2-4041-a983-76a8c87fa109
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Ivy Lane Denizen can be chosen as the target of its own ability.
+- 2020-11-10 (wotc): The green creature that entered the battlefield can be chosen as the target of Ivy Lane Denizen's ability.

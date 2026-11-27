@@ -1,0 +1,8 @@
+name: Jeskai Ascendancy
+oracle_id: c3c802ba-dfbb-4f63-ae9a-e29c2e30013d
+layout: normal
+mana_cost: {U}{R}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast a noncreature spell, creatures you control get +1/+1 until end of turn. Untap those creatures.
+  Whenever you cast a noncreature spell, you may draw a card. If you do, discard a card.

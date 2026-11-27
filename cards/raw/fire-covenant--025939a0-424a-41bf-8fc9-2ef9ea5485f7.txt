@@ -1,0 +1,8 @@
+name: Fire Covenant
+oracle_id: 025939a0-424a-41bf-8fc9-2ef9ea5485f7
+layout: normal
+mana_cost: {1}{B}{R}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, pay X life.
+  Fire Covenant deals X damage divided as you choose among any number of target creatures.

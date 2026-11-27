@@ -1,0 +1,5 @@
+name: Essence Scatter
+oracle_id: 46665089-aa3d-44c3-964d-6638dfbb5782
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): A "creature spell" is any spell with the card type creature, even if it has other types such as artifact or enchantment.

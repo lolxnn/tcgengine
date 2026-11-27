@@ -1,0 +1,9 @@
+name: Undead Warchief
+oracle_id: e6af56bf-bd78-4801-8f6e-033cdd68de3d
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  Zombie spells you cast cost {1} less to cast.
+  Zombie creatures you control get +2/+1.

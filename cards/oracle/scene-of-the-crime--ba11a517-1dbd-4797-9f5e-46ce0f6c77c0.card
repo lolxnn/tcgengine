@@ -1,0 +1,14 @@
+(card "Scene of the Crime"
+  (oracle-id "ba11a517-1dbd-4797-9f5e-46ce0f6c77c0")
+  (types artifact land)
+  (subtypes clue)
+  ; This land enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Tap an untapped creature you control: Add one mana of any color.
+  (activated (cost (tap) (tap-untapped c (permanents (and creature (controlled-by you)))))
+    (add-mana you (one-of W U B R G)))
+  ; {2}, Sacrifice this land: Draw a card.
+  (activated (cost {2} (sacrifice s (permanents (is this))))
+    (draw you 1)))

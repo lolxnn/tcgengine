@@ -1,0 +1,5 @@
+name: Soul's Fire
+oracle_id: 62d7ed6e-c386-477e-b155-982c3790f842
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If either target is an illegal target as Soul's Fire resolves, no damage is dealt.

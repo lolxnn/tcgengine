@@ -227,6 +227,8 @@ have the city's blessing" is `(has-city-blessing you)`. **Discover N** is `(disc
 library: `look-at-top`, `reveal-top`, `cast-from-top PRED`, `lands-from-top`, all on players. "Nth from the top" is
 `(move X :to library :position N)`: never move the top cards off and back (400.5). "This game" counts: `(this-game PATTERN)`.
 `(was X …)` has last known information only for what left the battlefield, the stack, a graveyard or exile.
+Damage divided among targets is one action: `(together (for-each t ts (damage this (share ts t) t)))` (608.2f).
+"Cast target instant card" judges the card: `(play-free t :as-spell any)`, so either half of a split card (709.3).
 **Improvise**, **sunburst**, **vanishing N**, **melee** are `(keyword …)`; **multikicker** is
 `(keyword multikicker {2})` with `(times-kicked)`; **converge** is `(colors-spent this)`. "Whenever/if
 you put counters" is `:by you` on `counters-put` and `player-counters-put`; once per permanent with the

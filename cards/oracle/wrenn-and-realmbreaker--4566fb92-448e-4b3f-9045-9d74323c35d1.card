@@ -1,0 +1,33 @@
+(card "Wrenn and Realmbreaker"
+  (oracle-id "4566fb92-448e-4b3f-9045-9d74323c35d1")
+  (cost {1}{G}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes wrenn)
+  (loyalty 4)
+  ; Lands you control have "{T}: Add one mana of any color."
+  (static (affect (permanents (and land (controlled-by you)))
+    (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G))))))
+  ; +1: Up to one target land you control becomes a 3/3 Elemental creature with vigilance, hexproof, and haste until your next turn. It's still a land.
+  (loyalty-ability +1
+    (target t (permanents (and land (controlled-by you))) :up-to 1)
+    (effect :until-your-next-turn
+      (affect t
+        (add-types creature)
+        (add-subtypes elemental)
+        (set-base-pt 3 3)
+        (add-ability (keyword vigilance))
+        (add-ability (keyword hexproof))
+        (add-ability (keyword haste)))))
+  ; −2: Mill three cards. You may put a permanent card from among the milled cards into your hand.
+  (loyalty-ability -2
+    (as milled (mill you 3))
+    (choose c (milled-cards milled (or artifact creature enchantment land planeswalker battle)) :by you :up-to 1)
+    (move c :to hand))
+  ; −7: You get an emblem with "You may play lands and cast permanent spells from your graveyard."
+  ; (Usual timing and costs, ruling 2023-04-14: playing a land or casting a permanent card.)
+  (loyalty-ability -7
+    (create-emblem
+      (emblem "Wrenn and Realmbreaker Emblem"
+        (static (affect (cards-in you graveyard (or artifact creature enchantment land planeswalker battle))
+          (may-play)))))))

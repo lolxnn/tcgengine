@@ -1,0 +1,10 @@
+(card "Headless Rider"
+  (oracle-id "d4fdacd7-3101-44e2-a880-dde7326137a4")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 1)
+  ; Whenever this creature or another nontoken Zombie you control dies, create a 2/2 black Zombie creature token.
+  ; (This creature counts even if it's a token.)
+  (triggered (dies x (or (is this) (and (subtype zombie) (not token) (controlled-by you))))
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

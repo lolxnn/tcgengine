@@ -6,5 +6,5 @@
   (spell
     (target ts any-target :any-number :min 1 :divide 5)
     (target o (opponents))
-    (for-each t ts (damage this (share ts t) t))
+    (together (for-each t ts (damage this (share ts t) t)))
     (gain-life o 5)))

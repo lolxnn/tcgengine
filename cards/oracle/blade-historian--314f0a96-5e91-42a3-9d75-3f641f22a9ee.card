@@ -1,0 +1,8 @@
+(card "Blade Historian"
+  (oracle-id "314f0a96-5e91-42a3-9d75-3f641f22a9ee")
+  (cost {R/W}{R/W}{R/W}{R/W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 3)
+  ; Attacking creatures you control have double strike.
+  (static (affect (permanents (and creature attacking (controlled-by you))) (add-ability (keyword double-strike)))))

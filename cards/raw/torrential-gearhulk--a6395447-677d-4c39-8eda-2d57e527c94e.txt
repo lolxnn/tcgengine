@@ -1,0 +1,10 @@
+name: Torrential Gearhulk
+oracle_id: a6395447-677d-4c39-8eda-2d57e527c94e
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Artifact Creature — Construct
+power/toughness: 5/6
+oracle_text:
+  Flash
+  When this creature enters, you may cast target instant card from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.
+keywords: Flash

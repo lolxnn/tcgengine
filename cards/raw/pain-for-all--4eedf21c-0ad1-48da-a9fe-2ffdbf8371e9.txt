@@ -1,0 +1,10 @@
+name: Pain for All
+oracle_id: 4eedf21c-0ad1-48da-a9fe-2ffdbf8371e9
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature you control
+  When this Aura enters, enchanted creature deals damage equal to its power to any other target.
+  Whenever enchanted creature is dealt damage, it deals that much damage to each opponent.
+keywords: Enchant

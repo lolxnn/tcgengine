@@ -1,0 +1,26 @@
+(card "Kogla and Yidaro"
+  (oracle-id "fe8c2b7e-f80d-4acb-a976-edcf436a78a9")
+  (cost {2}{R}{R}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes ape dinosaur turtle)
+  (pt 7 7)
+  ; When Kogla and Yidaro enters, choose one —
+  ; • It gains trample and haste until end of turn.
+  ; • It fights target creature you don't control.
+  (triggered (enters x (is this))
+    (choose-one
+      (mode
+        (effect :end-of-turn (affect this (add-ability (keyword trample)) (add-ability (keyword haste)))))
+      (mode
+        (target t (permanents (and creature (not (controlled-by you)))))
+        (fight this t))))
+  ; {2}{R}{G}, Discard this card: Destroy up to one target artifact or enchantment. Shuffle this card into your library from your graveyard, then draw a card.
+  ; (The library is shuffled even if the card isn't there to move, 701.24c.)
+  (activated (cost {2}{R}{G} (discard d (cards-in you hand (is this)))) :zone hand
+    (target a (permanents (or artifact enchantment)) :up-to 1)
+    (destroy a)
+    (let card (new-object this))
+    (if (holds card (in-zone graveyard)) (move card :to library))
+    (shuffle you)
+    (draw you 1)))

@@ -1,0 +1,9 @@
+name: Sea Gate
+oracle_id: b574c540-9f8a-4fd4-8809-d02c9b099ddc
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  This land enters tapped.
+  As this land enters, choose a color other than blue.
+  {T}: Add {U} or one mana of the chosen color.

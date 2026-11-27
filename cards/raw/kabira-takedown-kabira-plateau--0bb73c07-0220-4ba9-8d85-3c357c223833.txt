@@ -1,0 +1,15 @@
+name: Kabira Takedown // Kabira Plateau
+oracle_id: 0bb73c07-0220-4ba9-8d85-3c357c223833
+layout: modal_dfc
+faces: 2
+face 1: Kabira Takedown
+  mana_cost: {1}{W}
+  type_line: Instant
+  oracle_text:
+    Kabira Takedown deals damage equal to the number of creatures you control to target creature or planeswalker.
+face 2: Kabira Plateau
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {W}.

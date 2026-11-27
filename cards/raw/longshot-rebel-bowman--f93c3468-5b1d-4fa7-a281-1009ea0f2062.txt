@@ -1,0 +1,11 @@
+name: Longshot, Rebel Bowman
+oracle_id: f93c3468-5b1d-4fa7-a281-1009ea0f2062
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Human Rebel Ally
+power/toughness: 3/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Noncreature spells you cast cost {1} less to cast.
+  Whenever you cast a noncreature spell, Longshot deals 2 damage to each opponent.
+keywords: Reach

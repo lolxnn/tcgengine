@@ -1,0 +1,10 @@
+(card "Undead Warchief"
+  (oracle-id "e6af56bf-bd78-4801-8f6e-033cdd68de3d")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 1 1)
+  ; Zombie spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype zombie) (controlled-by you)) 1))
+  ; Zombie creatures you control get +2/+1.
+  (static (affect (permanents (and creature (subtype zombie) (controlled-by you))) (modify-pt 2 1))))

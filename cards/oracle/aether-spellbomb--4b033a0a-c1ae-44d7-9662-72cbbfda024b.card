@@ -1,0 +1,11 @@
+(card "Aether Spellbomb"
+  (oracle-id "4b033a0a-c1ae-44d7-9662-72cbbfda024b")
+  (cost {1})
+  (types artifact)
+  ; {U}, Sacrifice this artifact: Return target creature to its owner's hand.
+  (activated (cost {U} (sacrifice s (permanents (is this))))
+    (target t creature-permanent)
+    (move t :to hand))
+  ; {1}, Sacrifice this artifact: Draw a card.
+  (activated (cost {1} (sacrifice s (permanents (is this))))
+    (draw you 1)))

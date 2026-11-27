@@ -1,0 +1,5 @@
+name: Great Divide Guide
+oracle_id: 79e69a91-d580-47fb-be76-1e32c50d2fa0
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): The Great Divide Guide is an Ally and gives its granted ability to itself.

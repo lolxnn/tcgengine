@@ -1,0 +1,23 @@
+(card "Temple of the Dragon Queen"
+  (oracle-id "169a26d2-7bc9-4403-9c92-98d4bd5ca4f3")
+  (types land)
+  ; As this land enters, you may reveal a Dragon card from your hand. This land enters tapped unless you revealed a Dragon card this way or you control a Dragon.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose c (cards-in you hand (subtype dragon)) :by you :up-to 1)
+        (reveal c)
+        (if (and (= (count c) 0) (not (exists (permanents (and (subtype dragon) (controlled-by you))))))
+          (enter-tapped)))))
+  ; As this land enters, choose a color.
+  ; (Remembered as the color's number plus one, so that 0 means no color was chosen: white 1,
+  ; blue 2, black 3, red 4, green 5.)
+  (static (replace (enters h (is this)) (as-enters (choose-color k :by you) (remember (+ k 1)))))
+  ; {T}: Add one mana of the chosen color.
+  ; (With no color chosen, no mana.)
+  (activated (cost (tap))
+    (if (= (chosen) 1) (add-mana you {W}))
+    (if (= (chosen) 2) (add-mana you {U}))
+    (if (= (chosen) 3) (add-mana you {B}))
+    (if (= (chosen) 4) (add-mana you {R}))
+    (if (= (chosen) 5) (add-mana you {G}))))

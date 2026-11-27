@@ -1,0 +1,7 @@
+name: Throne of the God-Pharaoh
+oracle_id: ea750169-1f6f-40c2-96e9-55719e103a63
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact
+oracle_text:
+  At the beginning of your end step, each opponent loses life equal to the number of tapped creatures you control.

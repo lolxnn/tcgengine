@@ -1,0 +1,20 @@
+(card "Thornbite Staff"
+  (oracle-id "dae4815e-9025-4993-ab46-52a3f1a7219e")
+  (cost {2})
+  (types kindred artifact)
+  (subtypes shaman equipment)
+  ; Equipped creature has "{2}, {T}: This creature deals 1 damage to any target" and "Whenever a creature dies, untap this creature."
+  (static (affect (enchanted)
+    (add-ability
+      (activated (cost {2} (tap))
+        (target t any-target)
+        (damage this 1 t)))
+    (add-ability
+      (triggered (dies x creature) (untap this)))))
+  ; Whenever a Shaman creature enters, you may attach this Equipment to it.
+  (triggered (enters x (and creature (subtype shaman)))
+    (may :by you (attach this x)))
+  ; Equip {4}
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

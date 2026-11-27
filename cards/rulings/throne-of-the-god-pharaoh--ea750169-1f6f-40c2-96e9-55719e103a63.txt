@@ -1,0 +1,7 @@
+name: Throne of the God-Pharaoh
+oracle_id: ea750169-1f6f-40c2-96e9-55719e103a63
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): If other abilities trigger at the beginning of your end step, first those controlled by your opponents resolve, then yours resolve. Each player orders their triggers in any order.
+- 2017-04-18 (wotc): In a Two-Headed Giant game, the triggered ability of Throne of the God-Pharaoh causes the opposing team to lose life equal to twice the number of tapped creatures you control. Tapped creatures your teammate controls aren’t counted.
+- 2017-04-18 (wotc): Throne of the God-Pharaoh’s ability triggers at the beginning of each of your end steps, even if you control no tapped creatures. The number of tapped creatures you control is checked as the ability resolves.

@@ -1,0 +1,15 @@
+name: Jwari Disruption // Jwari Ruins
+oracle_id: 941a4b14-ea2a-4bd0-8cc2-d609f80df32c
+layout: modal_dfc
+faces: 2
+face 1: Jwari Disruption
+  mana_cost: {1}{U}
+  type_line: Instant
+  oracle_text:
+    Counter target spell unless its controller pays {1}.
+face 2: Jwari Ruins
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {U}.

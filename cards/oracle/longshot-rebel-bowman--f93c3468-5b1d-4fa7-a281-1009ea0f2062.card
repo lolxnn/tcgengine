@@ -1,0 +1,14 @@
+(card "Longshot, Rebel Bowman"
+  (oracle-id "f93c3468-5b1d-4fa7-a281-1009ea0f2062")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rebel ally)
+  (pt 3 3)
+  ; Reach
+  (keyword reach)
+  ; Noncreature spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (not creature) (controlled-by you)) 1))
+  ; Whenever you cast a noncreature spell, Longshot deals 2 damage to each opponent.
+  (triggered (casts s (not creature) :by you)
+    (together (for-each p (opponents) (damage this 2 p)))))

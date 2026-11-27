@@ -1,0 +1,7 @@
+name: Essence Scatter
+oracle_id: 46665089-aa3d-44c3-964d-6638dfbb5782
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target creature spell.

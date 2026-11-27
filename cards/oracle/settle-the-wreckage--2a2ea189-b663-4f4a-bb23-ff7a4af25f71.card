@@ -1,0 +1,16 @@
+(card "Settle the Wreckage"
+  (oracle-id "2a2ea189-b663-4f4a-bb23-ff7a4af25f71")
+  (cost {2}{W}{W})
+  (types instant)
+  ; Exile all attacking creatures target player controls. That player may search their library for that many basic land cards, put those cards onto the battlefield tapped, then shuffle.
+  ; ("That many" is the number of attacking creatures exiled, also tokens and a commander put
+  ; into the command zone instead, ruling 2017-09-29.)
+  (spell
+    (target p (players))
+    (let a (permanents (and creature attacking (controlled-by p))))
+    (let n (count a))
+    (exile a)
+    (may :by p
+      (search c p library (and land (supertype basic)) n)
+      (move c :to battlefield :tapped)
+      (shuffle p))))

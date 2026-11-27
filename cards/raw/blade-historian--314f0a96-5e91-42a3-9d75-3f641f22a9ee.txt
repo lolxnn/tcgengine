@@ -1,0 +1,8 @@
+name: Blade Historian
+oracle_id: 314f0a96-5e91-42a3-9d75-3f641f22a9ee
+layout: normal
+mana_cost: {R/W}{R/W}{R/W}{R/W}
+type_line: Creature — Human Cleric
+power/toughness: 2/3
+oracle_text:
+  Attacking creatures you control have double strike.

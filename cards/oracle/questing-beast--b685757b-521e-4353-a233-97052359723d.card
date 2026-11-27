@@ -1,0 +1,20 @@
+(card "Questing Beast"
+  (oracle-id "b685757b-521e-4353-a233-97052359723d")
+  (cost {2}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes beast)
+  (pt 4 4)
+  ; Vigilance, deathtouch, haste
+  (keyword vigilance)
+  (keyword deathtouch)
+  (keyword haste)
+  ; Questing Beast can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2)))))
+  ; Combat damage that would be dealt by creatures you control can't be prevented.
+  (static (affect (players) (damage-cant-be-prevented :combat :source (and creature (controlled-by you)))))
+  ; Whenever Questing Beast deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls.
+  ; (Not combat damage, ruling; with no planeswalker it does nothing.)
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)) :combat :amount n)
+    (target t (permanents (and planeswalker (controlled-by p))))
+    (damage this n t)))

@@ -1,0 +1,7 @@
+name: Settle the Wreckage
+oracle_id: 2a2ea189-b663-4f4a-bb23-ff7a4af25f71
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Instant
+oracle_text:
+  Exile all attacking creatures target player controls. That player may search their library for that many basic land cards, put those cards onto the battlefield tapped, then shuffle.

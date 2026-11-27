@@ -1,0 +1,21 @@
+name: Aclazotz, Deepest Betrayal // Temple of the Dead
+oracle_id: fcdfe9d5-2743-4d3e-ab57-bf0f96beaa15
+layout: transform
+faces: 2
+face 1: Aclazotz, Deepest Betrayal
+  mana_cost: {3}{B}{B}
+  type_line: Legendary Creature — Bat God
+  power/toughness: 4/4
+  oracle_text:
+    Flying, lifelink
+    Whenever Aclazotz attacks, each opponent discards a card. For each opponent who can't, you draw a card.
+    Whenever an opponent discards a land card, create a 1/1 black Bat creature token with flying.
+    When Aclazotz dies, return it to the battlefield tapped and transformed under its owner's control.
+face 2: Temple of the Dead
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    (Transforms from Aclazotz, Deepest Betrayal.)
+    {T}: Add {B}.
+    {2}{B}, {T}: Transform this land. Activate only if a player has one or fewer cards in hand and only as a sorcery.
+keywords: Flying, Lifelink, Transform

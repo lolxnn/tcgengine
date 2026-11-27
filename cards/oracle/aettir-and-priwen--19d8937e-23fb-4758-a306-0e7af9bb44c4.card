@@ -1,0 +1,10 @@
+(card "Aettir and Priwen"
+  (oracle-id "19d8937e-23fb-4758-a306-0e7af9bb44c4")
+  (cost {6})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has base power and toughness X/X, where X is your life total.
+  (static (affect (enchanted) (set-base-pt (life you) (life you))))
+  ; Equip {5}
+  (activated (cost {5}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

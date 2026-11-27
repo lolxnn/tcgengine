@@ -1,0 +1,11 @@
+name: Dwynen, Gilt-Leaf Daen
+oracle_id: 30d0d75f-e94c-460b-b957-9f1d655c0f65
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Legendary Creature — Elf Warrior
+power/toughness: 3/4
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Other Elf creatures you control get +1/+1.
+  Whenever Dwynen attacks, you gain 1 life for each attacking Elf you control.
+keywords: Reach

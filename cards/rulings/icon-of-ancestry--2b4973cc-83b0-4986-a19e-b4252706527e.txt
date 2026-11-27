@@ -1,0 +1,5 @@
+name: Icon of Ancestry
+oracle_id: 2b4973cc-83b0-4986-a19e-b4252706527e
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): You must choose an existing creature type, such as Vampire or Warrior. Card types (such as artifact) and supertypes (such as legendary) can't be chosen.

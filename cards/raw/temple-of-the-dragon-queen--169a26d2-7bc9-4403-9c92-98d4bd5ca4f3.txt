@@ -1,0 +1,9 @@
+name: Temple of the Dragon Queen
+oracle_id: 169a26d2-7bc9-4403-9c92-98d4bd5ca4f3
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, you may reveal a Dragon card from your hand. This land enters tapped unless you revealed a Dragon card this way or you control a Dragon.
+  As this land enters, choose a color.
+  {T}: Add one mana of the chosen color.

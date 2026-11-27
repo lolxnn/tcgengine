@@ -1,0 +1,9 @@
+name: Ashiok, Dream Render
+oracle_id: 93723b12-db34-4047-885e-8606415b1553
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Effects that instruct your opponents to reveal or look at cards from the top of their libraries will still work. Only effects that use the word “search” are affected.
+- 2019-05-03 (wotc): If Ashiok’s last ability targets an opponent, the cards put into their graveyard will be among the cards exiled by the ability. No player may take any actions between the time the cards are put into a graveyard and the time your opponents’ graveyards are all exiled.
+- 2019-05-03 (wotc): If an effect says “Search your library . . . then shuffle your library,” your opponents shuffle their libraries even though they can’t search.
+- 2019-05-03 (wotc): If an effect says “You may search your library . . . If you do, shuffle your library” or “You may search your library . . . then shuffle your library,” your opponents can’t choose to search, so they won’t shuffle.
+- 2019-05-03 (wotc): Spells and abilities your opponents control may cause other players to search their libraries, and spells and abilities you control may cause your opponents to search their libraries.

@@ -1,0 +1,11 @@
+(card "Baldur's Gate"
+  (oracle-id "da307ea2-4df7-4d6b-be0f-9dc6ac93db61")
+  (supertypes legendary)
+  (types land)
+  (subtypes gate)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Add X mana of any one color, where X is the number of other Gates you control.
+  (activated (cost {2} (tap))
+    (add-mana you (one-of W U B R G)
+      :times (count (permanents (and (subtype gate) other (controlled-by you)))))))

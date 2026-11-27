@@ -1,0 +1,8 @@
+(card "Otherworldly Gaze"
+  (oracle-id "be668c2d-71ea-4346-8980-1fbf5e4cbed3")
+  (cost {U})
+  (types instant)
+  ; Surveil 3.
+  (spell (surveil you 3))
+  ; Flashback {1}{U}
+  (keyword flashback {1}{U}))

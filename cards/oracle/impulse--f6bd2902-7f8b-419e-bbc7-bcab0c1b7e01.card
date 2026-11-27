@@ -1,0 +1,13 @@
+(card "Impulse"
+  (oracle-id "f6bd2902-7f8b-419e-bbc7-bcab0c1b7e01")
+  (cost {1}{U})
+  (types instant)
+  ; Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.
+  (spell
+    (let top (top-of-library you 4))
+    (look-at you top)
+    (choose c top :by you :hidden)
+    (move c :to hand)
+    (let rest (top-of-library you 3))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom)))

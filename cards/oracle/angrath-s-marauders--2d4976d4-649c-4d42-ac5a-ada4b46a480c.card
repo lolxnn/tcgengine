@@ -1,0 +1,8 @@
+(card "Angrath's Marauders"
+  (oracle-id "2d4976d4-649c-4d42-ac5a-ada4b46a480c")
+  (cost {5}{R}{R})
+  (types creature)
+  (subtypes human pirate)
+  (pt 4 4)
+  ; If a source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.
+  (static (replace (dealt-damage :source (s (controlled-by you)) :amount n) (modify (amount (* 2 n))))))

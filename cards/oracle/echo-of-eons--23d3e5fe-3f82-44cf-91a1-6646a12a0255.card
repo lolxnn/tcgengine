@@ -1,0 +1,12 @@
+(card "Echo of Eons"
+  (oracle-id "23d3e5fe-3f82-44cf-91a1-6646a12a0255")
+  (cost {4}{U}{U})
+  (types sorcery)
+  ; Each player shuffles their hand and graveyard into their library, then draws seven cards.
+  (spell
+    (for-each p (players)
+      (move (union (cards-in p hand) (cards-in p graveyard)) :to library)
+      (shuffle p))
+    (for-each p (players) (draw p 7)))
+  ; Flashback {2}{U}
+  (keyword flashback {2}{U}))

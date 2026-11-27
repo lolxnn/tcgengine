@@ -1,0 +1,5 @@
+name: Wrenn and Realmbreaker
+oracle_id: 4566fb92-448e-4b3f-9045-9d74323c35d1
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): The lands you play and spells you cast from your graveyard follow the usual timing restrictions, and you must pay any costs for spells you cast.

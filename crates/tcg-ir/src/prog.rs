@@ -1394,8 +1394,12 @@ pub enum Mod {
     /// Players (119.7): can't gain life.
     CantGainLife,
     /// 615.12: "Damage can't be prevented" (a rule of the game while it applies; written as an
-    /// effect on players).
-    DamageCantBePrevented,
+    /// effect on players). `combat`: combat damage only; `source`: damage from a source matching it
+    /// only ("combat damage that would be dealt by creatures you control").
+    DamageCantBePrevented {
+        combat: bool,
+        source: Option<Pred>,
+    },
     /// Players (118.3, 101.2): can't pay life to cast spells or activate abilities (a cost with
     /// life in it can't be paid; Phyrexian mana is paid with mana).
     CantPayLifeForCosts,

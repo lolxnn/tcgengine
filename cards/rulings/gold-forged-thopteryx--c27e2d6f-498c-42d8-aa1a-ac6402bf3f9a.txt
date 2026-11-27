@@ -1,0 +1,5 @@
+name: Gold-Forged Thopteryx
+oracle_id: c27e2d6f-498c-42d8-aa1a-ac6402bf3f9a
+source: Scryfall rulings API
+
+- 2023-05-12 (wotc): Once a ward ability has triggered, causing that legendary permanent to lose ward by removing Gold-Forged Thopteryx won't affect that ability. The appropriate player will still have to pay {2} or see their spell or ability countered.

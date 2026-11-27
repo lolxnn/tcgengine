@@ -1322,6 +1322,12 @@ impl Game {
                     Some(x) if x.zone == Zone::Battlefield => *object,
                     _ => self.state.successor(*object).unwrap_or(*object),
                 };
+                // 122.6: counters put on an object are those put on a permanent, or on an object as it
+                // enters: not on a card that stayed in exile (suspend's time counters, a hit counter).
+                // (One that has left its zone since, a permanent read back in turn history, counts.)
+                if self.state.object(*object).is_some_and(|x| x.zone != Zone::Battlefield) {
+                    return false;
+                }
                 set(env, p.object, Value::Object(o));
                 set(env, p.amount, Value::Int(i64::from(*amount)));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, o, q))
@@ -1501,7 +1507,7 @@ mod tests {
         let deck = alloc::vec![crate::db::CardId(0); 30];
         let side = || crate::setup::PlayerSetup {
             deck: deck.clone(),
-            battlefield: Vec::new(),
+            battlefield: alloc::vec![crate::db::CardId(0)],
             hand: Vec::new(),
             graveyard: Vec::new(),
             exile: Vec::new(),
@@ -1517,6 +1523,8 @@ mod tests {
         let o = g.state.player(PlayerId(0)).library[0];
         let q = g.state.player(PlayerId(1)).library[0];
         let p = PlayerId(0);
+        // 122.6: counters are put on a permanent.
+        let permanent = g.state.battlefield()[0];
         let all = [
             EventKind::Draw,
             EventKind::Move,
@@ -1596,7 +1604,7 @@ mod tests {
                 EventKind::Tap => Event::Tap { object: o },
                 EventKind::AddMana => Event::AddMana { player: p, color: 0, amount: 1, source: None, only: None },
                 EventKind::PutCounters => {
-                    Event::PutCounters { object: o, kind: "+1/+1".into(), amount: 1, by: Some(p) }
+                    Event::PutCounters { object: permanent, kind: "+1/+1".into(), amount: 1, by: Some(p) }
                 }
                 EventKind::PutPlayerCounters => {
                     Event::PutPlayerCounters { player: p, kind: "energy".into(), amount: 1, by: Some(p) }

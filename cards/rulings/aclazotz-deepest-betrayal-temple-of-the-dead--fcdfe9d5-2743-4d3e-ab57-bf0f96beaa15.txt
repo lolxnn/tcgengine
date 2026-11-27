@@ -1,0 +1,6 @@
+name: Aclazotz, Deepest Betrayal // Temple of the Dead
+oracle_id: fcdfe9d5-2743-4d3e-ab57-bf0f96beaa15
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If a card that isn't a transforming double-faced card is a copy of Aclazotz, Deepest Betrayal, it won't return to the battlefield when it dies.
+- 2023-11-10 (wotc): The last ability of Temple of the Dead will resolve even if you have two or more cards in hand at that time.

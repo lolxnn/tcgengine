@@ -1,0 +1,11 @@
+(card "Fire Covenant"
+  (oracle-id "025939a0-424a-41bf-8fc9-2ef9ea5485f7")
+  (cost {1}{B}{R})
+  (types instant)
+  ; As an additional cost to cast this spell, pay X life.
+  ; Fire Covenant deals X damage divided as you choose among any number of target creatures.
+  ; (If X is 0 there are no targets; each target gets at least 1, ruling 2007-09-16.)
+  (spell
+    (additional-cost (cost (pay-life x)))
+    (target ts creature-permanent :any-number :divide x)
+    (together (for-each t ts (damage this (share ts t) t)))))

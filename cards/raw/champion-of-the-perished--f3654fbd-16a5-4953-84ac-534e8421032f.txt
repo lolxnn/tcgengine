@@ -1,0 +1,8 @@
+name: Champion of the Perished
+oracle_id: f3654fbd-16a5-4953-84ac-534e8421032f
+layout: normal
+mana_cost: {B}
+type_line: Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  Whenever another Zombie you control enters, put a +1/+1 counter on this creature.

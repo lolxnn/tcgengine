@@ -1,0 +1,8 @@
+name: Flesh Duplicate
+oracle_id: 1869eb1e-7786-4fea-8a92-2bd839de47df
+layout: normal
+mana_cost: {U}{U}
+type_line: Creature — Shapeshifter Rebel
+power/toughness: 0/0
+oracle_text:
+  You may have this creature enter as a copy of any creature on the battlefield, except it has vanishing 3 if that creature doesn't have vanishing. (A permanent with vanishing 3 enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)

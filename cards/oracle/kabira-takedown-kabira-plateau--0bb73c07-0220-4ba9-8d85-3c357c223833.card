@@ -1,0 +1,15 @@
+(card "Kabira Takedown"
+  (oracle-id "0bb73c07-0220-4ba9-8d85-3c357c223833")
+  (layout modal-dfc)
+  (cost {1}{W})
+  (types instant)
+  ; Kabira Takedown deals damage equal to the number of creatures you control to target creature or planeswalker.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (damage this (count (permanents (and creature (controlled-by you)))) t))
+  (back-face "Kabira Plateau"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {W}.
+    (activated (cost (tap)) (add-mana you {W}))))

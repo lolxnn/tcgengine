@@ -1,0 +1,7 @@
+name: Urban Evolution
+oracle_id: c715e525-fc3a-4cab-94a0-04e0a22a5013
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): If you somehow manage to cast Urban Evolution when it's not your turn, you'll draw three cards when it resolves, but you won't be able to play a land that turn.
+- 2018-12-07 (wotc): The effects of multiple Urban Evolutions in the same turn are cumulative. They're also cumulative with other effects that let you play additional lands, such as the one from Explore.
+- 2018-12-07 (wotc): Urban Evolution's effect allows you to play an additional land during your main phase. Doing so follows the normal timing rules for playing lands. In particular, you don't get to play a land as Urban Evolution resolves; Urban Evolution fully resolves first and you draw three cards, perhaps including a land you'll play later.

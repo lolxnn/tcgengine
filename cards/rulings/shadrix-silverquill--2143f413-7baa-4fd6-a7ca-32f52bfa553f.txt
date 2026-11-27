@@ -1,0 +1,6 @@
+name: Shadrix Silverquill
+oracle_id: 2143f413-7baa-4fd6-a7ca-32f52bfa553f
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): You can target a player with the third mode even if they control no creatures.
+- 2021-04-16 (wotc): You may choose exactly zero modes or two modes. You can't choose only one mode. If you choose two modes, you choose which two and the target players as you put the triggered ability on the stack.

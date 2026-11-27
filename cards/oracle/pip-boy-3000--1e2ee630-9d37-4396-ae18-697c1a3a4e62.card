@@ -1,0 +1,21 @@
+(card "Pip-Boy 3000"
+  (oracle-id "1e2ee630-9d37-4396-ae18-697c1a3a4e62")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature attacks, choose one —
+  ; • Sort Inventory — Draw a card, then discard a card.
+  ; • Pick a Perk — Put a +1/+1 counter on that creature.
+  ; • Check Map — Untap up to two target lands.
+  (triggered (attacks x (is (enchanted)))
+    (choose-one
+      (mode
+        (draw you 1)
+        (choose d (cards-in you hand) :by you)
+        (discard d))
+      (mode (put-counters x +1/+1 1))
+      (mode
+        (target t (permanents land) :up-to 2)
+        (untap t))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

@@ -1,0 +1,11 @@
+(card "Baird, Steward of Argive"
+  (oracle-id "69aa6809-5468-413a-94c9-562e6de93957")
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; Creatures can't attack you or planeswalkers you control unless their controller pays {1} for each of those creatures.
+  (static (affect (permanents creature) (attack-tax you (cost {1})))))

@@ -1,0 +1,11 @@
+(card "Prosperous Thief"
+  (oracle-id "6d03971a-8365-449a-8fbe-07b5b9bb42dc")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human ninja)
+  (pt 3 2)
+  ; Ninjutsu {1}{U}
+  (keyword ninjutsu {1}{U})
+  ; Whenever one or more Ninja or Rogue creatures you control deal combat damage to a player, create a Treasure token.
+  (triggered (one-or-more (dealt-damage :source (s (and creature (or (subtype ninja) (subtype rogue)) (controlled-by you))) :to-player (p (players)) :combat) :each-player)
+    (create-treasures 1)))

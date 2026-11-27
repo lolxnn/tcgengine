@@ -2057,9 +2057,9 @@ Objects: each becomes a copy of OBJECT, taking its copiable values (707.2), in l
 
 ### `damage-cant-be-prevented`
 
-`(damage-cant-be-prevented)`
+`(damage-cant-be-prevented [:combat] [:source PRED])`
 
-Players: while it applies to any player, no damage at all can be prevented, whoever would be dealt it (615.12); write it on `(players)`.
+Players: while it applies to any player, no damage at all can be prevented, whoever would be dealt it (615.12); write it on `(players)`. `:combat`: only combat damage ("combat damage can't be prevented"); `:source`: only damage a source matching PRED would deal, read as it last existed.
 
 ### `extra-land-drops`
 

@@ -1,0 +1,7 @@
+name: Fire Covenant
+oracle_id: 025939a0-424a-41bf-8fc9-2ef9ea5485f7
+source: Scryfall rulings API
+
+- 2007-09-16 (wotc): If X is 0, the number of targets must also be 0.
+- 2007-09-16 (wotc): You divide the damage as you cast the spell. You can't redistribute the damage if any of the target creatures becomes illegal before the spell resolves.
+- 2007-09-16 (wotc): You must distribute at least 1 damage to each target.

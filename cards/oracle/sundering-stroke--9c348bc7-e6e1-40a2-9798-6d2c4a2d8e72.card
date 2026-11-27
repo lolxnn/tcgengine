@@ -9,4 +9,4 @@
     (if (>= (mana-spent this red) 7)
       (together (for-each t ts (damage this 7 t)))
       :else
-      (for-each t ts (damage this (share ts t) t)))))
+      (together (for-each t ts (damage this (share ts t) t))))))

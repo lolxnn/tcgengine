@@ -1,0 +1,8 @@
+name: Zenith Chronicler
+oracle_id: 9fed6494-3bdd-4bc6-901f-da5fb623b152
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Phyrexian Construct
+power/toughness: 3/1
+oracle_text:
+  Whenever a player casts their first multicolored spell each turn, each other player draws a card.

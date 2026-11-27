@@ -634,10 +634,28 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: (cant-gain-life)
         //: Players: they can't gain life (119.7).
         "cant-gain-life" => Mod::CantGainLife,
-        //: (damage-cant-be-prevented)
+        //: (damage-cant-be-prevented [:combat] [:source PRED])
         //: Players: while it applies to any player, no damage at all can be prevented, whoever would be dealt
-        //: it (615.12); write it on `(players)`.
-        "damage-cant-be-prevented" => Mod::DamageCantBePrevented,
+        //: it (615.12); write it on `(players)`. `:combat`: only combat damage ("combat damage can't be
+        //: prevented"); `:source`: only damage a source matching PRED would deal, read as it last existed.
+        "damage-cant-be-prevented" => {
+            let mut combat = false;
+            let mut source = None;
+            let mut i = 1;
+            while i < l.len() {
+                match l[i].atom() {
+                    Some(":combat") => combat = true,
+                    Some(":source") => {
+                        let p = l.get(i + 1).ok_or_else(|| Error { message: ":source PRED".into(), span: x.span() })?;
+                        source = Some(pred(p, cx)?);
+                        i += 1;
+                    }
+                    _ => return err(&l[i], "(damage-cant-be-prevented [:combat] [:source PRED])"),
+                }
+                i += 1;
+            }
+            Mod::DamageCantBePrevented { combat, source }
+        }
         //: (protection-from-everything)
         //: Players: they can't be the target of spells or abilities, and all damage that would be dealt to them
         //: is prevented (702.16j).

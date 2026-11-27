@@ -1,0 +1,17 @@
+(card "Kellogg, Dangerous Mind"
+  (oracle-id "904b2603-00c3-44d2-a43c-c25439dd8038")
+  (cost {1}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human mercenary)
+  (pt 3 2)
+  ; First strike, haste
+  (keyword first-strike)
+  (keyword haste)
+  ; Whenever Kellogg attacks, create a Treasure token.
+  (triggered (attacks x (is this)) (create-treasures 1))
+  ; Sacrifice five Treasures: Gain control of target creature for as long as you control Kellogg. Activate only as a sorcery.
+  ; (Not at all if you no longer control Kellogg as it resolves: ruling.)
+  (activated (cost (sacrifice s (permanents (and (subtype treasure) (controlled-by you))) :count 5)) :sorcery
+    (target t creature-permanent)
+    (effect (:while (holds this (controlled-by you))) (affect t (control you)))))

@@ -1,0 +1,8 @@
+(card "Ascend from Avernus"
+  (oracle-id "451e8ece-7389-4d52-8bc9-450cb5e53e6a")
+  (cost {X}{W}{W}{W})
+  (types sorcery)
+  ; Return all creature and planeswalker cards with mana value X or less from your graveyard to the battlefield. Exile Ascend from Avernus.
+  (spell
+    (move (cards-in you graveyard (and (or creature planeswalker) (mana-value <= x))) :to battlefield)
+    (exile this)))

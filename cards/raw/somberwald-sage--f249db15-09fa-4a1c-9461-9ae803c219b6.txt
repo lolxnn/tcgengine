@@ -1,0 +1,8 @@
+name: Somberwald Sage
+oracle_id: f249db15-09fa-4a1c-9461-9ae803c219b6
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Druid
+power/toughness: 0/1
+oracle_text:
+  {T}: Add three mana of any one color. Spend this mana only to cast creature spells.

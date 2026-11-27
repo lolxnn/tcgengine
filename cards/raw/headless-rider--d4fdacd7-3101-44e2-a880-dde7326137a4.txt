@@ -1,0 +1,8 @@
+name: Headless Rider
+oracle_id: d4fdacd7-3101-44e2-a880-dde7326137a4
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie
+power/toughness: 3/1
+oracle_text:
+  Whenever this creature or another nontoken Zombie you control dies, create a 2/2 black Zombie creature token.

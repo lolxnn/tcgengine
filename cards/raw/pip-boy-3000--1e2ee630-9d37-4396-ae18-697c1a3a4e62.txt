@@ -1,0 +1,12 @@
+name: Pip-Boy 3000
+oracle_id: 1e2ee630-9d37-4396-ae18-697c1a3a4e62
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Whenever equipped creature attacks, choose one —
+  • Sort Inventory — Draw a card, then discard a card.
+  • Pick a Perk — Put a +1/+1 counter on that creature.
+  • Check Map — Untap up to two target lands.
+  Equip {2}
+keywords: Check Map, Pick a Perk, Equip, Sort Inventory

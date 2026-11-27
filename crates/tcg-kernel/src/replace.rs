@@ -500,14 +500,16 @@ impl Game {
                     DecisionKind::YesNo { reason: Reason::CommandZone(object) },
                 );
             }
-            // 615.12: while "damage can't be prevented" applies, no prevention effect applies to it.
-            if let Event::Damage { unpreventable, .. } = &mut f.queue[0].event
-                && !*unpreventable
+            // 615.12: while "damage can't be prevented" applies, no prevention effect applies to it
+            // (combat damage only, or that of a matching source, when it says so).
+            if let Event::Damage { source, combat, unpreventable: false, .. } = f.queue[0].event
                 && (0..self.state.players()).any(|p| {
-                    self.legal_mods(crate::chars::Subject::Player(PlayerId(p)))
-                        .iter()
-                        .any(|(m, _)| *m == tcg_ir::Mod::DamageCantBePrevented)
+                    self.legal_mods_env(crate::chars::Subject::Player(PlayerId(p))).iter().any(|(m, ctx, env)| {
+                        matches!(m, tcg_ir::Mod::DamageCantBePrevented { combat: c, source: s }
+                            if (combat || !c) && s.as_ref().is_none_or(|q| self.source_matches(*ctx, env, source, q)))
+                    })
                 })
+                && let Event::Damage { unpreventable, .. } = &mut f.queue[0].event
             {
                 *unpreventable = true;
             }

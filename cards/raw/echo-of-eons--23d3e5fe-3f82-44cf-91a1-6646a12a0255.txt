@@ -1,0 +1,9 @@
+name: Echo of Eons
+oracle_id: 23d3e5fe-3f82-44cf-91a1-6646a12a0255
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Each player shuffles their hand and graveyard into their library, then draws seven cards.
+  Flashback {2}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

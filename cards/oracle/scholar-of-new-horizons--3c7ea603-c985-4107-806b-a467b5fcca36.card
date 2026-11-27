@@ -1,0 +1,19 @@
+(card "Scholar of New Horizons"
+  (oracle-id "3c7ea603-c985-4107-806b-a467b5fcca36")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human scout)
+  (pt 1 1)
+  ; This creature enters with a +1/+1 counter on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 1))))
+  ; {T}, Remove a counter from a permanent you control: Search your library for a Plains card and reveal it. If an opponent controls more lands than you, you may put that card onto the battlefield tapped. If you don't put the card onto the battlefield, put it into your hand. Then shuffle.
+  ; (Ruling: you may put it into your hand even if an opponent controls more lands.)
+  (activated (cost (tap) (remove-counters-from (permanents (controlled-by you)) 1))
+    (search c you library (subtype plains) 1)
+    (reveal c)
+    (if (some-player q (opponents)
+          (> (count (permanents (and land (controlled-by q))))
+             (count (permanents (and land (controlled-by you))))))
+      (may :by you (move c :to battlefield :tapped)))
+    (move (cards-in you library (is c)) :to hand)
+    (shuffle you)))

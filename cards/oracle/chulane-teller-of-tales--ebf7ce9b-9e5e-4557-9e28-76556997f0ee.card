@@ -1,0 +1,18 @@
+(card "Chulane, Teller of Tales"
+  (oracle-id "ebf7ce9b-9e5e-4557-9e28-76556997f0ee")
+  (cost {2}{G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human druid)
+  (pt 2 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.
+  (triggered (casts s creature :by you)
+    (draw you 1)
+    (choose c (cards-in you hand land) :by you :up-to 1)
+    (move c :to battlefield))
+  ; {3}, {T}: Return target creature you control to its owner's hand.
+  (activated (cost {3} (tap))
+    (target t (permanents (and creature (controlled-by you))))
+    (move t :to hand)))

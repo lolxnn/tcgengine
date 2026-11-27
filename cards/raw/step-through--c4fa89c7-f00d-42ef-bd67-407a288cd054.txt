@@ -1,0 +1,9 @@
+name: Step Through
+oracle_id: c4fa89c7-f00d-42ef-bd67-407a288cd054
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Return two target creatures to their owners' hands.
+  Wizardcycling {2} ({2}, Discard this card: Search your library for a Wizard card, reveal it, put it into your hand, then shuffle.)
+keywords: Wizardcycling, Typecycling, Cycling

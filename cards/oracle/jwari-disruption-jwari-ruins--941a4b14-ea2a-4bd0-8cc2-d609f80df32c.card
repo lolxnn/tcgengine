@@ -1,0 +1,16 @@
+(card "Jwari Disruption"
+  (oracle-id "941a4b14-ea2a-4bd0-8cc2-d609f80df32c")
+  (layout modal-dfc)
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {1}.
+  (spell
+    (target s (spells))
+    (let p (controller-of s))
+    (unless-pays p (cost {1}) (counter s)))
+  (back-face "Jwari Ruins"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {U}.
+    (activated (cost (tap)) (add-mana you {U}))))

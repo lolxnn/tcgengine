@@ -1,0 +1,22 @@
+(card "Mari, the Killing Quill"
+  (oracle-id "5f1fdc23-9af0-41a1-aeba-7288f9642734")
+  (cost {1}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire assassin)
+  (pt 3 2)
+  ; Whenever a creature an opponent controls dies, exile it with a hit counter on it.
+  (triggered (dies x (and creature (controlled-by (opponents))))
+    (as e (exile (new-object x)))
+    (put-counters e hit 1))
+  ; Assassins, Mercenaries, and Rogues you control have deathtouch and "Whenever this creature deals combat damage to a player, you may remove a hit counter from a card that player owns in exile. If you do, draw a card and create two Treasure tokens."
+  (static (affect (permanents (and (or (subtype assassin) (subtype mercenary) (subtype rogue)) (controlled-by you)))
+    (add-ability (keyword deathtouch))
+    (add-ability
+      (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+        (if (exists (objects exile (and (owned-by p) (counters hit >= 1))))
+          (may :by you
+            (choose c (objects exile (and (owned-by p) (counters hit >= 1))) :by you)
+            (remove-counters c hit 1)
+            (draw you 1)
+            (create-treasures 2))))))))

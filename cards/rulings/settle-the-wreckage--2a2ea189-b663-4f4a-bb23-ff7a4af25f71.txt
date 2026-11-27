@@ -1,0 +1,10 @@
+name: Settle the Wreckage
+oracle_id: 2a2ea189-b663-4f4a-bb23-ff7a4af25f71
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Settle the Wreckage targets only the player. Creatures with hexproof that player controls will be exiled as this spell resolves.
+- 2017-09-29 (wotc): That player can find fewer basic land cards than the number of exiled creatures, whether because they want to or because they don't have that many basic land cards left.
+- 2017-09-29 (wotc): The number of lands that player may find is the number of attacking creatures that were exiled, even if some of those creatures were tokens, weren't creature cards, or didn't end up in exile (most likely because one was that player's commander in the Commander variant).
+- 2026-06-29 (wotc): Settle the Wreckage targets only the player. Attacking creatures with hexproof that player controls will be exiled as this spell resolves.
+- 2026-06-29 (wotc): That player can find fewer basic land cards than the number of exiled creatures, whether because they want to or because they don't have that many basic land cards left.
+- 2026-06-29 (wotc): The number of lands that player may find is the number of attacking creatures that were exiled, even if some of those creatures were tokens, weren't creature cards, or didn't end up in exile (most likely because one was that player's commander in the Commander variant).

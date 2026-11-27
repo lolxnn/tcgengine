@@ -1,0 +1,9 @@
+name: Blade of the Bloodchief
+oracle_id: 8985e545-07c3-45f9-9058-fe3c1f50de04
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Whenever a creature dies, put a +1/+1 counter on equipped creature. If equipped creature is a Vampire, put two +1/+1 counters on it instead.
+  Equip {1}
+keywords: Equip

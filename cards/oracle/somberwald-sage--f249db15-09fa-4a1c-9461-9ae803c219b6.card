@@ -1,0 +1,9 @@
+(card "Somberwald Sage"
+  (oracle-id "f249db15-09fa-4a1c-9461-9ae803c219b6")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 0 1)
+  ; {T}: Add three mana of any one color. Spend this mana only to cast creature spells.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :times 3 :only (and spell creature))))

@@ -1,0 +1,10 @@
+name: Prosperous Thief
+oracle_id: 6d03971a-8365-449a-8fbe-07b5b9bb42dc
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Ninja
+power/toughness: 3/2
+oracle_text:
+  Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  Whenever one or more Ninja or Rogue creatures you control deal combat damage to a player, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure, Ninjutsu

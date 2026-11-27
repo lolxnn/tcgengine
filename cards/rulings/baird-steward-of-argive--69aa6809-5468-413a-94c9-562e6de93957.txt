@@ -1,0 +1,6 @@
+name: Baird, Steward of Argive
+oracle_id: 69aa6809-5468-413a-94c9-562e6de93957
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): In a Two-Headed Giant game, creatures can attack your teammate and planeswalkers your teammate controls without requiring a mana payment. This is a change from previous rules.
+- 2023-07-28 (wotc): If you control Baird, your opponents can choose not to pay to attack with a creature that attacks "if able." If there's no other player, planeswalker, or battle to attack, that creature simply doesn't attack.

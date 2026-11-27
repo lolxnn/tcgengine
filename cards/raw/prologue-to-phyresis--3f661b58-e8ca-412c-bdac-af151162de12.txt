@@ -1,0 +1,8 @@
+name: Prologue to Phyresis
+oracle_id: 3f661b58-e8ca-412c-bdac-af151162de12
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Each opponent gets a poison counter.
+  Draw a card.

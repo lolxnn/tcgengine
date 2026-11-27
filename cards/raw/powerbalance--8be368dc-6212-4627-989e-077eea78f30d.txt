@@ -1,0 +1,7 @@
+name: Powerbalance
+oracle_id: 8be368dc-6212-4627-989e-077eea78f30d
+layout: normal
+mana_cost: {R}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent casts a spell, you may reveal the top card of your library. If you do, you may cast that card without paying its mana cost if the two spells have the same mana value.

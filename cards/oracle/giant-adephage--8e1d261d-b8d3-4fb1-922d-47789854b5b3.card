@@ -1,0 +1,11 @@
+(card "Giant Adephage"
+  (oracle-id "8e1d261d-b8d3-4fb1-922d-47789854b5b3")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 7 7)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature deals combat damage to a player, create a token that's a copy of this creature.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (create-token-copy this)))

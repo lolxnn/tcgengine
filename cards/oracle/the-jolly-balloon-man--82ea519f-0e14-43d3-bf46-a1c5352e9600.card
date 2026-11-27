@@ -1,0 +1,16 @@
+(card "The Jolly Balloon Man"
+  (oracle-id "82ea519f-0e14-43d3-bf46-a1c5352e9600")
+  (cost {1}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human clown)
+  (pt 1 4)
+  ; Haste
+  (keyword haste)
+  ; {1}, {T}: Create a token that's a copy of another target creature you control, except it's a 1/1 red Balloon creature in addition to its other colors and types and it has flying and haste. Sacrifice it at the beginning of the next end step. Activate only as a sorcery.
+  (activated (cost {1} (tap)) :sorcery
+    (target t (permanents (and creature other (controlled-by you))))
+    (as c (create-token-copy t
+            :except ((set-base-pt 1 1) (add-colors red) (add-types creature) (add-subtypes balloon)
+                     (add-ability (keyword flying)) (add-ability (keyword haste)))))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is c) (controlled-by you)))))))

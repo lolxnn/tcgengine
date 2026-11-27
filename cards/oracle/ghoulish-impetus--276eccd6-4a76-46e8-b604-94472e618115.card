@@ -1,0 +1,17 @@
+(card "Ghoulish Impetus"
+  (oracle-id "276eccd6-4a76-46e8-b604-94472e618115")
+  (cost {2}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1, has deathtouch, and is goaded.
+  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword deathtouch)) (goaded you)))
+  ; When enchanted creature dies, return this card to the battlefield at the beginning of the next end step.
+  ; (Only if it's still in the graveyard then; it enchants what its controller chooses as it
+  ; enters, else it stays there, 303.4f, 303.4g.)
+  (triggered (dies d (and creature (is (enchanted))))
+    (let aura (new-object this))
+    (delayed (step-begins end) :once
+      (if (holds aura (in-zone graveyard))
+        (move aura :to battlefield)))))

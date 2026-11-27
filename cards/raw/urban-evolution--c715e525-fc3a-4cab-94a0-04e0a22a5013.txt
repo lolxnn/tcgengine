@@ -1,0 +1,7 @@
+name: Urban Evolution
+oracle_id: c715e525-fc3a-4cab-94a0-04e0a22a5013
+layout: normal
+mana_cost: {3}{G}{U}
+type_line: Sorcery
+oracle_text:
+  Draw three cards. You may play an additional land this turn.

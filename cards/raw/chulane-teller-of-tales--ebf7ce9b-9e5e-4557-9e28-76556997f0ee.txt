@@ -1,0 +1,11 @@
+name: Chulane, Teller of Tales
+oracle_id: ebf7ce9b-9e5e-4557-9e28-76556997f0ee
+layout: normal
+mana_cost: {2}{G}{W}{U}
+type_line: Legendary Creature — Human Druid
+power/toughness: 2/4
+oracle_text:
+  Vigilance
+  Whenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.
+  {3}, {T}: Return target creature you control to its owner's hand.
+keywords: Vigilance

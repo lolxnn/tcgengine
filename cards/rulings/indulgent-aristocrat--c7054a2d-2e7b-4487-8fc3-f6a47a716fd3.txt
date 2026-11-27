@@ -1,0 +1,5 @@
+name: Indulgent Aristocrat
+oracle_id: c7054a2d-2e7b-4487-8fc3-f6a47a716fd3
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): You can sacrifice Indulgent Aristocrat to pay the cost of its own activated ability.

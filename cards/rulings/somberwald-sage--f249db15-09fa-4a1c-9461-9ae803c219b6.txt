@@ -1,0 +1,7 @@
+name: Somberwald Sage
+oracle_id: f249db15-09fa-4a1c-9461-9ae803c219b6
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): Mana produced by Somberwald Sage can be spent on any part of a creature spell's total cost. This includes additional costs (such as kicker) and alternative costs (such as evoke costs).
+- 2012-05-01 (wotc): Mana produced by Somberwald Sage can't be spent on activated abilities, even ones that put a creature card directly onto the battlefield, such as unearth or ninjutsu.
+- 2012-05-01 (wotc): Mana produced by Somberwald Sage can't be spent on noncreature spells that would put creature tokens onto the battlefield.

@@ -1,0 +1,10 @@
+name: Wrathful Raptors
+oracle_id: 1ba92b64-d821-4c24-aed6-fc90d0c63c10
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Dinosaur
+power/toughness: 5/5
+oracle_text:
+  Trample
+  Whenever a Dinosaur you control is dealt damage, it deals that much damage to any target that isn't a Dinosaur.
+keywords: Trample

@@ -1,0 +1,5 @@
+name: Giant Adephage
+oracle_id: 8e1d261d-b8d3-4fb1-922d-47789854b5b3
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): As the token is created, it checks the printed values of the Giant Adephage it's copying—or, if the Giant Adephage whose ability triggered was itself a token, the original characteristics of that token as stated by the effect that put it onto the battlefield—as well as any copy effects that have been applied to it. It won't copy counters on the Giant Adephage, nor will it copy other effects that have changed Giant Adephage's power, toughness, types, color, or so on. Normally, this means the token will simply be a Giant Adephage. But if any copy effects have affected that Giant Adephage, they're taken into account.

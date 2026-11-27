@@ -1,0 +1,11 @@
+name: Mirri, Weatherlight Duelist
+oracle_id: 60bc9cd2-2e03-4889-b1ef-fdab9a9a6d08
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Creature — Cat Warrior
+power/toughness: 3/2
+oracle_text:
+  First strike
+  Whenever Mirri attacks, each opponent can't block with more than one creature this combat.
+  As long as Mirri is tapped, no more than one creature can attack you each combat.
+keywords: First strike

@@ -1,0 +1,8 @@
+name: Ivy Lane Denizen
+oracle_id: a5da5ad6-4ed2-4041-a983-76a8c87fa109
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 2/3
+oracle_text:
+  Whenever another green creature you control enters, put a +1/+1 counter on target creature.

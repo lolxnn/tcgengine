@@ -1,0 +1,6 @@
+name: Haughty Djinn
+oracle_id: 44036bb5-f300-40bd-9180-6b246315d886
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): A split card in your graveyard only counts once for Haughty Djinn's power, even if it's both an instant and a sorcery.
+- 2022-09-09 (wotc): The ability that defines Haughty Djinn's power functions in all zones.

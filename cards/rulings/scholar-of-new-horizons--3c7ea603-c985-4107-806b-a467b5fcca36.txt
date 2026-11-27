@@ -1,0 +1,5 @@
+name: Scholar of New Horizons
+oracle_id: 3c7ea603-c985-4107-806b-a467b5fcca36
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): You may choose to put the card into your hand rather than onto the battlefield even if an opponent controls more lands than you.

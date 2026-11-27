@@ -1,0 +1,13 @@
+(card "Teferi's Time Twist"
+  (oracle-id "f5479d4f-bc4b-4452-a944-41be623f8367")
+  (cost {1}{U})
+  (types instant)
+  ; Exile target permanent you control. Return that card to the battlefield under its owner's control at the beginning of the next end step. If it enters as a creature, it enters with an additional +1/+1 counter on it.
+  ; (Whether it enters as a creature is judged as it would exist on the battlefield, 614.12;
+  ; ruling 2019-05-03.)
+  (spell
+    (target t (permanents (controlled-by you)))
+    (as e (exile t))
+    (delayed (step-begins end) :once
+      (effect (:next-time) (replace (enters h (and (is e) creature)) (modify (with-counters +1/+1 1))))
+      (move e :to battlefield))))

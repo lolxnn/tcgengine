@@ -1,0 +1,5 @@
+name: Druid of Purification
+oracle_id: 5bb32efd-9e58-4021-bbda-4ffccfa1d601
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Players make their choices in turn order and get to know what choices were made before theirs. They may choose an artifact or an enchantment that was already chosen by another player. Once all players have made their choices, the permanents are destroyed simultaneously.

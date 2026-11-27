@@ -1,0 +1,7 @@
+name: Bred for the Hunt
+oracle_id: fc7cda6f-7e5e-4a56-8d67-ffdea7edf269
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control with a +1/+1 counter on it deals combat damage to a player, you may draw a card.

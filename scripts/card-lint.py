@@ -28,6 +28,8 @@ Exits 1 when there are findings.
   delayed-if          a delayed trigger whose text has an intervening "if" ("At the beginning of the next end
                       step, if …", 603.4) written with no `:if`: an `if` in its body is checked only on
                       resolution, so it triggers when it shouldn't (and a `:once` one ends). `:if COND`
+  divided-apart       damage divided among targets (`share`) dealt by a for-each outside `together`: one
+                      action, dealt at the same time (608.2f; "one or more are dealt damage" triggers once)
   both-names          a card with a back face, an Adventure or a prepare spell named "A // B": its name is the
                       front face's (only a split card, of two halves, has both: 709.4)
 """
@@ -124,6 +126,10 @@ def findings(src):
             h = head(x)
             if h == 'card' and len(x) > 1 and ' // ' in flat(x[1]) and not any(head(y) == 'half' for y in x):
                 yield 'both-names'
+            if h == 'for-each' and any(head(y) == 'damage' and any(has(z, 'share') for z in y[1:])
+                                       for b in x[3:] for y, _ in walk(b)) \
+                    and not any(head(p) == 'together' for p in path):
+                yield 'divided-apart'
             if h == 'delayed' and any(
                 head(y) == 'new-object' and y[1:] != bound(x)
                 for z in x[2:] for y, _ in walk(z)):

@@ -1,0 +1,12 @@
+name: Pemmin's Aura
+oracle_id: ada2f380-bca7-4d64-9587-bab11c776ba8
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  {U}: Untap enchanted creature.
+  {U}: Enchanted creature gains flying until end of turn.
+  {U}: Enchanted creature gains shroud until end of turn. (It can't be the target of spells or abilities.)
+  {1}: Enchanted creature gets +1/-1 or -1/+1 until end of turn.
+keywords: Enchant

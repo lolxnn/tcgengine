@@ -1,0 +1,9 @@
+(card "Cryptothrall"
+  (oracle-id "e26f0fcd-d6d2-4e7b-82dd-711bc0b9dad3")
+  (cost {4})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 3 3)
+  ; Protector — Other artifact creatures you control have hexproof.
+  ; ("Protector" is a flavor word: no rules meaning.)
+  (static (affect (permanents (and artifact creature other (controlled-by you))) (add-ability (keyword hexproof)))))

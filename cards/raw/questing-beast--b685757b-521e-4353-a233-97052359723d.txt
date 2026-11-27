@@ -1,0 +1,12 @@
+name: Questing Beast
+oracle_id: b685757b-521e-4353-a233-97052359723d
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Legendary Creature — Beast
+power/toughness: 4/4
+oracle_text:
+  Vigilance, deathtouch, haste
+  Questing Beast can't be blocked by creatures with power 2 or less.
+  Combat damage that would be dealt by creatures you control can't be prevented.
+  Whenever Questing Beast deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls.
+keywords: Vigilance, Haste, Deathtouch

@@ -9,7 +9,7 @@
   ; When this creature enters, it deals 4 damage divided as you choose among any number of target creatures and/or planeswalkers.
   (triggered (enters x (is this))
     (target ts (permanents (or creature planeswalker)) :any-number :min 1 :divide 4)
-    (for-each t ts (damage this (share ts t) t)))
+    (together (for-each t ts (damage this (share ts t) t))))
   ; Evoke—Exile a red card from your hand.
   ; (702.74a, the evoke keyword with a nonmana cost: an alternative cost named evoke, and the
   ; sacrifice trigger when it enters if that cost was paid.)
