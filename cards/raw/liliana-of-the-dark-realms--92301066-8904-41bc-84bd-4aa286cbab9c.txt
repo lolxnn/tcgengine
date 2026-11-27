@@ -1,0 +1,10 @@
+name: Liliana of the Dark Realms
+oracle_id: 92301066-8904-41bc-84bd-4aa286cbab9c
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Planeswalker — Liliana
+loyalty: 3
+oracle_text:
+  +1: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.
+  −3: Target creature gets +X/+X or -X/-X until end of turn, where X is the number of Swamps you control.
+  −6: You get an emblem with "Swamps you control have '{T}: Add {B}{B}{B}{B}.'"

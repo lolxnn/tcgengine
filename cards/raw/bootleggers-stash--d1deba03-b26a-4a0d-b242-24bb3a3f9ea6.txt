@@ -1,0 +1,8 @@
+name: Bootleggers' Stash
+oracle_id: d1deba03-b26a-4a0d-b242-24bb3a3f9ea6
+layout: normal
+mana_cost: {5}{G}
+type_line: Artifact
+oracle_text:
+  Lands you control have "{T}: Create a Treasure token."
+keywords: Treasure

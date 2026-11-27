@@ -1,0 +1,9 @@
+name: Haunted Cloak
+oracle_id: 74fc88d5-19c3-4516-9a06-e9573d659caa
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has vigilance, trample, and haste.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

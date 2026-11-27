@@ -1,0 +1,8 @@
+name: Crash Through
+oracle_id: 41c15160-ee8c-42e3-bc6c-593b8c8ae335
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Crash Through affects only creatures you control at the time it resolves. Creatures you begin to control later in the turn won't gain trample.
+- 2020-06-23 (wotc): You may cast Crash Through even if you control no creatures. If you control no creatures as the spell resolves, you'll just draw a card.
+- 2024-11-08 (wotc): Crash Through affects only creatures you control at the time it resolves. Creatures you begin to control later in the turn won't gain trample.
+- 2024-11-08 (wotc): You may cast Crash Through even if you control no creatures. If you control no creatures as the spell resolves, you'll just draw a card.

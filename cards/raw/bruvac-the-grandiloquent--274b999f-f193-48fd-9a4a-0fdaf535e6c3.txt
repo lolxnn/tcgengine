@@ -1,0 +1,9 @@
+name: Bruvac the Grandiloquent
+oracle_id: 274b999f-f193-48fd-9a4a-0fdaf535e6c3
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 1/4
+oracle_text:
+  If an opponent would mill one or more cards, they mill twice that many cards instead. (To mill a card, a player puts the top card of their library into their graveyard.)
+keywords: Mill

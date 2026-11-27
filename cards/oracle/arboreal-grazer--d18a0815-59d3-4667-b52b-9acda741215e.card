@@ -1,0 +1,13 @@
+(card "Arboreal Grazer"
+  (oracle-id "d18a0815-59d3-4667-b52b-9acda741215e")
+  (cost {G})
+  (types creature)
+  (subtypes sloth beast)
+  (pt 0 3)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, you may put a land card from your hand onto the battlefield tapped.
+  ; (Not playing a land: ruling.)
+  (triggered (enters x (is this))
+    (choose c (cards-in you hand land) :by you :up-to 1)
+    (move c :to battlefield :tapped)))

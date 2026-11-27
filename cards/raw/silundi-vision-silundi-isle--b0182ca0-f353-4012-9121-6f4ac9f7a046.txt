@@ -1,0 +1,15 @@
+name: Silundi Vision // Silundi Isle
+oracle_id: b0182ca0-f353-4012-9121-6f4ac9f7a046
+layout: modal_dfc
+faces: 2
+face 1: Silundi Vision
+  mana_cost: {2}{U}
+  type_line: Instant
+  oracle_text:
+    Look at the top six cards of your library. You may reveal an instant or sorcery card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+face 2: Silundi Isle
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {U}.

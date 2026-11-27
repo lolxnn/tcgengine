@@ -1,0 +1,12 @@
+(card "Sudden Spoiling"
+  (oracle-id "dce202c7-fe8e-462a-858e-7a5a69bd5b6b")
+  (cost {1}{B}{B})
+  (types instant)
+  ; Split second
+  (keyword split-second)
+  ; Until end of turn, creatures target player controls lose all abilities and have base power and toughness 0/2.
+  ; (Ruling: only the creatures they control as it resolves, 611.2c.)
+  (spell
+    (target p (players))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by p))) (lose-all-abilities) (set-base-pt 0 2)))))

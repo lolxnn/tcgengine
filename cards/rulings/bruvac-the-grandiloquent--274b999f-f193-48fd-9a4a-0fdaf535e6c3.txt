@@ -1,0 +1,7 @@
+name: Bruvac the Grandiloquent
+oracle_id: 274b999f-f193-48fd-9a4a-0fdaf535e6c3
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Because Bruvac is legendary, it’s unlikely that one player will control two. However, if that happens, each opponent mills four times as many cards as originally instructed. If they control three, their opponents mill eight times as many, and so on.
+- 2020-06-23 (wotc): If a player is instructed to put a card into their graveyard without using the word “mill,” Bruvac’s ability doesn’t apply.
+- 2020-06-23 (wotc): Many cards printed before the Core Set 2021 release have received errata to instruct a player to mill cards rather than to put the top cards of their library into their graveyard. Use the Oracle™ card reference at Gatherer.Wizards.com to determine whether a specific card has received such errata. As a rule of thumb, if an effect instructs a player to look at or reveal a card before it’s put into its owner’s graveyard, it’s unlikely to have received errata.

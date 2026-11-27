@@ -1,0 +1,20 @@
+(card "The Eldest Reborn"
+  (oracle-id "44ed4c0c-a012-4895-a547-b04150553bba")
+  (cost {4}{B})
+  (types enchantment)
+  (subtypes saga)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I — Each opponent sacrifices a creature or planeswalker of their choice.
+  (chapter 1
+    (together
+      (for-each p (opponents)
+        (choose c (permanents (and (or creature planeswalker) (controlled-by p))) :by p)
+        (sacrifice c))))
+  ; II — Each opponent discards a card.
+  (chapter 2
+    (together
+      (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d))))
+  ; III — Put target creature or planeswalker card from a graveyard onto the battlefield under your control.
+  (chapter 3
+    (target t (objects graveyard (or creature planeswalker)))
+    (move t :to battlefield :under you)))

@@ -1,0 +1,7 @@
+name: Single Combat
+oracle_id: 822ef47e-3f1b-40a6-8c5c-fea3d7deba5b
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Each player chooses a creature or planeswalker they control, then sacrifices the rest. Players can't cast creature or planeswalker spells until the end of your next turn.

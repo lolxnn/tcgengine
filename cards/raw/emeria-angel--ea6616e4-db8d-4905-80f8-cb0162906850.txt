@@ -1,0 +1,10 @@
+name: Emeria Angel
+oracle_id: ea6616e4-db8d-4905-80f8-cb0162906850
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Angel
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Landfall — Whenever a land you control enters, you may create a 1/1 white Bird creature token with flying.
+keywords: Landfall, Flying

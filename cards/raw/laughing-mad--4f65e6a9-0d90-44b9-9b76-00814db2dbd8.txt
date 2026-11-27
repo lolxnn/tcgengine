@@ -1,0 +1,10 @@
+name: Laughing Mad
+oracle_id: 4f65e6a9-0d90-44b9-9b76-00814db2dbd8
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, discard a card.
+  Draw two cards.
+  Flashback {3}{R} (You may cast this card from your graveyard for its flashback cost and any additional costs. Then exile it.)
+keywords: Flashback

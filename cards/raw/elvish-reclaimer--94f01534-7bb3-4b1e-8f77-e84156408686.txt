@@ -1,0 +1,9 @@
+name: Elvish Reclaimer
+oracle_id: 94f01534-7bb3-4b1e-8f77-e84156408686
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Warrior
+power/toughness: 1/2
+oracle_text:
+  This creature gets +2/+2 as long as there are three or more land cards in your graveyard.
+  {2}, {T}, Sacrifice a land: Search your library for a land card, put it onto the battlefield tapped, then shuffle.

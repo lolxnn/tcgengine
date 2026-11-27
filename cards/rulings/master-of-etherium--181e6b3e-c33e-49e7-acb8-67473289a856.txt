@@ -1,0 +1,7 @@
+name: Master of Etherium
+oracle_id: 181e6b3e-c33e-49e7-acb8-67473289a856
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): As long as Master of Etherium is on the battlefield, its ability will count itself.
+- 2020-08-07 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to Master of Etherium may become lethal if other artifacts you control leave the battlefield during that turn, and damage dealt to other artifact creatures you control may become lethal if Master of Etherium leaves the battlefield during that turn.
+- 2020-08-07 (wotc): The ability that defines Master of Etherium's power and toughness applies in all zones, not just the battlefield.

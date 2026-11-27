@@ -1,0 +1,8 @@
+(card "Overkill"
+  (oracle-id "571cb4b6-b4e5-40a2-a970-42c1ab65c8a9")
+  (cost {2}{B})
+  (types instant)
+  ; Target creature gets -0/-9999 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 0 -9999)))))

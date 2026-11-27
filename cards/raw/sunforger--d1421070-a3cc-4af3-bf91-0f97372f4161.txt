@@ -1,0 +1,10 @@
+name: Sunforger
+oracle_id: d1421070-a3cc-4af3-bf91-0f97372f4161
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +4/+0.
+  {R}{W}, Unattach this Equipment: Search your library for a red or white instant card with mana value 4 or less and cast that card without paying its mana cost. Then shuffle.
+  Equip {3}
+keywords: Equip

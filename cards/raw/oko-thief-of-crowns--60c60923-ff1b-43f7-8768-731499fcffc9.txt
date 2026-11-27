@@ -1,0 +1,11 @@
+name: Oko, Thief of Crowns
+oracle_id: 60c60923-ff1b-43f7-8768-731499fcffc9
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Legendary Planeswalker — Oko
+loyalty: 4
+oracle_text:
+  +2: Create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  +1: Target artifact or creature loses all abilities and becomes a green Elk creature with base power and toughness 3/3.
+  −5: Exchange control of target artifact or creature you control and target creature an opponent controls with power 3 or less.
+keywords: Food

@@ -1,0 +1,14 @@
+(card "Fractured Sanity"
+  (oracle-id "cf32524e-0df9-4af8-9371-84feeb0a86c6")
+  (cost {U}{U}{U})
+  (types sorcery)
+  ; Each opponent mills fourteen cards.
+  (spell
+    (together
+      (for-each p (opponents) (mill p 14))))
+  ; Cycling {1}{U}
+  (keyword cycling {1}{U})
+  ; When you cycle this card, each opponent mills four cards.
+  (triggered (cycles x (is this)) :zone graveyard
+    (together
+      (for-each p (opponents) (mill p 4)))))

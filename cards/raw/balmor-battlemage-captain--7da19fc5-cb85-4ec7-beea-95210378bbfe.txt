@@ -1,0 +1,10 @@
+name: Balmor, Battlemage Captain
+oracle_id: 7da19fc5-cb85-4ec7-beea-95210378bbfe
+layout: normal
+mana_cost: {U}{R}
+type_line: Legendary Creature — Bird Wizard
+power/toughness: 1/3
+oracle_text:
+  Flying
+  Whenever you cast an instant or sorcery spell, creatures you control get +1/+0 and gain trample until end of turn.
+keywords: Flying

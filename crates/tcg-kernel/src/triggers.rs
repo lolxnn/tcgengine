@@ -791,6 +791,13 @@ impl Game {
                 if !self.trigger_matches(&d.pattern, ctx, &mut env, *cause, e, before.seen(&d.pattern, e)) {
                     continue;
                 }
+                // 603.4: an intervening "if" must hold for it to trigger (a `:once` one that didn't
+                // keeps waiting: it hasn't triggered).
+                if let Some(c) = &d.program.header.cond
+                    && !self.eval(ctx, &env, c).truthy()
+                {
+                    continue;
+                }
                 // 603.2d, 603.7: a triggered ability too, though no ability of a permanent.
                 let back = class == Some(true) || looks_back(&d.pattern, e);
                 let rules = if back { &before.projection.events } else { &projection.events };

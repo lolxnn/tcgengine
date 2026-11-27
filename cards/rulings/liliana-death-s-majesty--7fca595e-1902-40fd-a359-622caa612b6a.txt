@@ -1,0 +1,5 @@
+name: Liliana, Death's Majesty
+oracle_id: 7fca595e-1902-40fd-a359-622caa612b6a
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): A creature that is a Zombie and has other types, such as a Zombie Jackal, isn't a non-Zombie creature.

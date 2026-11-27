@@ -1,0 +1,10 @@
+name: Fractured Sanity
+oracle_id: cf32524e-0df9-4af8-9371-84feeb0a86c6
+layout: normal
+mana_cost: {U}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Each opponent mills fourteen cards.
+  Cycling {1}{U} ({1}{U}, Discard this card: Draw a card.)
+  When you cycle this card, each opponent mills four cards.
+keywords: Mill, Cycling

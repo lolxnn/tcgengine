@@ -1,0 +1,9 @@
+name: Seraph Sanctuary
+oracle_id: 0b504dc6-61cc-4a72-907c-145fa4c72466
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  When this land enters, you gain 1 life.
+  Whenever an Angel you control enters, you gain 1 life.
+  {T}: Add {C}.

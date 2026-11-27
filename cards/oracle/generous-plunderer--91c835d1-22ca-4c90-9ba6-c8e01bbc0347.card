@@ -1,0 +1,21 @@
+(card "Generous Plunderer"
+  (oracle-id "91c835d1-22ca-4c90-9ba6-c8e01bbc0347")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 2)
+  ; Menace
+  (keyword menace)
+  ; At the beginning of your upkeep, you may create a Treasure token. When you do, target opponent creates a tapped Treasure token.
+  (triggered (step-begins upkeep :of you)
+    (as made (may :by you (create-treasures 1)))
+    (if made
+      (reflexive (target o (opponents))
+        (create-tokens 1
+          (token "Treasure" (types artifact) (subtypes treasure)
+            (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+          :under o :tapped))))
+  ; Whenever this creature attacks, it deals damage to defending player equal to the number of artifacts they control.
+  (triggered (attacks x (is this))
+    (let p (defending-player x))
+    (damage this (count (permanents (and artifact (controlled-by p)))) p)))

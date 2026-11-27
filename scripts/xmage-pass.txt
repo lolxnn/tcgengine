@@ -370,6 +370,7 @@ copy/AlteredEgoTest.java::testNoCreatureToCopyAvailable
 copy/CantBeCopiedTest.java::test_NormalSpell_CanBeCopied
 copy/CloneTest.java::testCard3
 copy/CopyEnchantmentTest.java::copySagaLandTest
+copy/CopyOfDoubleFacedCardTest.java::test_BecomesCopyOfCardInGraveyard_LikenessLooter
 copy/CopyOfDoubleFacedCardTest.java::test_CreaturesBecomeCopiesOfRevealedCard_DeceiverOfForm
 copy/CopyOfDoubleFacedCardTest.java::test_EntersAsCopyOfCardPutIntoGraveyard_ActivatedSleeper
 copy/CopySpellTest.java::copyChainOfVapor
@@ -437,6 +438,7 @@ cost/modification/CostModificationTest.java::testCard
 cost/modification/CostModificationTest.java::testCostReductionWithManaSourceRestrictionWorking
 cost/modification/CostReductionConditionPlayableTest.java::test_AnotherInstantOrSorceryThisTurn_MageDuel
 cost/modification/CostReductionConditionPlayableTest.java::test_CreatureAttackingYou_SwatAway
+cost/modification/CostReductionConditionPlayableTest.java::test_OpponentControlsNoBasicLands_HagraMauling
 cost/modification/CostReductionConditionPlayableTest.java::test_OpponentsControlCreatures_LashwhipPredator
 cost/modification/DefenseGridTest.java::testCostIncrease
 cost/modification/MonohybridCostReduceTest.java::test_CostReduction_First
@@ -725,6 +727,7 @@ single/frc/JhoiraWeatherlightCorsairTest.java::test_Attack_RevealsUntilHistoricP
 single/frc/JhoiraWeatherlightCorsairTest.java::test_EmptyLibrary
 single/frc/JhoiraWeatherlightCorsairTest.java::test_LegendaryLand_ManaValueZero
 single/frc/JhoiraWeatherlightCorsairTest.java::test_NoHistoricPermanentInLibrary
+single/frc/JhoiraWeatherlightCorsairTest.java::test_SagaEnchantment
 single/frc/VenserFerventForgerTest.java::testCopyOpponentNoncreature
 single/fut/PoolingVenomTest.java::testOppsLand
 single/fut/PoolingVenomTest.java::testOwnLand
@@ -809,6 +812,7 @@ single/ltr/SavvyTraderTest.java::test_Play_Swamp
 single/m10/MindShatterTest.java::testMindShatterXZeroOneCardInOpponentHand
 single/m10/MindShatterTest.java::testMindShatterXZeroTwoCardsInOpponentHand
 single/m11/AutumnsVeilTest.java::test_BlueCounter
+single/m11/AutumnsVeilTest.java::test_WhiteCounter
 single/m11/OverwhelmingStampedeTest.java::test_simple
 single/m12/AegisAngelTest.java::testAngelDiesAfterEntering
 single/m12/AegisAngelTest.java::testAngelLoseControl
@@ -853,6 +857,7 @@ single/m21/ChandrasPyrelingTest.java::boostAndGetDoubleStrike
 single/m21/ChromeReplicatorTest.java::controlTwoSameLands
 single/m21/ChromeReplicatorTest.java::controlTwoSameNonTokens
 single/m21/ChromeReplicatorTest.java::controlTwoSameTokens
+single/m21/CrashThroughTest.java::crashThrough
 single/m21/DaybreakChargerTest.java::etbTrigger
 single/m21/ElderGargarothTest.java::createToken
 single/m21/ElderGargarothTest.java::drawCard
@@ -1273,6 +1278,7 @@ triggers/damage/FelixFiveBootsTest.java::testSelectRightPartOfBatch
 triggers/damage/HixusPrisonWardenTest.java::testCreatureIsExiled
 triggers/damage/HuntersInsightTest.java::testDrawingCards
 triggers/damage/OsseousSticktwisterTest.java::testDelirium
+triggers/damage/OsseousSticktwisterTest.java::testSacrifice
 triggers/damage/SpitemareTest.java::combatDamageTargetCreature
 triggers/damage/SpitemareTest.java::combatDamageTargetPlayer
 triggers/damage/SpitemareTest.java::nonCombatDamageTargetCreature

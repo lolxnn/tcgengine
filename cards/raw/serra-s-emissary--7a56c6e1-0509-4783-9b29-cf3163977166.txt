@@ -1,0 +1,11 @@
+name: Serra's Emissary
+oracle_id: 7a56c6e1-0509-4783-9b29-cf3163977166
+layout: normal
+mana_cost: {4}{W}{W}{W}
+type_line: Creature — Angel
+power/toughness: 7/7
+oracle_text:
+  Flying
+  As this creature enters, choose a card type.
+  You and creatures you control have protection from the chosen card type.
+keywords: Flying

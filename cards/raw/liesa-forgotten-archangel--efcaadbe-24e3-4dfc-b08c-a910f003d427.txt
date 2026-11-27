@@ -1,0 +1,11 @@
+name: Liesa, Forgotten Archangel
+oracle_id: efcaadbe-24e3-4dfc-b08c-a910f003d427
+layout: normal
+mana_cost: {2}{W}{W}{B}
+type_line: Legendary Creature — Angel
+power/toughness: 4/5
+oracle_text:
+  Flying, lifelink
+  Whenever another nontoken creature you control dies, return that card to its owner's hand at the beginning of the next end step.
+  If a creature an opponent controls would die, exile it instead.
+keywords: Flying, Lifelink

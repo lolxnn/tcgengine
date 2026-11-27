@@ -1,0 +1,9 @@
+(card "Flicker of Fate"
+  (oracle-id "d5b9d250-92f5-40d8-b962-4ae4adb466c8")
+  (cost {1}{W})
+  (types instant)
+  ; Exile target creature or enchantment, then return it to the battlefield under its owner's control.
+  (spell
+    (target t (permanents (or creature enchantment)))
+    (as e (exile t))
+    (move e :to battlefield)))

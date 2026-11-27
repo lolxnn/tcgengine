@@ -1,0 +1,6 @@
+name: Glint-Horn Buccaneer
+oracle_id: 64ad5657-78e9-4f34-8877-18c4f51fff9a
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): In a Two-Headed Giant game, Glint-Horn Buccaneer’s triggered ability causes the opposing team to be dealt 1 damage twice.
+- 2019-07-12 (wotc): The middle ability of Glint-Horn Buccaneer is a triggered ability, not an activated ability. It doesn’t allow you to discard a card whenever you want; rather, you need some other way of discarding a card, such as by activating its last ability.

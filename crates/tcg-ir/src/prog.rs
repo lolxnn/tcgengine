@@ -1036,6 +1036,9 @@ pub struct Header {
     pub modes_count: Option<u8>,
     /// 702.96a: the text of the spell cast for this named alternative cost (overload).
     pub via: Option<alloc::string::String>,
+    /// 603.4, 603.7: a delayed triggered ability's intervening "if": it triggers only if this
+    /// holds when its event happens, and does nothing if it doesn't as it resolves.
+    pub cond: Option<Expr>,
 }
 
 // The derived text without `modes_any_if` when it is unset: abilities are hashed through their
@@ -1058,6 +1061,9 @@ impl core::fmt::Debug for Header {
         }
         if let Some(v) = &self.via {
             d.field("via", v);
+        }
+        if let Some(c) = &self.cond {
+            d.field("cond", c);
         }
         d.finish()
     }

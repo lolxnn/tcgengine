@@ -1,0 +1,15 @@
+(card "Single Combat"
+  (oracle-id "822ef47e-3f1b-40a6-8c5c-fea3d7deba5b")
+  (cost {3}{W}{W})
+  (types sorcery)
+  ; Each player chooses a creature or planeswalker they control, then sacrifices the rest. Players can't cast creature or planeswalker spells until the end of your next turn.
+  ; (Ruling: the players choose in turn order, starting with the active player; then every unchosen
+  ; creature and planeswalker is sacrificed at once.)
+  (spell
+    (as kept
+      (for-each q (players)
+        (choose c (permanents (and (or creature planeswalker) (controlled-by q))) :by q)
+        (yield (permanents (is c)))))
+    (sacrifice (permanents (and (or creature planeswalker) (not (is kept)))))
+    (effect :until-end-of-your-next-turn
+      (affect (players) (cant-cast (or creature planeswalker))))))

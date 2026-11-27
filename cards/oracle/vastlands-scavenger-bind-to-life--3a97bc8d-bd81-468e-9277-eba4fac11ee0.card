@@ -14,5 +14,5 @@
     ; Mill seven cards. Then put a creature card from among them onto the battlefield.
     (spell
       (as milled (mill you 7))
-      (choose c (objects graveyard (and (is milled) creature)) :by you)
+      (choose c (milled-cards milled creature) :by you)
       (move c :to battlefield))))

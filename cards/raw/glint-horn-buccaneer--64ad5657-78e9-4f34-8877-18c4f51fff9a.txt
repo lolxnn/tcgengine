@@ -1,0 +1,11 @@
+name: Glint-Horn Buccaneer
+oracle_id: 64ad5657-78e9-4f34-8877-18c4f51fff9a
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Minotaur Pirate
+power/toughness: 2/4
+oracle_text:
+  Haste
+  Whenever you discard a card, this creature deals 1 damage to each opponent.
+  {1}{R}, Discard a card: Draw a card. Activate only if this creature is attacking.
+keywords: Haste

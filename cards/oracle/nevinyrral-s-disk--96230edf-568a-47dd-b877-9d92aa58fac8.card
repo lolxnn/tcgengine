@@ -1,0 +1,9 @@
+(card "Nevinyrral's Disk"
+  (oracle-id "96230edf-568a-47dd-b877-9d92aa58fac8")
+  (cost {4})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; {1}, {T}: Destroy all artifacts, creatures, and enchantments.
+  (activated (cost {1} (tap))
+    (destroy (permanents (or artifact creature enchantment)))))

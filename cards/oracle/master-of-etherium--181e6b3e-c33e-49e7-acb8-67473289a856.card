@@ -1,0 +1,10 @@
+(card "Master of Etherium"
+  (oracle-id "181e6b3e-c33e-49e7-acb8-67473289a856")
+  (cost {2}{U})
+  (types artifact creature)
+  (subtypes vedalken wizard)
+  ; Master of Etherium's power and toughness are each equal to the number of artifacts you control.
+  (static (affect this (cda-pt (count (permanents (and artifact (controlled-by you))))
+                               (count (permanents (and artifact (controlled-by you)))))))
+  ; Other artifact creatures you control get +1/+1.
+  (static (affect (permanents (and artifact creature other (controlled-by you))) (modify-pt 1 1))))

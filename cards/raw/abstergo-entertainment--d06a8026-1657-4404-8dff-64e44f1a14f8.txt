@@ -1,0 +1,9 @@
+name: Abstergo Entertainment
+oracle_id: d06a8026-1657-4404-8dff-64e44f1a14f8
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.
+  {3}, {T}, Exile Abstergo Entertainment: Return up to one target historic card from your graveyard to your hand, then exile all graveyards. (Artifacts, legendaries, and Sagas are historic.)

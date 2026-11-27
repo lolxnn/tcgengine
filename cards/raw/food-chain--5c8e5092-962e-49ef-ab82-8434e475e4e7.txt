@@ -1,0 +1,7 @@
+name: Food Chain
+oracle_id: 5c8e5092-962e-49ef-ab82-8434e475e4e7
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  Exile a creature you control: Add X mana of any one color, where X is 1 plus the exiled creature's mana value. Spend this mana only to cast creature spells.

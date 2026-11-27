@@ -279,12 +279,14 @@ impl Game {
         self.legal_mods(crate::chars::Subject::Player(p)).iter().any(|(m, _)| *m == tcg_ir::Mod::LifeCantChange)
     }
 
-    /// 119.4, 119.8, 118.3: whether `p` can't pay life as a cost (their life can't change, or a
-    /// rule forbids paying life for costs, Angel of Jubilation).
+    /// 119.4, 119.8, 118.3: whether `p` can't pay life as a cost (their life can't change, a rule
+    /// forbids paying life for costs, Angel of Jubilation, or they can't lose life: paying life is
+    /// losing it, 119.4, and a player who can't lose life can't pay it, 119.8; Everybody Lives!).
     pub(crate) fn cant_pay_life(&self, p: PlayerId) -> bool {
         self.legal_mods(crate::chars::Subject::Player(p))
             .iter()
             .any(|(m, _)| matches!(m, tcg_ir::Mod::LifeCantChange | tcg_ir::Mod::CantPayLifeForCosts))
+            || self.forbidden(&Event::LifeLoss { player: p, amount: 1 }, Cause::Cost)
     }
 
     /// 118.3: whether `p` can't sacrifice `o` as a cost.

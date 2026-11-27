@@ -1080,6 +1080,28 @@ fn cant_pay_life_or_sacrifice_creatures_for_costs() {
     }
 }
 
+/// 119.8: "a cost that involves having that player pay life can't be paid" by a player who can't
+/// lose life, whatever says they can't (here a rule forbidding the loss, as Everybody Lives!
+/// does): paying life is losing it (119.4), and a forbidden loss mustn't make the payment free.
+/// CR: 119.8, 119.4, 101.2
+#[test]
+fn a_player_who_cant_lose_life_cant_pay_life() {
+    let src = r#"(card "Life Engine" (cost {0}) (types artifact)
+  (activated (cost (pay-life 2)) (draw you 1)))
+(card "Life Ward" (cost {0}) (types artifact)
+  (static (forbid (loses-life you))))"#;
+    for ward in [false, true] {
+        let mut battlefield = vec!["Life Engine"];
+        if ward {
+            battlefield.push("Life Ward");
+        }
+        let d = tcg_harness::scenario_with(cards(src), Spec { battlefield, ..Spec::default() }, Spec::default());
+        let o = d.find(P0, "Life Engine", true);
+        let offered = legal(&d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == o));
+        assert_eq!(offered, !ward, "paying life while losing life is forbidden");
+    }
+}
+
 /// 709.5: a Room cast as one half enters with that half unlocked (709.5d) and only its
 /// characteristics; its controller may pay a locked half's mana cost to unlock it (709.5e, a
 /// special action at sorcery speed), which triggers "when you unlock this door" (709.5h).

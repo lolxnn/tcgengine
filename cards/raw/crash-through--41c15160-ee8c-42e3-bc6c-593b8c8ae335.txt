@@ -1,0 +1,8 @@
+name: Crash Through
+oracle_id: 41c15160-ee8c-42e3-bc6c-593b8c8ae335
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Creatures you control gain trample until end of turn. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)
+  Draw a card.

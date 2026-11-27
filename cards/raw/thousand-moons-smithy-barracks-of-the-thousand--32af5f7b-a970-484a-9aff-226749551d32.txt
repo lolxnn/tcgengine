@@ -1,0 +1,18 @@
+name: Thousand Moons Smithy // Barracks of the Thousand
+oracle_id: 32af5f7b-a970-484a-9aff-226749551d32
+layout: transform
+faces: 2
+face 1: Thousand Moons Smithy
+  mana_cost: {2}{W}{W}
+  type_line: Legendary Artifact
+  oracle_text:
+    When Thousand Moons Smithy enters, create a white Gnome Soldier artifact creature token with "This token's power and toughness are each equal to the number of artifacts and/or creatures you control."
+    At the beginning of your first main phase, you may tap five untapped artifacts and/or creatures you control. If you do, transform Thousand Moons Smithy.
+face 2: Barracks of the Thousand
+  mana_cost: 
+  type_line: Legendary Artifact Land
+  oracle_text:
+    (Transforms from Thousand Moons Smithy.)
+    {T}: Add {W}.
+    Whenever you cast an artifact or creature spell using mana produced by Barracks of the Thousand, create a white Gnome Soldier artifact creature token with "This token's power and toughness are each equal to the number of artifacts and/or creatures you control."
+keywords: Transform

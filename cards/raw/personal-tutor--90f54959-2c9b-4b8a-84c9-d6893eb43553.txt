@@ -1,0 +1,7 @@
+name: Personal Tutor
+oracle_id: 90f54959-2c9b-4b8a-84c9-d6893eb43553
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Search your library for a sorcery card, reveal it, then shuffle and put that card on top.

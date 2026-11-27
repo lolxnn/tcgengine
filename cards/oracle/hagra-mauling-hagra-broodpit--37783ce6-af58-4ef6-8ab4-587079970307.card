@@ -1,0 +1,21 @@
+(card "Hagra Mauling"
+  (oracle-id "37783ce6-af58-4ef6-8ab4-587079970307")
+  (layout modal-dfc)
+  (cost {2}{B}{B})
+  (types instant)
+  ; This spell costs {1} less to cast if an opponent controls no basic lands.
+  ; (Only {1}, however many opponents: ruling.)
+  (static :zone stack
+    :if (some-player q (opponents)
+          (not (exists (permanents (and land (supertype basic) (controlled-by q))))))
+    (cost-reduction (is this) 1))
+  ; Destroy target creature.
+  (spell
+    (target t creature-permanent)
+    (destroy t))
+  (back-face "Hagra Broodpit"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {B}.
+    (activated (cost (tap)) (add-mana you {B}))))

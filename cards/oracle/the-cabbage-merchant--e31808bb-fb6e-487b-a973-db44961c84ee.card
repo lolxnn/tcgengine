@@ -1,0 +1,17 @@
+(card "The Cabbage Merchant"
+  (oracle-id "e31808bb-fb6e-487b-a973-db44961c84ee")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human citizen)
+  (pt 2 2)
+  ; Whenever an opponent casts a noncreature spell, create a Food token.
+  (triggered (casts s (not creature) :by (opponents))
+    (create-food 1))
+  ; Whenever a creature deals combat damage to you, sacrifice a Food token.
+  (triggered (dealt-damage :source (s creature) :to-player (p you) :combat)
+    (choose f (permanents (and (subtype food) token (controlled-by you))) :by you)
+    (sacrifice f))
+  ; Tap two untapped Foods you control: Add one mana of any color.
+  (activated (cost (tap-untapped t (permanents (and (subtype food) (controlled-by you))) :count 2))
+    (add-mana you (one-of W U B R G))))

@@ -1,0 +1,6 @@
+name: Food Chain
+oracle_id: 5c8e5092-962e-49ef-ab82-8434e475e4e7
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This mana may be used on additional costs to cast the spell, such as Kicker.
+- 2004-10-04 (wotc): This mana may not be used to pay costs imposed after the spell is initially cast.

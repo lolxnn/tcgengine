@@ -1,0 +1,5 @@
+name: Perplexing Test
+oracle_id: 8682266c-2b0f-496e-b1c6-1fb338feac24
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): A token that is returned to its owner's hand ceases to exist as a state-based action the next time a player would receive priority.

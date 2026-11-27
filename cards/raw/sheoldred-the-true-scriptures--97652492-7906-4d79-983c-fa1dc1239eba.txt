@@ -1,0 +1,22 @@
+name: Sheoldred // The True Scriptures
+oracle_id: 97652492-7906-4d79-983c-fa1dc1239eba
+layout: transform
+faces: 2
+face 1: Sheoldred
+  mana_cost: {3}{B}{B}
+  type_line: Legendary Creature — Phyrexian Praetor
+  power/toughness: 4/5
+  oracle_text:
+    Menace
+    When Sheoldred enters, each opponent sacrifices a nontoken creature or planeswalker of their choice.
+    {4}{B}: Exile Sheoldred, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery and only if an opponent has eight or more cards in their graveyard.
+face 2: The True Scriptures
+  mana_cost: 
+  type_line: Enchantment — Saga
+  color_indicator: B
+  oracle_text:
+    (As this Saga enters and after your draw step, add a lore counter.)
+    I — For each opponent, destroy up to one target creature or planeswalker that player controls.
+    II — Each opponent discards three cards, then mills three cards.
+    III — Put all creature cards from all graveyards onto the battlefield under your control. Exile this Saga, then return it to the battlefield (front face up).
+keywords: Transform, Menace, Mill

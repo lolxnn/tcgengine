@@ -1,0 +1,21 @@
+(card "Silundi Vision"
+  (oracle-id "b0182ca0-f353-4012-9121-6f4ac9f7a046")
+  (layout modal-dfc)
+  (cost {2}{U})
+  (types instant)
+  ; Look at the top six cards of your library. You may reveal an instant or sorcery card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+  (spell
+    (let top (top-of-library you 6))
+    (look-at you top)
+    (choose cs (objects library (and (is top) (or instant sorcery))) :by you :up-to 1)
+    (reveal cs)
+    (move cs :to hand)
+    (let rest (objects library (and (is top) (not (is cs)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom))
+  (back-face "Silundi Isle"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {U}.
+    (activated (cost (tap)) (add-mana you {U}))))

@@ -1,0 +1,6 @@
+name: Single Combat
+oracle_id: 822ef47e-3f1b-40a6-8c5c-fea3d7deba5b
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): As Single Combat resolves, first the player whose turn it is chooses a creature or planeswalker they control, then each other player in turn order does the same, knowing the choices made before them. Then each unchosen creature and planeswalker is sacrificed at the same time.
+- 2019-05-03 (wotc): In a multiplayer game, if you leave the game after Single Combat resolves but before your next turn begins, its effect lasts until your next turn would have begun. It neither expires immediately nor lasts indefinitely.

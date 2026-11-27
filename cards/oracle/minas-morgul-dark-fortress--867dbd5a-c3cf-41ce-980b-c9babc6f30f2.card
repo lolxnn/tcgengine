@@ -1,0 +1,14 @@
+(card "Minas Morgul, Dark Fortress"
+  (oracle-id "867dbd5a-c3cf-41ce-980b-c9babc6f30f2")
+  (supertypes legendary)
+  (types land)
+  ; Minas Morgul enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; {3}{B}, {T}: Put a shadow counter on target creature. For as long as that creature has a shadow counter on it, it's a Wraith in addition to its other types.
+  ; (A shadow counter gives shadow: 122.1b.)
+  (activated (cost {3}{B} (tap))
+    (target t creature-permanent)
+    (put-counters t shadow 1)
+    (effect (:while (> (counters t shadow) 0)) (affect t (add-subtypes wraith)))))

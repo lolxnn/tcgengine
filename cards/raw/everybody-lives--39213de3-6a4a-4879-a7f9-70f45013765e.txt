@@ -1,0 +1,7 @@
+name: Everybody Lives!
+oracle_id: 39213de3-6a4a-4879-a7f9-70f45013765e
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  All creatures gain hexproof and indestructible until end of turn. Players gain hexproof until end of turn. Players can't lose life this turn and players can't lose the game or win the game this turn.

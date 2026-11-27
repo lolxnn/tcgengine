@@ -1,0 +1,17 @@
+name: Strength of the Harvest // Haven of the Harvest
+oracle_id: 1a8c996d-ca93-4c17-ace5-66ecd6b99317
+layout: modal_dfc
+faces: 2
+face 1: Strength of the Harvest
+  mana_cost: {2}{G/W}
+  type_line: Enchantment — Aura
+  oracle_text:
+    Enchant creature
+    Enchanted creature gets +1/+1 for each creature and/or enchantment you control.
+face 2: Haven of the Harvest
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {G} or {W}.
+keywords: Enchant

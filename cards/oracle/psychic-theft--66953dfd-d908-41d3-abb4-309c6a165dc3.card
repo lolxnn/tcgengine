@@ -11,5 +11,6 @@
     (choose c (cards-in p hand (or instant sorcery)) :by you)
     (as e (exile c))
     (effect :forever (affect e (may-cast :from exile)))
-    (delayed (step-begins end) :once
+    ; ("If you haven't cast the card": an intervening "if", 603.4; a cast card has left exile.)
+    (delayed (step-begins end) :once :if (exists (objects exile (is e)))
       (move e :to hand))))

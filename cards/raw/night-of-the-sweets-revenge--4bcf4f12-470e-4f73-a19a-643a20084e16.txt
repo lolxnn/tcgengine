@@ -1,0 +1,10 @@
+name: Night of the Sweets' Revenge
+oracle_id: 4bcf4f12-470e-4f73-a19a-643a20084e16
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Foods you control have "{T}: Add {G}."
+  {5}{G}{G}, Sacrifice this enchantment: Creatures you control get +X/+X until end of turn, where X is the number of Foods you control. Activate only as a sorcery.
+keywords: Food

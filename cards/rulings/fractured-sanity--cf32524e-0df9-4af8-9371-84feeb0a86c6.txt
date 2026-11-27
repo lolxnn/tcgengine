@@ -1,0 +1,6 @@
+name: Fractured Sanity
+oracle_id: cf32524e-0df9-4af8-9371-84feeb0a86c6
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Some cards with cycling have an ability that triggers when you cycle them, and some cards have an ability that triggers whenever you cycle any card. These triggered abilities resolve before you draw from the cycling ability.
+- 2021-06-18 (wotc): Triggered abilities from cycling a card and the cycling ability itself aren't spells. Effects that interact with spells (such as that of Cancel) won't affect them.

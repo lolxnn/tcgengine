@@ -1,0 +1,6 @@
+(card "Mana Tithe"
+  (oracle-id "948217ac-289e-455f-8c7c-519aa75fa345")
+  (cost {W})
+  (types instant)
+  ; Counter target spell unless its controller pays {1}.
+  (spell (target s (spells)) (unless-pays (controller-of s) (cost {1}) (counter s))))

@@ -1,0 +1,5 @@
+name: Singularity Rupture
+oracle_id: e1976b6c-7e43-4f4a-b082-f95495a1b260
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): You don’t have to choose any targets for Singularity Rupture. However, if you do and those targets are all illegal as Singularity Rupture tries to resolve, it won’t resolve and none of its effects will happen. No creatures will be destroyed, and no one will mill any cards.

@@ -1,0 +1,6 @@
+name: Kor Spiritdancer
+oracle_id: 2bfc7467-1316-43d3-9ca6-ff36cc2de607
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): If you cast an Aura spell, Kor Spiritdancer's second ability triggers and goes on the stack on top of it. The ability will resolve before the spell does.
+- 2010-06-15 (wotc): The second ability triggers when you cast any Aura spell, not just one that targets Kor Spiritdancer.

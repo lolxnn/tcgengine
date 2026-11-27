@@ -1,0 +1,5 @@
+name: Perpetual Timepiece
+oracle_id: 17b4778b-82b1-4845-ad08-00f3ff66877b
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): You can activate Perpetual Timepiece's second ability with no targets just to shuffle your library. If you choose any targets and they all become illegal targets, the ability won't resolve and you won't shuffle your library.

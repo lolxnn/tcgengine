@@ -1,0 +1,18 @@
+(card "Super State"
+  (oracle-id "ab2dfe99-bd77-44d7-92be-81643ea901f0")
+  (cost {7})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature you control
+  (enchant (and creature (controlled-by you)))
+  ; Enchanted creature has base power and toughness 9/9 and has flying, first strike, trample, and haste.
+  (static (affect (enchanted)
+    (set-base-pt 9 9)
+    (add-ability (keyword flying))
+    (add-ability (keyword first-strike))
+    (add-ability (keyword trample))
+    (add-ability (keyword haste))))
+  ; Whenever enchanted creature deals combat damage to an opponent, it deals that much damage to each other opponent.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (opponents)) :combat :amount n)
+    (together (for-each q (except (opponents) p) (damage s n q)))))

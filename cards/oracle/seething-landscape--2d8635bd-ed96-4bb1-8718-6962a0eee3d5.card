@@ -1,0 +1,12 @@
+(card "Seething Landscape"
+  (oracle-id "2d8635bd-ed96-4bb1-8718-6962a0eee3d5")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Sacrifice this land: Search your library for a basic Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (search c you library (and (supertype basic) (or (subtype island) (subtype swamp) (subtype mountain))) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you))
+  ; Cycling {U}{B}{R} ({U}{B}{R}, Discard this card: Draw a card.)
+  (keyword cycling {U}{B}{R}))

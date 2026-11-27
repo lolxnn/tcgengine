@@ -1,0 +1,9 @@
+name: The Cabbage Merchant
+oracle_id: e31808bb-fb6e-487b-a973-db44961c84ee
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2025-10-02 (wotc): Food sacrificed due to The Cabbage Merchant's second triggered ability is not being sacrificed to the Food's own ability, so you will not gain any life.
+- 2025-10-02 (wotc): If an effect refers to a Food, it means any Food artifact, not just a Food artifact token. For example, you can sacrifice Tough Cookie (an Artifact Creature — Food Golem) to activate Bosco, Just a Bear's ability (an ability with "Sacrifice a Food" in its cost). You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Bosco, Just a Bear's ability.
+- 2025-10-02 (wotc): Some spells and abilities that create Food tokens may require targets. If each target chosen is an illegal target as that spell or ability tries to resolve, it won't resolve. You won't create any Food tokens.
+- 2025-10-02 (wotc): Whatever you do, don't eat the delicious cards.

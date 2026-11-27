@@ -1,0 +1,8 @@
+name: Grim Backwoods
+oracle_id: 5effaa94-7f87-4485-8959-473d584c5034
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {2}{B}{G}, {T}, Sacrifice a creature: Draw a card.

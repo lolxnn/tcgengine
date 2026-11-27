@@ -1,0 +1,5 @@
+name: Nevinyrral's Disk
+oracle_id: 96230edf-568a-47dd-b877-9d92aa58fac8
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): You don't sacrifice Nevinyrral's Disk to activate its ability. It's destroyed as part of the ability's resolution if it's still on the battlefield. If an effect gives Nevinyrral's Disk indestructible or regenerates it, it stays on the battlefield.

@@ -1,0 +1,8 @@
+name: Thousand Moons Smithy // Barracks of the Thousand
+oracle_id: 32af5f7b-a970-484a-9aff-226749551d32
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): An artifact creature you control counts only once towards the Gnome Soldier's power and toughness.
+- 2023-11-10 (wotc): Barracks of the Thousand's triggered ability will resolve before the spell that caused it to trigger.
+- 2023-11-10 (wotc): The Gnome Soldier's ability will count the Gnome Soldier itself, so it will be at least 1/1.
+- 2023-11-10 (wotc): The power and toughness of the Gnome Soldier token will change as the number of artifacts and/or creatures you control changes.

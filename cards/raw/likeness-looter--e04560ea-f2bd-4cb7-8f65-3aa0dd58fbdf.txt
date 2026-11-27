@@ -1,0 +1,11 @@
+name: Likeness Looter
+oracle_id: e04560ea-f2bd-4cb7-8f65-3aa0dd58fbdf
+layout: normal
+mana_cost: {U}{B}
+type_line: Creature — Faerie Shapeshifter
+power/toughness: 1/1
+oracle_text:
+  Flying
+  {T}: Draw a card, then discard a card.
+  {X}: This creature becomes a copy of target creature card in your graveyard with mana value X, except it has flying and this ability. Activate only as a sorcery.
+keywords: Flying

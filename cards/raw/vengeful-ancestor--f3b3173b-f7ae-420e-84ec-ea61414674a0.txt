@@ -1,0 +1,11 @@
+name: Vengeful Ancestor
+oracle_id: f3b3173b-f7ae-420e-84ec-ea61414674a0
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Spirit Dragon
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Whenever this creature enters or attacks, goad target creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)
+  Whenever a goaded creature attacks, it deals 1 damage to its controller.
+keywords: Flying, Goad

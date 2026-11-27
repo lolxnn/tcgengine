@@ -772,10 +772,12 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 otherwise.pop().expect("a mode")
             }
         }
-        //: (delayed PATTERN [:once] [:this-turn] [:next-turn] (target …)… BODY…)
+        //: (delayed PATTERN [:once] [:this-turn] [:next-turn] [:if COND] (target …)… BODY…)
         //: Create a delayed triggered ability, which keeps this program's bindings (603.7). `:once`: it triggers
         //: the next time only (603.7b); `:this-turn`: each time until this turn ends; `:next-turn`: during the
-        //: next turn only; with none of them it triggers each time, for the rest of the game. Its targets are
+        //: next turn only; with none of them it triggers each time, for the rest of the game. `:if`: an
+        //: intervening "if" (603.4): it triggers only if COND holds as the event happens (a `:once` ability that
+        //: didn't trigger keeps waiting), and does nothing if COND doesn't hold as it resolves. Its targets are
         //: chosen as it is put on the stack (603.3d).
         "delayed" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(delayed PATTERN …)".into(), span: x.span() })?;
@@ -783,16 +785,25 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 let pattern = pattern(pat, cx)?;
                 let mut i = 2;
                 let (mut once, mut this_turn, mut next_turn) = (false, false, false);
+                let mut cond = None;
                 while let Some(a) = l.get(i).and_then(Sx::atom) {
                     match a {
                         ":once" => once = true,
                         ":this-turn" => this_turn = true,
                         ":next-turn" => next_turn = true,
-                        _ => return err(&l[i], ":once, :this-turn or :next-turn"),
+                        ":if" => {
+                            let c =
+                                l.get(i + 1).ok_or_else(|| Error { message: ":if COND".into(), span: l[i].span() })?;
+                            let (e, t) = expr(c, cx)?;
+                            expect(c, t, &[Ty::Bool], "a condition")?;
+                            cond = Some(e);
+                            i += 1;
+                        }
+                        _ => return err(&l[i], ":once, :this-turn, :next-turn or :if"),
                     }
                     i += 1;
                 }
-                let mut header = Header::default();
+                let mut header = Header { cond, ..Header::default() };
                 while let Some(f) = l.get(i).filter(|f| f.head() == Some("target")) {
                     let earlier: Vec<Bind> = header.targets.iter().map(|t| t.bind).collect();
                     header.targets.push(target_form(f, cx, &earlier)?);

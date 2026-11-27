@@ -1,0 +1,11 @@
+name: Sarkhan, Soul Aflame
+oracle_id: bbcae463-ba05-4cfe-9c25-13f2e64698c7
+source: Scryfall rulings API
+
+- 2023-05-12 (wotc): If the Dragon that enters the battlefield is legendary and you have Sarkhan copy it, the two Dragons will have different names (unless the entering Dragon is somehow named Sarkhan, Soul Aflame). The "legend rule" won't apply.
+- 2023-05-12 (wotc): If the copied Dragon has {X} in its mana cost, X is 0.
+- 2023-05-12 (wotc): If the copied Dragon is a token, Sarkhan copies the original characteristics of that token as stated by the effect that created that token, with the noted exceptions.
+- 2023-05-12 (wotc): In some unusual cases, the Dragon that entered the battlefield will be copying something else by the time Sarkhan's ability resolves. In such a case, Sarkhan will copy whatever the Dragon is copying, with the noted exceptions.
+- 2023-05-12 (wotc): Sarkhan copies exactly what was printed on the original Dragon and nothing else, with the noted exceptions (unless that creature is a token; see below). It doesn't copy whether that creature is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on in response to Sarkhan's ability.
+- 2023-05-12 (wotc): Sarkhan's first ability doesn't change the mana cost or mana value of any Dragon spell. It changes only the total cost you pay.
+- 2023-05-12 (wotc): That ability can't reduce the amount of colored mana you pay for a Dragon spell. It reduces only the generic component of that cost.

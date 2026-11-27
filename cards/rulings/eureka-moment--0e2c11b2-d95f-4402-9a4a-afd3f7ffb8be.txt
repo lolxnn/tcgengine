@@ -1,0 +1,5 @@
+name: Eureka Moment
+oracle_id: 0e2c11b2-d95f-4402-9a4a-afd3f7ffb8be
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Putting a land card from your hand onto the battlefield is not the same as playing a land. You may do it even if you have already played a land on your turn, or if you're casting Eureka Moment on your opponent's turn.

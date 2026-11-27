@@ -1,0 +1,10 @@
+name: Winding Constrictor
+oracle_id: c9404d7d-a026-4082-9fcb-1ab571a136b5
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): If an artifact or creature you control would enter the battlefield with a number of any kind of counters on it, it enters with that many plus one instead.
+- 2017-02-09 (wotc): If an effect includes multiple instructions to put one or more counters on an artifact or creature, such as Lifecrafter's Gift does, Winding Constrictor's effect applies to each of those instructions.
+- 2017-02-09 (wotc): If you control two Winding Constrictors, the number of counters placed on the artifact or creature is the original number plus two. Three Winding Constrictors adds three to the original number, and so on.
+- 2017-02-09 (wotc): If you would get counters of multiple kinds at the same time, Winding Constrictor increases the number of each of those kinds of counters by one. The same is true if counters of multiple kinds would be placed on an artifact or creature you control.
+- 2017-02-09 (wotc): Winding Constrictor's effect can't apply to itself as it's entering the battlefield or to any other permanent entering the battlefield at the same time as it.
+- 2017-09-29 (wotc): If a nonartifact, noncreature permanent (such as a planeswalker) would enter the battlefield with counters on it and become an artifact or a creature on the battlefield due to another card's effect (such as that of Mycosynth Lattice), Winding Constrictor's effect will give that permanent another of those counters.

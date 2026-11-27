@@ -1,0 +1,6 @@
+name: Balmor, Battlemage Captain
+oracle_id: 7da19fc5-cb85-4ec7-beea-95210378bbfe
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Balmor's last ability affects only creatures you control at the time it resolves, including Balmor itself. Creatures you begin to control later in the turn or noncreature permanents that become creatures later won't get the bonus.
+- 2024-11-08 (wotc): Balmor's last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack without resolving.

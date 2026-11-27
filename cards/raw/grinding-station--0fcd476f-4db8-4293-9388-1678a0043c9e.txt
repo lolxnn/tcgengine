@@ -1,0 +1,9 @@
+name: Grinding Station
+oracle_id: 0fcd476f-4db8-4293-9388-1678a0043c9e
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}, Sacrifice an artifact: Target player mills three cards.
+  Whenever an artifact enters, you may untap this artifact.
+keywords: Mill

@@ -1,0 +1,11 @@
+name: Arixmethes, Slumbering Isle
+oracle_id: caeb39ee-f0bb-4305-9e8b-b30ba0a74c78
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Legendary Creature — Kraken
+power/toughness: 12/12
+oracle_text:
+  Arixmethes enters tapped with five slumber counters on it.
+  As long as Arixmethes has a slumber counter on it, it's a land. (It's not a creature.)
+  Whenever you cast a spell, you may remove a slumber counter from Arixmethes.
+  {T}: Add {G}{U}.

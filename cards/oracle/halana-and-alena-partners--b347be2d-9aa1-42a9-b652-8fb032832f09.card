@@ -1,0 +1,17 @@
+(card "Halana and Alena, Partners"
+  (oracle-id "b347be2d-9aa1-42a9-b652-8fb032832f09")
+  (cost {2}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human ranger)
+  (pt 2 3)
+  ; Reach
+  (keyword reach)
+  ; First strike
+  (keyword first-strike)
+  ; At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is Halana and Alena's power. That creature gains haste until end of turn.
+  ; (A negative power puts no counters: ruling.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature other (controlled-by you))))
+    (put-counters t +1/+1 (power this))
+    (effect :end-of-turn (affect t (add-ability (keyword haste))))))

@@ -1,0 +1,10 @@
+name: Body of Knowledge
+oracle_id: 7fc6a5c1-f0da-42f6-93d0-6d94467e2ac0
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Avatar
+power/toughness: */*
+oracle_text:
+  Body of Knowledge's power and toughness are each equal to the number of cards in your hand.
+  You have no maximum hand size.
+  Whenever this creature is dealt damage, draw that many cards.

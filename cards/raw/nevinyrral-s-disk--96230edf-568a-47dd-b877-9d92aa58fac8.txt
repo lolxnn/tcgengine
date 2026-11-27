@@ -1,0 +1,8 @@
+name: Nevinyrral's Disk
+oracle_id: 96230edf-568a-47dd-b877-9d92aa58fac8
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  {1}, {T}: Destroy all artifacts, creatures, and enchantments.

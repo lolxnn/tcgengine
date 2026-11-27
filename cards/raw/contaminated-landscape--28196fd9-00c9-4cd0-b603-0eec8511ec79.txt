@@ -1,0 +1,10 @@
+name: Contaminated Landscape
+oracle_id: 28196fd9-00c9-4cd0-b603-0eec8511ec79
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Sacrifice this land: Search your library for a basic Plains, Island, or Swamp card, put it onto the battlefield tapped, then shuffle.
+  Cycling {W}{U}{B} ({W}{U}{B}, Discard this card: Draw a card.)
+keywords: Cycling

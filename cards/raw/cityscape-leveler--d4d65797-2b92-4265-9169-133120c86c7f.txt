@@ -1,0 +1,11 @@
+name: Cityscape Leveler
+oracle_id: d4d65797-2b92-4265-9169-133120c86c7f
+layout: normal
+mana_cost: {8}
+type_line: Artifact Creature — Construct
+power/toughness: 8/8
+oracle_text:
+  Trample
+  When you cast this spell and whenever this creature attacks, destroy up to one target nonland permanent. Its controller creates a tapped Powerstone token.
+  Unearth {8}
+keywords: Unearth, Trample

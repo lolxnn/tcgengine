@@ -1,0 +1,5 @@
+name: Intuition
+oracle_id: 3c9faba7-f2d3-4978-be94-020dc8003dc0
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): Targets an opponent. You choose an opponent during announcement. If you can’t target an opponent, you can’t cast this card.

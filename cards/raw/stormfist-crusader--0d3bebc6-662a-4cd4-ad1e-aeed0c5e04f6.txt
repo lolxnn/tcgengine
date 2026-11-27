@@ -1,0 +1,10 @@
+name: Stormfist Crusader
+oracle_id: 0d3bebc6-662a-4cd4-ad1e-aeed0c5e04f6
+layout: normal
+mana_cost: {B}{R}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Menace
+  At the beginning of your upkeep, each player draws a card and loses 1 life.
+keywords: Menace

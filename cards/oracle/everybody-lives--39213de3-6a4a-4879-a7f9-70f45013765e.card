@@ -1,0 +1,13 @@
+(card "Everybody Lives!"
+  (oracle-id "39213de3-6a4a-4879-a7f9-70f45013765e")
+  (cost {1}{W})
+  (types instant)
+  ; All creatures gain hexproof and indestructible until end of turn. Players gain hexproof until end of turn. Players can't lose life this turn and players can't lose the game or win the game this turn.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents creature) (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))
+    (effect :end-of-turn (affect (players) (hexproof)))
+    (effect :end-of-turn
+      (forbid (loses-life (players)))
+      (forbid (loses-game (players)))
+      (forbid (wins-game (players))))))

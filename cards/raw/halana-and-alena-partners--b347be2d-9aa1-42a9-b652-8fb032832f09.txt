@@ -1,0 +1,11 @@
+name: Halana and Alena, Partners
+oracle_id: b347be2d-9aa1-42a9-b652-8fb032832f09
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Legendary Creature — Human Ranger
+power/toughness: 2/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  First strike (This creature deals combat damage before creatures without first strike.)
+  At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is Halana and Alena's power. That creature gains haste until end of turn.
+keywords: Reach, First strike

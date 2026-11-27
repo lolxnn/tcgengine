@@ -1,0 +1,9 @@
+name: Grist, the Hunger Tide
+oracle_id: 0efb0d7e-dea0-4817-a243-15066e9ef333
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Anywhere but on the battlefield, Grist is a Legendary Planeswalker Creature — Grist Insect. Once it enters the battlefield, it is no longer a creature and is just a planeswalker. Anything that could search for or affect a creature or planeswalker card in zones other than the battlefield could affect Grist. For example, you could put it onto the battlefield with Chord of Calling, it could be countered by Essence Scatter (but not by Negate), and opponents couldn't make you discard it with Duress.
+- 2021-06-18 (wotc): Count the number of creature cards in your graveyard as the third loyalty ability resolves to determine how much life each opponent loses. If Grist is in your graveyard at this time, it'll be a creature card and will contribute to the count.
+- 2021-06-18 (wotc): Grist's second loyalty ability doesn't require a target. If you choose to sacrifice a creature as it resolves, the reflexive triggered ability triggers and you'll choose a target creature or planeswalker to destroy. This will happen even if Grist isn't on the battlefield when the loyalty ability resolves.
+- 2021-06-18 (wotc): Grist, the Hunger Tide can be your commander as its first ability works before the game begins during deck construction.
+- 2021-06-18 (wotc): If Grist is no longer on the battlefield as its first loyalty ability resolves, you will still create a 1/1 black and green Insect creature token and mill a card. If an Insect card is milled this way, you won't be able to put a loyalty counter on Grist, but you will still repeat the process. More mill for the Grist, as it were.

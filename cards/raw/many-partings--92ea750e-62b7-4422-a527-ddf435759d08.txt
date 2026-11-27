@@ -1,0 +1,8 @@
+name: Many Partings
+oracle_id: 92ea750e-62b7-4422-a527-ddf435759d08
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a basic land card, reveal it, put it into your hand, then shuffle. Create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+keywords: Food

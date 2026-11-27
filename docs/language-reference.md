@@ -369,9 +369,9 @@ One of the players chosen at random, bound to NAME.
 
 ### `delayed`
 
-`(delayed PATTERN [:once] [:this-turn] [:next-turn] (target …)… BODY…)`
+`(delayed PATTERN [:once] [:this-turn] [:next-turn] [:if COND] (target …)… BODY…)`
 
-Create a delayed triggered ability, which keeps this program's bindings (603.7). `:once`: it triggers the next time only (603.7b); `:this-turn`: each time until this turn ends; `:next-turn`: during the next turn only; with none of them it triggers each time, for the rest of the game. Its targets are chosen as it is put on the stack (603.3d).
+Create a delayed triggered ability, which keeps this program's bindings (603.7). `:once`: it triggers the next time only (603.7b); `:this-turn`: each time until this turn ends; `:next-turn`: during the next turn only; with none of them it triggers each time, for the rest of the game. `:if`: an intervening "if" (603.4): it triggers only if COND holds as the event happens (a `:once` ability that didn't trigger keeps waiting), and does nothing if COND doesn't hold as it resolves. Its targets are chosen as it is put on the stack (603.3d).
 
 ### `effect`
 

@@ -1,0 +1,15 @@
+(card "Koma, World-Eater"
+  (oracle-id "1ebf2142-f171-40cd-8143-15f50084b707")
+  (cost {3}{G}{G}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes serpent)
+  (pt 8 12)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Trample, ward {4}
+  (keyword trample)
+  (keyword ward {4})
+  ; Whenever Koma deals combat damage to a player, create four 3/3 blue Serpent creature tokens named Koma's Coil.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (create-tokens 4 (token "Koma's Coil" (types creature) (subtypes serpent) (colors blue) (pt 3 3)))))

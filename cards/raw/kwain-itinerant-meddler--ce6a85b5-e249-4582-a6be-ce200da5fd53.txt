@@ -1,0 +1,8 @@
+name: Kwain, Itinerant Meddler
+oracle_id: ce6a85b5-e249-4582-a6be-ce200da5fd53
+layout: normal
+mana_cost: {W}{U}
+type_line: Legendary Creature — Rabbit Wizard
+power/toughness: 1/3
+oracle_text:
+  {T}: Each player may draw a card, then each player who drew a card this way gains 1 life.

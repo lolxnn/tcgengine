@@ -131,6 +131,14 @@ impl Game {
                 return Next::Then(propose(Cause::Resolve, vec![Event::AbilityRemoved { object }]));
             }
         }
+        // 603.4, 603.7: a delayed ability's intervening "if", again as it resolves.
+        if let Some(cond) = &prog.header.cond {
+            let mut e2 = env.clone();
+            e2.resize(prog.binds.len().max(e2.len()), Value::None);
+            if !self.eval(ctx, &e2, cond).truthy() {
+                return Next::Then(propose(Cause::Resolve, vec![Event::AbilityRemoved { object }]));
+            }
+        }
         env.resize(prog.binds.len(), Value::None);
         // 608.2b: targets still legal? (700.2: only the chosen mode's, indexed as when cast.)
         let chosen_mode = prog.header.mode.and_then(|b| env.get(b.0 as usize)).map(|v| v.int() as u32);

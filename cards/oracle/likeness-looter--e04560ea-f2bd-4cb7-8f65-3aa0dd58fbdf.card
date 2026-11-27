@@ -1,0 +1,23 @@
+(card "Likeness Looter"
+  (oracle-id "e04560ea-f2bd-4cb7-8f65-3aa0dd58fbdf")
+  (cost {U}{B})
+  (types creature)
+  (subtypes faerie shapeshifter)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {T}: Draw a card, then discard a card.
+  (activated (cost (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; {X}: This creature becomes a copy of target creature card in your graveyard with mana value X, except it has flying and this ability. Activate only as a sorcery.
+  (activated (cost {X}) :sorcery
+    (target t (cards-in you graveyard (and creature (mana-value = x))))
+    (effect :forever
+      (affect this (copy-of t :except (add-ability (keyword flying)) (grant-own become-copy)))))
+  (hidden become-copy
+    (activated (cost {X}) :sorcery
+      (target t (cards-in you graveyard (and creature (mana-value = x))))
+      (effect :forever
+        (affect this (copy-of t :except (add-ability (keyword flying)) (grant-own become-copy)))))))

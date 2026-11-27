@@ -1,0 +1,13 @@
+(card "General Kreat, the Boltbringer"
+  (oracle-id "da1c1c70-c2fa-4ba7-89fe-d9af3fb353b9")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin soldier)
+  (pt 2 2)
+  ; Whenever one or more Goblins you control attack, create a 1/1 red Goblin creature token that's tapped and attacking.
+  (triggered (one-or-more (attacks x (and (subtype goblin) (controlled-by you))))
+    (create-tokens 1 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)) :tapped :attacking))
+  ; Whenever another creature you control enters, General Kreat deals 1 damage to each opponent.
+  (triggered (enters x (and creature other (controlled-by you)))
+    (together (for-each p (opponents) (damage this 1 p)))))

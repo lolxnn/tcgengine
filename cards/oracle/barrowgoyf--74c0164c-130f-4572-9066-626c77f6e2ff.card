@@ -15,5 +15,5 @@
   (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
     (may :by you
       (as m (mill you n))
-      (choose c (objects graveyard (and (is m) creature)) :by you :up-to 1)
+      (choose c (milled-cards m creature) :by you :up-to 1)
       (move c :to hand))))

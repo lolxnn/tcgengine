@@ -1,0 +1,8 @@
+name: Singularity Rupture
+oracle_id: e1976b6c-7e43-4f4a-b082-f95495a1b260
+layout: normal
+mana_cost: {3}{U}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures, then any number of target players each mill half their library, rounded down.
+keywords: Mill

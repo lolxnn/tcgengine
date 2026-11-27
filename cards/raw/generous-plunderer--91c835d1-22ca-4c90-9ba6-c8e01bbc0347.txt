@@ -1,0 +1,11 @@
+name: Generous Plunderer
+oracle_id: 91c835d1-22ca-4c90-9ba6-c8e01bbc0347
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Rogue
+power/toughness: 2/2
+oracle_text:
+  Menace
+  At the beginning of your upkeep, you may create a Treasure token. When you do, target opponent creates a tapped Treasure token.
+  Whenever this creature attacks, it deals damage to defending player equal to the number of artifacts they control.
+keywords: Treasure, Menace

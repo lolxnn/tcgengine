@@ -273,8 +273,12 @@ Patterns and their options:
 - **Zones:** triggered abilities may say `:zone exile`, `:zone stack`, `:zone graveyard`,
   `:zone command`.
 
-**Delayed triggers**: `(delayed PATTERN [:once] [:this-turn | :next-turn] BODY…)`. "At the
-beginning of the next turn's upkeep" is `(delayed (step-begins upkeep) :next-turn …)`.
+**Delayed triggers**: `(delayed PATTERN [:once] [:this-turn | :next-turn] [:if COND] BODY…)`. "At the
+beginning of the next turn's upkeep" is `(delayed (step-begins upkeep) :next-turn …)`. "At the
+beginning of the next end step, if any of those cards remain exiled, …" is an intervening "if"
+(603.4): `:if`, never an `if` in the body, which checks only on resolution (the ability would
+trigger, and a `:once` one would end). An "if" after the effect ("… at the beginning of the next end
+step if Shirei is still on the battlefield") is not 603.4's form: it is checked on resolution.
 
 **Activated**: `(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone Z] BODY…)`.
 A special action (116), resolved without the stack, is an `(activated … :special)`.
@@ -422,7 +426,9 @@ paying: `(play-free X)`.
 **Turn structure**: `(extra-turn you)`.
 
 **Keyword actions in the prelude**: `(explore this)`, `(amass you orc 2)`, `(bolster N)`, and
-scry, surveil, mill, fight, investigate, proliferate, regenerate.
+scry, surveil, mill, fight, investigate, proliferate, regenerate. "From among the milled cards" is
+`(milled-cards M PRED)` after `(as M (mill …))`, never `(objects graveyard (is M))`: a milled card is
+found where it went (701.17c), exile under Rest in Peace.
 
 **Monstrosity, the Ring**: `(monstrosity N)`, `(adapt N)`, `(the-ring-tempts-you)`; their triggers and
 "is monstrous", "is your Ring-bearer" are in the prelude's comments.

@@ -1,0 +1,5 @@
+name: Halana and Alena, Partners
+oracle_id: b347be2d-9aa1-42a9-b652-8fb032832f09
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): If Halana and Alena's power is somehow negative at the time its triggered ability resolves, you will put no counters on that creature. The effect doesn't remove counters from that creature or give it -1/-1 counters.

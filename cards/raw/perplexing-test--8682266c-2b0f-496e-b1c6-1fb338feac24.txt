@@ -1,0 +1,9 @@
+name: Perplexing Test
+oracle_id: 8682266c-2b0f-496e-b1c6-1fb338feac24
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Return all creature tokens to their owners' hands.
+  • Return all nontoken creatures to their owners' hands.

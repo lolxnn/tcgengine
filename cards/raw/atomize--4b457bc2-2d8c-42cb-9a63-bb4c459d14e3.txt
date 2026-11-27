@@ -1,0 +1,8 @@
+name: Atomize
+oracle_id: 4b457bc2-2d8c-42cb-9a63-bb4c459d14e3
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Instant
+oracle_text:
+  Destroy target nonland permanent. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate

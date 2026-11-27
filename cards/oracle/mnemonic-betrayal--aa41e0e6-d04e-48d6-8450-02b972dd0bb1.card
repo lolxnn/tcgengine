@@ -7,7 +7,6 @@
   (spell
     (as e (exile (cards-in (opponents) graveyard)))
     (effect :end-of-turn (affect e (may-cast :from exile) (spend-mana-as any-type)))
-    (delayed (step-begins end) :once
-      (if (exists (objects exile (is e)))
-        (move (objects exile (is e)) :to graveyard)))
+    (delayed (step-begins end) :once :if (exists (objects exile (is e)))
+      (move (objects exile (is e)) :to graveyard))
     (exile this)))

@@ -1,0 +1,16 @@
+(card "Aerith Gainsborough"
+  (oracle-id "dd9a6f6b-f9b7-4292-bc80-b7da326de032")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever you gain life, put a +1/+1 counter on Aerith Gainsborough.
+  (triggered (gains-life p you) (put-counters this +1/+1 1))
+  ; When Aerith Gainsborough dies, put X +1/+1 counters on each legendary creature you control, where X is the number of +1/+1 counters on Aerith Gainsborough.
+  ; (The counters it had when it was last on the battlefield: ruling.)
+  (triggered (dies x (is this))
+    (let n (counters x +1/+1))
+    (put-counters (permanents (and creature (supertype legendary) (controlled-by you))) +1/+1 n)))

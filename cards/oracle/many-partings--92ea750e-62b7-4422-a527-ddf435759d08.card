@@ -1,0 +1,11 @@
+(card "Many Partings"
+  (oracle-id "92ea750e-62b7-4422-a527-ddf435759d08")
+  (cost {G})
+  (types sorcery)
+  ; Search your library for a basic land card, reveal it, put it into your hand, then shuffle. Create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (spell
+    (search c you library (and land (supertype basic)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)
+    (create-food 1)))

@@ -1,0 +1,9 @@
+name: Nissa, Resurgent Animist
+oracle_id: c1fc5923-c3cd-448a-98d1-c154661c2812
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Elf Scout
+power/toughness: 3/3
+oracle_text:
+  Landfall — Whenever a land you control enters, add one mana of any color. Then if this is the second time this ability has resolved this turn, reveal cards from the top of your library until you reveal an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in a random order.
+keywords: Landfall

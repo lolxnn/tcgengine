@@ -1,0 +1,8 @@
+name: Horn of Gondor
+oracle_id: 88777fc0-286d-47fc-8e94-1e289b4964c4
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact
+oracle_text:
+  When Horn of Gondor enters, create a 1/1 white Human Soldier creature token.
+  {3}, {T}: Create X 1/1 white Human Soldier creature tokens, where X is the number of Humans you control.

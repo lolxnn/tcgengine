@@ -1,0 +1,10 @@
+name: Psychic Frog
+oracle_id: e157ad1e-be35-47f3-92db-01799f8fb6a5
+layout: normal
+mana_cost: {U}{B}
+type_line: Creature — Frog
+power/toughness: 1/2
+oracle_text:
+  Whenever this creature deals combat damage to a player or planeswalker, draw a card.
+  Discard a card: Put a +1/+1 counter on this creature.
+  Exile three cards from your graveyard: This creature gains flying until end of turn.

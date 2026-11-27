@@ -1,0 +1,5 @@
+name: Everybody Lives!
+oracle_id: 39213de3-6a4a-4879-a7f9-70f45013765e
+source: Scryfall rulings API
+
+- 2023-10-13 (wotc): Players can always concede from the game, even if they can't otherwise lose the game.

@@ -1,0 +1,11 @@
+(card "Quartzwood Crasher"
+  (oracle-id "178a79e2-64fd-4777-95fe-98b7834a642a")
+  (cost {2}{R}{R}{G})
+  (types creature)
+  (subtypes dinosaur beast)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; Whenever one or more creatures you control with trample deal combat damage to a player, create an X/X green Dinosaur Beast creature token with trample, where X is the amount of damage those creatures dealt to that player.
+  (triggered (one-or-more (dealt-damage :source (s (and creature (has trample) (controlled-by you))) :to-player (p (players)) :combat :amount a) :each-player :total n)
+    (create-tokens 1 (token "Dinosaur Beast" (types creature) (subtypes dinosaur beast) (colors green) (keyword trample)) :pt (n n))))

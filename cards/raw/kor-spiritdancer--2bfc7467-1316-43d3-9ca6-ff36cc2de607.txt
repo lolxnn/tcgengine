@@ -1,0 +1,9 @@
+name: Kor Spiritdancer
+oracle_id: 2bfc7467-1316-43d3-9ca6-ff36cc2de607
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Kor Wizard
+power/toughness: 0/2
+oracle_text:
+  This creature gets +2/+2 for each Aura attached to it.
+  Whenever you cast an Aura spell, you may draw a card.

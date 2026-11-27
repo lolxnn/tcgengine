@@ -1164,6 +1164,29 @@ fn delayed_lifetimes() {
     assert_eq!(c(&d).2, 3);
 }
 
+/// A delayed ability's intervening "if" (`:if`): when its event happens and the condition is
+/// false, it doesn't trigger at all, so a `:once` ability is still waiting and triggers the next
+/// time the condition holds (an `if` in its body would have triggered, done nothing, and ended).
+/// CR: 603.4, 603.7, 603.7b
+#[test]
+fn delayed_intervening_if() {
+    let src = instant(
+        "Omen",
+        "(delayed (gains-life p (opponents)) :once :if (>= (life you) 21) (put-counters you energy 1))",
+    ) + &instant("Sip", "(gain-life you 1)")
+        + "(card \"Test Flask\" (cost {0}) (types artifact) (activated (cost) (gain-life you 1)))";
+    let mut d = two(&src, side(vec!["Test Flask"], vec![]), side(vec![], vec!["Test Omen", "Test Sip"]));
+    let flask = perm(&d, "Test Flask");
+    cast(&mut d, P1, "Test Omen", &[]);
+    activate(&mut d, P0, flask, &[]);
+    assert_eq!(player_counters(&d, "energy")[1], 0, "at 20 life it didn't trigger");
+    cast(&mut d, P1, "Test Sip", &[]);
+    activate(&mut d, P0, flask, &[]);
+    assert_eq!(player_counters(&d, "energy")[1], 1, "still waiting, it triggers at 21");
+    activate(&mut d, P0, flask, &[]);
+    assert_eq!(player_counters(&d, "energy")[1], 1, "once");
+}
+
 /// `:next-turn`: the next turn, whoever's it is, and no later one; not the rest of this turn.
 /// CR: 603.7
 #[test]

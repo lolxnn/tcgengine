@@ -1,0 +1,20 @@
+name: Ojer Kaslem, Deepest Growth // Temple of Cultivation
+oracle_id: eda11077-b2ce-408b-b982-def2da8fe599
+layout: transform
+faces: 2
+face 1: Ojer Kaslem, Deepest Growth
+  mana_cost: {3}{G}{G}
+  type_line: Legendary Creature — God
+  power/toughness: 6/5
+  oracle_text:
+    Trample
+    Whenever Ojer Kaslem deals combat damage to a player, reveal that many cards from the top of your library. You may put a creature card and/or a land card from among them onto the battlefield. Put the rest on the bottom in a random order.
+    When Ojer Kaslem dies, return it to the battlefield tapped and transformed under its owner's control.
+face 2: Temple of Cultivation
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    (Transforms from Ojer Kaslem, Deepest Growth.)
+    {T}: Add {G}.
+    {2}{G}, {T}: Transform this land. Activate only if you control ten or more permanents and only as a sorcery.
+keywords: Transform, Trample

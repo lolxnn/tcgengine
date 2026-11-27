@@ -1,0 +1,6 @@
+name: Quartzwood Crasher
+oracle_id: 178a79e2-64fd-4777-95fe-98b7834a642a
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If a creature you control with trample is unblocked, the full amount of combat damage it deals to the defending player is counted by Quartzwood Crasher's last ability.
+- 2020-04-17 (wotc): Quartzwood Crasher's second ability includes damage dealt by Quartzwood Crasher itself as long as it still has trample.

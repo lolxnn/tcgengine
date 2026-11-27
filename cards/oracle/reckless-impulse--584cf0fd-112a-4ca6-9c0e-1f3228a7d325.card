@@ -1,0 +1,8 @@
+(card "Reckless Impulse"
+  (oracle-id "584cf0fd-112a-4ca6-9c0e-1f3228a7d325")
+  (cost {1}{R})
+  (types sorcery)
+  ; Exile the top two cards of your library. Until the end of your next turn, you may play those cards.
+  (spell
+    (as e (exile (top-of-library you 2)))
+    (effect :until-end-of-your-next-turn (affect e (may-play)))))

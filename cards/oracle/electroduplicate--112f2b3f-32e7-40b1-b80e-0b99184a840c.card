@@ -1,0 +1,12 @@
+(card "Electroduplicate"
+  (oracle-id "112f2b3f-32e7-40b1-b80e-0b99184a840c")
+  (cost {2}{R})
+  (types sorcery)
+  ; Create a token that's a copy of target creature you control, except it has haste and "At the beginning of the end step, sacrifice this token."
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (create-token-copy t
+      :except ((add-ability (keyword haste))
+               (add-ability (triggered (step-begins end) (sacrifice this))))))
+  ; Flashback {2}{R}{R}
+  (keyword flashback {2}{R}{R}))

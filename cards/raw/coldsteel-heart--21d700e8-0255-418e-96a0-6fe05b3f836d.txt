@@ -1,0 +1,9 @@
+name: Coldsteel Heart
+oracle_id: 21d700e8-0255-418e-96a0-6fe05b3f836d
+layout: normal
+mana_cost: {2}
+type_line: Snow Artifact
+oracle_text:
+  This artifact enters tapped.
+  As this artifact enters, choose a color.
+  {T}: Add one mana of the chosen color.

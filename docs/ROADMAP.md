@@ -152,6 +152,15 @@ the engine can express far more cards than are written.
    (193,000), no blind conversion. Found and fixed: no Spacecraft could be a commander (903.3); an effect made by a copy
    granted the printed card's abilities (707.2; XMage); two instances of sunburst counted once (702.44d); a permanent
    placed by a scenario had no counters from its keywords. `commander::a_whole_real_deck` plays four of the deck.
+   **Ranks 2,001–2,173** (`edhrec-2001`, 2026-11-27; the batch is the next 100 cards of the top 5,000 that no gap
+   row classifies, by `gaps.py`'s own `card_gaps`): 89 of 100; conversion 584,000 tokens, blind check of 14 201,000,
+   83 scenarios of 62 cards 202,000 (no bug). The blind check found three cards wrong: Grist looked for its milled
+   Insect only in the graveyard (701.17c: where it went), Kwain's life gains one at a time (101.4), and Glimpse the
+   Impossible's intervening "if" in the body of a delayed trigger. Built for it: `:if` on `delayed` (603.4, 603.7;
+   closes `prose/delayed-trigger-intervening-if`, so its 8 unconverted cards are unattempted again; Mnemonic
+   Betrayal, Grinning Totem and Psychic Theft had the same mistake) and the prelude's `milled-cards` (10 cards
+   rewritten); card-lint rules `delayed-if` and a wider `one-at-a-time`. Found from a doubt: a player who can't lose
+   life could pay life as a cost for nothing (119.8: now refused, `a_player_who_cant_lose_life_cant_pay_life`).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

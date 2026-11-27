@@ -1,0 +1,6 @@
+name: Serra's Emissary
+oracle_id: 7a56c6e1-0509-4783-9b29-cf3163977166
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): The card type choice is a replacement effect, not a triggered ability. It doesn't use the stack and can't be responded to. Notably, if you choose instant, your opponent can't try to cast an instant on the Emissary before it has protection.
+- 2021-06-18 (wotc): You may choose any card type. The ones that may appear in a normal game of Magic are artifact, battle, creature, enchantment, instant, kindred, land, planeswalker, and sorcery. Supertypes such as snow and basic may not be chosen. Subtypes such as Angel, Aura, and Forest also may not be chosen.

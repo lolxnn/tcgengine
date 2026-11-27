@@ -11,6 +11,6 @@
     (as e (exile c))
     (shuffle o)
     (effect :until-your-next-turn (affect e (may-play)))
-    (delayed (step-begins upkeep :of you) :once
-      (if (exists (objects exile (is e)))
-        (move e :to graveyard)))))
+    ; ("If you haven't played it": an intervening "if", 603.4; a played card has left exile.)
+    (delayed (step-begins upkeep :of you) :once :if (exists (objects exile (is e)))
+      (move e :to graveyard))))

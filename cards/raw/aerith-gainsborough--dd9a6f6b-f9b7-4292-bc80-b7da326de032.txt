@@ -1,0 +1,11 @@
+name: Aerith Gainsborough
+oracle_id: dd9a6f6b-f9b7-4292-bc80-b7da326de032
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  Lifelink
+  Whenever you gain life, put a +1/+1 counter on Aerith Gainsborough.
+  When Aerith Gainsborough dies, put X +1/+1 counters on each legendary creature you control, where X is the number of +1/+1 counters on Aerith Gainsborough.
+keywords: Lifelink

@@ -1,0 +1,11 @@
+name: Koma, World-Eater
+oracle_id: 1ebf2142-f171-40cd-8143-15f50084b707
+layout: normal
+mana_cost: {3}{G}{G}{U}{U}
+type_line: Legendary Creature — Serpent
+power/toughness: 8/12
+oracle_text:
+  This spell can't be countered.
+  Trample, ward {4}
+  Whenever Koma deals combat damage to a player, create four 3/3 blue Serpent creature tokens named Koma's Coil.
+keywords: Trample, Ward

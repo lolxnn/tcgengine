@@ -1,0 +1,5 @@
+name: Silverback Elder
+oracle_id: b1a0ae56-77aa-43ad-9aa8-dc1ab779e9d9
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Silverback Elder’s triggered ability resolves before the spell that caused it to trigger. The ability will resolve even if that spell is countered.

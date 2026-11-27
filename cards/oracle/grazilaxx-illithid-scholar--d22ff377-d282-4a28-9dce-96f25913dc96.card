@@ -1,0 +1,13 @@
+(card "Grazilaxx, Illithid Scholar"
+  (oracle-id "d22ff377-d282-4a28-9dce-96f25913dc96")
+  (cost {1}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes horror)
+  (pt 3 2)
+  ; Whenever a creature you control becomes blocked, you may return it to its owner's hand.
+  (triggered (becomes-blocked a (and creature (controlled-by you)))
+    (may :by you (move a :to hand)))
+  ; Whenever one or more creatures you control deal combat damage to a player, draw a card.
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat) :each-player)
+    (draw you 1)))

@@ -6,7 +6,7 @@
   ; When this Spacecraft enters, mill five cards. You may put up to two artifact cards from among them into your hand.
   (triggered (enters x (is this))
     (as milled (mill you 5))
-    (choose c (objects graveyard (and (is milled) artifact)) :by you :up-to 2)
+    (choose c (milled-cards milled artifact) :by you :up-to 2)
     (move c :to hand))
   ; Station
   (keyword station)

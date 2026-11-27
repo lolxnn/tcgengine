@@ -1,0 +1,14 @@
+(card "Glimpse the Impossible"
+  (oracle-id "7b70696e-b09e-4bc9-8438-d31075d78c0c")
+  (cost {2}{R})
+  (types sorcery)
+  ; Exile the top three cards of your library. You may play those cards this turn. At the beginning of the next end step, if any of those cards remain exiled, put them into your graveyard, then create a 0/1 colorless Eldrazi Spawn creature token for each card put into your graveyard this way. Those tokens have "Sacrifice this token: Add {C}."
+  ; (An intervening "if", 603.4: if none remains exiled, it doesn't trigger.)
+  (spell
+    (as e (exile (top-of-library you 3)))
+    (effect :end-of-turn (affect e (may-play)))
+    (delayed (step-begins end) :once :if (exists (objects exile (is e)))
+      (as g (move (objects exile (is e)) :to graveyard))
+      (create-tokens (count (objects graveyard (is g)))
+        (token "Eldrazi Spawn" (types creature) (subtypes eldrazi spawn) (pt 0 1)
+          (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {C})))))))

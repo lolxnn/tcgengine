@@ -1,0 +1,6 @@
+name: Reckless Impulse
+oracle_id: 584cf0fd-112a-4ca6-9c0e-1f3228a7d325
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): You must still pay all costs to cast those spells and follow normal casting permissions. For example, if one of the exiled cards is a sorcery, this effect doesn't allow you to cast it during an opponent's turn.
+- 2026-10-07 (wotc): You pay all costs and follow all timing rules for cards played this way. For example, if one of the exiled cards is a land card, you may play it only during your main phase while the stack is empty and only if you have an available land play remaining.

@@ -1,0 +1,10 @@
+(card "Kederekt Parasite"
+  (oracle-id "fc7b46af-6c07-455a-99c7-f1bccaa2a5f4")
+  (cost {B})
+  (types creature)
+  (subtypes horror)
+  (pt 1 1)
+  ; Whenever an opponent draws a card, if you control a red permanent, you may have this creature deal 1 damage to that player.
+  (triggered (draws p (opponents))
+    :if (exists (permanents (and (color red) (controlled-by you))))
+    (may :by you (damage this 1 p))))

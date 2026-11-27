@@ -1,0 +1,15 @@
+(card "Agent of Treachery"
+  (oracle-id "4cd82c7a-86df-4d29-b578-c009208c0d4b")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 3)
+  ; When this creature enters, gain control of target permanent.
+  ; (Indefinitely, even after this creature leaves: ruling.)
+  (triggered (enters x (is this))
+    (target t (permanents))
+    (effect :forever (affect t (control you))))
+  ; At the beginning of your end step, if you control three or more permanents you don't own, draw three cards.
+  (triggered (step-begins end :of you)
+    :if (>= (count (permanents (and (controlled-by you) (not (owned-by you))))) 3)
+    (draw you 3)))

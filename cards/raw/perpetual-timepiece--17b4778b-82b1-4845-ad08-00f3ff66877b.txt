@@ -1,0 +1,9 @@
+name: Perpetual Timepiece
+oracle_id: 17b4778b-82b1-4845-ad08-00f3ff66877b
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Mill two cards. (Put the top two cards of your library into your graveyard.)
+  {2}, Exile this artifact: Shuffle any number of target cards from your graveyard into your library.
+keywords: Mill

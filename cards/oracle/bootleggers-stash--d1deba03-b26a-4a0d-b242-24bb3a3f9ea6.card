@@ -1,0 +1,7 @@
+(card "Bootleggers' Stash"
+  (oracle-id "d1deba03-b26a-4a0d-b242-24bb3a3f9ea6")
+  (cost {5}{G})
+  (types artifact)
+  ; Lands you control have "{T}: Create a Treasure token."
+  (static (affect (permanents (and land (controlled-by you)))
+    (add-ability (activated (cost (tap)) (create-treasures 1))))))

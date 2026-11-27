@@ -1,0 +1,7 @@
+name: Body of Knowledge
+oracle_id: 7fc6a5c1-f0da-42f6-93d0-6d94467e2ac0
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): As long as Body of Knowledge is in your hand, its ability will count itself.
+- 2020-11-10 (wotc): Creatures may be dealt damage greater than their toughness. For example, if Body of Knowledge is a 3/3 creature and a source deals 5 damage to it, you'll draw five cards. Note that if Body of Knowledge is dealt lethal damage, it dies before the cards are drawn, meaning they won't raise Body of Knowledge's toughness in time to save it.
+- 2020-11-10 (wotc): The ability that defines Body of Knowledge's power and toughness applies in all zones, not just the battlefield.

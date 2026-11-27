@@ -1,0 +1,17 @@
+(card "Wild Magic Surge"
+  (oracle-id "41d16975-d6c0-4343-bea2-4f360ead9a1c")
+  (cost {R}{R})
+  (types instant)
+  ; Destroy target permanent an opponent controls. Its controller reveals cards from the top of their library until they reveal a permanent card that shares a card type with that permanent. They put that card onto the battlefield and the rest on the bottom of their library in a random order.
+  ; (The permanent's card types as it last existed on the battlefield, 608.2h.)
+  (spell
+    (target t (permanents (controlled-by (opponents))))
+    (let p (controller-of t))
+    (destroy t)
+    (let cs (library-until p (and (or artifact creature enchantment land planeswalker battle) (shares-type-with t))))
+    (reveal cs)
+    (move (objects library (and (is cs) (or artifact creature enchantment land planeswalker battle) (shares-type-with t)))
+      :to battlefield :under p)
+    (let rest (objects library (and (is cs) (not (and (or artifact creature enchantment land planeswalker battle) (shares-type-with t))))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

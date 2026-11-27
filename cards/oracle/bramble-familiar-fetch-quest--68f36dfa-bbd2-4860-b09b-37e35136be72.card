@@ -17,5 +17,5 @@
     ; Mill seven cards. Then put a creature, enchantment, or land card from among the milled cards onto the battlefield.
     (spell
       (as milled (mill you 7))
-      (choose c (objects graveyard (and (is milled) (or creature enchantment land))) :by you)
+      (choose c (milled-cards milled (or creature enchantment land)) :by you)
       (move c :to battlefield))))

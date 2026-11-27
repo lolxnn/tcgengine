@@ -1,0 +1,15 @@
+(card "Kwain, Itinerant Meddler"
+  (oracle-id "ce6a85b5-e249-4582-a6be-ce200da5fd53")
+  (cost {W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes rabbit wizard)
+  (pt 1 3)
+  ; {T}: Each player may draw a card, then each player who drew a card this way gains 1 life.
+  (activated (cost (tap))
+    (as ds (for-each p (players) (may :by p (as d (draw p 1)) (yield d))))
+    ; (The players gain life at the same time, 101.4.)
+    (together
+      (for-each p (players)
+        (if (exists (objects any (and (is ds) (owned-by p))))
+          (gain-life p 1))))))

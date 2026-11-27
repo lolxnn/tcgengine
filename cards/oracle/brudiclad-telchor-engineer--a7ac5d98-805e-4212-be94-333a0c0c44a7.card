@@ -1,0 +1,16 @@
+(card "Brudiclad, Telchor Engineer"
+  (oracle-id "a7ac5d98-805e-4212-be94-333a0c0c44a7")
+  (cost {4}{U}{R})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes phyrexian artificer)
+  (pt 4 4)
+  ; Creature tokens you control have haste.
+  (static (affect (permanents (and creature token (controlled-by you))) (add-ability (keyword haste))))
+  ; At the beginning of combat on your turn, create a 2/1 blue Phyrexian Myr artifact creature token. Then you may choose a token you control. If you do, each other token you control becomes a copy of that token.
+  ; (Indefinitely, and only the tokens controlled as it resolves: rulings, 611.2c.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (create-tokens 1 (token "Phyrexian Myr" (types artifact creature) (subtypes phyrexian myr) (colors blue) (pt 2 1)))
+    (may :by you
+      (choose c (permanents (and token (controlled-by you))) :by you)
+      (effect :forever (affect (permanents (and token (controlled-by you) (not (is c)))) (copy-of c))))))

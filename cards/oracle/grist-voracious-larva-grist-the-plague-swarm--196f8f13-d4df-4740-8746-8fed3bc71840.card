@@ -30,7 +30,7 @@
     (loyalty-ability +1
       (as tk (create-tokens 1 (token "Insect" (types creature) (subtypes insect) (colors black green) (pt 1 1))))
       (as m (mill you 2))
-      (if (exists (objects graveyard (and (is m) (color black))))
+      (if (exists (milled-cards m (color black)))
         (put-counters tk deathtouch 1)))
     ; −2: Destroy target artifact or enchantment.
     (loyalty-ability -2

@@ -1,0 +1,15 @@
+(card "Psychic Frog"
+  (oracle-id "e157ad1e-be35-47f3-92db-01799f8fb6a5")
+  (cost {U}{B})
+  (types creature)
+  (subtypes frog)
+  (pt 1 2)
+  ; Whenever this creature deals combat damage to a player or planeswalker, draw a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :to-object (o planeswalker) :combat)
+    (draw you 1))
+  ; Discard a card: Put a +1/+1 counter on this creature.
+  (activated (cost (discard d (cards-in you hand)))
+    (put-counters this +1/+1 1))
+  ; Exile three cards from your graveyard: This creature gains flying until end of turn.
+  (activated (cost (exile-from e (cards-in you graveyard) :count 3))
+    (effect :end-of-turn (affect this (add-ability (keyword flying))))))

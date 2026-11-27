@@ -1,0 +1,14 @@
+(card "Glint-Horn Buccaneer"
+  (oracle-id "64ad5657-78e9-4f34-8877-18c4f51fff9a")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes minotaur pirate)
+  (pt 2 4)
+  ; Haste
+  (keyword haste)
+  ; Whenever you discard a card, this creature deals 1 damage to each opponent.
+  (triggered (discarded d (owned-by you))
+    (together (for-each p (opponents) (damage this 1 p))))
+  ; {1}{R}, Discard a card: Draw a card. Activate only if this creature is attacking.
+  (activated (cost {1}{R} (discard d (cards-in you hand))) :if (exists (permanents (and (is this) attacking)))
+    (draw you 1)))

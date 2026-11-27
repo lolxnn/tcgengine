@@ -1,0 +1,18 @@
+(card "Virtue of Persistence"
+  (oracle-id "fae36da0-bf9c-484f-b2fe-dd8ab2effc5c")
+  (cost {5}{B}{B})
+  (types enchantment)
+  ; At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control.
+  (triggered (step-begins upkeep :of you)
+    (target t (cards-in (players) graveyard creature))
+    (move t :to battlefield :under you))
+  ; Locthwain Scorn {1}{B} — Sorcery — Adventure
+  (adventure "Locthwain Scorn"
+    (cost {1}{B})
+    (types sorcery)
+    (subtypes adventure)
+    ; Target creature gets -3/-3 until end of turn. You gain 2 life.
+    (spell
+      (target t (permanents creature))
+      (effect :end-of-turn (affect t (modify-pt -3 -3)))
+      (gain-life you 2))))

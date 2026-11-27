@@ -331,6 +331,14 @@
 (defverb mill (p n)
   (move (top-of-library p n) :to graveyard))
 
+; 701.17c "An effect that refers to a milled card can find that card in the zone it moved to from
+; the library, as long as that zone is a public zone": `(milled-cards M PRED)`, the cards of M (bound by
+; `(as M (mill …))`) matching PRED, in the graveyard or, when a replacement sent them there, in
+; exile (Rest in Peace). "Put a creature card from among the milled cards into your hand":
+; `(milled-cards M creature)`.
+(defselector milled-cards (ms pr)
+  (union (objects graveyard (and (is ms) pr)) (objects exile (and (is ms) pr))))
+
 ; 701.22a Scry N: look at the top N cards of your library, then put any number of them on the
 ; bottom of your library in any order and the rest on top in any order.
 (defverb scry (p n)

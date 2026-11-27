@@ -1,0 +1,6 @@
+name: Wrenn's Resolve
+oracle_id: a7d8c99c-cd44-4bad-82e6-7c7cff9bd89f
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Any cards you don't play will remain in exile.
+- 2023-04-14 (wotc): The cards you play from exile follow the usual timing restrictions, and you must pay any costs for spells you cast.

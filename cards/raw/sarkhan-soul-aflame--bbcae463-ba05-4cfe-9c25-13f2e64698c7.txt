@@ -1,0 +1,9 @@
+name: Sarkhan, Soul Aflame
+oracle_id: bbcae463-ba05-4cfe-9c25-13f2e64698c7
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Legendary Creature — Human Shaman
+power/toughness: 2/4
+oracle_text:
+  Dragon spells you cast cost {1} less to cast.
+  Whenever a Dragon you control enters, you may have Sarkhan become a copy of it until end of turn, except its name is Sarkhan, Soul Aflame and it's legendary in addition to its other types.

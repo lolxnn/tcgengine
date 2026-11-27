@@ -1,0 +1,15 @@
+(card "Intuition"
+  (oracle-id "3c9faba7-f2d3-4978-be94-020dc8003dc0")
+  (cost {2}{U})
+  (types instant)
+  ; Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle.
+  ; (The opponent is targeted as the spell is cast: ruling.)
+  (spell
+    (target o (opponents))
+    (search-any cs you 3)
+    (reveal cs)
+    (choose k cs :by o)
+    (together
+      (move k :to hand)
+      (move (objects library (and (is cs) (not (is k)))) :to graveyard))
+    (shuffle you)))

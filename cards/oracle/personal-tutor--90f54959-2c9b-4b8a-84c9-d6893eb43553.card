@@ -1,0 +1,10 @@
+(card "Personal Tutor"
+  (oracle-id "90f54959-2c9b-4b8a-84c9-d6893eb43553")
+  (cost {U})
+  (types sorcery)
+  ; Search your library for a sorcery card, reveal it, then shuffle and put that card on top.
+  (spell
+    (search c you library sorcery 1)
+    (reveal c)
+    (shuffle you)
+    (move c :to library)))

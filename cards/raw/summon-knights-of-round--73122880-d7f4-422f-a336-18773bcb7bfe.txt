@@ -1,0 +1,12 @@
+name: Summon: Knights of Round
+oracle_id: 73122880-d7f4-422f-a336-18773bcb7bfe
+layout: saga
+mana_cost: {6}{W}{W}
+type_line: Enchantment Creature — Saga Knight
+power/toughness: 3/3
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after V.)
+  I, II, III, IV — Create three 2/2 white Knight creature tokens.
+  V — Ultimate End — Other creatures you control get +2/+2 until end of turn. Put an indestructible counter on each of them.
+  Indestructible
+keywords: Indestructible

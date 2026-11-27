@@ -22,8 +22,12 @@ Exits 1 when there are findings.
                       (701.23b); write `search`, or `:up-to`
   bare-defender       (defending-player) without an attacker in an ability of something that isn't the
                       attacker: none with several opponents (802.2a)
-  one-at-a-time       "each opponent|player mills|discards|sacrifices|loses|gains|creates|exiles", "damage to each
-                      opponent|player" as a for-each outside `together`: it happens at the same time (101.4)
+  one-at-a-time       "each opponent|player [who …] mills|discards|sacrifices|loses|gains|creates|exiles", "damage to
+                      each opponent|player" as a for-each outside `together` (its body the verb, or an `if`
+                      around it): it happens at the same time (101.4)
+  delayed-if          a delayed trigger whose text has an intervening "if" ("At the beginning of the next end
+                      step, if …", 603.4) written with no `:if`: an `if` in its body is checked only on
+                      resolution, so it triggers when it shouldn't (and a `:once` one ends). `:if COND`
   both-names          a card with a back face, an Adventure or a prepare spell named "A // B": its name is the
                       front face's (only a split card, of two halves, has both: 709.4)
 """
@@ -107,7 +111,12 @@ def findings(src):
     verbs = {'mills': 'mill', 'discards': 'discard', 'sacrifices': 'sacrifice', 'loses': 'lose-life',
              'gains': 'gain-life', 'creates': 'create-tokens', 'exiles': 'exile'}
     each = {verbs[v.lower()] for v in
-            re.findall(r'\beach (?:opponent|player|other player) (%s)\b' % '|'.join(verbs), text, re.I)}
+            re.findall(r'\beach (?:opponent|player|other player)(?: who [^,.]*?)? (%s)\b' % '|'.join(verbs), text, re.I)}
+    # 603.4 on a delayed trigger: "at the beginning of the next end step, if …"
+    delayed_if = re.search(r'\b(at the beginning of|when|whenever) [^.,]*\b(next|this turn)\b[^.,]*, if ', text, re.I)
+    if delayed_if and any(head(x) == 'delayed' for top in parse(src) for x, _ in walk(top)) \
+            and not any(head(x) == 'delayed' and ':if' in x for top in parse(src) for x, _ in walk(top)):
+        yield 'delayed-if'
     if re.search(r'damage to each (opponent|player)', text, re.I):
         each.add('damage')
     for top in parse(src):
@@ -144,7 +153,10 @@ def findings(src):
                 if pat is not None and (head(pat[2] if len(pat) > 2 else None) == 'or' or 'enchanted' in atoms(pat)):
                     yield 'bare-defender'
             if h == 'for-each' and head(x[2] if len(x) > 2 else None) in ('opponents', 'players'):
-                if len(x) == 4 and head(x[3]) in each and not any(head(p) in ('together', 'each-player') for p in path):
+                body = x[3] if len(x) == 4 else None
+                if head(body) == 'if' and len(body) == 3:
+                    body = body[2]
+                if body is not None and head(body) in each and not any(head(p) in ('together', 'each-player') for p in path):
                     yield 'one-at-a-time'
 
 

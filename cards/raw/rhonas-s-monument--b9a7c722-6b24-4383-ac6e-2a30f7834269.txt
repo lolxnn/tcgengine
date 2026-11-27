@@ -1,0 +1,8 @@
+name: Rhonas's Monument
+oracle_id: b9a7c722-6b24-4383-ac6e-2a30f7834269
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact
+oracle_text:
+  Green creature spells you cast cost {1} less to cast.
+  Whenever you cast a creature spell, target creature you control gets +2/+2 and gains trample until end of turn.

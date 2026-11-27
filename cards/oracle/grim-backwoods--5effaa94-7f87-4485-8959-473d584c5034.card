@@ -1,0 +1,8 @@
+(card "Grim Backwoods"
+  (oracle-id "5effaa94-7f87-4485-8959-473d584c5034")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}{B}{G}, {T}, Sacrifice a creature: Draw a card.
+  (activated (cost {2}{B}{G} (tap) (sacrifice s (permanents (and creature (controlled-by you)))))
+    (draw you 1)))

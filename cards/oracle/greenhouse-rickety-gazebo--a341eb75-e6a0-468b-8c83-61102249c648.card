@@ -14,5 +14,5 @@
     ; When you unlock this door, mill four cards, then return up to two permanent cards from among them to your hand.
     (triggered (door-unlocked x (is this))
       (as milled (mill you 4))
-      (choose c (objects graveyard (and (is milled) (or creature artifact enchantment land planeswalker battle))) :by you :up-to 2)
+      (choose c (milled-cards milled (or creature artifact enchantment land planeswalker battle)) :by you :up-to 2)
       (move c :to hand))))

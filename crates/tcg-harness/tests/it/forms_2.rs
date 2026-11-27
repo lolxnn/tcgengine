@@ -2049,6 +2049,37 @@ fn mill_edge_cases() {
     assert_eq!(graveyard(&d, 0), vec!["Test Mill"]);
 }
 
+/// "Put the milled cards into your hand" finds them where they went (`milled-cards`): the
+/// graveyard, or exile when a replacement sent them there; with or without it, the same cards.
+/// CR: 701.17c, 614.1a
+#[test]
+fn milled_cards_are_found_where_they_went() {
+    let src = r#"(card "Test Dredge" (cost {0}) (types sorcery)
+  (spell (as m (mill you 3)) (move (milled-cards m creature) :to hand)))
+(card "Test Rest" (cost {0}) (types enchantment)
+  (static (replace (moves x :to graveyard) (modify (to exile)))))"#;
+    for rest in [false, true] {
+        let mut battlefield = vec![];
+        if rest {
+            battlefield.push("Test Rest");
+        }
+        let mut d = game(
+            src,
+            vec![
+                Spec {
+                    battlefield,
+                    hand: vec!["Test Dredge"],
+                    library: Some(vec!["Test Bear", "Test Wall", "Test Bear", "Test Wall"]),
+                    ..Spec::default()
+                },
+                Spec::default(),
+            ],
+        );
+        go(&mut d, P0, "Test Dredge", &[]);
+        assert_eq!(hand(&d, 0), 3, "the three creatures milled, from the {}", if rest { "exile" } else { "graveyard" });
+    }
+}
+
 const CAGE: &str = r#"
 (card "Test Cage" (cost {0}) (types artifact) (activated (cost (tap)) (exile-until (permanents creature))))
 (card "Test Make" (cost {0}) (types sorcery)

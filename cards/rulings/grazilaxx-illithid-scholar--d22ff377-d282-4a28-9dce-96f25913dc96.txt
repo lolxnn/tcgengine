@@ -1,0 +1,5 @@
+name: Grazilaxx, Illithid Scholar
+oracle_id: d22ff377-d282-4a28-9dce-96f25913dc96
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Grazilaxx's first ability triggers before combat damage is dealt. If you choose to return the creature to your hand, it won't deal or receive combat damage.

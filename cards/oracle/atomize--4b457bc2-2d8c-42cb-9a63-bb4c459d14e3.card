@@ -1,0 +1,9 @@
+(card "Atomize"
+  (oracle-id "4b457bc2-2d8c-42cb-9a63-bb4c459d14e3")
+  (cost {2}{B}{G})
+  (types instant)
+  ; Destroy target nonland permanent. Proliferate.
+  (spell
+    (target t (permanents (not land)))
+    (destroy t)
+    (proliferate you)))

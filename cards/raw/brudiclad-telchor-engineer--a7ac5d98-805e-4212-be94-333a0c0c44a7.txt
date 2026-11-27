@@ -1,0 +1,9 @@
+name: Brudiclad, Telchor Engineer
+oracle_id: a7ac5d98-805e-4212-be94-333a0c0c44a7
+layout: normal
+mana_cost: {4}{U}{R}
+type_line: Legendary Artifact Creature — Phyrexian Artificer
+power/toughness: 4/4
+oracle_text:
+  Creature tokens you control have haste.
+  At the beginning of combat on your turn, create a 2/1 blue Phyrexian Myr artifact creature token. Then you may choose a token you control. If you do, each other token you control becomes a copy of that token.

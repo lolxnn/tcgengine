@@ -8,7 +8,7 @@
   ; When T'Chaka enters, mill three cards, then you may put an artifact or land card from among the milled cards into your hand.
   (triggered (enters x (is this))
     (as milled (mill you 3))
-    (choose c (objects graveyard (and (is milled) (or artifact land))) :by you :up-to 1)
+    (choose c (milled-cards milled (or artifact land)) :by you :up-to 1)
     (move c :to hand))
   ; {3}, Exile this card from your graveyard: You become the monarch. Activate only if you control your commander.
   (activated (cost {3} (exile-from e (cards-in you graveyard (is this)))) :zone graveyard

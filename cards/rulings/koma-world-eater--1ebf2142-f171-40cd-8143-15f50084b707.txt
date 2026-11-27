@@ -1,0 +1,5 @@
+name: Koma, World-Eater
+oracle_id: 1ebf2142-f171-40cd-8143-15f50084b707
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): A spell or ability that counters spells can still target Koma. When that spell or ability resolves, Koma won't be countered, but any additional effects of the countering spell or ability will still happen.

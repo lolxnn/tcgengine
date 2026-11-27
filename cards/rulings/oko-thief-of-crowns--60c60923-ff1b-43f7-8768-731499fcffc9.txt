@@ -1,0 +1,17 @@
+name: Oko, Thief of Crowns
+oracle_id: 60c60923-ff1b-43f7-8768-731499fcffc9
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to a creature may become lethal if Oko's second ability changes its toughness during that turn.
+- 2019-10-04 (wotc): Effects that modify a creature's power and/or toughness, such as the effect of Festive Funeral, will apply to the creature no matter when they started to take effect. The same is true for any counters that change its power and/or toughness.
+- 2019-10-04 (wotc): Gaining control of a permanent doesn't cause you to gain control of any Auras or Equipment attached to it. Gaining control of an Equipment doesn't cause it to become unattached, although its new controller may activate its equip abilities during their main phase.
+- 2019-10-04 (wotc): If either of the target permanents is an illegal target when Oko's last ability resolves, the exchange won't happen.
+- 2019-10-04 (wotc): If the affected creature gains an ability after Oko's second ability resolves, it will keep that ability.
+- 2019-10-04 (wotc): Oko's second ability may target a permanent that is only temporarily an artifact or a creature, such as Oko, the Trickster. If this happens, the effect causes that permanent to remain a green Elk creature even after the temporary effect expires.
+- 2019-10-04 (wotc): Oko's second ability overwrites all colors and creature types the affected creature has. It's just a green Elk. The creature keeps any supertypes (such as legendary) it has, but loses any other card types it has (such as artifact).
+- 2019-10-04 (wotc): Oko's second ability overwrites all previous effects that set the creature's base power and toughness to specific values. Any power- or toughness-setting effects that start to apply after Oko's second ability resolves will overwrite this effect.
+- 2019-10-04 (wotc): The effects of Oko's second ability lasts indefinitely. It doesn't expire during the cleanup step or if you or Oko leave the game.
+- 2019-10-04 (wotc): The effects of Oko's third ability lasts indefinitely. It doesn't expire during the cleanup step or if the creature you take has its power raised above 3 later.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

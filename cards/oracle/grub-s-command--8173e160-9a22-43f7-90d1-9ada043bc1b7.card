@@ -25,4 +25,4 @@
       (mode
         (target p (players))
         (as milled (mill p 5))
-        (move (objects graveyard (and (is milled) (subtype goblin))) :to hand)))))
+        (move (milled-cards milled (subtype goblin)) :to hand)))))

@@ -1,0 +1,12 @@
+(card "Kor Spiritdancer"
+  (oracle-id "2bfc7467-1316-43d3-9ca6-ff36cc2de607")
+  (cost {1}{W})
+  (types creature)
+  (subtypes kor wizard)
+  (pt 0 2)
+  ; This creature gets +2/+2 for each Aura attached to it.
+  (static (affect this
+    (modify-pt (* 2 (count (permanents (and (subtype aura) (attached-to this)))))
+               (* 2 (count (permanents (and (subtype aura) (attached-to this))))))))
+  ; Whenever you cast an Aura spell, you may draw a card.
+  (triggered (casts s (subtype aura) :by you) (may :by you (draw you 1))))

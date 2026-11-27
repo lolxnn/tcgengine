@@ -1,0 +1,11 @@
+(card "Perpetual Timepiece"
+  (oracle-id "17b4778b-82b1-4845-ad08-00f3ff66877b")
+  (cost {2})
+  (types artifact)
+  ; {T}: Mill two cards. (Put the top two cards of your library into your graveyard.)
+  (activated (cost (tap)) (mill you 2))
+  ; {2}, Exile this artifact: Shuffle any number of target cards from your graveyard into your library.
+  (activated (cost {2} (exile-from e (permanents (is this))))
+    (target ts (cards-in you graveyard) :any-number)
+    (move ts :to library)
+    (shuffle you)))

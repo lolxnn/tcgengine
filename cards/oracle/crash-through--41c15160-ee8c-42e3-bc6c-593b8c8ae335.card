@@ -1,0 +1,9 @@
+(card "Crash Through"
+  (oracle-id "41c15160-ee8c-42e3-bc6c-593b8c8ae335")
+  (cost {R})
+  (types sorcery)
+  ; Creatures you control gain trample until end of turn.
+  ; Draw a card.
+  (spell
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (add-ability (keyword trample))))
+    (draw you 1)))

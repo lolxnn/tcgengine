@@ -1,0 +1,12 @@
+(card "Emeria Angel"
+  (oracle-id "ea6616e4-db8d-4905-80f8-cb0162906850")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Landfall — Whenever a land you control enters, you may create a 1/1 white Bird creature token with flying.
+  (triggered (enters x (and land (controlled-by you)))
+    (may :by you
+      (create-tokens 1 (token "Bird" (types creature) (subtypes bird) (colors white) (pt 1 1) (keyword flying))))))

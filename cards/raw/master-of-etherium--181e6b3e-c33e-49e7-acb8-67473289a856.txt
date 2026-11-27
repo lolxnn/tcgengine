@@ -1,0 +1,9 @@
+name: Master of Etherium
+oracle_id: 181e6b3e-c33e-49e7-acb8-67473289a856
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact Creature — Vedalken Wizard
+power/toughness: */*
+oracle_text:
+  Master of Etherium's power and toughness are each equal to the number of artifacts you control.
+  Other artifact creatures you control get +1/+1.

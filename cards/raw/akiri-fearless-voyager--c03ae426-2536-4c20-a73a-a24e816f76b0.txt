@@ -1,0 +1,9 @@
+name: Akiri, Fearless Voyager
+oracle_id: c03ae426-2536-4c20-a73a-a24e816f76b0
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Legendary Creature — Kor Warrior
+power/toughness: 3/3
+oracle_text:
+  Whenever you attack a player with one or more equipped creatures, draw a card.
+  {W}: You may unattach an Equipment from a creature you control. If you do, tap that creature and it gains indestructible until end of turn.

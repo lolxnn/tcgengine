@@ -1,0 +1,5 @@
+name: Archangel of Tithes
+oracle_id: ff5caed4-0276-476d-8fae-edae2536df7f
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): If you control an untapped Archangel of Tithes, your opponents can choose to not attack with a creature that must attack if able. The same is true with respect to an attacking Archangel of Tithes and a creature that must block if able.

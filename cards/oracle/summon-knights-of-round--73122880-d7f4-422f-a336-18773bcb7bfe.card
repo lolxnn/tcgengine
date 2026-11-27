@@ -1,0 +1,17 @@
+(card "Summon: Knights of Round"
+  (oracle-id "73122880-d7f4-422f-a336-18773bcb7bfe")
+  (cost {6}{W}{W})
+  (types enchantment creature)
+  (subtypes saga knight)
+  (pt 3 3)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after V.)
+  ; I, II, III, IV — Create three 2/2 white Knight creature tokens.
+  (chapter 1 2 3 4
+    (create-tokens 3 (token "Knight" (types creature) (subtypes knight) (colors white) (pt 2 2))))
+  ; V — Ultimate End — Other creatures you control get +2/+2 until end of turn. Put an indestructible counter on each of them.
+  (chapter 5
+    (let them (permanents (and creature other (controlled-by you))))
+    (effect :end-of-turn (affect them (modify-pt 2 2)))
+    (put-counters them indestructible 1))
+  ; Indestructible
+  (keyword indestructible))

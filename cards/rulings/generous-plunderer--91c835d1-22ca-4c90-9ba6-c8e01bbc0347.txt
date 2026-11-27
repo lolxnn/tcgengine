@@ -1,0 +1,5 @@
+name: Generous Plunderer
+oracle_id: 91c835d1-22ca-4c90-9ba6-c8e01bbc0347
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): You don’t choose a target for Generous Plunderer’s first triggered ability at the time it triggers. Rather, a second “reflexive” ability triggers when you create a Treasure token this way. You choose a target for that ability as it goes on the stack. Each player may respond to this triggered ability as normal. Notably, the triggered ability isn’t a crime, but the reflexive triggered ability potentially is.

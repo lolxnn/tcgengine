@@ -1,0 +1,16 @@
+(card "Arixmethes, Slumbering Isle"
+  (oracle-id "caeb39ee-f0bb-4305-9e8b-b30ba0a74c78")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes kraken)
+  (pt 12 12)
+  ; Arixmethes enters tapped with five slumber counters on it.
+  (static (replace (enters h (is this)) (modify tapped (with-counters slumber 5))))
+  ; As long as Arixmethes has a slumber counter on it, it's a land. (It's not a creature.)
+  (static :if (>= (counters this slumber) 1) (affect this (set-types land)))
+  ; Whenever you cast a spell, you may remove a slumber counter from Arixmethes.
+  (triggered (casts s any :by you)
+    (may :by you (remove-counters this slumber 1)))
+  ; {T}: Add {G}{U}.
+  (activated (cost (tap)) (add-mana you {G}{U})))

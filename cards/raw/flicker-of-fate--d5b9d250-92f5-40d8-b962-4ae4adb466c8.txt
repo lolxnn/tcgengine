@@ -1,0 +1,7 @@
+name: Flicker of Fate
+oracle_id: d5b9d250-92f5-40d8-b962-4ae4adb466c8
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Exile target creature or enchantment, then return it to the battlefield under its owner's control.

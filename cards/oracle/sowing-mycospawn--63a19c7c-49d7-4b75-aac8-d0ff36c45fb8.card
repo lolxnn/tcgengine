@@ -1,0 +1,19 @@
+(card "Sowing Mycospawn"
+  (oracle-id "63a19c7c-49d7-4b75-aac8-d0ff36c45fb8")
+  (cost {3}{G})
+  (types creature)
+  (subtypes eldrazi fungus)
+  (pt 3 3)
+  ; Devoid
+  (keyword devoid)
+  ; Kicker {1}{C}
+  (keyword kicker {1}{C})
+  ; When you cast this spell, search your library for a land card, put it onto the battlefield, then shuffle.
+  (triggered (casts s (is this)) :zone stack
+    (search c you library land 1)
+    (move c :to battlefield)
+    (shuffle you))
+  ; When you cast this spell, if it was kicked, exile target land.
+  (triggered (casts s (is this)) :zone stack :if (kicked)
+    (target t (permanents land))
+    (exile t)))

@@ -1,0 +1,7 @@
+name: Reckless Impulse
+oracle_id: 584cf0fd-112a-4ca6-9c0e-1f3228a7d325
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Exile the top two cards of your library. Until the end of your next turn, you may play those cards.

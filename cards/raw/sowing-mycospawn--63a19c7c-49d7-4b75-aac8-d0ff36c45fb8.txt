@@ -1,0 +1,12 @@
+name: Sowing Mycospawn
+oracle_id: 63a19c7c-49d7-4b75-aac8-d0ff36c45fb8
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Eldrazi Fungus
+power/toughness: 3/3
+oracle_text:
+  Devoid (This card has no color.)
+  Kicker {1}{C} (You may pay an additional {1}{C} as you cast this spell.)
+  When you cast this spell, search your library for a land card, put it onto the battlefield, then shuffle.
+  When you cast this spell, if it was kicked, exile target land.
+keywords: Devoid, Kicker

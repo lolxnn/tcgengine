@@ -1,0 +1,12 @@
+(card "Stormfist Crusader"
+  (oracle-id "0d3bebc6-662a-4cd4-ad1e-aeed0c5e04f6")
+  (cost {B}{R})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Menace
+  (keyword menace)
+  ; At the beginning of your upkeep, each player draws a card and loses 1 life.
+  (triggered (step-begins upkeep :of you)
+    (each-player p (draw p 1))
+    (each-player p (lose-life p 1))))

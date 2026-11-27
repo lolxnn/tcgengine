@@ -1,0 +1,9 @@
+(card "Wooded Bastion"
+  (oracle-id "61b85077-64aa-4bcc-890d-2d88da9543c0")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {G/W}, {T}: Add {G}{G}, {G}{W}, or {W}{W}.
+  (activated (cost {G/W} (tap))
+    (add-mana you (one-of G W))
+    (add-mana you (one-of G W))))

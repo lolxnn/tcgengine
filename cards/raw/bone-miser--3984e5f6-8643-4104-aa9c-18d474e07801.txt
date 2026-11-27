@@ -1,0 +1,10 @@
+name: Bone Miser
+oracle_id: 3984e5f6-8643-4104-aa9c-18d474e07801
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Zombie Wizard
+power/toughness: 4/4
+oracle_text:
+  Whenever you discard a creature card, create a 2/2 black Zombie creature token.
+  Whenever you discard a land card, add {B}{B}.
+  Whenever you discard a noncreature, nonland card, draw a card.

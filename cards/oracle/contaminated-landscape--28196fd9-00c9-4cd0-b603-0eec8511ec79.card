@@ -1,0 +1,12 @@
+(card "Contaminated Landscape"
+  (oracle-id "28196fd9-00c9-4cd0-b603-0eec8511ec79")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Sacrifice this land: Search your library for a basic Plains, Island, or Swamp card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (search c you library (and (supertype basic) (or (subtype plains) (subtype island) (subtype swamp))) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you))
+  ; Cycling {W}{U}{B} ({W}{U}{B}, Discard this card: Draw a card.)
+  (keyword cycling {W}{U}{B}))

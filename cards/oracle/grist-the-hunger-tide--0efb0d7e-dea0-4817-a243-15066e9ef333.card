@@ -1,0 +1,36 @@
+(card "Grist, the Hunger Tide"
+  (oracle-id "0efb0d7e-dea0-4817-a243-15066e9ef333")
+  (cost {1}{B}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes grist)
+  (loyalty 3)
+  ; As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types.
+  (static :zone any :if (not (holds this (in-zone battlefield)))
+    (affect this (add-types creature) (add-subtypes insect) (set-base-pt 1 1)))
+  ; +1: Create a 1/1 black and green Insect creature token, then mill a card. If an Insect card was milled this way, put a loyalty counter on Grist and repeat this process.
+  ; (Rulings: the process goes on even if Grist has left. Each repetition mills a card, so it is
+  ; done at most once more than the library has cards; it goes on while every repetition so far
+  ; milled an Insect card: the Insect cards of yours that left your library during it. A milled
+  ; card is found where it went, 701.17c; Grist is an Insect card off the battlefield.)
+  (loyalty-ability +1
+    (let before (this-turn (moves c (and (subtype insect) (owned-by you)) :from library)))
+    (for-each i (+ 1 (count (cards-in you library)))
+      (if (= (this-turn (moves c (and (subtype insect) (owned-by you)) :from library)) (+ before (- i 1)))
+        (create-tokens 1
+          (token "Insect" (types creature) (subtypes insect) (colors black green) (pt 1 1)))
+        (as m (mill you 1))
+        (if (exists (objects any (and (is m) (subtype insect))))
+          (put-counters this loyalty 1)))))
+  ; −2: You may sacrifice a creature. When you do, destroy target creature or planeswalker.
+  (loyalty-ability -2
+    (choose c (permanents (and creature (controlled-by you))) :by you :up-to 1)
+    (as sac (sacrifice c))
+    (if (> (count sac) 0)
+      (reflexive (target t (permanents (or creature planeswalker)))
+        (destroy t))))
+  ; −5: Each opponent loses life equal to the number of creature cards in your graveyard.
+  (loyalty-ability -5
+    (let n (count (cards-in you graveyard creature)))
+    (together
+      (for-each p (opponents) (lose-life p n)))))

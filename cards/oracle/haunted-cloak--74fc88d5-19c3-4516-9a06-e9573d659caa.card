@@ -1,0 +1,12 @@
+(card "Haunted Cloak"
+  (oracle-id "74fc88d5-19c3-4516-9a06-e9573d659caa")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has vigilance, trample, and haste.
+  (static (affect (enchanted)
+    (add-ability (keyword vigilance))
+    (add-ability (keyword trample))
+    (add-ability (keyword haste))))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

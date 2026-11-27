@@ -1,0 +1,5 @@
+name: Personal Tutor
+oracle_id: 90f54959-2c9b-4b8a-84c9-d6893eb43553
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the “search” requires you to find a card with certain characteristics, you don’t have to find the card if you don’t want to.

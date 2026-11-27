@@ -1,0 +1,9 @@
+name: Diregraf Colossus
+oracle_id: fd62ad01-601f-4250-bc2a-8ef3982e45c4
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Giant
+power/toughness: 2/2
+oracle_text:
+  This creature enters with a +1/+1 counter on it for each Zombie card in your graveyard.
+  Whenever you cast a Zombie spell, create a tapped 2/2 black Zombie creature token.

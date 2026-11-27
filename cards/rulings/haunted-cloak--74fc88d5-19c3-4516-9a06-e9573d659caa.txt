@@ -1,0 +1,5 @@
+name: Haunted Cloak
+oracle_id: 74fc88d5-19c3-4516-9a06-e9573d659caa
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If a creature enters the battlefield under your control and gains haste, but then loses it before attacking, it won't be able to attack that turn. This means that you can't use one Haunted Cloak to allow two new creatures to attack in the same turn.

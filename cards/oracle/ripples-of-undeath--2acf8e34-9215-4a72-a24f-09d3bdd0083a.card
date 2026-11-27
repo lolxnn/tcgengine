@@ -7,5 +7,5 @@
     (as milled (mill you 3))
     (as paid (pay (cost {1} (pay-life 3)) :by you :optional))
     (if paid
-      (choose c (objects graveyard (is milled)) :by you)
+      (choose c (milled-cards milled any) :by you)
       (move c :to hand))))

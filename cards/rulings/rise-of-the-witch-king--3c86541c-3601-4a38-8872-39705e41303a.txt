@@ -1,0 +1,7 @@
+name: Rise of the Witch-king
+oracle_id: 3c86541c-3601-4a38-8872-39705e41303a
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): First the active player chooses which creature they'll sacrifice, then each other player in turn order does the same, knowing choices made before their choice. Then all those creatures are sacrificed simultaneously.
+- 2023-06-16 (wotc): You cannot return the same permanent card that you sacrificed.
+- 2023-06-16 (wotc): You choose which permanent card you're returning to the battlefield, if any, as Rise of the Witch-King resolves, after permanents are sacrificed.

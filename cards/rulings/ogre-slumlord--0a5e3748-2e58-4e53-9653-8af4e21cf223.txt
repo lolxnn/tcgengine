@@ -1,0 +1,5 @@
+name: Ogre Slumlord
+oracle_id: 0a5e3748-2e58-4e53-9653-8af4e21cf223
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): All Rats you control have deathtouch while Ogre Slumlord is on the battlefield, not just the ones created by Ogre Slumlord.
