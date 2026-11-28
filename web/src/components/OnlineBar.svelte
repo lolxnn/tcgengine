@@ -1,5 +1,6 @@
 <script lang="ts">
-  // While in a room: who is connected, and what to do when the game is in trouble.
+  // In a room, when there is something to do: someone disconnected, or the room out of step. (That
+  // all is well is a dot on the top bar's room button: TopBar.svelte; web.md §6.4, "Phones".)
   import { ui } from '../lib/ui.svelte';
   import { online } from '../net/online.svelte';
 
@@ -7,15 +8,13 @@
   const away = $derived(others.filter((id) => !online.connected.has(id)));
 </script>
 
-{#if online.stage === 'playing'}
-  <div class="bar" class:bad={!!online.trouble || away.length > 0}>
-    <button onclick={() => (ui.online = true)} title="The room">
-      {#if away.length}
+{#if online.stage === 'playing' && (away.length || online.trouble)}
+  <div class="bar bad">
+    {#if away.length}
+      <button onclick={() => (ui.online = true)} title="The room">
         {online.nameOf(online.seats.indexOf(away[0]))} is disconnected. The game is saved here and waits for them.
-      {:else}
-        Online
-      {/if}
-    </button>
+      </button>
+    {/if}
     {#if away.length && online.unreachable}
       <span>{online.unreachableText}</span>
     {/if}

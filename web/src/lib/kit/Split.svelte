@@ -11,7 +11,9 @@
   // - The axis is `axis`, unless CSS says otherwise: a parent sets `--split-axis: x | y` (a container
   //   query: the stack under the players on a narrow board), read through `cssValue`. Each region
   //   resets it, so a Split inside a region keeps its own.
-  // - A region not in `regions` takes no room (the stack while empty).
+  // - Turned by CSS (the axis other than `axis`), it uses `turned`'s shares if given: a split's shares
+  //   for columns aren't right for rows (the stack's column is a fifth of the board; its band a line).
+  // - A region not in `regions` takes no room.
   //
   //   <Split regions={['players', 'stack']} shares={table.split('board')} axis="x" label={…}
   //          onchange={(s) => table.set('board', s)} ondone={() => table.save()}>
@@ -29,6 +31,7 @@
     onchange,
     ondone,
     region,
+    turned,
     class: cls = '',
   }: {
     regions: Id[];
@@ -40,13 +43,17 @@
     onchange: (shares: Record<string, number>) => void;
     ondone?: () => void;
     region: Snippet<[Id]>;
+    /** The shares, and how they change, while CSS turns it to the other axis. */
+    turned?: { shares: Partial<Record<Id, number>>; onchange: (shares: Record<string, number>) => void; ondone?: () => void };
     class?: string;
   } = $props();
 
   let box = $state<HTMLDivElement>();
   const css = cssValue(() => box, '--split-axis', '');
   const dir = $derived<'x' | 'y'>(css.value === 'x' || css.value === 'y' ? css.value : axis);
-  const share = (id: Id) => shares[id] ?? 1;
+  // The shares in use: this axis's, or the turned form's.
+  const use = $derived(dir !== axis && turned ? turned : { shares, onchange, ondone });
+  const share = (id: Id) => use.shares[id] ?? 1;
   // Over the regions shown, scaled to a thousand: flex factors that add up to less than 1 take only
   // that fraction of the room (`0.74fr` alone takes 74%; with the stack held at its floor, the players'
   // `0.99fr` left a gap that moved with the pointer).
@@ -75,13 +82,13 @@
     for (const id of regions) next[id] = share(id);
     next[a] = (pair * now) / (sa + sb);
     next[b] = pair - next[a];
-    onchange({ ...(shares as Record<string, number>), ...next });
+    use.onchange({ ...(use.shares as Record<string, number>), ...next });
   }
 </script>
 
 <div bind:this={box} class="split {dir} {cls}" style:--template={template}>
   {#each regions as id, i (id)}
-    {#if i}<Splitter axis={dir} {label} onmove={(d, at) => move(i - 1, d, at)} {ondone} />{/if}
+    {#if i}<Splitter axis={dir} {label} onmove={(d, at) => move(i - 1, d, at)} ondone={use.ondone} />{/if}
     <div class="region" data-region={id} bind:this={els[id]}>{@render region(id)}</div>
   {/each}
 </div>

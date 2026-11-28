@@ -8,15 +8,16 @@
   import { game } from '../../lib/game.svelte';
   import type { Seat } from '../../lib/types';
 
-  let { seat, mine = false, last }: { seat: Seat; mine?: boolean; last: Set<string> } = $props();
+  // `header`: false where the table shows it elsewhere (yours under your hand on a phone: Table.svelte).
+  let { seat, mine = false, header = true, last }: { seat: Seat; mine?: boolean; header?: boolean; last: Set<string> } = $props();
   const s = $derived(game.state!);
 </script>
 
 <section class="pane" class:mine class:active={s.active === seat} data-pane={seat}>
   <div class="in">
-    {#if !mine}<PlayerHeader {seat} />{/if}
+    {#if !mine && header}<PlayerHeader {seat} />{/if}
     <Battlefield {seat} back={mine ? 'bottom' : 'top'} {last} />
-    {#if mine}<PlayerHeader {seat} below />{/if}
+    {#if mine && header}<PlayerHeader {seat} below />{/if}
   </div>
 </section>
 

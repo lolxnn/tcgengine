@@ -15,6 +15,7 @@
   import Split from '#lib/kit/Split.svelte';
   import AskBar from './AskBar.svelte';
   import Hand from './Hand.svelte';
+  import PlayerHeader from './PlayerHeader.svelte';
   import Seat from './Seat.svelte';
   import StackPanel from './StackPanel.svelte';
   import TopBar from './TopBar.svelte';
@@ -45,6 +46,9 @@
   let mainEl = $state<HTMLElement>();
   const sideForm = cssValue(() => mainEl, '--side', 'docked');
   const docked = $derived(!!side && !!s && sideForm.value === 'docked');
+  // Your header: in your pane, or under your hand (a phone held upright: `--me-header: foot`).
+  const meHeader = cssValue(() => mainEl, '--me-header', 'pane');
+  const foot = $derived(meHeader.value === 'foot');
 
   // Each split's shares and how they change: one place for all of them.
   const split = (name: string) => ({
@@ -99,13 +103,13 @@
 {#snippet board()}
   <div class="board">
     <!-- The stack is always there (empty, it says so): a spell cast never moves the battlefields. -->
-    <Split class="boardsplit" regions={['players', 'stack']} axis="x" label={m.table_resize_stack()} {...split('board')}>
+    <Split class="boardsplit" regions={['players', 'stack']} axis="x" label={m.table_resize_stack()} {...split('board')} turned={split('boardY')}>
       {#snippet region(id)}
         {#if id === 'players'}
           <Split class="players" regions={['opps', 'mine']} axis="y" label={m.table_resize_rows()} {...split('players')}>
             {#snippet region(r)}
               {#if r === 'mine'}
-                <Seat seat={me} mine {last} />
+                <Seat seat={me} mine header={!foot} {last} />
               {:else if opponents.length === 1}
                 <Seat seat={opponents[0]} {last} />
               {:else}
@@ -127,12 +131,22 @@
   </div>
 {/snippet}
 
-<!-- Your hand and the question, side by side (one under the other when narrow). -->
+<!-- Your hand and the question, side by side (one under the other when narrow: then your header
+     between them, under your hand). -->
 {#snippet handRow()}
   <div class="handrow">
-    <Split class="handsplit" regions={['hand', 'ask']} axis="x" label={m.table_resize_ask()} {...split('handrow')}>
+    <Split class="handsplit" regions={['hand', 'ask']} axis="x" label={m.table_resize_ask()} {...split('handrow')} turned={split('handrowY')}>
       {#snippet region(id)}
-        {#if id === 'hand'}<div class="hand"><Hand seat={handSeat} {last} /></div>{:else}<div class="ask"><AskBar /></div>{/if}
+        {#if id === 'ask'}
+          <div class="ask"><AskBar /></div>
+        {:else if foot && s}
+          <div class="hand foot">
+            <div class="strip"><Hand seat={handSeat} {last} /></div>
+            <div class="mehead"><PlayerHeader seat={me} below /></div>
+          </div>
+        {:else}
+          <div class="hand"><Hand seat={handSeat} {last} /></div>
+        {/if}
       {/snippet}
     </Split>
   </div>
@@ -173,8 +187,15 @@
      hand row, the hand and the question too. */
   .main {
     --side: docked;
+    --me-header: pane;
     display: block;
     min-block-size: 0;
+  }
+  /* A phone held upright: your header under your hand (web.md §6.4, "Phones"). */
+  @container game (inline-size < 36rem) {
+    .main {
+      --me-header: foot;
+    }
   }
   .main > :global(.cols) {
     block-size: 100%;
@@ -226,10 +247,24 @@
     --floor-board: calc(2 * var(--pane-floor) + var(--handle));
     --floor-hand: calc(2 * var(--control-h-l) + 6rem);
   }
-  /* A narrow game: the question under the hand (below), so the row holds both: the hand's 4rem too. */
+  /* A narrow row's two floors (web.md §6.4, "Phones"): the hand, cards about 3.75rem wide (their strip
+     7.5rem with its padding), and your header's line (2rem); the ask bar, the question's line (1.25rem)
+     and one row of answers, the gap and the padding. */
+  .game {
+    --hand-y: calc(7.5rem + 2rem);
+    --ask-y: calc(var(--control-h-l) + 1.25rem + 10px + 2 * var(--sp-2));
+  }
+  /* A narrow game: the question under the hand (below), so the row holds both. */
   @container game (inline-size < 36rem) {
     .table :global(.rows) {
-      --floor-hand: calc(4rem + var(--handle) + 2 * var(--control-h-l) + 6rem);
+      --floor-hand: calc(var(--hand-y) + var(--handle) + var(--ask-y));
+    }
+  }
+  /* A short game (a phone held sideways): the hand row is the question's line and a row of answers
+     beside the hand (the ask bar's answers in one row, AskBar.svelte), not two rows of them. */
+  @container game (block-size < 30rem) and (inline-size >= 36rem) {
+    .table :global(.rows) {
+      --floor-hand: calc(var(--ask-y) + 1.5rem);
     }
   }
   /* The players: a pane's worth of width; the stack: a card (the board's unit) and its padding. The
@@ -251,7 +286,8 @@
     .board :global(.boardsplit) {
       --split-axis: y;
       --floor-players: calc(2 * var(--pane-floor) + var(--handle));
-      --floor-stack: 4rem;
+      /* One line: a thumbnail (1.25rem wide: 1.75rem tall) and its padding (StackPanel.svelte). */
+      --floor-stack: 2.25rem;
       --stack-axis: x;
     }
   }
@@ -322,8 +358,8 @@
   @container handrow (inline-size < 36rem) {
     .handrow :global(.handsplit) {
       --split-axis: y;
-      --floor-hand: 4rem;
-      --floor-ask: calc(2 * var(--control-h-l) + 6rem);
+      --floor-hand: var(--hand-y);
+      --floor-ask: var(--ask-y);
     }
   }
   /* The hand's strip and the ask bar take the whole height inside the padding (the strip, a size
@@ -335,6 +371,23 @@
     min-inline-size: 0;
     min-block-size: 0;
     padding: var(--sp-2) var(--sp-3);
+  }
+  /* Your hand and, under it, your header (a phone held upright): the strip takes what the line leaves
+     (a size container sized by flex, not by its cards); the line is a `pane` container of its own,
+     so it takes the narrow pane's one-line form (PlayerHeader.svelte). */
+  .hand.foot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding-block-end: 0;
+  }
+  .foot > .strip {
+    flex: 1 1 0;
+    min-block-size: 0;
+  }
+  .foot > .mehead {
+    container: pane / inline-size;
+    flex: none;
   }
 
   /* Paying a cost: the mana sources outlined. */

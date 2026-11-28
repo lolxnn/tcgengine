@@ -260,6 +260,23 @@
     cursor: pointer;
   }
 
+  /* A narrow pane (a phone's): one line, about 2rem (web.md §6.4, "Phones"). The second line goes (the
+     commander's name in the tooltip, what the computer does in the ask bar), the marks become short
+     badges, the name is cut short; only the mana, while there is some, may take a second line. */
+  @container pane (inline-size < 30rem) {
+    .line .c {
+      display: none;
+    }
+    .line .who {
+      flex: 1 1 0;
+      min-inline-size: 2.5rem;
+    }
+    .line .marks {
+      display: flex;
+      gap: var(--sp-1);
+    }
+  }
+
   /* The strip: one column, as narrow as its widest line (a zone's count); the name and the second
      line go to the avatar's tooltip, the marks to short badges. */
   /* 3.5rem: two kinds of mana a line (three lines for all six), the zones' longest count. */

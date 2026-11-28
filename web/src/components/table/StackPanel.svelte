@@ -147,9 +147,10 @@
     font-size: var(--fs-s);
   }
 
-  /* The band: one line of small cards, top first, then the order; it scrolls sideways. */
+  /* The band: one line, 2.25rem with its padding (web.md §6.4, "Phones"): thumbnails, top first (a long
+     press shows one large), then the order; it scrolls sideways. */
   .band > :global(.in) {
-    --small-w: 2.25rem;
+    --small-w: 1.25rem;
     display: flex;
     align-items: center;
     gap: var(--sp-3);
@@ -177,6 +178,14 @@
   }
   .band .top b {
     font-size: var(--fs-s);
+  }
+  .band .t {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--sp-2);
+  }
+  .band li .t {
+    display: none;
   }
   .band ol {
     flex-direction: row;

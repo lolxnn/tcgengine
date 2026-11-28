@@ -720,8 +720,8 @@ Zero overflow on `/dev/sizes` is the check that runs last, not the aim.
   commit gate measures it (`scripts/check.sh page`, against `scripts/page-baseline.txt`). The profile and
   how to repeat it: `docs/reports/2026-11-28-table-performance.md`.
 - **The stack** is a region of the board, never over it: a column at the board's end edge beside the
-  players while it isn't empty, or on a narrow board (under 36rem) a band under them; resizable like the
-  others (its own handle and share). Empty, it takes no room.
+  players, or on a narrow board (under 36rem) a band under them; resizable like the others (its own
+  handle and share). It is always there (empty, it says so): a spell cast never moves the battlefields.
 - **One surface.** Every region of the board (the panes, the stack, the headers) is `--surface-1`; the
   boundaries are the handles' lines (`--line`). No gap of another color shows between regions.
 - **One scroll policy.** Every region of the game screen that scrolls (the stack, the opponents' row, the
@@ -730,6 +730,40 @@ Zero overflow on `/dev/sizes` is the check that runs last, not the aim.
   animation of its own scroll, `scroll(self)`: a region that doesn't scroll has no active timeline and no
   fade; without the feature, the bar alone). No region hides its scrollbar. A region whose content can
   outgrow it (the header's strip on a very short pane) scrolls the same way rather than being cut off.
+
+#### Phones (2026-11-28)
+
+Measured on `/dev/table` (two players), what didn't change as the game went on took most of a phone:
+at 360×640, the top bar 45px, an online line 25px, two headers 52px each, the stack's band 64px, the ask
+bar 164px: about 460px of 640, the board's cards 13–29px wide, the hand's 32px. Held sideways (844×390)
+each player's pane had 80px. The rule: what is always the same costs a line at most; what needs reading
+or a decision gets the room when it's there; everything given back goes to the cards.
+
+- **Online is a dot, not a line.** The room's state is a dot on the top bar's room button (connected,
+  someone away); the bar under the top bar exists only when there is something to do (someone
+  disconnected, the room out of step), on every screen (`OnlineBar.svelte`, `TopBar.svelte`).
+- **A header is one line.** In the line form (§ above) the second line (the commander's name, what the
+  computer is doing: in the tooltip and the ask bar) goes on a narrow pane, the marks become the strip's
+  short badges, and the line doesn't wrap: the name is cut short. Only the mana, while there is some,
+  may take a second line. About 2rem (`PlayerHeader.svelte`, `@container pane (inline-size < 30rem)`).
+- **Your header under your hand**, on a phone held upright (`--me-header: foot`, `@container game
+  (inline-size < 36rem)`, read by `Table.svelte` with `cssValue`): your pane is all battlefield, and
+  your zones are with your hand: the hand, your line, then the question at the thumb's edge.
+- **The stack's band is one line**: its count, the top object as a thumbnail (a long press shows it,
+  §"What floats") with its name and what it targets, then the rest as thumbnails. Always there (2.25rem):
+  its default share is nothing past its floor (the band's own shares, `boardY`); a handle enlarges it.
+- **The ask bar is a line and its answers.** On a narrow row: the question on one line, its explanation
+  only when the question isn't the usual one (priority's "nothing to play, pass" goes; a choice's says
+  what to choose), the answers in one row; a key's name (`Space`) never on touch. Its default share is
+  nothing past its floor (`handrowY`); the floor is the question's line and one row of answers.
+- **Sideways (a short game, under 30rem tall)**: the ask bar beside the hand is the question's line and
+  one row of answers too, so the hand row is about 6rem, and the board takes the rest.
+- Measured after building (the same states): at 360×640, the ask bar 164 → 72px, the stack's band 64 →
+  36px, the hand's cards 32 → 59px wide, your pane all battlefield (90 → 159px), an opponent's 69 → 102px
+  (a header line is 34px; 52px while there is mana to show); with four players the opponents' lands
+  are no longer squeezed. Sideways (844×390) the hand row 180 → 112px, the panes 80 → 105–124px. Open:
+  sideways a pane still spends its header's line (the strip needs 13rem of height, a sideways pane has
+  about 7).
 
 #### What floats
 

@@ -11,6 +11,7 @@
   import OnlineBar from '../OnlineBar.svelte';
   import { outcomeText } from '../../lib/format';
   import { game } from '../../lib/game.svelte';
+  import { ui } from '../../lib/ui.svelte';
   import { online } from '../../net/online.svelte';
 
   let { onlog, onmenu }: { onlog: () => void; onmenu: () => void } = $props();
@@ -19,6 +20,9 @@
   const who = (seat: number) => (game.remote ? online.nameOf(seat) : m.seat_player({ n: seat + 1 }));
   const recent = $derived(game.recent.length ? game.recent : (s.recent ?? []));
   const message = $derived(s.pending ? (recent.at(-1)?.text ?? '') : outcomeText(s.outcome));
+  // Online: the room's state as a dot on its button (everyone here, or someone away); what to do about
+  // trouble is the line under the bar (OnlineBar.svelte).
+  const away = $derived(online.seats.filter((id) => id !== online.me && !online.connected.has(id)).length);
 </script>
 
 <div class="bar"><div class="top">
@@ -28,6 +32,11 @@
   </div>
   <div class="msg" title={message}><SymbolText text={message} /></div>
   <div class="rhs">
+    {#if online.stage === 'playing'}
+      <Button size="s" onclick={() => (ui.online = true)} title={away ? m.online_dot_away() : m.online_dot_ok()} aria-label={away ? m.online_dot_away() : m.online_dot_ok()}>
+        <i class="room" class:away></i><span class="lbl">{m.online_room()}</span>
+      </Button>
+    {/if}
     {#if !game.history}
       <Button size="s" onclick={() => game.undo()} disabled={!s.answers} title="Undo your last decision (Ctrl+Z)" aria-label={m.table_undo()}><Icon name="undo" size={15} /><span class="lbl">{m.table_undo()}</span></Button>
     {/if}
@@ -107,6 +116,15 @@
       aspect-ratio: 1;
       padding: 0;
     }
+  }
+  .room {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+  .room.away {
+    background: var(--pick);
   }
   .msg {
     min-width: 0;

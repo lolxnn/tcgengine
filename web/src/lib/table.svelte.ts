@@ -25,6 +25,11 @@ const DEFAULTS: Record<string, Shares> = {
   players: { opps: 0.46, mine: 0.54 },
   // Your hand and the ask bar.
   handrow: { hand: 0.68, ask: 0.32 },
+  // On a narrow game (a phone held upright: web.md §6.4, "Phones") the same splits turn to rows, and
+  // keep shares of their own: the stack's band and the ask bar take their floors (a line; a line and a
+  // row of answers), whatever the board and the hand row get goes to the players and the hand.
+  boardY: { players: 1, stack: 0 },
+  handrowY: { hand: 1, ask: 0 },
 };
 
 function load(): Record<string, Shares> {

@@ -40,7 +40,7 @@
       <Button variant="primary" kbd="N" onclick={() => (ui.newGame = true)}>New game</Button>
     </div>
   {:else if game.passTurn && p.decider === game.passTurn.seat}
-    <p>{passing}…<small>Stops if anything goes on the stack or you need to decide something.</small></p>
+    <p>{passing}…<small class="usual">Stops if anything goes on the stack or you need to decide something.</small></p>
     <div class="btns"><Button onclick={() => (game.passTurn = null)}>Stop</Button></div>
   {:else if game.othersDecide || game.computerDecides}
     <p class="wait">
@@ -51,7 +51,7 @@
   {:else}
     <p>
       {#if a.responding || p.for !== p.decider}<span class="for">{who(p.decider)}{p.for !== p.decider ? ` (for ${who(p.for)})` : ''}:</span>{/if}
-      <SymbolText text={a.question} /><small><SymbolText text={a.hint} /></small>
+      <SymbolText text={a.question} /><small class:usual={p.type === 'priority'}><SymbolText text={a.hint} /></small>
     </p>
     {#if p.frame}
       <!-- Shown in the choice dialog (ChoiceDialog.svelte). -->
@@ -155,6 +155,60 @@
   }
   .btns > :global(.primary) {
     flex: 2 1 max-content;
+  }
+  /* A phone (a narrow hand row, or a short game): the question is a line and the answers a row (web.md
+     §6.4, "Phones"). The usual explanation goes (priority's "nothing to play, pass"; passing's "stops
+     if…"); another one follows the question on its line. No key's name: a phone has no Space. */
+  @container handrow (inline-size < 36rem) {
+    p {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    small {
+      display: inline;
+      margin: 0 0 0 0.5em;
+    }
+    small.usual {
+      display: none;
+    }
+    .btns {
+      flex-wrap: nowrap;
+    }
+    .btns > :global(*) {
+      min-inline-size: 0;
+    }
+    .btns :global(.kbd) {
+      display: none;
+    }
+  }
+  @container game (block-size < 30rem) {
+    p {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    small {
+      display: inline;
+      margin: 0 0 0 0.5em;
+    }
+    small.usual {
+      display: none;
+    }
+    .btns {
+      flex-wrap: nowrap;
+    }
+    .btns > :global(*) {
+      min-inline-size: 0;
+    }
+    .btns :global(.kbd) {
+      display: none;
+    }
+  }
+  @media (hover: none) {
+    .btns :global(.kbd) {
+      display: none;
+    }
   }
   .opts {
     display: flex;
