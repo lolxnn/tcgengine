@@ -167,10 +167,17 @@
     background: var(--surface-1);
     overflow: hidden;
   }
+  /* A wrapper of one region is a block whose content takes its whole (definite) height, never a grid
+     of `auto` tracks: those measure their content, and a size container measured at a trial size
+     restyles every card in it (web.md §6.4, "What layout must never measure"). Here, the board, the
+     hand row, the hand and the question too. */
   .main {
     --side: docked;
-    display: grid;
+    display: block;
     min-block-size: 0;
+  }
+  .main > :global(.cols) {
+    block-size: 100%;
   }
   /* A game too narrow to share its width with the docked panel (three panels' width): the panel is a
      bottom sheet over it (kit/Panel.svelte, the same width), and no region. */
@@ -195,8 +202,11 @@
   .board {
     container: board / size;
     position: relative;
-    display: grid;
+    display: block;
     min-block-size: 0;
+  }
+  .board > :global(.boardsplit) {
+    block-size: 100%;
   }
 
   /* The floors: what each region needs at least (web.md §6.4, "The table's regions"). */
@@ -292,13 +302,15 @@
     background: var(--accent);
   }
 
-  /* The hand row: the hand (a few cards' width at least) and the question (its longest answer). */
-  /* An inline-size container (its query is on width): its content's height stays its own, so the
-     hand row's floor can be what the question needs. */
+  /* The hand row: the hand (a few cards' width at least) and the question (its longest answer). An
+     inline-size container: its query is on width. */
   .handrow {
     container: handrow / inline-size;
-    display: grid;
+    display: block;
     min-block-size: 0;
+  }
+  .handrow > :global(.handsplit) {
+    block-size: 100%;
   }
   /* The hand: a few cards; the question: its answers two to a row (18rem; three wrap to two rows). */
   .handrow :global(.handsplit) {
@@ -314,10 +326,12 @@
       --floor-ask: calc(2 * var(--control-h-l) + 6rem);
     }
   }
+  /* The hand's strip and the ask bar take the whole height inside the padding (the strip, a size
+     container, sizes its cards from it in one pass; the ask bar centers its content itself). */
   .hand,
   .ask {
-    display: grid;
-    align-items: center;
+    display: block;
+    box-sizing: border-box;
     min-inline-size: 0;
     min-block-size: 0;
     padding: var(--sp-2) var(--sp-3);

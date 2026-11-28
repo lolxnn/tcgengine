@@ -92,11 +92,16 @@
     min-inline-size: 0;
     min-block-size: 0;
   }
+  /* Both axes declared: the regions along one, a single track across. An implicit (`auto`) cross track
+     sizes itself by measuring the regions' content, then stretches them: two layouts of every card on
+     the table, each time. */
   .x {
     grid-template-columns: var(--template);
+    grid-template-rows: minmax(0, 1fr);
   }
   .y {
     grid-template-rows: var(--template);
+    grid-template-columns: minmax(0, 1fr);
   }
   /* A region fills its track; what is in it sizes from it: a block (its width without measuring its
      content), its content the region's whole height (a percentage of the track's definite height).

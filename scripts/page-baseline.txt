@@ -1,0 +1,7 @@
+# Page performance baseline (scripts/page-perf.mjs): the better of two 20 s runs of the seeded watch game
+# in headless Chromium at 1440×900: frames over 50 ms, style recalculation and layout time (ms).
+# 2026-11-28: after the table's regression was fixed (docs/reports/2026-11-28-table-performance.md):
+#   first 2 / 2957 / 723; then every wrapper a block and Split's cross axis declared.
+framesOver50ms 0
+styleMs 194
+layoutMs 78

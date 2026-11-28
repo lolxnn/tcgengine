@@ -16,6 +16,10 @@
 #                                     on a quarter of the hardware threads (decks from the frozen
 #                                     pool scripts/bench-pool.txt) vs scripts/bench-baseline.txt
 #                                     (fails below 85% of it; --save records a new baseline)
+#   scripts/check.sh page [--save]    the page's performance: the built page, a seeded watch game in
+#                                     headless Chromium (frames over 50 ms, style and layout time)
+#                                     vs scripts/page-baseline.txt (scripts/page-perf.mjs); in the
+#                                     commit tier too when web/ changed (needs chromium)
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -52,6 +56,12 @@ step() {
     if [ $rc -eq 124 ]; then note "✘ $name: TIME LIMIT (${limit}s)"; else note "✘ $name: FAILED after ${took}s"; fi
     exit 1
   fi
+}
+
+# page [--save]: build the page, then measure it against its baseline (scripts/page-perf.mjs).
+page() {
+  step "page build" 600 scripts/web.sh build
+  step "page performance" 300 node scripts/page-perf.mjs "$@"
 }
 
 bench() {
@@ -126,13 +136,22 @@ case "${1:-quick}" in
       'cargo build -q --release -p tcg-golden --target wasm32-unknown-unknown &&
        test "$(cargo run -q --release -p tcg-golden)" = "$(node scripts/golden-wasm.mjs)"'
     bench || exit 1
+    # The page's performance, when the page changed (and a browser is there to measure it).
+    if command -v "${CHROME:-chromium}" >/dev/null 2>&1 && [ -x web/node_modules/.bin/vite ] \
+      && [ -n "$(git status --porcelain -- web/src web/messages web/vite.config.ts web/package.json)" ]; then
+      page
+    fi
     echo "  all green"
     ;;
   bench)
     bench "${2:-}" || exit 1
     ;;
+  page)
+    shift
+    page "$@"
+    ;;
   *)
-    sed -n 2,16p "$0"
+    sed -n 2,20p "$0"
     exit 2
     ;;
 esac

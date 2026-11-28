@@ -68,12 +68,16 @@
 </aside>
 
 <style>
+  /* A block, its scroller the whole height (a grid of `auto` tracks would measure the stack's cards on
+     every layout: web.md §6.4, "What layout must never measure"). */
   .stack {
-    display: grid;
+    display: block;
     min-inline-size: 0;
     min-block-size: 0;
   }
   .stack > :global(.in) {
+    box-sizing: border-box;
+    block-size: 100%;
     padding: var(--sp-3);
   }
   .empty {

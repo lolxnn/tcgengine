@@ -711,11 +711,14 @@ Zero overflow on `/dev/sizes` is the check that runs last, not the aim.
 - **What layout must never measure** (profiled 2026-11-28, watch mode, 30s: the redesign took the
   style recalculation from 0.4s to 13.5s and frames over 50ms from 0 to 101). The cards are sized by their
   containers, so anything that makes the browser lay a container out at a trial size restyles every card
-  under it. Hence: a Split's region is a block whose content takes its whole height, never a grid of
-  `auto` tracks (they measured the whole table on every forced layout); no floor is `min-content` (it
-  measured the hand row each time); and nothing over the board uses `:has()` (the header's form is decided
-  by the pane, `--ph-axis` from Seat, not by `.in:has(.ph.strip)`, which re-checked the pane on every card's
-  class change). The profile and how to repeat it: `docs/reports/2026-11-28-table-performance.md`.
+  under it. Hence: no `auto` grid track around the table's content: a Split declares both axes (its
+  regions along one, `minmax(0, 1fr)` across: the implicit cross track measured every card, then
+  stretched them), a region or a wrapper of one thing is a block whose content takes its whole definite
+  height (never a grid to stretch a child); no floor is `min-content` (it measured the hand row each
+  time); and nothing over the board uses `:has()` (the header's form is decided by the pane, `--ph-axis`
+  from Seat, not by `.in:has(.ph.strip)`, which re-checked the pane on every card's class change). The
+  commit gate measures it (`scripts/check.sh page`, against `scripts/page-baseline.txt`). The profile and
+  how to repeat it: `docs/reports/2026-11-28-table-performance.md`.
 - **The stack** is a region of the board, never over it: a column at the board's end edge beside the
   players while it isn't empty, or on a narrow board (under 36rem) a band under them; resizable like the
   others (its own handle and share). Empty, it takes no room.
