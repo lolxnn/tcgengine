@@ -66,7 +66,7 @@
   "key_home_end": "Home End",
 
   "help_title": "How to play",
-  "help_glow": "Glowing cards can be played. Click one; if it can do several things, a menu opens. Right-click any card to inspect its printed and projected definition (the 613 layers).",
+  "help_glow": "Glowing cards can be played. Click one; if it can do several things, a menu opens. Hover a card, or hold a finger on it, to see it large. With the engine panel open (Settings), right-click a card to inspect its printed and projected definition (the 613 layers).",
   "help_legend_glow": "Glows",
   "help_legend_action": "Actions",
   "help_legend_target": "Targets and choices",

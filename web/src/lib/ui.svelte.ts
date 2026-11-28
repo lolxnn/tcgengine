@@ -51,7 +51,9 @@ class Ui {
   /** The card under the pointer (for the preview). */
   /** The card preview: beside the left or right column, or at `x` (px from the left: in a
    * dialog, next to the hovered card). `el`: a card on the board, which CardZoom can enlarge. */
-  zoom = $state<{ id: string; name: string; img: string; text: string; left: boolean; top: number; x?: number; el?: HTMLElement } | null>(null);
+  /** The card shown large (CardZoom.svelte): under the cursor, or `held` by a finger (a long press,
+   * lib/zoom.ts) until it lifts. */
+  zoom = $state<{ id: string; name: string; img: string; text: string; left: boolean; top: number; x?: number; el?: HTMLElement; held?: boolean } | null>(null);
   /** The candidate target under the pointer (a dashed arrow to it). */
   hoverTarget = $state<string | null>(null);
   /** The objects of the log line under the pointer (lit on the board). */

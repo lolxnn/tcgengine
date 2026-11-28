@@ -87,7 +87,8 @@
         void open.set(1, { instant: !motion });
         follow(lastX, lastY, first);
       };
-      if (first) timer = setTimeout(show, DELAY);
+      // (Held by a finger: it rested on the card already.)
+      if (first && !z.held) timer = setTimeout(show, DELAY);
       else show();
     });
   });
@@ -111,7 +112,7 @@
 
   function check(z: Shown): void {
     if (shown !== z) return;
-    if (!z.el.isConnected || !z.el.matches(':hover')) {
+    if (!z.el.isConnected || (!z.held && !z.el.matches(':hover'))) {
       if (ui.zoom?.el === z.el) ui.zoom = null;
     } else from = z.el.getBoundingClientRect();
   }

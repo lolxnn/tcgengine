@@ -53,6 +53,9 @@ export function press(ev: PointerEvent, o: Obj): void {
     'pointermove',
     (m) => {
       if (m.pointerId !== ev.pointerId) return;
+      // Held long enough to show the card (lib/zoom.ts): the finger moves the preview's lean, not
+      // the card.
+      if (ui.zoom?.held) return off.abort();
       const dx = m.clientX - x0;
       const dy = m.clientY - y0;
       if (Math.hypot(dx, dy) < (touch ? FEEL.start.touch : FEEL.start.mouse)) return;

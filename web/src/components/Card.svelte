@@ -117,9 +117,10 @@
   function leave() {
     if (ui.hoverTarget === o.id) ui.hoverTarget = null;
   }
+  // Right-click inspects the card in the engine panel while it's open (Settings, D); it never opens it.
   function inspect(ev: MouseEvent) {
+    if (!ui.engineOpen) return;
     ev.preventDefault();
-    ui.engineOpen = true;
     ui.inspecting = o.id;
   }
 </script>

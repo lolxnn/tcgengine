@@ -738,7 +738,10 @@ Zero overflow on `/dev/sizes` is the check that runs last, not the aim.
   flip-inline`); light dismiss by the platform. Fallback without anchor positioning: today's script.
 - **The card zoom** follows the same anchoring to the hovered card (beside it, flipping sides), hover
   intent by the platform where it exists (`interestfor`), the current hover script otherwise. On touch:
-  the card sheet.
+  a tap opens the card sheet; a long press (380 ms, the finger still) shows the zoom, leaning toward the
+  finger as it moves over the card, until it lifts (`lib/zoom.ts`: the tap after it is swallowed, the
+  page doesn't scroll meanwhile, a hand card doesn't start a drag). Right-click never opens the engine
+  panel: while it is open, it inspects the card there.
 - **Dialogs** are `<dialog>` with `closedby`; centered on a wide viewport, a bottom sheet on a narrow one
   (the viewport is their container), opening and closing animated with `@starting-style`. Their content
   is a container, so a choice of cards lays its cards out by the dialog's size (`auto-fill` grids).
