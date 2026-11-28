@@ -8,10 +8,8 @@ single/ice/OathOfLimDulTest.java::test_AllSacrificeNoDiscard_KeepCardInHand	runn
 dynamicvalue/SweepTest.java::testSweep0x	to investigate (Plow Through Reito returning no Plains)
 asthough/LeylineOfAnticipationTest.java::testCastAsThoughHasFlashDuringCombat	runner: scenarios start without the opening-hand procedure (103.6)
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ManaValue_MDFC_TargetingWithManaValueFilter_BackSide	to investigate: Esika's back face (The Prismatic Bridge) isn't cast
-single/snc/BallroomBrawlersTest.java::testBothLifelink	runner: a keyword chosen by name ("lifelink") isn't applied
 single/who/TheWarGamesTest.java::test_SimplePlay_Exile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones
 single/who/TheWarGamesTest.java::test_SimplePlay_NoExile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones
-single/m21/AlchemistsGiftTest.java::giveLifelink	runner: a keyword chosen by name ("lifelink") isn't mapped to the numbered choice
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Cascade_CosimaGodOfTheVoyage	runner: a back face's name isn't mapped to the face chosen on a free cast (712.8b)
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_SramsExpertise_CosimaGodOfTheVoyage	runner: a back face's name isn't mapped to the face chosen on a free cast (712.8b)
 single/cmr/AlenaKessigTrapperTest.java::test_alena	engine: a spell is offered (and rolled back) while a computed amount of mana is zero: `amount_reads_cost` takes max-over's binding for a cost's
