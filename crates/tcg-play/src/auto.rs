@@ -46,8 +46,7 @@ impl Session {
                     });
                     let step = g.step();
                     let stop = if g.stack_len() > 0 {
-                        let top = g.view(Audience::Omniscient).stack.last().map(|o| o.controller);
-                        can_act && top != Some(p.decider)
+                        can_act && !put_there_by(g, p.decider)
                     } else if p.decider == g.active_player()
                         && matches!(step, Some(Step::PrecombatMain | Step::PostcombatMain))
                     {
@@ -118,6 +117,22 @@ impl Session {
         }
         Ok(())
     }
+}
+
+/// Whether the top of the stack is a spell `p` cast or an ability `p` activated: they hold priority
+/// over it only by choice (117.3c), so auto-pass doesn't stop there. Not their triggered ability: it
+/// went on the stack without their choosing, and they may want to respond to it (Urza's Saga's
+/// chapter III: its first two abilities can still be activated before the Saga is sacrificed, 704.5s).
+fn put_there_by(g: &Game, p: PlayerId) -> bool {
+    let Some(top) = g.stack_top() else { return false };
+    if g.view(Audience::Omniscient).stack.last().map(|o| o.controller) != Some(p) {
+        return false;
+    }
+    g.log().iter().rev().filter(|e| !e.undone).any(|e| match &e.env.event {
+        Event::Cast { spell } => *spell == top,
+        Event::Activated { ability } => *ability == top,
+        _ => false,
+    })
 }
 
 /// One auto-pay step: the index of the legal response to make, or `None` when it doesn't know
@@ -276,6 +291,15 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
             };
             let i = i.or(owed.first().copied()).unwrap_or(0);
             legal.iter().position(|r| *r == Response::Number(i as u32))
+        }
+        // A cost's choice with nothing to choose: every candidate must be taken ("Sacrifice this
+        // artifact", the only creature to sacrifice). It is part of paying the cost (601.2h), and there
+        // is nothing to ask (as the language's `choose` takes all when there are no more than it
+        // needs); the kernel still records the decision, answered here.
+        DecisionKind::ChooseObject { reason: Reason::Cost, from, remaining, can_stop: false }
+            if from.len() as u32 <= *remaining =>
+        {
+            legal.iter().position(|r| matches!(r, Response::Object(_)))
         }
         DecisionKind::Pay { colored: owed, .. } => {
             // A spend option's color: a color, or a particular unit's (106.3, 106.6).

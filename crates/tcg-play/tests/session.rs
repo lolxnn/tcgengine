@@ -807,3 +807,86 @@ fn a_card_named_like_another_cards_face_has_its_own_image() {
     assert!(st.contains(&format!("\"img\":\"{own}\"")), "Careful Study shows {own}");
     assert!(!st.contains("/back/"), "no back face for a card without one");
 }
+
+/// Auto-pass stops for the player's own triggered ability when they could respond: Urza's Saga's
+/// chapter III goes on the stack without their choosing, and until it leaves the Saga stays (704.5s)
+/// and its first two abilities can be activated. (It doesn't stop over a spell they cast or an ability
+/// they activated: they hold priority over those only by choice, 117.3c.)
+/// CR: 704.5s, 117.3c
+#[test]
+fn auto_pass_stops_for_your_own_trigger_you_could_respond_to() {
+    let mut s = Session::new(pool());
+    let r = s.command("new 3\n40 Urza's Saga\n20 Ornithopter\n---\n60 Forest");
+    assert!(!r.contains("\"error\""), "{r}");
+    let mut st = s.command("auto 1 1 -");
+    for _ in 0..400 {
+        if st.contains("\"pending\":null") {
+            break;
+        }
+        // Player 0 deciding with chapter III on the stack (not merely on the Saga's card): auto-pass
+        // stopped there.
+        let stack = st.split("\"stack\":[").nth(1).and_then(|x| x.split("],\"exile\"").next()).unwrap_or("");
+        if st.contains("\"pending\":{\"decider\":0")
+            && st.contains("\"type\":\"priority\"")
+            && stack.contains("Search your library for an artifact card")
+        {
+            return;
+        }
+        let opts: Vec<&str> = st.split("{\"i\":").skip(1).collect();
+        let pick =
+            |p: &dyn Fn(&str) -> bool| opts.iter().find(|o| p(o)).map(|o| o.split(',').next().unwrap().to_string());
+        // Play a land when it can; otherwise pass or confirm; else the first option.
+        let i = pick(&|o| o.contains("\"cat\":\"play\""))
+            .or_else(|| pick(&|o| o.contains("\"cat\":\"pass\"") || o.contains("\"cat\":\"done\"")))
+            .unwrap_or_else(|| "0".into());
+        s.command(&format!("respond {i} -"));
+        st = s.command("auto 1 1 -");
+    }
+    panic!("auto-pass never stopped with Urza's Saga's chapter III on the stack");
+}
+
+/// Auto-pay pays a cost's forced choice: "{T}, Sacrifice this artifact" doesn't ask which artifact
+/// (the only candidate is the source). Paying the cost is one step of activating it (601.2h).
+/// CR: 601.2h
+#[test]
+fn auto_pay_sacrifices_the_source_without_asking() {
+    let mut s = Session::new(pool());
+    let r = s.command("new 4\n60 Mishra's Bauble\n---\n60 Forest");
+    assert!(!r.contains("\"error\""), "{r}");
+    let opts = |st: &str| -> Vec<String> { st.split("{\"i\":").skip(1).map(str::to_string).collect() };
+    let index = |o: &str| o.split(',').next().unwrap().to_string();
+    let mut st = s.command("auto 1 1 -");
+    // Who starts, mulligans: the first option (or keeping), until a Bauble can be cast.
+    let mut cast = None;
+    for _ in 0..20 {
+        cast = opts(&st).into_iter().find(|o| o.contains("\"cat\":\"cast\"") && o.contains("Mishra"));
+        if cast.is_some() {
+            break;
+        }
+        let o = opts(&st);
+        let keep = o.iter().find(|o| o.contains("\"label\":\"Keep")).or(o.first()).expect("an option");
+        s.command(&format!("respond {} -", index(keep)));
+        st = s.command("auto 1 1 -");
+    }
+    // Player 0 casts a Bauble, then activates it once it is on the battlefield.
+    let cast = cast.unwrap_or_else(|| panic!("cast a Bauble: {st}"));
+    s.command(&format!("respond {} -", index(&cast)));
+    st = s.command("auto 1 1 -");
+    let graveyard =
+        |st: &str| st.split("\"graveyard\":[").nth(1).and_then(|g| g.split(']').next()).unwrap_or("").to_string();
+    let activate = opts(&st)
+        .into_iter()
+        .find(|o| o.contains("Mishra") && !o.contains("\"cat\":\"cast\"") && !o.contains("\"cat\":\"pass\""))
+        .unwrap_or_else(|| panic!("activate the Bauble: {st}"));
+    s.command(&format!("respond {} -", index(&activate)));
+    // Its target: a player.
+    st = s.command("state");
+    let target = opts(&st).into_iter().next().expect("a target");
+    s.command(&format!("respond {} -", index(&target)));
+    st = s.command("auto 1 1 -");
+    assert!(
+        graveyard(&st).contains("Mishra's Bauble"),
+        "the Bauble was sacrificed without a question; pending: {}",
+        st.split("\"pending\":").nth(1).map_or(String::new(), |x| x.chars().take(300).collect())
+    );
+}
