@@ -228,3 +228,33 @@ changed). A server that runs the engine and sends views is another implementatio
 the replicated history. Before that, the engine must stop identifying hidden cards: today an object's
 id and key follow deck-list order and survive shuffling (measured 2026-11-25: with the deck list
 known, all 140 cards of 20 opening hands were named), and the PRNG isn't cryptographic.
+
+## 10. The connection log
+
+(Added 2026-11-28.) The TURN server relays for anyone
+holding credentials, and any page can ask `/api/ice` for them, so the server keeps a log, to see misuse
+and how many players need TURN rather than a direct connection.
+
+- **Where:** `NET_LOG_DIR` (compose: `./netlog`, owned by uid 1000, the user of both containers). One
+  file a day (UTC) from each writer: `net_<day>.jsonl` from the server (`web/src/lib/server/netlog.ts`),
+  `turn_<day>.log` from coturn (`-v`, its own daily roll). Both are deleted after `NET_LOG_DAYS` (30).
+  Unset: no log, and the page doesn't report.
+- **What, with the address it came from** (`X-Forwarded-For`, the hop Caddy adds):
+  - `ice`: credentials handed out, to which browser. The browser id is random, kept in the browser
+    (`localStorage`), and is the TURN username's second part (`<expiry>:<id>`), so coturn's lines name it.
+  - `ping`: a page in a room, when its routes or failures change (at most every 10 s) and every two
+    minutes: its Trystero user id, a hash of the room's id (never the id: it opens the game), each peer's
+    state, route (direct or TURN), candidate pair and round trip, and the failures.
+  - coturn: each session's username, its allocations, bytes each way (logged every 4,096 packets and at
+    the end, as intervals), and the client's address and the reason when it closes.
+- **Read it:** `python3 -I scripts/net-usage.py netlog`. Per day: browsers that were all direct, through
+  TURN, or never connected; connections by route; TURN's sessions and bytes by browser, with the
+  addresses its page and its TURN sessions came from; warnings for TURN used by a browser that never
+  pinged or from an address its page never came from, and for an address asking for credentials often.
+- **Limits that make misuse worth little:** coturn allows 12 allocations a username, 300 in all, 100 KB/s
+  a session (a four-player game moved about 1.7 MB a browser over a minute of fast random play), and
+  never relays to private or loopback addresses; `/api/ice` answers 60 times an hour an address,
+  `/api/net` 600.
+- The lobby's privacy line says the log exists.
+- Tested: `scripts/online-e2e.mjs` writes the log of its run and checks the summary against what the
+  pages saw (two and four browsers; direct, through TURN, and with no path).

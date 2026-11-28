@@ -8,6 +8,8 @@
 import { spawn, spawnSync } from 'node:child_process'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'
 const ROOT=path.resolve(import.meta.dirname,'../web'), S=fs.mkdtempSync(path.join(os.tmpdir(),'tcg-online-')), CHROME=process.env.CHROME||'/usr/bin/chromium'
 const ICE=process.env.ICE||'', TURN_PORT=9873, TURN_SECRET='e2e-'+process.pid
+// The connection log of this run (multiplayer.md): the server's pings and coturn's sessions, read back by scripts/net-usage.py.
+const NETLOG=path.join(S,'netlog'); fs.mkdirSync(NETLOG,{mode:0o777}); fs.chmodSync(NETLOG,0o777)
 if(!['','relay','none'].includes(ICE)){ console.log('ICE is relay or none'); process.exit(2) }
 const { createWsRelayServer } = await import(ROOT+'/node_modules/@trystero-p2p/ws-relay/dist/server.mjs')
 const relay=createWsRelayServer({port:9871,host:'127.0.0.1',maxMessagesPerSecond:500,maxBurstMessages:1000}); await relay.ready
@@ -17,15 +19,16 @@ const TURN_IMAGE='docker.io/coturn/coturn:4.19.2-alpine', TURN_NAME='tcg-e2e-tur
 let turnEngine=''
 function startTurn(){ const bin=process.env.TURNSERVER||which('turnserver'); turnEngine=bin?'':['podman','docker'].find(which)||''
  if(!bin&&!turnEngine){ console.log('ICE=relay needs coturn: `turnserver` on PATH, TURNSERVER=path, or podman/docker for '+TURN_IMAGE); process.exit(2) }
- const args=['-n','--listening-ip=127.0.0.1','--relay-ip=127.0.0.1',`--listening-port=${TURN_PORT}`,'--min-port=49160','--max-port=49260','--use-auth-secret',`--static-auth-secret=${TURN_SECRET}`,'--realm=tcg','--allow-loopback-peers','--no-tls','--no-tcp-relay','--log-file=stdout']
+ // Its sessions (-v) in the connection log, as compose.yaml has it; TURN_LOG=1: on this terminal instead.
+ const args=['-n','-v','--listening-ip=127.0.0.1','--relay-ip=127.0.0.1',`--listening-port=${TURN_PORT}`,'--min-port=49160','--max-port=49260','--use-auth-secret',`--static-auth-secret=${TURN_SECRET}`,'--realm=tcg','--allow-loopback-peers','--no-tls','--no-tcp-relay','--user-quota=12','--max-bps=100000',process.env.TURN_LOG?'--log-file=stdout':`--log-file=${bin?NETLOG:'/netlog'}/turn.log`,...(process.env.TURN_ARGS?.split(' ').filter(Boolean)??[])]
  const io={stdio:process.env.TURN_LOG?'inherit':'ignore'}
  if(bin) return spawn(bin,args,io)
  if(spawnSync(turnEngine,['image','exists',TURN_IMAGE]).status!==0) spawnSync(turnEngine,['pull','-q',TURN_IMAGE],{stdio:'inherit',timeout:120000})
- return spawn(turnEngine,['run','--rm','--network=host','--name='+TURN_NAME,TURN_IMAGE,...args],io) }
+ return spawn(turnEngine,['run','--rm','--network=host','--name='+TURN_NAME,'-v',`${NETLOG}:/netlog:Z`,TURN_IMAGE,...args],io) }
 const turn=ICE==='relay'&&!process.env.URL?startTurn():null
 if(turn) await new Promise(r=>setTimeout(r,turnEngine?3000:800))
 // The built page served as the Docker image serves it (web/server.mjs, on web/build); TURN offered only for ICE=relay.
-const web=process.env.URL?null:spawn(process.execPath,[ROOT+'/server.mjs'],{env:{...process.env,PORT:'9872',HOST:'127.0.0.1',TURN_URLS:turn?`turn:127.0.0.1:${TURN_PORT}`:'',TURN_SECRET:turn?TURN_SECRET:'',TURN_USERNAME:'',TURN_CREDENTIAL:''},stdio:'ignore'})
+const web=process.env.URL?null:spawn(process.execPath,[ROOT+'/server.mjs'],{env:{...process.env,PORT:'9872',HOST:'127.0.0.1',TURN_URLS:turn?`turn:127.0.0.1:${TURN_PORT}`:'',TURN_SECRET:turn?TURN_SECRET:'',TURN_USERNAME:'',TURN_CREDENTIAL:'',NET_LOG_DIR:NETLOG},stdio:'ignore'})
 for(let i=0;i<50&&web;i++){ try{ if((await fetch('http://127.0.0.1:9872/healthz')).ok) break }catch{} await new Promise(r=>setTimeout(r,100)) }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)); let nid=0
 const FAULTS=`(()=>{const o=WebAssembly.instantiate; WebAssembly.instantiate=async function(...a){const m=await o.apply(this,a); const ex=m.instance.exports; const w={memory:ex.memory,alloc:ex.alloc,dealloc:ex.dealloc,call(p,l){ const cmd=new TextDecoder().decode(new Uint8Array(ex.memory.buffer,p,Math.min(l,40))); if(window.__panic&&cmd.startsWith('respond')){window.__panic=false;window.__panics=(window.__panics||0)+1;throw new WebAssembly.RuntimeError('unreachable (injected)')} const out=ex.call(p,l); if(window.__corrupt&&cmd.startsWith('answer ')){window.__corrupt--; const n=new DataView(ex.memory.buffer).getUint32(out,true); const b=new Uint8Array(ex.memory.buffer,out+4,n); b[9]=b[9]===48?49:48;} return out}}; return {instance:{exports:w},module:m.module}}; window.onerror=e=>{(window.__errs=window.__errs||[]).push(String(e))}; addEventListener('unhandledrejection',e=>{(window.__errs=window.__errs||[]).push(String(e.reason&&e.reason.stack||e.reason))})})()`
@@ -63,6 +66,13 @@ async function blocked(){
  ok((await A.ev('!!document.querySelector("#online-unreachable")'))===true,'the lobby shows it')
  ok((await A.ev('tcg.online.present.length'))===1&&(await B.ev('tcg.online.present.length'))===1,'neither counts the other as present')
 }
+// The connection log says what the pages saw: n browsers, all direct, through TURN (each TURN session a browser that pinged),
+// or none connected. (A page pings at most every 10 s, so its last change can come up to 10 s after the game.)
+async function usage(n){ const want=ICE==='none'?'never connected':ICE==='relay'?'through TURN':'all direct'; let out='', get
+ for(let t=Date.now();Date.now()-t<15000;await sleep(1000)){ out=spawnSync('python3',['-I',path.join(import.meta.dirname,'net-usage.py'),NETLOG,'--days','1']).stdout.toString()
+  get=k=>Number(new RegExp(k+':\\s+(\\d+)').exec(out)?.[1]??-1); if(get(want)===n) break }
+ console.log(out.trim()); ok(get(want)===n,`the log: ${n} browsers, ${want}`)
+ if(ICE==='relay'){ ok(/TURN: [1-9]\d* sessions/.test(out),"the log has coturn's sessions"); ok(!/ ! /.test(out),'every TURN session is a browser that pinged') } }
 async function play(n,ps=[A,B]){ let k=0,idle=0; while(k<n&&idle<200){ let m=0; for(const p of ps){ try{ m+=await p.move()||0 }catch(e){console.log('move error',e.message)} } k+=m; if(m) idle=0; else{idle++; await sleep(40)} if(await A.ev('!tcg.game.state?.pending').catch(()=>0)) break } return k }
 async function same(what,ms=20000){ const t=Date.now(); let a,b; while(Date.now()-t<ms){ [a,b]=await Promise.all([A.hash(),B.hash()]).catch(()=>[1,2]); if(a===b) { const ia=await A.info(), ib=await B.info(); if(ia.answers===ib.answers&&!ia.trouble&&!ib.trouble){ ok(true,`${what} (answers ${ia.answers}, turn ${ia.turn}, entries ${ia.entries})`); return } } await sleep(150)} console.log(await A.info(),await B.info()); ok(false,what) }
 const main=async()=>{
@@ -132,4 +142,4 @@ const four=async()=>{
  console.log('errors',...await Promise.all(ps.map(async p=>(await p.info()).errs)))
 }
 const to=setTimeout(()=>{console.log('TIMEOUT');for(const p of [A,B,C,D]) p.proc?.kill();process.exit(2)},230000)
-try{ await (ICE==='none'?blocked():process.env.SEATS==='4'?four():main()) }catch(e){ console.log('ERROR',e.message); fails++ } finally { clearTimeout(to);for(const p of [A,B,C,D]) p.proc?.kill(); web?.kill(); turn?.kill(); if(turn&&turnEngine) spawnSync(turnEngine,['rm','-f',TURN_NAME]); if(process.env.SHOTS) console.log('shots in',process.env.SHOTS); await sleep(800); fs.rmSync(S,{recursive:true,force:true}); console.log(fails?`${fails} FAILED`:'ALL PASS'); process.exit(fails?1:0) }
+try{ await (ICE==='none'?blocked():process.env.SEATS==='4'?four():main()); if(!process.env.URL) await usage(process.env.SEATS==='4'&&ICE!=='none'?4:2) }catch(e){ console.log('ERROR',e.message); fails++ } finally { clearTimeout(to);for(const p of [A,B,C,D]) p.proc?.kill(); web?.kill(); turn?.kill(); if(turn&&turnEngine) spawnSync(turnEngine,['rm','-f',TURN_NAME]); if(process.env.SHOTS) console.log('shots in',process.env.SHOTS); await sleep(800); if(process.env.KEEP) console.log("kept",S); else fs.rmSync(S,{recursive:true,force:true}); console.log(fails?`${fails} FAILED`:'ALL PASS'); process.exit(fails?1:0) }

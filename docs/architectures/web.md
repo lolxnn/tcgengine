@@ -122,7 +122,9 @@ current one at `/` and the previous one under `/b/<id>/` (5.6).
   page downloads the report as a file, as a static build does today.
 - `/api/ice` (`src/routes/api/ice/+server.ts`): the TURN servers for online play, from `TURN_URLS` and
   `TURN_SECRET` (time-limited credentials) or `TURN_USERNAME`/`TURN_CREDENTIAL`; none when unset
-  (`multiplayer.md`, "What we don't write").
+  (`multiplayer.md`, "What we don't write"). Each answer is logged when `NET_LOG_DIR` is set.
+- `/api/net` (`src/routes/api/net/+server.ts`): a page's report of its connections while in a room, kept
+  in the connection log (`multiplayer.md` §10); the code shared by both is `src/lib/server/netlog.ts`.
 - Later: `/api/auth/*`, `/api/decks`, `/api/games` (5.5).
 
 **Dev and build.** `scripts/web.sh` builds the wasm and the bundle (into `web/src/lib/assets/`), compiles

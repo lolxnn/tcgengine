@@ -133,7 +133,7 @@
   "online_connecting": "Connecting…",
   "online_join": "Join the room",
   "online_create": "Create a room",
-  "online_privacy": "Players connect directly to each other, so they see each other's IP address. Hands are hidden by the page only.",
+  "online_privacy": "Players connect directly to each other, so they see each other's IP address. Hands are hidden by the page only. The server may keep a log of connections (IP addresses, a random id of this browser, how players are connected) for a few weeks, to stop misuse of its relay.",
   "online_link": "The room's link",
   "online_copy": "Copy link",
   "online_copied": "Copied",

@@ -9,7 +9,7 @@ import { call, EnginePanic, isError, reloadEngine, engineVersion } from '../lib/
 import { game } from '../lib/game.svelte';
 import type { Seat, State } from '../lib/types';
 import { allowed, current, nextEpoch, type Entry } from './history';
-import { newId, openRoom, type Member, type Net, type Room } from './room';
+import { clientId, newId, openRoom, type Member, type Net, type Room } from './room';
 
 interface Applied {
   hash: string;
@@ -44,6 +44,8 @@ class Online {
 
   #room: Room | null = null;
   #netTimer: ReturnType<typeof setInterval> | undefined;
+  #pinged = { at: 0, sig: '' };
+  #roomHash = '';
   /** The entries the engine has applied: the start, then one per answer. */
   #applied: string[] = [];
   #tip = '';
@@ -94,7 +96,36 @@ class Online {
   async #look(): Promise<void> {
     const r = this.#room;
     const n = await r?.net().catch(() => null);
-    if (n && r === this.#room) this.net = n;
+    if (!n || r !== this.#room) return;
+    this.net = n;
+    if (n.log) void this.#ping(n);
+  }
+
+  /** The server's connection log (multiplayer.md): how this page's peers are connected and what failed,
+   * when that changes (at most every ten seconds) and every two minutes. */
+  async #ping(n: Net): Promise<void> {
+    const sig = JSON.stringify([this.stage, n.peers.map((p) => [p.user, p.state, p.route]), n.failures.map((f) => [f.code, f.peer])]);
+    const since = Date.now() - this.#pinged.at;
+    if (since < 10_000 || (sig === this.#pinged.sig && since < 120_000)) return;
+    this.#pinged = { at: Date.now(), sig };
+    // The room's id opens the game: the log gets a hash of it, which only groups a room's pages.
+    if (!this.#roomHash && crypto.subtle) {
+      const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(this.roomId)));
+      this.#roomHash = [...h.slice(0, 8)].map((x) => x.toString(16).padStart(2, '0')).join('');
+    }
+    const body = {
+      client: clientId(),
+      user: this.me,
+      room: this.#roomHash,
+      stage: this.stage,
+      ice: n.ice,
+      turn: n.turn,
+      peers: n.peers.map(({ user, state, route, protocol, pair, rtt }) => ({ user, state, route, protocol, pair, rtt })),
+      failures: n.failures.map(({ code, peer }) => ({ code, peer })),
+    };
+    void fetch('/api/net', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(
+      () => {},
+    );
   }
 
   /** Why some player can't reach this page, in words ("" when nothing failed lately). */

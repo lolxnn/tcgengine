@@ -19,6 +19,16 @@ services:
             # The TURN server the page is offered (/api/ice); empty: none. See `turn` below.
             TURN_URLS: ${TURN_URLS:-}
             TURN_SECRET: ${TURN_SECRET:-}
+            # The connection log (multiplayer.md §10): net_<day>.jsonl, and coturn's
+            # turn_<day>.log beside it, deleted after NET_LOG_DAYS. Read it with scripts/net-usage.py netlog.
+            NET_LOG_DIR: /netlog
+            NET_LOG_DAYS: ${NET_LOG_DAYS:-30}
+            # The client's address is the one Caddy adds last to X-Forwarded-For (no other proxy in front).
+            ADDRESS_HEADER: X-Forwarded-For
+            XFF_DEPTH: 1
+        volumes:
+            # Made once, for the user both containers run as: mkdir netlog && sudo chown 1000:1000 netlog
+            - ./netlog:/netlog
         networks:
             - proxy
 
@@ -32,14 +42,25 @@ services:
     #   TURN_URLS=turn:<public name>:3478?transport=udp,turn:<public name>:3478?transport=tcp
     # and the firewall open for 3478 (UDP and TCP) and UDP 49160-49660. Caddy can't carry it (UDP): it
     # listens on the host. Never relays to private or loopback addresses (this machine's network).
+    # Anyone who opens the page can get credentials, so it relays only what a game needs: a few
+    # allocations a browser, a slow rate each (a game's history is kilobytes); and it logs every session
+    # (-v: the username names the browser, the address it came from, bytes each way) in ./netlog.
     turn:
         image: docker.io/coturn/coturn:4.19.2-alpine
         profiles: [turn]
         restart: always
         network_mode: host
+        user: "1000:1000"
+        volumes:
+            - ./netlog:/netlog
         command:
             - -n
-            - --log-file=stdout
+            - -v
+            # Rolled each day: /netlog/turn_<day>.log.
+            - --log-file=/netlog/turn.log
+            - --user-quota=12
+            - --total-quota=300
+            - --max-bps=100000
             - --listening-port=3478
             - --external-ip=${TURN_IP:-}
             - --min-port=49160

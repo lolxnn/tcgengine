@@ -8,3 +8,5 @@ __pycache__/
 
 # Bug reports from the simulator (web/vite.config.ts); handled ones move to reports/done/.
 /reports/
+# The connection log of a deployed server (compose.yaml; docs/architectures/multiplayer.md §10).
+/netlog/

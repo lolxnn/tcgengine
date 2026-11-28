@@ -248,8 +248,10 @@ makes it done:
   a game.
 - E. The history tree and rewinds in the page, play through another peer's engine, TURN if needed. Done: an evening without losing a game.
   TURN built 2026-11-28 (`/api/ice`, coturn in `compose.yaml`'s `turn` profile; the lobby shows each route and
-  why someone couldn't connect; `online-e2e.mjs` with `ICE=relay` and `ICE=none`). Left: TURN running where the
-  simulator is deployed, then a game between real networks; a NAT lab only if a failure remains unexplained.
+  why someone couldn't connect; `online-e2e.mjs` with `ICE=relay` and `ICE=none`). The connection log 2026-11-28
+  (`multiplayer.md` §10: who used TURN, from where, how much; direct against TURN; `scripts/net-usage.py`). Left:
+  TURN running where the simulator is deployed, then a game between real networks; a NAT lab only if a failure
+  remains unexplained.
 
 **The simulator as a web app** (adopted 2026-11-26; design: `docs/architectures/web.md`). The page's shell is rebuilt:
 routes, saved decks and games, one setup screen, one component kit; the session, the engine bridge, `net/` and the

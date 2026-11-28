@@ -49,6 +49,8 @@ export interface Net {
   ice: IceMode;
   /** The server gave TURN servers. */
   turn: boolean;
+  /** The server keeps the connection log: report to it (online.svelte.ts). */
+  log: boolean;
   /** The signalling relay: ours (`/relay` or `?relay=`), or the public Nostr relays. */
   signalling: 'own' | 'public';
   peers: PeerNet[];
@@ -76,14 +78,38 @@ export const newId = (): string => {
   return [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 };
 
-/** The TURN servers this server offers (`/api/ice`); none if it offers none or can't be asked. */
-async function turnServers(): Promise<{ urls: string | string[]; username?: string; credential?: string }[]> {
+interface Ice {
+  iceServers: { urls: string | string[]; username?: string; credential?: string }[];
+  /** The server keeps the connection log (multiplayer.md): the page reports to /api/net. */
+  log: boolean;
+}
+
+const CLIENT = 'tcg-client';
+/** This browser's id in the connection log and in its TURN username: random, kept here. */
+export function clientId(): string {
   try {
-    const r = await fetch(new URL('/api/ice', location.origin));
-    return r.ok ? ((await r.json()) as { iceServers: [] }).iceServers : [];
+    let id = localStorage.getItem(CLIENT);
+    if (!id) localStorage.setItem(CLIENT, (id = newId()));
+    return id;
   } catch {
-    return [];
+    return '';
   }
+}
+
+/** The TURN servers this server offers (`/api/ice`); none if it offers none or can't be asked. */
+async function iceOf(): Promise<Ice> {
+  try {
+    const u = new URL('/api/ice', location.origin);
+    u.searchParams.set('client', clientId());
+    const r = await fetch(u);
+    if (r.ok) {
+      const j = (await r.json()) as Partial<Ice>;
+      return { iceServers: j.iceServers ?? [], log: j.log === true };
+    }
+  } catch {
+    // (No server: STUN only.)
+  }
+  return { iceServers: [], log: false };
 }
 
 /** How a connection carries its data: the candidate pair it chose (WebRTC statistics). */
@@ -141,7 +167,8 @@ export async function openRoom(id: string): Promise<Room> {
   const here = own ? `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${own}` : null;
   const relay = asked === 'public' ? null : (asked ?? here);
   const ice = (['relay', 'host'] as const).find((x) => x === query.get('ice')) ?? 'all';
-  const turn = ice === 'host' ? [] : await turnServers();
+  const served = await iceOf();
+  const turn = ice === 'host' ? [] : served.iceServers;
   const config = {
     appId: APP,
     turnConfig: turn,
@@ -202,7 +229,7 @@ export async function openRoom(id: string): Promise<Room> {
       const peers = await Promise.all(
         Object.entries(room.getPeers()).map(async ([peer, p]) => ({ peer, user: p.userId, ...(await route(p.connection)) })),
       );
-      return { ice, turn: turn.length > 0, signalling: relay ? 'own' : 'public', peers, failures };
+      return { ice, turn: turn.length > 0, log: served.log, signalling: relay ? 'own' : 'public', peers, failures };
     },
     write(e) {
       // A client id of its own for each entry: Yjs applies one client's updates in order, so a lost
