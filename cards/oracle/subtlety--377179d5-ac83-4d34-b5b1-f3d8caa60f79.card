@@ -9,11 +9,10 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, choose up to one target creature spell or planeswalker spell. Its owner puts it on their choice of the top or bottom of their library.
-  ; (The owner's choice: 0 top, 1 bottom.)
   (triggered (enters x (is this))
     (target ts (spells (or creature planeswalker)) :up-to 1)
     (for-each t ts
-      (choose-number k :by (owner-of t) :max 1)
+      (choose-number k :by (owner-of t) :options ("on top of their library" "on the bottom of their library"))
       (if (= k 0)
         (move t :to library)
         :else (move t :to library :position bottom))))

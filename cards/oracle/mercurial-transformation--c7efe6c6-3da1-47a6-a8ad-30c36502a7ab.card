@@ -4,10 +4,10 @@
   (types sorcery)
   (subtypes lesson)
   ; Until end of turn, target nonland permanent loses all abilities and becomes your choice of a blue Frog creature with base power and toughness 1/1 or a blue Octopus creature with base power and toughness 4/4.
-  ; (The choice is made as it resolves: 0 Frog, 1 Octopus.)
+  ; (The choice is made as it resolves.)
   (spell
     (target t (permanents (not land)))
-    (choose-number k :by you :max 1)
+    (choose-number k :by you :options ("a 1/1 Frog" "a 4/4 Octopus"))
     (if (= k 0)
       (effect :end-of-turn
         (affect t (lose-all-abilities) (set-types creature) (set-colors blue) (set-subtypes frog) (set-base-pt 1 1))))

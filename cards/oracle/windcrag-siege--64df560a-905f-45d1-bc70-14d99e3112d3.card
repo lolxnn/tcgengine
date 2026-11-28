@@ -5,7 +5,7 @@
   ; As this enchantment enters, choose Mardu or Jeskai.
   ; (The anchor word is remembered as a number: 1 Mardu, 2 Jeskai; 614.12c.)
   (static (replace (enters h (is this))
-    (as-enters (choose-number k :by you :max 1) (remember (+ k 1)))))
+    (as-enters (choose-number k :by you :options ("Mardu" "Jeskai")) (remember (+ k 1)))))
   ; • Mardu — If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
   ; (614.12c: as long as Mardu was chosen, this permanent has the ability.)
   (hidden mardu

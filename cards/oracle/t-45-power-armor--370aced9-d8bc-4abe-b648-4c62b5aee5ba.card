@@ -9,13 +9,13 @@
   (static (affect (enchanted) (modify-pt 3 3)))
   (static (forbid (untaps u (is (enchanted)) :untap-step)))
   ; At the beginning of your upkeep, you may pay {E}. If you do, untap equipped creature, then put your choice of a menace, trample, or lifelink counter on it.
-  ; The choice is made on resolution: 0 menace, 1 trample, 2 lifelink.
+  ; The choice is made on resolution.
   (triggered (step-begins upkeep :of you)
     (as paid (pay (cost (pay-energy 1)) :by you :optional))
     (if paid
       (let c (enchanted))
       (untap c)
-      (choose-number k :by you :max 2)
+      (choose-number k :by you :options ("menace" "trample" "lifelink"))
       (if (= k 0) (put-counters c menace 1))
       (if (= k 1) (put-counters c trample 1))
       (if (= k 2) (put-counters c lifelink 1))))

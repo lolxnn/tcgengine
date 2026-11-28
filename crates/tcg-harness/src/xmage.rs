@@ -1516,6 +1516,13 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     None => first(),
                 }
             }
+            // A choice in words (`choose-number :options`) answered by name ("Forest"): its place among them.
+            DecisionKind::ChooseNumber { reason: Reason::Options { labels }, .. } if matches!(choices[pl.0 as usize].front(), Some(Choice::Name(t)) if labels.iter().any(|l| l.eq_ignore_ascii_case(t))) =>
+            {
+                let Some(Choice::Name(t)) = choices[pl.0 as usize].pop_front() else { unreachable!() };
+                let i = labels.iter().position(|l| l.eq_ignore_ascii_case(&t)).expect("matched above");
+                Response::Number(i as u32)
+            }
             // XMage sets X (and other numbers) with a choice "X=2".
             DecisionKind::ChooseNumber { .. } => {
                 // "You may pay {X}": XMage asks the yes/no first, we ask X first; the X may sit

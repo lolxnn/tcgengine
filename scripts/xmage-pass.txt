@@ -875,6 +875,7 @@ single/m13/RingOfEvosIsleTest.java::test_Hexproof
 single/m20/RisenReefTest.java::croakingCounterPartCountsForTrigger
 single/m21/AdherentOfHopeTest.java::test_no_basri_in_play_controllerturn
 single/m21/AlchemistsGiftTest.java::giveDeathTouch
+single/m21/AlchemistsGiftTest.java::giveLifelink
 single/m21/AlpineHoundmasterTest.java::attack
 single/m21/AlpineHoundmasterTest.java::searchBoth_TestFramework_AddTargetsAsMultiple
 single/m21/AlpineHoundmasterTest.java::searchBoth_TestFramework_AddTargetsAsSingle
@@ -1154,6 +1155,7 @@ single/shm/GhastlordOfFugueTest.java::test_ExileChosenCard
 single/shm/MemoryPlunderTest.java::test_Divination_Cast
 single/shm/MemoryPlunderTest.java::test_Divination_No_Cast
 single/shm/RiverKelpieTest.java::test_PutOntoBattlefieldFromGraveyard
+single/snc/BallroomBrawlersTest.java::testBothLifelink
 single/snc/BallroomBrawlersTest.java::testSoloFirstStrike
 single/soi/AsylumVisitorTest.java::testCardsInOpponentsHand
 single/soi/AsylumVisitorTest.java::testCardsInOwnHand
@@ -1184,6 +1186,7 @@ single/sos/SlumberingTrudgeTest.java::test_X_1
 single/sos/SlumberingTrudgeTest.java::test_X_2
 single/sos/SlumberingTrudgeTest.java::test_X_3
 single/spm/BlackCatCunningThiefTest.java::testBlackCatCunningThief
+single/spm/MultiversalPassageTest.java::testMultiversalPassage
 single/spm/SPDrPilotedByPeniTest.java::testBasic
 single/sth/WallOfEssenceTest.java::test_NonCombat_NoTrigger
 single/sth/WallOfEssenceTest.java::test_Trigger

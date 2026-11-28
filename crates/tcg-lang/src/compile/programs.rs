@@ -527,6 +527,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 by: Expr::You,
                 max: Expr::Sub(Box::new(Expr::CounterKinds(Box::new(from.clone()))), Box::new(Expr::Int(1))),
                 counters: None,
+                options: Vec::new(),
             });
             Some(Expr::Var(bind))
         } else {
@@ -879,15 +880,34 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let program = std::sync::Arc::new(Program { header, body, binds: cx.kinds.clone() });
             Ok(Stmt::Reflexive { program })
         })?,
-        //: (choose-number NAME :by P :max Q [:counters-of OBJECT I])
+        //: (choose-number NAME :by P (:max Q [:counters-of OBJECT I] | :options ("WORDS" …)))
         //: The player chooses a number from 0 to Q, bound to NAME. `:counters-of`: it is a number of the object's
-        //: counters of its kind number I (as `counters-of-kind` counts them), which the choice shows.
+        //: counters of its kind number I (as `counters-of-kind` counts them), which the choice shows. `:options`:
+        //: the choice is among these, said in words ("your choice of a +1/+1 counter or two charge counters":
+        //: `("a +1/+1 counter" "two charge counters")`), the first being 0; the player sees the words.
         "choose-number" => {
             let (Some(name), None) = (pos.first().copied(), pos.get(2)) else {
-                return err(x, "(choose-number NAME :by P :max Q [:counters-of OBJECT I])");
+                return err(x, "(choose-number NAME :by P (:max Q [:counters-of OBJECT I] | :options (\"WORDS\" …)))");
             };
             let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
-            let max = named_expr(&named, "max", x, cx, &[Ty::Int])?;
+            let options: Vec<String> = match named.get("options").copied().flatten() {
+                Some(Sx::List(items, _)) if items.len() >= 2 => items
+                    .iter()
+                    .map(|i| match i {
+                        Sx::Str(s, _) => Ok(s.clone()),
+                        _ => err(i, "an option in words: a string"),
+                    })
+                    .collect::<Result<_, _>>()?,
+                Some(o) => return err(o, ":options (\"WORDS\" \"WORDS\" …): two or more, in words"),
+                None => Vec::new(),
+            };
+            let max = if options.is_empty() {
+                named_expr(&named, "max", x, cx, &[Ty::Int])?
+            } else if named.get("max").is_some() {
+                return err(x, "choose-number: :options or :max, not both (the options say how many)");
+            } else {
+                Expr::Int(options.len() as i64 - 1)
+            };
             let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
             // `:counters-of OBJ I`: the number is of the object's kind of counters number I (shown with the choice).
             let counters = match (named.get("counters-of").copied().flatten(), pos.get(1)) {
@@ -901,7 +921,10 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 (None, None) => None,
                 _ => return err(x, "(choose-number NAME :by P :max Q [:counters-of OBJ I])"),
             };
-            Stmt::ChooseNumber { bind, by, max, counters }
+            if counters.is_some() && !options.is_empty() {
+                return err(x, "choose-number: :options or :counters-of, not both");
+            }
+            Stmt::ChooseNumber { bind, by, max, counters, options }
         }
         //: (choose-random NAME OBJECTS [:count N])
         //: N of the objects (default one) chosen at random, bound to NAME: "discards a card at random" (701.9b).

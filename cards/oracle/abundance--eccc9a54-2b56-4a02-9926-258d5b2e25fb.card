@@ -3,12 +3,12 @@
   (cost {2}{G}{G})
   (types enchantment)
   ; If you would draw a card, you may instead choose land or nonland and reveal cards from the top of your library until you reveal a card of the chosen kind. Put that card into your hand and put all other cards revealed this way on the bottom of your library in any order.
-  ; (The choice: 0 land, 1 nonland. If no card of that kind is there, the whole library is revealed and put
+  ; (If no card of that kind is there, the whole library is revealed and put
   ; back in any order: ruling.)
   (static
     (replace (draws p you) :may you
       (instead
-        (choose-number k :by you :max 1)
+        (choose-number k :by you :options ("land" "nonland"))
         (let cs (union (when (= k 0) (library-until you land))
                        (when (= k 1) (library-until you (not land)))))
         (let found (union (when (= k 0) (objects library (and (is cs) land)))

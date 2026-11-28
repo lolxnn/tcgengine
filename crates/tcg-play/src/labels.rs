@@ -345,6 +345,10 @@ impl Session {
                     format!("{n} damage")
                 }
                 DecisionKind::ChooseNumber { reason: Reason::ChooseX, .. } => format!("X = {n}"),
+                // Options in words (`choose-number :options`): "Two charge counters".
+                DecisionKind::ChooseNumber { reason: Reason::Options { labels }, .. } => {
+                    labels.get(*n as usize).map_or_else(|| n.to_string(), |l| capitalized(l))
+                }
                 DecisionKind::ChooseNumber { reason: Reason::PermanentType, .. } => {
                     ["Artifact", "Battle", "Creature", "Enchantment", "Land", "Planeswalker"]
                         .get(*n as usize)
@@ -439,6 +443,10 @@ impl Session {
                     |n| format!("{n}: remove a counter for its cost"),
                 ),
                 Reason::CounterKind { .. } => "Which kind of counter?".into(),
+                // What the resolving ability chooses among ("Inspirit, Flagship Vessel: choose").
+                Reason::Options { .. } => {
+                    resolving.as_ref().map_or_else(|| "Choose".into(), |n| format!("{n}: choose"))
+                }
                 Reason::Kicker => {
                     casting.as_ref().map_or_else(|| "Pay the kicker cost?".into(), |n| format!("Kick {n}?"))
                 }

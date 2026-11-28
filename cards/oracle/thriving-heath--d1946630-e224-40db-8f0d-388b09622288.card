@@ -2,10 +2,10 @@
   (oracle-id "d1946630-e224-40db-8f0d-388b09622288")
   (types land)
   ; This land enters tapped. As it enters, choose a color other than white.
-  ; (The choice is a number, 0 blue, 1 black, 2 red, 3 green; remembered plus one, so that 0
+  ; (Remembered as one more than its place: 1 blue, 2 black, 3 red, 4 green; 0
   ; means no color was chosen.)
   (static (replace (enters h (is this)) (modify tapped)))
-  (static (replace (enters h (is this)) (as-enters (choose-number k :by you :max 3) (remember (+ k 1)))))
+  (static (replace (enters h (is this)) (as-enters (choose-number k :by you :options ("blue" "black" "red" "green")) (remember (+ k 1)))))
   ; {T}: Add {W} or one mana of the chosen color.
   ; (With no color chosen, only {W}.)
   (activated (cost (tap))

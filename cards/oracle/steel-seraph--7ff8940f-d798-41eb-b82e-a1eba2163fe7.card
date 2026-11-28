@@ -9,10 +9,10 @@
   ; Flying
   (keyword flying)
   ; At the beginning of combat on your turn, target creature you control gains your choice of flying, vigilance, or lifelink until end of turn.
-  ; The choice is made on resolution (ruling): 0 flying, 1 vigilance, 2 lifelink.
+  ; The choice is made on resolution (ruling).
   (triggered (step-begins beginning-of-combat :of you)
     (target t (permanents (and creature (controlled-by you))))
-    (choose-number k :by you :max 2)
+    (choose-number k :by you :options ("flying" "vigilance" "lifelink"))
     (if (= k 0) (effect :end-of-turn (affect t (add-ability (keyword flying)))))
     (if (= k 1) (effect :end-of-turn (affect t (add-ability (keyword vigilance)))))
     (if (= k 2) (effect :end-of-turn (affect t (add-ability (keyword lifelink)))))))

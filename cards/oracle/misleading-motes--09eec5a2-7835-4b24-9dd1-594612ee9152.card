@@ -5,8 +5,7 @@
   ; Target creature's owner puts it on their choice of the top or bottom of their library.
   (spell
     (target t (permanents creature))
-    ; (The owner's choice: 0 top, 1 bottom.)
-    (choose-number k :by (owner-of t) :max 1)
+    (choose-number k :by (owner-of t) :options ("on top of their library" "on the bottom of their library"))
     (if (= k 0)
       (move t :to library)
       :else (move t :to library :position bottom))))

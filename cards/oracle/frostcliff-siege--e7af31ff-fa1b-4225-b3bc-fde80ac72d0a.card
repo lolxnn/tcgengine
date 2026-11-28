@@ -5,7 +5,7 @@
   ; As this enchantment enters, choose Jeskai or Temur.
   ; (The anchor word is remembered as a number: 1 Jeskai, 2 Temur; 614.12c.)
   (static (replace (enters h (is this))
-    (as-enters (choose-number k :by you :max 1) (remember (+ k 1)))))
+    (as-enters (choose-number k :by you :options ("Jeskai" "Temur")) (remember (+ k 1)))))
   ; • Jeskai — Whenever one or more creatures you control deal combat damage to a player, draw a card.
   ; (614.12c: as long as Jeskai was chosen, this permanent has the ability.)
   (hidden jeskai

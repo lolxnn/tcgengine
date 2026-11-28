@@ -890,3 +890,35 @@ fn auto_pay_sacrifices_the_source_without_asking() {
         st.split("\"pending\":").nth(1).map_or(String::new(), |x| x.chars().take(300).collect())
     );
 }
+
+/// A choice named in words (`choose-number :options`) is offered in those words, not as numbers:
+/// Black Dragon Gate asks for "White", "Blue", "Red" or "Green" as it enters.
+#[test]
+fn a_choice_in_words_shows_its_words() {
+    let mut s = Session::new(pool());
+    let r = s.command("new 5\n60 Black Dragon Gate\n---\n60 Forest");
+    assert!(!r.contains("\"error\""), "{r}");
+    let opts = |st: &str| -> Vec<String> { st.split("{\"i\":").skip(1).map(str::to_string).collect() };
+    let index = |o: &str| o.split(',').next().unwrap().to_string();
+    let mut st = s.command("auto 1 1 -");
+    for _ in 0..30 {
+        if st.contains("\"label\":\"White\"") {
+            for c in ["White", "Blue", "Red", "Green"] {
+                assert!(st.contains(&format!("\"label\":\"{c}\"")), "{c} offered: {st}");
+            }
+            assert!(!st.contains("\"label\":\"0\""), "no bare numbers");
+            return;
+        }
+        // Who starts, mulligans, then play the Gate.
+        let o = opts(&st);
+        let pick = o
+            .iter()
+            .find(|o| o.contains("\"cat\":\"play\""))
+            .or_else(|| o.iter().find(|o| o.contains("\"label\":\"Keep")))
+            .or(o.first())
+            .expect("an option");
+        s.command(&format!("respond {} -", index(pick)));
+        st = s.command("auto 1 1 -");
+    }
+    panic!("the Gate's color was never asked: {st}");
+}

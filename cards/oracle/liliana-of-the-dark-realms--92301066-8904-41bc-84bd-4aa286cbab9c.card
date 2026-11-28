@@ -12,11 +12,11 @@
     (move c :to hand)
     (shuffle you))
   ; −3: Target creature gets +X/+X or -X/-X until end of turn, where X is the number of Swamps you control.
-  ; (The sign is chosen and X fixed on resolution, ruling: 0 is +X/+X, 1 is -X/-X.)
+  ; (The sign is chosen and X fixed on resolution, ruling.)
   (loyalty-ability -3
     (target t creature-permanent)
     (let n (count (permanents (and (subtype swamp) (controlled-by you)))))
-    (choose-number k :by you :max 1)
+    (choose-number k :by you :options ("+X/+X" "-X/-X"))
     (if (= k 0) (effect :end-of-turn (affect t (modify-pt n n)))
       :else (effect :end-of-turn (affect t (modify-pt (- 0 n) (- 0 n))))))
   ; −6: You get an emblem with "Swamps you control have '{T}: Add {B}{B}{B}{B}.'"

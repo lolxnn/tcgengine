@@ -7,14 +7,14 @@
   ; When this creature enters, you get {E}{E}{E} (three energy counters).
   (triggered (enters x (is this)) (put-counters you energy 3))
   ; Pay {E}: This creature gains your choice of flying, vigilance, or lifelink until end of turn.
-  ; The choice is made on resolution: 0 flying, 1 vigilance, 2 lifelink.
+  ; The choice is made on resolution.
   (activated (cost (pay-energy 1))
-    (choose-number k :by you :max 2)
+    (choose-number k :by you :options ("flying" "vigilance" "lifelink"))
     (if (= k 0) (effect :end-of-turn (affect this (add-ability (keyword flying)))))
     (if (= k 1) (effect :end-of-turn (affect this (add-ability (keyword vigilance)))))
     (if (= k 2) (effect :end-of-turn (affect this (add-ability (keyword lifelink))))))
   ; Pay {E}: This creature gets +2/-2 or -2/+2 until end of turn.
-  ; The choice is made on resolution: 0 is +2/-2, 1 is -2/+2.
+  ; The choice is made on resolution.
   (activated (cost (pay-energy 1))
-    (choose-number k :by you :max 1)
+    (choose-number k :by you :options ("+2/-2" "-2/+2"))
     (if (= k 0) (effect :end-of-turn (affect this (modify-pt 2 -2))) :else (effect :end-of-turn (affect this (modify-pt -2 2))))))

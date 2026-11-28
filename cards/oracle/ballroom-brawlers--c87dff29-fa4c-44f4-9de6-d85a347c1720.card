@@ -5,9 +5,9 @@
   (subtypes human warrior)
   (pt 3 5)
   ; Whenever this creature attacks, this creature and up to one other target creature you control both gain your choice of first strike or lifelink until end of turn.
-  ; The choice is made once, on resolution, and both creatures gain it (ruling): 0 first strike, 1 lifelink.
+  ; The choice is made once, on resolution, and both creatures gain it (ruling).
   (triggered (attacks x (is this))
     (target t (permanents (and creature other (controlled-by you))) :up-to 1)
-    (choose-number k :by you :max 1)
+    (choose-number k :by you :options ("first strike" "lifelink"))
     (if (= k 0) (effect :end-of-turn (affect this (add-ability (keyword first-strike))) (affect t (add-ability (keyword first-strike)))))
     (if (= k 1) (effect :end-of-turn (affect this (add-ability (keyword lifelink))) (affect t (add-ability (keyword lifelink)))))))

@@ -58,6 +58,27 @@ fn prelude_expansion_is_hygienic() {
     assert!(matches!(&p.body[0], Stmt::Let { bind, .. } if bind == b), "draw uses the caller's paid");
 }
 
+/// `choose-number :options`: a choice said in words ("your choice of a +1/+1 counter or two charge
+/// counters"); the number is the option's place, `max` one less than their count; `:max` with it, a
+/// single option, or a non-string option is refused.
+#[test]
+fn choose_number_options_are_words() {
+    let c = one("(card \"T\" (types instant)
+           (spell (choose-number k :by you :options (\"a +1/+1 counter\" \"two charge counters\")) (draw you k)))")
+    .unwrap();
+    let Ability::Spell(p) = &c.abilities[0] else { panic!() };
+    let Stmt::ChooseNumber { max, options, counters, .. } = &p.body[0] else { panic!("{:?}", p.body[0]) };
+    assert_eq!(options, &vec!["a +1/+1 counter".to_string(), "two charge counters".to_string()]);
+    assert_eq!(max, &Expr::Int(1));
+    assert!(counters.is_none());
+    let bad = |opts: &str| {
+        one(&format!("(card \"T\" (types instant) (spell (choose-number k :by you {opts}) (draw you k)))"))
+    };
+    assert!(bad(":max 1 :options (\"a\" \"b\")").unwrap_err().contains("not both"));
+    assert!(bad(":options (\"only one\")").unwrap_err().contains("two or more"));
+    assert!(bad(":options (\"a\" b)").unwrap_err().contains("string"));
+}
+
 #[test]
 fn errors_are_reported() {
     assert!(one("(card \"T\" (types instant) (spell (draw you nobody)))").unwrap_err().contains("not bound"));

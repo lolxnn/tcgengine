@@ -2,11 +2,11 @@
   (oracle-id "17770eeb-ecbf-4510-af2d-acececfbe146")
   (types land)
   ; As this land enters, choose a basic land type. Then you may pay 2 life. If you don't, it enters tapped.
-  ; (The choice: 0 Plains, 1 Island, 2 Swamp, 3 Mountain, 4 Forest, the order of 305.6; remembered as 1 to 5.)
+  ; (The options in the order of 305.6; remembered as one more than its place: 1 Plains to 5 Forest.)
   (static
     (replace (enters h (is this))
       (as-enters
-        (choose-number k :by you :max 4)
+        (choose-number k :by you :options ("Plains" "Island" "Swamp" "Mountain" "Forest"))
         (remember (+ k 1))
         (as paid (pay (cost (pay-life 2)) :by you :optional))
         (if (not paid) (enter-tapped)))))

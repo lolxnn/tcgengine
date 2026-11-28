@@ -80,6 +80,9 @@ pub enum Reason {
     CostChoice { costs: Vec<tcg_ir::Cost> },
     /// How many of this object's counters of this kind (122.1).
     CounterAmount { object: ObjectId, kind: alloc::string::String },
+    /// A choice among options an effect names in words ("a +1/+1 counter or two charge counters"),
+    /// answered with the index into `labels` (ir-v2 `choose-number :options`).
+    Options { labels: alloc::vec::Vec<alloc::string::String> },
     /// 118.3: an object to remove one of the counters a cost needs from (`one`: all from the same one).
     CounterCost { one: bool },
     /// A kind of counter, the index into `kinds` (122.1).
