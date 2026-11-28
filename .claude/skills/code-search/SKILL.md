@@ -1,0 +1,84 @@
+---
+name: code-search
+description: CORE development skill. How to find and change code in tcgengine: the LSP tool for Rust symbols (definitions, references, callers, types), ast-grep for Rust code shapes and bulk rewrites, rg only as the fallback for Rust and the tool for text (.card files, docs, scenarios, gaps.tsv), and Edit/Write for every change. Use before searching the Rust code, before changing a signature, and before any rewrite of more than one place.
+---
+
+# Finding and changing code
+
+The owner follows the work live. Use the tool that answers the question exactly and shows it
+clearly: a symbol question goes to LSP, a code-shape question to `ast-grep`, a text question to `rg`.
+`rg` on Rust is the fallback, when the other two fail: then say that they failed.
+
+## Rust symbols: the LSP tool
+
+It may be deferred: load it with `ToolSearch` `select:LSP` (once per session).
+
+| Question | Operation |
+|---|---|
+| Where is `afford` defined? | `workspaceSymbol` with `query: "afford"` (any file, line 1, character 1) |
+| Who uses it? (**before changing a signature**) | `findReferences` at the name in its definition |
+| Who calls this function? | `prepareCallHierarchy`, then `incomingCalls` |
+| What type is this, what does it say? | `hover` |
+| What is in this file? | `documentSymbol` |
+
+`line` and `character` are 1-based, at the symbol's name (`pub fn payments` → the `p` of
+`payments`). LSP can miss results while it indexes, under `cfg` and in macros: the compiler has the
+last word (`cargo build --release`).
+
+## Rust code shapes: ast-grep
+
+A pattern is Rust with metavariables: `$A` one node, `$$$A` any number. These work here (checked):
+
+```sh
+# Calls (any receiver form must match: `self.afford(…)` doesn't match `g.afford(…)`).
+ast-grep run -l rust -p 'self.afford($$$A)' crates/tcg-kernel/src
+# A definition: write its visibility, or the pattern doesn't match.
+ast-grep run -l rust -p 'pub(crate) fn afford($$$A) -> Afford { $$$B }' crates/tcg-kernel/src
+# A struct literal.
+ast-grep run -l rust -p 'Ctx { this: $T, you: $Y, it: None }' crates/tcg-kernel/src
+```
+
+A bare `Stmt::If { $$$ }` is read as a struct *expression*: it never matches a `match` arm. A pattern
+in a match arm (or any node a snippet can't stand alone as) needs a rule with a `context` and a
+`selector`; a definition by name alone, a rule on the node kind:
+
+```sh
+ast-grep scan --inline-rules 'id: arm
+language: rust
+rule:
+  pattern:
+    context: "match x { Stmt::If { $$$F } => $B }"
+    selector: match_arm' crates/tcg-kernel/src
+
+ast-grep scan --inline-rules 'id: f
+language: rust
+rule:
+  kind: function_item
+  has:
+    field: name
+    regex: ^afford$' crates/tcg-kernel/src
+```
+
+**Bulk rewrites** (one shape, many places): `-r` shows the diff, `-U` applies it. Look at the
+matches first, count them, apply, then review `git diff`:
+
+```sh
+ast-grep run -l rust -p 'old_fn($A, $B)' -r 'new_fn($B, $A)' crates      # the diff
+ast-grep run -l rust -p 'old_fn($A, $B)' -r 'new_fn($B, $A)' -U crates   # applied
+```
+
+## Text: rg
+
+`rg` is the right tool for text that isn't Rust structure: `.card` files (`rg -l "deals .* damage
+to any target" cards/oracle`), scenarios (`cards/scenarios/*.sx`), docs and rule citations, messages
+(`web/messages/en.json`), `cards/gaps.tsv`, a string in an error message, the page (`web/src`). On
+Rust, only when LSP and ast-grep can't answer it; then say so.
+
+## Changing code
+
+- Read with `Read`; change with `Edit` (one place) or `Write` (a new file, or a whole rewrite of one
+  you've read). Not `sed`, Python, `cat >>` or heredocs: they don't show the change, and they skip
+  the check that the text you replace is the text you read.
+- Many places of one shape: `ast-grep -r … -U` (above). Many places that aren't one shape: a script
+  that asserts how many matches it changed, then `git diff`.
+- Changing a signature: `findReferences` first, every caller changed in the same edit, then build.

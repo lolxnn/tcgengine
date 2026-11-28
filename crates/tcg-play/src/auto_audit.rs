@@ -11,14 +11,24 @@ use tcg_kernel::{DecisionKind, Response};
 
 /// Cast `spell` from P0's hand on these lands, auto-pay paying: whether it was cast.
 fn auto_pays(lands: Vec<&'static str>, spell: &'static str) -> bool {
+    auto_pays_against(lands, Vec::new(), spell)
+}
+
+/// `auto_pays`, the opponent controlling `theirs`.
+fn auto_pays_against(lands: Vec<&'static str>, theirs: Vec<&'static str>, spell: &'static str) -> bool {
     let src = r#"
 (card "Test Gruul" (cost {2}{R}) (types artifact))
 (card "Test Three" (cost {3}) (types artifact))
-(card "Test Mercy" (cost {W}{W}) (types artifact))"#;
+(card "Test Mercy" (cost {W}{W}) (types artifact))
+(card "Test Blue" (cost {U}) (types artifact))"#;
     let root = tcg_harness::repo_root();
     let prelude = tcg_lang::load_prelude(&std::fs::read_to_string(root.join("cards/prelude.card")).unwrap()).unwrap();
     let cards = tcg_lang::compile_source(src, &prelude).unwrap();
-    let d = scenario_with(cards, Spec { battlefield: lands, hand: vec![spell], ..Spec::default() }, Spec::default());
+    let d = scenario_with(
+        cards,
+        Spec { battlefield: lands, hand: vec![spell], ..Spec::default() },
+        Spec { battlefield: theirs, ..Spec::default() },
+    );
     let o = d.find(tcg_harness::P0, spell, false);
     let g = &d.game;
     let mut legal = Vec::new();
@@ -37,6 +47,15 @@ fn auto_pay_finds_the_way_that_pays() {
     assert!(auto_pays(vec!["Mountain", "Forest", "Viridescent Bog"], "Test Gruul"));
     assert!(auto_pays(vec!["Crystal Vein", "Swamp"], "Test Three"));
     assert!(auto_pays(vec!["Plains", "Talon Gates of Madara", "Swamp"], "Test Mercy"));
+}
+
+/// Exotic Orchard makes a color the opponent's lands could make, and auto-pay takes the one the cost
+/// needs (an Island and a Forest: {U}, not the first offered).
+/// CR: 106.7
+#[test]
+fn auto_pay_taps_exotic_orchard_for_the_color_needed() {
+    assert!(auto_pays_against(vec!["Exotic Orchard"], vec!["Island"], "Test Blue"));
+    assert!(auto_pays_against(vec!["Exotic Orchard"], vec!["Forest", "Island"], "Test Blue"));
 }
 
 #[derive(Debug)]

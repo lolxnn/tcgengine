@@ -16,6 +16,7 @@ the rules but no card.
 | What one form of the card language means, its options, a card using it | `python3 -I scripts/lang-ref.py NAME`; all documented forms: `docs/language-reference.md` (generated) |
 | How to look up, cite and annotate a rule | skill `cr-lookup` (`cargo cr`) |
 | How to build, test, bench and pass the commit gate; the XMage ratchet | skill `test-loop` |
+| How to find and change code (LSP, ast-grep, rg as the fallback) | skill `code-search` |
 | What blocks which cards | `cards/gaps.tsv` (`scripts/gaps.py`) |
 | Cards left out on purpose | `docs/corpus/problematic-cards.md` |
 | Granted abilities, the Commander variant, the stress catalog | `docs/architectures/granting-abilities.md`, `commander.md`, `stress-catalog.md` |
@@ -56,14 +57,10 @@ renumber or delete a section; add to it or mark it.
 
 - **Use Bash where it earns its place** (running things, computing, text search, bulk changes), not
   as the default. The owner follows the work live: prefer the tool that shows it most clearly.
-- **Read with `Read`; edit with `Edit`/`Write`**, not Python, sed or heredocs. Scripts are for bulk
-  mechanical changes (many files): assert the match count, then review `git diff`.
-- **Rust symbols: the `LSP` tool** (definitions, references, types, callers). It may be deferred:
-  load it with `ToolSearch` `select:LSP`. Find references before changing a signature.
-- **Rust code shapes and bulk rewrites: `ast-grep`** (`ast-grep run -l rust -p 'Foo::new($$$A)' crates`).
-- **Text: `rg`** (`.card` files, docs, rule citations, messages, `gaps.tsv`).
-- LSP can miss results while indexing, under `cfg` and in macros; the compiler has the last word.
-  If LSP or `ast-grep` fails, say so, then fall back to `rg`.
+- **Read with `Read`; edit with `Edit`/`Write`**, not Python, sed, `cat >>` or heredocs.
+- **Rust: the `LSP` tool for symbols, `ast-grep` for code shapes and bulk rewrites, `rg` only as the
+  fallback** (say when LSP or `ast-grep` failed). `rg` is the tool for text: `.card` files, docs,
+  scenarios, messages, `gaps.tsv`. How, with patterns that work here: skill `code-search`.
 
 ## Writing documents
 

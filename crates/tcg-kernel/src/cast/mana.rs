@@ -1329,6 +1329,9 @@ fn mana_bound_in(g: &Game, ctx: Ctx, stmts: &[Stmt], now: bool) -> (u8, Option<u
                     ManaSpec::Colors(args) => (g.colors_mask(ctx, args), 1),
                     ManaSpec::Identity(who) => (g.commander_identity(&g.eval(ctx, &[], who).players()), 1),
                 };
+                // No type to make, no mana (106.7: Exotic Orchard against Wastes); a unit of no color
+                // still counted toward the total, and paid a generic cost in the bound.
+                let each = if bits == 0 { 0 } else { each };
                 let times = match times {
                     None => Some(1),
                     Some(t) if reads(t) => None,

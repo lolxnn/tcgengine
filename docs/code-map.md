@@ -102,7 +102,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `modes_single`, `step_cast`, `finish_slot`, `abandon_cast`, `handle_cast`, `optional_costs`, `chooses_opponent`, `gift_opponents`, `kicker_cost`, `multikicker`, `untapped_artifacts`, `kicked`, `times_kicked`, `once_permission`
 - **`src/cast/check.rs`** (1231 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
   - fns: `spell_program`, `via_program`, `castable`, `castable_from_top`, `cast_check`, `begin_check`, `way_check`, `targets_possible`, `some_mode_possible`, `mode_targets_possible`, `may_play_land`, `permissions`, `foretell_cost`, `plot_timing`, `mod_permissions`, `commander_identity`, `commander_tax`, `unlockable_doors`, `turnable_face_up`, `morph_cost`, `morph`, `face_up_cost`, `prepare_caster`, `cast_modes`, `payable_modes`, `target_priced`, `could_target_matching`, `payable_modes_priced`, `mode_mana`, `payable_modes_with`, `fix_cost`, `prospective_mana_cost`, `card_optional_costs`, `total_from`, `activation_forbidden`, `activatable`
-- **`src/cast/mana.rs`** (1370 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
+- **`src/cast/mana.rs`** (1373 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
   - types: `Tapped`, `Filter`
   - fns: `sources_matter`, `spend_only_from`, `mana_can_grow`, `mana_potential`, `mana_on_hand`, `colors_on_hand`, `symbols_in`, `mana_abilities`, `mana_ability_cost`, `restricted_producer`, `could_produce`, `types_of`, `types_added`, `identity_only`, `amount_reads_cost`, `only_adds_mana`, `fixed_mana`, `mana_bound`, `mana_growth`, `produces`, `wild_mana`, `wild_for`, `afford`, `afford_env`, `bound_pays`, `hall_with_filters`, `pays`, `hall`, `one_of_ways`, `removable_counters`, `colors_mask`, `tap_slot`, `mana_bound_of`, `mana_bound_in`
 - **`src/cast/mod.rs`** (467 lines): Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118), resolving (608), and what `legal()` offers at priority (117.1a, v0.5 §5.8.3).
@@ -219,9 +219,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/auto.rs`** (430 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
   - types: `Produces`
   - fns: `auto`, `pass_until`, `auto_pay`, `agent_moves`, `put_there_by`, `pay_pick`, `paid`, `search_finish`, `pay_pick_with`, `greedy_finishes`
-- **`src/auto_audit.rs`** (247 lines): Auto-pay, tested; and a diagnostic: for every spell offered at priority in random games, start it on a copy, answer its choices, and let auto-pay pay.
+- **`src/auto_audit.rs`** (266 lines): Auto-pay, tested; and a diagnostic: for every spell offered at priority in random games, start it on a copy, answer its choices, and let auto-pay pay.
   - types: `End`
-  - fns: `auto_pays`, `auto_pay_finds_the_way_that_pays`, `kind`, `at_priority`, `payable`, `try_cast`, `auto_audit`
+  - fns: `auto_pays`, `auto_pays_against`, `auto_pay_finds_the_way_that_pays`, `auto_pay_taps_exotic_orchard_for_the_color_needed`, `kind`, `at_priority`, `payable`, `try_cast`, `auto_audit`
 - **`src/labels.rs`** (620 lines): Wording: every option, decision, cost and amount of mana as the page shows it.
   - fns: `option_meta`, `obj_name`, `name_now`, `name`, `target`, `mode_info`, `trigger_text`, `modes_of`, `ability_text`, `oracle_line`, `label`, `kind_text`, `unplayable_text`, `mana_text`, `part_text`, `cost_text`, `token_key`, `purpose_verb`, `capitalized`
 - **`src/lib.rs`** (572 lines): A play session for the simulator (`web/`): one human plays both players through the public protocol, following the rules like any host would.

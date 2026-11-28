@@ -108,6 +108,23 @@ fn an_unusual_source_doesnt_make_every_spell_possible() {
     assert!(offered(&d, "Mizzium Skin"));
 }
 
+/// Exotic Orchard against lands that make no color makes no mana (106.7): the bound counted it as a
+/// unit anyway, which paid a generic cost (a Thriving land beside it made the count Unknown).
+/// CR: 106.7
+#[test]
+fn a_source_with_no_type_to_make_counts_for_nothing() {
+    let src = r#"(card "Test Two" (cost {2}) (types artifact))"#;
+    let at = |theirs: Vec<&'static str>| {
+        scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Exotic Orchard", "Thriving Moor"], hand: vec!["Test Two"], ..Spec::default() },
+            Spec { battlefield: theirs, ..Spec::default() },
+        )
+    };
+    assert!(!offered(&at(vec!["Wastes"]), "Test Two"), "the Moor's {{B}} alone");
+    assert!(offered(&at(vec!["Island"]), "Test Two"), "{{B}} and the Orchard's {{U}}");
+}
+
 /// A filter's own cost is paid before it makes its mana, from mana made before it: Desolate Mire's
 /// {W}{B} can't pay its own {1}. Eldrazi Temple's {C}{C} (only for Eldrazi) and its {C} are one tap.
 /// CR: 601.2g, 601.2h, 605.3b, 106.6
