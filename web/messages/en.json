@@ -376,5 +376,21 @@
   "online_unreachable_signalling": "The server that introduces the players to each other can't be reached. Check the connection, then reload.",
   "online_ice_forced": "This page connects only {mode} (?ice= in the address).",
   "online_ice_relay": "through the TURN server",
-  "online_ice_host": "within this network"
+  "online_ice_host": "within this network",
+  "netdebug_title": "Connections (development)",
+  "netdebug_your_ip": "Your public IP",
+  "netdebug_turn": "TURN offered",
+  "netdebug_yes": "yes",
+  "netdebug_no": "no",
+  "netdebug_signalling": "Signalling",
+  "netdebug_signalling_own": "this server's relay",
+  "netdebug_signalling_public": "public Nostr relays",
+  "netdebug_player": "Player",
+  "netdebug_ip": "Public IP",
+  "netdebug_state": "State",
+  "netdebug_route": "Route",
+  "netdebug_this_side": "This side",
+  "netdebug_their_side": "Their side",
+  "netdebug_rtt": "Round trip",
+  "netdebug_failures": "Failures"
 }

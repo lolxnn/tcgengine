@@ -27,9 +27,10 @@ export const GET: RequestHandler = ({ url, getClientAddress }) => {
     .map((u) => u.trim())
     .filter(Boolean);
   const headers = { 'cache-control': 'no-store' };
-  // `log`: this server keeps the connection log, so the page reports to /api/net.
+  // `log`: this server keeps the connection log, so the page reports to /api/net. `ip`: the address the
+  // server sees (for the lobby's connection panel, a development aid: components/NetDebug.svelte).
   const log = !!netLogDir();
-  if (!urls.length) return json({ iceServers: [], log }, { headers });
+  if (!urls.length) return json({ iceServers: [], log, ip }, { headers });
   if (!allow(ip)) error(429, 'Too many requests this hour');
   const client = clientId(url.searchParams.get('client')) || 'anon';
   let username = process.env.TURN_USERNAME;
@@ -40,5 +41,5 @@ export const GET: RequestHandler = ({ url, getClientAddress }) => {
     credential = createHmac('sha1', secret).update(username).digest('base64');
   }
   netLog(ip, { kind: 'ice', client, username });
-  return json({ iceServers: [{ urls, username, credential }], log }, { headers });
+  return json({ iceServers: [{ urls, username, credential }], log, ip }, { headers });
 };

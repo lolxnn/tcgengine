@@ -11,6 +11,20 @@ export interface Member {
   joined: number;
   /** Watches instead of playing (a seat is never theirs). */
   watch?: boolean;
+  /** The public address the server saw for this player (/api/ice), shown in the lobby's connection
+   * panel. A development aid (components/NetDebug.svelte); peers see each other's addresses anyway. */
+  ip?: string;
+}
+
+/** One end of a connection, as WebRTC's statistics give it. Chrome shows a host candidate's address as
+ * an mDNS name (`….local`); a STUN (`srflx`) or TURN (`relay`) candidate's in full. */
+export interface Candidate {
+  type: string;
+  address: string;
+  port?: number;
+  protocol: string;
+  /** For this side's STUN or TURN candidate: the server it came from. */
+  server?: string;
 }
 
 /** How the data reaches a peer: straight between the two browsers (`direct`: one network, or through
@@ -31,6 +45,9 @@ export interface PeerNet {
   pair: string;
   /** Round trip, ms. */
   rtt?: number;
+  /** The chosen pair's two ends. */
+  local?: Candidate;
+  remote?: Candidate;
 }
 
 /** A connection that failed, as Trystero reports it. */
@@ -53,12 +70,16 @@ export interface Net {
   log: boolean;
   /** The signalling relay: ours (`/relay` or `?relay=`), or the public Nostr relays. */
   signalling: 'own' | 'public';
+  /** This page's public address, as the server saw it ('' without a server). */
+  ip: string;
   peers: PeerNet[];
   failures: NetFailure[];
 }
 
 export interface Room {
   me: string;
+  /** This page's public address, as the server saw it ('' without a server). */
+  ip: string;
   entries(): ReadonlyMap<string, Entry>;
   members(): ReadonlyMap<string, Member>;
   connected(): ReadonlySet<string>;
@@ -82,6 +103,7 @@ interface Ice {
   iceServers: { urls: string | string[]; username?: string; credential?: string }[];
   /** The server keeps the connection log (multiplayer.md): the page reports to /api/net. */
   log: boolean;
+  ip: string;
 }
 
 const CLIENT = 'tcg-client';
@@ -104,12 +126,25 @@ async function iceOf(): Promise<Ice> {
     const r = await fetch(u);
     if (r.ok) {
       const j = (await r.json()) as Partial<Ice>;
-      return { iceServers: j.iceServers ?? [], log: j.log === true };
+      return { iceServers: j.iceServers ?? [], log: j.log === true, ip: typeof j.ip === 'string' ? j.ip : '' };
     }
   } catch {
     // (No server: STUN only.)
   }
-  return { iceServers: [], log: false };
+  return { iceServers: [], log: false, ip: '' };
+}
+
+type Stat = Record<string, unknown> & { id: string; type: string };
+
+function candidate(s: Stat | undefined): Candidate | undefined {
+  if (!s) return undefined;
+  return {
+    type: String(s.candidateType ?? ''),
+    address: String(s.address ?? s.ip ?? ''),
+    port: typeof s.port === 'number' ? s.port : undefined,
+    protocol: String((s.candidateType === 'relay' && s.relayProtocol) || s.protocol || ''),
+    server: typeof s.url === 'string' && s.url ? s.url : undefined,
+  };
 }
 
 /** How a connection carries its data: the candidate pair it chose (WebRTC statistics). */
@@ -122,7 +157,6 @@ async function route(c: RTCPeerConnection | null): Promise<Omit<PeerNet, 'peer' 
   } catch {
     return none;
   }
-  type Stat = Record<string, unknown> & { id: string; type: string };
   const all = new Map<string, Stat>();
   stats.forEach((s: Stat) => all.set(s.id, s));
   const transport = [...all.values()].find((s) => s.type === 'transport' && s.selectedCandidatePairId);
@@ -139,6 +173,8 @@ async function route(c: RTCPeerConnection | null): Promise<Omit<PeerNet, 'peer' 
     protocol: String((l === 'relay' && local?.relayProtocol) || local?.protocol || ''),
     pair: `${l}>${r}`,
     rtt: typeof pair.currentRoundTripTime === 'number' ? Math.round(pair.currentRoundTripTime * 1000) : undefined,
+    local: candidate(local),
+    remote: candidate(remote),
   };
 }
 
@@ -222,6 +258,7 @@ export async function openRoom(id: string): Promise<Room> {
 
   return {
     me,
+    ip: served.ip,
     entries: () => new Map(entries.entries()),
     members: () => new Map(members.entries()),
     connected: () => new Set(Object.keys(room.getUsers())),
@@ -229,7 +266,7 @@ export async function openRoom(id: string): Promise<Room> {
       const peers = await Promise.all(
         Object.entries(room.getPeers()).map(async ([peer, p]) => ({ peer, user: p.userId, ...(await route(p.connection)) })),
       );
-      return { ice, turn: turn.length > 0, log: served.log, signalling: relay ? 'own' : 'public', peers, failures };
+      return { ice, turn: turn.length > 0, log: served.log, signalling: relay ? 'own' : 'public', ip: served.ip, peers, failures };
     },
     write(e) {
       // A client id of its own for each entry: Yjs applies one client's updates in order, so a lost

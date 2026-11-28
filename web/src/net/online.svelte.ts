@@ -85,6 +85,8 @@ class Online {
       deck: deck || was?.deck || '',
       version: await engineVersion(),
       joined: was?.joined ?? Date.now(),
+      // For the lobby's connection panel (a development aid: components/NetDebug.svelte).
+      ip: this.#room.ip || undefined,
     });
     this.stage = 'lobby';
     this.#room.onChange(() => this.#changed());

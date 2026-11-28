@@ -251,7 +251,9 @@ makes it done:
   why someone couldn't connect; `online-e2e.mjs` with `ICE=relay` and `ICE=none`). The connection log 2026-11-28
   (`multiplayer.md` §10: who used TURN, from where, how much; direct against TURN; `scripts/net-usage.py`). Left:
   TURN running where the simulator is deployed, then a game between real networks; a NAT lab only if a failure
-  remains unexplained.
+  remains unexplained. TURN runs at tcgengine.incolto.dev since 2026-11-28. While it is tested, the lobby has a
+  connection panel (`components/NetDebug.svelte`: routes, candidates, everyone's public IP); remove it, and
+  `Member.ip`, when testing ends.
 
 **The simulator as a web app** (adopted 2026-11-26; design: `docs/architectures/web.md`). The page's shell is rebuilt:
 routes, saved decks and games, one setup screen, one component kit; the session, the engine bridge, `net/` and the

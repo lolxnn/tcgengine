@@ -11,6 +11,7 @@
   import TextInput from '#lib/kit/TextInput.svelte';
   import { m } from '#lib/paraglide/messages.js';
   import CommanderPick from './CommanderPick.svelte';
+  import NetDebug from './NetDebug.svelte';
   import { game } from '../lib/game.svelte';
   import { commandersOf, deckSize, parseDeck } from '../lib/decks.svelte';
   import { library, PRESET_DECKS, textOf } from '../lib/store/library.svelte';
@@ -143,6 +144,8 @@
     {#if online.net && online.net.ice !== 'all'}
       <p class="hint">{m.online_ice_forced({ mode: online.net.ice === 'relay' ? m.online_ice_relay() : m.online_ice_host() })}</p>
     {/if}
+    <!-- A development aid, to be removed: this line and the component. -->
+    <NetDebug />
     <Checkbox
       checked={!!online.members.find(([id]) => id === online.me)?.[1].watch}
       onchange={(e) => online.setWatch(e.currentTarget.checked)}
