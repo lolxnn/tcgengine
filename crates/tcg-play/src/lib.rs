@@ -18,6 +18,8 @@ use tcg_ir::{CardDef, CardType};
 use tcg_kernel::*;
 
 mod auto;
+#[cfg(test)]
+mod auto_audit;
 mod labels;
 mod log;
 mod play;

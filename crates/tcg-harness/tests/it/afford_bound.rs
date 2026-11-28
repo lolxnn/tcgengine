@@ -84,3 +84,47 @@ fn mana_for_what_the_cost_sacrifices_counts() {
     d.pass_until(|g| g.stack_len() == 0);
     assert!(offered(&d, "Test Three"), "the Shrine makes {{C}}{{C}}{{C}}");
 }
+
+/// One source the exact count can't settle (Urza's Mine: an `if`) left every spell "unknown", and
+/// unknown is offered: a {U} spell with no blue source, started by the computer and abandoned every
+/// turn. An upper bound settles it: every color any of a source's abilities could add, at its most.
+/// A Thriving land's `if` on its chosen color is read as it is now (no color chosen: only {B}).
+/// CR: 601.2g, 106.4
+#[test]
+fn an_unusual_source_doesnt_make_every_spell_possible() {
+    for lands in [vec!["Urza's Mine", "Swamp"], vec!["Thriving Moor", "Swamp"]] {
+        let d = scenario_with(
+            Vec::new(),
+            Spec { battlefield: lands.clone(), hand: vec!["Mizzium Skin"], ..Spec::default() },
+            Spec::default(),
+        );
+        assert!(!offered(&d, "Mizzium Skin"), "{{U}} with {lands:?}");
+    }
+    let d = scenario_with(
+        Vec::new(),
+        Spec { battlefield: vec!["Urza's Mine", "Island"], hand: vec!["Mizzium Skin"], ..Spec::default() },
+        Spec::default(),
+    );
+    assert!(offered(&d, "Mizzium Skin"));
+}
+
+/// A filter's own cost is paid before it makes its mana, from mana made before it: Desolate Mire's
+/// {W}{B} can't pay its own {1}. Eldrazi Temple's {C}{C} (only for Eldrazi) and its {C} are one tap.
+/// CR: 601.2g, 601.2h, 605.3b, 106.6
+#[test]
+fn a_filter_doesnt_pay_its_own_cost() {
+    let src = r#"
+(card "Test Red" (cost {1}{R}) (types artifact))
+(card "Test White" (cost {2}{W}) (types artifact))"#;
+    let hand = vec!["Test Red", "Test White"];
+    let at = |lands: Vec<&'static str>| {
+        scenario_with(cards(src), Spec { battlefield: lands, hand: hand.clone(), ..Spec::default() }, Spec::default())
+    };
+    // The Mountain's {R} and nothing for the {1}: the Mire needs a mana first.
+    assert!(!offered(&at(vec!["Mountain", "Desolate Mire"]), "Test Red"));
+    // The Swamp pays the Mire's {1}: {R}, {W}{B}.
+    assert!(offered(&at(vec!["Mountain", "Swamp", "Desolate Mire"]), "Test Red"));
+    // The Temple's {C} pays the Mire's {1}: {W}{B}, two mana for {2}{W}.
+    assert!(!offered(&at(vec!["Eldrazi Temple", "Desolate Mire"]), "Test White"));
+    assert!(offered(&at(vec!["Eldrazi Temple", "Desolate Mire", "Plains"]), "Test White"));
+}

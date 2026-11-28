@@ -139,7 +139,83 @@ fn put_there_by(g: &Game, p: PlayerId) -> bool {
 /// what to do. With `lookahead`, a mana ability is preferred when finishing the payment
 /// greedily after it (on a copy of the game) succeeds.
 pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
-    pay_pick_with(g, lookahead, &mut Produces::new())
+    let mut known = Produces::new();
+    let pick = pay_pick_with(g, lookahead, &mut known);
+    if !lookahead {
+        return pick;
+    }
+    // The pick is right when paying greedily after it finishes. Else a search of every way auto-pay
+    // could go from here, its first step: greedy picks spent the {R} a spell needed on a filter's
+    // {1} with a {G} at hand (Heated Debate), tapped Crystal Vein for {C} when only sacrificing it
+    // for {C}{C} paid (Whetwheel): the spell abandoned, though payable (the audit, auto_audit.rs).
+    let p = g.pending()?;
+    let mut legal = Vec::new();
+    g.legal(&mut legal);
+    if let Some(i) = pick {
+        let mut h = g.clone();
+        if h.respond(p.id, legal[i].clone()).is_ok() && greedy_finishes(&mut h, &mut known) {
+            return Some(i);
+        }
+    }
+    let mut budget = 300;
+    search_finish(g, &mut known, &mut budget).or(pick)
+}
+
+/// Paid: the cost is paid, or all its mana is and what's left is the player's (what to sacrifice,
+/// exile, …; not a Phyrexian symbol, which a color could pay). Not while a filter's own cost is paid
+/// inside it (its {1} paid is not the spell paid: that was taken for a finish, and the {R} the spell
+/// needed spent on it).
+fn paid(h: &Game) -> bool {
+    if h.paying().is_none() {
+        return true;
+    }
+    let Some(q) = h.pending() else { return false };
+    h.payments().len() == 1
+        && !matches!(q.kind, DecisionKind::ManaAbilities)
+        && h.paying() == Some((0, [0; 5]))
+        && h.paying_hybrid().is_empty()
+        && !matches!(h.decision_context(), Some(DecisionContext::Pay { parts, .. })
+            if parts.iter().any(|(_, x)| matches!(x, tcg_ir::CostPart::Phyrexian(_))))
+}
+
+/// The first step of a way to finish the payment by auto-pay's own moves (mana abilities, their
+/// colors, spending, the cost's other parts but a Phyrexian symbol's life, a choice with nothing to
+/// choose), found depth first within `budget` positions.
+fn search_finish(g: &Game, known: &mut Produces, budget: &mut u32) -> Option<usize> {
+    let p = g.pending()?;
+    let mut legal = Vec::new();
+    g.legal(&mut legal);
+    let parts: Vec<(u32, tcg_ir::CostPart)> = match g.decision_context() {
+        Some(DecisionContext::Pay { parts, .. }) => parts.to_vec(),
+        _ => Vec::new(),
+    };
+    let mine = |r: &Response| match (&p.kind, r) {
+        (DecisionKind::ManaAbilities, Response::ActivateMana { .. } | Response::Done) => true,
+        (DecisionKind::ChooseNumber { reason: Reason::ManaColor { .. }, .. }, Response::Number(_)) => true,
+        (DecisionKind::Pay { .. }, Response::Spend(_)) => true,
+        (DecisionKind::Pay { .. }, Response::PayPart(i)) => {
+            !parts.iter().any(|(j, x)| j == i && matches!(x, tcg_ir::CostPart::Phyrexian(_)))
+        }
+        (
+            DecisionKind::ChooseObject { reason: Reason::Cost, from, remaining, can_stop: false },
+            Response::Object(_),
+        ) => from.len() as u32 <= *remaining,
+        _ => false,
+    };
+    for (i, r) in legal.iter().enumerate().filter(|(_, r)| mine(r)) {
+        if *budget == 0 {
+            return None;
+        }
+        *budget -= 1;
+        let mut h = g.clone();
+        if h.respond(p.id, r.clone()).is_err() {
+            continue;
+        }
+        if paid(&h) || greedy_finishes(&mut h.clone(), known) || search_finish(&h, known, budget).is_some() {
+            return Some(i);
+        }
+    }
+    None
 }
 
 /// What each mana ability was found to make, kept while one step looks ahead: finding it copies the
@@ -309,10 +385,17 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
                 Response::Spend(c) => units.get(usize::from(*c - 6)).map(|u| u.0 as usize),
                 _ => None,
             };
-            // Mana of a color still owed; else mana no colored symbol needs; else any.
+            // The colors the payments this one is inside still owe (a filter's {1} is paid inside the
+            // spell's payment: the {W} that spell needs isn't for it, Angel's Mercy and Talon Gates).
+            let all = g.payments();
+            let outer: Vec<u32> = (0..5).map(|c| all.iter().rev().skip(1).map(|o| o.1[c]).sum()).collect();
+            // Mana of a color still owed; else colorless; else a color no payment needs; else mana no
+            // colored symbol of this one needs; else any.
             legal
                 .iter()
                 .position(|r| color(r).is_some_and(|c| c < 5 && owed[c] > 0))
+                .or_else(|| legal.iter().position(|r| color(r) == Some(5)))
+                .or_else(|| legal.iter().position(|r| color(r).is_some_and(|c| c < 5 && owed[c] == 0 && outer[c] == 0)))
                 .or_else(|| legal.iter().position(|r| color(r).is_some_and(|c| c == 5 || owed[c] == 0)))
                 .or_else(|| legal.iter().position(|r| matches!(r, Response::Spend(_))))
                 // Other parts (tapping, sacrificing, …) start their own choices; a Phyrexian symbol
@@ -331,20 +414,10 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
 /// Whether paying greedily (no lookahead) from here completes the payment.
 fn greedy_finishes(h: &mut Game, known: &mut Produces) -> bool {
     for _ in 0..100 {
-        if h.paying().is_none() {
+        if paid(h) {
             return true;
         }
         let Some(q) = h.pending() else { return false };
-        // The mana is all paid: what's left of the cost asks what to exile, sacrifice, … (the player's
-        // choice; not a Phyrexian symbol, which a color could pay).
-        let mana = !matches!(q.kind, DecisionKind::ManaAbilities) && h.paying() == Some((0, [0; 5]));
-        if mana
-            && h.paying_hybrid().is_empty()
-            && !matches!(h.decision_context(), Some(DecisionContext::Pay { parts, .. })
-                if parts.iter().any(|(_, x)| matches!(x, tcg_ir::CostPart::Phyrexian(_))))
-        {
-            return true;
-        }
         let Some(j) = pay_pick_with(h, false, known) else { return false };
         let mut l = Vec::new();
         h.legal(&mut l);

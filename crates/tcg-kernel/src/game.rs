@@ -425,6 +425,17 @@ impl Game {
             _ => None,
         })
     }
+    /// What each open payment still owes, outermost first: more than one while a mana ability's own
+    /// cost is paid in the middle of another payment (a filter's {1}, 605.3a); `paying` is the last.
+    pub fn payments(&self) -> Vec<(u32, [u32; 5])> {
+        self.frames
+            .iter()
+            .filter_map(|f| match f {
+                Frame::Pay(f) => Some(f.owed()),
+                _ => None,
+            })
+            .collect()
+    }
     /// 107.4e: the hybrid symbols of the cost being paid, as color masks (W U B R G from bit 0):
     /// `paying` counts them with the generic mana, but only mana of one of their colors pays them.
     /// ({2/c} symbols aren't listed: any mana can pay them. Nor is anything while mana may be

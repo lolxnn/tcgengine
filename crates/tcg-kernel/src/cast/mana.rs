@@ -424,6 +424,52 @@ impl Game {
         }
     }
 
+    /// An upper bound on one activation of a mana ability, for a cost `afford` can't settle exactly
+    /// (v0.5 §5.8.3): every color any of its `add-mana` statements could add, wherever they are (in an
+    /// `if`, a `for each`, a `may`), and the most units it could add (`None`: not known before it
+    /// is activated, as "{C} for each charge counter on the sacrificed artifact"). A color or amount
+    /// that reads a binding (a color chosen while it resolves) is any color, any amount; a statement
+    /// of another kind holding an `add-mana` too.
+    pub(super) fn mana_bound(&self, source: ObjectId, a: ManaAbility) -> (u8, Option<u32>) {
+        let you = self.chars(source).map_or(PlayerId(0), |c| c.controller);
+        match a {
+            ManaAbility::Intrinsic(c) => (1 << c, Some(1)),
+            ManaAbility::Printed { card, ability } => {
+                match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
+                    Some(Ability::Activated { program, .. }) => {
+                        mana_bound_of(self, Ctx { this: source, you, it: None }, &program.body)
+                    }
+                    _ => ANY_MANA,
+                }
+            }
+        }
+    }
+
+    /// `mana_can_grow`, bounded for `afford`: `None` when a replacement changes the mana added (its
+    /// amount or its type: Mana Reflection, Contamination); else the colors that triggered abilities on
+    /// tapping or adding mana could add (Overgrowth: {G}{G}), every source then counted as usable
+    /// again and again (a trigger may untap it: Dionus's Elves).
+    fn mana_growth(&self) -> Option<u8> {
+        let replaced = self.with_projection(|p| {
+            p.events.iter().any(|r| matches!(&r.rule, tcg_ir::Rule::Replace { pattern, .. } if pattern.kind == tcg_ir::EventKind::AddMana))
+        });
+        if replaced {
+            return None;
+        }
+        let mut mask = 0u8;
+        for &id in self.state.battlefield() {
+            for (card, i) in self.card_abilities(id) {
+                if let Ability::Triggered { pattern, program, .. } = self.db.def(card).abilities[i as usize].unhidden()
+                    && matches!(pattern.kind, tcg_ir::EventKind::Tap | tcg_ir::EventKind::AddMana)
+                {
+                    let you = self.chars(id).map_or(PlayerId(0), |c| c.controller);
+                    mask |= mana_bound_of(self, Ctx { this: id, you, it: None }, &program.body).0;
+                }
+            }
+        }
+        Some(mask)
+    }
+
     /// The colors one activation of a mana ability can produce, and how many units.
     pub(super) fn produces(&self, source: ObjectId, a: ManaAbility) -> (u8, u32) {
         match a {
@@ -569,7 +615,10 @@ impl Game {
         }
         // Mana replacement effects and triggered mana abilities (Mana Reflection, Overgrowth)
         // can make more mana than the sources show: their total isn't known in advance.
-        let mut unknown = self.mana_can_grow();
+        let grows = self.mana_can_grow();
+        let mut unknown = grows;
+        // Bounded for the upper bound below (`None`: it can't be).
+        let growth = if grows { self.mana_growth() } else { Some(0) };
         // Non-mana components.
         let mut reserved: Vec<ObjectId> = Vec::new();
         let mut extra_mana = tcg_ir::ManaCost::default();
@@ -774,9 +823,9 @@ impl Game {
         // colors). An ability that also costs mana (a filter, "{1}, {T}: Add one mana of any
         // color") is an alternative use of the tap whose mana cost joins the demand.
         // Per source: (free colors, free units, filters: (colors, units, its mana cost)).
-        type Filters = Vec<(u8, u32, tcg_ir::ManaCost)>;
-        let mut tapped: Vec<(ObjectId, u8, u32, Filters)> = Vec::new();
+        let mut tapped: Vec<Tapped> = Vec::new();
         let mut over = false;
+        let pool_units = units.clone();
         for (o, a) in self.mana_abilities(p) {
             let (mask, n) = self.produces(o, a);
             // 903.4f: an identity mana ability without a commander makes nothing (known exactly).
@@ -832,17 +881,11 @@ impl Game {
                 units.extend(core::iter::repeat_n(widen(mask), n as usize));
                 continue;
             }
-            let i = match tapped.iter().position(|t| t.0 == o) {
-                Some(i) => i,
-                None => {
-                    tapped.push((o, 0, 0, Vec::new()));
-                    tapped.len() - 1
-                }
-            };
+            let i = tap_slot(&mut tapped, o);
             let t = &mut tapped[i];
             match cost.mana {
                 Some(c) => {
-                    t.3.push((widen(mask), n, c));
+                    t.3.push((widen(mask), n, c, true));
                     // (The filter's own cost isn't what is paid for: an upper bound.)
                     over |= wild > 0;
                 }
@@ -899,33 +942,21 @@ impl Game {
             }
         }
         unknown |= elsewhere && tapped.iter().any(|t| !t.3.is_empty());
-        // Which filters are used: every combination (few sources have one), each source making its
-        // free mana or using one of its filters.
-        let combos = tapped.iter().try_fold(1u32, |n, t| n.checked_mul(t.3.len() as u32 + 1)).filter(|&n| n <= 64);
-        if combos.is_none() {
-            unknown = true;
-        }
-        let mut any_ok = false;
-        for combo in 0..combos.unwrap_or(1) {
-            let mut units = units.clone();
-            let mut m = m;
-            let mut rest = combo;
-            for t in &tapped {
-                let ways = t.3.len() as u32 + 1;
-                let used = rest % ways;
-                rest /= ways;
-                match used.checked_sub(1).and_then(|k| t.3.get(k as usize)) {
-                    Some((mask, n, c)) => {
-                        units.extend(core::iter::repeat_n(*mask, *n as usize));
-                        m.add(c);
-                    }
-                    None => units.extend(core::iter::repeat_n(t.1, t.2 as usize)),
-                }
+        let any_ok = match Self::pays(&units, &[], &tapped, &m) {
+            Some(ok) => ok,
+            None => {
+                unknown = true;
+                false
             }
-            if Self::hall(&units, &m) {
-                any_ok = true;
-                break;
-            }
+        };
+        // Unknown, but even the upper bound can't pay: with what triggered mana abilities could add
+        // too (as often as needed); not when a replacement changes the mana added.
+        if let Some(extra) = growth
+            && unknown
+            && !any_ok
+            && self.bound_pays(p, ctx, &m, pool_units, extra, grows, &widen, only_from.as_ref()) == Some(false)
+        {
+            return Afford::Unpayable;
         }
         match (any_ok, unknown, over) {
             (_, true, _) => Afford::Unknown,
@@ -934,6 +965,216 @@ impl Game {
             // Even the upper bound can't pay.
             (false, false, _) => Afford::Unpayable,
         }
+    }
+
+    /// For a cost `afford_env` found Unknown: whether an upper bound on the supply pays it (`None`: too
+    /// many combinations to try). The same model as the exact count (one tap per source; filters paid
+    /// in order, from mana made before them), each ability making its `mana_bound`, as often as
+    /// needed when that isn't known (no {T}, or `grows`: a trigger may untap it), sources another
+    /// part of the cost might take included, mana that may pay only for a filter's cost, and `extra`:
+    /// the colors triggered mana abilities could add. (Without it, one source of an unusual kind on
+    /// the battlefield, an Urza's Mine or a Lotus Field, made every spell "unknown", and unknown is
+    /// offered: the computer started spells no source could pay, a {U} spell without an untapped
+    /// blue source. Built only here: building it for every cost cost the bench 17%.)
+    #[allow(clippy::too_many_arguments)]
+    fn bound_pays(
+        &self,
+        p: PlayerId,
+        ctx: Ctx,
+        m: &tcg_ir::ManaCost,
+        mut free: Vec<u8>,
+        extra: u8,
+        grows: bool,
+        widen: &dyn Fn(u8) -> u8,
+        only_from: Option<&tcg_ir::Pred>,
+    ) -> Option<bool> {
+        let plenty = m.mana_value().max(1);
+        let mut tapped: Vec<Tapped> = Vec::new();
+        let mut only: Vec<u8> =
+            self.state.player(p).mana.iter().filter(|u| u.only.is_some()).map(|u| 1u8 << u.color).collect();
+        for (o, a) in self.mana_abilities(p) {
+            let (mask, n) = self.produces(o, a);
+            if n == 0 && self.identity_only(o, a) {
+                continue;
+            }
+            let (bmask, bn) = self.mana_bound(o, a);
+            let bmask = widen(bmask | mask);
+            let cost = self.mana_ability_cost(o, a);
+            let taps = cost.parts.contains(&CostPart::Tap);
+            let bn = if grows || !taps { plenty } else { bn.map_or(plenty, |b| b.max(n).min(plenty)) };
+            if let Some(r) = self.restricted_producer(o, a)
+                && !self.matches(Ctx { this: o, you: p, it: None }, &[], ctx.this, &r)
+            {
+                // Another use of the source's tap when it taps (Eldrazi Temple's {C}{C} or its {C}).
+                if taps && cost.mana.is_none() {
+                    let i = tap_slot(&mut tapped, o);
+                    tapped[i].3.push((bmask, bn, tcg_ir::ManaCost::default(), false));
+                } else {
+                    only.extend(core::iter::repeat_n(bmask, bn as usize));
+                }
+                continue;
+            }
+            if let Some(from) = only_from
+                && !self.mana_source(o).is_some_and(|s| source_from(&s, from))
+            {
+                continue;
+            }
+            if !taps {
+                free.extend(core::iter::repeat_n(bmask, bn as usize));
+                continue;
+            }
+            let i = tap_slot(&mut tapped, o);
+            let t = &mut tapped[i];
+            match cost.mana {
+                Some(c) => t.3.push((bmask, bn, c, true)),
+                None => {
+                    t.1 |= bmask;
+                    t.2 = t.2.max(bn);
+                }
+            }
+        }
+        // Convoke and improvise: one more unit for each creature or artifact (as in `afford_env`).
+        if self.convoking.get() == Some(ctx.this) {
+            for (o, c) in self.creatures() {
+                if c.controller == p && self.state.object(o).is_some_and(|x| !x.tapped) {
+                    free.push(if c.colors & 0x1f == 0 { 1 << 5 } else { c.colors & 0x1f });
+                }
+            }
+        }
+        if self.improvising.get() == Some(ctx.this) {
+            free.extend(self.untapped_artifacts(p).iter().map(|_| 1u8 << 5));
+        }
+        if extra != 0 {
+            free.extend(core::iter::repeat_n(widen(extra), plenty as usize));
+        }
+        Self::pays(&free, &only, &tapped, m)
+    }
+
+    /// `hall`, when some of the supply comes from filters ("{1}, {T}: Add {W}{B}"): a filter's cost is
+    /// paid when it is activated, from mana made before it, never its own (605.3a, 601.2g). Some order
+    /// of the filters in which each one's cost, and then `m`, is matched to units made earlier (each
+    /// symbol a set of colors, each unit too; a bipartite matching). `None`: too many filters to try
+    /// every order. (Without the order, Desolate Mire's {W}{B} paid its own {1}: Goblin Piker, {1}{R},
+    /// was offered with that and one land, and abandoned every turn.)
+    /// `only`: mana that may pay a filter's cost but not `m` (106.6: Eldrazi Temple's {C}{C} pays
+    /// Desolate Mire's {1}, not a non-Eldrazi spell).
+    fn hall_with_filters(free: &[u8], only: &[u8], filters: &[Filter], m: &tcg_ir::ManaCost) -> Option<bool> {
+        if filters.len() > 4 {
+            return None;
+        }
+        // The symbols of a cost as sets of colors (bit 5: colorless), `{2/c}` each way by `way`.
+        fn symbols(m: &tcg_ir::ManaCost, way: u32) -> Vec<u8> {
+            let mut s = Vec::new();
+            for c in 0..5 {
+                s.extend(core::iter::repeat_n(1u8 << c, (m.colored[c] + m.phyrexian[c]) as usize));
+            }
+            s.extend(core::iter::repeat_n(1u8 << 5, m.colorless as usize));
+            s.extend(core::iter::repeat_n(0x3fu8, m.generic as usize));
+            for (k, &(a, b)) in tcg_ir::HYBRID_PAIRS.iter().enumerate() {
+                s.extend(core::iter::repeat_n(1u8 << a | 1 << b, usize::from(m.hybrid[k])));
+            }
+            let mut k = 0;
+            for (c, &n) in m.twobrid.iter().enumerate() {
+                for _ in 0..n {
+                    if way & (1 << k.min(31)) != 0 {
+                        s.extend([0x3f, 0x3f]);
+                    } else {
+                        s.push(1 << c);
+                    }
+                    k += 1;
+                }
+            }
+            s
+        }
+        // Kuhn's augmenting paths: demand i (colors, level, for `m`) takes a unit (colors, level, may
+        // pay `m`) of a lower level.
+        type Unit = (u8, usize, bool);
+        fn matches(demand: &[Unit], units: &[Unit]) -> bool {
+            fn take(i: usize, d: &[Unit], u: &[Unit], seen: &mut [bool], owner: &mut [usize]) -> bool {
+                for j in 0..u.len() {
+                    if seen[j] || u[j].0 & d[i].0 == 0 || u[j].1 >= d[i].1 || d[i].2 && !u[j].2 {
+                        continue;
+                    }
+                    seen[j] = true;
+                    if owner[j] == usize::MAX || take(owner[j], d, u, seen, owner) {
+                        owner[j] = i;
+                        return true;
+                    }
+                }
+                false
+            }
+            if demand.len() > units.len() {
+                return false;
+            }
+            let mut owner = alloc::vec![usize::MAX; units.len()];
+            (0..demand.len()).all(|i| take(i, demand, units, &mut alloc::vec![false; units.len()], &mut owner))
+        }
+        let twobrids = |m: &tcg_ir::ManaCost| m.twobrid.iter().map(|&n| u32::from(n)).sum::<u32>().min(6);
+        let mut order: Vec<usize> = (0..filters.len()).collect();
+        // Every order (Heap's algorithm would do; 4! at most).
+        let mut orders = Vec::new();
+        fn permute(k: usize, a: &mut Vec<usize>, out: &mut Vec<Vec<usize>>) {
+            if k == a.len() {
+                out.push(a.clone());
+                return;
+            }
+            for i in k..a.len() {
+                a.swap(k, i);
+                permute(k + 1, a, out);
+                a.swap(k, i);
+            }
+        }
+        permute(0, &mut order, &mut orders);
+        let last = filters.len() + 1;
+        Some(orders.iter().any(|order| {
+            // Level 0: the free units; filter number `n` in this order makes level n + 1 and pays at
+            // level n + 1 (from levels up to n); `m` pays at the last level, from everything.
+            let mut units: Vec<Unit> = free.iter().map(|&u| (u, 0, true)).collect();
+            units.extend(only.iter().map(|&u| (u, 0, false)));
+            for (n, &f) in order.iter().enumerate() {
+                units.extend(core::iter::repeat_n((filters[f].0, n + 1, filters[f].3), filters[f].1 as usize));
+            }
+            (0..1u32 << twobrids(m)).any(|way| {
+                let mut demand: Vec<Unit> = symbols(m, way).into_iter().map(|s| (s, last, true)).collect();
+                for (n, &f) in order.iter().enumerate() {
+                    demand.extend(symbols(&filters[f].2, 0).into_iter().map(|s| (s, n + 1, false)));
+                }
+                matches(&demand, &units)
+            })
+        }))
+    }
+
+    /// Whether the pool and these sources pay `m` (`Tapped`: each source tapped once, for its free
+    /// mana or one of its filters; every combination tried, few sources have a filter). `only`: mana
+    /// that may pay only a filter's cost. `None`: too many combinations or filters to try them all.
+    fn pays(free: &[u8], only: &[u8], tapped: &[Tapped], m: &tcg_ir::ManaCost) -> Option<bool> {
+        let combos = tapped.iter().try_fold(1u32, |n, t| n.checked_mul(t.3.len() as u32 + 1)).filter(|&n| n <= 64)?;
+        let mut unsure = false;
+        for combo in 0..combos {
+            let mut units = free.to_vec();
+            let mut used = Vec::new();
+            let mut rest = combo;
+            for t in tapped {
+                let ways = t.3.len() as u32 + 1;
+                let k = rest % ways;
+                rest /= ways;
+                match k.checked_sub(1).and_then(|k| t.3.get(k as usize)) {
+                    Some(f) => used.push(*f),
+                    None => units.extend(core::iter::repeat_n(t.1, t.2 as usize)),
+                }
+            }
+            let ok = if used.is_empty() {
+                Some(Self::hall(&units, m))
+            } else {
+                Self::hall_with_filters(&units, only, &used, m)
+            };
+            match ok {
+                Some(true) => return Some(true),
+                Some(false) => {}
+                None => unsure = true,
+            }
+        }
+        if unsure { None } else { Some(false) }
     }
 
     /// Whether these mana units (each a set of colors) can pay `m`: enough units, and Hall's
@@ -1015,4 +1256,114 @@ impl Game {
             _ => m,
         })
     }
+}
+
+/// A source tapped for mana in `afford` (its {T} abilities share one tap): the source, the colors and
+/// units of its free mana, and its filters (colors, units, the filter's own mana cost).
+type Tapped = (ObjectId, u8, u32, Vec<Filter>);
+
+/// Another use of a source's tap: a filter (colors, units, its own mana cost, paid first), or mana that
+/// may pay only a filter's cost (no cost; `false`: not for what is being paid, 106.6).
+type Filter = (u8, u32, tcg_ir::ManaCost, bool);
+
+/// The index of `o`'s entry in `tapped`, added when missing.
+fn tap_slot(tapped: &mut Vec<Tapped>, o: ObjectId) -> usize {
+    match tapped.iter().position(|x| x.0 == o) {
+        Some(i) => i,
+        None => {
+            tapped.push((o, 0, 0, Vec::new()));
+            tapped.len() - 1
+        }
+    }
+}
+
+/// Any color, any amount: what `mana_bound_of` says of what it can't read.
+const ANY_MANA: (u8, Option<u32>) = (0x3f, None);
+
+/// Whether these statements only add mana (in `if`, `for each`, `may`…): nothing they do first changes
+/// what an amount, a condition or a color reads.
+fn only_adds_mana(stmts: &[Stmt]) -> bool {
+    stmts.iter().all(|s| match s {
+        Stmt::Verb(Verb::AddMana { .. }) => true,
+        Stmt::If { then, otherwise, .. } => only_adds_mana(then) && only_adds_mana(otherwise),
+        Stmt::ForEach { body, .. } | Stmt::May { body, .. } | Stmt::Together(body) => only_adds_mana(body),
+        Stmt::As { stmt, .. } => only_adds_mana(core::slice::from_ref(stmt)),
+        _ => false,
+    })
+}
+
+/// `Game::mana_bound` of these statements (a mana ability's, or a triggered mana ability's effect).
+/// Amounts, conditions and colors are read as they are now only when the statements do nothing but
+/// add mana: Empowered Autogenerator puts a charge counter on itself, then adds a mana for each (none
+/// on it now, one by then: read now, the bound said it made nothing, and Lightning Bolt wasn't
+/// offered; the XMage ratchet).
+fn mana_bound_of(g: &Game, ctx: Ctx, stmts: &[Stmt]) -> (u8, Option<u32>) {
+    mana_bound_in(g, ctx, stmts, only_adds_mana(stmts))
+}
+
+fn mana_bound_in(g: &Game, ctx: Ctx, stmts: &[Stmt], now: bool) -> (u8, Option<u32>) {
+    let mana_bound_of = |g: &Game, ctx: Ctx, stmts: &[Stmt]| mana_bound_in(g, ctx, stmts, now);
+    let reads = |x: &dyn core::fmt::Debug| !now || alloc::format!("{x:?}").contains("Var(");
+    let mut mask = 0u8;
+    let mut units = Some(0u32);
+    let mut add = |(m, n): (u8, Option<u32>)| {
+        mask |= m;
+        units = units.zip(n).map(|(a, b)| a.saturating_add(b));
+    };
+    for s in stmts {
+        match s {
+            Stmt::Verb(Verb::AddMana { mana, times, .. }) => {
+                let (bits, each) = match mana {
+                    ManaSpec::OneOf(cs) => (cs.iter().fold(0u8, |m, &c| m | 1 << c), 1),
+                    ManaSpec::Exactly(m) => {
+                        let colored = (0..5).filter(|&c| m.colored[c] > 0).fold(0u8, |x, c| x | 1 << c);
+                        let colorless = if m.generic + m.colorless > 0 { 1 << 5 } else { 0 };
+                        (colored | colorless, m.generic + m.colorless + m.colored.iter().sum::<u32>())
+                    }
+                    // (Only in a triggered mana ability: no activation produces it.)
+                    ManaSpec::TappedFor(_) => (0, 0),
+                    spec if reads(spec) => (0x3f, 1),
+                    ManaSpec::CouldProduce { of, colors } => {
+                        (g.could_produce(&g.eval(ctx, &[], of).objects(), *colors), 1)
+                    }
+                    ManaSpec::Colors(args) => (g.colors_mask(ctx, args), 1),
+                    ManaSpec::Identity(who) => (g.commander_identity(&g.eval(ctx, &[], who).players()), 1),
+                };
+                let times = match times {
+                    None => Some(1),
+                    Some(t) if reads(t) => None,
+                    Some(t) => Some(g.eval(ctx, &[], t).int().max(0) as u32),
+                };
+                add((bits, times.map(|k| k * each)));
+            }
+            // The branch its condition takes now, when it reads no binding (Thriving Moor: its chosen
+            // color; the union of every branch made it any color); else either.
+            Stmt::If { cond, then, otherwise } if !reads(cond) => {
+                add(mana_bound_of(g, ctx, if g.eval(ctx, &[], cond).truthy() { then } else { otherwise }));
+            }
+            Stmt::If { then, otherwise, .. } => {
+                let (a, b) = (mana_bound_of(g, ctx, then), mana_bound_of(g, ctx, otherwise));
+                add((a.0 | b.0, a.1.zip(b.1).map(|(x, y)| x.max(y))));
+            }
+            Stmt::ForEach { over, body, .. } => {
+                let n = if reads(over) {
+                    None
+                } else {
+                    match g.eval(ctx, &[], over) {
+                        Value::Int(n) => Some(n.max(0) as u32),
+                        Value::Players(v) => Some(v.len() as u32),
+                        Value::Objects(v) => Some(v.len() as u32),
+                        _ => None,
+                    }
+                };
+                let (m, k) = mana_bound_of(g, ctx, body);
+                add((m, k.zip(n).map(|(k, n)| k.saturating_mul(n))));
+            }
+            Stmt::As { stmt, .. } => add(mana_bound_of(g, ctx, core::slice::from_ref(stmt))),
+            Stmt::May { body, .. } | Stmt::Together(body) => add(mana_bound_of(g, ctx, body)),
+            other if alloc::format!("{other:?}").contains("AddMana") => add(ANY_MANA),
+            _ => {}
+        }
+    }
+    (mask, units)
 }

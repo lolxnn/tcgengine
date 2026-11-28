@@ -267,14 +267,11 @@
   (assert has A "Grizzly Bears" "flying" yes)
   (assert has A "Grizzly Bears" "flying" no)
   (stop 1 postcombat-main))
-; A reduction of generic mana doesn't reduce the colored part (118.7a).
+; A reduction of generic mana doesn't reduce the colored part (118.7a): with only Islands the {R} can't
+; be paid, and the ability isn't offered (v0.5 §5.8.3); with a Mountain it is.
 (test "Sokenzan, Crucible of Defiance: five legendary creatures leave {R}; the Spirits' haste ends"
   (player A (hand "Sokenzan, Crucible of Defiance" "Mountain") (battlefield "Isamaru, Hound of Konda" "Omnath, Locus of Rage" "Krenko, Tin Street Kingpin" "Tataru Taru" "Etali, Primal Conqueror" "Island" "Island"))
   (player B)
-  (action 1 precombat-main A activate "{R}, {3}, Discard" ())
-  (check 1 precombat-main A (assert hand A "Sokenzan, Crucible of Defiance" 1))
-  (check 1 precombat-main A (assert permanents A "Spirit" 0))
-  (check 1 precombat-main A (assert stack 0))
   (action 1 precombat-main A land "Mountain")
   (action 1 precombat-main A wait)
   (action 1 precombat-main A activate "{R}, {3}, Discard" ())
