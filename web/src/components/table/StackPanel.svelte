@@ -1,9 +1,15 @@
 <script lang="ts">
-  // The stack, while it isn't empty: at the right of the table, centered on the line between the
-  // players. What resolves first (the top, 405.5) is shown large, with who controls it and what it
-  // targets; what is under it in a list, top first. Then the order priority goes round: from the
-  // player who holds it, in turn order (117.3d); when all pass in succession, the top resolves (117.4).
+  // The stack, while it isn't empty: a region of the board (Table.svelte), never over it, resizable like
+  // every region. What resolves first (the top, 405.5) is shown large, with who controls it and what it
+  // targets; what is under it in a list, top first. Then the order priority goes round: from the player
+  // who holds it, in turn order (117.3d); when all pass in succession, the top resolves (117.4).
+  //
+  // Two forms, as the board says (`--stack-axis`, set by its container query): a column beside the
+  // players, scrolling down; on a narrow board a band under them, one line of small cards scrolling
+  // sideways. It fills the region it is given and has no surface of its own.
   import { m } from '#lib/paraglide/messages.js';
+  import { cssValue } from '#lib/kit/cssValue.svelte.ts';
+  import Scroller from '#lib/kit/Scroller.svelte';
   import Card from '../Card.svelte';
   import { game } from '../../lib/game.svelte';
   import { online } from '../../net/online.svelte';
@@ -28,59 +34,43 @@
       .map(who)
       .join(', ');
   });
+
+  let el = $state<HTMLElement>();
+  const axis = cssValue(() => el, '--stack-axis', 'y');
+  const band = $derived(axis.value === 'x');
 </script>
 
 {#if items.length}
-  <!-- The band between the opponents' headers and yours: the panel never covers a life total. -->
-  <div class="dock">
-  <aside class="stack">
-    <h3>{m.stack_title()} · {items.length}</h3>
-    <div class="top">
-      <span class="big"><Card o={items[0]} last={last.has(items[0].id)} /></span>
-      <b>{items[0].name}</b>
-      <span class="by">{by(items[0])}</span>
-    </div>
-    {#if items.length > 1}
-      <ol>
-        {#each items.slice(1) as o (o.key)}
-          <li>
-            <span class="small"><Card {o} last={last.has(o.id)} /></span>
-            <span class="t"><b>{o.name}</b><span class="by">{by(o)}</span></span>
-          </li>
-        {/each}
-      </ol>
-    {/if}
-    {#if order}<div class="order">{m.stack_next({ order })}</div>{/if}
+  <aside class="stack" class:band bind:this={el} aria-label={m.stack_title()}>
+    <Scroller axis={band ? 'x' : 'y'} class="in">
+      <h3>{m.stack_title()} · {items.length}</h3>
+      <div class="top">
+        <span class="big"><Card o={items[0]} last={last.has(items[0].id)} /></span>
+        <span class="t"><b>{items[0].name}</b><span class="by">{by(items[0])}</span></span>
+      </div>
+      {#if items.length > 1}
+        <ol>
+          {#each items.slice(1) as o (o.key)}
+            <li>
+              <span class="small"><Card {o} last={last.has(o.id)} /></span>
+              <span class="t"><b>{o.name}</b><span class="by">{by(o)}</span></span>
+            </li>
+          {/each}
+        </ol>
+      {/if}
+      {#if order}<div class="order">{m.stack_next({ order })}</div>{/if}
+    </Scroller>
   </aside>
-  </div>
 {/if}
 
 <style>
-  /* At the board's right edge (the board is the `board` container: Table.svelte), between the
-     opponents' headers and yours: its insets are a header's height (a control and the pane's
-     padding), so it never covers a life total. */
-  .dock {
-    --clear: calc(var(--control-h) + 3 * var(--sp-2));
-    position: absolute;
-    z-index: 6;
-    inset-inline-end: var(--sp-3);
-    inset-block: var(--clear);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    pointer-events: none;
-  }
   .stack {
-    pointer-events: auto;
-    inline-size: clamp(11rem, 24cqi, 17.5rem);
-    max-block-size: 100%;
-    overflow-y: auto;
-    scrollbar-width: none;
+    display: grid;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+  .stack > :global(.in) {
     padding: var(--sp-3);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-m);
-    background: var(--surface-2);
-    box-shadow: var(--shadow-float);
   }
   h3 {
     margin: 0 0 10px;
@@ -95,16 +85,20 @@
     gap: 4px;
     text-align: center;
   }
-  /* The top object: as large as the panel and the window allow. */
+  /* The top object: the region's width, or a third of the board's height, whichever is less. */
   .big {
     width: 100%;
     display: flex;
     justify-content: center;
     margin-bottom: 6px;
   }
-  /* The top object: the panel's width, or a third of the board's height, whichever is less. */
   .big :global(.card) {
     --card-w: min(100%, 33cqb * 63 / 88);
+  }
+  .t {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
   }
   .top b {
     font-size: 15px;
@@ -132,16 +126,56 @@
     --card-w: 2.75rem;
     flex: none;
   }
-  .t {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-  }
   .order {
     margin-top: 10px;
     padding-top: 10px;
     border-top: 1px solid var(--line);
     color: var(--text-muted);
     font-size: var(--fs-s);
+  }
+
+  /* The band: one line of small cards, top first, then the order; it scrolls sideways. */
+  .band > :global(.in) {
+    --small-w: 2.25rem;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-1) var(--sp-3);
+    white-space: nowrap;
+  }
+  .band > :global(.in > *) {
+    flex: none;
+  }
+  .band h3 {
+    margin: 0;
+  }
+  .band .top {
+    flex-direction: row;
+    text-align: start;
+    gap: var(--sp-2);
+  }
+  .band .big {
+    width: auto;
+    margin: 0;
+  }
+  .band .big :global(.card),
+  .band .small {
+    --card-w: var(--small-w);
+  }
+  .band .top b {
+    font-size: var(--fs-s);
+  }
+  .band ol {
+    flex-direction: row;
+    gap: var(--sp-3);
+    margin: 0;
+    padding: 0 0 0 var(--sp-3);
+    border-top: none;
+    border-inline-start: 1px solid var(--line);
+  }
+  .band .order {
+    margin: 0;
+    padding: 0;
+    border: none;
   }
 </style>

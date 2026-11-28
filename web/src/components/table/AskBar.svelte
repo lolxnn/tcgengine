@@ -2,6 +2,7 @@
   // Beside the hand: what is asked now, and its answers. Cards are clicked on the table; the rest
   // is here (the main answer on Space, passing to the end of the turn, loose options, cards from
   // hidden zones, the cost still owed). The logic is lib/ask.
+  import Scroller from '#lib/kit/Scroller.svelte';
   import SymbolText from '#lib/kit/SymbolText.svelte';
   import Button from '#lib/kit/Button.svelte';
   import ManaCost from '#lib/kit/ManaCost.svelte';
@@ -26,7 +27,7 @@
   const usual = $derived(p ? usualAnswer(p.options) : undefined);
 </script>
 
-<div class="ask">
+<Scroller class="askbar">
   {#if game.history}
     <p>Watching the game<small>Play stops while you watch. ← → step, Space plays. The game continues from where you left it.</small></p>
     <div class="btns"><Button variant="primary" kbd="Esc" onclick={() => game.exitHistory()}>Back to the game</Button></div>
@@ -112,19 +113,18 @@
       </div>
     {/if}
   {/if}
-</div>
+</Scroller>
 
 <style>
-  /* It never shows a scrollbar: what doesn't fit scrolls with the wheel (a long list of options). */
-  .ask {
+  /* One scroll region (kit/Scroller: the game screen's one way to scroll), centered in its region
+     while it fits (`safe`: its top stays reachable when it doesn't). The lists in it don't scroll on
+     their own: one region, not regions inside a region. */
+  :global(.askbar) {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: safe center;
     gap: 10px;
-    min-height: 0;
-    max-height: 100%;
-    overflow-y: auto;
-    scrollbar-width: none;
+    block-size: 100%;
   }
   p {
     margin: 0;
@@ -156,15 +156,10 @@
   .btns > :global(.primary) {
     flex: 2 1 max-content;
   }
-  /* Lists that can be long: at most a share of the game's height (cqb: the game is the
-     container), then they scroll. */
   .opts {
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-1);
-    max-block-size: 22cqb;
-    overflow-y: auto;
-    scrollbar-width: none;
   }
   .cost {
     display: flex;
@@ -185,11 +180,6 @@
     font-size: var(--fs-s);
     color: var(--text-muted);
     font-variant-numeric: tabular-nums;
-  }
-  .pick {
-    max-block-size: 28cqb;
-    overflow-y: auto;
-    scrollbar-width: none;
   }
   .dots i {
     font-style: normal;

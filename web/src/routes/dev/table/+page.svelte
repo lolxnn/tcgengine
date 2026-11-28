@@ -8,7 +8,7 @@
   import Overlays from '../../../components/Overlays.svelte';
   import Table from '../../../components/table/Table.svelte';
   import { game } from '../../../lib/game.svelte';
-  import type { Obj, Player, State } from '../../../lib/types';
+  import type { Obj, Pending, Player, State } from '../../../lib/types';
 
   const IMG = (id: string) => `https://cards.scryfall.io/normal/front/${id[0]}/${id[1]}/${id}.jpg`;
   // Lands have no image here: the card's drawn face (names only), as a card without one shows.
@@ -33,6 +33,10 @@
   const perms = Math.max(0, Math.min(14, Number(q.get('perms') ?? 4)));
   const lands = Math.max(0, Math.min(14, Number(q.get('lands') ?? 5)));
   const commander = q.get('commander') !== '0';
+  // `stack=N`: N spells and abilities on the stack (its place on the board: Table.svelte).
+  const stacked = Math.max(0, Math.min(8, Number(q.get('stack') ?? 0)));
+  // `pool=1`: mana in every pool (the header's mana line takes room: PlayerHeader.svelte).
+  const pool = q.get('pool') === '1' ? [1, 2, 0, 1, 3, 1] : [0, 0, 0, 0, 0, 0];
 
   let n = 0;
   const obj = (seat: number, name: string, img: string, types: string, pt?: [number, number], tapped = false): Obj => ({
@@ -73,7 +77,7 @@
       life: commander ? 40 : 20,
       library: 60,
       lost: false,
-      pool: [0, 0, 0, 0, 0, 0],
+      pool: [...pool],
       counters: [],
       hand: s === 0 ? CREATURES.slice(0, 7).map(([name, id, p, t]) => obj(0, name, IMG(id), 'Creature', [p, t])) : [],
       graveyard: [],
@@ -84,6 +88,28 @@
     });
   }
 
+  // The stack, bottom first: creature spells of the players in turn, the top one targeting a creature.
+  const stack: Obj[] = Array.from({ length: stacked }, (_, i) => {
+    const [name, id, p, t] = CREATURES[(i * 5 + 2) % CREATURES.length];
+    return obj(i % seats, name, IMG(id), 'Creature', [p, t]);
+  });
+  const target = battlefield.find((o) => o.power !== null);
+  if (stack.length && target) stack[stack.length - 1].targets = [target.id];
+
+  // Typed, unlike the rest of this made-up state: a field the page starts reading fails the type check
+  // here instead of breaking this page (as `about` once did).
+  const pending: Pending = {
+    decider: 0,
+    for: 0,
+    kind: 'Priority',
+    type: 'priority',
+    cards: [],
+    options: [{ i: 0, label: 'Pass priority', cat: 'pass', obj: null, num: null, to: null }],
+    frame: null,
+    select: null,
+    about: [],
+  };
+
   const state = {
     turn: 5,
     active: 0,
@@ -91,17 +117,9 @@
     outcome: null,
     players,
     battlefield,
-    stack: [],
+    stack,
     exile: [],
-    pending: {
-      decider: 0,
-      for: 0,
-      kind: 'Priority',
-      type: 'priority',
-      cards: [],
-      options: [{ i: 0, label: 'Pass priority', cat: 'pass', obj: null, num: null }],
-      frame: null,
-    },
+    pending,
     log: [],
     why: {},
     owed: '',

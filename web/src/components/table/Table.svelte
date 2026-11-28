@@ -1,14 +1,18 @@
 <script lang="ts">
-  // The game screen (docs/architectures/web.md §6): the whole window is the table. The top bar;
-  // the opponents across the top in panes side by side; you below; your hand and what is asked
-  // at the bottom. Every border between panes is a handle (lib/table: kept in this browser), and
-  // everything inside a pane is sized from it. The log and the menu open in a side panel.
+  // The game screen (docs/architectures/web.md §6): the whole window is the table. The top bar; the
+  // opponents across the top in panes side by side; you below; the stack beside you all while it isn't
+  // empty; your hand and what is asked at the bottom; the log or the menu docked beside it all.
+  //
+  // Every region is a region of a `Split` (kit): a handle between each two, the shares kept in this
+  // browser (lib/table), the floors below in CSS (web.md §6.4, "The table's regions"). One surface.
   //
   // The animations and effects find things by data attributes: `[data-board]` around the table,
   // `[data-key]`/`[data-id]` on cards, `[data-zone]` on zones, `[data-life]` on life totals.
   import { m } from '#lib/paraglide/messages.js';
+  import { cssValue } from '#lib/kit/cssValue.svelte.ts';
   import Panel from '#lib/kit/Panel.svelte';
-  import Splitter from '#lib/kit/Splitter.svelte';
+  import Scroller from '#lib/kit/Scroller.svelte';
+  import Split from '#lib/kit/Split.svelte';
   import AskBar from './AskBar.svelte';
   import Hand from './Hand.svelte';
   import Seat from './Seat.svelte';
@@ -21,7 +25,7 @@
   import WatchBar from '../WatchBar.svelte';
   import EnginePanel from '../EnginePanel.svelte';
   import { game } from '../../lib/game.svelte';
-  import { table } from '../../lib/table.svelte';
+  import { table, type Shares } from '../../lib/table.svelte';
   import { ui } from '../../lib/ui.svelte';
   import type { Seat as SeatN } from '../../lib/types';
 
@@ -29,164 +33,224 @@
   // The last action's objects pulse.
   const last = $derived(new Set(s?.recent?.at(-1)?.ids ?? []));
   const me = $derived(game.bottom);
-  const opponents = $derived(s ? (s.players.map((_, i) => i as SeatN).filter((i) => i !== me)) : []);
-  const shares = $derived(table.shares(opponents.length));
-  // Each opponent's share of the row (its handles), but never narrower than a readable pane: when
-  // they can't all have that, the row scrolls, one opponent per view (web.md §6.4).
-  const columns = $derived(shares.map((x) => `minmax(min(100%, 22rem), ${x}fr)`).join(' var(--handle) '));
+  const opponents = $derived(s ? s.players.map((_, i) => i as SeatN).filter((i) => i !== me) : []);
   // The hand shown: yours; at a shared screen, the one of whoever decides now.
   const handSeat = $derived<SeatN>(
     !s || game.remote ? me : s.pending && !game.isComputer(s.pending.decider) ? s.pending.decider : me,
   );
 
-  let height = $state(0);
-  let field = $state<HTMLElement>();
-  let opps = $state<HTMLElement>();
   let side = $state<'log' | 'menu' | null>(null);
   const toggle = (k: 'log' | 'menu') => (side = side === k ? null : k);
+  // Docked beside the table, or a bottom sheet over it: CSS decides (`--side`, by the game's width).
+  let mainEl = $state<HTMLElement>();
+  const sideForm = cssValue(() => mainEl, '--side', 'docked');
+  const docked = $derived(!!side && !!s && sideForm.value === 'docked');
+
+  // Each split's shares and how they change: one place for all of them.
+  const split = (name: string) => ({
+    shares: table.split(name),
+    onchange: (x: Shares) => table.set(name, x),
+    ondone: () => table.save(),
+  });
+  const oppsName = $derived(`opps${opponents.length}`);
 </script>
 
-<!-- The game's grid (web.md §6.4): the top bar; the board, and a docked panel beside it when one is
-     open; the hand's handle and row; history's or watching's bar; the engine. Only the board gives
-     way. The grid is a size container: everything in it sizes from it, not from the window. -->
-<div class="game" class:docked={!!side && !!s} style:--hand={table.hand} bind:clientHeight={height}>
-<section
-  id="board"
-  class="table"
-  data-board
-  class:paying={!!s?.owed}
->
-  {#if s}
-    <TopBar onlog={() => toggle('log')} onmenu={() => toggle('menu')} />
-    <div class="field" bind:this={field} style:grid-template-rows="minmax(0, {table.opp}fr) var(--handle) minmax(0, {1 - table.opp}fr)">
-      <div class="opps" class:many={opponents.length > 1} bind:this={opps} style:grid-template-columns={columns}>
-        {#each opponents as seat, i (seat)}
-          {#if i}
-            <Splitter
-              axis="x"
-              label={m.table_resize_cols()}
-              onmove={(d) => table.moveColumn(opponents.length, i - 1, d, opps?.clientWidth ?? 1000)}
-              ondone={() => table.save()}
-            />
-          {/if}
-          <Seat {seat} {last} />
-        {/each}
-      </div>
-      <Splitter axis="y" label={m.table_resize_rows()} onmove={(d) => table.moveOpponents(d, field?.clientHeight ?? 800)} ondone={() => table.save()} />
-      <div class="mine">
-        <Seat seat={me} mine {last} />
-      </div>
-      <StackPanel {last} />
-    </div>
-    <Splitter axis="y" label={m.table_resize_hand()} onmove={(d) => table.moveHand(d, height || 800)} ondone={() => table.save()} />
-    <!-- The hand and the question side by side while both have room for their content, the
-         question under the hand when not: the row wraps by itself. -->
-    <div class="handrow">
-      <div class="hand"><Hand seat={handSeat} {last} /></div>
-      <div class="ask"><AskBar /></div>
-    </div>
-  {:else if game.loading}
-    <div class="empty"><div class="spinner"></div><p>Loading the engine…</p></div>
-  {:else}
-    <div class="empty"><AskBar /></div>
-  {/if}
-</section>
-
-{#if side && s}
-  <div class="side">
-    <Panel title={side === 'log' ? m.sheet_tab_log() : m.sheet_tab_menu()} onclose={() => (side = null)}>
-      {#if side === 'log'}
-        <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-        <div class="spark" title="Life totals (S for the full chart)" onclick={() => (ui.summary = true)}>
-          <LifeChart points={game.life} height={46} />
-        </div>
-        <Log />
-      {:else}
-        <Settings />
-      {/if}
-    </Panel>
+<!-- The game's grid: the main area (the table, and the docked panel beside it), then history's or
+     watching's bar and the engine, rows of the grid, never over it. A size container: everything in
+     it sizes from it, not from the window. -->
+<div class="game">
+  <div class="main" bind:this={mainEl}>
+    <Split class="cols" regions={docked ? ['table', 'side'] : ['table']} axis="x" label={m.table_resize_side()} {...split('game')}>
+      {#snippet region(id)}
+        {#if id === 'table'}{@render tableArea()}{:else}{@render sidePanel()}{/if}
+      {/snippet}
+    </Split>
+    {#if side && s && !docked}{@render sidePanel()}{/if}
   </div>
-{/if}
-
-<!-- History's and watching's bars, and the engine: rows of the grid, never over it. -->
-{#if s && game.history}
-  <div class="bar"><HistoryBar /></div>
-{:else if s && game.watch}
-  <div class="bar"><WatchBar /></div>
-{/if}
-{#if ui.engineOpen && s && !game.history}
-  <div class="engine"><EnginePanel /></div>
-{/if}
+  {#if s && game.history}
+    <div class="bar"><HistoryBar /></div>
+  {:else if s && game.watch}
+    <div class="bar"><WatchBar /></div>
+  {/if}
+  {#if ui.engineOpen && s && !game.history}
+    <div class="engine"><EnginePanel /></div>
+  {/if}
 </div>
 
+{#snippet tableArea()}
+  <section id="board" class="table" data-board class:paying={!!s?.owed}>
+    {#if s}
+      <TopBar onlog={() => toggle('log')} onmenu={() => toggle('menu')} />
+      <Split class="rows" regions={['board', 'hand']} axis="y" label={m.table_resize_hand()} {...split('main')}>
+        {#snippet region(id)}
+          {#if id === 'board'}{@render board()}{:else}{@render handRow()}{/if}
+        {/snippet}
+      </Split>
+    {:else if game.loading}
+      <div class="empty"><div class="spinner"></div><p>Loading the engine…</p></div>
+    {:else}
+      <div class="empty"><AskBar /></div>
+    {/if}
+  </section>
+{/snippet}
+
+<!-- The board: the players, and the stack beside them while it isn't empty (a band under them on a
+     narrow board). A size container (`board`). -->
+{#snippet board()}
+  <div class="board">
+    <Split class="boardsplit" regions={s?.stack.length ? ['players', 'stack'] : ['players']} axis="x" label={m.table_resize_stack()} {...split('board')}>
+      {#snippet region(id)}
+        {#if id === 'players'}
+          <Split class="players" regions={['opps', 'mine']} axis="y" label={m.table_resize_rows()} {...split('players')}>
+            {#snippet region(r)}
+              {#if r === 'mine'}
+                <Seat seat={me} mine {last} />
+              {:else if opponents.length === 1}
+                <Seat seat={opponents[0]} {last} />
+              {:else}
+                <!-- Side by side; where the board can't give each a readable pane, the row scrolls,
+                     one opponent per view, with a dot each where the browser draws scroll markers. -->
+                <Scroller axis="x" snap class="opps">
+                  <Split class="oppsplit" regions={opponents.map((o) => `o${o}`)} axis="x" label={m.table_resize_cols()} {...split(oppsName)}>
+                    {#snippet region(o)}<Seat seat={Number(o.slice(1)) as SeatN} {last} />{/snippet}
+                  </Split>
+                </Scroller>
+              {/if}
+            {/snippet}
+          </Split>
+        {:else}
+          <StackPanel {last} />
+        {/if}
+      {/snippet}
+    </Split>
+  </div>
+{/snippet}
+
+<!-- Your hand and the question, side by side (one under the other when narrow). -->
+{#snippet handRow()}
+  <div class="handrow">
+    <Split class="handsplit" regions={['hand', 'ask']} axis="x" label={m.table_resize_ask()} {...split('handrow')}>
+      {#snippet region(id)}
+        {#if id === 'hand'}<div class="hand"><Hand seat={handSeat} {last} /></div>{:else}<div class="ask"><AskBar /></div>{/if}
+      {/snippet}
+    </Split>
+  </div>
+{/snippet}
+
+{#snippet sidePanel()}
+  <Panel title={side === 'log' ? m.sheet_tab_log() : m.sheet_tab_menu()} onclose={() => (side = null)}>
+    {#if side === 'log'}
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+      <div class="spark" title="Life totals (S for the full chart)" onclick={() => (ui.summary = true)}>
+        <LifeChart points={game.life} height={46} />
+      </div>
+      <Log />
+    {:else}
+      <Settings />
+    {/if}
+  </Panel>
+{/snippet}
+
 <style>
-  /* The window, less the device's unsafe edges. A size container named `game`: what is inside
-     sizes from it (cqi, cqb, container queries), never from the window. */
+  /* The window, less the device's unsafe edges. A size container named `game`: what is inside sizes
+     from it (cqi, cqb, container queries), never from the window. One surface. */
   .game {
+    /* A player's pane at least: the header's line (a short pane always has the line:
+       PlayerHeader.svelte) and a row of small cards. */
+    --pane-floor: 5rem;
     container: game / size;
     block-size: 100dvh;
     display: grid;
-    grid-template:
-      'table side' minmax(0, 1fr)
-      'bar   bar' auto
-      'engine engine' auto
-      / minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto auto;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-    background: var(--surface-0);
+    background: var(--surface-1);
     overflow: hidden;
   }
-  /* The top bar, the board (it gives way), the hand's handle and row (as tall as the hand's share
-     of the game, more if the question wraps under it). */
-  .table {
-    grid-area: table;
+  .main {
+    --side: docked;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
     min-block-size: 0;
-    min-inline-size: 0;
   }
-  /* A docked panel: beside the table, the table giving it room (its cards shrink by their own
-     containers). Where the game is too narrow to share, the panel is a bottom sheet instead
-     (kit/Panel.svelte asks its container). */
-  .side {
-    grid-area: side;
-    display: grid;
-    min-block-size: 0;
+  /* A game too narrow to share its width with the docked panel (three panels' width): the panel is a
+     bottom sheet over it (kit/Panel.svelte, the same width), and no region. */
+  @container game (inline-size < 66rem) {
+    .main {
+      --side: sheet;
+    }
   }
   .bar {
-    grid-area: bar;
     container: bar / inline-size;
   }
   .engine {
-    grid-area: engine;
     block-size: 44cqb;
   }
-  /* The board: a size container (`board`) for what floats on it (the stack). */
-  .field {
+  /* The top bar over the board and the hand row. */
+  .table {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+  .board {
     container: board / size;
     position: relative;
     display: grid;
-    min-height: 0;
+    min-block-size: 0;
   }
-  /* The opponents side by side; when the board can't give each a readable pane, the row scrolls
-     sideways, snapping one opponent into view at a time, with a dot per opponent where the browser
-     draws scroll markers (`::scroll-marker`; elsewhere the row simply scrolls). */
-  .opps {
-    display: grid;
-    min-height: 0;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+
+  /* The floors: what each region needs at least (web.md §6.4, "The table's regions"). */
+  /* The table: a pane's worth beside the panel (never more than the game: alone, it is all of it);
+     the panel: its controls and a column of the log. */
+  .main :global(.cols) {
+    --floor-table: min(100%, 24rem);
+    --floor-side: 16rem;
   }
-  .opps > :global(.pane) {
-    scroll-snap-align: start;
+  /* The board: the opponents' and your floors and the handle; the hand row: what the question needs
+     (its content's height: the main answer is never out of sight), and a line of small cards. */
+  .table :global(.rows) {
+    --floor-board: calc(2 * var(--pane-floor) + var(--handle));
+    --floor-hand: min-content;
   }
-  .opps.many {
+  /* The players: a pane's worth of width; the stack: a card (the board's unit) and its padding. The
+     stack scrolls down (`--stack-axis`, StackPanel.svelte). */
+  .board :global(.boardsplit) {
+    --floor-players: 20rem;
+    --floor-stack: 9rem;
+    --stack-axis: y;
+  }
+  .board :global(.players) {
+    --floor-opps: var(--pane-floor);
+    --floor-mine: var(--pane-floor);
+  }
+  /* A board too narrow for a column beside the players (20rem and a stack's 9rem, and room to see the
+     battlefields: under 36rem, a phone held upright): the stack is a band under them, one line of
+     small cards (StackPanel.svelte), resizable the same. */
+  @container board (inline-size < 36rem) {
+    /* A floor is along the split's axis: here heights (the players: two panes and their handle). */
+    .board :global(.boardsplit) {
+      --split-axis: y;
+      --floor-players: calc(2 * var(--pane-floor) + var(--handle));
+      --floor-stack: 4rem;
+      --stack-axis: x;
+    }
+  }
+  /* Each opponent a readable pane at least (or the whole row, if narrower): beyond that the row
+     scrolls, snapping one opponent into view at a time. */
+  /* 18rem: the header's line (the name 4.5rem, the life, five zones) and a battlefield to read. */
+  .board :global(.oppsplit) {
+    --floor: min(100%, 18rem);
+    block-size: 100%;
+  }
+  .board :global(.opps) {
     scroll-marker-group: after;
     anchor-name: --opps;
+    container-type: scroll-state;
   }
-  /* The dots along the bottom edge of the opponents' row (anchored to it). */
-  .opps.many::scroll-marker-group {
+  .board :global(.oppsplit > .region) {
+    scroll-snap-align: start;
+  }
+  /* A dot per opponent along the row's bottom edge, only while the row scrolls (a scroll-state query). */
+  .board :global(.opps::scroll-marker-group) {
     position: absolute;
     position-anchor: --opps;
     left: anchor(left);
@@ -198,59 +262,55 @@
     padding-block: var(--sp-1);
     pointer-events: none;
   }
-  /* A dot per opponent only while the row scrolls (a scroll-state container query: every opponent
-     in view needs no dots). */
-  .opps.many {
-    container-type: scroll-state;
-  }
-  .opps.many > :global(.pane)::scroll-marker {
+  .board :global(.oppsplit > .region::scroll-marker) {
     content: none;
   }
   @container scroll-state(scrollable: inline) {
-    .opps.many > :global(.pane)::scroll-marker {
+    .board :global(.oppsplit > .region::scroll-marker) {
       content: '';
     }
   }
-  .opps.many > :global(.pane)::scroll-marker {
+  .board :global(.oppsplit > .region::scroll-marker) {
     inline-size: var(--sp-2);
     block-size: var(--sp-2);
     border-radius: 50%;
     background: var(--text-muted);
     pointer-events: auto;
   }
-  .opps.many > :global(.pane)::scroll-marker:target-current {
+  .board :global(.oppsplit > .region::scroll-marker:target-current) {
     background: var(--accent);
   }
-  .mine {
-    position: relative;
-    display: grid;
-    min-height: 0;
-  }
-  /* The hand takes what the question leaves; when the row can't hold both at their content's
-     least (the hand's few cards, the question's longest button), the question wraps under the
-     hand, the whole width. The hand is a share of the game's height (its handle). */
+
+  /* The hand row: the hand (a few cards' width at least) and the question (its longest answer). */
+  /* An inline-size container (its query is on width): its content's height stays its own, so the
+     hand row's floor can be what the question needs. */
   .handrow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: var(--sp-2) var(--sp-4);
-    padding: var(--sp-2) var(--sp-3) var(--sp-2);
-    background: var(--surface-1);
+    container: handrow / inline-size;
+    display: grid;
     min-block-size: 0;
-    overflow: hidden;
+    border-block-start: 1px solid var(--line);
   }
-  /* The question keeps its own width (room for its answers on one line); the hand takes the rest,
-     down to a few cards' width, below which the question goes under it. */
-  .hand {
-    flex: 1 1 18rem;
-    min-inline-size: 0;
-    block-size: max(5.5rem, var(--hand) * 100cqb);
+  .handrow :global(.handsplit) {
+    --floor-hand: 12rem;
+    --floor-ask: min-content;
   }
+  /* A row too narrow for both (the hand's 12rem and a question's buttons: under 36rem): the question
+     under the hand, the whole width. */
+  @container handrow (inline-size < 36rem) {
+    .handrow :global(.handsplit) {
+      --split-axis: y;
+      --floor-hand: 4rem;
+    }
+  }
+  .hand,
   .ask {
-    flex: 0 1 26rem;
+    display: grid;
+    align-items: center;
     min-inline-size: 0;
+    min-block-size: 0;
+    padding: var(--sp-2) var(--sp-3);
   }
+
   /* Paying a cost: the mana sources outlined. */
   .paying :global(.card.mana-only) {
     box-shadow: 0 0 0 2px var(--accent);

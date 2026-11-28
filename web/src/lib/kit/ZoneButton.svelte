@@ -1,9 +1,11 @@
 <script lang="ts">
   // A zone of cards as a button: its icon, its top card when that is public (an empty slot when the
   // zone is empty), and its count (or what stands for it: a commander's tax). Its name is the
-  // tooltip. In a narrow container the thumbnail goes (icon and count stay).
+  // tooltip. `variant`: `box`, a control with the top card's thumbnail; `bare`, the icon and the count
+  // only, its box showing on hover and focus (a player's header, where every pixel is the board's).
   //
   //   <ZoneButton icon="grave" label={m.zone_graveyard()} thumb={top?.img} count={9} onclick={open} />
+  //   <ZoneButton variant="bare" icon="hand" label={m.zone_hand()} count={7} />
   import type { HTMLButtonAttributes } from 'svelte/elements';
   import Icon, { type IconName } from './Icon.svelte';
 
@@ -14,8 +16,10 @@
     thumb,
     active = false,
     zone,
+    variant = 'box',
     ...rest
   }: HTMLButtonAttributes & {
+    variant?: 'box' | 'bare';
     icon: IconName;
     label: string;
     count: number | string;
@@ -28,9 +32,9 @@
   } = $props();
 </script>
 
-<button type="button" {...rest} class="zb" class:active data-zone={zone} title={label} aria-label="{label}: {count}">
+<button type="button" {...rest} class="zb {variant}" class:active data-zone={zone} title={label} aria-label="{label}: {count}">
   <Icon name={icon} size={16} />
-  {#if thumb !== undefined}
+  {#if thumb !== undefined && variant === 'box'}
     {#if thumb}<img class="thumb" src={thumb} alt="" loading="lazy" />{:else}<span class="thumb none"></span>{/if}
   {/if}
   <b>{count}</b>
@@ -83,11 +87,15 @@
     font-variant-numeric: tabular-nums;
     min-width: 1ch;
   }
-  /* A narrow container (a pane): no thumbnails. */
-  /* A narrow container (a pane that stacks its header: PlayerHeader.svelte): icon and count only. */
-  @container (inline-size < 34rem) {
-    .thumb {
-      display: none;
-    }
+  /* Bare: the icon and the count, a line of text's height; the box on hover and focus. */
+  .bare {
+    block-size: 1.5rem;
+    padding: 0 3px;
+    gap: 2px;
+    border-color: transparent;
+    background: none;
+  }
+  .bare b {
+    font-size: var(--fs-s);
   }
 </style>

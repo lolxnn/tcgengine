@@ -9,19 +9,20 @@
   import { fly } from 'svelte/transition';
   import { m } from '#lib/paraglide/messages.js';
   import { useKeys } from './keys.svelte';
+  import Scroller from './Scroller.svelte';
   import { duration } from './motion';
 
   let {
     title = '',
     side = 'right',
-    width = '22rem',
+    width,
     onclose,
     footer,
     children,
   }: {
     title?: string;
     side?: 'left' | 'right';
-    /** Its width when docked, a CSS length (a third of its container at most). */
+    /** Its width when docked and nothing gives it one, a CSS length (else it fills its area). */
     width?: string;
     onclose?: () => void;
     footer?: Snippet;
@@ -55,15 +56,15 @@
       {/if}
     </header>
   {/if}
-  <div class="body">{@render children()}</div>
+  <Scroller class="body">{@render children()}</Scroller>
   {#if footer}<footer>{@render footer()}</footer>{/if}
 </aside>
 
 <style>
-  /* Docked: it fills the area its parent gives it (web.md §6.4: a column of the game's grid), as
-     wide as `width` but never more than a third of its container, a line on the board's side. */
+  /* Docked: it fills the area its parent gives it (web.md §6.4: a region of a Split, its width the
+     player's), a line on the board's side; `width` only where nothing gives it one (/dev/kit). */
   .panel {
-    inline-size: min(var(--w), 34cqi);
+    inline-size: var(--w, 100%);
     block-size: 100%;
     min-block-size: 0;
     display: flex;
@@ -104,10 +105,8 @@
     color: var(--text);
     border-color: var(--line);
   }
-  .body {
+  .panel > :global(.body) {
     flex: 1;
-    min-height: 0;
-    overflow: auto;
     padding: var(--sp-3) var(--sp-4);
   }
   footer {

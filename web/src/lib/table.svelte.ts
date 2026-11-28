@@ -1,70 +1,58 @@
-// The table's panes (components/table/): how much of the board the opponents take, the hand's
-// height, and each opponent's share of their row. Changed by the splitters, kept in this browser.
-// Shares are per number of opponents, so a two-player layout and a Commander one each keep theirs.
+// The table's regions (components/table/, kit/Split.svelte): each split's shares, changed by its handles
+// and kept in this browser. A share is the player's; how small a region may get is CSS (its floor), never
+// a number here (docs/architectures/web.md §6.4, "The table's regions"). The opponents' row keeps a split
+// per number of opponents, so a two-player layout and a Commander one each keep theirs.
 
 const KEY = 'tcg-table';
 
+/** A split's shares, by region. */
+export type Shares = Record<string, number>;
+
 interface Saved {
-  v: 2;
-  /** The opponents' row, as a share of the board's height (the rest is yours). */
-  opp: number;
-  /** The hand's height, as a share of the game's (web.md §6.4: every window keeps the board and
-   * the hand in proportion). */
-  hand: number;
-  /** Each opponent's share of their row, by the number of opponents. */
-  cols: Record<string, number[]>;
+  v: 3;
+  splits: Record<string, Shares>;
 }
 
-const DEFAULTS: Saved = { v: 2, opp: 0.46, hand: 0.2, cols: {} };
+/** The layout the page starts with. */
+const DEFAULTS: Record<string, Shares> = {
+  // The table and the docked panel (log, menu), side by side.
+  game: { table: 0.74, side: 0.26 },
+  // The board over the hand row.
+  main: { board: 0.8, hand: 0.2 },
+  // The players and the stack (a column; a band on a narrow board).
+  board: { players: 0.78, stack: 0.22 },
+  // The opponents over you.
+  players: { opps: 0.46, mine: 0.54 },
+  // Your hand and the ask bar.
+  handrow: { hand: 0.68, ask: 0.32 },
+};
 
-function load(): Saved {
+function load(): Record<string, Shares> {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null');
     // Another version's layout (or none): the defaults.
-    if (raw?.v === 2) return { ...DEFAULTS, ...raw };
+    if (raw?.v === 3) return { ...structuredClone(DEFAULTS), ...raw.splits };
   } catch {
     // No storage.
   }
-  return { ...DEFAULTS };
+  return structuredClone(DEFAULTS);
 }
 
 class Table {
-  #saved = load();
-  opp = $state(this.#saved.opp);
-  hand = $state(this.#saved.hand);
-  cols = $state<Record<string, number[]>>(this.#saved.cols);
+  splits = $state<Record<string, Shares>>(load());
 
-  /** The shares of `n` opponents (equal until changed). */
-  shares(n: number): number[] {
-    const c = this.cols[n];
-    return c?.length === n ? c : Array.from({ length: n }, () => 1);
+  /** A split's shares (a missing region's is 1: equal opponents until moved). */
+  split(name: string): Shares {
+    return this.splits[name] ?? {};
   }
 
-  /** The handle after opponent `i` moved by `dx` px, their row being `width` px wide. */
-  moveColumn(n: number, i: number, dx: number, width: number): void {
-    const s = [...this.shares(n)];
-    const total = s.reduce((a, b) => a + b, 0);
-    const d = (dx / width) * total;
-    // The two neighbours keep their sum; neither goes below an eighth of the row.
-    const min = total * 0.12;
-    const pair = s[i] + s[i + 1];
-    s[i] = Math.max(min, Math.min(pair - min, s[i] + d));
-    s[i + 1] = pair - s[i];
-    this.cols = { ...this.cols, [n]: s };
-  }
-
-  moveOpponents(dy: number, height: number): void {
-    this.opp = Math.max(0.18, Math.min(0.72, this.opp + dy / height));
-  }
-
-  /** The hand's handle moved by `dy` px, the game being `height` px tall. */
-  moveHand(dy: number, height: number): void {
-    this.hand = Math.max(0.1, Math.min(0.45, this.hand - dy / height));
+  set(name: string, shares: Shares): void {
+    this.splits = { ...this.splits, [name]: shares };
   }
 
   save(): void {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ v: 2, opp: this.opp, hand: this.hand, cols: this.cols } satisfies Saved));
+      localStorage.setItem(KEY, JSON.stringify({ v: 3, splits: this.splits } satisfies Saved));
     } catch {
       // Not saved.
     }

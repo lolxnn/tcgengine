@@ -1,10 +1,19 @@
 <script lang="ts">
-  // A player in one line: avatar, name and a second line (what marks them: commander damage taken,
-  // poison, other counters; else their commander), their zones, mana pool and life. The zones are
-  // buttons that show the cards; they are where cards fly to and from (`data-zone`).
+  // A player: who they are, their life, their zones (buttons that show the cards; where cards fly to
+  // and from, `data-zone`), their mana and what marks them (commander damage taken, poison, other
+  // counters). It costs what its content needs, never a band (docs/architectures/web.md §6.4, "The
+  // table's regions"): one markup, two forms, as the pane's shape says (`--ph-axis`, set below):
+  // - the line (most panes): the name and a second line (the commander, the marks, what the computer
+  //   is doing), the life, the zones, the mana, side by side; the name gives way first, then what
+  //   doesn't fit goes to a second line (a line never scrolls: a bar under every header was clutter);
+  // - the strip (a pane more than twice as wide as tall: your seat on a desktop): one column at the
+  //   pane's start edge, the avatar (the name, the commander and the marks in its tooltip), the life,
+  //   one zone a line, the mana, the marks as short badges; it scrolls down if the pane is shorter.
   import { m } from '#lib/paraglide/messages.js';
   import Avatar from '#lib/kit/Avatar.svelte';
+  import { cssValue } from '#lib/kit/cssValue.svelte.ts';
   import ManaPool from '#lib/kit/ManaPool.svelte';
+  import Scroller from '#lib/kit/Scroller.svelte';
   import ZoneButton from '#lib/kit/ZoneButton.svelte';
   import Life from './Life.svelte';
   import { game } from '../../lib/game.svelte';
@@ -30,17 +39,36 @@
       .filter(([, n]) => n > 0),
   );
   const marks = $derived([
-    ...taken.map(([n, d]) => ({ text: m.seat_cmd_damage({ name: n, n: d }), title: m.seat_cmd_damage_title({ name: n }), poison: false })),
-    ...p.counters.map(([k, n]) => ({ text: k === 'poison' ? m.seat_poison({ n }) : `${k} ${n}`, title: '', poison: k === 'poison' })),
-    ...(p.blessed ? [{ text: m.seat_blessing(), title: '', poison: false }] : []),
+    ...taken.map(([n, d]) => ({
+      text: m.seat_cmd_damage({ name: n, n: d }),
+      short: m.seat_cmd_damage_short({ n: d }),
+      title: m.seat_cmd_damage_title({ name: n }),
+      poison: false,
+    })),
+    ...p.counters.map(([k, n]) => ({
+      text: k === 'poison' ? m.seat_poison({ n }) : `${k} ${n}`,
+      short: k === 'poison' ? m.seat_poison_short({ n }) : `${k.slice(0, 3)} ${n}`,
+      title: '',
+      poison: k === 'poison',
+    })),
+    ...(p.blessed ? [{ text: m.seat_blessing(), short: m.seat_blessing_short(), title: m.seat_blessing(), poison: false }] : []),
   ]);
   const intent = $derived(computer && deciding && game.aiSeat === seat ? game.aiIntent : '');
   const second = $derived(intent || (marks.length ? '' : p.commanders.map(([, n]) => n).join(' & ') || (computer ? m.seat_computer() : '')));
+  // Everything about who they are, in one tooltip (the strip shows only the avatar).
+  const about = $derived(
+    [name, p.lost ? m.seat_lost() : '', deciding ? m.seat_deciding() : '', second, ...marks.map((x) => x.text)].filter(Boolean).join(' · '),
+  );
 
   // The command zone: its first commander's card and tax (903.8), or how many objects are there.
   const cmd = $derived(p.command.find((o) => p.commanders.some(([k]) => String(k) === String(o.key))) ?? p.command[0]);
   const tax = $derived(cmd ? (p.commanders.find(([k]) => String(k) === String(cmd.key))?.[2] ?? 0) : 0);
   const castable = $derived(p.command.some((o) => (game.byObj[o.id] ?? []).length > 0));
+
+  // The form: CSS decides by the pane's shape; the scrolling follows it.
+  let el = $state<HTMLElement>();
+  const form = cssValue(() => el, '--ph-axis', 'x');
+  const strip = $derived(form.value === 'y');
 
   function show(ev: MouseEvent, title: string, cards: Obj[]) {
     ev.stopPropagation();
@@ -58,7 +86,9 @@
      (the life total is the keyboard's way to it). -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <header
+  bind:this={el}
   class="ph"
+  class:strip
   class:deciding
   class:active={s.active === seat}
   class:lost={p.lost}
@@ -67,96 +97,102 @@
   onmouseenter={() => aimed && (ui.hoverTarget = 'p' + seat)}
   onmouseleave={() => ui.hoverTarget === 'p' + seat && (ui.hoverTarget = null)}
 >
-  <div class="who">
-    <Avatar {name} initial={game.remote ? '' : String(seat + 1)} />
-    <div class="ident">
-      <span class="n">{name}{#if deciding}<i class="dot" title={m.seat_deciding()}></i>{/if}{#if p.lost}<em>{m.seat_lost()}</em>{/if}</span>
-      <span class="c" title={second || marks.map((x) => x.title || x.text).join(', ')}>
-        {#if second}{second}{:else}{#each marks as mk, i (i)}{#if i}{' · '}{/if}<span class="mk" class:poison={mk.poison} title={mk.title}>{mk.text}</span>{/each}{/if}
-      </span>
-    </div>
-  </div>
-  <ManaPool pool={p.pool} size="1.25rem" />
-  <div class="zones">
-    <ZoneButton
-      icon="library"
-      label={p.top.length ? m.seat_top({ name: p.top[0].name ?? '' }) : m.zone_library()}
-      count={p.library}
-      thumb={p.top.length ? p.top[0].img : undefined}
-      zone="lib{seat}"
-      onclick={(e) => p.top.length && show(e, m.zone_library(), p.top)}
-    />
-    <ZoneButton icon="hand" label={m.zone_hand()} count={p.hand.length} zone="hand{seat}" onclick={(e) => p.hand.some((o) => o.name) && show(e, m.zone_hand(), p.hand)} />
-    <ZoneButton icon="grave" label={m.zone_graveyard()} count={p.graveyard.length} thumb={p.graveyard.at(-1)?.img ?? ''} zone="gy{seat}" onclick={(e) => show(e, m.zone_graveyard(), p.graveyard)} />
-    <ZoneButton icon="exile" label={m.zone_exile()} count={exile.length} thumb={exile.at(-1)?.img ?? ''} zone="exile{seat}" onclick={(e) => show(e, m.zone_exile(), exile)} />
-    {#if p.command.length}
-      <ZoneButton
-        icon="command"
-        label={cmd ? m.zone_command_title({ name: cmd.name ?? '' }) + ' · ' + m.zone_command({ tax }) : m.zone_command({ tax })}
-        count={p.commanders.length ? `+${tax}` : p.command.length}
-        thumb={cmd?.img ?? ''}
-        active={castable}
-        zone="cmd{seat}"
-        onclick={(e) => show(e, m.zone_command({ tax }), p.command)}
-      />
-    {/if}
-  </div>
-  <Life {seat} />
+  {#if strip}
+    <Scroller axis="y" class="in">{@render content()}</Scroller>
+  {:else}
+    <div class="in line">{@render content()}</div>
+  {/if}
 </header>
 
+{#snippet content()}
+    <div class="who" title={about}>
+      <Avatar name={about} initial={game.remote ? '' : String(seat + 1)} size={28} />
+      <span class="ident">
+        <span class="n">{#if deciding}<i class="dot" title={m.seat_deciding()}></i>{/if}{name}{#if p.lost}<em>{m.seat_lost()}</em>{/if}</span>
+        {#if second || marks.length}
+          <span class="c">
+            {#if second}{second}{:else}{#each marks as mk, i (i)}{#if i}{' · '}{/if}<span class="mk" class:poison={mk.poison} title={mk.title}>{mk.text}</span>{/each}{/if}
+          </span>
+        {/if}
+      </span>
+    </div>
+    <Life {seat} />
+    <div class="zones">
+      <ZoneButton
+        variant="bare"
+        icon="library"
+        label={p.top.length ? m.seat_top({ name: p.top[0].name ?? '' }) : m.zone_library()}
+        count={p.library}
+        zone="lib{seat}"
+        onclick={(e) => p.top.length && show(e, m.zone_library(), p.top)}
+      />
+      <ZoneButton variant="bare" icon="hand" label={m.zone_hand()} count={p.hand.length} zone="hand{seat}" onclick={(e) => p.hand.some((o) => o.name) && show(e, m.zone_hand(), p.hand)} />
+      <ZoneButton variant="bare" icon="grave" label={m.zone_graveyard()} count={p.graveyard.length} zone="gy{seat}" onclick={(e) => show(e, m.zone_graveyard(), p.graveyard)} />
+      <ZoneButton variant="bare" icon="exile" label={m.zone_exile()} count={exile.length} zone="exile{seat}" onclick={(e) => show(e, m.zone_exile(), exile)} />
+      {#if p.command.length}
+        <ZoneButton
+          variant="bare"
+          icon="command"
+          label={cmd ? m.zone_command_title({ name: cmd.name ?? '' }) + ' · ' + m.zone_command({ tax }) : m.zone_command({ tax })}
+          count={p.commanders.length ? `+${tax}` : p.command.length}
+          active={castable}
+          zone="cmd{seat}"
+          onclick={(e) => show(e, m.zone_command({ tax }), p.command)}
+        />
+      {/if}
+    </div>
+    <ManaPool variant="counts" pool={p.pool} size="1rem" />
+    {#if marks.length}
+      <span class="marks">
+        {#each marks as mk, i (i)}<span class="badge" class:poison={mk.poison} title={mk.title || mk.text}>{mk.short}</span>{/each}
+      </span>
+    {/if}
+{/snippet}
+
 <style>
-  /* The pane (Seat.svelte) is the container. Wide: one line, who they are on the left, then the
-     mana, the zones and the life. A pane narrower than the line's content: who they are and their
-     life on the first line, the zones under them (and wrapping, if even that is too wide). Beside
-     the battlefield (a long thin pane): a column as wide as the zones in a line. */
+  /* The form, by the pane's shape (the pane is the container: Seat.svelte): where each costs less, a
+     line about 2rem tall (its height) or a strip about 3.5rem wide (its width), so the strip from a
+     pane twice as wide as tall… Read by script for the scroll's axis (`cssValue`). */
   .ph {
+    --ph-axis: x;
     display: grid;
-    grid-template: 'who pool zones life' auto / minmax(0, 1fr) auto auto auto;
-    align-items: center;
-    gap: var(--sp-2) var(--sp-3);
     min-inline-size: 0;
+    min-block-size: 0;
     flex: none;
   }
-  .who {
-    grid-area: who;
+  /* …and only where it fits: 13rem tall (the padding, the avatar 28px, the life 34px, five zones of
+     24px and the gaps: 206px). A shorter pane (a phone's) has the line: a strip there would scroll
+     its zones out of sight. With mana, the strip may still scroll (it comes and goes). */
+  @container pane (aspect-ratio > 2) and (block-size >= 13rem) {
+    .ph {
+      --ph-axis: y;
+    }
+  }
+  .ph > :global(.in) {
     display: flex;
     align-items: center;
     gap: var(--sp-2);
-    min-inline-size: 0;
   }
-  .ph > :global(.pool) {
-    grid-area: pool;
+  /* The line doesn't scroll: what doesn't fit beside the name (cut to 4.5rem first) goes to a second
+     line, the mana first (it comes and goes), then the zones. */
+  .ph > .line {
+    flex-wrap: wrap;
+    gap: 2px var(--sp-1);
   }
-  .ph > :global(.life) {
-    grid-area: life;
+  .line .who {
+    flex: 1 1 4.5rem;
   }
-  .ident {
-    min-inline-size: 0;
-    overflow: hidden;
-  }
-  .n {
+  /* In the line, the name says who (the avatar would repeat it: hidden); it keeps 4.5rem, then is cut
+     short; past that the line scrolls. */
+  .who {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-weight: 600;
-    font-size: var(--fs-l);
-    line-height: 1.15;
-    white-space: nowrap;
+    gap: var(--sp-2);
+    min-inline-size: 4.5rem;
+    flex: 0 1 auto;
   }
-  /* A player a chosen creature can attack: ringed like any target, the pointer says so. */
-  .ph.aimed {
-    border-radius: var(--radius-m);
-    box-shadow: 0 0 0 2px var(--pick);
-    cursor: pointer;
-  }
-  .lost .n {
-    color: var(--text-muted);
-    text-decoration: line-through;
-  }
-  em {
-    font-style: normal;
-    color: var(--danger);
-    font-size: var(--fs-s);
+  .who > :global(.avatar) {
+    display: none;
   }
   .dot {
     width: 7px;
@@ -165,11 +201,26 @@
     background: var(--accent);
     flex: none;
   }
+  .ident {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .n {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .c {
-    display: block;
     color: var(--text-muted);
     font-size: var(--fs-s);
-    line-height: 16px;
+    line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -177,58 +228,86 @@
   .mk {
     color: var(--text);
   }
-  .mk.poison {
+  .poison {
     color: #6fcf6f;
   }
+  em {
+    font-style: normal;
+    color: var(--danger);
+    font-size: var(--fs-s);
+  }
   .zones {
-    grid-area: zones;
     display: flex;
-    flex-wrap: wrap;
+    flex: none;
+    gap: 2px;
+  }
+  .ph > :global(.in > *) {
+    flex: none;
+  }
+  .ph .who {
+    flex: 0 1 auto;
+  }
+  .marks {
+    display: none;
+  }
+  /* Deciding now: a dot before the name in the line, a ring around the avatar in the strip. */
+  .deciding .who > :global(.avatar) {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .lost {
+    opacity: 0.55;
+  }
+  .lost .n {
+    text-decoration: line-through;
+  }
+  /* A player a chosen creature can attack: ringed like any target, the pointer says so. */
+  .ph.aimed {
+    border-radius: var(--radius-m);
+    outline: 2px solid var(--pick);
+    cursor: pointer;
+  }
+
+  /* The strip: one column, as narrow as its widest line (a zone's count); the name and the second
+     line go to the avatar's tooltip, the marks to short badges. */
+  /* 3.5rem: two kinds of mana a line (three lines for all six), the zones' longest count. */
+  .ph.strip {
+    min-inline-size: 3.5rem;
+  }
+  .strip > :global(.in) {
+    flex-direction: column;
+    align-items: center;
     gap: var(--sp-1);
+    padding-block: var(--sp-1);
   }
-  /* A narrow pane (a phone): one line that wraps by itself, the name and life first, the zones after
-     them and on a line of their own only when they don't fit; no avatar (the name says who). The
-     battlefield keeps every row it can. */
-  @container pane (inline-size < 34rem) {
-    .ph {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--sp-1) var(--sp-2);
-    }
-    .who {
-      flex: 1 1 auto;
-    }
-    .who > :global(.avatar) {
-      display: none;
-    }
-    .ph > :global(.life) {
-      order: 1;
-    }
-    .ph > :global(.pool) {
-      order: 2;
-    }
-    .zones {
-      order: 3;
-      gap: 2px;
-    }
+  .strip .who {
+    min-inline-size: 0;
   }
-  @container pane (aspect-ratio > 3) {
-    /* Its width is the zones' (and the life's), never the name's or the second line's: what the
-       computer says it is doing changes all the time, and the battlefield beside the header (its
-       cards' size) must not change with it. The text is cut short instead. */
-    .who {
-      contain: inline-size;
-    }
-    .ph {
-      grid-template:
-        'who  life' auto
-        'pool pool' auto
-        'zones zones' auto / minmax(0, 1fr) auto;
-      align-content: center;
-      inline-size: max-content;
-      max-inline-size: 45cqi;
-      row-gap: var(--sp-1);
-    }
+  .strip .who > :global(.avatar) {
+    display: inline-grid;
+  }
+  .strip .ident {
+    display: none;
+  }
+  .strip .zones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  /* The mana wraps within the strip's width (the zones' and the life's), never widens it. */
+  .strip > :global(.in > .pool) {
+    contain: inline-size;
+    inline-size: 100%;
+  }
+  .strip .marks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .badge {
+    font-size: var(--fs-s);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 </style>

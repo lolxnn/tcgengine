@@ -6,6 +6,7 @@
   import Button from '#lib/kit/Button.svelte';
   import Icon from '#lib/kit/Icon.svelte';
   import IconButton from '#lib/kit/IconButton.svelte';
+  import Scroller from '#lib/kit/Scroller.svelte';
   import Select from '#lib/kit/Select.svelte';
   import { saved } from '../lib/store/saved.svelte';
   import { game } from '../lib/game.svelte';
@@ -20,7 +21,7 @@
   });
 </script>
 
-<div class="watchbar" class:crash={!!w.crash}>
+<Scroller axis="x" class="watchbar {w.crash ? 'crash' : ''}">
   <IconButton label="Pause / go on (Space)" onclick={() => game.pauseWatch(!w.paused)} disabled={!!w.crash}><Icon name={w.paused ? 'play' : 'pause'} /></IconButton>
   <IconButton label="One decision (→)" onclick={() => game.stepWatch()} disabled={!s?.pending || !!w.crash}><Icon name="forward" /></IconButton>
   <span class="label">
@@ -38,24 +39,22 @@
   <Button size="s" onclick={() => saved.keep()} disabled={!!saved.header?.kept} title={m.watch_keep_title()}>{saved.header?.kept ? m.watch_kept() : m.watch_keep()}</Button>
   <Button size="s" onclick={() => game.nextWatched()} title="Another game (N)">Next game</Button>
   <Button size="s" variant="primary" onclick={() => game.stopWatch()} title="Take over from here (Esc)">Stop watching</Button>
-</div>
+</Scroller>
 
 <style>
   /* The game's bar row (Table.svelte, the `bar` container): one line, as tall as its controls.
-     When the controls don't fit, it scrolls sideways (snapping control to control) rather than
-     taking a second line from the board; the text goes first (the ask bar says who decides). */
-  .watchbar {
+     When the controls don't fit, it scrolls sideways (kit/Scroller, snapping control to control)
+     rather than taking a second line from the board; the text goes first (the ask bar says who
+     decides). */
+  :global(.watchbar) {
     display: flex;
     align-items: center;
     gap: var(--sp-2);
     padding: var(--sp-2) var(--sp-3);
-    background: var(--surface-1);
     border-top: 1px solid var(--line);
-    overflow-x: auto;
-    scrollbar-width: none;
     scroll-snap-type: x proximity;
   }
-  .watchbar > :global(*) {
+  :global(.watchbar) > :global(*) {
     flex: none;
     scroll-snap-align: start;
   }
@@ -71,7 +70,7 @@
     color: var(--text);
     font-weight: 600;
   }
-  .crash .label b {
+  :global(.watchbar.crash) .label b {
     color: var(--danger);
   }
   @container bar (inline-size < 48rem) {

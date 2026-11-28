@@ -3,6 +3,7 @@
   // (mana, untaps, triggers going on the stack) folded away until the group is opened. Turns
   // rewind on click; every line can show the rule it follows; hovering a line lights up the
   // objects it concerns.
+  import Scroller from '#lib/kit/Scroller.svelte';
   import SymbolText from '#lib/kit/SymbolText.svelte';
   import RuleChip from './RuleChip.svelte';
   import { game } from '../lib/game.svelte';
@@ -24,7 +25,7 @@
     key: number;
   }
 
-  let box: HTMLDivElement;
+  let box = $state<HTMLDivElement>();
   let filter = $state('');
   let open = $state<Set<number>>(new Set());
   let rules = $state(false);
@@ -91,7 +92,7 @@
     <input class="filter" placeholder="Filter the log…" bind:value={filter} />
     <label title="Show the rule each line follows"><input type="checkbox" bind:checked={rules} /> §</label>
   </div>
-  <div class="log" bind:this={box}>
+  <Scroller class="log" bind:el={box}>
     {#each groups as g (g.key)}
       {#if g.turn}
         <button class="turn c{Math.max(0, +(/Player (\d+)/.exec(g.turn.t)?.[1] ?? 1) - 1)}" title="Rewind to the start of this turn" onclick={() => rewindTurn(g.turn!.t)}>
@@ -120,7 +121,7 @@
         </div>
       {/if}
     {/each}
-  </div>
+  </Scroller>
 </div>
 
 <style>
@@ -150,10 +151,9 @@
     gap: 2px;
     font-size: 12px;
   }
-  .log {
+  /* Its own scroll region (kit/Scroller), under the filter, which stays. */
+  .logwrap > :global(.log) {
     flex: 1;
-    overflow: auto;
-    scrollbar-gutter: stable;
     padding: 6px 10px;
     font-size: 12px;
     line-height: 1.4;

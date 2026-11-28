@@ -18,6 +18,8 @@
   import SymbolText from '#lib/kit/SymbolText.svelte';
   import ManaPool from '#lib/kit/ManaPool.svelte';
   import ManaSymbol from '#lib/kit/ManaSymbol.svelte';
+  import Scroller from '#lib/kit/Scroller.svelte';
+  import Split from '#lib/kit/Split.svelte';
   import Splitter from '#lib/kit/Splitter.svelte';
   import ZoneButton from '#lib/kit/ZoneButton.svelte';
   import { toast } from '#lib/kit/toast.svelte.ts';
@@ -43,6 +45,9 @@
   let dialog = $state<Shown>((new URLSearchParams(location.search).get('dialog') ?? '') as Shown);
   let inner = $state(false);
   let panel = $state(false);
+  let splitX = $state<Record<string, number>>({ a: 1, b: 2, c: 1 });
+  let splitY = $state<Record<string, number>>({ top: 1, bottom: 1 });
+  let showC = $state(true);
   let paneTop = $state(120);
   let paneLeft = $state(260);
   let lastKey = $state('');
@@ -154,6 +159,7 @@
     <div class="row">
       <ManaCost cost={'{2}{G}{G}'} /> <ManaCost cost={'{X}{U}{U}{R/P}'} size="20px" />
       <span>Pool: <ManaPool pool={[0, 0, 0, 0, 2, 0]} /> <ManaPool pool={[1, 0, 0, 5, 0, 2]} /></span>
+      <span>Counts: <ManaPool variant="counts" pool={[1, 2, 0, 5, 3, 2]} size="1rem" /></span>
     </div>
     <h3>SymbolText</h3>
     <div class="row">
@@ -175,11 +181,37 @@
       <ZoneButton icon="exile" label="Exile" count={0} thumb="" />
       <ZoneButton icon="command" label="Command zone · tax 2" count="+2" thumb="https://cards.scryfall.io/normal/front/8/2/824b2d73-2151-4e5e-9f05-8f63e2bdcaa9.jpg?1783909065" />
     </div>
+    <h3>Bare (a player's header)</h3>
+    <div class="row">
+      <ZoneButton variant="bare" icon="library" label="Library" count={64} />
+      <ZoneButton variant="bare" icon="hand" label="Hand" count={7} />
+      <ZoneButton variant="bare" icon="grave" label="Graveyard" count={9} />
+      <ZoneButton variant="bare" icon="exile" label="Exile" count={0} />
+      <ZoneButton variant="bare" icon="command" label="Command zone · tax 2" count="+2" active />
+    </div>
   </section>
 
   <section>
-    <h2>Splitter</h2>
-    <p class="muted">Drag the handles, or focus one and use the arrow keys.</p>
+    <h2>Split</h2>
+    <p class="muted">
+      Regions and the handles between them: drag a handle, or focus it and use the arrow keys. Each region stops at its
+      floor (CSS: <code>--floor-a</code> 6rem, <code>--floor-b</code> 8rem, <code>--floor-c</code> 4rem here) and answers at once when dragged back.
+    </p>
+    <label class="row"><input type="checkbox" bind:checked={showC} /> Region C (a region that comes and goes, as the stack does)</label>
+    <div class="splitdemo">
+      <Split class="demo-x" regions={showC ? ['a', 'b', 'c'] : ['a', 'b']} shares={splitX} axis="x" label="Resize these regions" onchange={(s) => (splitX = s)}>
+        {#snippet region(id)}
+          {#if id === 'b'}
+            <Split class="demo-y" regions={['top', 'bottom']} shares={splitY} axis="y" label="Resize top and bottom" onchange={(s) => (splitY = s)}>
+              {#snippet region(r)}<div class="pane">{r} · {(splitY[r] ?? 1).toFixed(2)}</div>{/snippet}
+            </Split>
+          {:else}
+            <div class="pane">{id} · {(splitX[id] ?? 1).toFixed(2)}</div>
+          {/if}
+        {/snippet}
+      </Split>
+    </div>
+    <h3>Splitter (the handle alone)</h3>
     <div class="panes" style:--top="{paneTop}px" style:--left="{paneLeft}px">
       <div class="pane">top {Math.round(paneTop)}px</div>
       <Splitter axis="y" label="Resize the top pane" onmove={(d) => (paneTop = Math.max(40, Math.min(260, paneTop + d)))} />
@@ -188,6 +220,20 @@
         <Splitter axis="x" label="Resize the left pane" onmove={(d) => (paneLeft = Math.max(80, Math.min(600, paneLeft + d)))} />
         <div class="pane">right</div>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Scroller</h2>
+    <p class="muted">The one way anything on the game screen scrolls: a thin bar, and the edge fading where more continues.</p>
+    <div class="row">
+      <Scroller class="demo-scroll-y">
+        {#each { length: 24 } as _, i (i)}<p>Line {i + 1} of a list taller than its region.</p>{/each}
+      </Scroller>
+      <Scroller axis="x" class="demo-scroll-x">
+        {#each { length: 16 } as _, i (i)}<Button size="s">Option {i + 1}</Button>{/each}
+      </Scroller>
+      <Scroller class="demo-scroll-y"><p>Content that fits: no fade, no bar.</p></Scroller>
     </div>
   </section>
 </main>
@@ -224,7 +270,7 @@
 {#if panel}
   <!-- A panel docks where its parent puts it (the game gives it a column of its grid). -->
   <div class="dock">
-    <Panel title="A panel" onclose={() => (panel = false)}>
+    <Panel title="A panel" width="22rem" onclose={() => (panel = false)}>
       <p>The page beside it stays live: type in a field, press keys.</p>
     </Panel>
   </div>
@@ -314,6 +360,34 @@
     align-items: center;
     gap: 2px;
     min-width: 44px;
+  }
+  .splitdemo {
+    display: grid;
+    height: 260px;
+    border: 1px solid var(--line);
+    background: var(--surface-1);
+  }
+  .splitdemo :global(.demo-x) {
+    --floor-a: 6rem;
+    --floor-b: 8rem;
+    --floor-c: 4rem;
+  }
+  .splitdemo :global(.demo-y) {
+    --floor-top: 3rem;
+    --floor-bottom: 3rem;
+  }
+  :global(.demo-scroll-y) {
+    width: 240px;
+    height: 140px;
+    border: 1px solid var(--line);
+    padding: 0 var(--sp-2);
+  }
+  :global(.demo-scroll-x) {
+    display: flex;
+    gap: var(--sp-1);
+    width: 260px;
+    padding: var(--sp-2);
+    border: 1px solid var(--line);
   }
   .panes {
     display: flex;

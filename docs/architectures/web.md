@@ -484,13 +484,15 @@ The game screen on a wide window is `components/table/`: the whole window is the
   art of a printing with no rules text (the `|vanilla` keys: a white 1/1 Soldier); otherwise its face
   is drawn, its name large where the art would be, sized by the card. An
   ability on the stack shows its source's art with an "Ability" tag.
-- **The stack** (`StackPanel`): while not empty, at the right of the table on the line between the players;
-  the top large (what resolves first), the rest listed under it, each with its controller and targets,
-  then the order priority goes round (117.3d).
+- **The stack** (`StackPanel`): while not empty, a region of the board beside the players (a band under
+  them on a narrow board; "The table's regions"), never over a card; the top large (what resolves
+  first), the rest listed under it, each with its controller and targets, then the order priority goes
+  round (117.3d).
 - **The ask bar** (`AskBar`), right of the hand: the question, its hint, then the answers, the main one on
   Space, and auto-pass to the end of the turn (or holding Space) or to your next turn; auto-pass stops
   for anything on the stack and any decision but priority. Its logic (`lib/ask.svelte.ts`) is shared
-  with the phones' decision box. It never shows a scrollbar.
+  with the phones' decision box. The hand row's floor is its content's height, so the main answer is
+  never out of sight; a long list of options scrolls the bar as one region (the scroll policy).
 - **Combat damage** (`lib/combat.ts`): each creature that dealt damage flies once. The path is a few
   legs (the wind-up, a charge at each thing it hit, the way home), each one plain curve (a gentle
   arc) travelled at an eased speed measured along the curve (Béziers reparametrized by arc length),
@@ -639,6 +641,9 @@ One grid, named areas, the window's size (`100dvh`, safe-area insets as padding)
 "bar   bar"            history's or watching's bar, when open
 ```
 
+(Amended 2026-11-28: the regions, their handles, the header, surfaces and scrolling are as in "The
+table's regions" below; the bullets here that it replaces say so.)
+
 - **The side area** is `auto`: closed, it is nothing; open, the panel docks there and the board gives it
   room (its cards shrink by their containers), so you can play with the log open. When the screen can't
   spare the width (the game's container under about two panels wide), the same panel opens as a bottom
@@ -648,11 +653,9 @@ One grid, named areas, the window's size (`100dvh`, safe-area insets as padding)
   step, then the buttons to icons. Its height is its controls' height plus padding, never a number.
 - **The board** holds the opponents' row and yours, split by handles (kept per browser, as shares). Each
   player's pane is a size container:
-  - Its **shape** decides where the player's header goes: above the battlefield in a pane taller than
-    wide-and-short; beside it, as a column, in a long thin pane (`@container pane (aspect-ratio > 3)`):
-    a phone held sideways, a short window, a wide opponent's row alike.
-  - The **header** wraps by itself (flex with wrapping groups: who they are and their life always
-    together, the zones a group that moves to its own line when it must), never clipped.
+  - Its **shape** decides the player's header's form (replaced: "The table's regions", the strip and the
+    line; it was a column beside the battlefield above `aspect-ratio > 3`, a wrapping header above it
+    otherwise).
   - The **battlefield**'s two rows (lands at the back) each take half its height; a card's width is the
     smaller of what the row's height allows and the row's width over its cards; past a minimum card
     size, cards overlap instead of shrinking (as the hand does).
@@ -660,15 +663,60 @@ One grid, named areas, the window's size (`100dvh`, safe-area insets as padding)
     (a phone with three opponents), the row scrolls with snapping, one opponent per view
     (`scroll-snap`), with markers to jump between them (`::scroll-marker`; without it, the panes
     simply scroll).
-- **The hand row** puts the hand and the ask bar side by side while both have room for their content's
-  minimum, and the ask bar under the hand when not: intrinsic wrapping (flex bases), no query. The hand's
+- **The hand row** puts the hand and the ask bar side by side, split by a handle, while both have room
+  for their floors, and the ask bar under the hand when not (amended: "The table's regions"). The hand's
   height is a share of the game's height (a handle, kept as a share).
 - **The ask bar** is a container: its buttons share a line and wrap when they don't fit; key hints only
   with a fine pointer and hover (`@media (hover: hover) and (pointer: fine)`).
-- **The stack** is a panel at the board's edge sized in cards of the board's container; with no room
-  beside the battlefield it overlays it, translucent edge, never covering the ask bar.
+- **The stack** (replaced: below) was a panel floating at the board's edge, over the battlefield.
 - **History's and watching's bars** are the grid's last row (never fixed over it); their controls share a
   line and scroll sideways when they must.
+
+#### The table's regions (2026-11-28)
+
+What each region of the game screen costs is what its content needs, and the player chooses the rest.
+Zero overflow on `/dev/sizes` is the check that runs last, not the aim.
+
+- **Every region is resizable.** Each boundary between two regions is a handle (`Splitter`): the
+  opponents and you; one opponent and the next; the players and the stack; the board and the hand row;
+  the hand and the ask bar; the table and the docked panel. A region is a grid track
+  `minmax(FLOOR, SHARE fr)`. Its **floor** is what its content needs at least, written in CSS from tokens
+  (a pane: its header's least and one row of cards; the stack: a card and its padding; the ask bar: its
+  longest answer); the **share** is the player's, kept in this browser (`lib/table.svelte.ts`). A handle
+  only moves shares: after a move, the two tracks' shares are read back from their laid-out sizes, so a
+  handle dragged past a floor stops there and answers at once when dragged back. No region is limited by
+  a number in script. The defaults are the layout the page starts with; a change of layout version
+  starts from them again.
+- **The player's header costs its content, not a band.** One component, two forms, chosen by the pane's
+  shape where each costs less (a strip of 3.5rem costs its width, a line of about 2rem its height: the
+  strip when the pane is more than twice as wide as tall) and only where it fits (13rem tall: the
+  avatar, the life and five zones), `@container pane (aspect-ratio > 2) and (block-size >= 13rem)`:
+  - the **strip**, at the pane's start edge, 3.5rem: the avatar (the seat's number or initial, a ring
+    while deciding; the name, the commander and the marks in its tooltip and in the log), the life, one
+    zone a line (bare: icon and count), the mana counted (each kind once with its count: two kinds a
+    line), the marks (commander damage, poison) as short badges. With mana on a short pane it may
+    scroll (the scroll policy);
+  - the **line**, at the pane's outer edge (an opponent's top, yours the bottom, next to your hand): a
+    dot while deciding, the name and its second line (cut short to 4.5rem before anything moves; no
+    avatar, which would repeat the name), the life, the zones bare, the mana counted. It never scrolls:
+    what doesn't fit wraps to a second line, the mana first. One line from about 20rem of pane.
+  The panes' floors follow from it: a pane 5rem tall (a line and a row of small cards), an opponent
+  18rem wide.
+- **The primitives** (kit): `Split` (regions and handles: tracks `minmax(var(--floor-<id>), share fr)`,
+  the shares read back from the laid-out sizes; a parent turns it with `--split-axis`), `Scroller`, and
+  `cssValue` (a value a container query decides, such as `--split-axis` or the header's form, followed
+  by script without measuring content). `ZoneButton` has a `bare` variant, `ManaPool` a `counts` one.
+- **The stack** is a region of the board, never over it: a column at the board's end edge beside the
+  players while it isn't empty, or on a narrow board (under 36rem) a band under them; resizable like the
+  others (its own handle and share). Empty, it takes no room.
+- **One surface.** Every region of the board (the panes, the stack, the headers) is `--surface-1`; the
+  boundaries are the handles' lines (`--line`). No gap of another color shows between regions.
+- **One scroll policy.** Every region of the game screen that scrolls (the stack, the opponents' row, the
+  ask bar, the watch bar, the log, a docked panel) uses the kit's scroller: a thin scrollbar in a gutter of its
+  own, never over the content, and its edge fading where more content continues (a scroll-driven
+  animation of its own scroll, `scroll(self)`: a region that doesn't scroll has no active timeline and no
+  fade; without the feature, the bar alone). No region hides its scrollbar. A region whose content can
+  outgrow it (the header's strip on a very short pane) scrolls the same way rather than being cut off.
 
 #### What floats
 

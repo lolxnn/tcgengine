@@ -61,10 +61,12 @@
 </div>
 
 <style>
+  /* No surface of its own: the regions' surface shows through, and the handle is a line in the middle
+     of its hit area (`--handle` wide), so a board is one surface with lines between its regions. */
   .split {
     position: relative;
     flex: none;
-    background: var(--surface-0);
+    background: transparent;
     touch-action: none;
   }
   .split::after {
@@ -79,8 +81,8 @@
   .y::after {
     left: 0;
     right: 0;
-    top: 2px;
-    height: 2px;
+    top: calc(50% - 0.5px);
+    height: 1px;
   }
   .x {
     width: var(--handle);
@@ -89,8 +91,8 @@
   .x::after {
     top: 0;
     bottom: 0;
-    left: 2px;
-    width: 2px;
+    left: calc(50% - 0.5px);
+    width: 1px;
   }
   .grip {
     position: absolute;
