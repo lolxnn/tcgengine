@@ -31,36 +31,24 @@
       <dt>{m.netdebug_signalling()}</dt>
       <dd>{net.signalling === 'own' ? m.netdebug_signalling_own() : m.netdebug_signalling_public()}</dd>
     </dl>
-    {#if rows.length}
-      <div class="scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>{m.netdebug_player()}</th>
-              <th>{m.netdebug_ip()}</th>
-              <th>{m.netdebug_state()}</th>
-              <th>{m.netdebug_route()}</th>
-              <th>{m.netdebug_this_side()}</th>
-              <th>{m.netdebug_their_side()}</th>
-              <th>{m.netdebug_rtt()}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {#each rows as r (r.id)}
-              <tr>
-                <td>{r.mem.name}</td>
-                <td><code>{r.mem.ip ?? '–'}</code></td>
-                <td>{r.peer?.state ?? '–'}</td>
-                <td class:turn={r.peer?.route === 'turn'}>{r.peer?.route || '–'}</td>
-                <td><code>{cand(r.peer?.local)}</code></td>
-                <td><code>{cand(r.peer?.remote)}</code></td>
-                <td>{r.peer?.rtt !== undefined ? m.online_rtt({ ms: r.peer.rtt }) : '–'}</td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
-      </div>
-    {/if}
+    <!-- One block per player, label then value as above: long addresses wrap, nothing scrolls sideways. -->
+    {#each rows as r (r.id)}
+      <section class="peer">
+        <p class="head">
+          <b>{r.mem.name}</b>
+          <span class="route" class:turn={r.peer?.route === 'turn'}>{r.peer?.route || '–'}</span>
+          <span class="muted">{r.peer?.state ?? '–'}{#if r.peer?.rtt !== undefined}{' · '}{m.online_rtt({ ms: r.peer.rtt })}{/if}</span>
+        </p>
+        <dl>
+          <dt>{m.netdebug_ip()}</dt>
+          <dd><code>{r.mem.ip ?? '–'}</code></dd>
+          <dt>{m.netdebug_this_side()}</dt>
+          <dd><code>{cand(r.peer?.local)}</code></dd>
+          <dt>{m.netdebug_their_side()}</dt>
+          <dd><code>{cand(r.peer?.remote)}</code></dd>
+        </dl>
+      </section>
+    {/each}
     {#if net.failures.length}
       <p class="label">{m.netdebug_failures()}</p>
       <ul>
@@ -98,27 +86,26 @@
     margin: 0;
     overflow-wrap: anywhere;
   }
-  /* The table scrolls inside the panel on a narrow screen; the page never does. */
-  .scroll {
-    overflow-x: auto;
-  }
-  table {
-    border-collapse: collapse;
-    white-space: nowrap;
-  }
-  th,
-  td {
-    text-align: start;
-    padding: var(--sp-1) var(--sp-2);
+  .peer {
     border-top: 1px solid var(--line);
+    padding-top: var(--sp-2);
+    margin-top: var(--sp-2);
   }
-  th {
-    color: var(--text-muted);
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-2);
+    align-items: baseline;
+    margin: 0;
+  }
+  .route {
     font-weight: 600;
   }
-  td.turn {
+  .route.turn {
     color: var(--pick);
-    font-weight: 600;
+  }
+  .muted {
+    color: var(--text-muted);
   }
   .label {
     margin: var(--sp-2) 0 0;

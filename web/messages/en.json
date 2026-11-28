@@ -385,12 +385,8 @@
   "netdebug_signalling": "Signalling",
   "netdebug_signalling_own": "this server's relay",
   "netdebug_signalling_public": "public Nostr relays",
-  "netdebug_player": "Player",
   "netdebug_ip": "Public IP",
-  "netdebug_state": "State",
-  "netdebug_route": "Route",
   "netdebug_this_side": "This side",
   "netdebug_their_side": "Their side",
-  "netdebug_rtt": "Round trip",
   "netdebug_failures": "Failures"
 }
