@@ -15,8 +15,51 @@ services:
             - ALL
         security_opt:
             - no-new-privileges:true
+        environment:
+            # The TURN server the page is offered (/api/ice); empty: none. See `turn` below.
+            TURN_URLS: ${TURN_URLS:-}
+            TURN_SECRET: ${TURN_SECRET:-}
         networks:
             - proxy
+
+    # TURN, for players whose networks block a direct connection (a mobile carrier, CGNAT, a symmetric
+    # NAT, an office): their data goes through it (docs/architectures/multiplayer.md §1). Off unless asked:
+    #   docker compose --profile turn up -d
+    # with, in .env:
+    #   TURN_SECRET=<a long random string>      (openssl rand -hex 32)
+    #   TURN_REALM=<this machine's public name>
+    #   TURN_IP=<its public IPv4>
+    #   TURN_URLS=turn:<public name>:3478?transport=udp,turn:<public name>:3478?transport=tcp
+    # and the firewall open for 3478 (UDP and TCP) and UDP 49160-49660. Caddy can't carry it (UDP): it
+    # listens on the host. Never relays to private or loopback addresses (this machine's network).
+    turn:
+        image: docker.io/coturn/coturn:4.19.2-alpine
+        profiles: [turn]
+        restart: always
+        network_mode: host
+        command:
+            - -n
+            - --log-file=stdout
+            - --listening-port=3478
+            - --external-ip=${TURN_IP:-}
+            - --min-port=49160
+            - --max-port=49660
+            - --use-auth-secret
+            - --static-auth-secret=${TURN_SECRET:-}
+            - --realm=${TURN_REALM:-}
+            # (4.19: the CLI and DTLS are off unless asked for.)
+            - --no-tls
+            - --no-multicast-peers
+            - --denied-peer-ip=0.0.0.0-0.255.255.255
+            - --denied-peer-ip=10.0.0.0-10.255.255.255
+            - --denied-peer-ip=100.64.0.0-100.127.255.255
+            - --denied-peer-ip=127.0.0.0-127.255.255.255
+            - --denied-peer-ip=169.254.0.0-169.254.255.255
+            - --denied-peer-ip=172.16.0.0-172.31.255.255
+            - --denied-peer-ip=192.168.0.0-192.168.255.255
+            - --denied-peer-ip=::1
+            - --denied-peer-ip=fc00::-fdff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+            - --denied-peer-ip=fe80::-febf:ffff:ffff:ffff:ffff:ffff:ffff:ffff
 
 networks:
     proxy:

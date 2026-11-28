@@ -3,12 +3,13 @@
 // and rebuilt from it at any time. Two to six seats: the players in the order they joined (those
 // who chose to watch, and any past the sixth, watch); the room leader starts the game.
 import { goto } from '$app/navigation';
+import { m } from '#lib/paraglide/messages.js';
 import { resolve } from '$app/paths';
 import { call, EnginePanic, isError, reloadEngine, engineVersion } from '../lib/engine';
 import { game } from '../lib/game.svelte';
 import type { Seat, State } from '../lib/types';
 import { allowed, current, nextEpoch, type Entry } from './history';
-import { newId, openRoom, type Member, type Room } from './room';
+import { newId, openRoom, type Member, type Net, type Room } from './room';
 
 interface Applied {
   hash: string;
@@ -17,6 +18,11 @@ interface Applied {
 }
 
 const NAME = 'tcg-online-name';
+const UNREACHABLE = {
+  'no-turn': m.online_unreachable_no_turn,
+  turn: m.online_unreachable_turn,
+  signalling: m.online_unreachable_signalling,
+};
 /** Seats at most (multiplayer.md section 1: up to six in the protocol). */
 const MAX_SEATS = 6;
 
@@ -33,8 +39,11 @@ class Online {
   /** A problem with the game itself (a desync, an engine failure): the way back is a rewind. */
   trouble = $state('');
   name = $state(localStorage.getItem(NAME) ?? '');
+  /** How each peer is connected and what failed, looked at every two seconds while in a room. */
+  net = $state.raw<Net | null>(null);
 
   #room: Room | null = null;
+  #netTimer: ReturnType<typeof setInterval> | undefined;
   /** The entries the engine has applied: the start, then one per answer. */
   #applied: string[] = [];
   #tip = '';
@@ -78,6 +87,30 @@ class Online {
     this.stage = 'lobby';
     this.#room.onChange(() => this.#changed());
     this.#changed();
+    this.#netTimer = setInterval(() => void this.#look(), 2000);
+    void this.#look();
+  }
+
+  async #look(): Promise<void> {
+    const r = this.#room;
+    const n = await r?.net().catch(() => null);
+    if (n && r === this.#room) this.net = n;
+  }
+
+  /** Why some player can't reach this page, in words ("" when nothing failed lately). */
+  get unreachableText(): string {
+    const u = this.unreachable;
+    return u ? UNREACHABLE[u]() : '';
+  }
+
+  get unreachable(): 'no-turn' | 'turn' | 'signalling' | '' {
+    const n = this.net;
+    if (!n) return '';
+    if (n.failures.some((f) => f.code === 'relay-failed') && !n.peers.length) return 'signalling';
+    // A failure of a peer that is connected now (another try worked) isn't one.
+    const live = new Set(n.peers.filter((p) => p.state === 'connected').map((p) => p.peer));
+    const failed = n.failures.filter((f) => f.code === 'peer-connect-failed' && !live.has(f.peer));
+    return failed.length ? (n.turn ? 'turn' : 'no-turn') : '';
   }
 
   async create(deck: string): Promise<void> {
@@ -143,6 +176,8 @@ class Online {
   async leave(): Promise<void> {
     const r = this.#room;
     this.#room = null;
+    clearInterval(this.#netTimer);
+    this.net = null;
     this.stage = 'off';
     this.trouble = '';
     this.#applied = [];

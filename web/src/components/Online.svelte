@@ -62,6 +62,8 @@
     was = online.stage;
   });
   const close = () => (ui.online = false);
+  // How a player's data reaches this page, and why someone couldn't join (net/room.ts).
+  const ROUTES = { direct: m.online_route_direct, turn: m.online_route_turn };
   const choosing = $derived(online.stage === 'off' || online.stage === 'joining');
 </script>
 
@@ -128,9 +130,19 @@
           <b>{id === online.me ? m.online_you({ name: mem.name }) : mem.name}</b>
           {#if id === online.leader}<span class="hint">· {m.online_leader()}</span>{/if}
           <span class="hint">{m.online_cards({ count: deckSize(parseDeck(mem.deck)) })}{#each commandersOf(mem.deck) as c (c)} · ♛ {c}{/each}</span>
+          {#if here && id !== online.me}
+            {@const p = online.net?.peers.find((x) => x.user === id)}
+            <span class="hint route" data-route={p?.route ?? ''}>
+              · {p?.route ? ROUTES[p.route]() : m.online_route_connecting()}{#if p?.rtt !== undefined}, {m.online_rtt({ ms: p.rtt })}{/if}
+            </span>
+          {/if}
         </li>
       {/each}
     </ul>
+    {#if online.unreachable}<p class="warn" id="online-unreachable">{online.unreachableText}</p>{/if}
+    {#if online.net && online.net.ice !== 'all'}
+      <p class="hint">{m.online_ice_forced({ mode: online.net.ice === 'relay' ? m.online_ice_relay() : m.online_ice_host() })}</p>
+    {/if}
     <Checkbox
       checked={!!online.members.find(([id]) => id === online.me)?.[1].watch}
       onchange={(e) => online.setWatch(e.currentTarget.checked)}

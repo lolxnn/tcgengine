@@ -47,6 +47,19 @@ Ours: what an entry is, which branch is current (section 4), `allowed` (section 
 - **Seen in the prototype** (2026-11-25, two local Chromiums, a local relay): a reloaded or killed browser
   rejoins and catches up. **Not tried:** the public relays, NATs, other browsers, a link that drops while
   both pages stay open.
+- **TURN** (2026-11-28): the server offers TURN servers at `/api/ice` (`TURN_URLS`, and `TURN_SECRET`:
+  coturn's `static-auth-secret`, from which each answer makes credentials good for a day); the
+  `turn` service of `compose.yaml` runs coturn. Without TURN, players whose NATs can't be punched
+  through (mobile carriers, CGNAT, symmetric NATs, offices) never connect, and each sees an empty room.
+- **What the page tells** (2026-11-28): the lobby shows each peer's route (direct, or through the TURN
+  server) and why someone couldn't connect (Trystero's `peer-connect-failed`: no TURN offered, or TURN
+  failed too; `relay-failed`: the signalling relay is unreachable). `tcg.online.net` has the candidate
+  pair's types for reports. `?ice=relay` allows only TURN, the path two symmetric NATs leave; `?ice=host`
+  only this machine's own addresses.
+- **Tested on one machine** (`scripts/online-e2e.mjs`): the default run connects directly; `ICE=relay`
+  plays the whole run through a local coturn; `ICE=none` (TURN only, none offered) checks that both
+  pages say why no one joins. Not yet: real NATs (a lab of network namespaces or containers with NAT
+  routers, if a failure remains that these don't explain).
 - Trystero's `roles()` isn't used: an
   admin there is one key, and the leader's role passes on.
 - **Not `y-webrtc`:** its last release is of 2023 and it stands on `simple-peer` (2022).
@@ -67,8 +80,8 @@ Ours: what an entry is, which branch is current (section 4), `allowed` (section 
 - **The room leader** is the player who made the room. They arrange seats, set options and press
   Start; after that they are an ordinary player. If they leave the lobby, the next to have joined
   takes over.
-- **WebRTC data channels, full mesh** (6 connections for four players), STUN first, TURN later
-  (Trystero's `turnConfig`).
+- **WebRTC data channels, full mesh** (6 connections for four players), STUN, and TURN when the server
+  offers it (Trystero's `turnConfig`, from `/api/ice`; "What we don't write" above).
 - **Anyone passes anything on.** Yjs updates are the same whoever brings them, so two players who
   can't connect directly still play together through a third.
 - A room is only a name while someone is in it; signalling holds no game data.

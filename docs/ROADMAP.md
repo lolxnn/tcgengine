@@ -247,6 +247,9 @@ makes it done:
 - D. The four-player board, the lobby, the deck check (cards of a deck we can't play are named). Done: the group plays
   a game.
 - E. The history tree and rewinds in the page, play through another peer's engine, TURN if needed. Done: an evening without losing a game.
+  TURN built 2026-11-28 (`/api/ice`, coturn in `compose.yaml`'s `turn` profile; the lobby shows each route and
+  why someone couldn't connect; `online-e2e.mjs` with `ICE=relay` and `ICE=none`). Left: TURN running where the
+  simulator is deployed, then a game between real networks; a NAT lab only if a failure remains unexplained.
 
 **The simulator as a web app** (adopted 2026-11-26; design: `docs/architectures/web.md`). The page's shell is rebuilt:
 routes, saved decks and games, one setup screen, one component kit; the session, the engine bridge, `net/` and the

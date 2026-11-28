@@ -3,6 +3,7 @@
 // relay, which introduces the browsers of a room to each other. It keeps nothing and sees no game.
 //   PORT (8080), HOST (0.0.0.0). Behind a proxy that does TLS and passes WebSockets on.
 //   REPORTS_DIR: keep bug reports there (otherwise the page downloads them); COMMIT: noted in each.
+//   TURN_URLS, TURN_SECRET: the TURN server offered to the page (src/routes/api/ice/+server.ts).
 //   Docs: docs/architectures/web.md §2.
 import { createServer } from 'node:http';
 import { attachRelay } from './relay.mjs';

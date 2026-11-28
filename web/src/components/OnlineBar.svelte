@@ -16,6 +16,9 @@
         Online
       {/if}
     </button>
+    {#if away.length && online.unreachable}
+      <span>{online.unreachableText}</span>
+    {/if}
     {#if online.trouble}
       <span>{online.trouble}</span>
       <button onclick={() => online.rewindBy(1)}>Rewind one answer, for everyone</button>

@@ -366,5 +366,15 @@
   "online_leader": "starts the game",
   "online_watch": "Watch instead of playing",
   "online_wait_leader": "Waiting for {name} to start the game.",
-  "online_seats_hint": "Up to six players, in the order they joined; the first starts the game."
+  "online_seats_hint": "Up to six players, in the order they joined; the first starts the game.",
+  "online_route_direct": "direct",
+  "online_route_turn": "through the TURN server",
+  "online_route_connecting": "connecting…",
+  "online_rtt": "{ms} ms",
+  "online_unreachable_no_turn": "Someone found the room but couldn't connect: your networks block a direct connection, and this server has no TURN server to go through instead. Another network (a phone's hotspot) may work.",
+  "online_unreachable_turn": "Someone found the room but couldn't connect, even through the TURN server: one of your networks may block it.",
+  "online_unreachable_signalling": "The server that introduces the players to each other can't be reached. Check the connection, then reload.",
+  "online_ice_forced": "This page connects only {mode} (?ice= in the address).",
+  "online_ice_relay": "through the TURN server",
+  "online_ice_host": "within this network"
 }

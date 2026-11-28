@@ -13,11 +13,55 @@ export interface Member {
   watch?: boolean;
 }
 
+/** How the data reaches a peer: straight between the two browsers (`direct`: one network, or through
+ * their NATs), or through the TURN server (`turn`); '' while it isn't connected. (Which kind of direct
+ * isn't told: Chrome hides the addresses, and a candidate learned during the checks, `prflx`, is a
+ * symmetric NAT's mapping or a loopback address alike. `pair` has the types.) */
+export type Route = 'direct' | 'turn' | '';
+
+export interface PeerNet {
+  /** Trystero's id of the connection, and the player's (`Member`'s) id. */
+  peer: string;
+  user: string;
+  state: RTCPeerConnectionState | 'none';
+  route: Route;
+  /** udp, tcp; for `turn`, how this browser reaches the TURN server. */
+  protocol: string;
+  /** The chosen candidates' types, this side's then the peer's (`host>prflx`), for reports. */
+  pair: string;
+  /** Round trip, ms. */
+  rtt?: number;
+}
+
+/** A connection that failed, as Trystero reports it. */
+export interface NetFailure {
+  code: string;
+  peer: string;
+  message: string;
+  at: number;
+}
+
+/** Which candidates this page may use (`?ice=`): all of them; only TURN (what two symmetric NATs
+ * leave, to test that path); only this machine's own addresses (no STUN, no TURN). */
+export type IceMode = 'all' | 'relay' | 'host';
+
+export interface Net {
+  ice: IceMode;
+  /** The server gave TURN servers. */
+  turn: boolean;
+  /** The signalling relay: ours (`/relay` or `?relay=`), or the public Nostr relays. */
+  signalling: 'own' | 'public';
+  peers: PeerNet[];
+  failures: NetFailure[];
+}
+
 export interface Room {
   me: string;
   entries(): ReadonlyMap<string, Entry>;
   members(): ReadonlyMap<string, Member>;
   connected(): ReadonlySet<string>;
+  /** How each peer is connected, and what failed (multiplayer.md §1). */
+  net(): Promise<Net>;
   write(e: Entry): void;
   setMember(m: Member): void;
   onChange(f: () => void): void;
@@ -31,6 +75,46 @@ export const newId = (): string => {
   const b = crypto.getRandomValues(new Uint8Array(16));
   return [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 };
+
+/** The TURN servers this server offers (`/api/ice`); none if it offers none or can't be asked. */
+async function turnServers(): Promise<{ urls: string | string[]; username?: string; credential?: string }[]> {
+  try {
+    const r = await fetch(new URL('/api/ice', location.origin));
+    return r.ok ? ((await r.json()) as { iceServers: [] }).iceServers : [];
+  } catch {
+    return [];
+  }
+}
+
+/** How a connection carries its data: the candidate pair it chose (WebRTC statistics). */
+async function route(c: RTCPeerConnection | null): Promise<Omit<PeerNet, 'peer' | 'user'>> {
+  if (!c) return { state: 'none', route: '', protocol: '', pair: '' };
+  const none = { state: c.connectionState, route: '' as Route, protocol: '', pair: '' };
+  let stats: RTCStatsReport;
+  try {
+    stats = await c.getStats();
+  } catch {
+    return none;
+  }
+  type Stat = Record<string, unknown> & { id: string; type: string };
+  const all = new Map<string, Stat>();
+  stats.forEach((s: Stat) => all.set(s.id, s));
+  const transport = [...all.values()].find((s) => s.type === 'transport' && s.selectedCandidatePairId);
+  const pair =
+    (transport && all.get(transport.selectedCandidatePairId as string)) ??
+    [...all.values()].find((s) => s.type === 'candidate-pair' && s.state === 'succeeded' && s.nominated);
+  if (!pair) return none;
+  const local = all.get(pair.localCandidateId as string);
+  const remote = all.get(pair.remoteCandidateId as string);
+  const [l, r] = [local?.candidateType, remote?.candidateType];
+  return {
+    state: c.connectionState,
+    route: l === 'relay' || r === 'relay' ? 'turn' : 'direct',
+    protocol: String((l === 'relay' && local?.relayProtocol) || local?.protocol || ''),
+    pair: `${l}>${r}`,
+    rtt: typeof pair.currentRoundTripTime === 'number' ? Math.round(pair.currentRoundTripTime * 1000) : undefined,
+  };
+}
 
 export async function openRoom(id: string): Promise<Room> {
   // One tab per room: two would answer for the same player.
@@ -51,17 +135,36 @@ export async function openRoom(id: string): Promise<Room> {
 
   // A relay of our own instead of the public ones: `?relay=ws://…` (tests), or the path on this
   // server that the build was made for (the Dockerfile). `?relay=public`: the public ones anyway.
-  const asked = new URLSearchParams(location.search).get('relay');
+  const query = new URLSearchParams(location.search);
+  const asked = query.get('relay');
   const own = import.meta.env.VITE_RELAY as string | undefined;
   const here = own ? `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${own}` : null;
   const relay = asked === 'public' ? null : (asked ?? here);
+  const ice = (['relay', 'host'] as const).find((x) => x === query.get('ice')) ?? 'all';
+  const turn = ice === 'host' ? [] : await turnServers();
+  const config = {
+    appId: APP,
+    turnConfig: turn,
+    // `host`: no STUN either (Trystero adds its own STUN servers unless the list is given).
+    rtcConfig: ice === 'relay' ? { iceTransportPolicy: 'relay' as const } : ice === 'host' ? { iceServers: [] } : undefined,
+  };
   const room = relay
-    ? (await import('@trystero-p2p/ws-relay')).joinRoom({ appId: APP, relayConfig: { urls: [relay] } }, id)
-    : (await import('trystero')).joinRoom({ appId: APP }, id);
+    ? (await import('@trystero-p2p/ws-relay')).joinRoom({ ...config, relayConfig: { urls: [relay] } }, id)
+    : (await import('trystero')).joinRoom(config, id);
   const me = (await room.getSelf()).userId;
 
   const listeners: (() => void)[] = [];
   const changed = () => listeners.forEach((f) => f());
+
+  // What failed, latest first, a few: a peer that never connects is in nobody's lobby, so this is the
+  // only trace of them.
+  let failures: NetFailure[] = [];
+  room.onError((e) => {
+    const peer = 'peerId' in e ? (e.peerId ?? '') : '';
+    failures = [{ code: e.code, peer, message: e.message, at: Date.now() }, ...failures.filter((f) => f.peer !== peer || f.code !== e.code)].slice(0, 8);
+    console.warn('room:', e.code, e.message);
+    changed();
+  });
   const update = room.makeAction<Uint8Array>('update');
   // "I have this much": answered with what's missing.
   const have = room.makeAction<Uint8Array>('have');
@@ -80,6 +183,7 @@ export async function openRoom(id: string): Promise<Room> {
   });
   room.onPeerJoin(
     ({ peerId }) => {
+      failures = failures.filter((f) => f.peer !== peerId);
       ask(peerId);
       changed();
     },
@@ -94,6 +198,12 @@ export async function openRoom(id: string): Promise<Room> {
     entries: () => new Map(entries.entries()),
     members: () => new Map(members.entries()),
     connected: () => new Set(Object.keys(room.getUsers())),
+    async net() {
+      const peers = await Promise.all(
+        Object.entries(room.getPeers()).map(async ([peer, p]) => ({ peer, user: p.userId, ...(await route(p.connection)) })),
+      );
+      return { ice, turn: turn.length > 0, signalling: relay ? 'own' : 'public', peers, failures };
+    },
     write(e) {
       // A client id of its own for each entry: Yjs applies one client's updates in order, so a lost
       // entry would hold back the later ones (multiplayer.md, "What we don't write").

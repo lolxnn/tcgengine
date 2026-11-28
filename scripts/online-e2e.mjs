@@ -1,12 +1,31 @@
 // Two browsers (SEATS=4: four) play a game over WebRTC on this machine (a local relay, nothing outside), with faults
 // injected: a reload, a killed browser, racing rewinds, engine traps, wrong hashes. Not in the gate.
 //   scripts/web.sh build && timeout 290 node scripts/online-e2e.mjs      (SHOTS=DIR: screenshots; URL=http://127.0.0.1:8080/play/room: a running server)
-import { spawn } from 'node:child_process'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'
+// The network paths (multiplayer.md §1): the browsers are on one machine, so they connect on its own addresses unless told
+// otherwise. ICE=relay: the same game with every connection through a TURN server here (coturn: below), the only path two
+// symmetric NATs leave. ICE=none: TURN only and no TURN server, so no path at all: both
+// pages must say why no one joins.
+import { spawn, spawnSync } from 'node:child_process'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'
 const ROOT=path.resolve(import.meta.dirname,'../web'), S=fs.mkdtempSync(path.join(os.tmpdir(),'tcg-online-')), CHROME=process.env.CHROME||'/usr/bin/chromium'
+const ICE=process.env.ICE||'', TURN_PORT=9873, TURN_SECRET='e2e-'+process.pid
+if(!['','relay','none'].includes(ICE)){ console.log('ICE is relay or none'); process.exit(2) }
 const { createWsRelayServer } = await import(ROOT+'/node_modules/@trystero-p2p/ws-relay/dist/server.mjs')
 const relay=createWsRelayServer({port:9871,host:'127.0.0.1',maxMessagesPerSecond:500,maxBurstMessages:1000}); await relay.ready
-// The built page served as the Docker image serves it (web/server.mjs, on web/build).
-const web=process.env.URL?null:spawn(process.execPath,[ROOT+'/server.mjs'],{env:{...process.env,PORT:'9872',HOST:'127.0.0.1'},stdio:'ignore'})
+// coturn on 127.0.0.1 only, with the server's time-limited credentials (/api/ice); it relays between loopback addresses here.
+// `turnserver` on PATH (or TURNSERVER=path), else the image compose.yaml runs, under podman or docker (host network).
+const TURN_IMAGE='docker.io/coturn/coturn:4.19.2-alpine', TURN_NAME='tcg-e2e-turn-'+process.pid, which=b=>spawnSync('which',[b]).stdout.toString().trim()
+let turnEngine=''
+function startTurn(){ const bin=process.env.TURNSERVER||which('turnserver'); turnEngine=bin?'':['podman','docker'].find(which)||''
+ if(!bin&&!turnEngine){ console.log('ICE=relay needs coturn: `turnserver` on PATH, TURNSERVER=path, or podman/docker for '+TURN_IMAGE); process.exit(2) }
+ const args=['-n','--listening-ip=127.0.0.1','--relay-ip=127.0.0.1',`--listening-port=${TURN_PORT}`,'--min-port=49160','--max-port=49260','--use-auth-secret',`--static-auth-secret=${TURN_SECRET}`,'--realm=tcg','--allow-loopback-peers','--no-tls','--no-tcp-relay','--log-file=stdout']
+ const io={stdio:process.env.TURN_LOG?'inherit':'ignore'}
+ if(bin) return spawn(bin,args,io)
+ if(spawnSync(turnEngine,['image','exists',TURN_IMAGE]).status!==0) spawnSync(turnEngine,['pull','-q',TURN_IMAGE],{stdio:'inherit',timeout:120000})
+ return spawn(turnEngine,['run','--rm','--network=host','--name='+TURN_NAME,TURN_IMAGE,...args],io) }
+const turn=ICE==='relay'&&!process.env.URL?startTurn():null
+if(turn) await new Promise(r=>setTimeout(r,turnEngine?3000:800))
+// The built page served as the Docker image serves it (web/server.mjs, on web/build); TURN offered only for ICE=relay.
+const web=process.env.URL?null:spawn(process.execPath,[ROOT+'/server.mjs'],{env:{...process.env,PORT:'9872',HOST:'127.0.0.1',TURN_URLS:turn?`turn:127.0.0.1:${TURN_PORT}`:'',TURN_SECRET:turn?TURN_SECRET:'',TURN_USERNAME:'',TURN_CREDENTIAL:''},stdio:'ignore'})
 for(let i=0;i<50&&web;i++){ try{ if((await fetch('http://127.0.0.1:9872/healthz')).ok) break }catch{} await new Promise(r=>setTimeout(r,100)) }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)); let nid=0
 const FAULTS=`(()=>{const o=WebAssembly.instantiate; WebAssembly.instantiate=async function(...a){const m=await o.apply(this,a); const ex=m.instance.exports; const w={memory:ex.memory,alloc:ex.alloc,dealloc:ex.dealloc,call(p,l){ const cmd=new TextDecoder().decode(new Uint8Array(ex.memory.buffer,p,Math.min(l,40))); if(window.__panic&&cmd.startsWith('respond')){window.__panic=false;window.__panics=(window.__panics||0)+1;throw new WebAssembly.RuntimeError('unreachable (injected)')} const out=ex.call(p,l); if(window.__corrupt&&cmd.startsWith('answer ')){window.__corrupt--; const n=new DataView(ex.memory.buffer).getUint32(out,true); const b=new Uint8Array(ex.memory.buffer,out+4,n); b[9]=b[9]===48?49:48;} return out}}; return {instance:{exports:w},module:m.module}}; window.onerror=e=>{(window.__errs=window.__errs||[]).push(String(e))}; addEventListener('unhandledrejection',e=>{(window.__errs=window.__errs||[]).push(String(e.reason&&e.reason.stack||e.reason))})})()`
@@ -26,9 +45,24 @@ class Page{ constructor(n,port){this.n=n;this.port=port;this.dir=`${S}/prof-${n}
  move(){return this.ev(`(()=>{const g=tcg.game,s=g.state; if(!s?.pending||g.locked||g.history) return 0; const o=s.pending.options.filter(x=>x.cat!=='cancel'); const n=o.filter(x=>x.cat!=='pass'&&x.cat!=='mana'); const l=n.length&&Math.random()<.7?n:(o.length?o:s.pending.options); g.respond(l[Math.floor(Math.random()*l.length)].i); return 1})()`)}
  kill(){this.proc.kill('SIGKILL')} }
 // URL=…: a server that is already running, with its own relay.
-const U=process.env.URL||'http://127.0.0.1:9872/play/room?relay=ws://127.0.0.1:9871'
+const U=(process.env.URL||'http://127.0.0.1:9872/play/room?relay=ws://127.0.0.1:9871')+(ICE?(process.env.URL?.includes('?')||!process.env.URL?'&':'?')+'ice=relay':'')
 const A=new Page('A',9881), B=new Page('B',9882); let fails=0
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m); if(!c)fails++}
+// How every page reaches its peers (the lobby shows it): through TURN for ICE=relay, else directly.
+async function routes(ps){ for(const p of ps) await p.until('tcg.online.net?.peers.length>='+(ps.length-1)+'&&tcg.online.net.peers.every(x=>x.route)',20000,'routes known')
+ const want=ICE==='relay'?'turn':'direct'; const all=await Promise.all(ps.map(p=>p.ev('tcg.online.net.peers.map(x=>x.route+"/"+x.protocol+" "+x.pair+(x.rtt!==undefined?" "+x.rtt+"ms":""))')))
+ ok(all.flat().every(r=>r.startsWith(want+'/')),`every connection ${want==='turn'?'through the TURN server':'direct'}: `+all.map((r,i)=>ps[i].n+' '+r.join(',')).join('; ')) }
+// ICE=none: the room's two pages find each other through the relay but have no path for their data. Each must say so, and
+// that no TURN server was offered; neither may count the other as present.
+async function blocked(){
+ await A.launch(); await B.launch(); await A.go(U); await B.go(U)
+ await A.ev(`(async()=>{tcg.online.name='Ann'; await tcg.online.create(tcg.game.randomDeck())})()`)
+ const room=await A.ev('tcg.online.roomId'); await B.ev(`(async()=>{tcg.online.name='Bob'; await tcg.online.join('${room}',tcg.game.randomDeck())})()`)
+ const t=Date.now(); for(const p of [A,B]) await p.until("tcg.online.unreachable==='no-turn'",90000,'the failure shown'); ok(true,`both pages say why no one joins (${Math.round((Date.now()-t)/1000)} s)`)
+ await A.ev('tcg.ui.online=true'); await sleep(400); await A.shot('unreachable.png')
+ ok((await A.ev('!!document.querySelector("#online-unreachable")'))===true,'the lobby shows it')
+ ok((await A.ev('tcg.online.present.length'))===1&&(await B.ev('tcg.online.present.length'))===1,'neither counts the other as present')
+}
 async function play(n,ps=[A,B]){ let k=0,idle=0; while(k<n&&idle<200){ let m=0; for(const p of ps){ try{ m+=await p.move()||0 }catch(e){console.log('move error',e.message)} } k+=m; if(m) idle=0; else{idle++; await sleep(40)} if(await A.ev('!tcg.game.state?.pending').catch(()=>0)) break } return k }
 async function same(what,ms=20000){ const t=Date.now(); let a,b; while(Date.now()-t<ms){ [a,b]=await Promise.all([A.hash(),B.hash()]).catch(()=>[1,2]); if(a===b) { const ia=await A.info(), ib=await B.info(); if(ia.answers===ib.answers&&!ia.trouble&&!ib.trouble){ ok(true,`${what} (answers ${ia.answers}, turn ${ia.turn}, entries ${ia.entries})`); return } } await sleep(150)} console.log(await A.info(),await B.info()); ok(false,what) }
 const main=async()=>{
@@ -37,6 +71,7 @@ const main=async()=>{
  const room=await A.ev('tcg.online.roomId'); await A.ev('tcg.ui.online=true'); await sleep(500); await A.shot('lobby.png'); await A.ev('tcg.ui.online=false'); console.log('room',room, await A.info())
  await B.ev(`(async()=>{tcg.online.name='Bob'; await tcg.online.join('${room}',tcg.game.randomDeck())})()`)
  await A.until('tcg.online.members.length===2&&!tcg.online.blocked',30000,'two members'); ok(true,'both in the room over WebRTC')
+ await routes([A,B])
  await A.ev('tcg.online.start()'); await A.until("tcg.online.stage==='playing'",10000); await B.until("tcg.online.stage==='playing'",10000); ok(true,'game started on both')
  await same('same state at the start')
  const leak=await A.ev(`(()=>{const s=tcg.game.state,o=1-tcg.game.remote.seat; return s.players[o].hand.filter(c=>c.name).length})()`); ok(leak===0,'the opponents hand is not in the state')
@@ -80,6 +115,7 @@ const four=async()=>{
  const room=await A.ev('tcg.online.roomId')
  for(const [p,n] of [[B,'Bob'],[C,'Cat'],[D,'Dan']]){ await p.ev(`(async()=>{tcg.online.name='${n}'; await tcg.online.join('${room}',tcg.game.randomDeck())})()`); await sleep(300) }
  await A.until('tcg.online.players.length===4&&!tcg.online.blocked',60000,'four players'); ok(true,'four players in the room over WebRTC')
+ await routes(ps)
  ok((await A.ev('tcg.online.leader===tcg.online.me'))===true,'the first to join leads')
  await B.ev('tcg.online.start()'); await sleep(1500); ok((await B.info()).stage==='lobby','a player who doesn\'t lead can\'t start')
  // D watches: three seats; then plays again: four.
@@ -96,4 +132,4 @@ const four=async()=>{
  console.log('errors',...await Promise.all(ps.map(async p=>(await p.info()).errs)))
 }
 const to=setTimeout(()=>{console.log('TIMEOUT');for(const p of [A,B,C,D]) p.proc?.kill();process.exit(2)},230000)
-try{ await (process.env.SEATS==='4'?four():main()) }catch(e){ console.log('ERROR',e.message); fails++ } finally { clearTimeout(to);for(const p of [A,B,C,D]) p.proc?.kill(); web?.kill(); if(process.env.SHOTS) console.log('shots in',process.env.SHOTS); await sleep(800); fs.rmSync(S,{recursive:true,force:true}); console.log(fails?`${fails} FAILED`:'ALL PASS'); process.exit(fails?1:0) }
+try{ await (ICE==='none'?blocked():process.env.SEATS==='4'?four():main()) }catch(e){ console.log('ERROR',e.message); fails++ } finally { clearTimeout(to);for(const p of [A,B,C,D]) p.proc?.kill(); web?.kill(); turn?.kill(); if(turn&&turnEngine) spawnSync(turnEngine,['rm','-f',TURN_NAME]); if(process.env.SHOTS) console.log('shots in',process.env.SHOTS); await sleep(800); fs.rmSync(S,{recursive:true,force:true}); console.log(fails?`${fails} FAILED`:'ALL PASS'); process.exit(fails?1:0) }

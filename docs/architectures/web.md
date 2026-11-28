@@ -120,6 +120,9 @@ current one at `/` and the previous one under `/b/<id>/` (5.6).
   The dev server saves reports in `reports/`, as today. A deployed server saves them only when it is
   configured to (a directory, a size limit, a rate limit); otherwise it answers that it doesn't, and the
   page downloads the report as a file, as a static build does today.
+- `/api/ice` (`src/routes/api/ice/+server.ts`): the TURN servers for online play, from `TURN_URLS` and
+  `TURN_SECRET` (time-limited credentials) or `TURN_USERNAME`/`TURN_CREDENTIAL`; none when unset
+  (`multiplayer.md`, "What we don't write").
 - Later: `/api/auth/*`, `/api/decks`, `/api/games` (5.5).
 
 **Dev and build.** `scripts/web.sh` builds the wasm and the bundle (into `web/src/lib/assets/`), compiles
