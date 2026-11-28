@@ -1,6 +1,7 @@
 <script lang="ts">
-  // The stack, while it isn't empty: a region of the board (Table.svelte), never over it, resizable like
-  // every region. What resolves first (the top, 405.5) is shown large, with who controls it and what it
+  // The stack: a region of the board (Table.svelte), always there (empty, it says so: a spell cast never
+  // moves the battlefields), never over it, resizable like every region. What resolves first (the top,
+  // 405.5) is shown large, with who controls it and what it
   // targets; what is under it in a list, top first. Then the order priority goes round: from the player
   // who holds it, in turn order (117.3d); when all pass in succession, the top resolves (117.4).
   //
@@ -40,9 +41,12 @@
   const band = $derived(axis.value === 'x');
 </script>
 
-{#if items.length}
-  <aside class="stack" class:band bind:this={el} aria-label={m.stack_title()}>
-    <Scroller axis={band ? 'x' : 'y'} class="in">
+<aside class="stack" class:band bind:this={el} aria-label={m.stack_title()}>
+  <Scroller axis={band ? 'x' : 'y'} class="in">
+    {#if !items.length}
+      <h3>{m.stack_title()}</h3>
+      <p class="empty">{m.stack_empty()}</p>
+    {:else}
       <h3>{m.stack_title()} · {items.length}</h3>
       <div class="top">
         <span class="big"><Card o={items[0]} last={last.has(items[0].id)} /></span>
@@ -59,9 +63,9 @@
         </ol>
       {/if}
       {#if order}<div class="order">{m.stack_next({ order })}</div>{/if}
-    </Scroller>
-  </aside>
-{/if}
+    {/if}
+  </Scroller>
+</aside>
 
 <style>
   .stack {
@@ -71,6 +75,11 @@
   }
   .stack > :global(.in) {
     padding: var(--sp-3);
+  }
+  .empty {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--fs-s);
   }
   h3 {
     margin: 0 0 10px;

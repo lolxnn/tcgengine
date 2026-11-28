@@ -98,7 +98,8 @@
      narrow board). A size container (`board`). -->
 {#snippet board()}
   <div class="board">
-    <Split class="boardsplit" regions={s?.stack.length ? ['players', 'stack'] : ['players']} axis="x" label={m.table_resize_stack()} {...split('board')}>
+    <!-- The stack is always there (empty, it says so): a spell cast never moves the battlefields. -->
+    <Split class="boardsplit" regions={['players', 'stack']} axis="x" label={m.table_resize_stack()} {...split('board')}>
       {#snippet region(id)}
         {#if id === 'players'}
           <Split class="players" regions={['opps', 'mine']} axis="y" label={m.table_resize_rows()} {...split('players')}>
@@ -288,7 +289,6 @@
     container: handrow / inline-size;
     display: grid;
     min-block-size: 0;
-    border-block-start: 1px solid var(--line);
   }
   .handrow :global(.handsplit) {
     --floor-hand: 12rem;

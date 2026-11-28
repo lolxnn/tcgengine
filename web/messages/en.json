@@ -301,6 +301,7 @@
   "zone_command": "Command zone · tax {tax}",
   "zone_command_title": "{name}: command zone",
   "stack_title": "Stack",
+  "stack_empty": "Nothing on the stack.",
   "stack_by": "{player} · targets {targets}",
   "stack_by_untargeted": "{player}",
   "stack_next": "Answering next: {order}",

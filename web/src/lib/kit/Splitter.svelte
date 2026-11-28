@@ -9,7 +9,14 @@
     label,
     onmove,
     ondone,
-  }: { axis: 'x' | 'y'; label: string; onmove: (delta: number) => void; ondone?: () => void } = $props();
+  }: {
+    axis: 'x' | 'y';
+    label: string;
+    /** How far it moved; dragged, also where the pointer is (`at`: clientX or clientY). An owner that
+     * places the boundary at `at` keeps it under the pointer (kit/Split does). */
+    onmove: (delta: number, at?: number) => void;
+    ondone?: () => void;
+  } = $props();
 
   let last = 0;
   let dragging = $state(false);
@@ -22,7 +29,7 @@
   function move(e: PointerEvent) {
     if (!dragging) return;
     const at = axis === 'x' ? e.clientX : e.clientY;
-    onmove(at - last);
+    onmove(at - last, at);
     last = at;
   }
   function up() {

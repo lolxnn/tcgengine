@@ -5,8 +5,9 @@
   // - Each region is a grid track `minmax(FLOOR, SHARE fr)`. The FLOOR is CSS: `--floor-<id>` (else
   //   `--floor`, else 0), set by the parent from what the region's content needs at least. The SHARE is
   //   the caller's (kept wherever it likes); regions above their floors share the room by it.
-  // - A handle moves shares only, and reads them back from the two regions' laid-out sizes: dragged
-  //   past a floor it stops there, and answers at once when dragged back. No limit is a number in script.
+  // - A handle moves shares only: dragged, the boundary is put where the pointer is, as shares of the two
+  //   regions' laid-out sizes; CSS holds it at a floor while the pointer is past it, and it follows the
+  //   pointer again from where the pointer comes back. No limit is a number in script.
   // - The axis is `axis`, unless CSS says otherwise: a parent sets `--split-axis: x | y` (a container
   //   query: the stack under the players on a narrow board), read through `cssValue`. Each region
   //   resets it, so a Split inside a region keeps its own.
@@ -46,22 +47,29 @@
   const css = cssValue(() => box, '--split-axis', '');
   const dir = $derived<'x' | 'y'>(css.value === 'x' || css.value === 'y' ? css.value : axis);
   const share = (id: Id) => shares[id] ?? 1;
-  // Over the regions shown (one alone takes it all: `0.74fr` alone would take 74% of the room).
+  // Over the regions shown, scaled to a thousand: flex factors that add up to less than 1 take only
+  // that fraction of the room (`0.74fr` alone takes 74%; with the stack held at its floor, the players'
+  // `0.99fr` left a gap that moved with the pointer).
   const total = $derived(regions.reduce((n, id) => n + share(id), 0) || 1);
   const template = $derived(
-    regions.map((id) => `minmax(var(--floor-${id}, var(--floor, 0px)), ${share(id) / total}fr)`).join(' var(--handle) '),
+    regions.map((id) => `minmax(var(--floor-${id}, var(--floor, 0px)), ${(1000 * share(id)) / total}fr)`).join(' var(--handle) '),
   );
   const els: Partial<Record<Id, HTMLElement>> = $state({});
 
-  /** The handle after region `i` moved by `d` px. */
-  function move(i: number, d: number) {
+  /** The handle after region `i`: dragged, under the pointer (`at`); by the keyboard, `d` px further.
+   * Placed where the pointer is (not moved by its steps), a boundary held at a floor waits there while
+   * the pointer is past it, and follows again from where the pointer comes back: no jump. */
+  function move(i: number, d: number, at?: number) {
     const [a, b] = [regions[i], regions[i + 1]];
     const [ea, eb] = [els[a], els[b]];
     if (!ea || !eb) return;
-    const size = (e: HTMLElement) => (dir === 'x' ? e.getBoundingClientRect().width : e.getBoundingClientRect().height);
-    const [sa, sb] = [size(ea), size(eb)];
+    const [ra, rb] = [ea.getBoundingClientRect(), eb.getBoundingClientRect()];
+    const [sa, sb] = dir === 'x' ? [ra.width, rb.width] : [ra.height, rb.height];
     if (sa + sb <= 0) return;
-    const now = Math.max(0, Math.min(sa + sb, sa + d));
+    // The handle's middle at the pointer: region a ends half a handle before it.
+    const half = ((dir === 'x' ? rb.left - ra.right : rb.top - ra.bottom) || 0) / 2;
+    const want = at === undefined ? sa + d : at - (dir === 'x' ? ra.left : ra.top) - half;
+    const now = Math.max(0, Math.min(sa + sb, want));
     const pair = share(a) + share(b);
     const next: Record<string, number> = {};
     for (const id of regions) next[id] = share(id);
@@ -73,7 +81,7 @@
 
 <div bind:this={box} class="split {dir} {cls}" style:--template={template}>
   {#each regions as id, i (id)}
-    {#if i}<Splitter axis={dir} {label} onmove={(d) => move(i - 1, d)} {ondone} />{/if}
+    {#if i}<Splitter axis={dir} {label} onmove={(d, at) => move(i - 1, d, at)} {ondone} />{/if}
     <div class="region" data-region={id} bind:this={els[id]}>{@render region(id)}</div>
   {/each}
 </div>
