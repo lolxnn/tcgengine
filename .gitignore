@@ -10,3 +10,5 @@ __pycache__/
 /reports/
 # The connection log of a deployed server (compose.yaml; docs/architectures/multiplayer.md §10).
 /netlog/
+# A deployed server's settings, with the TURN secret (compose.yaml).
+/.env
