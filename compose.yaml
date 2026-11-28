@@ -24,6 +24,8 @@ services:
             NET_LOG_DIR: /netlog
             NET_LOG_DAYS: ${NET_LOG_DAYS:-30}
             # The client's address is the one Caddy adds last to X-Forwarded-For (no other proxy in front).
+            # The `proxy` network needs IPv6 (docker network create --ipv6 proxy): without it Docker
+            # carries IPv6 visitors to Caddy through its userland proxy, and all of them get its gateway's address.
             ADDRESS_HEADER: X-Forwarded-For
             XFF_DEPTH: 1
         volumes:
