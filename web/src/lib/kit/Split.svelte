@@ -98,11 +98,18 @@
   .y {
     grid-template-rows: var(--template);
   }
-  /* A region fills its track; what is in it sizes from it. A Split inside keeps its own axis. */
+  /* A region fills its track; what is in it sizes from it: a block (its width without measuring its
+     content), its content the region's whole height (a percentage of the track's definite height).
+     Not a grid: a grid's `auto` tracks measure their content, and with Splits inside regions every
+     forced layout measured the whole table again (watch mode: 13.5s of style and 3.4s of layout in 30s,
+     against 0.3s and 0.14s as blocks). A Split inside keeps its own axis. */
   .region {
     --split-axis: initial;
-    display: grid;
+    display: block;
     min-inline-size: 0;
     min-block-size: 0;
+  }
+  .region > :global(*) {
+    block-size: 100%;
   }
 </style>

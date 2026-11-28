@@ -2,7 +2,7 @@
   // A player: who they are, their life, their zones (buttons that show the cards; where cards fly to
   // and from, `data-zone`), their mana and what marks them (commander damage taken, poison, other
   // counters). It costs what its content needs, never a band (docs/architectures/web.md §6.4, "The
-  // table's regions"): one markup, two forms, as the pane's shape says (`--ph-axis`, set below):
+  // table's regions"): one markup, two forms, as the pane's shape says (`--ph-axis`, decided by Seat.svelte):
   // - the line (most panes): the name and a second line (the commander, the marks, what the computer
   //   is doing), the life, the zones, the mana, side by side; the name gives way first, then what
   //   doesn't fit goes to a second line (a line never scrolls: a bar under every header was clutter);
@@ -150,23 +150,15 @@
 {/snippet}
 
 <style>
-  /* The form, by the pane's shape (the pane is the container: Seat.svelte): where each costs less, a
-     line about 2rem tall (its height) or a strip about 3.5rem wide (its width), so the strip from a
-     pane twice as wide as tall… Read by script for the scroll's axis (`cssValue`). */
+  /* The form is the pane's decision (`--ph-axis`, inherited from Seat.svelte, which places the header
+     by it): x the line, y the strip; read by script for the scroll's axis and the class (`cssValue`).
+     A shorter pane (a phone's) has the line: a strip there would scroll its zones out of sight; with
+     mana, the strip may still scroll (it comes and goes). */
   .ph {
-    --ph-axis: x;
     display: grid;
     min-inline-size: 0;
     min-block-size: 0;
     flex: none;
-  }
-  /* …and only where it fits: 13rem tall (the padding, the avatar 28px, the life 34px, five zones of
-     24px and the gaps: 206px). A shorter pane (a phone's) has the line: a strip there would scroll
-     its zones out of sight. With mana, the strip may still scroll (it comes and goes). */
-  @container pane (aspect-ratio > 2) and (block-size >= 13rem) {
-    .ph {
-      --ph-axis: y;
-    }
   }
   .ph > :global(.in) {
     display: flex;

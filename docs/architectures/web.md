@@ -491,8 +491,10 @@ The game screen on a wide window is `components/table/`: the whole window is the
 - **The ask bar** (`AskBar`), right of the hand: the question, its hint, then the answers, the main one on
   Space, and auto-pass to the end of the turn (or holding Space) or to your next turn; auto-pass stops
   for anything on the stack and any decision but priority. Its logic (`lib/ask.svelte.ts`) is shared
-  with the phones' decision box. The hand row's floor is its content's height, so the main answer is
-  never out of sight; a long list of options scrolls the bar as one region (the scroll policy).
+  with the phones' decision box. The hand row's floor holds a question and two rows of answers (from the
+  control tokens), so the main answer is never out of sight; a longer question or list of options scrolls
+  the bar as one region (the scroll policy). (Not `min-content`: measuring the content on every layout
+  cost a third of the table's style recalculation; profiled 2026-11-28.)
 - **Combat damage** (`lib/combat.ts`): each creature that dealt damage flies once. The path is a few
   legs (the wind-up, a charge at each thing it hit, the way home), each one plain curve (a gentle
   arc) travelled at an eased speed measured along the curve (Béziers reparametrized by arc length),
@@ -706,6 +708,14 @@ Zero overflow on `/dev/sizes` is the check that runs last, not the aim.
   the shares read back from the laid-out sizes; a parent turns it with `--split-axis`), `Scroller`, and
   `cssValue` (a value a container query decides, such as `--split-axis` or the header's form, followed
   by script without measuring content). `ZoneButton` has a `bare` variant, `ManaPool` a `counts` one.
+- **What layout must never measure** (profiled 2026-11-28, watch mode, 30s: the redesign took the
+  style recalculation from 0.4s to 13.5s and frames over 50ms from 0 to 101). The cards are sized by their
+  containers, so anything that makes the browser lay a container out at a trial size restyles every card
+  under it. Hence: a Split's region is a block whose content takes its whole height, never a grid of
+  `auto` tracks (they measured the whole table on every forced layout); no floor is `min-content` (it
+  measured the hand row each time); and nothing over the board uses `:has()` (the header's form is decided
+  by the pane, `--ph-axis` from Seat, not by `.in:has(.ph.strip)`, which re-checked the pane on every card's
+  class change). The profile and how to repeat it: `docs/reports/2026-11-28-table-performance.md`.
 - **The stack** is a region of the board, never over it: a column at the board's end edge beside the
   players while it isn't empty, or on a narrow board (under 36rem) a band under them; resizable like the
   others (its own handle and share). Empty, it takes no room.

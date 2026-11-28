@@ -206,11 +206,21 @@
     --floor-table: min(100%, 24rem);
     --floor-side: 16rem;
   }
-  /* The board: the opponents' and your floors and the handle; the hand row: what the question needs
-     (its content's height: the main answer is never out of sight), and a line of small cards. */
+  /* The board: the opponents' and your floors and the handle; the hand row: what the question needs,
+     from tokens (its text, a line and a hint on two lines, with the gaps and the row's padding: 6rem;
+     and two rows of answers): the main one is never out of sight (measured at every size of /dev/sizes:
+     173px needed at most, 180px given); a longer question scrolls the ask bar. Not `min-content`: the
+     grid then measured the hand row's content on every layout, a third of the table's style
+     recalculation (profiled 2026-11-28). */
   .table :global(.rows) {
     --floor-board: calc(2 * var(--pane-floor) + var(--handle));
-    --floor-hand: min-content;
+    --floor-hand: calc(2 * var(--control-h-l) + 6rem);
+  }
+  /* A narrow game: the question under the hand (below), so the row holds both: the hand's 4rem too. */
+  @container game (inline-size < 36rem) {
+    .table :global(.rows) {
+      --floor-hand: calc(4rem + var(--handle) + 2 * var(--control-h-l) + 6rem);
+    }
   }
   /* The players: a pane's worth of width; the stack: a card (the board's unit) and its padding. The
      stack scrolls down (`--stack-axis`, StackPanel.svelte). */
@@ -290,16 +300,18 @@
     display: grid;
     min-block-size: 0;
   }
+  /* The hand: a few cards; the question: its answers two to a row (18rem; three wrap to two rows). */
   .handrow :global(.handsplit) {
     --floor-hand: 12rem;
-    --floor-ask: min-content;
+    --floor-ask: 18rem;
   }
-  /* A row too narrow for both (the hand's 12rem and a question's buttons: under 36rem): the question
-     under the hand, the whole width. */
+  /* A row too narrow for both (the hand's 12rem and the question's 18rem, and a handle: under 36rem):
+     the question under the hand, the whole width; floors are heights then. */
   @container handrow (inline-size < 36rem) {
     .handrow :global(.handsplit) {
       --split-axis: y;
       --floor-hand: 4rem;
+      --floor-ask: calc(2 * var(--control-h-l) + 6rem);
     }
   }
   .hand,

@@ -37,14 +37,25 @@
     gap: var(--sp-2);
     padding: var(--sp-2) var(--sp-3);
   }
-  /* The header as a strip (it decides, by the pane's shape: PlayerHeader.svelte): beside the
-     battlefield, at the start edge whichever side of the table the pane is on. */
-  .in:has(> :global(.ph.strip)) {
-    flex-direction: row;
-    align-items: stretch;
-    padding-block: var(--sp-1);
+  /* The header's form is the pane's to decide (PlayerHeader.svelte follows `--ph-axis`, inherited):
+     where each costs less, a line about 2rem tall (its height) or a strip 3.5rem wide (its width), so
+     the strip from a pane twice as wide as tall, and only where it fits: 13rem tall (the padding, the
+     avatar 28px, the life 34px, five zones of 24px and the gaps: 206px). The strip is beside the
+     battlefield, at the start edge whichever side of the table the pane is on. (Decided here by a
+     container query, not by `:has()` on the header: a `:has()` here made every card's class change
+     re-check the pane, and the board's style recalculation took twenty times as long.) */
+  .in {
+    --ph-axis: x;
   }
-  .in > :global(.ph.strip) {
-    order: -1;
+  @container pane (aspect-ratio > 2) and (block-size >= 13rem) {
+    .in {
+      --ph-axis: y;
+      flex-direction: row;
+      align-items: stretch;
+      padding-block: var(--sp-1);
+    }
+    .in > :global(.ph) {
+      order: -1;
+    }
   }
 </style>
