@@ -395,5 +395,9 @@
   "netdebug_ip": "Public IP",
   "netdebug_this_side": "This side",
   "netdebug_their_side": "Their side",
-  "netdebug_failures": "Failures"
+  "netdebug_failures": "Failures",
+  "error_title": "Something broke (error {status})",
+  "error_reload": "Reload the page",
+  "error_games": "Back to the games",
+  "error_note": "Your saved games are kept in this browser and aren't affected. The details are in the browser's console."
 }

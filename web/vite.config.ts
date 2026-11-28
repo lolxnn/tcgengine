@@ -43,5 +43,6 @@ export default defineConfig({
   // (Vite prints the Network URL). Nothing is exposed beyond the network.
   server: { port: 8000, host: true },
   preview: { port: 8000, host: true },
-  build: { target: 'es2022' },
+  // Source maps in production too: a stack trace from a player's browser names our files and lines.
+  build: { target: 'es2022', sourcemap: true },
 });

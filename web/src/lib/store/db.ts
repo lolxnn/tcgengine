@@ -33,11 +33,11 @@ function missing(db: IDBPDatabase<Schema>): boolean {
   const names = db.objectStoreNames as unknown as DOMStringList;
   for (const [store, need] of Object.entries(NEEDS)) {
     if (!names.contains(store)) return true;
+    // A read-only look: it ends by itself (aborting it rejected `tx.done`, idb's promise, with an
+    // AbortError nobody awaited: three uncaught errors on every page load).
     const tx = db.transaction(store as 'games' | 'answers' | 'decks');
     const idx = tx.store.indexNames as unknown as DOMStringList;
-    const lacks = need.indexes.some(([n]) => !idx.contains(n));
-    tx.abort();
-    if (lacks) return true;
+    if (need.indexes.some(([n]) => !idx.contains(n))) return true;
   }
   return false;
 }

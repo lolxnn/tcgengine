@@ -102,9 +102,13 @@ class Games {
       return false;
     }
     if (from < expected) await answers.delete(IDBKeyRange.bound([id, from], [id, expected - 1]));
-    records.forEach((r, k) => void answers.put({ ...r, game: id, i: from + k }));
-    await games.put({ ...h, ...patch, answers: from + records.length, updated: Date.now() });
-    await tx.done;
+    // Every request awaited with the transaction: if it fails, one rejection (the caller's), not one
+    // unheard AbortError per answer.
+    await Promise.all([
+      ...records.map((r, k) => answers.put({ ...r, game: id, i: from + k })),
+      games.put({ ...h, ...patch, answers: from + records.length, updated: Date.now() }),
+      tx.done,
+    ]);
     this.#told(id);
     return true;
   }
