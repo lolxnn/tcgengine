@@ -1,17 +1,25 @@
 ---
 name: code-search
-description: CORE development skill. How to find and change code in tcgengine: the LSP tool for Rust symbols (definitions, references, callers, types), ast-grep for Rust code shapes and bulk rewrites, rg only as the fallback for Rust and the tool for text (.card files, docs, scenarios, gaps.tsv), and Edit/Write for every change. Use before searching the Rust code, before changing a signature, and before any rewrite of more than one place.
+description: CORE development skill. How to find and change code in tcgengine: the LSP tool for Rust, TypeScript and Python symbols (definitions, references, callers, types), ast-grep for code shapes and bulk rewrites, rg only as the fallback for code and the tool for text (.card files, docs, scenarios, gaps.tsv, .svelte), and Edit/Write for every change. Use before searching any code, before changing a signature, and before any rewrite of more than one place.
 ---
 
 # Finding and changing code
 
 The owner follows the work live. Use the tool that answers the question exactly and shows it
 clearly: a symbol question goes to LSP, a code-shape question to `ast-grep`, a text question to `rg`.
-`rg` on Rust is the fallback, when the other two fail: then say that they failed.
+`rg` on code is the fallback, when the other two fail: then say that they failed.
 
-## Rust symbols: the LSP tool
+**Enforced.** A hook (`.claude/hooks/better-tools.py`, in `.claude/settings.json`) refuses `rg`/`grep`
+over Rust, TypeScript or Python code, and reading or editing a source file through the shell (`cat`,
+`sed -n`, `sed -i`, `>`). A deliberate exception passes with a `# why: <reason>` comment in the
+command; say the reason in the reply too.
 
-It may be deferred: load it with `ToolSearch` `select:LSP` (once per session).
+## Symbols: the LSP tool
+
+It may be deferred: load it with `ToolSearch` `select:LSP` (once per session). Three servers:
+rust-analyzer (`.rs`), typescript-language-server (`.ts`, `.mjs`; it needs TypeScript 6 installed
+globally: 7 has no `tsserver.js`), pyright (`scripts/*.py`). None for `.svelte`: there, `rg`. After a
+restart the first query can come back empty while the server indexes or loads the project: ask again.
 
 | Question | Operation |
 |---|---|
@@ -71,8 +79,9 @@ ast-grep run -l rust -p 'old_fn($A, $B)' -r 'new_fn($B, $A)' -U crates   # appli
 
 `rg` is the right tool for text that isn't Rust structure: `.card` files (`rg -l "deals .* damage
 to any target" cards/oracle`), scenarios (`cards/scenarios/*.sx`), docs and rule citations, messages
-(`web/messages/en.json`), `cards/gaps.tsv`, a string in an error message, the page (`web/src`). On
-Rust, only when LSP and ast-grep can't answer it; then say so.
+(`web/messages/en.json`), `cards/gaps.tsv`, a string in an error message, `.svelte` components. On
+code (Rust, TypeScript, Python), only when LSP and ast-grep can't answer it; then say so (and the
+hook wants a `# why:` comment). ast-grep takes `-l ts` and `-l python` as it takes `-l rust`.
 
 ## Changing code
 

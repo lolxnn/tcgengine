@@ -58,9 +58,11 @@ renumber or delete a section; add to it or mark it.
 - **Use Bash where it earns its place** (running things, computing, text search, bulk changes), not
   as the default. The owner follows the work live: prefer the tool that shows it most clearly.
 - **Read with `Read`; edit with `Edit`/`Write`**, not Python, sed, `cat >>` or heredocs.
-- **Rust: the `LSP` tool for symbols, `ast-grep` for code shapes and bulk rewrites, `rg` only as the
-  fallback** (say when LSP or `ast-grep` failed). `rg` is the tool for text: `.card` files, docs,
-  scenarios, messages, `gaps.tsv`. How, with patterns that work here: skill `code-search`.
+- **Code (Rust, TypeScript, Python): the `LSP` tool for symbols, `ast-grep` for code shapes and bulk
+  rewrites, `rg` only as the fallback** (say when LSP or `ast-grep` failed). `rg` is the tool for text:
+  `.card` files, docs, scenarios, messages, `gaps.tsv`, `.svelte`. How, with patterns that work here:
+  skill `code-search`. A hook enforces this (`.claude/hooks/better-tools.py`): it refuses `rg` over
+  code and shell reads and edits of source files, unless the command carries a `# why: <reason>`.
 
 ## Writing documents
 
