@@ -677,20 +677,11 @@ impl Session {
                             Response::Block { attacker, .. } => esc(&oid(*attacker)),
                             _ => "null".into(),
                         };
-                        // Whether auto-pay does it: a spell or ability it can pay for all of (a plan),
-                        // at priority; a source it would use, while a cost is paid (a source with a
-                        // price, a sacrifice, life, a creature tapped, is the player's to use).
-                        let auto = match (&p.kind, r) {
-                            (DecisionKind::Priority, Response::Cast(_) | Response::Activate { .. }) => {
-                                auto::auto_castable(g, r).to_string()
-                            }
-                            (DecisionKind::ManaAbilities, Response::ActivateMana { .. }) if g.paying().is_some() => {
-                                auto::auto_uses(g, r).to_string()
-                            }
-                            _ => "null".into(),
-                        };
+                        // (Whether auto-pay does it is the `marks` command's, asked once the answer is
+                        // drawn: computed here, for every option of every view, it was 58% of the
+                        // session's time, 2026-11-29, profiled.)
                         format!(
-                            "{{\"i\":{i},\"label\":{},\"cat\":\"{cat}\",\"obj\":{obj},\"num\":{num},\"to\":{to},\"auto\":{auto}}}",
+                            "{{\"i\":{i},\"label\":{},\"cat\":\"{cat}\",\"obj\":{obj},\"num\":{num},\"to\":{to},\"auto\":null}}",
                             esc(&self.label(g, &p.kind, r))
                         )
                     })

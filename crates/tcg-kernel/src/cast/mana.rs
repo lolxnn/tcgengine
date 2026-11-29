@@ -33,11 +33,8 @@ impl Game {
         });
         replaced
             || self.state.battlefield().iter().any(|&id| {
-                self.card_abilities(id).iter().any(|&(card, i)| {
-                matches!(self.db.def(card).abilities[i as usize].unhidden(), Ability::Triggered { pattern, program, .. }
-                        if matches!(pattern.kind, tcg_ir::EventKind::Tap | tcg_ir::EventKind::AddMana)
-                            && grows_mana(&program.body))
-            })
+                // (Each ability's answer is fixed with the card database: `trigger_grows_mana`.)
+                self.card_abilities(id).iter().any(|&(card, i)| self.db.trigger_grows_mana(card, i))
             })
     }
 
@@ -1280,17 +1277,6 @@ fn tap_slot(tapped: &mut Vec<Tapped>, o: ObjectId) -> usize {
             tapped.len() - 1
         }
     }
-}
-
-/// Whether a triggered ability's effect can make more mana available: it adds mana, untaps something
-/// (a source then used again), or moves something (a land put onto the battlefield: a new source). A
-/// token it creates with a mana ability (a Treasure) carries `AddMana` in its definition; one without
-/// (Forbidden Orchard's Spirit, for an opponent) adds no source; a token copy (of a land?) may.
-/// Read from the statements as written, anywhere in them (an `if`, a `may`); what it can't rule out
-/// counts.
-fn grows_mana(stmts: &[Stmt]) -> bool {
-    let text = alloc::format!("{stmts:?}");
-    ["AddMana", "Untap(", "Move", "CreateTokenCopy"].iter().any(|k| text.contains(k))
 }
 
 /// Any color, any amount: what `mana_bound_of` says of what it can't read.

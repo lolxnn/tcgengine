@@ -359,6 +359,16 @@ impl Session {
             }
             "new" => self.new_game(rest),
             "state" => self.state(rest.trim()),
+            // `marks`: for the pending decision's options, whether auto-pay does it (`auto`): a cast
+            // or activation it can pay for all of, at priority (auto_castable: started on a copy and
+            // planned); a mana source it would use, while a cost is paid (auto_uses). `{"answers":N,
+            // "marks":[[i,bool],…]}`, N the answers so far (a page drops marks of a position it left).
+            // Not in the view: each costs a cast on a copy; the page asks once the answer is drawn.
+            // `marks [I,J,…]`: only those options.
+            "marks" => {
+                let only: Vec<usize> = rest.split([',', ' ']).filter_map(|x| x.trim().parse().ok()).collect();
+                self.marks(&only)
+            }
             "mark" => {
                 self.mark = self.game.as_ref().map_or(0, |g| g.events(Audience::Omniscient).len());
                 Ok("{\"ok\":true}".into())

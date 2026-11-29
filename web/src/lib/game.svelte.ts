@@ -217,8 +217,64 @@ class Game {
     if (!this.history && (!last || last.lives.some((l, i) => l !== lives[i]) || last.turn !== s.turn))
       this.life = [...this.life, { answer: s.answers, turn: s.turn, lives }].slice(-600);
     this.tick++;
+    this.#scheduleMarks();
     this.#scheduleComputer();
     this.#continuePassTurn();
+  }
+
+  /** Whether auto-pay does each option (`auto`: crates/tcg-play `marks`), asked once the answer is
+   * drawn: not in the view, where each mark (a cast started on a copy and planned) made every answer
+   * slower (58% of the session's time, profiled 2026-11-29). */
+  #scheduleMarks(): void {
+    const s = this.state;
+    if (!s?.pending || this.history || !this.#unmarked(s).length) return;
+    const at = s.answers;
+    requestAnimationFrame(() => setTimeout(() => this.#markNext(at), 0));
+  }
+
+  /** The position the marks were asked for (its answers so far) and the options already asked. */
+  #marked: { at: number; done: Set<number> } = { at: -1, done: new Set() };
+
+  /** The options of `s` that have a mark and weren't asked for yet. */
+  #unmarked(s: State): number[] {
+    const p = s.pending;
+    if (!p) return [];
+    if (this.#marked.at !== s.answers) this.#marked = { at: s.answers, done: new Set() };
+    return p.options
+      .filter((o) => o.cat === 'cast' || o.cat === 'activate' || (o.cat === 'mana' && s.paying))
+      .map((o) => o.i)
+      .filter((i) => !this.#marked.done.has(i));
+  }
+
+  /** Asks for `only` (option indices) and merges them into the shown state, if it's still the
+   * engine's position (the answers so far match). */
+  #applyMarks(at: number, only: number[]): void {
+    const s = this.state;
+    if (!s?.pending || this.history || s.answers !== at || !only.length) return;
+    const r = call<{ answers: number; marks: [number, boolean | null][] }>('marks ' + only.join(','));
+    if (isError(r) || r.answers !== at || this.state !== s) return;
+    for (const i of only) this.#marked.done.add(i);
+    const by = new Map(r.marks);
+    const p = s.pending;
+    this.state = { ...s, pending: { ...p, options: p.options.map((o) => (by.has(o.i) ? { ...o, auto: by.get(o.i)! } : o)) } };
+  }
+
+  /** One option's mark, then the next in a task of its own: no single task holds all of a view's
+   * marks (a mark can take tens of milliseconds). */
+  #markNext(at: number): void {
+    const s = this.state;
+    if (!s || s.answers !== at) return;
+    const next = this.#unmarked(s)[0];
+    if (next === undefined) return;
+    this.#applyMarks(at, [next]);
+    setTimeout(() => this.#markNext(at), 0);
+  }
+
+  /** Every mark now, for a decision that reads them (the computer chooses by them). */
+  marksNow(): State | null {
+    const s = this.state;
+    if (s) this.#applyMarks(s.answers, this.#unmarked(s));
+    return this.state;
   }
 
   /** Pass priority until the turn ends or something goes on the stack (Arena's F6). */
@@ -454,7 +510,8 @@ class Game {
 
   #computerMoves(): void {
     this.aiThinking = false;
-    const s = this.state;
+    // The computer chooses by what auto-pay can pay (`auto`): the marks now, before it decides.
+    const s = settings.autoPay ? this.marksNow() : this.state;
     if (!s?.pending || !this.computerDecides) return;
     if (!this.watch) return this.#computerAnswers(s);
     try {

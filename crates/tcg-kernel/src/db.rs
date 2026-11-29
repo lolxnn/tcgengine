@@ -46,6 +46,10 @@ pub struct CardDb {
     spend_rules: Vec<bool>,
     /// 613.1: cards with a static ability that changes the cards in a library (Maskwood Nexus).
     library_rules: Vec<bool>,
+    /// For each card, each ability: a trigger on tapping or adding mana whose effect can make more
+    /// mana available (`grows_mana`). Fixed as the database is built: read from the statements as
+    /// text on every offer check, it was 4% of the bench (2026-11-29, profiled).
+    mana_growth: Vec<Vec<bool>>,
     /// Keywords defined with activated abilities (702.29a cycling): each keyword's abilities
     /// as a generated definition of their own, so an activation addresses them like any card's
     /// (`ProgKey { card, ability }`).
@@ -69,6 +73,12 @@ impl CardDb {
     /// 613.1: whether a static ability of the card changes cards in a library.
     pub(crate) fn has_library_rule(&self, card: CardId) -> bool {
         self.library_rules.get(card.0 as usize).copied().unwrap_or(false)
+    }
+
+    /// Whether the card's ability `i` is a trigger on tapping or adding mana whose effect can make
+    /// more mana available (adds mana, untaps something, moves something: `grows_mana`).
+    pub(crate) fn trigger_grows_mana(&self, card: CardId, i: u16) -> bool {
+        self.mana_growth.get(card.0 as usize).and_then(|v| v.get(i as usize)).copied().unwrap_or(false)
     }
 
     /// 712: the back face of a double-faced card.
@@ -357,6 +367,19 @@ impl CardDb {
                 })
             })
             .collect();
+        let mana_growth = cards
+            .iter()
+            .map(|c| {
+                c.abilities
+                    .iter()
+                    .map(|a| {
+                        matches!(a.unhidden(), tcg_ir::Ability::Triggered { pattern, program, .. }
+                            if matches!(pattern.kind, tcg_ir::EventKind::Tap | tcg_ir::EventKind::AddMana)
+                                && grows_mana(&program.body))
+                    })
+                    .collect()
+            })
+            .collect();
         fn in_library(set: &tcg_ir::Expr) -> bool {
             match set {
                 tcg_ir::Expr::Union(sets) => sets.iter().any(in_library),
@@ -419,6 +442,7 @@ impl CardDb {
             identity,
             spend_rules,
             library_rules,
+            mana_growth,
             keyword_holders,
             blank,
         })
@@ -922,6 +946,17 @@ pub(crate) fn color_identity(c: &CardDef) -> u8 {
         }
     }
     bits
+}
+
+/// Whether a triggered ability's effect can make more mana available: it adds mana, untaps something
+/// (a source then used again), or moves something (a land put onto the battlefield: a new source). A
+/// token it creates with a mana ability (a Treasure) carries `AddMana` in its definition; one without
+/// (Forbidden Orchard's Spirit, for an opponent) adds no source; a token copy (of a land?) may.
+/// Read from the statements as written, anywhere in them (an `if`, a `may`); what it can't rule out
+/// counts. (Run once per ability, as the database is built: `CardDb::trigger_grows_mana`.)
+fn grows_mana(stmts: &[tcg_ir::Stmt]) -> bool {
+    let text = alloc::format!("{stmts:?}");
+    ["AddMana", "Untap(", "Move", "CreateTokenCopy"].iter().any(|k| text.contains(k))
 }
 
 /// 608.2i: the kinds of events these abilities look back at (`this-turn`, `last-turn`, `:nth`), by

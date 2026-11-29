@@ -141,7 +141,8 @@ fn auto_paid(d: &tcg_harness::Driver, spell: &str) -> (Vec<String>, bool) {
 }
 
 fn castable(d: &tcg_harness::Driver, spell: &str) -> bool {
-    auto::auto_castable(&d.game, &Response::Cast(d.find(tcg_harness::P0, spell, false)))
+    auto::auto_castable_within(&d.game, &Response::Cast(d.find(tcg_harness::P0, spell, false)), auto::PLAN_BUDGET)
+        == Some(true)
 }
 
 /// 107.4f: with a Phyrexian symbol, auto-pay tapped every source it may use (stopping was refused

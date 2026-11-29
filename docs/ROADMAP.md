@@ -279,6 +279,15 @@ Phyrexian life, which permanent) are the player's. Flexible sources are kept unt
    6,159 cast, 597 the player's, 0 stuck, 0 unknown, 8 unpayable offers (three boards: Riverpyre Verge, Urza's
    Mine with filters, Haven of the Spirit Dragon; open), 5 the judge couldn't decide. Open, the owner's call: an
    opponent's Manabarbs (tapping a land then deals damage: a trigger the probe doesn't see).
+5. Speed, 2026-11-29 (the owner saw the page slower; profiled, not guessed: the page in Chrome with the Long
+   Animation Frames API, the session natively with samply, against the morning's commit ec4a1334). The view
+   computed every option's mark (a cast started on a copy and planned) for every view, twice per answer: 58% of
+   the session's time. Marks are now the `marks` command, asked by the page once the answer is drawn, one option
+   per task, within `MARK_BUDGET` (150 positions; 1.4% come out unknown); the computer asks before it decides.
+   The offer check printed tap triggers as text on every check (4% of the bench): now a flag fixed with the card
+   database (`trigger_grows_mana`). The page (Henzie against Inspirit, seed 9, to turn 12): engine time 707 ms in
+   the morning, 1,223 ms before the fix, 284 ms now; p95 per command 10 → 33 → 4 ms; long frames 1 → 5 → 0.
+   `crates/tcg-play/tests/profile_session.rs` is the profiling driver (it runs against older commits too).
 
 **Tools over the cards as code** (adopted 2026-11-29, next after the `edhrec-2730` batch). Cards are code, so
 they can be searched and checked by their structure, not only by their text. The aim is first to cut the tokens a

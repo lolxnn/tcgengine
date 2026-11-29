@@ -97,6 +97,37 @@ impl Session {
     /// auto-castable exactly when a plan is found. Without one, auto-pay does nothing and the player
     /// pays (tapping sources themselves; with that mana in the pool, a plan is usually found then).
     /// Once the mana is paid, what's left that has nothing to choose is answered too.
+    /// The `marks` command: whether auto-pay does each option of the pending decision (`auto_castable`
+    /// at priority, `auto_uses` while a cost is paid), with the number of answers so far.
+    /// `only`: the option indices to mark (empty: every option that has one), so a page can ask for
+    /// them one at a time and no single task holds them all. A mark whose plan ran out of its budget
+    /// (`MARK_BUDGET`) is `null`.
+    pub(super) fn marks(&mut self, only: &[usize]) -> Result<String, String> {
+        let g = self.game()?;
+        let n = self.answers.len();
+        let Some(p) = g.pending() else { return Ok(format!("{{\"answers\":{n},\"marks\":[]}}")) };
+        let mut legal = Vec::new();
+        g.legal(&mut legal);
+        let marks: Vec<String> = legal
+            .iter()
+            .enumerate()
+            .filter(|(i, _)| only.is_empty() || only.contains(i))
+            .filter_map(|(i, r)| {
+                let auto = match (&p.kind, r) {
+                    (DecisionKind::Priority, Response::Cast(_) | Response::Activate { .. }) => {
+                        auto_castable_within(g, r, MARK_BUDGET)
+                    }
+                    (DecisionKind::ManaAbilities, Response::ActivateMana { .. }) if g.paying().is_some() => {
+                        Some(auto_uses(g, r))
+                    }
+                    _ => return None,
+                };
+                Some(format!("[{i},{}]", auto.map_or("null".into(), |a| a.to_string())))
+            })
+            .collect();
+        Ok(format!("{{\"answers\":{n},\"marks\":[{}]}}", marks.join(",")))
+    }
+
     pub(super) fn auto_pay(&mut self) -> Result<(), String> {
         let mut st = PayState::default();
         for _ in 0..200 {
@@ -149,6 +180,8 @@ pub(super) struct PayState {
     plans: u32,
     /// The last plan's outcome when it found none (`Plan::None` or `Plan::GaveUp`).
     pub(super) failed: Option<bool>,
+    /// Positions a plan may visit (`None`: `PLAN_BUDGET`; a mark's: `MARK_BUDGET`).
+    pub(super) budget: Option<u32>,
 }
 
 /// Auto-pay's next answer while a cost is paid, or `None`: nothing left that auto-pay answers, or no
@@ -173,7 +206,7 @@ pub(super) fn auto_pay_step(g: &Game, st: &mut PayState) -> Option<usize> {
         return None;
     }
     st.plans += 1;
-    match plan_payment(g) {
+    match plan_payment_within(g, st.budget.unwrap_or(PLAN_BUDGET)) {
         Plan::Found(steps) => {
             let mut q: std::collections::VecDeque<Response> = steps.into();
             let first = q.pop_front();
@@ -191,50 +224,59 @@ pub(super) fn auto_pay_step(g: &Game, st: &mut PayState) -> Option<usize> {
     }
 }
 
+/// Positions a mark's plan may visit (`marks`): enough to find a plan where one is plain, and a
+/// bound on the work after each answer (a mark's full search took 0.3 s, profiled 2026-11-29). Out of
+/// budget, the mark is unknown, and the card is drawn as any other; auto-pay itself, when the player
+/// casts, plans with `PLAN_BUDGET`.
+pub(super) const MARK_BUDGET: u32 = 150;
+
 /// Whether casting or activating `r` from here is auto-castable: started on a copy, its other choices
-/// answered with the first legal one (targets, modes, X), auto-pay finds a whole plan for its cost.
-/// What the page marks (a spell the player pays: a source with a price, or a choice in the cost) and
-/// what the computer starts.
-pub(super) fn auto_castable(g: &Game, r: &Response) -> bool {
-    let Some(p) = g.pending() else { return false };
+/// answered with the first legal one (targets, modes, X), auto-pay finds a whole plan for its cost,
+/// within `budget` positions (`None`: it ran out). What the page marks (a spell the player pays: a
+/// source with a price, or a choice in the cost) and what the computer starts.
+pub(super) fn auto_castable_within(g: &Game, r: &Response, budget: u32) -> Option<bool> {
+    let Some(p) = g.pending() else { return Some(false) };
     let stack = g.stack_len();
     trace::COPY.bump();
     let mut h = g.clone();
     if h.respond(p.id, r.clone()).is_err() {
-        return false;
+        return Some(false);
     }
     for _ in 0..40 {
-        let Some(q) = h.pending().cloned() else { return false };
+        let Some(q) = h.pending().cloned() else { return Some(false) };
         if h.paying().is_some() {
             // Auto-pay's own steps, as Session::auto_pay takes them: auto-castable when they pay it
             // all. Stopping at a choice of the player's (Phyrexian life, which creature to sacrifice)
             // isn't: it was marked auto-castable, and the computer started it.
-            let mut st = PayState::default();
+            let mut st = PayState { budget: Some(budget), ..PayState::default() };
             for _ in 0..200 {
                 let Some(i) = auto_pay_step(&h, &mut st) else { break };
                 let Some(q) = h.pending().map(|q| q.id) else { break };
                 let mut legal = Vec::new();
                 h.legal(&mut legal);
                 if h.respond(q, legal[i].clone()).is_err() {
-                    return false;
+                    return Some(false);
                 }
             }
-            return h.paying().is_none() && h.stack_len() > stack;
+            if st.failed == Some(true) {
+                return None;
+            }
+            return Some(h.paying().is_none() && h.stack_len() > stack);
         }
         if matches!(q.kind, DecisionKind::Priority) {
             // Back at priority: cast with nothing to pay ({0}), or rolled back.
-            return h.stack_len() > stack;
+            return Some(h.stack_len() > stack);
         }
         let mut legal = Vec::new();
         h.legal(&mut legal);
         let Some(a) = legal.into_iter().find(|x| *x != Response::Cancel && *x != Response::Pass) else {
-            return false;
+            return Some(false);
         };
         if h.respond(q.id, a).is_err() {
-            return false;
+            return Some(false);
         }
     }
-    false
+    Some(false)
 }
 
 /// Whether auto-pay would use this mana ability here: not when it does more than tap its source
@@ -265,15 +307,15 @@ pub(super) enum Plan {
 /// untapped sources alike only one is tried. A step-by-step greedy payer with a search per step
 /// spent hundreds of copies of the game on every step of a payment it couldn't finish (0.45 s for
 /// Rimeshield Frost Giant, profiled with samply), and gave up on payable spells the audit found.
-pub(super) fn plan_payment(g: &Game) -> Plan {
+/// At most `budget` positions are visited (`PLAN_BUDGET` to pay, `MARK_BUDGET` for a mark).
+pub(super) fn plan_payment_within(g: &Game, budget: u32) -> Plan {
     // 107.4f: a Phyrexian symbol is paid with mana when a plan can, life (the player's choice) only
     // when none can: first a plan that pays all with mana, then one that leaves only life to pay.
     // (Accepting "only life left" at once let a plan spend the {G} Birthing Pod's {G/P} needed on its
     // {3}, leaving the player to pay 2 life with Foul Orchard right there.)
     let mut gave_up = false;
     for life in [false, true] {
-        let mut s =
-            Planner { known: Vec::new(), probes: Vec::new(), hopeless: HashSet::new(), left: PLAN_BUDGET, life };
+        let mut s = Planner { known: Vec::new(), probes: Vec::new(), hopeless: HashSet::new(), left: budget, life };
         let mut steps = Vec::new();
         match s.solve(g, &mut steps) {
             Some(true) => return Plan::Found(steps),
