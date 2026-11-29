@@ -60,7 +60,7 @@ export function zoomable(el: HTMLElement, card: ZoomCard | null) {
   let c = card;
   function show(held: boolean): void {
     if (!c?.name) return;
-    anchor(el.closest('dialog') ?? el);
+    anchor(el.closest<HTMLElement>('dialog, .menu') ?? el);
     ui.zoom = { id: c.id, name: c.name, img: c.img, text: c.text, ...side(el), el, held };
   }
   function enter(): void {

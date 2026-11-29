@@ -22,9 +22,9 @@
 
   type Shown = NonNullable<typeof ui.zoom> & { el: HTMLElement };
   const motion = $derived(settings.animations && !reducedMotion);
-  // Not while a menu is open, nor while a creature is chosen to attack or block: the zoom would
-  // cover the answers, or the creatures and the arrow between them.
-  const wanted = $derived(settings.zoomCards && ui.zoom?.el && !ui.dragging && !ui.menu && !ui.declaring ? (ui.zoom as Shown) : null);
+  // Not while a menu of answers is open, nor while a creature is chosen to attack or block: the
+  // zoom would cover the answers, or the creatures and the arrow between them.
+  const wanted = $derived(settings.zoomCards && ui.zoom?.el && !ui.dragging && !ui.menuAsks && !ui.declaring ? (ui.zoom as Shown) : null);
 
   let shown = $state.raw<Shown | null>(null);
   let from = $state.raw<DOMRect>(new DOMRect());
@@ -35,7 +35,7 @@
   const open = new Spring(0, { stiffness: 0.2, damping: 0.72 });
   const pointer = new Spring({ x: 0.5, y: 0.5 }, { stiffness: 0.14, damping: 0.55 });
 
-  /** The dialog the card is in, if any: the zoom goes beside it, never over its buttons. */
+  /** The dialog (or a zone's card menu) the card is in, if any: the zoom goes beside it, never over its buttons. */
   let box = $state.raw<DOMRect | null>(null);
   /** Beside a dialog: the wider side's room (a smaller zoom there beats one over the dialog). */
   const side = $derived(box ? Math.max(box.left, iw - box.right) - GAP - EDGE : Infinity);
@@ -82,7 +82,7 @@
         // (It may have left the board meanwhile.)
         if (!z.el.isConnected) return;
         from = z.el.getBoundingClientRect();
-        box = z.el.closest('dialog')?.getBoundingClientRect() ?? null;
+        box = z.el.closest('dialog, .menu')?.getBoundingClientRect() ?? null;
         shown = z;
         void open.set(1, { instant: !motion });
         follow(lastX, lastY, first);

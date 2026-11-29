@@ -1,13 +1,14 @@
 <script lang="ts">
   // A card up close (phones): the image large, what's going on with it (targets, layers, why it
   // can't be played), and everything it can do now as big buttons. Or a zone's cards (a
-  // graveyard, exile): tap one to see it.
+  // graveyard, exile): tap one to see it, or hold it for the large preview (lib/zoom).
   import SymbolText from '#lib/kit/SymbolText.svelte';
   import Dialog from '#lib/kit/Dialog.svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { cardInfo, findObj } from '../lib/cardinfo';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
+  import { zoomable } from '../lib/zoom';
 
   const o = $derived(game.state && ui.sheetCard ? findObj(game.state, ui.sheetCard) : undefined);
   const opts = $derived(ui.sheetCard ? (game.byObj[ui.sheetCard] ?? []) : []);
@@ -28,7 +29,7 @@
   <Dialog title={ui.sheetCards.title} size="s" onclose={close}>
     <div class="grid">
       {#each ui.sheetCards.cards as c (c.key)}
-        <button class="thumb" onclick={() => { const list = ui.sheetCards; ui.sheetCard = c.id; ui.sheetCards = list; }}>
+        <button class="thumb" use:zoomable={c} onclick={() => { const list = ui.sheetCards; ui.sheetCard = c.id; ui.sheetCards = list; }}>
           {#if c.img}<img src={c.img} alt={c.name} loading="lazy" />{:else}<span>{c.name}</span>{/if}
         </button>
       {:else}

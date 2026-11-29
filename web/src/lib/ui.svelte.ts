@@ -45,6 +45,11 @@ class Ui {
   dragging = $state(false);
 
   menu = $state<MenuState | null>(null);
+  /** A menu of answers is open: the card zoom would cover them. (A zone's cards, a graveyard or
+   * exile, are what the zoom is for.) */
+  get menuAsks(): boolean {
+    return !!this.menu?.options?.length;
+  }
   /** Declaring an attack or a block, Arena-style (lib/declare.svelte.ts): the creature chosen,
    * waiting for what it attacks or blocks to be clicked. */
   declaring = $state<{ source: string; kind: 'attack' | 'block' } | null>(null);

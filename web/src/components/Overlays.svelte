@@ -60,7 +60,7 @@
   {/key}
 {/if}
 
-{#if ui.zoom && !ui.menu && !ui.declaring && !(settings.zoomCards && ui.zoom.el)}
+{#if ui.zoom && !ui.menuAsks && !ui.declaring && !(settings.zoomCards && ui.zoom.el)}
   <div
     use:topLayer={ui.zoom.id}
     class="zoom"
