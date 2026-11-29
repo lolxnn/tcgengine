@@ -216,12 +216,12 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-play
 
-- **`src/auto.rs`** (449 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
-  - types: `Produces`
-  - fns: `auto`, `pass_until`, `auto_pay`, `agent_moves`, `put_there_by`, `pay_pick_searching`, `paid`, `search_finish`, `pay_pick_with`, `greedy_finishes`
-- **`src/auto_audit.rs`** (313 lines): Auto-pay, tested; and a diagnostic: for every spell offered at priority in random games, start it on a copy, answer its choices, and let auto-pay pay.
-  - types: `End`
-  - fns: `auto_pays`, `auto_pays_against`, `auto_pay_finds_the_way_that_pays`, `auto_pay_taps_exotic_orchard_for_the_color_needed`, `auto_pay_counts_restricted_mana_the_spell_can_spend`, `kind`, `at_priority`, `payable`, `try_cast`, `auto_audit`
+- **`src/auto.rs`** (835 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
+  - types: `PayState`, `Plan`, `Planner`, `Counters`, `Produces`, `Shortfall`
+  - fns: `auto`, `pass_until`, `auto_pay`, `agent_moves`, `put_there_by`, `auto_pay_step`, `plan_payment`, `position`, `solve`, `moves`, `produces`, `side_effects`, `probe`, `only_life_left`, `paid`, `shortfall`, `pay_pick_with`
+- **`src/auto_audit.rs`** (401 lines): Auto-pay, tested; and a diagnostic: for every spell offered at priority in random games, start it on a copy, answer its choices, and let auto-pay pay.
+  - types: `End`, `Counts`
+  - fns: `auto_pays`, `auto_pays_against`, `auto_pay_finds_the_way_that_pays`, `auto_pay_leaves_sources_with_a_price_to_the_player`, `auto_pay_taps_exotic_orchard_for_the_color_needed`, `auto_pay_counts_restricted_mana_the_spell_can_spend`, `kind`, `at_priority`, `payable`, `try_cast`, `auto_audit`, `auto_pay_pays_what_it_can`, `audit`
 - **`src/labels.rs`** (620 lines): Wording: every option, decision, cost and amount of mana as the page shows it.
   - fns: `option_meta`, `obj_name`, `name_now`, `name`, `target`, `mode_info`, `trigger_text`, `modes_of`, `ability_text`, `oracle_line`, `label`, `kind_text`, `unplayable_text`, `mana_text`, `part_text`, `cost_text`, `token_key`, `purpose_verb`, `capitalized`
 - **`src/lib.rs`** (572 lines): A play session for the simulator (`web/`): one human plays both players through the public protocol, following the rules like any host would.

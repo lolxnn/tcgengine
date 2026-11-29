@@ -2,6 +2,7 @@
 //! before creatures, colors first; it stops when it doesn't know), and the random agent.
 
 use super::*;
+use std::collections::HashSet;
 
 impl Session {
     /// Pass priority (for whoever has it) until the step changes, or with `turn` the turn, or a
@@ -91,10 +92,15 @@ impl Session {
     /// Pay the pending cost like a careful player: activate mana abilities for the colors still
     /// needed (lands before creatures), then generic; choose needed colors; spend colored mana on
     /// colored requirements first. Stops when it doesn't know what to do.
+    ///
+    /// The payment is planned first, all of it (`plan_payment`), then the plan is followed: a spell is
+    /// auto-castable exactly when a plan is found. Without one, auto-pay does nothing and the player
+    /// pays (tapping sources themselves; with that mana in the pool, a plan is usually found then).
+    /// Once the mana is paid, what's left that has nothing to choose is answered too.
     pub(super) fn auto_pay(&mut self) -> Result<(), String> {
-        let mut search = true;
+        let mut st = PayState::default();
         for _ in 0..200 {
-            match pay_pick_searching(self.game()?, true, &mut search) {
+            match auto_pay_step(self.game()?, &mut st) {
                 Some(i) => {
                     trace::AUTO_PAY.bump();
                     self.respond(i as u32)?
@@ -136,46 +142,481 @@ fn put_there_by(g: &Game, p: PlayerId) -> bool {
     })
 }
 
-/// Positions the search of a way to finish a payment may visit from one step.
-const SEARCH_BUDGET: u32 = 300;
+/// One auto-pay run's plan: what is left of it, and how many plans were made.
+#[derive(Default)]
+pub(super) struct PayState {
+    plan: Option<std::collections::VecDeque<Response>>,
+    plans: u32,
+    /// The last plan's outcome when it found none (`Plan::None` or `Plan::GaveUp`).
+    pub(super) failed: Option<bool>,
+}
 
-/// One auto-pay step: the index of the legal response to make, or `None` when it doesn't know
-/// what to do. With `lookahead`, a mana ability is preferred when finishing the payment
-/// greedily after it (on a copy of the game) succeeds. `search`: whether the search may run; set
-/// to false when it ran out of budget and found nothing (one payment's later steps then don't
-/// search again).
-pub(super) fn pay_pick_searching(g: &Game, lookahead: bool, search: &mut bool) -> Option<usize> {
-    let mut known = Produces::new();
-    let pick = pay_pick_with(g, lookahead, &mut known);
-    if !lookahead {
-        return pick;
-    }
-    // The pick is right when paying greedily after it finishes. Else a search of every way auto-pay
-    // could go from here, its first step: greedy picks spent the {R} a spell needed on a filter's
-    // {1} with a {G} at hand (Heated Debate), tapped Crystal Vein for {C} when only sacrificing it
-    // for {C}{C} paid (Whetwheel): the spell abandoned, though payable (the audit, auto_audit.rs).
-    let p = g.pending()?;
+/// Auto-pay's next answer while a cost is paid, or `None`: nothing left that auto-pay answers, or no
+/// plan (the player pays). Session::auto_pay and the audit both run it.
+pub(super) fn auto_pay_step(g: &Game, st: &mut PayState) -> Option<usize> {
+    g.pending()?;
+    g.paying()?;
     let mut legal = Vec::new();
     g.legal(&mut legal);
-    if let Some(i) = pick {
-        let mut h = g.clone();
-        if h.respond(p.id, legal[i].clone()).is_ok() && greedy_finishes(&mut h, &mut known) {
-            return Some(i);
+    let planned = st.plan.as_mut().and_then(|q| q.pop_front()).and_then(|r| legal.iter().position(|x| *x == r));
+    if planned.is_some() {
+        return planned;
+    }
+    if st.plan.as_ref().is_some_and(|q| q.is_empty()) || paid(g) {
+        // The plan is done: the cost's parts left that have nothing to choose.
+        st.plan = Some(Default::default());
+        return pay_pick_with(g, &mut Produces::new());
+    }
+    // No plan yet, or one that stopped matching the game (it can't, the game being deterministic;
+    // if it did, a new one, a few times at most).
+    if st.plans >= 3 {
+        return None;
+    }
+    st.plans += 1;
+    match plan_payment(g) {
+        Plan::Found(steps) => {
+            let mut q: std::collections::VecDeque<Response> = steps.into();
+            let first = q.pop_front();
+            st.plan = Some(q);
+            first.and_then(|r| legal.iter().position(|x| *x == r))
+        }
+        Plan::None => {
+            st.failed = Some(false);
+            None
+        }
+        Plan::GaveUp => {
+            st.failed = Some(true);
+            None
         }
     }
-    if !*search {
-        return pick;
+}
+
+/// Positions a payment's plan may visit (each a copy of the game).
+pub(super) const PLAN_BUDGET: u32 = 4000;
+
+/// A way to finish the payment by auto-pay's own moves, or why there is none.
+pub(super) enum Plan {
+    /// The answers, in order, from the position the plan was made in.
+    Found(Vec<Response>),
+    /// Every position was tried: auto-pay can't finish this payment (the player may, with choices
+    /// auto-pay doesn't make: paying life for a Phyrexian symbol, which sources to tap).
+    None,
+    /// The budget ran out first.
+    GaveUp,
+}
+
+/// The whole payment from here (601.2g–h): a depth-first search over auto-pay's own moves (mana
+/// abilities, their colors, spending, the cost's parts with nothing to choose), the careful
+/// player's pick (`pay_pick_with`) first, then the sources that make fewer colors (flexible ones
+/// kept for later). Tapping A then B and B then A reach the same position: positions already
+/// proved hopeless are kept (by the rules state and what the payment still owes), and of several
+/// untapped sources alike only one is tried. A step-by-step greedy payer with a search per step
+/// spent hundreds of copies of the game on every step of a payment it couldn't finish (0.45 s for
+/// Rimeshield Frost Giant, profiled with samply), and gave up on payable spells the audit found.
+pub(super) fn plan_payment(g: &Game) -> Plan {
+    let mut s = Planner {
+        known: Produces::new(),
+        probed: Produces::new(),
+        amounts: Vec::new(),
+        players: Vec::new(),
+        hopeless: HashSet::new(),
+        left: PLAN_BUDGET,
+    };
+    let mut steps = Vec::new();
+    match s.solve(g, &mut steps) {
+        Some(true) => Plan::Found(steps),
+        Some(false) => Plan::None,
+        None => Plan::GaveUp,
     }
-    let mut budget = SEARCH_BUDGET;
-    let found = search_finish(g, &mut known, &mut budget);
-    // A search that used its whole budget and found nothing won't do better one step further into
-    // the same payment: each step searched again, and a payment auto-pay can't finish cost
-    // hundreds of copies of the game per step (0.45 s to cast Rimeshield Frost Giant in
-    // auto_pass_stops_are_predictable, a profile: search_finish was 46% of the run).
-    if found.is_none() && budget == 0 {
-        *search = false;
+}
+
+/// A payment's position as the plan tells them apart: the rules state, and what the payment (and any
+/// payment inside it) still owes and asks.
+fn position(g: &Game) -> (tcg_base::Hash128, String) {
+    (g.state_hash(), format!("{:?}|{:?}|{:?}", g.payments(), g.paying_hybrid(), g.pending().map(|p| &p.kind)))
+}
+
+struct Planner {
+    /// `pay_pick_with`'s cache of what sources make.
+    known: Produces,
+    /// The planner's own probe of each mana ability (`produces`): the colors it can make here.
+    probed: Produces,
+    /// How much mana each ability adds, when known (found by `produces`).
+    amounts: Vec<(Response, Option<u32>)>,
+    /// The mana abilities whose use is the player's decision (`side_effects`): never a move.
+    players: Vec<Response>,
+    /// Positions proved hopeless: no way on from them finishes the payment.
+    hopeless: HashSet<(tcg_base::Hash128, String)>,
+    /// Positions left in the budget.
+    left: u32,
+}
+
+impl Planner {
+    /// Whether the payment can be finished from `g`, its answers appended to `steps`; `None`: the
+    /// budget ran out.
+    fn solve(&mut self, g: &Game, steps: &mut Vec<Response>) -> Option<bool> {
+        if paid(g) || only_life_left(g) {
+            return Some(true);
+        }
+        let key = position(g);
+        if self.hopeless.contains(&key) {
+            return Some(false);
+        }
+        if self.left == 0 {
+            return None;
+        }
+        self.left -= 1;
+        let Some(p) = g.pending() else { return Some(false) };
+        let mut gave_up = false;
+        for r in self.moves(g) {
+            trace::COPY.bump();
+            let mut h = g.clone();
+            if h.respond(p.id, r.clone()).is_err() {
+                continue;
+            }
+            steps.push(r);
+            match self.solve(&h, steps) {
+                Some(true) => return Some(true),
+                Some(false) => {}
+                None => gave_up = true,
+            }
+            steps.pop();
+        }
+        if gave_up {
+            return None;
+        }
+        self.hopeless.insert(key);
+        Some(false)
     }
-    found.or(pick)
+
+    /// Auto-pay's moves from `g`, in the order tried.
+    fn moves(&mut self, g: &Game) -> Vec<Response> {
+        let Some(p) = g.pending() else { return Vec::new() };
+        let mut legal = Vec::new();
+        g.legal(&mut legal);
+        let parts: Vec<(u32, tcg_ir::CostPart)> = match g.decision_context() {
+            Some(DecisionContext::Pay { parts, .. }) => parts.to_vec(),
+            _ => Vec::new(),
+        };
+        let mine = |r: &Response| match (&p.kind, r) {
+            (DecisionKind::ManaAbilities, Response::ActivateMana { .. } | Response::Done) => true,
+            (DecisionKind::ChooseNumber { reason: Reason::ManaColor { .. }, .. }, Response::Number(_)) => true,
+            // A color a mana ability's effect chooses while resolving (Nykthos' "choose a color").
+            (DecisionKind::ChooseNumber { reason: Reason::ChooseColor, .. }, Response::Number(_)) => true,
+            (DecisionKind::Pay { .. }, Response::Spend(_)) => true,
+            // 107.4f: paying life for a Phyrexian symbol is the player's decision.
+            (DecisionKind::Pay { .. }, Response::PayPart(i)) => {
+                !parts.iter().any(|(j, x)| j == i && matches!(x, tcg_ir::CostPart::Phyrexian(_)))
+            }
+            (
+                DecisionKind::ChooseObject { reason: Reason::Cost, from, remaining, can_stop: false },
+                Response::Object(_),
+            ) => from.len() as u32 <= *remaining,
+            _ => false,
+        };
+        let first = pay_pick_with(g, &mut self.known).map(|i| legal[i].clone());
+        let missing: Vec<usize> =
+            shortfall(g).map(|sf| (0..5).filter(|&c| sf.need[c] || sf.hybrid[c]).collect()).unwrap_or_default();
+        let mut out: Vec<Response> = first.iter().cloned().collect();
+        let mut rest: Vec<(bool, usize, Response)> = Vec::new();
+        let mut alike: Vec<(String, String, Vec<usize>)> = Vec::new();
+        for r in legal.iter().filter(|r| mine(r) && Some(*r) != first.as_ref()) {
+            match r {
+                Response::ActivateMana { source, ability } => {
+                    let made = self.produces(g, r);
+                    // Nothing this payment can spend (106.6): tapping it can't help.
+                    if made.is_empty() {
+                        continue;
+                    }
+                    // Of several untapped sources alike (the same card, ability and mana), one.
+                    let name = g.chars(*source).map(|c| c.name.clone()).unwrap_or_default();
+                    let sig = (name, format!("{ability:?}"), made.clone());
+                    if alike.contains(&sig) {
+                        continue;
+                    }
+                    if let Some(Response::ActivateMana { source: f, ability: fa }) = &first
+                        && g.chars(*f).map(|c| c.name.clone()).unwrap_or_default() == sig.0
+                        && format!("{fa:?}") == sig.1
+                        && self.produces(g, first.as_ref().expect("first")) == sig.2
+                    {
+                        continue;
+                    }
+                    // Whether it makes a color still missing (a colored or hybrid symbol's).
+                    let useful = missing.iter().any(|c| made.contains(c));
+                    rest.push((!useful, made.len(), r.clone()));
+                    alike.push(sig);
+                }
+                _ => rest.push((false, 0, r.clone())),
+            }
+        }
+        // The sources making a color still missing first, then the rest; fewer colors first: the
+        // plan is found soon (Kitchen Finks' {G/W}{G/W} from Rabanastre and Hidden Grotto's filter,
+        // tried after every set of the lands making neither), and the flexible sources stay
+        // untapped when a plan without them exists (the first plan found is taken).
+        rest.sort_by_key(|(useless, colors, _)| (*useless, *colors));
+        out.extend(rest.into_iter().map(|(_, _, r)| r));
+        // A source whose use does more than tap it is the player's (`side_effects`), the careful
+        // player's pick included.
+        if let Some(f @ Response::ActivateMana { .. }) = &first {
+            self.produces(g, f);
+        }
+        out.retain(|r| !self.players.contains(r));
+        // "Choose a color" in a mana ability (Nykthos, Shrine to Nyx: W U B R G as 0–4): the colors
+        // owed first, then one other.
+        if let DecisionKind::ChooseNumber { reason: Reason::ChooseColor, .. } = &p.kind
+            && let Some(sf) = shortfall(g)
+        {
+            let owed = |i: u32| (i as usize) < 5 && (sf.need[i as usize] || sf.hybrid[i as usize]);
+            out.sort_by_key(|r| !matches!(r, Response::Number(i) if owed(*i)));
+            let mut other = false;
+            out.retain(|r| match r {
+                Response::Number(i) => owed(*i) || !std::mem::replace(&mut other, true),
+                _ => true,
+            });
+        }
+        // Spending (601.2h): the careful player's pick (owed colors first, then colorless, then a
+        // color no payment needs) when there is one; the order of spending and of the cost's other
+        // parts reaches the same end, and trying every order multiplied the positions.
+        // Not inside a filter's own payment (605.3a), where which mana pays it matters to the cost
+        // outside: Hidden Grotto's {1} paid with the only {W} that Kitchen Finks' {G/W} needed.
+        if matches!(p.kind, DecisionKind::Pay { .. }) && first.is_some() && g.payments().len() == 1 {
+            out.truncate(1);
+        }
+        // A color for mana: the colors owed, then one other (for generic mana the colors not owed are
+        // alike; five ways per any-color source multiplied the positions).
+        if let DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. } = &p.kind
+            && let Some(sf) = shortfall(g)
+        {
+            let phyrexian: Vec<usize> = parts
+                .iter()
+                .filter_map(|(_, x)| match x {
+                    tcg_ir::CostPart::Phyrexian(c) => Some(*c as usize),
+                    _ => None,
+                })
+                .collect();
+            let owed = |c: usize| c < 5 && (sf.need[c] || sf.hybrid[c] || phyrexian.contains(&c));
+            let mut other = false;
+            out.retain(|r| match r {
+                Response::Number(i) => {
+                    let c = colors.get(*i as usize).map_or(5, |&c| c as usize);
+                    owed(c) || !std::mem::replace(&mut other, true)
+                }
+                _ => true,
+            });
+        }
+        if matches!(p.kind, DecisionKind::ManaAbilities)
+            && let Some(sf) = shortfall(g)
+        {
+            let phyrexian = parts.iter().any(|(_, x)| matches!(x, tcg_ir::CostPart::Phyrexian(_)));
+            if !sf.short && !phyrexian {
+                // The pool pays it all: more mana changes nothing (a filter's or Nykthos' tap only
+                // multiplied the positions: Rimeshield Frost Giant's search ran out of budget).
+                out.retain(|r| !matches!(r, Response::ActivateMana { .. }));
+            } else {
+                // Short: stopping now can't pay.
+                out.retain(|r| *r != Response::Done);
+                // Not enough mana in all the sources left (each counted once, at its largest
+                // ability): hopeless. A source whose amount can't be known counts as any amount.
+                if !phyrexian && let Some((generic, colored)) = g.paying() {
+                    let pool = g.paying_pool(p.decider);
+                    let mut by_source: Vec<(ObjectId, Option<u32>, Vec<usize>)> = Vec::new();
+                    // Every source auto-pay may use, not only the moves (of several alike, one is a
+                    // move; all count); the player's sources don't.
+                    for r in legal.iter().filter(|r| matches!(r, Response::ActivateMana { .. })) {
+                        let Response::ActivateMana { source, .. } = r else { continue };
+                        let made = self.produces(g, r);
+                        if self.players.contains(r) {
+                            continue;
+                        }
+                        let n = self.amounts.iter().find(|(k, _)| k == r).and_then(|(_, n)| *n);
+                        match by_source.iter_mut().find(|(s, _, _)| s == source) {
+                            Some((_, m, colors)) => {
+                                *m = m.zip(n).map(|(a, b)| a.max(b));
+                                colors.extend(made);
+                            }
+                            None => by_source.push((*source, n, made)),
+                        }
+                    }
+                    let most = |pred: &dyn Fn(&[usize]) -> bool| -> Option<u32> {
+                        by_source.iter().filter(|(_, _, c)| pred(c)).try_fold(0u32, |t, (_, n, _)| n.map(|n| t + n))
+                    };
+                    let total_owed = generic + colored.iter().sum::<u32>();
+                    let total_have: u32 = pool.iter().sum();
+                    let enough_total = most(&|_| true).is_none_or(|m| total_have + m >= total_owed);
+                    let enough_colors = (0..5).all(|c| {
+                        colored[c] <= pool[c] || most(&|cs| cs.contains(&c)).is_none_or(|m| pool[c] + m >= colored[c])
+                    });
+                    // 107.4e: each hybrid symbol needs mana of one of its colors.
+                    let masks = g.paying_hybrid();
+                    let any_of = (0..5).filter(|&c| masks.iter().any(|m| m & (1 << c) != 0)).collect::<Vec<usize>>();
+                    let have_hybrid: u32 = any_of.iter().map(|&c| pool[c]).sum();
+                    let enough_hybrid = masks.is_empty()
+                        || most(&|cs| cs.iter().any(|c| any_of.contains(c)))
+                            .is_none_or(|m| have_hybrid + m >= masks.len() as u32);
+                    if !enough_total || !enough_colors || !enough_hybrid {
+                        return Vec::new();
+                    }
+                }
+            }
+            if sf.short && !sf.generic_short && !sf.hybrid.contains(&true) && !phyrexian {
+                // Only colors are missing: a source that doesn't make a missing color can't help ({B}{B}
+                // owed: every set of the lands making {C} and {G} was tried). A filter's own cost is
+                // paid inside its activation (605.3a), where the plan looks at that payment's
+                // shortfall: tapping a source for it here first reaches the same positions.
+                let keep: Vec<bool> = out
+                    .clone()
+                    .iter()
+                    .map(|r| {
+                        !matches!(r, Response::ActivateMana { .. })
+                            || self.produces(g, r).iter().any(|&c| c < 5 && sf.need[c])
+                    })
+                    .collect();
+                let mut k = keep.into_iter();
+                out.retain(|_| k.next().unwrap_or(true));
+            }
+            if sf.need.iter().chain(sf.hybrid.iter()).any(|&x| x) {
+                // A color owed that no source here makes, nor the pool: hopeless.
+                let makes: Vec<usize> = out
+                    .clone()
+                    .iter()
+                    .filter(|r| matches!(r, Response::ActivateMana { .. }))
+                    .flat_map(|r| self.produces(g, r))
+                    .collect();
+                let owed = (0..5).filter(|&c| sf.need[c]).all(|c| makes.contains(&c))
+                    && (!sf.hybrid.contains(&true) || (0..5).any(|c| sf.hybrid[c] && makes.contains(&c)));
+                if !owed {
+                    return Vec::new();
+                }
+            }
+        }
+        out
+    }
+
+    /// What a mana ability makes, found once per plan (`pay_pick_with`'s probe).
+    fn produces(&mut self, g: &Game, r: &Response) -> Vec<usize> {
+        if let Some((_, made)) = self.probed.iter().find(|(k, _)| k == r) {
+            return made.clone();
+        }
+        let (made, amount, side) = probe(g, r);
+        if side {
+            self.players.push(r.clone());
+        }
+        self.amounts.push((r.clone(), amount));
+        self.probed.push((r.clone(), made.clone()));
+        made
+    }
+}
+
+/// Whether a mana ability did more than tap `source` and add mana: anything else is the player's
+/// decision, never auto-pay's (the owner, 2026-11-29: auto-pay doesn't rule over the player's
+/// intentions). A sacrifice (a Treasure, Lotus Petal), life lost or damage dealt (a painland, City
+/// of Brass), counters removed, a card discarded or exiled, another permanent tapped (Survivors'
+/// Encampment's creature), or a creature tapped at all (it could attack or block): the player taps
+/// that source themselves, and auto-pay finishes from the pool.
+fn side_effects(before: &View, after: &View, source: ObjectId) -> bool {
+    type Counters = Vec<(String, u32)>;
+    // A player: life, library, hand, graveyard, counters (poison, energy, …).
+    let players = |v: &View| -> Vec<(i64, u32, usize, usize, Counters)> {
+        v.players.iter().map(|p| (p.life, p.library, p.hand.len(), p.graveyard.len(), p.counters.clone())).collect()
+    };
+    // A permanent: tapped (the source's own tap aside), counters, damage.
+    let permanents = |v: &View| -> Vec<(ObjectId, bool, Counters, u32)> {
+        v.battlefield.iter().map(|o| (o.id, o.tapped && o.id != source, o.counters.clone(), o.damage)).collect()
+    };
+    players(before) != players(after)
+        || permanents(before) != permanents(after)
+        || before.exile.len() != after.exile.len()
+        || before.stack.len() != after.stack.len()
+}
+
+/// What a mana ability does here, tried on a copy to the end: the colors it can make that this
+/// payment can spend (106.6), and how much it adds (`None`: can't be known). An ability whose own
+/// cost asks for mana (605.3a: a filter's {1}) makes any color, any amount, as other mana pays it. A
+/// cost that isn't mana (tapping a creature, sacrificing it) is paid with the first choice; colors
+/// are those offered, and the amount is what the first adds. Mana this payment can't spend
+/// (Cavern of Souls' for another creature type) counts as nothing. Third: whether using it does
+/// more than tap the source and add mana (`side_effects`), which makes it the player's to use.
+fn probe(g: &Game, r: &Response) -> (Vec<usize>, Option<u32>, bool) {
+    let Some(p) = g.pending() else { return (Vec::new(), Some(0), false) };
+    let outer = g.payments().len();
+    let pool = g.paying_pool(p.decider);
+    trace::COPY.bump();
+    let mut h = g.clone();
+    if h.respond(p.id, r.clone()).is_err() {
+        return (Vec::new(), Some(0), false);
+    }
+    let mut colors: Option<Vec<usize>> = None;
+    for _ in 0..12 {
+        let Some(q) = h.pending().cloned() else { break };
+        let inner = h.payments();
+        if inner.len() > outer && inner.last().is_some_and(|(n, c)| *n > 0 || c.iter().any(|&x| x > 0)) {
+            return ((0..6).collect(), None, false);
+        }
+        // Back at the payment's own level (asking for more mana, or already to spend it: the pool
+        // covers the cost), with no color left to choose: the ability is done.
+        let choosing_color = matches!(q.kind, DecisionKind::ChooseNumber { reason: Reason::ManaColor { .. }, .. });
+        if inner.len() <= outer && !choosing_color {
+            break;
+        }
+        let answer = match &q.kind {
+            DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors: cs }, .. } => {
+                colors.get_or_insert_with(|| cs.iter().map(|&c| c as usize).collect());
+                Response::Number(0)
+            }
+            _ => {
+                let mut legal = Vec::new();
+                h.legal(&mut legal);
+                match legal.into_iter().find(|x| *x != Response::Cancel) {
+                    Some(x) => x,
+                    None => return (Vec::new(), Some(0), false),
+                }
+            }
+        };
+        if h.respond(q.id, answer).is_err() {
+            return (Vec::new(), Some(0), false);
+        }
+    }
+    let done = h.payments().len() <= outer
+        && !matches!(
+            h.pending().map(|q| &q.kind),
+            Some(DecisionKind::ChooseNumber { reason: Reason::ManaColor { .. }, .. })
+        );
+    if !done {
+        // Still asking after a dozen answers: unknown.
+        return ((0..6).collect(), None, false);
+    }
+    let after = h.paying_pool(p.decider);
+    let added: u32 = (0..6).map(|c| after[c].saturating_sub(pool[c])).sum();
+    let made: Vec<usize> = match colors {
+        // The colors offered, if the first one's mana is spendable here (the others alike, 106.6).
+        Some(cs) if added > 0 => cs,
+        Some(_) => Vec::new(),
+        None => (0..6).filter(|&c| after[c] > pool[c]).collect(),
+    };
+    let source = match r {
+        Response::ActivateMana { source, .. } => Some(*source),
+        _ => None,
+    };
+    let side = source.is_some_and(|s| {
+        g.chars(s).is_some_and(|c| c.types.contains(&tcg_ir::CardType::Creature))
+            || side_effects(&g.view(Audience::Omniscient), &h.view(Audience::Omniscient), s)
+    });
+    (made, Some(added), side)
+}
+
+/// 107.4f: all the mana is paid and only Phyrexian symbols are left, which no mana in the pool can
+/// pay: paying 2 life for each is the player's decision (Vault Skirge's {B/P} without a {B} source).
+/// Auto-pay has done its part; the player is asked.
+fn only_life_left(g: &Game) -> bool {
+    let Some(p) = g.pending() else { return false };
+    let Some(DecisionContext::Pay { parts, .. }) = g.decision_context() else { return false };
+    let pool = g.paying_pool(p.decider);
+    matches!(p.kind, DecisionKind::Pay { .. })
+        && g.payments().len() == 1
+        && g.paying() == Some((0, [0; 5]))
+        && g.paying_hybrid().is_empty()
+        && !parts.is_empty()
+        && parts.iter().all(|(_, x)| matches!(x, tcg_ir::CostPart::Phyrexian(c) if pool[*c as usize] == 0))
 }
 
 /// Paid: the cost is paid, or all its mana is and what's left is the player's (what to sacrifice,
@@ -195,54 +636,50 @@ fn paid(h: &Game) -> bool {
             if parts.iter().any(|(_, x)| matches!(x, tcg_ir::CostPart::Phyrexian(_))))
 }
 
-/// The first step of a way to finish the payment by auto-pay's own moves (mana abilities, their
-/// colors, spending, the cost's other parts but a Phyrexian symbol's life, a choice with nothing to
-/// choose), found depth first within `budget` positions.
-fn search_finish(g: &Game, known: &mut Produces, budget: &mut u32) -> Option<usize> {
-    let p = g.pending()?;
-    let mut legal = Vec::new();
-    g.legal(&mut legal);
-    let parts: Vec<(u32, tcg_ir::CostPart)> = match g.decision_context() {
-        Some(DecisionContext::Pay { parts, .. }) => parts.to_vec(),
-        _ => Vec::new(),
-    };
-    let mine = |r: &Response| match (&p.kind, r) {
-        (DecisionKind::ManaAbilities, Response::ActivateMana { .. } | Response::Done) => true,
-        (DecisionKind::ChooseNumber { reason: Reason::ManaColor { .. }, .. }, Response::Number(_)) => true,
-        (DecisionKind::Pay { .. }, Response::Spend(_)) => true,
-        (DecisionKind::Pay { .. }, Response::PayPart(i)) => {
-            !parts.iter().any(|(j, x)| j == i && matches!(x, tcg_ir::CostPart::Phyrexian(_)))
-        }
-        (
-            DecisionKind::ChooseObject { reason: Reason::Cost, from, remaining, can_stop: false },
-            Response::Object(_),
-        ) => from.len() as u32 <= *remaining,
-        _ => false,
-    };
-    for (i, r) in legal.iter().enumerate().filter(|(_, r)| mine(r)) {
-        if *budget == 0 {
-            return None;
-        }
-        *budget -= 1;
-        let mut h = g.clone();
-        if h.respond(p.id, r.clone()).is_err() {
-            continue;
-        }
-        if paid(&h) || greedy_finishes(&mut h.clone(), known) || search_finish(&h, known, budget).is_some() {
-            return Some(i);
-        }
-    }
-    None
-}
-
-/// What each mana ability was found to make, kept while one step looks ahead: finding it copies the
-/// game, and the steps it looks ahead to ask about the same sources.
+/// What each mana ability was found to make, kept for one plan: finding it copies the game, and the
+/// plan's positions ask about the same sources.
 type Produces = Vec<(Response, Vec<usize>)>;
 
-fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usize> {
-    trace::PAY_PICK.bump();
+/// The careful player's next answer (lands before creatures, colors first, flexible sources last),
+/// or `None` when it doesn't know: the plan's first try at each position, and the finish of a cost
+/// once its mana is paid.
+/// What the pool still lacks for the cost being paid.
+struct Shortfall {
+    /// Colors owed that the pool can't pay (W U B R G).
+    need: Vec<bool>,
+    /// Colors that would pay a hybrid symbol the pool can't (107.4e).
+    hybrid: [bool; 5],
+    /// Anything missing at all: a color, a hybrid symbol or generic mana.
+    short: bool,
+    /// Generic mana missing (after the colors owed are set aside).
+    generic_short: bool,
+}
+
+/// 106.4, 106.6: what the pool (with the restricted mana this payment can spend) still lacks.
+fn shortfall(g: &Game) -> Option<Shortfall> {
     let p = g.pending()?;
     let (generic, colored) = g.paying()?;
+    let pool = g.paying_pool(p.decider);
+    let need: Vec<bool> = (0..5).map(|c| colored[c] > pool[c]).collect();
+    let missing_colored: u32 = (0..5).map(|c| colored[c].saturating_sub(pool[c])).sum();
+    let spare: u32 = (0..6).map(|c| pool[c].saturating_sub(if c < 5 { colored[c] } else { 0 })).sum();
+    let mut left: Vec<u32> = (0..5).map(|c| pool[c].saturating_sub(colored[c])).collect();
+    let mut hybrid = [false; 5];
+    for mask in g.paying_hybrid() {
+        let mut colors = (0..5).filter(|c| mask & (1 << c) != 0);
+        match colors.clone().find(|&c| left[c] > 0) {
+            Some(c) => left[c] -= 1,
+            None => colors.by_ref().for_each(|c| hybrid[c] = true),
+        }
+    }
+    let short = missing_colored > 0 || hybrid.contains(&true) || spare < generic;
+    Some(Shortfall { need, hybrid, short, generic_short: spare < generic })
+}
+
+fn pay_pick_with(g: &Game, known: &mut Produces) -> Option<usize> {
+    trace::PAY_PICK.bump();
+    let p = g.pending()?;
+    let (_, colored) = g.paying()?;
     // 106.6: restricted mana this payment can spend counts (Cavern of Souls' {G} for its creature
     // spell: without it the {G} looked missing, and the search tapped both Mountains too).
     let pool = g.paying_pool(p.decider);
@@ -254,23 +691,12 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
     };
     let phyrexian: Vec<u32> =
         (0..5u8).map(|c| parts.iter().filter(|(_, x)| *x == tcg_ir::CostPart::Phyrexian(c)).count() as u32).collect();
-    // Colors still missing after the pool, and whether anything is missing at all.
-    let need: Vec<bool> = (0..5).map(|c| colored[c] > pool[c]).collect();
-    let missing_colored: u32 = (0..5).map(|c| colored[c].saturating_sub(pool[c])).sum();
-    let spare: u32 = (0..6).map(|c| pool[c].saturating_sub(if c < 5 { colored[c] } else { 0 })).sum();
-    // 107.4e: the colors that pay a hybrid symbol the pool can't (`generic` counts the symbols, but
-    // not any mana pays them: {C} for {G/W} was rolled back every turn, a watch mode report).
-    let mut left: Vec<u32> = (0..5).map(|c| pool[c].saturating_sub(colored[c])).collect();
-    let mut hybrid = [false; 5];
-    for mask in g.paying_hybrid() {
-        let mut colors = (0..5).filter(|c| mask & (1 << c) != 0);
-        match colors.clone().find(|&c| left[c] > 0) {
-            Some(c) => left[c] -= 1,
-            None => colors.by_ref().for_each(|c| hybrid[c] = true),
-        }
-    }
+    // Colors still missing after the pool, and whether anything is missing at all. 107.4e: the
+    // colors that pay a hybrid symbol the pool can't (`generic` counts the symbols, but not any mana
+    // pays them: {C} for {G/W} was rolled back every turn, a watch mode report).
+    let Shortfall { need, hybrid, short, .. } = shortfall(g)?;
+    let missing_colored = need.iter().filter(|&&x| x).count();
     let missing_hybrid = hybrid.contains(&true);
-    let short = missing_colored > 0 || missing_hybrid || spare < generic;
     let mut legal = Vec::new();
     g.legal(&mut legal);
     let is_creature = |o: &ObjectId| g.chars(*o).is_some_and(|c| c.types.contains(&tcg_ir::CardType::Creature));
@@ -347,22 +773,8 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
             if (missing_colored > 0 || missing_hybrid) && choice.is_none() {
                 return None;
             }
-            // Lookahead: the greedy choice first, then the other sources; the first after
-            // which a greedy finish completes the payment (on a copy) is taken.
-            let mut finishes = |i: usize| {
-                trace::COPY.bump();
-                let mut h = g.clone();
-                h.respond(p.id, legal[i].clone()).is_ok() && greedy_finishes(&mut h, known)
-            };
-            let choice = if lookahead && short && choice.is_none_or(|c| !finishes(c)) {
-                // None finishes: the greedy choice anyway (a Phyrexian symbol is the player's to pay),
-                // but not a source with a cost of its own: that cost couldn't be paid, it was rolled
-                // back, and auto-pay tried it again for ever (Crypt of the Eternals, watch mode).
-                let filter = |i: &usize| cands.iter().any(|c| c.0 == *i && c.1.len() == 6);
-                cands.iter().map(|c| c.0).find(|&i| finishes(i)).or(choice.filter(|i| !filter(i)))
-            } else {
-                choice
-            };
+            // (Whether this choice leads to a finished payment is the plan's question: it tries
+            // the other sources when it doesn't.)
             choice.or_else(|| (!short).then(|| legal.iter().position(|r| *r == Response::Done)).flatten())
         }
         DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. } => {
@@ -373,18 +785,9 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
             if owed.is_empty() {
                 owed = among(&hybrid);
             }
-            // Several owed colors: the first after which a greedy finish completes the payment
-            // (on a copy). The first owed color in the list could starve a later symbol that only
-            // this source makes (found with a five-color spell: the auto-pay test ran for minutes).
-            let i = if lookahead && owed.len() > 1 {
-                owed.iter().copied().find(|&i| {
-                    let mut h = g.clone();
-                    h.respond(p.id, Response::Number(i as u32)).is_ok() && greedy_finishes(&mut h, known)
-                })
-            } else {
-                None
-            };
-            let i = i.or(owed.first().copied()).unwrap_or(0);
+            // Several owed colors: the first one; the plan tries the others when it starves a later
+            // symbol that only this source makes (a five-color spell).
+            let i = owed.first().copied().unwrap_or(0);
             legal.iter().position(|r| *r == Response::Number(i as u32))
         }
         // A cost's choice with nothing to choose: every candidate must be taken ("Sacrifice this
@@ -428,21 +831,4 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
         }
         _ => None,
     }
-}
-
-/// Whether paying greedily (no lookahead) from here completes the payment.
-fn greedy_finishes(h: &mut Game, known: &mut Produces) -> bool {
-    for _ in 0..100 {
-        if paid(h) {
-            return true;
-        }
-        let Some(q) = h.pending() else { return false };
-        let Some(j) = pay_pick_with(h, false, known) else { return false };
-        let mut l = Vec::new();
-        h.legal(&mut l);
-        if h.respond(q.id, l[j].clone()).is_err() {
-            return false;
-        }
-    }
-    false
 }

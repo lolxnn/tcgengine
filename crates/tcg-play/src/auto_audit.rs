@@ -38,15 +38,29 @@ fn auto_pays_against(lands: Vec<&'static str>, theirs: Vec<&'static str>, spell:
 }
 
 /// Paying greedily, one step ahead, auto-pay abandoned payable spells: it spent on a filter's {1}
-/// the {R} the spell needed with a {G} at hand (Heated Debate, Viridescent Bog), tapped Crystal Vein
-/// for {C} when only sacrificing it for {C}{C} paid, spent on Talon Gates' {1} the {W} the spell
-/// needed. It now checks its pick, and searches when the pick doesn't finish.
+/// the {R} the spell needed with a {G} at hand (Heated Debate, Viridescent Bog), spent on Talon
+/// Gates' {1} the {W} the spell needed. It now plans the whole payment. Crystal Vein, though, pays
+/// {3} only by being sacrificed for {C}{C}: a sacrifice is the player's decision (the owner,
+/// 2026-11-29), so that spell isn't auto-castable, and auto-pay taps nothing for it.
 /// CR: 601.2g, 601.2h, 605.3a
 #[test]
 fn auto_pay_finds_the_way_that_pays() {
     assert!(auto_pays(vec!["Mountain", "Forest", "Viridescent Bog"], "Test Gruul"));
-    assert!(auto_pays(vec!["Crystal Vein", "Swamp"], "Test Three"));
+    assert!(!auto_pays(vec!["Crystal Vein", "Swamp"], "Test Three"));
     assert!(auto_pays(vec!["Plains", "Talon Gates of Madara", "Swamp"], "Test Mercy"));
+}
+
+/// Auto-pay doesn't rule over the player's intentions (the owner, 2026-11-29): a mana ability that
+/// does more than tap its source (damage, life, a sacrifice, a creature tapped) is the player's to
+/// use. Shivan Reef's {C} is free and pays {3} with two Mountains; its {U} deals 1 damage to you,
+/// so a {U} spell with only the Reef isn't auto-castable (the player taps it); Crystal Vein's
+/// {C}{C} needs its sacrifice (above).
+/// CR: 605.1a, 106.12
+#[test]
+fn auto_pay_leaves_sources_with_a_price_to_the_player() {
+    assert!(auto_pays(vec!["Shivan Reef", "Mountain", "Mountain"], "Test Three"));
+    assert!(!auto_pays(vec!["Shivan Reef"], "Test Blue"));
+    assert!(auto_pays(vec!["Shivan Reef", "Island"], "Test Blue"));
 }
 
 /// Exotic Orchard makes a color the opponent's lands could make, and auto-pay takes the one the cost
@@ -85,7 +99,7 @@ fn auto_pay_counts_restricted_mana_the_spell_can_spend() {
     let mut h = d.game.clone();
     let id = h.pending().unwrap().id;
     h.respond(id, Response::Cast(o)).unwrap();
-    let mut search = true;
+    let mut st = auto::PayState::default();
     for _ in 0..50 {
         if at_priority(&h) {
             break;
@@ -93,7 +107,7 @@ fn auto_pay_counts_restricted_mana_the_spell_can_spend() {
         let p = h.pending().unwrap().clone();
         let mut legal = Vec::new();
         h.legal(&mut legal);
-        let j = auto::pay_pick_searching(&h, true, &mut search).expect("auto-pay knows what to do");
+        let j = auto::auto_pay_step(&h, &mut st).expect("auto-pay knows what to do");
         h.respond(p.id, legal[j].clone()).unwrap();
     }
     assert_eq!(h.stack_len(), 1, "Test Bear is cast");
@@ -105,13 +119,21 @@ fn auto_pay_counts_restricted_mana_the_spell_can_spend() {
 
 #[derive(Debug)]
 enum End {
+    /// Auto-castable: auto-pay's plan paid it.
     Cast,
-    /// Auto-pay stopped; the search found a way to pay.
+    /// No plan by auto-pay's moves, but the player can pay it with a choice of their own (life for
+    /// a Phyrexian symbol, …): not auto-castable, castable.
+    PlayerPays(String),
+    /// Auto-pay stopped with a plan, or every way was tried by auto-pay's moves and the judge found
+    /// one: auto-pay's fault.
     PayableButStuck(String),
-    /// Auto-pay stopped; no way to pay exists.
+    /// No way to pay exists: offered, but it can't be cast.
     Unpayable(String),
-    /// Auto-pay stopped; the search ran out of budget.
+    /// The plan ran out of budget: auto-pay doesn't know (must not happen).
     Unknown(String),
+    /// No plan (proved: every way by auto-pay's moves was tried), and the judge ran out of budget
+    /// deciding whether the player's own choices could pay it: not auto-castable either way.
+    NoPlanUndecided(String),
     /// Rolled back by the engine before paying (no target, …).
     RolledBack,
 }
@@ -125,10 +147,21 @@ fn at_priority(g: &Game) -> bool {
     g.paying().is_none() && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority) | None)
 }
 
-/// Any sequence of answers (never Cancel) that finishes the payment, within `budget` positions.
-fn payable(g: &Game, stack: usize, budget: &mut u32) -> Option<bool> {
+/// Any sequence of answers (never Cancel) that finishes the payment, within `budget` positions;
+/// positions proved hopeless are kept (`hopeless`), as the plan does.
+fn payable(
+    g: &Game,
+    stack: usize,
+    budget: &mut u32,
+    hopeless: &mut std::collections::HashSet<(tcg_base::Hash128, String)>,
+) -> Option<bool> {
     if at_priority(g) {
         return Some(g.stack_len() > stack);
+    }
+    let key =
+        (g.state_hash(), format!("{:?}|{:?}|{:?}", g.payments(), g.paying_hybrid(), g.pending().map(|p| &p.kind)));
+    if hopeless.contains(&key) {
+        return Some(false);
     }
     if *budget == 0 {
         return None;
@@ -143,13 +176,17 @@ fn payable(g: &Game, stack: usize, budget: &mut u32) -> Option<bool> {
         if h.respond(p.id, r).is_err() {
             continue;
         }
-        match payable(&h, stack, budget) {
+        match payable(&h, stack, budget, hopeless) {
             Some(true) => return Some(true),
             Some(false) => {}
             None => unknown = true,
         }
     }
-    if unknown { None } else { Some(false) }
+    if unknown {
+        return None;
+    }
+    hopeless.insert(key);
+    Some(false)
 }
 
 fn try_cast(g: &Game, r: &Response) -> End {
@@ -166,8 +203,8 @@ fn try_cast(g: &Game, r: &Response) -> End {
     // Where the payment began: the search starts there, not where auto-pay stopped (by then it may
     // have spent what was needed).
     let mut began: Option<Game> = None;
-    // As `Session::auto_pay`: a search that found nothing isn't run again for this payment.
-    let mut search = true;
+    // As `Session::auto_pay`: one plan for the payment, followed.
+    let mut st = auto::PayState::default();
     for _ in 0..400 {
         if at_priority(&h) {
             return if h.stack_len() > stack { End::Cast } else { End::RolledBack };
@@ -186,12 +223,18 @@ fn try_cast(g: &Game, r: &Response) -> End {
             if began.is_none() {
                 began = Some(h.clone());
             }
-            match auto::pay_pick_searching(&h, true, &mut search) {
+            match auto::auto_pay_step(&h, &mut st) {
                 Some(j) => j,
                 None => {
                     let k = kind(&h);
+                    if st.failed == Some(true) {
+                        return End::Unknown(format!("plan gave up: {k}"));
+                    }
                     let mut budget = 20000;
-                    return match payable(began.as_ref().unwrap_or(&h), stack, &mut budget) {
+                    let mut hopeless = Default::default();
+                    return match payable(began.as_ref().unwrap_or(&h), stack, &mut budget, &mut hopeless) {
+                        // Every way by auto-pay's moves was tried: what pays is a choice of the player's.
+                        Some(true) if st.failed == Some(false) => End::PlayerPays(k),
                         Some(true) => {
                             if show {
                                 println!("{}", trace.join("\n"));
@@ -204,6 +247,7 @@ fn try_cast(g: &Game, r: &Response) -> End {
                             }
                             End::Unpayable(k)
                         }
+                        None if st.failed == Some(false) => End::NoPlanUndecided(k),
                         None => End::Unknown(k),
                     };
                 }
@@ -222,12 +266,53 @@ fn try_cast(g: &Game, r: &Response) -> End {
     End::Unknown("loop".into())
 }
 
+/// What the audit found: offered casts by how they ended.
+#[derive(Debug, Default)]
+struct Counts {
+    cast: u32,
+    rolled: u32,
+    player: u32,
+    undecided: u32,
+    stuck: u32,
+    unpay: u32,
+    unknown: u32,
+}
+
+/// The diagnostic, all 40 games (or `AUDIT_SEEDS`), with every case printed.
 #[test]
 #[ignore]
 fn auto_audit() {
-    let mut s = Session::new(Pool::from_bundle(&bundle(&tcg_harness::repo_root())).expect("pool"));
     let seeds: u64 = std::env::var("AUDIT_SEEDS").ok().and_then(|x| x.parse().ok()).unwrap_or(40);
-    let (mut cast, mut stuck, mut unpay, mut unknown, mut rolled) = (0, 0, 0, 0, 0);
+    let (c, examples) = audit(seeds);
+    for e in &examples {
+        println!("{e}");
+    }
+    println!(
+        "offered casts: {} cast, {} rolled back, {} player pays, {} no plan (judge undecided), {} auto-pay stuck (payable), {} unpayable, {} unknown",
+        c.cast, c.rolled, c.player, c.undecided, c.stuck, c.unpay, c.unknown
+    );
+}
+
+/// Auto-pay works (the owner's target, 2026-11-29): in 10 random games, every spell auto-pay can
+/// pay with its own moves it pays, and it always knows (a plan is found, or none is proved). A
+/// count, not a time: it holds under any load. The offers that can't be paid at all are the
+/// engine's to remove (the offer check, cast/mana.rs); their count may only fall.
+/// CR: 601.2g, 601.2h, 605.3a, 106.6
+#[test]
+fn auto_pay_pays_what_it_can() {
+    let (c, examples) = audit(10);
+    let shown = examples.join("\n");
+    assert_eq!(c.stuck, 0, "payable spells auto-pay left stuck:\n{shown}");
+    assert_eq!(c.unknown, 0, "plans that ran out of budget:\n{shown}");
+    assert!(c.unpay <= UNPAYABLE_OFFERS_10, "more unpayable offers than {UNPAYABLE_OFFERS_10}: {c:?}\n{shown}");
+}
+
+/// Unpayable offers in the first 10 audit games (2026-11-29); lower it when it falls.
+const UNPAYABLE_OFFERS_10: u32 = 85;
+
+fn audit(seeds: u64) -> (Counts, Vec<String>) {
+    let mut s = Session::new(Pool::from_bundle(&bundle(&tcg_harness::repo_root())).expect("pool"));
+    let (mut cast, mut stuck, mut unpay, mut unknown, mut rolled, mut player, mut undecided) = (0, 0, 0, 0, 0, 0, 0);
     let mut examples: Vec<String> = Vec::new();
     for seed in 0..seeds {
         let deck = |s: &mut Session, k: u64| {
@@ -281,6 +366,14 @@ fn auto_audit() {
                     match &end {
                         End::Cast => cast += 1,
                         End::RolledBack => rolled += 1,
+                        End::PlayerPays(k) => {
+                            player += 1;
+                            examples.push(note("player pays (not auto-castable)", k));
+                        }
+                        End::NoPlanUndecided(k) => {
+                            undecided += 1;
+                            examples.push(note("no plan, judge undecided", k));
+                        }
                         End::PayableButStuck(k) => {
                             stuck += 1;
                             examples.push(note("AUTO-PAY STUCK, payable", k));
@@ -303,10 +396,5 @@ fn auto_audit() {
         }
     }
     examples.sort_by(|a, b| a.split(": ").nth(1).cmp(&b.split(": ").nth(1)));
-    for e in &examples {
-        println!("{e}");
-    }
-    println!(
-        "offered casts: {cast} cast, {rolled} rolled back, {stuck} auto-pay stuck (payable), {unpay} unpayable, {unknown} unknown"
-    );
+    (Counts { cast, rolled, player, undecided, stuck, unpay, unknown }, examples)
 }

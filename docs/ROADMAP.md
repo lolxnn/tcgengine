@@ -245,6 +245,21 @@ the engine can express far more cards than are written.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 
+**Auto-pay works** (adopted 2026-11-29, the owner: "autopay must work at the end"). The target: a spell is
+auto-castable exactly when auto-pay finds a whole payment; otherwise the player pays (taps what they choose, and
+auto-pay finishes from the pool). Auto-pay never rules over the player's intentions: a source whose use does more
+than tap it (a sacrifice, life or damage, counters, energy, a creature tapped) and a choice in a cost (delve,
+Phyrexian life, which permanent) are the player's. Flexible sources are kept untapped when a plan without them exists.
+1. Done 2026-11-29 (`tcg-play` `auto.rs`): one plan per payment, followed (`plan_payment`, a depth-first search with
+   hopeless positions kept, bounded by the mana the sources could make; sources judged by playing each ability on a
+   copy, `probe`, and `side_effects`). The audit (`auto_audit.rs`) in the gate as counts, not time
+   (`auto_pay_pays_what_it_can`: 10 games, 0 payable left stuck, 0 plans out of budget); the 1 s limit per answer is
+   now one of work (`ANSWER_WORK`). 40 games: 1,949 cast, 203 the player's, 0 stuck, 0 unknown; the heaviest answer
+   71 engine steps (was about 12,000).
+2. Open: the 85 offers no payment covers (`UNPAYABLE_OFFERS_10`, may only fall): the offer check (`cast/mana.rs`)
+   counts Nykthos, Castle Garenbrig and the like as any amount. Make them exact, or ask the same plan before offering.
+3. Open: the page shows which spells are auto-castable; the payment step shows the player's sources as theirs.
+
 **Tools over the cards as code** (adopted 2026-11-29, next after the `edhrec-2730` batch). Cards are code, so
 they can be searched and checked by their structure, not only by their text. The aim is first to cut the tokens a
 conversion spends finding how to say a sentence (about 6,000 a card, mostly `rg` over Oracle comments and reading

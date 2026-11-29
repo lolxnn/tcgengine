@@ -144,7 +144,15 @@ fn auto_pay_pays_colors() {
                 })
                 .sum();
             let pool = floating.iter().sum::<usize>() as u32;
-            let short = pool + left < symbols(owed);
+            // Nor when a color owed has fewer sources that can make it than symbols ({1}{R}{R}{R}
+            // with two lands making {R}): auto-pay plans the whole payment and, finding none, taps
+            // nothing (the player pays). A source counts once per symbol it can make.
+            let color_short = ['W', 'U', 'B', 'R', 'G'].iter().enumerate().any(|(i, c)| {
+                let sources =
+                    mana_labels.iter().filter(|l| l.contains(&format!("{{{c}}}")) || l.contains("any color")).count();
+                owed.matches(&format!("{{{c}}}")).count() > floating.get(i).copied().unwrap_or(0) + sources
+            });
+            let short = pool + left < symbols(owed) || color_short;
             if r.contains("\"paying\":true")
                 && !r.contains("Pay 2 life for")
                 && !short
@@ -246,6 +254,7 @@ fn auto_pass_shows_every_turn() {
 #[test]
 fn auto_pass_stops_are_predictable() {
     let mut s = Session::new(pool());
+    let mut max_work = 0;
     for seed in 1..4u64 {
         let (d0, d1) = (deck(&mut s, seed * 7), deck(&mut s, seed * 7 + 1));
         s.command(&format!("new {seed}\n{d0}\n---\n{d1}"));
@@ -326,17 +335,22 @@ fn auto_pass_stops_are_predictable() {
                 casting = None;
             }
             // Every command answers fast: a slow one fails here, naming where (not a silent hang).
+            // Measured in work (the engine's answers, those auto-pay gives its copies of the game
+            // included), which no load changes: a limit of 1 s of wall clock failed under the
+            // gate's parallel load. The time is kept only as a guard against a hang.
             let option: String = opts
                 .iter()
                 .find(|o| o.split(',').next() == Some(pick.as_str()))
                 .map_or(String::new(), |o| o.chars().take(200).collect());
             let t = std::time::Instant::now();
+            let work = tcg_kernel::stats::RESPOND.get();
             s.command(&format!("respond {pick} -"));
             st = s.command("auto 1 1 -");
-            let took = t.elapsed();
+            let (took, work) = (t.elapsed(), tcg_kernel::stats::RESPOND.get() - work);
+            max_work = max_work.max(work);
             assert!(
-                took < std::time::Duration::from_secs(1),
-                "seed {seed} turn {turn}: answering {pick} took {took:?}; option: {option}; now: {}",
+                work <= ANSWER_WORK && took < std::time::Duration::from_secs(10),
+                "seed {seed} turn {turn}: answering {pick} took {work} answers of the engine ({took:?}); option: {option}; now: {}",
                 st.split("\"pending\":").nth(1).map_or(String::new(), |x| x.chars().take(300).collect())
             );
         }
@@ -347,7 +361,14 @@ fn auto_pass_stops_are_predictable() {
             }
         }
     }
+    println!("most work for one answer: {max_work} answers of the engine (limit {ANSWER_WORK})");
 }
+
+/// The most work one answer may take in `auto_pass_stops_are_predictable`, in the engine's answers
+/// (`stats::RESPOND`), auto-pay's copies included: 71 at most on 2026-11-29, with the payment
+/// planned once (a payment auto-pay couldn't finish cost thousands before); seven times that is a
+/// regression worth a look.
+const ANSWER_WORK: u64 = 500;
 
 /// Rewinds are exact (P3, P4): undo returns to the state before the person's last answer, redo
 /// comes back to the same state, a different answer makes a branch, and jumping to a node of

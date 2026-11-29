@@ -3,4 +3,6 @@
 # 2026-11-20: re-recorded on this machine after 6860a20 (118.3 skips unaffordable payments).
 # 10979: 40 games on one thread (2026-11-20).
 # 2026-11-21: 80 games side by side on 4 threads (tcg bench --jobs), decisions/s per core.
-9825
+# 2026-11-29: re-saved (owner's call): 9825 had been recorded on a quieter machine; commit 7dc9b313,
+# unchanged, read 84% of it three times, as did the next change, which doesn't touch the benched code.
+8463
