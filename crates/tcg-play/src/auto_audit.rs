@@ -20,7 +20,8 @@ fn auto_pays_against(lands: Vec<&'static str>, theirs: Vec<&'static str>, spell:
 (card "Test Gruul" (cost {2}{R}) (types artifact))
 (card "Test Three" (cost {3}) (types artifact))
 (card "Test Mercy" (cost {W}{W}) (types artifact))
-(card "Test Blue" (cost {U}) (types artifact))"#;
+(card "Test Blue" (cost {U}) (types artifact))
+(card "Test Legend" (cost {W}) (supertypes legendary) (types artifact))"#;
     let root = tcg_harness::repo_root();
     let prelude = tcg_lang::load_prelude(&std::fs::read_to_string(root.join("cards/prelude.card")).unwrap()).unwrap();
     let cards = tcg_lang::compile_source(src, &prelude).unwrap();
@@ -48,6 +49,63 @@ fn auto_pay_finds_the_way_that_pays() {
     assert!(auto_pays(vec!["Mountain", "Forest", "Viridescent Bog"], "Test Gruul"));
     assert!(!auto_pays(vec!["Crystal Vein", "Swamp"], "Test Three"));
     assert!(auto_pays(vec!["Plains", "Talon Gates of Madara", "Swamp"], "Test Mercy"));
+}
+
+/// Restricted mana (106.6): Delighted Halfling's "one mana of any color, spend only to cast a
+/// legendary spell", made before casting, pays a legendary spell's {W} (the owner's report: it
+/// didn't seem to work). Auto-pay itself never taps a creature (`probe`): that is the player's.
+/// CR: 106.6
+#[test]
+fn auto_pay_spends_restricted_mana() {
+    let src = r#"(card "Test Legend" (cost {W}) (supertypes legendary) (types artifact))"#;
+    let root = tcg_harness::repo_root();
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string(root.join("cards/prelude.card")).unwrap()).unwrap();
+    let cards = tcg_lang::compile_source(src, &prelude).unwrap();
+    let mut d = scenario_with(
+        cards,
+        Spec { battlefield: vec!["Delighted Halfling"], hand: vec!["Test Legend"], ..Spec::default() },
+        Spec::default(),
+    );
+    let halfling = d.find(tcg_harness::P0, "Delighted Halfling", true);
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    let colored = legal
+        .iter()
+        .filter(|r| matches!(r, Response::ActivateMana { source, .. } if *source == halfling))
+        .nth(1)
+        .cloned()
+        .expect("the colored ability is offered");
+    d.answer(colored);
+    assert!(matches!(d.pending(), DecisionKind::ChooseNumber { .. }), "a color: {:?}", d.pending());
+    d.answer(Response::Number(0));
+    assert_eq!(d.game.mana_units(tcg_harness::P0), vec![(0, true, Some(halfling))], "a restricted {{W}} in the pool");
+    let o = d.find(tcg_harness::P0, "Test Legend", false);
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    assert!(legal.contains(&Response::Cast(o)), "the legend is offered");
+    assert!(matches!(try_cast(&d.game, &Response::Cast(o)), End::Cast), "auto-pay spends the {{W}}");
+}
+
+/// The same legend cast first, the Halfling untapped: auto-pay leaves the creature to the player,
+/// who taps it for the restricted {W} while paying (601.2g) and spends it on the legend.
+/// CR: 106.6, 601.2g
+#[test]
+fn restricted_mana_made_while_paying() {
+    let src = r#"(card "Test Legend" (cost {W}) (supertypes legendary) (types artifact))"#;
+    let root = tcg_harness::repo_root();
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string(root.join("cards/prelude.card")).unwrap()).unwrap();
+    let cards = tcg_lang::compile_source(src, &prelude).unwrap();
+    let d = scenario_with(
+        cards,
+        Spec { battlefield: vec!["Delighted Halfling"], hand: vec!["Test Legend"], ..Spec::default() },
+        Spec::default(),
+    );
+    let o = d.find(tcg_harness::P0, "Test Legend", false);
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    assert!(legal.contains(&Response::Cast(o)), "the legend is offered");
+    let end = try_cast(&d.game, &Response::Cast(o));
+    assert!(matches!(end, End::PlayerPays(_)), "the player taps the Halfling: {end:?}");
 }
 
 /// Auto-pay doesn't rule over the player's intentions (the owner, 2026-11-29): a mana ability that

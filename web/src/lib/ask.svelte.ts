@@ -89,8 +89,11 @@ export class Ask {
     // Phones are tapped, not clicked.
     return ui.touch || ui.compact ? h.replace(/\bClick\b/g, 'Tap').replace(/\bclick\b/g, 'tap') : h;
   });
-  /** The decider's mana pool as symbols ("{G}{G}{R}"). */
-  pool = $derived(this.s && this.p ? this.s.players[this.p.decider].pool.map((n, c) => `{${'WUBRGC'[c]}}`.repeat(n)).join('') : '');
+  /** The decider's mana pool, unrestricted and restricted (W U B R G C each); null when empty. */
+  pool = $derived.by(() => {
+    const pl = this.s && this.p ? this.s.players[this.p.decider] : null;
+    return pl && [...pl.pool, ...pl.restricted].some((n) => n > 0) ? { pool: pl.pool, restricted: pl.restricted } : null;
+  });
   /** Mana sources that can still help pay. */
   sources = $derived(this.p ? this.p.options.filter((o) => o.cat === 'mana').length : 0);
   canPassTurn = $derived(!!this.p && this.p.type === 'priority' && !!this.primary && !this.s?.stack.length);

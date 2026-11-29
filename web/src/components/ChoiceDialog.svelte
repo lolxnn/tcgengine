@@ -19,7 +19,7 @@
   const s = $derived(game.state);
   const p = $derived(s?.pending ?? null);
   const frame = $derived(p?.frame ?? null);
-  const open = $derived(!!frame && !!s && !game.history && !game.locked && !game.passTurn && ui.dialogHidden !== s.answers);
+  const open = $derived(!!frame && !!s && !game.history && !game.locked && !game.passTurn && !ui.opening && ui.dialogHidden !== s.answers);
   const cancel = $derived(p?.options.find((o) => o.cat === 'cancel'));
   const done = $derived(p?.options.find((o) => o.cat === 'done'));
   // Phones are tapped, not clicked.

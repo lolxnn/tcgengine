@@ -35,6 +35,8 @@ export interface Player {
   lost: boolean;
   /** W U B R G C */
   pool: number[];
+  /** Restricted mana (106.6), W U B R G C: not in `pool`; it pays only what its source says. */
+  restricted: number[];
   counters: [string, number][];
   hand: Obj[];
   graveyard: Obj[];

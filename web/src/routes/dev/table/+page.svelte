@@ -78,6 +78,7 @@
       library: 60,
       lost: false,
       pool: [...pool],
+      restricted: [0, 0, 0, 0, 0, 0],
       counters: [],
       hand: s === 0 ? CREATURES.slice(0, 7).map(([name, id, p, t]) => obj(0, name, IMG(id), 'Creature', [p, t])) : [],
       graveyard: [],

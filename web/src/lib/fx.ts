@@ -44,33 +44,33 @@ export function makeFx(speed: () => number): Effects {
         const seats = [...document.querySelectorAll<HTMLElement>('[data-life]')]
           .map((el) => Number(el.dataset.life))
           .sort((a, b) => a - b);
-        const rects = seats.map(lifeOf);
         const at = seats.indexOf(c.player);
-        if (seats.length < 2 || at < 0 || rects.some((r) => !r)) {
+        if (seats.length < 2 || at < 0) {
           later(delay, () => this.banner(text));
           return 1200;
         }
-        // Two rounds, slowing down, ending on the chooser.
-        const hops = [...Array(seats.length * 2 + at + 1).keys()].map((i) => rects[i % seats.length]!);
+        // Two rounds, slowing down, ending on the chooser. Each hop measures its life total when it
+        // lands (a new game's table is still settling when this starts: rects taken now would be
+        // stale), and holds until the next (a jump, not a glide).
+        const total = 2600;
+        const hops = seats.length * 2 + at + 1;
         const ring = document.createElement('div');
         ring.className = 'chance-ring';
-        fxLayer().append(ring);
-        const frames = hops.map((r, i) => ({
-          left: `${r.left - 8}px`,
-          top: `${r.top - 6}px`,
-          width: `${r.width + 16}px`,
-          height: `${r.height + 12}px`,
-          offset: (i / hops.length) ** 0.6 * 0.75,
-          opacity: 1,
-          // Each hop holds until the next (a jump, not a glide).
-          easing: 'steps(1, end)',
-        }));
-        const last = frames[frames.length - 1];
-        frames.push({ ...last, offset: 1, opacity: 0 });
-
-        const total = 2600;
-        ring.animate(frames, { duration: dur(total), delay: dur(delay), fill: 'backwards' }).onfinish = () => ring.remove();
-        later(delay + total * 0.75, () => this.banner(text));
+        // On the next frame: the first hop comes with the table's first render, before the header
+        // has taken its form (PlayerHeader reads it by script).
+        const place = (seat: number) =>
+          requestAnimationFrame(() => {
+            const r = lifeOf(seat);
+            if (!r) return;
+            Object.assign(ring.style, { left: `${r.left - 8}px`, top: `${r.top - 6}px`, width: `${r.width + 16}px`, height: `${r.height + 12}px` });
+            if (!ring.isConnected) fxLayer().append(ring);
+          });
+        for (let i = 0; i < hops; i++) later(delay + (i / hops) ** 0.6 * 0.75 * total, () => place(seats[i % seats.length]));
+        later(delay + 0.75 * total, () => {
+          place(c.player);
+          this.banner(text);
+          ring.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur(0.25 * total), easing: 'ease-in' }).onfinish = () => ring.remove();
+        });
         return total;
       }
       if (c.kind !== 'die' && c.kind !== 'coin') return 0;

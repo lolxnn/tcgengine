@@ -141,7 +141,7 @@
         />
       {/if}
     </div>
-    <ManaPool variant="counts" pool={p.pool} size="1rem" />
+    <ManaPool variant="counts" pool={p.pool} restricted={p.restricted} size="1rem" />
     {#if marks.length}
       <span class="marks">
         {#each marks as mk, i (i)}<span class="badge" class:poison={mk.poison} title={mk.title || mk.text}>{mk.short}</span>{/each}

@@ -6,6 +6,7 @@
   import SymbolText from '#lib/kit/SymbolText.svelte';
   import Button from '#lib/kit/Button.svelte';
   import ManaCost from '#lib/kit/ManaCost.svelte';
+  import ManaPool from '#lib/kit/ManaPool.svelte';
   import TextInput from '#lib/kit/TextInput.svelte';
   import Picker from '../Picker.svelte';
   import { Ask, LONG } from '../../lib/ask.svelte';
@@ -82,7 +83,7 @@
       {#if s.owed}
         <div class="cost">
           <span>Still to pay <ManaCost cost={s.owed} size="18px" /></span>
-          {#if a.pool}<span>In your pool <ManaCost cost={a.pool} size="18px" /></span>{/if}
+          {#if a.pool}<span>In your pool <ManaPool pool={a.pool.pool} restricted={a.pool.restricted} size="18px" /></span>{/if}
           {#if a.sources}<small>{a.sources} mana source{a.sources > 1 ? 's' : ''} can still help: they are outlined.</small>{/if}
         </div>
       {/if}

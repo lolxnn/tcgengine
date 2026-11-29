@@ -589,6 +589,15 @@ impl Session {
                 o.push(',');
             }
             let pool: Vec<String> = g.pool(PlayerId(i as u8)).iter().map(u32::to_string).collect();
+            // 106.6: restricted mana by color (W U B R G C), which `pool` leaves out: shown apart, as it
+            // pays only what its source says.
+            let mut only = [0u32; 6];
+            for (c, restricted, _) in g.mana_units(PlayerId(i as u8)) {
+                if restricted {
+                    only[c as usize] += 1;
+                }
+            }
+            let only: Vec<String> = only.iter().map(u32::to_string).collect();
             // The command zone's cards (commanders, emblems), and this player's commanders wherever they
             // are: [key, name, tax, [[player, combat damage dealt to them]…]] (903.8, 903.10a).
             let seat = PlayerId(i as u8);
@@ -605,11 +614,12 @@ impl Session {
                 .collect();
             let _ = write!(
                 o,
-                "{{\"life\":{},\"library\":{},\"lost\":{},\"pool\":[{}],\"counters\":[{}],\"hand\":[{}],\"graveyard\":[{}],\"top\":[{}],\"blessed\":{},\"command\":[{}],\"commanders\":[{}]}}",
+                "{{\"life\":{},\"library\":{},\"lost\":{},\"pool\":[{}],\"restricted\":[{}],\"counters\":[{}],\"hand\":[{}],\"graveyard\":[{}],\"top\":[{}],\"blessed\":{},\"command\":[{}],\"commanders\":[{}]}}",
                 p.life,
                 p.library,
                 p.lost,
                 pool.join(","),
+                only.join(","),
                 p.counters.iter().map(|(k, n)| format!("[{},{n}]", esc(k))).collect::<Vec<_>>().join(","),
                 objs(&p.hand),
                 objs(&p.graveyard),

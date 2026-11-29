@@ -43,8 +43,14 @@
       // into the same position (game.samePosition) aren't a change: no animation.
       if (snap && prev && s && prev !== s && !game.samePosition(prev, s))
         game.holdFor(animate(document, snap, prev, s, (game.history ? ui.speed : 1) * settings.animSpeed, fx));
-      // A new game's first state: who chance picked to choose who goes first (103.1).
-      else if (!prev && s && s.answers === 0 && s.chance.length && settings.animations && !reducedMotion) game.holdFor(chances(s, fx));
+      // A new game's first state: who chance picked to choose who goes first (103.1). The choice
+      // dialog waits for it (it would cover the table); the ms are the effects' own, at their speed.
+      else if (!prev && s && s.answers === 0 && s.chance.length && settings.animations && !reducedMotion) {
+        const ms = chances(s, fx) / Math.max((game.history ? ui.speed : 1) * settings.animSpeed, 0.1);
+        game.holdFor(ms);
+        ui.opening = true;
+        setTimeout(() => (ui.opening = false), ms);
+      }
       snap = null;
       prev = s;
     });

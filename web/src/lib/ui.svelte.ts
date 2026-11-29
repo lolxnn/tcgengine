@@ -73,6 +73,9 @@ class Ui {
   online = $state(false);
   /** The choice dialog put aside (to look at the board) for the decision after this many answers. */
   dialogHidden = $state<number | null>(null);
+  /** A new game's opening (who chance picked to choose who goes first) is playing on the table: the
+   * choice dialog waits for it, as it would cover it. */
+  opening = $state(false);
   /** The bug report dialog. */
   report = $state(false);
   summary = $state(false);
