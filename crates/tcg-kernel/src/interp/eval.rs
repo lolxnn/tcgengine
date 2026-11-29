@@ -916,6 +916,10 @@ impl Game {
                 Some(o) => o.tapped,
                 None => self.state.lki(id).is_some_and(|l| l.tapped),
             },
+            Pred::FaceDown => match self.state.object(id) {
+                Some(o) => o.face_down,
+                None => self.state.lki(id).is_some_and(|l| l.face_down),
+            },
             Pred::PhyrexianMana => cv(id).and_then(|c| c.mana_cost).is_some_and(|m| m.phyrexian != [0; 5]),
             // 111.1; a token that left the battlefield is still an object (in its new zone) until
             // 704.5d makes it cease to exist, which is when leave triggers have been matched.

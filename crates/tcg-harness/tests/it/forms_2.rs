@@ -1631,6 +1631,36 @@ fn turn_face_down_and_up() {
     assert_eq!(d.game.life(P0), 120, "turned face up once, and nothing else was");
 }
 
+/// `face-down`: what a static ability affects and a target may be; and a face-down creature that
+/// died is read as it last existed (face down), though its card is face up in the graveyard.
+/// CR: 708.2, 608.2h
+#[test]
+fn face_down_predicate() {
+    let src = format!(
+        r#"{HIDE}
+(card "Test Bear" (cost {{0}}) (types creature) (pt 2 2))
+(card "Test Veil" (cost {{0}}) (types enchantment)
+  (static (affect (permanents (and creature face-down (controlled-by you))) (modify-pt 0 1)))
+  (triggered (dies x (and creature face-down (controlled-by you))) (gain-life you 5)))
+(card "Test Unmask" (cost {{0}}) (types sorcery)
+  (spell (target t (permanents (and creature face-down))) (destroy t)))"#
+    );
+    let mut d = game(
+        &src,
+        vec![side(vec!["Test Veil", "Test Bear", "Test Bear"], vec!["Test Hide", "Test Unmask"]), side(vec![], vec![])],
+    );
+    let bears: Vec<ObjectId> =
+        d.game.battlefield().iter().copied().filter(|&o| pt(&d, o) == (Some(2), Some(2))).collect();
+    let (hidden, open) = (bears[0], bears[1]);
+    go(&mut d, P0, "Test Hide", &[hidden]);
+    assert_eq!(pt(&d, hidden), (Some(2), Some(3)), "a face-down 2/2, +0/+1");
+    assert_eq!(pt(&d, open), (Some(2), Some(2)), "a face-up one isn't affected");
+    let life = d.game.life(P0);
+    go(&mut d, P0, "Test Unmask", &[hidden]);
+    assert_eq!(d.game.life(P0), life + 5, "it died face down: the trigger read it as it last existed");
+    assert!(d.game.battlefield().contains(&open), "the face-up Bear was never a legal target");
+}
+
 /// A double-faced permanent can't be turned face down.
 /// CR: 712.13
 #[test]

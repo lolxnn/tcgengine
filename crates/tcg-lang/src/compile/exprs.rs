@@ -731,6 +731,10 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             //: (tapped)
             //: Atom: a tapped permanent (110.5).
             "tapped" => Pred::Tapped,
+            //: (face-down)
+            //: Atom: a face-down permanent or spell (708.2), read as it last existed for one that left
+            //: ("whenever a face-down creature you control dies"). `(not face-down)`: a face-up one.
+            "face-down" => Pred::FaceDown,
             //: (prepared)
             //: Atom: a permanent with the prepared designation (723.3a).
             "prepared" => Pred::Prepared,

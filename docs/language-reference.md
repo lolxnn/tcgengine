@@ -17,7 +17,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Verbs: statements that change the game | 62 | 0 |
 | Cost parts | 16 | 0 |
 | Expressions | 87 | 0 |
-| Predicates | 70 | 0 |
+| Predicates | 71 | 0 |
 | Modifications: what an `affect` or an effect changes | 80 | 0 |
 | Event patterns: what triggers and replacements match | 37 | 0 |
 
@@ -1606,6 +1606,12 @@ Atom: an enchanted permanent: an Aura is attached to it (303.4b). An Equipment d
 `(enchantment)`
 
 Atom: an object with the card type enchantment (205.2a).
+
+### `face-down`
+
+`(face-down)`
+
+Atom: a face-down permanent or spell (708.2), read as it last existed for one that left ("whenever a face-down creature you control dies"). `(not face-down)`: a face-up one.
 
 ### `foretold`
 

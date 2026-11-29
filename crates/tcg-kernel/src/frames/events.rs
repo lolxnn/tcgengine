@@ -94,6 +94,7 @@ impl Game {
                     designations: self.state.designations_of(id),
                     token: o.token,
                     tapped: o.tapped,
+                    face_down: o.face_down,
                     memory: self.state.memory(id).cloned(),
                     copy: self
                         .copy_source(id)

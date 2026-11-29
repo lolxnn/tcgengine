@@ -109,12 +109,13 @@ fn scopes_end_with_their_block() {
 fn silent_forms_are_rejected() {
     let card =
         |body: &str| format!("(card \"T\" (cost {{1}}) (types creature) (pt 1 1) (activated (cost (tap)) {body}))");
-    for (kind, rule) in [("decayed", "122.1b"), ("shield", "122.1c"), ("+1/+0", "122.1a")] {
+    // A +X/+Y kind that doesn't parse would change nothing (122.1a); a well-formed one is applied.
+    for (kind, rule) in [("decayed", "122.1b"), ("shield", "122.1c"), ("+1/1", "122.1a")] {
         let e = one(&card(&format!("(put-counters this {kind} 1)"))).unwrap_err();
         assert!(e.contains(rule), "{kind}: {e}");
     }
-    // Stun counters are implemented now (122.1d, census r1 gap round).
-    for kind in ["+1/+1", "-1/-1", "charge", "lore", "stun", "flying", "lifelink"] {
+    // Stun counters are implemented now (122.1d, census r1 gap round); +X/+Y kinds (122.1a).
+    for kind in ["+1/+1", "-1/-1", "+1/+0", "-0/-1", "charge", "lore", "stun", "flying", "lifelink"] {
         assert!(
             one(&card(&format!("(put-counters this {kind} 1)"))).is_ok(),
             "{kind} has no rule of its own, or is implemented"

@@ -127,6 +127,8 @@ pub enum Pred {
     CastVia(alloc::string::String),
     Tapped,
     Untapped,
+    /// 708.2: a face-down permanent or spell (as it last existed, for one that left).
+    FaceDown,
     /// 107.4f: a Phyrexian mana symbol in its mana cost ("a spell with {P} in its mana cost").
     PhyrexianMana,
     /// Not `this`.

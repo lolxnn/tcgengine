@@ -991,6 +991,25 @@ fn bushido_blocked_by_two() {
     assert_eq!(pt(&d, s), (5, 5), "+1/+1 and +2/+2 once each");
 }
 
+/// Counters of any +X/+Y or -X/-Y kind change power and toughness (layer 7c), each sign its own;
+/// other kinds don't.
+/// CR: 122.1a, 613.4c
+#[test]
+fn pt_counters_of_every_kind() {
+    let src = r#"(card "Test Pump" (cost {0}) (types sorcery)
+  (spell (target t (permanents creature))
+    (put-counters t +1/+0 2) (put-counters t -0/-1 1) (put-counters t +2/+2 1) (put-counters t charge 3)))"#;
+    let mut d = scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Bear"], hand: vec!["Test Pump"], ..Spec::default() },
+        Spec::default(),
+    );
+    let b = the(&d, "Test Bear");
+    to_main(&mut d, P0);
+    cast(&mut d, P0, "Test Pump", &prefer(&[tgt(b)]));
+    assert_eq!(pt(&d, b), (6, 3), "2/2 +2/+0 -0/-1 +2/+2; charge counters add nothing");
+}
+
 /// Flanking: each blocker without flanking gets -1/-1 until end of turn, once per blocker; a
 /// blocker with flanking doesn't.
 /// CR: 702.25a, 509.3d

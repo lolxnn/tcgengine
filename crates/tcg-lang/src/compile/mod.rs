@@ -185,9 +185,16 @@ pub(super) fn counter_kind_supported(kind: &Sx) -> Result<(), Error> {
             "finality" => Some("122.1h"),
             "rad" => Some("122.1i"),
             "hone" => Some("122.1j"),
-            "+1/+1" | "-1/-1" => None,
-            // 122.1a: other +X/+Y and -X/-Y counters.
-            p if p.contains('/') && p.starts_with(['+', '-']) => Some("122.1a, counters other than +1/+1 and -1/-1"),
+            // 122.1a: every +X/+Y and -X/-Y kind is applied (the kernel's `pt_counter`); one that only
+            // looks like it (`+1/1`, `+X/+0`) would silently change nothing, so it's refused.
+            p if p.contains('/') && p.starts_with(['+', '-']) => {
+                let signed =
+                    |s: &str| s.len() > 1 && s.starts_with(['+', '-']) && s[1..].bytes().all(|b| b.is_ascii_digit());
+                match p.split_once('/') {
+                    Some((x, y)) if signed(x) && signed(y) => None,
+                    _ => Some("122.1a: a +X/+Y counter needs a sign and a number on each side"),
+                }
+            }
             _ => None,
         }
     };

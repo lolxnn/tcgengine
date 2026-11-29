@@ -1219,14 +1219,23 @@ impl Game {
         }
     }
 
+    /// 122.1a, 613.4c: every +X/+Y and -X/-Y counter (+1/+0, -0/-1, +2/+2, …) adds X and Y, in
+    /// layer 7c.
     fn apply_counters(&self, partial: &mut Partial) {
         for (id, c) in partial.iter_mut() {
             let Some(o) = self.state.object(*id) else { continue };
-            let n = |k: &str| o.counters.iter().find(|(x, _)| x == k).map_or(0, |(_, n)| *n as i32);
-            let d = n("+1/+1") - n("-1/-1");
-            if d != 0 {
-                c.power = c.power.map(|p| p + d);
-                c.toughness = c.toughness.map(|t| t + d);
+            let (mut dp, mut dt) = (0, 0);
+            for (kind, n) in &o.counters {
+                if let Some((x, y)) = pt_counter(kind) {
+                    dp += x * *n as i32;
+                    dt += y * *n as i32;
+                }
+            }
+            if dp != 0 {
+                c.power = c.power.map(|p| p + dp);
+            }
+            if dt != 0 {
+                c.toughness = c.toughness.map(|t| t + dt);
             }
         }
     }
@@ -2003,6 +2012,24 @@ impl Game {
             })
             .unwrap_or_default()
     }
+}
+
+/// 122.1a: a counter kind `+X/+Y` or `-X/-Y` (each sign its own: `+1/+0`, `-0/-1`, `+1/-1`), as
+/// what it adds to power and toughness; any other kind, `None`.
+pub(crate) fn pt_counter(kind: &str) -> Option<(i32, i32)> {
+    let (p, t) = kind.split_once('/')?;
+    let num = |s: &str| -> Option<i32> {
+        let (sign, digits) = match s.as_bytes().first()? {
+            b'+' => (1, &s[1..]),
+            b'-' => (-1, &s[1..]),
+            _ => return None,
+        };
+        if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+            return None;
+        }
+        Some(sign * digits.parse::<i32>().ok()?)
+    };
+    Some((num(p)?, num(t)?))
 }
 
 /// Zones named in an expression, to decide what to project (v0.5 §5.4.6).

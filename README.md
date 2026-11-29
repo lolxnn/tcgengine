@@ -16,12 +16,12 @@ which makes games replayable, rewindable and testable bit for bit.
 | Indicator (2026-11-30) | Value |
 |---|---|
 | Cards playable | 9,257 of 32,495 (28.5%) |
-| Cards blocked by a known missing piece | 3,718 |
-| Cards not attempted yet | 19,436 |
+| Cards blocked by a known missing piece | 3,654 |
+| Cards not attempted yet | 19,500 |
 | Comprehensive Rules implemented | 731 of 3,182 numbered rules (692 of them with a test); 48 partial |
 | Keywords supported | 115 of 235, 90% of keyword uses on cards |
-| Missing pieces | 587 open, 194 built |
-| Tests | 1,059, plus 150 random games on every commit |
+| Missing pieces | 585 open, 196 built |
+| Tests | 1,061, plus 150 random games on every commit |
 
 <!-- coverage:end -->
 
