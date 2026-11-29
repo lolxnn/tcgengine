@@ -1,0 +1,5 @@
+name: Shadow in the Warp
+oracle_id: 4d81db0d-2f56-42ac-92ce-249a34d262d4
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): Both the first and last abilities of Shadow in the Warp take into account spells cast before it was on the battlefield. For example, if an opponent cast a noncreature spell before it was on the battlefield, then casts a noncreature spell after it is put on the battlefield, Shadow in the Warp's second ability won't trigger because that is the second noncreature spell they've cast that turn.

@@ -920,6 +920,16 @@ impl Game {
                 player(self, who).map(|p| Event::CoinFlip { player: p, won: None }).into_iter().collect(),
                 Capture::Flip,
             ),
+            // 707.12: a copy of the card (as the object is now, or became, or last was), in exile
+            // under your control.
+            Verb::CopyCard(x) => {
+                let card = ev(self, x).objects().first().and_then(|&o| self.state.card_of(o));
+                (
+                    Cause::Effect,
+                    card.map(|card| Event::CopyCard { card, controller: ctx.you, copy: None }).into_iter().collect(),
+                    Capture::Copied,
+                )
+            }
             Verb::CopySpell { spell, by } => {
                 // 113.7a: or as it last existed on the stack (storm copies of a countered spell).
                 let spell = ev(self, spell).objects().into_iter().find(|&o| {

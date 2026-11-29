@@ -1,0 +1,12 @@
+(card "Shadow in the Warp"
+  (oracle-id "4d81db0d-2f56-42ac-92ce-249a34d262d4")
+  (cost {1}{R}{G})
+  (types enchantment)
+  ; The first creature spell you cast each turn costs {2} less to cast.
+  ; (While a spell is being cast it isn't yet among this turn's casts, 601.2i; rulings: spells cast
+  ; before this enchantment was on the battlefield count.)
+  (static :if (= (this-turn (casts s creature :by you)) 0)
+    (cost-reduction (and creature (controlled-by you)) 2))
+  ; Whenever an opponent casts their first noncreature spell each turn, this enchantment deals 2 damage to that player.
+  (triggered (casts s (not creature) :by (opponents) :caster q) :nth 1
+    (damage this 2 q)))

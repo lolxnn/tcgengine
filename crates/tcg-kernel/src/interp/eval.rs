@@ -151,6 +151,23 @@ impl Game {
                 let n = self.count_turn_matches(p, ctx, env, start, end);
                 Value::Int(n as i64)
             }
+            // 608.2i: the sum over this turn's matching events, each object read as the event
+            // found it (a spell's mana value with its {X} as chosen, 202.3e), else as it is now.
+            Expr::ThisTurnTotal(p, x) => {
+                let _departed = self.with_departed();
+                let log = self.state.log();
+                let start =
+                    log.iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
+                let matched = self.turn_matches(p, ctx, env, start, log.len());
+                let total: i64 = matched
+                    .iter()
+                    .map(|(env2, then)| {
+                        let cv = |id: ObjectId| then.get(&id).cloned().or_else(|| cv(id));
+                        self.eval_in(&cv, ctx, env2, x).int()
+                    })
+                    .sum();
+                Value::Int(total)
+            }
             // 802.2a: the player that creature attacks, or was attacking before it was removed.
             Expr::DefendingPlayerOf(a) => {
                 ev(a).objects().first().and_then(|&a| self.defender_of(a)).map_or(Value::None, Value::Player)
@@ -174,6 +191,22 @@ impl Game {
                 for &o in self.state.player(pl).library.iter().rev() {
                     out.push(o);
                     if self.matches(ctx, env, o, q) {
+                        break;
+                    }
+                }
+                Value::Objects(out)
+            }
+            // "Until you exile cards with total mana value N or greater": the top cards down to the
+            // one that brings their total to N (a card's mana value in the library, {X} as 0, 202.3e).
+            Expr::LibraryUntilTotal(p, n) => {
+                let Some(&pl) = ev(p).players().first() else { return Value::Objects(Vec::new()) };
+                let n = ev(n).int();
+                let mut out = Vec::new();
+                let mut total = 0i64;
+                for &o in self.state.player(pl).library.iter().rev() {
+                    out.push(o);
+                    total += i64::from(cv(o).map_or(0, |c| c.mana_value));
+                    if total >= n {
                         break;
                     }
                 }
@@ -1076,6 +1109,20 @@ impl Game {
         start: usize,
         end: usize,
     ) -> usize {
+        self.turn_matches(p, ctx, env, start, end).len()
+    }
+
+    /// The events of the log between `start` and `end` that match the pattern: for each, the
+    /// environment with the pattern's bindings, and the objects as the event found them (608.2i)
+    /// where they differ from now.
+    pub(crate) fn turn_matches(
+        &self,
+        p: &tcg_ir::EventPattern,
+        ctx: Ctx,
+        env: &[Value],
+        start: usize,
+        end: usize,
+    ) -> Vec<(Vec<Value>, alloc::collections::BTreeMap<ObjectId, crate::chars::Chars>)> {
         let full = self.state.log();
         let log = &full[..end];
         // An object that has since changed zones is read as the card it became (a stand-in
@@ -1103,20 +1150,22 @@ impl Game {
         log[start..]
             .iter()
             .filter(|e| !e.undone)
-            .filter(|e| {
+            .filter_map(|e| {
                 let mut env2 = env.to_vec();
                 // 608.2i: the event's objects as they were when it happened.
                 let seen = self.state.witnesses(e.env.id.0);
                 if !seen.is_empty() {
                     let then = seen.iter().map(|w| (w.id, w.chars.clone())).collect();
-                    return self.trigger_matches(
-                        p,
-                        ctx,
-                        &mut env2,
-                        e.env.cause,
-                        &e.env.event,
-                        crate::triggers::Seen::History(&then),
-                    );
+                    return self
+                        .trigger_matches(
+                            p,
+                            ctx,
+                            &mut env2,
+                            e.env.cause,
+                            &e.env.event,
+                            crate::triggers::Seen::History(&then),
+                        )
+                        .then_some((env2, then));
                 }
                 // The turn the event was in, for "your upkeep".
                 if let Event::StepBegan { step } = e.env.event {
@@ -1126,7 +1175,7 @@ impl Game {
                             _ => None,
                         }
                     });
-                    return p.kind == tcg_ir::EventKind::StepBegan
+                    return (p.kind == tcg_ir::EventKind::StepBegan
                         // (Which added phase it was in isn't kept.)
                         && p.phase.is_none()
                         && p.step.is_none_or(|s| s == crate::triggers::step_name(step))
@@ -1134,7 +1183,8 @@ impl Game {
                             (Some(x), Some(of)) => self.eval(ctx, &env2, x).players().contains(&of),
                             (Some(_), None) => false,
                             (None, _) => true,
-                        };
+                        })
+                    .then(|| (env2, alloc::collections::BTreeMap::new()));
                 }
                 let mut before = alloc::collections::BTreeMap::new();
                 // 608.2h: a permanent that left is read as it last existed (its LKI, kept
@@ -1195,8 +1245,9 @@ impl Game {
                     &e.env.event,
                     crate::triggers::Seen::History(&before),
                 )
+                .then_some((env2, before))
             })
-            .count()
+            .collect()
     }
 }
 

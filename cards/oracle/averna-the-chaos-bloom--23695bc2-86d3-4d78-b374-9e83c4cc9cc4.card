@@ -1,0 +1,13 @@
+(card "Averna, the Chaos Bloom"
+  (oracle-id "23695bc2-86d3-4d78-b374-9e83c4cc9cc4")
+  (cost {G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental shaman)
+  (pt 4 2)
+  ; As you cascade, you may put a land card from among the exiled cards onto the battlefield tapped.
+  ; (Rulings: not playing a land; also when no nonland card is cast.)
+  (static
+    (as-you-cascade ex
+      (choose l (objects exile (and (is ex) land)) :by you :up-to 1)
+      (move l :to battlefield :tapped))))

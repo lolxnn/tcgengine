@@ -720,6 +720,49 @@ impl State {
             }
             Event::Bestowed { object, on } => self.object_mut(*object).bestowed = *on,
             Event::Prototyped { object } => self.object_mut(*object).prototyped = true,
+            // 707.12: a copy of a card, created in exile under its controller (token-like: it
+            // ceases to exist there unless it is cast, 704.5e).
+            Event::CopyCard { card, controller, copy } => {
+                if self.core.objects.len() >= self.limits.max_objects {
+                    return Err(Limit::Objects);
+                }
+                let ts = self.timestamp();
+                let instance = self.core.next_instance;
+                self.core.next_instance += 1;
+                let all = PlayerSet::all(self.players());
+                let c = ObjectId(
+                    self.core
+                        .objects
+                        .insert(Object {
+                            card: *card,
+                            instance,
+                            owner: *controller,
+                            controller: *controller,
+                            zone: Zone::Exile,
+                            tapped: false,
+                            damage: 0,
+                            timestamp: ts,
+                            control_turn: self.core.turn_number,
+                            attached: None,
+                            counters: Vec::new(),
+                            token: true,
+                            emblem: false,
+                            deathtouched: false,
+                            face_down: false,
+                            down_as: crate::state::FaceDown::Plain,
+                            transformed: false,
+                            transformed_at: 0,
+                            prototyped: false,
+                            bestowed: false,
+                            base_pt: None,
+                            attached_player: None,
+                            known_to: all,
+                        })
+                        .ok_or(Limit::Objects)?,
+                );
+                self.core.exile.push(c);
+                *copy = Some(c);
+            }
             // 723.3a: not twice; 723.3c: the copy in exile, its controller's (a copy of a card:
             // token-like, it ceases to exist once the permanent leaves or is unprepared).
             Event::Prepare { object, face, copy } => {

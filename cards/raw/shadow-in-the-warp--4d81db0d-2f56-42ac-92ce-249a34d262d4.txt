@@ -1,0 +1,8 @@
+name: Shadow in the Warp
+oracle_id: 4d81db0d-2f56-42ac-92ce-249a34d262d4
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Enchantment
+oracle_text:
+  The first creature spell you cast each turn costs {2} less to cast.
+  Whenever an opponent casts their first noncreature spell each turn, this enchantment deals 2 damage to that player.

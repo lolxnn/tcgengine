@@ -145,6 +145,12 @@ pub(crate) struct Projection {
     pub legal: Vec<Legal>,
     /// 601.2f: (spells matching, extra generic mana, context).
     pub cost_increases: Vec<(Pred, tcg_ir::Expr, Ctx, Vec<crate::value::Value>)>,
+    /// 601.2f: additional costs of spells matching ("cost an additional 3 life"): (spells,
+    /// cost, context, bindings).
+    pub cost_additions: Vec<(Pred, tcg_ir::Cost, Ctx, Vec<crate::value::Value>)>,
+    /// 702.85b: the actions taken "as you cascade": (program, the exiled cards' binding, context
+    /// (whose `you` cascades), bindings).
+    pub as_you_cascade: Vec<(alloc::sync::Arc<tcg_ir::Program>, tcg_ir::Bind, Ctx, Vec<crate::value::Value>)>,
     /// 602.2b: activated abilities' cost changes: (sources, generic, min one mana, ctx, env).
     pub ability_cost_changes: Vec<(Pred, tcg_ir::Expr, bool, Ctx, Vec<crate::value::Value>)>,
     /// 101.2: players who can't lose / can't win.
@@ -1048,6 +1054,10 @@ impl Game {
                 Rule::CostChange { spells, generic } => {
                     proj.cost_increases.push((spells, generic, inst.ctx, inst.env.clone()))
                 }
+                Rule::CostAdd { spells, cost } => proj.cost_additions.push((spells, cost, inst.ctx, inst.env.clone())),
+                Rule::AsYouCascade { exiled, program } => {
+                    proj.as_you_cascade.push((program, exiled, inst.ctx, inst.env.clone()))
+                }
                 Rule::AbilityCostChange { sources, generic, min_one } => {
                     proj.ability_cost_changes.push((sources, generic, min_one, inst.ctx, inst.env.clone()))
                 }
@@ -1601,6 +1611,16 @@ impl Game {
     pub(crate) fn cost_change(&self, card: ObjectId) -> i32 {
         let incs = self.with_projection(|p| p.cost_increases.clone());
         incs.iter().map(|(pred, n, ctx, env)| self.cost_change_of(*ctx, env, card, pred, n)).sum()
+    }
+
+    /// 601.2f: the additional costs that apply to casting this spell (Terror of the Peaks's "cost
+    /// an additional 3 life"), read once its targets are chosen.
+    pub(crate) fn cost_additions(&self, spell: ObjectId) -> Vec<tcg_ir::Cost> {
+        let adds = self.with_projection(|p| p.cost_additions.clone());
+        adds.into_iter()
+            .filter(|(pred, _, ctx, env)| self.matches(*ctx, env, spell, pred))
+            .map(|(_, c, ..)| c)
+            .collect()
     }
 
     /// 601.2f: what one cost change adds to a spell's generic mana (0 if it doesn't apply). While

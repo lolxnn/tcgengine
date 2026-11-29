@@ -32,6 +32,14 @@ impl Game {
         loop {
             let Some(top) = f.work.last_mut() else { return Next::Pop };
             match top {
+                Work::Run { frames } => {
+                    if frames.is_empty() {
+                        f.work.pop();
+                        continue;
+                    }
+                    let child = frames.remove(0);
+                    return Next::Call(Frame::Program(f), Frame::Program(Box::new(child)));
+                }
                 Work::EndTogether { capture, from } => {
                     let (mut capture, from) = (*capture, from.take());
                     f.work.pop();
@@ -458,6 +466,26 @@ impl Game {
                 };
                 Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
             }
+            // 702.85b: what the cascading player may do with the exiled cards "as you cascade",
+            // each such effect of theirs in turn (in timestamp order, 613.7).
+            Stmt::CascadeActions { player, exiled } => {
+                let &player = self.eval(ctx, &env, player).players().first()?;
+                let exiled = self.eval(ctx, &env, exiled).objects();
+                let rules = self.with_projection(|p| p.as_you_cascade.clone());
+                let frames: Vec<ProgFrame> = rules
+                    .into_iter()
+                    .filter(|(_, _, c, _)| c.you == player)
+                    .map(|(program, bind, c, mut e)| {
+                        e.resize(program.binds.len().max(e.len()).max(usize::from(bind.0) + 1), Value::None);
+                        e[usize::from(bind.0)] = Value::Objects(exiled.clone());
+                        ProgFrame::rule(Prog::Rule(program), c, e)
+                    })
+                    .collect();
+                if !frames.is_empty() {
+                    f.work.push(Work::Run { frames });
+                }
+                None
+            }
             Stmt::ChooseRandom { bind, from, count } => {
                 let among = self.eval(ctx, &env, from).objects();
                 let count = self.eval(ctx, &env, count).int().max(0) as u32;
@@ -817,7 +845,9 @@ impl Game {
             Capture::Copied => self.state.log()[log_from..]
                 .iter()
                 .find_map(|e| match e.env.event {
-                    Event::CopySpell { object: Some(o), .. } => Some(Value::Object(o)),
+                    Event::CopySpell { object: Some(o), .. } | Event::CopyCard { copy: Some(o), .. } => {
+                        Some(Value::Object(o))
+                    }
                     _ => None,
                 })
                 .unwrap_or_default(),

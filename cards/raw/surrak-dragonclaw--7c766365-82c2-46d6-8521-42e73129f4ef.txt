@@ -1,0 +1,12 @@
+name: Surrak Dragonclaw
+oracle_id: 7c766365-82c2-46d6-8521-42e73129f4ef
+layout: normal
+mana_cost: {2}{G}{U}{R}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 6/6
+oracle_text:
+  Flash
+  This spell can't be countered.
+  Creature spells you control can't be countered.
+  Other creatures you control have trample.
+keywords: Flash

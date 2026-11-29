@@ -1529,6 +1529,184 @@ fn cascade() {
     assert_eq!(d.game.view(Audience::Omniscient).players[0].library, lib - 1, "the exiled Forests went back");
 }
 
+/// 702.85b: "as you cascade" (Averna, the Chaos Bloom): with the cards exiled, before the cast,
+/// its controller may put an exiled land onto the battlefield tapped, also when no nonland card
+/// was found (Averna's ruling); without the effect, every exiled card goes to the bottom.
+/// CR: 702.85a, 702.85b
+#[test]
+fn as_you_cascade() {
+    let src = r#"(card "Big Cascader" (cost {3}) (types sorcery) (keyword cascade) (spell (gain-life you 1)))
+(card "Bloom" (cost {0}) (types creature) (pt 1 1)
+  (static (as-you-cascade ex
+    (choose l (objects exile (and (is ex) land)) :by you :up-to 1)
+    (move l :to battlefield :tapped))))"#;
+    for bloom in [true, false] {
+        let mut battlefield = vec!["Forest", "Forest", "Forest"];
+        if bloom {
+            battlefield.push("Bloom");
+        }
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield, hand: vec!["Big Cascader"], library: Some(vec!["Forest"; 10]), ..Spec::default() },
+            Spec::default(),
+        );
+        let lib = d.game.view(Audience::Omniscient).players[0].library;
+        let card = d.find(P0, "Big Cascader", false);
+        d.answer(Response::Cast(card));
+        d.pay(vec![]);
+        for _ in 0..40 {
+            match d.game.pending().map(|p| p.kind.clone()) {
+                Some(DecisionKind::ChooseObject { .. }) => {
+                    let r = legal(&d).into_iter().find(|r| matches!(r, Response::Object(_))).unwrap();
+                    d.answer(r);
+                }
+                Some(DecisionKind::Priority) if d.game.stack_len() > 0 => d.answer(Response::Pass),
+                Some(DecisionKind::Priority) | None => break,
+                Some(_) => {
+                    let r = legal(&d)[0].clone();
+                    d.answer(r);
+                }
+            }
+        }
+        let v = d.game.view(Audience::Omniscient);
+        let forests: Vec<_> = v
+            .battlefield
+            .iter()
+            .filter(|o| o.card.and_then(|c| d.game.db().get(c)).is_some_and(|x| x.name == "Forest"))
+            .collect();
+        let expected = if bloom { 4 } else { 3 };
+        assert_eq!(forests.len(), expected, "Bloom: {bloom}");
+        assert_eq!(forests.iter().filter(|o| o.tapped).count(), if bloom { 4 } else { 3 }, "the new one tapped");
+        assert_eq!(v.players[0].library, if bloom { lib - 1 } else { lib }, "the rest went back");
+        assert_eq!(d.game.life(P0), 21, "the cascade spell resolved");
+    }
+}
+
+/// Delighted Halfling's restricted mana (106.6): its colored mana pays for a legendary spell (which
+/// then can't be countered), and not for another.
+/// CR: 106.6
+#[test]
+fn halfling_mana_casts_a_legend() {
+    let src = r#"(card "Halfling" (cost {G}) (types creature) (subtypes halfling citizen) (pt 1 2)
+  (activated (cost (tap)) (add-mana you {C}))
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :only (and (supertype legendary) spell) :rider ((and (supertype legendary) spell) (cant-be-countered)))))
+(card "Legend" (cost {R}) (supertypes legendary) (types creature) (pt 2 2))
+(card "Plain Joe" (cost {R}) (types creature) (pt 2 2))"#;
+    for (name, castable) in [("Legend", true), ("Plain Joe", false)] {
+        let d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Halfling"], hand: vec![name], ..Spec::default() },
+            Spec::default(),
+        );
+        let card = d.find(P0, name, false);
+        let can = legal(&d).contains(&Response::Cast(card));
+        assert_eq!(can, castable, "{name} offered");
+        if !castable {
+            continue;
+        }
+        let mut d = d;
+        d.answer(Response::Cast(card));
+        let mut log = Vec::new();
+        for _ in 0..20 {
+            let Some(p) = d.game.pending().map(|p| p.kind.clone()) else { break };
+            let l = legal(&d);
+            log.push(format!("{p:?} -> {l:?}"));
+            match p {
+                DecisionKind::ManaAbilities => {
+                    let r = l
+                        .iter()
+                        .rev()
+                        .find(|r| matches!(r, Response::ActivateMana { .. }))
+                        .cloned()
+                        .unwrap_or(Response::Done);
+                    d.answer(r);
+                }
+                DecisionKind::Priority => break,
+                // Red, for the Legend's {R}.
+                DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::ManaColor { .. }, .. } => {
+                    d.answer(Response::Number(3))
+                }
+                _ => {
+                    let r = l
+                        .iter()
+                        .find(|r| matches!(r, Response::Number(_) | Response::Spend(_) | Response::PayPart(_)))
+                        .cloned()
+                        .unwrap_or_else(|| l[0].clone());
+                    d.answer(r);
+                }
+            }
+        }
+        assert_eq!(d.game.stack_len(), 1, "Legend cast with Halfling's mana:\n{}", log.join("\n"));
+    }
+}
+
+/// `(library-until P :total-mana-value N)`: "exile cards until you exile cards with total mana value
+/// 4 or greater" (Improvisation Capstone): two cards of mana value 2, four of mana value 1.
+#[test]
+fn library_until_total_mana_value() {
+    let src = r#"(card "Dig" (cost {0}) (types sorcery) (spell (exile (library-until you :total-mana-value 4))))
+(card "Two" (cost {2}) (types sorcery) (spell (gain-life you 1)))
+(card "One" (cost {1}) (types sorcery) (spell (gain-life you 1)))"#;
+    for (name, n) in [("Two", 2), ("One", 4)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { hand: vec!["Dig"], library: Some(vec![name; 20]), ..Spec::default() },
+            Spec::default(),
+        );
+        d.cast(P0, "Dig", &[], vec![]);
+        d.pass_until(|g| g.stack_len() == 0);
+        assert_eq!(d.game.view(Audience::Omniscient).exile.len(), n, "{name}");
+    }
+}
+
+/// 702.192a Paradigm: the first resolution exiles the card and creates the delayed trigger; at the
+/// beginning of each of your precombat main phases a copy is made in exile and may be cast free; the
+/// copy's own resolution isn't the first (no second trigger), and an uncast copy ceases to exist.
+/// CR: 702.192a, 707.12, 704.5e, 608.2
+#[test]
+fn paradigm() {
+    let src = r#"(card "Test Lesson" (cost {0}) (types sorcery) (subtypes lesson) (keyword paradigm)
+  (spell (gain-life you 1) (paradigm)))"#;
+    let mut d =
+        tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Test Lesson"], ..Spec::default() }, Spec::default());
+    d.pass_until(|g| g.turn_number() == 1 && g.step() == Some(tcg_kernel::Step::PrecombatMain));
+    let card = d.find(P0, "Test Lesson", false);
+    d.answer(Response::Cast(card));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.life(P0), 21, "resolved");
+    let exiled = |d: &Driver| d.game.view(Audience::Omniscient).exile.len();
+    assert_eq!(exiled(&d), 1, "paradigm exiled it");
+    // Each of P0's precombat main phases: cast the copy (yes), twice; then decline once.
+    for (turn, cast, life) in [(3, true, 22), (5, true, 23), (7, false, 23)] {
+        for _ in 0..400 {
+            match d.game.pending().map(|p| p.kind.clone()) {
+                Some(DecisionKind::YesNo { .. }) if d.game.turn_number() == turn => {
+                    d.answer(Response::Bool(cast));
+                }
+                Some(DecisionKind::Priority)
+                    if d.game.turn_number() == turn
+                        && d.game.step() == Some(tcg_kernel::Step::PrecombatMain)
+                        && d.game.stack_len() == 0
+                        && d.game.life(P0) == life =>
+                {
+                    break;
+                }
+                Some(DecisionKind::Priority) => d.answer(Response::Pass),
+                Some(_) => {
+                    let r = legal(&d)[0].clone();
+                    d.answer(r);
+                }
+                None => break,
+            }
+        }
+        assert_eq!(d.game.life(P0), life, "turn {turn}: one copy (one delayed trigger)");
+        d.pass_until(|g| g.step() == Some(tcg_kernel::Step::BeginningOfCombat));
+        assert_eq!(exiled(&d), 1, "turn {turn}: only the card stays in exile");
+    }
+}
+
 /// "When this is turned face up": the turn-face-up special action triggers it (708.8: enters
 /// abilities don't).
 /// CR: 708.8, 702.37e

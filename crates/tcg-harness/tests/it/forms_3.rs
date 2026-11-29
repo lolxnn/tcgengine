@@ -1793,6 +1793,37 @@ fn cost_changes_by_caster() {
     }
 }
 
+/// `(cost-increase PRED (cost …))`: an additional cost of another kind (Terror of the Peaks's "spells
+/// your opponents cast that target this creature cost an additional 3 life to cast"): the caster
+/// pays it with the total cost; a spell that doesn't target it, or its controller's own, doesn't.
+/// CR: 601.2f, 119.4
+#[test]
+fn additional_life_cost_for_targeting() {
+    let src = r#"(card "Test Peak" (cost {0}) (types creature) (pt 5 4)
+  (static (cost-increase (and spell (controlled-by (opponents)) (targets (is this))) (cost (pay-life 3)))))
+(card "Test Other" (cost {0}) (types creature) (pt 2 2))
+(card "Test Ping" (cost {R}) (types instant) (spell (target t (permanents creature)) (damage this 1 t)))"#;
+    for (other, life) in [(false, 17), (true, 20)] {
+        let mut d = two(src, side(vec!["Mountain"], vec!["Test Ping"]), side(vec!["Test Peak", "Test Other"], vec![]));
+        let target = d.find(P1, if other { "Test Other" } else { "Test Peak" }, true);
+        d.cast(P0, "Test Ping", &[TargetChoice::Object(target)], vec![]);
+        assert_eq!(d.game.stack_len(), 1, "cast");
+        assert_eq!(d.game.life(P0), life, "the caster paid (targeting the other: {other})");
+    }
+    // Its controller's own spell targeting it costs no life.
+    let mut d = two(src, side(vec!["Test Peak"], vec![]), side(vec!["Mountain"], vec!["Test Ping"]));
+    give_priority(&mut d, P1);
+    let peak = d.find(P0, "Test Peak", true);
+    d.cast(P1, "Test Ping", &[TargetChoice::Object(peak)], vec![]);
+    assert_eq!(d.game.stack_len(), 1, "cast");
+    assert_eq!(d.game.life(P1), 17, "P1 is an opponent of the Peak's controller: it pays");
+    let mut d = two(src, side(vec!["Test Peak", "Mountain"], vec!["Test Ping"]), side(vec![], vec![]));
+    let peak = d.find(P0, "Test Peak", true);
+    d.cast(P0, "Test Ping", &[TargetChoice::Object(peak)], vec![]);
+    assert_eq!(d.game.stack_len(), 1, "cast");
+    assert_eq!(d.game.life(P0), 20, "its controller's own spell: no life");
+}
+
 /// A reduction by a negative number is a reduction by zero, not an increase.
 /// CR: 107.1b, 601.2f
 #[test]

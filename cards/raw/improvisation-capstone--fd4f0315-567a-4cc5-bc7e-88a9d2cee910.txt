@@ -1,0 +1,9 @@
+name: Improvisation Capstone
+oracle_id: fd4f0315-567a-4cc5-bc7e-88a9d2cee910
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Sorcery — Lesson
+oracle_text:
+  Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs.
+  Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)
+keywords: Paradigm

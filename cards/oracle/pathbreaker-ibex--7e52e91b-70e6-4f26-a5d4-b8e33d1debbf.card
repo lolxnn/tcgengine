@@ -1,0 +1,16 @@
+(card "Pathbreaker Ibex"
+  (oracle-id "7e52e91b-70e6-4f26-a5d4-b8e33d1debbf")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes goat)
+  (pt 3 3)
+  ; Whenever this creature attacks, creatures you control gain trample and get +X/+X until end of turn, where X is the greatest power among creatures you control.
+  ; (Rulings: X is fixed as the ability resolves, and a negative greatest power is 0.)
+  (triggered (attacks x (is this))
+    (let n (max-over c (permanents (and creature (controlled-by you))) (power c)))
+    (if (> n 0)
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you))) (add-ability (keyword trample)) (modify-pt n n)))
+      :else
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you))) (add-ability (keyword trample)))))))

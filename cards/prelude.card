@@ -291,11 +291,13 @@
 ; exile a nonland card whose mana value is less than this spell's mana value. You may cast that
 ; card without paying its mana cost if the resulting spell's mana value is less than this spell's
 ; mana value. Then put all cards exiled this way that weren't cast on the bottom of your library
-; in a random order." Each instance triggers separately (702.85c).
+; in a random order." Each instance triggers separately (702.85c). 702.85b: what a player may do
+; "as you cascade" happens once the cards are exiled, before the cast is chosen.
 (defkeyword cascade ()
   (triggered (casts s (is this)) :zone stack
     (let mv (mana-value this))
     (as ex (exile (library-until you (and (not land) (mana-value < mv)))))
+    (cascade-actions you ex)
     (choose c (objects exile (and (is ex) (not land) (mana-value < mv) (as-spell (mana-value < mv)))) :by you :up-to 1)
     (for-each o c (play-free o :as-spell (mana-value < mv)))
     (let rest (objects exile (is ex)))
@@ -862,6 +864,19 @@
 (defverb ascend ()
   (if (>= (count (permanents (controlled-by you))) 10)
     (get-city-blessing you)))
+
+; 702.192a Paradigm: two spell abilities, "If this is the first time a spell you control with this spell's
+; name has resolved this game, at the beginning of each of your precombat main phases for the rest of the
+; game, create a copy of this object in exile. You may cast the copy without paying its mana cost" and "Exile
+; this spell." Write `(paradigm)` last in the `(spell …)`, with the keyword. "The first time" counts this
+; resolution (608.2): one resolution so far. The copy is made even once the card has left exile (rulings).
+(defkeyword paradigm ())
+(defverb paradigm ()
+  (if (= (this-game (performs r (and (same-name-as this) (controlled-by you)) :action resolve)) 1)
+    (delayed (step-begins precombat-main :of you)
+      (as c (copy-card this))
+      (may :by you (play-free c))))
+  (move this :to exile))
 
 ; 702.174a Gift a [something]: "As an additional cost to cast this spell, you may choose an opponent." The
 ; chosen player is `(cost-opponent this gift)` ("that player"), and "if the gift was promised" is `(holds

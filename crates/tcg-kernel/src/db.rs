@@ -453,6 +453,13 @@ impl CardDb {
         &self.looks_back
     }
 
+    /// 608.2: whether a spell's resolution is recorded (a `KeywordAction` "resolve" by its
+    /// controller, on the spell): only when some card's pattern reads it, so other games' event
+    /// counts (and state hashes) are unchanged.
+    pub(crate) fn resolution_recorded(&self) -> bool {
+        self.looks_back.contains("Resolve")
+    }
+
     /// 205.3m: the creature types of the database's creature cards, sorted (the domain of
     /// "choose a creature type").
     pub fn creature_types(&self) -> Vec<String> {
@@ -970,8 +977,14 @@ fn kinds_looked_back_at(abilities: &[tcg_ir::Ability], out: &mut alloc::collecti
         }
     }
     let text = alloc::format!("{abilities:?}");
+    // 608.2: a pattern on spells resolving (`:action resolve`): the resolution is then recorded
+    // (`resolution_recorded`), as an event only games with such a card have.
+    if text.contains("action: Some(\"resolve\")") {
+        out.insert(String::from("Resolve"));
+    }
     for head in [
         "ThisTurn(EventPattern { kind: ",
+        "ThisTurnTotal(EventPattern { kind: ",
         "LastTurn(EventPattern { kind: ",
         "ThisGame(EventPattern { kind: ",
         "nth: Some(",

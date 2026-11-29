@@ -1,0 +1,15 @@
+(card "Call Forth the Tempest"
+  (oracle-id "0623c51a-e829-413f-a3a0-817c0902821e")
+  (cost {5}{R}{R}{R})
+  (types sorcery)
+  ; Cascade, cascade
+  (keyword cascade)
+  (keyword cascade)
+  ; Call Forth the Tempest deals damage to each creature your opponents control equal to the total mana value of other spells you've cast this turn.
+  ; (Rulings: every other spell you cast this turn before it resolved, resolved or not, the spells
+  ; its cascades cast included; a copy that wasn't cast isn't.)
+  (spell
+    (let n (this-turn (casts s (not (is this)) :by you) :total (mana-value s)))
+    (together
+      (for-each c (permanents (and creature (controlled-by (opponents))))
+        (damage this n c)))))

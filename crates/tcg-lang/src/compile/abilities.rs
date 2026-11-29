@@ -29,6 +29,7 @@ pub(super) fn ability_params(
         as_enters: false,
         modes_any_if: None,
         modes_count: None,
+        modes_up_to: None,
         entwine: false,
         it: None,
         hidden: hidden.clone(),
@@ -357,9 +358,21 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             }
             Ok(Rule::Affect { set, mods })
         }
-        //: (cost-increase PRED N)
+        //: (as-you-cascade NAME STMT…)
+        //: 702.85b: an action its controller may take "as you cascade": after the last card is exiled and
+        //: before choosing whether to cast it, with NAME bound to the cards that cascade exiled ("as you
+        //: cascade, you may put a land card from among the exiled cards onto the battlefield tapped").
+        "as-you-cascade" => cx.scoped(|cx| {
+            let name =
+                l.get(1).ok_or_else(|| Error { message: "(as-you-cascade NAME STMT…)".into(), span: x.span() })?;
+            let exiled = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Result);
+            let program = program_in(&l[2..], cx)?;
+            Ok(Rule::AsYouCascade { exiled, program: std::sync::Arc::new(program) })
+        }),
+        //: (cost-increase PRED N | (cost …))
         //: Spells matching PRED cost {N} more to cast: generic mana added to the total cost (601.2f). N is a
-        //: number or an expression.
+        //: number or an expression. With a `(cost …)`: an additional cost of any kind added to the total
+        //: cost and paid with it by the spell's caster ("cost an additional 3 life to cast", 601.2f, 119.4).
         //: (cost-reduction PRED N)
         //: Spells matching PRED cost {N} less to cast (601.2f): only the generic part is reduced, and not below
         //: {0} (118.7a). A spell's own reduction is `(static :zone stack (cost-reduction (is this) N))`.
@@ -368,6 +381,10 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             let p = pred(l.get(1).ok_or_else(|| Error { message: format!("({head} PRED N)"), span: x.span() })?, cx)?;
             // N: a number or an expression ("{1} less for each creature on the battlefield").
             let a = l.get(2).ok_or_else(|| Error { message: format!("({head} PRED N)"), span: x.span() })?;
+            // 601.2f: an additional cost that isn't generic mana ("cost an additional 3 life").
+            if head == "cost-increase" && a.head() == Some("cost") {
+                return Ok(Rule::CostAdd { spells: p, cost: super::programs::cost(a, cx)? });
+            }
             let (n, t) = expr(a, cx)?;
             expect(a, t, &[Ty::Int], "a number")?;
             let generic = if head == "cost-reduction" { Expr::Sub(Box::new(Expr::Int(0)), Box::new(n)) } else { n };

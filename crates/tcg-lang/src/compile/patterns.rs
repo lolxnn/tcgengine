@@ -97,7 +97,10 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: (performs NAME [PRED] :action ACTION)
         //: An object matching PRED performs the keyword action ACTION (`connive`: the name a `keyword-action`
         //: statement raises with that object), judged as it last existed (701.50b, 701.50f); NAME is the
-        //: object. Triggers only.
+        //: object. Triggers only. `:action resolve`: a spell resolves (608.2, after 608.2b's check; 608.3),
+        //: performed by the spell, its controller the player: "the first time a spell you control with this
+        //: name has resolved this game" is `(= (this-game (performs x (and (same-name-as this)
+        //: (controlled-by you)) :action resolve)) 1)` as it resolves.
         "performs" => {
             let mut p = object_kind(EventPattern::new(EventKind::KeywordAction), cx)?;
             let a = named

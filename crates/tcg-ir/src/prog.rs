@@ -325,6 +325,10 @@ pub enum Expr {
     /// How many events this turn matched the pattern (turn history: "creatures that died this
     /// turn", "cards drawn this turn", "another land entered this turn").
     ThisTurn(Box<EventPattern>),
+    /// The sum of the expression over this turn's events that matched the pattern, with the
+    /// pattern's bindings, each object read as the event found it (608.2i): "the total mana value
+    /// of other spells you've cast this turn".
+    ThisTurnTotal(Box<EventPattern>, Box<Expr>),
     /// How many events matching the pattern happened during the previous turn (Werewolves).
     LastTurn(Box<EventPattern>),
     /// How many events matching the pattern happened this game ("you've cast another spell named
@@ -344,6 +348,9 @@ pub enum Expr {
     /// 701.20 ("reveal cards until …"): the cards of a player's library from the top down to and
     /// including the first one matching the predicate (all of them if none matches).
     LibraryUntil(Box<Expr>, Pred),
+    /// The cards of a player's library from the top down to the one that brings their total
+    /// mana value to the number or greater (all of them if it never does).
+    LibraryUntilTotal(Box<Expr>, Box<Expr>),
     /// At least as much mana as the player could have now: the pool plus one activation of each
     /// mana ability they can activate (106.4, 605). A bound for "you may pay {X}" (107.3):
     /// an X they can't pay is simply not paid.
@@ -607,6 +614,8 @@ pub enum Verb {
     PlayFree(Expr, Option<Pred>),
     /// 608.2g: cast it now, paying this cost rather than its mana cost (madness, 702.35a).
     CastPaying(Expr, Cost, Option<Pred>),
+    /// 707.12: create a copy of a card in exile under your control, to be cast.
+    CopyCard(Expr),
     /// 707.10: put a copy of a spell on the stack under your control (it isn't cast).
     /// 707.10: copy a spell; `by` controls the copy (default: you).
     CopySpell {
@@ -843,6 +852,12 @@ pub enum Stmt {
         bind: Bind,
         from: Expr,
         count: Expr,
+    },
+    /// 702.85b: the actions `player` may take "as you cascade" (`Rule::AsYouCascade` of the
+    /// effects they control), each with the exiled cards, one after another.
+    CascadeActions {
+        player: Expr,
+        exiled: Expr,
     },
     /// Choose a player at random.
     ChooseRandomPlayer {
@@ -1103,6 +1118,10 @@ pub struct Header {
     /// 702.42a: entwine: one mode (`modes_any`, a single bit) or all of them, paying the spell's
     /// optional cost named "entwine".
     pub entwine: bool,
+    /// 700.2: "choose up to N" (and "choose any number", N the number of modes): with
+    /// `modes_any`, at most N modes; a triggered ability may choose none, and is then removed
+    /// from the stack (700.2b).
+    pub modes_up_to: Option<u8>,
 }
 
 // The derived text without `modes_any_if` when it is unset: abilities are hashed through their
@@ -1131,6 +1150,9 @@ impl core::fmt::Debug for Header {
         }
         if self.entwine {
             d.field("entwine", &self.entwine);
+        }
+        if let Some(n) = &self.modes_up_to {
+            d.field("modes_up_to", n);
         }
         d.finish()
     }
@@ -1772,6 +1794,12 @@ pub enum Rule {
     /// 601.2f: spells matching cost {N} more (positive) or less (negative); the generic part
     /// can't go below {0}.
     CostChange { spells: Pred, generic: Expr },
+    /// 601.2f: spells matching cost an additional cost to cast, paid with the rest of the total
+    /// cost by the spell's caster ("cost an additional 3 life to cast").
+    CostAdd { spells: Pred, cost: Cost },
+    /// 702.85b: an action its controller may take "as you cascade", with the cards that
+    /// cascade exiled bound to `exiled`: run after the last card is exiled, before the cast.
+    AsYouCascade { exiled: Bind, program: alloc::sync::Arc<Program> },
     /// 602.2b, 601.2f: activated abilities (mana abilities too) of sources matching cost {N}
     /// more or less; the generic part can't go below {0}, and with `min_one` the mana in the
     /// cost can't go below one mana ("can't reduce … to less than one mana").

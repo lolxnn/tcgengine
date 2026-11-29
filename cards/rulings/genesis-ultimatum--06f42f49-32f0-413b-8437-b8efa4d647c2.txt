@@ -1,0 +1,12 @@
+name: Genesis Ultimatum
+oracle_id: 06f42f49-32f0-413b-8437-b8efa4d647c2
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): An Aura being put onto the battlefield this way can't enchant anything else that is being put onto the battlefield at the same time.
+- 2020-04-17 (wotc): Any abilities that trigger as the permanents enter the battlefield this way won't be put onto the stack until after Genesis Ultimatum has finished resolving and is in exile.
+- 2020-04-17 (wotc): If an Aura is put onto the battlefield without being cast, the Aura's controller-to-be chooses what it will enchant as it enters the battlefield. An Aura put onto the battlefield this way doesn't target anything (so it could be attached to an opponent's permanent with hexproof, for example), but the Aura's enchant ability restricts what it can be attached to. If the Aura can't legally be attached to anything, it remains in its current zone.
+- 2020-04-17 (wotc): You can choose to not put a permanent card onto the battlefield this way. You'll put it into your hand without revealing it and without saying whether it was a permanent card.
+- 2025-04-04 (wotc): An Aura being put onto the battlefield this way can’t enchant anything else that is being put onto the battlefield at the same time.
+- 2025-04-04 (wotc): Any abilities that trigger as the permanents enter the battlefield this way won’t be put onto the stack until after Genesis Ultimatum has finished resolving and is in exile.
+- 2025-04-04 (wotc): If an Aura is put onto the battlefield without being cast, the Aura’s controller-to-be chooses what it will enchant as it enters the battlefield. An Aura put onto the battlefield this way doesn’t target anything (so it could be attached to an opponent’s permanent with hexproof, for example), but the Aura’s enchant ability restricts what it can be attached to. If the Aura can’t legally be attached to anything, you can’t choose to put it onto the battlefield; in this case, it would be put into your hand along with any other cards that weren’t put onto the battlefield this way.
+- 2025-04-04 (wotc): You can choose to not put any permanent cards onto the battlefield this way. You’ll put them into your hand without revealing them and without saying whether any of them were permanent cards.

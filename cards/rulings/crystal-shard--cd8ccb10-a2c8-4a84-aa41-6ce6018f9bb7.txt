@@ -1,0 +1,5 @@
+name: Crystal Shard
+oracle_id: cd8ccb10-a2c8-4a84-aa41-6ce6018f9bb7
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You can pay either of the two costs (but not both at the same time) to activate the ability.

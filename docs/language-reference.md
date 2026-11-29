@@ -12,9 +12,9 @@ workflow of converting a card, are in the card-conversion skill.
 |---|---|---|
 | Card fields | 26 | 0 |
 | Abilities | 6 | 0 |
-| Rules of a static ability or an effect | 11 | 0 |
-| Statements: targets, choices, control flow | 23 | 0 |
-| Verbs: statements that change the game | 60 | 0 |
+| Rules of a static ability or an effect | 12 | 0 |
+| Statements: targets, choices, control flow | 24 | 0 |
+| Verbs: statements that change the game | 61 | 0 |
 | Cost parts | 16 | 0 |
 | Expressions | 87 | 0 |
 | Predicates | 70 | 0 |
@@ -243,11 +243,17 @@ Each modification applies to every object or player in SET, `it` naming the one 
 
 A `replace` action on an `enters` pattern, "as this enters, …" (614.1c): the statements run, and their choices are made, before the permanent enters (614.12a); it then enters, and what `this` remembers or is affected by carries to the permanent.
 
+### `as-you-cascade`
+
+`(as-you-cascade NAME STMT…)`
+
+702.85b: an action its controller may take "as you cascade": after the last card is exiled and before choosing whether to cast it, with NAME bound to the cards that cascade exiled ("as you cascade, you may put a land card from among the exiled cards onto the battlefield tapped").
+
 ### `cost-increase`
 
-`(cost-increase PRED N)`
+`(cost-increase PRED N | (cost …))`
 
-Spells matching PRED cost {N} more to cast: generic mana added to the total cost (601.2f). N is a number or an expression.
+Spells matching PRED cost {N} more to cast: generic mana added to the total cost (601.2f). N is a number or an expression. With a `(cost …)`: an additional cost of any kind added to the total cost and paid with it by the spell's caster ("cost an additional 3 life to cast", 601.2f, 119.4).
 
 ### `cost-reduction`
 
@@ -301,6 +307,12 @@ Compiled in `crates/tcg-lang/src/compile/programs.rs` (`fn stmt`).
 
 Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made, as they became (400.7), drew, tapped, untapped or put counters on (not what moved because of that, 610.3); damage, life gained or lost: the amount; a coin flip: whether it was won; a die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded.
 
+### `cascade-actions`
+
+`(cascade-actions PLAYER EXILED)`
+
+702.85b: the actions PLAYER may take "as you cascade" (each `(as-you-cascade NAME …)` rule of the effects PLAYER controls), with EXILED, the cards this cascade exiled, one after another. The prelude's cascade runs it after the last card is exiled, before the cast.
+
 ### `choose`
 
 `(choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:hidden] [:in-order])`
@@ -339,9 +351,9 @@ The player chooses a number from 0 to Q, bound to NAME. `:counters-of`: it is a 
 
 ### `choose-one`
 
-`(choose-one [:one-or-more | :one-or-more-if COND | [:count N] [:entwine]] (mode (target …)… BODY…) …)`
+`(choose-one [:one-or-more | :one-or-more-if COND | :up-to N | [:count N] [:entwine]] (mode (target …)… BODY…) …)`
 
-A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d); `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as the modes are chosen, else one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`): one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)` reads. Chosen modes run in the order written (702.42b). It is the whole body.
+A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d); `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as the modes are chosen, else one. `:up-to N`: "choose up to N" (N the number of modes: "choose any number"), at most N different modes; a triggered ability may choose none and is then removed from the stack (700.2b), a spell or activated ability chooses at least one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`): one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)` reads. Chosen modes run in the order written (702.42b). It is the whole body.
 
 ### `choose-permanent-type`
 
@@ -490,6 +502,12 @@ As manifest, with ward {2} (701.58a).
 `(control-next-turn P)`
 
 You control that player during their next turn (724.1).
+
+### `copy-card`
+
+`(copy-card CARD)`
+
+Create a copy of the card in exile under your control, to be cast (707.12: "create a copy of this object in exile. You may cast the copy", with `play-free`): of the card the object is, or became, or last was, so also once it has left. Uncast, the copy ceases to exist (704.5e). `as` binds the copy.
 
 ### `copy-spell`
 
@@ -1149,9 +1167,9 @@ The number of the previous turn's events matching the event pattern; the names i
 
 ### `library-until`
 
-`(library-until PLAYER PRED)`
+`(library-until PLAYER PRED | :total-mana-value N)`
 
-The cards of the player's library from the top down to and including the first one matching the predicate, all of them if none does: "reveal cards until …". Yields objects.
+The cards of the player's library from the top down to and including the first one matching the predicate, all of them if none does: "reveal cards until …". Yields objects. `:total-mana-value N`: instead down to the card that brings their total mana value to N or greater ("exile cards until you exile cards with total mana value 4 or greater"), all of them if it never does.
 
 ### `life`
 
@@ -1353,9 +1371,9 @@ The number of this game's events matching the event pattern, from its first turn
 
 ### `this-turn`
 
-`(this-turn PATTERN)`
+`(this-turn PATTERN [:total EXPR])`
 
-The number of this turn's events matching the event pattern, written as a trigger's is ("creatures that died this turn"); the names it binds are local to it. Yields a number.
+The number of this turn's events matching the event pattern, written as a trigger's is ("creatures that died this turn"); the names it binds are local to it. Yields a number. `:total EXPR`: instead, the sum of EXPR over those events, with the pattern's names bound to each event's objects as the event found them (608.2i): "the total mana value of other spells you've cast this turn" is `(this-turn (casts s (not (is this)) :by you) :total (mana-value s))`, a spell's {X} counted as chosen (202.3e).
 
 ### `times-kicked`
 
@@ -2501,7 +2519,7 @@ An object matching PRED changes zones (603.6), from and to the zones named (eith
 
 `(performs NAME [PRED] :action ACTION)`
 
-An object matching PRED performs the keyword action ACTION (`connive`: the name a `keyword-action` statement raises with that object), judged as it last existed (701.50b, 701.50f); NAME is the object. Triggers only.
+An object matching PRED performs the keyword action ACTION (`connive`: the name a `keyword-action` statement raises with that object), judged as it last existed (701.50b, 701.50f); NAME is the object. Triggers only. `:action resolve`: a spell resolves (608.2, after 608.2b's check; 608.3), performed by the spell, its controller the player: "the first time a spell you control with this name has resolved this game" is `(= (this-game (performs x (and (same-name-as this) (controlled-by you)) :action resolve)) 1)` as it resolves.
 
 ### `player-counters-put`
 

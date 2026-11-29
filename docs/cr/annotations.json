@@ -1976,7 +1976,7 @@
     {
       "rule": "601.2f",
       "status": "implemented",
-      "reasoning": "Additional costs, X and extra generic are added before reductions apply (total_from); the X offered counts reductions.",
+      "reasoning": "(cost-increase PRED (cost …)): Rule::CostAdd, an additional cost of any kind added to the spell's total cost (Terror of the Peaks's 3 life). Test forms_3::additional_life_cost_for_targeting.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs",
@@ -2505,6 +2505,14 @@
         "history"
       ],
       "text_hash": "46af0f92323caa0e"
+    },
+    {
+      "rule": "608.2i",
+      "reasoning": "(this-turn PATTERN :total EXPR): Expr::ThisTurnTotal sums EXPR over the matching events, objects read as their witnesses (Call Forth the Tempest; a spell's X as cast, 202.3e). Test audit_paths::total_mana_value_of_spells_cast_this_turn.",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "text_hash": "9adc68ca0dfd42c8"
     },
     {
       "rule": "608.2n",
@@ -3066,6 +3074,17 @@
         "k7"
       ],
       "text_hash": "25a73455cd35984f"
+    },
+    {
+      "rule": "700.2b",
+      "status": "implemented",
+      "reasoning": "(choose-one :up-to N …): Header.modes_up_to; a triggered ability may choose no mode (the mode question's minimum 0) and is then abandoned like an ability with no legal target (rolled back, never on the stack). Test audit_paths::up_to_one_mode_may_choose_none.",
+      "code": [
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-lang/src/compile/programs.rs"
+      ],
+      "text_hash": "eb93d66451fa9ab7"
     },
     {
       "rule": "700.2d",
@@ -4321,6 +4340,17 @@
       "text_hash": "48af50b7c134bc9b"
     },
     {
+      "rule": "702.85b",
+      "status": "implemented",
+      "reasoning": "(as-you-cascade NAME STMT…) rules (Rule::AsYouCascade) run by the prelude's cascade with (cascade-actions you ex) after exiling, before the cast choice; each such effect of the cascading player in turn (Work::Run). Test census_c1::as_you_cascade (Averna).",
+      "code": [
+        "crates/tcg-kernel/src/interp/exec.rs",
+        "cards/prelude.card",
+        "crates/tcg-lang/src/compile/abilities.rs"
+      ],
+      "text_hash": "04161b82561463fb"
+    },
+    {
       "rule": "702.88a",
       "reasoning": "Prelude keyword: a :zone stack replacement on the spell's move off the stack as it resolves (:resolves, Cause::Resolve, 608.2n) when it was cast from hand ((cast-from hand), read from the move that put it on the stack; a copy wasn't cast) exiles it instead and creates a delayed trigger at your next upkeep that may cast it free. Test audit_paths::rebound; Ephemerate, Distortion Strike.",
       "code": [
@@ -4713,6 +4743,17 @@
       "text_hash": "5244a5301973902c"
     },
     {
+      "rule": "702.192a",
+      "status": "implemented",
+      "reasoning": "defkeyword/defverb paradigm in the prelude: (paradigm) last in the spell; 'the first time … has resolved' counts KeywordAction 'resolve' events (recorded at 608.2 when a card reads them, db.resolution_recorded), this one included; the delayed trigger copies the card (copy-card, 707.12) each precombat main phase. Test census_c1::paradigm.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/resolve.rs",
+        "crates/tcg-kernel/src/db.rs"
+      ],
+      "text_hash": "88cdc6be22bf1f7e"
+    },
+    {
       "rule": "704.3",
       "status": "implemented",
       "reasoning": "All applicable SBAs as one batch, repeated until none apply.",
@@ -5044,6 +5085,16 @@
         "crates/tcg-kernel/src/state/apply.rs"
       ],
       "text_hash": "dd72dd919c12deb6"
+    },
+    {
+      "rule": "707.12",
+      "status": "implemented",
+      "reasoning": "(copy-card X): Event::CopyCard makes a token-like copy of X's card (the card it is, became or last was: State::card_of) in exile under you; cast it with play-free; uncast it ceases to exist (704.5e via the token rule). Test census_c1::paradigm.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "80e28b4e705ab1cb"
     },
     {
       "rule": "708.2a",

@@ -308,7 +308,14 @@ impl Session {
                     if any {
                         let chosen: Vec<String> =
                             (0..bullets.len()).filter(|i| n & (1 << i) != 0).map(|i| bullets[i].clone()).collect();
-                        if chosen.is_empty() { format!("Modes {n}") } else { chosen.join(" + ") }
+                        // 700.2b: "choose up to N": a triggered ability may choose none.
+                        if *n == 0 {
+                            "No mode".into()
+                        } else if chosen.is_empty() {
+                            format!("Modes {n}")
+                        } else {
+                            chosen.join(" + ")
+                        }
                     } else {
                         bullets.get(*n as usize - 1).map_or_else(|| format!("Mode {n}"), |b| b.clone())
                     }

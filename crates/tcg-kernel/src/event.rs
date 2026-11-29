@@ -671,6 +671,13 @@ pub enum Event {
     },
     /// 725.1c: the turn is ending: the game skips to the cleanup step (kernel-only).
     EndTurn,
+    /// 707.12: a copy of the card `card` is created in exile under `controller` (to be cast; it
+    /// ceases to exist otherwise, 704.5e); `copy` is filled in as it's applied.
+    CopyCard {
+        card: crate::db::CardId,
+        controller: PlayerId,
+        copy: Option<ObjectId>,
+    },
     /// 707.10: a copy of `original` is put on the stack under `controller`; `object` is the copy.
     CopySpell {
         original: ObjectId,

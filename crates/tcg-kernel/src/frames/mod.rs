@@ -555,6 +555,18 @@ impl Game {
                 let ok: Vec<u32> = sets.iter().copied().filter(|&m| self.mode_targets_possible(c, m)).collect();
                 out.extend(if ok.is_empty() { sets } else { ok }.into_iter().map(Response::Number));
             }
+            // 700.2: "choose up to N": sets of at most N modes (none only for a triggered ability,
+            // 700.2b, which the question's minimum says); a mode whose targets can't be chosen
+            // only when no set's can (601.2c).
+            DecisionKind::ChooseNumber { reason: Reason::Mode, min, max }
+                if let Frame::Cast(c) = frame
+                    && let Some(h) = self.frame_header(c)
+                    && let Some(n) = h.modes_up_to =>
+            {
+                let sets: Vec<u32> = (*min..=*max).filter(|&m| m.count_ones() <= u32::from(n)).collect();
+                let ok: Vec<u32> = sets.iter().copied().filter(|&m| self.mode_targets_possible(c, m)).collect();
+                out.extend(if ok.is_empty() { sets } else { ok }.into_iter().map(Response::Number));
+            }
             // 601.2c: a mode whose targets can't be chosen only when no mode's can.
             DecisionKind::ChooseNumber { reason: Reason::Mode, min, max } if let Frame::Cast(c) = frame => {
                 let ok: Vec<u32> = (*min..=*max).filter(|&m| self.mode_targets_possible(c, m)).collect();

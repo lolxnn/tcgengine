@@ -172,6 +172,11 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             let c = pos.get(1).ok_or_else(|| Error { message: "(cast-paying X (cost …))".into(), span: x.span() })?;
             Verb::CastPaying(typed(0, &[Ty::Object], cx)?, super::programs::cost(c, cx)?, as_spell_opt(named, cx)?)
         }
+        //: (copy-card CARD)
+        //: Create a copy of the card in exile under your control, to be cast (707.12: "create a copy of this
+        //: object in exile. You may cast the copy", with `play-free`): of the card the object is, or became, or
+        //: last was, so also once it has left. Uncast, the copy ceases to exist (704.5e). `as` binds the copy.
+        "copy-card" => Verb::CopyCard(typed(0, &[Ty::Object, Ty::Objects], cx)?),
         //: (copy-spell SPELL [:by P])
         //: Put a copy of the spell on the stack, controlled by P (default: you); it isn't cast (707.10).
         //: `as` binds the copy.

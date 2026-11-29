@@ -1,0 +1,17 @@
+(card "Hullbreaker Horror"
+  (oracle-id "d4a84e78-d9b9-4c67-8a4b-4329e65f0f15")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes kraken horror)
+  (pt 7 8)
+  ; Flash
+  (keyword flash)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Whenever you cast a spell, choose up to one —
+  ; • Return target spell you don't control to its owner's hand.
+  ; • Return target nonland permanent to its owner's hand.
+  (triggered (casts s any :by you)
+    (choose-one :up-to 1
+      (mode (target t (spells (not (controlled-by you)))) (move t :to hand))
+      (mode (target t (permanents (not land))) (move t :to hand)))))

@@ -208,6 +208,23 @@ impl State {
         self.core.successors.iter().rev().find(|(a, _)| *a == id).map(|(_, b)| *b).filter(|b| self.object(*b).is_some())
     }
 
+    /// The card an object is, or became through its zone changes (400.7), or was as it last
+    /// existed: what a copy of "this object" is made from once it has left (Paradigm's ruling:
+    /// the copy is made even if the card has left exile).
+    pub(crate) fn card_of(&self, id: ObjectId) -> Option<crate::db::CardId> {
+        let mut cur = id;
+        for _ in 0..64 {
+            if let Some(o) = self.object(cur) {
+                return Some(o.card);
+            }
+            match self.core.successors.iter().rev().find(|(a, _)| *a == cur) {
+                Some((_, b)) => cur = *b,
+                None => break,
+            }
+        }
+        self.lki(id).map(|l| l.card)
+    }
+
     pub fn memory(&self, id: ObjectId) -> Option<&Value> {
         self.core.memory.iter().find(|(o, _)| *o == id).map(|(_, v)| v)
     }

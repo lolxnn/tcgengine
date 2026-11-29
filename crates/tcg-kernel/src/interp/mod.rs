@@ -56,6 +56,11 @@ enum Work {
         next: u16,
         acc: Option<u16>,
     },
+    /// Programs run one after another as child frames (702.85b: the actions taken as a player
+    /// cascades), the next first.
+    Run {
+        frames: Vec<ProgFrame>,
+    },
     /// End of a `together`: propose the collected events as one batch.
     EndTogether {
         capture: Option<u16>,

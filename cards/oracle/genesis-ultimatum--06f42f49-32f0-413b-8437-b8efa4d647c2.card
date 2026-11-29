@@ -1,0 +1,12 @@
+(card "Genesis Ultimatum"
+  (oracle-id "06f42f49-32f0-413b-8437-b8efa4d647c2")
+  (cost {G}{G}{U}{U}{U}{R}{R})
+  (types sorcery)
+  ; Look at the top five cards of your library. Put any number of permanent cards from among them onto the battlefield and the rest into your hand. Exile Genesis Ultimatum.
+  (spell
+    (let top (top-of-library you 5))
+    (look-at you top)
+    (choose cs (objects library (and (is top) (or artifact creature enchantment land planeswalker battle))) :by you :up-to 5)
+    (move cs :to battlefield)
+    (move (objects library (is top)) :to hand)
+    (move this :to exile)))

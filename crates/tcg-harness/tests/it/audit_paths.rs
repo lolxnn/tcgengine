@@ -551,6 +551,57 @@ fn modal_trigger_asks_its_mode() {
     assert_eq!(d.game.life(P0), 25);
 }
 
+/// 700.2, 700.2b: "choose up to one —" (Hullbreaker Horror): a triggered ability may choose no
+/// mode, and is then removed from the stack; it can't choose two.
+/// CR: 700.2, 700.2b
+#[test]
+fn up_to_one_mode_may_choose_none() {
+    let src = r#"(card "Maybe Trigger" (cost {0}) (types enchantment)
+  (triggered (step-begins beginning-of-combat :of you)
+    (choose-one :up-to 1
+      (mode (gain-life you 1))
+      (mode (gain-life you 5)))))"#;
+    for (answer, life) in [(0u32, 20), (1, 21), (2, 25)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Maybe Trigger"], ..Spec::default() },
+            Spec::default(),
+        );
+        let mut asked = false;
+        for _ in 0..30 {
+            match d.game.pending().map(|p| p.kind.clone()) {
+                Some(DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::Mode, .. }) => {
+                    let l = legal(&d);
+                    assert_eq!(
+                        l,
+                        vec![Response::Number(0), Response::Number(1), Response::Number(2)],
+                        "at most one mode"
+                    );
+                    asked = true;
+                    d.answer(Response::Number(answer));
+                    if answer == 0 {
+                        assert_eq!(d.game.stack_len(), 0, "no mode: removed from the stack (700.2b)");
+                    }
+                }
+                Some(DecisionKind::Priority)
+                    if d.game.step() == Some(tcg_kernel::Step::BeginningOfCombat)
+                        && d.game.stack_len() == 0
+                        && asked =>
+                {
+                    break;
+                }
+                Some(DecisionKind::Priority) => d.answer(Response::Pass),
+                _ => {
+                    let l = legal(&d);
+                    d.answer(l[0].clone());
+                }
+            }
+        }
+        assert!(asked, "the mode is chosen");
+        assert_eq!(d.game.life(P0), life, "answer {answer}");
+    }
+}
+
 /// 716.3, 702.85a: a card cast without paying its mana cost by an effect (here cascade) may be
 /// cast as its Adventure; the way offered says which face (found by XMage's
 /// AdventureCardsTest::test_Cascade_CuriousPair: only the creature could be cast).
@@ -2595,6 +2646,39 @@ fn x_counts_in_the_mana_value_on_the_stack() {
     d.answer(Response::Pass);
     let gate = d.find(P1, "Gate", false);
     assert!(legal(&d).contains(&Response::Cast(gate)), "Surge (X = 3) has mana value 3");
+}
+
+/// `(this-turn PATTERN :total EXPR)`: "the total mana value of other spells you've cast this turn"
+/// (Call Forth the Tempest): a spell that has resolved counts with the X it was cast with (202.3e,
+/// as the event found it, 608.2i); the spell itself doesn't; an opponent's spell doesn't.
+/// CR: 608.2i, 202.3e
+#[test]
+fn total_mana_value_of_spells_cast_this_turn() {
+    let src = r#"(card "Surge" (cost {X}) (types instant) (spell (gain-life you 1)))
+(card "Spark" (cost {R}) (types instant) (spell (gain-life you 1)))
+(card "Tally" (cost {0}) (types instant)
+  (spell (gain-life you (this-turn (casts s (not (is this)) :by you) :total (mana-value s)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Surge", "Spark", "Tally"], battlefield: vec!["Mountain"; 4], ..Spec::default() },
+        Spec::default(),
+    );
+    let surge = d.find(P0, "Surge", false);
+    d.answer(Response::Cast(surge));
+    for _ in 0..20 {
+        match d.pending() {
+            DecisionKind::ChooseNumber { .. } => d.answer(Response::Number(3)),
+            DecisionKind::Pay { .. } | DecisionKind::ManaAbilities => d.pay(vec![]),
+            _ => break,
+        }
+    }
+    settle(&mut d);
+    d.cast(P0, "Spark", &[], vec![]);
+    settle(&mut d);
+    assert_eq!(d.game.life(P0), 22, "Surge and Spark resolved");
+    d.cast(P0, "Tally", &[], vec![]);
+    settle(&mut d);
+    assert_eq!(d.game.life(P0), 26, "3 (Surge, X = 3) + 1 (Spark), Tally's own 0 not counted either way");
 }
 
 /// 605.1a: an ability whose effect moves a card to or from a library isn't a mana ability, though

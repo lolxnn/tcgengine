@@ -21,6 +21,7 @@ pub(super) fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Re
         as_enters: false,
         modes_any_if: None,
         modes_count: None,
+        modes_up_to: None,
         entwine: false,
         it: None,
         hidden: HashMap::new(),
@@ -163,6 +164,7 @@ pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
         header.modes_any = std::mem::take(&mut cx.modes_any);
         header.modes_any_if = cx.modes_any_if.take();
         header.modes_count = cx.modes_count.take();
+        header.modes_up_to = cx.modes_up_to.take();
         header.entwine = std::mem::take(&mut cx.entwine);
     }
     Ok(Program { header, body, binds: std::mem::take(&mut cx.kinds) })
@@ -182,6 +184,7 @@ pub(super) fn constant_cost(x: &Sx, prelude: &Prelude) -> Result<Cost, Error> {
         as_enters: false,
         modes_any_if: None,
         modes_count: None,
+        modes_up_to: None,
         entwine: false,
         it: None,
         hidden: HashMap::new(),
@@ -551,7 +554,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 Stmt::Verb(Verb::Damage { .. } | Verb::GainLife { .. } | Verb::LoseLife { .. }) => {
                     (Ty::Int, BindKind::Result)
                 }
-                Stmt::Verb(Verb::CopySpell { .. }) => (Ty::Object, BindKind::Moved),
+                Stmt::Verb(Verb::CopySpell { .. } | Verb::CopyCard(_)) => (Ty::Object, BindKind::Moved),
                 Stmt::Verb(Verb::FlipCoin(_)) => (Ty::Bool, BindKind::Result),
                 Stmt::Verb(Verb::RollDie(..) | Verb::AddPhases(_)) => (Ty::Int, BindKind::Result),
                 Stmt::Verb(_) | Stmt::Together(_) => (Ty::Objects, BindKind::Moved),
@@ -712,11 +715,13 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
             Stmt::ChooseValue { bind, domain, by, of }
         }
-        //: (choose-one [:one-or-more | :one-or-more-if COND | [:count N] [:entwine]] (mode (target …)… BODY…) …)
+        //: (choose-one [:one-or-more | :one-or-more-if COND | :up-to N | [:count N] [:entwine]] (mode (target …)… BODY…) …)
         //: A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the
         //: stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d);
         //: `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as
-        //: the modes are chosen, else one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`):
+        //: the modes are chosen, else one. `:up-to N`: "choose up to N" (N the number of modes: "choose any
+        //: number"), at most N different modes; a triggered ability may choose none and is then removed from
+        //: the stack (700.2b), a spell or activated ability chooses at least one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`):
         //: one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)`
         //: reads. Chosen modes run in the order written (702.42b). It is the whole body.
         "choose-one" => {
@@ -747,7 +752,19 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 return err(x, "(choose-one :count N …) with N at least 2");
             }
             cx.modes_count = count;
-            let any = cond_any || entwine || count.is_some() || l.get(1).and_then(Sx::atom) == Some(":one-or-more");
+            // 700.2, 700.2b: (choose-one :up-to N (mode …) …), "choose up to N": at most N modes.
+            let up_to = (l.get(1).and_then(Sx::atom) == Some(":up-to"))
+                .then(|| l.get(2).and_then(Sx::atom).and_then(|n| n.parse::<u8>().ok()))
+                .flatten();
+            if l.get(1).and_then(Sx::atom) == Some(":up-to") && up_to.is_none_or(|n| n < 1) {
+                return err(x, "(choose-one :up-to N …) with N at least 1");
+            }
+            cx.modes_up_to = up_to;
+            let any = cond_any
+                || entwine
+                || count.is_some()
+                || up_to.is_some()
+                || l.get(1).and_then(Sx::atom) == Some(":one-or-more");
             if cond_any {
                 let c = l.get(2).ok_or_else(|| Error {
                     message: "(choose-one :one-or-more-if COND (mode …) …)".into(),
@@ -759,14 +776,14 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             }
             let modes = &l[if count.is_some() && entwine {
                 4
-            } else if cond_any || count.is_some() {
+            } else if cond_any || count.is_some() || up_to.is_some() {
                 3
             } else if any {
                 2
             } else {
                 1
             }..];
-            if count.is_some_and(|c| u32::from(c) > modes.len() as u32) {
+            if count.or(up_to).is_some_and(|c| u32::from(c) > modes.len() as u32) {
                 return err(x, "more modes to choose than there are");
             }
             let n = modes.len() as u32;
@@ -943,6 +960,18 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             };
             let bind = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Moved);
             Stmt::ChooseRandom { bind, from, count }
+        }
+        //: (cascade-actions PLAYER EXILED)
+        //: 702.85b: the actions PLAYER may take "as you cascade" (each `(as-you-cascade NAME …)` rule of the
+        //: effects PLAYER controls), with EXILED, the cards this cascade exiled, one after another. The
+        //: prelude's cascade runs it after the last card is exiled, before the cast.
+        "cascade-actions" => {
+            let [p, ex] = pos[..] else { return err(x, "(cascade-actions PLAYER EXILED)") };
+            let (player, t) = expr(p, cx)?;
+            expect(p, t, &[Ty::Player], "a player")?;
+            let (exiled, t) = expr(ex, cx)?;
+            expect(ex, t, &[Ty::Objects], "objects")?;
+            Stmt::CascadeActions { player, exiled }
         }
         //: (choose-random-player NAME PLAYERS)
         //: One of the players chosen at random, bound to NAME.

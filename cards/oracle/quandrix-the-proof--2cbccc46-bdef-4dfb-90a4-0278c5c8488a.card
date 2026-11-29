@@ -1,0 +1,16 @@
+(card "Quandrix, the Proof"
+  (oracle-id "2cbccc46-bdef-4dfb-90a4-0278c5c8488a")
+  (cost {4}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dragon)
+  (pt 6 6)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Cascade
+  (keyword cascade)
+  ; Instant and sorcery spells you cast from your hand have cascade.
+  (static
+    (affect (spells (and (or instant sorcery) (cast-from hand) (controlled-by you)))
+      (add-ability (keyword cascade)))))

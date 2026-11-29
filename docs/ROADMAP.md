@@ -227,6 +227,15 @@ the engine can express far more cards than are written.
    resolve once the mana ability that triggered them has (605.4a: they ran between its cost and its effect, before its
    mana existed); a mana ability whose cost has {T} with other parts taps its permanent for mana too (106.12: Golden
    Egg's "{1}, {T}, Sacrifice" didn't trigger Kinnan or Wild Growth; XMage's `testSacrificedPermanent`).
+   **The owner's Maelstrom Wanderer deck** (2026-11-29; `cards/sets/maelstrom.tsv`; a preset): 88 of its 99 cards
+   were playable; now all. 6 written with existing forms (Quandrix's `prose/cast-from-zone` was stale: `cast-from`
+   reads a spell being cast). Built for the other 5, each general: `(choose-one :up-to N …)` (700.2b: a trigger
+   choosing no mode is removed); `(cost-increase PRED (cost …))`, an additional cost of any kind (601.2f: Terror of
+   the Peaks's 3 life); `(this-turn PATTERN :total EXPR)` (608.2i, a spell's X as cast); `(as-you-cascade NAME …)` and
+   the prelude cascade's `(cascade-actions you ex)` (702.85b); paradigm (702.192a) from `(performs x PRED :action
+   resolve)` (608.2: recorded only in games with a card reading it, so other hashes are unchanged), `(copy-card X)`
+   (707.12) and `(library-until P :total-mana-value N)`. Open: the 4 other paradigm cards and 3 other "choose up to"
+   cards are unattempted.
    **Ranks 2,730–2,875** (`edhrec-2730`, 2026-11-29; with Cavern of Souls, Arena of Glory, Opal Palace, Zhulodok and
    Sacrifice, unattempted again): 85 of 100; conversion 612,000 tokens, blind check of 14 139,000 (no mistake: 8 the
    same IR, 6 different only in writing), 104 scenarios of 68 cards 213,000 (no bug). From the agents' doubts, two

@@ -385,22 +385,54 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: defending player, none if there are several. Yields a player.
         "defending-player" if l.len() > 1 => (Expr::DefendingPlayerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
         "defending-player" => (Expr::DefendingPlayer, Ty::Player),
-        //: (library-until PLAYER PRED)
+        //: (library-until PLAYER PRED | :total-mana-value N)
         //: The cards of the player's library from the top down to and including the first one matching the
-        //: predicate, all of them if none does: "reveal cards until …". Yields objects.
+        //: predicate, all of them if none does: "reveal cards until …". Yields objects. `:total-mana-value N`:
+        //: instead down to the card that brings their total mana value to N or greater ("exile cards until you
+        //: exile cards with total mana value 4 or greater"), all of them if it never does.
+        "library-until" if l.get(2).and_then(Sx::atom) == Some(":total-mana-value") => {
+            let p = one(cx, &[Ty::Player])?;
+            let a = l
+                .get(3)
+                .ok_or_else(|| Error { message: "(library-until P :total-mana-value N)".into(), span: x.span() })?;
+            let (n, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Int], "a number")?;
+            (Expr::LibraryUntilTotal(b(p), b(n)), Ty::Objects)
+        }
         "library-until" => {
             let p = one(cx, &[Ty::Player])?;
             let q =
                 pred(l.get(2).ok_or_else(|| Error { message: "(library-until P PRED)".into(), span: x.span() })?, cx)?;
             (Expr::LibraryUntil(b(p), q), Ty::Objects)
         }
-        //: (this-turn PATTERN)
+        //: (this-turn PATTERN [:total EXPR])
         //: The number of this turn's events matching the event pattern, written as a trigger's is ("creatures
-        //: that died this turn"); the names it binds are local to it. Yields a number.
+        //: that died this turn"); the names it binds are local to it. Yields a number. `:total EXPR`: instead,
+        //: the sum of EXPR over those events, with the pattern's names bound to each event's objects as the
+        //: event found them (608.2i): "the total mana value of other spells you've cast this turn" is
+        //: `(this-turn (casts s (not (is this)) :by you) :total (mana-value s))`, a spell's {X} counted as
+        //: chosen (202.3e).
         "this-turn" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(this-turn PATTERN)".into(), span: x.span() })?;
-            let p = cx.scoped(|cx| pattern(pat, cx))?;
-            (Expr::ThisTurn(Box::new(p)), Ty::Int)
+            match l.get(2).and_then(Sx::atom) {
+                Some(":total") => {
+                    let ex = l
+                        .get(3)
+                        .ok_or_else(|| Error { message: "(this-turn PATTERN :total EXPR)".into(), span: x.span() })?;
+                    let (p, e) = cx.scoped(|cx| {
+                        let p = pattern(pat, cx)?;
+                        let (e, t) = expr(ex, cx)?;
+                        expect(ex, t, &[Ty::Int], "a number")?;
+                        Ok((p, e))
+                    })?;
+                    (Expr::ThisTurnTotal(Box::new(p), Box::new(e)), Ty::Int)
+                }
+                Some(o) => return err(x, format!("(this-turn PATTERN [:total EXPR]): unknown option {o}")),
+                None => {
+                    let p = cx.scoped(|cx| pattern(pat, cx))?;
+                    (Expr::ThisTurn(Box::new(p)), Ty::Int)
+                }
+            }
         }
         //: (this-game PATTERN)
         //: The number of this game's events matching the event pattern, from its first turn ("you've cast

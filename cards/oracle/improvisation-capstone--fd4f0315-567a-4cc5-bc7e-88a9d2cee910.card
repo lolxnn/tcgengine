@@ -1,0 +1,16 @@
+(card "Improvisation Capstone"
+  (oracle-id "fd4f0315-567a-4cc5-bc7e-88a9d2cee910")
+  (cost {5}{R}{R})
+  (types sorcery)
+  (subtypes lesson)
+  ; Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs.
+  ; (Rulings: the spells are cast while it resolves, timing ignored; an {X} counts 0 and is cast with 0.
+  ; One chance per card exiled, each among the cards still in exile; a land is never cast.)
+  ; Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)
+  (keyword paradigm)
+  (spell
+    (as ex (exile (library-until you :total-mana-value 4)))
+    (for-each i (objects exile (and (is ex) (not land)))
+      (choose c (objects exile (and (is ex) (not land) (as-spell any))) :by you :up-to 1)
+      (for-each o c (play-free o :as-spell any)))
+    (paradigm)))

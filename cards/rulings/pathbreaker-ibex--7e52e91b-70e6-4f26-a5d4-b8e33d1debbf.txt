@@ -1,0 +1,6 @@
+name: Pathbreaker Ibex
+oracle_id: 7e52e91b-70e6-4f26-a5d4-b8e33d1debbf
+source: Scryfall rulings API
+
+- 2017-07-14 (wotc): If this creature's power is negative as its ability resolves, X is considered to be 0.
+- 2025-02-07 (wotc): If the greatest power among creatures you control is negative as this creature’s ability resolves, X is considered to be 0.

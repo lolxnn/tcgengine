@@ -1,0 +1,7 @@
+name: Crystal Shard
+oracle_id: cd8ccb10-a2c8-4a84-aa41-6ce6018f9bb7
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {3}, {T} or {U}, {T}: Return target creature to its owner's hand unless its controller pays {1}.

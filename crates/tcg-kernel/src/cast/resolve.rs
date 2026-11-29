@@ -85,6 +85,9 @@ impl Game {
                 // enters triggers see it attached). The stack data has the target, for a copy too
                 // (707.10).
                 let mut events = self.inherited_grants(object, controller);
+                if self.db.resolution_recorded() {
+                    events.insert(0, resolved(controller, object));
+                }
                 events.push(e);
                 events.extend(data.targets.first().copied().flatten().map(|t| match t {
                     TargetChoice::Object(to) => Event::Attach { object, to, from: None },
@@ -95,6 +98,9 @@ impl Game {
             // 608.3: a permanent spell enters the battlefield under its controller's control.
             // 400.7b, 611.3d: with the abilities static abilities grant it (first: they follow it).
             let mut events = self.inherited_grants(object, controller);
+            if self.db.resolution_recorded() {
+                events.insert(0, resolved(controller, object));
+            }
             events.push(Event::Move {
                 object,
                 card: None,
@@ -196,6 +202,14 @@ impl Game {
             };
             return Next::Then(propose(Cause::Fizzle, vec![e]));
         }
+        // 608.2: it resolves (608.2b passed): recorded first when a card reads it (stage 2 is
+        // stage 0 once it is).
+        if stage == 0 && !is_ability && self.db.resolution_recorded() {
+            return Next::Call(
+                Frame::Resolve { object, stage: 2 },
+                propose(Cause::Resolve, vec![resolved(controller, object)]),
+            );
+        }
         let mut pf = match &data.program {
             Some(p) => ProgFrame::rule(crate::interp::Prog::Rule(p.clone()), ctx, env),
             None => ProgFrame::new(key, ctx, env),
@@ -214,6 +228,12 @@ impl Game {
         }
         Next::Call(Frame::Resolve { object, stage: 1 }, Frame::Program(Box::new(pf)))
     }
+}
+
+/// 608.2, 608.3: the record that a spell resolved: a keyword action "resolve" by its controller,
+/// on the spell (`(performs x PRED :action resolve)`).
+fn resolved(controller: PlayerId, spell: ObjectId) -> Event {
+    Event::KeywordAction { player: controller, action: "resolve".into(), object: Some(spell) }
 }
 
 impl Game {

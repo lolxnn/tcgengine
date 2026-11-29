@@ -1,0 +1,15 @@
+(card "Surrak Dragonclaw"
+  (oracle-id "7c766365-82c2-46d6-8521-42e73129f4ef")
+  (cost {2}{G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 6 6)
+  ; Flash
+  (keyword flash)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Creature spells you control can't be countered.
+  (static (affect (spells (and creature (controlled-by you))) (cant-be-countered)))
+  ; Other creatures you control have trample.
+  (static (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword trample)))))

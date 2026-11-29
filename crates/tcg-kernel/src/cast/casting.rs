@@ -303,10 +303,12 @@ impl Game {
                     } else {
                         h.modes
                     };
+                    // 700.2b: "choose up to N": a triggered ability may choose no mode.
+                    let min = u32::from(!(h.modes_up_to.is_some() && c.trigger.is_some()));
                     return Next::Ask(
                         Frame::Cast(c),
                         player,
-                        DecisionKind::ChooseNumber { reason: Reason::Mode, min: 1, max },
+                        DecisionKind::ChooseNumber { reason: Reason::Mode, min, max },
                     );
                 }
                 // 601.2b, 602.2b: announce the value of X (a spell's mana cost, or an activation
@@ -614,6 +616,13 @@ impl Game {
                             added.generic +=
                                 self.eval(Ctx { this: object, you: c.player, it: None }, &env, &e).int().max(0) as u32;
                         }
+                        // 601.2f: additional costs other effects add (paid by the caster, 119.4).
+                        for extra in self.cost_additions(object) {
+                            if let Some(em) = &extra.mana {
+                                added.add(em);
+                            }
+                            cost.parts.extend(tcg_ir::unbound(&extra.parts));
+                        }
                         let m = match (&alt, c.free) {
                             // 118.9d, 903.8: "without paying its mana cost" is an alternative cost of {0};
                             // cost increases and the commander tax still apply (census c5: Geode Golem).
@@ -865,6 +874,12 @@ impl Game {
             Response::Number(n) if c.ability.is_none() && c.mode.is_none() && c.modes.len() > 1 => {
                 c.mode = c.modes.get(n as usize).cloned();
                 Next::Keep(Frame::Cast(c))
+            }
+            // 700.2b: a modal triggered ability with no mode chosen is removed from the stack.
+            Response::Number(0)
+                if !c.mode_bound && c.trigger.is_some() && self.frame_header(&c).is_some_and(|h| h.modes > 0) =>
+            {
+                self.abandon_cast()
             }
             Response::Number(n) if !c.mode_bound && self.frame_header(&c).is_some_and(|h| h.modes > 0) => {
                 let object = c.object.expect("on the stack");
