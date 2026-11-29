@@ -341,6 +341,25 @@ makes it done:
   remains unexplained. TURN runs at tcgengine.incolto.dev since 2026-11-28. While it is tested, the lobby has a
   connection panel (`components/NetDebug.svelte`: routes, candidates, everyone's public IP); remove it, and
   `Member.ip`, when testing ends.
+- Netcode review (2026-11-29), in this order. Convergence (every peer ends on the same branch) is what the rest of
+  `multiplayer.md` stands on, and nothing reproducible shows it: the simulation of 2026-11-25 was never committed.
+  1. The convergence test in the gate (phase B's condition): simulated peers in Node over `history.ts` and Yjs, with
+     loss, repeats, reordering, splits, reloads, lost storage, racing rewinds and double writers; all end on the
+     same branch, and no entry a peer held is lost.
+  2. The board locks while `online.trouble` is set: today the player can go on answering, `#wrote` drops what they
+     do, and their engine runs ahead of the history.
+  3. Saved, then sent (§ "The guarantee", 3), for real: y-indexeddb's write and the send leave in the same tick. A
+     reload in between, then an answer at the same place, makes a double writer decided by the smaller random id
+     (`current()`), which can undo everything the table did since. With it: a page that joins catches up (a state
+     vector round) before it answers (§5).
+  4. No idle traffic: every 5 s each peer sends its whole state vector to each other (35 KB at 4,000 entries);
+     a digest instead, the vector only when digests differ.
+  5. Yjs's own client id per page load, not one per entry (`room.ts`): the history is a chain, so an entry after a
+     lost one waits for it anyway; one id per entry only grows the state vector. Entries stored compactly (4,000
+     answers are 827 KB in Yjs, 14 KB as a replay; a rejoin through TURN at 100 KB/s takes 8 s).
+  6. Signed entries: our own Trystero identity (`createUserIdentity`, passed to `joinRoom`), its public key in the
+     member record, each entry signed; an entry passed on by a third peer is unverified today (§2). Before play
+     with people who aren't friends.
 
 **The simulator as a web app** (adopted 2026-11-26; design: `docs/architectures/web.md`). The page's shell is rebuilt:
 routes, saved decks and games, one setup screen, one component kit; the session, the engine bridge, `net/` and the
