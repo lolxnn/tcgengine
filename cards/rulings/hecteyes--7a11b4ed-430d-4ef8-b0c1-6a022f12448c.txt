@@ -1,0 +1,5 @@
+name: Hecteyes
+oracle_id: 7a11b4ed-430d-4ef8-b0c1-6a022f12448c
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): As Hecteyes's ability resolves, the next opponent in turn order (or, if it's an opponent's turn, that opponent) chooses a card in hand without revealing it, then each other opponent in turn order does the same. Then the chosen cards are discarded at the same time.

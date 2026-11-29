@@ -1,0 +1,9 @@
+name: Waning Wurm
+oracle_id: 4921a314-fce7-4f3c-8546-6cf520a2c104
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Wurm
+power/toughness: 7/6
+oracle_text:
+  Vanishing 2 (This creature enters with two time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)
+keywords: Vanishing

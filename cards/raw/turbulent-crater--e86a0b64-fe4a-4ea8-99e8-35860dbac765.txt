@@ -1,0 +1,8 @@
+name: Turbulent Crater
+oracle_id: e86a0b64-fe4a-4ea8-99e8-35860dbac765
+layout: normal
+mana_cost: 
+type_line: Land — Swamp Mountain
+oracle_text:
+  ({T}: Add {B} or {R}.)
+  This land enters tapped unless your opponents control eight or more lands.

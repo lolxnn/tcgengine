@@ -1,0 +1,8 @@
+(card "Batterhorn"
+  (oracle-id "b9dd5841-7e4b-40bf-9969-e8fb5df46763")
+  (cost {4}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 4 3)
+  ; When this creature enters, you may destroy target artifact.
+  (triggered (enters x (is this)) (target t (permanents artifact)) (may :by you (destroy t))))

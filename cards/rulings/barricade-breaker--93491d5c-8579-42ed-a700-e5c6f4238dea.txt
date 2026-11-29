@@ -1,0 +1,13 @@
+name: Barricade Breaker
+oracle_id: 93491d5c-8579-42ed-a700-e5c6f4238dea
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): Because improvise isn't an alternative cost, it can be used in conjunction with alternative costs.
+- 2017-02-09 (wotc): Equipment attached to a creature doesn't become tapped when that creature becomes tapped, and tapping that Equipment doesn't cause the creature to become tapped.
+- 2017-02-09 (wotc): If an artifact you control has a mana ability with {T} in the cost, activating that ability while casting a spell with improvise will result in the artifact being tapped when you pay the spell's costs. You won't be able to tap it again for improvise. Similarly, if you sacrifice an artifact to activate a mana ability while casting a spell with improvise, that artifact won't be on the battlefield when you pay the spell's costs, so you won't be able to tap it for improvise.
+- 2017-02-09 (wotc): If, during your declare attackers step, Barricade Breaker is tapped or is affected by a spell or ability that says it can't attack, then it doesn't attack. If there's a cost associated with having it attack, you aren't forced to pay that cost, so it doesn't have to attack in that case either.
+- 2017-02-09 (wotc): Improvise can't be used to pay for anything other than the cost of casting the spell. For example, it can't be used during the resolution of an ability that says "Counter target spell unless its controller pays {3}."
+- 2017-02-09 (wotc): Improvise can't pay for {W}, {U}, {B}, {R}, {G}, or {C} mana symbols in a spell's total cost.
+- 2017-02-09 (wotc): Improvise doesn't change a spell's mana cost or mana value.
+- 2017-02-09 (wotc): Tapping an artifact won't cause its abilities to stop applying unless those abilities say so.
+- 2017-02-09 (wotc): When calculating a spell's total cost, include any alternative costs, additional costs, or anything else that increases or reduces the cost to cast the spell. Improvise applies after the total cost is calculated.

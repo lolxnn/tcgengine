@@ -1,0 +1,8 @@
+(card "Wu Light Cavalry"
+  (oracle-id "c24da532-311b-4b83-82d2-7dc80409ba12")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 2)
+  ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword horsemanship))

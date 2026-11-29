@@ -1,0 +1,10 @@
+name: Unbridled Growth
+oracle_id: d749d075-6135-486a-a94a-36c3142960d7
+layout: normal
+mana_cost: {G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  Enchanted land has "{T}: Add one mana of any color."
+  Sacrifice this Aura: Draw a card.
+keywords: Enchant

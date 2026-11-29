@@ -1,0 +1,10 @@
+name: Kami of Lunacy
+oracle_id: 5c848e4a-f0f7-4659-b7b1-f468efba9563
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Spirit
+power/toughness: 4/1
+oracle_text:
+  Flying
+  Soulshift 5 (When this creature dies, you may return target Spirit card with mana value 5 or less from your graveyard to your hand.)
+keywords: Flying, Soulshift

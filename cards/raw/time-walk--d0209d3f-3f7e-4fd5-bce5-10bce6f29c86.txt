@@ -1,0 +1,7 @@
+name: Time Walk
+oracle_id: d0209d3f-3f7e-4fd5-bce5-10bce6f29c86
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Take an extra turn after this one.

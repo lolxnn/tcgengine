@@ -1,0 +1,11 @@
+(card "Battered Golem"
+  (oracle-id "066dfefd-eef5-4c81-8e8a-310bac01674f")
+  (cost {3})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 3 2)
+  ; This creature doesn't untap during your untap step.
+  (static (forbid (untaps u (is this) :untap-step)))
+  ; Whenever an artifact enters, you may untap this creature.
+  (triggered (enters x artifact)
+    (may :by you (untap this))))

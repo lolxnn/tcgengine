@@ -1,0 +1,9 @@
+name: Spitfire Lagac
+oracle_id: 7215ca87-bbff-4c14-a1f5-de5ddd97c875
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Lizard
+power/toughness: 3/4
+oracle_text:
+  Landfall — Whenever a land you control enters, this creature deals 1 damage to each opponent.
+keywords: Landfall

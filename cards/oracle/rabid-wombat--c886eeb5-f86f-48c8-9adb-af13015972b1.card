@@ -1,0 +1,12 @@
+(card "Rabid Wombat"
+  (oracle-id "c886eeb5-f86f-48c8-9adb-af13015972b1")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes wombat)
+  (pt 0 1)
+  ; Vigilance
+  (keyword vigilance)
+  ; This creature gets +2/+2 for each Aura attached to it.
+  (static (affect this
+    (modify-pt (* 2 (count (permanents (and (subtype aura) (attached-to this)))))
+               (* 2 (count (permanents (and (subtype aura) (attached-to this)))))))))

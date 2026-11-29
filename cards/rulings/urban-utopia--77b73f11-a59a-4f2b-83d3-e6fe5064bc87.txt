@@ -1,0 +1,5 @@
+name: Urban Utopia
+oracle_id: 77b73f11-a59a-4f2b-83d3-e6fe5064bc87
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): The enchanted land won't lose any other abilities it had. It also won't gain or lose any land types.

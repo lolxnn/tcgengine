@@ -1,0 +1,10 @@
+(card "Gibbering Kami"
+  (oracle-id "8a5610bd-5f04-43f3-9e2e-d6c728ee899b")
+  (cost {3}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Soulshift 3 (When this creature dies, you may return target Spirit card with mana value 3 or less from your graveyard to your hand.)
+  (keyword soulshift 3))

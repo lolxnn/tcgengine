@@ -1,0 +1,8 @@
+(card "Nightsoil Kami"
+  (oracle-id "2efd1c86-41ba-4b86-bf63-e60e3263cb06")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes spirit)
+  (pt 6 4)
+  ; Soulshift 5 (When this creature dies, you may return target Spirit card with mana value 5 or less from your graveyard to your hand.)
+  (keyword soulshift 5))

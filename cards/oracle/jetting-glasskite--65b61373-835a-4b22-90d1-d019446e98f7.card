@@ -1,0 +1,10 @@
+(card "Jetting Glasskite"
+  (oracle-id "65b61373-835a-4b22-90d1-d019446e98f7")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or ability.
+  (triggered (becomes-target t (is this) :by (s any)) :nth 1 (counter s)))

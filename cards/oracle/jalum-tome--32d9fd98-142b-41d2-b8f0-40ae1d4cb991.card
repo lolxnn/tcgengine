@@ -1,0 +1,10 @@
+(card "Jalum Tome"
+  (oracle-id "32d9fd98-142b-41d2-b8f0-40ae1d4cb991")
+  (cost {3})
+  (types artifact)
+  (subtypes book)
+  ; {2}, {T}: Draw a card, then discard a card.
+  (activated (cost {2} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

@@ -1,0 +1,9 @@
+name: Rancorous Archaic
+oracle_id: 6a68fcaf-b1e8-451d-8e1c-b47db55c83cc
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If a spell with a converge ability is copied, no mana was spent to cast the copy, so the number of colors of mana spent to cast the spell will be zero. The number of colors spent to cast the original spell is not copied.
+- 2026-03-20 (wotc): If there are any alternative or additional costs to cast a spell with a converge ability, the colors of mana spent to pay those costs will count.
+- 2026-03-20 (wotc): If you cast a spell with converge without spending any mana to cast it (perhaps because an effect allowed you to cast it without paying its mana cost), then the number of colors spent to cast it will be zero.
+- 2026-03-20 (wotc): The maximum number of colors of mana you can spend to cast a spell is five. Colorless is not a color. Note that the cost of a spell with converge may limit how many colors of mana you can spend.
+- 2026-03-20 (wotc): Unless a spell or ability allows you to, you can't choose to pay more mana for a spell with a converge ability just to spend more colors of mana. Likewise, if a spell or ability reduces the amount of mana it costs you to cast a spell with converge, you can't ignore that cost reduction in order to spend more colors of mana.

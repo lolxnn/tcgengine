@@ -1,0 +1,5 @@
+name: Timetwister
+oracle_id: c823e687-6311-4c99-974b-fd77d204141a
+source: Scryfall rulings API
+
+- 2013-07-01 (wotc): This card won’t be put into your graveyard until after it’s finished resolving, which means it won’t be shuffled into your library as part of its own effect.

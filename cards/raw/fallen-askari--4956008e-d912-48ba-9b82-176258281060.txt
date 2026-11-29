@@ -1,0 +1,10 @@
+name: Fallen Askari
+oracle_id: 4956008e-d912-48ba-9b82-176258281060
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  This creature can't block.
+keywords: Flanking

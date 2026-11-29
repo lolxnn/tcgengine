@@ -1,0 +1,10 @@
+(card "Suq'Ata Lancer"
+  (oracle-id "f348b326-8a73-4df9-8faf-e271a36ce373")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (keyword flanking))

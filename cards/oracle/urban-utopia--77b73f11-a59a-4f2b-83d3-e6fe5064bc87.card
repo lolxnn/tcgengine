@@ -1,0 +1,12 @@
+(card "Urban Utopia"
+  (oracle-id "77b73f11-a59a-4f2b-83d3-e6fe5064bc87")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; When this Aura enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Enchanted land has "{T}: Add one mana of any color."
+  (static (affect (enchanted)
+    (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G)))))))

@@ -1,0 +1,10 @@
+(card "Graceblade Artisan"
+  (oracle-id "2fa4e241-6b2f-4372-8bb6-a876e5ae7c50")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human monk)
+  (pt 2 3)
+  ; This creature gets +2/+2 for each Aura attached to it.
+  (static (affect this
+    (modify-pt (* 2 (count (permanents (and (subtype aura) (attached-to this)))))
+               (* 2 (count (permanents (and (subtype aura) (attached-to this)))))))))

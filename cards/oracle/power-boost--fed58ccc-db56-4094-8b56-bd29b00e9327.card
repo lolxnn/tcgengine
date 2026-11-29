@@ -1,0 +1,6 @@
+(card "Power Boost"
+  (oracle-id "fed58ccc-db56-4094-8b56-bd29b00e9327")
+  (cost {2}{R})
+  (types enchantment)
+  ; Creatures you control get +1/+0.
+  (static (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0))))

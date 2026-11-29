@@ -1,0 +1,10 @@
+name: Knight Luminary
+oracle_id: 11809d9b-30f3-49d5-9119-e45b4de044c8
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Knight
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, create a 1/1 white Human Soldier creature token.
+  Warp {1}{W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Warp

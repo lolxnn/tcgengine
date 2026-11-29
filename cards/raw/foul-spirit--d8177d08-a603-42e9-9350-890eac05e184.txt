@@ -1,0 +1,10 @@
+name: Foul Spirit
+oracle_id: d8177d08-a603-42e9-9350-890eac05e184
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Spirit
+power/toughness: 3/2
+oracle_text:
+  Flying
+  When this creature enters, sacrifice a land.
+keywords: Flying

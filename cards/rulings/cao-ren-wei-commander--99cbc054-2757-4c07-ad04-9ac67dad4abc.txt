@@ -1,0 +1,5 @@
+name: Cao Ren, Wei Commander
+oracle_id: 99cbc054-2757-4c07-ad04-9ac67dad4abc
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Despite the similarities between horsemanship and flying, horsemanship doesn't interact with flying or reach.

@@ -1,0 +1,8 @@
+name: Virus Beetle
+oracle_id: e1e489f6-37e5-469e-bca3-0e9d3fc3fa95
+layout: normal
+mana_cost: {1}{B}
+type_line: Artifact Creature — Insect
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, each opponent discards a card.

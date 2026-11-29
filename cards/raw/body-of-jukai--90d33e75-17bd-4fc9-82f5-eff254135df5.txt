@@ -1,0 +1,10 @@
+name: Body of Jukai
+oracle_id: 90d33e75-17bd-4fc9-82f5-eff254135df5
+layout: normal
+mana_cost: {7}{G}{G}
+type_line: Creature — Spirit
+power/toughness: 8/5
+oracle_text:
+  Trample
+  Soulshift 8 (When this creature dies, you may return target Spirit card with mana value 8 or less from your graveyard to your hand.)
+keywords: Trample, Soulshift

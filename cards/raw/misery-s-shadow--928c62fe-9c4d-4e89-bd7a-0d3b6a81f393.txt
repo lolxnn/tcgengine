@@ -1,0 +1,9 @@
+name: Misery's Shadow
+oracle_id: 928c62fe-9c4d-4e89-bd7a-0d3b6a81f393
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Shade
+power/toughness: 2/2
+oracle_text:
+  If a creature an opponent controls would die, exile it instead.
+  {1}: This creature gets +1/+1 until end of turn.

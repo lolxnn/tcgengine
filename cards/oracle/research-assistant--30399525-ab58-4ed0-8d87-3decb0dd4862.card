@@ -1,0 +1,11 @@
+(card "Research Assistant"
+  (oracle-id "30399525-ab58-4ed0-8d87-3decb0dd4862")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 3)
+  ; {3}{U}, {T}: Draw a card, then discard a card.
+  (activated (cost {3}{U} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

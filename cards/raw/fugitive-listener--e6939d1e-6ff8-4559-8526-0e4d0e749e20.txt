@@ -1,0 +1,8 @@
+name: Fugitive Listener
+oracle_id: e6939d1e-6ff8-4559-8526-0e4d0e749e20
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — El-Aurian Scout
+power/toughness: 3/1
+oracle_text:
+  When this creature enters, each opponent discards a card.

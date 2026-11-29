@@ -1,0 +1,11 @@
+(card "Woodland Wanderer"
+  (oracle-id "d5f3c711-edfa-4105-9844-e3f444942a03")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 2)
+  ; Vigilance, trample
+  (keyword vigilance)
+  (keyword trample)
+  ; Converge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 (colors-spent this))))))

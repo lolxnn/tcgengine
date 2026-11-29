@@ -1,0 +1,7 @@
+name: Mind Spring
+oracle_id: 3428287b-cfd5-45bc-b5f9-1e3f5a425a68
+layout: normal
+mana_cost: {X}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Draw X cards.

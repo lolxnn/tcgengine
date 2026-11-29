@@ -1,0 +1,7 @@
+name: Destined Confrontation
+oracle_id: 9703140f-36ee-4427-a390-c1dbdb9e4ee9
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): As Destined Confrontation resolves, first the player whose turn it is chooses which creatures will be spared, then each other player in turn order does the same knowing the choices made before them. Then all the creatures not chosen are sacrificed simultaneously.
+- 2025-10-02 (wotc): Destined Confrontation has each player choose any number of creatures and then checks that the total power of creatures each player chose this way is 4 or less. For example, you could save two 2/2 creatures, or a 1/1 and a 3/3 creature, but not all four of those creatures.
+- 2025-10-02 (wotc): If a creature's power is somehow less than 0, it subtracts from the total power of the other creatures its controller chooses. This can cause creatures with power 5 or greater to survive.

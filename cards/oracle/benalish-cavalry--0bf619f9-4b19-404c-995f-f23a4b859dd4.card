@@ -1,0 +1,8 @@
+(card "Benalish Cavalry"
+  (oracle-id "0bf619f9-4b19-404c-995f-f23a4b859dd4")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (keyword flanking))

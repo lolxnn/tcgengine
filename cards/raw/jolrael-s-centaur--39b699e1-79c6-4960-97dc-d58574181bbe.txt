@@ -1,0 +1,10 @@
+name: Jolrael's Centaur
+oracle_id: 39b699e1-79c6-4960-97dc-d58574181bbe
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Centaur Archer
+power/toughness: 2/2
+oracle_text:
+  Shroud (This creature can't be the target of spells or abilities.)
+  Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+keywords: Shroud, Flanking

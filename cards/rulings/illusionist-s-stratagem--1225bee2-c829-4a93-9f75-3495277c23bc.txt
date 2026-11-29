@@ -1,0 +1,9 @@
+name: Illusionist's Stratagem
+oracle_id: 1225bee2-c829-4a93-9f75-3495277c23bc
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): Each card that returns to the battlefield will be a new object with no connection to the creature that was exiled. It won’t be in combat or have any additional abilities it may have had when it was exiled. Any +1/+1 counters on it or Auras attached to it are removed, and any Equipment will no longer be attached.
+- 2017-02-09 (wotc): If a creature token is exiled this way, it will cease to exist and will not return to the battlefield.
+- 2017-02-09 (wotc): If each target creature is an illegal target as Illusionist’s Stratagem resolves, the spell doesn’t resolve. You won’t draw a card.
+- 2017-02-09 (wotc): If you choose two target creatures and one is an illegal target as Illusionist’s Stratagem resolves, you’ll exile the other, return it, and draw a card.
+- 2017-02-09 (wotc): You may cast Illusionist’s Stratagem without any targets if you wish to just draw a card.

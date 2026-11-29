@@ -1,0 +1,13 @@
+(card "Starbreach Whale"
+  (oracle-id "076865e9-ee10-4a87-9180-4274202d37c1")
+  (cost {4}{U})
+  (types creature)
+  (subtypes whale)
+  (pt 3 5)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  (triggered (enters x (is this))
+    (surveil you 2))
+  ; Warp {1}{U} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+  (keyword warp (cost {1}{U})))

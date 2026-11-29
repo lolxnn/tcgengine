@@ -1,0 +1,10 @@
+name: Silent Submersible
+oracle_id: 43257a85-2cbe-4931-9755-106808ab124a
+layout: normal
+mana_cost: {U}{U}
+type_line: Artifact — Vehicle
+power/toughness: 2/3
+oracle_text:
+  Whenever this Vehicle deals combat damage to a player or planeswalker, draw a card.
+  Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew

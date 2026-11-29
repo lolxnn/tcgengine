@@ -1,0 +1,11 @@
+name: Freejam Regent
+oracle_id: 87a72c3d-e787-4dd8-b934-4fff4573af6c
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Cat Dragon
+power/toughness: 4/4
+oracle_text:
+  Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  Flying
+  {1}{R}: This creature gets +2/+0 until end of turn.
+keywords: Flying, Improvise

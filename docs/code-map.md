@@ -88,7 +88,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (377 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
   - types: `CardType`, `Supertype`, `ManaCost`, `CardDef`
   - fns: `parse`, `name`, `is_permanent`, `add`, `color_bits`, `mana_value`, `has_type`, `normalize`, `canon`, `mana_costs`, `type_names`
-- **`src/prog.rs`** (1859 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
+- **`src/prog.rs`** (1861 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
   - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `Purpose`, `TotalOf`, `ValueDomain`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `PhaseName`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
   - fns: `unbound`, `binds_of`, `fmt`, `unhidden`, `new`
 
@@ -121,7 +121,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/db.rs`** (1013 lines): The card database and the capability gate (v0.5 B.12).
   - types: `CardId`, `DbError`, `CardDb`
   - fns: `canon`, `has_spend_rule`, `has_library_rule`, `trigger_grows_mana`, `back_of`, `can_be_commander`, `color_identity`, `halves_of`, `prepare_of`, `prototype_of`, `bestow_of`, `bestow_base`, `adventure_of`, `is_generated`, `new`, `with_keywords`, `looks_back`, `resolution_recorded`, `creature_types`, `is_creature_type`, `token_id`, `is_cycling_holder`, `blank`, `keyword_holder`, `exile_triggers`, `keyword`, `len`, `is_empty`, `get`, `def`, `find`, `support`, `hash`, `gate`, `walk`, `programs`, `nested_programs`, `rules`, `program`, `walk_ref`, `token_defs`, `strip_tokens`, `list`, `grows_mana`, `kinds_looked_back_at`
-- **`src/event.rs`** (808 lines): Events: the only way the game changes (v0.5 §5.3).
+- **`src/event.rs`** (810 lines): Events: the only way the game changes (v0.5 §5.3).
   - types: `Position`, `Cause`, `LossReason`, `DamageTarget`, `CopyOrigin`, `CopyExcept`, `Event`, `EventEnv`, `Visibility`, `LogEntry`
   - fns: `of`, `is_discard`, `canon`, `visible_to`
 - **`src/frames/attack.rs`** (478 lines): Combat (506–511): declaring attackers and blockers with their restrictions and requirements, and combat damage (510).
@@ -153,7 +153,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/interp/mod.rs`** (479 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Acted`, `Prog`, `ProgFrame`
   - fns: `of`, `add`, `new`, `rule`, `with_inherit`, `propose`, `propose_mixed`, `replaced`, `joined`, `prog_of`, `program_of`, `block_at`, `child`, `unwrap_as`, `cmp`, `zone_of`, `target_candidates`, `count_kind`, `def_matches`, `constant`
-- **`src/interp/verbs.rs`** (1298 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
+- **`src/interp/verbs.rs`** (1308 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
   - fns: `verb`, `tapped_for`
 - **`src/lib.rs`** (51 lines): The rules kernel (`docs/architectures/v0.5.md` §5).
 - **`src/protocol.rs`** (290 lines): The decision protocol (v0.5 §5.10): one pending decision at a time, a small closed set of kinds, atomic choices (combinatorial choices are sequences of small ones).
@@ -206,7 +206,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
 - **`src/compile/programs.rs`** (1126 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`, `total_option`
-- **`src/compile/verbs.rs`** (679 lines): The verbs (ir-v2 §6): each verb form and its options.
+- **`src/compile/verbs.rs`** (684 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `verb`
 - **`src/lib.rs`** (54 lines): The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.
   - fns: `load_prelude`, `compile_source`, `alloc_debug_has_renamed_word`, `line_col`
@@ -227,7 +227,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (582 lines): A play session for the simulator (`web/`): one human plays both players through the public protocol, following the rules like any host would.
   - types: `Pool`, `DeckList`, `Node`, `Session`
   - fns: `from_bundle`, `playable`, `find`, `parse_deck`, `deck_text`, `plural`, `fold_names`, `esc`, `oid`, `new`, `command`, `hash_json`, `game`, `digits`, `g_snapshot`, `cmd_view`, `bundle`
-- **`src/log.rs`** (611 lines): The game log: each event as a sentence, with its rule and the objects it concerns.
+- **`src/log.rs`** (612 lines): The game log: each event as a sentence, with its rule and the objects it concerns.
   - fns: `event_text`, `log_lines`, `recent`
 - **`src/play.rs`** (259 lines): A game in the session: starting one, answering, and the history tree (undo, redo, jumping to any earlier decision).
   - fns: `random_deck`, `random_commander_deck`, `new_game`, `start`, `respond`, `apply`, `jump`, `undo`, `redo`, `path_json`, `tree_json`, `remember_names`

@@ -1,0 +1,5 @@
+name: Shu General
+oracle_id: 0fef6729-b044-4daf-834a-ac8c9711ad8a
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Despite the similarities between horsemanship and flying, horsemanship doesn’t interact with flying or reach.

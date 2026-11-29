@@ -1,0 +1,11 @@
+name: Sphinx of Jwar Isle
+oracle_id: 3951f13e-f6dd-4d67-a088-23925baaf99b
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Sphinx
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Shroud (This creature can't be the target of spells or abilities.)
+  You may look at the top card of your library any time.
+keywords: Flying, Shroud

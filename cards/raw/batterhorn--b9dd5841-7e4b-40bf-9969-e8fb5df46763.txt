@@ -1,0 +1,8 @@
+name: Batterhorn
+oracle_id: b9dd5841-7e4b-40bf-9969-e8fb5df46763
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Beast
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, you may destroy target artifact.

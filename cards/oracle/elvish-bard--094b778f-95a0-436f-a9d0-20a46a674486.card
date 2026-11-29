@@ -1,0 +1,8 @@
+(card "Elvish Bard"
+  (oracle-id "094b778f-95a0-436f-a9d0-20a46a674486")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes elf shaman bard)
+  (pt 2 4)
+  ; All creatures able to block this creature do so.
+  (static (affect this (lure))))

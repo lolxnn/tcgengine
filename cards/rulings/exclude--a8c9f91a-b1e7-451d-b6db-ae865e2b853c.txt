@@ -1,0 +1,5 @@
+name: Exclude
+oracle_id: a8c9f91a-b1e7-451d-b6db-ae865e2b853c
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): Exclude can target a creature spell that can't be countered. When Exclude resolves, that spell won't be countered, but you'll still draw a card.

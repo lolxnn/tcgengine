@@ -1,0 +1,6 @@
+name: Rancid Rats
+oracle_id: e3552730-fe09-443f-b432-9640b69c7bbb
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): If you cause a creature to have 0 power or less, use the actual value (which may be negative) to determine whether it can block or be blocked. A creature with skulk and 0 or less power most likely won’t be blocked, but it won’t deal combat damage and won’t trigger any abilities that trigger when combat damage is dealt.
+- 2016-04-08 (wotc): Skulk matters only as blockers are chosen. Modifying either creature’s power after blockers are chosen won’t cause the attacking creature to become unblocked.

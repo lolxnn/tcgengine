@@ -1,0 +1,9 @@
+name: Metallic Rebuke
+oracle_id: c4920e95-a6fc-4373-a0d6-244f51851364
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  Counter target spell unless its controller pays {3}.
+keywords: Improvise

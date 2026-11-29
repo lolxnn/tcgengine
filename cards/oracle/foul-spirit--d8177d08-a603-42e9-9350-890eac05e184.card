@@ -1,0 +1,12 @@
+(card "Foul Spirit"
+  (oracle-id "d8177d08-a603-42e9-9350-890eac05e184")
+  (cost {2}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, sacrifice a land.
+  (triggered (enters x (is this))
+    (choose c (permanents (and land (controlled-by you))) :by you)
+    (sacrifice c)))

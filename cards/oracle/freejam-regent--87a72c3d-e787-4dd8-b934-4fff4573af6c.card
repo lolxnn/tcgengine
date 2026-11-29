@@ -1,0 +1,12 @@
+(card "Freejam Regent"
+  (oracle-id "87a72c3d-e787-4dd8-b934-4fff4573af6c")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes cat dragon)
+  (pt 4 4)
+  ; Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  (keyword improvise)
+  ; Flying
+  (keyword flying)
+  ; {1}{R}: This creature gets +2/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

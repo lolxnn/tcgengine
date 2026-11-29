@@ -1,0 +1,6 @@
+name: Turbulent Crater
+oracle_id: e86a0b64-fe4a-4ea8-99e8-35860dbac765
+source: Scryfall rulings API
+
+- 2026-08-21 (wotc): If this land enters the battlefield at the same time as any number of lands your opponents control, those other lands are not counted when determining if this land enters the battlefield tapped or untapped.
+- 2026-08-21 (wotc): Unlike some other dual lands, Turbulent Crater has two basic land types. It's not basic, so effects that search for basic lands can't find it, but it does have the appropriate land types for effects such as that of Dragonskull Summit ("This land enters tapped unless you control a Swamp or a Mountain.").

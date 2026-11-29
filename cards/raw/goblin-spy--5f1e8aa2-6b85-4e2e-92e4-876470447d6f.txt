@@ -1,0 +1,8 @@
+name: Goblin Spy
+oracle_id: 5f1e8aa2-6b85-4e2e-92e4-876470447d6f
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Rogue
+power/toughness: 1/1
+oracle_text:
+  Play with the top card of your library revealed.

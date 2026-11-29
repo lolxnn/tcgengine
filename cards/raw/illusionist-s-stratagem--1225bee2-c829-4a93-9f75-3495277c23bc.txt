@@ -1,0 +1,8 @@
+name: Illusionist's Stratagem
+oracle_id: 1225bee2-c829-4a93-9f75-3495277c23bc
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Exile up to two target creatures you control, then return those cards to the battlefield under their owner's control.
+  Draw a card.

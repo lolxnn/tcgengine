@@ -1,0 +1,8 @@
+(card "Turbulent Shore"
+  (oracle-id "c13c5f07-dac5-47d0-a088-e24b9fbec3c5")
+  (types land)
+  (subtypes plains island)
+  ; This land enters tapped unless your opponents control eight or more lands.
+  (static (replace (enters x (is this))
+    :if (< (count (permanents (and land (controlled-by (opponents))))) 8)
+    (modify tapped))))

@@ -1,0 +1,5 @@
+name: Misery's Shadow
+oracle_id: 928c62fe-9c4d-4e89-bd7a-0d3b6a81f393
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): Because creatures controlled by opponents aren't being put into a graveyard, any "when [this creature] dies" triggered abilities those creatures have won't trigger.

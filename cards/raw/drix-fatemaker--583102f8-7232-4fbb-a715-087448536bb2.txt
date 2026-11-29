@@ -1,0 +1,11 @@
+name: Drix Fatemaker
+oracle_id: 583102f8-7232-4fbb-a715-087448536bb2
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Drix Wizard
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, put a +1/+1 counter on target creature.
+  Each creature you control with a +1/+1 counter on it has trample.
+  Warp {1}{G} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Warp

@@ -1,0 +1,10 @@
+(card "Exclude"
+  (oracle-id "a8c9f91a-b1e7-451d-b6db-ae865e2b853c")
+  (cost {2}{U})
+  (types instant)
+  ; Counter target creature spell.
+  ; Draw a card.
+  (spell
+    (target s (spells creature))
+    (counter s)
+    (draw you 1)))

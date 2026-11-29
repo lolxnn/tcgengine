@@ -1,0 +1,8 @@
+name: Fountainport Bell
+oracle_id: ea4c5b8f-a5ff-47dd-8e47-5ae7b21926b4
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.
+  {1}, Sacrifice this artifact: Draw a card.

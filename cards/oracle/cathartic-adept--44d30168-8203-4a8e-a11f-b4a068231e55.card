@@ -1,0 +1,8 @@
+(card "Cathartic Adept"
+  (oracle-id "44d30168-8203-4a8e-a11f-b4a068231e55")
+  (cost {U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; {T}: Target player mills a card.
+  (activated (cost (tap)) (target p (players)) (mill p 1)))

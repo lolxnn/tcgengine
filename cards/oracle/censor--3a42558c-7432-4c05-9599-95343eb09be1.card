@@ -1,0 +1,8 @@
+(card "Censor"
+  (oracle-id "3a42558c-7432-4c05-9599-95343eb09be1")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {1}.
+  (spell (target s (spells)) (unless-pays (controller-of s) (cost {1}) (counter s)))
+  ; Cycling {U} ({U}, Discard this card: Draw a card.)
+  (keyword cycling {U}))

@@ -1,0 +1,12 @@
+(card "Misery's Shadow"
+  (oracle-id "928c62fe-9c4d-4e89-bd7a-0d3b6a81f393")
+  (cost {1}{B})
+  (types creature)
+  (subtypes shade)
+  (pt 2 2)
+  ; If a creature an opponent controls would die, exile it instead.
+  (static
+    (replace (moves h (and creature (controlled-by (opponents))) :from battlefield :to graveyard)
+      (modify (to exile))))
+  ; {1}: This creature gets +1/+1 until end of turn.
+  (activated (cost {1}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

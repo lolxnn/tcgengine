@@ -1,0 +1,9 @@
+name: Wyrm's Crossing Patrol
+oracle_id: fad2d14f-8825-4b08-8804-010d9659f6dc
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+keywords: Myriad

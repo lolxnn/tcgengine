@@ -1,0 +1,8 @@
+(card "Remove Soul"
+  (oracle-id "b13c0f76-fbda-4911-9442-c3d7e97f1aac")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target creature spell.
+  (spell
+    (target s (spells creature))
+    (counter s)))

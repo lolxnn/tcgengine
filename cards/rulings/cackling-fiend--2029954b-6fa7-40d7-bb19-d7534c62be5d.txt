@@ -1,0 +1,5 @@
+name: Cackling Fiend
+oracle_id: 2029954b-6fa7-40d7-bb19-d7534c62be5d
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If the opponent has no cards in hand, this has no effect.

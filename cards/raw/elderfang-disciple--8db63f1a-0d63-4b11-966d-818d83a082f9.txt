@@ -1,0 +1,8 @@
+name: Elderfang Disciple
+oracle_id: 8db63f1a-0d63-4b11-966d-818d83a082f9
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Elf Cleric
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, each opponent discards a card.

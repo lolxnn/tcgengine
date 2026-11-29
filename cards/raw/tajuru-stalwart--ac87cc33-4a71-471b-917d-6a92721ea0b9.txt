@@ -1,0 +1,9 @@
+name: Tajuru Stalwart
+oracle_id: ac87cc33-4a71-471b-917d-6a92721ea0b9
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Scout Ally
+power/toughness: 0/1
+oracle_text:
+  Converge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.
+keywords: Converge

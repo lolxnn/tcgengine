@@ -991,6 +991,99 @@ fn bushido_blocked_by_two() {
     assert_eq!(pt(&d, s), (5, 5), "+1/+1 and +2/+2 once each");
 }
 
+/// Flanking: each blocker without flanking gets -1/-1 until end of turn, once per blocker; a
+/// blocker with flanking doesn't.
+/// CR: 702.25a, 509.3d
+#[test]
+fn flanking_per_blocker_without_flanking() {
+    let src = r#"(card "Test Knight" (cost {0}) (types creature) (pt 2 2) (keyword flanking))
+(card "Test Lancer" (cost {0}) (types creature) (pt 2 2) (keyword flanking))"#;
+    let mut d = scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Knight"], ..Spec::default() },
+        Spec { battlefield: vec!["Test Bear", "Test Bear", "Test Lancer"], ..Spec::default() },
+    );
+    let k = the(&d, "Test Knight");
+    to_attack(&mut d);
+    d.answer(Response::Attack { attacker: k, defender: P1 });
+    done(&mut d);
+    run(&mut d, &yes(), |g| {
+        g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Blockers)))
+    });
+    let blockers = [on_bf(&d, "Test Bear"), vec![the(&d, "Test Lancer")]].concat();
+    for &b in &blockers {
+        d.answer(Response::Block { blocker: b, attacker: k });
+    }
+    done(&mut d);
+    run(&mut d, &yes(), |g| g.step() == Some(Step::DeclareBlockers) && settled(g));
+    for b in on_bf(&d, "Test Bear") {
+        assert_eq!(pt(&d, b), (1, 1), "each Bear once");
+    }
+    assert_eq!(pt(&d, the(&d, "Test Lancer")), (2, 2), "a blocker with flanking doesn't");
+}
+
+/// Horsemanship: blocked only by creatures with horsemanship (flying and reach don't count); a
+/// creature with horsemanship blocks any creature.
+/// CR: 702.31b
+#[test]
+fn horsemanship_blocks() {
+    let src = r#"(card "Test Rider" (cost {0}) (types creature) (pt 2 2) (keyword horsemanship))
+(card "Test Guard" (cost {0}) (types creature) (pt 2 2) (keyword horsemanship))
+(card "Test Hawk" (cost {0}) (types creature) (pt 2 2) (keyword flying) (keyword reach))"#;
+    let mut d = scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Rider", "Test Bear"], ..Spec::default() },
+        Spec { battlefield: vec!["Test Guard", "Test Hawk", "Test Bear"], ..Spec::default() },
+    );
+    let (rider, bear) = (the(&d, "Test Rider"), in_zone(&d, P0, "battlefield", "Test Bear")[0]);
+    let (guard, hawk, theirs) =
+        (the(&d, "Test Guard"), the(&d, "Test Hawk"), in_zone(&d, P1, "battlefield", "Test Bear")[0]);
+    to_attack(&mut d);
+    d.answer(Response::Attack { attacker: rider, defender: P1 });
+    d.answer(Response::Attack { attacker: bear, defender: P1 });
+    done(&mut d);
+    run(&mut d, &yes(), |g| {
+        g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Blockers)))
+    });
+    let l = legal(&d);
+    let can = |blocker, attacker| l.contains(&Response::Block { blocker, attacker });
+    assert!(can(guard, rider), "horsemanship blocks horsemanship");
+    assert!(!can(hawk, rider) && !can(theirs, rider), "nothing else does, flying and reach included");
+    assert!(can(guard, bear) && can(hawk, bear), "horsemanship blocks any creature");
+}
+
+/// Soulshift: as the permanent dies, a Spirit card with mana value N or less from your graveyard,
+/// the dead card itself included, may return to your hand.
+/// CR: 702.46a
+#[test]
+fn soulshift_returns_a_small_spirit() {
+    let src = r#"(card "Test Shifter" (cost {1}) (types creature) (subtypes spirit) (pt 1 1) (keyword soulshift 3))
+(card "Test Wisp" (cost {2}) (types creature) (subtypes spirit) (pt 1 1))
+(card "Test Ghost" (cost {4}) (types creature) (subtypes spirit) (pt 1 1))
+(card "Test Toad" (cost {1}) (types creature) (subtypes frog) (pt 1 1))"#;
+    let mut d = scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Test Shifter"],
+            hand: vec!["Test Kill"],
+            graveyard: vec!["Test Wisp", "Test Ghost", "Test Toad"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let shifter = the(&d, "Test Shifter");
+    to_main(&mut d, P0);
+    put(&mut d, P0, "Test Kill", &prefer(&[tgt(shifter)]));
+    run(&mut d, &yes(), |g| g.pending().is_some_and(|p| !matches!(p.kind, DecisionKind::Priority)));
+    let targets: Vec<Response> = legal(&d).into_iter().filter(|r| matches!(r, Response::Target(_))).collect();
+    let card = |name| tgt(in_zone(&d, P0, "graveyard", name)[0]);
+    assert!(targets.contains(&card("Test Wisp")) && targets.contains(&card("Test Shifter")), "{targets:?}");
+    assert!(!targets.contains(&card("Test Ghost")) && !targets.contains(&card("Test Toad")), "too big, not a Spirit");
+    d.answer(card("Test Wisp"));
+    run(&mut d, &yes(), settled);
+    assert_eq!(in_zone(&d, P0, "hand", "Test Wisp").len(), 1, "returned");
+}
+
 /// Landwalk looks at the lands of the player attacked, not of every opponent.
 /// CR: 702.14c, 508.5
 #[test]

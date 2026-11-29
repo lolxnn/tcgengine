@@ -1,0 +1,13 @@
+(card "Frontline Sage"
+  (oracle-id "b0f6130c-58f7-4693-894c-598cd9a38ce7")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 0 1)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted)
+  ; {U}, {T}: Draw a card, then discard a card.
+  (activated (cost {U} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

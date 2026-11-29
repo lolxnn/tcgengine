@@ -1,0 +1,8 @@
+name: Meng Huo, Barbarian King
+oracle_id: ea7fdff3-9d45-4a4a-b7fe-84b334f04291
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Legendary Creature — Human Barbarian Soldier
+power/toughness: 4/4
+oracle_text:
+  Other green creatures you control get +1/+1.

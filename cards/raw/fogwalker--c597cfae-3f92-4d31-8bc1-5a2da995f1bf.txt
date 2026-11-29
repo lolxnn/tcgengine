@@ -1,0 +1,10 @@
+name: Fogwalker
+oracle_id: c597cfae-3f92-4d31-8bc1-5a2da995f1bf
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Spirit
+power/toughness: 1/3
+oracle_text:
+  Skulk (This creature can't be blocked by creatures with greater power.)
+  When this creature enters, target creature an opponent controls doesn't untap during its controller's next untap step.
+keywords: Skulk

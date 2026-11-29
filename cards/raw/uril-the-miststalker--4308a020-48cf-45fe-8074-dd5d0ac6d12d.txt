@@ -1,0 +1,10 @@
+name: Uril, the Miststalker
+oracle_id: 4308a020-48cf-45fe-8074-dd5d0ac6d12d
+layout: normal
+mana_cost: {2}{R}{G}{W}
+type_line: Legendary Creature — Beast
+power/toughness: 5/5
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  Uril gets +2/+2 for each Aura attached to it.
+keywords: Hexproof

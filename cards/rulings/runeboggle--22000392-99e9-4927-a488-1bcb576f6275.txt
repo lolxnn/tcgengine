@@ -1,0 +1,5 @@
+name: Runeboggle
+oracle_id: 22000392-99e9-4927-a488-1bcb576f6275
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): You draw a card even if the player pays {1}.

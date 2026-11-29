@@ -1,0 +1,8 @@
+name: Turbulent Wetlands
+oracle_id: b51c8659-ec4f-4213-beb1-49a7acd7366c
+layout: normal
+mana_cost: 
+type_line: Land — Island Swamp
+oracle_text:
+  ({T}: Add {U} or {B}.)
+  This land enters tapped unless your opponents control eight or more lands.

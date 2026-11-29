@@ -1,0 +1,8 @@
+name: Research Assistant
+oracle_id: 30399525-ab58-4ed0-8d87-3decb0dd4862
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/3
+oracle_text:
+  {3}{U}, {T}: Draw a card, then discard a card.

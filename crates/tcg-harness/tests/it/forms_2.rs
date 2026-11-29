@@ -1543,6 +1543,53 @@ fn win_although_an_opponent_cant_lose() {
     assert_eq!(format!("{:?}", d.game.outcome()), format!("{:?}", Some(Outcome::Win(P0))));
 }
 
+/// A player loses the game by an effect and leaves it, and the game goes on without them; several
+/// losing at once lose together (a draw when no one is left); a player who can't lose doesn't.
+/// CR: 104.3e, 104.4a, 101.2, 800.4a
+#[test]
+fn players_lose_the_game_by_an_effect() {
+    const LOSE: &str = r#"(card "Test Undead" (cost {0}) (types enchantment) (static (forbid (loses-game you))))
+(card "Test Doom" (cost {0}) (types sorcery) (spell (target t (opponents)) (lose-game t)))
+(card "Test Purge" (cost {0}) (types sorcery) (spell (together (for-each p (opponents) (lose-game p)))))
+(card "Test End" (cost {0}) (types sorcery) (spell (together (for-each p (players) (lose-game p)))))
+(card "Test Rock" (cost {0}) (types artifact))"#;
+    let three = |hand: &'static str, undead: bool| {
+        game(
+            LOSE,
+            vec![
+                side(vec![], vec![hand]),
+                side(vec!["Test Rock"], vec![]),
+                side(if undead { vec!["Test Undead"] } else { vec![] }, vec![]),
+            ],
+        )
+    };
+    // One target: that opponent loses and leaves (what they own goes with them); two remain.
+    let mut d = three("Test Doom", false);
+    d.cast(P0, "Test Doom", &[TargetChoice::Player(P1)], vec![]);
+    play(&mut d, |_| None, |g| g.outcome().is_some() || settled(g));
+    assert_eq!(d.game.outcome(), None, "two players remain");
+    let v = d.game.view(Audience::Omniscient);
+    assert!(v.players[1].lost && !v.players[2].lost);
+    assert!(v.battlefield.is_empty(), "800.4a: the Rock, the only permanent, left with its owner");
+    // Each opponent: both lose at once, and the caster wins (104.2a).
+    let mut d = three("Test Purge", false);
+    d.cast(P0, "Test Purge", &[], vec![]);
+    play(&mut d, |_| None, |g| g.outcome().is_some() || settled(g));
+    assert_eq!(format!("{:?}", d.game.outcome()), format!("{:?}", Some(Outcome::Win(P0))));
+    // 101.2: a player who can't lose stays; the other opponent loses.
+    let mut d = three("Test Purge", true);
+    d.cast(P0, "Test Purge", &[], vec![]);
+    play(&mut d, |_| None, |g| g.outcome().is_some() || settled(g));
+    assert_eq!(d.game.outcome(), None);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(v.players[1].lost && !v.players[2].lost);
+    // Every player at once: no one is left, a draw (104.4a).
+    let mut d = three("Test End", false);
+    d.cast(P0, "Test End", &[], vec![]);
+    play(&mut d, |_| None, |g| g.outcome().is_some() || settled(g));
+    assert_eq!(format!("{:?}", d.game.outcome()), format!("{:?}", Some(Outcome::Draw)));
+}
+
 // ---------------------------------------------------------------------------------------------
 // face down
 

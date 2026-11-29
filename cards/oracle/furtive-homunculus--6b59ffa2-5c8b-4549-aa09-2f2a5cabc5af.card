@@ -1,0 +1,8 @@
+(card "Furtive Homunculus"
+  (oracle-id "6b59ffa2-5c8b-4549-aa09-2f2a5cabc5af")
+  (cost {1}{U})
+  (types creature)
+  (subtypes homunculus)
+  (pt 2 1)
+  ; Skulk (This creature can't be blocked by creatures with greater power.)
+  (keyword skulk))

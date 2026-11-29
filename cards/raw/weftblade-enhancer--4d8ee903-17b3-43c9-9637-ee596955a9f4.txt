@@ -1,0 +1,10 @@
+name: Weftblade Enhancer
+oracle_id: 4d8ee903-17b3-43c9-9637-ee596955a9f4
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Drix Artificer
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, put a +1/+1 counter on each of up to two target creatures.
+  Warp {2}{W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Warp

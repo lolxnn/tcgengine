@@ -1,0 +1,8 @@
+(card "Wei Scout"
+  (oracle-id "f7fa054f-39cb-47d3-a55d-3f70ae164063")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human soldier scout)
+  (pt 1 1)
+  ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword horsemanship))

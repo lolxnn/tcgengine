@@ -1,0 +1,5 @@
+name: Jalum Tome
+oracle_id: 32d9fd98-142b-41d2-b8f0-40ae1d4cb991
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): You draw a card and discard a card all while Jalum Tome's ability is resolving. Nothing can happen in between, and no player can choose to take actions.

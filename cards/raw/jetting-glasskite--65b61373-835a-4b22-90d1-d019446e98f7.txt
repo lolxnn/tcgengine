@@ -1,0 +1,10 @@
+name: Jetting Glasskite
+oracle_id: 65b61373-835a-4b22-90d1-d019446e98f7
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Spirit
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or ability.
+keywords: Flying

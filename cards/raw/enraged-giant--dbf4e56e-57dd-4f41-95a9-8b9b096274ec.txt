@@ -1,0 +1,10 @@
+name: Enraged Giant
+oracle_id: dbf4e56e-57dd-4f41-95a9-8b9b096274ec
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Giant
+power/toughness: 4/4
+oracle_text:
+  Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  Trample, haste
+keywords: Improvise, Haste, Trample

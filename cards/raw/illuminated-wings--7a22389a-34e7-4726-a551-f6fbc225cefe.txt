@@ -1,0 +1,10 @@
+name: Illuminated Wings
+oracle_id: 7a22389a-34e7-4726-a551-f6fbc225cefe
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has flying.
+  {2}, Sacrifice this Aura: Draw a card.
+keywords: Enchant

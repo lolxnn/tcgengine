@@ -1,0 +1,10 @@
+name: Ripclaw Wrangler
+oracle_id: 6b2ffdb8-3681-4d64-ac03-8c860082e60e
+layout: normal
+mana_cost: {3}{B}
+type_line: Artifact — Vehicle
+power/toughness: 4/3
+oracle_text:
+  When this Vehicle enters, each opponent discards a card.
+  Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew

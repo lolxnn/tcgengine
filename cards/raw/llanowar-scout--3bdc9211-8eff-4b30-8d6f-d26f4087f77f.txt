@@ -1,0 +1,8 @@
+name: Llanowar Scout
+oracle_id: 3bdc9211-8eff-4b30-8d6f-d26f4087f77f
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Scout
+power/toughness: 1/3
+oracle_text:
+  {T}: You may put a land card from your hand onto the battlefield.

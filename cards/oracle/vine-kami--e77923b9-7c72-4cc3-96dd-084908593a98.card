@@ -1,0 +1,10 @@
+(card "Vine Kami"
+  (oracle-id "e77923b9-7c72-4cc3-96dd-084908593a98")
+  (cost {6}{G})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 4)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; Soulshift 6 (When this creature dies, you may return target Spirit card with mana value 6 or less from your graveyard to your hand.)
+  (keyword soulshift 6))

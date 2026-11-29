@@ -1,0 +1,10 @@
+(card "Skyrider Elf"
+  (oracle-id "c71f19be-aabc-44ef-a62b-57522b3a2c98")
+  (cost {X}{G}{U})
+  (types creature)
+  (subtypes elf warrior ally)
+  (pt 0 0)
+  ; Flying
+  (keyword flying)
+  ; Converge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 (colors-spent this))))))

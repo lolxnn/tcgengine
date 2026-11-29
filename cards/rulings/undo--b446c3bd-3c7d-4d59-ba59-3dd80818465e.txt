@@ -1,0 +1,5 @@
+name: Undo
+oracle_id: b446c3bd-3c7d-4d59-ba59-3dd80818465e
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The two creatures may have different owners and return to their respective owner’s hands.

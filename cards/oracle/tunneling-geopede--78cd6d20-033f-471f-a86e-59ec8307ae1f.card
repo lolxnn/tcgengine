@@ -1,0 +1,9 @@
+(card "Tunneling Geopede"
+  (oracle-id "78cd6d20-033f-471f-a86e-59ec8307ae1f")
+  (cost {2}{R})
+  (types creature)
+  (subtypes insect)
+  (pt 3 2)
+  ; Landfall — Whenever a land you control enters, this creature deals 1 damage to each opponent.
+  (triggered (enters x (and land (controlled-by you)))
+    (together (for-each p (opponents) (damage this 1 p)))))

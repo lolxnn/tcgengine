@@ -1,0 +1,10 @@
+(card "Yellow Scarves Cavalry"
+  (oracle-id "8ff7e8e9-11b4-4a77-a423-70777f00482b")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword horsemanship)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

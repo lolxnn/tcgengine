@@ -1,0 +1,5 @@
+name: Elderfang Disciple
+oracle_id: 8db63f1a-0d63-4b11-966d-818d83a082f9
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): As the triggered ability resolves, first the next opponent in turn order (or, if it's an opponent's turn, the opponent whose turn it is) chooses a card in hand and sets it aside without revealing it. Then each other opponent in turn order does the same. Finally, all chosen cards are revealed and discarded at the same time.

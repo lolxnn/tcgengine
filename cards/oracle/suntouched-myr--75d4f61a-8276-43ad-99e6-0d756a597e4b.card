@@ -1,0 +1,8 @@
+(card "Suntouched Myr"
+  (oracle-id "75d4f61a-8276-43ad-99e6-0d756a597e4b")
+  (cost {3})
+  (types artifact creature)
+  (subtypes myr)
+  (pt 0 0)
+  ; Sunburst (This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.)
+  (keyword sunburst))

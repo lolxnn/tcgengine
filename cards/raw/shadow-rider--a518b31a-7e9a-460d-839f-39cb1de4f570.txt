@@ -1,0 +1,9 @@
+name: Shadow Rider
+oracle_id: a518b31a-7e9a-460d-839f-39cb1de4f570
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Knight
+power/toughness: 3/3
+oracle_text:
+  Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+keywords: Flanking

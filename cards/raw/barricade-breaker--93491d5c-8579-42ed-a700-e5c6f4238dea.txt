@@ -1,0 +1,10 @@
+name: Barricade Breaker
+oracle_id: 93491d5c-8579-42ed-a700-e5c6f4238dea
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Juggernaut
+power/toughness: 7/5
+oracle_text:
+  Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  This creature attacks each combat if able.
+keywords: Improvise

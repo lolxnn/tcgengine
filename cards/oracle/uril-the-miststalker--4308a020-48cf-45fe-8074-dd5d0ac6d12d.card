@@ -1,0 +1,13 @@
+(card "Uril, the Miststalker"
+  (oracle-id "4308a020-48cf-45fe-8074-dd5d0ac6d12d")
+  (cost {2}{R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes beast)
+  (pt 5 5)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof)
+  ; Uril gets +2/+2 for each Aura attached to it.
+  (static (affect this
+    (modify-pt (* 2 (count (permanents (and (subtype aura) (attached-to this)))))
+               (* 2 (count (permanents (and (subtype aura) (attached-to this)))))))))

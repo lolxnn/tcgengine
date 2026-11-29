@@ -1,0 +1,6 @@
+name: Archon of Absolution
+oracle_id: 0e3ac581-3d78-4879-9afb-3db69c5c47a5
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): In a Two-Headed Giant game, creatures can attack your teammate and planeswalkers your teammate controls without requiring a mana payment.
+- 2019-10-04 (wotc): Your opponents can choose not to pay to attack with a creature that attacks “if able.” If there's no other player or planeswalker to attack, that creature simply doesn't attack.

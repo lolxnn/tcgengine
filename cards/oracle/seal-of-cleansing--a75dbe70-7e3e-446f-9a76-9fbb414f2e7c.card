@@ -1,0 +1,8 @@
+(card "Seal of Cleansing"
+  (oracle-id "a75dbe70-7e3e-446f-9a76-9fbb414f2e7c")
+  (cost {1}{W})
+  (types enchantment)
+  ; Sacrifice this enchantment: Destroy target artifact or enchantment.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)))

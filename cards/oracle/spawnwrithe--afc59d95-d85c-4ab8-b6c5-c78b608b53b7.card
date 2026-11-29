@@ -1,0 +1,11 @@
+(card "Spawnwrithe"
+  (oracle-id "afc59d95-d85c-4ab8-b6c5-c78b608b53b7")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 2)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature deals combat damage to a player, create a token that's a copy of this creature.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (create-token-copy this)))

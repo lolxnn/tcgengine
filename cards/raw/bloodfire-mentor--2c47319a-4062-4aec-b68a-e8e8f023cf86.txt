@@ -1,0 +1,8 @@
+name: Bloodfire Mentor
+oracle_id: 2c47319a-4062-4aec-b68a-e8e8f023cf86
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Efreet Shaman
+power/toughness: 0/5
+oracle_text:
+  {2}{U}, {T}: Draw a card, then discard a card.

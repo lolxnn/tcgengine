@@ -1,0 +1,11 @@
+(card "Dragonborn Looter"
+  (oracle-id "f74e53e1-e575-4386-a128-5c87124987d4")
+  (cost {1}{U})
+  (types creature)
+  (subtypes dragon rogue)
+  (pt 1 2)
+  ; {1}, {T}: Draw a card, then discard a card.
+  (activated (cost {1} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

@@ -1,0 +1,9 @@
+name: Prowling Serpopard
+oracle_id: 4bdfd718-f474-4223-88d8-7fa9fb0c86b4
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Cat Snake
+power/toughness: 4/3
+oracle_text:
+  This spell can't be countered.
+  Creature spells you control can't be countered.

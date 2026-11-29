@@ -1,0 +1,7 @@
+name: Preemptive Strike
+oracle_id: 250f8642-9754-48fd-8f09-70ed13d7a42c
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target creature spell.

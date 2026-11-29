@@ -1,0 +1,10 @@
+name: Rabid Wombat
+oracle_id: c886eeb5-f86f-48c8-9adb-af13015972b1
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Wombat
+power/toughness: 0/1
+oracle_text:
+  Vigilance
+  This creature gets +2/+2 for each Aura attached to it.
+keywords: Vigilance

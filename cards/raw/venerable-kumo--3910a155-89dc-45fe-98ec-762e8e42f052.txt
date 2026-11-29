@@ -1,0 +1,10 @@
+name: Venerable Kumo
+oracle_id: 3910a155-89dc-45fe-98ec-762e8e42f052
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Spirit
+power/toughness: 2/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Soulshift 4 (When this creature dies, you may return target Spirit card with mana value 4 or less from your graveyard to your hand.)
+keywords: Reach, Soulshift

@@ -1,0 +1,13 @@
+(card "Furtive Analyst"
+  (oracle-id "e5c6bbee-5e6c-4a59-bc5d-285c5f5cf228")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; {2}, {T}: Draw a card, then discard a card.
+  (activated (cost {2} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

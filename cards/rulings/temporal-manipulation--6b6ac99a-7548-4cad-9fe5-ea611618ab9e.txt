@@ -1,0 +1,5 @@
+name: Temporal Manipulation
+oracle_id: 6b6ac99a-7548-4cad-9fe5-ea611618ab9e
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): If multiple "extra turn" effects resolve in the same turn, take them in the reverse of the order that the effects resolved. In other words, the most recently created extra turn is taken first.

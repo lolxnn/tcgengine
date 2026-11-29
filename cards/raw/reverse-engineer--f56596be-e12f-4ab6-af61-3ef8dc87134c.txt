@@ -1,0 +1,9 @@
+name: Reverse Engineer
+oracle_id: f56596be-e12f-4ab6-af61-3ef8dc87134c
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  Draw three cards.
+keywords: Improvise

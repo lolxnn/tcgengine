@@ -1,0 +1,12 @@
+(card "Sphinx of Jwar Isle"
+  (oracle-id "3951f13e-f6dd-4d67-a088-23925baaf99b")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes sphinx)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top))))

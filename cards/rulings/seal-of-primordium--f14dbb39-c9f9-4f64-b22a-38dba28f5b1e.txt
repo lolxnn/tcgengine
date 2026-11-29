@@ -1,0 +1,6 @@
+name: Seal of Primordium
+oracle_id: f14dbb39-c9f9-4f64-b22a-38dba28f5b1e
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This is not modal. If the target changes from an artifact to an enchantment or vice versa, this still destroys it.
+- 2017-03-14 (wotc): You can activate Seal of Primordium's ability targeting Seal of Primordium itself if you want it to leave the battlefield. This is because targets are chosen before costs are paid. The ability won't resolve as it tries to resolve.

@@ -1,0 +1,11 @@
+name: Archon of Absolution
+oracle_id: 0e3ac581-3d78-4879-9afb-3db69c5c47a5
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Archon
+power/toughness: 3/2
+oracle_text:
+  Flying
+  Protection from white (This creature can't be blocked, targeted, dealt damage, enchanted, or equipped by anything white.)
+  Creatures can't attack you or planeswalkers you control unless their controller pays {1} for each of those creatures.
+keywords: Flying, Protection

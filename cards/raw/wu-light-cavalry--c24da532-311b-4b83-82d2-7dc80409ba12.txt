@@ -1,0 +1,9 @@
+name: Wu Light Cavalry
+oracle_id: c24da532-311b-4b83-82d2-7dc80409ba12
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Soldier
+power/toughness: 1/2
+oracle_text:
+  Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+keywords: Horsemanship

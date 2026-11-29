@@ -1,0 +1,8 @@
+(card "Transcendent Message"
+  (oracle-id "1f7f7765-aeb9-4e47-a6b9-ce823bb29e33")
+  (cost {X}{U}{U}{U}{U})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Draw X cards.
+  (spell (draw you x)))

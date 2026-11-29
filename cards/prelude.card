@@ -681,6 +681,21 @@
   (triggered (blocks x (is this)) (effect :end-of-turn (affect this (modify-pt n n))))
   (triggered (becomes-blocked x (is this)) (effect :end-of-turn (affect this (modify-pt n n)))))
 
+; 702.25a Flanking: "Whenever this creature becomes blocked by a creature without flanking, the
+; blocking creature gets -1/-1 until end of turn." Once per such blocker (509.3d), judged as it
+; blocks (rulings: flanking gained or lost later changes nothing); 702.25b each instance triggers.
+(defkeyword flanking ()
+  (triggered (blocked-by a (is this) :blocker (b (and creature (not (has flanking)))))
+    (effect :end-of-turn (affect b (modify-pt -1 -1)))))
+
+; 702.46a Soulshift N: "When this permanent is put into a graveyard from the battlefield, you may
+; return target Spirit card with mana value N or less from your graveyard to your hand." The card
+; itself may be the target (rulings: Kodama of the Center Tree); 702.46b each instance triggers.
+(defkeyword soulshift ((n int))
+  (triggered (dies x (is this))
+    (target t (cards-in you graveyard (and (subtype spirit) (mana-value <= n))))
+    (may :by you (move t :to hand))))
+
 ; 702.164a Toxic N: a static ability; combat damage to a player also gives poison counters equal to
 ; the creature's total toxic value, the sum of its toxic abilities' N (702.164b-c).
 (defkeyword toxic ((n int))
@@ -934,6 +949,12 @@
 ; 702.118b Skulk: "A creature with skulk can't be blocked by creatures with greater power."
 (defkeyword skulk ()
   (static (affect this (block-restriction (power <= (power this))))))
+
+; 702.31b Horsemanship: "A creature with horsemanship can't be blocked by creatures without
+; horsemanship"; it can block any creature (unlike shadow), and it has nothing to do with flying
+; or reach (rulings). 702.31c: more instances are redundant.
+(defkeyword horsemanship ()
+  (static (affect this (block-restriction (has horsemanship)))))
 
 ; 702.147a Decayed: "This creature can't block" and "When this creature attacks, sacrifice it at end of
 ; combat." (Even if it no longer has decayed then: ruling. A player sacrifices only what they control,

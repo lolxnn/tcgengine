@@ -1,0 +1,6 @@
+(card "Capture of Jingzhou"
+  (oracle-id "89aa65d9-2502-40b0-90b6-b25a8e9f6155")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Take an extra turn after this one.
+  (spell (extra-turn you)))

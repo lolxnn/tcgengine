@@ -1,0 +1,8 @@
+(card "Waning Wurm"
+  (oracle-id "4921a314-fce7-4f3c-8546-6cf520a2c104")
+  (cost {3}{B})
+  (types creature)
+  (subtypes zombie wurm)
+  (pt 7 6)
+  ; Vanishing 2 (This creature enters with two time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)
+  (keyword vanishing 2))

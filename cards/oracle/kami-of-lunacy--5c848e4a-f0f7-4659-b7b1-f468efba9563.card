@@ -1,0 +1,10 @@
+(card "Kami of Lunacy"
+  (oracle-id "5c848e4a-f0f7-4659-b7b1-f468efba9563")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 1)
+  ; Flying
+  (keyword flying)
+  ; Soulshift 5 (When this creature dies, you may return target Spirit card with mana value 5 or less from your graveyard to your hand.)
+  (keyword soulshift 5))

@@ -1,0 +1,10 @@
+(card "Torii Watchward"
+  (oracle-id "8b52c2ed-c1a1-4abc-a33b-223c3d0e229d")
+  (cost {4}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 3)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; Soulshift 4 (When this creature dies, you may return target Spirit card with mana value 4 or less from your graveyard to your hand.)
+  (keyword soulshift 4))

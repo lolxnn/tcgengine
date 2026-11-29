@@ -1,0 +1,8 @@
+name: Graceblade Artisan
+oracle_id: 2fa4e241-6b2f-4372-8bb6-a876e5ae7c50
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Monk
+power/toughness: 2/3
+oracle_text:
+  This creature gets +2/+2 for each Aura attached to it.

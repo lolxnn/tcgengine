@@ -1,0 +1,11 @@
+name: Scryb Ranger
+oracle_id: d1961110-575b-4a1b-9cee-db0e1f0fdbc1
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Faerie Ranger
+power/toughness: 1/1
+oracle_text:
+  Flash
+  Flying, protection from blue
+  Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.
+keywords: Flying, Protection, Flash

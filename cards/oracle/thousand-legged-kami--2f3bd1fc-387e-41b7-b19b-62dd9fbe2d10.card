@@ -1,0 +1,8 @@
+(card "Thousand-legged Kami"
+  (oracle-id "2f3bd1fc-387e-41b7-b19b-62dd9fbe2d10")
+  (cost {6}{G}{G})
+  (types creature)
+  (subtypes spirit)
+  (pt 6 6)
+  ; Soulshift 7 (When this creature dies, you may return target Spirit card with mana value 7 or less from your graveyard to your hand.)
+  (keyword soulshift 7))

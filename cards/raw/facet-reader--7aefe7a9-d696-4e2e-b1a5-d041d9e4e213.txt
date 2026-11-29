@@ -1,0 +1,8 @@
+name: Facet Reader
+oracle_id: 7aefe7a9-d696-4e2e-b1a5-d041d9e4e213
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/2
+oracle_text:
+  {1}, {T}: Draw a card, then discard a card.

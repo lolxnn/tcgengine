@@ -1,0 +1,11 @@
+(card "Herald of the Host"
+  (oracle-id "4371d5bc-1760-477b-822e-6d4999fb0a6b")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 4 4)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+  (keyword myriad))

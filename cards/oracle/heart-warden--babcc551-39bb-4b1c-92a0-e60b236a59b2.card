@@ -1,0 +1,11 @@
+(card "Heart Warden"
+  (oracle-id "babcc551-39bb-4b1c-92a0-e60b236a59b2")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {2}, Sacrifice this creature: Draw a card.
+  (activated (cost {2} (sacrifice s (permanents (is this))))
+    (draw you 1)))

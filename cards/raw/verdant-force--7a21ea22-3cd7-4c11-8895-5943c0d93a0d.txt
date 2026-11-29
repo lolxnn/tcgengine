@@ -1,0 +1,8 @@
+name: Verdant Force
+oracle_id: 7a21ea22-3cd7-4c11-8895-5943c0d93a0d
+layout: normal
+mana_cost: {5}{G}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 7/7
+oracle_text:
+  At the beginning of each upkeep, create a 1/1 green Saproling creature token.

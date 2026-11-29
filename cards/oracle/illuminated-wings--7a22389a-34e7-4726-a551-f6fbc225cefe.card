@@ -1,0 +1,12 @@
+(card "Illuminated Wings"
+  (oracle-id "7a22389a-34e7-4726-a551-f6fbc225cefe")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has flying.
+  (static (affect (enchanted) (add-ability (keyword flying))))
+  ; {2}, Sacrifice this Aura: Draw a card.
+  (activated (cost {2} (sacrifice s (permanents (is this))))
+    (draw you 1)))

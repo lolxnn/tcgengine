@@ -1,0 +1,8 @@
+name: Runeboggle
+oracle_id: 22000392-99e9-4927-a488-1bcb576f6275
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell unless its controller pays {1}.
+  Draw a card.

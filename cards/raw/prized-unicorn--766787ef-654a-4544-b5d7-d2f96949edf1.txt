@@ -1,0 +1,8 @@
+name: Prized Unicorn
+oracle_id: 766787ef-654a-4544-b5d7-d2f96949edf1
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Unicorn
+power/toughness: 2/2
+oracle_text:
+  All creatures able to block this creature do so.

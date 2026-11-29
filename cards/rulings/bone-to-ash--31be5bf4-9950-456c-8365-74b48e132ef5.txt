@@ -1,0 +1,5 @@
+name: Bone to Ash
+oracle_id: 31be5bf4-9950-456c-8365-74b48e132ef5
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): A creature spell that can’t be countered is a legal target for Bone to Ash. The creature spell won’t be countered when Bone to Ash resolves, but you’ll still draw a card.

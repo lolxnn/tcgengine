@@ -1,0 +1,10 @@
+name: Furtive Analyst
+oracle_id: e5c6bbee-5e6c-4a59-bc5d-285c5f5cf228
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/4
+oracle_text:
+  Vigilance
+  {2}, {T}: Draw a card, then discard a card.
+keywords: Vigilance

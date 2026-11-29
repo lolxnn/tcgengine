@@ -1,0 +1,12 @@
+(card "Elderfang Disciple"
+  (oracle-id "8db63f1a-0d63-4b11-966d-818d83a082f9")
+  (cost {1}{B})
+  (types creature)
+  (subtypes elf cleric)
+  (pt 1 1)
+  ; When this creature enters, each opponent discards a card.
+  (triggered (enters x (is this))
+    (together
+      (for-each p (opponents)
+        (choose d (cards-in p hand) :by p :hidden)
+        (discard d)))))

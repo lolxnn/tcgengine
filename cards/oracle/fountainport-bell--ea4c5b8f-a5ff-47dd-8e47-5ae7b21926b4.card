@@ -1,0 +1,14 @@
+(card "Fountainport Bell"
+  (oracle-id "ea4c5b8f-a5ff-47dd-8e47-5ae7b21926b4")
+  (cost {1})
+  (types artifact)
+  ; When this artifact enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (reveal c)
+      (shuffle you)
+      (move c :to library :position top)))
+  ; {1}, Sacrifice this artifact: Draw a card.
+  (activated (cost {1} (sacrifice s (permanents (is this))))
+    (draw you 1)))

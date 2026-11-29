@@ -1,0 +1,9 @@
+name: Censor
+oracle_id: 3a42558c-7432-4c05-9599-95343eb09be1
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell unless its controller pays {1}.
+  Cycling {U} ({U}, Discard this card: Draw a card.)
+keywords: Cycling

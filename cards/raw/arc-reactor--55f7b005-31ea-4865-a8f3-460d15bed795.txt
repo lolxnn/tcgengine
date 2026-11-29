@@ -1,0 +1,10 @@
+name: Arc Reactor
+oracle_id: 55f7b005-31ea-4865-a8f3-460d15bed795
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  This artifact enters tapped.
+  {T}: Add {C}{C}{C}.
+keywords: Improvise

@@ -1,0 +1,6 @@
+name: Ochran Assassin
+oracle_id: ef6ecb67-7e49-4d40-84f2-1e7c02960a0d
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): If a creature the defending player controls can’t block Ochran Assassin for any reason (such as being tapped), then it doesn’t block Ochran Assassin. If there’s a cost associated with having a creature block Ochran Assassin, the defending player isn’t forced to pay that cost, so it doesn’t have to block in that case either.
+- 2018-10-05 (wotc): Remember that a source with deathtouch must deal damage to a creature for that creature to be destroyed. If five creatures block Ochran Assassin while its power is still 1, only one of them (of Ochran Assassin’s controller’s choice) will be the one dealt damage and destroyed. You’ll have to raise Ochran Assassin’s power to destroy more than one creature.

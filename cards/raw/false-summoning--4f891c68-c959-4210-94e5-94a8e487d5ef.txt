@@ -1,0 +1,7 @@
+name: False Summoning
+oracle_id: 4f891c68-c959-4210-94e5-94a8e487d5ef
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target creature spell.

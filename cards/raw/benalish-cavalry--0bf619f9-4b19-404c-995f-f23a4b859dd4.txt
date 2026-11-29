@@ -1,0 +1,9 @@
+name: Benalish Cavalry
+oracle_id: 0bf619f9-4b19-404c-995f-f23a4b859dd4
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+keywords: Flanking

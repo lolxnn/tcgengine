@@ -1,0 +1,10 @@
+name: Banshee of the Dread Choir
+oracle_id: 282b4dbf-ec00-48ba-8010-73bee489fa7a
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Spirit
+power/toughness: 4/4
+oracle_text:
+  Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+  Whenever this creature deals combat damage to a player, that player discards a card.
+keywords: Myriad

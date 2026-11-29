@@ -1,0 +1,13 @@
+(card "Zephyr Scribe"
+  (oracle-id "a1841bcc-738e-4f4b-a88f-571a93c59ad7")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human monk)
+  (pt 2 1)
+  ; {U}, {T}: Draw a card, then discard a card.
+  (activated (cost {U} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; Whenever you cast a noncreature spell, untap this creature.
+  (triggered (casts s (not creature) :by you) (untap this)))

@@ -1,0 +1,7 @@
+name: Temporal Manipulation
+oracle_id: 6b6ac99a-7548-4cad-9fe5-ea611618ab9e
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Take an extra turn after this one.

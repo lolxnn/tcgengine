@@ -1,0 +1,11 @@
+(card "Rancorous Archaic"
+  (oracle-id "6a68fcaf-b1e8-451d-8e1c-b47db55c83cc")
+  (cost {5})
+  (types creature)
+  (subtypes avatar)
+  (pt 2 2)
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample)
+  ; Converge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 (colors-spent this))))))

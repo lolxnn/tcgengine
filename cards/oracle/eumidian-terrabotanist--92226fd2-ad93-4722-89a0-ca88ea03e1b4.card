@@ -1,0 +1,9 @@
+(card "Eumidian Terrabotanist"
+  (oracle-id "92226fd2-ad93-4722-89a0-ca88ea03e1b4")
+  (cost {1}{G})
+  (types creature)
+  (subtypes insect druid)
+  (pt 2 3)
+  ; Landfall — Whenever a land you control enters, you gain 1 life.
+  (triggered (enters x (and land (controlled-by you)))
+    (gain-life you 1)))

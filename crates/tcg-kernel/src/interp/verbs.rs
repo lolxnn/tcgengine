@@ -274,6 +274,16 @@ impl Game {
                     .collect();
                 (Cause::Effect, e, Capture::Moved)
             }
+            // 104.3e: the player loses (several at once through `together`, one batch: 104.4a);
+            // 101.2: not a player who can't lose. Leaving follows the batch (800.4a).
+            Verb::LoseGame(p) => {
+                let e = player(self, p)
+                    .filter(|q| !self.cant_lose(*q) && self.state.player(*q).lost.is_none())
+                    .map(|q| Event::LoseGame { player: q, reason: crate::LossReason::Effect })
+                    .into_iter()
+                    .collect();
+                (Cause::Effect, e, Capture::Moved)
+            }
             // 122.8: as many as there are, up to N.
             Verb::RemoveCounters { objs, kind, n } => {
                 let n = ev(self, n).int().max(0) as u32;

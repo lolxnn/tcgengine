@@ -1,0 +1,9 @@
+(card "Verdant Force"
+  (oracle-id "7a21ea22-3cd7-4c11-8895-5943c0d93a0d")
+  (cost {5}{G}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 7 7)
+  ; At the beginning of each upkeep, create a 1/1 green Saproling creature token.
+  (triggered (step-begins upkeep)
+    (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

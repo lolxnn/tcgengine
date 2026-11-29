@@ -1,0 +1,11 @@
+(card "Captain of Umbar"
+  (oracle-id "1941f993-41d7-49e3-8891-41b3cecd5a9d")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human pirate)
+  (pt 2 3)
+  ; {1}, {T}: Draw a card, then discard a card.
+  (activated (cost {1} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

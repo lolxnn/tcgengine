@@ -1,0 +1,6 @@
+(card "Privileged Position"
+  (oracle-id "abd62af0-c17d-4f62-af15-9ea83037b990")
+  (cost {2}{G/W}{G/W}{G/W})
+  (types enchantment)
+  ; Other permanents you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)
+  (static (affect (permanents (and other (controlled-by you))) (add-ability (keyword hexproof)))))

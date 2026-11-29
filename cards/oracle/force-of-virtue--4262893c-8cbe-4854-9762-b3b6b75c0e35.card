@@ -1,0 +1,13 @@
+(card "Force of Virtue"
+  (oracle-id "4262893c-8cbe-4854-9762-b3b6b75c0e35")
+  (cost {2}{W}{W})
+  (types enchantment)
+  ; If it's not your turn, you may exile a white card from your hand rather than pay this spell's mana cost.
+  (static :zone any :if (not (your-turn))
+    (affect you
+      (alternative-cost (is this)
+        (cost (exile-from c (cards-in you hand (and (color white) (not (is this)))))))))
+  ; Flash
+  (keyword flash)
+  ; Creatures you control get +1/+1.
+  (static (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1))))

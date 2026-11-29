@@ -1,0 +1,6 @@
+name: Verdant Force
+oracle_id: 7a21ea22-3cd7-4c11-8895-5943c0d93a0d
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): In Two-Headed Giant, triggers only once per upkeep, not once for each player.
+- 2018-04-27 (wotc): Verdant Force’s ability triggers at the beginning of each upkeep, not just each of your upkeeps.

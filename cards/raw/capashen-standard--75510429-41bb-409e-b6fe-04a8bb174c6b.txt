@@ -1,0 +1,10 @@
+name: Capashen Standard
+oracle_id: 75510429-41bb-409e-b6fe-04a8bb174c6b
+layout: normal
+mana_cost: {W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1.
+  {2}, Sacrifice this Aura: Draw a card.
+keywords: Enchant

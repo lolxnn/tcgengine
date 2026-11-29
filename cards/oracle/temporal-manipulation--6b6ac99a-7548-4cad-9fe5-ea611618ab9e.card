@@ -1,0 +1,6 @@
+(card "Temporal Manipulation"
+  (oracle-id "6b6ac99a-7548-4cad-9fe5-ea611618ab9e")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Take an extra turn after this one.
+  (spell (extra-turn you)))

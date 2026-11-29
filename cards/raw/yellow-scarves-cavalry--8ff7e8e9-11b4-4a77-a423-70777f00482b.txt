@@ -1,0 +1,10 @@
+name: Yellow Scarves Cavalry
+oracle_id: 8ff7e8e9-11b4-4a77-a423-70777f00482b
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  This creature can't block.
+keywords: Horsemanship

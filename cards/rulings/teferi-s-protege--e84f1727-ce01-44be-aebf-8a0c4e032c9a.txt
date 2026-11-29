@@ -1,0 +1,5 @@
+name: Teferi's Protege
+oracle_id: e84f1727-ce01-44be-aebf-8a0c4e032c9a
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): You draw a card and discard a card all while the ability is resolving. Nothing can happen between the two, and no player may choose to take actions.

@@ -640,6 +640,8 @@ pub enum Verb {
     Counter(Expr, Option<ZoneName>),
     /// 104.2b: a player wins the game (each other player loses).
     WinGame(Expr),
+    /// 104.3e: the players lose the game.
+    LoseGame(Expr),
     /// 702.131a: the player gets the city's blessing, for the rest of the game.
     GetCityBlessing(Expr),
     /// 726.1, 726.3: the player becomes the monarch (the current one ceases to be).

@@ -1,0 +1,10 @@
+name: Ochran Assassin
+oracle_id: ef6ecb67-7e49-4d40-84f2-1e7c02960a0d
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Creature — Elf Assassin
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+  All creatures able to block this creature do so.
+keywords: Deathtouch

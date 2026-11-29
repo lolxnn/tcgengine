@@ -1,0 +1,10 @@
+name: Germinating Wurm
+oracle_id: 8735c62d-1508-4bdc-a5d0-f7c68d892a5e
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Plant Wurm
+power/toughness: 5/5
+oracle_text:
+  When this creature enters, you gain 2 life.
+  Warp {1}{G} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Warp

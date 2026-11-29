@@ -1,0 +1,10 @@
+(card "Timetwister"
+  (oracle-id "c823e687-6311-4c99-974b-fd77d204141a")
+  (cost {2}{U})
+  (types sorcery)
+  ; Each player shuffles their hand and graveyard into their library, then draws seven cards. (Then put Timetwister into its owner's graveyard.)
+  (spell
+    (for-each p (players)
+      (move (union (cards-in p hand) (cards-in p graveyard)) :to library)
+      (shuffle p))
+    (for-each p (players) (draw p 7))))

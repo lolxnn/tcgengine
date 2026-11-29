@@ -1,0 +1,10 @@
+(card "Unexplored Territory"
+  (oracle-id "6e5d4bbd-4999-4acd-8775-25e02d901035")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost {1} (tap) (sacrifice s (permanents (is this))))
+    (search c you library (and land (supertype basic)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

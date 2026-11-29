@@ -1,0 +1,7 @@
+name: Mass Hysteria
+oracle_id: 4500131b-7417-4f30-a1b0-97d51b2e6458
+layout: normal
+mana_cost: {R}
+type_line: Enchantment
+oracle_text:
+  All creatures have haste.

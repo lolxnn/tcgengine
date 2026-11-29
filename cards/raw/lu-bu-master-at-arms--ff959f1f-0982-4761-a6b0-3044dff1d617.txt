@@ -1,0 +1,9 @@
+name: Lu Bu, Master-at-Arms
+oracle_id: ff959f1f-0982-4761-a6b0-3044dff1d617
+layout: normal
+mana_cost: {5}{R}
+type_line: Legendary Creature — Human Soldier Warrior
+power/toughness: 4/3
+oracle_text:
+  Haste; horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+keywords: Haste, Horsemanship

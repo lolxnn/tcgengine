@@ -1,0 +1,8 @@
+(card "Turbulent Wetlands"
+  (oracle-id "b51c8659-ec4f-4213-beb1-49a7acd7366c")
+  (types land)
+  (subtypes island swamp)
+  ; This land enters tapped unless your opponents control eight or more lands.
+  (static (replace (enters x (is this))
+    :if (< (count (permanents (and land (controlled-by (opponents))))) 8)
+    (modify tapped))))

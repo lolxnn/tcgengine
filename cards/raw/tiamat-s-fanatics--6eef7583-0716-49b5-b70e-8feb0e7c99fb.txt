@@ -1,0 +1,10 @@
+name: Tiamat's Fanatics
+oracle_id: 6eef7583-0716-49b5-b70e-8feb0e7c99fb
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Dragon Warrior
+power/toughness: 4/3
+oracle_text:
+  Haste
+  Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+keywords: Haste, Myriad

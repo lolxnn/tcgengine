@@ -1,0 +1,8 @@
+name: Parcel Myr
+oracle_id: 9e660f66-0a94-4694-95e0-25296799b193
+layout: normal
+mana_cost: {1}{U}
+type_line: Artifact Creature — Clue Myr
+power/toughness: 2/1
+oracle_text:
+  {2}, Sacrifice this creature: Draw a card.

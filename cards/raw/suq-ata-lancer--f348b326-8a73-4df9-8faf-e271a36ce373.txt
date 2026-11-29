@@ -1,0 +1,10 @@
+name: Suq'Ata Lancer
+oracle_id: f348b326-8a73-4df9-8faf-e271a36ce373
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Haste
+  Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+keywords: Flanking, Haste

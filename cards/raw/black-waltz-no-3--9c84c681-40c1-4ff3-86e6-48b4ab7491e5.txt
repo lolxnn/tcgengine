@@ -1,0 +1,10 @@
+name: Black Waltz No. 3
+oracle_id: 9c84c681-40c1-4ff3-86e6-48b4ab7491e5
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Legendary Creature — Wizard
+power/toughness: 2/2
+oracle_text:
+  Flying, deathtouch
+  Whenever you cast a noncreature spell, Black Waltz No. 3 deals 2 damage to each opponent.
+keywords: Deathtouch, Flying

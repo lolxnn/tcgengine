@@ -1,0 +1,13 @@
+(card "Medusa, Inhuman Queen"
+  (oracle-id "91accef6-378f-4777-ad58-fa1af7893d8a")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes inhuman noble hero)
+  (pt 2 2)
+  ; Reach, vigilance
+  (keyword reach)
+  (keyword vigilance)
+  ; Whenever a player casts a noncreature spell, put a +1/+1 counter on Medusa.
+  (triggered (casts s (not creature) :by (players))
+    (put-counters this +1/+1 1)))

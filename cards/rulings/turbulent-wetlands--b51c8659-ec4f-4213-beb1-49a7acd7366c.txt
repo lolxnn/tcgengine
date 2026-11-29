@@ -1,0 +1,6 @@
+name: Turbulent Wetlands
+oracle_id: b51c8659-ec4f-4213-beb1-49a7acd7366c
+source: Scryfall rulings API
+
+- 2026-08-21 (wotc): If this land enters the battlefield at the same time as any number of lands your opponents control, those other lands are not counted when determining if this land enters the battlefield tapped or untapped.
+- 2026-08-21 (wotc): Unlike some other dual lands, Turbulent Wetlands has two basic land types. It's not basic, so effects that search for basic lands can't find it, but it does have the appropriate land types for effects such as that of Drowned Catacomb (included in the Reality Fracture Commander deck).

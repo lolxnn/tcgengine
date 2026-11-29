@@ -1,0 +1,13 @@
+(card "Black Waltz No. 3"
+  (oracle-id "9c84c681-40c1-4ff3-86e6-48b4ab7491e5")
+  (cost {2}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes wizard)
+  (pt 2 2)
+  ; Flying, deathtouch
+  (keyword flying)
+  (keyword deathtouch)
+  ; Whenever you cast a noncreature spell, Black Waltz No. 3 deals 2 damage to each opponent.
+  (triggered (casts s (not creature) :by you)
+    (together (for-each p (opponents) (damage this 2 p)))))

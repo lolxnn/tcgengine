@@ -1,0 +1,10 @@
+name: Herald of the Host
+oracle_id: 4371d5bc-1760-477b-822e-6d4999fb0a6b
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Flying, vigilance
+  Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+keywords: Myriad, Flying, Vigilance

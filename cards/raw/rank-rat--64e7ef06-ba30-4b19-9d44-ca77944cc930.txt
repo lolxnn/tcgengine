@@ -1,0 +1,8 @@
+name: Rank Rat
+oracle_id: 64e7ef06-ba30-4b19-9d44-ca77944cc930
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Zombie Rat
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, each opponent discards a card.

@@ -1,0 +1,8 @@
+(card "Wu Elite Cavalry"
+  (oracle-id "7dc5d729-0553-46fb-aff7-2f0d9573837b")
+  (cost {3}{U})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 3)
+  ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword horsemanship))

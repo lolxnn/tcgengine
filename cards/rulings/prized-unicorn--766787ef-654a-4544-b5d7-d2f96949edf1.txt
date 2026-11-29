@@ -1,0 +1,6 @@
+name: Prized Unicorn
+oracle_id: 766787ef-654a-4544-b5d7-d2f96949edf1
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): If a creature the defending player controls can’t block Prized Unicorn for any reason (such as being tapped), then it doesn’t block Prized Unicorn. If there’s a cost associated with having a creature block Prized Unicorn, the defending player isn’t forced to pay that cost, so it doesn’t have to block.
+- 2019-07-12 (wotc): If more than one Prized Unicorn is attacking, creatures that could block must block one Prized Unicorn, but they don’t all have to block the same Prized Unicorn.

@@ -546,6 +546,7 @@ replacement/RegenerateTest.java::test_Target_Normal
 replacement/SanctifierEnVecTest.java::testEntersBattlefieldAbility
 replacement/TorporOrbTest.java::testPitDweller
 replacement/TorporOrbTest.java::testWallOfOmens
+replacement/WouldDieExileInsteadTest.java::miseryShadowReplacement
 replacement/ZoneChangeReplacementTest.java::testAnafenzaExileInCombat
 replacement/ZoneChangeReplacementTest.java::testCreatureGetsExiledByKumano
 replacement/ZoneChangeReplacementTest.java::testFromHandZoneChange
@@ -581,6 +582,7 @@ replacement/prevent/TheMindskinnerTest.java::testPreventionAndMill
 requirement/AttackRequirementTest.java::testSimpleAttackRequirement
 requirement/AttackRequirementTest.java::testSimpleAttackRequirementBerserkersofBloodRidge
 requirement/AttackRequirementTest.java::test_SpecificDefender
+requirement/BlockRequirementTest.java::testPrizedUnicorn
 restriction/CanBlockOnlyFlyingTest.java::testCanBlockCreatureWhichGainedFlying
 restriction/CanBlockOnlyFlyingTest.java::testCannotBlockCreatureWithoutFlying
 restriction/CantUseActivatedAbilitiesTest.java::testCantActivateActivatedAbility
@@ -626,6 +628,9 @@ single/akh/HeartPiercerManticoreTest.java::test_Decline
 single/avr/CavernOfSoulsTest.java::testBouncedCreatureNotCountered
 single/avr/CavernOfSoulsTest.java::testCastDrake
 single/avr/CavernOfSoulsTest.java::testConditionlManaWorksIfCavernIsReplayed
+single/avr/CavernOfSoulsTest.java::testDrakeCanBeCountered
+single/avr/CavernOfSoulsTest.java::testDrakeCantBeCountered
+single/avr/CavernOfSoulsTest.java::testDrakeCountered
 single/avr/ChampionOfLambholtTest.java::testThatEffectIsNotTriggeredByOpponentPlayer
 single/avr/ChampionOfLambholtTest.java::testThatEffectIsTriggeredByControllingPlayer
 single/avr/CraterhoofBehemothTest.java::test_simple

@@ -1,0 +1,8 @@
+(card "Mtenda Herder"
+  (oracle-id "0edf5bac-36a9-4f35-afd1-73f7e1aab51b")
+  (cost {W})
+  (types creature)
+  (subtypes human scout)
+  (pt 1 1)
+  ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (keyword flanking))

@@ -1,0 +1,11 @@
+(card "Facet Reader"
+  (oracle-id "7aefe7a9-d696-4e2e-b1a5-d041d9e4e213")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 2)
+  ; {1}, {T}: Draw a card, then discard a card.
+  (activated (cost {1} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

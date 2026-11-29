@@ -1,0 +1,8 @@
+name: Dragonborn Looter
+oracle_id: f74e53e1-e575-4386-a128-5c87124987d4
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Dragon Rogue
+power/toughness: 1/2
+oracle_text:
+  {1}, {T}: Draw a card, then discard a card.

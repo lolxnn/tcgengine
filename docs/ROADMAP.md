@@ -251,6 +251,17 @@ the engine can express far more cards than are written.
    put 46% of it in auto-pay's search, run again at every step of a payment it couldn't finish. A search that used its
    budget and found nothing now isn't repeated within the payment: those answers 0.45 s -> 0.16 s, and the auto-pay
    audit is unchanged (2,137 cast, 15 payable left stuck, 79 unpayable offered, 8 unknown: open).
+   **Four gaps by cards they alone block** (2026-11-30): `(lose-game P)` (104.3e; several at once through `together`,
+   one batch: 104.4a; 101.2; closes `prose/effect-loses-the-game`, 33 cards alone; `LossReason::Effect` in the unused
+   encoded slot, so no hash changes; `players_lose_the_game_by_an_effect`), and flanking, horsemanship and soulshift
+   in the prelude (702.25a, 702.31b, 702.46a, with the rulings: flanking judged as blockers are declared, horsemanship
+   unrelated to flying and reach, soulshift may return the card itself; a test each in `forms_5`). `template-cards.py`
+   knows the three keywords: 32 cards written, then 165 with `--reuse` (9,060 -> 9,257 playable). Its `--selftest`
+   found that a bare "Backup N" line reused another backup card's code, which grants that card's following ability
+   (Scorn-Blade Berserker came out with double strike): "backup" and "following" are now linked text, never reused.
+   Two pairs written two ways, to look at: Garruk's Horde (`play-from-top` against `reveal-top` + `cast-from-top`)
+   and Soul Shatter. Left: the 33 lose-game cards and about 40 flanking, horsemanship and soulshift cards with
+   other text, for a conversion batch.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

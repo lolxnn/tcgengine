@@ -1,0 +1,5 @@
+name: Cunning Evasion
+oracle_id: 3e56606d-562e-4c77-9769-213997fea28e
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): You return the attacking creature to its owner’s hand before the combat damage step. A creature returned this way neither deals nor is dealt combat damage.

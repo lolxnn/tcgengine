@@ -1,0 +1,10 @@
+(card "Barricade Breaker"
+  (oracle-id "93491d5c-8579-42ed-a700-e5c6f4238dea")
+  (cost {7})
+  (types artifact creature)
+  (subtypes juggernaut)
+  (pt 7 5)
+  ; Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  (keyword improvise)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

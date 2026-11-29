@@ -1,0 +1,8 @@
+name: Cackling Fiend
+oracle_id: 2029954b-6fa7-40d7-bb19-d7534c62be5d
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, each opponent discards a card.

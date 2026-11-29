@@ -1,0 +1,8 @@
+name: Taunting Elf
+oracle_id: aef07e62-ac7f-4a5b-9732-136052d88a06
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf
+power/toughness: 0/1
+oracle_text:
+  All creatures able to block this creature do so.

@@ -1,0 +1,11 @@
+name: Illvoi Galeblade
+oracle_id: d6273621-c36c-491b-85ca-37445ed30097
+layout: normal
+mana_cost: {U}
+type_line: Creature — Jellyfish Warrior
+power/toughness: 1/1
+oracle_text:
+  Flash
+  Flying
+  {2}, Sacrifice this creature: Draw a card.
+keywords: Flying, Flash

@@ -1,0 +1,10 @@
+name: Gibbering Kami
+oracle_id: 8a5610bd-5f04-43f3-9e2e-d6c728ee899b
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Spirit
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Soulshift 3 (When this creature dies, you may return target Spirit card with mana value 3 or less from your graveyard to your hand.)
+keywords: Flying, Soulshift

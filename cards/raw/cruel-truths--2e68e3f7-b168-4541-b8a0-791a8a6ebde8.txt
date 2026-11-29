@@ -1,0 +1,8 @@
+name: Cruel Truths
+oracle_id: 2e68e3f7-b168-4541-b8a0-791a8a6ebde8
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  Surveil 2, then draw two cards. You lose 2 life. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Surveil

@@ -1,0 +1,8 @@
+(card "Marble Titan"
+  (oracle-id "62674cfd-f400-44d9-bfff-15bdfbd243fe")
+  (cost {3}{W})
+  (types creature)
+  (subtypes giant)
+  (pt 3 3)
+  ; Creatures with power 3 or greater don't untap during their controllers' untap steps.
+  (static (forbid (untaps u (and creature (power >= 3)) :untap-step))))

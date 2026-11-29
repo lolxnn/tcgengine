@@ -1,0 +1,10 @@
+(card "Vampire Cutthroat"
+  (oracle-id "2e163679-7303-4e05-9d20-86b76dfa1407")
+  (cost {B})
+  (types creature)
+  (subtypes vampire rogue)
+  (pt 1 1)
+  ; Skulk (This creature can't be blocked by creatures with greater power.)
+  (keyword skulk)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

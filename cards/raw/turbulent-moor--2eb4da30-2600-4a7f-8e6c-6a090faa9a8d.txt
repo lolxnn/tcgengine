@@ -1,0 +1,8 @@
+name: Turbulent Moor
+oracle_id: 2eb4da30-2600-4a7f-8e6c-6a090faa9a8d
+layout: normal
+mana_cost: 
+type_line: Land — Plains Swamp
+oracle_text:
+  ({T}: Add {W} or {B}.)
+  This land enters tapped unless your opponents control eight or more lands.

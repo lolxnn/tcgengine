@@ -1,0 +1,10 @@
+name: Spawnwrithe
+oracle_id: afc59d95-d85c-4ab8-b6c5-c78b608b53b7
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elemental
+power/toughness: 2/2
+oracle_text:
+  Trample
+  Whenever this creature deals combat damage to a player, create a token that's a copy of this creature.
+keywords: Trample

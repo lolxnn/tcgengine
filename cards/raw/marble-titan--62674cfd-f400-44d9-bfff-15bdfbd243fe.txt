@@ -1,0 +1,8 @@
+name: Marble Titan
+oracle_id: 62674cfd-f400-44d9-bfff-15bdfbd243fe
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Giant
+power/toughness: 3/3
+oracle_text:
+  Creatures with power 3 or greater don't untap during their controllers' untap steps.

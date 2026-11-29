@@ -1,0 +1,8 @@
+(card "False Summoning"
+  (oracle-id "4f891c68-c959-4210-94e5-94a8e487d5ef")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target creature spell.
+  (spell
+    (target s (spells creature))
+    (counter s)))

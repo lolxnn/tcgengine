@@ -1,0 +1,10 @@
+name: Red Tiger Mechan
+oracle_id: 94c9aea7-564d-4fc8-ae14-7b22cba18b95
+layout: normal
+mana_cost: {3}{R}
+type_line: Artifact Creature — Robot Cat
+power/toughness: 3/3
+oracle_text:
+  Haste
+  Warp {1}{R} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Haste, Warp

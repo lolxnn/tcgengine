@@ -1,0 +1,10 @@
+name: Cao Ren, Wei Commander
+oracle_id: 99cbc054-2757-4c07-ad04-9ac67dad4abc
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Creature — Human Soldier Warrior
+power/toughness: 3/3
+oracle_text:
+  Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  When Cao Ren enters, you lose 3 life.
+keywords: Horsemanship

@@ -1,0 +1,9 @@
+name: Zhang Fei, Fierce Warrior
+oracle_id: f3f815b8-75c6-40e0-9716-872f0f5c9d46
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Legendary Creature — Human Soldier Warrior
+power/toughness: 4/4
+oracle_text:
+  Vigilance; horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+keywords: Vigilance, Horsemanship

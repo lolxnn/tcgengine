@@ -1,0 +1,9 @@
+name: Tunneling Geopede
+oracle_id: 78cd6d20-033f-471f-a86e-59ec8307ae1f
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Insect
+power/toughness: 3/2
+oracle_text:
+  Landfall — Whenever a land you control enters, this creature deals 1 damage to each opponent.
+keywords: Landfall

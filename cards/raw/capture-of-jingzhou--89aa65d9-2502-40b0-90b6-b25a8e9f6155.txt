@@ -1,0 +1,7 @@
+name: Capture of Jingzhou
+oracle_id: 89aa65d9-2502-40b0-90b6-b25a8e9f6155
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Take an extra turn after this one.

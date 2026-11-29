@@ -1,0 +1,5 @@
+name: Prowling Serpopard
+oracle_id: 4bdfd718-f474-4223-88d8-7fa9fb0c86b4
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): A spell or ability that counters spells can still target a creature spell you control. When that spell or ability resolves, the creature spell won’t be countered, but any additional effects of that spell or ability will still happen.

@@ -1,0 +1,8 @@
+name: Promising Vein
+oracle_id: 861eb7d7-7616-4620-a4fd-4b8c3bf00dd1
+layout: normal
+mana_cost: 
+type_line: Land — Cave
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.

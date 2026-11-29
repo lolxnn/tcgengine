@@ -397,6 +397,11 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (win-game P)
         //: The player wins the game (104.2b), also if an opponent can't lose.
         "win-game" => Verb::WinGame(typed(0, &[Ty::Player], cx)?),
+        //: (lose-game P)
+        //: The player loses the game (104.3e) and leaves it (104.5, 800.4a); one who can't lose doesn't (101.2).
+        //: Several at once ("each opponent loses the game"): `(together (for-each p PLAYERS (lose-game p)))`,
+        //: one batch, so they lose together and, if no one is left, the game is a draw (104.4a).
+        "lose-game" => Verb::LoseGame(typed(0, &[Ty::Player], cx)?),
         //: (get-city-blessing P)
         //: The player gets the city's blessing for the rest of the game (702.131a).
         "get-city-blessing" => Verb::GetCityBlessing(typed(0, &[Ty::Player], cx)?),

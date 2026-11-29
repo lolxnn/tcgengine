@@ -1,0 +1,9 @@
+name: Lady Zhurong, Warrior Queen
+oracle_id: 531e6ffb-28e0-4e8e-ad88-2f3a243789cf
+layout: normal
+mana_cost: {4}{G}
+type_line: Legendary Creature — Human Soldier Warrior
+power/toughness: 4/3
+oracle_text:
+  Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+keywords: Horsemanship

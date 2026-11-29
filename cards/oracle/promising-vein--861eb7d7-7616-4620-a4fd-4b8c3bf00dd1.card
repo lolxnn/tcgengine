@@ -1,0 +1,11 @@
+(card "Promising Vein"
+  (oracle-id "861eb7d7-7616-4620-a4fd-4b8c3bf00dd1")
+  (types land)
+  (subtypes cave)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost {1} (tap) (sacrifice s (permanents (is this))))
+    (search c you library (and land (supertype basic)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

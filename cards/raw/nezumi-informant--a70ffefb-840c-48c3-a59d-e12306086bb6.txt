@@ -1,0 +1,8 @@
+name: Nezumi Informant
+oracle_id: a70ffefb-840c-48c3-a59d-e12306086bb6
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Rat Rogue
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, each opponent discards a card.

@@ -1,0 +1,8 @@
+name: Privileged Position
+oracle_id: abd62af0-c17d-4f62-af15-9ea83037b990
+layout: normal
+mana_cost: {2}{G/W}{G/W}{G/W}
+type_line: Enchantment
+oracle_text:
+  ({G/W} can be paid with either {G} or {W}.)
+  Other permanents you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)

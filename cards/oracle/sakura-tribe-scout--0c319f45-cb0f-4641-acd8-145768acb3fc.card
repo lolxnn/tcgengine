@@ -1,0 +1,10 @@
+(card "Sakura-Tribe Scout"
+  (oracle-id "0c319f45-cb0f-4641-acd8-145768acb3fc")
+  (cost {G})
+  (types creature)
+  (subtypes snake shaman scout)
+  (pt 1 1)
+  ; {T}: You may put a land card from your hand onto the battlefield.
+  (activated (cost (tap))
+    (choose c (cards-in you hand land) :by you :up-to 1)
+    (move c :to battlefield)))

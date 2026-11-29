@@ -1,0 +1,11 @@
+(card "Jaddi Offshoot"
+  (oracle-id "20faefbd-059c-4aae-81e3-31683bf9f7bf")
+  (cost {G})
+  (types creature)
+  (subtypes plant)
+  (pt 0 3)
+  ; Defender
+  (keyword defender)
+  ; Landfall — Whenever a land you control enters, you gain 1 life.
+  (triggered (enters x (and land (controlled-by you)))
+    (gain-life you 1)))

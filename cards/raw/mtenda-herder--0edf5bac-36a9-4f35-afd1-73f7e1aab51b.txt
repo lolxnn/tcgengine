@@ -1,0 +1,9 @@
+name: Mtenda Herder
+oracle_id: 0edf5bac-36a9-4f35-afd1-73f7e1aab51b
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Scout
+power/toughness: 1/1
+oracle_text:
+  Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+keywords: Flanking

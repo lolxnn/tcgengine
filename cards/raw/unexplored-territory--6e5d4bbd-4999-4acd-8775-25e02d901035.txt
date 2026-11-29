@@ -1,0 +1,8 @@
+name: Unexplored Territory
+oracle_id: 6e5d4bbd-4999-4acd-8775-25e02d901035
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.

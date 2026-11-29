@@ -1,0 +1,5 @@
+name: Facet Reader
+oracle_id: 7aefe7a9-d696-4e2e-b1a5-d041d9e4e213
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): You draw a card and discard a card all while Facet Reader’s ability is resolving. Nothing can happen between the two, and no player may choose to take actions.

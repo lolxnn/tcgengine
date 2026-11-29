@@ -1,0 +1,5 @@
+name: Wei Strike Force
+oracle_id: 002ad5fa-a20c-4d30-beef-401d89868d67
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Despite the similarities between horsemanship and flying, horsemanship doesn’t interact with flying or reach.

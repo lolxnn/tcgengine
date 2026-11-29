@@ -1,0 +1,10 @@
+(card "Hundred-Talon Kami"
+  (oracle-id "100b4440-c588-423e-93d2-23c9b595614d")
+  (cost {4}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Soulshift 4 (When this creature dies, you may return target Spirit card with mana value 4 or less from your graveyard to your hand.)
+  (keyword soulshift 4))

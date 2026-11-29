@@ -1,0 +1,10 @@
+name: Combat Courier
+oracle_id: 54d32245-c796-4e8e-b61e-c218e3902565
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Construct
+power/toughness: 1/1
+oracle_text:
+  {2}, Sacrifice this creature: Draw a card.
+  Unearth {U} ({U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+keywords: Unearth

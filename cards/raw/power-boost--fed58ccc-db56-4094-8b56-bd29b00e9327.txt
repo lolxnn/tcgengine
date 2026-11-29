@@ -1,0 +1,7 @@
+name: Power Boost
+oracle_id: fed58ccc-db56-4094-8b56-bd29b00e9327
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Creatures you control get +1/+0.

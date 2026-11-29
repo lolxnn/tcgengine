@@ -1,0 +1,10 @@
+(card "Farbog Revenant"
+  (oracle-id "6d32139f-839f-441b-930f-151816143142")
+  (cost {2}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 1 3)
+  ; Skulk (This creature can't be blocked by creatures with greater power.)
+  (keyword skulk)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink))

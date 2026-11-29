@@ -1,0 +1,10 @@
+name: Slinking Skirge
+oracle_id: 82875793-b264-4ceb-8525-ef3b6d086072
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Phyrexian Imp
+power/toughness: 2/1
+oracle_text:
+  Flying
+  {2}, Sacrifice this creature: Draw a card.
+keywords: Flying

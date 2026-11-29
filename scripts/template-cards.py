@@ -29,9 +29,10 @@ PLAIN = {'flying', 'trample', 'vigilance', 'haste', 'reach', 'first strike', 'do
          'defender', 'deathtouch', 'flash', 'menace', 'prowess', 'hexproof', 'shroud', 'indestructible',
          'swampwalk', 'forestwalk', 'islandwalk', 'mountainwalk', 'plainswalk', 'convoke', 'cascade',
          'changeling', 'wither', 'infect', 'exalted', 'intimidate', 'shadow', 'devoid', 'fear', 'persist',
-         'undying', 'storm', 'delve', 'battle cry', 'split second', 'mentor', 'soulbond', 'rebound'}
+         'undying', 'storm', 'delve', 'battle cry', 'split second', 'mentor', 'soulbond', 'rebound',
+         'flanking', 'horsemanship'}
 MANA = r'((?:\{(?:\d+|[WUBRGC]|[WUBRG2]/[WUBRG])\})+)'
-NUMBERED = ('toxic', 'bushido', 'annihilator', 'afterlife', 'crew', 'saddle')
+NUMBERED = ('toxic', 'bushido', 'annihilator', 'afterlife', 'crew', 'saddle', 'soulshift')
 MANA_ARG = ('cycling', 'madness', 'unearth', 'ninjutsu', 'evoke', 'dash', 'ward', 'morph', 'megamorph',
             'disguise', 'cumulative upkeep', 'flashback')
 COST_ARG = ('echo', 'blitz', 'foretell', 'plot')
@@ -84,7 +85,11 @@ def split(line):
 
 
 # Text or code that another ability of the same card completes (607): never reused alone.
-LINKED = re.compile(r'\b(chosen|exiled with|exiled cards?|noted|that color|that type|that name|the last)\b', re.I)
+# "The following ability" names the card's own next ability, and so does backup's (its reminder text,
+# which says so, is removed before matching): Scorn-Blade Berserker came out granting another backup
+# card's double strike (2026-11-30).
+LINKED = re.compile(
+    r'\b(chosen|exiled with|exiled cards?|noted|that color|that type|that name|the last|following|backup)\b', re.I)
 LINKED_CODE = re.compile(r'\((linked|chosen|remember|grant-own|hidden|exile-linked|noted)\b|\(additional-cost\b')
 
 

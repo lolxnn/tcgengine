@@ -1,0 +1,10 @@
+name: Experimental Aviator
+oracle_id: 47f221a4-b51a-46b9-a4fc-46bc8ec7ddd3
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Human Artificer
+power/toughness: 0/3
+oracle_text:
+  Flying
+  When this creature enters, create two 1/1 colorless Thopter artifact creature tokens with flying.
+keywords: Flying

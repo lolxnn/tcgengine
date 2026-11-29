@@ -1,0 +1,5 @@
+name: Red Herring
+oracle_id: f0ee45b5-697b-48f8-b1a6-cb3ae75e4a29
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If Red Herring can't attack for any reason (such as being tapped), then it doesn't attack. If there's a cost associated with having it attack, its controller isn't forced to pay that cost, so it doesn't have to attack in that case either.

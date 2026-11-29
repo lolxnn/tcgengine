@@ -1,0 +1,9 @@
+(card "Risky Research"
+  (oracle-id "47d52cd7-d72f-455f-aad3-70f08d54691f")
+  (cost {2}{B})
+  (types sorcery)
+  ; Surveil 2, then draw two cards. You lose 2 life. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  (spell
+    (surveil you 2)
+    (draw you 2)
+    (lose-life you 2)))

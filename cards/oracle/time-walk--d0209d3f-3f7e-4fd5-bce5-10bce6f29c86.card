@@ -1,0 +1,6 @@
+(card "Time Walk"
+  (oracle-id "d0209d3f-3f7e-4fd5-bce5-10bce6f29c86")
+  (cost {1}{U})
+  (types sorcery)
+  ; Take an extra turn after this one.
+  (spell (extra-turn you)))

@@ -1,0 +1,12 @@
+(card "Capashen Standard"
+  (oracle-id "75510429-41bb-409e-b6fe-04a8bb174c6b")
+  (cost {W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; {2}, Sacrifice this Aura: Draw a card.
+  (activated (cost {2} (sacrifice s (permanents (is this))))
+    (draw you 1)))

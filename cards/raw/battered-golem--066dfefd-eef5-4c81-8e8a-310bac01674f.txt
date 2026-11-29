@@ -1,0 +1,9 @@
+name: Battered Golem
+oracle_id: 066dfefd-eef5-4c81-8e8a-310bac01674f
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Golem
+power/toughness: 3/2
+oracle_text:
+  This creature doesn't untap during your untap step.
+  Whenever an artifact enters, you may untap this creature.

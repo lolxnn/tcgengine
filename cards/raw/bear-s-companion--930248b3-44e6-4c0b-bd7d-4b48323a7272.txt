@@ -1,0 +1,8 @@
+name: Bear's Companion
+oracle_id: 930248b3-44e6-4c0b-bd7d-4b48323a7272
+layout: normal
+mana_cost: {2}{G}{U}{R}
+type_line: Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, create a 4/4 green Bear creature token.

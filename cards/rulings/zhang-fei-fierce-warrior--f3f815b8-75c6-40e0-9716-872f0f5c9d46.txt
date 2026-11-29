@@ -1,0 +1,5 @@
+name: Zhang Fei, Fierce Warrior
+oracle_id: f3f815b8-75c6-40e0-9716-872f0f5c9d46
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Despite the similarities between horsemanship and flying, horsemanship doesn’t interact with flying or reach.

@@ -1,0 +1,10 @@
+(card "Thalakos Seer"
+  (oracle-id "1baec770-0785-4cbc-be18-83572fd8e9c1")
+  (cost {U}{U})
+  (types creature)
+  (subtypes thalakos wizard)
+  (pt 1 1)
+  ; Shadow (This creature can block or be blocked by only creatures with shadow.)
+  (keyword shadow)
+  ; When this creature leaves the battlefield, draw a card.
+  (triggered (moves x (is this) :from battlefield) (draw you 1)))

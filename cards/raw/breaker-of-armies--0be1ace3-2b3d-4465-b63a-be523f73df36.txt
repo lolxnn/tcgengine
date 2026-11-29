@@ -1,0 +1,8 @@
+name: Breaker of Armies
+oracle_id: 0be1ace3-2b3d-4465-b63a-be523f73df36
+layout: normal
+mana_cost: {8}
+type_line: Creature — Eldrazi
+power/toughness: 10/8
+oracle_text:
+  All creatures able to block this creature do so.

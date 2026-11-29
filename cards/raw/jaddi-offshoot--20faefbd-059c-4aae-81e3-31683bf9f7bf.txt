@@ -1,0 +1,10 @@
+name: Jaddi Offshoot
+oracle_id: 20faefbd-059c-4aae-81e3-31683bf9f7bf
+layout: normal
+mana_cost: {G}
+type_line: Creature — Plant
+power/toughness: 0/3
+oracle_text:
+  Defender
+  Landfall — Whenever a land you control enters, you gain 1 life.
+keywords: Defender, Landfall

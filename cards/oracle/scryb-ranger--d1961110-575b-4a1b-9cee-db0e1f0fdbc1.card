@@ -1,0 +1,15 @@
+(card "Scryb Ranger"
+  (oracle-id "d1961110-575b-4a1b-9cee-db0e1f0fdbc1")
+  (cost {1}{G})
+  (types creature)
+  (subtypes faerie ranger)
+  (pt 1 1)
+  ; Flash
+  (keyword flash)
+  ; Flying, protection from blue
+  (keyword flying)
+  (static (affect this (protection (color blue))))
+  ; Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.
+  (activated (cost (return-to-hand r (permanents (and (subtype forest) (controlled-by you))))) :once-each-turn
+    (target t creature-permanent)
+    (untap t)))

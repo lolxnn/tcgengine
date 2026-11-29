@@ -1,0 +1,10 @@
+(card "Dalek Squadron"
+  (oracle-id "18ae6be7-cfb6-42e3-a04e-99e9c1471ecd")
+  (cost {2}{B})
+  (types artifact creature)
+  (subtypes dalek)
+  (pt 3 3)
+  ; Menace
+  (keyword menace)
+  ; Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+  (keyword myriad))

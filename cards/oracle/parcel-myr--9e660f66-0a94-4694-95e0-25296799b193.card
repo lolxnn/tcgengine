@@ -1,0 +1,9 @@
+(card "Parcel Myr"
+  (oracle-id "9e660f66-0a94-4694-95e0-25296799b193")
+  (cost {1}{U})
+  (types artifact creature)
+  (subtypes clue myr)
+  (pt 2 1)
+  ; {2}, Sacrifice this creature: Draw a card.
+  (activated (cost {2} (sacrifice s (permanents (is this))))
+    (draw you 1)))

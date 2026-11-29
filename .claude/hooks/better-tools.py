@@ -15,7 +15,7 @@ import re
 import sys
 
 SEARCH = re.compile(
-    r"\b(rg|grep)\b[^|;&]*(\.rs\b|\.tsx?\b|\.mjs\b|\.py\b|-t\s*(rust|ts|js|py)\b|--type[= ](rust|ts|js|py)\b"
+    r"(?<![\w-])(rg|grep)\b[^|;&]*(\.rs\b|\.tsx?\b|\.mjs\b|\.py\b|-t\s*(rust|ts|js|py)\b|--type[= ](rust|ts|js|py)\b"
     r"|crates/|web/src/(lib|net|routes)|scripts/)"
 )
 SHELL_FILE = re.compile(

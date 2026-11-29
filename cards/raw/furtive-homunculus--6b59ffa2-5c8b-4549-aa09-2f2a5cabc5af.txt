@@ -1,0 +1,9 @@
+name: Furtive Homunculus
+oracle_id: 6b59ffa2-5c8b-4549-aa09-2f2a5cabc5af
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Homunculus
+power/toughness: 2/1
+oracle_text:
+  Skulk (This creature can't be blocked by creatures with greater power.)
+keywords: Skulk

@@ -1,0 +1,11 @@
+(card "Enraged Giant"
+  (oracle-id "dbf4e56e-57dd-4f41-95a9-8b9b096274ec")
+  (cost {5}{R})
+  (types creature)
+  (subtypes giant)
+  (pt 4 4)
+  ; Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  (keyword improvise)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste))

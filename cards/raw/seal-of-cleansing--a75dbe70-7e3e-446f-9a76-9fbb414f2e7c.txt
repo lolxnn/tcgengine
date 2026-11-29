@@ -1,0 +1,7 @@
+name: Seal of Cleansing
+oracle_id: a75dbe70-7e3e-446f-9a76-9fbb414f2e7c
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  Sacrifice this enchantment: Destroy target artifact or enchantment.

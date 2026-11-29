@@ -1,0 +1,6 @@
+name: Forked-Branch Garami
+oracle_id: c918baa5-0e7c-4df2-8567-64a7fbef4df8
+source: Scryfall rulings API
+
+- 2005-02-01 (wotc): Each soulshift ability can return one Spirit, or both abilities can attempt to return just one Spirit (causing the second ability to be countered).
+- 2005-02-01 (wotc): Forked-Branch Garami is special in that it has two soulshift abilities. When it is put into a graveyard from the battlefield, both soulshift abilities trigger.

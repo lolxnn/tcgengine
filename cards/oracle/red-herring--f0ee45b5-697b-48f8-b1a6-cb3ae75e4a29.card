@@ -1,0 +1,13 @@
+(card "Red Herring"
+  (oracle-id "f0ee45b5-697b-48f8-b1a6-cb3ae75e4a29")
+  (cost {1}{R})
+  (types artifact creature)
+  (subtypes clue fish)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack)))
+  ; {2}, Sacrifice this creature: Draw a card.
+  (activated (cost {2} (sacrifice s (permanents (is this))))
+    (draw you 1)))

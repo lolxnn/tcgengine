@@ -1,0 +1,7 @@
+(card "Cunning Evasion"
+  (oracle-id "3e56606d-562e-4c77-9769-213997fea28e")
+  (cost {1}{U})
+  (types enchantment)
+  ; Whenever a creature you control becomes blocked, you may return it to its owner's hand.
+  (triggered (becomes-blocked a (and creature (controlled-by you)))
+    (may :by you (move a :to hand))))

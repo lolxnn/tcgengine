@@ -1,0 +1,8 @@
+(card "Wei Strike Force"
+  (oracle-id "002ad5fa-a20c-4d30-beef-401d89868d67")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 1)
+  ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword horsemanship))

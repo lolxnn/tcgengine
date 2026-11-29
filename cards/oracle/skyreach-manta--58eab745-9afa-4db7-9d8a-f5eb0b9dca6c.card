@@ -1,0 +1,10 @@
+(card "Skyreach Manta"
+  (oracle-id "58eab745-9afa-4db7-9d8a-f5eb0b9dca6c")
+  (cost {5})
+  (types artifact creature)
+  (subtypes fish)
+  (pt 0 0)
+  ; Sunburst (This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.)
+  (keyword sunburst)
+  ; Flying
+  (keyword flying))

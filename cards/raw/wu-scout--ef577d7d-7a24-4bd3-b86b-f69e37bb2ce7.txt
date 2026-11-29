@@ -1,0 +1,10 @@
+name: Wu Scout
+oracle_id: ef577d7d-7a24-4bd3-b86b-f69e37bb2ce7
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Soldier Scout
+power/toughness: 1/1
+oracle_text:
+  Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  When this creature enters, look at target opponent's hand.
+keywords: Horsemanship

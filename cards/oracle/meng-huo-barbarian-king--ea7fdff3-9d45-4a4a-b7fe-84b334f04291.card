@@ -1,0 +1,9 @@
+(card "Meng Huo, Barbarian King"
+  (oracle-id "ea7fdff3-9d45-4a4a-b7fe-84b334f04291")
+  (cost {3}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human barbarian soldier)
+  (pt 4 4)
+  ; Other green creatures you control get +1/+1.
+  (static (affect (permanents (and creature (color green) other (controlled-by you))) (modify-pt 1 1))))

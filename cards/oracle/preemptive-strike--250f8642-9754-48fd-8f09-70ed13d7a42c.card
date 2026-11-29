@@ -1,0 +1,8 @@
+(card "Preemptive Strike"
+  (oracle-id "250f8642-9754-48fd-8f09-70ed13d7a42c")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target creature spell.
+  (spell
+    (target s (spells creature))
+    (counter s)))

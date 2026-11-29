@@ -1,0 +1,9 @@
+name: Spell Snip
+oracle_id: cfdae813-7241-4f6c-99f0-c772af34af91
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell unless its controller pays {1}.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

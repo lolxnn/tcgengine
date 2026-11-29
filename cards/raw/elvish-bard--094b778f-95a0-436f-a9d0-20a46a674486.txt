@@ -1,0 +1,8 @@
+name: Elvish Bard
+oracle_id: 094b778f-95a0-436f-a9d0-20a46a674486
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Elf Shaman Bard
+power/toughness: 2/4
+oracle_text:
+  All creatures able to block this creature do so.

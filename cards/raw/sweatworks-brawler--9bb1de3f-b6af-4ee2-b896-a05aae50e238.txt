@@ -1,0 +1,10 @@
+name: Sweatworks Brawler
+oracle_id: 9bb1de3f-b6af-4ee2-b896-a05aae50e238
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Artificer
+power/toughness: 3/3
+oracle_text:
+  Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  Menace
+keywords: Improvise, Menace

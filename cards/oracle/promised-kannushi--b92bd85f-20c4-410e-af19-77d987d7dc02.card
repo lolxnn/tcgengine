@@ -1,0 +1,8 @@
+(card "Promised Kannushi"
+  (oracle-id "b92bd85f-20c4-410e-af19-77d987d7dc02")
+  (cost {G})
+  (types creature)
+  (subtypes human druid)
+  (pt 1 1)
+  ; Soulshift 7 (When this creature dies, you may return target Spirit card with mana value 7 or less from your graveyard to your hand.)
+  (keyword soulshift 7))

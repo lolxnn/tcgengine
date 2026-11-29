@@ -1,0 +1,6 @@
+name: Illusory Ambusher
+oracle_id: ad3add32-cb87-4cd4-8c36-a737a897a8c8
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): Creatures may be dealt damage greater than their toughness. For example, if a source deals 5 damage to Illusory Ambusher, you'll draw five cards.
+- 2017-11-17 (wotc): If Illusory Ambusher blocks a creature with trample, that creature's controller can assign any amount of damage from 1 to that creature's power to Illusory Ambusher. Excess damage doesn't have to be assigned to the defending player.

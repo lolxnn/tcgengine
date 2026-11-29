@@ -1,0 +1,10 @@
+(card "Lu Bu, Master-at-Arms"
+  (oracle-id "ff959f1f-0982-4761-a6b0-3044dff1d617")
+  (cost {5}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier warrior)
+  (pt 4 3)
+  ; Haste; horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword haste)
+  (keyword horsemanship))

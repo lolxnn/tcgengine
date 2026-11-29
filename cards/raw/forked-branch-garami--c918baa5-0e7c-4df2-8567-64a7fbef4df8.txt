@@ -1,0 +1,9 @@
+name: Forked-Branch Garami
+oracle_id: c918baa5-0e7c-4df2-8567-64a7fbef4df8
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Spirit
+power/toughness: 4/4
+oracle_text:
+  Soulshift 4, soulshift 4 (When this creature dies, you may return up to two target Spirit cards with mana value 4 or less from your graveyard to your hand.)
+keywords: Soulshift

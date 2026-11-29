@@ -98,6 +98,8 @@ pub enum LossReason {
     EmptyLibrary,
     /// 704.5c
     Poison,
+    /// 104.3e: an effect says the player loses the game.
+    Effect,
     /// 903.10a, 704.6c: 21 or more combat damage from one commander. (The number is encoded.)
     CommanderDamage = 5,
 }

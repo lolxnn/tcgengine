@@ -1,0 +1,10 @@
+(card "Germinating Wurm"
+  (oracle-id "8735c62d-1508-4bdc-a5d0-f7c68d892a5e")
+  (cost {4}{G})
+  (types creature)
+  (subtypes plant wurm)
+  (pt 5 5)
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2))
+  ; Warp {1}{G} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+  (keyword warp (cost {1}{G})))

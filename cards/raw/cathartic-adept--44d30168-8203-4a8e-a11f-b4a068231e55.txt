@@ -1,0 +1,9 @@
+name: Cathartic Adept
+oracle_id: 44d30168-8203-4a8e-a11f-b4a068231e55
+layout: normal
+mana_cost: {U}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  {T}: Target player mills a card.
+keywords: Mill

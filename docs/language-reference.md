@@ -14,7 +14,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Abilities | 6 | 0 |
 | Rules of a static ability or an effect | 12 | 0 |
 | Statements: targets, choices, control flow | 24 | 0 |
-| Verbs: statements that change the game | 61 | 0 |
+| Verbs: statements that change the game | 62 | 0 |
 | Cost parts | 16 | 0 |
 | Expressions | 87 | 0 |
 | Predicates | 70 | 0 |
@@ -640,6 +640,12 @@ Records that the player performed that keyword action, for "whenever you scry" t
 `(look-at P OBJECTS)`
 
 The player looks at them (701.20e).
+
+### `lose-game`
+
+`(lose-game P)`
+
+The player loses the game (104.3e) and leaves it (104.5, 800.4a); one who can't lose doesn't (101.2). Several at once ("each opponent loses the game"): `(together (for-each p PLAYERS (lose-game p)))`, one batch, so they lose together and, if no one is left, the game is a draw (104.4a).
 
 ### `lose-life`
 

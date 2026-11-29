@@ -1,0 +1,5 @@
+name: Rabid Wombat
+oracle_id: c886eeb5-f86f-48c8-9adb-af13015972b1
+source: Scryfall rulings API
+
+- 2005-08-01 (wotc): If an Aura is removed from the Wombat, its power and toughness change immediately.

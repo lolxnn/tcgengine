@@ -1,0 +1,10 @@
+(card "Essence Fracture"
+  (oracle-id "31a49fb9-1081-46c3-a352-0444869afdc9")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Return two target creatures to their owners' hands.
+  (spell
+    (target t creature-permanent :count 2)
+    (move t :to hand))
+  ; Cycling {2}{U} ({2}{U}, Discard this card: Draw a card.)
+  (keyword cycling {2}{U}))

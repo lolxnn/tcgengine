@@ -1,0 +1,10 @@
+(card "Arc Reactor"
+  (oracle-id "55f7b005-31ea-4865-a8f3-460d15bed795")
+  (cost {5})
+  (types artifact)
+  ; Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  (keyword improvise)
+  ; This artifact enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {C}{C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C}{C})))

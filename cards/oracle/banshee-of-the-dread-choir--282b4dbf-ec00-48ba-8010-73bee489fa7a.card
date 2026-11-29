@@ -1,0 +1,12 @@
+(card "Banshee of the Dread Choir"
+  (oracle-id "282b4dbf-ec00-48ba-8010-73bee489fa7a")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 4)
+  ; Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+  (keyword myriad)
+  ; Whenever this creature deals combat damage to a player, that player discards a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (choose d (cards-in p hand) :by p :hidden)
+    (discard d)))

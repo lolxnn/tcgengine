@@ -1,0 +1,12 @@
+(card "Cackling Fiend"
+  (oracle-id "2029954b-6fa7-40d7-bb19-d7534c62be5d")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 1)
+  ; When this creature enters, each opponent discards a card.
+  (triggered (enters x (is this))
+    (together
+      (for-each p (opponents)
+        (choose d (cards-in p hand) :by p :hidden)
+        (discard d)))))

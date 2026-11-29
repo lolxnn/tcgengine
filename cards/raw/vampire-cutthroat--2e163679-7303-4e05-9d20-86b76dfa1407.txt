@@ -1,0 +1,10 @@
+name: Vampire Cutthroat
+oracle_id: 2e163679-7303-4e05-9d20-86b76dfa1407
+layout: normal
+mana_cost: {B}
+type_line: Creature — Vampire Rogue
+power/toughness: 1/1
+oracle_text:
+  Skulk (This creature can't be blocked by creatures with greater power.)
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Lifelink, Skulk

@@ -1,0 +1,8 @@
+name: Soothsayer Adept
+oracle_id: 29723d39-aaca-48fd-ba4a-14931e4483e9
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 1/3
+oracle_text:
+  {1}{U}, {T}: Draw a card, then discard a card.

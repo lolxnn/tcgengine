@@ -1,0 +1,14 @@
+(card "Ripclaw Wrangler"
+  (oracle-id "6b2ffdb8-3681-4d64-ac03-8c860082e60e")
+  (cost {3}{B})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 4 3)
+  ; When this Vehicle enters, each opponent discards a card.
+  (triggered (enters x (is this))
+    (together
+      (for-each p (opponents)
+        (choose d (cards-in p hand) :by p :hidden)
+        (discard d))))
+  ; Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 2))

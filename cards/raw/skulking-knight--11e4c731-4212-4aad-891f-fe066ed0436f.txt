@@ -1,0 +1,10 @@
+name: Skulking Knight
+oracle_id: 11e4c731-4212-4aad-891f-fe066ed0436f
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Knight
+power/toughness: 3/3
+oracle_text:
+  Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  When this creature becomes the target of a spell or ability, sacrifice it.
+keywords: Flanking

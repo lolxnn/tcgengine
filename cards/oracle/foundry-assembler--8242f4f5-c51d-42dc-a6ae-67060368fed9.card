@@ -1,0 +1,8 @@
+(card "Foundry Assembler"
+  (oracle-id "8242f4f5-c51d-42dc-a6ae-67060368fed9")
+  (cost {5})
+  (types artifact creature)
+  (subtypes assembly-worker)
+  (pt 3 3)
+  ; Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  (keyword improvise))

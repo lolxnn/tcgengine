@@ -1,0 +1,10 @@
+name: Hundred-Talon Kami
+oracle_id: 100b4440-c588-423e-93d2-23c9b595614d
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Spirit
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Soulshift 4 (When this creature dies, you may return target Spirit card with mana value 4 or less from your graveyard to your hand.)
+keywords: Flying, Soulshift

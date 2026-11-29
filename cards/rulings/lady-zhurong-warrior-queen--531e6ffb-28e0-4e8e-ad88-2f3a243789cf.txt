@@ -1,0 +1,5 @@
+name: Lady Zhurong, Warrior Queen
+oracle_id: 531e6ffb-28e0-4e8e-ad88-2f3a243789cf
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Despite the similarities between horsemanship and flying, horsemanship doesn’t interact with flying or reach.

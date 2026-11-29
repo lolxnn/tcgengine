@@ -1,0 +1,10 @@
+(card "Bone to Ash"
+  (oracle-id "31be5bf4-9950-456c-8365-74b48e132ef5")
+  (cost {2}{U}{U})
+  (types instant)
+  ; Counter target creature spell.
+  ; Draw a card.
+  (spell
+    (target s (spells creature))
+    (counter s)
+    (draw you 1)))

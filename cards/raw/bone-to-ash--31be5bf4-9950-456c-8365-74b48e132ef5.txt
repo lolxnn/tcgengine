@@ -1,0 +1,8 @@
+name: Bone to Ash
+oracle_id: 31be5bf4-9950-456c-8365-74b48e132ef5
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target creature spell.
+  Draw a card.

@@ -1,0 +1,5 @@
+name: Black Waltz No. 3
+oracle_id: 9c84c681-40c1-4ff3-86e6-48b4ab7491e5
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Black Waltz No. 3's last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.

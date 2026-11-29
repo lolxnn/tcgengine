@@ -1,0 +1,9 @@
+name: Zephyr Scribe
+oracle_id: a1841bcc-738e-4f4b-a88f-571a93c59ad7
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Monk
+power/toughness: 2/1
+oracle_text:
+  {U}, {T}: Draw a card, then discard a card.
+  Whenever you cast a noncreature spell, untap this creature.

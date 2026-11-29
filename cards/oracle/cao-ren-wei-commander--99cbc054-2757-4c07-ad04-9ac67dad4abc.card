@@ -1,0 +1,11 @@
+(card "Cao Ren, Wei Commander"
+  (oracle-id "99cbc054-2757-4c07-ad04-9ac67dad4abc")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier warrior)
+  (pt 3 3)
+  ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword horsemanship)
+  ; When Cao Ren enters, you lose 3 life.
+  (triggered (enters e (is this)) (lose-life you 3)))

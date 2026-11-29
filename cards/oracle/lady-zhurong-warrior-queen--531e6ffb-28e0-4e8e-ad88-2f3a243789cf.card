@@ -1,0 +1,9 @@
+(card "Lady Zhurong, Warrior Queen"
+  (oracle-id "531e6ffb-28e0-4e8e-ad88-2f3a243789cf")
+  (cost {4}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier warrior)
+  (pt 4 3)
+  ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword horsemanship))

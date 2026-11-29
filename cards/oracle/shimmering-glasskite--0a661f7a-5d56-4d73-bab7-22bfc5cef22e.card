@@ -1,0 +1,10 @@
+(card "Shimmering Glasskite"
+  (oracle-id "0a661f7a-5d56-4d73-bab7-22bfc5cef22e")
+  (cost {3}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or ability.
+  (triggered (becomes-target t (is this) :by (s any)) :nth 1 (counter s)))

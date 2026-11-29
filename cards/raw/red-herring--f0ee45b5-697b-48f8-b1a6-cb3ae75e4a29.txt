@@ -1,0 +1,11 @@
+name: Red Herring
+oracle_id: f0ee45b5-697b-48f8-b1a6-cb3ae75e4a29
+layout: normal
+mana_cost: {1}{R}
+type_line: Artifact Creature — Clue Fish
+power/toughness: 2/2
+oracle_text:
+  Haste
+  This creature attacks each combat if able.
+  {2}, Sacrifice this creature: Draw a card.
+keywords: Haste

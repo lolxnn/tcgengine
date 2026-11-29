@@ -1,0 +1,7 @@
+name: Cunning Evasion
+oracle_id: 3e56606d-562e-4c77-9769-213997fea28e
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control becomes blocked, you may return it to its owner's hand.

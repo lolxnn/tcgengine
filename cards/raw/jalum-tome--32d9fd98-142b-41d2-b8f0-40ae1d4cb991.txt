@@ -1,0 +1,7 @@
+name: Jalum Tome
+oracle_id: 32d9fd98-142b-41d2-b8f0-40ae1d4cb991
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Book
+oracle_text:
+  {2}, {T}: Draw a card, then discard a card.

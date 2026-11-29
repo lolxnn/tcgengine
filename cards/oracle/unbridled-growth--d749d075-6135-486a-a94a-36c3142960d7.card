@@ -1,0 +1,13 @@
+(card "Unbridled Growth"
+  (oracle-id "d749d075-6135-486a-a94a-36c3142960d7")
+  (cost {G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; Enchanted land has "{T}: Add one mana of any color."
+  (static (affect (enchanted)
+    (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G))))))
+  ; Sacrifice this Aura: Draw a card.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (draw you 1)))

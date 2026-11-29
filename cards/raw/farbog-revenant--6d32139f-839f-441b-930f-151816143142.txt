@@ -1,0 +1,10 @@
+name: Farbog Revenant
+oracle_id: 6d32139f-839f-441b-930f-151816143142
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Spirit
+power/toughness: 1/3
+oracle_text:
+  Skulk (This creature can't be blocked by creatures with greater power.)
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Lifelink, Skulk

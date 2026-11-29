@@ -1,0 +1,8 @@
+(card "Goblin Spy"
+  (oracle-id "5f1e8aa2-6b85-4e2e-92e4-876470447d6f")
+  (cost {R})
+  (types creature)
+  (subtypes goblin rogue)
+  (pt 1 1)
+  ; Play with the top card of your library revealed.
+  (static (affect you (reveal-top))))

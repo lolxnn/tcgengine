@@ -1,0 +1,10 @@
+(card "Femeref Knight"
+  (oracle-id "4365521e-996d-4eca-bbc9-b0988fa973ae")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (keyword flanking)
+  ; {W}: This creature gains vigilance until end of turn.
+  (activated (cost {W}) (effect :end-of-turn (affect this (add-ability (keyword vigilance))))))
