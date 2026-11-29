@@ -1,0 +1,6 @@
+name: Volatile Fault
+oracle_id: 95c44f28-f7fa-4785-83b9-0d81be0db0c8
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If Volatile Fault's ability resolves, the target nonbasic land's controller gets to search for a basic land card even if the land wasn't destroyed by Volatile Fault's ability. This may happen because the land has indestructible. In this case, you'll still create a Treasure token.
+- 2023-11-10 (wotc): If the target of Volatile Fault's last ability is illegal as the ability tries to resolve, it won't resolve and none of its effects will happen. You won't create a Treasure token.

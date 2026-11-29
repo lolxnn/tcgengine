@@ -1,0 +1,9 @@
+name: Memorial to Folly
+oracle_id: 2bc38f14-0314-4351-8138-e2b8bf041404
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B}.
+  {2}{B}, {T}, Sacrifice this land: Return target creature card from your graveyard to your hand.

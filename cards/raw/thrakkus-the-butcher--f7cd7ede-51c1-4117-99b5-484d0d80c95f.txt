@@ -1,0 +1,10 @@
+name: Thrakkus the Butcher
+oracle_id: f7cd7ede-51c1-4117-99b5-484d0d80c95f
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Legendary Creature — Dragon Peasant
+power/toughness: 3/4
+oracle_text:
+  Trample
+  Whenever Thrakkus attacks, double the power of each Dragon you control until end of turn.
+keywords: Trample, Double

@@ -1,0 +1,8 @@
+name: Chief of the Foundry
+oracle_id: 4fdfa41a-75a5-4b36-8c9e-083e26d137e2
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Construct
+power/toughness: 2/3
+oracle_text:
+  Other artifact creatures you control get +1/+1.

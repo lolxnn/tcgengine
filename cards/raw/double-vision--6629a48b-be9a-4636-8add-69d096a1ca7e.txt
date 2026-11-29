@@ -1,0 +1,7 @@
+name: Double Vision
+oracle_id: 6629a48b-be9a-4636-8add-69d096a1ca7e
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast your first instant or sorcery spell each turn, copy that spell. You may choose new targets for the copy.

@@ -1,0 +1,9 @@
+(card "Tectonic Hazard"
+  (oracle-id "9097243a-39fa-4e18-8316-c0e57699c783")
+  (cost {R})
+  (types sorcery)
+  ; Tectonic Hazard deals 1 damage to each opponent and each creature they control.
+  (spell
+    (together
+      (for-each p (opponents) (damage this 1 p))
+      (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this 1 c)))))

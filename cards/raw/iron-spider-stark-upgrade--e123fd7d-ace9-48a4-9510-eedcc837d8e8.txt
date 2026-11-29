@@ -1,0 +1,11 @@
+name: Iron Spider, Stark Upgrade
+oracle_id: e123fd7d-ace9-48a4-9510-eedcc837d8e8
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact Creature — Spider Hero
+power/toughness: 2/3
+oracle_text:
+  Vigilance
+  {T}: Put a +1/+1 counter on each artifact creature and/or Vehicle you control.
+  {2}, Remove two +1/+1 counters from among artifacts you control: Draw a card.
+keywords: Vigilance

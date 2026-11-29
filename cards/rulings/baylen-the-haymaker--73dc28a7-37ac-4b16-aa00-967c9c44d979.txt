@@ -1,0 +1,6 @@
+name: Baylen, the Haymaker
+oracle_id: 73dc28a7-37ac-4b16-aa00-967c9c44d979
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Baylen's first ability is a mana ability. It doesn't use the stack and can't be responded to.
+- 2024-07-26 (wotc): You may tap any untapped tokens you control to activate Baylen's abilities, including creature tokens that entered this turn, even if they don't have haste.

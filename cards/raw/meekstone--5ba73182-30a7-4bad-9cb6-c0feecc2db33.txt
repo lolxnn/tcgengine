@@ -1,0 +1,7 @@
+name: Meekstone
+oracle_id: 5ba73182-30a7-4bad-9cb6-c0feecc2db33
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  Creatures with power 3 or greater don't untap during their controllers' untap steps.

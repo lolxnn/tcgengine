@@ -1,0 +1,6 @@
+name: Ultima, Origin of Oblivion
+oracle_id: baa337ce-edc6-4ee5-a898-68e9dbb4ab93
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): The affected land keeps any other card types (such as artifact) and supertypes (such as basic or legendary) when it loses its land types.
+- 2025-06-06 (wotc): Ultima's last ability is a triggered mana ability. It doesn't use the stack and can't be responded to.

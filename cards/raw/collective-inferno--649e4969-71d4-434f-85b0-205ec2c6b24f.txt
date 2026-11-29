@@ -1,0 +1,10 @@
+name: Collective Inferno
+oracle_id: 649e4969-71d4-434f-85b0-205ec2c6b24f
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Enchantment
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  As this enchantment enters, choose a creature type.
+  Double all damage that sources you control of the chosen type would deal.
+keywords: Double, Convoke

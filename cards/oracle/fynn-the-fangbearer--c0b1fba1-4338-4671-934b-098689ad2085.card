@@ -1,0 +1,12 @@
+(card "Fynn, the Fangbearer"
+  (oracle-id "c0b1fba1-4338-4671-934b-098689ad2085")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 1 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever a creature you control with deathtouch deals combat damage to a player, that player gets two poison counters.
+  (triggered (dealt-damage :source (s (and creature (has deathtouch) (controlled-by you))) :to-player (p (players)) :combat)
+    (put-counters p poison 2)))

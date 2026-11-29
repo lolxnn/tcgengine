@@ -1,0 +1,11 @@
+name: Domri, Anarch of Bolas
+oracle_id: afc2269c-d3b5-487d-9445-800c7a8e526b
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Legendary Planeswalker — Domri
+loyalty: 3
+oracle_text:
+  Creatures you control get +1/+0.
+  +1: Add {R} or {G}. Creature spells you cast this turn can't be countered.
+  −2: Target creature you control fights target creature you don't control.
+keywords: Fight

@@ -1,0 +1,10 @@
+name: Overgrown Battlement
+oracle_id: 585f62dc-4461-42f1-a3a4-b19a1e550d2d
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Wall
+power/toughness: 0/4
+oracle_text:
+  Defender
+  {T}: Add {G} for each creature you control with defender.
+keywords: Defender

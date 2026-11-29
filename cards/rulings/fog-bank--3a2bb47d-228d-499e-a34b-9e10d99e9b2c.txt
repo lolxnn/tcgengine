@@ -1,0 +1,5 @@
+name: Fog Bank
+oracle_id: 3a2bb47d-228d-499e-a34b-9e10d99e9b2c
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Fog Bank's prevention effect isn't considered while assigning combat damage from a creature with trample. For example, if it blocks a 5/5 creature with trample, that creature's controller must assign 2 of that creature's combat damage to Fog Bank and the remainder can be assigned to the defending player, planeswalker, or battle.

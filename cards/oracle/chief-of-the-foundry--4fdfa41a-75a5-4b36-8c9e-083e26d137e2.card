@@ -1,0 +1,8 @@
+(card "Chief of the Foundry"
+  (oracle-id "4fdfa41a-75a5-4b36-8c9e-083e26d137e2")
+  (cost {3})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 2 3)
+  ; Other artifact creatures you control get +1/+1.
+  (static (affect (permanents (and artifact creature other (controlled-by you))) (modify-pt 1 1))))

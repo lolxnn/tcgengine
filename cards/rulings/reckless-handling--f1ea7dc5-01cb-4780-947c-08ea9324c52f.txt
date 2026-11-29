@@ -1,0 +1,6 @@
+name: Reckless Handling
+oracle_id: f1ea7dc5-01cb-4780-947c-08ea9324c52f
+source: Scryfall rulings API
+
+- 2023-05-12 (wotc): You can't do anything between putting the artifact card you found in your hand and discarding. You may end up discarding that card. But hey, if you do, 2 damage!
+- 2023-05-12 (wotc): You discard a card at random even if you didn't find an artifact card in your library.

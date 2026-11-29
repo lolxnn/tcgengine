@@ -1,0 +1,29 @@
+(card "Venat, Heart of Hydaelyn"
+  (oracle-id "2e5adbcf-6b5c-4ded-a339-8757040ef878")
+  (cost {1}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder wizard)
+  (pt 3 3)
+  ; Whenever you cast a legendary spell, draw a card. This ability triggers only once each turn.
+  (triggered (casts s (supertype legendary) :by you) :once-each-turn
+    (draw you 1))
+  ; Hero's Sundering — {7}, {T}: Exile target nonland permanent. Transform Venat. Activate only as a sorcery.
+  (activated (cost {7} (tap)) :sorcery
+    (target t (permanents (not land)))
+    (exile t)
+    (transform this))
+  (back-face "Hydaelyn, the Mothercrystal"
+    (supertypes legendary)
+    (types creature)
+    (subtypes god)
+    (colors white)
+    (pt 4 4)
+    ; Indestructible
+    (keyword indestructible)
+    ; Blessing of Light — At the beginning of combat on your turn, put a +1/+1 counter on another target creature you control. Until your next turn, it gains indestructible. If that creature is legendary, draw a card.
+    (triggered (step-begins beginning-of-combat :of you)
+      (target t (permanents (and creature other (controlled-by you))))
+      (put-counters t +1/+1 1)
+      (effect :until-your-next-turn (affect t (add-ability (keyword indestructible))))
+      (if (holds t (supertype legendary)) (draw you 1)))))

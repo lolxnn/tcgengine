@@ -1,0 +1,13 @@
+(card "Dina, Soul Steeper"
+  (oracle-id "2121bcb4-f5fe-447f-9112-c7e5b5c45baf")
+  (cost {B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dryad druid)
+  (pt 1 3)
+  ; Whenever you gain life, each opponent loses 1 life.
+  (triggered (gains-life p you) (together (for-each o (opponents) (lose-life o 1))))
+  ; {1}, Sacrifice another creature: Dina gets +X/+0 until end of turn, where X is the sacrificed creature's power.
+  (activated (cost {1} (sacrifice c (permanents (and creature other (controlled-by you)))))
+    (let n (power c))
+    (effect :end-of-turn (affect this (modify-pt n 0)))))

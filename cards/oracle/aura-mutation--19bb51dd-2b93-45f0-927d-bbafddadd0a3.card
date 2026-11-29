@@ -1,0 +1,11 @@
+(card "Aura Mutation"
+  (oracle-id "19bb51dd-2b93-45f0-927d-bbafddadd0a3")
+  (cost {G}{W})
+  (types instant)
+  ; Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that enchantment's mana value.
+  ; (X is read from the enchantment's last known information once it is destroyed, 608.2h.)
+  (spell
+    (target t (permanents enchantment))
+    (destroy t)
+    (create-tokens (mana-value t)
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

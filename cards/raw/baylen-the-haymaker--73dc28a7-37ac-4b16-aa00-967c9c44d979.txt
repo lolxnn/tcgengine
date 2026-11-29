@@ -1,0 +1,10 @@
+name: Baylen, the Haymaker
+oracle_id: 73dc28a7-37ac-4b16-aa00-967c9c44d979
+layout: normal
+mana_cost: {R}{G}{W}
+type_line: Legendary Creature — Rabbit Warrior
+power/toughness: 4/3
+oracle_text:
+  Tap two untapped tokens you control: Add one mana of any color.
+  Tap three untapped tokens you control: Draw a card.
+  Tap four untapped tokens you control: Put three +1/+1 counters on Baylen. It gains trample until end of turn.

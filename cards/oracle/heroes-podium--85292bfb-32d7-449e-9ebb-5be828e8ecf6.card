@@ -1,0 +1,20 @@
+(card "Heroes' Podium"
+  (oracle-id "85292bfb-32d7-449e-9ebb-5be828e8ecf6")
+  (cost {5})
+  (supertypes legendary)
+  (types artifact)
+  ; Each legendary creature you control gets +1/+1 for each other legendary creature you control.
+  (static (affect (permanents (and creature (supertype legendary) (controlled-by you)))
+    (modify-pt
+      (count (permanents (and creature (supertype legendary) (controlled-by you) (not (is it)))))
+      (count (permanents (and creature (supertype legendary) (controlled-by you) (not (is it))))))))
+  ; {X}, {T}: Look at the top X cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+  (activated (cost {X} (tap))
+    (let top (top-of-library you x))
+    (look-at you top)
+    (choose c (objects library (and (is top) (supertype legendary) creature)) :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (let rest (objects library (and (is top) (not (is c)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

@@ -1,0 +1,8 @@
+(card "Traumatize"
+  (oracle-id "e2ea7d01-6564-4a7f-b935-49a5e3978dac")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Target player mills half their library, rounded down.
+  (spell
+    (target p (players))
+    (mill p (/ (count (cards-in p library)) 2))))

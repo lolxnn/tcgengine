@@ -1,0 +1,10 @@
+name: Fated Firepower
+oracle_id: 13daa21c-278d-45bd-9a6e-a77d6a558453
+layout: normal
+mana_cost: {X}{R}{R}{R}
+type_line: Enchantment
+oracle_text:
+  Flash
+  This enchantment enters with X fire counters on it.
+  If a source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus an amount of damage equal to the number of fire counters on this enchantment instead.
+keywords: Flash

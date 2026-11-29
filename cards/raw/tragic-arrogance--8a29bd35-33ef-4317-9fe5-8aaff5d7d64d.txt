@@ -1,0 +1,7 @@
+name: Tragic Arrogance
+oracle_id: 8a29bd35-33ef-4317-9fe5-8aaff5d7d64d
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  For each player, you choose from among the permanents that player controls an artifact, a creature, an enchantment, and a planeswalker. Then each player sacrifices all other nonland permanents they control.

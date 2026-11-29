@@ -78,7 +78,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (714 lines): Runs games: the card pool (vanilla cards from `cards/raw/`, everything else compiled from `cards/oracle/` with the prelude), a deterministic random agent, random setups, and a …
   - types: `Skip`, `Driver`, `Spec`, `SetCard`
   - fns: `repo_root`, `parse_raw`, `vanilla_pool`, `oracle_pool`, `oracle_pool_skipping`, `pool`, `slug`, `named_pool`, `scenario_pool`, `keywords`, `db_skipping`, `db`, `random_setup`, `random_setup_n`, `random_commander_setup`, `pool_of`, `random_setup_among`, `random_response`, `par_seeds`, `par_seeds_on`, `play_out`, `start`, `pending`, `decider`, `answer`, `pass_until`, `find`, `pay`, `owed`, `cast`, `activate`, `tap_for_mana`, `scenario_start`, `scenario_start_n`, `scenario_with`, `scenario_with_n`, `scenario_start_db`, `scenario`, `scenario_n`, `set_status`
-- **`src/xmage.rs`** (1808 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
+- **`src/xmage.rs`** (1809 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
   - types: `Outcome`, `Tgt`, `Act`, `Action`, `Choice`, `Assert`
   - fns: `items`, `text`, `who`, `step`, `order`, `num`, `name_opt`, `names_match`, `unlock_text`, `land_named`, `adventure_named`, `norm`, `mana_text`, `cost_text`, `phyrexian_part`, `entwined_spell`, `ability_matches`, `mana_specs`, `spec_mask`, `adds_mana_of`, `same_cost`, `fold`, `spelled`, `test_name`, `run`, `parse_assert`, `eval_assert`
 
@@ -108,8 +108,8 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/cast/mod.rs`** (467 lines): Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118), resolving (608), and what `legal()` offers at priority (117.1a, v0.5 §5.8.3).
   - types: `Unplayable`, `Afford`, `Dividing`, `CastFrame`, `CastMode`, `CastFace`, `PayFrame`
   - fns: `rule`, `mode_applies`, `is_trigger`, `context`, `way_costs`, `owed`, `parts`, `source`, `new`, `hybrid_masks`, `flexible_fit`, `source_from`, `m`, `same_kind`, `unit_from`, `is_mana_ability`, `library`, `adds`, `matching_not_greedy`, `twobrid`
-- **`src/cast/pay.rs`** (812 lines): Paying a cost (601.2g–h, 118): activating mana abilities, spending mana, paying the other parts.
-  - fns: `finish_pay`, `bind_paid`, `convokable`, `delvable`, `flexible_takes`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `tap_power`, `finish_tap_power`, `remove_among`, `counter_kinds_on`, `remove_for_cost`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
+- **`src/cast/pay.rs`** (833 lines): Paying a cost (601.2g–h, 118): activating mana abilities, spending mana, paying the other parts.
+  - fns: `paying_pool`, `finish_pay`, `bind_paid`, `convokable`, `delvable`, `flexible_takes`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `tap_power`, `finish_tap_power`, `remove_among`, `counter_kinds_on`, `remove_for_cost`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
 - **`src/cast/resolve.rs`** (270 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`, `inherited_grants`
 - **`src/chars.rs`** (1993 lines): Characteristics and the projection (P5; v0.5 §5.4).
@@ -158,7 +158,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (51 lines): The rules kernel (`docs/architectures/v0.5.md` §5).
 - **`src/protocol.rs`** (290 lines): The decision protocol (v0.5 §5.10): one pending decision at a time, a small closed set of kinds, atomic choices (combinatorial choices are sequences of small ones).
   - types: `TriggerOrigin`, `Reason`, `TargetChoice`, `ManaAbility`, `DeclareKind`, `DecisionKind`, `Pending`, `Response`, `Outcome`, `RulesError`, `Audience`
-- **`src/replace.rs`** (1465 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
+- **`src/replace.rs`** (1495 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
   - types: `Inherit`, `Replaced`, `Pend`, `Wait`, `ProposeFrame`, `Additional`
   - fns: `new`, `mixed`, `additional`, `enter_tapped`, `drop_companions`, `only_this`, `replaces_destruction`, `enters_as_copy`, `copies`, `drop_first`, `propose`, `impossible`, `life_cant_change`, `cant_pay_life`, `sac_forbidden`, `source_matches`, `step_propose`, `handle_propose`, `ask_may`, `replace_first`, `apply_shield`, `rule_applies`, `enters_attacking`, `join_attack`, `join_replaced`, `additional_effect`, `protected`, `forbidden`, `replacements`, `matching_replacements`, `pattern_env`, `pattern_env_in`, `affected`, `damage_results`
 - **`src/setup.rs`** (166 lines): Game setup and limits (v0.5 §5.12).
@@ -204,7 +204,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `head_is`, `pattern`
 - **`src/compile/prelude.rs`** (194 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
-- **`src/compile/programs.rs`** (1090 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+- **`src/compile/programs.rs`** (1091 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`, `total_option`
 - **`src/compile/verbs.rs`** (674 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `verb`
@@ -216,12 +216,12 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-play
 
-- **`src/auto.rs`** (430 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
+- **`src/auto.rs`** (449 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
   - types: `Produces`
-  - fns: `auto`, `pass_until`, `auto_pay`, `agent_moves`, `put_there_by`, `pay_pick`, `paid`, `search_finish`, `pay_pick_with`, `greedy_finishes`
-- **`src/auto_audit.rs`** (266 lines): Auto-pay, tested; and a diagnostic: for every spell offered at priority in random games, start it on a copy, answer its choices, and let auto-pay pay.
+  - fns: `auto`, `pass_until`, `auto_pay`, `agent_moves`, `put_there_by`, `pay_pick_searching`, `paid`, `search_finish`, `pay_pick_with`, `greedy_finishes`
+- **`src/auto_audit.rs`** (313 lines): Auto-pay, tested; and a diagnostic: for every spell offered at priority in random games, start it on a copy, answer its choices, and let auto-pay pay.
   - types: `End`
-  - fns: `auto_pays`, `auto_pays_against`, `auto_pay_finds_the_way_that_pays`, `auto_pay_taps_exotic_orchard_for_the_color_needed`, `kind`, `at_priority`, `payable`, `try_cast`, `auto_audit`
+  - fns: `auto_pays`, `auto_pays_against`, `auto_pay_finds_the_way_that_pays`, `auto_pay_taps_exotic_orchard_for_the_color_needed`, `auto_pay_counts_restricted_mana_the_spell_can_spend`, `kind`, `at_priority`, `payable`, `try_cast`, `auto_audit`
 - **`src/labels.rs`** (620 lines): Wording: every option, decision, cost and amount of mana as the page shows it.
   - fns: `option_meta`, `obj_name`, `name_now`, `name`, `target`, `mode_info`, `trigger_text`, `modes_of`, `ability_text`, `oracle_line`, `label`, `kind_text`, `unplayable_text`, `mana_text`, `part_text`, `cost_text`, `token_key`, `purpose_verb`, `capitalized`
 - **`src/lib.rs`** (572 lines): A play session for the simulator (`web/`): one human plays both players through the public protocol, following the rules like any host would.

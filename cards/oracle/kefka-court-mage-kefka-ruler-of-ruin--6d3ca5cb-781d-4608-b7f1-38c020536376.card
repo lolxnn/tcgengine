@@ -1,0 +1,33 @@
+(card "Kefka, Court Mage"
+  (oracle-id "6d3ca5cb-781d-4608-b7f1-38c020536376")
+  (cost {2}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 4 5)
+  ; Whenever Kefka enters or attacks, each player discards a card. Then you draw a card for each card type among cards discarded this way.
+  (triggered (enters x (is this))
+    (as ds (together (for-each p (players) (choose d (cards-in p hand) :by p :hidden) (discard d))))
+    (draw you (card-types-among ds)))
+  (triggered (attacks x (is this))
+    (as ds (together (for-each p (players) (choose d (cards-in p hand) :by p :hidden) (discard d))))
+    (draw you (card-types-among ds)))
+  ; {8}: Each opponent sacrifices a permanent of their choice. Transform Kefka. Activate only as a sorcery.
+  ; (Each opponent in turn order chooses, then they are sacrificed at once, ruling.)
+  (activated (cost {8}) :sorcery
+    (together
+      (for-each p (opponents)
+        (choose c (permanents (controlled-by p)) :by p)
+        (sacrifice c)))
+    (transform this))
+  (back-face "Kefka, Ruler of Ruin"
+    (supertypes legendary)
+    (types creature)
+    (subtypes avatar wizard)
+    (colors blue black red)
+    (pt 5 7)
+    ; Flying
+    (keyword flying)
+    ; Whenever an opponent loses life during your turn, you draw that many cards.
+    (triggered (loses-life q (opponents) :amount n) :if (your-turn)
+      (draw you n))))

@@ -1,0 +1,7 @@
+name: Time Sieve
+oracle_id: 3da5977a-36d4-4f32-ab9b-8b93809d818d
+layout: normal
+mana_cost: {U}{B}
+type_line: Artifact
+oracle_text:
+  {T}, Sacrifice five artifacts: Take an extra turn after this one.

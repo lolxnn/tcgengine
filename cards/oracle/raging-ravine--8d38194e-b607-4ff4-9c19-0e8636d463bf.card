@@ -1,0 +1,13 @@
+(card "Raging Ravine"
+  (oracle-id "8d38194e-b607-4ff4-9c19-0e8636d463bf")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {R} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of R G)))
+  ; {2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with "Whenever this creature attacks, put a +1/+1 counter on it." It's still a land.
+  (activated (cost {2}{R}{G})
+    (effect :end-of-turn
+      (affect this (add-types creature) (add-subtypes elemental) (set-colors red green) (set-base-pt 3 3)
+        (add-ability
+          (triggered (attacks x (is this)) (put-counters this +1/+1 1)))))))

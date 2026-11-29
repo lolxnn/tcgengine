@@ -1,0 +1,7 @@
+name: Genesis Chamber
+oracle_id: 150ab025-5cc3-4468-a724-bbba8838445d
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever a nontoken creature enters, if this artifact is untapped, that creature's controller creates a 1/1 colorless Myr artifact creature token.

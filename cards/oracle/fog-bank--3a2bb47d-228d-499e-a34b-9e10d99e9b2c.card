@@ -1,0 +1,13 @@
+(card "Fog Bank"
+  (oracle-id "3a2bb47d-228d-499e-a34b-9e10d99e9b2c")
+  (cost {1}{U})
+  (types creature)
+  (subtypes wall)
+  (pt 0 2)
+  ; Defender
+  (keyword defender)
+  ; Flying
+  (keyword flying)
+  ; Prevent all combat damage that would be dealt to and dealt by this creature.
+  (static (prevent (dealt-damage :source (s (is this)) :combat)))
+  (static (prevent (dealt-damage :to-object (o (is this)) :combat))))

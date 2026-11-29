@@ -1,0 +1,10 @@
+name: Parasitic Impetus
+oracle_id: ff3de07d-86c3-49e1-9de0-97c85301ff93
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2 and is goaded. (It attacks each combat if able and attacks a player other than you if able.)
+  Whenever enchanted creature attacks, its controller loses 2 life and you gain 2 life.
+keywords: Goad, Enchant

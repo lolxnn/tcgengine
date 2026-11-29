@@ -1,0 +1,5 @@
+name: Expel the Interlopers
+oracle_id: 744b7e93-c893-4770-a3bb-6a45b7f8e4f7
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): The numbers you may choose include 0 and 10.

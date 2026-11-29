@@ -1,0 +1,11 @@
+name: Valkyrie Harbinger
+oracle_id: 18a5e71e-eb75-4ac7-bedd-2220aaa24f78
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Angel Cleric
+power/toughness: 4/5
+oracle_text:
+  Flying
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  At the beginning of each end step, if you gained 4 or more life this turn, create a 4/4 white Angel creature token with flying and vigilance.
+keywords: Flying, Lifelink

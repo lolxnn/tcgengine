@@ -1,0 +1,7 @@
+(card "Genesis Chamber"
+  (oracle-id "150ab025-5cc3-4468-a724-bbba8838445d")
+  (cost {2})
+  (types artifact)
+  ; Whenever a nontoken creature enters, if this artifact is untapped, that creature's controller creates a 1/1 colorless Myr artifact creature token.
+  (triggered (enters x (and creature (not token))) :if (holds this untapped)
+    (create-tokens 1 (token "Myr" (types artifact creature) (subtypes myr) (pt 1 1)) :under (controller-of x))))

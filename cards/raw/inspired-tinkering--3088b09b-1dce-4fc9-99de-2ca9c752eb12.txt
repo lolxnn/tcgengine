@@ -1,0 +1,9 @@
+name: Inspired Tinkering
+oracle_id: 3088b09b-1dce-4fc9-99de-2ca9c752eb12
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Exile the top three cards of your library. Until the end of your next turn, you may play those cards.
+  Create three Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

@@ -1,0 +1,11 @@
+(card "Planar Engineering"
+  (oracle-id "dc48079a-b1c4-4c43-a989-418c78a264ec")
+  (cost {3}{G})
+  (types sorcery)
+  ; Sacrifice two lands. Search your library for four basic land cards, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (choose ls (permanents (and land (controlled-by you))) :by you :count 2)
+    (sacrifice ls)
+    (search c you library (and land (supertype basic)) 4)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

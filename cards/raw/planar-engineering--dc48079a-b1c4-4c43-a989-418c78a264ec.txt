@@ -1,0 +1,7 @@
+name: Planar Engineering
+oracle_id: dc48079a-b1c4-4c43-a989-418c78a264ec
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Sacrifice two lands. Search your library for four basic land cards, put them onto the battlefield tapped, then shuffle.

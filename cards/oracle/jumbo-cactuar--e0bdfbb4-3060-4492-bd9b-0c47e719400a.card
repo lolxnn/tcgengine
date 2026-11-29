@@ -1,0 +1,8 @@
+(card "Jumbo Cactuar"
+  (oracle-id "e0bdfbb4-3060-4492-bd9b-0c47e719400a")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes plant)
+  (pt 1 7)
+  ; 10,000 Needles — Whenever this creature attacks, it gets +9999/+0 until end of turn.
+  (triggered (attacks x (is this)) (effect :end-of-turn (affect this (modify-pt 9999 0)))))

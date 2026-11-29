@@ -1,0 +1,7 @@
+name: Estrid's Invocation
+oracle_id: 7f5f10ee-6428-4053-8824-3bc70420ec2c
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment
+oracle_text:
+  You may have this enchantment enter as a copy of an enchantment you control, except it has "At the beginning of your upkeep, you may exile this enchantment. If you do, return it to the battlefield under its owner's control."

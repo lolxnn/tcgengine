@@ -1,0 +1,6 @@
+name: Turbulent Springs
+oracle_id: 9aef7510-9f06-4939-8cae-f71330d1105e
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If this land enters the battlefield at the same time as any number of lands your opponents control, those other lands are not counted when determining if this land enters the battlefield tapped or untapped.
+- 2026-03-20 (wotc): Unlike some other dual lands, Turbulent Springs has two basic land types. It's not basic, so effects that search for basic lands can't find it, but it does have the appropriate land types for effects such as that of Frostboil Snarl (included in the Secrets of Strixhaven Commander decks).

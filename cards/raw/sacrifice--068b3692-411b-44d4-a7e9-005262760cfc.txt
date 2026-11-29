@@ -1,0 +1,8 @@
+name: Sacrifice
+oracle_id: 068b3692-411b-44d4-a7e9-005262760cfc
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  Add an amount of {B} equal to the sacrificed creature's mana value.

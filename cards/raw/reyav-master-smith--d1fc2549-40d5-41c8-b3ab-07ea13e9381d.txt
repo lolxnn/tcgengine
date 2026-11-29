@@ -1,0 +1,8 @@
+name: Reyav, Master Smith
+oracle_id: d1fc2549-40d5-41c8-b3ab-07ea13e9381d
+layout: normal
+mana_cost: {R}{W}
+type_line: Legendary Creature — Dwarf Artificer
+power/toughness: 2/2
+oracle_text:
+  Whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn.

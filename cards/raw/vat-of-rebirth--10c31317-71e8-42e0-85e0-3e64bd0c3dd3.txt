@@ -1,0 +1,8 @@
+name: Vat of Rebirth
+oracle_id: 10c31317-71e8-42e0-85e0-3e64bd0c3dd3
+layout: normal
+mana_cost: {B}
+type_line: Artifact
+oracle_text:
+  Whenever another artifact or creature you control is put into a graveyard from the battlefield, put an oil counter on this artifact.
+  {2}{B}, {T}, Remove four oil counters from this artifact: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery.

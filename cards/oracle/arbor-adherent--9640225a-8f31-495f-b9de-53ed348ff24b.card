@@ -1,0 +1,12 @@
+(card "Arbor Adherent"
+  (oracle-id "9640225a-8f31-495f-b9de-53ed348ff24b")
+  (cost {3}{G})
+  (types creature)
+  (subtypes dog druid)
+  (pt 2 4)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {T}: Add X mana of any one color, where X is the greatest toughness among other creatures you control.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G)
+      :times (max-over c (permanents (and creature other (controlled-by you))) (toughness c)))))

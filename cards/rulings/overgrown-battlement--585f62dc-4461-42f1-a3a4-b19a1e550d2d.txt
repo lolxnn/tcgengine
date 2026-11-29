@@ -1,0 +1,5 @@
+name: Overgrown Battlement
+oracle_id: 585f62dc-4461-42f1-a3a4-b19a1e550d2d
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): Overgrown Battlement's last ability is a mana ability. It doesn't use the stack and can't be responded to (such as by removing creatures with defender you control).

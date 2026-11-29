@@ -1,0 +1,12 @@
+(card "Lich-Knights' Conquest"
+  (oracle-id "b0e533dd-baf2-482a-b9e1-872eb5e47439")
+  (cost {4}{B})
+  (types sorcery)
+  ; Sacrifice any number of artifacts, enchantments, and/or tokens. Return that many creature cards from your graveyard to the battlefield.
+  ; (Zero may be sacrificed; a sacrificed creature card may be among those returned: rulings.)
+  (spell
+    (let ok (permanents (and (or artifact enchantment token) (controlled-by you))))
+    (choose ss ok :by you :up-to (count ok))
+    (as sac (sacrifice ss))
+    (choose r (cards-in you graveyard creature) :by you :count (count sac))
+    (move r :to battlefield)))

@@ -1,0 +1,8 @@
+name: Cyberman Patrol
+oracle_id: 1e51fab7-3ca5-4fbb-a1e9-b39c842895e8
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Cyberman
+power/toughness: 2/2
+oracle_text:
+  Artifact creatures you control have afflict 3. (Whenever a creature with afflict 3 becomes blocked, defending player loses 3 life.)

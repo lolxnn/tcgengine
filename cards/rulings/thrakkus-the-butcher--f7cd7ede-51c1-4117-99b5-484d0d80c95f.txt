@@ -1,0 +1,5 @@
+name: Thrakkus the Butcher
+oracle_id: f7cd7ede-51c1-4117-99b5-484d0d80c95f
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): To double a creature's power, that creature gets +X/+0, where X is the power of that creature as the triggered ability resolves.

@@ -1,0 +1,9 @@
+name: Volatile Fault
+oracle_id: 95c44f28-f7fa-4785-83b9-0d81be0db0c8
+layout: normal
+mana_cost: 
+type_line: Land — Cave
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle. You create a Treasure token.
+keywords: Treasure

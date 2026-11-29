@@ -1,0 +1,22 @@
+(card "The Mind Stone"
+  (oracle-id "b175e826-09e8-4fae-9f2e-b902f95b282d")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes infinity stone)
+  ; Indestructible
+  (keyword indestructible)
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  ; {5}{W}, {T}: Harness The Mind Stone. (Once harnessed, its ∞ ability is active.)
+  ; (701.64a: it becomes harnessed if it isn't; 701.64b: harnessed is a designation, not copied.)
+  (activated (cost {5}{W} (tap))
+    (designate this harnessed))
+  ; ∞ — At the beginning of your end step, exile up to one other target nonland permanent you control, then return that card to the battlefield under its owner's control.
+  ; (702.186b: as long as this permanent is harnessed, it has the ability.)
+  (static :if (holds this (designated harnessed)) (affect this (grant-own mind)))
+  (hidden mind
+    (triggered (step-begins end :of you)
+      (target t (permanents (and (not land) other (controlled-by you))) :up-to 1)
+      (as e (exile t))
+      (move e :to battlefield))))

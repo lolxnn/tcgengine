@@ -1,0 +1,11 @@
+(card "Kaervek the Merciless"
+  (oracle-id "c7b72d38-0aa0-4e17-9dd5-9276d7cb21ec")
+  (cost {5}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human shaman)
+  (pt 5 4)
+  ; Whenever an opponent casts a spell, Kaervek deals damage equal to that spell's mana value to any target.
+  (triggered (casts s any :by (opponents))
+    (target t any-target)
+    (damage this (mana-value s) t)))

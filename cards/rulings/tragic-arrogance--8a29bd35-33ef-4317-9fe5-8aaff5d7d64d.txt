@@ -1,0 +1,6 @@
+name: Tragic Arrogance
+oracle_id: 8a29bd35-33ef-4317-9fe5-8aaff5d7d64d
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): If a permanent has more than one of the affected types, it can count for any of them. For example, you could choose an artifact creature as the artifact you're sparing, another creature as the creature, and an enchantment creature as the enchantment. Similarly, you could choose an enchantment creature as both the creature and the enchantment that you're sparing, even if the player controls another creature and/or another enchantment.
+- 2015-06-22 (wotc): None of the chosen permanents are targets of Tragic Arrogance.

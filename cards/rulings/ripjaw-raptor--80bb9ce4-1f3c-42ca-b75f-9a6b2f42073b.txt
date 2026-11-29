@@ -1,0 +1,6 @@
+name: Ripjaw Raptor
+oracle_id: 80bb9ce4-1f3c-42ca-b75f-9a6b2f42073b
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): If lethal damage is dealt to a creature with an enrage ability, that ability triggers. The creature with that enrage ability leaves the battlefield before that ability resolves, so it won't be affected by the resolving ability.
+- 2018-01-19 (wotc): If multiple sources deal damage to a creature with an enrage ability at the same time, most likely because multiple creatures blocked that creature, the enrage ability triggers only once.

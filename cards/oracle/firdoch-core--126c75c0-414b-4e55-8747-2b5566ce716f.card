@@ -1,0 +1,14 @@
+(card "Firdoch Core"
+  (oracle-id "126c75c0-414b-4e55-8747-2b5566ce716f")
+  (cost {3})
+  (types kindred artifact)
+  (subtypes shapeshifter)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {4}: This artifact becomes a 4/4 artifact creature until end of turn.
+  ; (205.1b: "becomes an artifact creature" keeps its other types.)
+  (activated (cost {4})
+    (effect :end-of-turn
+      (affect this (add-types artifact creature) (set-base-pt 4 4)))))

@@ -1,0 +1,10 @@
+(card "Infectious Bite"
+  (oracle-id "7b740cd6-e07d-4273-8a7f-e084bdaf0f1c")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature you control deals damage equal to its power to target creature you don't control. Each opponent gets a poison counter.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (damage a (power a) b)
+    (put-counters (opponents) poison 1)))

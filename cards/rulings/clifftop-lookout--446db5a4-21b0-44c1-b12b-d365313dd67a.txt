@@ -1,0 +1,5 @@
+name: Clifftop Lookout
+oracle_id: 446db5a4-21b0-44c1-b12b-d365313dd67a
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If you get through your whole library without revealing a land card, you’ll just end up revealing and randomizing your library.

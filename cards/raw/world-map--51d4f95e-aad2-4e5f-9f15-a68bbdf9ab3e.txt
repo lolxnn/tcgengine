@@ -1,0 +1,8 @@
+name: World Map
+oracle_id: 51d4f95e-aad2-4e5f-9f15-a68bbdf9ab3e
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {1}, {T}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  {3}, {T}, Sacrifice this artifact: Search your library for a land card, reveal it, put it into your hand, then shuffle.

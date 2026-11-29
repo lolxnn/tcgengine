@@ -1,0 +1,9 @@
+name: Inquisitive Glimmer
+oracle_id: 4abb227a-534e-4300-9009-065a10f10e8a
+layout: normal
+mana_cost: {W}{U}
+type_line: Enchantment Creature — Fox Glimmer
+power/toughness: 2/3
+oracle_text:
+  Enchantment spells you cast cost {1} less to cast.
+  Unlock costs you pay cost {1} less.

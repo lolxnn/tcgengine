@@ -1,0 +1,5 @@
+name: Fynn, the Fangbearer
+oracle_id: c0b1fba1-4338-4671-934b-098689ad2085
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): Losing the game because a player (preferably an opponent) has ten or more poison counters is a rule of the game. Fynn doesn't have to still be on the battlefield when someone (preferably an opponent) gets their tenth poison counter.

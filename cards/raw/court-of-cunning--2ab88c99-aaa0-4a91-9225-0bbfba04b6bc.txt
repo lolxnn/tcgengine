@@ -1,0 +1,9 @@
+name: Court of Cunning
+oracle_id: 2ab88c99-aaa0-4a91-9225-0bbfba04b6bc
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, you become the monarch.
+  At the beginning of your upkeep, any number of target players each mill two cards. If you're the monarch, each of those players mills ten cards instead. (To mill a card, a player puts the top card of their library into their graveyard.)
+keywords: Mill

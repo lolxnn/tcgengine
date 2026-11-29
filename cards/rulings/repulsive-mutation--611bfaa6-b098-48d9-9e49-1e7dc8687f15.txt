@@ -1,0 +1,5 @@
+name: Repulsive Mutation
+oracle_id: 611bfaa6-b098-48d9-9e49-1e7dc8687f15
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If you control no creatures as Repulsive Mutation is resolving, the amount of mana the target spell's controller must pay to stop their spell from being countered is 0. That player can choose not to pay 0 mana; if they do, the spell will be countered.

@@ -1,0 +1,6 @@
+(card "Meekstone"
+  (oracle-id "5ba73182-30a7-4bad-9cb6-c0feecc2db33")
+  (cost {1})
+  (types artifact)
+  ; Creatures with power 3 or greater don't untap during their controllers' untap steps.
+  (static (forbid (untaps u (and creature (power >= 3)) :untap-step))))

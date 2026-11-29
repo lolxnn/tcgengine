@@ -1,0 +1,5 @@
+name: Raise the Past
+oracle_id: a69a24d0-ca58-4a44-8af1-a3bd1608d2f9
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If a creature card in your graveyard has {X} in its mana cost, X is 0 for the purpose of determining its mana value.

@@ -1,0 +1,11 @@
+name: Caesar, Legion's Emperor
+oracle_id: 8e62d05a-6efd-4764-bca8-97895e0cb613
+layout: normal
+mana_cost: {1}{R}{W}{B}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 4/4
+oracle_text:
+  Whenever you attack, you may sacrifice another creature. When you do, choose two —
+  • Create two 1/1 red and white Soldier creature tokens with haste that are tapped and attacking.
+  • You draw a card and you lose 1 life.
+  • Caesar deals damage equal to the number of creature tokens you control to target opponent.

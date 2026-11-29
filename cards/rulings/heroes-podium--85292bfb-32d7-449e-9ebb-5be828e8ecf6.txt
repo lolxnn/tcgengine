@@ -1,0 +1,6 @@
+name: Heroes' Podium
+oracle_id: 85292bfb-32d7-449e-9ebb-5be828e8ecf6
+source: Scryfall rulings API
+
+- 2014-02-01 (wotc): Heroes' Podium will give a bonus to each legendary creature you control, even if gaining control of one causes the "legend rule" to apply. For example, if you control Brimaz, King of Oreskos (a 3/4 legendary creature), and gain control of another one, they'll each be 4/5 when you put one into its owner's graveyard. Then the remaining one will return to being 3/4.
+- 2014-02-01 (wotc): The bonus given by Heroes' Podium counts only legendary creatures. It won't count itself unless some other effect causes it to be a creature in addition to being a land (in which case it will also get the bonus).

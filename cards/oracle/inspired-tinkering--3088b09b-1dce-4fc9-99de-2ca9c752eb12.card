@@ -1,0 +1,10 @@
+(card "Inspired Tinkering"
+  (oracle-id "3088b09b-1dce-4fc9-99de-2ca9c752eb12")
+  (cost {4}{R})
+  (types sorcery)
+  ; Exile the top three cards of your library. Until the end of your next turn, you may play those cards.
+  ; Create three Treasure tokens.
+  (spell
+    (as e (exile (top-of-library you 3)))
+    (effect :until-end-of-your-next-turn (affect e (may-play)))
+    (create-treasures 3)))

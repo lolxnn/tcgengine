@@ -1,0 +1,10 @@
+name: Nalfeshnee
+oracle_id: 97a85a3e-258e-49b7-8ebe-7efee808da7a
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Beast Demon
+power/toughness: 4/6
+oracle_text:
+  Flying
+  Whenever you cast a spell from exile, copy it. You may choose new targets for the copy. If it's a permanent spell, the copy gains haste and "At the beginning of the end step, sacrifice this permanent." (A copy of a permanent spell becomes a token.)
+keywords: Flying

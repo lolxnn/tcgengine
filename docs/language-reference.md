@@ -305,7 +305,7 @@ Run the statement and bind its result to NAME. A verb or a `together`: the objec
 
 `(choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:hidden] [:in-order])`
 
-The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. When SET has no more than N, all of them are chosen without asking (609.3). `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden` is recorded; nothing reads it yet. `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b).
+The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden` is recorded; nothing reads it yet. `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b).
 
 ### `choose-card-name`
 

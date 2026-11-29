@@ -1,0 +1,5 @@
+name: Hornet Nest
+oracle_id: 123d2b6e-114e-4767-860d-50790382ca4a
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Hornet Nest’s triggered ability will trigger even if it’s dealt lethal damage. For example, if it’s dealt 7 damage, its ability will trigger and you’ll put seven Insect creature tokens onto the battlefield.

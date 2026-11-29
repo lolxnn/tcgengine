@@ -1,0 +1,11 @@
+name: Ultima, Origin of Oblivion
+oracle_id: baa337ce-edc6-4ee5-a898-68e9dbb4ab93
+layout: normal
+mana_cost: {5}
+type_line: Legendary Creature — God
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever Ultima attacks, put a blight counter on target land. For as long as that land has a blight counter on it, it loses all land types and abilities and has "{T}: Add {C}."
+  Whenever you tap a land for {C}, add an additional {C}.
+keywords: Flying

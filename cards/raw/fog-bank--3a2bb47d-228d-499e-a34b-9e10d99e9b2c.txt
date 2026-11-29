@@ -1,0 +1,11 @@
+name: Fog Bank
+oracle_id: 3a2bb47d-228d-499e-a34b-9e10d99e9b2c
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Wall
+power/toughness: 0/2
+oracle_text:
+  Defender (This creature can't attack.)
+  Flying
+  Prevent all combat damage that would be dealt to and dealt by this creature.
+keywords: Flying, Defender

@@ -1,0 +1,10 @@
+(card "Sylvan Tutor"
+  (oracle-id "935e0cac-51ee-4cb7-a209-f085e0f099ed")
+  (cost {G})
+  (types sorcery)
+  ; Search your library for a creature card, reveal it, then shuffle and put that card on top.
+  (spell
+    (search c you library creature 1)
+    (reveal c)
+    (shuffle you)
+    (move c :to library)))

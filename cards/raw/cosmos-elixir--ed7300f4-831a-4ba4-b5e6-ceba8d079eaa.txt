@@ -1,0 +1,7 @@
+name: Cosmos Elixir
+oracle_id: ed7300f4-831a-4ba4-b5e6-ceba8d079eaa
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  At the beginning of your end step, draw a card if your life total is greater than your starting life total. Otherwise, you gain 2 life.

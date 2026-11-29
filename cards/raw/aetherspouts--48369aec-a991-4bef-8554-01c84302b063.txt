@@ -1,0 +1,7 @@
+name: Aetherspouts
+oracle_id: 48369aec-a991-4bef-8554-01c84302b063
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  For each attacking creature, its owner puts it on their choice of the top or bottom of their library.

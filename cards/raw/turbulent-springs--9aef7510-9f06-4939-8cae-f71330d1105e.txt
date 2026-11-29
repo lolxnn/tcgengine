@@ -1,0 +1,8 @@
+name: Turbulent Springs
+oracle_id: 9aef7510-9f06-4939-8cae-f71330d1105e
+layout: normal
+mana_cost: 
+type_line: Land — Island Mountain
+oracle_text:
+  ({T}: Add {U} or {R}.)
+  This land enters tapped unless your opponents control eight or more lands.

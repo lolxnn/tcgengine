@@ -1,0 +1,9 @@
+name: Domri, Anarch of Bolas
+oracle_id: afc2269c-d3b5-487d-9445-800c7a8e526b
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): A spell or ability that counters spells can still target a creature spell you control after Domri's first loyalty ability has resolved. When that spell or ability resolves, the creature spell won't be countered, but any additional effects of that spell or ability will still happen.
+- 2019-05-03 (wotc): After Domri's first loyalty ability has resolved, no creature spells you cast can be countered during that turn, not just the one you spend the mana on.
+- 2019-05-03 (wotc): Because it's a loyalty ability, Domri's first loyalty ability isn't a mana ability. It can be activated only any time you could cast a sorcery. It uses the stack and can be responded to.
+- 2019-05-03 (wotc): If Domri leaves the battlefield before his last ability resolves, most likely because he only had 2 loyalty when you activated the ability, the creature won't have +1/+0 from Domri's static ability while it fights.
+- 2019-05-03 (wotc): If either target is an illegal target as Domri's last ability resolves, no creature will deal or be dealt damage.

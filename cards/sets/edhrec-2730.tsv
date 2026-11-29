@@ -1,0 +1,101 @@
+# n	oracle_id	name
+1	89ca686a-7c72-4d8f-9290-e89635624a83	Cavern of Souls
+2	63dfe794-5f56-41ec-9883-5523b41cc3e0	Arena of Glory
+3	aa6723a2-75da-49f5-a1ba-cbfa82c55301	Opal Palace
+4	651c967c-8f71-4eb5-b22f-545e55ea050e	Carnelian Orb of Dragonkind
+5	652e87af-7cf0-407f-9fb7-1a630fb8dd47	Overlord of the Balemurk
+6	2e5adbcf-6b5c-4ded-a339-8757040ef878	Venat, Heart of Hydaelyn // Hydaelyn, the Mothercrystal
+7	f6de5bd7-7704-4a0c-a27a-9e565e49f5e9	Dragonstorm Globe
+8	85292bfb-32d7-449e-9ebb-5be828e8ecf6	Heroes' Podium
+9	7f5f10ee-6428-4053-8824-3bc70420ec2c	Estrid's Invocation
+10	f61f4307-4eec-476a-97e5-d4d3da2b54c3	Virtue of Loyalty // Ardenvale Fealty
+11	13daa21c-278d-45bd-9a6e-a77d6a558453	Fated Firepower
+12	c7b72d38-0aa0-4e17-9dd5-9276d7cb21ec	Kaervek the Merciless
+13	935e0cac-51ee-4cb7-a209-f085e0f099ed	Sylvan Tutor
+14	b6f61b77-d571-4508-a5e8-435b4e097f3a	Spectacular Showdown
+15	61d28182-498f-4bbc-bb7a-c5e1ef872dda	Murkfiend Liege
+16	f1ea7dc5-01cb-4780-947c-08ea9324c52f	Reckless Handling
+17	97a85a3e-258e-49b7-8ebe-7efee808da7a	Nalfeshnee
+18	be4f47e9-1bd2-4aa9-bc85-3f203ad21639	Rionya, Fire Dancer
+19	2121bcb4-f5fe-447f-9112-c7e5b5c45baf	Dina, Soul Steeper
+20	95c44f28-f7fa-4785-83b9-0d81be0db0c8	Volatile Fault
+21	d7ac4be1-dcca-49b6-8ddb-d1b0e6cf2dcf	Queen Marchesa
+22	73dc28a7-37ac-4b16-aa00-967c9c44d979	Baylen, the Haymaker
+23	ff8f5a4b-112a-425e-b489-7ee26d1d9fb3	Voracious Hydra
+24	4fdfa41a-75a5-4b36-8c9e-083e26d137e2	Chief of the Foundry
+25	ed7300f4-831a-4ba4-b5e6-ceba8d079eaa	Cosmos Elixir
+26	9640225a-8f31-495f-b9de-53ed348ff24b	Arbor Adherent
+27	1e51fab7-3ca5-4fbb-a1e9-b39c842895e8	Cyberman Patrol
+28	4345c359-b9d6-43c8-997f-e00746e6e318	Genesis Hydra
+29	c0b1fba1-4338-4671-934b-098689ad2085	Fynn, the Fangbearer
+30	baa337ce-edc6-4ee5-a898-68e9dbb4ab93	Ultima, Origin of Oblivion
+31	98636623-bbc6-4935-a2bb-2234691eb6d8	Thousand-Faced Shadow
+32	e2ea7d01-6564-4a7f-b935-49a5e3978dac	Traumatize
+33	73cbb4f0-90d6-4228-9341-791e3e9c4b48	Retreat to Hagra
+34	9030d508-5cfe-46ed-954b-21d970bc3b5a	Folio of Fancies
+35	8e62d05a-6efd-4764-bca8-97895e0cb613	Caesar, Legion's Emperor
+36	9aef7510-9f06-4939-8cae-f71330d1105e	Turbulent Springs
+37	36937483-30cb-449a-8028-75017a124922	Boseiju, Who Shelters All
+38	de1316f2-1cca-4ac4-aead-0fd8b4036d88	Shimmer Dragon
+39	9097243a-39fa-4e18-8316-c0e57699c783	Tectonic Hazard
+40	a65250f6-55e2-47ed-a355-d690047db6f2	Master of Dark Rites
+41	3a2bb47d-228d-499e-a34b-9e10d99e9b2c	Fog Bank
+42	3aeba3c2-5517-4870-8802-29b0fa70ffae	Semester's End
+43	2bc38f14-0314-4351-8138-e2b8bf041404	Memorial to Folly
+44	e0bdfbb4-3060-4492-bd9b-0c47e719400a	Jumbo Cactuar
+45	10c31317-71e8-42e0-85e0-3e64bd0c3dd3	Vat of Rebirth
+46	6d3ca5cb-781d-4608-b7f1-38c020536376	Kefka, Court Mage // Kefka, Ruler of Ruin
+47	5cd2fd32-4da2-40eb-b003-c0b9a9ec91c1	Cloudstone Curio
+48	18a5e71e-eb75-4ac7-bedd-2220aaa24f78	Valkyrie Harbinger
+49	51d4f95e-aad2-4e5f-9f15-a68bbdf9ab3e	World Map
+50	446db5a4-21b0-44c1-b12b-d365313dd67a	Clifftop Lookout
+51	8a29bd35-33ef-4317-9fe5-8aaff5d7d64d	Tragic Arrogance
+52	f7cd7ede-51c1-4117-99b5-484d0d80c95f	Thrakkus the Butcher
+53	3088b09b-1dce-4fc9-99de-2ca9c752eb12	Inspired Tinkering
+54	ec3471ad-b65c-4e35-a7d1-68da9555a9ec	Ethersworn Canonist
+55	744b7e93-c893-4770-a3bb-6a45b7f8e4f7	Expel the Interlopers
+56	ed6607f4-20ab-4d3f-a8af-bcc148423336	Sire of Stagnation
+57	2ab88c99-aaa0-4a91-9225-0bbfba04b6bc	Court of Cunning
+58	0903b941-82f1-4d3e-9717-29ab7d0c8cef	Weathered Sentinels
+59	123d2b6e-114e-4767-860d-50790382ca4a	Hornet Nest
+60	6d37ba4b-ff56-4eec-9dc2-2d7f357dc9c9	Youthful Valkyrie
+61	929117cd-caa6-402b-9d7b-1f684d75695c	Scythecat Cub
+62	80bb9ce4-1f3c-42ca-b75f-9a6b2f42073b	Ripjaw Raptor
+63	d08ce18a-0fd9-47ac-ad2f-6934b60070f1	Rakdos, Patron of Chaos
+64	7b740cd6-e07d-4273-8a7f-e084bdaf0f1c	Infectious Bite
+65	6e760cfe-45b9-4a3f-b2e2-4ca6ec2bd13a	Bone Shards
+66	afc2269c-d3b5-487d-9445-800c7a8e526b	Domri, Anarch of Bolas
+67	c28211c6-a5ee-40c3-bb6a-da3e7e73fd95	Unholy Grotto
+68	e123fd7d-ace9-48a4-9510-eedcc837d8e8	Iron Spider, Stark Upgrade
+69	1e03aad2-6426-4d18-a0e5-bc3d8e6b7b11	Preposterous Proportions
+70	be6155de-c5b2-415c-ad83-142f9926462a	Khalni Heart Expedition
+71	b0e533dd-baf2-482a-b9e1-872eb5e47439	Lich-Knights' Conquest
+72	126c75c0-414b-4e55-8747-2b5566ce716f	Firdoch Core
+73	dc48079a-b1c4-4c43-a989-418c78a264ec	Planar Engineering
+74	73b8cf90-3c71-4f8b-a29f-61894b7f27c9	Volrath's Stronghold
+75	855a4837-7fc8-4b97-afbd-daa88e322c89	Walking Atlas
+76	b175e826-09e8-4fae-9f2e-b902f95b282d	The Mind Stone
+77	48369aec-a991-4bef-8554-01c84302b063	Aetherspouts
+78	a69a24d0-ca58-4a44-8af1-a3bd1608d2f9	Raise the Past
+79	ff3de07d-86c3-49e1-9de0-97c85301ff93	Parasitic Impetus
+80	d1fc2549-40d5-41c8-b3ab-07ea13e9381d	Reyav, Master Smith
+81	30aa362b-7ab1-486e-9802-1171e0dc2416	Storm Herd
+82	8d38194e-b607-4ff4-9c19-0e8636d463bf	Raging Ravine
+83	649e4969-71d4-434f-85b0-205ec2c6b24f	Collective Inferno
+84	0ff0a309-9b4a-4f9e-9ea6-c4d07906ebec	Quietus Spike
+85	3da5977a-36d4-4f32-ab9b-8b93809d818d	Time Sieve
+86	585f62dc-4461-42f1-a3a4-b19a1e550d2d	Overgrown Battlement
+87	611bfaa6-b098-48d9-9e49-1e7dc8687f15	Repulsive Mutation
+88	ec726c54-987b-48ed-8ffa-ec73a5e35333	Zhulodok, Void Gorger
+89	809edfed-89a9-4327-b7db-1bcec63f3e66	Brokers Ascendancy
+90	6629a48b-be9a-4636-8add-69d096a1ca7e	Double Vision
+91	068b3692-411b-44d4-a7e9-005262760cfc	Sacrifice
+92	19bb51dd-2b93-45f0-927d-bbafddadd0a3	Aura Mutation
+93	114dd40d-5ad8-4913-a08f-572b9521eb5b	Turbulent Fen
+94	5ba73182-30a7-4bad-9cb6-c0feecc2db33	Meekstone
+95	150ab025-5cc3-4468-a724-bbba8838445d	Genesis Chamber
+96	2993dc7d-723d-4a9b-94bd-4bb02a9f7243	Tishana's Tidebinder
+97	72cb5dcd-9b24-435c-921a-3766108374c4	Sanctum of Ugin
+98	4abb227a-534e-4300-9009-065a10f10e8a	Inquisitive Glimmer
+99	b26cfeb0-7bbe-4d93-8eed-e832f175a80c	Crossroads Village
+100	2ac2d483-2d2a-4912-8db4-04a5a2080831	Greensleeves, Maro-Sorcerer

@@ -1,0 +1,14 @@
+name: Virtue of Loyalty // Ardenvale Fealty
+oracle_id: f61f4307-4eec-476a-97e5-d4d3da2b54c3
+layout: adventure
+faces: 2
+face 1: Virtue of Loyalty
+  mana_cost: {3}{W}{W}
+  type_line: Enchantment
+  oracle_text:
+    At the beginning of your end step, put a +1/+1 counter on each creature you control. Untap those creatures.
+face 2: Ardenvale Fealty
+  mana_cost: {1}{W}
+  type_line: Instant — Adventure
+  oracle_text:
+    Create a 2/2 white Knight creature token with vigilance. (Then exile this card. You may cast the enchantment later from exile.)

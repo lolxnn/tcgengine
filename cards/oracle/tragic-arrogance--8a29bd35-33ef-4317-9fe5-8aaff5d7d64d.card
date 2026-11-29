@@ -1,0 +1,17 @@
+(card "Tragic Arrogance"
+  (oracle-id "8a29bd35-33ef-4317-9fe5-8aaff5d7d64d")
+  (cost {3}{W}{W})
+  (types sorcery)
+  ; For each player, you choose from among the permanents that player controls an artifact, a creature, an enchantment, and a planeswalker. Then each player sacrifices all other nonland permanents they control.
+  ; (Not targets; one permanent may be chosen for several types: rulings. Every choice is made,
+  ; then all are sacrificed at once, 101.4.)
+  (spell
+    (together
+      (for-each p (players)
+        (choose a (permanents (and artifact (controlled-by p))) :by you)
+        (choose c (permanents (and creature (controlled-by p))) :by you)
+        (choose e (permanents (and enchantment (controlled-by p))) :by you)
+        (choose w (permanents (and planeswalker (controlled-by p))) :by you)
+        (sacrifice
+          (permanents
+            (and (not land) (controlled-by p) (not (is a)) (not (is c)) (not (is e)) (not (is w)))))))))

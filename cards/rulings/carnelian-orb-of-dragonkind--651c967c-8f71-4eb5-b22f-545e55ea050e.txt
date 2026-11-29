@@ -1,0 +1,8 @@
+name: Carnelian Orb of Dragonkind
+oracle_id: 651c967c-8f71-4eb5-b22f-545e55ea050e
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): An instant or sorcery spell is not a creature spell, even if that spell creates Dragon creature tokens.
+- 2022-06-10 (wotc): If the mana from Carnelian Orb of Dragonkind is spent to pay any part of the Dragon creature spell's cost, including an alternative or additional cost, the Dragon will gain haste until end of turn.
+- 2022-06-10 (wotc): If the mana is spent on a non-Dragon spell that becomes a Dragon later in the turn, that creature won't have haste.
+- 2022-06-10 (wotc): The mana created by Carnelian Orb of Dragonkind can be spent on anything, not just Dragon creature spells.

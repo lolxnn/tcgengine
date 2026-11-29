@@ -1,0 +1,14 @@
+(card "Spectacular Showdown"
+  (oracle-id "b6f61b77-d571-4508-a5e8-435b4e097f3a")
+  (cost {1}{R})
+  (types sorcery)
+  ; Put a double strike counter on target creature, then goad each creature that had a double strike counter put on it this way.
+  (spell
+    (target t creature-permanent)
+    (as g (put-counters t double-strike 1))
+    (for-each c g (goad c)))
+  ; Overload {4}{R}{R}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {4}{R}{R}{R})
+  (spell :via overload
+    (as g (together (for-each c (permanents creature) (put-counters c double-strike 1))))
+    (for-each c g (goad c))))

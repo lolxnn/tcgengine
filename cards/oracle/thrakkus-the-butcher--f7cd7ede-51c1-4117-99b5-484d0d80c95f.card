@@ -1,0 +1,16 @@
+(card "Thrakkus the Butcher"
+  (oracle-id "f7cd7ede-51c1-4117-99b5-484d0d80c95f")
+  (cost {3}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon peasant)
+  (pt 3 4)
+  ; Trample
+  (keyword trample)
+  ; Whenever Thrakkus attacks, double the power of each Dragon you control until end of turn.
+  ; (701.10b: +X/+0, X its power as the ability resolves, each read before any changes.)
+  (triggered (attacks x (is this))
+    (together
+      (for-each c (permanents (and creature (subtype dragon) (controlled-by you)))
+        (let p (power c))
+        (effect :end-of-turn (affect c (modify-pt p 0)))))))

@@ -370,7 +370,7 @@ pub fn random_response(g: &Game, rng: &mut Pcg64, buf: &mut Vec<Response>) -> Op
         // be finished (the random games then cast far less).
         let p = g.pending().map(|p| p.decider);
         let owed = g.paying().map_or(0, |(gen_, c)| gen_ + c.iter().sum::<u32>());
-        let pool: u32 = p.map_or(0, |p| g.pool(p).iter().sum());
+        let pool: u32 = p.map_or(0, |p| g.paying_pool(p).iter().sum());
         if pool >= owed {
             return Some(Response::Done);
         }
@@ -520,7 +520,7 @@ impl Driver {
                     self.game.legal(&mut legal);
                     let p = self.decider();
                     let owed = self.owed();
-                    let pool: u32 = self.game.pool(p).iter().sum();
+                    let pool: u32 = self.game.paying_pool(p).iter().sum();
                     let next = legal.iter().find(|r| matches!(r, Response::ActivateMana { .. })).cloned();
                     match next {
                         Some(r) if pool < owed => self.answer(r),

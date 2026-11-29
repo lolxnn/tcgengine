@@ -1136,7 +1136,8 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             DecisionKind::ManaAbilities => {
                 let (generic, colored) = g.paying().unwrap_or((0, [0; 5]));
                 let owed = generic + colored.iter().sum::<u32>();
-                let pool = g.pool(pl);
+                // 106.6: with the restricted mana this payment can spend (Cavern of Souls).
+                let pool = g.paying_pool(pl);
                 let have: u32 = pool.iter().sum();
                 let basics: Vec<(Response, u8, ObjectId)> = legal
                     .iter()
@@ -1309,7 +1310,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     // Not scripted, while paying: a color still owed.
                     (DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. }, None) => {
                         g.paying().and_then(|(_, owed)| {
-                            let pool = g.pool(pl);
+                            let pool = g.paying_pool(pl);
                             colors
                                 .iter()
                                 .position(|&c| owed.get(c as usize).is_some_and(|n| *n > pool[c as usize]))

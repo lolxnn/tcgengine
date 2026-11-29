@@ -1,0 +1,9 @@
+name: Queen Marchesa
+oracle_id: d7ac4be1-dcca-49b6-8ddb-d1b0e6cf2dcf
+source: Scryfall rulings API
+
+- 2016-08-23 (wotc): Abilities that trigger whenever you "become the monarch" trigger only if you aren't already the monarch. For example, if you are already the monarch as Custodi Lich enters the battlefield, its last ability won't trigger.
+- 2016-08-23 (wotc): Being the monarch carries two inherent triggered abilities. "At the beginning of the monarch's end step, that player draws a card" and "Whenever a creature deals combat damage to the monarch, its controller becomes the monarch."
+- 2016-08-23 (wotc): If the triggered ability that causes the monarch to draw a card goes on the stack, and a different player becomes the monarch before that ability resolves, the first player will still draw the card.
+- 2016-08-23 (wotc): The game starts with no monarch. Once an effect makes one player the monarch, the game will have exactly one monarch from that point forward.
+- 2016-08-23 (wotc): The last ability of Queen Marchesa (long may she reign) checks to see if an opponent is the monarch as your upkeep begins. If no opponent is the monarch, Queen Marchesa's (long may she reign) ability won't trigger at all. Queen Marchesa's (long may she reign) ability will also check to see if an opponent is the monarch as it tries to resolve. If no opponent is the monarch at that time, Queen Marchesa's (long may she reign) ability will have no effect.

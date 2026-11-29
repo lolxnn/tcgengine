@@ -1,0 +1,9 @@
+name: Jumbo Cactuar
+oracle_id: e0bdfbb4-3060-4492-bd9b-0c47e719400a
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Plant
+power/toughness: 1/7
+oracle_text:
+  10,000 Needles — Whenever this creature attacks, it gets +9999/+0 until end of turn.
+keywords: 10,000 Needles

@@ -1,0 +1,18 @@
+(card "Aetherspouts"
+  (oracle-id "48369aec-a991-4bef-8554-01c84302b063")
+  (cost {3}{U}{U})
+  (types instant)
+  ; For each attacking creature, its owner puts it on their choice of the top or bottom of their library.
+  ; (Rulings: the active player chooses first, then each other player in turn order (101.4);
+  ; each owner arranges the cards going to the same end of their library (401.4). The creatures
+  ; move at the same time.)
+  (spell
+    (together
+      (for-each p (players-from (active-player))
+        (let mine (permanents (and creature attacking (owned-by p))))
+        ; Which of them go on top, in order.
+        (choose tops mine :by p :up-to (count mine) :hidden :in-order)
+        (move tops :to library)
+        (let rest (permanents (and creature attacking (owned-by p) (not (is tops)))))
+        (choose bottoms rest :by p :count (count rest) :hidden :in-order)
+        (move bottoms :to library :position bottom)))))

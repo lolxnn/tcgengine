@@ -1,0 +1,17 @@
+(card "Baylen, the Haymaker"
+  (oracle-id "73dc28a7-37ac-4b16-aa00-967c9c44d979")
+  (cost {R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes rabbit warrior)
+  (pt 4 3)
+  ; Tap two untapped tokens you control: Add one mana of any color.
+  (activated (cost (tap-untapped s (permanents (and token (controlled-by you))) :count 2))
+    (add-mana you (one-of W U B R G)))
+  ; Tap three untapped tokens you control: Draw a card.
+  (activated (cost (tap-untapped s (permanents (and token (controlled-by you))) :count 3))
+    (draw you 1))
+  ; Tap four untapped tokens you control: Put three +1/+1 counters on Baylen. It gains trample until end of turn.
+  (activated (cost (tap-untapped s (permanents (and token (controlled-by you))) :count 4))
+    (put-counters this +1/+1 3)
+    (effect :end-of-turn (affect this (add-ability (keyword trample))))))

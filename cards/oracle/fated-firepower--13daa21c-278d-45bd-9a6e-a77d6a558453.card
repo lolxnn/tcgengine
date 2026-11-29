@@ -1,0 +1,13 @@
+(card "Fated Firepower"
+  (oracle-id "13daa21c-278d-45bd-9a6e-a77d6a558453")
+  (cost {X}{R}{R}{R})
+  (types enchantment)
+  ; Flash
+  (keyword flash)
+  ; This enchantment enters with X fire counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters fire x))))
+  ; If a source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus an amount of damage equal to the number of fire counters on this enchantment instead.
+  (static (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :amount n)
+    (modify (amount (+ n (counters this fire))))))
+  (static (replace (dealt-damage :source (s (controlled-by you)) :to-object (o (controlled-by (opponents))) :amount n)
+    (modify (amount (+ n (counters this fire)))))))

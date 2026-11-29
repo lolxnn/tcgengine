@@ -1,0 +1,13 @@
+(card "Zhulodok, Void Gorger"
+  (oracle-id "ec726c54-987b-48ed-8ffa-ec73a5e35333")
+  (cost {5}{C})
+  (supertypes legendary)
+  (types creature)
+  (subtypes eldrazi)
+  (pt 7 4)
+  ; Colorless spells you cast from your hand with mana value 7 or greater have "Cascade, cascade." (When you cast one, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Then do it again.)
+  ; (702.85c: each instance triggers separately.)
+  (static
+    (affect (spells (and colorless (controlled-by you) (cast-from hand) (mana-value >= 7)))
+      (add-ability (keyword cascade))
+      (add-ability (keyword cascade)))))

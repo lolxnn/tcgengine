@@ -1,0 +1,7 @@
+name: Aura Mutation
+oracle_id: 19bb51dd-2b93-45f0-927d-bbafddadd0a3
+layout: normal
+mana_cost: {G}{W}
+type_line: Instant
+oracle_text:
+  Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that enchantment's mana value.

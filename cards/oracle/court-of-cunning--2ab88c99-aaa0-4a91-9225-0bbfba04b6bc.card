@@ -1,0 +1,13 @@
+(card "Court of Cunning"
+  (oracle-id "2ab88c99-aaa0-4a91-9225-0bbfba04b6bc")
+  (cost {1}{U}{U})
+  (types enchantment)
+  ; When this enchantment enters, you become the monarch.
+  (triggered (enters x (is this)) (become-monarch you))
+  ; At the beginning of your upkeep, any number of target players each mill two cards. If you're the monarch, each of those players mills ten cards instead.
+  (triggered (step-begins upkeep :of you)
+    (target ps (players) :any-number)
+    (if (is-monarch you)
+      (together (for-each p ps (mill p 10)))
+      :else
+      (together (for-each p ps (mill p 2))))))

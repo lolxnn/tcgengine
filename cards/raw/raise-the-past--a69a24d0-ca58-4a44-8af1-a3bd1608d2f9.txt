@@ -1,0 +1,7 @@
+name: Raise the Past
+oracle_id: a69a24d0-ca58-4a44-8af1-a3bd1608d2f9
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Return all creature cards with mana value 2 or less from your graveyard to the battlefield.

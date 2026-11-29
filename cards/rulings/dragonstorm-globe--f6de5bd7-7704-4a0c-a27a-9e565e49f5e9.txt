@@ -1,0 +1,5 @@
+name: Dragonstorm Globe
+oracle_id: f6de5bd7-7704-4a0c-a27a-9e565e49f5e9
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): Dragons you control that enter at the same time as Dragonstorm Globe won’t enter with an additional +1/+1 counter.

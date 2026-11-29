@@ -1,0 +1,8 @@
+name: Turbulent Fen
+oracle_id: 114dd40d-5ad8-4913-a08f-572b9521eb5b
+layout: normal
+mana_cost: 
+type_line: Land — Swamp Forest
+oracle_text:
+  ({T}: Add {B} or {G}.)
+  This land enters tapped unless your opponents control eight or more lands.

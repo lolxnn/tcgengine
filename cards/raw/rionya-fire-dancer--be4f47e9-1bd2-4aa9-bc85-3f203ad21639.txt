@@ -1,0 +1,8 @@
+name: Rionya, Fire Dancer
+oracle_id: be4f47e9-1bd2-4aa9-bc85-3f203ad21639
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 3/4
+oracle_text:
+  At the beginning of combat on your turn, create X tokens that are copies of another target creature you control, where X is one plus the number of instant and sorcery spells you've cast this turn. They gain haste. Exile them at the beginning of the next end step.

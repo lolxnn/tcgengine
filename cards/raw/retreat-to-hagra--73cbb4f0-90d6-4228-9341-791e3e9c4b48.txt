@@ -1,0 +1,10 @@
+name: Retreat to Hagra
+oracle_id: 73cbb4f0-90d6-4228-9341-791e3e9c4b48
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment
+oracle_text:
+  Landfall — Whenever a land you control enters, choose one —
+  • Target creature gets +1/+0 and gains deathtouch until end of turn.
+  • Each opponent loses 1 life and you gain 1 life.
+keywords: Landfall

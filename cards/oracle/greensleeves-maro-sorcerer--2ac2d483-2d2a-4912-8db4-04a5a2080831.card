@@ -1,0 +1,16 @@
+(card "Greensleeves, Maro-Sorcerer"
+  (oracle-id "2ac2d483-2d2a-4912-8db4-04a5a2080831")
+  (cost {3}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental sorcerer)
+  ; Protection from planeswalkers and from Wizards
+  (static (affect this (protection planeswalker) (protection (subtype wizard))))
+  ; Greensleeves's power and toughness are each equal to the number of lands you control.
+  (static
+    (affect this
+      (cda-pt (count (permanents (and land (controlled-by you))))
+        (count (permanents (and land (controlled-by you)))))))
+  ; Landfall — Whenever a land you control enters, create a 3/3 green Badger creature token.
+  (triggered (enters x (and land (controlled-by you)))
+    (create-tokens 1 (token "Badger" (types creature) (subtypes badger) (colors green) (pt 3 3)))))

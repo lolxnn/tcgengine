@@ -1,0 +1,20 @@
+name: Venat, Heart of Hydaelyn // Hydaelyn, the Mothercrystal
+oracle_id: 2e5adbcf-6b5c-4ded-a339-8757040ef878
+layout: transform
+faces: 2
+face 1: Venat, Heart of Hydaelyn
+  mana_cost: {1}{W}{W}
+  type_line: Legendary Creature — Elder Wizard
+  power/toughness: 3/3
+  oracle_text:
+    Whenever you cast a legendary spell, draw a card. This ability triggers only once each turn.
+    Hero's Sundering — {7}, {T}: Exile target nonland permanent. Transform Venat. Activate only as a sorcery.
+face 2: Hydaelyn, the Mothercrystal
+  mana_cost: 
+  type_line: Legendary Creature — God
+  power/toughness: 4/4
+  color_indicator: W
+  oracle_text:
+    Indestructible
+    Blessing of Light — At the beginning of combat on your turn, put a +1/+1 counter on another target creature you control. Until your next turn, it gains indestructible. If that creature is legendary, draw a card.
+keywords: Blessing of Light, Indestructible, Transform

@@ -1,0 +1,5 @@
+name: Cosmos Elixir
+oracle_id: ed7300f4-831a-4ba4-b5e6-ceba8d079eaa
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): You compare your current life total to your starting life total as Cosmos Elixir’s ability resolves to determine whether you draw a card or gain 2 life. There are no situations in which you’ll do both.

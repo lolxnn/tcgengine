@@ -1,0 +1,17 @@
+(card "Queen Marchesa"
+  (oracle-id "d7ac4be1-dcca-49b6-8ddb-d1b0e6cf2dcf")
+  (cost {1}{R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human assassin)
+  (pt 3 3)
+  ; Deathtouch, haste
+  (keyword deathtouch)
+  (keyword haste)
+  ; When Queen Marchesa enters, you become the monarch.
+  (triggered (enters x (is this)) (become-monarch you))
+  ; At the beginning of your upkeep, if an opponent is the monarch, create a 1/1 black Assassin creature token with deathtouch and haste.
+  (triggered (step-begins upkeep :of you)
+    :if (some-player q (opponents) (is-monarch q))
+    (create-tokens 1 (token "Assassin" (types creature) (subtypes assassin) (colors black) (pt 1 1)
+      (keyword deathtouch) (keyword haste)))))

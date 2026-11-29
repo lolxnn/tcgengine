@@ -1,0 +1,14 @@
+(card "Shimmer Dragon"
+  (oracle-id "de1316f2-1cca-4ac4-aead-0fd8b4036d88")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 6)
+  ; Flying
+  (keyword flying)
+  ; As long as you control four or more artifacts, this creature has hexproof.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 4)
+    (affect this (add-ability (keyword hexproof))))
+  ; Tap two untapped artifacts you control: Draw a card.
+  (activated (cost (tap-untapped a (permanents (and artifact (controlled-by you))) :count 2))
+    (draw you 1)))

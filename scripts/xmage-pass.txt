@@ -397,6 +397,7 @@ copy/CostTagCopyCloneTests.java::ETBXClone
 copy/CostTagCopyCloneTests.java::KickerETBCountersClone
 copy/CryptoplasmTest.java::testTransform
 copy/CryptoplasmTest.java::testTransformMultipleTime
+copy/EstridsInvocationTest.java::testCopyAura
 copy/FeldonOfTheThirdPathTest.java::testETB2Effect
 copy/KikiJikiMirrorBreakerTest.java::testTokenNotSacrificedIfNotControlled
 copy/MimicVatTest.java::TestClone
@@ -622,6 +623,9 @@ single/akh/AnnointedProcessionTest.java::notTriggerWhenNotOwned
 single/akh/DecimatorBeetleTest.java::declineOptionalTargetWithDecimator
 single/akh/DecimatorBeetleTest.java::targetOpponentCreatureWithDecimator
 single/akh/HeartPiercerManticoreTest.java::test_Decline
+single/avr/CavernOfSoulsTest.java::testBouncedCreatureNotCountered
+single/avr/CavernOfSoulsTest.java::testCastDrake
+single/avr/CavernOfSoulsTest.java::testConditionlManaWorksIfCavernIsReplayed
 single/avr/ChampionOfLambholtTest.java::testThatEffectIsNotTriggeredByOpponentPlayer
 single/avr/ChampionOfLambholtTest.java::testThatEffectIsTriggeredByControllingPlayer
 single/avr/CraterhoofBehemothTest.java::test_simple
@@ -914,6 +918,7 @@ single/m21/ConclaveMentorTest.java::diesTrigger
 single/m21/ConclaveMentorTest.java::testIncreaseCounters
 single/m21/CrashThroughTest.java::crashThrough
 single/m21/DaybreakChargerTest.java::etbTrigger
+single/m21/DoubleVisionTest.java::testFirstInstant
 single/m21/ElderGargarothTest.java::createToken
 single/m21/ElderGargarothTest.java::drawCard
 single/m21/ElderGargarothTest.java::gainLife

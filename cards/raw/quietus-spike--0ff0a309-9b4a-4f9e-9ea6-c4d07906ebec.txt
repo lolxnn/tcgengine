@@ -1,0 +1,10 @@
+name: Quietus Spike
+oracle_id: 0ff0a309-9b4a-4f9e-9ea6-c4d07906ebec
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has deathtouch.
+  Whenever equipped creature deals combat damage to a player, that player loses half their life, rounded up.
+  Equip {3}
+keywords: Equip

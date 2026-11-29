@@ -979,6 +979,53 @@ fn aura_entering_without_being_cast() {
     }
 }
 
+/// 303.4f: a spell that isn't an Aura spell but enters as a copy of an Aura (614.1c, 707.2) isn't
+/// 303.4f's exception: it is attached to what its controller chooses as it enters. It was checked
+/// before the copy was chosen, and every resolving spell was excepted: it entered unattached and
+/// died to 704.5m (XMage's EstridsInvocationTest::testCopyAura; Estrid's Invocation, Clever
+/// Impersonator).
+/// CR: 303.4f, 614.1c, 707.2
+#[test]
+fn a_spell_entering_as_a_copy_of_an_aura_is_attached() {
+    let src = r#"(card "Test Favor" (cost {0}) (types enchantment) (subtypes aura)
+  (enchant creature)
+  (static (affect (enchanted) (modify-pt 1 1))))
+(card "Test Invocation" (cost {0}) (types enchantment)
+  (static (replace (enters h (is this))
+    (as-enters (may :by you
+      (choose c (permanents (and enchantment (controlled-by you))) :by you)
+      (effect :forever (affect this (copy-of c))))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Runeclaw Bear"], hand: vec!["Test Favor", "Test Invocation"], ..Spec::default() },
+        Spec::default(),
+    );
+    let run = |d: &mut tcg_harness::Driver, name: &str| {
+        let o = d.find(P0, name, false);
+        d.answer(Response::Cast(o));
+        for _ in 0..30 {
+            match d.pending() {
+                DecisionKind::YesNo { .. } => d.answer(Response::Bool(true)),
+                DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+                DecisionKind::Priority => break,
+                _ => {
+                    let l = legal(d);
+                    d.answer(l[0].clone());
+                }
+            }
+        }
+    };
+    run(&mut d, "Test Favor");
+    run(&mut d, "Test Invocation");
+    let v = d.game.view(Audience::Omniscient);
+    let favors: Vec<_> =
+        v.battlefield.iter().filter(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Test Favor")).collect();
+    assert_eq!(favors.len(), 2, "the copy entered and stayed");
+    assert!(favors.iter().all(|o| o.attached.is_some()), "both are attached");
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    assert_eq!(d.game.chars(bear).map(|c| (c.power, c.toughness)), Some((Some(4), Some(4))));
+}
+
 /// 303.4g: an Aura token with nothing it could enchant isn't created; with something, it's
 /// attached as it enters (303.4f).
 /// CR: 303.4f, 303.4g

@@ -1,0 +1,9 @@
+name: Arbor Adherent
+oracle_id: 9640225a-8f31-495f-b9de-53ed348ff24b
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Dog Druid
+power/toughness: 2/4
+oracle_text:
+  {T}: Add one mana of any color.
+  {T}: Add X mana of any one color, where X is the greatest toughness among other creatures you control.

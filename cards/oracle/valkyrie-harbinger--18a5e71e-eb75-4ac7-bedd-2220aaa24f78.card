@@ -1,0 +1,14 @@
+(card "Valkyrie Harbinger"
+  (oracle-id "18a5e71e-eb75-4ac7-bedd-2220aaa24f78")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes angel cleric)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Lifelink
+  (keyword lifelink)
+  ; At the beginning of each end step, if you gained 4 or more life this turn, create a 4/4 white Angel creature token with flying and vigilance.
+  (triggered (step-begins end) :if (>= (life-gained-this-turn you) 4)
+    (create-tokens 1 (token "Angel" (types creature) (subtypes angel) (colors white) (pt 4 4)
+      (keyword flying) (keyword vigilance)))))

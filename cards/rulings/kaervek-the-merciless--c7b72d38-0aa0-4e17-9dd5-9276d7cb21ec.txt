@@ -1,0 +1,7 @@
+name: Kaervek the Merciless
+oracle_id: c7b72d38-0aa0-4e17-9dd5-9276d7cb21ec
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Alternative costs, additional costs, and cost reductions don't change a spell's mana value. Its mana value is still based on its mana cost.
+- 2021-03-19 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2021-03-19 (wotc): For spells with {X} in their mana costs, use the value chosen for X to determine the spell's mana value.

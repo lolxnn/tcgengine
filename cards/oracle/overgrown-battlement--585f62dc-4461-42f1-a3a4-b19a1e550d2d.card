@@ -1,0 +1,11 @@
+(card "Overgrown Battlement"
+  (oracle-id "585f62dc-4461-42f1-a3a4-b19a1e550d2d")
+  (cost {1}{G})
+  (types creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; {T}: Add {G} for each creature you control with defender.
+  (activated (cost (tap))
+    (add-mana you {G} :times (count (permanents (and creature (controlled-by you) (has defender)))))))

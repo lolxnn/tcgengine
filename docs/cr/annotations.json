@@ -1197,7 +1197,7 @@
     {
       "rule": "303.4f",
       "status": "partial",
-      "reasoning": "An Aura moving to the battlefield other than resolving as an Aura spell (not from the stack or staging) with no attachment in its batch: its controller-to-be chooses what it enchants among what the enchant restriction allows (not targeted; protection excludes), automatically when there's one; a companion Attach after the move. (move X :to battlefield :attached-to Y) states it (Arachnus Spinner, Bitterheart Witch, Next of Kin). Test audit_paths::aura_entering_without_being_cast; XMage AttachmentTest.",
+      "reasoning": "An Aura moving to the battlefield other than resolving as an Aura spell (not from staging; from the stack only a spell that wasn't an Aura spell, which enters as a copy of one: Estrid's Invocation) with no attachment in its batch: its controller-to-be chooses what it enchants among what the enchant restriction allows (not targeted; protection excludes), automatically when there's one; a companion Attach after the move. Entering as a copy (an as-enters copy, 614.1c), it is asked again once the copy is chosen, of what it will be (707.2: the copied card's enchant ability). (move X :to battlefield :attached-to Y) states it (Arachnus Spinner, Bitterheart Witch, Next of Kin). Tests audit_paths::aura_entering_without_being_cast, a_spell_entering_as_a_copy_of_an_aura_is_attached; XMage AttachmentTest, EstridsInvocationTest.",
       "code": [
         "crates/tcg-kernel/src/cast/resolve.rs",
         "crates/tcg-kernel/src/replace.rs"

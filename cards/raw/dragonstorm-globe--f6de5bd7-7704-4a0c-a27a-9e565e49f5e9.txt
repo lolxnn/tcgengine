@@ -1,0 +1,8 @@
+name: Dragonstorm Globe
+oracle_id: f6de5bd7-7704-4a0c-a27a-9e565e49f5e9
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Each Dragon you control enters with an additional +1/+1 counter on it.
+  {T}: Add one mana of any color.

@@ -1,0 +1,17 @@
+(card "Overlord of the Balemurk"
+  (oracle-id "652e87af-7cf0-407f-9fb7-1a630fb8dd47")
+  (cost {3}{B}{B})
+  (types enchantment creature)
+  (subtypes avatar horror)
+  (pt 5 5)
+  ; Impending 5—{1}{B}
+  (keyword impending 5 {1}{B})
+  ; Whenever this permanent enters or attacks, mill four cards, then you may return a non-Avatar creature card or a planeswalker card from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (mill you 4)
+    (choose c (cards-in you graveyard (or (and creature (not (subtype avatar))) planeswalker)) :by you :up-to 1)
+    (move c :to hand))
+  (triggered (attacks x (is this))
+    (mill you 4)
+    (choose c (cards-in you graveyard (or (and creature (not (subtype avatar))) planeswalker)) :by you :up-to 1)
+    (move c :to hand)))

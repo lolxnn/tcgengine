@@ -1,0 +1,8 @@
+name: Lich-Knights' Conquest
+oracle_id: b0e533dd-baf2-482a-b9e1-872eb5e47439
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): An artifact creature or enchantment creature sacrificed to Lich-Knights' Conquest may be one of the cards chosen to be returned.
+- 2023-09-01 (wotc): If any abilities trigger as you sacrifice permanents, those abilities won't be put onto the stack until after you've returned creature cards from your graveyard to the battlefield.
+- 2023-09-01 (wotc): You can choose to sacrifice zero permanents.
+- 2023-09-01 (wotc): You sacrifice the artifacts, enchantments, and/or tokens as part of the resolution of Lich-Knights' Conquest. It isn't an additional cost. If Lich-Knights' Conquest is countered, you won't sacrifice anything.

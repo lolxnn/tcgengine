@@ -1,0 +1,17 @@
+(card "Estrid's Invocation"
+  (oracle-id "7f5f10ee-6428-4053-8824-3bc70420ec2c")
+  (cost {2}{U})
+  (types enchantment)
+  ; You may have this enchantment enter as a copy of an enchantment you control, except it has "At the beginning of your upkeep, you may exile this enchantment. If you do, return it to the battlefield under its owner's control."
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (and enchantment (controlled-by you))) :by you)
+          (effect :forever
+            (affect this (copy-of c :except (grant-own upkeep-flicker))))))))
+  (hidden upkeep-flicker
+    (triggered (step-begins upkeep :of you)
+      (may :by you
+        (as e (exile this))
+        (if (exists e) (move e :to battlefield))))))

@@ -1,0 +1,9 @@
+(card "Unholy Grotto"
+  (oracle-id "c28211c6-a5ee-40c3-bb6a-da3e7e73fd95")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {B}, {T}: Put target Zombie card from your graveyard on top of your library.
+  (activated (cost {B} (tap))
+    (target t (cards-in you graveyard (subtype zombie)))
+    (move t :to library :position top)))

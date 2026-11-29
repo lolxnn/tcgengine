@@ -1,0 +1,9 @@
+(card "Double Vision"
+  (oracle-id "6629a48b-be9a-4636-8add-69d096a1ca7e")
+  (cost {3}{R}{R})
+  (types enchantment)
+  ; Whenever you cast your first instant or sorcery spell each turn, copy that spell. You may choose new targets for the copy.
+  ; (Ruling: one cast before this enchantment entered counts, so it can't trigger that turn.)
+  (triggered (casts s (or instant sorcery) :by you) :nth 1
+    (as c (copy-spell s))
+    (choose-new-targets c)))

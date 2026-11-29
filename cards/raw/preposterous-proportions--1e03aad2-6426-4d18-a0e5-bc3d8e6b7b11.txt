@@ -1,0 +1,7 @@
+name: Preposterous Proportions
+oracle_id: 1e03aad2-6426-4d18-a0e5-bc3d8e6b7b11
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Creatures you control get +10/+10 and gain vigilance until end of turn.

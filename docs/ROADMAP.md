@@ -227,8 +227,42 @@ the engine can express far more cards than are written.
    resolve once the mana ability that triggered them has (605.4a: they ran between its cost and its effect, before its
    mana existed); a mana ability whose cost has {T} with other parts taps its permanent for mana too (106.12: Golden
    Egg's "{1}, {T}, Sacrifice" didn't trigger Kinnan or Wild Growth; XMage's `testSacrificedPermanent`).
+   **Ranks 2,730–2,875** (`edhrec-2730`, 2026-11-29; with Cavern of Souls, Arena of Glory, Opal Palace, Zhulodok and
+   Sacrifice, unattempted again): 85 of 100; conversion 612,000 tokens, blind check of 14 139,000 (no mistake: 8 the
+   same IR, 6 different only in writing), 104 scenarios of 68 cards 213,000 (no bug). From the agents' doubts, two
+   kernel bugs fixed: auto-pay read the pool without the restricted mana the payment could spend, so after Cavern of
+   Souls' {G} it tapped both Mountains for a {1}{G} creature (106.6; the page's auto-pay, the XMage runner's payer and
+   the harness's, now `Game::paying_pool`; `auto_pay_counts_restricted_mana_the_spell_can_spend`, XMage's
+   `testBouncedCreatureNotCountered`); a spell that isn't an Aura spell but enters as a copy of one wasn't attached
+   (303.4f: asked before the as-enters copy was chosen, and every resolving spell excepted; Estrid's Invocation,
+   Clever Impersonator; `a_spell_entering_as_a_copy_of_an_aura_is_attached`, XMage's `testCopyAura`). `choose`'s doc
+   line said an `:up-to` choice isn't asked when SET is small enough; it is. Seven new gap rows, among them a mana
+   rider "until end of turn" (Arena of Glory, Carnelian Orb) and one that adds counters (Opal Palace). The larger
+   pool made `auto_pass_stops_are_predictable` fail under the gate's load (one answer over 1 s); a profile (samply)
+   put 46% of it in auto-pay's search, run again at every step of a payment it couldn't finish. A search that used its
+   budget and found nothing now isn't repeated within the payment: those answers 0.45 s -> 0.16 s, and the auto-pay
+   audit is unchanged (2,137 cast, 15 payable left stuck, 79 unpayable offered, 8 unknown: open).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
+
+**Tools over the cards as code** (adopted 2026-11-29, next after the `edhrec-2730` batch). Cards are code, so
+they can be searched and checked by their structure, not only by their text. The aim is first to cut the tokens a
+conversion spends finding how to say a sentence (about 6,000 a card, mostly `rg` over Oracle comments and reading
+the cards found), then the other tools that a structural index of the cards makes cheap. In order:
+1. Unknown options are a compile error in every form (today some forms accept one silently: the card-conversion
+   skill's pitfall). It comes first because every tool below then reports it.
+2. A structural index of the pool, built from the reader's spans and the compiled forms: for each card its
+   abilities, each with the Oracle sentence above it and the tree of forms that says it. Queries by shape (a form
+   inside a form, with options; "a `dies` trigger whose body deals damage") and by sentence (the converted
+   sentences nearest to a new one, with the code that says each), answering with the sentence and its snippet,
+   not whole files. Done when a conversion agent finds its templates through it and a batch's tokens a card are
+   measured against `edhrec-2490`'s.
+3. A language server for `.card` files (`tcg-lang`, a small crate): diagnostics from the compiler with the
+   prelude, hover from the `//:` doc lines, go to a prelude definition, references from the index; then completion
+   of forms and options. With an editor mapping for `.card`, and registered so agents' LSP tool can use it.
+4. Tools on the index, when wanted: lint rules written as shape queries (`card-lint.py`), the cards a form change
+   touches, the pool's forms ranked by use (what `constructs.py` does by text), finding cards written two ways for
+   one template.
 
 **Online play for friends** (adopted 2026-11-25; design: `docs/architectures/multiplayer.md`). Phases, each with what
 makes it done:

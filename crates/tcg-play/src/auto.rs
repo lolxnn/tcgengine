@@ -92,8 +92,9 @@ impl Session {
     /// needed (lands before creatures), then generic; choose needed colors; spend colored mana on
     /// colored requirements first. Stops when it doesn't know what to do.
     pub(super) fn auto_pay(&mut self) -> Result<(), String> {
+        let mut search = true;
         for _ in 0..200 {
-            match pay_pick(self.game()?, true) {
+            match pay_pick_searching(self.game()?, true, &mut search) {
                 Some(i) => {
                     trace::AUTO_PAY.bump();
                     self.respond(i as u32)?
@@ -135,10 +136,15 @@ fn put_there_by(g: &Game, p: PlayerId) -> bool {
     })
 }
 
+/// Positions the search of a way to finish a payment may visit from one step.
+const SEARCH_BUDGET: u32 = 300;
+
 /// One auto-pay step: the index of the legal response to make, or `None` when it doesn't know
 /// what to do. With `lookahead`, a mana ability is preferred when finishing the payment
-/// greedily after it (on a copy of the game) succeeds.
-pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
+/// greedily after it (on a copy of the game) succeeds. `search`: whether the search may run; set
+/// to false when it ran out of budget and found nothing (one payment's later steps then don't
+/// search again).
+pub(super) fn pay_pick_searching(g: &Game, lookahead: bool, search: &mut bool) -> Option<usize> {
     let mut known = Produces::new();
     let pick = pay_pick_with(g, lookahead, &mut known);
     if !lookahead {
@@ -157,8 +163,19 @@ pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
             return Some(i);
         }
     }
-    let mut budget = 300;
-    search_finish(g, &mut known, &mut budget).or(pick)
+    if !*search {
+        return pick;
+    }
+    let mut budget = SEARCH_BUDGET;
+    let found = search_finish(g, &mut known, &mut budget);
+    // A search that used its whole budget and found nothing won't do better one step further into
+    // the same payment: each step searched again, and a payment auto-pay can't finish cost
+    // hundreds of copies of the game per step (0.45 s to cast Rimeshield Frost Giant in
+    // auto_pass_stops_are_predictable, a profile: search_finish was 46% of the run).
+    if found.is_none() && budget == 0 {
+        *search = false;
+    }
+    found.or(pick)
 }
 
 /// Paid: the cost is paid, or all its mana is and what's left is the player's (what to sacrifice,
@@ -226,7 +243,9 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
     trace::PAY_PICK.bump();
     let p = g.pending()?;
     let (generic, colored) = g.paying()?;
-    let pool = g.pool(p.decider);
+    // 106.6: restricted mana this payment can spend counts (Cavern of Souls' {G} for its creature
+    // spell: without it the {G} looked missing, and the search tapped both Mountains too).
+    let pool = g.paying_pool(p.decider);
     // 107.4f: Phyrexian symbols still owed, by color: paid with mana when a source makes it;
     // paying 2 life instead is the player's decision, never auto-pay's.
     let parts: Vec<(u32, tcg_ir::CostPart)> = match g.decision_context() {
@@ -275,7 +294,7 @@ fn pay_pick_with(g: &Game, lookahead: bool, known: &mut Produces) -> Option<usiz
                 // it's tried last (sorted by the number of colors). The pool is read first: after
                 // a plain tap the player is still activating mana abilities too (that test alone
                 // made every land "any color").
-                let after = h.pool(p.decider);
+                let after = h.paying_pool(p.decider);
                 let made: Vec<usize> = (0..6).filter(|&c| after[c] > pool[c]).collect();
                 if made.is_empty()
                     && matches!(

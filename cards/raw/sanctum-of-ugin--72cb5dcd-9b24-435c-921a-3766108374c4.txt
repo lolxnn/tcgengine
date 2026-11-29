@@ -1,0 +1,8 @@
+name: Sanctum of Ugin
+oracle_id: 72cb5dcd-9b24-435c-921a-3766108374c4
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  Whenever you cast a colorless spell with mana value 7 or greater, you may sacrifice this land. If you do, search your library for a colorless creature card, reveal it, put it into your hand, then shuffle.

@@ -1,0 +1,12 @@
+(card "Khalni Heart Expedition"
+  (oracle-id "be6155de-c5b2-415c-ad83-142f9926462a")
+  (cost {1}{G})
+  (types enchantment)
+  ; Landfall — Whenever a land you control enters, you may put a quest counter on this enchantment.
+  (triggered (enters x (and land (controlled-by you)))
+    (may :by you (put-counters this quest 1)))
+  ; Remove three quest counters from this enchantment and sacrifice it: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+  (activated (cost (remove-counters quest 3) (sacrifice s (permanents (is this))))
+    (search c you library (and land (supertype basic)) 2)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

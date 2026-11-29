@@ -1,0 +1,10 @@
+name: Murkfiend Liege
+oracle_id: 61d28182-498f-4bbc-bb7a-c5e1ef872dda
+layout: normal
+mana_cost: {2}{G/U}{G/U}{G/U}
+type_line: Creature — Horror
+power/toughness: 4/4
+oracle_text:
+  Other green creatures you control get +1/+1.
+  Other blue creatures you control get +1/+1.
+  Untap all green and/or blue creatures you control during each other player's untap step.

@@ -1,0 +1,9 @@
+name: Raging Ravine
+oracle_id: 8d38194e-b607-4ff4-9c19-0e8636d463bf
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R} or {G}.
+  {2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with "Whenever this creature attacks, put a +1/+1 counter on it." It's still a land.

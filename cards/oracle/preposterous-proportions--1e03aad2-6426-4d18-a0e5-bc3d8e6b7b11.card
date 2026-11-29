@@ -1,0 +1,9 @@
+(card "Preposterous Proportions"
+  (oracle-id "1e03aad2-6426-4d18-a0e5-bc3d8e6b7b11")
+  (cost {5}{G}{G})
+  (types sorcery)
+  ; Creatures you control get +10/+10 and gain vigilance until end of turn.
+  ; (Only the creatures you control as it resolves, 611.2c: ruling.)
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (modify-pt 10 10) (add-ability (keyword vigilance))))))

@@ -1,0 +1,8 @@
+name: Bone Shards
+oracle_id: 6e760cfe-45b9-4a3f-b2e2-4ca6ec2bd13a
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature or discard a card.
+  Destroy target creature or planeswalker.

@@ -1,0 +1,11 @@
+name: Weathered Sentinels
+oracle_id: 0903b941-82f1-4d3e-9717-29ab7d0c8cef
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Wall
+power/toughness: 2/5
+oracle_text:
+  Defender, reach, vigilance, trample
+  This creature can attack players who attacked you during their last turn as though it didn't have defender.
+  Whenever this creature attacks, it gets +3/+3 and gains indestructible until end of turn.
+keywords: Reach, Vigilance, Trample, Defender

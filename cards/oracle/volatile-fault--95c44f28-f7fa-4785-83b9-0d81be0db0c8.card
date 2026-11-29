@@ -1,0 +1,16 @@
+(card "Volatile Fault"
+  (oracle-id "95c44f28-f7fa-4785-83b9-0d81be0db0c8")
+  (types land)
+  (subtypes cave)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle. You create a Treasure token.
+  (activated (cost {1} (tap) (sacrifice s (permanents (is this))))
+    (target t (permanents (and land (not (supertype basic)) (controlled-by (opponents)))))
+    (let q (controller-of t))
+    (destroy t)
+    (may :by q
+      (search c q library (and land (supertype basic)) 1)
+      (move c :to battlefield)
+      (shuffle q))
+    (create-treasures 1)))

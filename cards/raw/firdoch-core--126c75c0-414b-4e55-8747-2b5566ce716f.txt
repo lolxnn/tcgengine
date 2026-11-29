@@ -1,0 +1,10 @@
+name: Firdoch Core
+oracle_id: 126c75c0-414b-4e55-8747-2b5566ce716f
+layout: normal
+mana_cost: {3}
+type_line: Kindred Artifact — Shapeshifter
+oracle_text:
+  Changeling (This card is every creature type.)
+  {T}: Add one mana of any color.
+  {4}: This artifact becomes a 4/4 artifact creature until end of turn.
+keywords: Changeling

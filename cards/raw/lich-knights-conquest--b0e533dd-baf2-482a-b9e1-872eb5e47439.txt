@@ -1,0 +1,7 @@
+name: Lich-Knights' Conquest
+oracle_id: b0e533dd-baf2-482a-b9e1-872eb5e47439
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  Sacrifice any number of artifacts, enchantments, and/or tokens. Return that many creature cards from your graveyard to the battlefield.

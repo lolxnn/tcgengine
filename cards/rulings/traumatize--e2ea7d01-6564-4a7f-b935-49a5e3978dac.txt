@@ -1,0 +1,5 @@
+name: Traumatize
+oracle_id: e2ea7d01-6564-4a7f-b935-49a5e3978dac
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The player can put the cards in their graveyard in any order they choose.

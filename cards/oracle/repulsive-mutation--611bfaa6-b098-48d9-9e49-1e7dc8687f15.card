@@ -1,0 +1,14 @@
+(card "Repulsive Mutation"
+  (oracle-id "611bfaa6-b098-48d9-9e49-1e7dc8687f15")
+  (cost {X}{G}{U})
+  (types instant)
+  ; Put X +1/+1 counters on target creature you control. Then counter up to one target spell unless its controller pays mana equal to the greatest power among creatures you control.
+  ; (The greatest power is read after the counters are put.)
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (target s (spells) :up-to 1)
+    (put-counters t +1/+1 x)
+    (for-each sp s
+      (unless-pays (controller-of sp)
+        (cost (mana-x (max-over c (permanents (and creature (controlled-by you))) (power c))))
+        (counter sp)))))

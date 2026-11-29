@@ -1,0 +1,9 @@
+(card "Brokers Ascendancy"
+  (oracle-id "809edfed-89a9-4327-b7db-1bcec63f3e66")
+  (cost {G}{W}{U})
+  (types enchantment)
+  ; At the beginning of your end step, put a +1/+1 counter on each creature you control and a loyalty counter on each planeswalker you control.
+  (triggered (step-begins end :of you)
+    (together
+      (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)
+      (put-counters (permanents (and planeswalker (controlled-by you))) loyalty 1))))

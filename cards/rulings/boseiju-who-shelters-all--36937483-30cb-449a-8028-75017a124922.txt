@@ -1,0 +1,6 @@
+name: Boseiju, Who Shelters All
+oracle_id: 36937483-30cb-449a-8028-75017a124922
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Suppose mana produced by Boseiju is spent on a spell and an effect creates a copy of that spell. The copy can be countered, even though the original can't.
+- 2004-12-01 (wotc): The spell can't be countered if the mana produced by Boseiju is spent to cover any cost of the spell, even an additional cost such as a splice cost. This is true even if you pay an additional cost while casting a spell "without paying its mana cost."

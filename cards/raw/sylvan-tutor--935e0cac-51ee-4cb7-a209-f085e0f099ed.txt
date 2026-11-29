@@ -1,0 +1,7 @@
+name: Sylvan Tutor
+oracle_id: 935e0cac-51ee-4cb7-a209-f085e0f099ed
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a creature card, reveal it, then shuffle and put that card on top.

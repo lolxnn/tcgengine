@@ -1,0 +1,9 @@
+name: Ripjaw Raptor
+oracle_id: 80bb9ce4-1f3c-42ca-b75f-9a6b2f42073b
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 4/5
+oracle_text:
+  Enrage — Whenever this creature is dealt damage, draw a card.
+keywords: Enrage

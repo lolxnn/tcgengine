@@ -71,6 +71,9 @@ struct Pend {
     commander_asked: bool,
     /// 303.4f: what this Aura will enchant has been settled for this event.
     aura_asked: bool,
+    /// 614.1c, 707.2: an as-enters replacement made it enter as a copy, so whether it enters as an
+    /// Aura is judged by what it will be, not by its printed card (Estrid's Invocation).
+    copied: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -132,6 +135,7 @@ impl ProposeFrame {
                 applied: inherit.map(|i| i.applied.clone()).unwrap_or_default(),
                 commander_asked: false,
                 aura_asked: false,
+                copied: false,
             })
             .collect();
         ProposeFrame { queue, done: Vec::new(), wait: None, after: Vec::new(), later: Vec::new(), gains: Vec::new() }
@@ -140,7 +144,15 @@ impl ProposeFrame {
 
 impl Pend {
     fn new(cause: Cause, event: Event) -> Pend {
-        Pend { event, cause, lineage: None, applied: Vec::new(), commander_asked: false, aura_asked: false }
+        Pend {
+            event,
+            cause,
+            lineage: None,
+            applied: Vec::new(),
+            commander_asked: false,
+            aura_asked: false,
+            copied: false,
+        }
     }
 }
 
@@ -351,10 +363,22 @@ impl Game {
             if let Event::Move { object, to: Zone::Battlefield, controller, .. } = f.queue[0].event
                 && !f.queue[0].aura_asked
                 && let Some(o) = self.state.object(object).cloned()
-                // (A resolving Aura spell attaches to its target, 303.4f's exception.)
-                && !(o.zone == Zone::Stack && f.queue[0].cause == Cause::Resolve)
-                && let card = self.face_card(object)
-                && self.db.def(card).subtypes.iter().any(|s| s == "aura")
+                && let printed = self.face_card(object)
+                && let printed_aura = self.db.def(printed).subtypes.iter().any(|s| s == "aura")
+                // (A resolving Aura spell attaches to its target, 303.4f's exception. A spell that
+                // wasn't one but enters as a copy of an Aura isn't excepted: Estrid's Invocation.)
+                && !(o.zone == Zone::Stack && f.queue[0].cause == Cause::Resolve && printed_aura)
+                // What it enters as: its printed card, or, entering as a copy, the card it copies
+                // (707.2: the copiable values, its enchant ability among them).
+                && let Some(card) = if f.queue[0].copied {
+                    self.project_hypothetical(object, controller.unwrap_or(o.owner))
+                        .chars
+                        .get(&object)
+                        .filter(|c| c.subtypes.iter().any(|s| s == "aura"))
+                        .map(|c| c.card)
+                } else {
+                    printed_aura.then_some(printed)
+                }
             {
                 f.queue[0].aura_asked = true;
                 let preset = f.queue.iter().chain(f.done.iter()).any(|p| {
@@ -920,6 +944,12 @@ impl Game {
             }
             // 614.12a: the choices are made, then the permanent enters.
             ReplaceAction::AsEnters(program) => {
+                // 303.4f: entering as a copy, it may now enter as an Aura: asked again once the
+                // choices are made (the copy effect exists then).
+                if enters_as_copy(&rule.rule) {
+                    f.queue[0].copied = true;
+                    f.queue[0].aura_asked = false;
+                }
                 let mut prog_env = env;
                 prog_env.resize(program.binds.len().max(prog_env.len()), Value::None);
                 let mut pf = ProgFrame::rule(Prog::Rule(program.clone()), rule.ctx, prog_env);

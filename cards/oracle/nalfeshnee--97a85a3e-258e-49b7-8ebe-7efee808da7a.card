@@ -1,0 +1,18 @@
+(card "Nalfeshnee"
+  (oracle-id "97a85a3e-258e-49b7-8ebe-7efee808da7a")
+  (cost {5}{R})
+  (types creature)
+  (subtypes beast demon)
+  (pt 4 6)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast a spell from exile, copy it. You may choose new targets for the copy. If it's a permanent spell, the copy gains haste and "At the beginning of the end step, sacrifice this permanent." (A copy of a permanent spell becomes a token.)
+  ; (The effect on the copy follows it onto the battlefield, 400.7a.)
+  (triggered (casts s any :by you :from exile)
+    (as c (copy-spell s))
+    (choose-new-targets c)
+    (if (holds c (or artifact battle creature enchantment planeswalker))
+      (effect :forever
+        (affect c
+          (add-ability (keyword haste))
+          (add-ability (triggered (step-begins end) (sacrifice this))))))))

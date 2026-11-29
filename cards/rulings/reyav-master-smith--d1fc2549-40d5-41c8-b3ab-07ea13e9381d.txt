@@ -1,0 +1,6 @@
+name: Reyav, Master Smith
+oracle_id: d1fc2549-40d5-41c8-b3ab-07ea13e9381d
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If a creature you control that's enchanted and equipped attacks, Reyav's ability will trigger only once for that creature. (Don't worry. Multiple instances of double strike are redundant. You're not missing much.)
+- 2020-11-10 (wotc): The creature needs to be enchanted or equipped at the moment it's declared as an attacker to cause Reyav's ability to trigger. If the creature is no longer enchanted or equipped (or no longer attacking) as the ability tries to resolve, the ability still resolves.

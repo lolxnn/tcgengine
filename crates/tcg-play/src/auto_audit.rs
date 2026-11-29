@@ -58,6 +58,51 @@ fn auto_pay_taps_exotic_orchard_for_the_color_needed() {
     assert!(auto_pays_against(vec!["Exotic Orchard"], vec!["Forest", "Island"], "Test Blue"));
 }
 
+/// Restricted mana the spell can spend is mana at hand: with a land whose {G} only pays for creature
+/// spells and two Mountains, a {1}{G} creature taps the land and one Mountain. Auto-pay read the pool
+/// without restricted mana, found {G} still missing after the land, and its search tapped both
+/// Mountains (Cavern of Souls, XMage's testBouncedCreatureNotCountered: the Bear couldn't be cast again).
+/// CR: 106.6, 601.2g
+#[test]
+fn auto_pay_counts_restricted_mana_the_spell_can_spend() {
+    let src = r#"
+(card "Test Creature Land" (types land)
+  (activated (cost (tap)) (add-mana you {G} :only (and spell creature))))
+(card "Test Bear" (cost {1}{G}) (types creature) (pt 2 2))"#;
+    let root = tcg_harness::repo_root();
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string(root.join("cards/prelude.card")).unwrap()).unwrap();
+    let cards = tcg_lang::compile_source(src, &prelude).unwrap();
+    let d = scenario_with(
+        cards,
+        Spec {
+            battlefield: vec!["Mountain", "Mountain", "Test Creature Land"],
+            hand: vec!["Test Bear"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let o = d.find(tcg_harness::P0, "Test Bear", false);
+    let mut h = d.game.clone();
+    let id = h.pending().unwrap().id;
+    h.respond(id, Response::Cast(o)).unwrap();
+    let mut search = true;
+    for _ in 0..50 {
+        if at_priority(&h) {
+            break;
+        }
+        let p = h.pending().unwrap().clone();
+        let mut legal = Vec::new();
+        h.legal(&mut legal);
+        let j = auto::pay_pick_searching(&h, true, &mut search).expect("auto-pay knows what to do");
+        h.respond(p.id, legal[j].clone()).unwrap();
+    }
+    assert_eq!(h.stack_len(), 1, "Test Bear is cast");
+    let v = h.view(tcg_kernel::Audience::Omniscient);
+    let untapped: Vec<String> =
+        v.battlefield.iter().filter(|x| !x.tapped).filter_map(|x| h.chars(x.id).map(|c| c.name.clone())).collect();
+    assert_eq!(untapped, vec!["Mountain".to_string()], "one Mountain is left untapped");
+}
+
 #[derive(Debug)]
 enum End {
     Cast,
@@ -121,6 +166,8 @@ fn try_cast(g: &Game, r: &Response) -> End {
     // Where the payment began: the search starts there, not where auto-pay stopped (by then it may
     // have spent what was needed).
     let mut began: Option<Game> = None;
+    // As `Session::auto_pay`: a search that found nothing isn't run again for this payment.
+    let mut search = true;
     for _ in 0..400 {
         if at_priority(&h) {
             return if h.stack_len() > stack { End::Cast } else { End::RolledBack };
@@ -139,7 +186,7 @@ fn try_cast(g: &Game, r: &Response) -> End {
             if began.is_none() {
                 began = Some(h.clone());
             }
-            match auto::pay_pick(&h, true) {
+            match auto::pay_pick_searching(&h, true, &mut search) {
                 Some(j) => j,
                 None => {
                     let k = kind(&h);

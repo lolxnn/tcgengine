@@ -1,0 +1,7 @@
+name: Folio of Fancies
+oracle_id: 9030d508-5cfe-46ed-954b-21d970bc3b5a
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): If a player has fewer than X cards in their library, that player loses the game after the first ability of Folio of Fancies resolves. If each player loses the game this way, the game is a draw.
+- 2019-10-04 (wotc): It's not possible to pay {X}{X}{2}{U} and activate both abilities of Folio of Fancies. You'll need to find a way to untap it to activate both abilities during one turn.
+- 2019-10-04 (wotc): To pay {X}{X}, choose a value for X, and pay twice that much mana.

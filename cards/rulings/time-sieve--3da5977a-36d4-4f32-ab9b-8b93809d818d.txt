@@ -1,0 +1,5 @@
+name: Time Sieve
+oracle_id: 3da5977a-36d4-4f32-ab9b-8b93809d818d
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): You may sacrifice Time Sieve as one of the artifacts to pay the cost of its own ability.

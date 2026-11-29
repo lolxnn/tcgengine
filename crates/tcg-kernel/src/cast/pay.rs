@@ -4,6 +4,27 @@
 use super::*;
 
 impl Game {
+    /// 106.4, 106.6: `p`'s mana that could pay the cost being paid now, by color W U B R G C: the
+    /// unrestricted mana (`pool`) and the restricted mana whose restriction the payment's subject
+    /// meets (Cavern of Souls' mana while its creature spell is paid). Without a payment, `pool`.
+    pub fn paying_pool(&self, p: PlayerId) -> [u32; 6] {
+        let mut n = self.state.player(p).pool();
+        let subject = self.frames.iter().rev().find_map(|f| match f {
+            Frame::Pay(f) => Some(f.subject),
+            _ => None,
+        });
+        if let Some(Some(s)) = subject {
+            for u in &self.state.player(p).mana {
+                if let Some(r) = &u.only
+                    && self.matches(Ctx { this: r.this, you: r.you, it: None }, &[], s, &r.only)
+                {
+                    n[u.color as usize] += 1;
+                }
+            }
+        }
+        n
+    }
+
     pub(super) fn finish_pay(&mut self, f: &PayFrame, paid: bool) -> Next {
         if f.own_scope {
             if paid {

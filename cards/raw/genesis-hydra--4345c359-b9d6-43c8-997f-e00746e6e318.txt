@@ -1,0 +1,9 @@
+name: Genesis Hydra
+oracle_id: 4345c359-b9d6-43c8-997f-e00746e6e318
+layout: normal
+mana_cost: {X}{G}{G}
+type_line: Creature — Plant Hydra
+power/toughness: 0/0
+oracle_text:
+  When you cast this spell, reveal the top X cards of your library. You may put a nonland permanent card with mana value X or less from among them onto the battlefield. Then shuffle the rest into your library.
+  This creature enters with X +1/+1 counters on it.

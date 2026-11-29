@@ -1,0 +1,8 @@
+name: Master of Dark Rites
+oracle_id: a65250f6-55e2-47ed-a355-d690047db6f2
+layout: normal
+mana_cost: {B}
+type_line: Creature — Vampire Cleric
+power/toughness: 1/1
+oracle_text:
+  {T}, Sacrifice another creature: Add {B}{B}{B}. Spend this mana only to cast Vampire, Cleric, and/or Demon spells.

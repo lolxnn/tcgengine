@@ -1,0 +1,6 @@
+name: Ethersworn Canonist
+oracle_id: ec3471ad-b65c-4e35-a7d1-68da9555a9ec
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Each turn, each player can cast any number of artifact spells plus a maximum of one nonartifact spell.
+- 2020-08-07 (wotc): Ethersworn Canonist takes into account spells that were cast earlier in the turn before Ethersworn Canonist entered the battlefield, including any spells that are somehow still on the stack. However, any spells on the stack as Ethersworn Canonist enters the battlefield have already been cast by that point, so they're not affected by it.

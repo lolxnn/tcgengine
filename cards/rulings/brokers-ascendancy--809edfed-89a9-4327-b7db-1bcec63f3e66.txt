@@ -1,0 +1,5 @@
+name: Brokers Ascendancy
+oracle_id: 809edfed-89a9-4327-b7db-1bcec63f3e66
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): A permanent that is somehow both a creature and a planeswalker as Brokers Ascendancy's ability resolves will get both a +1/+1 counter and a loyalty counter.

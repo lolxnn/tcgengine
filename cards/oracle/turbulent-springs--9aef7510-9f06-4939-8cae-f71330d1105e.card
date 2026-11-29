@@ -1,0 +1,9 @@
+(card "Turbulent Springs"
+  (oracle-id "9aef7510-9f06-4939-8cae-f71330d1105e")
+  (types land)
+  (subtypes island mountain)
+  ; This land enters tapped unless your opponents control eight or more lands.
+  ; (Lands entering at the same time aren't counted, ruling.)
+  (static (replace (enters x (is this))
+    :if (< (count (permanents (and land (controlled-by (opponents))))) 8)
+    (modify tapped))))

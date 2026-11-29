@@ -1,0 +1,7 @@
+name: Expel the Interlopers
+oracle_id: 744b7e93-c893-4770-a3bb-6a45b7f8e4f7
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Choose a number between 0 and 10. Destroy all creatures with power greater than or equal to the chosen number.

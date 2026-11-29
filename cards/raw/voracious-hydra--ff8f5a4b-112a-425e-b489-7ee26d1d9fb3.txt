@@ -1,0 +1,13 @@
+name: Voracious Hydra
+oracle_id: ff8f5a4b-112a-425e-b489-7ee26d1d9fb3
+layout: normal
+mana_cost: {X}{G}{G}
+type_line: Creature — Hydra
+power/toughness: 0/1
+oracle_text:
+  Trample
+  This creature enters with X +1/+1 counters on it.
+  When this creature enters, choose one —
+  • Double the number of +1/+1 counters on this creature.
+  • This creature fights target creature you don't control.
+keywords: Trample, Fight, Double

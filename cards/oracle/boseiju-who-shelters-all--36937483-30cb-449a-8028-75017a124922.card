@@ -1,0 +1,9 @@
+(card "Boseiju, Who Shelters All"
+  (oracle-id "36937483-30cb-449a-8028-75017a124922")
+  (supertypes legendary)
+  (types land)
+  ; Boseiju enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; {T}, Pay 2 life: Add {C}. If that mana is spent on an instant or sorcery spell, that spell can't be countered.
+  (activated (cost (tap) (pay-life 2))
+    (add-mana you {C} :rider ((and spell (or instant sorcery)) (cant-be-countered)))))

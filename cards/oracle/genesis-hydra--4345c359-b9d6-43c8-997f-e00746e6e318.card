@@ -1,0 +1,20 @@
+(card "Genesis Hydra"
+  (oracle-id "4345c359-b9d6-43c8-997f-e00746e6e318")
+  (cost {X}{G}{G})
+  (types creature)
+  (subtypes plant hydra)
+  (pt 0 0)
+  ; When you cast this spell, reveal the top X cards of your library. You may put a nonland permanent card with mana value X or less from among them onto the battlefield. Then shuffle the rest into your library.
+  ; (X is the spell's mana value less the {G}{G}, read as the spell last existed on the stack, as
+  ; Hydroid Krasis; the library is shuffled even if no card is left, ruling.)
+  (triggered (casts s (is this)) :zone stack
+    (let n (- (mana-value s) 2))
+    (let cs (top-of-library you n))
+    (reveal cs)
+    (choose p
+      (objects library (and (is cs) (or artifact battle creature enchantment planeswalker) (mana-value <= n)))
+      :by you :up-to 1)
+    (move p :to battlefield)
+    (shuffle you))
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x)))))

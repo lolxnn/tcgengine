@@ -1,0 +1,17 @@
+(card "Virtue of Loyalty"
+  (oracle-id "f61f4307-4eec-476a-97e5-d4d3da2b54c3")
+  (cost {3}{W}{W})
+  (types enchantment)
+  ; At the beginning of your end step, put a +1/+1 counter on each creature you control. Untap those creatures.
+  (triggered (step-begins end :of you)
+    (let cs (permanents (and creature (controlled-by you))))
+    (together (for-each c cs (put-counters c +1/+1 1)))
+    (untap cs))
+  (adventure "Ardenvale Fealty"
+    (cost {1}{W})
+    (types instant)
+    (subtypes adventure)
+    ; Create a 2/2 white Knight creature token with vigilance. (Then exile this card. You may cast the enchantment later from exile.)
+    (spell
+      (create-tokens 1
+        (token "Knight" (types creature) (subtypes knight) (colors white) (pt 2 2) (keyword vigilance))))))

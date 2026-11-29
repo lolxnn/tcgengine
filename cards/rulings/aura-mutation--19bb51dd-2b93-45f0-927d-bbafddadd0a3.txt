@@ -1,0 +1,5 @@
+name: Aura Mutation
+oracle_id: 19bb51dd-2b93-45f0-927d-bbafddadd0a3
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This spell doesn't resolve and you get no Saprolings if the enchantment is an illegal target on resolution.

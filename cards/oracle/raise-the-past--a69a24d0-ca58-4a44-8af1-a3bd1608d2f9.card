@@ -1,0 +1,6 @@
+(card "Raise the Past"
+  (oracle-id "a69a24d0-ca58-4a44-8af1-a3bd1608d2f9")
+  (cost {2}{W}{W})
+  (types sorcery)
+  ; Return all creature cards with mana value 2 or less from your graveyard to the battlefield.
+  (spell (move (cards-in you graveyard (and creature (mana-value <= 2))) :to battlefield)))

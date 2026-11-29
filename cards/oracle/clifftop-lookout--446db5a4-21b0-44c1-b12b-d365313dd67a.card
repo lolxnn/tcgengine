@@ -1,0 +1,16 @@
+(card "Clifftop Lookout"
+  (oracle-id "446db5a4-21b0-44c1-b12b-d365313dd67a")
+  (cost {2}{G})
+  (types creature)
+  (subtypes frog scout)
+  (pt 1 2)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, reveal cards from the top of your library until you reveal a land card. Put that card onto the battlefield tapped and the rest on the bottom of your library in a random order.
+  (triggered (enters x (is this))
+    (let cs (library-until you land))
+    (reveal cs)
+    (move (objects library (and (is cs) land)) :to battlefield :tapped)
+    (let rest (objects library (and (is cs) (not land))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

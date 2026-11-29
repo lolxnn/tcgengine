@@ -1,0 +1,8 @@
+(card "Storm Herd"
+  (oracle-id "30aa362b-7ab1-486e-9802-1171e0dc2416")
+  (cost {8}{W}{W})
+  (types sorcery)
+  ; Create X 1/1 white Pegasus creature tokens with flying, where X is your life total.
+  (spell
+    (create-tokens (life you)
+      (token "Pegasus" (types creature) (subtypes pegasus) (colors white) (pt 1 1) (keyword flying)))))

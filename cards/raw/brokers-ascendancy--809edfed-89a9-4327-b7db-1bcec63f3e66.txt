@@ -1,0 +1,7 @@
+name: Brokers Ascendancy
+oracle_id: 809edfed-89a9-4327-b7db-1bcec63f3e66
+layout: normal
+mana_cost: {G}{W}{U}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your end step, put a +1/+1 counter on each creature you control and a loyalty counter on each planeswalker you control.

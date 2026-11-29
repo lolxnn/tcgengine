@@ -1,0 +1,8 @@
+name: Crossroads Village
+oracle_id: b26cfeb0-7bbe-4d93-8eed-e832f175a80c
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  This land enters tapped. As it enters, choose a color.
+  {T}: Add one mana of the chosen color.

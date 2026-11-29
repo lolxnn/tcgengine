@@ -1,0 +1,6 @@
+name: Aetherspouts
+oracle_id: 48369aec-a991-4bef-8554-01c84302b063
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): If an effect puts two or more cards on the top or bottom of a library at the same time, the owner of those cards may arrange them in any order. That library's owner doesn't reveal the order in which the cards go into their library.
+- 2014-07-18 (wotc): The owner of each attacking creature chooses whether to put it on the top or bottom of their library. The active player (the player whose turn it is) makes all of their choices first, followed by each other player in turn order.

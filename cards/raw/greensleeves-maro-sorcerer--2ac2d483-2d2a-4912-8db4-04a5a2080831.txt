@@ -1,0 +1,11 @@
+name: Greensleeves, Maro-Sorcerer
+oracle_id: 2ac2d483-2d2a-4912-8db4-04a5a2080831
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Legendary Creature — Elemental Sorcerer
+power/toughness: */*
+oracle_text:
+  Protection from planeswalkers and from Wizards
+  Greensleeves's power and toughness are each equal to the number of lands you control.
+  Landfall — Whenever a land you control enters, create a 3/3 green Badger creature token.
+keywords: Protection, Landfall

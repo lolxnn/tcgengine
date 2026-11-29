@@ -1,0 +1,8 @@
+name: Heroes' Podium
+oracle_id: 85292bfb-32d7-449e-9ebb-5be828e8ecf6
+layout: normal
+mana_cost: {5}
+type_line: Legendary Artifact
+oracle_text:
+  Each legendary creature you control gets +1/+1 for each other legendary creature you control.
+  {X}, {T}: Look at the top X cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.

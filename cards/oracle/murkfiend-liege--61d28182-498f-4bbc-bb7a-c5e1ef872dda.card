@@ -1,0 +1,13 @@
+(card "Murkfiend Liege"
+  (oracle-id "61d28182-498f-4bbc-bb7a-c5e1ef872dda")
+  (cost {2}{G/U}{G/U}{G/U})
+  (types creature)
+  (subtypes horror)
+  (pt 4 4)
+  ; Other green creatures you control get +1/+1.
+  (static (affect (permanents (and creature (color green) other (controlled-by you))) (modify-pt 1 1)))
+  ; Other blue creatures you control get +1/+1.
+  (static (affect (permanents (and creature (color blue) other (controlled-by you))) (modify-pt 1 1)))
+  ; Untap all green and/or blue creatures you control during each other player's untap step.
+  (static (affect (permanents (and creature (or (color green) (color blue)) (controlled-by you)))
+    (untaps-during-others-untap-steps))))

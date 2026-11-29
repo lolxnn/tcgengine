@@ -1,0 +1,7 @@
+name: Raging Ravine
+oracle_id: 8d38194e-b607-4ff4-9c19-0e8636d463bf
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): Any +1/+1 counters put on Raging Ravine remain on it even after it stops being a creature. They’ll have no effect until it becomes a creature again. (In other words, the land continues to rage, but to no effect.)
+- 2025-07-25 (wotc): If Raging Ravine’s last ability is activated multiple times in a turn, it will get that many instances of the granted triggered ability. For example, if you activate Raging Ravine’s last ability twice and then attack with it, you’ll put a +1/+1 counter on it twice.
+- 2025-07-25 (wotc): If this land becomes a creature but you haven’t controlled it continuously since your most recent turn began, you won’t be able to activate its mana ability or attack with it that turn.

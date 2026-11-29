@@ -1,0 +1,6 @@
+name: Voracious Hydra
+oracle_id: ff8f5a4b-112a-425e-b489-7ee26d1d9fb3
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): Because fighting isn't combat damage, trample has no effect during the fight.
+- 2019-07-12 (wotc): If the target of Voracious Hydra's second mode isn't a legal target as the ability resolves, or if Voracious Hydra has left the battlefield, neither creature will deal or be dealt damage. The ability won't change to the first mode if the target is illegal.

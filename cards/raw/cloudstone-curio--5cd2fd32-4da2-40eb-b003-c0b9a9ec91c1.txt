@@ -1,0 +1,7 @@
+name: Cloudstone Curio
+oracle_id: 5cd2fd32-4da2-40eb-b003-c0b9a9ec91c1
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Whenever a nonartifact permanent you control enters, you may return another permanent you control that shares a permanent type with it to its owner's hand.

@@ -1,0 +1,8 @@
+name: Kaervek the Merciless
+oracle_id: c7b72d38-0aa0-4e17-9dd5-9276d7cb21ec
+layout: normal
+mana_cost: {5}{B}{R}
+type_line: Legendary Creature — Human Shaman
+power/toughness: 5/4
+oracle_text:
+  Whenever an opponent casts a spell, Kaervek deals damage equal to that spell's mana value to any target.

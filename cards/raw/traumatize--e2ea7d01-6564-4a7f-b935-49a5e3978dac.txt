@@ -1,0 +1,8 @@
+name: Traumatize
+oracle_id: e2ea7d01-6564-4a7f-b935-49a5e3978dac
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Target player mills half their library, rounded down.
+keywords: Mill

@@ -1,0 +1,8 @@
+name: Boseiju, Who Shelters All
+oracle_id: 36937483-30cb-449a-8028-75017a124922
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  Boseiju enters tapped.
+  {T}, Pay 2 life: Add {C}. If that mana is spent on an instant or sorcery spell, that spell can't be countered.

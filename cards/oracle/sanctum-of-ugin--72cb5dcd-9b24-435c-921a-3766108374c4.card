@@ -1,0 +1,13 @@
+(card "Sanctum of Ugin"
+  (oracle-id "72cb5dcd-9b24-435c-921a-3766108374c4")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; Whenever you cast a colorless spell with mana value 7 or greater, you may sacrifice this land. If you do, search your library for a colorless creature card, reveal it, put it into your hand, then shuffle.
+  (triggered (casts s (and colorless (mana-value >= 7)) :by you)
+    (as paid (pay (cost (sacrifice c (permanents (is this)))) :by you :optional))
+    (if paid
+      (search f you library (and creature colorless) 1)
+      (reveal f)
+      (move f :to hand)
+      (shuffle you))))
