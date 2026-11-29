@@ -945,6 +945,51 @@ fn a_choice_in_words_shows_its_words() {
     panic!("the Gate's color was never asked: {st}");
 }
 
+/// With every step a stop (the page's default since 2026-11-29: `PRIORITY_STEPS`), a player who can
+/// act gets priority in each step, on the opponent's turn too: a Lightning Bolt in hand with a
+/// Mountain untapped stops auto-pass in the opponent's upkeep, draw step, beginning and end of combat
+/// and end step. (The page sent no stops by default, and auto-pass went through all of them: no
+/// combat tricks.) Without a spell to cast, those steps are passed (nothing to do there).
+/// CR: 117.3a, 117.3b, 503.1, 507.1, 511.1, 513.1
+#[test]
+fn auto_pass_stops_where_the_player_can_act() {
+    let mut s = Session::new(pool());
+    let deck = "30 Mountain\n30 Lightning Bolt";
+    let stops = "Upkeep,Draw,BeginningOfCombat,DeclareAttackers,DeclareBlockers,CombatDamage,EndOfCombat,End";
+    let mut st = s.command(&format!("new 4\n{deck}\n---\n{deck}"));
+    let field = |st: &str, key: &str| -> String {
+        st.split(key).nth(1).and_then(|r| r.split([',', '}']).next()).unwrap_or("").trim_matches('"').to_string()
+    };
+    // (step, whether the decider is the active player) where a Bolt could be cast.
+    let mut stopped = std::collections::BTreeSet::new();
+    for _ in 0..600 {
+        if st.contains("\"pending\":null") {
+            break;
+        }
+        let opts: Vec<&str> = st.split("{\"i\":").skip(1).collect();
+        let decider = field(&st, "\"pending\":{\"decider\":");
+        if st.contains("\"kind\":\"Priority\"") && opts.iter().any(|o| o.contains("Cast Lightning Bolt")) {
+            stopped.insert((field(&st, "\"step\":"), decider == field(&st, "\"active\":")));
+        }
+        // Play a land when it can, never a Bolt: pass, confirm, keep.
+        let pick = opts
+            .iter()
+            .find(|o| o.contains("\"cat\":\"play\""))
+            .or_else(|| opts.iter().find(|o| o.contains("\"cat\":\"pass\"") || o.contains("\"cat\":\"done\"")))
+            .or(opts.first())
+            .map(|o| o.split(',').next().unwrap().to_string())
+            .unwrap();
+        s.command(&format!("respond {pick} -"));
+        st = s.command(&format!("auto 1 1 {stops}"));
+        if field(&st, "\"turn\":").parse::<u32>().unwrap_or(0) > 6 {
+            break;
+        }
+    }
+    for step in ["Upkeep", "Draw", "BeginningOfCombat", "DeclareAttackers", "EndOfCombat", "End"] {
+        assert!(stopped.contains(&(step.to_string(), false)), "the opponent's {step}: {stopped:?}");
+    }
+}
+
 /// The cards a question is about are listed once each: a delayed ability that triggers once for one
 /// of simultaneous events (603.7b) names each event's object, or its source when the event has none
 /// (a player losing life), so two such events named the source twice, and the page, which lists the

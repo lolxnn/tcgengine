@@ -7,7 +7,7 @@
   import { untrack } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { game } from '../../lib/game.svelte';
-  import { settings } from '../../lib/settings.svelte';
+  import { PRIORITY_STEPS, settings } from '../../lib/settings.svelte';
 
   const PHASES: { name: () => string; steps: [string, () => string][] }[] = [
     {
@@ -62,10 +62,19 @@
     return () => clearInterval(t);
   });
 
+  // Every step with priority is a stop when the player can act (lib/settings PRIORITY_STEPS), unless
+  // clicked off; Untap and Cleanup have no priority (502.4, 514.3).
   const stop = (k: string) => ALWAYS.has(k) || settings.stops.includes(k);
-  const title = (k: string) => (ALWAYS.has(k) ? m.step_always() : settings.stops.includes(k) ? m.step_stop_on() : m.step_stop_off());
+  const title = (k: string) =>
+    ALWAYS.has(k)
+      ? m.step_always()
+      : !PRIORITY_STEPS.includes(k)
+        ? m.step_no_priority()
+        : settings.stops.includes(k)
+          ? m.step_stop_on()
+          : m.step_stop_off();
   function toggle(k: string) {
-    if (!ALWAYS.has(k)) settings.toggleStop(k);
+    if (!ALWAYS.has(k) && PRIORITY_STEPS.includes(k)) settings.toggleStop(k);
   }
 </script>
 
