@@ -1281,10 +1281,14 @@ fn tap_slot(tapped: &mut Vec<Tapped>, o: ObjectId) -> usize {
 const ANY_MANA: (u8, Option<u32>) = (0x3f, None);
 
 /// Whether these statements only add mana (in `if`, `for each`, `may`…): nothing they do first changes
-/// what an amount, a condition or a color reads.
+/// what an amount, a condition or a color reads. A choice of a value (a color, a type) changes nothing
+/// in the game: Nykthos, Shrine to Nyx chooses a color, then adds the devotion to it, which reads as it
+/// is now (each color's branch at its own amount; read as any amount, every spell was "unknown" with
+/// Nykthos out, and unknown is offered: 85 offers in the auto-pay audit no payment covered).
 fn only_adds_mana(stmts: &[Stmt]) -> bool {
     stmts.iter().all(|s| match s {
         Stmt::Verb(Verb::AddMana { .. }) => true,
+        Stmt::ChooseValue { .. } => true,
         Stmt::If { then, otherwise, .. } => only_adds_mana(then) && only_adds_mana(otherwise),
         Stmt::ForEach { body, .. } | Stmt::May { body, .. } | Stmt::Together(body) => only_adds_mana(body),
         Stmt::As { stmt, .. } => only_adds_mana(core::slice::from_ref(stmt)),

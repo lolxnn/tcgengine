@@ -294,9 +294,9 @@ fn auto_audit() {
 }
 
 /// Auto-pay works (the owner's target, 2026-11-29): in 10 random games, every spell auto-pay can
-/// pay with its own moves it pays, and it always knows (a plan is found, or none is proved). A
-/// count, not a time: it holds under any load. The offers that can't be paid at all are the
-/// engine's to remove (the offer check, cast/mana.rs); their count may only fall.
+/// pay with its own moves it pays, it always knows (a plan is found, or none is proved), and no spell
+/// is offered that no payment covers (the offer check, cast/mana.rs: 85 such offers with Nykthos
+/// out, read as any amount). A count, not a time: it holds under any load.
 /// CR: 601.2g, 601.2h, 605.3a, 106.6
 #[test]
 fn auto_pay_pays_what_it_can() {
@@ -304,11 +304,8 @@ fn auto_pay_pays_what_it_can() {
     let shown = examples.join("\n");
     assert_eq!(c.stuck, 0, "payable spells auto-pay left stuck:\n{shown}");
     assert_eq!(c.unknown, 0, "plans that ran out of budget:\n{shown}");
-    assert!(c.unpay <= UNPAYABLE_OFFERS_10, "more unpayable offers than {UNPAYABLE_OFFERS_10}: {c:?}\n{shown}");
+    assert_eq!(c.unpay, 0, "offered spells no payment covers:\n{shown}");
 }
-
-/// Unpayable offers in the first 10 audit games (2026-11-29); lower it when it falls.
-const UNPAYABLE_OFFERS_10: u32 = 85;
 
 fn audit(seeds: u64) -> (Counts, Vec<String>) {
     let mut s = Session::new(Pool::from_bundle(&bundle(&tcg_harness::repo_root())).expect("pool"));

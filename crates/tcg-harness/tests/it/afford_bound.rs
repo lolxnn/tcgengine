@@ -108,6 +108,32 @@ fn an_unusual_source_doesnt_make_every_spell_possible() {
     assert!(offered(&d, "Mizzium Skin"));
 }
 
+/// Nykthos, Shrine to Nyx chooses a color, then adds the devotion to it: the choice changes nothing,
+/// so the amounts read as they are now. Read as any amount, every spell was "unknown" with Nykthos
+/// out, and unknown is offered (85 offers in the auto-pay audit that no payment covered). With
+/// devotion to white 3, two Plains pay its {2} for {W}{W}{W}: {3} is offered, {4} isn't (a Plains
+/// and its {C} make one each); with no devotion, its {2} can't make anything, and {3} isn't offered.
+/// CR: 601.2g, 700.5, 106.4
+#[test]
+fn nykthos_makes_its_devotion_not_any_amount() {
+    let src = r#"
+(card "Test Devotee" (cost {W}{W}{W}) (types enchantment))
+(card "Test Three" (cost {3}) (types artifact))
+(card "Test Four" (cost {4}) (types artifact))"#;
+    let at = |battlefield: Vec<&'static str>| {
+        scenario_with(
+            cards(src),
+            Spec { battlefield, hand: vec!["Test Three", "Test Four"], ..Spec::default() },
+            Spec::default(),
+        )
+    };
+    let d = at(vec!["Nykthos, Shrine to Nyx", "Plains"]);
+    assert!(!offered(&d, "Test Three"), "a Plains and Nykthos' {{C}}: two mana");
+    let d = at(vec!["Nykthos, Shrine to Nyx", "Plains", "Plains", "Test Devotee"]);
+    assert!(offered(&d, "Test Three"), "{{W}}{{W}}{{W}} from Nykthos, its {{2}} from the Plains");
+    assert!(!offered(&d, "Test Four"));
+}
+
 /// Exotic Orchard against lands that make no color makes no mana (106.7): the bound counted it as a
 /// unit anyway, which paid a generic cost (a Thriving land beside it made the count Unknown).
 /// CR: 106.7

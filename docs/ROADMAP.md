@@ -256,8 +256,10 @@ Phyrexian life, which permanent) are the player's. Flexible sources are kept unt
    (`auto_pay_pays_what_it_can`: 10 games, 0 payable left stuck, 0 plans out of budget); the 1 s limit per answer is
    now one of work (`ANSWER_WORK`). 40 games: 1,949 cast, 203 the player's, 0 stuck, 0 unknown; the heaviest answer
    71 engine steps (was about 12,000).
-2. Open: the 85 offers no payment covers (`UNPAYABLE_OFFERS_10`, may only fall): the offer check (`cast/mana.rs`)
-   counts Nykthos, Castle Garenbrig and the like as any amount. Make them exact, or ask the same plan before offering.
+2. Done 2026-11-29: the 85 offers no payment covered all came from Nykthos, Shrine to Nyx, whose "choose a color"
+   made the offer check's bound read its devotion as any amount (`only_adds_mana`: a choice of a value changes
+   nothing; `nykthos_makes_its_devotion_not_any_amount`). The audit now asks for none (40 games: 1,933 cast, 232 the
+   player's, 0 stuck, 0 unpayable, 0 unknown).
 3. Open: the page shows which spells are auto-castable; the payment step shows the player's sources as theirs.
 
 **Tools over the cards as code** (adopted 2026-11-29, next after the `edhrec-2730` batch). Cards are code, so
