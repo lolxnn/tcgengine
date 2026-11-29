@@ -17,10 +17,11 @@ const KEY = 'tcg-setup';
 export const MIN_SEATS = 2;
 export const MAX_SEATS = 6;
 
-// The owner's Henzie deck against the Inspirit deck: a Commander game.
+// The owner's Henzie deck against the Inspirit and Maelstrom Wanderer decks: a Commander game.
 const DEFAULTS: SeatSetup[] = [
   { who: 'local', deck: 'preset:Commander: Henzie' },
   { who: 'computer', deck: 'preset:Commander: Inspirit' },
+  { who: 'computer', deck: 'preset:Commander: Maelstrom Wanderer' },
 ];
 
 function load(): SeatSetup[] {
