@@ -192,6 +192,8 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
         | EventKind::ControlLost
         | EventKind::Unattached
         | EventKind::Cast
+        | EventKind::Activated
+        | EventKind::SpellCopied
         | EventKind::Untap
         | EventKind::Tap
         | EventKind::AddMana
@@ -1167,6 +1169,41 @@ impl Game {
                     && caster.is_some_and(|c| player_ok(env, c))
                     && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *spell, q))
             }
+            // 707.10: the copy, controlled by the player who copied it; a spell, not an ability.
+            (EventKind::SpellCopied, Event::CopySpell { object: Some(copy), controller, .. }) => {
+                if self.state.stack_data(*copy).is_some_and(|d| d.ability.is_some()) {
+                    return false;
+                }
+                set(env, p.object, Value::Object(*copy));
+                set(env, p.player, Value::Player(*controller));
+                player_ok(env, *controller)
+                    && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *copy, q))
+            }
+            // 602.2b, 601.2i: the player who activated it controls it (602.2); its source as it last
+            // existed (608.2h: one sacrificed to activate it is gone by now).
+            (EventKind::Activated, Event::Activated { ability }) => {
+                let Some((source, index)) = self.state.stack_data(*ability).and_then(|d| d.ability) else {
+                    return false;
+                };
+                set(env, p.object, Value::Object(*ability));
+                let activator = pre(*ability).map(|c| c.controller);
+                if let Some(a) = activator {
+                    set(env, p.player, Value::Player(a));
+                }
+                // 606.3: a loyalty ability: the ability's definition, by the index into its object's
+                // card (as resolving reads it).
+                let loyalty_ok = p.action.as_deref() != Some("loyalty")
+                    || self.state.object(*ability).is_some_and(|o| {
+                        matches!(
+                            self.db.def(o.card).abilities.get(usize::from(index)).map(Ability::unhidden),
+                            Some(Ability::Activated { opts, .. }) if opts.loyalty
+                        )
+                    });
+                set(env, p.source, Value::Object(source));
+                loyalty_ok
+                    && activator.is_some_and(|a| player_ok(env, a))
+                    && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&last, ctx, env, source, q))
+            }
             (EventKind::AttackerDeclared, Event::AttackerDeclared { attacker, defender, planeswalker }) => {
                 // 508.3b: the attacked player, when the pattern names one: attacking their
                 // planeswalker counts only with `:or-planeswalkers`.
@@ -1564,6 +1601,8 @@ mod tests {
             EventKind::ControlLost,
             EventKind::Unattached,
             EventKind::Cast,
+            EventKind::Activated,
+            EventKind::SpellCopied,
             EventKind::Untap,
             EventKind::Tap,
             EventKind::AddMana,
@@ -1611,6 +1650,7 @@ mod tests {
                 }
                 EventKind::Unattached => Event::Unattach { object: o, from: q },
                 EventKind::Cast => Event::Cast { spell: o },
+                EventKind::SpellCopied => Event::CopySpell { original: q, controller: p, object: Some(o) },
                 EventKind::Untap => Event::Untap { object: o },
                 EventKind::DoorUnlocked => Event::Unlock { object: o, half: 0, door: crate::db::CardId(0) },
                 EventKind::Plotted => Event::Plot { object: o },
@@ -1644,6 +1684,12 @@ mod tests {
                 // Not matched against events: state triggers are checked by the kernel (603.8),
                 // and a win can't trigger.
                 EventKind::State | EventKind::WinGame => continue,
+                // Needs an ability on the stack (its stack data names the source): matched in the
+                // harness's `activates_*` tests instead.
+                EventKind::Activated => {
+                    assert!(triggerable(k));
+                    continue;
+                }
             };
             assert!(triggerable(k), "{k:?}");
             let ctx = Ctx { this: o, you: p, it: None };

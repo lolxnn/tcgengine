@@ -1531,6 +1531,11 @@ pub enum EventKind {
     Unattached,
     /// 601.2i: a spell becomes cast (triggers only).
     Cast,
+    /// 707.10: a copy of a spell is put on the stack (not cast; triggers only).
+    SpellCopied,
+    /// 602.2b, 601.2i: an ability that uses the stack becomes activated (triggers only; not a mana
+    /// ability, 605.3a). `action` "loyalty": only loyalty abilities (606.3).
+    Activated,
     Untap,
     Tap,
     AddMana,

@@ -19,7 +19,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Expressions | 87 | 0 |
 | Predicates | 71 | 0 |
 | Modifications: what an `affect` or an effect changes | 80 | 0 |
-| Event patterns: what triggers and replacements match | 37 | 0 |
+| Event patterns: what triggers and replacements match | 39 | 0 |
 
 ## Card fields
 
@@ -2365,6 +2365,12 @@ Objects: these permanents untap during each other player's untap step too, with 
 
 Compiled in `crates/tcg-lang/src/compile/patterns.rs` (`fn pattern`).
 
+### `activates`
+
+`(activates NAME [:by PLAYERS] [:activator P] [:source (S PRED)] [:loyalty])`
+
+An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i): "copy that ability". Only abilities that use the stack: a mana ability never matches (605.3a), so "that isn't a mana ability" is said by writing nothing. `:by`: only when the player activating it is among PLAYERS; `:activator` binds that player as P. `:source`: its source matches PRED, read as it last existed (a source sacrificed to activate it), bound as S ("an ability of an artifact"). `:loyalty`: only loyalty abilities (606.3). Triggers only.
+
 ### `acts`
 
 `(acts [[NAME] PLAYERS] :action ACTION)`
@@ -2424,6 +2430,12 @@ A creature matching PRED is declared as a blocker, bound as NAME: once each comb
 `(casts NAME [PRED] [:by PLAYERS] [:caster P] [:from ZONE])`
 
 A spell matching PRED becomes cast, bound as NAME (601.2i). `:by`: only when the player casting it is among PLAYERS; `:caster`: binds that player as P, "that player", whoever controls the spell later; `:from`: only when it was cast from that zone (601.2a). Triggers only.
+
+### `copies`
+
+`(copies NAME [PRED] [:by PLAYERS] [:copier P])`
+
+A copy of a spell matching PRED is put on the stack, bound as NAME, the copy (707.10; a copy isn't cast, so `casts` doesn't see it). `:by`: only when the player who controls the copy, who copied it, is among PLAYERS; `:copier` binds that player as P. A copied ability isn't a spell and never matches. "Whenever you cast or copy …" (magecraft) is two triggered abilities, `casts` and `copies`. Triggers only.
 
 ### `counters-put`
 

@@ -493,6 +493,54 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
+        //: (copies NAME [PRED] [:by PLAYERS] [:copier P])
+        //: A copy of a spell matching PRED is put on the stack, bound as NAME, the copy (707.10; a copy isn't cast,
+        //: so `casts` doesn't see it). `:by`: only when the player who controls the copy, who copied it, is among
+        //: PLAYERS; `:copier` binds that player as P. A copied ability isn't a spell and never matches. "Whenever
+        //: you cast or copy …" (magecraft) is two triggered abilities, `casts` and `copies`. Triggers only.
+        "copies" => {
+            let mut p = object_kind(EventPattern::new(EventKind::SpellCopied), cx)?;
+            if let Some(by) = named.get("by").copied().flatten() {
+                let (e, t) = expr(by, cx)?;
+                expect(by, t, &[Ty::Player, Ty::Players], "players")?;
+                p.players = Some(e);
+            }
+            if let Some(n) = named.get("copier").copied().flatten() {
+                p.player = Some(cx.bind(atom(n, "name")?, Ty::Player, BindKind::Result));
+            }
+            p
+        }
+        //: (activates NAME [:by PLAYERS] [:activator P] [:source (S PRED)] [:loyalty])
+        //: An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i): "copy that ability". Only
+        //: abilities that use the stack: a mana ability never matches (605.3a), so "that isn't a mana ability" is
+        //: said by writing nothing. `:by`: only when the player activating it is among PLAYERS; `:activator` binds
+        //: that player as P. `:source`: its source matches PRED, read as it last existed (a source sacrificed to
+        //: activate it), bound as S ("an ability of an artifact"). `:loyalty`: only loyalty abilities (606.3).
+        //: Triggers only.
+        "activates" => {
+            let name = pos.first().ok_or_else(|| Error { message: "(activates NAME …)".into(), span: x.span() })?;
+            if pos.len() > 1 {
+                return err(x, "(activates NAME …): filter the source with :source (S PRED)");
+            }
+            let mut p = EventPattern::new(EventKind::Activated);
+            p.object = Some(cx.bind(atom(name, "name")?, Ty::Object, BindKind::Live));
+            if let Some(by) = named.get("by").copied().flatten() {
+                let (e, t) = expr(by, cx)?;
+                expect(by, t, &[Ty::Player, Ty::Players], "players")?;
+                p.players = Some(e);
+            }
+            if let Some(n) = named.get("activator").copied().flatten() {
+                p.player = Some(cx.bind(atom(n, "name")?, Ty::Player, BindKind::Result));
+            }
+            if let Some((n, f)) = named_pair("source", cx)? {
+                p.source_pred = Some(pred(f, cx)?);
+                p.source = Some(cx.bind(&n, Ty::Object, BindKind::Live));
+            }
+            if named.contains_key("loyalty") {
+                p.action = Some("loyalty".into());
+            }
+            p
+        }
         //: (dealt-damage [:source (S PRED)] [:to-player (P PLAYERS)] [:to-object (O PRED)]
         //:   [:amount N] [:combat] [:noncombat])
         //: Damage is dealt (120.1): one event for each source and each player or permanent it damages; N is that

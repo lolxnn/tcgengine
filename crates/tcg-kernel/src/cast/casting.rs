@@ -735,7 +735,7 @@ impl Game {
                 self.last_pay = None;
                 Next::Call(Frame::Cast(c), Frame::Pay(Box::new(pay)))
             }
-            // 601.2i / 602.2e: it becomes cast or activated.
+            // 601.2i (602.2b for an ability): it becomes cast or activated.
             _ => {
                 if self.last_pay.take() != Some(true) {
                     return self.abandon_cast();

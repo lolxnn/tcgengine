@@ -262,6 +262,16 @@ the engine can express far more cards than are written.
    Two pairs written two ways, to look at: Garruk's Horde (`play-from-top` against `reveal-top` + `cast-from-top`)
    and Soul Shatter. Left: the 33 lose-game cards and about 40 flanking, horsemanship and soulshift cards with
    other text, for a conversion batch.
+   Then four more (2026-11-30), each with a test: `(face-down)`, an atom like `tapped`, read as it last existed for
+   one that left (the LKI records it: "whenever a face-down creature you control dies"; 708.2; 33 cards alone);
+   P/T counters of every +X/+Y and -X/-Y kind in layer 7c (122.1a, 613.4c; the compiler refuses only a kind that
+   doesn't parse; 32); `(activates NAME [:by] [:activator] [:source (S PRED)] [:loyalty])`, an ability that uses
+   the stack (602.2b, 601.2i; a mana ability never matches, 605.3a; NAME is the ability, and `copy-spell` copies it; 28);
+   `(copies NAME [PRED] [:by] [:copier])`, a copy of a spell put on the stack (707.10; magecraft is `casts` and
+   `copies`; 30). The kernel had `Event::CopySpell` already, made only by `copy-spell`. Not covered by `activates`,
+   for new rows when their cards are tried: abilities named by a keyword (exhaust, ninjutsu, boast, outlast,
+   embalm), "that targets …", "if life was paid / permanents were sacrificed to activate it", and the few whose
+   text includes mana abilities. With these, about 200 cards wait for a conversion batch.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

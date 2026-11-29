@@ -991,6 +991,72 @@ fn bushido_blocked_by_two() {
     assert_eq!(pt(&d, s), (5, 5), "+1/+1 and +2/+2 once each");
 }
 
+/// `copies`: a copy of a spell put on the stack, by the player who copied it; casting it is
+/// another event (magecraft: two abilities).
+/// CR: 707.10
+#[test]
+fn copies_spells() {
+    let src = r#"(card "Test Spark" (cost {0}) (types instant) (spell (gain-life you 0)))
+(card "Test Mage" (cost {0}) (types enchantment)
+  (triggered (casts s (or instant sorcery) :by you) (gain-life you 1))
+  (triggered (copies c (or instant sorcery) :by you) (gain-life you 3)))
+(card "Test Spy" (cost {0}) (types enchantment) (triggered (copies c any :by (opponents)) (gain-life you 100)))"#;
+    let mut d = scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Mage"], hand: vec!["Test Spark", "Test Twin"], ..Spec::default() },
+        Spec { battlefield: vec!["Test Spy"], ..Spec::default() },
+    );
+    to_main(&mut d, P0);
+    let (me, them) = (d.game.life(P0), d.game.life(P1));
+    put(&mut d, P0, "Test Spark", &yes());
+    let spark = in_zone(&d, P0, "stack", "Test Spark")[0];
+    cast(&mut d, P0, "Test Twin", &prefer(&[tgt(spark)]));
+    assert_eq!(
+        (d.game.life(P0), d.game.life(P1)),
+        (me + 1 + 1 + 3, them + 100),
+        "two casts and one copy; the opponent sees the copy"
+    );
+}
+
+/// `activates`: an ability that uses the stack, by whom, of what source, loyalty or not; a mana
+/// ability never matches; NAME is the ability, which can be copied.
+/// CR: 602.2b, 601.2i, 605.3a, 606.3, 707.10
+#[test]
+fn activates_abilities() {
+    let src = r#"(card "Test Rod" (cost {0}) (types artifact) (activated (cost {0}) (gain-life you 1)))
+(card "Test Stone" (cost {0}) (types artifact) (activated (cost (tap)) (add-mana you {C})))
+(card "Test Walker" (cost {0}) (types planeswalker) (loyalty 3) (loyalty-ability +1 (gain-life you 2)))
+(card "Test Loyal" (cost {0}) (types enchantment) (triggered (activates a :by you :loyalty) (gain-life you 10)))
+(card "Test Echo" (cost {0}) (types enchantment) (triggered (activates a :by you) (copy-spell a)))
+(card "Test Watcher" (cost {0}) (types enchantment)
+  (triggered (activates a :by (opponents) :source (s artifact)) (gain-life you 100)))"#;
+    let mut d = scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Test Rod", "Test Stone", "Test Walker", "Test Loyal", "Test Echo"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Test Watcher"], ..Spec::default() },
+    );
+    to_main(&mut d, P0);
+    let (me, them) = (d.game.life(P0), d.game.life(P1));
+    // An artifact's ability: the Rod's 1, its copy's 1; the opponent's Watcher sees an artifact.
+    let (rod, walker) = (the(&d, "Test Rod"), the(&d, "Test Walker"));
+    activate(&mut d, rod, &yes());
+    run(&mut d, &yes(), settled);
+    assert_eq!((d.game.life(P0), d.game.life(P1)), (me + 2, them + 100), "copied; watched");
+    // 605.3a: a mana ability doesn't use the stack and matches nothing.
+    let stone = the(&d, "Test Stone");
+    let mana = legal(&d).into_iter().find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == stone));
+    d.answer(mana.expect("the Stone's mana ability"));
+    run(&mut d, &yes(), settled);
+    assert_eq!((d.game.life(P0), d.game.life(P1)), (me + 2, them + 100), "no trigger");
+    // A loyalty ability: its 2, its copy's 2, the Loyal's 10; not an artifact's for the Watcher.
+    activate(&mut d, walker, &yes());
+    run(&mut d, &yes(), settled);
+    assert_eq!((d.game.life(P0), d.game.life(P1)), (me + 16, them + 100), "loyalty");
+}
+
 /// Counters of any +X/+Y or -X/-Y kind change power and toughness (layer 7c), each sign its own;
 /// other kinds don't.
 /// CR: 122.1a, 613.4c
