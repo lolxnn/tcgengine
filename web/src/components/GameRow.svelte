@@ -22,7 +22,8 @@
     a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
     a.download = `game-${h.id}-turn${h.turn}.tcgreplay`;
     a.click();
-    URL.revokeObjectURL(a.href);
+    // (Revoked once the download has started: at once, some browsers cancel it.)
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 </script>
 

@@ -22,7 +22,11 @@ impl Game {
         })
     }
 
-    /// Whether some rule or ability changes how much mana is produced (v0.5 §5.8.3: Unknown).
+    /// Whether some rule or ability changes how much mana is produced (v0.5 §5.8.3: Unknown): a
+    /// replacement of adding mana, or a trigger on tapping or adding mana whose effect can add mana or
+    /// untap something (Overgrowth, Dionus's Elves). Not one that does neither: City of Brass's "deals 1
+    /// damage to you" made every source usable again and again in the bound, on either side of the
+    /// table, and every spell was offered (156 offers in the auto-pay audit no payment covered).
     pub(super) fn mana_can_grow(&self) -> bool {
         let replaced = self.with_projection(|p| {
             p.events.iter().any(|r| matches!(&r.rule, tcg_ir::Rule::Replace { pattern, .. } if pattern.kind == tcg_ir::EventKind::AddMana))
@@ -30,9 +34,10 @@ impl Game {
         replaced
             || self.state.battlefield().iter().any(|&id| {
                 self.card_abilities(id).iter().any(|&(card, i)| {
-                    matches!(self.db.def(card).abilities[i as usize].unhidden(), Ability::Triggered { pattern, .. }
-                        if matches!(pattern.kind, tcg_ir::EventKind::Tap | tcg_ir::EventKind::AddMana))
-                })
+                matches!(self.db.def(card).abilities[i as usize].unhidden(), Ability::Triggered { pattern, program, .. }
+                        if matches!(pattern.kind, tcg_ir::EventKind::Tap | tcg_ir::EventKind::AddMana)
+                            && grows_mana(&program.body))
+            })
             })
     }
 
@@ -1277,6 +1282,17 @@ fn tap_slot(tapped: &mut Vec<Tapped>, o: ObjectId) -> usize {
     }
 }
 
+/// Whether a triggered ability's effect can make more mana available: it adds mana, untaps something
+/// (a source then used again), or moves something (a land put onto the battlefield: a new source). A
+/// token it creates with a mana ability (a Treasure) carries `AddMana` in its definition; one without
+/// (Forbidden Orchard's Spirit, for an opponent) adds no source; a token copy (of a land?) may.
+/// Read from the statements as written, anywhere in them (an `if`, a `may`); what it can't rule out
+/// counts.
+fn grows_mana(stmts: &[Stmt]) -> bool {
+    let text = alloc::format!("{stmts:?}");
+    ["AddMana", "Untap(", "Move", "CreateTokenCopy"].iter().any(|k| text.contains(k))
+}
+
 /// Any color, any amount: what `mana_bound_of` says of what it can't read.
 const ANY_MANA: (u8, Option<u32>) = (0x3f, None);
 
@@ -1314,7 +1330,45 @@ fn mana_bound_in(g: &Game, ctx: Ctx, stmts: &[Stmt], now: bool) -> (u8, Option<u
         mask |= m;
         units = units.zip(n).map(|(a, b)| a.saturating_add(b));
     };
-    for s in stmts {
+    // `(if (= c 0) …) (if (= c 1) …)`, the same chosen value against different constants: at most one
+    // branch runs, so the run makes the most of one, not the sum (Nykthos, Shrine to Nyx's five
+    // colors: the sum of every devotion offered {4} with a devotion of 3 at most).
+    let exclusive = |s: &Stmt| match s {
+        Stmt::If { cond: tcg_ir::Expr::Compare(tcg_ir::Cmp::Eq, a, b), otherwise, .. } if otherwise.is_empty() => {
+            match (&**a, &**b) {
+                (tcg_ir::Expr::Var(v), tcg_ir::Expr::Int(k)) => Some((*v, *k)),
+                _ => None,
+            }
+        }
+        _ => None,
+    };
+    let mut i = 0;
+    while i < stmts.len() {
+        if let Some((v, k0)) = exclusive(&stmts[i]) {
+            let mut seen = alloc::vec![k0];
+            let mut j = i + 1;
+            while let Some((w, k)) = stmts.get(j).and_then(exclusive) {
+                if w != v || seen.contains(&k) {
+                    break;
+                }
+                seen.push(k);
+                j += 1;
+            }
+            if j > i + 1 {
+                let (mut m, mut most) = (0u8, Some(0u32));
+                for s in &stmts[i..j] {
+                    let Stmt::If { then, .. } = s else { continue };
+                    let (bm, bn) = mana_bound_of(g, ctx, then);
+                    m |= bm;
+                    most = most.zip(bn).map(|(a, b)| a.max(b));
+                }
+                add((m, most));
+                i = j;
+                continue;
+            }
+        }
+        let s = &stmts[i];
+        i += 1;
         match s {
             Stmt::Verb(Verb::AddMana { mana, times, .. }) => {
                 let (bits, each) = match mana {
@@ -1341,7 +1395,9 @@ fn mana_bound_in(g: &Game, ctx: Ctx, stmts: &[Stmt], now: bool) -> (u8, Option<u
                     Some(t) if reads(t) => None,
                     Some(t) => Some(g.eval(ctx, &[], t).int().max(0) as u32),
                 };
-                add((bits, times.map(|k| k * each)));
+                let n = times.map(|k| k * each);
+                // No mana of it at all (a devotion of 0): not a color it makes.
+                add((if n == Some(0) { 0 } else { bits }, n));
             }
             // The branch its condition takes now, when it reads no binding (Thriving Moor: its chosen
             // color; the union of every branch made it any color); else either.

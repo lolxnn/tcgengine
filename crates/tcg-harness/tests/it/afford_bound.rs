@@ -118,12 +118,14 @@ fn an_unusual_source_doesnt_make_every_spell_possible() {
 fn nykthos_makes_its_devotion_not_any_amount() {
     let src = r#"
 (card "Test Devotee" (cost {W}{W}{W}) (types enchantment))
+(card "Test Red Devotee" (cost {R}{R}) (types enchantment))
 (card "Test Three" (cost {3}) (types artifact))
-(card "Test Four" (cost {4}) (types artifact))"#;
+(card "Test Four" (cost {4}) (types artifact))
+(card "Test Blue" (cost {U}) (types artifact))"#;
     let at = |battlefield: Vec<&'static str>| {
         scenario_with(
             cards(src),
-            Spec { battlefield, hand: vec!["Test Three", "Test Four"], ..Spec::default() },
+            Spec { battlefield, hand: vec!["Test Three", "Test Four", "Test Blue"], ..Spec::default() },
             Spec::default(),
         )
     };
@@ -132,6 +134,30 @@ fn nykthos_makes_its_devotion_not_any_amount() {
     let d = at(vec!["Nykthos, Shrine to Nyx", "Plains", "Plains", "Test Devotee"]);
     assert!(offered(&d, "Test Three"), "{{W}}{{W}}{{W}} from Nykthos, its {{2}} from the Plains");
     assert!(!offered(&d, "Test Four"));
+    // One color is chosen: its five branches make the most of one, not the sum, and a color with no
+    // devotion isn't made (the review, 2026-11-29: {4} and a {U} spell were offered).
+    let d = at(vec!["Nykthos, Shrine to Nyx", "Plains", "Plains", "Test Devotee", "Test Red Devotee"]);
+    assert!(offered(&d, "Test Three") && !offered(&d, "Test Four"), "{{W}}{{W}}{{W}} or {{R}}{{R}}: three at most");
+    assert!(!offered(&d, "Test Blue"), "no devotion to blue: no {{U}}");
+}
+
+/// A trigger on tapping that adds no mana and untaps nothing changes no supply: City of Brass's
+/// "deals 1 damage to you" (either side of the table) made every source usable again and again in the
+/// bound, and a {1}{B} spell was offered with one Golgari Guildgate (the auto-pay audit, 120 games:
+/// 156 such offers).
+/// CR: 601.2g, 106.4
+#[test]
+fn a_tap_trigger_that_makes_no_mana_doesnt_make_every_spell_possible() {
+    let src = r#"
+(card "Test Two" (cost {1}{B}) (types artifact))
+(card "Test One" (cost {B}) (types artifact))"#;
+    let d = scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Golgari Guildgate"], hand: vec!["Test Two", "Test One"], ..Spec::default() },
+        Spec { battlefield: vec!["City of Brass"], ..Spec::default() },
+    );
+    assert!(!offered(&d, "Test Two"), "one land, two mana");
+    assert!(offered(&d, "Test One"));
 }
 
 /// Exotic Orchard against lands that make no color makes no mana (106.7): the bound counted it as a

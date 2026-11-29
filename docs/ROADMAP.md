@@ -267,6 +267,19 @@ Phyrexian life, which permanent) are the player's. Flexible sources are kept unt
    auto-pay. Checked in Chrome (Sulfurous Springs: Sol Ring solid, Duress dashed; the Springs dashed while paying,
    its {B} tapped by hand and the rest paid). The view's cost is in `ANSWER_WORK` (497 engine steps at most).
 
+4. Sanity check, 2026-11-29 (the owner: "this is the core of the game"): an independent review of the day's code
+   and the audit over 120 games. Fixed, each with a test: a Phyrexian symbol tapped every source; a filter with a
+   price (Chromatic Star's sacrifice, Viridian Acolyte, a creature) escaped the price check; duals with basic land
+   types weren't kept for later (305.6); Nyx Lotus and Nykthos' colors (chosen as they resolve) weren't all tried;
+   floating colored mana blocked {C} symbols (107.4c, `Game::paying_colorless`); probes cached across payment
+   levels (106.6 inside a filter); Phyrexian life chosen while mana could pay (two passes: mana, then life);
+   spells marked auto-castable with a choice of the player's left; the offer check made every spell possible when
+   any tap trigger was out (City of Brass: `grows_mana`) and added Nykthos' exclusive branches (now their most).
+   Auto-pass also stops another player in the active player's main phases when they can act. Audit, 120 games:
+   6,159 cast, 597 the player's, 0 stuck, 0 unknown, 8 unpayable offers (three boards: Riverpyre Verge, Urza's
+   Mine with filters, Haven of the Spirit Dragon; open), 5 the judge couldn't decide. Open, the owner's call: an
+   opponent's Manabarbs (tapping a land then deals damage: a trigger the probe doesn't see).
+
 **Tools over the cards as code** (adopted 2026-11-29, next after the `edhrec-2730` batch). Cards are code, so
 they can be searched and checked by their structure, not only by their text. The aim is first to cut the tokens a
 conversion spends finding how to say a sentence (about 6,000 a card, mostly `rg` over Oracle comments and reading

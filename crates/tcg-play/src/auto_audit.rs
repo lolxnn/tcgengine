@@ -63,6 +63,169 @@ fn auto_pay_leaves_sources_with_a_price_to_the_player() {
     assert!(auto_pays(vec!["Shivan Reef", "Island"], "Test Blue"));
 }
 
+/// Nykthos, Shrine to Nyx's color is chosen as it resolves, and the amount depends on it (the devotion
+/// to that color): the colors aren't alike for generic mana. With devotion to red 4, three Mountains
+/// pay {5} only through Nykthos for red ({2} for {R}{R}{R}{R}, and a Mountain): the plan tried one color
+/// for generic mana, white, which made nothing.
+/// CR: 700.5, 605.3a
+#[test]
+fn auto_pay_chooses_nykthos_color_by_what_it_makes() {
+    let src = r#"
+(card "Test Devotee" (cost {R}{R}{R}{R}) (types enchantment))
+(card "Test Five" (cost {5}) (types artifact))"#;
+    let root = tcg_harness::repo_root();
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string(root.join("cards/prelude.card")).unwrap()).unwrap();
+    let cards = tcg_lang::compile_source(src, &prelude).unwrap();
+    let d = scenario_with(
+        cards,
+        Spec {
+            battlefield: vec!["Nykthos, Shrine to Nyx", "Mountain", "Mountain", "Mountain", "Test Devotee"],
+            hand: vec!["Test Five"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let o = d.find(tcg_harness::P0, "Test Five", false);
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    assert!(legal.contains(&Response::Cast(o)), "offered");
+    assert!(matches!(try_cast(&d.game, &Response::Cast(o)), End::Cast), "auto-pay finds Nykthos for red");
+}
+
+// ---- The review of 2026-11-29 (an independent reviewer's findings, each proved here) ----
+
+const REVIEW_CARDS: &str = r#"
+(card "Test Blue" (cost {U}) (types artifact))
+(card "Test Green" (cost {G}) (types artifact))
+(card "Test GG1" (cost {1}{G}) (types artifact))
+(card "Test Three" (cost {3}) (types artifact))
+(card "Test CC" (cost {C}{C}) (types artifact))
+(card "Test OnlyPhy" (cost {B/P}) (types artifact))
+(card "Test Phy" (cost {1}{B/P}) (types artifact))
+(card "Test White Dev" (cost {W}{W}{W}) (types enchantment))
+(card "Test Crafter" (types land)
+  (activated (cost (tap)) (add-mana you {C} :only (not (and spell (cast-from hand) (owned-by you))))))
+(card "Test Filter" (types land) (activated (cost {1} (tap)) (add-mana you {G})))
+(card "Test One" (cost {G}) (types artifact))"#;
+
+fn review_scenario(mine: Vec<&'static str>, hand: Vec<&'static str>) -> tcg_harness::Driver {
+    let root = tcg_harness::repo_root();
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string(root.join("cards/prelude.card")).unwrap()).unwrap();
+    let cards = tcg_lang::compile_source(REVIEW_CARDS, &prelude).unwrap();
+    scenario_with(cards, Spec { battlefield: mine, hand, ..Spec::default() }, Spec::default())
+}
+
+/// Casts `spell` and lets auto-pay pay: the names of the permanents it tapped, and whether the cost
+/// is paid (false: auto-pay stopped, the rest is the player's).
+fn auto_paid(d: &tcg_harness::Driver, spell: &str) -> (Vec<String>, bool) {
+    let o = d.find(tcg_harness::P0, spell, false);
+    let mut h = d.game.clone();
+    let id = h.pending().unwrap().id;
+    h.respond(id, Response::Cast(o)).unwrap();
+    let mut st = auto::PayState::default();
+    for _ in 0..100 {
+        if h.paying().is_none() {
+            break;
+        }
+        let Some(i) = auto::auto_pay_step(&h, &mut st) else { break };
+        let mut legal = Vec::new();
+        h.legal(&mut legal);
+        let id = h.pending().unwrap().id;
+        h.respond(id, legal[i].clone()).unwrap();
+    }
+    let v = h.view(Audience::Omniscient);
+    let mut tapped: Vec<String> =
+        v.battlefield.iter().filter(|x| x.tapped).filter_map(|x| h.chars(x.id).map(|c| c.name.clone())).collect();
+    tapped.sort();
+    (tapped, h.paying().is_none())
+}
+
+fn castable(d: &tcg_harness::Driver, spell: &str) -> bool {
+    auto::auto_castable(&d.game, &Response::Cast(d.find(tcg_harness::P0, spell, false)))
+}
+
+/// 107.4f: with a Phyrexian symbol, auto-pay tapped every source it may use (stopping was refused
+/// until all were tapped): {B/P} with five lands tapped all five; it taps the Swamp. Without a source
+/// of the color, it pays the rest and leaves the life to the player, and the spell isn't auto-castable.
+/// CR: 107.4f, 601.2g
+#[test]
+fn a_phyrexian_symbol_taps_only_what_pays() {
+    let d = review_scenario(vec!["Swamp", "Plains", "Plains", "Forest", "Island"], vec!["Test OnlyPhy"]);
+    assert_eq!(auto_paid(&d, "Test OnlyPhy"), (vec!["Swamp".to_string()], true));
+    let d = review_scenario(vec!["Plains", "Plains", "Swamp"], vec!["Test Phy"]);
+    assert_eq!(auto_paid(&d, "Test Phy"), (vec!["Plains".to_string(), "Swamp".to_string()], true));
+    let d = review_scenario(vec!["Plains", "Plains", "Plains"], vec!["Test Phy"]);
+    assert_eq!(
+        auto_paid(&d, "Test Phy"),
+        (vec!["Plains".to_string()], false),
+        "{{1}} paid, the life left to the player"
+    );
+    assert!(!castable(&d, "Test Phy"), "not auto-castable: the life is the player's choice");
+}
+
+/// A mana ability whose own cost asks for mana skipped the price check: auto-pay sacrificed Chromatic
+/// Star ({1}, {T}, Sacrifice) and tapped Viridian Acolyte, a creature ({1}, {T}). Both are the
+/// player's to use.
+/// CR: 605.3a
+#[test]
+fn a_filter_with_a_price_is_the_players() {
+    for source in ["Chromatic Star", "Viridian Acolyte"] {
+        let d = review_scenario(vec![source, "Plains"], vec!["Test Blue"]);
+        assert!(!castable(&d, "Test Blue"), "{source}");
+        assert_eq!(auto_paid(&d, "Test Blue"), (Vec::new(), false), "{source}: nothing tapped");
+    }
+}
+
+/// Flexible sources stay untapped: a land with basic land types makes each color by its own ability
+/// (305.6), and tied with a basic: Breeding Pool and Tropical Island were tapped before a Forest.
+/// CR: 305.6
+#[test]
+fn a_dual_land_is_kept_for_later() {
+    for dual in ["Breeding Pool", "Tropical Island", "Simic Guildgate"] {
+        let d = review_scenario(vec![dual, "Forest"], vec!["Test Green"]);
+        assert_eq!(auto_paid(&d, "Test Green"), (vec!["Forest".to_string()], true), "{dual}");
+    }
+    let d = review_scenario(vec!["Breeding Pool", "Island", "Forest"], vec!["Test GG1"]);
+    assert_eq!(auto_paid(&d, "Test GG1"), (vec!["Forest".to_string(), "Island".to_string()], true));
+}
+
+/// Nyx Lotus chooses its color as it resolves: the probe took the question for the payment's own and
+/// saw nothing added, so auto-pay never used it.
+/// CR: 605.3b, 700.5
+#[test]
+fn nyx_lotus_is_used() {
+    let d = review_scenario(vec!["Nyx Lotus", "Test White Dev"], vec!["Test Three"]);
+    assert!(castable(&d, "Test Three"));
+    assert_eq!(auto_paid(&d, "Test Three"), (vec!["Nyx Lotus".to_string()], true));
+}
+
+/// 107.4c: {C} symbols take colorless mana; with {W} floating (the player tapped a Plains first),
+/// {C}{C} read as "1 spare" and no Wastes was tapped.
+/// CR: 107.4c
+#[test]
+fn a_colorless_symbol_isnt_paid_by_a_color() {
+    let mut d = review_scenario(vec!["Plains", "Wastes", "Wastes"], vec!["Test CC"]);
+    let plains = d.find(tcg_harness::P0, "Plains", true);
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    let tap = legal.iter().find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == plains)).cloned();
+    let id = d.game.pending().unwrap().id;
+    d.game.respond(id, tap.expect("the Plains at priority")).unwrap();
+    assert!(castable(&d, "Test CC"));
+    assert!(auto_paid(&d, "Test CC").1);
+}
+
+/// What a source makes is judged where it is probed: the Crafter's {C} can't pay a spell from a hand
+/// but pays the filter's {1} (106.6); probed once for the spell and reused inside the filter's own
+/// payment, it was "nothing", and no plan was found.
+/// CR: 106.6, 605.3a
+#[test]
+fn a_source_is_judged_where_it_pays() {
+    let d = review_scenario(vec!["Test Crafter", "Test Filter"], vec!["Test One"]);
+    assert!(castable(&d, "Test One"));
+    assert!(auto_paid(&d, "Test One").1);
+}
+
 /// Exotic Orchard makes a color the opponent's lands could make, and auto-pay takes the one the cost
 /// needs (an Island and a Forest: {U}, not the first offered).
 /// CR: 106.7
@@ -230,6 +393,20 @@ fn try_cast(g: &Game, r: &Response) -> End {
                     if st.failed == Some(true) {
                         return End::Unknown(format!("plan gave up: {k}"));
                     }
+                    // Auto-pay paid all the mana: what's left is Phyrexian life, the player's choice
+                    // (no mana in the plan could pay it, 107.4f).
+                    if auto::only_life_left(&h) {
+                        return End::PlayerPays(format!("{k} (Phyrexian life)"));
+                    }
+                    // A part of the cost with a choice (which two cards to discard, which permanent to
+                    // sacrifice), whether or not the mana is paid yet, or the mana paid and only such
+                    // parts left: the player's.
+                    let choosing = matches!(&h.pending().map(|q| q.kind.clone()),
+                        Some(DecisionKind::ChooseObject { reason: Reason::Cost, from, remaining, can_stop })
+                            if *can_stop || from.len() as u32 > *remaining);
+                    if auto::paid(&h) || choosing {
+                        return End::PlayerPays(format!("{k} (a choice in the cost)"));
+                    }
                     let mut budget = 20000;
                     let mut hopeless = Default::default();
                     return match payable(began.as_ref().unwrap_or(&h), stack, &mut budget, &mut hopeless) {
@@ -354,10 +531,19 @@ fn audit(seeds: u64) -> (Counts, Vec<String>) {
                                 format!("{}{t}", g.chars(*o).map(|c| c.name.clone()).unwrap_or_default())
                             })
                             .collect();
+                        // The others' permanents too: theirs can change what mana does (Contamination).
+                        let theirs: Vec<String> = g
+                            .view(Audience::Omniscient)
+                            .battlefield
+                            .iter()
+                            .filter(|v| v.controller != p.decider)
+                            .filter_map(|v| g.chars(v.id).map(|c| c.name.clone()))
+                            .collect();
                         format!(
-                            "seed {seed} turn {} {what}: {name} (pool {pool:?}) at {k} | {}",
+                            "seed {seed} turn {} {what}: {name} (pool {pool:?}) at {k} | {} || theirs: {}",
                             g.turn_number(),
-                            mine.join(", ")
+                            mine.join(", "),
+                            theirs.join(", ")
                         )
                     };
                     match &end {

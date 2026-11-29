@@ -25,6 +25,19 @@ impl Game {
         n
     }
 
+    /// 107.4c: the {C} symbols still owed by the cost being paid (only colorless mana pays them);
+    /// `paying` counts them with the generic mana.
+    pub fn paying_colorless(&self) -> u32 {
+        self.frames
+            .iter()
+            .rev()
+            .find_map(|f| match f {
+                Frame::Pay(f) => Some(f.colorless),
+                _ => None,
+            })
+            .unwrap_or(0)
+    }
+
     pub(super) fn finish_pay(&mut self, f: &PayFrame, paid: bool) -> Next {
         if f.own_scope {
             if paid {

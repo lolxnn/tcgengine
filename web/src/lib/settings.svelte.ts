@@ -71,9 +71,11 @@ class Settings {
   zoomCards = $state(DEFAULTS.zoomCards);
   view = $state<ViewMode>(DEFAULTS.view);
   skips = $state<string[]>(DEFAULTS.skips);
-  /** Where auto-pass stops when the player can act: every step with priority but the skipped ones. */
+  /** Where auto-pass stops when the player can act: every step with priority but the skipped ones,
+   * and the main phases (the active player always stops there; another player stops there on the
+   * active player's turn when they can act: a flash creature, an instant, 117.3d). */
   get stops(): string[] {
-    return PRIORITY_STEPS.filter((s) => !this.skips.includes(s));
+    return ['PrecombatMain', 'PostcombatMain', ...PRIORITY_STEPS.filter((s) => !this.skips.includes(s))];
   }
   /** Who plays Player 2: you (hot seat), the computer, or random moves. */
   opponent = $state<Opponent>(DEFAULTS.opponent);
