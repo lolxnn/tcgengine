@@ -256,7 +256,20 @@ class Game {
     for (const i of only) this.#marked.done.add(i);
     const by = new Map(r.marks);
     const p = s.pending;
-    this.state = { ...s, pending: { ...p, options: p.options.map((o) => (by.has(o.i) ? { ...o, auto: by.get(o.i)! } : o)) } };
+    const next: State = { ...s, pending: { ...p, options: p.options.map((o) => (by.has(o.i) ? { ...o, auto: by.get(o.i)! } : o)) } };
+    // The same position with marks: not a change the board animates (each mark replayed the last
+    // answer's animation, its combat blows among them: 7 flights of one attacker, 2026-11-29).
+    this.#marksOf.set(next, this.#marksOf.get(s) ?? s);
+    this.state = next;
+  }
+
+  /** A state with marks merged in, to the state it was drawn from. */
+  #marksOf = new WeakMap<State, State>();
+
+  /** Whether two states are one position, the second the first with marks merged in (or the other
+   * way): the board doesn't animate between them. */
+  samePosition(a: State, b: State): boolean {
+    return (this.#marksOf.get(a) ?? a) === (this.#marksOf.get(b) ?? b);
   }
 
   /** One option's mark, then the next in a task of its own: no single task holds all of a view's

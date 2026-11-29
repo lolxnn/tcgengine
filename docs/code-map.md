@@ -216,7 +216,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-play
 
-- **`src/auto.rs`** (1089 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
+- **`src/auto.rs`** (1088 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
   - types: `PayState`, `Plan`, `ProbeAt`, `Probed`, `Planner`, `Counters`, `Produces`, `Shortfall`
   - fns: `auto`, `pass_until`, `marks`, `auto_pay`, `agent_moves`, `put_there_by`, `auto_pay_step`, `auto_castable_within`, `auto_uses`, `plan_payment_within`, `position`, `probe_at`, `solve`, `moves`, `probed`, `produces`, `players`, `known_at`, `side_effects`, `probe`, `probe_rest`, `only_life_left`, `paid`, `shortfall`, `pay_pick_with`
 - **`src/auto_audit.rs`** (585 lines): Auto-pay, tested; and a diagnostic: for every spell offered at priority in random games, start it on a copy, answer its choices, and let auto-pay pay.

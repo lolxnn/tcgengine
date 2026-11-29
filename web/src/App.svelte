@@ -39,8 +39,10 @@
   $effect(() => {
     const s = game.state;
     untrack(() => {
-      // The computer waits for the blows to land before it answers again (game.holdFor).
-      if (snap && prev && s && prev !== s) game.holdFor(animate(document, snap, prev, s, (game.history ? ui.speed : 1) * settings.animSpeed, fx));
+      // The computer waits for the blows to land before it answers again (game.holdFor). Marks merged
+      // into the same position (game.samePosition) aren't a change: no animation.
+      if (snap && prev && s && prev !== s && !game.samePosition(prev, s))
+        game.holdFor(animate(document, snap, prev, s, (game.history ? ui.speed : 1) * settings.animSpeed, fx));
       // A new game's first state: who chance picked to choose who goes first (103.1).
       else if (!prev && s && s.answers === 0 && s.chance.length && settings.animations && !reducedMotion) game.holdFor(chances(s, fx));
       snap = null;
