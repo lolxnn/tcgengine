@@ -60,6 +60,10 @@ export interface Option {
   num: number | null;
   /** An attack's or a block's aim (508.1b, 509.1a): the player ("pN") or planeswalker attacked, the attacker blocked. */
   to: string | null;
+  /** Whether auto-pay does it (crates/tcg-play auto.rs): a cast or an activation it can pay for all of,
+   * at priority; a source it would use, while a cost is paid (false: a source with a price, the
+   * player's to use). Null for other options. */
+  auto?: boolean | null;
 }
 
 /** A decision the page shows as a dialog (crates/tcg-play `frame_json`): what it's part of

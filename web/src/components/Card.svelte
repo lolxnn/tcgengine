@@ -66,6 +66,12 @@
     else if (opts.some((x) => x.cat === 'pick')) c += ' pick';
     else if (opts.some((x) => x.cat !== 'mana')) c += ' act';
     else if (opts.length) c += ' mana-only';
+    // Auto-pay doesn't do it (crates/tcg-play auto.rs): a spell or ability only the player can pay
+    // for (a source with a price, a choice in the cost), a source with a price while a cost is paid
+    // (a sacrifice, life, damage, a creature tapped). Dashed: it can be done, by hand.
+    const acts = opts.filter((x) => x.cat === 'cast' || x.cat === 'activate');
+    if (acts.length && acts.every((x) => x.auto === false)) c += ' manual';
+    if (opts.some((x) => x.cat === 'mana' && x.auto === false)) c += ' priced';
     if (last) c += ' last';
     if (dim) c += ' dim';
     if (draggable) c += ' draggable';

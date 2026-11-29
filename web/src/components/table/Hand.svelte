@@ -73,6 +73,10 @@
     outline: 2px solid var(--accent);
     outline-offset: 1px;
   }
+  /* Only the player can pay for it (auto-pay found no plan): the same outline, dashed. */
+  .slot :global(.card.act.manual) {
+    outline-style: dashed;
+  }
   .slot:hover {
     rotate: 0deg;
     translate: 0 calc(var(--card-w) * -0.14);

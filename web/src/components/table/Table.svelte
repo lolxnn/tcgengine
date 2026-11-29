@@ -394,6 +394,11 @@
   .paying :global(.card.mana-only) {
     box-shadow: 0 0 0 2px var(--accent);
   }
+  /* A source with a price (a sacrifice, life, a creature tapped): auto-pay leaves it to the player. */
+  .paying :global(.card.mana-only.priced) {
+    box-shadow: none;
+    outline: 2px dashed var(--accent);
+  }
   .empty {
     grid-row: 1 / -1;
     margin: auto;

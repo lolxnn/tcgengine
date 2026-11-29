@@ -63,7 +63,11 @@ export class Ask {
     if (this.idle)
       h = this.responding ? `Nothing to respond with. Pass to let Player ${s.active + 1} continue.` : 'Nothing you can play right now. Pass to continue the turn.';
     else if (s.paying && settings.autoPay && (p.type === 'mana' || p.type === 'pay'))
-      h = "Auto-pay can't pay this cost with the mana available: Cancel, or tap other sources.";
+      // Auto-pay stopped: no plan with the sources it uses (crates/tcg-play auto.rs). A source with a
+      // price (a sacrifice, life, damage, a creature tapped) is never its choice: dashed, the player's.
+      h = p.options.some((o) => o.cat === 'mana' && o.auto === false)
+        ? 'Auto-pay leaves the sources with a price to you (dashed: damage, life, a sacrifice, a creature): tap what you choose, or Cancel.'
+        : "Auto-pay can't pay this cost with the mana available: Cancel, or tap other sources.";
     // A creature chosen to attack or block (lib/declare): what to click next.
     else if (ui.declaring) h = ui.declaring.kind === 'attack' ? 'Now click the player or planeswalker it attacks (click it again to put it down).' : 'Now click the attacker it blocks (click it again to put it down).';
     else if (this.responding) h = `Respond during Player ${s.active + 1}'s turn, or pass.`;

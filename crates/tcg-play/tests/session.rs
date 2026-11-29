@@ -365,10 +365,11 @@ fn auto_pass_stops_are_predictable() {
 }
 
 /// The most work one answer may take in `auto_pass_stops_are_predictable`, in the engine's answers
-/// (`stats::RESPOND`), auto-pay's copies included: 71 at most on 2026-11-29, with the payment
-/// planned once (a payment auto-pay couldn't finish cost thousands before); seven times that is a
+/// (`stats::RESPOND`), auto-pay's copies included: 71 at most on 2026-11-29 with the payment planned
+/// once (a payment auto-pay couldn't finish cost thousands before), 497 once the view also marks
+/// which offered spells are auto-castable (each started on a copy and planned); four times that is a
 /// regression worth a look.
-const ANSWER_WORK: u64 = 500;
+const ANSWER_WORK: u64 = 2000;
 
 /// Rewinds are exact (P3, P4): undo returns to the state before the person's last answer, redo
 /// comes back to the same state, a different answer makes a branch, and jumping to a node of

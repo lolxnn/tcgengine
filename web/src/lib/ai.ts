@@ -40,8 +40,14 @@ const COUNTER = /counter target (spell|creature spell|noncreature spell|instant|
 
 export function chooseFor(state: State, me: Seat, pool: Map<string, PoolCard>, failed: (obj: string) => boolean = () => false, autoPay = false): Choice {
   const p = state.pending!;
-  // Casts and activations already tried and rolled back this step are left out.
-  const opts = p.options.filter((o) => !(o.obj && ['cast', 'activate', 'play'].includes(o.cat) && failed(o.obj)));
+  // Casts and activations already tried and rolled back this step are left out; with auto-pay, so are
+  // the ones it can't pay for (a source with a price, a choice in the cost: the player's, which the
+  // computer doesn't make yet), rather than started and cancelled.
+  const opts = p.options.filter(
+    (o) =>
+      !(o.obj && ['cast', 'activate', 'play'].includes(o.cat) && failed(o.obj)) &&
+      !(autoPay && ['cast', 'activate'].includes(o.cat) && o.auto === false),
+  );
   const by = (cat: string) => opts.filter((o) => o.cat === cat);
   const pass = opts.find((o) => o.cat === 'pass' || o.cat === 'done');
   const done = (why = ''): Choice => ({ i: (pass ?? opts[0]).i, why });

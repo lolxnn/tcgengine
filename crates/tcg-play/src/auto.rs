@@ -191,6 +191,45 @@ pub(super) fn auto_pay_step(g: &Game, st: &mut PayState) -> Option<usize> {
     }
 }
 
+/// Whether casting or activating `r` from here is auto-castable: started on a copy, its other choices
+/// answered with the first legal one (targets, modes, X), auto-pay finds a whole plan for its cost.
+/// What the page marks (a spell the player pays: a source with a price, or a choice in the cost) and
+/// what the computer starts.
+pub(super) fn auto_castable(g: &Game, r: &Response) -> bool {
+    let Some(p) = g.pending() else { return false };
+    let stack = g.stack_len();
+    trace::COPY.bump();
+    let mut h = g.clone();
+    if h.respond(p.id, r.clone()).is_err() {
+        return false;
+    }
+    for _ in 0..40 {
+        let Some(q) = h.pending().cloned() else { return false };
+        if h.paying().is_some() {
+            return matches!(plan_payment(&h), Plan::Found(_));
+        }
+        if matches!(q.kind, DecisionKind::Priority) {
+            // Back at priority: cast with nothing to pay ({0}), or rolled back.
+            return h.stack_len() > stack;
+        }
+        let mut legal = Vec::new();
+        h.legal(&mut legal);
+        let Some(a) = legal.into_iter().find(|x| *x != Response::Cancel && *x != Response::Pass) else {
+            return false;
+        };
+        if h.respond(q.id, a).is_err() {
+            return false;
+        }
+    }
+    false
+}
+
+/// Whether auto-pay would use this mana ability here: not when it does more than tap its source
+/// (`side_effects`), which makes it the player's (the payment step marks it).
+pub(super) fn auto_uses(g: &Game, r: &Response) -> bool {
+    !probe(g, r).2
+}
+
 /// Positions a payment's plan may visit (each a copy of the game).
 pub(super) const PLAN_BUDGET: u32 = 4000;
 

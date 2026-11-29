@@ -260,7 +260,12 @@ Phyrexian life, which permanent) are the player's. Flexible sources are kept unt
    made the offer check's bound read its devotion as any amount (`only_adds_mana`: a choice of a value changes
    nothing; `nykthos_makes_its_devotion_not_any_amount`). The audit now asks for none (40 games: 1,933 cast, 232 the
    player's, 0 stuck, 0 unpayable, 0 unknown).
-3. Open: the page shows which spells are auto-castable; the payment step shows the player's sources as theirs.
+3. Done 2026-11-29: each offered cast and activation says whether it is auto-castable, and each mana source while a
+   cost is paid whether auto-pay would use it (the option's `auto`: `auto_castable`, started on a copy and planned;
+   `auto_uses`). The page draws what auto-pay leaves to the player with the same ring, dashed (a spell in the hand,
+   a source with a price while paying), and the payment's hint says why; the computer doesn't start what it can't
+   auto-pay. Checked in Chrome (Sulfurous Springs: Sol Ring solid, Duress dashed; the Springs dashed while paying,
+   its {B} tapped by hand and the rest paid). The view's cost is in `ANSWER_WORK` (497 engine steps at most).
 
 **Tools over the cards as code** (adopted 2026-11-29, next after the `edhrec-2730` batch). Cards are code, so
 they can be searched and checked by their structure, not only by their text. The aim is first to cut the tokens a

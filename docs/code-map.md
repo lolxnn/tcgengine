@@ -216,9 +216,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-play
 
-- **`src/auto.rs`** (835 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
+- **`src/auto.rs`** (874 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
   - types: `PayState`, `Plan`, `Planner`, `Counters`, `Produces`, `Shortfall`
-  - fns: `auto`, `pass_until`, `auto_pay`, `agent_moves`, `put_there_by`, `auto_pay_step`, `plan_payment`, `position`, `solve`, `moves`, `produces`, `side_effects`, `probe`, `only_life_left`, `paid`, `shortfall`, `pay_pick_with`
+  - fns: `auto`, `pass_until`, `auto_pay`, `agent_moves`, `put_there_by`, `auto_pay_step`, `auto_castable`, `auto_uses`, `plan_payment`, `position`, `solve`, `moves`, `produces`, `side_effects`, `probe`, `only_life_left`, `paid`, `shortfall`, `pay_pick_with`
 - **`src/auto_audit.rs`** (398 lines): Auto-pay, tested; and a diagnostic: for every spell offered at priority in random games, start it on a copy, answer its choices, and let auto-pay pay.
   - types: `End`, `Counts`
   - fns: `auto_pays`, `auto_pays_against`, `auto_pay_finds_the_way_that_pays`, `auto_pay_leaves_sources_with_a_price_to_the_player`, `auto_pay_taps_exotic_orchard_for_the_color_needed`, `auto_pay_counts_restricted_mana_the_spell_can_spend`, `kind`, `at_priority`, `payable`, `try_cast`, `auto_audit`, `auto_pay_pays_what_it_can`, `audit`
@@ -235,5 +235,5 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `replay_text`, `load_replay`
 - **`src/trace.rs`** (73 lines): Instrumentation: with `TCG_TRACE=1`, a watcher thread prints every second which work counters grew (the kernel's and the session's) and what the session is doing, so a slow or …
   - fns: `enabled`, `doing`, `snapshot`, `watch`
-- **`src/view.rs`** (790 lines): The state the page renders (JSON): players, zones, objects, cards, the pending decision and its options, the debug view.
+- **`src/view.rs`** (802 lines): The state the page renders (JSON): players, zones, objects, cards, the pending decision and its options, the debug view.
   - fns: `pool_json`, `debug_json`, `inspect`, `obj_json`, `frame_json`, `on_table`, `select_json`, `about_on_table`, `frame_context`, `frame_body`, `pick_prompt`, `card_json`, `kinds_json`, `commander_name`, `state`
