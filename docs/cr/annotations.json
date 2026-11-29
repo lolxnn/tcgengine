@@ -535,6 +535,15 @@
       "text_hash": "4202cd8816b0b676"
     },
     {
+      "rule": "115.7d",
+      "status": "implemented",
+      "reasoning": "choose-new-targets: the effect's controller chooses (:by names another, demonstrate); new targets must be legal for the spell, the current one may stay.",
+      "code": [
+        "crates/tcg-kernel/src/interp/exec.rs"
+      ],
+      "text_hash": "fcd8d329eee1dca3"
+    },
+    {
       "rule": "115.9b",
       "status": "implemented",
       "reasoning": "(targets PRED): a spell or ability whose chosen targets include an object matching PRED (Turn Aside). Player targets aren't matched yet.",

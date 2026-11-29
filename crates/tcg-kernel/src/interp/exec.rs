@@ -504,10 +504,13 @@ impl Game {
                     .unwrap_or(Reason::Effect);
                 Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::ChooseNumber { reason, min: 0, max }))
             }
-            Stmt::ChooseNewTargets(v) => {
-                let spell = self.eval(ctx, &env, v).objects().first().copied()?;
-                // 707.10c: the copy's controller chooses (demonstrate's opponent's copy).
-                let by = self.state.object(spell).map_or(ctx.you, |o| o.controller);
+            Stmt::ChooseNewTargets { spell, by } => {
+                let spell = self.eval(ctx, &env, spell).objects().first().copied()?;
+                // 115.7d: the player the effect names, "you" unless it says another (demonstrate's
+                // opponent's copy); never the spell's controller as such (Deflecting Swat on an
+                // opponent's spell: its caster chose, 2026-11-29).
+                let by =
+                    by.as_ref().and_then(|p| self.eval(ctx, &env, p).players().first().copied()).unwrap_or(ctx.you);
                 f.wait = Some(Wait::NewTarget { spell, slot: 0, by });
                 self.ask_new_target(f)
             }

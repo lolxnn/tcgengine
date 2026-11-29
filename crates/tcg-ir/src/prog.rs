@@ -855,9 +855,13 @@ pub enum Stmt {
         from: Expr,
         by: Expr,
     },
-    /// 115.7, 707.10c: you may choose new targets for a spell (any legal target, the current one
-    /// included), slot by slot.
-    ChooseNewTargets(Expr),
+    /// 115.7, 707.10c: a player may choose new targets for a spell (any legal target, the current
+    /// one included), slot by slot: `by`, or the effect's controller ("you", 115.7d), whoever
+    /// controls the spell (Deflecting Swat on an opponent's spell).
+    ChooseNewTargets {
+        spell: Expr,
+        by: Option<Expr>,
+    },
     /// Create a recorded continuous effect (611.2); sets fixed when it begins (611.2c).
     Effect {
         duration: Duration,

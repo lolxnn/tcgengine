@@ -572,7 +572,7 @@
       (choose-new-targets mine)
       (choose-player o (opponents) :by you)
       (as theirs (copy-spell s :by o))
-      (choose-new-targets theirs))))
+      (choose-new-targets theirs :by o))))
 
 ; 702.128a Embalm [cost]: "[Cost], Exile this card from your graveyard: Create a token that's a copy
 ; of this card, except it's white, it has no mana cost, and it's a Zombie in addition to its other

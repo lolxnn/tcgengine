@@ -327,9 +327,9 @@ The player chooses a creature type (205.3m), bound to NAME.
 
 ### `choose-new-targets`
 
-`(choose-new-targets SPELL)`
+`(choose-new-targets SPELL [:by P])`
 
-You may choose new targets for the spell, target by target, leaving any of them unchanged (115.7d, 707.10c).
+You (or P) may choose new targets for the spell, target by target, leaving any of them unchanged (115.7d, 707.10c). The chooser is the effect's controller whoever controls the spell (Deflecting Swat on an opponent's spell); `:by` names another ("that player copies the spell and may choose new targets for that copy", demonstrate).
 
 ### `choose-number`
 

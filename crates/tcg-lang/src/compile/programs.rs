@@ -963,14 +963,20 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind(atom(name, "name")?, Ty::Player, BindKind::Result);
             Stmt::ChoosePlayer { bind, from, by }
         }
-        //: (choose-new-targets SPELL)
-        //: You may choose new targets for the spell, target by target, leaving any of them unchanged (115.7d,
-        //: 707.10c).
+        //: (choose-new-targets SPELL [:by P])
+        //: You (or P) may choose new targets for the spell, target by target, leaving any of them unchanged
+        //: (115.7d, 707.10c). The chooser is the effect's controller whoever controls the spell (Deflecting
+        //: Swat on an opponent's spell); `:by` names another ("that player copies the spell and may choose
+        //: new targets for that copy", demonstrate).
         "choose-new-targets" => {
-            let [v] = pos[..] else { return err(x, "(choose-new-targets SPELL)") };
+            let [v] = pos[..] else { return err(x, "(choose-new-targets SPELL [:by P])") };
             let (e, t) = expr(v, cx)?;
             expect(v, t, &[Ty::Object], "a spell")?;
-            Stmt::ChooseNewTargets(e)
+            let by = match named.get("by").copied().flatten() {
+                Some(_) => Some(named_expr(&named, "by", x, cx, &[Ty::Player])?),
+                None => None,
+            };
+            Stmt::ChooseNewTargets { spell: e, by }
         }
         //: (remember VALUE)
         //: This object remembers the value, a choice made as it enters (614.12a); `(chosen)` reads it.

@@ -62,6 +62,7 @@ fn in_zone(d: &Driver, p: PlayerId, zone: &str, name: &str) -> Vec<ObjectId> {
         "exile" => v.exile.clone(),
         "stack" => v.stack.clone(),
         "command" => v.command.clone(),
+        "battlefield" => v.battlefield.iter().filter(|o| o.controller == p).cloned().collect(),
         z => panic!("{z}"),
     };
     l.iter().filter(|o| name_of(d, o) == name).map(|o| o.id).collect()
@@ -1546,6 +1547,34 @@ fn choose_new_targets_one_of_two() {
     run(&mut d, &yes(), settled);
     assert_eq!((counters(&d, mine, "+1/+1"), counters(&d, theirs, "+1/+1")), (1, 0), "unchanged");
     assert_eq!((d.game.life(P0), d.game.life(P1)), (17, 20), "changed");
+}
+
+/// "You may choose new targets for target spell" on an opponent's spell: you choose, not its caster
+/// (Deflecting Swat on Assassin's Trophy: the Trophy's caster was asked and kept the commander,
+/// 2026-11-29). The new target must be legal for the spell: a permanent an opponent of its caster
+/// controls, so another of the retargeting player's own.
+/// CR: 115.7d
+#[test]
+fn choose_new_targets_by_the_effects_controller() {
+    let src = r#"(card "Test Kill" (cost {0}) (types instant)
+  (spell (target t (permanents (controlled-by (opponents)))) (destroy t)))
+(card "Test Turn" (cost {0}) (types instant)
+  (spell (target s (spells)) (choose-new-targets s)))"#;
+    let mut d = scenario_with(
+        cards(src),
+        Spec { hand: vec!["Test Kill"], ..Spec::default() },
+        Spec { battlefield: vec!["Test Bear", "Test Bear"], hand: vec!["Test Turn"], ..Spec::default() },
+    );
+    let bears = in_zone(&d, P1, "battlefield", "Test Bear");
+    put(&mut d, P0, "Test Kill", &prefer(&[tgt(bears[0])]));
+    let kill = in_zone(&d, P0, "stack", "Test Kill")[0];
+    respond_as(&mut d, P1);
+    put(&mut d, P1, "Test Turn", &prefer(&[tgt(kill)]));
+    run(&mut d, &yes(), |g| !at_priority(g));
+    assert_eq!(d.decider(), P1, "Test Turn's controller chooses the new target");
+    assert!(legal(&d).contains(&tgt(bears[1])), "the other bear is a legal new target");
+    run(&mut d, &prefer(&[tgt(bears[1])]), settled);
+    assert_eq!(in_zone(&d, P1, "battlefield", "Test Bear"), vec![bears[0]], "the other bear was destroyed");
 }
 
 /// At random more than there are: all of them, once each.
