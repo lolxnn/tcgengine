@@ -277,7 +277,18 @@ impl Session {
                 }
                 DecisionKind::ChooseNumber { reason: Reason::TriggerEvent { objects: sources }, .. }
                 | DecisionKind::ChooseNumber { reason: Reason::Replacement { sources }, .. } => {
-                    sources.get(*n as usize).map_or("?".into(), |s| self.name(*s))
+                    // An object named more than once (an event with no object of its own names the
+                    // ability's source; one source has two effects): which one, by place. (What each
+                    // event was, "Player 2 loses 1 life", isn't passed by the kernel yet.)
+                    let s = sources.get(*n as usize);
+                    let name = s.map_or("?".into(), |s| self.name(*s));
+                    match s {
+                        Some(s) if sources.iter().filter(|x| *x == s).count() > 1 => {
+                            let k = sources[..*n as usize].iter().filter(|x| *x == s).count() + 1;
+                            format!("{name} ({k})")
+                        }
+                        _ => name,
+                    }
                 }
                 // 603.3b: the source and the ability (two triggers of one source differ).
                 DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { sources, abilities }, .. } => {

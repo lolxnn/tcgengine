@@ -944,3 +944,63 @@ fn a_choice_in_words_shows_its_words() {
     }
     panic!("the Gate's color was never asked: {st}");
 }
+
+/// The cards a question is about are listed once each: a delayed ability that triggers once for one
+/// of simultaneous events (603.7b) names each event's object, or its source when the event has none
+/// (a player losing life), so two such events named the source twice, and the page, which lists the
+/// cards by id, crashed (`each_key_duplicate` in ChoiceDialog, in production, 2026-11-29).
+/// CR: 603.7b
+#[test]
+fn a_question_names_each_card_once() {
+    let extra = r#"
+%%CARD
+(card "Test Omen" (cost {0}) (types instant)
+  (spell (delayed (loses-life q (players)) :once (gain-life you 1))))
+%%CARD
+(card "Test Drain" (cost {0}) (types instant)
+  (spell (together (for-each p (players) (lose-life p 1)))))
+"#;
+    let bundle = tcg_play::bundle(&tcg_harness::repo_root());
+    // The test cards go with the other cards, before the raw files.
+    let at = bundle.find("%%RAW\n").expect("raw section");
+    let bundle = format!("{}{}{}", &bundle[..at], extra.trim_start(), &bundle[at..]);
+    let mut s = Session::new(Pool::from_bundle(&bundle).expect("pool"));
+    let deck = "30 Test Omen\n30 Test Drain";
+    let mut st = s.command(&format!("new 3\n{deck}\n---\n{deck}"));
+    let mut cast = Vec::new();
+    for _ in 0..80 {
+        if let Some(frame) = st
+            .split("\"frame\":")
+            .nth(1)
+            .filter(|f| f.split("\"cards\"").next().is_some_and(|h| h.contains("\"kind\":\"options\"")))
+        {
+            let cards = frame.split("\"cards\":[").nth(1).and_then(|c| c.split("]}").next()).unwrap_or("");
+            let ids: Vec<&str> = cards.split("{\"id\":").skip(1).map(|c| c.split(',').next().unwrap_or("")).collect();
+            if frame.contains("Test Omen") {
+                let mut unique = ids.clone();
+                unique.sort();
+                unique.dedup();
+                assert_eq!(unique.len(), ids.len(), "each card once: {ids:?}");
+                return;
+            }
+        }
+        let opts: Vec<&str> = st.split("{\"i\":").skip(1).collect();
+        let pick =
+            |what: &str| opts.iter().find(|o| o.contains(what)).map(|o| o.split(',').next().unwrap().to_string());
+        let stack_empty = st.contains("\"stack\":[]");
+        // Omen first, then Drain once the Omen has resolved (its delayed ability exists); otherwise the
+        // first option (keep, pass, the first event).
+        let next = if !cast.contains(&"omen") && pick("Cast Test Omen").is_some() {
+            cast.push("omen");
+            pick("Cast Test Omen")
+        } else if cast == ["omen"] && stack_empty && pick("Cast Test Drain").is_some() {
+            cast.push("drain");
+            pick("Cast Test Drain")
+        } else {
+            pick("\"cat\":\"pass\"").or_else(|| Some("0".into()))
+        };
+        s.command(&format!("respond {} -", next.unwrap()));
+        st = s.command("auto 1 1 -");
+    }
+    panic!("the Omen's choice of event never came: {st}");
+}

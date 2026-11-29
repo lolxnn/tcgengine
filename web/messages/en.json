@@ -402,5 +402,7 @@
   "error_title": "Something broke (error {status})",
   "error_reload": "Reload the page",
   "error_games": "Back to the games",
-  "error_note": "Your saved games are kept in this browser and aren't affected. The details are in the browser's console."
+  "error_note": "Your saved games are kept in this browser and aren't affected. The details are in the browser's console.",
+  "error_download": "Download this game",
+  "error_note_game": "This game is saved up to its last answer, so reloading may break the same way. Download it to keep it, or to send it with a report: the file replays the game to where it broke."
 }

@@ -380,7 +380,7 @@ impl Session {
             | DecisionKind::ChooseNumber { reason, .. }
             | DecisionKind::ChoosePlayer { reason, .. } => {
                 let decider = g.pending().map_or(PlayerId(0), |p| p.decider);
-                let about: Vec<ObjectId> = match reason {
+                let mut about: Vec<ObjectId> = match reason {
                     Reason::Mulligan => g.view(Audience::Player(decider)).players[decider.0 as usize]
                         .hand
                         .iter()
@@ -401,6 +401,15 @@ impl Session {
                     | Reason::OptionalCost(_) => g.stack_top().into_iter().collect(),
                     _ => Vec::new(),
                 };
+                // Each card once: a replacement's sources and a batch's objects may name one object
+                // twice (two of its effects, two of its events), and the page lists them by id (a
+                // repeated key crashed ChoiceDialog in production, 2026-11-29).
+                let mut seen = Vec::new();
+                about.retain(|o| {
+                    let new = !seen.contains(o);
+                    seen.push(*o);
+                    new
+                });
                 let cards: Vec<String> = about.iter().map(|&o| self.card_json(g, o)).collect();
                 format!(
                     "{{\"kind\":\"options\",\"prompt\":{},\"cards\":[{}]}}",
