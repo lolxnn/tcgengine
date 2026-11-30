@@ -75,6 +75,23 @@ ast-grep run -l rust -p 'old_fn($A, $B)' -r 'new_fn($B, $A)' crates      # the d
 ast-grep run -l rust -p 'old_fn($A, $B)' -r 'new_fn($B, $A)' -U crates   # applied
 ```
 
+## Cards: the LSP tool (tcg-lsp)
+
+The card language has its own server (`crates/tcg-lsp`, the plugin `tcg-lsp@tcg-local`), so the LSP
+tool works on `.card` and `.sx` files as on Rust:
+
+| Question | Operation |
+|---|---|
+| How is this Oracle sentence said in converted cards? | `workspaceSymbol` with the sentence's words (`query: "earthbend 2"`) |
+| What does this form take and mean? | `hover` on its name (shape, meaning, rule) |
+| Where is it defined? A name's binding? | `goToDefinition` (compiler arm, prelude definition, or the binding) |
+| Every card that uses this form | `findReferences` on its name |
+| A card's abilities by Oracle sentence | `documentSymbol` |
+
+If it isn't loaded: `cargo build --release -p tcg-lsp`, then (once per clone)
+`claude plugin marketplace add ./.claude/tcg-plugins --scope project` and
+`claude plugin install tcg-lsp@tcg-local --scope project`, then `/reload-plugins`.
+
 ## Card forms: ast-grep with the card grammar
 
 The cards (`.card`), the prelude and the scenarios (`.sx`) are code too. `sgconfig.yml` registers

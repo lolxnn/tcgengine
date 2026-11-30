@@ -423,9 +423,12 @@ In order, each with what makes it done:
    - Registered for Claude Code's LSP tool (owner's decision, 2026-11-30): the plugin `tcg-lsp` in the local
      marketplace `.claude/tcg-plugins` (`.lsp.json`: `${CLAUDE_PROJECT_DIR}/target/release/tcg-lsp`), enabled in
      `.claude/settings.json`.
-     - Each clone builds the server (`cargo build --release -p tcg-lsp`), then runs
-       `claude plugin install tcg-lsp@tcg-local --scope project` once and `/reload-plugins`.
-   - Open: the hook's advice for `cards/` becomes the LSP tool once it is seen working in a session.
+     - Each clone builds the server (`cargo build --release -p tcg-lsp`) and runs, once,
+       `claude plugin marketplace add ./.claude/tcg-plugins --scope project` and
+       `claude plugin install tcg-lsp@tcg-local --scope project`, then `/reload-plugins`. (The settings'
+       `extraKnownMarketplaces` alone doesn't add the marketplace.)
+   - **Done 2026-11-30:** seen working through the LSP tool in a session (hover, definition, references,
+     document and workspace symbols on a card). The hook and the code-search skill point to it for cards.
 5. **A formatter** with canonical option order, applied in one commit, checked by the IR hashes and by a comment
    check (the hashes can't see comments). Then `tcg expand` (a card with its prelude definitions expanded) and
    the prelude split into modules.

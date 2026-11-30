@@ -28,8 +28,10 @@ LSP_FIRST = """The LSP tool is deferred: load it before any code work with ToolS
 (typescript-lsp: also web/src/net and the .svelte.ts stores), Python (pyright). A dependency's types:
 `hover` on its use in our code; for its declarations, Read the .d.ts/.d.mts (goToDefinition doesn't
 reach node_modules). ast-grep for code shapes, Read and Edit/Write for files; rg for text only.
-Card forms (.card, .sx): ast-grep --custom-languages allow --lang card -p '(FORM $X …)'; the
-Oracle text in their comments: rg."""
+Cards (.card, .sx) have a language server too (tcg-lsp): hover (a form's shape and rule),
+goToDefinition, findReferences (every use of a form), workspaceSymbol (Oracle sentences: "how is
+this said?"). Card form shapes: ast-grep --custom-languages allow --lang card -p '(FORM $X …)'.
+The Oracle text in their comments: rg."""
 SHELL_FILE = re.compile(
     r"(\b(cat|head|tail|sed\s+-n|less|more)\b[^|;&]*\.(rs|ts|svelte|py|md|card|mjs|css|toml)\b"
     r"|\b(sed|perl)\s+-[a-zA-Z]*i"
@@ -39,8 +41,10 @@ WHY = re.compile(r"#\s*why:")
 # A form searched for in the cards: `rg '\(dies x' cards/oracle`, `rg -n "\(earthbend" cards`.
 CARD_SHAPE = re.compile(r"(?<![\w-])(rg|grep)\b[^|;&]*\\\([^|;&]*(cards/|\.card\b|\.sx\b)")
 
-CARD_MSG = """Refused: rg for a form in the cards. The cards are code: search their forms with ast-grep and the card
-grammar (sgconfig.yml), which matches whole forms with any layout, not lines:
+CARD_MSG = """Refused: rg for a form in the cards. The cards are code. Every use of a form, or how a sentence is said:
+the LSP tool (tcg-lsp) on any .card file: findReferences on the form's name, workspaceSymbol with the
+Oracle sentence, hover for its shape and rule. A shape with parts: ast-grep and the card grammar
+(sgconfig.yml), which matches whole forms with any layout, not lines:
   ast-grep run --custom-languages allow --lang card -p '(dies $X (is this))' cards/oracle
   ast-grep run --custom-languages allow --lang card -p '(target $T $SET $$$ :one-each $K)' cards/oracle
 What a form means and a card that uses it: python3 -I scripts/lang-ref.py NAME.
