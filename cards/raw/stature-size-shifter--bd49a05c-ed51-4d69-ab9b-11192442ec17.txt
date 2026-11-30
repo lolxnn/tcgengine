@@ -1,0 +1,10 @@
+name: Stature, Size Shifter
+oracle_id: bd49a05c-ed51-4d69-ab9b-11192442ec17
+layout: normal
+mana_cost: {U}
+type_line: Legendary Creature — Human Hero
+power/toughness: 1/1
+oracle_text:
+  Stature can't be blocked if her power is 1 or less.
+  Power-up — {X}{U}{U}: Put X +1/+1 counters on Stature. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
+keywords: Power-up

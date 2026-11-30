@@ -187,9 +187,9 @@ Compiled in `crates/tcg-lang/src/compile/abilities.rs` (`fn ability_params`).
 
 ### `activated`
 
-`(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] HEADER… STMT…)`
+`(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] [:power-up] HEADER… STMT…)`
 
-An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack; HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d); `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND holds. `:zone` is the zone it functions from, the battlefield unless given (113.6). `:special` makes it a special action: its effect happens at once, without the stack (116.1; plot, 702.170b). `:castable`: only when you could begin to cast this card: its timing allows it and no rule forbids casting it; targets and costs aren't considered (suspend, 702.62a, 702.62c).
+An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack; HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d); `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND holds. `:zone` is the zone it functions from, the battlefield unless given (113.6). `:special` makes it a special action: its effect happens at once, without the stack (116.1; plot, 702.170b). `:castable`: only when you could begin to cast this card: its timing allows it and no rule forbids casting it; targets and costs aren't considered (suspend, 702.62a, 702.62c). `:power-up`, "Power-up — [Cost]: [Effect]": activated only once by this object, and while it entered this turn its cost is reduced by its mana cost (702.193a, colored by colored, the rest generic: 702.193b, 118.7).
 
 ### `enchant`
 

@@ -1,0 +1,10 @@
+name: Brawn, Amadeus Cho
+oracle_id: 19910a90-d334-4d99-89f2-cd81cea3c824
+layout: normal
+mana_cost: {1}{G/U}
+type_line: Legendary Creature — Gamma Scientist Hero
+power/toughness: 1/1
+oracle_text:
+  When Brawn enters, draw a card.
+  Power-up — {4}{G/U}: Put a +1/+1 counter on Brawn for each card in your hand. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+keywords: Power-up

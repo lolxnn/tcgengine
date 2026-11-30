@@ -1715,6 +1715,26 @@ impl Game {
         c
     }
 
+    /// 702.193a: a power-up ability's cost, reduced by its permanent's mana cost (what it is now; none
+    /// for a token without one) if the permanent entered this turn (702.193b, 118.7).
+    pub(crate) fn power_up_cost(&self, source: ObjectId, cost: &tcg_ir::Cost) -> tcg_ir::Cost {
+        let mut c = cost.clone();
+        let entered = tcg_ir::Pred::ArrivedThisTurn { from: None, discarded: false };
+        let Some(ch) = self.chars(source) else { return c };
+        if let (Some(m), Some(by)) = (c.mana.as_mut(), ch.mana_cost)
+            && self.matches(crate::interp::Ctx { this: source, you: ch.controller, it: None }, &[], source, &entered)
+        {
+            *m = m.reduced_by(&by);
+        }
+        c
+    }
+
+    /// 702.193a: the designation that remembers a power-up ability was activated: "only once", by this
+    /// object (a new object after a zone change, 400.7, may again).
+    pub(crate) fn powered_up(&self, source: ObjectId, ability: u16) -> bool {
+        self.state.designation(source, &power_up_name(ability)).is_some()
+    }
+
     /// The change to the generic part of the activation costs of `source`'s abilities, and whether it
     /// can't take the mana below one.
     pub(crate) fn ability_cost_change(&self, source: ObjectId) -> (i32, bool) {
@@ -2050,6 +2070,11 @@ pub(crate) fn pt_counter(kind: &str) -> Option<(i32, i32)> {
         Some(sign * digits.parse::<i32>().ok()?)
     };
     Some((num(p)?, num(t)?))
+}
+
+/// 702.193a: the designation of a power-up ability (by its index) that was activated.
+pub(crate) fn power_up_name(ability: u16) -> alloc::string::String {
+    alloc::format!("powered-up {ability}")
 }
 
 /// Zones named in an expression, to decide what to project (v0.5 §5.4.6).

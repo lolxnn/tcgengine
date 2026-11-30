@@ -1,0 +1,11 @@
+(card "Stature, Size Shifter"
+  (oracle-id "bd49a05c-ed51-4d69-ab9b-11192442ec17")
+  (cost {U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human hero)
+  (pt 1 1)
+  ; Stature can't be blocked if her power is 1 or less.
+  (static :if (<= (power this) 1) (affect this (unblockable)))
+  ; Power-up — {X}{U}{U}: Put X +1/+1 counters on Stature.
+  (activated (cost {X}{U}{U}) :power-up (put-counters this +1/+1 x)))

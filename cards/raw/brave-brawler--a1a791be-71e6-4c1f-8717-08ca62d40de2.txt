@@ -1,0 +1,10 @@
+name: Brave Brawler
+oracle_id: a1a791be-71e6-4c1f-8717-08ca62d40de2
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Warrior Hero
+power/toughness: 2/1
+oracle_text:
+  Lifelink
+  Power-up — {4}{W}: Put two +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+keywords: Power-up, Lifelink

@@ -1221,8 +1221,10 @@ impl Game {
                 let mut env = args.clone();
                 env.resize(program.binds.len().max(env.len()), Value::None);
                 // 606.3: one loyalty ability per permanent per turn; "only once each turn".
+                // 702.193a: a power-up ability only once.
                 if (opts.loyalty && self.state.loyalty_used(o))
                     || (opts.once_each_turn && self.state.activated_this_turn(o, i))
+                    || (opts.power_up && self.powered_up(o, i))
                 {
                     continue;
                 }
@@ -1264,7 +1266,8 @@ impl Game {
                     continue;
                 }
                 // 116.1: nor is its cost an activation cost.
-                let cost = if opts.special { cost.clone() } else { self.ability_cost(o, cost) };
+                let cost = if opts.power_up { self.power_up_cost(o, cost) } else { cost.clone() };
+                let cost = if opts.special { cost } else { self.ability_cost(o, &cost) };
                 if self.afford_env(p, ctx, &env, &cost, Some(o)) != Afford::Unpayable {
                     out.push((o, card, i, nth));
                 }

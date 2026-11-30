@@ -293,6 +293,12 @@ the engine can express far more cards than are written.
    (`k9_pieces_2`, `auto_audit::snow_*`); the other 40 corpus cards with {S} wait for a batch. Found on the way:
    a land adding fixed mixed mana ({U}{R}, Izzet Boilerworks) counted as two of either, so {U}{U} was offered with
    it alone (the auto-pay audit's Mindbreak Trap; now its exact units, `fixed_mixed_mana_is_its_units`).
+   **Power-up** (2026-11-30, `keyword/power-up`, 37 cards): `(activated (cost …) :power-up …)` (702.193a): activated
+   once by that object (a designation counting activations, so a new object may again, 400.7), its cost reduced
+   by the permanent's mana cost the turn it entered (`ManaCost::reduced_by`, 118.7b–g symbol by symbol). Brawn,
+   Stature and Brave Brawler written (`k9_pieces_2::power_up_*`). Not built, for the batch: effects on power-up
+   abilities — Wonder Man ("an additional time": raise the designation's limit), Kang ("can't be activated"
+   during the extra turn), Hulk ("cost {3} less" for others': an ability-cost change filtered to power-up).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

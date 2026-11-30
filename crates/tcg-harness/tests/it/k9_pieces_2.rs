@@ -32,6 +32,78 @@ fn counters(d: &Driver, o: ObjectId, kind: &str) -> u32 {
         .map_or(0, |x| x.counters.iter().filter(|(k, _)| k == kind).map(|(_, n)| *n).sum())
 }
 
+// ---- Power-up --------------------------------------------------------------------------------
+
+fn on_battlefield_with(lands: Vec<&'static str>, permanent: &'static str) -> Driver {
+    let mut b = lands;
+    b.push(permanent);
+    tcg_harness::scenario_with(vec![], Spec { battlefield: b, ..Spec::default() }, Spec::default())
+}
+
+/// Power-up: the turn the permanent enters, its cost is reduced by the permanent's mana cost; after
+/// that it is the full cost; and it is activated only once, ever, by that object. Brave Brawler
+/// ({1}{W}, power-up {4}{W}) cast with five Plains leaves three: {3} after the reduction, offered and
+/// paid; two turns later, with five Plains again, not offered. On the battlefield since before this
+/// turn, three Plains don't pay {4}{W}; five do.
+/// CR: 702.193a, 702.193b, 118.7c
+#[test]
+fn power_up_once_and_cheaper_the_turn_it_enters() {
+    let mut d = tcg_harness::scenario_with(
+        vec![],
+        Spec { battlefield: vec!["Plains"; 5], hand: vec!["Brave Brawler"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Brave Brawler", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let b = named(&d, "Brave Brawler").unwrap();
+    assert!(activatable(&d, b), "{{3}} with three Plains, the turn it entered");
+    d.activate(b);
+    d.pay(vec![]);
+    assert!(d.game.paying().is_none(), "paid");
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(counters(&d, b, "+1/+1"), 2);
+    assert_eq!(
+        d.game.view(Audience::Omniscient).battlefield.iter().filter(|x| x.tapped).count(),
+        5,
+        "two for the creature, three for the reduced cost"
+    );
+    d.pass_until(|g| g.turn_number() >= 3 && g.stack_len() == 0);
+    assert!(named(&d, "Brave Brawler") == Some(b));
+    assert!(!activatable(&d, b), "only once");
+
+    for (plains, offered) in [(3, false), (5, true)] {
+        let d = on_battlefield_with(vec!["Plains"; plains], "Brave Brawler");
+        let b = named(&d, "Brave Brawler").unwrap();
+        assert_eq!(activatable(&d, b), offered, "{plains} Plains, not entered this turn");
+    }
+}
+
+/// A hybrid symbol in the mana cost reduces a hybrid symbol of the cost (118.7e, 107.4e): Brawn
+/// ({1}{G/U}, power-up {4}{G/U}) the turn it enters costs {3}, which three Islands pay.
+/// CR: 702.193b, 118.7e
+#[test]
+fn power_up_reduced_by_a_hybrid_mana_cost() {
+    let mut d = tcg_harness::scenario_with(
+        vec![],
+        Spec {
+            battlefield: vec!["Forest", "Island", "Island", "Island", "Island"],
+            hand: vec!["Brawn, Amadeus Cho"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Brawn, Amadeus Cho", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let b = named(&d, "Brawn, Amadeus Cho").unwrap();
+    assert!(activatable(&d, b));
+    d.activate(b);
+    d.pay(vec![]);
+    assert!(d.game.paying().is_none(), "paid");
+    d.pass_until(|g| g.stack_len() == 0);
+    // A counter for each card in hand (the scenario's hand and the card drawn on entering).
+    assert!(counters(&d, b, "+1/+1") >= 1);
+}
+
 // ---- Snow mana ({S}) -------------------------------------------------------------------------
 
 fn snow_lands(snow: usize, plain: usize) -> Vec<&'static str> {

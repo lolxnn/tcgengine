@@ -697,6 +697,78 @@
       "text_hash": "eea3d5a6b8752627"
     },
     {
+      "rule": "118.7b",
+      "status": "implemented",
+      "reasoning": "ManaCost::reduced_by (tcg-ir), for a reduction by an amount written as mana symbols (power-up, 702.193b). 118.7e's half and which of several symbols of a color is reduced are the player's choices, made as the one that leaves the plainest cost (no card yet makes them differ). Test reduced_by_mana.",
+      "code": [
+        "crates/tcg-ir/src/lib.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "df5a964fa477fe19"
+    },
+    {
+      "rule": "118.7c",
+      "status": "implemented",
+      "reasoning": "ManaCost::reduced_by (tcg-ir), for a reduction by an amount written as mana symbols (power-up, 702.193b). 118.7e's half and which of several symbols of a color is reduced are the player's choices, made as the one that leaves the plainest cost (no card yet makes them differ). Test reduced_by_mana.",
+      "code": [
+        "crates/tcg-ir/src/lib.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "7a55db853800c081"
+    },
+    {
+      "rule": "118.7d",
+      "status": "implemented",
+      "reasoning": "ManaCost::reduced_by (tcg-ir), for a reduction by an amount written as mana symbols (power-up, 702.193b). 118.7e's half and which of several symbols of a color is reduced are the player's choices, made as the one that leaves the plainest cost (no card yet makes them differ). Test reduced_by_mana.",
+      "code": [
+        "crates/tcg-ir/src/lib.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "a125d892eca12e4f"
+    },
+    {
+      "rule": "118.7e",
+      "status": "implemented",
+      "reasoning": "ManaCost::reduced_by (tcg-ir), for a reduction by an amount written as mana symbols (power-up, 702.193b). 118.7e's half and which of several symbols of a color is reduced are the player's choices, made as the one that leaves the plainest cost (no card yet makes them differ). Test reduced_by_mana.",
+      "code": [
+        "crates/tcg-ir/src/lib.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "e17c5411950310be"
+    },
+    {
+      "rule": "118.7f",
+      "status": "implemented",
+      "reasoning": "ManaCost::reduced_by (tcg-ir), for a reduction by an amount written as mana symbols (power-up, 702.193b). 118.7e's half and which of several symbols of a color is reduced are the player's choices, made as the one that leaves the plainest cost (no card yet makes them differ). Test reduced_by_mana.",
+      "code": [
+        "crates/tcg-ir/src/lib.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "7fd16c898be43b6b"
+    },
+    {
+      "rule": "118.7g",
+      "status": "implemented",
+      "reasoning": "ManaCost::reduced_by (tcg-ir), for a reduction by an amount written as mana symbols (power-up, 702.193b). 118.7e's half and which of several symbols of a color is reduced are the player's choices, made as the one that leaves the plainest cost (no card yet makes them differ). Test reduced_by_mana.",
+      "code": [
+        "crates/tcg-ir/src/lib.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "b8029ee4737c4d6c"
+    },
+    {
       "rule": "118.8",
       "reasoning": "A permanent card's additional cost is (additional-cost (cost …)) at card level (Ability::AdditionalCost); an instant or sorcery has it in its spell header. Both are part of the total cost (601.2f) and of castability.",
       "code": [
@@ -4767,6 +4839,32 @@
         "crates/tcg-kernel/src/db.rs"
       ],
       "text_hash": "88cdc6be22bf1f7e"
+    },
+    {
+      "rule": "702.193a",
+      "status": "partial",
+      "reasoning": "(activated … :power-up): ActivationOpts.power_up. Only once: a designation 'powered-up N' on the object, counting activations (400.7: a new object may again; Wonder Man's 'an additional time' would raise the limit, not built). Reduction: Game::power_up_cost, ManaCost::reduced_by, if (arrived-this-turn) holds for the source, applied before the other generic changes (they commute). Not built: effects on power-up abilities (Wonder Man, Kang's 'can't be activated', Hulk's 'cost {3} less').",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "1ed8825272bf1186"
+    },
+    {
+      "rule": "702.193b",
+      "status": "implemented",
+      "reasoning": "ManaCost::reduced_by (tcg-ir): 118.7b-g symbol by symbol; a hybrid symbol of the cost is of its colors (107.4e), a plain one reduced first. Tests reduced_by_mana, power_up_reduced_by_a_hybrid_mana_cost.",
+      "code": [
+        "crates/tcg-ir/src/lib.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "ea14cd51af462666"
     },
     {
       "rule": "704.3",

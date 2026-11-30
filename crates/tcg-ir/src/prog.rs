@@ -1171,7 +1171,7 @@ pub struct Program {
 }
 
 /// Activation options (ir-v2 §5.2).
-#[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
+#[derive(Clone, PartialEq, Eq, Hash, Default)]
 pub struct ActivationOpts {
     /// Activate only as a sorcery (602.5d).
     pub sorcery: bool,
@@ -1191,6 +1191,29 @@ pub struct ActivationOpts {
     /// 702.62a, 702.62c: "if you could begin to cast this card by putting it onto the stack":
     /// only when its timing allows casting it and no rule forbids casting it (suspend).
     pub castable: bool,
+    /// 702.193a: a power-up ability: activated only once (by this object), its cost reduced by the
+    /// permanent's mana cost if it entered this turn.
+    pub power_up: bool,
+}
+
+/// The derived text, with `power_up` only when set: programs are hashed through their `Debug` text
+/// (`CardDef::canon`), so other abilities hash as before it existed.
+impl core::fmt::Debug for ActivationOpts {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        let mut d = f.debug_struct("ActivationOpts");
+        d.field("sorcery", &self.sorcery)
+            .field("your_turn", &self.your_turn)
+            .field("loyalty", &self.loyalty)
+            .field("once_each_turn", &self.once_each_turn)
+            .field("zone", &self.zone)
+            .field("cond", &self.cond)
+            .field("special", &self.special)
+            .field("castable", &self.castable);
+        if self.power_up {
+            d.field("power_up", &self.power_up);
+        }
+        d.finish()
+    }
 }
 
 /// ir-v2 §5: K2 kinds.

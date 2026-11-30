@@ -583,6 +583,7 @@ impl Game {
             3 => {
                 let object = c.object.expect("on the stack");
                 let mut activation = false;
+                let mut power_up = false;
                 let cost = match c.ability {
                     None => {
                         let mut cost = self
@@ -651,10 +652,12 @@ impl Game {
                             let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
                             let ctx = Ctx { this: c.from, you: c.player, it: None };
                             activation = !opts.special;
+                            power_up = opts.power_up;
                             self.fix_cost(ctx, &env, cost.clone())
                         }
                         Ability::Activated { cost, opts, .. } => {
                             activation = !opts.special;
+                            power_up = opts.power_up;
                             cost.clone()
                         }
                         _ => Cost::default(),
@@ -719,7 +722,12 @@ impl Game {
                         cost.mana = Some(m);
                     }
                 }
-                // 601.2f: reductions apply to the whole cost, what was announced for {X} included.
+                // 601.2f: reductions apply to the whole cost, what was announced for {X} included
+                // (702.193a: power-up's first; the order is the player's, and the generic changes
+                // commute with it).
+                if power_up {
+                    cost = self.power_up_cost(c.from, &cost);
+                }
                 if activation {
                     cost = self.ability_cost(c.from, &cost);
                 }
@@ -759,6 +767,16 @@ impl Game {
                     Event::Cast { spell: object }
                 };
                 let mut events = vec![e];
+                // 702.193a: a power-up ability is remembered as activated, by this object (how many
+                // times: Wonder Man's "an additional time").
+                if let Some(i) = c.ability
+                    && matches!(self.db.def(c.key.card).abilities.get(usize::from(i)).map(Ability::unhidden),
+                        Some(Ability::Activated { opts, .. }) if opts.power_up)
+                {
+                    let name = crate::chars::power_up_name(i);
+                    let times = self.state.designation(c.from, &name).unwrap_or(0) + 1;
+                    events.push(Event::Designate { object: c.from, name, value: Some(times) });
+                }
                 // 723.3c: casting a prepare spell's copy unprepares its permanent as it becomes cast.
                 if c.ability.is_none()
                     && let Some(perm) = self.state.prepare_copy_of(c.from)

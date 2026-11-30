@@ -188,6 +188,68 @@ impl ManaCost {
         Some(cost)
     }
 
+    /// 118.7b–g: this cost reduced by an amount of mana written as mana symbols (702.193b, power-up:
+    /// "reduced by this permanent's mana cost"). Generic reduces generic; a colored symbol (and a
+    /// Phyrexian one, 118.7f) one mana of its color, else generic (118.7b, 118.7c); {C} colorless,
+    /// else generic (118.7d); {S} generic (118.7g); a hybrid symbol the half that reduces mana of
+    /// its color, else one generic (118.7e); {X} nothing (it is 0 on a permanent, 107.3).
+    /// A hybrid, Phyrexian or {2/c} symbol of the cost is of its colors too (107.4e). Which symbol a
+    /// colored reduction takes is the player's choice (601.2f): a plain one first, which leaves a
+    /// cost no harder to pay; between the others (a {G/U} or a {G/P} left), the order here
+    /// (Phyrexian, {2/c}, hybrid) is a choice not asked (no card yet has both kinds of one color).
+    #[must_use]
+    pub fn reduced_by(&self, by: &ManaCost) -> ManaCost {
+        let mut m = *self;
+        let mut generic = by.generic + by.snow;
+        fn color(m: &mut ManaCost, c: usize) -> bool {
+            if m.colored[c] > 0 {
+                m.colored[c] -= 1;
+            } else if m.phyrexian[c] > 0 {
+                m.phyrexian[c] -= 1;
+            } else if m.twobrid[c] > 0 {
+                m.twobrid[c] -= 1;
+            } else if let Some(k) = (0..10)
+                .find(|&k| m.hybrid[k] > 0 && (HYBRID_PAIRS[k].0 as usize == c || HYBRID_PAIRS[k].1 as usize == c))
+            {
+                m.hybrid[k] -= 1;
+            } else {
+                return false;
+            }
+            true
+        }
+        for c in 0..5 {
+            for _ in 0..by.colored[c] + by.phyrexian[c] {
+                if !color(&mut m, c) {
+                    generic += 1;
+                }
+            }
+        }
+        for _ in 0..by.colorless {
+            if m.colorless > 0 {
+                m.colorless -= 1;
+            } else {
+                generic += 1;
+            }
+        }
+        for (k, &(a, b)) in HYBRID_PAIRS.iter().enumerate() {
+            for _ in 0..by.hybrid[k] {
+                if !color(&mut m, a as usize) && !color(&mut m, b as usize) {
+                    generic += 1;
+                }
+            }
+        }
+        // {2/c}: its color's half if that reduces a symbol of the color, else its two generic.
+        for (c, &n) in by.twobrid.iter().enumerate() {
+            for _ in 0..n {
+                if !color(&mut m, c) {
+                    generic += 2;
+                }
+            }
+        }
+        m.generic = m.generic.saturating_sub(generic);
+        m
+    }
+
     /// The sum of two costs, symbol by symbol (an additional cost added to a total, 601.2f).
     pub fn add(&mut self, o: &ManaCost) {
         self.generic += o.generic;
@@ -401,6 +463,31 @@ mod tests {
         // Without {S}, the text (which programs are hashed by) is the derived one's.
         assert!(!alloc::format!("{c:?}").contains("snow"));
         assert!(alloc::format!("{s:?}").contains("snow: 2"));
+    }
+
+    /// 118.7b–g: a cost reduced by a mana cost (power-up, 702.193b).
+    #[test]
+    fn reduced_by_mana() {
+        let p = |s: &str| ManaCost::parse(s).unwrap();
+        // Colored reduces its color; the excess, generic.
+        assert_eq!(p("{5}{W}{W}").reduced_by(&p("{2}{W}")), p("{3}{W}"));
+        assert_eq!(p("{4}{G}").reduced_by(&p("{1}{G}{G}")), p("{2}"));
+        // A color the cost doesn't have reduces generic (118.7b, 118.7c).
+        assert_eq!(p("{6}{R}").reduced_by(&p("{2}{U}")), p("{3}{R}"));
+        assert_eq!(p("{C}{W}{U}{B}{R}{G}").reduced_by(&p("{R}{W}{B}")), p("{C}{U}{G}"));
+        // A hybrid symbol of the cost is of its colors (107.4e); one in the reduction takes the
+        // half that reduces something of its color (118.7e).
+        assert_eq!(p("{4}{G/U}").reduced_by(&p("{1}{G/U}")), p("{3}"));
+        assert_eq!(p("{5}{R/G}{R/G}").reduced_by(&p("{3}{R/G}")), p("{2}{R/G}"));
+        assert_eq!(p("{4}{B}").reduced_by(&p("{G/U}")), p("{3}{B}"));
+        // A plain symbol first, so what is left is no harder to pay.
+        assert_eq!(p("{G}{G/U}").reduced_by(&p("{G}")), p("{G/U}"));
+        // {C} (118.7d), {S} (118.7g), {X} (0 on a permanent).
+        assert_eq!(p("{2}{C}").reduced_by(&p("{C}{C}")), p("{1}"));
+        assert_eq!(p("{3}{S}").reduced_by(&p("{S}")), p("{2}{S}"));
+        assert_eq!(p("{X}{U}{U}").reduced_by(&p("{U}")), p("{X}{U}"));
+        // Never below {0}.
+        assert_eq!(p("{1}{R}").reduced_by(&p("{4}{R}{R}")), p("{0}"));
     }
 
     #[test]
