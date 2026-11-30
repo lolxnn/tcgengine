@@ -102,7 +102,8 @@ const main=async()=>{
  for(let i=0;i<80;i++){ if(await B.ev('!tcg.game.locked&&!!tcg.game.state?.pending')) break; await A.move(); await sleep(60) }
  await A.ev('tcg.game.enterHistory()'); const hm=await play(3,[B]); await sleep(500); await A.ev('tcg.game.exitHistory()'); ok(hm>0,'(B moved '+hm+' times meanwhile)'); await same('A was in history mode while B played')
  // an engine trap on one's own answer: not sent, engine rebuilt
- for(const [p,n] of [[A,'A'],[B,'B']]){ const e0=(await p.info()).entries; await p.ev('window.__panic=true'); for(let i=0;i<60&&await p.ev('window.__panic');i++){ await A.move().catch(()=>{}); await B.move().catch(()=>{}); await sleep(50)} ok((await p.ev('window.__panics||0'))>=1,n+': engine trapped on its own answer'); await sleep(2500); await same(n+': rebuilt from the history') }
+ // (the trap is armed once that page decides: armed on the other's turn, 3 s could pass without it answering)
+ for(const [p,n] of [[A,'A'],[B,'B']]){ for(let i=0;i<120&&!(await p.ev('!!tcg.game.state?.pending&&!tcg.game.locked'));i++){ await A.move().catch(()=>{}); await B.move().catch(()=>{}); await sleep(50)} await p.ev('window.__panic=true'); for(let i=0;i<60&&await p.ev('window.__panic');i++){ await A.move().catch(()=>{}); await B.move().catch(()=>{}); await sleep(50)} ok((await p.ev('window.__panics||0'))>=1,n+': engine trapped on its own answer'); await sleep(2500); await same(n+': rebuilt from the history') }
  console.log('moves',await play(20)); await same('playing on after the traps')
  // a second game in the room
  await A.ev('tcg.online.start()'); await sleep(1500); await same('another game in the same room'); ok((await A.info()).answers<5,'it is a new game')

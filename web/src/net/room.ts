@@ -236,19 +236,26 @@ export async function openRoom(id: string): Promise<Room> {
     diff: room.makeAction<Uint8Array>('diff'),
     sum: room.makeAction<Uint8Array>('sum'),
   } satisfies Record<Kind, unknown>;
-  wire = (kind, data, to) => void actions[kind].send(data, to ? { target: to } : undefined).catch(() => {});
-  for (const kind of Object.keys(actions) as Kind[]) actions[kind].onMessage((data, { peerId }) => sync.receive(kind, data, peerId));
+  // sync.ts knows peers by user id (what pages name in their links); Trystero sends to connections.
+  wire = (kind, data, to) => {
+    const target = to ? room.getUsers()[to]?.peerIds : undefined;
+    if (to && !target?.length) return;
+    void actions[kind].send(data, target ? { target } : undefined).catch(() => {});
+  };
+  for (const kind of Object.keys(actions) as Kind[]) actions[kind].onMessage((data, { userId }) => sync.receive(kind, data, userId));
+  sync.joinedAs(me);
   sync.onChange(changed);
   room.onPeerJoin(
-    ({ peerId }) => {
+    ({ peerId, userId }) => {
       failures = failures.filter((f) => f.peer !== peerId);
-      sync.joined(peerId);
+      sync.joined(userId);
       changed();
     },
     { replay: true },
   );
-  room.onPeerLeave(({ peerId }) => {
-    sync.left(peerId);
+  room.onPeerLeave(({ peerId, userId }) => {
+    // Gone when none of the user's connections is left.
+    if (!room.getUsers()[userId]?.peerIds.some((p) => p !== peerId)) sync.left(userId);
     changed();
   });
   const timer = setInterval(() => sync.tick(), 5000);

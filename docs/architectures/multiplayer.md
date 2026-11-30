@@ -76,6 +76,13 @@ IndexedDB, so the simulator (`net/sim/`, section 8) runs the page's own code.
   passed on), `have` (a state vector) answered by `diff` (what the asker misses; not passed on), and
   every 5 s `sum`, 8 bytes digesting the state vector, answered with `have` by a peer whose own differs.
   A quiet room sends about 5 bytes a second per peer.
+- **Passed on only where needed** (2026-11-30): each page writes the users it is connected to in the
+  document (`links`), and passes a peer's update only to its own peers that the sender's record
+  doesn't name, so two who can't connect still play through a third. Passing everything to everyone
+  sent each answer about 12 times in a four-player room. A record out of date (a link that just
+  dropped) leaves a peer without an update until the next digest, 5 s at most; so does a lost
+  message, which flooding used to make up for (the simulator's 20% loss plays half as fast; WebRTC's
+  data channels are reliable, so a real loss is a dropped connection).
 - **Entries are stored packed** (`sync.ts`: an array by kind, ids of 12 characters; answers carry no
   author, their seat says who): 69 bytes an answer with its state hash, 189 as an object. Entries
   stored as objects are still read.

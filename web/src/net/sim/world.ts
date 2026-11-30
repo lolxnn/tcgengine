@@ -172,6 +172,8 @@ export class World {
   now = 0;
   readonly peers: Peer[];
   readonly bytes: Record<Kind, number> = { update: 0, have: 0, diff: 0, sum: 0 };
+  /** Bytes sent in the last 10 s of a run (a quiet room), by kind. */
+  idleBytes: Record<Kind, number> | null = null;
   /** Bytes sent so far, every kind. */
   get sent(): number {
     return Object.values(this.bytes).reduce((a, b) => a + b, 0);
@@ -251,6 +253,7 @@ export class World {
     for (const user of to ? [to] : [...p.links]) {
       if (!p.links.has(user)) continue;
       this.bytes[kind] += data.length;
+      if (kind === 'have' || kind === 'diff') this.#trace(`${p.user} -> ${user} ${kind} ${data.length} B`);
       if (this.#r() < this.#f.loss) continue;
       const copies = this.#r() < this.#f.dup ? 2 : 1;
       for (let c = 0; c < copies; c++)
@@ -289,6 +292,7 @@ export class World {
     });
     if (p.life !== life) return;
     p.sync = sync;
+    sync.joinedAs(p.user);
     this.#trace(`${p.user} loaded ${sync.entries.size} entries`);
     sync.onChange(() => sync.ready && !p.wasReady && ((p.wasReady = true), this.#trace(`${p.user} ready with ${sync.entries.size}`)));
     for (const id of sync.entries.keys()) this.#hold(p, id);
@@ -440,8 +444,10 @@ export class World {
     for (const p of this.peers) if (!p.sync) throw new Error(`${p.user} never came back`);
     this.#heal();
     const before = this.sent;
+    const kinds = { ...this.bytes };
     await this.#runUntil(s.play + settleFor);
     const idle = (this.sent - before) / this.peers.length / 10;
+    this.idleBytes = Object.fromEntries(Object.entries(this.bytes).map(([k, b]) => [k, b - kinds[k as Kind]])) as Record<Kind, number>;
     return this.#compare(idle);
   }
 

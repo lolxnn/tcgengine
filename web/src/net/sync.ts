@@ -93,6 +93,17 @@ export class Sync {
   /** The entries, read from the document (kept up to date with it). */
   readonly entries: ReadonlyMap<string, Entry> = new Map();
   readonly members = this.doc.getMap<Member>('members');
+  /** Who each page is connected to, by user id (each page writes its own): what to pass on. */
+  readonly links = this.doc.getMap<string[]>('links');
+  /** This page's user id, once the room is joined ('' before: its links aren't written). */
+  me = '';
+  /** The room is joined: this page's record replaces what a page before it wrote. */
+  joinedAs(me: string): void {
+    this.me = me;
+    this.#writeLinks();
+  }
+  /** The peers this page is connected to. */
+  #links = new Set<string>();
   #store: Store;
   #send: Send;
   #saved = 0;
@@ -147,9 +158,15 @@ export class Sync {
       void this.#save(u).finally(() => this.#send('update', u));
     } else {
       void this.#save(u);
-      // What a peer brought is passed on too: two who can't connect directly play through a third.
-      // (Nothing new makes no update, so this ends.)
-      if (origin !== ANSWERED) this.#send('update', u);
+      // What a peer brought is passed on, so two who can't connect directly play through a third
+      // (nothing new makes no update, so this ends); only to a peer the sender says it isn't
+      // connected to, since it sent the others the update itself. Passing it to everyone sent each
+      // answer about 12 times in a four-player room. A sender's list out of date (a link just
+      // dropped) leaves a peer without it until the next digest, 5 s at most.
+      if (typeof origin === 'string') {
+        const theirs = new Set(this.links.get(origin) ?? []);
+        for (const peer of this.#links) if (peer !== origin && !theirs.has(peer)) this.#send('update', u, peer);
+      }
     }
     this.#changed();
   }
@@ -205,6 +222,8 @@ export class Sync {
   #caughtUp(): void {
     if (this.#ready) return;
     this.#ready = true;
+    this.#asking = null;
+    this.#waiting.clear();
     this.#changed();
   }
 
@@ -212,6 +231,8 @@ export class Sync {
    * peer at a time (section 5): the others are asked once its answer is in, for only what it
    * lacked, instead of each sending the whole game. */
   joined(peer: string): void {
+    this.#links.add(peer);
+    this.#writeLinks();
     if (this.#ready) return this.#ask(peer);
     this.#waiting.add(peer);
     if (this.#asking === null) {
@@ -222,6 +243,7 @@ export class Sync {
 
   /** A peer went: no answer is awaited from it. (Caught up only if another one answered.) */
   left(peer: string): void {
+    if (this.#links.delete(peer)) this.#writeLinks();
     if (!this.#waiting.delete(peer)) return;
     if (!this.#waiting.size) {
       this.#asking = null;
@@ -234,12 +256,21 @@ export class Sync {
    * vector itself, every 5 s to every peer, was most of the traffic of a quiet room). */
   tick(): void {
     this.#send('sum', digest(this.doc));
-    // A question lost on the way, or its answer: asked again (still one peer first).
-    for (const peer of this.#asking !== null ? [this.#asking] : this.#waiting) this.#ask(peer);
+    // While catching up, a question lost on the way, or its answer: asked again (one peer first).
+    if (!this.#ready) for (const peer of this.#asking !== null ? [this.#asking] : this.#waiting) this.#ask(peer);
   }
 
   #ask(to?: string): void {
     this.#send('have', Y.encodeStateVector(this.doc), to);
+  }
+
+  /** This page's connections into the document, when they changed. */
+  #writeLinks(): void {
+    if (!this.me) return;
+    const now = [...this.#links].sort();
+    const was = this.links.get(this.me);
+    if (was && was.join() === now.join()) return;
+    this.doc.transact(() => this.links.set(this.me, now), MINE);
   }
 
   write(e: Entry): void {

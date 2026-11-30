@@ -42,14 +42,20 @@ measures a long game; `SEED=n TRACE=1 node src/net/sim/report.ts SCENARIO` print
   passed each diff on to everyone. Now one peer first, the rest for what is missing, and no diff is
   passed on.
 
-## Left open
+## After the report (the owner's choices, same day)
 
-- **Updates are flooded**: each page passes every update it receives to all its peers, so that two
-  who can't connect play through a third. In a four-player mesh an answer is sent about 12 times
-  (3.5 MB in the 4,000-answer game, against a 258 KB document); through TURN that is the server's
-  bandwidth. Each page could name its connections in its member record, and pass an update only to a
-  peer not connected to the one it came from (a stale record costs one digest round, 5 s).
+- **Updates were flooded**: each page passed every update it received to all its peers, so that two
+  who can't connect play through a third; in a four-player mesh an answer was sent about 12 times
+  (3.5 MB in the 4,000-answer game, against a 255 KB document), through TURN the server's bandwidth.
+  Now each page names its connections in the document (`links`) and passes an update only to a peer
+  the sender isn't connected to: 872 KB. The owner accepted the cost: a record out of date, or a lost
+  message, waits for the next digest (5 s). Under the simulator's 20% loss the game plays half as fast.
+- **A bug of `4f171c98`, found measuring this**: a page that caught up from the peer it asked first
+  kept asking it again every 5 s (`#asking` was never cleared), 20 B/s a peer in a quiet room
+  instead of 5. Fixed; the calm scenario now fails a quiet room that sends more than digests.
+- `online-e2e.mjs`'s engine-trap check arms the trap only once that page decides.
+
+## Left open
 - `y-indexeddb` is out of `web/package.json` (`net/store.ts` replaced it); the local lock file, never
   committed, still lists it until the next `npm install`.
-- `online-e2e.mjs`'s "engine trapped on its own answer" waits 3 s for page A to answer: when B decides
-  throughout, it fails (2 runs of 4 here, unrelated to the netcode).
+- Signed entries (item 6), next.

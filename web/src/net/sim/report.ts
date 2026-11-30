@@ -23,13 +23,14 @@ if (name) {
   // A long four-player game, no faults: about 4,000 answers.
   const w = new World({ seed: 1, peers: 4, play: 360_000, faults: { ...CALM, think: [20, 200] } });
   w.track = false;
+  if (process.env.TRACE) w.trace = (l) => console.log(l);
   const o = await w.run();
   const s = w.sizes();
   const kb = (b: number) => `${(b / 1024).toFixed(1)} KB`;
   console.log(`answers            ${o.answers}`);
   console.log(`document           ${kb(s.doc)} (${(s.doc / o.entries).toFixed(0)} B per entry)`);
   console.log(`state vector       ${kb(s.stateVector)}`);
-  console.log(`idle, per peer     ${o.idlePerPeerSecond.toFixed(1)} B/s`);
+  console.log(`idle, per peer     ${o.idlePerPeerSecond.toFixed(1)} B/s (10 s, all peers: ${JSON.stringify(w.idleBytes)})`);
   console.log(`sent in the game   ${Object.entries(o.bytes).map(([k, b]) => `${k} ${kb(b)}`).join(', ')}`);
   const before = w.sent;
   const r = await w.rejoin(3);
