@@ -397,6 +397,8 @@ makes it done:
   6. Signed entries: our own Trystero identity (`createUserIdentity`, passed to `joinRoom`), its public key in the
      member record, each entry signed; an entry passed on by a third peer is unverified today (§2). Before play
      with people who aren't friends.
+  Items 1–5: `docs/reports/2026-11-30-netcode-review.md` (numbers, what the simulator found, what is left: updates
+  are flooded to every peer, about 12 sends an answer in a four-player mesh).
 
 **The simulator as a web app** (adopted 2026-11-26; design: `docs/architectures/web.md`). The page's shell is rebuilt:
 routes, saved decks and games, one setup screen, one component kit; the session, the engine bridge, `net/` and the
