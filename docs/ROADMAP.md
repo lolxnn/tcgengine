@@ -461,6 +461,22 @@ In order, each with what makes it done:
      another IR (`and` in another order). To review: Mind Rake's discard choice is `:hidden`, Mind Rot's isn't.
    - The blind check converts from scratch, never from a draft (card-conversion skill), so drafted lines are
      checked too.
+   - **Test conversion (2026-12-01):** one agent with the tools, 8 cards:
+     - the cards: Serpent Specialist, Volcanic Villain, Extremis Elite, Badgermole, Earth Kingdom General,
+       Dai Li Agents, Arcum's Astrolabe, Faceless Haven;
+     - all 8 correct against their text and rulings, none blocked;
+     - 88,465 tokens, 44 tool calls, about 2 minutes. That is about 11,000 a card against about 6,000 in
+       100-card batches, but an agent's fixed start-up (skills, CLAUDE.md) isn't spread over 8 cards, so only a
+       batch of like size can compare.
+     - The agent's most useful tool was the language server's sentence search (it found Sphere Grid, Valley
+       Rotcaller and Mutavault at once).
+     - Drafts filled 5 of 15 abilities, all right.
+     - It missed sentences said with other words; the search now adds the nearest ones, marked `(near)`, when
+       fewer than five match every word.
+     - Found by the auto-pay audit's decks, changed by the new cards: a filter adding fixed mixed mana
+       (Sungrass Prairie's `{1}, {T}: Add {G}{W}`) counted as two of either. Skyward Spider's `{W/U}{W/U}` was
+       offered with only that white. Filters now use their exact units, as free mana abilities do since
+       snow (`a_filters_fixed_mixed_mana_is_its_units`).
 7. **The conversion batch as the measurement.**
    - About 200 cards: snow, power-up and earthbend, plus the 95 left from `gaps-2`; Wonder Man, Kang and Hulk's
      pieces with them.

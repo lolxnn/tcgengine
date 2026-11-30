@@ -1,0 +1,9 @@
+name: Extremis Elite
+oracle_id: b058ee2e-ddb9-4f49-bbe0-16b72d54d4da
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Mercenary Villain
+power/toughness: 2/2
+oracle_text:
+  Power-up — {4}{R}: Put two +1/+1 counters on this creature. It deals 1 damage to any target. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+keywords: Power-up

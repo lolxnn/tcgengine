@@ -480,20 +480,51 @@ impl Server {
         out
     }
 
-    /// Oracle sentences containing every word of the query, then form names containing it.
+    /// Oracle sentences containing every word of the query; when fewer than five do, also the nearest
+    /// ones, marked `(near)`: those sharing the most of its words (at least 60% of its words longer than
+    /// two letters), most shared first. Then form names containing the query. Deterministic: the same
+    /// query over the same corpus gives the same list.
     pub fn workspace_symbols(&mut self, query: &str) -> Vec<Value> {
         let words: Vec<String> = query.to_lowercase().split_whitespace().map(str::to_string).collect();
         if words.is_empty() {
             return Vec::new();
         }
         let mut out = Vec::new();
-        for s in &self.index().sentences {
+        let mut exact = std::collections::HashSet::new();
+        for (i, s) in self.index().sentences.iter().enumerate() {
             let t = s.text.to_lowercase();
             if words.iter().all(|w| t.contains(w.as_str())) {
+                exact.insert(i);
                 out.push(json!({"name": s.text, "kind": 15, "containerName": s.card, "location": loc_json(&s.loc)}));
                 if out.len() >= 200 {
                     break;
                 }
+            }
+        }
+        // A sentence said with other words ("… draw that many cards" for "… gain that much life").
+        let significant: Vec<&String> = words.iter().filter(|w| w.chars().count() > 2).collect();
+        if out.len() < 5 && significant.len() >= 2 {
+            let need = (significant.len() * 6).div_ceil(10).max(2);
+            let mut near: Vec<(usize, usize, &Sentence)> = self
+                .index()
+                .sentences
+                .iter()
+                .enumerate()
+                .filter(|(i, _)| !exact.contains(i))
+                .filter_map(|(_, s)| {
+                    let t = s.text.to_lowercase();
+                    let n = significant.iter().filter(|w| t.contains(w.as_str())).count();
+                    (n >= need).then_some((n, s.text.len(), s))
+                })
+                .collect();
+            near.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)).then(a.2.text.cmp(&b.2.text)));
+            for (_, _, s) in near.into_iter().take(20) {
+                out.push(json!({
+                    "name": format!("(near) {}", s.text),
+                    "kind": 15,
+                    "containerName": s.card,
+                    "location": loc_json(&s.loc),
+                }));
             }
         }
         let root = self.root.clone();

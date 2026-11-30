@@ -1,0 +1,14 @@
+(card "Badgermole"
+  (oracle-id "2084a7f6-226b-4fb4-a30e-703f674d33b4")
+  (cost {4}{G})
+  (types creature)
+  (subtypes badger mole)
+  (pt 4 4)
+  ; When this creature enters, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (triggered (enters x (is this))
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 2))
+  ; Creatures you control with +1/+1 counters on them have trample.
+  (static
+    (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+      (add-ability (keyword trample)))))

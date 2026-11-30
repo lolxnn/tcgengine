@@ -1,0 +1,10 @@
+name: Volcanic Villain
+oracle_id: a257426d-70c9-4d58-bd8b-97ec38f6e133
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Elemental Villain
+power/toughness: 3/2
+oracle_text:
+  Haste
+  Power-up — {5}{R}: Put two +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+keywords: Power-up, Haste

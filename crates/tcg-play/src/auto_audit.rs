@@ -305,6 +305,25 @@ fn snow_mana_pays_snow_symbols() {
     assert!(!legal.contains(&Response::Cast(o)), "{{1}}{{S}}{{S}} offered with one snow source");
 }
 
+/// A filter that adds fixed mixed mana ("{1}, {T}: Add {G}{W}", Sungrass Prairie) makes one green and one
+/// white, not two of either: with a Swamp to pay its {1} and a Mountain, {W/U}{W/U} (Skyward Spider) has
+/// one white and isn't offered (it was: the auto-pay audit, 2026-12-01); with a Plains for the Mountain,
+/// it is, and auto-pay pays it.
+/// CR: 106.1, 601.2g, 605.1a
+#[test]
+fn a_filters_fixed_mixed_mana_is_its_units() {
+    for (third, offered) in [("Mountain", false), ("Plains", true)] {
+        let d = review_scenario(vec!["Sungrass Prairie", "Swamp", third, "Grizzly Bears"], vec!["Skyward Spider"]);
+        let o = d.find(tcg_harness::P0, "Skyward Spider", false);
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        assert_eq!(legal.contains(&Response::Cast(o)), offered, "{third}");
+        if offered {
+            assert!(auto_paid(&d, "Skyward Spider").1, "auto-paid with a {third}");
+        }
+    }
+}
+
 /// Mana added only inside an `if` is read as the branch taken now: Thriving Heath with no color chosen
 /// makes {W} alone, so with Simic Growth Chamber and Meticulous Archive {2}{G}{G} (Gaea's Embrace) has
 /// one green and isn't offered (it was: the source read as unknown, the auto-pay audit's seed 5);

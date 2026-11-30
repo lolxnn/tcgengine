@@ -1,0 +1,11 @@
+(card "Extremis Elite"
+  (oracle-id "b058ee2e-ddb9-4f49-bbe0-16b72d54d4da")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human mercenary villain)
+  (pt 2 2)
+  ; Power-up — {4}{R}: Put two +1/+1 counters on this creature. It deals 1 damage to any target. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+  (activated (cost {4}{R}) :power-up
+    (target t any-target)
+    (put-counters this +1/+1 2)
+    (damage this 1 t)))

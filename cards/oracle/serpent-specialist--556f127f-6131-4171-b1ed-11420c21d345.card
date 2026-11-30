@@ -1,0 +1,10 @@
+(card "Serpent Specialist"
+  (oracle-id "556f127f-6131-4171-b1ed-11420c21d345")
+  (cost {G})
+  (types creature)
+  (subtypes human snake villain)
+  (pt 1 1)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Power-up — {3}{G}: Put two +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+  (activated (cost {3}{G}) :power-up (put-counters this +1/+1 2)))

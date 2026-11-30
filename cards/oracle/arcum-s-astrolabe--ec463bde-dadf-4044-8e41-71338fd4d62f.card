@@ -1,0 +1,9 @@
+(card "Arcum's Astrolabe"
+  (oracle-id "ec463bde-dadf-4044-8e41-71338fd4d62f")
+  (cost {S})
+  (supertypes snow)
+  (types artifact)
+  ; When this artifact enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G))))

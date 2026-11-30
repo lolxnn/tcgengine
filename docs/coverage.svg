@@ -193,9 +193,9 @@
 </defs>
 <rect class="bg" x="0" y="0" width="1000" height="1894"/>
 <text x="16.0" y="36.0" class="h" font-size="20" text-anchor="start">tcg-engine: what the engine plays and follows</text>
-<text x="984.0" y="36.0" class="m" font-size="11" text-anchor="end">generated 2026-11-30 by scripts/coverage-map.py</text>
+<text x="984.0" y="36.0" class="m" font-size="11" text-anchor="end">generated 2026-12-01 by scripts/coverage-map.py</text>
 <text x="16.0" y="60.0" class="m" font-size="12" text-anchor="start">Each small cell is one item. Green: done; yellow: blocked by a known missing piece; grey: not attempted or not reviewed yet.</text>
-<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 28.8% (9,344 of 32,495)</text>
+<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 28.8% (9,352 of 32,495)</text>
 <text x="16.0" y="111.0" class="m" font-size="12" text-anchor="start">Every card legal in Commander or Vintage, by era of first printing. Grey cards have not been attempted; a sampled estimate says about half of them need nothing new.</text>
 <rect x="18.0" y="141.0" width="269.6" height="3.4" class="s-good"/>
 <rect x="18.0" y="144.4" width="269.6" height="3.4" class="s-good"/>
@@ -711,13 +711,13 @@
 <rect x="495.5" y="486.3" width="49.2" height="3.5" class="s-good"/>
 <rect x="495.5" y="489.9" width="49.2" height="3.5" class="s-good"/>
 <rect x="495.5" y="493.4" width="49.2" height="3.5" class="s-good"/>
-<rect x="495.5" y="497.0" width="15.4" height="3.5" class="s-good"/>
-<rect x="510.9" y="497.0" width="33.8" height="3.5" class="s-warning"/>
+<rect x="495.5" y="497.0" width="18.4" height="3.5" class="s-good"/>
+<rect x="513.9" y="497.0" width="30.7" height="3.5" class="s-warning"/>
 <rect x="495.5" y="500.5" width="49.2" height="3.5" class="s-warning"/>
 <rect x="495.5" y="504.0" width="49.2" height="3.5" class="s-warning"/>
 <rect x="495.5" y="507.6" width="49.2" height="3.5" class="s-warning"/>
-<rect x="495.5" y="511.1" width="21.5" height="3.5" class="s-warning"/>
-<rect x="517.0" y="511.1" width="27.7" height="3.5" class="s-none"/>
+<rect x="495.5" y="511.1" width="24.6" height="3.5" class="s-warning"/>
+<rect x="520.1" y="511.1" width="24.6" height="3.5" class="s-none"/>
 <rect x="495.5" y="514.6" width="49.2" height="3.5" class="s-none"/>
 <rect x="495.5" y="518.2" width="49.2" height="3.5" class="s-none"/>
 <rect x="495.5" y="521.7" width="49.2" height="3.5" class="s-none"/>
@@ -761,7 +761,7 @@
 <text x="498.5" y="483.2" class="bl" font-size="10" text-anchor="start">Draft …</text>
 <text x="549.7" y="483.2" class="bl" font-size="10" text-anchor="start">Comma…</text>
 <rect x="330.3" y="304.0" width="258.5" height="248.0" class="frame"/>
-<text x="333.3" y="317.0" class="bl" font-size="12" text-anchor="start">2015-2019: 32% (1,623/5,003)</text>
+<text x="333.3" y="317.0" class="bl" font-size="12" text-anchor="start">2015-2019: 32% (1,624/5,003)</text>
 <rect x="590.7" y="141.0" width="391.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="144.5" width="391.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="147.9" width="391.3" height="3.5" class="s-good"/>
@@ -776,8 +776,8 @@
 <rect x="590.7" y="179.2" width="391.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="182.7" width="391.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="186.2" width="391.3" height="3.5" class="s-good"/>
-<rect x="590.7" y="189.6" width="13.7" height="3.5" class="s-good"/>
-<rect x="604.5" y="189.6" width="377.5" height="3.5" class="s-warning"/>
+<rect x="590.7" y="189.6" width="34.3" height="3.5" class="s-good"/>
+<rect x="625.0" y="189.6" width="357.0" height="3.5" class="s-warning"/>
 <rect x="590.7" y="193.1" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="196.6" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="200.1" width="391.3" height="3.5" class="s-warning"/>
@@ -786,9 +786,9 @@
 <rect x="590.7" y="210.5" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="214.0" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="217.4" width="391.3" height="3.5" class="s-warning"/>
-<rect x="590.7" y="220.9" width="133.9" height="3.5" class="s-warning"/>
-<rect x="724.6" y="220.9" width="99.5" height="3.5" class="s-critical"/>
-<rect x="824.1" y="220.9" width="157.9" height="3.5" class="s-none"/>
+<rect x="590.7" y="220.9" width="154.4" height="3.5" class="s-warning"/>
+<rect x="745.2" y="220.9" width="99.5" height="3.5" class="s-critical"/>
+<rect x="844.7" y="220.9" width="137.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="224.4" width="391.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="227.9" width="391.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="231.3" width="391.3" height="3.5" class="s-none"/>
@@ -845,7 +845,8 @@
 <rect x="590.7" y="403.7" width="158.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="407.2" width="158.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="410.7" width="158.3" height="3.5" class="s-good"/>
-<rect x="590.7" y="414.1" width="158.3" height="3.5" class="s-warning"/>
+<rect x="590.7" y="414.1" width="3.4" height="3.5" class="s-good"/>
+<rect x="594.1" y="414.1" width="154.9" height="3.5" class="s-warning"/>
 <rect x="590.7" y="417.6" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="421.1" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="424.6" width="158.3" height="3.5" class="s-warning"/>
@@ -853,9 +854,10 @@
 <rect x="590.7" y="431.6" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="435.0" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="438.5" width="158.3" height="3.5" class="s-warning"/>
-<rect x="590.7" y="442.0" width="141.5" height="3.5" class="s-warning"/>
-<rect x="732.2" y="442.0" width="16.8" height="3.5" class="s-critical"/>
-<rect x="590.7" y="445.5" width="158.3" height="3.5" class="s-none"/>
+<rect x="590.7" y="442.0" width="144.8" height="3.5" class="s-warning"/>
+<rect x="735.5" y="442.0" width="13.5" height="3.5" class="s-critical"/>
+<rect x="590.7" y="445.5" width="3.4" height="3.5" class="s-critical"/>
+<rect x="594.1" y="445.5" width="154.9" height="3.5" class="s-none"/>
 <rect x="590.7" y="449.0" width="158.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="452.5" width="158.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="455.9" width="158.3" height="3.5" class="s-none"/>
@@ -1003,13 +1005,13 @@
 <rect x="866.8" y="546.5" width="112.0" height="3.5" class="s-none"/>
 <rect x="866.8" y="522.2" width="115.2" height="24.4" class="grid" fill="url(#g17)"/>
 <rect x="866.8" y="546.5" width="112.0" height="3.5" class="grid" fill="url(#g17)"/>
-<text x="593.7" y="152.0" class="bl" font-size="10" text-anchor="start">Expansions 21%</text>
+<text x="593.7" y="152.0" class="bl" font-size="10" text-anchor="start">Expansions 22%</text>
 <text x="593.7" y="383.3" class="bl" font-size="10" text-anchor="start">Commander products 24%</text>
 <text x="754.0" y="383.3" class="bl" font-size="10" text-anchor="start">Other products 25%</text>
 <text x="869.8" y="383.3" class="bl" font-size="10" text-anchor="start">Draft products 34%</text>
 <text x="869.8" y="533.2" class="bl" font-size="10" text-anchor="start">Core sets 28%</text>
 <rect x="588.7" y="122.0" width="395.3" height="430.0" class="frame"/>
-<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 24% (3,174/13,269)</text>
+<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 24% (3,181/13,269)</text>
 <rect x="16.0" y="556.0" width="12.0" height="12.0" class="s-good"/>
 <text x="33.0" y="566.0" class="t" font-size="12" text-anchor="start">playable</text>
 <rect x="103.8" y="556.0" width="12.0" height="12.0" class="s-warning"/>

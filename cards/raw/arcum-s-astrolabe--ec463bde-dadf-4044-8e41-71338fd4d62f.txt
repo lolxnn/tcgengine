@@ -1,0 +1,9 @@
+name: Arcum's Astrolabe
+oracle_id: ec463bde-dadf-4044-8e41-71338fd4d62f
+layout: normal
+mana_cost: {S}
+type_line: Snow Artifact
+oracle_text:
+  ({S} can be paid with one mana from a snow source.)
+  When this artifact enters, draw a card.
+  {1}, {T}: Add one mana of any color.

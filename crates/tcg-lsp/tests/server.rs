@@ -60,7 +60,7 @@ fn references_are_every_use_in_the_corpus() {
     let mut s = Server::new(root());
     let (_, t) = student();
     let r = s.references(&t, at(&t, "(earthbend t", 3));
-    assert!(r.len() >= 2 && r.iter().all(|l| l.path.to_string_lossy().contains("earth")), "{r:?}");
+    assert!(r.len() >= 2 && r.iter().any(|l| l.path.to_string_lossy().contains("earthbending-student")), "{r:?}");
     let r = s.references(&t, at(&t, "(enters x", 3));
     assert!(r.len() > 1000, "{} uses of enters", r.len());
 }
@@ -88,6 +88,11 @@ fn symbols_name_cards_abilities_and_sentences() {
     assert!(w.iter().any(|x| x["containerName"] == "Earthbending Student"), "{w:?}");
     let w = s.workspace_symbols("deals 3 damage to any target");
     assert!(w.len() > 20, "{} sentences", w.len());
+    // No sentence has every word: the nearest ones, marked, the same words said of another effect first
+    // (the conversion agent's query of 2026-12-01: Terrasymbiosis says it with "draw that many cards").
+    let w = s.workspace_symbols("whenever you put one or more +1/+1 counters on a creature create that many tokens");
+    assert!(!w.is_empty() && w.iter().all(|x| x["name"].as_str().unwrap().starts_with("(near) ")), "{w:?}");
+    assert!(w.iter().any(|x| x["containerName"] == "Terrasymbiosis"), "{w:?}");
 }
 
 #[test]

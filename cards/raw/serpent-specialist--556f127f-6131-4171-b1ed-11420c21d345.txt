@@ -1,0 +1,10 @@
+name: Serpent Specialist
+oracle_id: 556f127f-6131-4171-b1ed-11420c21d345
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Snake Villain
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+  Power-up — {3}{G}: Put two +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+keywords: Power-up, Deathtouch

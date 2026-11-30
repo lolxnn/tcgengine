@@ -1,0 +1,13 @@
+(card "Faceless Haven"
+  (oracle-id "f74107d5-fb4a-464b-9251-42b84d91775d")
+  (supertypes snow)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {S}{S}{S}: This land becomes a 4/3 creature with vigilance and all creature types until end of turn. It's still a land. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {S}{S}{S})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (all-creature-types)
+        (set-base-pt 4 3)
+        (add-ability (keyword vigilance))))))

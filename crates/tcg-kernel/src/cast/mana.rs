@@ -943,8 +943,8 @@ impl Game {
                 }
             }
             let cost = self.mana_ability_cost(o, a);
-            // (Anywhere else, the bound as before.)
-            if exact.is_some() && (!cost.parts.contains(&CostPart::Tap) || cost.mana.is_some()) {
+            // (Without a tap, the bound as before; a tap's free use and its filters keep their exact units.)
+            if exact.is_some() && !cost.parts.contains(&CostPart::Tap) {
                 over = true;
             }
             if !cost.parts.contains(&CostPart::Tap) {
@@ -964,7 +964,10 @@ impl Game {
             let t = &mut tapped[i];
             match cost.mana {
                 Some(c) => {
-                    t.3.push((widen(mask), n, c, true));
+                    // Fixed mixed mana ({1}, {T}: Add {G}{W}) as its units: one green and one white
+                    // (the auto-pay audit's Skyward Spider: {W/U}{W/U} was offered with only this white).
+                    let units = exact.as_ref().map(|ex| ex.iter().map(|&u| widen(u | (mask & 0x40))).collect());
+                    t.3.push((widen(mask), n, c, true, units));
                     // (The filter's own cost isn't what is paid for: an upper bound.)
                     over |= wild > 0;
                 }
@@ -1097,7 +1100,7 @@ impl Game {
                 // Another use of the source's tap when it taps (Eldrazi Temple's {C}{C} or its {C}).
                 if taps && cost.mana.is_none() {
                     let i = tap_slot(&mut tapped, o);
-                    tapped[i].3.push((bmask, bn, tcg_ir::ManaCost::default(), false));
+                    tapped[i].3.push((bmask, bn, tcg_ir::ManaCost::default(), false, None));
                 } else {
                     only.extend(core::iter::repeat_n(bmask, bn as usize));
                 }
@@ -1115,7 +1118,7 @@ impl Game {
             let i = tap_slot(&mut tapped, o);
             let t = &mut tapped[i];
             match cost.mana {
-                Some(c) => t.3.push((bmask, bn, c, true)),
+                Some(c) => t.3.push((bmask, bn, c, true, None)),
                 None => {
                     t.1 |= bmask;
                     t.2 = t.2.max(bn);
@@ -1228,7 +1231,12 @@ impl Game {
             let mut units: Vec<Unit> = free.iter().map(|&u| (u, 0, true)).collect();
             units.extend(only.iter().map(|&u| (u, 0, false)));
             for (n, &f) in order.iter().enumerate() {
-                units.extend(core::iter::repeat_n((filters[f].0, n + 1, filters[f].3), filters[f].1 as usize));
+                match &filters[f].4 {
+                    Some(exact) => units.extend(exact.iter().map(|&u| (u, n + 1, filters[f].3))),
+                    None => {
+                        units.extend(core::iter::repeat_n((filters[f].0, n + 1, filters[f].3), filters[f].1 as usize))
+                    }
+                }
             }
             (0..1u32 << twobrids(m)).any(|way| {
                 let mut demand: Vec<Unit> = symbols(m, way).into_iter().map(|s| (s, last, true)).collect();
@@ -1255,7 +1263,7 @@ impl Game {
                 let k = rest % ways;
                 rest /= ways;
                 match k.checked_sub(1).and_then(|k| t.3.get(k as usize)) {
-                    Some(f) => used.push(*f),
+                    Some(f) => used.push(f.clone()),
                     None => match &t.4 {
                         Some(exact) => units.extend(exact.iter().copied()),
                         None => units.extend(core::iter::repeat_n(t.1, t.2 as usize)),
@@ -1368,8 +1376,9 @@ impl Game {
 type Tapped = (ObjectId, u8, u32, Vec<Filter>, Option<Vec<u8>>);
 
 /// Another use of a source's tap: a filter (colors, units, its own mana cost, paid first), or mana that
-/// may pay only a filter's cost (no cost; `false`: not for what is being paid, 106.6).
-type Filter = (u8, u32, tcg_ir::ManaCost, bool);
+/// may pay only a filter's cost (no cost; `false`: not for what is being paid, 106.6); then its exact
+/// units when it makes fixed mana (`{1}, {T}: Add {G}{W}`: one green and one white, not two of either).
+type Filter = (u8, u32, tcg_ir::ManaCost, bool, Option<Vec<u8>>);
 
 /// The index of `o`'s entry in `tapped`, added when missing.
 fn tap_slot(tapped: &mut Vec<Tapped>, o: ObjectId) -> usize {

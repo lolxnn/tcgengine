@@ -1,0 +1,17 @@
+(card "Dai Li Agents"
+  (oracle-id "8c05e716-b6eb-4f95-866b-7e43a898ebe2")
+  (cost {3}{B}{G})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 4)
+  ; When this creature enters, earthbend 1, then earthbend 1. (To earthbend 1, target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (triggered (enters x (is this))
+    (target t1 (permanents (and land (controlled-by you))))
+    (target t2 (permanents (and land (controlled-by you))))
+    (earthbend t1 1)
+    (earthbend t2 1))
+  ; Whenever this creature attacks, each opponent loses X life and you gain X life, where X is the number of creatures you control with +1/+1 counters on them.
+  (triggered (attacks x (is this))
+    (let n (count (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))))
+    (together (for-each p (opponents) (lose-life p n)))
+    (gain-life you n)))

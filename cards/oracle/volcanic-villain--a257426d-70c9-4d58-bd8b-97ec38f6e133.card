@@ -1,0 +1,10 @@
+(card "Volcanic Villain"
+  (oracle-id "a257426d-70c9-4d58-bd8b-97ec38f6e133")
+  (cost {2}{R})
+  (types creature)
+  (subtypes elemental villain)
+  (pt 3 2)
+  ; Haste
+  (keyword haste)
+  ; Power-up — {5}{R}: Put two +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+  (activated (cost {5}{R}) :power-up (put-counters this +1/+1 2)))
